@@ -1,0 +1,721 @@
+; Handwritten digits learned with the tape (Machine Learning with Scaly,
+; chapter 5, "Digits"): MNIST's 60,000 training images of 28 x 28 grey
+; values, a network of 784 inputs, 128 hidden neurons with ReLU and ten
+; outputs, softmax and cross-entropy, learned in small batches; then the
+; 10,000 test images.
+;
+;   digits [<dir> [<epochs> [pictures]]]   the four MNIST files, unpacked,
+;                               in <dir> (default mnist); epochs default 5;
+;                               with `pictures` it draws the book's three
+;                               pictures of digits into the working
+;                               directory as <name>.<width>x<height>.rgba
+
+; --- numbers: xorshift, as in the earlier chapters --------------------------
+
+mutable seed: u64 88172645463325252
+
+procedure random() returns f64 mutable seed
+{
+    var x seed
+    x := x xor (x << 13)
+    x := x xor (x >> 7)
+    x := x xor (x << 17)
+    seed := x
+    let top (x >> 11) as f64
+    top / 9007199254740992.0
+}
+
+procedure between(a: f64, b: f64) returns f64 mutable seed
+{
+    let r random()
+    a + (b - a) * r
+}
+
+; --- matrices ---------------------------------------------------------------
+
+define Matrix(rows: int, cols: int, data: Vector[f64])
+{
+    function at(this, i: int, j: int) returns f64
+        this.data[i * this.cols + j]
+
+    procedure put(mutable this, i: int, j: int, v: f64)
+        this.data.put(i * this.cols + j, v)
+}
+
+function zeros(rows: int, cols: int) returns Matrix
+{
+    var data Vector[f64]#(rows * cols)
+    for k in rows * cols
+        data.put(k, 0.0)
+    Matrix(rows, cols, data)
+}
+
+function product(A: Matrix, B: Matrix) returns Matrix
+{
+    var C zeros(A.rows, B.cols)
+    for i in A.rows
+    {
+        var j 0
+        while j < C.cols
+        {
+            var s 0.0
+            var k 0
+            while k < A.cols
+            {
+                s := s + A.at(i, k) * B.at(k, j)
+                k := k + 1
+            }
+            C.put(i, j, s)
+            j := j + 1
+        }
+    }
+    C
+}
+
+; A + B, B of the same shape or one row added to every row of A.
+function plus(A: Matrix, B: Matrix) returns Matrix
+{
+    var C zeros(A.rows, A.cols)
+    for i in C.rows
+    {
+        let bi if B.rows = 1: 0 else i
+        var j 0
+        while j < C.cols
+        {
+            C.put(i, j, A.at(i, j) + B.at(bi, j))
+            j := j + 1
+        }
+    }
+    C
+}
+
+function apply_relu(A: Matrix) returns Matrix
+{
+    var C zeros(A.rows, A.cols)
+    for k in A.rows * A.cols
+    {
+        let z A.data[k]
+        C.data.put(k, if z > 0.0: z else 0.0)
+    }
+    C
+}
+
+; Each row turned into probabilities: e^z over the sum of e^z of the row.
+; The row's largest number is taken off first; that changes nothing but
+; keeps e^z from overflowing.
+function softmax(Z: Matrix) returns Matrix
+{
+    var P zeros(Z.rows, Z.cols)
+    for i in Z.rows
+    {
+        var top Z.at(i, 0)
+        var t 1
+        while t < Z.cols
+        {
+            if Z.at(i, t) > top
+                top := Z.at(i, t)
+            t := t + 1
+        }
+        var sum 0.0
+        var j 0
+        while j < Z.cols
+        {
+            sum := sum + exp(Z.at(i, j) - top)
+            j := j + 1
+        }
+        var k 0
+        while k < P.cols
+        {
+            P.put(i, k, exp(Z.at(i, k) - top) / sum)
+            k := k + 1
+        }
+    }
+    P
+}
+
+; The cross-entropy of probabilities P against the one-hot targets Y: the
+; mean over the rows of -log of the probability given to the right digit.
+function cross_entropy(P: Matrix, Y: Matrix) returns f64
+{
+    var sum 0.0
+    var i 0
+    while i < P.rows
+    {
+        var j 0
+        while j < P.cols
+        {
+            if Y.at(i, j) > 0.0
+                sum := sum - log(P.at(i, j))
+            j := j + 1
+        }
+        i := i + 1
+    }
+    sum / (P.rows as f64)
+}
+
+; --- the tape ---------------------------------------------------------------
+
+define LEAF: int 0
+define TIMES: int 1
+define PLUS: int 2
+define RELU: int 3
+define SOFTMAX_CE: int 4
+define INPUT: int 5
+
+define Entry(kind: int, a: ref[Entry]?, b: ref[Entry]?, value: Matrix,
+             var grad: Matrix, var seen: bool)
+
+define Value(at: ref[Entry])
+{
+    operator *(this, other: Value) returns Value
+    {
+        let m product(this.at.value, other.at.value)
+        Value(&# Entry(TIMES, this.at, other.at, m, zeros(m.rows, m.cols), false))
+    }
+
+    operator +(this, other: Value) returns Value
+    {
+        let m plus(this.at.value, other.at.value)
+        Value(&# Entry(PLUS, this.at, other.at, m, zeros(m.rows, m.cols), false))
+    }
+}
+
+function leaf(m: Matrix) returns Value
+    Value(&# Entry(LEAF, null, null, m, zeros(m.rows, m.cols), false))
+
+; A matrix the computation reads but never changes, the images: the
+; derivatives by its numbers are needed by nobody, so it has none.
+function input(m: Matrix) returns Value
+    Value(&# Entry(INPUT, null, null, m, zeros(0, 0), false))
+
+function relu(x: Value) returns Value
+{
+    let m apply_relu(x.at.value)
+    Value(&# Entry(RELU, x.at, null, m, zeros(m.rows, m.cols), false))
+}
+
+; The loss of the scores Z against the targets Y: softmax and
+; cross-entropy in one entry.
+function loss(z: Value, y: Value) returns Value
+{
+    var m zeros(1, 1)
+    m.put(0, 0, cross_entropy(softmax(z.at.value), y.at.value))
+    Value(&# Entry(SOFTMAX_CE, z.at, y.at, m, zeros(1, 1), false))
+}
+
+; --- the way back -----------------------------------------------------------
+
+procedure order(mutable e: ref[Entry], mutable tape: Array[ref[Entry]])
+{
+    if e.seen
+        return
+    e.seen := true
+    let a e.a
+    if a <> null
+        order(a, tape)
+    let b e.b
+    if b <> null
+        order(b, tape)
+    tape.add(e)
+}
+
+procedure backward(mutable loss: Value)
+{
+    var tape Array[ref[Entry]]()
+    order(loss.at, tape)
+    loss.at.grad.put(0, 0, 1.0)
+    var k tape.length
+    while k > 0
+    {
+        k := k - 1
+        back(tape[k])
+    }
+}
+
+procedure back(mutable e: ref[Entry])
+{
+    let a e.a
+    if a = null
+        return
+    if e.kind = RELU
+        back_relu(e.value, e.grad, a)
+    let b e.b
+    if b = null
+        return
+    if e.kind = TIMES
+        back_times(e.grad, a, b)
+    if e.kind = PLUS
+        back_plus(e.grad, a, b)
+    if e.kind = SOFTMAX_CE
+        back_softmax_ce(e.grad, a, b)
+}
+
+; C = A B: G_A += G_C Bᵀ, G_B += Aᵀ G_C
+procedure back_times(G: Matrix, mutable a: ref[Entry], mutable b: ref[Entry])
+{
+    if a.kind <> INPUT
+        add_to(a, times_transposed(G, b.value))
+    add_to(b, transposed_times(a.value, G))
+}
+
+; C = A + B: G_A += G_C, G_B += G_C -- its column sums where B is one row
+; added to every row
+procedure back_plus(G: Matrix, mutable a: ref[Entry], mutable b: ref[Entry])
+{
+    add_to(a, G)
+    if b.value.rows = G.rows
+        add_to(b, G)
+    else
+        add_to(b, column_sums(G))
+}
+
+; H = max(0, Z): G_Z += G_H where Z > 0, number by number
+procedure back_relu(H: Matrix, G: Matrix, mutable a: ref[Entry])
+{
+    for k in H.rows * H.cols
+    {
+        if H.data[k] > 0.0
+            a.grad.data.put(k, a.grad.data[k] + G.data[k])
+    }
+}
+
+; L = cross-entropy of softmax(Z) against Y: G_Z += G_L (P - Y) / n
+procedure back_softmax_ce(G: Matrix, mutable z: ref[Entry], y: ref[Entry])
+{
+    let P softmax(z.value)
+    let Y y.value
+    let n P.rows as f64
+    for k in P.rows * P.cols
+        z.grad.data.put(k, z.grad.data[k] + G.at(0, 0) * (P.data[k] - Y.data[k]) / n)
+}
+
+; A matrix added to an entry's derivatives, number by number.
+procedure add_to(mutable e: ref[Entry], M: Matrix)
+{
+    for k in M.rows * M.cols
+        e.grad.data.put(k, e.grad.data[k] + M.data[k])
+}
+
+; G Bᵀ: row i of G with row k of B -- Bᵀ is B read the other way round.
+function times_transposed(G: Matrix, B: Matrix) returns Matrix
+{
+    var C zeros(G.rows, B.rows)
+    for i in G.rows
+    {
+        var k 0
+        while k < C.cols
+        {
+            var s 0.0
+            var j 0
+            while j < G.cols
+            {
+                s := s + G.at(i, j) * B.at(k, j)
+                j := j + 1
+            }
+            C.put(i, k, s)
+            k := k + 1
+        }
+    }
+    C
+}
+
+; Aᵀ G: column k of A with column j of G.
+function transposed_times(A: Matrix, G: Matrix) returns Matrix
+{
+    var C zeros(A.cols, G.cols)
+    for k in A.cols
+    {
+        var j 0
+        while j < C.cols
+        {
+            var s 0.0
+            var i 0
+            while i < A.rows
+            {
+                s := s + A.at(i, k) * G.at(i, j)
+                i := i + 1
+            }
+            C.put(k, j, s)
+            j := j + 1
+        }
+    }
+    C
+}
+
+; The sums of G's columns, as one row.
+function column_sums(G: Matrix) returns Matrix
+{
+    var C zeros(1, G.cols)
+    for j in G.cols
+    {
+        var s 0.0
+        var i 0
+        while i < G.rows
+        {
+            s := s + G.at(i, j)
+            i := i + 1
+        }
+        C.data.put(j, s)
+    }
+    C
+}
+
+; --- the data ---------------------------------------------------------------
+
+; A number of the file's head: four bytes, the highest first.
+function word(bytes: Slice[u8], at: size_t) returns int
+{
+    var n 0
+    var i: size_t 0
+    while i < 4
+    {
+        n := n * 256 + (bytes[at + i] as int)
+        i := i + 1
+    }
+    n
+}
+
+; The images of an IDX file, one row each, the grey values from 0 to 1.
+procedure images(path: String) returns Matrix
+{
+    let text File.read_to_string(path)
+    let bytes text.as_slice()
+    if bytes.length < 16 or word(bytes, 0) <> 2051
+    {
+        print "no images in `path`"
+        return zeros(0, 784)
+    }
+    let count word(bytes, 4)
+    let size word(bytes, 8) * word(bytes, 12)
+    var X zeros(count, size)
+    for k in count * size
+        X.data.put(k, (bytes[(16 + k) as size_t] as f64) / 255.0)
+    X
+}
+
+; The labels of an IDX file as one-hot rows: a 1 at the digit, else 0.
+procedure labels(path: String) returns Matrix
+{
+    let text File.read_to_string(path)
+    let bytes text.as_slice()
+    if bytes.length < 8 or word(bytes, 0) <> 2049
+    {
+        print "no labels in `path`"
+        return zeros(0, 10)
+    }
+    let count word(bytes, 4)
+    var Y zeros(count, 10)
+    for i in count
+        Y.put(i, bytes[(8 + i) as size_t] as int, 1.0)
+    Y
+}
+
+; The rows of X named by order[from] to order[from + n - 1].
+function rows(X: Matrix, order: Vector[int], from: int, n: int) returns Matrix
+{
+    var B zeros(n, X.cols)
+    for i in B.rows
+    {
+        let r order[from + i]
+        var j 0
+        while j < B.cols
+        {
+            B.put(i, j, X.at(r, j))
+            j := j + 1
+        }
+    }
+    B
+}
+
+; --- the network ------------------------------------------------------------
+
+define Net(W1: Matrix, b1: Matrix, W2: Matrix, b2: Matrix)
+
+; Weights drawn between -r and r, r = sqrt(6 / inputs): the sums of a
+; layer then start about as large as its inputs, however many it has.
+procedure weights(inputs: int, outputs: int) returns Matrix mutable seed
+{
+    let r (6.0 / (inputs as f64)).sqrt()
+    var W zeros(inputs, outputs)
+    for k in inputs * outputs
+        W.data.put(k, between(0.0 - r, r))
+    W
+}
+
+procedure descend(mutable W: Matrix, w: Value, rate: f64)
+{
+    var k 0
+    while k < W.rows * W.cols
+    {
+        W.data.put(k, W.data[k] - rate * w.at.grad.data[k])
+        k := k + 1
+    }
+}
+
+; The scores of the ten digits for every image of X. No tape: guessing
+; needs no way back.
+function scores(net: Net, X: Matrix) returns Matrix
+{
+    let H apply_relu(plus(product(X, net.W1), net.b1))
+    plus(product(H, net.W2), net.b2)
+}
+
+; One step of gradient descent on a batch X with its targets Y; answers
+; the batch's loss.
+procedure step(mutable net: Net, X: Matrix, Y: Matrix, rate: f64) returns f64
+{
+    let w1 leaf(net.W1)
+    let b1 leaf(net.b1)
+    let w2 leaf(net.W2)
+    let b2 leaf(net.b2)
+    let h relu(input(X) * w1 + b1)
+    var l loss(h * w2 + b2, input(Y))
+    backward(l)
+    descend(net.W1, w1, rate)
+    descend(net.b1, b1, rate)
+    descend(net.W2, w2, rate)
+    descend(net.b2, b2, rate)
+    l.at.value.at(0, 0)
+}
+
+; How many images of X the network reads as their digit: the highest
+; score at the place of the target's 1.
+function right(net: Net, X: Matrix, Y: Matrix) returns int
+{
+    let S scores(net, X)
+    var count 0
+    var i 0
+    while i < S.rows
+    {
+        if Y.at(i, best(S, i)) > 0.0
+            count := count + 1
+        i := i + 1
+    }
+    count
+}
+
+; The place of row i's highest number: the digit the network reads.
+function best(S: Matrix, i: int) returns int
+{
+    var top 0
+    var j 1
+    while j < S.cols
+    {
+        if S.at(i, j) > S.at(i, top)
+            top := j
+        j := j + 1
+    }
+    top
+}
+
+; Every image once, in a new order, in batches of `size`; answers the
+; mean of the batches' losses.
+procedure epoch(mutable net: Net, X: Matrix, Y: Matrix, size: int, rate: f64) returns f64 mutable seed
+{
+    var order Vector[int](X.rows)
+    for i in X.rows
+        order.put(i, i)
+    var i X.rows - 1
+    while i > 0
+    {
+        let j (random() * ((i + 1) as f64)) as int
+        let t order[i]
+        order.put(i, order[j])
+        order.put(j, t)
+        i := i - 1
+    }
+    var sum 0.0
+    var batches 0
+    var from 0
+    while from + size <= X.rows
+    {
+        sum := sum + learn(net, X, Y, order, from, size, rate)
+        batches := batches + 1
+        from := from + size
+    }
+    sum / (batches as f64)
+}
+
+; One batch: its rows taken out and learned from. A procedure of its own,
+; so that the batch and the step's entries go with its page.
+procedure learn(mutable net: Net, X: Matrix, Y: Matrix, order: Vector[int],
+                from: int, size: int, rate: f64) returns f64
+{
+    let bx rows(X, order, from, size)
+    let by rows(Y, order, from, size)
+    step(net, bx, by, rate)
+}
+
+; A procedure of its own: the scores it computes go with its page.
+procedure report(e: int, l: f64, net: Net, TX: Matrix, TY: Matrix)
+{
+    print "epoch `e` loss `l` test right `right(net, TX, TY)` of 10000"
+}
+
+; --- the pictures ----------------------------------------------------------
+
+define Colour(r: f64, g: f64, b: f64)
+
+function mix(a: Colour, b: Colour, t: f64) returns Colour
+    Colour(a.r + (b.r - a.r) * t, a.g + (b.g - a.g) * t, a.b + (b.b - a.b) * t)
+
+function rgba(c: Colour) returns u32
+{
+    let r c.r.round_even() as u32
+    let g c.g.round_even() as u32
+    let b c.b.round_even() as u32
+    r | (g << 8) | (b << 16) | ((255 as u32) << 24)
+}
+
+; The rows of M named by `which`, each 28 x 28 numbers, as tiles of
+; `scale` points a number, `across` tiles a line, a gap between them.
+; Signed: orange above 0 and blue below, each tile against its largest
+; number; else dark ink on pale paper, the numbers from 0 to 1.
+procedure tiles(name: String, M: Matrix, which: Vector[int], across: int, scale: int, signed: bool)
+{
+    let pale Colour(243.0, 243.0, 241.0)
+    let ink Colour(29.0, 29.0, 31.0)
+    let orange Colour(232.0, 133.0, 61.0)
+    let blue Colour(59.0, 125.0, 216.0)
+    let gap 4
+    let cell 28 * scale + gap
+    let count which.length as int
+    let width across * cell - gap
+    let height ((count + across - 1) / across) * cell - gap
+    var picture Vector[u32]((width * height) as size_t)
+    var p 0
+    while p < width * height
+    {
+        picture.put(p as size_t, rgba(Colour(255.0, 255.0, 255.0)))
+        p := p + 1
+    }
+    var t 0
+    while t < count
+    {
+        let row which[t as size_t]
+        var most 0.0
+        var k 0
+        while k < 784
+        {
+            let v M.at(row, k)
+            let size if v < 0.0: 0.0 - v else v
+            if size > most
+                most := size
+            k := k + 1
+        }
+        k := 0
+        while k < 784
+        {
+            let v M.at(row, k)
+            var c mix(pale, ink, v)
+            if signed
+                c := mix(pale, if v > 0.0: orange else blue, (if v < 0.0: 0.0 - v else v) / most)
+            let x0 (t % across) * cell + (k % 28) * scale
+            let y0 (t / across) * cell + (k / 28) * scale
+            var dy 0
+            while dy < scale
+            {
+                var dx 0
+                while dx < scale
+                {
+                    picture.put(((y0 + dy) * width + x0 + dx) as size_t, rgba(c))
+                    dx := dx + 1
+                }
+                dy := dy + 1
+            }
+            k := k + 1
+        }
+        t := t + 1
+    }
+    if File.write_bytes("`name`.`width`x`height`.rgba", picture.as_bytes()) = false
+        print "the picture `name` could not be written"
+}
+
+; Mᵀ: the rows of M as columns.
+function transpose(M: Matrix) returns Matrix
+{
+    var T zeros(M.cols, M.rows)
+    for i in T.rows
+    {
+        var j 0
+        while j < T.cols
+        {
+            T.put(i, j, M.at(j, i))
+            j := j + 1
+        }
+    }
+    T
+}
+
+; The book's pictures: the first 40 training images; what each of the 128
+; hidden neurons looks for, its 784 weights; the first 20 test images the
+; network reads wrongly, and a line naming them.
+procedure pictures(net: Net, X: Matrix, TX: Matrix, TY: Matrix)
+{
+    var first Vector[int](40)
+    for i in 40
+        first.put(i, i)
+    tiles("digits-samples", X, first, 10, 3, false)
+    var all Vector[int](128)
+    for i in 128
+        all.put(i, i)
+    tiles("digits-weights", transpose(net.W1), all, 16, 2, true)
+    let S scores(net, TX)
+    var wrong Vector[int](20)
+    var line StringBuilder()
+    var n 0
+    var i 0
+    while i < TX.rows and n < 20
+    {
+        let guess best(S, i)
+        let truth best(TY, i)
+        if guess <> truth
+        {
+            wrong.put(n as size_t, i)
+            line.append " `truth` as `guess`"
+            n := n + 1
+        }
+        i := i + 1
+    }
+    tiles("digits-wrong", TX, wrong, 10, 3, false)
+    print "read wrongly:`line.to_string()`"
+}
+
+; --- the run ----------------------------------------------------------------
+
+let args os.arguments()
+var dir String("mnist")
+if args.length >= 1
+    dir := String(args[0])
+var epochs 5
+if args.length >= 2
+{
+    var n 0
+    var i: size_t 0
+    let a args[1]
+    while i < a.length
+    {
+        n := n * 10 + ((a[i] as int) - 48)
+        i := i + 1
+    }
+    epochs := n
+}
+
+let X images("`dir`/train-images-idx3-ubyte")
+let Y labels("`dir`/train-labels-idx1-ubyte")
+let TX images("`dir`/t10k-images-idx3-ubyte")
+let TY labels("`dir`/t10k-labels-idx1-ubyte")
+if X.rows = 60000 and TX.rows = 10000
+{
+    var net Net(weights(784, 128), zeros(1, 128), weights(128, 10), zeros(1, 10))
+    print "before learning: test right `right(net, TX, TY)` of 10000"
+    var e 1
+    while e <= epochs
+    {
+        let l epoch(net, X, Y, 100, 0.5)
+        report(e, l, net, TX, TY)
+        e := e + 1
+    }
+    if args.length >= 3
+        pictures(net, X, TX, TY)
+}

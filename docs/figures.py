@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """docs/figures.py <out-dir> <scaly> <program.scaly>... -- the pictures of a book.
+docs/figures.py --png <out-dir> <name>.<width>x<height>.rgba... -- pictures a
+program wrote on its own (docs/ml/prog/digits.scaly), as <out-dir>/<name>.png.
 
 A picture in the book is drawn by a program (docs/ml/fig/*.scaly): it
 computes every point and writes them as picture.<width>x<height>.rgba, four
@@ -59,6 +61,13 @@ FONT_FACE = ('\n<style>@font-face { font-family: "Latin Modern Math"; '
 
 
 def main():
+    if sys.argv[1] == '--png':
+        for picture in sys.argv[3:]:
+            name, size = re.fullmatch(r'(.*)\.(\d+x\d+)\.rgba', os.path.basename(picture)).groups()
+            width, height = map(int, size.split('x'))
+            with open(os.path.join(sys.argv[2], name + '.png'), 'wb') as f:
+                f.write(png(width, height, open(picture, 'rb').read()))
+        return
     out, scaly, programs = sys.argv[1], os.path.abspath(sys.argv[2]), sys.argv[3:]
     home = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     env = dict(os.environ, SCALY_HOME=home)

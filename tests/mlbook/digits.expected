@@ -1,0 +1,7 @@
+before learning: test right 1067 of 10000
+epoch 1 loss 0.2738691846146279 test right 9601 of 10000
+epoch 2 loss 0.11677446704418663 test right 9699 of 10000
+epoch 3 loss 0.08362793928888966 test right 9728 of 10000
+epoch 4 loss 0.06582615550515401 test right 9744 of 10000
+epoch 5 loss 0.052938745420132174 test right 9757 of 10000
+read wrongly: 4 as 2 6 as 0 2 as 7 5 as 3 3 as 7 6 as 0 9 as 8 3 as 5 8 as 1 2 as 7 1 as 8 2 as 6 2 as 1 5 as 8 4 as 9 9 as 8 8 as 7 9 as 7 5 as 7 1 as 2

@@ -140,6 +140,32 @@ NEAR
 done
 rm -f "$FIG.relu.field"
 rm -f "$FIG.circle" "$FIG.field"
+# digits.scaly (chapter 5) where MNIST lies unpacked ($MNIST, default
+# ~/.scaly/data/mnist; SKIPPED by name without it -- the data is not ours to
+# ship): built --release, it learns five epochs and prints what
+# tests/mlbook/digits.expected holds -- the numbers chapter 5 tells, so a
+# line that moves owes a look at the chapter --, and the three pictures it
+# draws are the ones the book shows (docs/ml/shot/digits-*.png), byte for
+# byte
+MNIST="${MNIST:-$HOME/.scaly/data/mnist}"
+if [ -f "$MNIST/train-images-idx3-ubyte" ] && [ -f "$MNIST/t10k-labels-idx1-ubyte" ]; then
+  DIG="$(mktemp -d)"
+  if ! "$SCALY" build --release docs/ml/prog/digits.scaly -o "$DIG/digits" > "$DIG/build.log" 2>&1; then
+    echo "mlbook: digits.scaly does not build"; head -5 "$DIG/build.log"; rc=1
+  else
+    (cd "$DIG" && ./digits "$MNIST" 5 pictures > out.txt 2>&1)
+    python3 docs/figures.py --png "$DIG" "$DIG"/digits-*.rgba
+    bad=0
+    cmp -s "$DIG/out.txt" tests/mlbook/digits.expected || { echo "mlbook: digits.scaly's numbers moved (tests/mlbook/digits.expected):"; diff tests/mlbook/digits.expected "$DIG/out.txt" | head -8; bad=1; }
+    for pic in digits-samples digits-weights digits-wrong; do
+      cmp -s "$DIG/$pic.png" "docs/ml/shot/$pic.png" || { echo "mlbook: digits.scaly draws $pic otherwise than docs/ml/shot/$pic.png"; bad=1; }
+    done
+    if [ $bad = 0 ]; then echo "prog: digits.scaly prints what chapter 5 tells and draws its pictures"; else rc=1; fi
+  fi
+  rm -rf "$DIG"
+else
+  echo "prog: digits.scaly SKIPPED (no MNIST in $MNIST)"
+fi
 # the model page's numbers (model_check.py: web/model/model.scaly's routines
 # on web/model/index.html's start), which chapter 2's boxes tell in words:
 #   descent       two of six right, all six after a good twenty steps, the
