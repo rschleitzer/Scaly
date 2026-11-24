@@ -251,7 +251,8 @@ procedure back(mutable e: ref[Entry])
 }
 
 ; C = A B: G_A += G_C Bᵀ, G_B += Aᵀ G_C
-procedure back_times(G: Matrix, mutable a: ref[Entry], mutable b: ref[Entry])
+procedure back_times(G: Matrix, mutable a: ref[Entry],
+                     mutable b: ref[Entry])
 {
     if a.kind <> INPUT
         add_to(a, times_transposed(G, b.value))
@@ -286,7 +287,10 @@ procedure back_softmax_ce(G: Matrix, mutable z: ref[Entry], y: ref[Entry])
     let Y y.value
     let n P.rows as f64
     for k in P.rows * P.cols
-        z.grad.data.put(k, z.grad.data[k] + G.at(0, 0) * (P.data[k] - Y.data[k]) / n)
+    {
+        let d G.at(0, 0) * (P.data[k] - Y.data[k]) / n
+        z.grad.data.put(k, z.grad.data[k] + d)
+    }
 }
 
 ; A matrix added to an entry's derivatives, number by number.
@@ -510,7 +514,8 @@ function best(S: Matrix, i: int) returns int
 
 ; Every image once, in a new order, in batches of `size`; answers the
 ; mean of the batches' losses.
-procedure epoch(mutable net: Net, X: Matrix, Y: Matrix, size: int, rate: f64) returns f64 mutable seed
+procedure epoch(mutable net: Net, X: Matrix, Y: Matrix, size: int,
+                rate: f64) returns f64 mutable seed
 {
     var order Vector[int](X.rows)
     for i in X.rows

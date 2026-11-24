@@ -63,7 +63,7 @@ fi
 rm -rf "$FIG"
 # every picture the books show has its program (docs/ml/fig) or is a picture
 # of a page (docs/ml/shot)
-for ref in $(grep -ho 'fileref="fig/[^"]*"' docs/ml/field.xml docs/ml/de/field.xml | sed 's/fileref="fig\/\(.*\)"/\1/' | sort -u); do
+for ref in $(grep -ho 'fileref="fig/[^"]*"' docs/ml/*.xml docs/ml/de/*.xml | sed 's/fileref="fig\/\(.*\)"/\1/' | sort -u); do
   [ -f "docs/ml/fig/${ref%.*}.scaly" ] || [ -f "docs/ml/shot/$ref" ] || { echo "mlbook: no source for fig/$ref"; rc=1; }
 done
 # the programs beside the book (docs/ml/prog/), each against what it says it
@@ -160,6 +160,17 @@ if [ -f "$MNIST/train-images-idx3-ubyte" ] && [ -f "$MNIST/t10k-labels-idx1-ubyt
     for pic in digits-samples digits-weights digits-wrong; do
       cmp -s "$DIG/$pic.png" "docs/ml/shot/$pic.png" || { echo "mlbook: digits.scaly draws $pic otherwise than docs/ml/shot/$pic.png"; bad=1; }
     done
+    # and the run chapter 5 shows is this run's beginning
+    python3 - "$DIG/out.txt" docs/ml/digits.xml docs/ml/de/digits.xml <<'SHOWN' || bad=1
+import html, re, sys
+out = open(sys.argv[1]).read().split('\n')
+for f in sys.argv[2:]:
+    for m in re.finditer(r'<screen>(.*?)</screen>', open(f).read(), re.S):
+        lines = [l for l in html.unescape(m.group(1)).split('\n') if not l.startswith('$')]
+        if any('test right' in l for l in lines) and lines != out[:len(lines)]:
+            print('mlbook: the run %s shows is not what digits.scaly prints' % f)
+            sys.exit(1)
+SHOWN
     if [ $bad = 0 ]; then echo "prog: digits.scaly prints what chapter 5 tells and draws its pictures"; else rc=1; fi
   fi
   rm -rf "$DIG"

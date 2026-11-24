@@ -4,6 +4,7 @@
   <!ENTITY field SYSTEM "ml/field.xml">
   <!ENTITY matrices SYSTEM "ml/matrices.xml">
   <!ENTITY tape SYSTEM "ml/tape.xml">
+  <!ENTITY digits SYSTEM "ml/digits.xml">
 ]>
 <!-- Machine Learning with Scaly: a book of its own beside the specification,
      in English and in German (scaly-ml.de.xml), set by the same stylesheet
@@ -24,4 +25,5 @@
 &field;
 &matrices;
 &tape;
+&digits;
 </book>
