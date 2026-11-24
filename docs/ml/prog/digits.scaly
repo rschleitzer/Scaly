@@ -648,9 +648,10 @@ function transpose(M: Matrix) returns Matrix
 }
 
 ; The book's pictures: the first 40 training images; what each of the 128
-; hidden neurons looks for, its 784 weights; the first 20 test images the
-; network reads wrongly, and a line naming them.
-procedure pictures(net: Net, X: Matrix, TX: Matrix, TY: Matrix)
+; hidden neurons learned, its 784 weights less those it began with (W0);
+; the first 20 test images the network reads wrongly, and a line naming
+; them.
+procedure pictures(net: Net, W0: Matrix, X: Matrix, TX: Matrix, TY: Matrix)
 {
     var first Vector[int](40)
     for i in 40
@@ -659,7 +660,10 @@ procedure pictures(net: Net, X: Matrix, TX: Matrix, TY: Matrix)
     var all Vector[int](128)
     for i in 128
         all.put(i, i)
-    tiles("digits-weights", transpose(net.W1), all, 16, 2, true)
+    var learned zeros(784, 128)
+    for k in 784 * 128
+        learned.data.put(k, net.W1.data[k] - W0.data[k])
+    tiles("digits-weights", transpose(learned), all, 16, 2, true)
     let S scores(net, TX)
     var wrong Vector[int](20)
     var line StringBuilder()
@@ -708,6 +712,10 @@ let TY labels("`dir`/t10k-labels-idx1-ubyte")
 if X.rows = 60000 and TX.rows = 10000
 {
     var net Net(weights(784, 128), zeros(1, 128), weights(128, 10), zeros(1, 10))
+    ; the first layer's weights as they began, for the pictures
+    var W0 zeros(784, 128)
+    for k in 784 * 128
+        W0.data.put(k, net.W1.data[k])
     print "before learning: test right `right(net, TX, TY)` of 10000"
     var e 1
     while e <= epochs
@@ -717,5 +725,5 @@ if X.rows = 60000 and TX.rows = 10000
         e := e + 1
     }
     if args.length >= 3
-        pictures(net, X, TX, TY)
+        pictures(net, W0, X, TX, TY)
 }
