@@ -1,0 +1,53 @@
+; A module's exports (2026-12-02): an exported routine -- `extern` with a
+; body, tests/regress/exported_routine.scaly -- is one of the exports of a
+; WebAssembly module, under its own name, though nothing in the program
+; calls it; a routine that is not exported is none. The program runs as any
+; other and says PASS; tests/wasm/exports.mjs then calls the exports of the
+; SAME instance: numbers in and out, a global that keeps its value from call
+; to call, and bytes in the module's memory through a pointer the host
+; hands in.
+; Expected: PASS
+
+mutable counter: i32 0
+
+function add_seven(n: i32) returns i32 extern n + 7
+
+; never called in the program: the export alone keeps it
+function wide_product(a: i64, b: i64) returns i64 extern { a * b }
+
+procedure bump(by: i32) returns i32 mutable counter extern {
+    counter := counter + by
+    counter
+}
+
+procedure fill(mutable into: pointer[u8], n: i32, first: u8) extern {
+    var i: i32 0
+    while i < n
+    {
+        *(into + (i as size_t)) := first + (i as u8)
+        i := i + 1
+    }
+}
+
+function sum_bytes(from: pointer[u8], n: i32) returns i32 extern {
+    var sum: i32 0
+    var i: i32 0
+    while i < n
+    {
+        sum := sum + (*(from + (i as size_t)) as i32)
+        i := i + 1
+    }
+    sum
+}
+
+; not exported: mangled, and no export of the module
+function not_exported(n: i32) returns i32
+    n + 1
+
+if add_seven(35) <> 42
+    exit 10
+if bump(40) <> 40
+    exit 11
+if not_exported(41) <> 42
+    exit 12
+print "PASS"

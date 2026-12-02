@@ -1,0 +1,7 @@
+; Only a function or a procedure is exported: an operator's name is none a
+; C program could call. 2026-12-02.
+; xfail: an operator cannot be 'extern' with a body
+
+operator plus(left: i32, right: i32) returns i32 extern { left + right }
+
+print "PASS"

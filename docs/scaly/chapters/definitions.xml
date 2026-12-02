@@ -103,6 +103,78 @@ let n or_else(cached, expensive())   ; expensive() runs only where cached is 0
     </programlisting>
   </section>
 
+  <section xml:id="def-extern">
+    <title>Routines of C and for C</title>
+    <para>A function or a procedure whose declaration ends in
+      <literal>extern</literal> is a C routine. Its symbol is its own name,
+      unmangled, whatever namespace declares it, and it is called the C way:
+      its parameters as they stand, no page of the caller's, nothing thrown.
+      The keyword has two forms, told apart by what follows it on its
+      line.</para>
+
+    <para><emphasis>Alone</emphasis>, it declares a routine that is defined
+      elsewhere — in the C library, or in an object or a library the program
+      is linked with (<literal>extern c, m</literal> at the head of a package
+      names libraries). The line ends the declaration:</para>
+
+    <programlisting>
+function abs(n: i32) returns i32 extern
+procedure qsort(mutable base: pointer[void], count: c_size, width: c_size, compare: pointer[void]) extern
+
+let d abs(0 - 42)                              ; 42
+    </programlisting>
+
+    <para>A <literal>procedure</literal> declared this way writes exactly the
+      parameters it marks <literal>mutable</literal>; a
+      <literal>function</literal> says nothing about what it writes.</para>
+
+    <para><emphasis>With a body</emphasis> after it, the routine is defined
+      here and <emphasis>exported</emphasis>: it is the one definition of its
+      name, it stays in the program though nothing there calls it, C code
+      linked with the program may call it by that name, and a WebAssembly
+      module has it among its exports, where its host calls it. The body
+      starts on the line of <literal>extern</literal> — one operation, or a
+      block whose opening brace stands there:</para>
+
+    <programlisting>
+function add_seven(n: i32) returns i32 extern n + 7
+
+procedure store_sum(mutable into: pointer[i64], a: i64, b: i64) extern {
+    *into := a + b
+}
+
+let n add_seven(35)                            ; a call from Scaly: 42
+    </programlisting>
+
+    <para>The rule of the line is what keeps the two forms apart: after
+      <literal>extern</literal> a line break ends the routine, and the next
+      line is the next statement, as it always was.</para>
+
+    <para>An exported routine is nothing a C caller could not call. It takes
+      and answers numbers and pointers (a record parameter is handed over by
+      its address); its result is no record, which would be built on a
+      caller's page that a C caller does not have; it throws nothing; it is
+      neither generic nor a method, nor private; and only a function or a
+      procedure is exported, no operator and no initializer. The compiler
+      refuses the others. Two exported routines of one program cannot share a
+      name, and none can take the name of a C routine the program is linked
+      with: the linker reports the second definition.</para>
+
+    <para>What an exported routine reads and writes between two calls lives
+      where the program's state lives: a <literal>mutable</literal> global
+      keeps its value from call to call, and memory the caller owns is
+      reached through the pointers it hands in.</para>
+
+    <programlisting>
+mutable counter: i32 0
+
+procedure bump(by: i32) returns i32 mutable counter extern {
+    counter := counter + by
+    counter
+}
+    </programlisting>
+  </section>
+
   &generated-definitions;
 
 </chapter>

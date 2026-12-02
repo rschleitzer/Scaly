@@ -252,6 +252,8 @@ define Operand
 )
 
 ; Implementation variants
+; `extern` alone: a C routine defined elsewhere. With a body it is no Extern
+; but an Action, and its Function says `exported`.
 define Extern(span: Span)
 define Instruction(span: Span)
 define Intrinsic(span: Span)
@@ -292,6 +294,10 @@ define Function
     ; about a `linked` routine that the planner otherwise derives from its body
     ; (`@page`, `@persists`, the page-set memberships)
     attributes: Vector[Attribute]
+    ; `extern` with a body after it on its line: the routine is defined here
+    ; and known outside by its C name, called the C way -- a wasm module
+    ; exports it
+    exported: bool
 )
 
 ; Model for attribute values

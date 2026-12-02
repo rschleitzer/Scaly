@@ -1007,6 +1007,19 @@ define Emitter
             target_is_wasm
         }
 
+        ; An exported routine in a WebAssembly module is one of the module's
+        ; exports, under its own name: the attribute has the linker export
+        ; the symbol and keep it though nothing in the module calls it. (A
+        ; native object needs no word: an external definition stays in it.)
+        procedure mark_wasm_export(mutable this, mutable fn: LLVMValueRef, mutable name: String)
+        {
+            if target_is_wasm = false
+                return
+            let name_c name.to_c_string()
+            let attr LLVMCreateStringAttribute(context, "wasm-export-name" as pointer[const_char], 16, name_c, name.get_length() as u32)
+            LLVMAddAttributeAtIndex(fn, 4294967295, attr)
+        }
+
         procedure set_linkonce_odr(mutable this, mutable fn: LLVMValueRef)
         {
             LLVMSetLinkage(fn, LLVMLinkage.LinkOnceODR())
@@ -6166,7 +6179,9 @@ define Emitter
                 }
             }
 
-            if is_extern = false
+            ; (not for an exported routine: a C caller promises nothing about
+            ; the pointers it hands over)
+            if is_extern = false and func.exported = false
                 this.mark_noalias_params(func, llvm_func, page_offset + sret_offset)
 
             ; Set linkage. s127: non-private functions WITH BODIES get
@@ -6190,11 +6205,15 @@ define Emitter
                     ; The program entry stays External: linkonce_odr is
                     ; discardable, so a whole-program pipeline (llvm-link +
                     ; opt) would GlobalDCE the entire binary without this
-                    ; anchor.
-                    if is_entry_main
+                    ; anchor. An exported routine (`extern` with a body) is
+                    ; called from outside the program, under its C name: the
+                    ; one definition of that name, and none to discard.
+                    if is_entry_main or func.exported
                         LLVMSetLinkage(llvm_func, LLVMLinkage.External())
                     else
                         set_linkonce_odr(llvm_func)
+                    if func.exported
+                        this.mark_wasm_export(llvm_func, func.name)
                 }
             }
 

@@ -8037,7 +8037,8 @@ define Planner
                 Implementation.Extern(Extern(Span(0, 0))),
                 Vector[String](0),
                 Vector[String](0),
-                Vector[Attribute](0)
+                Vector[Attribute](0),
+                false
             )
             this.register_function(free_fn)
 
@@ -8071,7 +8072,8 @@ define Planner
                 Implementation.Extern(Extern(Span(0, 0))),
                 Vector[String](0),
                 Vector[String](0),
-                Vector[Attribute](0)
+                Vector[Attribute](0),
+                false
             )
             this.register_function(exit_fn)
         }
@@ -11574,7 +11576,7 @@ define Planner
             ; finds them in libc / system libraries. Mirrors
             ; Planner.cpp:9714-9716.
             var mangled: String String(f.name)
-            if Planner.is_extern_impl(f.implementation) = false
+            if Planner.has_c_name(f) = false
             {
                 ; s101: Namespace sibling call. When the call is being
                 ; planned inside a namespace's body and `f` is a member
@@ -12192,9 +12194,12 @@ define Planner
                 s_pp := true
             if Planner.function_needs_caller_page(this, sfn)
                 s_pp := true
-            let smangled Planner.mangle_function(
+            var smangled Planner.mangle_function(
                 fn_name, &sitems_holder, sparent_ref, s_pp
             )
+            ; a routine known by its C name is called by it
+            if Planner.has_c_name(sfn)
+                smangled := String(fn_name)
             var s_rt: PlannedType Planner.make_void_type()
             if sfn.returns_ <> null
             {
@@ -12242,7 +12247,8 @@ define Planner
                     this.file,
                     null,
                     false,
-                    0
+                    0,
+                    false
                 ))
             }
             let rr_s_class this.return_residence_static(struct_name, fn_name)
@@ -16011,7 +16017,7 @@ define Planner
                                         if fref_arity_ok
                                         {
                                             var fref_mangled fref_name
-                                            if Planner.is_extern_impl((*fc_ptr).implementation) = false
+                                            if Planner.has_c_name((*fc_ptr)) = false
                                             {
                                                 var fparam_arr Array[PlannedType]()
                                                 var fpi: size_t 0
@@ -17614,7 +17620,8 @@ define Planner
                                             this.file,
                                             null,
                                             false,
-                                            0
+                                            0,
+                                            false
                                         ))
                                     }
 
@@ -17821,6 +17828,10 @@ define Planner
                                 ; leaving the call referencing a
                                 ; never-defined no-page symbol.
                                 var used_ns_page: bool false
+                                ; ... and a member known by its C name (an
+                                ; `extern`, with a body or without) is called
+                                ; by it, whatever namespace declares it
+                                var used_ns_c_name: bool false
                                 choose nsc.definition
                                     when ns_def: Namespace
                                     {
@@ -17914,6 +17925,8 @@ define Planner
                                                                         pi_ns := pi_ns + 1
                                                                     }
                                                                     used_ns_local := true
+                                                                    if Planner.has_c_name(nf)
+                                                                        used_ns_c_name := true
                                                                     if nf.page_parameter <> null
                                                                         used_ns_page := true
                                                                     if Planner.function_needs_caller_page(this, nf)
@@ -18007,6 +18020,8 @@ define Planner
                                 ns_mangled := Planner.mangle_function(
                                     suffix, &items_holder, ns_parent_ref, ns_has_page
                                 )
+                                if used_ns_c_name
+                                    ns_mangled := String^this(suffix)
                                 has_ns_mangled := true
                                 ns_mangled_page := ns_has_page
 
@@ -18140,7 +18155,8 @@ define Planner
                                         this.file,
                                         null,
                                         false,
-                                        0
+                                        0,
+                                        false
                                     ))
                                 }
                             }
@@ -18399,9 +18415,12 @@ define Planner
                         s_pp := true
                     if Planner.function_needs_caller_page(this, sfn)
                         s_pp := true
-                    let smangled String^this(Planner.mangle_function(
+                    var smangled String^this(Planner.mangle_function(
                         suffix, &sitems_holder, sparent_ref, s_pp
                     ))
+                    ; a routine known by its C name is called by it
+                    if Planner.has_c_name(sfn)
+                        smangled := String^this(suffix)
                     var s_rt: PlannedType Planner.make_void_type()
                     if sfn.returns_ <> null
                     {
@@ -18463,7 +18482,8 @@ define Planner
                             this.file,
                             null,
                             false,
-                            0
+                            0,
+                            false
                         ))
                     }
                 }
@@ -22402,7 +22422,8 @@ define Planner
                     this.file,
                     null,
                     false,
-                    0
+                    0,
+                    false
                 )
                 this.record_function(op_fn)
             }
@@ -27485,7 +27506,8 @@ define Planner
                 this.file,
                 null,
                 false,
-                0
+                0,
+                false
             )
             this.record_function(synth_fn)
             LambdaMonoResult(mangled, caps_ref)
@@ -57559,6 +57581,41 @@ define Planner
             }
         }
 
+        ; check_exported#: an exported routine (`extern` with a body) is called
+        ; the C way under its own name, so it is nothing a C caller cannot
+        ; call: no method, not generic, not private, it throws nothing, and
+        ; its result is no record built on the caller's page.
+        procedure check_exported(mutable this: Planner, mutable f: Function, has_page: bool)
+        {
+            var why String()
+            var is_method false
+            if f.input.length > 0
+            {
+                let first f.input.get 0
+                if first <> null and first.name <> null and (*first.name) = "this"
+                    is_method := true
+            }
+            if is_method
+                why := String("a method has no C name")
+            else if f.parameters.length > 0
+                why := String("a generic routine has no one C name")
+            else if f.private_
+                why := String("a private routine is not known outside")
+            else if f.throws_ <> null
+                why := String("a C caller cannot catch what it throws")
+            else if has_page
+                why := String("its result is built on the caller's page, and a C caller has none - it answers a number, a pointer or nothing")
+            if why.get_length() = 0
+                return
+            var sb StringBuilder()
+            sb.append "'"
+            sb.append f.name
+            sb.append "' cannot be exported ('extern' with a body): "
+            sb.append why
+            let msg sb.to_string()
+            this.add_diagnostic(f.span, String^this(msg))
+        }
+
         ; plan_function#: a routine's body is planned outside any put-in --
         ; one met while a lazy argument is planned (an interpolation's
         ; `append` instantiating `Slice.get`) saw the put-in's names and its
@@ -58001,10 +58058,12 @@ define Planner
             }
             let mname (*mname_holder.get(0))
 
+            if f.exported
+                this.check_exported(f, has_page)
             var mangled_holder Vector[String](1)
-            if Planner.is_extern_impl(f.implementation)
+            if Planner.has_c_name(f)
                 mangled_holder.put(0, String(f.name))
-            if Planner.is_extern_impl(f.implementation) = false
+            if Planner.has_c_name(f) = false
                 mangled_holder.put(0, Planner.mangle_function_in(mname, &input_holder, parent, has_page, Planner.package_tag(this.function_package(f))))
             let mangled (*mangled_holder.get(0))
             if Planner.attributes_have(f.attributes, "inline") and this.planning_template = false
@@ -58107,7 +58166,8 @@ define Planner
                 this.file,
                 &^this f.writes,
                 false,
-                0
+                0,
+                f.exported
             )
             this.record_function(result)
             let smask this.store_mask_of(Planner.store_key(f))
@@ -58792,7 +58852,8 @@ define Planner
                             this.file,
                             null,
                             false,
-                            0
+                            0,
+                            false
                         )
                         this.record_function(synth_fn)
                     }
@@ -59989,7 +60050,8 @@ define Planner
                     o.implementation,
                     Vector[String](0),
                     Vector[String](0),
-                    Vector[Attribute](0)
+                    Vector[Attribute](0),
+                    false
                 )
                 ; the page parameter's name on the Planner's page: the function
                 ; is recorded (record_function# keeps it), and a holder on this
@@ -60024,7 +60086,8 @@ define Planner
                     this.file,
                     null,
                     false,
-                    0
+                    0,
+                    false
                 ))
             }
         }
@@ -67627,6 +67690,16 @@ define Planner
         false
     }
 
+    ; has_c_name: is the routine known by its own name, unmangled -- a C
+    ; routine declared here (`extern`), or one of ours exported as one
+    ; (`extern` with a body)?
+    function has_c_name(f: Function) returns bool
+    {
+        if f.exported
+            return true
+        Planner.is_extern_impl(f.implementation)
+    }
+
     ; is_extern_impl: detect the Extern variant of Implementation without
     ; leaking a bare choose into the caller's control flow.
     function is_extern_impl(impl: Implementation) returns bool
@@ -67816,7 +67889,8 @@ define Planner
             op.implementation,
             Vector[String](0),
             Vector[String](0),
-            Vector[Attribute](0)
+            Vector[Attribute](0),
+            false
         )
 
     ; operator_has_page#: whether an operator takes the caller page -- the
@@ -72742,7 +72816,8 @@ define Planner
             Implementation.Extern(Extern(Span(0, 0))),
             Vector[String](0),
             Vector[String](0),
-            Vector[Attribute](0)
+            Vector[Attribute](0),
+            false
         )
         if Planner.needs_implicit_return_page(extern_func)
             return 96
@@ -72762,7 +72837,8 @@ define Planner
             Implementation.Intrinsic(Intrinsic(Span(0, 0))),
             Vector[String](0),
             Vector[String](0),
-            Vector[Attribute](0)
+            Vector[Attribute](0),
+            false
         )
         if Planner.needs_implicit_return_page(void_func)
             return 97
@@ -72790,7 +72866,8 @@ define Planner
             Implementation.Intrinsic(Intrinsic(Span(0, 0))),
             Vector[String](0),
             Vector[String](0),
-            Vector[Attribute](0)
+            Vector[Attribute](0),
+            false
         )
         if Planner.needs_implicit_return_page(int_ret_func)
             return 98
@@ -72818,7 +72895,8 @@ define Planner
             Implementation.Intrinsic(Intrinsic(Span(0, 0))),
             Vector[String](0),
             Vector[String](0),
-            Vector[Attribute](0)
+            Vector[Attribute](0),
+            false
         )
         if Planner.needs_implicit_return_page(t_ret_func)
             return 99
@@ -72846,7 +72924,8 @@ define Planner
             Implementation.Intrinsic(Intrinsic(Span(0, 0))),
             Vector[String](0),
             Vector[String](0),
-            Vector[Attribute](0)
+            Vector[Attribute](0),
+            false
         )
         if Planner.needs_implicit_return_page(foo_ret_func) = false
             return 100
@@ -73791,7 +73870,8 @@ define Planner
             Implementation.Extern(Extern(Span(0, 0))),
             Vector[String](0),
             Vector[String](0),
-            Vector[Attribute](0)
+            Vector[Attribute](0),
+            false
         )
         let pl_fn p3.plan_function(model_fn, null)
         if pl_fn.name <> "foo"

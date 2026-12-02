@@ -1,0 +1,9 @@
+; A method is called on its record, which a C name does not say. 2026-12-02.
+; xfail: 'area' cannot be exported ('extern' with a body): a method has no C name
+
+define Box(w: i32, h: i32)
+{
+    function area(this) returns i32 extern { w * h }
+}
+
+print "PASS"

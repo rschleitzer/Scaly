@@ -1,0 +1,13 @@
+; An exported routine (`extern` with a body) is called the C way, and a C
+; caller cannot catch what a routine throws. 2026-12-02.
+; xfail: 'parse_digit' cannot be exported ('extern' with a body): a C caller cannot catch what it throws
+
+define Bad(code: int)
+
+function parse_digit(c: i32) returns i32 throws Bad extern {
+    if c < 48
+        throw Bad(1)
+    c - 48
+}
+
+print "PASS"

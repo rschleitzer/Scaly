@@ -588,6 +588,9 @@ define PlannedFunction
     ; from the declaration (a stub's planned parameters carry no `mutable`)
     var contained: bool
     var contained_mask: u64
+    ; `extern` with a body: `mangled_name` is its C name, and the emitter
+    ; keeps it for a caller outside the program (a wasm module exports it)
+    exported: bool
 )
 
 define PlannedInitializer

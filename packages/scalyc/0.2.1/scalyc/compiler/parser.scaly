@@ -2141,9 +2141,22 @@ define Parser
         if ~lexer.parse_keyword("extern")
             throw ParserError.Different(DifferentSyntax())
 
+        let action_start lexer.position
+        var action: ref[ActionSyntax]? null
+        choose parse_action()
+            when err: Error
+            {
+                choose err
+                    when d: Different {}
+                    when i: Invalid
+                        throw ParserError.Invalid(i)
+            }
+            when success: Success
+                action := ActionSyntax(success)
+
         let end lexer.position
 
-        ExternSyntax(start, end)
+        ExternSyntax(start, end, action)
     }
 
     procedure parse_instruction(mutable this: Parser) returns InstructionSyntax throws ParserError

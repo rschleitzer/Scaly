@@ -2168,7 +2168,13 @@ define Modeler
             when act: ActionSyntax
                 Implementation.Action(handle_action(act))
             when ext: ExternSyntax
+            {
+                ; `extern` with a body is that body (build_function# marks
+                ; the routine exported)
+                if ext.action <> null
+                    return Implementation.Action(handle_action((*ext.action)))
                 Implementation.Extern(Extern(Span(ext.start, ext.end)))
+            }
             when inst: InstructionSyntax
                 Implementation.Instruction(Instruction(Span(inst.start, inst.end)))
             when intr: IntrinsicSyntax
@@ -2177,6 +2183,26 @@ define Modeler
                 Implementation.Linked(Linked(Span(lk.start, lk.end)))
             else
                 Implementation.Action(Action(Vector[Operand](0), Vector[Operand](0)))
+    }
+
+    ; `extern` with a body after it: the routine is exported under its C name.
+    function is_exported(syntax: ImplementationSyntax) returns bool
+    {
+        choose syntax
+            when ext: ExternSyntax
+                ext.action <> null
+            else
+                false
+    }
+
+    ; Only a function or a procedure is exported: an operator's and an
+    ; initializer's name is none a C program could call.
+    procedure refuse_exported(syntax: ImplementationSyntax, what: String) mutable modeler_error_count
+    {
+        if Modeler.is_exported(syntax) = false
+            return
+        modeler_error_count := modeler_error_count + 1
+        Console.println "error: `what` cannot be 'extern' with a body - only a function or a procedure is exported"
     }
 
     ; ============================================================================
@@ -2356,7 +2382,8 @@ define Modeler
                     impl,
                     writes,
                     read_list,
-                    routine_attrs
+                    routine_attrs,
+                    Modeler.is_exported(named.routine.implementation)
                 )
             }
             else
@@ -2374,7 +2401,8 @@ define Modeler
                     Implementation.Action(Action(Vector[Operand](0), Vector[Operand](0))),
                     Vector[String](0),
                     Vector[String](0),
-                    Vector[Attribute](0)
+                    Vector[Attribute](0),
+                    false
                 )
     }
 
@@ -2408,6 +2436,7 @@ define Modeler
                     throws_type := handle_type(throws_syntax.type)
                 }
 
+                refuse_exported(named.routine.implementation, String("an operator"))
                 let impl handle_implementation(named.routine.implementation)
 
                 ; Extract generic parameters from named.routine.generics.
@@ -2473,6 +2502,7 @@ define Modeler
                     throws_type := handle_type(throws_syntax.type)
                 }
 
+                refuse_exported(routine.implementation, String("an operator"))
                 let impl handle_implementation(routine.implementation)
 
                 Operator(
@@ -2530,6 +2560,7 @@ define Modeler
                     0
         }
 
+        refuse_exported(syntax.implementation, String("an initializer"))
         let impl handle_implementation(syntax.implementation)
 
         Initializer(

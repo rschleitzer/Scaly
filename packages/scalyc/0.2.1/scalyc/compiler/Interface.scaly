@@ -2,7 +2,8 @@
 ;
 ; The interface is the package's module tree with every non-generic body
 ; replaced by `linked`: the package as a caller sees it, the bodies being in
-; the package's archive. The loader reads a package through its interface
+; the package's archive (an exported routine, `extern` with a body, loses the
+; body and stays `extern`). The loader reads a package through its interface
 ; whenever it has one (Modeler.interface_or_source), so a dependent root
 ; compiled against it must emit exactly what it emits against the sources
 ; (tools/interface/roundtrip.sh). It therefore carries, besides the source
@@ -318,6 +319,10 @@ define Interface
     {
         let s f.start
         let h Interface.header(text, s, f.kind)
+        ; an exported routine (`extern` with a body) is a C routine to its
+        ; callers: its header as the source has it, and `extern`
+        if Interface.extern_follows(text, h.end)
+            return InterfaceEdit(s, Interface.body_end(text, f.end), "`Interface.rstrip(text.substring(s, h.end - s))` extern")
         var head text.substring(s, h.end - s)
         if h.has_close
         {
@@ -355,11 +360,25 @@ define Interface
         InterfaceEdit(s, Interface.body_end(text, f.end), "`Interface.rstrip(head)` linked")
     }
 
+    ; Does `extern` follow the header that ends at `at`, on its line or on the
+    ; next one?
+    function extern_follows(t: String, at: size_t) returns bool
+    {
+        var k at
+        while k < t.get_length() and Interface.is_ws_nl(t.get(k))
+            k := k + 1
+        Interface.word_at(t, k, "extern")
+    }
+
     ; The surface's form of a routine: its header, as the source has it.
     function surface_edit(text: String, f: ref[InterfaceFact]) returns InterfaceEdit
     {
         let s f.start
         let h Interface.header(text, s, f.kind)
+        ; `extern` belongs to what a routine declares: with it the name is a
+        ; C name
+        if Interface.extern_follows(text, h.end)
+            return InterfaceEdit(s, Interface.body_end(text, f.end), "`Interface.rstrip(text.substring(s, h.end - s))` extern")
         InterfaceEdit(s, Interface.body_end(text, f.end), "`Interface.rstrip(text.substring(s, h.end - s))`")
     }
 

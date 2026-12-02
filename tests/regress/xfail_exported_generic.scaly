@@ -1,0 +1,7 @@
+; A generic routine is one symbol per instance, and none of them is its C
+; name. 2026-12-02.
+; xfail: 'first_of' cannot be exported ('extern' with a body): a generic routine has no one C name
+
+function first_of[T](a: T, b: T) returns T extern { a }
+
+print "PASS"

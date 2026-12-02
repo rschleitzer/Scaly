@@ -45,6 +45,23 @@ Option.Some(5).value<expect>5
     n + 1
 ++(41)<expect>42
 
+    <tests id = extern-routines title = "Routines of C and for C">
+        <prose>A routine that ends in extern is a C routine: known by its own
+        name, unmangled, and called the C way. Alone, the keyword declares one
+        that is defined elsewhere, in the C library or in an object the program
+        is linked with. With a body after it on its line, the routine is
+        defined here and exported: C code may call it by name, and a
+        WebAssembly module has it among its exports. A call from Scaly looks
+        the same either way.
+        <test id = extern-declared program = program><input>function abs(n: i32) returns i32 extern
+abs(0 - 42)<expect>42
+        <test id = extern-exported program = program><input>function add_seven(n: i32) returns i32 extern n + 7
+add_seven(35)<expect>42
+        <test id = extern-exported-block program = program><input>function area(w: i32, h: i32) returns i32 extern {
+    w * h
+}
+area(6, 7)<expect>42
+
     <tests id = operator-definitions title = "Operator Definitions">
         <prose>The operator keyword declares an operator, applied infix between
         its two operands. Like functions, operators may be named with operator

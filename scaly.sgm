@@ -243,6 +243,7 @@
 
 <syntax id = Extern
     <content link = extern
+    <content link = Action                         optional property = action
 
 <syntax id = Instruction
     <content link = instruction

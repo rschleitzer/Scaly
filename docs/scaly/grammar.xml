@@ -212,7 +212,7 @@
 
   <production xml:id="prod.Extern">
     <lhs>Extern</lhs>
-    <rhs>'extern' </rhs>
+    <rhs>'extern' <nonterminal def="prod.Action">Action</nonterminal>? </rhs>
   </production>
 
   <production xml:id="prod.Instruction">

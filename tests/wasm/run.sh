@@ -8,7 +8,9 @@
 #
 #   1. this directory's fixtures: the profile itself -- the program's own entry
 #      (WASI's `__main_void` / `__main_argc_argv`, its arguments), allocation,
-#      files and clocks over WASI, a parallel `for` run inline on the one core
+#      files and clocks over WASI, a parallel `for` run inline on the one core;
+#      and the module's exports (exports.scaly: a routine that is `extern`
+#      with a body), which tests/wasm/exports.mjs calls after the program ran
 #   2. the whole regression corpus, by tests/regress/run.py's rules (stdout says
 #      PASS; `; expect-rc:` with `; expect-out:`; an `xfail_` must not
 #      compile), every catch point and trap among them -- wasm exception
@@ -139,6 +141,13 @@ for host in node page; do
   done
   echo "wasm ($host): profile $pass PASS, $fail FAIL ${failures[*]}"
   [ $fail -eq 0 ] || failed=1
+
+  # ... and what a module exports: the routines of exports.scaly that are
+  # `extern` with a body, called by the host in the instance the program ran
+  # in (once: the calls go past WASI, whatever host started the program)
+  if [ $host = node ] && [ -f "$WORK/exports.wasm" ]; then
+    "$NODE" --no-warnings tests/wasm/exports.mjs "$WORK/exports.wasm" || failed=1
+  fi
 
   # 2. the regression corpus
   REGRESS_TARGET=$T REGRESS_RUN="$RUN" REGRESS_SKIP=tests/wasm/skip REGRESS_NAME="wasm ($host): regress" \

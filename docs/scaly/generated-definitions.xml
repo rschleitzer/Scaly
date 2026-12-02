@@ -139,6 +139,52 @@ Option.Some(5).value</programlisting></entry>
       </informaltable>
     </section>
 
+    <section xml:id='tests-EXTERN-ROUTINES'>
+      <title>Routines of C and for C</title>
+      <para>A routine that ends in extern is a C routine: known by its own
+        name, unmangled, and called the C way. Alone, the keyword declares one
+        that is defined elsewhere, in the C library or in an object the program
+        is linked with. With a body after it on its line, the routine is
+        defined here and exported: C code may call it by name, and a
+        WebAssembly module has it among its exports. A call from Scaly looks
+        the same either way.</para>
+      <informaltable frame='none'>
+        <tgroup cols='2'>
+          <colspec colwidth='1*'/>
+          <colspec colwidth='1*'/>
+          <thead>
+            <row>
+              <entry>Input</entry>
+              <entry>Result</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><programlisting>function abs(n: i32) returns i32 extern
+abs(0 - 42)</programlisting></entry>
+              <entry><literal>42
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>function add_seven(n: i32) returns i32 extern n + 7
+add_seven(35)</programlisting></entry>
+              <entry><literal>42
+        </literal></entry>
+            </row>
+            <row>
+              <entry><programlisting>function area(w: i32, h: i32) returns i32 extern {
+    w * h
+}
+area(6, 7)</programlisting></entry>
+              <entry><literal>42
+
+    </literal></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
     <section xml:id='tests-OPERATOR-DEFINITIONS'>
       <title>Operator Definitions</title>
       <para>The operator keyword declares an operator, applied infix between

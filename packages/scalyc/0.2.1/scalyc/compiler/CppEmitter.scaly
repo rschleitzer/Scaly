@@ -2769,8 +2769,10 @@ define CppEmitter
                 ; a definition every file may hold (a generic instance in the
                 ; library and in the program): weak, the LLVM emitter's
                 ; linkonce_odr; the entry is the one strong definition (a
-                ; template's is written by fold_templates#)
-                if CppEmitter.is_entry(f) = false and this.def_name.get_length() = 0
+                ; template's is written by fold_templates#), and so is an
+                ; exported routine (`extern` with a body), the one definition
+                ; of its C name
+                if CppEmitter.is_entry(f) = false and f.exported = false and this.def_name.get_length() = 0
                     out.append "__attribute__((weak)) "
                 out.append "`CppEmitter.return_ctype(f)` `name`(`CppEmitter.parameters(f, true)`)\n{\n"
                 let receiver CppEmitter.receiver_line(f)

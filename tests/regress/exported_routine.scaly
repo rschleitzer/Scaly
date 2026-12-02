@@ -1,0 +1,62 @@
+; An exported routine (2026-12-02): `extern` with a body after it on its
+; line. Until now `extern` only DECLARED a C routine defined elsewhere, and
+; nothing made one of ours known outside: its symbol was mangled, and
+; discardable where nothing in the program called it -- so a host could not
+; call into a WebAssembly module by name (tests/wasm/exports.scaly), and C
+; code could not call a Scaly routine it was not handed the address of. With
+; a body the routine is defined here, keeps its own name as its symbol, and
+; is called the C way; a call from Scaly goes to that same symbol, by its
+; plain name, through its namespace, and through its address.
+;
+; The body starts on the line of `extern`: a line break ends the routine, as
+; it always has, and what follows is the next statement.
+; Expected: PASS
+
+function add_seven(n: i32) returns i32 extern n + 7
+
+procedure store_sum(mutable into: pointer[i64], a: i64, b: i64) extern {
+    *into := a + b
+}
+
+; the keyword may stand on its own line, the body on that line
+function twice(n: i64) returns i64
+    extern { n * 2 }
+
+; a namespace's routine is exported under its bare name too: a C name has no
+; namespace
+define shapes
+{
+    function shape_area(w: i32, h: i32) returns i32 extern { w * h }
+
+    function double_area(w: i32, h: i32) returns i32
+        shape_area(w, h) * 2
+}
+
+; `extern` alone still only declares, and the next line is a statement of
+; its own -- not the body
+function abs(n: i32) returns i32 extern
+var cell: i64 0
+
+store_sum(&cell, 40, 2)
+if cell <> 42
+    exit 10
+if add_seven(35) <> 42
+    exit 11
+if twice(21) <> 42
+    exit 12
+if shapes.shape_area(6, 7) <> 42
+    exit 13
+if shapes.double_area(3, 7) <> 42
+    exit 14
+if abs(0 - 42) <> 42
+    exit 15
+
+; by its address, as C code would be handed it
+let by_address &twice
+if by_address = null
+    exit 16
+let through by_address(21 as i64)
+if through <> 42
+    exit 17
+
+print "PASS"

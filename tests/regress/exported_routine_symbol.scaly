@@ -1,0 +1,29 @@
+; An exported routine's symbol (see exported_routine.scaly): its own name,
+; unmangled, defined with external linkage -- the one definition of that
+; name, which no pass may discard -- and called by that name. A routine
+; beside it that is not exported keeps its mangled, discardable symbol.
+; expect-ir: define i32 @add_seven(i32 %0) {
+; expect-ir: define void @store_sum(ptr %0, i64 %1, i64 %2) {
+; expect-ir: define i32 @shape_area(i32 %0, i32 %1) {
+; expect-ir: define linkonce_odr i32 @_Z5plain3i32(i32 %0)
+; expect-ir: %call = call i32 @add_seven(i32 35)
+; expect-ir: call void @store_sum(ptr %cell, i64 40, i64 2)
+
+function add_seven(n: i32) returns i32 extern n + 7
+
+procedure store_sum(mutable into: pointer[i64], a: i64, b: i64) extern {
+    *into := a + b
+}
+
+define shapes
+{
+    function shape_area(w: i32, h: i32) returns i32 extern { w * h }
+}
+
+function plain(n: i32) returns i32
+    n + 1
+
+var cell: i64 0
+store_sum(&cell, 40, 2)
+if add_seven(35) = 42 and cell = 42 and shapes.shape_area(6, 7) = 42 and plain(41) = 42
+    print "PASS"
