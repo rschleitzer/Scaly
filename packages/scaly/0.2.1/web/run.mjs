@@ -33,6 +33,18 @@ import { isatty } from 'node:tty';
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads';
 import { MemoryFiles, Wasi } from './wasi.mjs';
 
+// On Windows the program's files are the disk's under a drive: it sees
+// C:\a\b as /C:/a/b, a path of the one root wasi.mjs knows -- its working
+// directory, an argument and a variable of its environment that name such a
+// path (HOME) -- and what it reads or writes there is C:/a/b on the disk
+// again. Elsewhere a path is the disk's.
+const windows = process.platform === 'win32';
+const to_wasi = path => windows && /^[A-Za-z]:[\\/]/.test(path) ? '/' + path.replace(/\\/g, '/') : path;
+const env_to_wasi = vars => windows
+  ? Object.fromEntries(Object.entries(vars).map(([k, v]) => [k, v.includes(';') ? v : to_wasi(v)]))
+  : vars;
+const to_host = path => windows && /^\/[A-Za-z]:(\/|$)/.test(path) ? path.slice(1, 3) + '/' + path.slice(4) : path;
+
 for (const stream of [process.stdout, process.stderr]) stream._handle?.setBlocking?.(true);
 const program_args = isMainThread ? process.argv.slice(2) : workerData.args;
 const bytes = readFileSync(program_args[program_args[0] === '--argv0' ? 2 : 0]);
@@ -84,15 +96,15 @@ const [module_path, ...args] = rest;
 const files = new MemoryFiles({}, {
   fallback(path) {
     try {
-      const s = statSync(path);
-      return s.isDirectory() ? 'dir' : s.isFile() ? readFileSync(path) : null;
+      const s = statSync(to_host(path));
+      return s.isDirectory() ? 'dir' : s.isFile() ? readFileSync(to_host(path)) : null;
     } catch {
       return null;
     }
   },
   fallback_kind(path) {
     try {
-      const s = statSync(path);
+      const s = statSync(to_host(path));
       return s.isDirectory() ? 'dir' : s.isFile() ? 'file' : null;
     } catch {
       return null;
@@ -100,7 +112,7 @@ const files = new MemoryFiles({}, {
   },
   fallback_list(path) {
     try {
-      return readdirSync(path);
+      return readdirSync(to_host(path));
     } catch {
       return [];
     }
@@ -115,18 +127,18 @@ const stdin = () => {
   try { return readFileSync(0); } catch { return new Uint8Array(); }
 };
 const wasi = new Wasi({
-  args: [argv0 ?? module_path, ...args], env: memory ? env : process.env, cwd: process.cwd(), files, stdin, net,
+  args: [argv0 ?? module_path, ...args.map(to_wasi)], env: env_to_wasi(memory ? env : process.env), cwd: to_wasi(process.cwd()), files, stdin, net,
   stdout: relay ? chunk => parentPort.postMessage({ type: 'out', fd: 1, bytes: chunk.slice() }) : chunk => writeFileSync(1, chunk),
   stderr: relay ? chunk => parentPort.postMessage({ type: 'out', fd: 2, bytes: chunk.slice() }) : chunk => writeFileSync(2, chunk),
   threads: memory ? new ThreadHost({ memory, post: m => parentPort.postMessage(m) }) : null,
 });
 const module = await WebAssembly.compile(bytes);
 const status = wasi.start(await WebAssembly.instantiate(module, wasi.imports(module)));
-for (const path of files.made) mkdirSync(path, { recursive: true });
+for (const path of files.made) mkdirSync(to_host(path), { recursive: true });
 for (const path of files.removed) {
-  try { unlinkSync(path); } catch { }
+  try { unlinkSync(to_host(path)); } catch { }
 }
-for (const path of files.written) writeFileSync(path, files.read(path));
+for (const path of files.written) writeFileSync(to_host(path), files.read(path));
 if (isMainThread) process.exit(status);
 parentPort.postMessage({ type: 'exit', status });
 }
