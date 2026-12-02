@@ -205,6 +205,7 @@ define Emitter
         gpu: bool                   ; --gpu: a parallel loop that is a kernel goes to the graphics card first
         cluster: bool               ; --cluster: a parallel loop whose rounds can travel is offered to helpers first
         library_linkage: bool       ; a package archive: linkonce_odr bodies kept as weak_odr before -O
+        c_library: bool             ; `scaly build --library`: exported routines and no program (a module without `_start`)
         keep_main_frame: bool       ; the REPL: main's frame page is the session's, never released
         release: bool               ; `scaly build --release`: one module of the whole program, internal definitions hidden
         pgo_train: bool             ; `--pgo-train`: the release module instrumented, its run writes a profile
@@ -229,6 +230,7 @@ define Emitter
             gpu := false
             cluster := false
             library_linkage := false
+            c_library := false
             keep_main_frame := false
             release := false
             pgo_train := false
@@ -531,6 +533,10 @@ define Emitter
         temp_pool_slots: ref[Array[LLVMValueRef]]?
         temp_pool_free: ref[Array[size_t]]?
         var temp_pool_start: size_t
+        ; what a library is asked (cli.run#): how many routines this module
+        ; exports (`extern` with a body), and whether it defines a main
+        var exported_routines: size_t
+        var has_entry: bool
         temp_stmt_log: ref[Array[size_t]]?
         var temp_stmt_log_start: size_t
         ; s178: base allocas of values the emitter holds across scope
@@ -700,6 +706,8 @@ define Emitter
             temp_pool_slots := Array[LLVMValueRef]^this()
             temp_pool_free := Array[size_t]^this()
             temp_pool_start := 0
+            exported_routines := 0
+            has_entry := false
             temp_stmt_log := Array[size_t]^this()
             temp_stmt_log_start := 0
             temp_pinned := Array[LLVMValueRef]^this()
@@ -1005,6 +1013,18 @@ define Emitter
         function target_is_wasm_format(this) returns bool
         {
             target_is_wasm
+        }
+
+        ; After emit: the routines this module exports, and whether it
+        ; defines a main (a library must have the one and not the other).
+        function exported_routine_count(this) returns size_t
+        {
+            exported_routines
+        }
+
+        function defines_entry(this) returns bool
+        {
+            has_entry
         }
 
         ; An exported routine in a WebAssembly module is one of the module's
@@ -6213,7 +6233,10 @@ define Emitter
                     else
                         set_linkonce_odr(llvm_func)
                     if func.exported
+                    {
+                        exported_routines := exported_routines + 1
                         this.mark_wasm_export(llvm_func, func.name)
+                    }
                 }
             }
 
@@ -8796,11 +8819,21 @@ define Emitter
             var ctors Array[LLVMValueRef]()
             if stamp_main <> null and LLVMIsDeclaration(stamp_main) = 0
             {
+                has_entry := true
                 this.hand_over_arguments(stamp_main)
                 emit_build_stamp()
                 this.emit_build_traits()
                 if target_is_coff
                     ctors.add(this.emit_stdio_binary_ctor())
+            }
+            else if config.c_library
+            {
+                ; a library (`scaly build --library`) is a program's module
+                ; without its main: the stamp and the traits the runtime
+                ; asks for are this module's, there are no arguments
+                emit_build_stamp()
+                this.emit_build_traits()
+                ctors.add(this.emit_stdio_unbuffered_ctor())
             }
             let cluster_ctor this.emit_cluster_ctor()
             if cluster_ctor <> null
@@ -9362,6 +9395,56 @@ define Emitter
                 LLVMBuildCall2(builder, setmode_ty, setmode, args.data, 2, "")
                 fd := fd + 1
             }
+            LLVMBuildRetVoid builder
+            if saved_block <> null
+                LLVMPositionBuilderAtEnd(builder, saved_block)
+            ctor
+        }
+
+        ; A LIBRARY module writes its standard output as it is written: a
+        ; constructor of its own, `setvbuf(stdout, NULL, _IONBF, 0)`. The C
+        ; library buffers a standard output that is no terminal and writes
+        ; it when the program ends -- and a library does not end: what a call
+        ; printed stayed in that buffer, the first line excepted (store.scaly
+        ; of tests/wasm/library: `say` twice, the second said nothing). What
+        ; a call writes is that call's, so its host reads it when the call
+        ; returns. (2 is _IONBF in wasi-libc, the one C library a library is
+        ; built with so far.)
+        procedure emit_stdio_unbuffered_ctor(mutable this) returns LLVMValueRef
+        {
+            let void_ty LLVMVoidTypeInContext(context)
+            let i32_ty LLVMInt32TypeInContext(context)
+            let ptr_ty LLVMPointerTypeInContext(context, 0)
+            var size_ty LLVMInt64TypeInContext(context)
+            if pointer_bytes = 4
+                size_ty := i32_ty
+
+            var setvbuf LLVMGetNamedFunction(llvm_module, "setvbuf")
+            if setvbuf = null
+            {
+                var sv_params Vector[LLVMTypeRef](4)
+                sv_params.put(0, ptr_ty)
+                sv_params.put(1, ptr_ty)
+                sv_params.put(2, i32_ty)
+                sv_params.put(3, size_ty)
+                setvbuf := LLVMAddFunction(llvm_module, "setvbuf", LLVMFunctionType(i32_ty, sv_params.data, 4, 0))
+            }
+            let setvbuf_ty LLVMGlobalGetValueType(setvbuf)
+            var out LLVMGetNamedGlobal(llvm_module, "stdout")
+            if out = null
+                out := LLVMAddGlobal(llvm_module, ptr_ty, "stdout")
+
+            let ctor LLVMAddFunction(llvm_module, "scaly.stdio.unbuffered", LLVMFunctionType(void_ty, null as pointer[LLVMTypeRef], 0, 0))
+            LLVMSetLinkage(ctor, LLVMLinkage.Internal())
+            let saved_block LLVMGetInsertBlock(builder)
+            clear_debug_location()
+            LLVMPositionBuilderAtEnd(builder, LLVMAppendBasicBlockInContext(context, ctor, "entry"))
+            var args Vector[LLVMValueRef](4)
+            args.put(0, LLVMBuildLoad2(builder, ptr_ty, out, "stdout.file"))
+            args.put(1, LLVMConstNull(ptr_ty))
+            args.put(2, LLVMConstInt(i32_ty, 2, 0))
+            args.put(3, LLVMConstInt(size_ty, 0, 0))
+            LLVMBuildCall2(builder, setvbuf_ty, setvbuf, args.data, 4, "")
             LLVMBuildRetVoid builder
             if saved_block <> null
                 LLVMPositionBuilderAtEnd(builder, saved_block)

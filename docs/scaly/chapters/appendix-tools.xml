@@ -107,7 +107,10 @@ sudo apt install llvm-21 llvm-21-dev lld-21 clang     ; Ubuntu and Debian</progr
           <option>-L</option> and <option>-l</option> link C
           libraries, and <option>--export</option> keeps every definition
           visible, for a program that runs others in its own
-          process.</para></listitem>
+          process. <option>--library</option> builds a library instead of
+          a program: the routines the file exports, for a host that calls
+          them (<xref linkend="def-library"/>; for
+          <literal>wasm32-wasip1</literal>).</para></listitem>
       </varlistentry>
       <varlistentry>
         <term><userinput>scaly test <replaceable>file</replaceable> [<replaceable>filter</replaceable>]</userinput></term>

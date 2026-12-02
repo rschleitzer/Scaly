@@ -20,7 +20,9 @@
 //   files.removed   // the files it removed or renamed away (and did not write again)
 //
 // One instance runs once (a module's memory holds what its run left behind);
-// compile the module once and instantiate it per run.
+// compile the module once and instantiate it per run. A module that is to
+// stay and be called again and again is a library (`scaly build --library`),
+// and library.mjs is its host.
 //
 // Every call is synchronous, as WASI's are: a file the program opens must be in
 // the MemoryFiles before the run. `fallback(path)` is asked for a path that is
@@ -172,7 +174,10 @@ export class MemoryFiles {
   }
 }
 
-class WasiExit extends Error {
+// what `proc_exit` throws through the module: the program ended itself, with
+// this code. start() answers it; a host that calls a module's exports
+// (library.mjs) catches it there.
+export class WasiExit extends Error {
   constructor(code) { super('exit ' + code); this.code = code; }
 }
 
@@ -240,6 +245,13 @@ export class Wasi {
       if (e instanceof WasiExit) return e.code;
       throw e;
     }
+  }
+
+  // a library (`scaly build --library`: no `_start`): run its
+  // `_initialize`, once, before any other export is called
+  initialize(instance) {
+    this.memory = instance.exports.memory;
+    instance.exports._initialize();
   }
 
   stdout_bytes() { return concat(this.out[0]); }

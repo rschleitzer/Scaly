@@ -1,0 +1,4 @@
+; No library: it exports nothing its host could call.
+; refused: a library exports nothing (--library)
+function add_seven(n: i32) returns i32
+    n + 7

@@ -2185,6 +2185,41 @@ define Modeler
                 Implementation.Action(Action(Vector[Operand](0), Vector[Operand](0)))
     }
 
+    ; Where the first statement of a program stands, -1 where it has none
+    ; (blank lines and globals are none): for the message of a build that
+    ; takes no program (`scaly build --library`).
+    function first_statement_start(syntax: ref[Vector[StatementSyntax]]?) returns int
+    {
+        if syntax = null
+            return 0 - 1
+        let stmts (*syntax)
+        var i: size_t 0
+        while i < stmts.length
+        {
+            let stmt_ptr stmts.get i
+            i := i + 1
+            if stmt_ptr = null
+                continue
+            choose (*stmt_ptr)
+                when o: OperationSyntax
+                    return o.start as int
+                when l: LetSyntax
+                    return l.start as int
+                when v: VarSyntax
+                    return v.start as int
+                when c: ContinueSyntax
+                    return c.start as int
+                when b: BreakSyntax
+                    return b.start as int
+                when r: ReturnSyntax
+                    return r.start as int
+                when t: ThrowSyntax
+                    return t.start as int
+                else {}
+        }
+        0 - 1
+    }
+
     ; `extern` with a body after it: the routine is exported under its C name.
     function is_exported(syntax: ImplementationSyntax) returns bool
     {

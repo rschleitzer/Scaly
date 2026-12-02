@@ -100,6 +100,7 @@ define Options
     cluster: bool                   ; --cluster: a parallel loop whose rounds can travel may run on helpers
     emit_cpp: bool                  ; --emit-cpp: the plan written as C++ (compiler/CppEmitter.scaly)
     library: bool                   ; a package object for the build cache (tool.package_objects)
+    c_library: bool                 ; `scaly build --library`: the exported routines of a file without a program (a wasm module without `_start`)
     tool_build: bool                ; `scaly build`: link against the cached package objects
     release: bool                   ; `scaly build --release`: the whole program as one module at -O2
     bitcode: bool                   ; with -c: write bitcode (a package for a release build)
@@ -162,6 +163,7 @@ define Options
         cluster := false
         emit_cpp := false
         library := false
+        c_library := false
         tool_build := false
         release := false
         bitcode := false
@@ -336,6 +338,10 @@ define cli
                 {
                     opts.export_symbols := true
                 }
+                else if arg = "--library"
+                {
+                    opts.c_library := true
+                }
                 else if arg = "--pgo"
                 {
                     i := i + 1
@@ -496,6 +502,7 @@ define cli
         Console.println "             --pgo-train          ... instrumented: its run writes default.profraw ($LLVM_PROFILE_FILE)"
         Console.println "             --pgo <profile>      ... optimised with that profile"
         Console.println "             --export             ... every definition kept and visible: a program that runs others in process"
+        Console.println "             --library            a library instead: the routines the file exports (extern with a body), no program (--target wasm32-wasip1)"
         Console.println "             --target <t>, -g, -mcpu=<cpu>, -L<path>, -l<name>   as scalyc takes them"
         Console.println "       scaly test <file> [filter]       run its test functions"
         Console.println "       scaly new <name> [--lib]         a directory with a root file: a program, with --lib a package"
@@ -1113,6 +1120,32 @@ define cli
         ; to the JITDylib (cli.compile_jit_dependencies + Emitter.jit_run), so
         ; the program's extern declarations link against the real bodies. The
         ; program itself plans identically to the AOT (-c) build.
+        ; --library: the routines a file exports, built to be called -- a
+        ; WebAssembly module without `_start` so far, and never a program
+        if opts.c_library
+        {
+            if tool.target_triple(opts.target_triple).starts_with("wasm32") = false
+            {
+                Console.println "--library builds a WebAssembly module so far (--target wasm32-wasip1): a native library is not built yet"
+                return 1
+            }
+            ; the threads profile's memory is its host's, and no host of a
+            ; library has that yet (web/library.mjs)
+            if tool.target_triple(opts.target_triple).ends_with("-threads")
+            {
+                Console.println "--library is not built for the threads profile yet (--target wasm32-wasip1)"
+                return 1
+            }
+            if model.statements.length > 0
+            {
+                var at Modeler.first_statement_start(syntax.statements)
+                if at < 0
+                    at := 0
+                cli.print_located(opts.input_file, source, at as size_t, String("a library has no program (--library): a statement at the top level is nothing a host calls - put it into an exported routine"))
+                return 3
+            }
+        }
+
         cli.register_packages(&planner, &model)
         let plan planner.plan_program model
 
@@ -1468,6 +1501,7 @@ define cli
         config.cluster := opts.cluster and opts.run_mode = false and opts.jit_program = false and opts.test_mode = false
         config.page_size := planner.page_size_constant()
         config.library_linkage := opts.library
+        config.c_library := opts.c_library
         config.code_parts := opts.code_parts
         config.parts_tag := opts.input_file
         ; --release: the program and its packages are optimised as one module
@@ -1490,6 +1524,20 @@ define cli
             emitter.set_debug_source(opts.input_file, source)
         let emit_result emitter.emit(plan, program_name)
         planner.phase_mark("E2-emitted")
+        ; a library is what it exports, and nothing starts it
+        if opts.c_library and emit_result
+        {
+            if emitter.defines_entry()
+            {
+                Console.println "`opts.input_file`: a library has no main (--library): what runs first is an exported routine its host calls"
+                return 5
+            }
+            if emitter.exported_routine_count() = 0
+            {
+                Console.println "`opts.input_file`: a library exports nothing (--library): a routine is exported by 'extern' and its body, as in: function start() extern { ... }"
+                return 5
+            }
+        }
         if opts.task_plan and emit_result
             cli.print_fork_plan(&emitter)
 
@@ -1945,6 +1993,11 @@ define cli
         ; overflow traps instead of overwriting it.
         if wasm
             cmd_builder.append " -lsetjmp -lwasi-emulated-mman -Wl,--stack-first,-z,stack-size=8388608"
+        ; --library: WASI's reactor -- no `_start` and no main; the module
+        ; exports `_initialize`, which its host calls once before any other
+        ; export (the constructors: the C library's and this module's)
+        if wasm and opts.c_library
+            cmd_builder.append " -mexec-model=reactor"
         ; wasm32-wasip1-threads: a thread is a new instance of the module over
         ; the SAME memory, so the memory is the host's (imported; exported
         ; too, the one name a host reads it by), shared (clang's driver says
@@ -2036,7 +2089,16 @@ define cli
         args.add(String("-m"))
         args.add(String("wasm32"))
         args.add("-L`libs`")
-        args.add("`libs`/crt1-command.o")
+        ; --library: the reactor's start code and its entry, as clang's
+        ; -mexec-model=reactor names them
+        if opts.c_library
+        {
+            args.add("`libs`/crt1-reactor.o")
+            args.add(String("--entry"))
+            args.add(String("_initialize"))
+        }
+        else
+            args.add("`libs`/crt1-command.o")
         args.add(String(object))
         var ei: size_t 0
         while ei < opts.extra_objects.length
@@ -2364,6 +2426,29 @@ define cli
     ; s194: format a single parse error as `file:line:col: <message>`,
     ; mirroring print_diagnostics#'s offset→line/col walk (numeric LF
     ; compare — `"\n" as char` mis-compiles under stage-1).
+    ; `file:line:col: message` for a place in the source
+    procedure print_located(file_path: String, source: String, offset: size_t, message: String)
+    {
+        var line: size_t 1
+        var col: size_t 1
+        var target offset
+        if target > source.get_length()
+            target := source.get_length()
+        var off: size_t 0
+        while off < target
+        {
+            if source.get(off) = ("\n" as char)
+            {
+                line := line + 1
+                col := 1
+            }
+            else
+                col := col + 1
+            off := off + 1
+        }
+        Console.println("`file_path`:`cli.format_size(line)`:`cli.format_size(col)`: `message`")
+    }
+
     procedure print_parse_error(file_path: String, source: String, offset: size_t, message: String)
     {
         var line: size_t 1

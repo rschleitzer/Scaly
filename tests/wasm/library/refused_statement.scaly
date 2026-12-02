@@ -1,0 +1,8 @@
+; No library: a statement at the top level is a program, and nothing starts
+; a library's.
+; refused: refused_statement.scaly:7:1: a library has no program (--library)
+function add_seven(n: i32) returns i32 extern n + 7
+
+mutable calls: i32 0
+let first add_seven(1)
+print "`first`"

@@ -173,6 +173,71 @@ procedure bump(by: i32) returns i32 mutable counter extern {
     counter
 }
     </programlisting>
+
+    <section xml:id="def-library">
+      <title>A library</title>
+      <para>A file that holds such routines and nothing at its top level
+        builds into a <emphasis>library</emphasis> instead of a program:</para>
+
+      <programlisting>
+scaly build --target wasm32-wasip1 --library store.scaly -o store.wasm
+      </programlisting>
+
+      <para>The WebAssembly module this writes has no start of its own. Its
+        host instantiates it once, calls <literal>_initialize</literal>, and
+        then calls the exported routines as often as it likes; the standard
+        library's <filename>web/library.mjs</filename> is that host for a
+        web page and for node, beside <filename>web/wasi.mjs</filename>, the
+        host of a program. A library is so far built for WebAssembly
+        only. (A package without programs is called a library too
+        (<xref linkend="mod-package"/>): that one is linked into a Scaly
+        program, this one is called by a host that is none.)</para>
+
+      <para>Nothing starts a library, so it has no program: a statement at
+        its top level is refused, and so is a <literal>main</literal>. What
+        should run first stands in an exported routine the host calls
+        first. A file that exports nothing is no library either.</para>
+
+      <para>Every call is a routine like any other: what it builds on its
+        way is given back when it returns, so a host may call a library a
+        thousand times in the memory the largest call took. What is to stay
+        from call to call stays in the library's globals — a number as it
+        stands, everything else on a page of the library's own, which the
+        end of no routine gives back:</para>
+
+      <programlisting>
+define Notes(var lines: Array[String])
+
+mutable home: pointer[Page] null
+mutable notes: ref[Notes]? null
+
+procedure begin() mutable home, notes extern {
+    if notes &lt;&gt; null
+        return
+    let page Page.allocate_page() as pointer[Page]
+    home := page
+    notes := Notes^page(Array[String]^page())
+}
+
+procedure note(text: pointer[u8], length: i32) returns i32 mutable home, notes extern {
+    let page home
+    notes.lines.add(String^page(text as pointer[const_char], length as size_t))
+    notes.lines.length as i32
+}
+      </programlisting>
+
+      <para>Text crosses as an address and a length. The host's bytes are
+        the host's: it puts them into the module's memory for one call
+        (<literal>put</literal> of <filename>library.mjs</filename>), and a
+        routine that keeps them copies them, as <literal>note</literal>
+        does. The library's stay the library's: a routine answers their
+        address and the host reads them before it calls again. What a call
+        prints is written at once, not when a program would end, so its host
+        has the standard output of each call when that call returns. A call
+        that ends the program — <literal>exit</literal>, a panic — ends the
+        instance; the next call is answered by a new one, whose globals are
+        as the source writes them.</para>
+    </section>
   </section>
 
   &generated-definitions;

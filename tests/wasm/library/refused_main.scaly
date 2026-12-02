@@ -1,0 +1,6 @@
+; No library: a main is a program's.
+; refused: a library has no main (--library)
+function add_seven(n: i32) returns i32 extern n + 7
+
+function main() returns int
+    0

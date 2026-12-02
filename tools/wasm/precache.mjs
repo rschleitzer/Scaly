@@ -65,7 +65,7 @@ for (const file of chosen.values()) {
 }
 // what the link takes
 const libdir = join(sysroot, 'lib', target);
-for (const name of ['crt1-command.o', 'libc.a', 'libsetjmp.a', 'libwasi-emulated-mman.a', 'libpthread.a'])
+for (const name of ['crt1-command.o', 'crt1-reactor.o', 'libc.a', 'libsetjmp.a', 'libwasi-emulated-mman.a', 'libpthread.a'])
   if (existsSync(join(libdir, name))) extra[`/scaly/wasi/${target}/${name}`] = readFileSync(join(libdir, name));
 const builtins = execFileSync('find', [join(sdk, 'lib/clang'), '-path', `*${target.replace('wasm32-', 'wasm32-unknown-')}/libclang_rt.builtins.a`], { encoding: 'utf8' }).trim().split('\n')[0];
 extra[`/scaly/wasi/${target}/libclang_rt.builtins.a`] = readFileSync(builtins);

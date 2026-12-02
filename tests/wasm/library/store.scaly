@@ -1,0 +1,121 @@
+; A library (2026-12-02): `scaly build --target wasm32-wasip1 --library`
+; builds this file into a module without a program -- no `_start`, nothing
+; at the top level --, whose exports are the routines here that are `extern`
+; with a body. tests/wasm/library/host.mjs keeps one instance of it
+; (packages/scaly/<version>/web/library.mjs) and calls them.
+;
+; What a library keeps between two calls it keeps in its globals: a number
+; as it stands, and everything else on a page of its own, which no routine's
+; end gives back (`begin` makes it; a routine's own regions end with the
+; routine, as everywhere).
+
+use scaly.os.File
+
+define Notes
+(
+    var lines: Array[String]
+    var last: String
+)
+{
+    procedure keep(mutable this: Notes, text: String)
+    {
+        last := text
+    }
+}
+
+mutable counter: i32 0
+mutable home: pointer[Page] null
+mutable notes: ref[Notes]? null
+
+; numbers in, a number out
+function add_seven(n: i32) returns i32 extern n + 7
+
+; a global keeps its value from call to call
+procedure bump(by: i32) returns i32 mutable counter extern {
+    counter := counter + by
+    counter
+}
+
+; the library's own page, and what lives on it; the notes there are
+procedure begin() returns i32 mutable home, notes extern {
+    if notes = null
+    {
+        let page Page.allocate_page() as pointer[Page]
+        home := page
+        notes := Notes^page(Array[String]^page(), String^page(""))
+    }
+    notes.lines.length as i32
+}
+
+; the host's bytes become a line the library keeps; how many it has
+procedure note(text: pointer[u8], length: i32) returns i32 mutable home, notes extern {
+    if notes = null
+        return 0 - 1
+    ; (a page sigil names a local: the global's value, held in one)
+    let page home
+    notes.lines.add(String^page(text as pointer[const_char], length as size_t))
+    notes.lines.length as i32
+}
+
+; the lines joined, kept as the library's: its address, and its length by
+; `joined_length`
+procedure joined() returns pointer[u8] mutable home, notes extern {
+    var all StringBuilder()
+    var i: size_t 0
+    while i < notes.lines.length
+    {
+        if i > 0
+            all.append ", "
+        all.append(notes.lines.at i)
+        i := i + 1
+    }
+    let page home
+    notes.keep(String^page(all.to_string()))
+    notes.last.c_data() as pointer[u8]
+}
+
+procedure joined_length() returns i32 extern {
+    notes.last.get_length() as i32
+}
+
+; the standard output of a call is that call's
+procedure say(n: i32) extern {
+    print "said `n`"
+}
+
+; a file, over WASI
+procedure save(name: pointer[u8], length: i32) returns i32 extern {
+    var all StringBuilder()
+    var i: size_t 0
+    while i < notes.lines.length
+    {
+        all.append(notes.lines.at i)
+        all.append "\n"
+        i := i + 1
+    }
+    if File.write_from_string(String(name as pointer[const_char], length as size_t), all.to_string())
+        return 1
+    0
+}
+
+; what a call builds on its way it gives back: text made and dropped `rounds`
+; times, a number of it answered
+function churn(rounds: i32) returns i32 extern {
+    var sum: i32 0
+    var i: i32 0
+    while i < rounds
+    {
+        let text "round `i` of `rounds`: some text that takes a few dozen bytes"
+        sum := sum + (text.get_length() as i32)
+        i := i + 1
+    }
+    sum
+}
+
+; the program ended from within a call
+procedure leave(code: i32) extern {
+    exit code
+}
+
+; ... and a trap: a division by the zero the host hands in
+function divide(a: i32, b: i32) returns i32 extern a / b

@@ -10,7 +10,9 @@
 #      (WASI's `__main_void` / `__main_argc_argv`, its arguments), allocation,
 #      files and clocks over WASI, a parallel `for` run inline on the one core;
 #      and the module's exports (exports.scaly: a routine that is `extern`
-#      with a body), which tests/wasm/exports.mjs calls after the program ran
+#      with a body), which tests/wasm/exports.mjs calls after the program ran;
+#      and a library (tests/wasm/library/: `scaly build --library`, a module
+#      without a program that its host keeps and calls)
 #   2. the whole regression corpus, by tests/regress/run.py's rules (stdout says
 #      PASS; `; expect-rc:` with `; expect-out:`; an `xfail_` must not
 #      compile), every catch point and trap among them -- wasm exception
@@ -147,6 +149,43 @@ for host in node page; do
   # in (once: the calls go past WASI, whatever host started the program)
   if [ $host = node ] && [ -f "$WORK/exports.wasm" ]; then
     "$NODE" --no-warnings tests/wasm/exports.mjs "$WORK/exports.wasm" || failed=1
+  fi
+
+  # ... and a library (`scaly build --library`, tests/wasm/library/): a
+  # module without a program, kept in one instance by the standard library's
+  # host for it (web/library.mjs) and called a thousand times -- built plain
+  # and with --release; and what is no library is refused with its reason
+  if [ $host = node ]; then
+    lib_pass=0; lib_fail=0; lib_failures=()
+    for flavour in "" --release; do
+      # shellcheck disable=SC2086
+      if "$TOOL" build --target $T --library $flavour tests/wasm/library/store.scaly -o "$WORK/store$flavour.wasm" > "$WORK/store$flavour.build" 2>&1 \
+         && out=$("$NODE" --no-warnings tests/wasm/library/host.mjs "$WORK/store$flavour.wasm" "$(dirname "$PAGE")" 2>&1) \
+         && [ "${out#wasm: library PASS}" != "$out" ]; then
+        lib_pass=$((lib_pass+1))
+      else
+        lib_fail=$((lib_fail+1)); lib_failures+=("store$flavour($(tail -c 200 "$WORK/store$flavour.build" | tr '\n' ' ')$(printf '%s' "${out:-}" | tail -c 200 | tr '\n' ' '))")
+      fi
+    done
+    # refused: the build fails, says why, and writes no module
+    refused() {
+      local n=$1 want=$2; shift 2
+      "$@" -o "$WORK/$n.out" > "$WORK/$n.build" 2>&1; local rc=$?
+      if [ $rc -ne 0 ] && grep -qF "$want" "$WORK/$n.build" && [ ! -e "$WORK/$n.out" ]; then
+        lib_pass=$((lib_pass+1))
+      else
+        lib_fail=$((lib_fail+1)); lib_failures+=("$n(rc=$rc: $(tail -c 160 "$WORK/$n.build" | tr '\n' ' '))")
+      fi
+    }
+    for src in tests/wasm/library/refused_*.scaly; do
+      refused "$(basename "$src" .scaly)" "$(sed -n 's/^; refused: //p' "$src")" "$TOOL" build --target $T --library "$src"
+    done
+    # no target: this machine's, for which no library is built yet; and the
+    # threads profile, whose memory is its host's
+    refused native "a native library is not built yet" "$TOOL" build --library tests/wasm/library/store.scaly
+    refused threads "not built for the threads profile yet" "$TOOL" build --target $T-threads --library tests/wasm/library/store.scaly
+    echo "wasm: library $lib_pass PASS, $lib_fail FAIL ${lib_failures[*]}"
+    [ $lib_fail -eq 0 ] || failed=1
   fi
 
   # 2. the regression corpus
