@@ -13,6 +13,12 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 BIN="${1:-$ROOT/scalyc/build/scalyc}"
 cd "$ROOT" || exit 1
+# on Windows: TMP stays this shell's own, not the system's scratch directory
+. tests/platform.sh || exit 1
+[ "$SCALY_COFF" = 1 ] && export PYTHONUTF8=1
+# what Python prints, as the LF text it is compared with (print writes CR LF
+# on Windows); its status stays the status
+py_lf() { ( set -o pipefail; python3 "$@" | tr -d '\r' ); }
 rc=0
 python3 "$HERE/parity.py" docs/scaly-ml.xml docs/scaly-ml.de.xml || rc=1
 # the formulas as the stylesheet sets them (mathml.py), where the engine is
@@ -28,7 +34,7 @@ if [ -x "$DAZZLE" ]; then
 else
   echo "mathml: SKIPPED (no engine at $DAZZLE -- ./mkp builds it)"
 fi
-CHAPTERS=($(python3 "$HERE/parity.py" --chapters docs/scaly-ml.xml))
+CHAPTERS=($(py_lf "$HERE/parity.py" --chapters docs/scaly-ml.xml))
 # every picture's program (docs/ml/fig) runs and writes its picture
 # (docs/figures.py)
 FIG="$(mktemp -d)"
@@ -77,14 +83,14 @@ fi
 # get the same test points right
 "$SCALY" run docs/ml/prog/circle.scaly > "$FIG.circle" 2>&1
 if command -v python3 > /dev/null; then
-  python3 docs/ml/prog/circle.py > "$FIG.py" 2>&1
+  py_lf docs/ml/prog/circle.py > "$FIG.py" 2>&1
   if [ "$(head -3 "$FIG.py")" = "$(head -3 "$FIG.circle")" ] && [ "$(tail -1 "$FIG.py")" = "$(tail -1 "$FIG.circle")" ]; then
     echo "prog: circle.py prints what circle.scaly prints to step 200, and its last line"
   else
     echo "mlbook: circle.py does not print what circle.scaly prints"; diff "$FIG.circle" "$FIG.py" | head -5; rc=1
   fi
   if python3 -c "import numpy" 2> /dev/null; then
-    python3 docs/ml/prog/circle_numpy.py > "$FIG.py" 2>&1
+    py_lf docs/ml/prog/circle_numpy.py > "$FIG.py" 2>&1
     if [ "$(tail -1 "$FIG.py")" = "$(tail -1 "$FIG.circle")" ]; then
       echo "prog: circle_numpy.py gets the same test points right"
     else
@@ -147,7 +153,7 @@ rm -f "$FIG.circle" "$FIG.field"
 #                 steps, the goal after a good hundred
 # A line that moves owes a look at the sentence that tells it.
 if NODE=$(tools/node.sh 2> /dev/null); then
-  if python3 tests/mlbook/model_check.py "$NODE" "$SCALY" > "$FIG.model" 2>&1 && cmp -s "$FIG.model" tests/mlbook/model.expected; then
+  if py_lf tests/mlbook/model_check.py "$NODE" "$SCALY" > "$FIG.model" 2>&1 && cmp -s "$FIG.model" tests/mlbook/model.expected; then
     echo "prog: the model page's numbers are the ones chapter 2 tells"
   else
     echo "mlbook: the model page's numbers moved (tests/mlbook/model.expected):"; diff tests/mlbook/model.expected "$FIG.model" | head -8; rc=1
