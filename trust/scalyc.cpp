@@ -14510,6 +14510,7 @@ struct Emitter_EmitterConfig
     bool gpu;
     bool cluster;
     bool library_linkage;
+    bool c_library;
     bool keep_main_frame;
     bool release;
     bool pgo_train;
@@ -14938,6 +14939,8 @@ struct Emitter
     Array<LLVMOpaqueValue*>* temp_pool_slots;
     Array<uint64_t>* temp_pool_free;
     uint64_t temp_pool_start;
+    uint64_t exported_routines;
+    bool has_entry;
     Array<uint64_t>* temp_stmt_log;
     uint64_t temp_stmt_log_start;
     Array<LLVMOpaqueValue*>* temp_pinned;
@@ -15170,6 +15173,7 @@ struct Options
     bool cluster;
     bool emit_cpp;
     bool library;
+    bool c_library;
     bool tool_build;
     bool release;
     bool bitcode;
@@ -15789,6 +15793,7 @@ GenericParameter Modeler_handle_generic_parameter(scaly_frame*, GenericParameter
 Delegate Modeler_handle_delegate(scaly_frame*, String&, DelegateSyntax&) asm("_ZN7ModelerB6scalycB4v0_215handle_delegateEPN4scaly6memory4PageE6String14DelegateSyntaxB6scalycB4v0_2");
 Vector<Item> Modeler_handle_parameter_set(scaly_frame*, ParameterSetSyntax&) asm("_ZN7ModelerB6scalycB4v0_220handle_parameter_setEPN4scaly6memory4PageE18ParameterSetSyntaxB6scalycB4v0_2");
 Implementation Modeler_handle_implementation(scaly_frame*, ImplementationSyntax&) asm("_ZN7ModelerB6scalycB4v0_221handle_implementationEPN4scaly6memory4PageE20ImplementationSyntaxB6scalycB4v0_2");
+int64_t Modeler_first_statement_start(Vector<StatementSyntax>*) asm("_ZN7ModelerB6scalycB4v0_221first_statement_startE6OptionIR6VectorI15StatementSyntaxB6scalycB4v0_2EE");
 bool Modeler_is_exported(ImplementationSyntax&) asm("_ZN7ModelerB6scalycB4v0_211is_exportedE20ImplementationSyntaxB6scalycB4v0_2");
 void Console_println(const char*) asm("_ZN7Console7printlnEP10const_char");
 void Modeler_refuse_exported(ImplementationSyntax&, String&) asm("_ZN7ModelerB6scalycB4v0_215refuse_exportedE20ImplementationSyntaxB6scalycB4v0_26String");
@@ -18383,6 +18388,8 @@ void Emitter_apply_target_layout(Emitter&) asm("_ZN7EmitterB6scalycB4v0_219apply
 bool Emitter_triple_is_coff(Emitter&, const char*) asm("_ZN7EmitterB6scalycB4v0_214triple_is_coffEP10const_char");
 bool Emitter_target_is_coff_format(Emitter&) asm("_ZN7EmitterB6scalycB4v0_221target_is_coff_formatEv");
 bool Emitter_target_is_wasm_format(Emitter&) asm("_ZN7EmitterB6scalycB4v0_221target_is_wasm_formatEv");
+uint64_t Emitter_exported_routine_count(Emitter&) asm("_ZN7EmitterB6scalycB4v0_222exported_routine_countEv");
+bool Emitter_defines_entry(Emitter&) asm("_ZN7EmitterB6scalycB4v0_213defines_entryEv");
 void Emitter_mark_wasm_export(Emitter&, LLVMOpaqueValue*, String&) asm("_ZN7EmitterB6scalycB4v0_216mark_wasm_exportEP15LLVMOpaqueValueB6scalycB4v0_26String");
 void Emitter_set_linkonce_odr(Emitter&, LLVMOpaqueValue*) asm("_ZN7EmitterB6scalycB4v0_216set_linkonce_odrEP15LLVMOpaqueValueB6scalycB4v0_2");
 void Emitter_set_debug_source(Emitter&, String&, String&) asm("_ZN7EmitterB6scalycB4v0_216set_debug_sourceE6String6String");
@@ -18570,6 +18577,7 @@ void Emitter_pin_alignments(Emitter&) asm("_ZN7EmitterB6scalycB4v0_214pin_alignm
 void Emitter_hand_over_arguments(Emitter&, LLVMOpaqueValue*) asm("_ZN7EmitterB6scalycB4v0_219hand_over_argumentsEP15LLVMOpaqueValueB6scalycB4v0_2");
 void Emitter_emit_build_traits(Emitter&) asm("_ZN7EmitterB6scalycB4v0_217emit_build_traitsEv");
 LLVMOpaqueValue* Emitter_emit_stdio_binary_ctor(Emitter&) asm("_ZN7EmitterB6scalycB4v0_222emit_stdio_binary_ctorEv");
+LLVMOpaqueValue* Emitter_emit_stdio_unbuffered_ctor(Emitter&) asm("_ZN7EmitterB6scalycB4v0_226emit_stdio_unbuffered_ctorEv");
 LLVMOpaqueValue* Emitter_emit_cluster_ctor(Emitter&) asm("_ZN7EmitterB6scalycB4v0_217emit_cluster_ctorEv");
 void Emitter_emit_global_ctors(Emitter&, Array<LLVMOpaqueValue*>&) asm("_ZN7EmitterB6scalycB4v0_217emit_global_ctorsE5ArrayIP15LLVMOpaqueValueB6scalycB4v0_2E");
 void Emitter_define_float_helpers(Emitter&) asm("_ZN7EmitterB6scalycB4v0_220define_float_helpersEv");
@@ -19156,13 +19164,14 @@ String cli_llvm_program(scaly_frame*, String&, bool) asm("_ZN3cliB6scalycB4v0_21
 String cli_indexed_profile(scaly_frame*, String&) asm("_ZN3cliB6scalycB4v0_215indexed_profileEPN4scaly6memory4PageE6String");
 void cli_print_parse_error(String&, String&, uint64_t, String&) asm("_ZN3cliB6scalycB4v0_217print_parse_errorE6String6Stringm6String");
 String cli_extract_program_name(scaly_frame*, String&) asm("_ZN3cliB6scalycB4v0_220extract_program_nameEPN4scaly6memory4PageE6String");
+void cli_print_located(String&, String&, uint64_t, String&) asm("_ZN3cliB6scalycB4v0_213print_locatedE6String6Stringm6String");
 void cli_print_use_vis(Planner*) asm("_ZN3cliB6scalycB4v0_213print_use_visER7PlannerB6scalycB4v0_2");
 void cli_print_pointer_report(PointerCensus*) asm("_ZN3cliB6scalycB4v0_220print_pointer_reportER13PointerCensusB6scalycB4v0_2");
 void cli_print_write_report(WriteCensus*) asm("_ZN3cliB6scalycB4v0_218print_write_reportER11WriteCensusB6scalycB4v0_2");
 void cli_print_host_report(Planner*) asm("_ZN3cliB6scalycB4v0_217print_host_reportER7PlannerB6scalycB4v0_2");
 void cli_print_purity_check(WriteCensus*) asm("_ZN3cliB6scalycB4v0_218print_purity_checkER11WriteCensusB6scalycB4v0_2");
 void cli_print_diagnostics(Planner*, String&, String&) asm("_ZN3cliB6scalycB4v0_217print_diagnosticsER7PlannerB6scalycB4v0_26String6String");
-void cli_print_located(String&, Array<String>*, Array<uint64_t>*, Array<String>*) asm("_ZN3cliB6scalycB4v0_213print_locatedE6StringR5ArrayI6StringER5ArrayImER5ArrayI6StringE");
+void cli_print_located2(String&, Array<String>*, Array<uint64_t>*, Array<String>*) asm("_ZN3cliB6scalycB4v0_213print_locatedE6StringR5ArrayI6StringER5ArrayImER5ArrayI6StringE");
 int64_t cli_emit_interface(String&, String&, bool, bool, bool, String&, Planner*, Program*, WriteCensus*) asm("_ZN3cliB6scalycB4v0_214emit_interfaceE6String6Stringbbb6StringR7PlannerB6scalycB4v0_2R7ProgramB6scalycB4v0_2R11WriteCensusB6scalycB4v0_2");
 void cli_print_task_plan(TaskPlanner*) asm("_ZN3cliB6scalycB4v0_215print_task_planER11TaskPlannerB6scalycB4v0_2");
 void cli_print_loop_census(TaskPlanner*) asm("_ZN3cliB6scalycB4v0_217print_loop_censusER11TaskPlannerB6scalycB4v0_2");
@@ -33614,6 +33623,69 @@ __attribute__((weak)) Implementation Modeler_handle_implementation(scaly_frame* 
             return scaly_variant<Implementation>(0, Action{(*({ Vector<Operand>* scaly_t12 = (Vector<Operand>*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(Vector<Operand>), alignof(Vector<Operand>)); *scaly_t12 = Vector<Operand>{}; Vector_init3<Operand>((*scaly_t12), 0ULL); scaly_t12; })), (*({ Vector<Operand>* scaly_t13 = (Vector<Operand>*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(Vector<Operand>), alignof(Vector<Operand>)); *scaly_t13 = Vector<Operand>{}; Vector_init3<Operand>((*scaly_t13), 0ULL); scaly_t13; }))});
         }
     }
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/Modeler.scaly
+__attribute__((weak)) int64_t Modeler_first_statement_start(Vector<StatementSyntax>* syntax)
+{
+    scaly_frame_guard scaly_local{{nullptr, nullptr}};
+    if (((syntax) == (nullptr)))
+    {
+        return (0LL - 1LL);
+    }
+    Vector<StatementSyntax> stmts = ((*(syntax)));
+    uint64_t i = 0ULL;
+    while ((i < (stmts).length))
+    {
+        StatementSyntax* stmt_ptr = Vector_get<StatementSyntax>(stmts, i);
+        i = (i + 1ULL);
+        if (((stmt_ptr) == (nullptr)))
+        {
+            continue;
+        }
+        {
+            auto&& scaly_t1 = (*({ StatementSyntax* scaly_t2 = (StatementSyntax*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StatementSyntax), alignof(StatementSyntax)); *scaly_t2 = ((*(stmt_ptr))); scaly_t2; }));
+            if (scaly_t1.tag == 1)
+            {
+                OperationSyntax o = scaly_payload<OperationSyntax>(scaly_t1);
+                return ((int64_t)((o).start));
+            }
+            else if (scaly_t1.tag == 2)
+            {
+                LetSyntax l = scaly_payload<LetSyntax>(scaly_t1);
+                return ((int64_t)((l).start));
+            }
+            else if (scaly_t1.tag == 3)
+            {
+                VarSyntax v = scaly_payload<VarSyntax>(scaly_t1);
+                return ((int64_t)((v).start));
+            }
+            else if (scaly_t1.tag == 5)
+            {
+                ContinueSyntax c = scaly_payload<ContinueSyntax>(scaly_t1);
+                return ((int64_t)((c).start));
+            }
+            else if (scaly_t1.tag == 6)
+            {
+                BreakSyntax b = scaly_payload<BreakSyntax>(scaly_t1);
+                return ((int64_t)((b).start));
+            }
+            else if (scaly_t1.tag == 7)
+            {
+                ReturnSyntax r = scaly_payload<ReturnSyntax>(scaly_t1);
+                return ((int64_t)((r).start));
+            }
+            else if (scaly_t1.tag == 8)
+            {
+                ThrowSyntax t = scaly_payload<ThrowSyntax>(scaly_t1);
+                return ((int64_t)((t).start));
+            }
+            else
+            {
+            }
+        }
+    }
+    return (0LL - 1LL);
 }
 
 // packages/scalyc/0.2.1/scalyc/compiler/Modeler.scaly
@@ -142625,6 +142697,7 @@ __attribute__((weak)) void Emitter_EmitterConfig_init(Emitter_EmitterConfig& sca
     this_->gpu = false;
     this_->cluster = false;
     this_->library_linkage = false;
+    this_->c_library = false;
     this_->keep_main_frame = false;
     this_->release = false;
     this_->pgo_train = false;
@@ -142917,6 +142990,20 @@ __attribute__((weak)) bool Emitter_target_is_wasm_format(Emitter& scaly_self)
 {
     Emitter* this_ = &scaly_self;
     return this_->target_is_wasm;
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/Emitter.scaly
+__attribute__((weak)) uint64_t Emitter_exported_routine_count(Emitter& scaly_self)
+{
+    Emitter* this_ = &scaly_self;
+    return this_->exported_routines;
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/Emitter.scaly
+__attribute__((weak)) bool Emitter_defines_entry(Emitter& scaly_self)
+{
+    Emitter* this_ = &scaly_self;
+    return this_->has_entry;
 }
 
 // packages/scalyc/0.2.1/scalyc/compiler/Emitter.scaly
@@ -147693,6 +147780,7 @@ __attribute__((weak)) LLVMOpaqueValue* Emitter_emit_function_decl(Emitter& scaly
             }
             if ((func).exported)
             {
+                this_->exported_routines = (this_->exported_routines + 1ULL);
                 Emitter_mark_wasm_export(*(this_), llvm_func, (func).name);
             }
         }
@@ -150258,12 +150346,22 @@ __attribute__((weak)) bool Emitter_emit(Emitter& scaly_self, Plan& plan, String&
     Array<LLVMOpaqueValue*>* ctors = ({ Array<LLVMOpaqueValue*>* scaly_t11 = (Array<LLVMOpaqueValue*>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<LLVMOpaqueValue*>), alignof(Array<LLVMOpaqueValue*>)); *scaly_t11 = Array<LLVMOpaqueValue*>{}; (void)0; scaly_t11; });
     if ((((stamp_main) != (nullptr)) ? (LLVMIsDeclaration(stamp_main) == (int32_t)0ULL) : false))
     {
+        this_->has_entry = true;
         Emitter_hand_over_arguments(*(this_), stamp_main);
         Emitter_emit_build_stamp(*(this_));
         Emitter_emit_build_traits(*(this_));
         if (this_->target_is_coff)
         {
             Array_add182<LLVMOpaqueValue*>((*ctors), Emitter_emit_stdio_binary_ctor(*(this_)));
+        }
+    }
+    else
+    {
+        if ((this_->config).c_library)
+        {
+            Emitter_emit_build_stamp(*(this_));
+            Emitter_emit_build_traits(*(this_));
+            Array_add182<LLVMOpaqueValue*>((*ctors), Emitter_emit_stdio_unbuffered_ctor(*(this_)));
         }
     }
     LLVMOpaqueValue* cluster_ctor = Emitter_emit_cluster_ctor(*(this_));
@@ -150869,6 +150967,54 @@ __attribute__((weak)) LLVMOpaqueValue* Emitter_emit_stdio_binary_ctor(Emitter& s
         LLVMBuildCall2(this_->builder, setmode_ty, setmode, ((*args)).data, (uint32_t)2ULL, ((const char*)""));
         fd = (fd + (uint32_t)1ULL);
     }
+    LLVMBuildRetVoid(this_->builder);
+    if (((saved_block) != (nullptr)))
+    {
+        LLVMPositionBuilderAtEnd(this_->builder, saved_block);
+    }
+    return ctor;
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/Emitter.scaly
+__attribute__((weak)) LLVMOpaqueValue* Emitter_emit_stdio_unbuffered_ctor(Emitter& scaly_self)
+{
+    Emitter* this_ = &scaly_self;
+    scaly_frame_guard scaly_local{{nullptr, nullptr}};
+    LLVMOpaqueType* void_ty = LLVMVoidTypeInContext(this_->context);
+    LLVMOpaqueType* i32_ty = LLVMInt32TypeInContext(this_->context);
+    LLVMOpaqueType* ptr_ty = LLVMPointerTypeInContext(this_->context, (uint32_t)0ULL);
+    LLVMOpaqueType* size_ty = LLVMInt64TypeInContext(this_->context);
+    if ((this_->pointer_bytes == 4ULL))
+    {
+        size_ty = i32_ty;
+    }
+    LLVMOpaqueValue* setvbuf = LLVMGetNamedFunction(this_->llvm_module, ((const char*)"setvbuf"));
+    if (((setvbuf) == (nullptr)))
+    {
+        Vector<LLVMOpaqueType*>* sv_params = ({ Vector<LLVMOpaqueType*>* scaly_t1 = (Vector<LLVMOpaqueType*>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Vector<LLVMOpaqueType*>), alignof(Vector<LLVMOpaqueType*>)); *scaly_t1 = Vector<LLVMOpaqueType*>{}; Vector_init3<LLVMOpaqueType*>((*scaly_t1), 4ULL); scaly_t1; });
+        Vector_put62<LLVMOpaqueType*>((*sv_params), 0ULL, ptr_ty);
+        Vector_put62<LLVMOpaqueType*>((*sv_params), 1ULL, ptr_ty);
+        Vector_put62<LLVMOpaqueType*>((*sv_params), 2ULL, i32_ty);
+        Vector_put62<LLVMOpaqueType*>((*sv_params), 3ULL, size_ty);
+        setvbuf = LLVMAddFunction(this_->llvm_module, ((const char*)"setvbuf"), LLVMFunctionType(i32_ty, ((*sv_params)).data, (uint32_t)4ULL, (int32_t)0ULL));
+    }
+    LLVMOpaqueType* setvbuf_ty = LLVMGlobalGetValueType(setvbuf);
+    LLVMOpaqueValue* out = LLVMGetNamedGlobal(this_->llvm_module, ((const char*)"stdout"));
+    if (((out) == (nullptr)))
+    {
+        out = LLVMAddGlobal(this_->llvm_module, ptr_ty, ((const char*)"stdout"));
+    }
+    LLVMOpaqueValue* ctor = LLVMAddFunction(this_->llvm_module, ((const char*)"scaly.stdio.unbuffered"), LLVMFunctionType(void_ty, ((LLVMOpaqueType**)(nullptr)), (uint32_t)0ULL, (int32_t)0ULL));
+    LLVMSetLinkage(ctor, LLVMLinkage_Internal());
+    LLVMOpaqueBasicBlock* saved_block = LLVMGetInsertBlock(this_->builder);
+    Emitter_clear_debug_location(*(this_));
+    LLVMPositionBuilderAtEnd(this_->builder, LLVMAppendBasicBlockInContext(this_->context, ctor, ((const char*)"entry")));
+    Vector<LLVMOpaqueValue*>* args = ({ Vector<LLVMOpaqueValue*>* scaly_t2 = (Vector<LLVMOpaqueValue*>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Vector<LLVMOpaqueValue*>), alignof(Vector<LLVMOpaqueValue*>)); *scaly_t2 = Vector<LLVMOpaqueValue*>{}; Vector_init3<LLVMOpaqueValue*>((*scaly_t2), 4ULL); scaly_t2; });
+    Vector_put62<LLVMOpaqueValue*>((*args), 0ULL, LLVMBuildLoad2(this_->builder, ptr_ty, out, ((const char*)"stdout.file")));
+    Vector_put62<LLVMOpaqueValue*>((*args), 1ULL, LLVMConstNull(ptr_ty));
+    Vector_put62<LLVMOpaqueValue*>((*args), 2ULL, LLVMConstInt(i32_ty, 2ULL, (int32_t)0ULL));
+    Vector_put62<LLVMOpaqueValue*>((*args), 3ULL, LLVMConstInt(size_ty, 0ULL, (int32_t)0ULL));
+    LLVMBuildCall2(this_->builder, setvbuf_ty, setvbuf, ((*args)).data, (uint32_t)4ULL, ((const char*)""));
     LLVMBuildRetVoid(this_->builder);
     if (((saved_block) != (nullptr)))
     {
@@ -168342,6 +168488,8 @@ __attribute__((weak)) void Emitter_init(Emitter& scaly_self, Emitter_EmitterConf
     this_->temp_pool_slots = (Array<LLVMOpaqueValue*>*)&((*({ Array<LLVMOpaqueValue*>* scaly_t29 = (Array<LLVMOpaqueValue*>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<LLVMOpaqueValue*>), alignof(Array<LLVMOpaqueValue*>)); *scaly_t29 = Array<LLVMOpaqueValue*>{}; (void)0; scaly_t29; })));
     this_->temp_pool_free = (Array<uint64_t>*)&((*({ Array<uint64_t>* scaly_t30 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t30 = Array<uint64_t>{}; (void)0; scaly_t30; })));
     this_->temp_pool_start = 0ULL;
+    this_->exported_routines = 0ULL;
+    this_->has_entry = false;
     this_->temp_stmt_log = (Array<uint64_t>*)&((*({ Array<uint64_t>* scaly_t31 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t31 = Array<uint64_t>{}; (void)0; scaly_t31; })));
     this_->temp_stmt_log_start = 0ULL;
     this_->temp_pinned = (Array<LLVMOpaqueValue*>*)&((*({ Array<LLVMOpaqueValue*>* scaly_t32 = (Array<LLVMOpaqueValue*>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Array<LLVMOpaqueValue*>), alignof(Array<LLVMOpaqueValue*>)); *scaly_t32 = Array<LLVMOpaqueValue*>{}; (void)0; scaly_t32; })));
@@ -187120,6 +187268,7 @@ __attribute__((weak)) void Options_init(Options& scaly_self)
     this_->cluster = false;
     this_->emit_cpp = false;
     this_->library = false;
+    this_->c_library = false;
     this_->tool_build = false;
     this_->release = false;
     this_->bitcode = false;
@@ -187338,125 +187487,131 @@ __attribute__((weak)) Options cli_parse_args(scaly_frame* scaly_rp, int64_t argc
                                                                                                                                     }
                                                                                                                                     else
                                                                                                                                     {
-                                                                                                                                        if (String_equals((*arg), scaly_lvalue(String{(uint8_t*)"\005--pgo"})))
+                                                                                                                                        if (String_equals((*arg), scaly_lvalue(String{(uint8_t*)"\011--library"})))
                                                                                                                                         {
-                                                                                                                                            i = (i + 1LL);
-                                                                                                                                            if ((i < argc))
-                                                                                                                                            {
-                                                                                                                                                ((*opts)).opt_level = 2LL;
-                                                                                                                                                ((*opts)).release = true;
-                                                                                                                                                ((*opts)).pgo_profile = (*({ String* scaly_t3 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t3 = String{}; String_init4((*scaly_t3), (const char*)((*(((argv) + (int64_t)(i)))))); scaly_t3; }));
-                                                                                                                                            }
-                                                                                                                                            else
-                                                                                                                                            {
-                                                                                                                                                ((*opts)).error_message = String{(uint8_t*)"\120--pgo requires a profile (.profdata, or the .profraw a --pgo-train binary wrote)"};
-                                                                                                                                            }
+                                                                                                                                            ((*opts)).c_library = true;
                                                                                                                                         }
                                                                                                                                         else
                                                                                                                                         {
-                                                                                                                                            if (String_equals((*arg), scaly_lvalue(String{(uint8_t*)"\005--jit"})))
+                                                                                                                                            if (String_equals((*arg), scaly_lvalue(String{(uint8_t*)"\005--pgo"})))
                                                                                                                                             {
-                                                                                                                                                ((*opts)).jit_program = true;
-                                                                                                                                            }
-                                                                                                                                            else
-                                                                                                                                            {
-                                                                                                                                                if (String_equals((*arg), scaly_lvalue(String{(uint8_t*)"\002-o"})))
+                                                                                                                                                i = (i + 1LL);
+                                                                                                                                                if ((i < argc))
                                                                                                                                                 {
-                                                                                                                                                    i = (i + 1LL);
-                                                                                                                                                    if ((i < argc))
-                                                                                                                                                    {
-                                                                                                                                                        uint8_t* out_ptr = (*(((argv) + (int64_t)(i))));
-                                                                                                                                                        ((*opts)).output_file = (*({ String* scaly_t4 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t4 = String{}; String_init4((*scaly_t4), (const char*)(out_ptr)); scaly_t4; }));
-                                                                                                                                                    }
-                                                                                                                                                    else
-                                                                                                                                                    {
-                                                                                                                                                        ((*opts)).error_message = String{(uint8_t*)"\026-o requires a filename"};
-                                                                                                                                                    }
+                                                                                                                                                    ((*opts)).opt_level = 2LL;
+                                                                                                                                                    ((*opts)).release = true;
+                                                                                                                                                    ((*opts)).pgo_profile = (*({ String* scaly_t3 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t3 = String{}; String_init4((*scaly_t3), (const char*)((*(((argv) + (int64_t)(i)))))); scaly_t3; }));
                                                                                                                                                 }
                                                                                                                                                 else
                                                                                                                                                 {
-                                                                                                                                                    if (String_equals((*arg), scaly_lvalue(String{(uint8_t*)"\005--run"})))
+                                                                                                                                                    ((*opts)).error_message = String{(uint8_t*)"\120--pgo requires a profile (.profdata, or the .profraw a --pgo-train binary wrote)"};
+                                                                                                                                                }
+                                                                                                                                            }
+                                                                                                                                            else
+                                                                                                                                            {
+                                                                                                                                                if (String_equals((*arg), scaly_lvalue(String{(uint8_t*)"\005--jit"})))
+                                                                                                                                                {
+                                                                                                                                                    ((*opts)).jit_program = true;
+                                                                                                                                                }
+                                                                                                                                                else
+                                                                                                                                                {
+                                                                                                                                                    if (String_equals((*arg), scaly_lvalue(String{(uint8_t*)"\002-o"})))
                                                                                                                                                     {
                                                                                                                                                         i = (i + 1LL);
                                                                                                                                                         if ((i < argc))
                                                                                                                                                         {
-                                                                                                                                                            uint8_t* fn_ptr = (*(((argv) + (int64_t)(i))));
-                                                                                                                                                            ((*opts)).run_function = (*({ String* scaly_t5 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t5 = String{}; String_init4((*scaly_t5), (const char*)(fn_ptr)); scaly_t5; }));
-                                                                                                                                                            ((*opts)).run_mode = true;
+                                                                                                                                                            uint8_t* out_ptr = (*(((argv) + (int64_t)(i))));
+                                                                                                                                                            ((*opts)).output_file = (*({ String* scaly_t4 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t4 = String{}; String_init4((*scaly_t4), (const char*)(out_ptr)); scaly_t4; }));
                                                                                                                                                         }
                                                                                                                                                         else
                                                                                                                                                         {
-                                                                                                                                                            ((*opts)).error_message = String{(uint8_t*)"\036--run requires a function name"};
+                                                                                                                                                            ((*opts)).error_message = String{(uint8_t*)"\026-o requires a filename"};
                                                                                                                                                         }
                                                                                                                                                     }
                                                                                                                                                     else
                                                                                                                                                     {
-                                                                                                                                                        if (String_equals((*arg), scaly_lvalue(String{(uint8_t*)"\010--target"})))
+                                                                                                                                                        if (String_equals((*arg), scaly_lvalue(String{(uint8_t*)"\005--run"})))
                                                                                                                                                         {
                                                                                                                                                             i = (i + 1LL);
                                                                                                                                                             if ((i < argc))
                                                                                                                                                             {
-                                                                                                                                                                uint8_t* triple_ptr = (*(((argv) + (int64_t)(i))));
-                                                                                                                                                                ((*opts)).target_triple = (*({ String* scaly_t6 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t6 = String{}; String_init4((*scaly_t6), (const char*)(triple_ptr)); scaly_t6; }));
+                                                                                                                                                                uint8_t* fn_ptr = (*(((argv) + (int64_t)(i))));
+                                                                                                                                                                ((*opts)).run_function = (*({ String* scaly_t5 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t5 = String{}; String_init4((*scaly_t5), (const char*)(fn_ptr)); scaly_t5; }));
+                                                                                                                                                                ((*opts)).run_mode = true;
                                                                                                                                                             }
                                                                                                                                                             else
                                                                                                                                                             {
-                                                                                                                                                                ((*opts)).error_message = String{(uint8_t*)"\032--target requires a triple"};
+                                                                                                                                                                ((*opts)).error_message = String{(uint8_t*)"\036--run requires a function name"};
                                                                                                                                                             }
                                                                                                                                                         }
                                                                                                                                                         else
                                                                                                                                                         {
-                                                                                                                                                            if (String_equals((*arg), scaly_lvalue(String{(uint8_t*)"\012--emit-cpp"})))
+                                                                                                                                                            if (String_equals((*arg), scaly_lvalue(String{(uint8_t*)"\010--target"})))
                                                                                                                                                             {
-                                                                                                                                                                ((*opts)).emit_cpp = true;
-                                                                                                                                                            }
-                                                                                                                                                            else
-                                                                                                                                                            {
-                                                                                                                                                                if (String_equals((*arg), scaly_lvalue(String{(uint8_t*)"\017--portable-simd"})))
+                                                                                                                                                                i = (i + 1LL);
+                                                                                                                                                                if ((i < argc))
                                                                                                                                                                 {
-                                                                                                                                                                    ((*opts)).portable_simd = true;
+                                                                                                                                                                    uint8_t* triple_ptr = (*(((argv) + (int64_t)(i))));
+                                                                                                                                                                    ((*opts)).target_triple = (*({ String* scaly_t6 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t6 = String{}; String_init4((*scaly_t6), (const char*)(triple_ptr)); scaly_t6; }));
                                                                                                                                                                 }
                                                                                                                                                                 else
                                                                                                                                                                 {
-                                                                                                                                                                    if (String_equals((*arg), scaly_lvalue(String{(uint8_t*)"\005--gpu"})))
+                                                                                                                                                                    ((*opts)).error_message = String{(uint8_t*)"\032--target requires a triple"};
+                                                                                                                                                                }
+                                                                                                                                                            }
+                                                                                                                                                            else
+                                                                                                                                                            {
+                                                                                                                                                                if (String_equals((*arg), scaly_lvalue(String{(uint8_t*)"\012--emit-cpp"})))
+                                                                                                                                                                {
+                                                                                                                                                                    ((*opts)).emit_cpp = true;
+                                                                                                                                                                }
+                                                                                                                                                                else
+                                                                                                                                                                {
+                                                                                                                                                                    if (String_equals((*arg), scaly_lvalue(String{(uint8_t*)"\017--portable-simd"})))
                                                                                                                                                                     {
-                                                                                                                                                                        ((*opts)).gpu = true;
+                                                                                                                                                                        ((*opts)).portable_simd = true;
                                                                                                                                                                     }
                                                                                                                                                                     else
                                                                                                                                                                     {
-                                                                                                                                                                        if (String_equals((*arg), scaly_lvalue(String{(uint8_t*)"\011--cluster"})))
+                                                                                                                                                                        if (String_equals((*arg), scaly_lvalue(String{(uint8_t*)"\005--gpu"})))
                                                                                                                                                                         {
-                                                                                                                                                                            ((*opts)).cluster = true;
+                                                                                                                                                                            ((*opts)).gpu = true;
                                                                                                                                                                         }
                                                                                                                                                                         else
                                                                                                                                                                         {
-                                                                                                                                                                            if (String_starts_with((*arg), scaly_lvalue(String{(uint8_t*)"\006-mcpu="})))
+                                                                                                                                                                            if (String_equals((*arg), scaly_lvalue(String{(uint8_t*)"\011--cluster"})))
                                                                                                                                                                             {
-                                                                                                                                                                                String cpu = String_substring(scaly_rp, (*arg), 6ULL, (String_get_length((*arg)) - 6ULL));
-                                                                                                                                                                                if ((String_get_length(cpu) == 0ULL))
-                                                                                                                                                                                {
-                                                                                                                                                                                    ((*opts)).error_message = String{(uint8_t*)"\045-mcpu= requires a CPU name, or native"};
-                                                                                                                                                                                }
-                                                                                                                                                                                else
-                                                                                                                                                                                {
-                                                                                                                                                                                    ((*opts)).target_cpu = cpu;
-                                                                                                                                                                                }
+                                                                                                                                                                                ((*opts)).cluster = true;
                                                                                                                                                                             }
                                                                                                                                                                             else
                                                                                                                                                                             {
-                                                                                                                                                                                if (((String_starts_with((*arg), scaly_lvalue(String{(uint8_t*)"\002-L"}))) & ((String_get_length((*arg)) > 2ULL))))
+                                                                                                                                                                                if (String_starts_with((*arg), scaly_lvalue(String{(uint8_t*)"\006-mcpu="})))
                                                                                                                                                                                 {
-                                                                                                                                                                                    Array_add<String>(((*opts)).library_paths, scaly_lvalue((*({ String* scaly_t7 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t7 = String{}; String_init4((*scaly_t7), (const char*)(((arg_ptr) + (int64_t)(2LL)))); scaly_t7; }))));
-                                                                                                                                                                                }
-                                                                                                                                                                                else
-                                                                                                                                                                                {
-                                                                                                                                                                                    if (((String_starts_with((*arg), scaly_lvalue(String{(uint8_t*)"\002-l"}))) & ((String_get_length((*arg)) > 2ULL))))
+                                                                                                                                                                                    String cpu = String_substring(scaly_rp, (*arg), 6ULL, (String_get_length((*arg)) - 6ULL));
+                                                                                                                                                                                    if ((String_get_length(cpu) == 0ULL))
                                                                                                                                                                                     {
-                                                                                                                                                                                        Array_add<String>(((*opts)).libraries, scaly_lvalue((*({ String* scaly_t8 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t8 = String{}; String_init4((*scaly_t8), (const char*)(((arg_ptr) + (int64_t)(2LL)))); scaly_t8; }))));
+                                                                                                                                                                                        ((*opts)).error_message = String{(uint8_t*)"\045-mcpu= requires a CPU name, or native"};
                                                                                                                                                                                     }
                                                                                                                                                                                     else
                                                                                                                                                                                     {
-                                                                                                                                                                                        ((*opts)).error_message = ({
+                                                                                                                                                                                        ((*opts)).target_cpu = cpu;
+                                                                                                                                                                                    }
+                                                                                                                                                                                }
+                                                                                                                                                                                else
+                                                                                                                                                                                {
+                                                                                                                                                                                    if (((String_starts_with((*arg), scaly_lvalue(String{(uint8_t*)"\002-L"}))) & ((String_get_length((*arg)) > 2ULL))))
+                                                                                                                                                                                    {
+                                                                                                                                                                                        Array_add<String>(((*opts)).library_paths, scaly_lvalue((*({ String* scaly_t7 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t7 = String{}; String_init4((*scaly_t7), (const char*)(((arg_ptr) + (int64_t)(2LL)))); scaly_t7; }))));
+                                                                                                                                                                                    }
+                                                                                                                                                                                    else
+                                                                                                                                                                                    {
+                                                                                                                                                                                        if (((String_starts_with((*arg), scaly_lvalue(String{(uint8_t*)"\002-l"}))) & ((String_get_length((*arg)) > 2ULL))))
+                                                                                                                                                                                        {
+                                                                                                                                                                                            Array_add<String>(((*opts)).libraries, scaly_lvalue((*({ String* scaly_t8 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t8 = String{}; String_init4((*scaly_t8), (const char*)(((arg_ptr) + (int64_t)(2LL)))); scaly_t8; }))));
+                                                                                                                                                                                        }
+                                                                                                                                                                                        else
+                                                                                                                                                                                        {
+                                                                                                                                                                                            ((*opts)).error_message = ({
         String scaly_t9{};
         {
             StringBuilder* isb$ = ({ StringBuilder* scaly_t10 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t10 = StringBuilder{}; StringBuilder_init((*scaly_t10)); scaly_t10; });
@@ -187466,6 +187621,7 @@ __attribute__((weak)) Options cli_parse_args(scaly_frame* scaly_rp, int64_t argc
         }
         scaly_t9;
     });
+                                                                                                                                                                                        }
                                                                                                                                                                                     }
                                                                                                                                                                                 }
                                                                                                                                                                             }
@@ -187548,6 +187704,7 @@ __attribute__((weak)) void cli_print_tool_usage()
     Console_println(((const char*)"             --pgo-train          ... instrumented: its run writes default.profraw ($LLVM_PROFILE_FILE)"));
     Console_println(((const char*)"             --pgo <profile>      ... optimised with that profile"));
     Console_println(((const char*)"             --export             ... every definition kept and visible: a program that runs others in process"));
+    Console_println(((const char*)"             --library            a library instead: the routines the file exports (extern with a body), no program (--target wasm32-wasip1)"));
     Console_println(((const char*)"             --target <t>, -g, -mcpu=<cpu>, -L<path>, -l<name>   as scalyc takes them"));
     Console_println(((const char*)"       scaly test <file> [filter]       run its test functions"));
     Console_println(((const char*)"       scaly new <name> [--lib]         a directory with a root file: a program, with --lib a package"));
@@ -188441,6 +188598,29 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
     {
         ((*planner)).use_vis_enforce = false;
     }
+    if ((opts).c_library)
+    {
+        if (((String_starts_with(scaly_lvalue(tool_target_triple(&scaly_local.f, (opts).target_triple)), scaly_lvalue(String{(uint8_t*)"\006wasm32"}))) == (false)))
+        {
+            Console_println(((const char*)"--library builds a WebAssembly module so far (--target wasm32-wasip1): a native library is not built yet"));
+            return 1LL;
+        }
+        if (String_ends_with(scaly_lvalue(tool_target_triple(&scaly_local.f, (opts).target_triple)), scaly_lvalue(String{(uint8_t*)"\010-threads"})))
+        {
+            Console_println(((const char*)"--library is not built for the threads profile yet (--target wasm32-wasip1)"));
+            return 1LL;
+        }
+        if ((((model).statements).length > 0ULL))
+        {
+            int64_t at = Modeler_first_statement_start((syntax).statements);
+            if ((at < 0LL))
+            {
+                at = 0LL;
+            }
+            cli_print_located((opts).input_file, source, ((uint64_t)(at)), scaly_lvalue((*({ String* scaly_t7 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t7 = String{}; String_init2((*scaly_t7), scaly_lvalue(String{(uint8_t*)"\174a library has no program (--library): a statement at the top level is nothing a host calls - put it into an exported routine"})); scaly_t7; }))));
+            return 3LL;
+        }
+    }
     cli_register_packages((&((*planner))), (&(model)));
     Plan* plan = Planner_plan_program(&scaly_local.f, (*planner), model);
     if (((plan) == (nullptr)))
@@ -188454,14 +188634,14 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
     }
     if ((opts).pointer_report)
     {
-        PointerCensus* census = ({ PointerCensus* scaly_t7 = (PointerCensus*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(PointerCensus), alignof(PointerCensus)); *scaly_t7 = PointerCensus{}; PointerCensus_init((*scaly_t7)); scaly_t7; });
+        PointerCensus* census = ({ PointerCensus* scaly_t8 = (PointerCensus*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(PointerCensus), alignof(PointerCensus)); *scaly_t8 = PointerCensus{}; PointerCensus_init((*scaly_t8)); scaly_t8; });
         PointerCensus_analyze((*census), *(plan), (&(model)), (opts).input_file);
         cli_print_pointer_report((&((*census))));
     }
     if ((opts).write_report)
     {
-        PointerCensus* wcensus = ({ PointerCensus* scaly_t8 = (PointerCensus*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(PointerCensus), alignof(PointerCensus)); *scaly_t8 = PointerCensus{}; PointerCensus_init((*scaly_t8)); scaly_t8; });
-        WriteCensus* writes = ({ WriteCensus* scaly_t9 = (WriteCensus*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(WriteCensus), alignof(WriteCensus)); *scaly_t9 = WriteCensus{}; WriteCensus_init((*scaly_t9)); scaly_t9; });
+        PointerCensus* wcensus = ({ PointerCensus* scaly_t9 = (PointerCensus*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(PointerCensus), alignof(PointerCensus)); *scaly_t9 = PointerCensus{}; PointerCensus_init((*scaly_t9)); scaly_t9; });
+        WriteCensus* writes = ({ WriteCensus* scaly_t10 = (WriteCensus*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(WriteCensus), alignof(WriteCensus)); *scaly_t10 = WriteCensus{}; WriteCensus_init((*scaly_t10)); scaly_t10; });
         WriteCensus_analyze(&scaly_local.f, (*writes), *(plan), (&(model)), (&((*wcensus))));
         cli_print_write_report((&((*writes))));
     }
@@ -188472,8 +188652,8 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
     }
     if ((opts).purity_check)
     {
-        PointerCensus* pcensus = ({ PointerCensus* scaly_t10 = (PointerCensus*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(PointerCensus), alignof(PointerCensus)); *scaly_t10 = PointerCensus{}; PointerCensus_init((*scaly_t10)); scaly_t10; });
-        WriteCensus* purity = ({ WriteCensus* scaly_t11 = (WriteCensus*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(WriteCensus), alignof(WriteCensus)); *scaly_t11 = WriteCensus{}; WriteCensus_init((*scaly_t11)); scaly_t11; });
+        PointerCensus* pcensus = ({ PointerCensus* scaly_t11 = (PointerCensus*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(PointerCensus), alignof(PointerCensus)); *scaly_t11 = PointerCensus{}; PointerCensus_init((*scaly_t11)); scaly_t11; });
+        WriteCensus* purity = ({ WriteCensus* scaly_t12 = (WriteCensus*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(WriteCensus), alignof(WriteCensus)); *scaly_t12 = WriteCensus{}; WriteCensus_init((*scaly_t12)); scaly_t12; });
         ((*purity)).check_mode = true;
         WriteCensus_analyze(&scaly_local.f, (*purity), *(plan), (&(model)), (&((*pcensus))));
         cli_print_purity_check((&((*purity))));
@@ -188490,8 +188670,8 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
     {
         if ((((opts).purity_check) == (false)))
         {
-            PointerCensus* gate_census = ({ PointerCensus* scaly_t12 = (PointerCensus*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(PointerCensus), alignof(PointerCensus)); *scaly_t12 = PointerCensus{}; PointerCensus_init((*scaly_t12)); scaly_t12; });
-            WriteCensus* purity_gate = ({ WriteCensus* scaly_t13 = (WriteCensus*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(WriteCensus), alignof(WriteCensus)); *scaly_t13 = WriteCensus{}; WriteCensus_init((*scaly_t13)); scaly_t13; });
+            PointerCensus* gate_census = ({ PointerCensus* scaly_t13 = (PointerCensus*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(PointerCensus), alignof(PointerCensus)); *scaly_t13 = PointerCensus{}; PointerCensus_init((*scaly_t13)); scaly_t13; });
+            WriteCensus* purity_gate = ({ WriteCensus* scaly_t14 = (WriteCensus*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(WriteCensus), alignof(WriteCensus)); *scaly_t14 = WriteCensus{}; WriteCensus_init((*scaly_t14)); scaly_t14; });
             ((*purity_gate)).check_mode = true;
             ((*purity_gate)).diagnostics = true;
             Planner_phase_mark((*planner), ((const char*)"E0-before-purity-gate"));
@@ -188499,7 +188679,7 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
             Planner_phase_mark((*planner), ((const char*)"E0z-purity-analyze-done"));
             if ((((*purity_gate)).n_violations > 0ULL))
             {
-                cli_print_located(scaly_lvalue(String{nullptr}), (&(((*purity_gate)).report_files)), (&(((*purity_gate)).report_offsets)), (&(((*purity_gate)).report_texts)));
+                cli_print_located2(scaly_lvalue(String{nullptr}), (&(((*purity_gate)).report_files)), (&(((*purity_gate)).report_offsets)), (&(((*purity_gate)).report_texts)));
                 if ((((opts).surface_lenient) == (false)))
                 {
                     return 4LL;
@@ -188522,7 +188702,7 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
     }
     if ((((((opts).task_plan ? true : (opts).loop_census) ? true : (opts).gpu_plan) ? true : (opts).gpu_msl) ? true : (opts).gpu_wgsl))
     {
-        TaskPlanner* task_planner = ({ TaskPlanner* scaly_t14 = (TaskPlanner*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(TaskPlanner), alignof(TaskPlanner)); *scaly_t14 = TaskPlanner{}; TaskPlanner_init((*scaly_t14)); scaly_t14; });
+        TaskPlanner* task_planner = ({ TaskPlanner* scaly_t15 = (TaskPlanner*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(TaskPlanner), alignof(TaskPlanner)); *scaly_t15 = TaskPlanner{}; TaskPlanner_init((*scaly_t15)); scaly_t15; });
         ((*task_planner)).census_while = (opts).loop_census;
         ((*task_planner)).keep_fors = (((opts).gpu_plan ? true : (opts).gpu_msl) ? true : (opts).gpu_wgsl);
         TaskPlanner_analyze((*task_planner), *(plan), (opts).input_file);
@@ -188536,34 +188716,34 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
         }
         if ((opts).gpu_plan)
         {
-            GpuKernel* gpu_kernel = ({ GpuKernel* scaly_t15 = (GpuKernel*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(GpuKernel), alignof(GpuKernel)); *scaly_t15 = GpuKernel{}; GpuKernel_init((*scaly_t15)); scaly_t15; });
+            GpuKernel* gpu_kernel = ({ GpuKernel* scaly_t16 = (GpuKernel*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(GpuKernel), alignof(GpuKernel)); *scaly_t16 = GpuKernel{}; GpuKernel_init((*scaly_t16)); scaly_t16; });
             GpuKernel_analyze((*gpu_kernel), *(plan), (&((*task_planner))));
             cli_print_gpu_plan((&((*gpu_kernel))));
         }
         if ((opts).gpu_msl)
         {
-            GpuKernel* msl_kernel = ({ GpuKernel* scaly_t16 = (GpuKernel*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(GpuKernel), alignof(GpuKernel)); *scaly_t16 = GpuKernel{}; GpuKernel_init((*scaly_t16)); scaly_t16; });
-            GpuMsl* msl = ({ GpuMsl* scaly_t17 = (GpuMsl*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(GpuMsl), alignof(GpuMsl)); *scaly_t17 = GpuMsl{}; GpuMsl_init((*scaly_t17)); scaly_t17; });
+            GpuKernel* msl_kernel = ({ GpuKernel* scaly_t17 = (GpuKernel*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(GpuKernel), alignof(GpuKernel)); *scaly_t17 = GpuKernel{}; GpuKernel_init((*scaly_t17)); scaly_t17; });
+            GpuMsl* msl = ({ GpuMsl* scaly_t18 = (GpuMsl*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(GpuMsl), alignof(GpuMsl)); *scaly_t18 = GpuMsl{}; GpuMsl_init((*scaly_t18)); scaly_t18; });
             GpuMsl_analyze((*msl), (&((*msl_kernel))), *(plan), (&((*task_planner))));
-            cli_print_located(scaly_lvalue(String{(uint8_t*)"\011gpu-msl: "}), (&(((*msl)).report_files)), (&(((*msl)).report_offsets)), (&(((*msl)).report_texts)));
+            cli_print_located2(scaly_lvalue(String{(uint8_t*)"\011gpu-msl: "}), (&(((*msl)).report_files)), (&(((*msl)).report_offsets)), (&(((*msl)).report_texts)));
         }
         if ((opts).gpu_wgsl)
         {
-            GpuKernel* wgsl_kernel = ({ GpuKernel* scaly_t18 = (GpuKernel*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(GpuKernel), alignof(GpuKernel)); *scaly_t18 = GpuKernel{}; GpuKernel_init((*scaly_t18)); scaly_t18; });
-            GpuMsl* wgsl = ({ GpuMsl* scaly_t19 = (GpuMsl*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(GpuMsl), alignof(GpuMsl)); *scaly_t19 = GpuMsl{}; GpuMsl_init((*scaly_t19)); scaly_t19; });
+            GpuKernel* wgsl_kernel = ({ GpuKernel* scaly_t19 = (GpuKernel*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(GpuKernel), alignof(GpuKernel)); *scaly_t19 = GpuKernel{}; GpuKernel_init((*scaly_t19)); scaly_t19; });
+            GpuMsl* wgsl = ({ GpuMsl* scaly_t20 = (GpuMsl*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(GpuMsl), alignof(GpuMsl)); *scaly_t20 = GpuMsl{}; GpuMsl_init((*scaly_t20)); scaly_t20; });
             ((*wgsl)).report_wgsl = true;
             GpuMsl_analyze((*wgsl), (&((*wgsl_kernel))), *(plan), (&((*task_planner))));
-            cli_print_located(scaly_lvalue(String{(uint8_t*)"\012gpu-wgsl: "}), (&(((*wgsl)).report_files)), (&(((*wgsl)).report_offsets)), (&(((*wgsl)).report_texts)));
+            cli_print_located2(scaly_lvalue(String{(uint8_t*)"\012gpu-wgsl: "}), (&(((*wgsl)).report_files)), (&(((*wgsl)).report_offsets)), (&(((*wgsl)).report_texts)));
         }
         if ((((((((String_get_length((opts).output_file) == 0ULL) ? (((opts).emit_ir) == (false)) : false) ? (((opts).compile_only) == (false)) : false) ? (((opts).run_mode) == (false)) : false) ? (((opts).jit_program) == (false)) : false) ? (((opts).test_mode) == (false)) : false) ? (((opts).emit_interface) == (false)) : false))
         {
             if ((opts).task_plan)
             {
-                Emitter_EmitterConfig fork_config = ({ Emitter_EmitterConfig scaly_t20{}; Emitter_EmitterConfig_init(scaly_t20); scaly_t20; });
+                Emitter_EmitterConfig fork_config = ({ Emitter_EmitterConfig scaly_t21{}; Emitter_EmitterConfig_init(scaly_t21); scaly_t21; });
                 (fork_config).emit_debug_info = (opts).debug;
                 (fork_config).target_triple = (opts).target_triple;
                 (fork_config).page_size = Planner_page_size_constant((*planner));
-                Emitter* fork_emitter = ({ Emitter* scaly_t21 = (Emitter*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Emitter), alignof(Emitter)); *scaly_t21 = Emitter{}; Emitter_init((*scaly_t21), fork_config); scaly_t21; });
+                Emitter* fork_emitter = ({ Emitter* scaly_t22 = (Emitter*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Emitter), alignof(Emitter)); *scaly_t22 = Emitter{}; Emitter_init((*scaly_t22), fork_config); scaly_t22; });
                 if (((Emitter_emit((*fork_emitter), *(plan), program_name)) == (false)))
                 {
                     Console_println(((const char*)"Emitter error"));
@@ -188585,9 +188765,9 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
     }
     if ((opts).test_mode)
     {
-        Array<String>* test_names = ({ Array<String>* scaly_t22 = (Array<String>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<String>), alignof(Array<String>)); *scaly_t22 = Array<String>{}; (void)0; scaly_t22; });
-        Array<String>* test_labels = ({ Array<String>* scaly_t23 = (Array<String>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<String>), alignof(Array<String>)); *scaly_t23 = Array<String>{}; (void)0; scaly_t23; });
-        Array<String>* package_dirs = ({ Array<String>* scaly_t24 = (Array<String>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<String>), alignof(Array<String>)); *scaly_t24 = Array<String>{}; (void)0; scaly_t24; });
+        Array<String>* test_names = ({ Array<String>* scaly_t23 = (Array<String>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<String>), alignof(Array<String>)); *scaly_t23 = Array<String>{}; (void)0; scaly_t23; });
+        Array<String>* test_labels = ({ Array<String>* scaly_t24 = (Array<String>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<String>), alignof(Array<String>)); *scaly_t24 = Array<String>{}; (void)0; scaly_t24; });
+        Array<String>* package_dirs = ({ Array<String>* scaly_t25 = (Array<String>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<String>), alignof(Array<String>)); *scaly_t25 = Array<String>{}; (void)0; scaly_t25; });
         uint64_t pdi = 0ULL;
         while ((pdi < ((model).packages).length))
         {
@@ -188604,30 +188784,30 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
         }
         if (((plan->functions) != (nullptr)))
         {
-            for (auto scaly_t25 = Vector_get_iterator<PlannedFunction>(&scaly_local.f, *(plan->functions));;)
+            for (auto scaly_t26 = Vector_get_iterator<PlannedFunction>(&scaly_local.f, *(plan->functions));;)
             {
-                PlannedFunction* scaly_t25_at = (PlannedFunction*)VectorIterator_next<PlannedFunction>(scaly_t25);
-                if (scaly_t25_at == nullptr)
+                PlannedFunction* scaly_t26_at = (PlannedFunction*)VectorIterator_next<PlannedFunction>(scaly_t26);
+                if (scaly_t26_at == nullptr)
                     break;
-                PlannedFunction* f = scaly_t25_at;
+                PlannedFunction* f = scaly_t26_at;
                 if ((cli_is_test_function(*(f), (&((*package_dirs))), (opts).test_filter) ? ((cli_contains_string((&((*test_names))), f->mangled_name)) == (false)) : false))
                 {
-                    Array_add<String>((*test_names), scaly_lvalue((*({ String* scaly_t26 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t26 = String{}; String_init2((*scaly_t26), f->mangled_name); scaly_t26; }))));
+                    Array_add<String>((*test_names), scaly_lvalue((*({ String* scaly_t27 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t27 = String{}; String_init2((*scaly_t27), f->mangled_name); scaly_t27; }))));
                     Array_add<String>((*test_labels), scaly_lvalue(cli_label_of_test(&scaly_local.f, f->mangled_name)));
                     if ((opts).test_list)
                     {
                         String entry = ({
-        String scaly_t27{};
+        String scaly_t28{};
         {
-            StringBuilder* isb$ = ({ StringBuilder* scaly_t28 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t28 = StringBuilder{}; StringBuilder_init((*scaly_t28)); scaly_t28; });
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t29 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t29 = StringBuilder{}; StringBuilder_init((*scaly_t29)); scaly_t29; });
             StringBuilder_append2((*isb$), scaly_lvalue((cli_label_of_test(&scaly_local.f, f->mangled_name))));
             StringBuilder_append((*isb$), ((uint8_t)'\011'));
             StringBuilder_append2((*isb$), scaly_lvalue((f->file)));
             StringBuilder_append((*isb$), ((uint8_t)'\011'));
             StringBuilder_append5((*isb$), (cli_test_line(f->file, (f->loc).start)));
-            scaly_t27 = StringBuilder_to_string(&scaly_local.f, (*isb$));
+            scaly_t28 = StringBuilder_to_string(&scaly_local.f, (*isb$));
         }
-        scaly_t27;
+        scaly_t28;
     });
                         Console_println(String_to_c_string(&scaly_local.f, entry));
                     }
@@ -188643,11 +188823,11 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
             Console_println(((const char*)"no tests: a test is a function or procedure named test or test_<name>, taking nothing and answering an int (0 for passed)"));
             return 0LL;
         }
-        Emitter_EmitterConfig test_config = ({ Emitter_EmitterConfig scaly_t29{}; Emitter_EmitterConfig_init(scaly_t29); scaly_t29; });
+        Emitter_EmitterConfig test_config = ({ Emitter_EmitterConfig scaly_t30{}; Emitter_EmitterConfig_init(scaly_t30); scaly_t30; });
         (test_config).emit_debug_info = false;
-        Emitter* test_emitter = ({ Emitter* scaly_t30 = (Emitter*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Emitter), alignof(Emitter)); *scaly_t30 = Emitter{}; Emitter_init((*scaly_t30), test_config); scaly_t30; });
-        Array<String>* test_dep_objs = ({ Array<String>* scaly_t31 = (Array<String>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<String>), alignof(Array<String>)); *scaly_t31 = Array<String>{}; (void)0; scaly_t31; });
-        Array<String>* test_dep_syms = ({ Array<String>* scaly_t32 = (Array<String>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<String>), alignof(Array<String>)); *scaly_t32 = Array<String>{}; (void)0; scaly_t32; });
+        Emitter* test_emitter = ({ Emitter* scaly_t31 = (Emitter*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Emitter), alignof(Emitter)); *scaly_t31 = Emitter{}; Emitter_init((*scaly_t31), test_config); scaly_t31; });
+        Array<String>* test_dep_objs = ({ Array<String>* scaly_t32 = (Array<String>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<String>), alignof(Array<String>)); *scaly_t32 = Array<String>{}; (void)0; scaly_t32; });
+        Array<String>* test_dep_syms = ({ Array<String>* scaly_t33 = (Array<String>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<String>), alignof(Array<String>)); *scaly_t33 = Array<String>{}; (void)0; scaly_t33; });
         if (((cli_compile_jit_dependencies((&(model)), (opts).input_file, (&((*test_dep_objs))), (&((*test_dep_syms))))) == (false)))
         {
             return 4LL;
@@ -188657,29 +188837,29 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
         if ((failed == 0LL))
         {
             String summary = ({
-        String scaly_t33{};
+        String scaly_t34{};
         {
-            StringBuilder* isb$ = ({ StringBuilder* scaly_t34 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t34 = StringBuilder{}; StringBuilder_init((*scaly_t34)); scaly_t34; });
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t35 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t35 = StringBuilder{}; StringBuilder_init((*scaly_t35)); scaly_t35; });
             StringBuilder_append5((*isb$), (total));
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\007 passed"}));
-            scaly_t33 = StringBuilder_to_string(&scaly_local.f, (*isb$));
+            scaly_t34 = StringBuilder_to_string(&scaly_local.f, (*isb$));
         }
-        scaly_t33;
+        scaly_t34;
     });
             Console_println(String_to_c_string(&scaly_local.f, summary));
             return 0LL;
         }
         String summary = ({
-        String scaly_t35{};
+        String scaly_t36{};
         {
-            StringBuilder* isb$ = ({ StringBuilder* scaly_t36 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t36 = StringBuilder{}; StringBuilder_init((*scaly_t36)); scaly_t36; });
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t37 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t37 = StringBuilder{}; StringBuilder_init((*scaly_t37)); scaly_t37; });
             StringBuilder_append5((*isb$), (((int64_t)(failed))));
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\004 of "}));
             StringBuilder_append5((*isb$), (total));
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\007 failed"}));
-            scaly_t35 = StringBuilder_to_string(&scaly_local.f, (*isb$));
+            scaly_t36 = StringBuilder_to_string(&scaly_local.f, (*isb$));
         }
-        scaly_t35;
+        scaly_t36;
     });
         Console_println(String_to_c_string(&scaly_local.f, summary));
         return 1LL;
@@ -188689,12 +188869,12 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
         String target_mangled = String{nullptr};
         if (((plan->functions) != (nullptr)))
         {
-            for (auto scaly_t37 = Vector_get_iterator<PlannedFunction>(&scaly_local.f, *(plan->functions));;)
+            for (auto scaly_t38 = Vector_get_iterator<PlannedFunction>(&scaly_local.f, *(plan->functions));;)
             {
-                PlannedFunction* scaly_t37_at = (PlannedFunction*)VectorIterator_next<PlannedFunction>(scaly_t37);
-                if (scaly_t37_at == nullptr)
+                PlannedFunction* scaly_t38_at = (PlannedFunction*)VectorIterator_next<PlannedFunction>(scaly_t38);
+                if (scaly_t38_at == nullptr)
                     break;
-                PlannedFunction* f = scaly_t37_at;
+                PlannedFunction* f = scaly_t38_at;
                 if (String_equals(f->name, (opts).run_function))
                 {
                     if ((String_get_length(target_mangled) == 0ULL))
@@ -188709,11 +188889,11 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
             Console_println(((const char*)"Error: --run function not found"));
             return 10LL;
         }
-        Emitter_EmitterConfig jit_config = ({ Emitter_EmitterConfig scaly_t38{}; Emitter_EmitterConfig_init(scaly_t38); scaly_t38; });
+        Emitter_EmitterConfig jit_config = ({ Emitter_EmitterConfig scaly_t39{}; Emitter_EmitterConfig_init(scaly_t39); scaly_t39; });
         (jit_config).emit_debug_info = false;
-        Emitter* jit_emitter = ({ Emitter* scaly_t39 = (Emitter*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Emitter), alignof(Emitter)); *scaly_t39 = Emitter{}; Emitter_init((*scaly_t39), jit_config); scaly_t39; });
-        Array<String>* run_dep_objs = ({ Array<String>* scaly_t40 = (Array<String>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<String>), alignof(Array<String>)); *scaly_t40 = Array<String>{}; (void)0; scaly_t40; });
-        Array<String>* run_dep_syms = ({ Array<String>* scaly_t41 = (Array<String>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<String>), alignof(Array<String>)); *scaly_t41 = Array<String>{}; (void)0; scaly_t41; });
+        Emitter* jit_emitter = ({ Emitter* scaly_t40 = (Emitter*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Emitter), alignof(Emitter)); *scaly_t40 = Emitter{}; Emitter_init((*scaly_t40), jit_config); scaly_t40; });
+        Array<String>* run_dep_objs = ({ Array<String>* scaly_t41 = (Array<String>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<String>), alignof(Array<String>)); *scaly_t41 = Array<String>{}; (void)0; scaly_t41; });
+        Array<String>* run_dep_syms = ({ Array<String>* scaly_t42 = (Array<String>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<String>), alignof(Array<String>)); *scaly_t42 = Array<String>{}; (void)0; scaly_t42; });
         if (((cli_compile_jit_dependencies((&(model)), (opts).input_file, (&((*run_dep_objs))), (&((*run_dep_syms))))) == (false)))
         {
             return 4LL;
@@ -188723,12 +188903,12 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
     }
     if ((opts).jit_program)
     {
-        Emitter_EmitterConfig prog_config = ({ Emitter_EmitterConfig scaly_t42{}; Emitter_EmitterConfig_init(scaly_t42); scaly_t42; });
+        Emitter_EmitterConfig prog_config = ({ Emitter_EmitterConfig scaly_t43{}; Emitter_EmitterConfig_init(scaly_t43); scaly_t43; });
         (prog_config).emit_debug_info = false;
         (prog_config).gpu = ((opts).gpu ? (scalyc_has_jit() == (int32_t)0ULL) : false);
-        Emitter* prog_emitter = ({ Emitter* scaly_t43 = (Emitter*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Emitter), alignof(Emitter)); *scaly_t43 = Emitter{}; Emitter_init((*scaly_t43), prog_config); scaly_t43; });
-        Array<String>* prog_dep_objs = ({ Array<String>* scaly_t44 = (Array<String>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<String>), alignof(Array<String>)); *scaly_t44 = Array<String>{}; (void)0; scaly_t44; });
-        Array<String>* prog_dep_syms = ({ Array<String>* scaly_t45 = (Array<String>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<String>), alignof(Array<String>)); *scaly_t45 = Array<String>{}; (void)0; scaly_t45; });
+        Emitter* prog_emitter = ({ Emitter* scaly_t44 = (Emitter*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Emitter), alignof(Emitter)); *scaly_t44 = Emitter{}; Emitter_init((*scaly_t44), prog_config); scaly_t44; });
+        Array<String>* prog_dep_objs = ({ Array<String>* scaly_t45 = (Array<String>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<String>), alignof(Array<String>)); *scaly_t45 = Array<String>{}; (void)0; scaly_t45; });
+        Array<String>* prog_dep_syms = ({ Array<String>* scaly_t46 = (Array<String>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<String>), alignof(Array<String>)); *scaly_t46 = Array<String>{}; (void)0; scaly_t46; });
         if (((cli_compile_jit_dependencies((&(model)), (opts).input_file, (&((*prog_dep_objs))), (&((*prog_dep_syms))))) == (false)))
         {
             return 4LL;
@@ -188747,7 +188927,7 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
             Console_println(((const char*)"Error: --emit-cpp requires -o <file>"));
             return 6LL;
         }
-        CppEmitter* cpp = ({ CppEmitter* scaly_t46 = (CppEmitter*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(CppEmitter), alignof(CppEmitter)); *scaly_t46 = CppEmitter{}; CppEmitter_init((*scaly_t46)); scaly_t46; });
+        CppEmitter* cpp = ({ CppEmitter* scaly_t47 = (CppEmitter*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(CppEmitter), alignof(CppEmitter)); *scaly_t47 = CppEmitter{}; CppEmitter_init((*scaly_t47)); scaly_t47; });
         ((*cpp)).skip_tests = (opts).no_tests;
         ((*cpp)).no_prelude = ((opts).no_prelude ? ((String_ends_with((opts).input_file, scaly_lvalue(String{(uint8_t*)"\014/scaly.scaly"}))) == (false)) : false);
         if (String_ends_with((opts).input_file, scaly_lvalue(String{(uint8_t*)"\014/scaly.scaly"})))
@@ -188756,19 +188936,19 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
             if ((slash > 0LL))
             {
                 ((*cpp)).types_header = ({
-        String scaly_t47{};
+        String scaly_t48{};
         {
-            StringBuilder* isb$ = ({ StringBuilder* scaly_t48 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t48 = StringBuilder{}; StringBuilder_init((*scaly_t48)); scaly_t48; });
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t49 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t49 = StringBuilder{}; StringBuilder_init((*scaly_t49)); scaly_t49; });
             StringBuilder_append2((*isb$), scaly_lvalue((String_substring(&scaly_local.f, (opts).output_file, 0ULL, ((uint64_t)(slash))))));
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\016/scaly_types.h"}));
-            scaly_t47 = StringBuilder_to_string(&scaly_local.f, (*isb$));
+            scaly_t48 = StringBuilder_to_string(&scaly_local.f, (*isb$));
         }
-        scaly_t47;
+        scaly_t48;
     });
             }
             else
             {
-                ((*cpp)).types_header = (*({ String* scaly_t49 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t49 = String{}; String_init2((*scaly_t49), scaly_lvalue(String{(uint8_t*)"\015scaly_types.h"})); scaly_t49; }));
+                ((*cpp)).types_header = (*({ String* scaly_t50 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t50 = String{}; String_init2((*scaly_t50), scaly_lvalue(String{(uint8_t*)"\015scaly_types.h"})); scaly_t50; }));
             }
         }
         if (((CppEmitter_emit(&scaly_local.f, (*cpp), *(plan), (opts).output_file)) == (false)))
@@ -188777,7 +188957,7 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
         }
         return 0LL;
     }
-    Emitter_EmitterConfig config = ({ Emitter_EmitterConfig scaly_t50{}; Emitter_EmitterConfig_init(scaly_t50); scaly_t50; });
+    Emitter_EmitterConfig config = ({ Emitter_EmitterConfig scaly_t51{}; Emitter_EmitterConfig_init(scaly_t51); scaly_t51; });
     (config).emit_debug_info = (opts).debug;
     (config).skip_tests = (opts).no_tests;
     (config).target_triple = (opts).target_triple;
@@ -188788,6 +188968,7 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
     (config).cluster = ((((opts).cluster ? (((opts).run_mode) == (false)) : false) ? (((opts).jit_program) == (false)) : false) ? (((opts).test_mode) == (false)) : false);
     (config).page_size = Planner_page_size_constant((*planner));
     (config).library_linkage = (opts).library;
+    (config).c_library = (opts).c_library;
     (config).code_parts = (opts).code_parts;
     (config).parts_tag = (opts).input_file;
     if (((opts).release ? (opts).tool_build : false))
@@ -188805,13 +188986,44 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
             }
         }
     }
-    Emitter* emitter = ({ Emitter* scaly_t51 = (Emitter*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Emitter), alignof(Emitter)); *scaly_t51 = Emitter{}; Emitter_init((*scaly_t51), config); scaly_t51; });
+    Emitter* emitter = ({ Emitter* scaly_t52 = (Emitter*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Emitter), alignof(Emitter)); *scaly_t52 = Emitter{}; Emitter_init((*scaly_t52), config); scaly_t52; });
     if ((opts).debug)
     {
         Emitter_set_debug_source((*emitter), (opts).input_file, source);
     }
     bool emit_result = Emitter_emit((*emitter), *(plan), program_name);
     Planner_phase_mark((*planner), ((const char*)"E2-emitted"));
+    if (((opts).c_library ? emit_result : false))
+    {
+        if (Emitter_defines_entry((*emitter)))
+        {
+            Console_println(((const char*)scaly_rt_cstr(&scaly_lvalue(({
+        String scaly_t53{};
+        {
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t54 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t54 = StringBuilder{}; StringBuilder_init((*scaly_t54)); scaly_t54; });
+            StringBuilder_append2((*isb$), scaly_lvalue(((opts).input_file)));
+            StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\132: a library has no main (--library): what runs first is an exported routine its host calls"}));
+            scaly_t53 = StringBuilder_to_string(&scaly_local.f, (*isb$));
+        }
+        scaly_t53;
+    })))));
+            return 5LL;
+        }
+        if ((Emitter_exported_routine_count((*emitter)) == 0ULL))
+        {
+            Console_println(((const char*)scaly_rt_cstr(&scaly_lvalue(({
+        String scaly_t55{};
+        {
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t56 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t56 = StringBuilder{}; StringBuilder_init((*scaly_t56)); scaly_t56; });
+            StringBuilder_append2((*isb$), scaly_lvalue(((opts).input_file)));
+            StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\177: a library exports nothing (--library): a routine is exported by \047extern\047 and its body, as in: function start() extern { ... }"}));
+            scaly_t55 = StringBuilder_to_string(&scaly_local.f, (*isb$));
+        }
+        scaly_t55;
+    })))));
+            return 5LL;
+        }
+    }
     if (((opts).task_plan ? emit_result : false))
     {
         cli_print_fork_plan((&((*emitter))));
@@ -188850,26 +189062,26 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
         if ((String_get_length((opts).defs_file) > 0ULL))
         {
             String defs = ({
-        String scaly_t52{};
+        String scaly_t57{};
         {
-            StringBuilder* isb$ = ({ StringBuilder* scaly_t53 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t53 = StringBuilder{}; StringBuilder_init((*scaly_t53)); scaly_t53; });
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t58 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t58 = StringBuilder{}; StringBuilder_init((*scaly_t58)); scaly_t58; });
             StringBuilder_append2((*isb$), scaly_lvalue((Planner_generic_function_names(&scaly_local.f, (*planner)))));
             StringBuilder_append2((*isb$), scaly_lvalue((Emitter_defined_symbols(&scaly_local.f, (*emitter)))));
-            scaly_t52 = StringBuilder_to_string(&scaly_local.f, (*isb$));
+            scaly_t57 = StringBuilder_to_string(&scaly_local.f, (*isb$));
         }
-        scaly_t52;
+        scaly_t57;
     });
             if (((File_write_from_string((opts).defs_file, defs)) == (false)))
             {
                 Console_println(((const char*)scaly_rt_cstr(&scaly_lvalue(({
-        String scaly_t54{};
+        String scaly_t59{};
         {
-            StringBuilder* isb$ = ({ StringBuilder* scaly_t55 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t55 = StringBuilder{}; StringBuilder_init((*scaly_t55)); scaly_t55; });
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t60 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t60 = StringBuilder{}; StringBuilder_init((*scaly_t60)); scaly_t60; });
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\027Error: Could not write "}));
             StringBuilder_append2((*isb$), scaly_lvalue(((opts).defs_file)));
-            scaly_t54 = StringBuilder_to_string(&scaly_local.f, (*isb$));
+            scaly_t59 = StringBuilder_to_string(&scaly_local.f, (*isb$));
         }
-        scaly_t54;
+        scaly_t59;
     })))));
                 return 8LL;
             }
@@ -188895,38 +189107,38 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
         Console_println(((const char*)"Error: -o <file> required for linking"));
         return 7LL;
     }
-    Array<String>* package_objects = ({ Array<String>* scaly_t56 = (Array<String>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<String>), alignof(Array<String>)); *scaly_t56 = Array<String>{}; (void)0; scaly_t56; });
-    Array<String>* package_bitcode = ({ Array<String>* scaly_t57 = (Array<String>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<String>), alignof(Array<String>)); *scaly_t57 = Array<String>{}; (void)0; scaly_t57; });
-    StringBuilder* library_link_flags = ({ StringBuilder* scaly_t58 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t58 = StringBuilder{}; StringBuilder_init((*scaly_t58)); scaly_t58; });
-    String* program_obj = ({ String* scaly_t59 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t59 = String{}; String_init3((*scaly_t59)); scaly_t59; });
+    Array<String>* package_objects = ({ Array<String>* scaly_t61 = (Array<String>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<String>), alignof(Array<String>)); *scaly_t61 = Array<String>{}; (void)0; scaly_t61; });
+    Array<String>* package_bitcode = ({ Array<String>* scaly_t62 = (Array<String>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<String>), alignof(Array<String>)); *scaly_t62 = Array<String>{}; (void)0; scaly_t62; });
+    StringBuilder* library_link_flags = ({ StringBuilder* scaly_t63 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t63 = StringBuilder{}; StringBuilder_init((*scaly_t63)); scaly_t63; });
+    String* program_obj = ({ String* scaly_t64 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t64 = String{}; String_init3((*scaly_t64)); scaly_t64; });
     bool program_cached = false;
     if ((opts).tool_build)
     {
-        Array<String>* pkg_names = ({ Array<String>* scaly_t60 = (Array<String>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<String>), alignof(Array<String>)); *scaly_t60 = Array<String>{}; (void)0; scaly_t60; });
-        Array<String>* pkg_roots = ({ Array<String>* scaly_t61 = (Array<String>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<String>), alignof(Array<String>)); *scaly_t61 = Array<String>{}; (void)0; scaly_t61; });
+        Array<String>* pkg_names = ({ Array<String>* scaly_t65 = (Array<String>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<String>), alignof(Array<String>)); *scaly_t65 = Array<String>{}; (void)0; scaly_t65; });
+        Array<String>* pkg_roots = ({ Array<String>* scaly_t66 = (Array<String>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<String>), alignof(Array<String>)); *scaly_t66 = Array<String>{}; (void)0; scaly_t66; });
         uint64_t pi = 0ULL;
         while ((pi < ((model).packages).length))
         {
             Module* pkp = Vector_get<Module>((model).packages, pi);
             if (((pkp) != (nullptr)))
             {
-                Array_add<String>((*pkg_names), scaly_lvalue((*({ String* scaly_t62 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t62 = String{}; String_init2((*scaly_t62), pkp->name); scaly_t62; }))));
-                Array_add<String>((*pkg_roots), scaly_lvalue((*({ String* scaly_t63 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t63 = String{}; String_init2((*scaly_t63), pkp->file); scaly_t63; }))));
+                Array_add<String>((*pkg_names), scaly_lvalue((*({ String* scaly_t67 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t67 = String{}; String_init2((*scaly_t67), pkp->name); scaly_t67; }))));
+                Array_add<String>((*pkg_roots), scaly_lvalue((*({ String* scaly_t68 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t68 = String{}; String_init2((*scaly_t68), pkp->file); scaly_t68; }))));
             }
             pi = (pi + 1ULL);
         }
-        if (((cli_contains_string((&((*pkg_names))), scaly_lvalue((*({ String* scaly_t64 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t64 = String{}; String_init2((*scaly_t64), scaly_lvalue(String{(uint8_t*)"\005scaly"})); scaly_t64; }))))) == (false)))
+        if (((cli_contains_string((&((*pkg_names))), scaly_lvalue((*({ String* scaly_t69 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t69 = String{}; String_init2((*scaly_t69), scaly_lvalue(String{(uint8_t*)"\005scaly"})); scaly_t69; }))))) == (false)))
         {
-            Array_add<String>((*pkg_names), scaly_lvalue((*({ String* scaly_t65 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t65 = String{}; String_init2((*scaly_t65), scaly_lvalue(String{(uint8_t*)"\005scaly"})); scaly_t65; }))));
+            Array_add<String>((*pkg_names), scaly_lvalue((*({ String* scaly_t70 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t70 = String{}; String_init2((*scaly_t70), scaly_lvalue(String{(uint8_t*)"\005scaly"})); scaly_t70; }))));
             Array_add<String>((*pkg_roots), scaly_lvalue(({
-        String scaly_t66{};
+        String scaly_t71{};
         {
-            StringBuilder* isb$ = ({ StringBuilder* scaly_t67 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t67 = StringBuilder{}; StringBuilder_init((*scaly_t67)); scaly_t67; });
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t72 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t72 = StringBuilder{}; StringBuilder_init((*scaly_t72)); scaly_t72; });
             StringBuilder_append2((*isb$), scaly_lvalue((Modeler_stdlib_directory(&scaly_local.f))));
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\014/scaly.scaly"}));
-            scaly_t66 = StringBuilder_to_string(&scaly_local.f, (*isb$));
+            scaly_t71 = StringBuilder_to_string(&scaly_local.f, (*isb$));
         }
-        scaly_t66;
+        scaly_t71;
     })));
         }
         if (((tool_package_objects(&scaly_local.f, (&((*pkg_names))), (&((*pkg_roots))), (opts).input_file, (opts).target_triple, (opts).target_cpu, (opts).release, (opts).gpu, (&((*package_objects))), (&((*package_bitcode))), (&((*library_link_flags))))) == (false)))
@@ -188951,15 +189163,15 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
             if (((Emitter_link_bitcode((*emitter), scaly_lvalue((*(bc))))) == (false)))
             {
                 Console_println(((const char*)scaly_rt_cstr(&scaly_lvalue(({
-        String scaly_t68{};
+        String scaly_t73{};
         {
-            StringBuilder* isb$ = ({ StringBuilder* scaly_t69 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t69 = StringBuilder{}; StringBuilder_init((*scaly_t69)); scaly_t69; });
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t74 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t74 = StringBuilder{}; StringBuilder_init((*scaly_t74)); scaly_t74; });
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\007Error: "}));
             StringBuilder_append2((*isb$), scaly_lvalue((*((bc)))));
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\036 did not link into the program"}));
-            scaly_t68 = StringBuilder_to_string(&scaly_local.f, (*isb$));
+            scaly_t73 = StringBuilder_to_string(&scaly_local.f, (*isb$));
         }
-        scaly_t68;
+        scaly_t73;
     })))));
                 return 9LL;
             }
@@ -188967,7 +189179,7 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
     }
     bool coff = Emitter_target_is_coff_format((*emitter));
     bool wasm = Emitter_target_is_wasm_format((*emitter));
-    StringBuilder* tb = ({ StringBuilder* scaly_t70 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t70 = StringBuilder{}; StringBuilder_init((*scaly_t70)); scaly_t70; });
+    StringBuilder* tb = ({ StringBuilder* scaly_t75 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t75 = StringBuilder{}; StringBuilder_init((*scaly_t75)); scaly_t75; });
     if (coff)
     {
         StringBuilder_append2((*tb), scaly_lvalue(cli_windows_scratch_dir(&scaly_local.f)));
@@ -188983,25 +189195,25 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
     bool kept = false;
     if (program_cached)
     {
-        tmp_obj = (*({ String* scaly_t71 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t71 = String{}; String_init2((*scaly_t71), (*program_obj)); scaly_t71; }));
+        tmp_obj = (*({ String* scaly_t76 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t76 = String{}; String_init2((*scaly_t76), (*program_obj)); scaly_t76; }));
         kept = true;
     }
     else
     {
-        String* write_to = ({ String* scaly_t72 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t72 = String{}; String_init2((*scaly_t72), tmp_obj); scaly_t72; });
+        String* write_to = ({ String* scaly_t77 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t77 = String{}; String_init2((*scaly_t77), tmp_obj); scaly_t77; });
         if ((String_get_length((*program_obj)) > 0ULL))
         {
             (*write_to) = ({
-        String scaly_t73{};
+        String scaly_t78{};
         {
-            StringBuilder* isb$ = ({ StringBuilder* scaly_t74 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t74 = StringBuilder{}; StringBuilder_init((*scaly_t74)); scaly_t74; });
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t79 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t79 = StringBuilder{}; StringBuilder_init((*scaly_t79)); scaly_t79; });
             StringBuilder_append2((*isb$), scaly_lvalue(((*program_obj))));
             StringBuilder_append((*isb$), ((uint8_t)'.'));
             StringBuilder_append5((*isb$), (((int64_t)(getpid()))));
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\004.tmp"}));
-            scaly_t73 = StringBuilder_to_string(&scaly_local.f, (*isb$));
+            scaly_t78 = StringBuilder_to_string(&scaly_local.f, (*isb$));
         }
-        scaly_t73;
+        scaly_t78;
     });
         }
         bool obj_ok = Emitter_write_object_to_file((*emitter), (*write_to));
@@ -189014,12 +189226,12 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
         {
             if (tool_publish((*write_to), (*program_obj)))
             {
-                tmp_obj = (*({ String* scaly_t75 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t75 = String{}; String_init2((*scaly_t75), (*program_obj)); scaly_t75; }));
+                tmp_obj = (*({ String* scaly_t80 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t80 = String{}; String_init2((*scaly_t80), (*program_obj)); scaly_t80; }));
                 kept = true;
             }
             else
             {
-                tmp_obj = (*({ String* scaly_t76 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t76 = String{}; String_init2((*scaly_t76), (*write_to)); scaly_t76; }));
+                tmp_obj = (*({ String* scaly_t81 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t81 = String{}; String_init2((*scaly_t81), (*write_to)); scaly_t81; }));
             }
         }
     }
@@ -189037,14 +189249,14 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
         }
         return 0LL;
     }
-    String* msvc_head = ({ String* scaly_t77 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t77 = String{}; String_init3((*scaly_t77)); scaly_t77; });
+    String* msvc_head = ({ String* scaly_t82 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t82 = String{}; String_init3((*scaly_t82)); scaly_t82; });
     bool instrumented = ((opts).pgo_train ? (opts).tool_build : false);
     if (((coff ? ((instrumented) == (false)) : false) ? ((cli_compiler_named()) == (false)) : false))
     {
         (*msvc_head) = cli_msvc_link_head(&scaly_local.f, scaly_lvalue(tool_target_triple(&scaly_local.f, (opts).target_triple)));
     }
     bool msvc = (String_get_length((*msvc_head)) > 0ULL);
-    StringBuilder* cmd_builder = ({ StringBuilder* scaly_t78 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t78 = StringBuilder{}; StringBuilder_init((*scaly_t78)); scaly_t78; });
+    StringBuilder* cmd_builder = ({ StringBuilder* scaly_t83 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t83 = StringBuilder{}; StringBuilder_init((*scaly_t83)); scaly_t83; });
     if (msvc)
     {
         StringBuilder_append2((*cmd_builder), scaly_lvalue(String{(uint8_t*)"\001\042"}));
@@ -189070,7 +189282,7 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
                 if ((system(((const char*)"where clang >nul 2>nul")) != (int32_t)0ULL))
                 {
                     Console_println(((const char*)"Error: no linker - a built program is linked by the Visual Studio Build Tools (the C++ tools and a Windows SDK), and they are not installed."));
-                    if (String_contains(scaly_lvalue(tool_target_triple(&scaly_local.f, (opts).target_triple)), scaly_lvalue((*({ String* scaly_t79 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t79 = String{}; String_init2((*scaly_t79), scaly_lvalue(String{(uint8_t*)"\007aarch64"})); scaly_t79; })))))
+                    if (String_contains(scaly_lvalue(tool_target_triple(&scaly_local.f, (opts).target_triple)), scaly_lvalue((*({ String* scaly_t84 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t84 = String{}; String_init2((*scaly_t84), scaly_lvalue(String{(uint8_t*)"\007aarch64"})); scaly_t84; })))))
                     {
                         Console_println(((const char*)"       Install them with:  winget install --id Microsoft.VisualStudio.BuildTools -e --source winget --override \042--passive --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended --add Microsoft.VisualStudio.Component.VC.Tools.ARM64\042"));
                     }
@@ -189217,29 +189429,29 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
             if (msvc)
             {
                 StringBuilder_append2((*cmd_builder), scaly_lvalue(({
-        String scaly_t80{};
+        String scaly_t85{};
         {
-            StringBuilder* isb$ = ({ StringBuilder* scaly_t81 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t81 = StringBuilder{}; StringBuilder_init((*scaly_t81)); scaly_t81; });
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t86 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t86 = StringBuilder{}; StringBuilder_init((*scaly_t86)); scaly_t86; });
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\012 \042-natvis:"}));
             StringBuilder_append2((*isb$), scaly_lvalue((natvis)));
             StringBuilder_append((*isb$), ((uint8_t)'\042'));
-            scaly_t80 = StringBuilder_to_string(&scaly_local.f, (*isb$));
+            scaly_t85 = StringBuilder_to_string(&scaly_local.f, (*isb$));
         }
-        scaly_t80;
+        scaly_t85;
     })));
             }
             else
             {
                 StringBuilder_append2((*cmd_builder), scaly_lvalue(({
-        String scaly_t82{};
+        String scaly_t87{};
         {
-            StringBuilder* isb$ = ({ StringBuilder* scaly_t83 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t83 = StringBuilder{}; StringBuilder_init((*scaly_t83)); scaly_t83; });
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t88 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t88 = StringBuilder{}; StringBuilder_init((*scaly_t88)); scaly_t88; });
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\023 -Xlinker \042-natvis:"}));
             StringBuilder_append2((*isb$), scaly_lvalue((natvis)));
             StringBuilder_append((*isb$), ((uint8_t)'\042'));
-            scaly_t82 = StringBuilder_to_string(&scaly_local.f, (*isb$));
+            scaly_t87 = StringBuilder_to_string(&scaly_local.f, (*isb$));
         }
-        scaly_t82;
+        scaly_t87;
     })));
             }
         }
@@ -189247,6 +189459,10 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
     if (wasm)
     {
         StringBuilder_append2((*cmd_builder), scaly_lvalue(String{(uint8_t*)"\106 -lsetjmp -lwasi-emulated-mman -Wl,--stack-first,-z,stack-size=8388608"}));
+    }
+    if ((wasm ? (opts).c_library : false))
+    {
+        StringBuilder_append2((*cmd_builder), scaly_lvalue(String{(uint8_t*)"\025 -mexec-model=reactor"}));
     }
     if ((wasm ? String_ends_with((opts).target_triple, scaly_lvalue(String{(uint8_t*)"\010-threads"})) : false))
     {
@@ -189276,15 +189492,15 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
         if ((link_rc == (int32_t)0ULL))
         {
             String dsym_str = ({
-        String scaly_t84{};
+        String scaly_t89{};
         {
-            StringBuilder* isb$ = ({ StringBuilder* scaly_t85 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t85 = StringBuilder{}; StringBuilder_init((*scaly_t85)); scaly_t85; });
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t90 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t90 = StringBuilder{}; StringBuilder_init((*scaly_t90)); scaly_t90; });
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\012dsymutil \042"}));
             StringBuilder_append2((*isb$), scaly_lvalue(((opts).output_file)));
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\015\042 2>/dev/null"}));
-            scaly_t84 = StringBuilder_to_string(&scaly_local.f, (*isb$));
+            scaly_t89 = StringBuilder_to_string(&scaly_local.f, (*isb$));
         }
-        scaly_t84;
+        scaly_t89;
     });
             int32_t dsym_rc = system(String_c_data(dsym_str));
         }
@@ -189346,41 +189562,59 @@ __attribute__((weak)) int32_t cli_wasm_link(Options* opts, String& object, Array
         }
         scaly_t11;
     })));
-    Array_add<String>((*args), scaly_lvalue(({
+    if (opts->c_library)
+    {
+        Array_add<String>((*args), scaly_lvalue(({
         String scaly_t13{};
         {
             StringBuilder* isb$ = ({ StringBuilder* scaly_t14 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t14 = StringBuilder{}; StringBuilder_init((*scaly_t14)); scaly_t14; });
             StringBuilder_append2((*isb$), scaly_lvalue((libs)));
-            StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\017/crt1-command.o"}));
+            StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\017/crt1-reactor.o"}));
             scaly_t13 = StringBuilder_to_string(&scaly_local.f, (*isb$));
         }
         scaly_t13;
     })));
-    Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t15 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t15 = String{}; String_init2((*scaly_t15), object); scaly_t15; }))));
+        Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t15 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t15 = String{}; String_init2((*scaly_t15), scaly_lvalue(String{(uint8_t*)"\007--entry"})); scaly_t15; }))));
+        Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t16 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t16 = String{}; String_init2((*scaly_t16), scaly_lvalue(String{(uint8_t*)"\013_initialize"})); scaly_t16; }))));
+    }
+    else
+    {
+        Array_add<String>((*args), scaly_lvalue(({
+        String scaly_t17{};
+        {
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t18 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t18 = StringBuilder{}; StringBuilder_init((*scaly_t18)); scaly_t18; });
+            StringBuilder_append2((*isb$), scaly_lvalue((libs)));
+            StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\017/crt1-command.o"}));
+            scaly_t17 = StringBuilder_to_string(&scaly_local.f, (*isb$));
+        }
+        scaly_t17;
+    })));
+    }
+    Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t19 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t19 = String{}; String_init2((*scaly_t19), object); scaly_t19; }))));
     uint64_t ei = 0ULL;
     while ((ei < (opts->extra_objects).length))
     {
-        Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t16 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t16 = String{}; String_init2((*scaly_t16), scaly_lvalue((*(Array_at<String>(opts->extra_objects, ei))))); scaly_t16; }))));
+        Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t20 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t20 = String{}; String_init2((*scaly_t20), scaly_lvalue((*(Array_at<String>(opts->extra_objects, ei))))); scaly_t20; }))));
         ei = (ei + 1ULL);
     }
     uint64_t oi = package_objects->length;
     while ((oi > 0ULL))
     {
         oi = (oi - 1ULL);
-        Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t17 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t17 = String{}; String_init2((*scaly_t17), scaly_lvalue((*(Array_at<String>(*(package_objects), oi))))); scaly_t17; }))));
+        Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t21 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t21 = String{}; String_init2((*scaly_t21), scaly_lvalue((*(Array_at<String>(*(package_objects), oi))))); scaly_t21; }))));
     }
     uint64_t li = 0ULL;
     while ((li < (opts->library_paths).length))
     {
         Array_add<String>((*args), scaly_lvalue(({
-        String scaly_t18{};
+        String scaly_t22{};
         {
-            StringBuilder* isb$ = ({ StringBuilder* scaly_t19 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t19 = StringBuilder{}; StringBuilder_init((*scaly_t19)); scaly_t19; });
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t23 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t23 = StringBuilder{}; StringBuilder_init((*scaly_t23)); scaly_t23; });
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\002-L"}));
             StringBuilder_append2((*isb$), scaly_lvalue((*((Array_at<String>(opts->library_paths, li))))));
-            scaly_t18 = StringBuilder_to_string(&scaly_local.f, (*isb$));
+            scaly_t22 = StringBuilder_to_string(&scaly_local.f, (*isb$));
         }
-        scaly_t18;
+        scaly_t22;
     })));
         li = (li + 1ULL);
     }
@@ -189388,45 +189622,45 @@ __attribute__((weak)) int32_t cli_wasm_link(Options* opts, String& object, Array
     while ((bi < (opts->libraries).length))
     {
         Array_add<String>((*args), scaly_lvalue(({
-        String scaly_t20{};
+        String scaly_t24{};
         {
-            StringBuilder* isb$ = ({ StringBuilder* scaly_t21 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t21 = StringBuilder{}; StringBuilder_init((*scaly_t21)); scaly_t21; });
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t25 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t25 = StringBuilder{}; StringBuilder_init((*scaly_t25)); scaly_t25; });
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\002-l"}));
             StringBuilder_append2((*isb$), scaly_lvalue((*((Array_at<String>(opts->libraries, bi))))));
-            scaly_t20 = StringBuilder_to_string(&scaly_local.f, (*isb$));
+            scaly_t24 = StringBuilder_to_string(&scaly_local.f, (*isb$));
         }
-        scaly_t20;
+        scaly_t24;
     })));
         bi = (bi + 1ULL);
     }
-    Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t22 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t22 = String{}; String_init2((*scaly_t22), scaly_lvalue(String{(uint8_t*)"\010-lsetjmp"})); scaly_t22; }))));
-    Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t23 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t23 = String{}; String_init2((*scaly_t23), scaly_lvalue(String{(uint8_t*)"\024-lwasi-emulated-mman"})); scaly_t23; }))));
-    Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t24 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t24 = String{}; String_init2((*scaly_t24), scaly_lvalue(String{(uint8_t*)"\015--stack-first"})); scaly_t24; }))));
-    Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t25 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t25 = String{}; String_init2((*scaly_t25), scaly_lvalue(String{(uint8_t*)"\002-z"})); scaly_t25; }))));
-    Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t26 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t26 = String{}; String_init2((*scaly_t26), scaly_lvalue(String{(uint8_t*)"\022stack-size=8388608"})); scaly_t26; }))));
+    Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t26 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t26 = String{}; String_init2((*scaly_t26), scaly_lvalue(String{(uint8_t*)"\010-lsetjmp"})); scaly_t26; }))));
+    Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t27 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t27 = String{}; String_init2((*scaly_t27), scaly_lvalue(String{(uint8_t*)"\024-lwasi-emulated-mman"})); scaly_t27; }))));
+    Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t28 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t28 = String{}; String_init2((*scaly_t28), scaly_lvalue(String{(uint8_t*)"\015--stack-first"})); scaly_t28; }))));
+    Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t29 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t29 = String{}; String_init2((*scaly_t29), scaly_lvalue(String{(uint8_t*)"\002-z"})); scaly_t29; }))));
+    Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t30 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t30 = String{}; String_init2((*scaly_t30), scaly_lvalue(String{(uint8_t*)"\022stack-size=8388608"})); scaly_t30; }))));
     if (threads)
     {
-        Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t27 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t27 = String{}; String_init2((*scaly_t27), scaly_lvalue(String{(uint8_t*)"\017--import-memory"})); scaly_t27; }))));
-        Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t28 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t28 = String{}; String_init2((*scaly_t28), scaly_lvalue(String{(uint8_t*)"\017--export-memory"})); scaly_t28; }))));
-        Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t29 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t29 = String{}; String_init2((*scaly_t29), scaly_lvalue(String{(uint8_t*)"\027--max-memory=4294967296"})); scaly_t29; }))));
-        Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t30 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t30 = String{}; String_init2((*scaly_t30), scaly_lvalue(String{(uint8_t*)"\014--wrap=close"})); scaly_t30; }))));
-        Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t31 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t31 = String{}; String_init2((*scaly_t31), scaly_lvalue(String{(uint8_t*)"\017--shared-memory"})); scaly_t31; }))));
-        Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t32 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t32 = String{}; String_init2((*scaly_t32), scaly_lvalue(String{(uint8_t*)"\011-lpthread"})); scaly_t32; }))));
+        Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t31 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t31 = String{}; String_init2((*scaly_t31), scaly_lvalue(String{(uint8_t*)"\017--import-memory"})); scaly_t31; }))));
+        Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t32 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t32 = String{}; String_init2((*scaly_t32), scaly_lvalue(String{(uint8_t*)"\017--export-memory"})); scaly_t32; }))));
+        Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t33 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t33 = String{}; String_init2((*scaly_t33), scaly_lvalue(String{(uint8_t*)"\027--max-memory=4294967296"})); scaly_t33; }))));
+        Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t34 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t34 = String{}; String_init2((*scaly_t34), scaly_lvalue(String{(uint8_t*)"\014--wrap=close"})); scaly_t34; }))));
+        Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t35 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t35 = String{}; String_init2((*scaly_t35), scaly_lvalue(String{(uint8_t*)"\017--shared-memory"})); scaly_t35; }))));
+        Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t36 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t36 = String{}; String_init2((*scaly_t36), scaly_lvalue(String{(uint8_t*)"\011-lpthread"})); scaly_t36; }))));
     }
-    Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t33 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t33 = String{}; String_init2((*scaly_t33), scaly_lvalue(String{(uint8_t*)"\003-lc"})); scaly_t33; }))));
+    Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t37 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t37 = String{}; String_init2((*scaly_t37), scaly_lvalue(String{(uint8_t*)"\003-lc"})); scaly_t37; }))));
     Array_add<String>((*args), scaly_lvalue(({
-        String scaly_t34{};
+        String scaly_t38{};
         {
-            StringBuilder* isb$ = ({ StringBuilder* scaly_t35 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t35 = StringBuilder{}; StringBuilder_init((*scaly_t35)); scaly_t35; });
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t39 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t39 = StringBuilder{}; StringBuilder_init((*scaly_t39)); scaly_t39; });
             StringBuilder_append2((*isb$), scaly_lvalue((libs)));
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\027/libclang_rt.builtins.a"}));
-            scaly_t34 = StringBuilder_to_string(&scaly_local.f, (*isb$));
+            scaly_t38 = StringBuilder_to_string(&scaly_local.f, (*isb$));
         }
-        scaly_t34;
+        scaly_t38;
     })));
-    Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t36 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t36 = String{}; String_init2((*scaly_t36), scaly_lvalue(String{(uint8_t*)"\002-o"})); scaly_t36; }))));
-    Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t37 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t37 = String{}; String_init2((*scaly_t37), opts->output_file); scaly_t37; }))));
-    Vector<const char*>* argv = ({ Vector<const char*>* scaly_t38 = (Vector<const char*>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Vector<const char*>), alignof(Vector<const char*>)); *scaly_t38 = Vector<const char*>{}; Vector_init3<const char*>((*scaly_t38), ((*args)).length); scaly_t38; });
+    Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t40 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t40 = String{}; String_init2((*scaly_t40), scaly_lvalue(String{(uint8_t*)"\002-o"})); scaly_t40; }))));
+    Array_add<String>((*args), scaly_lvalue((*({ String* scaly_t41 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t41 = String{}; String_init2((*scaly_t41), opts->output_file); scaly_t41; }))));
+    Vector<const char*>* argv = ({ Vector<const char*>* scaly_t42 = (Vector<const char*>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Vector<const char*>), alignof(Vector<const char*>)); *scaly_t42 = Vector<const char*>{}; Vector_init3<const char*>((*scaly_t42), ((*args)).length); scaly_t42; });
     uint64_t a = 0ULL;
     while ((a < ((*args)).length))
     {
@@ -189740,6 +189974,48 @@ __attribute__((weak)) bool cli_compile_dep_package_to_object(String& entry_file_
 }
 
 // packages/scalyc/0.2.1/scalyc/cli.scaly
+__attribute__((weak)) void cli_print_located(String& file_path, String& source, uint64_t offset, String& message)
+{
+    scaly_frame_guard scaly_local{{nullptr, nullptr}};
+    uint64_t line = 1ULL;
+    uint64_t col = 1ULL;
+    uint64_t target = offset;
+    if ((target > String_get_length(source)))
+    {
+        target = String_get_length(source);
+    }
+    uint64_t off = 0ULL;
+    while ((off < target))
+    {
+        if ((String_get(source, off) == (((uint8_t)'\012'))))
+        {
+            line = (line + 1ULL);
+            col = 1ULL;
+        }
+        else
+        {
+            col = (col + 1ULL);
+        }
+        off = (off + 1ULL);
+    }
+    Console_println(((const char*)scaly_rt_cstr(&scaly_lvalue(({
+        String scaly_t1{};
+        {
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t2 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t2 = StringBuilder{}; StringBuilder_init((*scaly_t2)); scaly_t2; });
+            StringBuilder_append2((*isb$), scaly_lvalue((file_path)));
+            StringBuilder_append((*isb$), ((uint8_t)':'));
+            StringBuilder_append2((*isb$), scaly_lvalue((cli_format_size(&scaly_local.f, line))));
+            StringBuilder_append((*isb$), ((uint8_t)':'));
+            StringBuilder_append2((*isb$), scaly_lvalue((cli_format_size(&scaly_local.f, col))));
+            StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\002: "}));
+            StringBuilder_append2((*isb$), scaly_lvalue((message)));
+            scaly_t1 = StringBuilder_to_string(&scaly_local.f, (*isb$));
+        }
+        scaly_t1;
+    })))));
+}
+
+// packages/scalyc/0.2.1/scalyc/cli.scaly
 __attribute__((weak)) void cli_print_parse_error(String& file_path, String& source, uint64_t offset, String& message)
 {
     scaly_frame_guard scaly_local{{nullptr, nullptr}};
@@ -189928,7 +190204,7 @@ __attribute__((weak)) void cli_print_task_plan(TaskPlanner* tp)
     StringBuilder_append2((*head), scaly_lvalue(String{(uint8_t*)"\017 parallelizable"}));
     String head_str = StringBuilder_to_string(&scaly_local.f, (*head));
     Console_println(String_to_c_string(&scaly_local.f, head_str));
-    cli_print_located(scaly_lvalue(String{(uint8_t*)"\013task-plan: "}), (&(tp->report_files)), (&(tp->report_offsets)), (&(tp->report_verdicts)));
+    cli_print_located2(scaly_lvalue(String{(uint8_t*)"\013task-plan: "}), (&(tp->report_files)), (&(tp->report_offsets)), (&(tp->report_verdicts)));
 }
 
 // packages/scalyc/0.2.1/scalyc/cli.scaly
@@ -189951,7 +190227,7 @@ __attribute__((weak)) void cli_print_fork_plan(Emitter* e)
         scaly_t1;
     });
     Console_println(String_to_c_string(&scaly_local.f, head));
-    cli_print_located(scaly_lvalue(String{(uint8_t*)"\013fork-plan: "}), (&(e->fork_files)), (&(e->fork_offsets)), (&(e->fork_texts)));
+    cli_print_located2(scaly_lvalue(String{(uint8_t*)"\013fork-plan: "}), (&(e->fork_files)), (&(e->fork_offsets)), (&(e->fork_texts)));
 }
 
 // packages/scalyc/0.2.1/scalyc/cli.scaly
@@ -189974,7 +190250,7 @@ __attribute__((weak)) void cli_print_loop_census(TaskPlanner* tp)
         scaly_t1;
     });
     Console_println(String_to_c_string(&scaly_local.f, head));
-    cli_print_located(scaly_lvalue(String{(uint8_t*)"\015loop-census: "}), (&(tp->while_files)), (&(tp->while_offsets)), (&(tp->while_verdicts)));
+    cli_print_located2(scaly_lvalue(String{(uint8_t*)"\015loop-census: "}), (&(tp->while_files)), (&(tp->while_offsets)), (&(tp->while_verdicts)));
 }
 
 // packages/scalyc/0.2.1/scalyc/cli.scaly
@@ -189997,7 +190273,7 @@ __attribute__((weak)) void cli_print_gpu_plan(GpuKernel* gk)
         scaly_t1;
     });
     Console_println(String_to_c_string(&scaly_local.f, head));
-    cli_print_located(scaly_lvalue(String{(uint8_t*)"\012gpu-plan: "}), (&(gk->report_files)), (&(gk->report_offsets)), (&(gk->report_verdicts)));
+    cli_print_located2(scaly_lvalue(String{(uint8_t*)"\012gpu-plan: "}), (&(gk->report_files)), (&(gk->report_offsets)), (&(gk->report_verdicts)));
 }
 
 // packages/scalyc/0.2.1/scalyc/cli.scaly
@@ -190018,7 +190294,7 @@ __attribute__((weak)) void cli_print_host_report(Planner* planner)
     }
     String head_str = StringBuilder_to_string(&scaly_local.f, (*head));
     Console_println(String_to_c_string(&scaly_local.f, head_str));
-    cli_print_located(scaly_lvalue(String{(uint8_t*)"\015host-report: "}), (&(planner->census_files)), (&(planner->census_offsets)), (&(planner->census_texts)));
+    cli_print_located2(scaly_lvalue(String{(uint8_t*)"\015host-report: "}), (&(planner->census_files)), (&(planner->census_offsets)), (&(planner->census_texts)));
 }
 
 // packages/scalyc/0.2.1/scalyc/cli.scaly
@@ -190078,7 +190354,7 @@ __attribute__((weak)) void cli_print_pointer_report(PointerCensus* pc)
     StringBuilder_append2((*head), scaly_lvalue(cli_format_size(&scaly_local.f, pc->n_stack_array)));
     String head_str = StringBuilder_to_string(&scaly_local.f, (*head));
     Console_println(String_to_c_string(&scaly_local.f, head_str));
-    cli_print_located(scaly_lvalue(String{(uint8_t*)"\020pointer-report: "}), (&(pc->report_files)), (&(pc->report_offsets)), (&(pc->report_texts)));
+    cli_print_located2(scaly_lvalue(String{(uint8_t*)"\020pointer-report: "}), (&(pc->report_files)), (&(pc->report_offsets)), (&(pc->report_texts)));
 }
 
 // packages/scalyc/0.2.1/scalyc/cli.scaly
@@ -190130,7 +190406,7 @@ __attribute__((weak)) void cli_print_write_report(WriteCensus* wc)
     StringBuilder_append2((*head), scaly_lvalue(cli_format_size(&scaly_local.f, wc->n_let_sites)));
     String head_str = StringBuilder_to_string(&scaly_local.f, (*head));
     Console_println(String_to_c_string(&scaly_local.f, head_str));
-    cli_print_located(scaly_lvalue(String{(uint8_t*)"\016write-report: "}), (&(wc->report_files)), (&(wc->report_offsets)), (&(wc->report_texts)));
+    cli_print_located2(scaly_lvalue(String{(uint8_t*)"\016write-report: "}), (&(wc->report_files)), (&(wc->report_offsets)), (&(wc->report_texts)));
 }
 
 // packages/scalyc/0.2.1/scalyc/cli.scaly
@@ -190150,11 +190426,11 @@ __attribute__((weak)) void cli_print_purity_check(WriteCensus* wc)
     StringBuilder_append2((*head), scaly_lvalue(cli_format_size(&scaly_local.f, wc->n_unfiled)));
     String head_str = StringBuilder_to_string(&scaly_local.f, (*head));
     Console_println(String_to_c_string(&scaly_local.f, head_str));
-    cli_print_located(scaly_lvalue(String{(uint8_t*)"\016purity-check: "}), (&(wc->report_files)), (&(wc->report_offsets)), (&(wc->report_texts)));
+    cli_print_located2(scaly_lvalue(String{(uint8_t*)"\016purity-check: "}), (&(wc->report_files)), (&(wc->report_offsets)), (&(wc->report_texts)));
 }
 
 // packages/scalyc/0.2.1/scalyc/cli.scaly
-__attribute__((weak)) void cli_print_located(String& prefix, Array<String>* files, Array<uint64_t>* offsets, Array<String>* texts)
+__attribute__((weak)) void cli_print_located2(String& prefix, Array<String>* files, Array<uint64_t>* offsets, Array<String>* texts)
 {
     scaly_frame_guard scaly_local{{nullptr, nullptr}};
     String* cur_path = ({ String* scaly_t1 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t1 = String{}; String_init2((*scaly_t1), scaly_lvalue(String{nullptr})); scaly_t1; });
