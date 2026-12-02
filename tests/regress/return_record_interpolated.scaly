@@ -1,0 +1,55 @@
+; Regression (2026-12-02): a record returned with `return`, one of whose
+; components is an interpolated string. The text was built on the frame's
+; page, which the routine gives back as it leaves: the caller got a record
+; whose text was gone, and read whatever was built there next. The routine's
+; implicit last value had it right, and so had `return "...`x`..."` alone --
+; the promotion of what a returned value holds (promote_escaping_guts#) knew
+; calls, records and variants, and passed a block by. Found in the
+; compiler's own interface generator, whose edits came out as each other's
+; text.
+; Expected: PASS
+
+define Edit(at: size_t, text: String)
+
+function make(early: bool, head: String) returns Edit
+{
+    if early
+        return Edit(1, "`head` extern")
+    Edit(2, "`head` linked")
+}
+
+; the same as an argument of a call that is returned
+define Wrapped(inner: Edit)
+
+function wrap(head: String) returns Wrapped
+{
+    if head.get_length() > 0
+        return Wrapped(Edit(3, "`head` wrapped"))
+    Wrapped(Edit(4, String("")))
+}
+
+; builds on a frame of its own, over what the routines above left
+function noise(n: int) returns String
+    "some other text that takes the place `n`"
+
+var edits Array[Edit]()
+edits.add(make(true, String("function first(a: i32) returns i32")))
+let n1 noise(1)
+edits.add(make(false, String("function second(a: i32) returns i32")))
+let n2 noise(2)
+let w wrap(String("function third(a: i32) returns i32"))
+let n3 noise(3)
+edits.add(make(true, String("function fourth(a: i32) returns i32")))
+let n4 noise(4)
+
+if edits.at(0).text <> "function first(a: i32) returns i32 extern"
+    exit 10
+if edits.at(1).text <> "function second(a: i32) returns i32 linked"
+    exit 11
+if w.inner.text <> "function third(a: i32) returns i32 wrapped"
+    exit 12
+if edits.at(2).text <> "function fourth(a: i32) returns i32 extern"
+    exit 13
+if n1.get_length() + n2.get_length() + n3.get_length() + n4.get_length() = 0
+    exit 14
+print "PASS"

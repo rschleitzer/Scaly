@@ -52420,6 +52420,15 @@ define Planner
                     )
                     return PlannedOperand^this(op.loc, PlannedExpression.VariantConstruction nvc, op.member_access, op.result_type)
                 }
+                ; An interpolated string among the guts: a block whose value
+                ; its builder produces, promoted through its last statement
+                ; (restamp_operand_life#). Passed by until 2026-12-02: `return
+                ; Edit(at, "`head` linked")` built the text on the frame's page
+                ; and handed its caller a record whose text was gone -- the
+                ; implicit tail of the same routine had it right
+                ; (promote_tail_operand#), and so had `return "`head` linked"`.
+                when bk: PlannedBlock
+                    return this.restamp_operand_life(op, new_life)
                 else
                     return null
             null
