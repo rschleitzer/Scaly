@@ -25,7 +25,7 @@ gpu-msl: tests/gpu-plan/fixture.scaly:61:1: kernel
 using namespace metal;
 #pragma METAL fp math_mode(safe)
 #pragma METAL fp contract(off)
-static int f0(int p0, int p1, uint& F)
+static int f0(int p0, int p1, thread uint& F)
 {
     int v0 = p0;
     int v1 = 0;
@@ -118,7 +118,7 @@ gpu-msl: tests/gpu-plan/fixture.scaly:76:1: kernel
 using namespace metal;
 #pragma METAL fp math_mode(safe)
 #pragma METAL fp contract(off)
-static long f0(long p0, uint& F)
+static long f0(long p0, thread uint& F)
 {
     const long t0 = (long)((ulong)p0 * (ulong)((long)3));
     return t0;
@@ -143,7 +143,7 @@ gpu-msl: tests/gpu-plan/fixture.scaly:81:1: kernel
 using namespace metal;
 #pragma METAL fp math_mode(safe)
 #pragma METAL fp contract(off)
-static float f0(float p0, uint& F)
+static float f0(float p0, thread uint& F)
 {
     const float t0 = p0 * 0.5f;
     return t0;
@@ -200,7 +200,7 @@ gpu-msl: tests/gpu-plan/fixture.scaly:117:1: kernel
 using namespace metal;
 #pragma METAL fp math_mode(safe)
 #pragma METAL fp contract(off)
-static int f0(int p0, uint& F)
+static int f0(int p0, thread uint& F)
 {
     const bool t0 = (int)p0 > (int)9;
     if (t0)

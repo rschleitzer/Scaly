@@ -1475,7 +1475,7 @@ define GpuMsl
             if m_wgsl
                 out.append "F: ptr<function, u32>) -> `this.ty(rk)`\n{\n"
             else
-                out.append "uint& F)\n{\n"
+                out.append "thread uint& F)\n{\n"
             m_returns := false
             choose func.impl
                 when action: Action
@@ -1555,7 +1555,7 @@ define GpuMsl
             if m_wgsl
                 out.append "F: ptr<function, u32>) -> `this.ty(rk)`\n{\n"
             else
-                out.append "uint& F)\n{\n"
+                out.append "thread uint& F)\n{\n"
             out.append(this.declare_name("    ", rk, "it", this.zero_of(rk)))
             this.declare("this", "it", rk, 1)
             choose ini.impl
