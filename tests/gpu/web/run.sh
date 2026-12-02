@@ -157,14 +157,20 @@ if [ -z "$wasi" ] || [ ! -x "$wasi/bin/clang" ]; then
 fi
 TOOL=$(tools/scaly-of.sh "$STAGE")
 [ -x "$TOOL" ] || { echo "gpu-web: FAIL — no tool beside $STAGE ($TOOL)"; exit 1; }
-printf '#!/bin/sh\nexec "%s/bin/clang" --sysroot="%s/share/wasi-sysroot" "$@"\n' "$wasi" "$wasi" > "$T/cc"
-chmod 755 "$T/cc"
+# On Windows the clang itself: the tool starts the C compiler through
+# cmd.exe, which runs no shell script, and the clang.cfg beside it names
+# the same sysroot (the short spelling survives a space in the path)
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*) WASI_CC=$(cygpath -ms "$wasi/bin/clang.exe") ;;
+  *) printf '#!/bin/sh\nexec "%s/bin/clang" --sysroot="%s/share/wasi-sysroot" "$@"\n' "$wasi" "$wasi" > "$T/cc"
+     chmod 755 "$T/cc"; WASI_CC="$T/cc" ;;
+esac
 
 failed=0; programs=()
 for entry in "${names[@]}"; do
   name=${entry%%:*}; src=${entry#*:}
   (cd "$T/cwd" && SCALY_GPU=off "$T/bin/$name" > "$T/page/$name.native" 2>/dev/null); native_rc=$?
-  if ! SCALY_CC="$T/cc" SCALY_CACHE="$T/cache" "$TOOL" build --target wasm32-wasip1 --gpu "$src" -o "$T/page/$name.wasm" > "$T/page/$name.build" 2>&1; then
+  if ! SCALY_CC="$WASI_CC" SCALY_CACHE="$T/cache" "$TOOL" build --target wasm32-wasip1 --gpu "$src" -o "$T/page/$name.wasm" > "$T/page/$name.build" 2>&1; then
     echo "  FAIL $name: no wasm build ($(grep -m1 -i error "$T/page/$name.build" | cut -c1-120))"; failed=1; continue
   fi
   # a host without a card: the command line
@@ -237,7 +243,7 @@ for entry in "gate:tests/gpu/web/gate.scaly:" "canvas:tests/gpu/web/canvas.scaly
              "reduce:tests/fiber/parallel_reduce_fp.scaly:" "gate_gpu:tests/gpu/web/gate.scaly:--gpu"; do
   IFS=: read -r name src flag <<< "$entry"
   # shellcheck disable=SC2086
-  if ! SCALY_CC="$T/cc" SCALY_CACHE="$T/cache" "$TOOL" build --target $TT $flag "$src" -o "$T/cores/$name.wasm" > "$T/cores/$name.build" 2>&1; then
+  if ! SCALY_CC="$WASI_CC" SCALY_CACHE="$T/cache" "$TOOL" build --target $TT $flag "$src" -o "$T/cores/$name.wasm" > "$T/cores/$name.build" 2>&1; then
     echo "  FAIL $name: no build for $TT ($(grep -m1 -i error "$T/cores/$name.build" | cut -c1-120))"; failed=1
   fi
 done

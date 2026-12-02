@@ -37,8 +37,14 @@ PORT=${PORT:-8379}
 T=$(mktemp -d "${TMPDIR:-/tmp}/scaly_card.XXXXXX") || exit 1
 trap 'rm -rf "${T:?}"' EXIT
 mkdir -p "$T/site" "$T/native" "$T/cache"
-printf '#!/bin/sh\nexec "%s/bin/clang" --sysroot="%s/share/wasi-sysroot" "$@"\n' "$W" "$W" > "$T/cc"
-chmod 755 "$T/cc"
+# On Windows the clang itself: the tool starts the C compiler through
+# cmd.exe, which runs no shell script, and the clang.cfg beside it names
+# the same sysroot (the short spelling survives a space in the path)
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*) WASI_CC=$(cygpath -ms "$W/bin/clang.exe") ;;
+  *) printf '#!/bin/sh\nexec "%s/bin/clang" --sysroot="%s/share/wasi-sysroot" "$@"\n' "$W" "$W" > "$T/cc"
+     chmod 755 "$T/cc"; WASI_CC="$T/cc" ;;
+esac
 pass=0; fail=0; failures=()
 check() { if eval "$2"; then pass=$((pass+1)); else fail=$((fail+1)); failures+=("$1"); fi; }
 
@@ -48,7 +54,7 @@ for src in tests/card/*.scaly; do
   names+=("$name")
   SCALY_CACHE="$T/cache" "$TOOL" build "$src" -o "$T/native/$name" > "$T/native/$name.build" 2>&1
   check "$name builds natively" '[ -x "$T/native/$name" ]'
-  SCALY_CC="$T/cc" SCALY_CACHE="$T/cache" "$TOOL" build --target wasm32-wasip1 --gpu "$src" -o "$T/site/$name.wasm" > "$T/site/$name.build" 2>&1
+  SCALY_CC="$WASI_CC" SCALY_CACHE="$T/cache" "$TOOL" build --target wasm32-wasip1 --gpu "$src" -o "$T/site/$name.wasm" > "$T/site/$name.build" 2>&1
   check "$name builds for wasm32 with --gpu" '[ -f "$T/site/$name.wasm" ]' || tail -3 "$T/site/$name.build"
 done
 printf '%s\n' "${names[@]}" | python3 -c 'import json,sys; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))' > "$T/site/programs.json"

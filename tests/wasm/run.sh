@@ -111,9 +111,15 @@ fi
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 # the tool's C compiler: the wasi-sdk's clang over its sysroot
-printf '#!/bin/sh\nexec "%s/bin/clang" --sysroot="%s/share/wasi-sysroot" "$@"\n' "$wasi" "$wasi" > "$WORK/cc"
-chmod 755 "$WORK/cc"
-export SCALY_CC="$WORK/cc" SCALY_CACHE="$WORK/cache"
+# On Windows the clang itself: the tool starts the C compiler through
+# cmd.exe, which runs no shell script, and the clang.cfg beside it names
+# the same sysroot (the short spelling survives a space in the path)
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*) WASI_CC=$(cygpath -ms "$wasi/bin/clang.exe") ;;
+  *) printf '#!/bin/sh\nexec "%s/bin/clang" --sysroot="%s/share/wasi-sysroot" "$@"\n' "$wasi" "$wasi" > "$WORK/cc"
+     chmod 755 "$WORK/cc"; WASI_CC="$WORK/cc" ;;
+esac
+export SCALY_CC="$WASI_CC" SCALY_CACHE="$WORK/cache"
 JOBS=${REGRESS_JOBS:-$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)}
 PY=$(command -v python3 || command -v python) || { echo "wasm: no python3" >&2; exit 2; }
 

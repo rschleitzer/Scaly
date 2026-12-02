@@ -29,9 +29,15 @@ WEB="packages/scaly/$(tools/version.sh scaly)/web"
 mkdir -p "$OUT"
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
-printf '#!/bin/sh\nexec "%s/bin/clang" --sysroot="%s/share/wasi-sysroot" "$@"\n' "$W" "$W" > "$WORK/cc"
-chmod 755 "$WORK/cc"
-SCALY_CC="$WORK/cc" SCALY_CACHE="${SCALY_CACHE:-$WORK/cache}" \
+# On Windows the clang itself: the tool starts the C compiler through
+# cmd.exe, which runs no shell script, and the clang.cfg beside it names
+# the same sysroot (the short spelling survives a space in the path)
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*) WASI_CC=$(cygpath -ms "$W/bin/clang.exe") ;;
+  *) printf '#!/bin/sh\nexec "%s/bin/clang" --sysroot="%s/share/wasi-sysroot" "$@"\n' "$W" "$W" > "$WORK/cc"
+     chmod 755 "$WORK/cc"; WASI_CC="$WORK/cc" ;;
+esac
+SCALY_CC="$WASI_CC" SCALY_CACHE="${SCALY_CACHE:-$WORK/cache}" \
   "$TOOL" build --release --target wasm32-wasip1-threads "$HERE/field.scaly" -o "$OUT/field.wasm"
 cp "$HERE/index.html" "$HERE/runner.mjs" "$HERE/field.scaly" "$OUT/"
 cp "$WEB/wasi.mjs" "$WEB/threads.mjs" "$WEB/thread.mjs" "$OUT/"
