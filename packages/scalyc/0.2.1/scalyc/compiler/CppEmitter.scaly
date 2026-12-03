@@ -14,6 +14,14 @@
 ;     division, a remainder, a right shift and a comparison take the left
 ;     operand's signedness. Every arithmetic wraps (the LLVM emitter writes no
 ;     `nsw`), so the C++ is built with -fwrapv.
+;     The operands of ONE expression are evaluated from left to right, as the
+;     LLVM emitter evaluates them. C++ leaves the order of a call's arguments
+;     and of an operator's operands to its compiler (GCC on x86-64 takes the
+;     right one first, clang and GCC on arm64 the left one), so wherever the
+;     order can be SEEN -- an operand does something, and another one before
+;     or after it reads or does something too -- the earlier ones are
+;     evaluated ahead of the expression, each into a temporary, in a
+;     statement expression (effect#, ahead#, kept#).
 ;   * READABLE: one C++ function per planned routine, under a name read off
 ;     its symbol (Planner_lookup_method), with the Scaly symbol as its link
 ;     name (`asm("...")`, a GNU extension gcc and clang share), so overloads
@@ -4271,15 +4279,160 @@ define CppEmitter
         var kinds this.kinds_of(c.mangled_name)
         if kinds.starts_with("F")
             kinds := kinds.substring(1, kinds.get_length() - 1)
-        let args this.arguments_to(c.args, kinds, c.mangled_name, 0)
+        var pre StringBuilder()
+        let args this.arguments_to(&pre, c.args, kinds, c.mangled_name, 0)
+        var text "`callee`(`args`)"
         if c.requires_page_param
         {
             let frame this.frame_for(c.life)
             if args.get_length() = 0
-                return "`callee`(`frame`)"
-            return "`callee`(`frame`, `args`)"
+                text := "`callee`(`frame`)"
+            else
+                text := "`callee`(`frame`, `args`)"
         }
-        "`callee`(`args`)"
+        if pre.get_length() > 0
+            return "({ `pre.to_string()``text`; })"
+        text
+    }
+
+    ; ------------------------------------------------------------------
+    ; The order of evaluation (the head of this file: EXACT)
+    ; ------------------------------------------------------------------
+
+    ; What evaluating an operand has to do with the operands beside it:
+    ;   0  nothing -- a constant, a let or a parameter, a record named (it
+    ;      is passed by its address, which nothing changes);
+    ;   1  it READS what something done may have changed -- the value of a
+    ;      mutable local or of a global, a member's value, a pointer followed;
+    ;   2  it DOES something -- a call, a construction, a block.
+    function effect(op: PlannedOperand) returns size_t
+    {
+        var k CppEmitter.effect_of(op.expr)
+        if k < 1 and op.member_access <> null and op.member_access.length > 0
+        {
+            ; a member's value is read, and so is a pointer on the way to a
+            ; member; the place of a record inside a record is arithmetic
+            var n: size_t 0
+            for m in op.member_access
+            {
+                n := n + 1
+                if m.is_union_value
+                    k := 1
+                else if n < op.member_access.length
+                {
+                    if CppEmitter.is_pointer_type(m.result_type)
+                        k := 1
+                }
+                else if CppEmitter.is_record(m.result_type) = false
+                    k := 1
+            }
+        }
+        k
+    }
+
+    function effect_of(e: PlannedExpression) returns size_t
+    {
+        choose e
+            when c: Constant
+                return 0
+            when v: Variable
+            {
+                if v.is_mutable and CppEmitter.is_record(v.variable_type) = false
+                    return 1
+                return 0
+            }
+            when g: GlobalRef
+            {
+                if CppEmitter.is_record(g.global_type)
+                    return 0
+                return 1
+            }
+            when s: SizeOf
+                return 0
+            when al: AlignOf
+                return 0
+            when fr: FunctionRef
+                return 0
+            when a: As
+            {
+                if a.value = null
+                    return 0
+                return CppEmitter.effect(*a.value)
+            }
+            when test: Is
+            {
+                ; the tag is read
+                if test.value = null
+                    return 0
+                let k CppEmitter.effect(*test.value)
+                if k < 1
+                    return 1
+                return k
+            }
+            when c: Call
+            {
+                ; an operator is what its operands are; `*` reads
+                if c.is_intrinsic and c.is_operator and c.is_indirect = false and c.args <> null
+                {
+                    var k: size_t 0
+                    if c.name = "*"
+                        k := 1
+                    for a in c.args
+                    {
+                        let ka CppEmitter.effect(a)
+                        if ka > k
+                            k := ka
+                    }
+                    return k
+                }
+                return 2
+            }
+            else
+                return 2
+        2
+    }
+
+    ; How many of the operands `args` from `from` on go ahead of their
+    ; expression (kept#), counted from `from`: those before the last one
+    ; that does something, and that one too where an operand after it
+    ; reads. Of them, the ones that read or do something are kept; an
+    ; operand that has nothing to do with the others stays where it is.
+    function ahead(args: ref[Vector[PlannedOperand]]?, from: size_t) returns size_t
+    {
+        if args = null
+            return 0
+        var last: size_t 0
+        var n: size_t 0
+        for a in args
+        {
+            n := n + 1
+            if n > from and CppEmitter.effect(a) = 2
+                last := n - from
+        }
+        if last = 0
+            return 0
+        n := 0
+        for a in args
+        {
+            n := n + 1
+            if n > from + last and CppEmitter.effect(a) >= 1
+                return last
+        }
+        last - 1
+    }
+
+    ; The operand whose C++ text is `text`, evaluated ahead: a temporary
+    ; declared in `pre`, and its name. A record by reference -- it is passed
+    ; by reference anyway, and one a call answered lives as long as the
+    ; statement expression --, anything else by value: what it was THEN.
+    procedure kept(mutable this, mutable pre: ref[StringBuilder], a: PlannedOperand, text: String) returns String
+    {
+        let t this.temp()
+        if CppEmitter.is_record(this.cpp_type(a))
+            pre.append "auto&& `t` = `text`; "
+        else
+            pre.append "auto `t` = `text`; "
+        t
     }
 
     ; ------------------------------------------------------------------
@@ -4477,6 +4630,8 @@ define CppEmitter
         let callee this.operand(all[0])
         var types StringBuilder()
         var values StringBuilder()
+        var pre StringBuilder()
+        let held_ahead CppEmitter.ahead(c.args, 1)
         var k: size_t 1
         while k < all.length
         {
@@ -4487,11 +4642,27 @@ define CppEmitter
                 values.append ", "
             }
             types.append(CppEmitter.ctype(this.cpp_type(a)))
-            values.append(this.operand(a))
+            var value this.operand(a)
+            if k <= held_ahead and CppEmitter.effect(a) >= 1
+                value := this.kept(&pre, a, value)
+            values.append value
             k := k + 1
         }
+        if pre.get_length() > 0
+        {
+            ; the callee is evaluated before any of them (C++17), and it is
+            ; a value held: nothing ahead changes it
+            let inner this.indirect_text(c, callee, types.to_string(), values.to_string())
+            return "({ `pre.to_string()``inner`; })"
+        }
+        this.indirect_text(c, callee, types.to_string(), values.to_string())
+    }
+
+    procedure indirect_text(mutable this, c: PlannedCall, callee: String, types: String, values: String) returns String
+    {
+        let all (*c.args)
         if c.name = "__jit_indirect"
-            return "((int64_t(*)(`types.to_string()`))(`callee`))(`values.to_string()`)"
+            return "((int64_t(*)(`types`))(`callee`))(`values`)"
         ; a closure: the record's first word is its thunk, which takes the
         ; record before the arguments (a record argument by reference)
         var ptypes StringBuilder()
@@ -4507,7 +4678,7 @@ define CppEmitter
         }
         var rest String()
         if values.get_length() > 0
-            rest := ", `values.to_string()`"
+            rest := ", `values`"
         let rt CppEmitter.ctype(c.result_type)
         "((`rt`(*)(`ptypes.to_string()`))(*(void**)(`callee`)))((void*)(`callee`)`rest`)"
     }
@@ -4523,13 +4694,34 @@ define CppEmitter
         if c.args = null or c.args.length = 0
             return String()
         let all (*c.args)
-        let a0 this.operand(all[0])
+        var pre StringBuilder()
+        let held_ahead CppEmitter.ahead(c.args, 0)
+        var a0 this.operand(all[0])
+        if held_ahead > 0 and CppEmitter.effect(all[0]) >= 1
+            a0 := this.kept(&pre, all[0], a0)
         var a1 String()
         if all.length > 1
+        {
             a1 := this.operand(all[1])
+            if held_ahead > 1 and CppEmitter.effect(all[1]) >= 1
+                a1 := this.kept(&pre, all[1], a1)
+        }
         var a2 String()
         if all.length > 2
+        {
             a2 := this.operand(all[2])
+            if held_ahead > 2 and CppEmitter.effect(all[2]) >= 1
+                a2 := this.kept(&pre, all[2], a2)
+        }
+        let text this.lowered_text(c, a0, a1, a2)
+        if pre.get_length() > 0 and text.get_length() > 0
+            return "({ `pre.to_string()``text`; })"
+        text
+    }
+
+    procedure lowered_text(mutable this, c: PlannedCall, a0: String, a1: String, a2: String) returns String
+    {
+        let m c.mangled_name
         let rt CppEmitter.ctype(c.result_type)
         match m
             case "scaly_atomic_load_u64"
@@ -4598,16 +4790,23 @@ define CppEmitter
             if c.result_type.name = "f32"
                 suffix := String("f")
             var sb StringBuilder()
+            var pre StringBuilder()
+            let held_ahead CppEmitter.ahead(c.args, 0)
             sb.append "__builtin_`builtin``suffix`("
             var i: size_t 0
             while i < all.length
             {
                 if i > 0
                     sb.append ", "
-                sb.append(this.operand(all[i]))
+                var value this.operand(all[i])
+                if i < held_ahead and CppEmitter.effect(all[i]) >= 1
+                    value := this.kept(&pre, all[i], value)
+                sb.append value
                 i := i + 1
             }
             sb.append ")"
+            if pre.get_length() > 0
+                return "({ `pre.to_string()``sb.to_string()`; })"
             return sb.to_string()
         }
         this.untranslated("intrinsic `c.name`")
@@ -4685,7 +4884,8 @@ define CppEmitter
         var rest String()
         if kinds.get_length() > 0
             rest := kinds.substring(1, kinds.get_length() - 1)
-        let args this.arguments_to(c.args, rest, c.mangled_name, 1)
+        var pre StringBuilder()
+        let args this.arguments_to(&pre, c.args, rest, c.mangled_name, 1)
         var sb StringBuilder()
         sb.append "`callee`("
         if c.requires_page_param
@@ -4694,25 +4894,25 @@ define CppEmitter
         if args.get_length() > 0
             sb.append ", `args`"
         sb.append(")" as char)
+        if pre.get_length() > 0
+            return "({ `pre.to_string()``sb.to_string()`; })"
         sb.to_string()
     }
 
     ; The arguments of a call, each as its parameter takes it (`kinds`, from
-    ; parameter_kinds#; empty where the callee is not declared here).
-    procedure arguments(mutable this, args: ref[Vector[PlannedOperand]]?, kinds: String) returns String
-    {
-        this.arguments_to(args, kinds, String(), 0)
-    }
-
-    ; ... with the callee's symbol: a pointer argument of another C++ type
+    ; parameter_kinds#; empty where the callee is not declared here), with
+    ; the callee's symbol: a pointer argument of another C++ type
     ; than its parameter is cast to it (a C function declared twice in two
     ; modules' words, `pointer[u8]` against `pointer[const_char]`). `first`
-    ; is the parameter the first argument fills.
-    procedure arguments_to(mutable this, args: ref[Vector[PlannedOperand]]?, kinds: String, callee: String, first_param: size_t) returns String
+    ; is the parameter the first argument fills. The arguments that are
+    ; evaluated ahead of the call (ahead#) are declared in `pre`, which the
+    ; caller puts before the call in a statement expression.
+    procedure arguments_to(mutable this, mutable pre: ref[StringBuilder], args: ref[Vector[PlannedOperand]]?, kinds: String, callee: String, first_param: size_t) returns String
     {
         var sb StringBuilder()
         if args = null
             return sb.to_string()
+        let held_ahead CppEmitter.ahead(args, 0)
         var first true
         var k: size_t 0
         for a in args
@@ -4720,7 +4920,9 @@ define CppEmitter
             if first = false
                 sb.append ", "
             first := false
-            let text this.operand(a)
+            var text this.operand(a)
+            if k < held_ahead and CppEmitter.effect(a) >= 1
+                text := this.kept(&pre, a, text)
             let at this.cpp_type(a)
             var kind: u8 0x56      ; V
             if k < kinds.get_length()
@@ -4831,8 +5033,23 @@ define CppEmitter
     {
         let l this.operand(a)
         let r this.operand(b)
-        let lt a.result_type
-        let rt b.result_type
+        ; the left operand ahead of the right one where the order can be
+        ; seen (effect#); `and` and `or` take the left one first in C++ too
+        let ea CppEmitter.effect(a)
+        let eb CppEmitter.effect(b)
+        let left_first name = "and" or name = "&&" or name = "or" or name = "||"
+        if left_first = false and ((eb = 2 and ea >= 1) or (ea = 2 and eb >= 1))
+        {
+            var pre StringBuilder()
+            let held this.kept(&pre, a, l)
+            let text this.binary_text(name, held, r, a.result_type, b.result_type)
+            return "({ `pre.to_string()``text`; })"
+        }
+        this.binary_text(name, l, r, a.result_type, b.result_type)
+    }
+
+    procedure binary_text(mutable this, name: String, l: String, r: String, lt: PlannedType, rt: PlannedType) returns String
+    {
         if CppEmitter.is_pointer_type(lt) and CppEmitter.int_width(rt.name) > 1 and (name = "+" or name = "-")
         {
             let inner CppEmitter.first_generic(lt)
