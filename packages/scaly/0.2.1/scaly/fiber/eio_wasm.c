@@ -525,18 +525,47 @@ int scaly_eio_ncpu(void)
 /* A thread is wasi-libc's pthread: the host starts it as a new instance of
  * this module over the same memory (wasi.thread-spawn). Its stack is taken
  * from the heap -- 8 MB unless the caller asks for a size, the main thread's
- * stack (the link's stack-size). Rule (a). */
+ * stack (the link's stack-size). Rule (a).
+ *
+ * Every thread but the program's own comes through here, and knows it
+ * (scaly_wasm_spawned): where a thread ends the program, what follows is not
+ * what follows where the program ends itself (scaly_thread_ended, below). */
+static _Thread_local int scaly_wasm_spawned = 0;
+
+struct scaly_wasm_start
+{
+    void* (*run)(void*);
+    void* arg;
+};
+
+static void* scaly_wasm_thread_main(void* given)
+{
+    struct scaly_wasm_start s = *(struct scaly_wasm_start*)given;
+    free(given);
+    scaly_wasm_spawned = 1;
+    return s.run(s.arg);
+}
+
 int scaly_thread_spawn_sized(unsigned long long* thread, void* start, void* arg, unsigned long long stack_size)
 {
     pthread_attr_t attr;
     pthread_t t;
-    if (pthread_attr_init(&attr) != 0)
+    struct scaly_wasm_start* s = (struct scaly_wasm_start*)malloc(sizeof *s);
+    if (!s)
         return -1;
+    s->run = (void* (*)(void*))start;
+    s->arg = arg;
+    if (pthread_attr_init(&attr) != 0) {
+        free(s);
+        return -1;
+    }
     pthread_attr_setstacksize(&attr, (size_t)(stack_size ? stack_size : 8u << 20));
-    int rc = pthread_create(&t, &attr, (void* (*)(void*))start, arg);
+    int rc = pthread_create(&t, &attr, scaly_wasm_thread_main, s);
     pthread_attr_destroy(&attr);
-    if (rc != 0)
+    if (rc != 0) {
+        free(s);
         return -1;
+    }
     *thread = (unsigned long long)(unsigned long)t;
     return 0;
 }
@@ -572,7 +601,7 @@ static pthread_mutex_t scaly_wasm_pipes_lock = PTHREAD_MUTEX_INITIALIZER;
  * a few runs of a program with parallel loops, and Safari kept such
  * workers spinning after the page was gone (2026-11-17). Rule (a): only
  * this target's host runs a program again in its memory. */
-static void scaly_wasm_pipes_end(void)
+static void scaly_wasm_pipes_close(void)
 {
     for (int i = 0; i < SCALY_PIPES; i++) {
         struct scaly_wasm_pipe* p = scaly_wasm_pipes[i];
@@ -583,6 +612,37 @@ static void scaly_wasm_pipes_end(void)
         pthread_cond_broadcast(&p->changed);
         pthread_mutex_unlock(&p->lock);
     }
+}
+
+/* Where a THREAD ends the program -- a fault no catch point took, in a
+ * round of a parallel loop: exit(15) -- its exit ends its own instance
+ * only, and the program's thread is waiting for the round (TaskGroup.wait).
+ * Closing the pipes from the thread's exit woke it to a pipe that answered
+ * its end, which the wait takes for a failure of the pipe: the program then
+ * ended a second time, with 112, and its host heard two statuses -- the
+ * first to arrive was the program's (1 run in 30 said 112, 2026-12-03).
+ * So a thread's exit leaves the pipes, and its host says what happened,
+ * WITH the status (scaly_thread_ended, which thread.mjs calls in the
+ * thread's instance before it tells the coordinator): the status is kept
+ * first, the pipes are closed then, and the program's thread, woken by
+ * that, ends with the status the thread ended with
+ * (scaly_wasm_pipe_read). Whichever the host hears first, it hears the
+ * same. 0: no thread ended the program; else its status and one. */
+static int scaly_wasm_thread_exit = 0;
+
+static void scaly_wasm_pipes_end(void)
+{
+    if (scaly_wasm_spawned)
+        return;
+    scaly_wasm_pipes_close();
+}
+
+__attribute__((export_name("scaly_thread_ended")))
+void scaly_thread_ended(int status)
+{
+    int none = 0;
+    __atomic_compare_exchange_n(&scaly_wasm_thread_exit, &none, status + 1, 0, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST);
+    scaly_wasm_pipes_close();
 }
 static int scaly_wasm_pipes_ending = 0;
 
@@ -646,6 +706,16 @@ static long long scaly_wasm_pipe_read(int fd, void* buf, unsigned long long coun
     pthread_mutex_lock(&p->lock);
     while (p->count == 0 && !p->closed_write)
         pthread_cond_wait(&p->changed, &p->lock);
+    /* the program's thread, where one of its threads ended the program
+     * meanwhile: it ends with that thread's status (scaly_thread_ended).
+     * A thread goes on to read the end of its pipe, and returns. */
+    if (!scaly_wasm_spawned) {
+        int ended = __atomic_load_n(&scaly_wasm_thread_exit, __ATOMIC_SEQ_CST);
+        if (ended) {
+            pthread_mutex_unlock(&p->lock);
+            exit(ended - 1);
+        }
+    }
     unsigned long long n = 0;
     while (n < count && p->count > 0) {
         ((unsigned char*)buf)[n++] = p->bytes[p->head];

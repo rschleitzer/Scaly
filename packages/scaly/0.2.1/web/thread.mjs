@@ -45,12 +45,21 @@ listen(async ({ module, memory, counter, tid, arg, env, net }) => {
       throw new Error(`a thread of this program named the file ${wasi.string_at(a[k] >>> 0, a[k + 1] >>> 0)}: in this host only the program's main thread has its files`);
     },
   });
-  let status;
+  let status, instance;
   try {
-    status = wasi.thread_start(await WebAssembly.instantiate(module, imports), tid, arg);
+    instance = await WebAssembly.instantiate(module, imports);
+    status = wasi.thread_start(instance, tid, arg);
   } catch (e) {
     post({ type: 'scaly-thread-crash', text: String(e && e.stack || e) });
     return;
+  }
+  // This thread ended the program: the program hears it WITH the status,
+  // before anything wakes its own thread (eio_wasm.c, scaly_thread_ended) --
+  // that one then ends with the same status, and the coordinator hears one
+  // status whichever of the two it hears first. A module built before the
+  // routine was there has none.
+  if (status !== null) {
+    try { instance.exports.scaly_thread_ended?.(status); } catch { /* the status below stands */ }
   }
   post(status === null ? { type: 'scaly-thread-done' } : { type: 'scaly-thread-exit', status });
 });

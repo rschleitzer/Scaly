@@ -243,6 +243,20 @@ for n in $THREADED; do
   fi
   run_threaded "$n" "$WORK/t_$n.wasm"
 done
+# A thread that ends the program: its status is the program's, EVERY time.
+# The program's own thread, woken by the thread's end, ended with a status of
+# its own, and its host heard that one first in 1 run of 30 (eio_wasm.c,
+# scaly_thread_ended) -- one run says little of a race, so thirty more.
+if [ -f "$WORK/t_parfor_fault_fatal.wasm" ]; then
+  other=0
+  for ((i = 0; i < 30; i++)); do
+    SCALY_WORKERS=4 "$NODE" --no-warnings "$PAGE" "$WORK/t_parfor_fault_fatal.wasm" > /dev/null 2>&1
+    [ $? = 15 ] || other=$((other+1))
+  done
+  if [ $other = 0 ]; then pass=$((pass+1)); else
+    fail=$((fail+1)); failures+=("parfor_fault_fatal($other of 30 more runs ended with another status than its thread's)")
+  fi
+fi
 echo "wasm (threads): fixtures $pass PASS, $fail FAIL${WASM_DEFER:+, $deferred deferred to run alone} ${failures[*]}"
 [ $fail -eq 0 ] || failed=1
 SCALY_WORKERS=4 REGRESS_TARGET=$TT REGRESS_RUN="$RUN" REGRESS_SKIP=tests/wasm/skip REGRESS_NAME="wasm (threads): regress" \
