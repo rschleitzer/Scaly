@@ -3917,7 +3917,7 @@ __attribute__((weak)) Page* Page_allocate_page()
         b->prev = (HeapBucketHeader*)(nullptr);
     }
     bucket_unlock(b);
-    uint64_t page_addr = ((((uint64_t)(b))) + ((((uint64_t)(((slot + (int32_t)1ULL))))) * 4096ULL));
+    uint64_t page_addr = ({ auto scaly_t1 = (((uint64_t)(b))); (scaly_t1 + ((((uint64_t)(((slot + (int32_t)1ULL))))) * 4096ULL)); });
     Page* page = ((Page*)(page_addr));
     reset_page(page);
     PageStatistics* st = page_statistics;
@@ -3936,8 +3936,8 @@ __attribute__((weak)) void Page_release_page(Page* p)
     {
         if (((st) != (nullptr)))
         {
-            ((uint64_t)__atomic_fetch_add((uint64_t*)((&(st->bytes_held))), (uint64_t)(((((uint64_t)(0LL))) - (((uint64_t)(Page_oversized_size(p)))))), __ATOMIC_SEQ_CST));
-            ((uint64_t)__atomic_fetch_add((uint64_t*)((&(st->live))), (uint64_t)(((((uint64_t)(0LL))) - (((uint64_t)(((Page_oversized_size(p) - ((uint64_t)sizeof(Page))))))))), __ATOMIC_SEQ_CST));
+            ({ auto scaly_t1 = (&(st->bytes_held)); ((uint64_t)__atomic_fetch_add((uint64_t*)(scaly_t1), (uint64_t)(({ auto scaly_t2 = (((uint64_t)(0LL))); (scaly_t2 - (((uint64_t)(Page_oversized_size(p))))); })), __ATOMIC_SEQ_CST)); });
+            ({ auto scaly_t3 = (&(st->live)); ((uint64_t)__atomic_fetch_add((uint64_t*)(scaly_t3), (uint64_t)(({ auto scaly_t4 = (((uint64_t)(0LL))); (scaly_t4 - (((uint64_t)(((Page_oversized_size(p) - ((uint64_t)sizeof(Page)))))))); })), __ATOMIC_SEQ_CST)); });
         }
         if (page_poison)
         {
@@ -3960,18 +3960,18 @@ __attribute__((weak)) void Page_release_page(Page* p)
     }
     if (((st) != (nullptr)))
     {
-        ((uint64_t)__atomic_fetch_add((uint64_t*)((&(st->bytes_held))), (uint64_t)(((((uint64_t)(0LL))) - (((uint64_t)(4096ULL))))), __ATOMIC_SEQ_CST));
-        ((uint64_t)__atomic_fetch_add((uint64_t*)((&(st->live))), (uint64_t)(((((uint64_t)(0LL))) - (((uint64_t)((((((uint64_t)(p->next_object))) - (((((uint64_t)(p))) + ((uint64_t)sizeof(Page))))))))))), __ATOMIC_SEQ_CST));
+        ({ auto scaly_t5 = (&(st->bytes_held)); ((uint64_t)__atomic_fetch_add((uint64_t*)(scaly_t5), (uint64_t)(({ auto scaly_t6 = (((uint64_t)(0LL))); (scaly_t6 - (((uint64_t)(4096ULL)))); })), __ATOMIC_SEQ_CST)); });
+        ({ auto scaly_t7 = (&(st->live)); ((uint64_t)__atomic_fetch_add((uint64_t*)(scaly_t7), (uint64_t)(({ auto scaly_t9 = (((uint64_t)(0LL))); (scaly_t9 - (((uint64_t)((({ auto scaly_t8 = (((uint64_t)(p->next_object))); (scaly_t8 - (((((uint64_t)(p))) + ((uint64_t)sizeof(Page))))); })))))); })), __ATOMIC_SEQ_CST)); });
     }
     HeapBucketHeader* b = heap_bucket_of(p);
-    uint64_t slot = ((((((((uint64_t)(p))) - (((uint64_t)(b))))) / 4096ULL)) - 1ULL);
+    uint64_t slot = ((((({ auto scaly_t10 = (((uint64_t)(p))); (scaly_t10 - (((uint64_t)(b)))); })) / 4096ULL)) - 1ULL);
     if (page_poison)
     {
         memset(((void*)(p)), (int32_t)221ULL, ((size_t)(4096ULL)));
     }
     bucket_lock(b);
     bool was_full = (b->bitmap == 0ULL);
-    b->bitmap = (b->bitmap | (uint64_t)(((int64_t)((int64_t)(1LL) << (uint64_t)(slot)))));
+    b->bitmap = ({ auto scaly_t11 = b->bitmap; (scaly_t11 | (uint64_t)(((int64_t)((int64_t)(1LL) << (uint64_t)(slot))))); });
     if (was_full)
     {
         b->next = heap_head;
@@ -4151,7 +4151,7 @@ __attribute__((weak)) void* Page_allocate(Page& scaly_self, uint64_t size, uint6
         scaly_eputnl();
         exit((int32_t)19ULL);
     }
-    uint64_t aligned_location = ((((location + align) - 1ULL)) & (((uint64_t)(~((align - 1ULL))))));
+    uint64_t aligned_location = ({ auto scaly_t1 = (((location + align) - 1ULL)); (scaly_t1 & (((uint64_t)(~((align - 1ULL)))))); });
     uint64_t location_after_page = (((uint64_t)(this_)) + 4096ULL);
     uint64_t capacity = (location_after_page - aligned_location);
     if ((capacity < size))
@@ -4171,8 +4171,8 @@ __attribute__((weak)) void* Page_allocate(Page& scaly_self, uint64_t size, uint6
             tail = first;
         }
         uint64_t serve_location = ((uint64_t)(tail->next_object));
-        uint64_t serve_aligned = ((((serve_location + align) - 1ULL)) & (((uint64_t)(~((align - 1ULL))))));
-        if (((((((uint64_t)(tail)) + 4096ULL)) - serve_aligned) < size))
+        uint64_t serve_aligned = ({ auto scaly_t2 = (((serve_location + align) - 1ULL)); (scaly_t2 & (((uint64_t)(~((align - 1ULL)))))); });
+        if ((({ auto scaly_t3 = ((((uint64_t)(tail)) + 4096ULL)); (scaly_t3 - serve_aligned); }) < size))
         {
             Page* fresh = Page_allocate_page();
             fresh->region = head;
@@ -4180,11 +4180,11 @@ __attribute__((weak)) void* Page_allocate(Page& scaly_self, uint64_t size, uint6
             head->current_page = fresh;
             tail = fresh;
             serve_location = ((uint64_t)(fresh->next_object));
-            serve_aligned = ((((serve_location + align) - 1ULL)) & (((uint64_t)(~((align - 1ULL))))));
+            serve_aligned = ({ auto scaly_t4 = (((serve_location + align) - 1ULL)); (scaly_t4 & (((uint64_t)(~((align - 1ULL)))))); });
         }
         if (((st) != (nullptr)))
         {
-            ((uint64_t)__atomic_fetch_add((uint64_t*)((&(st->live))), (uint64_t)(((uint64_t)(((((serve_aligned + size)) - serve_location))))), __ATOMIC_SEQ_CST));
+            ({ auto scaly_t5 = (&(st->live)); ((uint64_t)__atomic_fetch_add((uint64_t*)(scaly_t5), (uint64_t)(((uint64_t)((({ auto scaly_t6 = ((serve_aligned + size)); (scaly_t6 - serve_location); }))))), __ATOMIC_SEQ_CST)); });
         }
         tail->next_object = ((void*)(((serve_aligned + size))));
         return ((void*)(serve_aligned));
@@ -4192,7 +4192,7 @@ __attribute__((weak)) void* Page_allocate(Page& scaly_self, uint64_t size, uint6
     uint64_t next_location = (aligned_location + size);
     if (((st) != (nullptr)))
     {
-        ((uint64_t)__atomic_fetch_add((uint64_t*)((&(st->live))), (uint64_t)(((uint64_t)(((next_location - location))))), __ATOMIC_SEQ_CST));
+        ({ auto scaly_t7 = (&(st->live)); ((uint64_t)__atomic_fetch_add((uint64_t*)(scaly_t7), (uint64_t)(((uint64_t)(((next_location - location))))), __ATOMIC_SEQ_CST)); });
     }
     this_->next_object = ((void*)(next_location));
     return ((void*)(aligned_location));
@@ -4203,7 +4203,7 @@ __attribute__((weak)) void* Page_allocate_oversized(Page& scaly_self, uint64_t s
 {
     Page* this_ = &scaly_self;
     uint64_t start = Page_object_start(align);
-    uint64_t rounded = (((((start + size) + 4096ULL) - 1ULL)) & (((uint64_t)(~((4096ULL - 1ULL))))));
+    uint64_t rounded = ({ auto scaly_t1 = ((((start + size) + 4096ULL) - 1ULL)); (scaly_t1 & (((uint64_t)(~((4096ULL - 1ULL)))))); });
     void* address = nullptr;
     Page* before = (Page*)(nullptr);
     Page* kept = oversized_kept;
@@ -4241,7 +4241,7 @@ __attribute__((weak)) void* Page_allocate_oversized(Page& scaly_self, uint64_t s
     if (((st) != (nullptr)))
     {
         ((uint64_t)__atomic_fetch_add((uint64_t*)((&(st->bytes_held))), (uint64_t)(((uint64_t)(rounded))), __ATOMIC_SEQ_CST));
-        ((uint64_t)__atomic_fetch_add((uint64_t*)((&(st->live))), (uint64_t)(((uint64_t)(((rounded - ((uint64_t)sizeof(Page))))))), __ATOMIC_SEQ_CST));
+        ({ auto scaly_t2 = (&(st->live)); ((uint64_t)__atomic_fetch_add((uint64_t*)(scaly_t2), (uint64_t)(((uint64_t)(((rounded - ((uint64_t)sizeof(Page))))))), __ATOMIC_SEQ_CST)); });
     }
     Page* page = ((Page*)(address));
     page->next_object = nullptr;
@@ -4269,7 +4269,7 @@ __attribute__((weak)) bool Page_fits_fresh_page(uint64_t size, uint64_t align)
 // packages/scaly/0.2.1/scaly/memory/Page.scaly
 __attribute__((weak)) uint64_t Page_object_start(uint64_t align)
 {
-    return ((((((uint64_t)sizeof(Page)) + align) - 1ULL)) & (((uint64_t)(~((align - 1ULL))))));
+    return ({ auto scaly_t2 = (((((uint64_t)sizeof(Page)) + align) - 1ULL)); (scaly_t2 & (((uint64_t)(~((align - 1ULL)))))); });
 }
 
 // packages/scaly/0.2.1/scaly/memory/Page.scaly
@@ -4285,7 +4285,7 @@ __attribute__((weak)) uint64_t Page_get_capacity(Page& scaly_self, uint64_t alig
 {
     Page* this_ = &scaly_self;
     uint64_t location = ((uint64_t)(this_->next_object));
-    uint64_t aligned_location = ((((location + align) - 1ULL)) & (((uint64_t)(~((align - 1ULL))))));
+    uint64_t aligned_location = ({ auto scaly_t1 = (((location + align) - 1ULL)); (scaly_t1 & (((uint64_t)(~((align - 1ULL)))))); });
     uint64_t location_after_page = (((uint64_t)(this_)) + 4096ULL);
     uint64_t capacity = (location_after_page - aligned_location);
     return capacity;
@@ -4369,11 +4369,11 @@ __attribute__((weak)) bool Page_rewind(Page& scaly_self, Page* mark_page, void* 
     {
         return false;
     }
-    if (((((uint64_t)(mark))) < (((uint64_t)(mark_page)))))
+    if (({ auto scaly_t1 = (((uint64_t)(mark))); (scaly_t1 < (((uint64_t)(mark_page)))); }))
     {
         return false;
     }
-    if (((((uint64_t)(mark))) > (((uint64_t)(now)))))
+    if (({ auto scaly_t2 = (((uint64_t)(mark))); (scaly_t2 > (((uint64_t)(now)))); }))
     {
         return false;
     }
@@ -4396,7 +4396,7 @@ __attribute__((weak)) bool Page_rewind(Page& scaly_self, Page* mark_page, void* 
         pages = (pages + 1LL);
         p = p->next_page;
     }
-    if (((((uint64_t)(now))) == (((uint64_t)(mark)))))
+    if (({ auto scaly_t3 = (((uint64_t)(now))); (scaly_t3 == (((uint64_t)(mark)))); }))
     {
         if ((pages == 0LL))
         {
@@ -4411,7 +4411,7 @@ __attribute__((weak)) bool Page_rewind(Page& scaly_self, Page* mark_page, void* 
         q = following;
     }
     mark_page->next_page = (Page*)(nullptr);
-    if (((((uint64_t)(mark_page))) == (((uint64_t)(this_)))))
+    if (({ auto scaly_t4 = (((uint64_t)(mark_page))); (scaly_t4 == (((uint64_t)(this_)))); }))
     {
         this_->current_page = (Page*)(nullptr);
     }
@@ -4419,9 +4419,9 @@ __attribute__((weak)) bool Page_rewind(Page& scaly_self, Page* mark_page, void* 
     {
         this_->current_page = mark_page;
     }
-    if ((page_poison ? ((((uint64_t)(now))) > (((uint64_t)(mark)))) : false))
+    if ((page_poison ? ({ auto scaly_t5 = (((uint64_t)(now))); (scaly_t5 > (((uint64_t)(mark)))); }) : false))
     {
-        memset(mark, (int32_t)221ULL, ((size_t)(((((uint64_t)(now))) - (((uint64_t)(mark)))))));
+        memset(mark, (int32_t)221ULL, ((size_t)(({ auto scaly_t6 = (((uint64_t)(now))); (scaly_t6 - (((uint64_t)(mark)))); }))));
     }
     mark_page->next_object = mark;
     return true;
@@ -4465,7 +4465,7 @@ __attribute__((weak)) void scaly_eputu(uint64_t n)
     while ((val > 0ULL))
     {
         pos = (pos - 1LL);
-        uint64_t digit = (val - (((val / 10ULL)) * 10ULL));
+        uint64_t digit = ({ auto scaly_t1 = val; (scaly_t1 - (((val / 10ULL)) * 10ULL)); });
         (*(((buf) + (int64_t)(pos)))) = ((uint8_t)((((((int64_t)(digit))) + 48LL))));
         val = (val / 10ULL);
     }
@@ -4493,7 +4493,7 @@ __attribute__((weak)) void scaly_eputi(int64_t n)
     while ((val > 0LL))
     {
         pos = (pos - 1LL);
-        int64_t digit = (val - (((val / 10LL)) * 10LL));
+        int64_t digit = ({ auto scaly_t1 = val; (scaly_t1 - (((val / 10LL)) * 10LL)); });
         (*(((buf) + (int64_t)(pos)))) = ((uint8_t)(((digit + 48LL))));
         val = (val / 10LL);
     }
@@ -4755,7 +4755,7 @@ __attribute__((weak)) void count_bucket_freed()
     PageStatistics* st = page_statistics;
     if (((st) != (nullptr)))
     {
-        ((uint64_t)__atomic_fetch_add((uint64_t*)((&(st->buckets))), (uint64_t)(((((uint64_t)(0LL))) - (((uint64_t)(1LL))))), __ATOMIC_SEQ_CST));
+        ({ auto scaly_t1 = (&(st->buckets)); ((uint64_t)__atomic_fetch_add((uint64_t*)(scaly_t1), (uint64_t)(({ auto scaly_t2 = (((uint64_t)(0LL))); (scaly_t2 - (((uint64_t)(1LL)))); })), __ATOMIC_SEQ_CST)); });
     }
 }
 
@@ -4766,7 +4766,7 @@ __attribute__((weak)) bool release_idle_bucket(HeapBucketHeader* b)
     {
         return false;
     }
-    if ((b->owner != heap_owner_token()))
+    if (({ auto scaly_t1 = b->owner; (scaly_t1 != heap_owner_token()); }))
     {
         return false;
     }
@@ -5007,7 +5007,7 @@ __attribute__((weak)) void scaly_release_root_page(Page* p)
     PageStatistics* st = page_statistics;
     if (((st) != (nullptr)))
     {
-        ((uint64_t)__atomic_fetch_add((uint64_t*)((&(st->live))), (uint64_t)(((((uint64_t)(0LL))) - (((uint64_t)((((((uint64_t)(p->next_object))) - (((((uint64_t)(p))) + ((uint64_t)sizeof(Page))))))))))), __ATOMIC_SEQ_CST));
+        ({ auto scaly_t1 = (&(st->live)); ((uint64_t)__atomic_fetch_add((uint64_t*)(scaly_t1), (uint64_t)(({ auto scaly_t3 = (((uint64_t)(0LL))); (scaly_t3 - (((uint64_t)((({ auto scaly_t2 = (((uint64_t)(p->next_object))); (scaly_t2 - (((((uint64_t)(p))) + ((uint64_t)sizeof(Page))))); })))))); })), __ATOMIC_SEQ_CST)); });
     }
     if (((p) != (stack_top)))
     {
@@ -5222,7 +5222,7 @@ __attribute__((weak)) TraceEntry* scaly_trace_find_or_add(scaly_frame* scaly_rp,
         }
         i = (i + 1LL);
     }
-    if ((trace_count >= (((int64_t)(8192ULL)))))
+    if (({ auto scaly_t1 = trace_count; (scaly_t1 >= (((int64_t)(8192ULL)))); }))
     {
         return ((TraceEntry*)(nullptr));
     }
@@ -5359,7 +5359,7 @@ __attribute__((weak)) TraceEntry* scaly_heap_trace_find_or_add(scaly_frame* scal
         }
         i = (i + 1LL);
     }
-    if ((hdr->count >= (((int64_t)(8192ULL)))))
+    if (({ auto scaly_t1 = hdr->count; (scaly_t1 >= (((int64_t)(8192ULL)))); }))
     {
         return ((TraceEntry*)(nullptr));
     }
@@ -5428,7 +5428,7 @@ __attribute__((weak)) uint64_t ReceivedRegion_map(ReceivedRegion& scaly_self, ui
         {
             if ((address < (base + (*(((ln) + (int64_t)(i)))))))
             {
-                return ((*(((nb) + (int64_t)(i)))) + ((address - base)));
+                return ({ auto scaly_t1 = (*(((nb) + (int64_t)(i)))); (scaly_t1 + ((address - base))); });
             }
         }
         i = (i + 1ULL);
@@ -5529,7 +5529,7 @@ __attribute__((weak)) uint64_t Region_count_exclusives(Page* p)
         }
         else
         {
-            n = (n + Region_count_pages(excl));
+            n = ({ auto scaly_t1 = n; (scaly_t1 + Region_count_pages(excl)); });
         }
         nd = nd->next;
     }
@@ -5543,7 +5543,7 @@ __attribute__((weak)) uint64_t Region_count_pages(Page* region)
     Page* q = region->next_page;
     while (((q) != (nullptr)))
     {
-        n = ((n + 1ULL) + Region_count_exclusives(q));
+        n = ({ auto scaly_t1 = (n + 1ULL); (scaly_t1 + Region_count_exclusives(q)); });
         q = q->next_page;
     }
     return n;
@@ -5619,7 +5619,7 @@ __attribute__((weak)) uint8_t* Region_serialize(Page* region, void* root, Page* 
     (*(((h) + (int64_t)(1LL)))) = ((uint64_t)(total));
     (*(((h) + (int64_t)(2LL)))) = ((uint64_t)(n));
     (*(((h) + (int64_t)(3LL)))) = ((uint64_t)((((uint64_t)(root)))));
-    memcpy(((void*)((((((uint64_t)(frame))) + 32ULL)))), ((void*)(table)), ((size_t)((n * 16ULL))));
+    ({ auto scaly_t1 = ((void*)((((((uint64_t)(frame))) + 32ULL)))); memcpy(scaly_t1, ((void*)(table)), ((size_t)((n * 16ULL)))); });
     uint64_t off = (32ULL + (n * 16ULL));
     uint64_t r = 0ULL;
     while ((r < (n * 2ULL)))
@@ -5628,7 +5628,7 @@ __attribute__((weak)) uint8_t* Region_serialize(Page* region, void* root, Page* 
         r = (r + 1ULL);
         uint64_t len = (*(((table) + (int64_t)(r))));
         r = (r + 1ULL);
-        memcpy(((void*)((((((uint64_t)(frame))) + off)))), ((void*)(base)), ((size_t)(len)));
+        memcpy(((void*)((({ auto scaly_t2 = (((uint64_t)(frame))); (scaly_t2 + off); })))), ((void*)(base)), ((size_t)(len)));
         off = (off + len);
     }
     return frame;
@@ -5698,7 +5698,7 @@ __attribute__((weak)) ReceivedRegion* Region_deserialize(scaly_frame* scaly_rp, 
             }
             np = ((Page*)(a));
         }
-        memcpy(((void*)(np)), ((void*)((((((uint64_t)(frame))) + off)))), ((size_t)(len)));
+        ({ auto scaly_t1 = ((void*)(np)); memcpy(scaly_t1, ((void*)((({ auto scaly_t2 = (((uint64_t)(frame))); (scaly_t2 + off); })))), ((size_t)(len))); });
         (*(((ob) + (int64_t)(i)))) = base;
         (*(((nb) + (int64_t)(i)))) = ((uint64_t)(np));
         (*(((ln) + (int64_t)(i)))) = len;
@@ -5721,7 +5721,7 @@ __attribute__((weak)) ReceivedRegion* Region_deserialize(scaly_frame* scaly_rp, 
         if ((no != 0ULL))
         {
             uint64_t obase = (*(((ob) + (int64_t)(i))));
-            np->next_object = ((void*)((((*(((nb) + (int64_t)(i)))) + ((no - obase))))));
+            np->next_object = ((void*)((({ auto scaly_t3 = (*(((nb) + (int64_t)(i)))); (scaly_t3 + ((no - obase))); }))));
             ReceivedRegion_fix_owned(*(rr), ((void*)((&(np->current_page)))));
             ReceivedRegion_fix_owned(*(rr), ((void*)((&(np->next_page)))));
             ReceivedRegion_fix_owned(*(rr), ((void*)((&((np->exclusive_pages).head)))));
@@ -6305,7 +6305,7 @@ template <class T> static T* ArrayIterator_next(ArrayIterator<T>& scaly_self)
         return (T*)(nullptr);
     }
     this_->position = (this_->position + 1ULL);
-    return ((Array_get_buffer<T>(*(this_->array))) + (int64_t)(((this_->position - 1ULL))));
+    return ({ auto scaly_t1 = Array_get_buffer<T>(*(this_->array)); ((scaly_t1) + (int64_t)(((this_->position - 1ULL)))); });
 }
 
 // packages/scaly/0.2.1/scaly/containers/Array.scaly
@@ -6432,7 +6432,7 @@ template <class T> static void Vector_init7(Vector<T>& scaly_self, Array<T>& arr
     if ((this_->length > 0ULL))
     {
         this_->data = ((T*)(Page_allocate(*(own_page), (this_->length * ((uint64_t)sizeof(T))), ((uint64_t)8))));
-        memcpy((void*)(this_->data), (void*)(Array_get_buffer<T>(array)), ((size_t)((this_->length * ((uint64_t)sizeof(T))))));
+        ({ auto scaly_t1 = this_->data; auto scaly_t2 = Array_get_buffer<T>(array); memcpy((void*)(scaly_t1), (void*)(scaly_t2), ((size_t)((this_->length * ((uint64_t)sizeof(T)))))); });
     }
     else
     {
@@ -6783,7 +6783,7 @@ __attribute__((weak)) void HashSet_init2(HashSet<String>& scaly_self, HashSetBui
             }
             if ((((*array)).length > 0ULL))
             {
-                Vector_put3<Vector<String>>(*(this_->slots), i, scaly_lvalue((*({ Vector<String>* scaly_t3 = (Vector<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Vector<String>), alignof(Vector<String>)); *scaly_t3 = Vector<String>{}; Vector_init7<String>((*scaly_t3), scaly_lvalue((*array))); scaly_t3; }))));
+                ({ auto scaly_t3 = this_->slots; auto scaly_t4 = i; Vector_put3<Vector<String>>(*(scaly_t3), scaly_t4, scaly_lvalue((*({ Vector<String>* scaly_t5 = (Vector<String>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Vector<String>), alignof(Vector<String>)); *scaly_t5 = Vector<String>{}; Vector_init7<String>((*scaly_t5), scaly_lvalue((*array))); scaly_t5; })))); });
             }
             i = (i + 1ULL);
         }
@@ -6884,7 +6884,7 @@ template <class K, class V> static V* HashMapBuilder_get(HashMapBuilder<K, V>& s
     {
         return (V*)(nullptr);
     }
-    List<Slot<KeyValuePair<K, V>>>* slot = Vector_at<List<Slot<KeyValuePair<K, V>>>>(*(this_->slots), (String_hash(key) % this_->slots->length));
+    List<Slot<KeyValuePair<K, V>>>* slot = ({ auto scaly_t1 = this_->slots; Vector_at<List<Slot<KeyValuePair<K, V>>>>(*(scaly_t1), ({ auto scaly_t2 = String_hash(key); (scaly_t2 % this_->slots->length); })); });
     ListIterator<Slot<KeyValuePair<K, V>>> iterator = List_get_iterator<Slot<KeyValuePair<K, V>>>(&scaly_local.f, *(slot));
     while (Slot<KeyValuePair<K, V>>* item = ListIterator_next<Slot<KeyValuePair<K, V>>>(iterator))
     {
@@ -6926,7 +6926,7 @@ template <class T1, class T2> static T2* HashMapBuilder2(HashMapBuilder<T1, T2>&
     {
         return (T2*)(nullptr);
     }
-    List<Slot<KeyValuePair<T1, T2>>>* slot = Vector_at<List<Slot<KeyValuePair<T1, T2>>>>(*(this_->slots), (String_hash(key) % this_->slots->length));
+    List<Slot<KeyValuePair<T1, T2>>>* slot = ({ auto scaly_t1 = this_->slots; Vector_at<List<Slot<KeyValuePair<T1, T2>>>>(*(scaly_t1), ({ auto scaly_t2 = String_hash(key); (scaly_t2 % this_->slots->length); })); });
     ListIterator<Slot<KeyValuePair<T1, T2>>> iterator = List_get_iterator<Slot<KeyValuePair<T1, T2>>>(&scaly_local.f, *(slot));
     while (Slot<KeyValuePair<T1, T2>>* item = ListIterator_next<Slot<KeyValuePair<T1, T2>>>(iterator))
     {
@@ -7014,7 +7014,7 @@ __attribute__((weak)) void HashMap_init2(HashMap<String, int64_t>& scaly_self, H
             }
             if ((((*array)).length > 0ULL))
             {
-                Vector_put3<Vector<KeyValuePair<String, int64_t>>>(*(this_->slots), i, scaly_lvalue((*({ Vector<KeyValuePair<String, int64_t>>* scaly_t3 = (Vector<KeyValuePair<String, int64_t>>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Vector<KeyValuePair<String, int64_t>>), alignof(Vector<KeyValuePair<String, int64_t>>)); *scaly_t3 = Vector<KeyValuePair<String, int64_t>>{}; Vector_init7<KeyValuePair<String, int64_t>>((*scaly_t3), scaly_lvalue((*array))); scaly_t3; }))));
+                ({ auto scaly_t3 = this_->slots; auto scaly_t4 = i; Vector_put3<Vector<KeyValuePair<String, int64_t>>>(*(scaly_t3), scaly_t4, scaly_lvalue((*({ Vector<KeyValuePair<String, int64_t>>* scaly_t5 = (Vector<KeyValuePair<String, int64_t>>*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(Vector<KeyValuePair<String, int64_t>>), alignof(Vector<KeyValuePair<String, int64_t>>)); *scaly_t5 = Vector<KeyValuePair<String, int64_t>>{}; Vector_init7<KeyValuePair<String, int64_t>>((*scaly_t5), scaly_lvalue((*array))); scaly_t5; })))); });
             }
             i = (i + 1ULL);
         }
@@ -7279,7 +7279,7 @@ __attribute__((weak)) uint64_t hashing_hash(Slice<uint8_t>& data)
     while ((i < (data).length))
     {
         uint64_t value = ((uint64_t)(((*(Slice_get<uint8_t>(data, i))))));
-        hash = (((hash ^ value)) * prime);
+        hash = ({ auto scaly_t1 = ((hash ^ value)); (scaly_t1 * prime); });
         i = (i + 1ULL);
     }
     return hash;
@@ -7389,7 +7389,7 @@ __attribute__((weak)) void Vector_init54(Vector<uint8_t>& scaly_self, Array<uint
     if ((this_->length > 0ULL))
     {
         this_->data = ((uint8_t*)(Page_allocate(*(own_page), (this_->length * ((uint64_t)sizeof(uint8_t))), ((uint64_t)1))));
-        memcpy((void*)(this_->data), (void*)(Array_get_buffer<uint8_t>(array)), ((size_t)((this_->length * ((uint64_t)sizeof(uint8_t))))));
+        ({ auto scaly_t1 = this_->data; auto scaly_t2 = Array_get_buffer<uint8_t>(array); memcpy((void*)(scaly_t1), (void*)(scaly_t2), ((size_t)((this_->length * ((uint64_t)sizeof(uint8_t)))))); });
     }
     else
     {
@@ -7607,10 +7607,10 @@ __attribute__((weak)) void base64_encode(scaly_frame* scaly_rp, Slice<uint8_t>& 
             c = ((int64_t)(Slice4(bytes, (i + 2ULL))));
         }
         Array_add32(*(out), base64_letter(((int64_t)((int64_t)(a) >> (uint64_t)(2LL)))));
-        Array_add32(*(out), base64_letter(((((int64_t)((int64_t)(((a & 3LL))) << (uint64_t)(4LL)))) | (((int64_t)((int64_t)(b) >> (uint64_t)(4LL)))))));
+        Array_add32(*(out), base64_letter(({ auto scaly_t1 = (((int64_t)((int64_t)(((a & 3LL))) << (uint64_t)(4LL)))); (scaly_t1 | (((int64_t)((int64_t)(b) >> (uint64_t)(4LL))))); })));
         if (((i + 1ULL) < (bytes).length))
         {
-            Array_add32(*(out), base64_letter(((((int64_t)((int64_t)(((b & 15LL))) << (uint64_t)(2LL)))) | (((int64_t)((int64_t)(c) >> (uint64_t)(6LL)))))));
+            Array_add32(*(out), base64_letter(({ auto scaly_t2 = (((int64_t)((int64_t)(((b & 15LL))) << (uint64_t)(2LL)))); (scaly_t2 | (((int64_t)((int64_t)(c) >> (uint64_t)(6LL))))); })));
         }
         else
         {
@@ -7700,12 +7700,12 @@ __attribute__((weak)) uint8_t* String_get_buffer(String& scaly_self)
     uint64_t index = 0ULL;
     while (true)
     {
-        if ((bit_count == (((uint64_t)(((9LL * 7LL)))))))
+        if (({ auto scaly_t1 = bit_count; (scaly_t1 == (((uint64_t)(((9LL * 7LL)))))); }))
         {
             scaly_panic_string(((const char*)"String.get_buffer"), ((uint64_t)(this_->data)));
         }
         uint8_t byte = (*(((this_->data) + (int64_t)(index))));
-        length = (length | ((uint64_t)((uint64_t)((((uint64_t)((((uint8_t)(byte & (uint8_t)127ULL))))))) << (uint64_t)(bit_count))));
+        length = ({ auto scaly_t3 = length; (scaly_t3 | ({ auto scaly_t2 = (((uint64_t)((((uint8_t)(byte & (uint8_t)127ULL)))))); ((uint64_t)((uint64_t)(scaly_t2) << (uint64_t)(bit_count))); })); });
         if (((((uint8_t)(byte & (uint8_t)128ULL))) == (uint8_t)0ULL))
         {
             break;
@@ -7947,7 +7947,7 @@ __attribute__((weak)) void Vector_init59(Vector<uint8_t>& scaly_self, Array<uint
     if ((this_->length > 0ULL))
     {
         this_->data = ((uint8_t*)(Page_allocate(*(own_page), (this_->length * ((uint64_t)sizeof(uint8_t))), ((uint64_t)1))));
-        memcpy((void*)(this_->data), (void*)(Array_get_buffer<uint8_t>(array)), ((size_t)((this_->length * ((uint64_t)sizeof(uint8_t))))));
+        ({ auto scaly_t1 = this_->data; auto scaly_t2 = Array_get_buffer<uint8_t>(array); memcpy((void*)(scaly_t1), (void*)(scaly_t2), ((size_t)((this_->length * ((uint64_t)sizeof(uint8_t)))))); });
     }
     else
     {
@@ -8004,12 +8004,12 @@ __attribute__((weak)) uint64_t String_get_length(String& scaly_self)
     uint64_t index = 0ULL;
     while (true)
     {
-        if ((bit_count == (((uint64_t)(((9LL * 7LL)))))))
+        if (({ auto scaly_t1 = bit_count; (scaly_t1 == (((uint64_t)(((9LL * 7LL)))))); }))
         {
             scaly_panic_string(((const char*)"String.get_length"), ((uint64_t)(this_->data)));
         }
         uint8_t byte = (*(((this_->data) + (int64_t)(index))));
-        result = (result | ((uint64_t)((uint64_t)(((((uint64_t)((((uint8_t)(byte & (uint8_t)127ULL)))))))) << (uint64_t)(bit_count))));
+        result = ({ auto scaly_t3 = result; (scaly_t3 | ({ auto scaly_t2 = ((((uint64_t)((((uint8_t)(byte & (uint8_t)127ULL))))))); ((uint64_t)((uint64_t)(scaly_t2) << (uint64_t)(bit_count))); })); });
         if (((((uint8_t)(byte & (uint8_t)128ULL))) == (uint8_t)0ULL))
         {
             break;
@@ -8071,7 +8071,7 @@ __attribute__((weak)) bool String_equals(String& scaly_self, String& other)
     uint64_t index = 0ULL;
     while (true)
     {
-        if ((bit_count == (((uint64_t)(((9LL * 7LL)))))))
+        if (({ auto scaly_t1 = bit_count; (scaly_t1 == (((uint64_t)(((9LL * 7LL)))))); }))
         {
             scaly_panic_string(((const char*)"String.equals(String)"), ((uint64_t)(this_->data)));
         }
@@ -8080,7 +8080,7 @@ __attribute__((weak)) bool String_equals(String& scaly_self, String& other)
         {
             return false;
         }
-        length = (length | ((uint64_t)((uint64_t)(((((uint64_t)((((uint8_t)(byte & (uint8_t)127ULL)))))))) << (uint64_t)(bit_count))));
+        length = ({ auto scaly_t3 = length; (scaly_t3 | ({ auto scaly_t2 = ((((uint64_t)((((uint8_t)(byte & (uint8_t)127ULL))))))); ((uint64_t)((uint64_t)(scaly_t2) << (uint64_t)(bit_count))); })); });
         if (((((uint8_t)(byte & (uint8_t)128ULL))) == (uint8_t)0ULL))
         {
             break;
@@ -8102,12 +8102,12 @@ __attribute__((weak)) bool String_equals2(String& scaly_self, const char* other)
         uint64_t bit_count = 0ULL;
         while (true)
         {
-            if ((bit_count == (((uint64_t)(((9LL * 7LL)))))))
+            if (({ auto scaly_t1 = bit_count; (scaly_t1 == (((uint64_t)(((9LL * 7LL)))))); }))
             {
                 scaly_panic_string(((const char*)"String.equals(cstring)"), ((uint64_t)(this_->data)));
             }
             uint8_t byte = (*(((this_->data) + (int64_t)(index))));
-            length = (length | ((uint64_t)((uint64_t)(((((uint64_t)((((uint8_t)(byte & (uint8_t)127ULL)))))))) << (uint64_t)(bit_count))));
+            length = ({ auto scaly_t3 = length; (scaly_t3 | ({ auto scaly_t2 = ((((uint64_t)((((uint8_t)(byte & (uint8_t)127ULL))))))); ((uint64_t)((uint64_t)(scaly_t2) << (uint64_t)(bit_count))); })); });
             if (((((uint8_t)(byte & (uint8_t)128ULL))) == (uint8_t)0ULL))
             {
                 break;
@@ -8116,7 +8116,7 @@ __attribute__((weak)) bool String_equals2(String& scaly_self, const char* other)
             index = (index + 1ULL);
         }
     }
-    if ((length != (((uint64_t)(strlen(other))))))
+    if (({ auto scaly_t4 = length; (scaly_t4 != (((uint64_t)(strlen(other))))); }))
     {
         return false;
     }
@@ -8136,12 +8136,12 @@ __attribute__((weak)) bool String_equals3(String& scaly_self, Vector<uint8_t>& o
     uint64_t index = 0ULL;
     while (true)
     {
-        if ((bit_count == (((uint64_t)(((9LL * 7LL)))))))
+        if (({ auto scaly_t1 = bit_count; (scaly_t1 == (((uint64_t)(((9LL * 7LL)))))); }))
         {
             scaly_panic_string(((const char*)"String.equals(Vector)"), ((uint64_t)(this_->data)));
         }
         uint8_t byte = (*(((this_->data) + (int64_t)(index))));
-        length = (length | ((uint64_t)((uint64_t)(((((uint64_t)((((uint8_t)(byte & (uint8_t)127ULL)))))))) << (uint64_t)(bit_count))));
+        length = ({ auto scaly_t3 = length; (scaly_t3 | ({ auto scaly_t2 = ((((uint64_t)((((uint8_t)(byte & (uint8_t)127ULL))))))); ((uint64_t)((uint64_t)(scaly_t2) << (uint64_t)(bit_count))); })); });
         if (((((uint8_t)(byte & (uint8_t)128ULL))) == (uint8_t)0ULL))
         {
             break;
@@ -8169,12 +8169,12 @@ __attribute__((weak)) uint64_t String_hash(String& scaly_self)
     uint64_t index = 0ULL;
     while (true)
     {
-        if ((bit_count == (((uint64_t)(((9LL * 7LL)))))))
+        if (({ auto scaly_t1 = bit_count; (scaly_t1 == (((uint64_t)(((9LL * 7LL)))))); }))
         {
             scaly_panic_string(((const char*)"String.hash"), ((uint64_t)(this_->data)));
         }
         uint8_t byte = (*(((this_->data) + (int64_t)(index))));
-        length = (length | ((uint64_t)((uint64_t)(((((uint64_t)((((uint8_t)(byte & (uint8_t)127ULL)))))))) << (uint64_t)(bit_count))));
+        length = ({ auto scaly_t3 = length; (scaly_t3 | ({ auto scaly_t2 = ((((uint64_t)((((uint8_t)(byte & (uint8_t)127ULL))))))); ((uint64_t)((uint64_t)(scaly_t2) << (uint64_t)(bit_count))); })); });
         if (((((uint8_t)(byte & (uint8_t)128ULL))) == (uint8_t)0ULL))
         {
             break;
@@ -8205,12 +8205,12 @@ __attribute__((weak)) Slice<uint8_t> String_as_slice(String& scaly_self)
     uint64_t index = 0ULL;
     while (true)
     {
-        if ((bit_count == (((uint64_t)(((9LL * 7LL)))))))
+        if (({ auto scaly_t2 = bit_count; (scaly_t2 == (((uint64_t)(((9LL * 7LL)))))); }))
         {
             scaly_panic_string(((const char*)"String.as_slice"), ((uint64_t)(this_->data)));
         }
         uint8_t byte = (*(((this_->data) + (int64_t)(index))));
-        string_length = (string_length | ((uint64_t)((uint64_t)(((((uint64_t)((((uint8_t)(byte & (uint8_t)127ULL)))))))) << (uint64_t)(bit_count))));
+        string_length = ({ auto scaly_t4 = string_length; (scaly_t4 | ({ auto scaly_t3 = ((((uint64_t)((((uint8_t)(byte & (uint8_t)127ULL))))))); ((uint64_t)((uint64_t)(scaly_t3) << (uint64_t)(bit_count))); })); });
         if (((((uint8_t)(byte & (uint8_t)128ULL))) == (uint8_t)0ULL))
         {
             break;
@@ -8527,7 +8527,7 @@ __attribute__((weak)) void String_init4(String& scaly_self, Slice<uint8_t>& byte
             wi = (wi + 1ULL);
         }
         (*(((this_->data) + (int64_t)(wi)))) = ((uint8_t)(wrest));
-        memcpy(((void*)((((((this_->data) + (int64_t)(counter))) + (int64_t)(1LL))))), ((void*)((bytes).data)), ((size_t)((bytes).length)));
+        ({ auto scaly_t1 = ((void*)((((((this_->data) + (int64_t)(counter))) + (int64_t)(1LL))))); memcpy(scaly_t1, ((void*)((bytes).data)), ((size_t)((bytes).length))); });
         (*(((this_->data) + (int64_t)(overall_length)))) = (uint8_t)0ULL;
     }
 }
@@ -8559,7 +8559,7 @@ __attribute__((weak)) void String_init5(String& scaly_self, Vector<uint8_t>& oth
         (*(((this_->data) + (int64_t)(wi)))) = ((uint8_t)(wrest));
         if (((other).length > 0ULL))
         {
-            memcpy(((void*)((((((this_->data) + (int64_t)(counter))) + (int64_t)(1LL))))), (void*)((other).data), ((size_t)((other).length)));
+            ({ auto scaly_t1 = ((void*)((((((this_->data) + (int64_t)(counter))) + (int64_t)(1LL))))); memcpy(scaly_t1, (void*)((other).data), ((size_t)((other).length))); });
         }
         (*(((this_->data) + (int64_t)(overall_length)))) = (uint8_t)0ULL;
     }
@@ -8617,12 +8617,12 @@ __attribute__((weak)) void String_init7(String& scaly_self, String& other)
         int64_t index = 0LL;
         while (true)
         {
-            if ((bit_count == (((uint64_t)(((9LL * 7LL)))))))
+            if (({ auto scaly_t1 = bit_count; (scaly_t1 == (((uint64_t)(((9LL * 7LL)))))); }))
             {
                 scaly_panic_string(((const char*)"String.init"), ((uint64_t)((other).data)));
             }
             uint8_t byte = (*((((other).data) + (int64_t)(index))));
-            length = (length | ((uint64_t)((uint64_t)((((uint64_t)((((uint8_t)(byte & (uint8_t)127ULL))))))) << (uint64_t)(bit_count))));
+            length = ({ auto scaly_t3 = length; (scaly_t3 | ({ auto scaly_t2 = (((uint64_t)((((uint8_t)(byte & (uint8_t)127ULL)))))); ((uint64_t)((uint64_t)(scaly_t2) << (uint64_t)(bit_count))); })); });
             if (((((uint8_t)(byte & (uint8_t)128ULL))) == (uint8_t)0ULL))
             {
                 break;
@@ -8688,7 +8688,7 @@ __attribute__((weak)) void StringBuilder_append(StringBuilder& scaly_self, uint8
 __attribute__((weak)) void StringBuilder_append2(StringBuilder& scaly_self, String& string)
 {
     StringBuilder* this_ = &scaly_self;
-    Array_add_run12(this_->buffer, String_get_length(string), ((uint8_t*)(String_get_buffer(string))));
+    ({ auto scaly_t1 = String_get_length(string); Array_add_run12(this_->buffer, scaly_t1, ((uint8_t*)(String_get_buffer(string)))); });
 }
 
 // packages/scaly/0.2.1/scaly/containers/StringBuilder.scaly
@@ -8744,7 +8744,7 @@ __attribute__((weak)) void StringBuilder_append7(StringBuilder& scaly_self, uint
     Array<uint8_t>* digits = ({ Array<uint8_t>* scaly_t1 = (Array<uint8_t>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<uint8_t>), alignof(Array<uint8_t>)); *scaly_t1 = Array<uint8_t>{}; (void)0; scaly_t1; });
     while ((v > 0ULL))
     {
-        uint8_t digit = ((uint8_t)((((uint8_t)(((v % 10ULL))))) + (((uint8_t)'0'))));
+        uint8_t digit = ({ auto scaly_t2 = (((uint8_t)(((v % 10ULL))))); ((uint8_t)(scaly_t2 + (((uint8_t)'0')))); });
         Array_add35((*digits), digit);
         v = (v / 10ULL);
     }
@@ -8800,7 +8800,7 @@ __attribute__((weak)) uint64_t StringBuilder_get_length(StringBuilder& scaly_sel
 __attribute__((weak)) String StringBuilder_to_string(scaly_frame* scaly_rp, StringBuilder& scaly_self)
 {
     StringBuilder* this_ = &scaly_self;
-    return (*({ String* scaly_t2 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t2 = String{}; String_init3((*scaly_t2), (const char*)(Array_get_buffer<uint8_t>(this_->buffer)), Array_get_length<uint8_t>(this_->buffer)); scaly_t2; }));
+    return (*({ String* scaly_t3 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t3 = String{}; ({ auto scaly_t4 = Array_get_buffer<uint8_t>(this_->buffer); String_init3((*scaly_t3), (const char*)(scaly_t4), Array_get_length<uint8_t>(this_->buffer)); }); scaly_t3; }));
 }
 
 // packages/scaly/0.2.1/scaly/containers/StringBuilder.scaly
@@ -8884,7 +8884,7 @@ __attribute__((weak)) void* scaly_thread_start(void* raw)
     if (((d) != (nullptr)))
     {
         uint64_t* tp = (&(d->threads));
-        ((uint64_t)__atomic_fetch_add((uint64_t*)(tp), (uint64_t)(((((uint64_t)(0LL))) - (((uint64_t)(1LL))))), __ATOMIC_SEQ_CST));
+        ((uint64_t)__atomic_fetch_add((uint64_t*)(tp), (uint64_t)(({ auto scaly_t1 = (((uint64_t)(0LL))); (scaly_t1 - (((uint64_t)(1LL)))); })), __ATOMIC_SEQ_CST));
     }
     Fiber_drain_stack_pool();
     scaly_thread_release_buckets();
@@ -8953,7 +8953,7 @@ __attribute__((weak)) void* Fiber_take_pooled_stack(uint64_t size)
     stack_pool = ((void*)(((*(entry)))));
     fiber_stacks_pooled = (fiber_stacks_pooled - 1LL);
     fiber_stacks_reused = (fiber_stacks_reused + 1LL);
-    return ((void*)((((((uint64_t)(e))) - guard_page_size))));
+    return ((void*)((({ auto scaly_t2 = (((uint64_t)(e))); (scaly_t2 - guard_page_size); }))));
 }
 
 // packages/scaly/0.2.1/scaly/fiber.scaly
@@ -8965,7 +8965,7 @@ __attribute__((weak)) void Fiber_drain_stack_pool()
         uint64_t* entry = ((uint64_t*)(e));
         void* next = ((void*)(((*(entry)))));
         uint64_t size = (*(((uint64_t*)((((((uint64_t)(e))) + 8ULL))))));
-        void* base = ((void*)((((((uint64_t)(e))) - guard_page_size))));
+        void* base = ((void*)((({ auto scaly_t1 = (((uint64_t)(e))); (scaly_t1 - guard_page_size); }))));
         int32_t mrc = munmap(base, ((size_t)(size)));
         if ((mrc != (int32_t)0ULL))
         {
@@ -9013,7 +9013,7 @@ __attribute__((weak)) void Fiber_prepare(Fiber* f, void* fn, uint64_t size)
     if (((base) == (nullptr)))
     {
         base = mmap(nullptr, ((size_t)(size)), (int32_t)3ULL, (int32_t)4130ULL, ((int32_t)(((0LL - 1LL)))), ((int64_t)(0LL)));
-        if (((((int64_t)(base))) == (((int64_t)(((0LL - 1LL)))))))
+        if (({ auto scaly_t1 = (((int64_t)(base))); (scaly_t1 == (((int64_t)(((0LL - 1LL)))))); }))
         {
             scaly_panic_resource(((const char*)"Fiber.create: stack mmap"), size, ((int32_t)(103LL)));
         }
@@ -9101,7 +9101,7 @@ __attribute__((weak)) int64_t Fiber_dispose(Fiber* f)
                 last = f->saved_top;
                 live = false;
             }
-            while (((((uint64_t)(p))) <= (((uint64_t)(last)))))
+            while (({ auto scaly_t1 = (((uint64_t)(p))); (scaly_t1 <= (((uint64_t)(last)))); }))
             {
                 Page_deallocate_extensions(*(p));
                 pages_freed = (pages_freed + 1LL);
@@ -9117,7 +9117,7 @@ __attribute__((weak)) int64_t Fiber_dispose(Fiber* f)
     f->saved_top = (Page*)(nullptr);
     if ((f->stack_size == 131072ULL))
     {
-        uint64_t* e = ((uint64_t*)((((((uint64_t)(f->stack_base))) + guard_page_size))));
+        uint64_t* e = ((uint64_t*)((({ auto scaly_t2 = (((uint64_t)(f->stack_base))); (scaly_t2 + guard_page_size); }))));
         (*(e)) = ((uint64_t)(stack_pool));
         (*(((uint64_t*)((((((uint64_t)(e))) + 8ULL)))))) = f->stack_size;
         stack_pool = ((void*)(e));
@@ -9131,7 +9131,7 @@ __attribute__((weak)) int64_t Fiber_dispose(Fiber* f)
             exit((int32_t)105ULL);
         }
     }
-    fiber_pages_freed = (fiber_pages_freed + (((int64_t)(pages_freed))));
+    fiber_pages_freed = ({ auto scaly_t3 = fiber_pages_freed; (scaly_t3 + (((int64_t)(pages_freed)))); });
     fiber_regions_freed = (fiber_regions_freed + 1LL);
     return pages_freed;
 }
@@ -9336,7 +9336,7 @@ __attribute__((weak)) void Scheduler_sleep(int64_t ms)
     }
     for (;;)
     {
-        if ((scaly_eio_now_ns() >= deadline))
+        if (({ auto scaly_t1 = scaly_eio_now_ns(); (scaly_t1 >= deadline); }))
         {
             return;
         }
@@ -9732,18 +9732,18 @@ __attribute__((weak)) bool Scheduler_poll_io_by(int64_t until)
                     s->quiet_ms = (s->quiet_ms * (int32_t)2ULL);
                 }
             }
-            ((uint64_t)__atomic_fetch_add((uint64_t*)(bp), (uint64_t)(((((uint64_t)(0LL))) - (((uint64_t)(1LL))))), __ATOMIC_SEQ_CST));
+            ((uint64_t)__atomic_fetch_add((uint64_t*)(bp), (uint64_t)(({ auto scaly_t1 = (((uint64_t)(0LL))); (scaly_t1 - (((uint64_t)(1LL)))); })), __ATOMIC_SEQ_CST));
         }
     }
-    if ((n == (((int32_t)(((0LL - 1LL)))))))
+    if (({ auto scaly_t2 = n; (scaly_t2 == (((int32_t)(((0LL - 1LL)))))); }))
     {
         exit((int32_t)107ULL);
     }
     bool main_woke = false;
     int64_t i = 0LL;
-    while ((i < (((int64_t)(n)))))
+    while (({ auto scaly_t3 = i; (scaly_t3 < (((int64_t)(n)))); }))
     {
-        uint64_t raw = ((uint64_t)(((*((((((void**)(tagbuf)))) + (int64_t)(i)))))));
+        uint64_t raw = ((uint64_t)(((*(({ auto scaly_t4 = (((void**)(tagbuf))); ((scaly_t4) + (int64_t)(i)); }))))));
         if ((raw == 0ULL))
         {
             main_woke = true;
@@ -9915,11 +9915,11 @@ __attribute__((weak)) int32_t Io_ensure_poll()
 {
     Scheduler* s = ((Scheduler*)(current_scheduler));
     int32_t q = s->eio;
-    if ((q == (((int32_t)(((0LL - 1LL)))))))
+    if (({ auto scaly_t1 = q; (scaly_t1 == (((int32_t)(((0LL - 1LL)))))); }))
     {
         Io_close_poller();
         q = scaly_eio_create();
-        if ((q == (((int32_t)(((0LL - 1LL)))))))
+        if (({ auto scaly_t2 = q; (scaly_t2 == (((int32_t)(((0LL - 1LL)))))); }))
         {
             exit((int32_t)107ULL);
         }
@@ -9936,11 +9936,11 @@ __attribute__((weak)) int32_t Io_ensure_wake()
     int32_t q = Io_ensure_poll();
     Scheduler* s = ((Scheduler*)(current_scheduler));
     int32_t w = s->wake;
-    if ((w == (((int32_t)(((0LL - 1LL)))))))
+    if (({ auto scaly_t1 = w; (scaly_t1 == (((int32_t)(((0LL - 1LL)))))); }))
     {
         void* tag = ((void*)(1LL));
         w = scaly_eio_wake_create(q, tag);
-        if ((w == (((int32_t)(((0LL - 1LL)))))))
+        if (({ auto scaly_t2 = w; (scaly_t2 == (((int32_t)(((0LL - 1LL)))))); }))
         {
             exit((int32_t)107ULL);
         }
@@ -9971,7 +9971,7 @@ __attribute__((weak)) void Io_wait_ready(int32_t fd, bool for_write)
         ev = (int32_t)4ULL;
     }
     (*(((uint16_t*)((((((uint64_t)(pfd))) + 4ULL)))))) = ((uint16_t)(ev));
-    poll(((pollfd*)(pfd)), (size_t)1ULL, ((int32_t)(((0LL - 1LL)))));
+    ({ auto scaly_t1 = ((pollfd*)(pfd)); poll(scaly_t1, (size_t)1ULL, ((int32_t)(((0LL - 1LL))))); });
 }
 
 // packages/scaly/0.2.1/scaly/fiber.scaly
@@ -10055,7 +10055,7 @@ __attribute__((weak)) IoWatch* Io_watch_of(int32_t fd)
         s->watches = t;
         s->watch_cap = cap;
     }
-    uint64_t* slot = ((uint64_t*)((((((uint64_t)(s->watches))) + (i * 8ULL)))));
+    uint64_t* slot = ((uint64_t*)((({ auto scaly_t1 = (((uint64_t)(s->watches))); (scaly_t1 + (i * 8ULL)); }))));
     if (((*(slot)) == 0ULL))
     {
         Page* h = s->host;
@@ -10148,7 +10148,7 @@ __attribute__((weak)) void Io_forget_watch(int32_t fd)
     {
         return;
     }
-    uint64_t a = (*(((uint64_t*)((((((uint64_t)(sp->watches))) + (i * 8ULL)))))));
+    uint64_t a = (*(((uint64_t*)((({ auto scaly_t1 = (((uint64_t)(sp->watches))); (scaly_t1 + (i * 8ULL)); }))))));
     if ((a == 0ULL))
     {
         return;
@@ -10230,7 +10230,7 @@ __attribute__((weak)) bool Io_write_stream_all(int32_t fd, void* buf, uint64_t c
         uint64_t sent = 0ULL;
         while ((sent < count))
         {
-            void* p = ((void*)((((((uint64_t)(buf))) + sent))));
+            void* p = ((void*)((({ auto scaly_t1 = (((uint64_t)(buf))); (scaly_t1 + sent); }))));
             if ((scaly_eio_submit_send(q, fd, p, (count - sent), ((void*)(c))) != (int32_t)0ULL))
             {
                 exit((int32_t)107ULL);
@@ -10241,7 +10241,7 @@ __attribute__((weak)) bool Io_write_stream_all(int32_t fd, void* buf, uint64_t c
             {
                 return false;
             }
-            sent = (sent + (((uint64_t)(r))));
+            sent = ({ auto scaly_t2 = sent; (scaly_t2 + (((uint64_t)(r)))); });
         }
         return true;
     }
@@ -10259,7 +10259,7 @@ __attribute__((weak)) bool Io_write_stream_all(int32_t fd, void* buf, uint64_t c
         }
         else
         {
-            int64_t r = scaly_eio_tcp_write(fd, ((void*)((((((uint64_t)(buf))) + done)))), (count - done));
+            int64_t r = ({ auto scaly_t4 = ((void*)((({ auto scaly_t3 = (((uint64_t)(buf))); (scaly_t3 + done); })))); scaly_eio_tcp_write(fd, scaly_t4, (count - done)); });
             if ((r == (((int64_t)(((0LL - 2LL)))))))
             {
                 w->writable = false;
@@ -10270,7 +10270,7 @@ __attribute__((weak)) bool Io_write_stream_all(int32_t fd, void* buf, uint64_t c
                 {
                     return false;
                 }
-                done = (done + (((uint64_t)(r))));
+                done = ({ auto scaly_t5 = done; (scaly_t5 + (((uint64_t)(r)))); });
             }
         }
     }
@@ -10297,7 +10297,7 @@ __attribute__((weak)) int64_t Io_exchange_stream(int32_t fd, void* sbuf, uint64_
             {
                 return (0LL - 1LL);
             }
-            if (((Io_write_stream_all(fd, ((void*)((((((uint64_t)(sbuf))) + (((uint64_t)(sent))))))), (scount - (((uint64_t)(sent)))))) == (false)))
+            if (((({ auto scaly_t2 = ((void*)((({ auto scaly_t1 = (((uint64_t)(sbuf))); (scaly_t1 + (((uint64_t)(sent)))); })))); Io_write_stream_all(fd, scaly_t2, (scount - (((uint64_t)(sent))))); })) == (false)))
             {
                 return (0LL - 1LL);
             }
@@ -10321,7 +10321,7 @@ __attribute__((weak)) int64_t Io_exchange_stream(int32_t fd, void* sbuf, uint64_
 __attribute__((weak)) int64_t Io_read(int32_t fd, void* buf, uint64_t count)
 {
     int64_t r = scaly_eio_read(fd, buf, count);
-    while ((r == (((int64_t)(((0LL - 2LL)))))))
+    while (({ auto scaly_t1 = r; (scaly_t1 == (((int64_t)(((0LL - 2LL)))))); }))
     {
         Io_park(fd, false);
         r = scaly_eio_read(fd, buf, count);
@@ -10333,7 +10333,7 @@ __attribute__((weak)) int64_t Io_read(int32_t fd, void* buf, uint64_t count)
 __attribute__((weak)) int64_t Io_write(int32_t fd, void* buf, uint64_t count)
 {
     int64_t r = scaly_eio_write(fd, buf, count);
-    while ((r == (((int64_t)(((0LL - 2LL)))))))
+    while (({ auto scaly_t1 = r; (scaly_t1 == (((int64_t)(((0LL - 2LL)))))); }))
     {
         Io_park(fd, true);
         r = scaly_eio_write(fd, buf, count);
@@ -10363,7 +10363,7 @@ __attribute__((weak)) int32_t Io_connect(int32_t port)
 __attribute__((weak)) int32_t Io_accept(int32_t fd)
 {
     int32_t r = scaly_eio_accept(fd);
-    while ((r == (((int32_t)(((0LL - 2LL)))))))
+    while (({ auto scaly_t1 = r; (scaly_t1 == (((int32_t)(((0LL - 2LL)))))); }))
     {
         Io_park(fd, false);
         r = scaly_eio_accept(fd);
@@ -10375,7 +10375,7 @@ __attribute__((weak)) int32_t Io_accept(int32_t fd)
 __attribute__((weak)) int32_t Io_accept_nonblocking(int32_t fd)
 {
     int32_t r = scaly_eio_accept_nb(fd);
-    while ((r == (((int32_t)(((0LL - 2LL)))))))
+    while (({ auto scaly_t1 = r; (scaly_t1 == (((int32_t)(((0LL - 2LL)))))); }))
     {
         Io_park(fd, false);
         r = scaly_eio_accept_nb(fd);
@@ -10417,7 +10417,7 @@ __attribute__((weak)) int32_t Io_connect_host(const char* host, int32_t port)
 __attribute__((weak)) int64_t Io_tcp_write(int32_t fd, void* buf, uint64_t count)
 {
     int64_t r = scaly_eio_tcp_write(fd, buf, count);
-    while ((r == (((int64_t)(((0LL - 2LL)))))))
+    while (({ auto scaly_t1 = r; (scaly_t1 == (((int64_t)(((0LL - 2LL)))))); }))
     {
         Io_park(fd, true);
         r = scaly_eio_tcp_write(fd, buf, count);
@@ -10504,12 +10504,12 @@ __attribute__((weak)) bool Io_tcp_write_all(int32_t fd, void* buf, uint64_t coun
     uint64_t done = 0ULL;
     while ((done < count))
     {
-        int64_t r = Io_tcp_write(fd, ((void*)((((((uint64_t)(buf))) + done)))), (count - done));
+        int64_t r = ({ auto scaly_t2 = ((void*)((({ auto scaly_t1 = (((uint64_t)(buf))); (scaly_t1 + done); })))); Io_tcp_write(fd, scaly_t2, (count - done)); });
         if ((r <= 0LL))
         {
             return false;
         }
-        done = (done + (((uint64_t)(r))));
+        done = ({ auto scaly_t3 = done; (scaly_t3 + (((uint64_t)(r)))); });
     }
     return true;
 }
@@ -10520,12 +10520,12 @@ __attribute__((weak)) bool Io_write_all(int32_t fd, void* buf, uint64_t count)
     uint64_t done = 0ULL;
     while ((done < count))
     {
-        int64_t r = Io_write(fd, ((void*)((((((uint64_t)(buf))) + done)))), (count - done));
+        int64_t r = ({ auto scaly_t2 = ((void*)((({ auto scaly_t1 = (((uint64_t)(buf))); (scaly_t1 + done); })))); Io_write(fd, scaly_t2, (count - done)); });
         if ((r <= 0LL))
         {
             return false;
         }
-        done = (done + (((uint64_t)(r))));
+        done = ({ auto scaly_t3 = done; (scaly_t3 + (((uint64_t)(r)))); });
     }
     return true;
 }
@@ -10608,7 +10608,7 @@ __attribute__((weak)) void* Io_offload(void* fn, void* arg)
     {
         uint64_t h = Thread_spawn(((void*)&io_worker), ((void*)(pl)));
         int64_t idx = (pl->workers - 1LL);
-        (*(((uint64_t*)((((((uint64_t)(pl->handles))) + (((uint64_t)(((idx * 8LL))))))))))) = h;
+        (*(((uint64_t*)((({ auto scaly_t2 = (((uint64_t)(pl->handles))); (scaly_t2 + (((uint64_t)(((idx * 8LL)))))); })))))) = h;
     }
     uint8_t one[1] {};
     (*(((uint8_t*)(one)))) = (uint8_t)1ULL;
@@ -10647,7 +10647,7 @@ __attribute__((weak)) void Io_drain_pool()
     int64_t i = 0LL;
     while ((i < pl->workers))
     {
-        uint64_t h = (*(((uint64_t*)((((((uint64_t)(pl->handles))) + (((uint64_t)(((i * 8LL)))))))))));
+        uint64_t h = (*(((uint64_t*)((({ auto scaly_t1 = (((uint64_t)(pl->handles))); (scaly_t1 + (((uint64_t)(((i * 8LL)))))); }))))));
         Thread_join(h);
         i = (i + 1LL);
     }
@@ -10669,7 +10669,7 @@ __attribute__((weak)) void Io_close_poller()
     int64_t w = io_wake_fd;
     if ((w != 0LL))
     {
-        scaly_eio_wake_close(((int32_t)(((q - 1LL)))), ((int32_t)(((w - 1LL)))));
+        ({ auto scaly_t1 = ((int32_t)(((q - 1LL)))); scaly_eio_wake_close(scaly_t1, ((int32_t)(((w - 1LL))))); });
         io_wake_fd = 0LL;
     }
     scaly_eio_close(((int32_t)(((q - 1LL)))));
@@ -10979,9 +10979,9 @@ __attribute__((weak)) void Channel_timed_poll(int32_t slice_ms)
         exit((int32_t)107ULL);
     }
     int64_t i = 0LL;
-    while ((i < (((int64_t)(n)))))
+    while (({ auto scaly_t1 = i; (scaly_t1 < (((int64_t)(n)))); }))
     {
-        uint64_t raw = ((uint64_t)(((*((((((void**)(tagbuf)))) + (int64_t)(i)))))));
+        uint64_t raw = ((uint64_t)(((*(({ auto scaly_t2 = (((void**)(tagbuf))); ((scaly_t2) + (int64_t)(i)); }))))));
         if ((raw > 1ULL))
         {
             if ((((raw & 7ULL)) != 0ULL))
@@ -11006,7 +11006,7 @@ __attribute__((weak)) void* Channel_receive_timeout(Channel* m, int32_t ms, bool
     (*(timed_out)) = false;
     Io_ensure_wake();
     SchedTask* me = ((SchedTask*)(current_task));
-    int64_t deadline = (scaly_eio_now_ns() + (((((int64_t)(ms))) * 1000000LL)));
+    int64_t deadline = ({ auto scaly_t1 = scaly_eio_now_ns(); (scaly_t1 + (((((int64_t)(ms))) * 1000000LL))); });
     for (;;)
     {
         Channel_acquire(m);
@@ -11045,7 +11045,7 @@ __attribute__((weak)) void* Channel_receive_timeout(Channel* m, int32_t ms, bool
             if ((!(Scheduler_step())))
             {
                 int64_t slice = (((remaining + 999999LL)) / 1000000LL);
-                if ((slice > (((int64_t)((int32_t)100ULL)))))
+                if (({ auto scaly_t2 = slice; (scaly_t2 > (((int64_t)((int32_t)100ULL)))); }))
                 {
                     slice = ((int64_t)((int32_t)100ULL));
                 }
@@ -11183,7 +11183,7 @@ __attribute__((weak)) void TaskGroup_wait(TaskGroup* g)
     uint64_t kind = g->fault_kind;
     if ((kind != 0ULL))
     {
-        scaly_panic_reraise(((int32_t)(((kind - 1ULL)))), g->fault_what, g->fault_index, g->fault_length, g->fault_code);
+        ({ auto scaly_t1 = ((int32_t)(((kind - 1ULL)))); scaly_panic_reraise(scaly_t1, g->fault_what, g->fault_index, g->fault_length, g->fault_code); });
     }
 }
 
@@ -11228,7 +11228,7 @@ __attribute__((weak)) void TaskDeque_release(TaskDeque* d)
 // packages/scaly/0.2.1/scaly/fiber.scaly
 __attribute__((weak)) TaskDeque* TaskPool_deque_at(TaskPool* pl, int64_t idx)
 {
-    return ((TaskDeque*)((((((uint64_t)(pl->deques))) + (((((uint64_t)(idx))) * ((uint64_t)sizeof(TaskDeque))))))));
+    return ((TaskDeque*)((({ auto scaly_t2 = (((uint64_t)(pl->deques))); (scaly_t2 + (((((uint64_t)(idx))) * ((uint64_t)sizeof(TaskDeque))))); }))));
 }
 
 // packages/scaly/0.2.1/scaly/fiber.scaly
@@ -11282,11 +11282,11 @@ __attribute__((weak)) TaskPool* TaskPool_create(int64_t nworkers)
     i = 0LL;
     while ((i < n))
     {
-        uint64_t* c = ((uint64_t*)((((((uint64_t)(cells))) + (((uint64_t)(((i * 16LL)))))))));
+        uint64_t* c = ((uint64_t*)((({ auto scaly_t1 = (((uint64_t)(cells))); (scaly_t1 + (((uint64_t)(((i * 16LL)))))); }))));
         (*(c)) = ((uint64_t)(pl));
         (*(((uint64_t*)((((((uint64_t)(c))) + 8ULL)))))) = ((uint64_t)(i));
         uint64_t h = Thread_spawn(((void*)&task_worker), ((void*)(c)));
-        (*(((uint64_t*)((((((uint64_t)(pl->handles))) + (((uint64_t)(((i * 8LL))))))))))) = h;
+        (*(((uint64_t*)((({ auto scaly_t2 = (((uint64_t)(pl->handles))); (scaly_t2 + (((uint64_t)(((i * 8LL)))))); })))))) = h;
         i = (i + 1LL);
     }
     return pl;
@@ -11371,7 +11371,7 @@ __attribute__((weak)) void TaskPool_shutdown(TaskPool* pl)
     int64_t i = 0LL;
     while ((i < pl->nworkers))
     {
-        uint64_t h = (*(((uint64_t*)((((((uint64_t)(pl->handles))) + (((uint64_t)(((i * 8LL)))))))))));
+        uint64_t h = (*(((uint64_t*)((({ auto scaly_t1 = (((uint64_t)(pl->handles))); (scaly_t1 + (((uint64_t)(((i * 8LL)))))); }))))));
         Thread_join(h);
         i = (i + 1LL);
     }
@@ -11513,7 +11513,7 @@ __attribute__((weak)) bool ForkJoin_ready()
     int64_t i = 0LL;
     while ((i < 256LL))
     {
-        (*(((uint64_t*)((((((uint64_t)(reg))) + (((uint64_t)(((i * 8LL))))))))))) = ((uint64_t)(0LL));
+        (*(((uint64_t*)((({ auto scaly_t2 = (((uint64_t)(reg))); (scaly_t2 + (((uint64_t)(((i * 8LL)))))); })))))) = ((uint64_t)(0LL));
         i = (i + 1LL);
     }
     fj_registry = reg;
@@ -11538,13 +11538,13 @@ __attribute__((weak)) bool ForkJoin_serves(TaskPool* pl)
     {
         return false;
     }
-    return ((((uint64_t)(fj_pool))) == (((uint64_t)(pl))));
+    return ({ auto scaly_t2 = (((uint64_t)(fj_pool))); (scaly_t2 == (((uint64_t)(pl)))); });
 }
 
 // packages/scaly/0.2.1/scaly/fiber.scaly
 __attribute__((weak)) void ForkJoin_retire(TaskPool* pl)
 {
-    if (((((uint64_t)(fj_pool))) == (((uint64_t)(pl)))))
+    if (({ auto scaly_t1 = (((uint64_t)(fj_pool))); (scaly_t1 == (((uint64_t)(pl)))); }))
     {
         __atomic_store_n((uint64_t*)((&(fj_state))), (uint64_t)(((uint64_t)(3LL))), __ATOMIC_SEQ_CST);
     }
@@ -11560,7 +11560,7 @@ __attribute__((weak)) void ForkJoin_note_blocked(uint64_t delta)
 // packages/scaly/0.2.1/scaly/fiber.scaly
 __attribute__((weak)) ForkDeque* ForkJoin_registered(int64_t k)
 {
-    return ((ForkDeque*)((((uint64_t)__atomic_load_n((uint64_t*)(((uint64_t*)((((((uint64_t)(fj_registry))) + (((uint64_t)(((k * 8LL)))))))))), __ATOMIC_SEQ_CST)))));
+    return ((ForkDeque*)((((uint64_t)__atomic_load_n((uint64_t*)(((uint64_t*)((({ auto scaly_t2 = (((uint64_t)(fj_registry))); (scaly_t2 + (((uint64_t)(((k * 8LL)))))); }))))), __ATOMIC_SEQ_CST)))));
 }
 
 // packages/scaly/0.2.1/scaly/fiber.scaly
@@ -11583,7 +11583,7 @@ __attribute__((weak)) ForkDeque* ForkJoin_own_deque()
     d->bottom = 0ULL;
     d->slots = ((ForkSlot*)(Page_allocate(*(p), (((((uint64_t)(64LL))) * ((uint64_t)sizeof(ForkSlot)))), 8ULL)));
     d->index = k;
-    __atomic_store_n((uint64_t*)(((uint64_t*)((((((uint64_t)(fj_registry))) + (((uint64_t)(((k * 8LL)))))))))), (uint64_t)(((uint64_t)(d))), __ATOMIC_SEQ_CST);
+    __atomic_store_n((uint64_t*)(((uint64_t*)((({ auto scaly_t1 = (((uint64_t)(fj_registry))); (scaly_t1 + (((uint64_t)(((k * 8LL)))))); }))))), (uint64_t)(((uint64_t)(d))), __ATOMIC_SEQ_CST);
     fj_deque = d;
     return d;
 }
@@ -11591,7 +11591,7 @@ __attribute__((weak)) ForkDeque* ForkJoin_own_deque()
 // packages/scaly/0.2.1/scaly/fiber.scaly
 __attribute__((weak)) ForkSlot* ForkJoin_slot_at(ForkDeque* d, int64_t idx)
 {
-    return ((ForkSlot*)((((((uint64_t)(d->slots))) + (((((uint64_t)(idx))) * ((uint64_t)sizeof(ForkSlot))))))));
+    return ((ForkSlot*)((({ auto scaly_t2 = (((uint64_t)(d->slots))); (scaly_t2 + (((((uint64_t)(idx))) * ((uint64_t)sizeof(ForkSlot))))); }))));
 }
 
 // packages/scaly/0.2.1/scaly/fiber.scaly
@@ -11747,13 +11747,13 @@ __attribute__((weak)) bool ForkJoin_claim_credit()
 __attribute__((weak)) bool ForkJoin_pop(uint64_t* ctx, int64_t idx)
 {
     ForkDeque* d = ((ForkDeque*)(((*(ctx)))));
-    if (((((uint64_t)(idx))) >= d->pub))
+    if (({ auto scaly_t1 = (((uint64_t)(idx))); (scaly_t1 >= d->pub); }))
     {
         d->bottom = ((uint64_t)(idx));
         return true;
     }
     ForkJoin_lock(d);
-    if ((d->top <= (((uint64_t)(idx)))))
+    if (({ auto scaly_t2 = d->top; (scaly_t2 <= (((uint64_t)(idx)))); }))
     {
         d->bottom = ((uint64_t)(idx));
         d->pub = ((uint64_t)(idx));
@@ -11820,13 +11820,13 @@ __attribute__((weak)) void ForkJoin_join(uint64_t* ctx, int64_t idx)
             ForkSlot* h = ForkJoin_steal(victim, d->index);
             if (((h) != (nullptr)))
             {
-                ((uint64_t)__atomic_fetch_add((uint64_t*)((&(fj_idle))), (uint64_t)(((uint64_t)(((0LL - 1LL))))), __ATOMIC_SEQ_CST));
+                ({ auto scaly_t1 = (&(fj_idle)); ((uint64_t)__atomic_fetch_add((uint64_t*)(scaly_t1), (uint64_t)(((uint64_t)(((0LL - 1LL))))), __ATOMIC_SEQ_CST)); });
                 ForkJoin_run(h);
                 ((uint64_t)__atomic_fetch_add((uint64_t*)((&(fj_idle))), (uint64_t)(((uint64_t)(1LL))), __ATOMIC_SEQ_CST));
             }
         }
     }
-    ((uint64_t)__atomic_fetch_add((uint64_t*)((&(fj_idle))), (uint64_t)(((uint64_t)(((0LL - 1LL))))), __ATOMIC_SEQ_CST));
+    ({ auto scaly_t2 = (&(fj_idle)); ((uint64_t)__atomic_fetch_add((uint64_t*)(scaly_t2), (uint64_t)(((uint64_t)(((0LL - 1LL))))), __ATOMIC_SEQ_CST)); });
     ForkJoin_lock(d);
     d->top = ((uint64_t)(idx));
     d->pub = ((uint64_t)(idx));
@@ -11870,7 +11870,7 @@ __attribute__((weak)) void ForkJoin_work()
                     ForkSlot* h = ForkJoin_steal(victim, mine->index);
                     if (((h) != (nullptr)))
                     {
-                        ((uint64_t)__atomic_fetch_add((uint64_t*)((&(fj_idle))), (uint64_t)(((uint64_t)(((0LL - 1LL))))), __ATOMIC_SEQ_CST));
+                        ({ auto scaly_t1 = (&(fj_idle)); ((uint64_t)__atomic_fetch_add((uint64_t*)(scaly_t1), (uint64_t)(((uint64_t)(((0LL - 1LL))))), __ATOMIC_SEQ_CST)); });
                         ForkJoin_run(h);
                         ((uint64_t)__atomic_fetch_add((uint64_t*)((&(fj_idle))), (uint64_t)(((uint64_t)(1LL))), __ATOMIC_SEQ_CST));
                         found = true;
@@ -11888,7 +11888,7 @@ __attribute__((weak)) void ForkJoin_work()
             misses = (misses + 1LL);
         }
     }
-    ((uint64_t)__atomic_fetch_add((uint64_t*)((&(fj_idle))), (uint64_t)(((uint64_t)(((0LL - 1LL))))), __ATOMIC_SEQ_CST));
+    ({ auto scaly_t2 = (&(fj_idle)); ((uint64_t)__atomic_fetch_add((uint64_t*)(scaly_t2), (uint64_t)(((uint64_t)(((0LL - 1LL))))), __ATOMIC_SEQ_CST)); });
 }
 
 // packages/scaly/0.2.1/scaly/fiber.scaly
@@ -11965,7 +11965,7 @@ __attribute__((weak)) Vector<Slice<uint8_t>> os_arguments(scaly_frame* scaly_rp)
     while ((i < n))
     {
         const char* a = scaly_argument(i);
-        Vector_put3<Slice<uint8_t>>((*all), (i - 1ULL), scaly_lvalue((*({ Slice<uint8_t>* scaly_t3 = (Slice<uint8_t>*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(Slice<uint8_t>), alignof(Slice<uint8_t>)); *scaly_t3 = Slice<uint8_t>{((uint64_t)(strlen(a))), ((uint8_t*)(a))}; scaly_t3; }))));
+        ({ auto scaly_t3 = (i - 1ULL); Vector_put3<Slice<uint8_t>>((*all), scaly_t3, scaly_lvalue((*({ Slice<uint8_t>* scaly_t4 = (Slice<uint8_t>*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(Slice<uint8_t>), alignof(Slice<uint8_t>)); *scaly_t4 = Slice<uint8_t>{((uint64_t)(strlen(a))), ((uint8_t*)(a))}; scaly_t4; })))); });
         i = (i + 1ULL);
     }
     return (*all);
@@ -12119,7 +12119,7 @@ __attribute__((weak)) bool File_write_from_string(String& path, String& contents
     {
         return false;
     }
-    fwrite((void*)(String_get_buffer(contents)), (size_t)1ULL, ((size_t)(String_get_length(contents))), file);
+    ({ auto scaly_t1 = String_get_buffer(contents); auto scaly_t2 = ((size_t)(String_get_length(contents))); fwrite((void*)(scaly_t1), (size_t)1ULL, scaly_t2, file); });
     fclose(file);
     return true;
 }
@@ -12145,7 +12145,7 @@ __attribute__((weak)) bool File_write_bytes(String& path, Slice<uint8_t>& bytes)
 // packages/scaly/0.2.1/scaly/os/File.scaly
 __attribute__((weak)) bool File_write_from_string_offloaded(String& path, String& contents)
 {
-    return File_write_offloaded(path, String_get_buffer(contents), String_get_length(contents));
+    return ({ auto scaly_t2 = String_get_buffer(contents); File_write_offloaded(path, scaly_t2, String_get_length(contents)); });
 }
 
 // packages/scaly/0.2.1/scaly/os/File.scaly
@@ -12344,7 +12344,7 @@ __attribute__((weak)) void tcp_close_fd(int32_t fd)
 // packages/scaly/0.2.1/scaly/os/Tcp.scaly
 __attribute__((weak)) int64_t* tcp_word(int64_t* cell, int64_t k)
 {
-    return ((int64_t*)((((((uint64_t)(cell))) + (((uint64_t)(((k * 8LL)))))))));
+    return ((int64_t*)((({ auto scaly_t2 = (((uint64_t)(cell))); (scaly_t2 + (((uint64_t)(((k * 8LL)))))); }))));
 }
 
 // packages/scaly/0.2.1/scaly/os/Tcp.scaly
@@ -12710,7 +12710,7 @@ __attribute__((weak)) bool TcpStream_write_string(TcpStream& scaly_self, String&
     {
         return false;
     }
-    return Io_write_stream_all(this_->fd, (void*)(String_get_buffer(s)), String_get_length(s));
+    return ({ auto scaly_t3 = this_->fd; auto scaly_t4 = String_get_buffer(s); Io_write_stream_all(scaly_t3, (void*)(scaly_t4), String_get_length(s)); });
 }
 
 // packages/scaly/0.2.1/scaly/os/Tcp.scaly
@@ -12773,13 +12773,13 @@ __attribute__((weak)) void TcpListener_serve(TcpListener& scaly_self, void* hand
     if (Io_in_task())
     {
         int64_t* cell0 = tcp_make_cell(this_->fd, handler, 0LL);
-        tcp_accept_into_tasks(this_->fd, handler, ((uint64_t*)(tcp_word(cell0, 2LL))));
+        ({ auto scaly_t1 = this_->fd; tcp_accept_into_tasks(scaly_t1, handler, ((uint64_t*)(tcp_word(cell0, 2LL)))); });
         Page_release_page(Page_get((void*)(cell0)));
         return;
     }
     int64_t n = TaskPool_ncpu();
     int64_t* cell = tcp_make_cell(this_->fd, handler, n);
-    Array<uint64_t>* threads = ({ Array<uint64_t>* scaly_t1 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t1 = Array<uint64_t>{}; (void)0; scaly_t1; });
+    Array<uint64_t>* threads = ({ Array<uint64_t>* scaly_t2 = (Array<uint64_t>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Array<uint64_t>), alignof(Array<uint64_t>)); *scaly_t2 = Array<uint64_t>{}; (void)0; scaly_t2; });
     int64_t i = 1LL;
     while ((i < n))
     {
@@ -12787,12 +12787,12 @@ __attribute__((weak)) void TcpListener_serve(TcpListener& scaly_self, void* hand
         i = (i + 1LL);
     }
     tcp_serve_thread(((void*)(cell)));
-    for (auto scaly_t2 = Array_get_iterator<uint64_t>(&scaly_local.f, (*threads));;)
+    for (auto scaly_t3 = Array_get_iterator<uint64_t>(&scaly_local.f, (*threads));;)
     {
-        uint64_t* scaly_t2_at = (uint64_t*)ArrayIterator_next<uint64_t>(scaly_t2);
-        if (scaly_t2_at == nullptr)
+        uint64_t* scaly_t3_at = (uint64_t*)ArrayIterator_next<uint64_t>(scaly_t3);
+        if (scaly_t3_at == nullptr)
             break;
-        uint64_t t = *scaly_t2_at;
+        uint64_t t = *scaly_t3_at;
         Thread_join(t);
     }
     tcp_close_twins(cell);
@@ -12933,7 +12933,7 @@ __attribute__((weak)) Stopwatch Stopwatch_start(scaly_frame* scaly_rp)
 __attribute__((weak)) double Stopwatch_milliseconds(Stopwatch& scaly_self)
 {
     Stopwatch* this_ = &scaly_self;
-    return ((double)((double)((((double)(((scaly_eio_now_ns() - this_->started)))))) / (double)(((double)1000000))));
+    return ((double)((double)((((double)((({ auto scaly_t2 = scaly_eio_now_ns(); (scaly_t2 - this_->started); })))))) / (double)(((double)1000000))));
 }
 
 // packages/scaly/0.2.1/scaly/draw.scaly
@@ -12978,7 +12978,7 @@ __attribute__((weak)) String math_text(scaly_frame* scaly_rp, String& text)
     scaly_frame_guard scaly_local{{nullptr, scaly_rp}};
     StringBuilder* sb = ({ StringBuilder* scaly_t1 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t1 = StringBuilder{}; StringBuilder_init((*scaly_t1)); scaly_t1; });
     uint64_t i = 0ULL;
-    while ((i < String_get_length(text)))
+    while (({ auto scaly_t2 = i; (scaly_t2 < String_get_length(text)); }))
     {
         StringBuilder_append2((*sb), scaly_lvalue(math_letter(&scaly_local.f, ((uint8_t)(String_get(text, i))))));
         i = (i + 1ULL);
@@ -12992,20 +12992,20 @@ __attribute__((weak)) String svg_text(scaly_frame* scaly_rp, String& text)
     scaly_frame_guard scaly_local{{nullptr, scaly_rp}};
     StringBuilder* sb = ({ StringBuilder* scaly_t1 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t1 = StringBuilder{}; StringBuilder_init((*scaly_t1)); scaly_t1; });
     uint64_t i = 0ULL;
-    while ((i < String_get_length(text)))
+    while (({ auto scaly_t2 = i; (scaly_t2 < String_get_length(text)); }))
     {
         uint8_t c = String_get(text, i);
         {
-            auto&& scaly_t2 = c;
-            if (scaly_t2 == (uint8_t)38ULL)
+            auto&& scaly_t3 = c;
+            if (scaly_t3 == (uint8_t)38ULL)
             {
                 StringBuilder_append2((*sb), scaly_lvalue(String{(uint8_t*)"\005&amp;"}));
             }
-            else if (scaly_t2 == (uint8_t)60ULL)
+            else if (scaly_t3 == (uint8_t)60ULL)
             {
                 StringBuilder_append2((*sb), scaly_lvalue(String{(uint8_t*)"\004&lt;"}));
             }
-            else if (scaly_t2 == (uint8_t)34ULL)
+            else if (scaly_t3 == (uint8_t)34ULL)
             {
                 StringBuilder_append2((*sb), scaly_lvalue(String{(uint8_t*)"\006&quot;"}));
             }
@@ -13231,17 +13231,17 @@ __attribute__((weak)) bool Drawing_show(Drawing& scaly_self)
     Drawing* this_ = &scaly_self;
     scaly_frame_guard scaly_local{{nullptr, nullptr}};
     drawings_shown = (drawings_shown + 1LL);
-    return File_write_from_string(scaly_lvalue(({
-        String scaly_t3{};
+    return ({ auto&& scaly_t6 = ({
+        String scaly_t4{};
         {
-            StringBuilder* isb$ = ({ StringBuilder* scaly_t4 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t4 = StringBuilder{}; StringBuilder_init((*scaly_t4)); scaly_t4; });
+            StringBuilder* isb$ = ({ StringBuilder* scaly_t5 = (StringBuilder*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(StringBuilder), alignof(StringBuilder)); *scaly_t5 = StringBuilder{}; StringBuilder_init((*scaly_t5)); scaly_t5; });
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\010drawing-"}));
             StringBuilder_append8((*isb$), (drawings_shown));
             StringBuilder_append2((*isb$), scaly_lvalue(String{(uint8_t*)"\004.svg"}));
-            scaly_t3 = StringBuilder_to_string(&scaly_local.f, (*isb$));
+            scaly_t4 = StringBuilder_to_string(&scaly_local.f, (*isb$));
         }
-        scaly_t3;
-    })), scaly_lvalue(Drawing_svg(&scaly_local.f, *(this_))));
+        scaly_t4;
+    }); File_write_from_string(scaly_lvalue(scaly_t6), scaly_lvalue(Drawing_svg(&scaly_local.f, *(this_)))); });
 }
 
 // packages/scaly/0.2.1/scaly/draw.scaly
@@ -13258,7 +13258,7 @@ __attribute__((weak)) void Chart_add(Chart& scaly_self, double value)
 {
     Chart* this_ = &scaly_self;
     scaly_frame_guard scaly_local{{nullptr, nullptr}};
-    Chart_put_value(*(this_), Chart_next_x(*(this_)), value, scaly_lvalue((*({ String* scaly_t1 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t1 = String{}; String_init((*scaly_t1)); scaly_t1; }))));
+    ({ auto scaly_t1 = Chart_next_x(*(this_)); Chart_put_value(*(this_), scaly_t1, value, scaly_lvalue((*({ String* scaly_t2 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t2 = String{}; String_init((*scaly_t2)); scaly_t2; })))); });
 }
 
 // packages/scaly/0.2.1/scaly/draw.scaly
@@ -13266,7 +13266,7 @@ __attribute__((weak)) void Chart_add2(Chart& scaly_self, int64_t value)
 {
     Chart* this_ = &scaly_self;
     scaly_frame_guard scaly_local{{nullptr, nullptr}};
-    Chart_put_value(*(this_), Chart_next_x(*(this_)), ((double)(value)), scaly_lvalue((*({ String* scaly_t1 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t1 = String{}; String_init((*scaly_t1)); scaly_t1; }))));
+    ({ auto scaly_t1 = Chart_next_x(*(this_)); Chart_put_value(*(this_), scaly_t1, ((double)(value)), scaly_lvalue((*({ String* scaly_t2 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t2 = String{}; String_init((*scaly_t2)); scaly_t2; })))); });
 }
 
 // packages/scaly/0.2.1/scaly/draw.scaly
@@ -13382,7 +13382,7 @@ __attribute__((weak)) double Chart_next_x(Chart& scaly_self)
     {
         return ((double)0);
     }
-    return (((double)((((this_->values).length - Array2<uint64_t>(this_->starts, ((this_->starts).length - 1ULL)))))));
+    return (((double)((({ auto scaly_t2 = (this_->values).length; (scaly_t2 - Array2<uint64_t>(this_->starts, ((this_->starts).length - 1ULL))); })))));
 }
 
 // packages/scaly/0.2.1/scaly/draw.scaly
@@ -13436,11 +13436,11 @@ __attribute__((weak)) Drawing Chart_drawing(scaly_frame* scaly_rp, Chart& scaly_
     while ((n <= (ys).last))
     {
         double v = Chart_tick(ys, n);
-        int64_t y = ((top + ph) - (((int64_t)((((double)((double)(((double)((double)((((double)((double)(v) - (double)(y_low))))) / (double)((((double)((double)(y_high) - (double)(y_low)))))))) * (double)((((double)(ph)))))))))));
-        String* grid = ({ String* scaly_t2 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t2 = String{}; String_init7((*scaly_t2), scaly_lvalue(String{(uint8_t*)"\007#ececf0"})); scaly_t2; });
+        int64_t y = ({ auto scaly_t4 = (top + ph); (scaly_t4 - (((int64_t)((({ auto scaly_t3 = ({ auto scaly_t2 = (((double)((double)(v) - (double)(y_low)))); ((double)((double)(scaly_t2) / (double)((((double)((double)(y_high) - (double)(y_low))))))); }); ((double)((double)(scaly_t3) * (double)((((double)(ph)))))); })))))); });
+        String* grid = ({ String* scaly_t5 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t5 = String{}; String_init7((*scaly_t5), scaly_lvalue(String{(uint8_t*)"\007#ececf0"})); scaly_t5; });
         if (((double)(v) == (double)(((double)0))))
         {
-            grid = ({ String* scaly_t3 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t3 = String{}; String_init7((*scaly_t3), scaly_lvalue(String{(uint8_t*)"\007#c7c7cc"})); scaly_t3; });
+            grid = ({ String* scaly_t6 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t6 = String{}; String_init7((*scaly_t6), scaly_lvalue(String{(uint8_t*)"\007#c7c7cc"})); scaly_t6; });
         }
         Drawing_line((*sheet), left, y, (left + pw), y, (*grid));
         String words = Chart_number(&scaly_local.f, v);
@@ -13451,7 +13451,7 @@ __attribute__((weak)) Drawing Chart_drawing(scaly_frame* scaly_rp, Chart& scaly_
     uint64_t s = 0ULL;
     while ((s < (this_->starts).length))
     {
-        uint64_t count = (Chart_end_of(*(this_), s) - Array2<uint64_t>(this_->starts, s));
+        uint64_t count = ({ auto scaly_t7 = Chart_end_of(*(this_), s); (scaly_t7 - Array2<uint64_t>(this_->starts, s)); });
         if ((count > longest))
         {
             longest = count;
@@ -13467,11 +13467,11 @@ __attribute__((weak)) Drawing Chart_drawing(scaly_frame* scaly_rp, Chart& scaly_
         i = 0ULL;
         while ((i < (this_->xs).length))
         {
-            if (((i == 0ULL) ? true : ((double)(Array2<double>(this_->xs, i)) < (double)(xl))))
+            if (((i == 0ULL) ? true : ({ auto scaly_t8 = Array2<double>(this_->xs, i); ((double)(scaly_t8) < (double)(xl)); })))
             {
                 xl = Array2<double>(this_->xs, i);
             }
-            if (((i == 0ULL) ? true : ((double)(Array2<double>(this_->xs, i)) > (double)(xh))))
+            if (((i == 0ULL) ? true : ({ auto scaly_t9 = Array2<double>(this_->xs, i); ((double)(scaly_t9) > (double)(xh)); })))
             {
                 xh = Array2<double>(this_->xs, i);
             }
@@ -13484,8 +13484,8 @@ __attribute__((weak)) Drawing Chart_drawing(scaly_frame* scaly_rp, Chart& scaly_
         while ((n <= (xsc).last))
         {
             double v = Chart_tick(xsc, n);
-            int64_t x = (left + (((int64_t)((((double)((double)(((double)((double)((((double)((double)(v) - (double)(x_low))))) / (double)((((double)((double)(x_high) - (double)(x_low)))))))) * (double)((((double)(pw)))))))))));
-            Chart_small((*sheet), x, ((top + ph) + 18LL), scaly_lvalue(Chart_number(&scaly_local.f, v)), scaly_lvalue(String{(uint8_t*)"\007#6b6b70"}), scaly_lvalue(String{(uint8_t*)"\006middle"}));
+            int64_t x = (left + (((int64_t)((({ auto scaly_t11 = ({ auto scaly_t10 = (((double)((double)(v) - (double)(x_low)))); ((double)((double)(scaly_t10) / (double)((((double)((double)(x_high) - (double)(x_low))))))); }); ((double)((double)(scaly_t11) * (double)((((double)(pw)))))); }))))));
+            ({ auto scaly_t12 = ((top + ph) + 18LL); Chart_small((*sheet), x, scaly_t12, scaly_lvalue(Chart_number(&scaly_local.f, v)), scaly_lvalue(String{(uint8_t*)"\007#6b6b70"}), scaly_lvalue(String{(uint8_t*)"\006middle"})); });
             n = (n + 1LL);
         }
     }
@@ -13513,12 +13513,12 @@ __attribute__((weak)) Drawing Chart_drawing(scaly_frame* scaly_rp, Chart& scaly_
         while ((k < longest))
         {
             String name = Chart_label_at(scaly_rp, *(this_), k);
-            if (((String_get_length(name) > 0ULL) ? (((((int64_t)(k))) % every) == 0LL) : false))
+            if (((String_get_length(name) > 0ULL) ? (({ auto scaly_t13 = (((int64_t)(k))); (scaly_t13 % every); }) == 0LL) : false))
             {
-                int64_t x = ((left + ((((int64_t)(k))) * slot)) + (slot / 2LL));
+                int64_t x = ({ auto scaly_t15 = (left + ({ auto scaly_t14 = (((int64_t)(k))); (scaly_t14 * slot); })); (scaly_t15 + (slot / 2LL)); });
                 if ((this_->style != 1LL))
                 {
-                    x = Chart_place(*(this_), left, pw, (((double)(k))), x_low, x_high);
+                    x = ({ auto scaly_t16 = (((double)(k))); Chart_place(*(this_), left, pw, scaly_t16, x_low, x_high); });
                 }
                 Chart_small((*sheet), x, ((top + ph) + 18LL), name, scaly_lvalue(String{(uint8_t*)"\007#6b6b70"}), scaly_lvalue(String{(uint8_t*)"\006middle"}));
             }
@@ -13530,7 +13530,7 @@ __attribute__((weak)) Drawing Chart_drawing(scaly_frame* scaly_rp, Chart& scaly_
         Chart_small((*sheet), (left + pw), (h - 8LL), this_->x_name, scaly_lvalue(String{(uint8_t*)"\007#6b6b70"}), scaly_lvalue(String{(uint8_t*)"\003end"}));
     }
     int64_t series_count = ((int64_t)((this_->starts).length));
-    int64_t zero = ((top + ph) - (((int64_t)((((double)((double)(((double)((double)((((double)((double)(((double)0)) - (double)(y_low))))) / (double)((((double)((double)(y_high) - (double)(y_low)))))))) * (double)((((double)(ph)))))))))));
+    int64_t zero = ({ auto scaly_t19 = (top + ph); (scaly_t19 - (((int64_t)((({ auto scaly_t18 = ({ auto scaly_t17 = (((double)((double)(((double)0)) - (double)(y_low)))); ((double)((double)(scaly_t17) / (double)((((double)((double)(y_high) - (double)(y_low))))))); }); ((double)((double)(scaly_t18) * (double)((((double)(ph)))))); })))))); });
     s = 0ULL;
     while ((s < (this_->starts).length))
     {
@@ -13542,7 +13542,7 @@ __attribute__((weak)) Drawing Chart_drawing(scaly_frame* scaly_rp, Chart& scaly_
         int64_t py = 0LL;
         while ((k < to))
         {
-            int64_t y = ((top + ph) - (((int64_t)((((double)((double)((((double)((double)((((double)((double)(Array2<double>(this_->values, k)) - (double)(y_low))))) / (double)((((double)((double)(y_high) - (double)(y_low))))))))) * (double)((((double)(ph)))))))))));
+            int64_t y = ({ auto scaly_t22 = (top + ph); (scaly_t22 - (((int64_t)((({ auto scaly_t21 = (({ auto scaly_t20 = (((double)((double)(Array2<double>(this_->values, k)) - (double)(y_low)))); ((double)((double)(scaly_t20) / (double)((((double)((double)(y_high) - (double)(y_low))))))); })); ((double)((double)(scaly_t21) * (double)((((double)(ph)))))); })))))); });
             if ((this_->style == 1LL))
             {
                 int64_t group = (((slot * 4LL)) / 5LL);
@@ -13551,7 +13551,7 @@ __attribute__((weak)) Drawing Chart_drawing(scaly_frame* scaly_rp, Chart& scaly_
                 {
                     bw = 1LL;
                 }
-                int64_t x = (((left + ((((int64_t)(((k - from))))) * slot)) + (((slot - group)) / 2LL)) + ((((int64_t)(s))) * bw));
+                int64_t x = ({ auto scaly_t26 = ({ auto scaly_t24 = (left + ({ auto scaly_t23 = (((int64_t)(((k - from))))); (scaly_t23 * slot); })); (scaly_t24 + (((slot - group)) / 2LL)); }); (scaly_t26 + ({ auto scaly_t25 = (((int64_t)(s))); (scaly_t25 * bw); })); });
                 if ((y < zero))
                 {
                     Drawing_rect((*sheet), x, y, (bw - 1LL), (zero - y), colour);
@@ -13599,9 +13599,9 @@ __attribute__((weak)) Drawing Chart_drawing(scaly_frame* scaly_rp, Chart& scaly_
         String name = Array2<String>(this_->names, ks);
         if ((String_get_length(name) > 0ULL))
         {
-            kx = (kx - ((((int64_t)(String_get_length(name)))) * 7LL));
-            Chart_small((*sheet), kx, 24LL, name, scaly_lvalue(Chart_colour(&scaly_local.f, ks)), scaly_lvalue(String{(uint8_t*)"\005start"}));
-            Drawing_rect((*sheet), (kx - 15LL), 15LL, 10LL, 10LL, scaly_lvalue(Chart_colour(&scaly_local.f, ks)));
+            kx = ({ auto scaly_t27 = kx; (scaly_t27 - ((((int64_t)(String_get_length(name)))) * 7LL)); });
+            ({ auto scaly_t28 = kx; Chart_small((*sheet), scaly_t28, 24LL, name, scaly_lvalue(Chart_colour(&scaly_local.f, ks)), scaly_lvalue(String{(uint8_t*)"\005start"})); });
+            ({ auto scaly_t29 = (kx - 15LL); Drawing_rect((*sheet), scaly_t29, 15LL, 10LL, 10LL, scaly_lvalue(Chart_colour(&scaly_local.f, ks))); });
             kx = (kx - 30LL);
         }
     }
@@ -13624,7 +13624,7 @@ __attribute__((weak)) int64_t Chart_place(Chart& scaly_self, int64_t left, int64
     {
         return (left + (width / 2LL));
     }
-    return (left + (((int64_t)((((double)((double)(((double)((double)((((double)((double)(x) - (double)(low))))) / (double)((((double)((double)(high) - (double)(low)))))))) * (double)((((double)(width)))))))))));
+    return (left + (((int64_t)((({ auto scaly_t4 = ({ auto scaly_t3 = (((double)((double)(x) - (double)(low)))); ((double)((double)(scaly_t3) / (double)((((double)((double)(high) - (double)(low))))))); }); ((double)((double)(scaly_t4) * (double)((((double)(width)))))); }))))));
 }
 
 // packages/scaly/0.2.1/scaly/draw.scaly
@@ -13726,7 +13726,7 @@ __attribute__((weak)) ChartScale Chart_scale(scaly_frame* scaly_rp, double low, 
             }
         }
     }
-    double step = ((double)((double)((((double)(mantissa)))) * (double)(Chart_ten(power))));
+    double step = ({ auto scaly_t1 = (((double)(mantissa))); ((double)((double)(scaly_t1) * (double)(Chart_ten(power)))); });
     return ChartScale{mantissa, power, ((int64_t)((__builtin_floor(((double)((double)(l) / (double)(step))))))), ((int64_t)((__builtin_ceil(((double)((double)(h) / (double)(step)))))))};
 }
 
@@ -13837,7 +13837,7 @@ __attribute__((weak)) void Chart_init(Chart& scaly_self, String& title)
 // packages/scaly/0.2.1/scaly/crypto.scaly
 __attribute__((weak)) uint32_t Sha256_rotate(uint32_t x, uint32_t n)
 {
-    return ((((uint32_t)((uint32_t)(x) >> (uint32_t)(n)))) | (((uint32_t)((uint32_t)(x) << (uint32_t)((((uint32_t)32ULL - n)))))));
+    return ({ auto scaly_t2 = (((uint32_t)((uint32_t)(x) >> (uint32_t)(n)))); (scaly_t2 | (((uint32_t)((uint32_t)(x) << (uint32_t)((((uint32_t)32ULL - n))))))); });
 }
 
 // packages/scaly/0.2.1/scaly/containers/Vector.scaly
@@ -14064,7 +14064,7 @@ __attribute__((weak)) void Vector_init84(Vector<uint32_t>& scaly_self, Array<uin
     if ((this_->length > 0ULL))
     {
         this_->data = ((uint32_t*)(Page_allocate(*(own_page), (this_->length * ((uint64_t)sizeof(uint32_t))), ((uint64_t)4))));
-        memcpy((void*)(this_->data), (void*)(Array_get_buffer<uint32_t>(array)), ((size_t)((this_->length * ((uint64_t)sizeof(uint32_t))))));
+        ({ auto scaly_t1 = this_->data; auto scaly_t2 = Array_get_buffer<uint32_t>(array); memcpy((void*)(scaly_t1), (void*)(scaly_t2), ((size_t)((this_->length * ((uint64_t)sizeof(uint32_t)))))); });
     }
     else
     {
@@ -14117,7 +14117,7 @@ __attribute__((weak)) void Sha256_digest(Slice<uint8_t>& data, Slice<uint8_t>& o
     uint64_t i = 0ULL;
     while ((i < n))
     {
-        Vector_put<uint8_t>((*m), i, Slice4(data, i));
+        ({ auto scaly_t2 = i; Vector_put<uint8_t>((*m), scaly_t2, Slice4(data, i)); });
         i = (i + 1ULL);
     }
     Vector_put<uint8_t>((*m), n, ((uint8_t)(128ULL)));
@@ -14125,7 +14125,7 @@ __attribute__((weak)) void Sha256_digest(Slice<uint8_t>& data, Slice<uint8_t>& o
     uint64_t b = 0ULL;
     while ((b < 8ULL))
     {
-        Vector_put<uint8_t>((*m), ((padded_len - 1ULL) - b), ((uint8_t)((((((uint64_t)((uint64_t)(bits) >> (uint64_t)(((b * 8ULL)))))) & 255ULL)))));
+        ({ auto scaly_t3 = ((padded_len - 1ULL) - b); Vector_put<uint8_t>((*m), scaly_t3, ((uint8_t)((((((uint64_t)((uint64_t)(bits) >> (uint64_t)(((b * 8ULL)))))) & 255ULL))))); });
         b = (b + 1ULL);
     }
     uint32_t h0 = (uint32_t)1779033703ULL;
@@ -14136,7 +14136,7 @@ __attribute__((weak)) void Sha256_digest(Slice<uint8_t>& data, Slice<uint8_t>& o
     uint32_t h5 = (uint32_t)2600822924ULL;
     uint32_t h6 = (uint32_t)528734635ULL;
     uint32_t h7 = (uint32_t)1541459225ULL;
-    Vector<uint32_t>* w = ({ Vector<uint32_t>* scaly_t2 = (Vector<uint32_t>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Vector<uint32_t>), alignof(Vector<uint32_t>)); *scaly_t2 = Vector<uint32_t>{}; Vector_init82((*scaly_t2), 64ULL); scaly_t2; });
+    Vector<uint32_t>* w = ({ Vector<uint32_t>* scaly_t4 = (Vector<uint32_t>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Vector<uint32_t>), alignof(Vector<uint32_t>)); *scaly_t4 = Vector<uint32_t>{}; Vector_init82((*scaly_t4), 64ULL); scaly_t4; });
     uint64_t block = 0ULL;
     while ((block < padded_len))
     {
@@ -14144,7 +14144,7 @@ __attribute__((weak)) void Sha256_digest(Slice<uint8_t>& data, Slice<uint8_t>& o
         while ((t < 16ULL))
         {
             uint64_t at = (block + (t * 4ULL));
-            uint32_t word = ((((((uint32_t)((uint32_t)((((uint32_t)(Vector6<uint8_t>((*m), at))))) << (uint32_t)(24LL)))) | (((uint32_t)((uint32_t)((((uint32_t)(Vector6<uint8_t>((*m), (at + 1ULL)))))) << (uint32_t)(16LL))))) | (((uint32_t)((uint32_t)((((uint32_t)(Vector6<uint8_t>((*m), (at + 2ULL)))))) << (uint32_t)(8LL))))) | (((uint32_t)(Vector6<uint8_t>((*m), (at + 3ULL))))));
+            uint32_t word = ({ auto scaly_t7 = ({ auto scaly_t6 = ({ auto scaly_t5 = (((uint32_t)((uint32_t)((((uint32_t)(Vector6<uint8_t>((*m), at))))) << (uint32_t)(24LL)))); (scaly_t5 | (((uint32_t)((uint32_t)((((uint32_t)(Vector6<uint8_t>((*m), (at + 1ULL)))))) << (uint32_t)(16LL))))); }); (scaly_t6 | (((uint32_t)((uint32_t)((((uint32_t)(Vector6<uint8_t>((*m), (at + 2ULL)))))) << (uint32_t)(8LL))))); }); (scaly_t7 | (((uint32_t)(Vector6<uint8_t>((*m), (at + 3ULL)))))); });
             Vector_put<uint32_t>((*w), t, word);
             t = (t + 1ULL);
         }
@@ -14152,9 +14152,9 @@ __attribute__((weak)) void Sha256_digest(Slice<uint8_t>& data, Slice<uint8_t>& o
         {
             uint32_t x = Vector6<uint32_t>((*w), (t - 15ULL));
             uint32_t y = Vector6<uint32_t>((*w), (t - 2ULL));
-            uint32_t s0 = ((Sha256_rotate(x, (uint32_t)7ULL) ^ Sha256_rotate(x, (uint32_t)18ULL)) ^ (((uint32_t)((uint32_t)(x) >> (uint32_t)(3LL)))));
-            uint32_t s1 = ((Sha256_rotate(y, (uint32_t)17ULL) ^ Sha256_rotate(y, (uint32_t)19ULL)) ^ (((uint32_t)((uint32_t)(y) >> (uint32_t)(10LL)))));
-            Vector_put<uint32_t>((*w), t, (((Vector6<uint32_t>((*w), (t - 16ULL)) + s0) + Vector6<uint32_t>((*w), (t - 7ULL))) + s1));
+            uint32_t s0 = ({ auto scaly_t9 = ({ auto scaly_t8 = Sha256_rotate(x, (uint32_t)7ULL); (scaly_t8 ^ Sha256_rotate(x, (uint32_t)18ULL)); }); (scaly_t9 ^ (((uint32_t)((uint32_t)(x) >> (uint32_t)(3LL))))); });
+            uint32_t s1 = ({ auto scaly_t11 = ({ auto scaly_t10 = Sha256_rotate(y, (uint32_t)17ULL); (scaly_t10 ^ Sha256_rotate(y, (uint32_t)19ULL)); }); (scaly_t11 ^ (((uint32_t)((uint32_t)(y) >> (uint32_t)(10LL))))); });
+            ({ auto scaly_t12 = t; Vector_put<uint32_t>((*w), scaly_t12, (({ auto scaly_t13 = (Vector6<uint32_t>((*w), (t - 16ULL)) + s0); (scaly_t13 + Vector6<uint32_t>((*w), (t - 7ULL))); }) + s1)); });
             t = (t + 1ULL);
         }
         uint32_t a = h0;
@@ -14168,11 +14168,11 @@ __attribute__((weak)) void Sha256_digest(Slice<uint8_t>& data, Slice<uint8_t>& o
         t = 0ULL;
         while ((t < 64ULL))
         {
-            uint32_t s1 = ((Sha256_rotate(e, (uint32_t)6ULL) ^ Sha256_rotate(e, (uint32_t)11ULL)) ^ Sha256_rotate(e, (uint32_t)25ULL));
-            uint32_t ch = (((e & f)) ^ (((((uint32_t)(~(e)))) & g)));
-            uint32_t t1 = ((((h + s1) + ch) + (*(((SHA256_K) + (int64_t)(t))))) + Vector6<uint32_t>((*w), t));
-            uint32_t s0 = ((Sha256_rotate(a, (uint32_t)2ULL) ^ Sha256_rotate(a, (uint32_t)13ULL)) ^ Sha256_rotate(a, (uint32_t)22ULL));
-            uint32_t maj = ((((a & bb)) ^ ((a & c))) ^ ((bb & c)));
+            uint32_t s1 = ({ auto scaly_t15 = ({ auto scaly_t14 = Sha256_rotate(e, (uint32_t)6ULL); (scaly_t14 ^ Sha256_rotate(e, (uint32_t)11ULL)); }); (scaly_t15 ^ Sha256_rotate(e, (uint32_t)25ULL)); });
+            uint32_t ch = ({ auto scaly_t17 = ((e & f)); (scaly_t17 ^ (({ auto scaly_t16 = (((uint32_t)(~(e)))); (scaly_t16 & g); }))); });
+            uint32_t t1 = ({ auto scaly_t18 = (((h + s1) + ch) + (*(((SHA256_K) + (int64_t)(t))))); (scaly_t18 + Vector6<uint32_t>((*w), t)); });
+            uint32_t s0 = ({ auto scaly_t20 = ({ auto scaly_t19 = Sha256_rotate(a, (uint32_t)2ULL); (scaly_t19 ^ Sha256_rotate(a, (uint32_t)13ULL)); }); (scaly_t20 ^ Sha256_rotate(a, (uint32_t)22ULL)); });
+            uint32_t maj = ({ auto scaly_t22 = ({ auto scaly_t21 = ((a & bb)); (scaly_t21 ^ ((a & c))); }); (scaly_t22 ^ ((bb & c))); });
             uint32_t t2 = (s0 + maj);
             h = g;
             g = f;
@@ -14225,7 +14225,7 @@ __attribute__((weak)) void Hmac_sha256(Slice<uint8_t>& key, Slice<uint8_t>& mess
         uint64_t i = 0ULL;
         while ((i < 32ULL))
         {
-            Vector_put<uint8_t>((*k), i, Vector6<uint8_t>((*kd), i));
+            ({ auto scaly_t3 = i; Vector_put<uint8_t>((*k), scaly_t3, Vector6<uint8_t>((*kd), i)); });
             i = (i + 1ULL);
         }
     }
@@ -14234,36 +14234,36 @@ __attribute__((weak)) void Hmac_sha256(Slice<uint8_t>& key, Slice<uint8_t>& mess
         uint64_t i = 0ULL;
         while ((i < (key).length))
         {
-            Vector_put<uint8_t>((*k), i, Slice4(key, i));
+            ({ auto scaly_t4 = i; Vector_put<uint8_t>((*k), scaly_t4, Slice4(key, i)); });
             i = (i + 1ULL);
         }
     }
-    Vector<uint8_t>* inner = ({ Vector<uint8_t>* scaly_t3 = (Vector<uint8_t>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Vector<uint8_t>), alignof(Vector<uint8_t>)); *scaly_t3 = Vector<uint8_t>{}; Vector_init52((*scaly_t3), (64ULL + (message).length)); scaly_t3; });
+    Vector<uint8_t>* inner = ({ Vector<uint8_t>* scaly_t5 = (Vector<uint8_t>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Vector<uint8_t>), alignof(Vector<uint8_t>)); *scaly_t5 = Vector<uint8_t>{}; Vector_init52((*scaly_t5), (64ULL + (message).length)); scaly_t5; });
     uint64_t i = 0ULL;
     while ((i < 64ULL))
     {
-        Vector_put<uint8_t>((*inner), i, ((uint8_t)(Vector6<uint8_t>((*k), i) ^ (((uint8_t)(54ULL))))));
+        ({ auto scaly_t6 = i; Vector_put<uint8_t>((*inner), scaly_t6, ({ auto scaly_t7 = Vector6<uint8_t>((*k), i); ((uint8_t)(scaly_t7 ^ (((uint8_t)(54ULL))))); })); });
         i = (i + 1ULL);
     }
     i = 0ULL;
     while ((i < (message).length))
     {
-        Vector_put<uint8_t>((*inner), (64ULL + i), Slice4(message, i));
+        ({ auto scaly_t8 = (64ULL + i); Vector_put<uint8_t>((*inner), scaly_t8, Slice4(message, i)); });
         i = (i + 1ULL);
     }
-    Vector<uint8_t>* inner_digest = ({ Vector<uint8_t>* scaly_t4 = (Vector<uint8_t>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Vector<uint8_t>), alignof(Vector<uint8_t>)); *scaly_t4 = Vector<uint8_t>{}; Vector_init52((*scaly_t4), 32ULL); scaly_t4; });
-    Sha256_digest(scaly_lvalue(Vector_as_slice<uint8_t>((*inner))), scaly_lvalue(Vector_as_slice<uint8_t>((*inner_digest))));
-    Vector<uint8_t>* outer = ({ Vector<uint8_t>* scaly_t5 = (Vector<uint8_t>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Vector<uint8_t>), alignof(Vector<uint8_t>)); *scaly_t5 = Vector<uint8_t>{}; Vector_init52((*scaly_t5), 96ULL); scaly_t5; });
+    Vector<uint8_t>* inner_digest = ({ Vector<uint8_t>* scaly_t9 = (Vector<uint8_t>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Vector<uint8_t>), alignof(Vector<uint8_t>)); *scaly_t9 = Vector<uint8_t>{}; Vector_init52((*scaly_t9), 32ULL); scaly_t9; });
+    ({ auto&& scaly_t10 = Vector_as_slice<uint8_t>((*inner)); Sha256_digest(scaly_lvalue(scaly_t10), scaly_lvalue(Vector_as_slice<uint8_t>((*inner_digest)))); });
+    Vector<uint8_t>* outer = ({ Vector<uint8_t>* scaly_t11 = (Vector<uint8_t>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Vector<uint8_t>), alignof(Vector<uint8_t>)); *scaly_t11 = Vector<uint8_t>{}; Vector_init52((*scaly_t11), 96ULL); scaly_t11; });
     i = 0ULL;
     while ((i < 64ULL))
     {
-        Vector_put<uint8_t>((*outer), i, ((uint8_t)(Vector6<uint8_t>((*k), i) ^ (((uint8_t)(92ULL))))));
+        ({ auto scaly_t12 = i; Vector_put<uint8_t>((*outer), scaly_t12, ({ auto scaly_t13 = Vector6<uint8_t>((*k), i); ((uint8_t)(scaly_t13 ^ (((uint8_t)(92ULL))))); })); });
         i = (i + 1ULL);
     }
     i = 0ULL;
     while ((i < 32ULL))
     {
-        Vector_put<uint8_t>((*outer), (64ULL + i), Vector6<uint8_t>((*inner_digest), i));
+        ({ auto scaly_t14 = (64ULL + i); Vector_put<uint8_t>((*outer), scaly_t14, Vector6<uint8_t>((*inner_digest), i)); });
         i = (i + 1ULL);
     }
     Sha256_digest(scaly_lvalue(Vector_as_slice<uint8_t>((*outer))), out);
@@ -14280,7 +14280,7 @@ __attribute__((weak)) bool Hmac_same(Slice<uint8_t>& a, Slice<uint8_t>& b)
     uint64_t i = 0ULL;
     while ((i < (a).length))
     {
-        diff = ((uint8_t)(diff | (((uint8_t)(Slice4(a, i) ^ Slice4(b, i))))));
+        diff = ({ auto scaly_t2 = diff; ((uint8_t)(scaly_t2 | (({ auto scaly_t1 = Slice4(a, i); ((uint8_t)(scaly_t1 ^ Slice4(b, i))); })))); });
         i = (i + 1ULL);
     }
     return (diff == (uint8_t)0ULL);
@@ -14289,7 +14289,7 @@ __attribute__((weak)) bool Hmac_same(Slice<uint8_t>& a, Slice<uint8_t>& b)
 // packages/scaly/0.2.1/scaly/cluster.scaly
 __attribute__((weak)) bool cluster_traits_fit(uint64_t mine, uint64_t theirs)
 {
-    return ((((((uint64_t)((uint64_t)(mine) >> (uint64_t)(8LL)))) & 511ULL)) == (((((uint64_t)((uint64_t)(theirs) >> (uint64_t)(8LL)))) & 511ULL)));
+    return ({ auto scaly_t2 = (((((uint64_t)((uint64_t)(mine) >> (uint64_t)(8LL)))) & 511ULL)); (scaly_t2 == (((((uint64_t)((uint64_t)(theirs) >> (uint64_t)(8LL)))) & 511ULL))); });
 }
 
 // packages/scaly/0.2.1/scaly/cluster.scaly
@@ -14419,23 +14419,23 @@ __attribute__((weak)) scaly_tuple<uint64_t, uint64_t> content_key(uint8_t* data,
         w = 0ULL;
         if ((i < words))
         {
-            memcpy(((void*)((&(w)))), ((void*)((((((uint64_t)(data))) + (i * 8ULL))))), ((size_t)(8LL)));
+            ({ auto scaly_t1 = ((void*)((&(w)))); memcpy(scaly_t1, ((void*)((({ auto scaly_t2 = (((uint64_t)(data))); (scaly_t2 + (i * 8ULL)); })))), ((size_t)(8LL))); });
         }
         else
         {
             if ((len > (words * 8ULL)))
             {
-                memcpy(((void*)((&(w)))), ((void*)((((((uint64_t)(data))) + (i * 8ULL))))), ((size_t)(((len - (words * 8ULL))))));
+                ({ auto scaly_t3 = ((void*)((&(w)))); auto scaly_t5 = ((void*)((({ auto scaly_t4 = (((uint64_t)(data))); (scaly_t4 + (i * 8ULL)); })))); memcpy(scaly_t3, scaly_t5, ((size_t)(((len - (words * 8ULL)))))); });
             }
         }
         a = (((a ^ w)) * 1099511628211ULL);
         b = (b + (w * 14029467366897019727ULL));
-        b = ((((((uint64_t)((uint64_t)(b) << (uint64_t)(31LL)))) | (((uint64_t)((uint64_t)(b) >> (uint64_t)(33LL)))))) * 11400714819323198485ULL);
+        b = ((({ auto scaly_t6 = (((uint64_t)((uint64_t)(b) << (uint64_t)(31LL)))); (scaly_t6 | (((uint64_t)((uint64_t)(b) >> (uint64_t)(33LL))))); })) * 11400714819323198485ULL);
         i = (i + 1ULL);
     }
-    a = (((a ^ (((uint64_t)((uint64_t)(a) >> (uint64_t)(29LL)))))) * 13787848793156543929ULL);
-    b = (((b ^ (((uint64_t)((uint64_t)(b) >> (uint64_t)(32LL)))))) * 10723151780598845931ULL);
-    return scaly_tuple<uint64_t, uint64_t>{(a ^ (((uint64_t)((uint64_t)(a) >> (uint64_t)(31LL))))), (b ^ (((uint64_t)((uint64_t)(b) >> (uint64_t)(29LL)))))};
+    a = ((({ auto scaly_t7 = a; (scaly_t7 ^ (((uint64_t)((uint64_t)(a) >> (uint64_t)(29LL))))); })) * 13787848793156543929ULL);
+    b = ((({ auto scaly_t8 = b; (scaly_t8 ^ (((uint64_t)((uint64_t)(b) >> (uint64_t)(32LL))))); })) * 10723151780598845931ULL);
+    return scaly_tuple<uint64_t, uint64_t>{({ auto scaly_t11 = a; (scaly_t11 ^ (((uint64_t)((uint64_t)(a) >> (uint64_t)(31LL))))); }), ({ auto scaly_t12 = b; (scaly_t12 ^ (((uint64_t)((uint64_t)(b) >> (uint64_t)(29LL))))); })};
 }
 
 // packages/scaly/0.2.1/scaly/cluster.scaly
@@ -14575,7 +14575,7 @@ __attribute__((weak)) String Cluster_read_key(scaly_frame* scaly_rp)
     }
     String text = File_read_to_string(&scaly_local.f, path);
     uint64_t n = String_get_length(text);
-    while (((n > 0ULL) ? (((String_get(text, (n - 1ULL)) == (((uint8_t)'\012'))) ? true : (String_get(text, (n - 1ULL)) == (((uint8_t)'\015'))))) : false))
+    while (((n > 0ULL) ? ((({ auto scaly_t7 = String_get(text, (n - 1ULL)); (scaly_t7 == (((uint8_t)'\012'))); }) ? true : ({ auto scaly_t8 = String_get(text, (n - 1ULL)); (scaly_t8 == (((uint8_t)'\015'))); }))) : false))
     {
         n = (n - 1ULL);
     }
@@ -14643,7 +14643,7 @@ __attribute__((weak)) int32_t Cluster_port_number(String& s)
         {
             return (int32_t)0ULL;
         }
-        v = ((v * 10LL) + (((int64_t)((((uint8_t)(c - (uint8_t)48ULL)))))));
+        v = ({ auto scaly_t1 = (v * 10LL); (scaly_t1 + (((int64_t)((((uint8_t)(c - (uint8_t)48ULL))))))); });
         i = (i + 1ULL);
     }
     if ((v > 65535LL))
@@ -14678,7 +14678,7 @@ __attribute__((weak)) NodePeer* Cluster_connect(scaly_frame* scaly_rp, const cha
 // packages/scaly/0.2.1/scaly/cluster.scaly
 __attribute__((weak)) NodePeer* Cluster_connect2(scaly_frame* scaly_rp, const char* host, int32_t port, int64_t ms)
 {
-    int64_t deadline = (scaly_eio_now_ns() + (ms * 1000000LL));
+    int64_t deadline = ({ auto scaly_t1 = scaly_eio_now_ns(); (scaly_t1 + (ms * 1000000LL)); });
     for (;;)
     {
         int32_t fd = Io_connect_host(host, port);
@@ -14729,13 +14729,13 @@ __attribute__((weak)) NodePeer* Cluster_setup(scaly_frame* scaly_rp, int32_t fd,
     uint64_t got = 0ULL;
     while ((got < 24ULL))
     {
-        int64_t r = Io_read(fd, ((void*)((((((uint64_t)(inb))) + got)))), (24ULL - got));
+        int64_t r = ({ auto scaly_t2 = ((void*)((({ auto scaly_t1 = (((uint64_t)(inb))); (scaly_t1 + got); })))); Io_read(fd, scaly_t2, (24ULL - got)); });
         if ((r <= 0LL))
         {
             close(fd);
             return (NodePeer*)(nullptr);
         }
-        got = (got + (((uint64_t)(r))));
+        got = ({ auto scaly_t3 = got; (scaly_t3 + (((uint64_t)(r)))); });
     }
     uint64_t* iw = ((uint64_t*)(inb));
     uint64_t magic = (*(((iw) + (int64_t)(0LL))));
@@ -14771,13 +14771,13 @@ __attribute__((weak)) NodePeer* Cluster_setup(scaly_frame* scaly_rp, int32_t fd,
     }
     while ((got < 32ULL))
     {
-        int64_t r = Io_read(fd, ((void*)((((((uint64_t)(inb))) + got)))), (32ULL - got));
+        int64_t r = ({ auto scaly_t5 = ((void*)((({ auto scaly_t4 = (((uint64_t)(inb))); (scaly_t4 + got); })))); Io_read(fd, scaly_t5, (32ULL - got)); });
         if ((r <= 0LL))
         {
             close(fd);
             return (NodePeer*)(nullptr);
         }
-        got = (got + (((uint64_t)(r))));
+        got = ({ auto scaly_t6 = got; (scaly_t6 + (((uint64_t)(r)))); });
     }
     uint64_t my_traits = scaly_build_traits();
     uint64_t their_traits = (*(((iw) + (int64_t)(3LL))));
@@ -14797,7 +14797,7 @@ __attribute__((weak)) NodePeer* Cluster_setup(scaly_frame* scaly_rp, int32_t fd,
         return (NodePeer*)(nullptr);
     }
     Page* p = Page_allocate_page();
-    NodePeer* np = (&((*({ NodePeer* scaly_t1 = (NodePeer*)scaly_rt_allocate((void*)(p), sizeof(NodePeer), alignof(NodePeer)); *scaly_t1 = NodePeer{0ULL, fd, true, theirs, their_traits, ((uint64_t*)(Page_allocate(*(p), (64ULL * 8ULL), 8ULL))), ((Channel**)(Page_allocate(*(p), (64ULL * 8ULL), 8ULL))), 0ULL, ((Channel**)(Page_allocate(*(p), (64ULL * 8ULL), 8ULL))), 0ULL, 0ULL, scaly_eio_now_ns(), 0ULL, 0LL}; scaly_t1; }))));
+    NodePeer* np = (&((*({ NodePeer* scaly_t7 = (NodePeer*)scaly_rt_allocate((void*)(p), sizeof(NodePeer), alignof(NodePeer)); *scaly_t7 = NodePeer{0ULL, fd, true, theirs, their_traits, ((uint64_t*)(Page_allocate(*(p), (64ULL * 8ULL), 8ULL))), ((Channel**)(Page_allocate(*(p), (64ULL * 8ULL), 8ULL))), 0ULL, ((Channel**)(Page_allocate(*(p), (64ULL * 8ULL), 8ULL))), 0ULL, 0ULL, scaly_eio_now_ns(), 0ULL, 0LL}; scaly_t7; }))));
     Io_set_nonblocking(fd);
     uint64_t handle = Thread_spawn(((void*)&node_reader_entry), ((void*)(np)));
     np->reader = handle;
@@ -14875,7 +14875,7 @@ __attribute__((weak)) bool Cluster_prove(int32_t fd, bool accepting, uint64_t st
     }
     Vector<uint8_t>* expected = ({ Vector<uint8_t>* scaly_t2 = (Vector<uint8_t>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Vector<uint8_t>), alignof(Vector<uint8_t>)); *scaly_t2 = Vector<uint8_t>{}; Vector_init52((*scaly_t2), 32ULL); scaly_t2; });
     Cluster_proof(key, their_role, mine_view, their_view, stamp, scaly_lvalue(Vector_as_slice<uint8_t>((*expected))));
-    if (((Hmac_same(scaly_lvalue(Vector_as_slice<uint8_t>((*expected))), scaly_lvalue(Slice<uint8_t>{32ULL, ((uint8_t*)(got))}))) == (false)))
+    if (((({ auto&& scaly_t3 = Vector_as_slice<uint8_t>((*expected)); Hmac_same(scaly_lvalue(scaly_t3), scaly_lvalue(Slice<uint8_t>{32ULL, ((uint8_t*)(got))})); })) == (false)))
     {
         scaly_eputs(((const char*)"node: connect refused - the peer does not hold this cluster\047s key"));
         scaly_eputnl();
@@ -14889,7 +14889,7 @@ __attribute__((weak)) void Cluster_announce(HelperState* st)
 {
     scaly_frame_guard scaly_local{{nullptr, nullptr}};
     Vector<uint8_t>* d = ({ Vector<uint8_t>* scaly_t1 = (Vector<uint8_t>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Vector<uint8_t>), alignof(Vector<uint8_t>)); *scaly_t1 = Vector<uint8_t>{}; Vector_init52((*scaly_t1), 96ULL); scaly_t1; });
-    Cluster_fill_datagram(scaly_lvalue(Vector_as_slice<uint8_t>((*d))), 4995143225217403987ULL, st->id, st->port, st->cores, st->key);
+    ({ auto&& scaly_t2 = Vector_as_slice<uint8_t>((*d)); Cluster_fill_datagram(scaly_lvalue(scaly_t2), 4995143225217403987ULL, st->id, st->port, st->cores, st->key); });
     scaly_eio_mcast_send(((void*)(((*d)).data)), 96ULL, (int32_t)47790ULL, st->local_only);
 }
 
@@ -14908,12 +14908,12 @@ __attribute__((weak)) void Cluster_fill_datagram(Slice<uint8_t>& out, uint64_t k
     Vector<uint8_t>* mac = ({ Vector<uint8_t>* scaly_t1 = (Vector<uint8_t>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Vector<uint8_t>), alignof(Vector<uint8_t>)); *scaly_t1 = Vector<uint8_t>{}; Vector_init52((*scaly_t1), 32ULL); scaly_t1; });
     if ((String_get_length(key) > 0ULL))
     {
-        Hmac_sha256(scaly_lvalue(String_as_slice(key)), scaly_lvalue(Slice<uint8_t>{64ULL, (out).data}), scaly_lvalue(Vector_as_slice<uint8_t>((*mac))));
+        ({ auto&& scaly_t2 = String_as_slice(key); auto&& scaly_t3 = Slice<uint8_t>{64ULL, (out).data}; Hmac_sha256(scaly_lvalue(scaly_t2), scaly_lvalue(scaly_t3), scaly_lvalue(Vector_as_slice<uint8_t>((*mac)))); });
     }
     uint64_t i = 0ULL;
     while ((i < 32ULL))
     {
-        Slice_put<uint8_t>(out, (64ULL + i), Vector6<uint8_t>((*mac), i));
+        ({ auto scaly_t4 = (64ULL + i); Slice_put<uint8_t>(out, scaly_t4, Vector6<uint8_t>((*mac), i)); });
         i = (i + 1ULL);
     }
 }
@@ -14926,20 +14926,20 @@ __attribute__((weak)) bool Cluster_datagram_ok(Slice<uint8_t>& d, uint64_t kind,
     {
         return false;
     }
-    if ((((Cluster_word_at(d, 0ULL) != kind) ? true : (Cluster_word_at(d, 1ULL) != 4ULL)) ? true : (Cluster_word_at(d, 2ULL) != scaly_build_stamp())))
+    if ((((Cluster_word_at(d, 0ULL) != kind) ? true : (Cluster_word_at(d, 1ULL) != 4ULL)) ? true : ({ auto scaly_t1 = Cluster_word_at(d, 2ULL); (scaly_t1 != scaly_build_stamp()); })))
     {
         return false;
     }
-    if (((cluster_traits_fit(scaly_build_traits(), Cluster_word_at(d, 6ULL))) == (false)))
+    if (((({ auto scaly_t2 = scaly_build_traits(); cluster_traits_fit(scaly_t2, Cluster_word_at(d, 6ULL)); })) == (false)))
     {
         return false;
     }
-    Vector<uint8_t>* mac = ({ Vector<uint8_t>* scaly_t1 = (Vector<uint8_t>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Vector<uint8_t>), alignof(Vector<uint8_t>)); *scaly_t1 = Vector<uint8_t>{}; Vector_init52((*scaly_t1), 32ULL); scaly_t1; });
+    Vector<uint8_t>* mac = ({ Vector<uint8_t>* scaly_t3 = (Vector<uint8_t>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Vector<uint8_t>), alignof(Vector<uint8_t>)); *scaly_t3 = Vector<uint8_t>{}; Vector_init52((*scaly_t3), 32ULL); scaly_t3; });
     if ((String_get_length(key) > 0ULL))
     {
-        Hmac_sha256(scaly_lvalue(String_as_slice(key)), scaly_lvalue(Slice<uint8_t>{64ULL, (d).data}), scaly_lvalue(Vector_as_slice<uint8_t>((*mac))));
+        ({ auto&& scaly_t4 = String_as_slice(key); auto&& scaly_t5 = Slice<uint8_t>{64ULL, (d).data}; Hmac_sha256(scaly_lvalue(scaly_t4), scaly_lvalue(scaly_t5), scaly_lvalue(Vector_as_slice<uint8_t>((*mac)))); });
     }
-    return Hmac_same(scaly_lvalue(Vector_as_slice<uint8_t>((*mac))), scaly_lvalue(Slice<uint8_t>{32ULL, ((uint8_t*)((((((uint64_t)((d).data))) + 64ULL))))}));
+    return ({ auto&& scaly_t7 = Vector_as_slice<uint8_t>((*mac)); Hmac_same(scaly_lvalue(scaly_t7), scaly_lvalue(Slice<uint8_t>{32ULL, ((uint8_t*)((((((uint64_t)((d).data))) + 64ULL))))})); });
 }
 
 // packages/scaly/0.2.1/scaly/cluster.scaly
@@ -14949,7 +14949,7 @@ __attribute__((weak)) uint64_t Cluster_word_at(Slice<uint8_t>& d, uint64_t k)
     uint64_t b = 0ULL;
     while ((b < 8ULL))
     {
-        v = (v | (((uint64_t)((uint64_t)((((uint64_t)(Slice4(d, ((k * 8ULL) + b)))))) << (uint64_t)(((b * 8ULL)))))));
+        v = ({ auto scaly_t2 = v; (scaly_t2 | (({ auto scaly_t1 = (((uint64_t)(Slice4(d, ((k * 8ULL) + b))))); ((uint64_t)((uint64_t)(scaly_t1) << (uint64_t)(((b * 8ULL))))); }))); });
         b = (b + 1ULL);
     }
     return v;
@@ -14961,7 +14961,7 @@ __attribute__((weak)) void Cluster_put_word(Slice<uint8_t>& d, uint64_t k, uint6
     uint64_t b = 0ULL;
     while ((b < 8ULL))
     {
-        Slice_put<uint8_t>(d, ((k * 8ULL) + b), ((uint8_t)((((((uint64_t)((uint64_t)(v) >> (uint64_t)(((b * 8ULL)))))) & 255ULL)))));
+        ({ auto scaly_t1 = ((k * 8ULL) + b); Slice_put<uint8_t>(d, scaly_t1, ((uint8_t)((((((uint64_t)((uint64_t)(v) >> (uint64_t)(((b * 8ULL)))))) & 255ULL))))); });
         b = (b + 1ULL);
     }
 }
@@ -14975,17 +14975,17 @@ __attribute__((weak)) void Cluster_proof(String& key, uint8_t role, Slice<uint8_
     uint64_t i = 0ULL;
     while ((i < 32ULL))
     {
-        Vector_put<uint8_t>((*message), (1ULL + i), Slice4(challenge, i));
-        Vector_put<uint8_t>((*message), (33ULL + i), Slice4(answer, i));
+        ({ auto scaly_t2 = (1ULL + i); Vector_put<uint8_t>((*message), scaly_t2, Slice4(challenge, i)); });
+        ({ auto scaly_t3 = (33ULL + i); Vector_put<uint8_t>((*message), scaly_t3, Slice4(answer, i)); });
         i = (i + 1ULL);
     }
     uint64_t b = 0ULL;
     while ((b < 8ULL))
     {
-        Vector_put<uint8_t>((*message), (65ULL + b), ((uint8_t)((((((uint64_t)((uint64_t)(stamp) >> (uint64_t)(((b * 8ULL)))))) & 255ULL)))));
+        ({ auto scaly_t4 = (65ULL + b); Vector_put<uint8_t>((*message), scaly_t4, ((uint8_t)((((((uint64_t)((uint64_t)(stamp) >> (uint64_t)(((b * 8ULL)))))) & 255ULL))))); });
         b = (b + 1ULL);
     }
-    Hmac_sha256(scaly_lvalue(String_as_slice(key)), scaly_lvalue(Vector_as_slice<uint8_t>((*message))), out);
+    ({ auto&& scaly_t5 = String_as_slice(key); Hmac_sha256(scaly_lvalue(scaly_t5), scaly_lvalue(Vector_as_slice<uint8_t>((*message))), out); });
 }
 
 // packages/scaly/0.2.1/scaly/cluster.scaly
@@ -14994,12 +14994,12 @@ __attribute__((weak)) bool Cluster_read_exactly(int32_t fd, void* buf, uint64_t 
     uint64_t got = 0ULL;
     while ((got < count))
     {
-        int64_t r = Io_read(fd, ((void*)((((((uint64_t)(buf))) + got)))), (count - got));
+        int64_t r = ({ auto scaly_t2 = ((void*)((({ auto scaly_t1 = (((uint64_t)(buf))); (scaly_t1 + got); })))); Io_read(fd, scaly_t2, (count - got)); });
         if ((r <= 0LL))
         {
             return false;
         }
-        got = (got + (((uint64_t)(r))));
+        got = ({ auto scaly_t3 = got; (scaly_t3 + (((uint64_t)(r)))); });
     }
     return true;
 }
@@ -15202,11 +15202,11 @@ __attribute__((weak)) bool Cluster_read_exact(NodePeer* p, void* buf, uint64_t c
         {
             return false;
         }
-        int64_t r = scaly_eio_read(fd, ((void*)((((((uint64_t)(buf))) + done)))), (count - done));
+        int64_t r = ({ auto scaly_t2 = ((void*)((({ auto scaly_t1 = (((uint64_t)(buf))); (scaly_t1 + done); })))); scaly_eio_read(fd, scaly_t2, (count - done)); });
         if ((r == (((int64_t)(((0LL - 2LL)))))))
         {
             int64_t t = scaly_eio_now_ns();
-            if (((t - p->last_rx) > ((2500LL * 1000000LL))))
+            if (({ auto scaly_t3 = (t - p->last_rx); (scaly_t3 > ((2500LL * 1000000LL))); }))
             {
                 return false;
             }
@@ -15218,7 +15218,7 @@ __attribute__((weak)) bool Cluster_read_exact(NodePeer* p, void* buf, uint64_t c
             {
                 return false;
             }
-            done = (done + (((uint64_t)(r))));
+            done = ({ auto scaly_t4 = done; (scaly_t4 + (((uint64_t)(r)))); });
             p->last_rx = scaly_eio_now_ns();
         }
     }
@@ -15314,17 +15314,17 @@ __attribute__((weak)) void Cluster_reader_loop(NodePeer* p)
             break;
         }
         int64_t t = scaly_eio_now_ns();
-        if (((t - last_hb) >= ((500LL * 1000000LL))))
+        if (({ auto scaly_t1 = (t - last_hb); (scaly_t1 >= ((500LL * 1000000LL))); }))
         {
             Cluster_send_control(p, 2ULL, true);
             last_hb = t;
         }
-        if (((t - p->last_rx) > ((2500LL * 1000000LL))))
+        if (({ auto scaly_t2 = (t - p->last_rx); (scaly_t2 > ((2500LL * 1000000LL))); }))
         {
             Cluster_teardown(p, 2LL);
             break;
         }
-        int64_t r = scaly_eio_read(fd, ((void*)((((((uint64_t)(hdr))) + got)))), (24ULL - got));
+        int64_t r = ({ auto scaly_t4 = ((void*)((({ auto scaly_t3 = (((uint64_t)(hdr))); (scaly_t3 + got); })))); scaly_eio_read(fd, scaly_t4, (24ULL - got)); });
         if ((r == (((int64_t)(((0LL - 2LL)))))))
         {
             Cluster_poll_in(fd, ((int32_t)(500LL)));
@@ -15336,7 +15336,7 @@ __attribute__((weak)) void Cluster_reader_loop(NodePeer* p)
                 Cluster_teardown(p, 2LL);
                 break;
             }
-            got = (got + (((uint64_t)(r))));
+            got = ({ auto scaly_t5 = got; (scaly_t5 + (((uint64_t)(r)))); });
             p->last_rx = scaly_eio_now_ns();
             if ((got == 24ULL))
             {
@@ -15406,11 +15406,11 @@ __attribute__((weak)) int64_t Cluster_mode()
     {
         return 2LL;
     }
-    if (((((*(((v) + (int64_t)(0LL)))) == (int8_t)(((uint8_t)'o'))) ? ((*(((v) + (int64_t)(1LL)))) == (int8_t)(((uint8_t)'n'))) : false) ? ((*(((v) + (int64_t)(2LL)))) == (int8_t)(((uint8_t)(0LL)))) : false))
+    if (((({ auto scaly_t1 = (*(((v) + (int64_t)(0LL)))); (scaly_t1 == (int8_t)(((uint8_t)'o'))); }) ? ({ auto scaly_t2 = (*(((v) + (int64_t)(1LL)))); (scaly_t2 == (int8_t)(((uint8_t)'n'))); }) : false) ? ({ auto scaly_t3 = (*(((v) + (int64_t)(2LL)))); (scaly_t3 == (int8_t)(((uint8_t)(0LL)))); }) : false))
     {
         return 1LL;
     }
-    if ((((((*(((v) + (int64_t)(0LL)))) == (int8_t)(((uint8_t)'o'))) ? ((*(((v) + (int64_t)(1LL)))) == (int8_t)(((uint8_t)'f'))) : false) ? ((*(((v) + (int64_t)(2LL)))) == (int8_t)(((uint8_t)'f'))) : false) ? ((*(((v) + (int64_t)(3LL)))) == (int8_t)(((uint8_t)(0LL)))) : false))
+    if ((((({ auto scaly_t4 = (*(((v) + (int64_t)(0LL)))); (scaly_t4 == (int8_t)(((uint8_t)'o'))); }) ? ({ auto scaly_t5 = (*(((v) + (int64_t)(1LL)))); (scaly_t5 == (int8_t)(((uint8_t)'f'))); }) : false) ? ({ auto scaly_t6 = (*(((v) + (int64_t)(2LL)))); (scaly_t6 == (int8_t)(((uint8_t)'f'))); }) : false) ? ({ auto scaly_t7 = (*(((v) + (int64_t)(3LL)))); (scaly_t7 == (int8_t)(((uint8_t)(0LL)))); }) : false))
     {
         return 0LL;
     }
@@ -15545,13 +15545,13 @@ __attribute__((weak)) bool Cluster_ready(double local_ns)
     scaly_frame_guard scaly_local{{nullptr, nullptr}};
     if ((((((uint64_t)__atomic_load_n((uint64_t*)((&(cluster_search))), __ATOMIC_SEQ_CST)) == 2ULL) ? (cluster_peer_count == 0ULL) : false) ? cluster_peers_asked : false))
     {
-        if (((scaly_eio_now_ns() - cluster_search_done_at) > 10000000000LL))
+        if ((({ auto scaly_t1 = scaly_eio_now_ns(); (scaly_t1 - cluster_search_done_at); }) > 10000000000LL))
         {
             cluster_peers_asked = false;
             __atomic_store_n((uint64_t*)((&(cluster_search))), (uint64_t)(((uint64_t)(0LL))), __ATOMIC_SEQ_CST);
         }
     }
-    if ((({ uint64_t scaly_t1 = (uint64_t)(((uint64_t)(0LL))); __atomic_compare_exchange_n((uint64_t*)((&(cluster_search))), &scaly_t1, (uint64_t)(((uint64_t)(1LL))), false, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST); (uint64_t)scaly_t1; }) == 0ULL))
+    if ((({ uint64_t scaly_t2 = (uint64_t)(((uint64_t)(0LL))); __atomic_compare_exchange_n((uint64_t*)((&(cluster_search))), &scaly_t2, (uint64_t)(((uint64_t)(1LL))), false, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST); (uint64_t)scaly_t2; }) == 0ULL))
     {
         if (Cluster_tracing())
         {
@@ -15569,7 +15569,7 @@ __attribute__((weak)) bool Cluster_ready(double local_ns)
         {
             wait = 1000000000LL;
         }
-        int64_t deadline = (scaly_eio_now_ns() + wait);
+        int64_t deadline = ({ auto scaly_t3 = scaly_eio_now_ns(); (scaly_t3 + wait); });
         while (((((uint64_t)__atomic_load_n((uint64_t*)((&(cluster_search))), __ATOMIC_SEQ_CST)) != 2ULL) ? (scaly_eio_now_ns() < deadline) : false))
         {
             poll(((pollfd*)(nullptr)), (size_t)0ULL, (int32_t)2ULL);
@@ -15620,7 +15620,7 @@ __attribute__((weak)) bool Cluster_serves(NodePeer* peer, void* desc)
     {
         return true;
     }
-    return (((peer->peer_traits & 1ULL)) == ((scaly_build_traits() & 1ULL)));
+    return ({ auto scaly_t2 = ((peer->peer_traits & 1ULL)); (scaly_t2 == ((scaly_build_traits() & 1ULL))); });
 }
 
 // packages/scaly/0.2.1/scaly/cluster.scaly
@@ -15667,7 +15667,7 @@ __attribute__((weak)) uint64_t Cluster_row_width(void* desc, void* cell, int64_t
         return ((uint64_t)(at));
     }
     uint64_t c = ((uint64_t)(at));
-    uint64_t p = ((((uint64_t)(cell))) + (((uint64_t)(Cluster_desc_word(desc, (6ULL + (c * 3ULL)))))));
+    uint64_t p = ({ auto scaly_t1 = (((uint64_t)(cell))); (scaly_t1 + (((uint64_t)(Cluster_desc_word(desc, (6ULL + (c * 3ULL))))))); });
     int64_t bytes = Cluster_desc_word(desc, (8ULL + (c * 3ULL)));
     int64_t w = 0LL;
     if ((bytes == 8LL))
@@ -15733,13 +15733,13 @@ __attribute__((weak)) scaly_tuple<uint64_t, uint64_t> Cluster_weight(void* desc,
         {
             if (((base == 2LL) ? true : (base == 3LL)))
             {
-                read = (read + ((Cluster_buffer_of(Cluster_capture_record(desc, cell, c), kind))._0 * elem));
+                read = ({ auto scaly_t1 = read; (scaly_t1 + ((Cluster_buffer_of(Cluster_capture_record(desc, cell, c), kind))._0 * elem)); });
             }
             else
             {
                 if (((base == 4LL) ? true : (base == 5LL)))
                 {
-                    per_round = (per_round + (elem * Cluster_row_width(desc, cell, kind)));
+                    per_round = ({ auto scaly_t2 = per_round; (scaly_t2 + (elem * Cluster_row_width(desc, cell, kind))); });
                 }
             }
         }
@@ -15798,7 +15798,7 @@ __attribute__((weak)) uint64_t Cluster_unsent_bytes(void* desc, void* cell, uint
         {
             if ((keep_find(keep, (*(((keys) + (int64_t)((c * 2ULL))))), (*(((keys) + (int64_t)(((c * 2ULL) + 1ULL)))))) < 0LL))
             {
-                bytes = (bytes + (Cluster_read_part(desc, cell, c))._1);
+                bytes = ({ auto scaly_t1 = bytes; (scaly_t1 + (Cluster_read_part(desc, cell, c))._1); });
             }
         }
         c = (c + 1ULL);
@@ -15841,7 +15841,7 @@ __attribute__((weak)) uint64_t Cluster_send_job(NodePeer* peer, void* desc, void
         }
         if (((Cluster_travels_out(kind) ? Cluster_read_only(kind) : false) ? ((fresh) == (false)) : false))
         {
-            Vector_put3<Vector<uint8_t>>((*ins), j, scaly_lvalue((*({ Vector<uint8_t>* scaly_t8 = (Vector<uint8_t>*)scaly_rt_allocate((void*)(mp), sizeof(Vector<uint8_t>), alignof(Vector<uint8_t>)); *scaly_t8 = Vector<uint8_t>{}; Vector_init52((*scaly_t8), 0ULL); scaly_t8; }))));
+            ({ auto scaly_t8 = j; Vector_put3<Vector<uint8_t>>((*ins), scaly_t8, scaly_lvalue((*({ Vector<uint8_t>* scaly_t9 = (Vector<uint8_t>*)scaly_rt_allocate((void*)(mp), sizeof(Vector<uint8_t>), alignof(Vector<uint8_t>)); *scaly_t9 = Vector<uint8_t>{}; Vector_init52((*scaly_t9), 0ULL); scaly_t9; })))); });
             j = (j + 1ULL);
         }
         else
@@ -15861,11 +15861,11 @@ __attribute__((weak)) uint64_t Cluster_send_job(NodePeer* peer, void* desc, void
                     if (((base == 4LL) ? true : (base == 5LL)))
                     {
                         uint64_t row = (elem * Cluster_row_width(desc, cell, kind));
-                        from = ((uint8_t*)((((((uint64_t)((b)._1))) + ((((uint64_t)(lo))) * row)))));
+                        from = ((uint8_t*)((({ auto scaly_t10 = (((uint64_t)((b)._1))); (scaly_t10 + ((((uint64_t)(lo))) * row)); }))));
                         bytes = ((((uint64_t)(((hi - lo))))) * row);
                     }
                 }
-                Vector<uint8_t>* bv = ({ Vector<uint8_t>* scaly_t9 = (Vector<uint8_t>*)scaly_rt_allocate((void*)(mp), sizeof(Vector<uint8_t>), alignof(Vector<uint8_t>)); *scaly_t9 = Vector<uint8_t>{}; Vector_init52((*scaly_t9), bytes); scaly_t9; });
+                Vector<uint8_t>* bv = ({ Vector<uint8_t>* scaly_t11 = (Vector<uint8_t>*)scaly_rt_allocate((void*)(mp), sizeof(Vector<uint8_t>), alignof(Vector<uint8_t>)); *scaly_t11 = Vector<uint8_t>{}; Vector_init52((*scaly_t11), bytes); scaly_t11; });
                 memcpy(((void*)(((*bv)).data)), ((void*)(from)), ((size_t)(bytes)));
                 Vector_put3<Vector<uint8_t>>((*ins), j, (*bv));
                 sent = (sent + bytes);
@@ -15902,7 +15902,7 @@ __attribute__((weak)) void Cluster_take_result(void* desc, void* cell, ClusterRe
             scaly_tuple<uint64_t, uint8_t*> b = Cluster_buffer_of(Cluster_capture_record(desc, cell, c), kind);
             Vector<uint8_t> part = Vector9<Vector<uint8_t>>(res->outputs, j);
             uint64_t row = (elem * Cluster_row_width(desc, cell, kind));
-            void* at = ((void*)((((((uint64_t)((b)._1))) + ((((uint64_t)(res->lo))) * row)))));
+            void* at = ((void*)((({ auto scaly_t1 = (((uint64_t)((b)._1))); (scaly_t1 + ((((uint64_t)(res->lo))) * row)); }))));
             memcpy(at, ((void*)((part).data)), ((size_t)((part).length)));
             j = (j + 1ULL);
         }
@@ -16039,9 +16039,9 @@ __attribute__((weak)) ClusterResult* Cluster_run_job(Page* rp, ClusterJob* job, 
     memcpy(cell, ((void*)((job->cell).data)), ((size_t)(size)));
     int64_t lo = job->lo;
     int64_t hi = job->hi;
-    (*((((((int64_t*)((((((uint64_t)(cell))) + (((uint64_t)(Cluster_desc_word(desc, 2ULL)))))))))) + (int64_t)(0LL)))) = lo;
-    (*((((((int64_t*)((((((uint64_t)(cell))) + (((uint64_t)(Cluster_desc_word(desc, 3ULL)))))))))) + (int64_t)(0LL)))) = hi;
-    (*((((((void**)((((((uint64_t)(cell))) + (((uint64_t)(Cluster_desc_word(desc, 4ULL)))))))))) + (int64_t)(0LL)))) = nullptr;
+    (*((((((int64_t*)((({ auto scaly_t5 = (((uint64_t)(cell))); (scaly_t5 + (((uint64_t)(Cluster_desc_word(desc, 2ULL))))); })))))) + (int64_t)(0LL)))) = lo;
+    (*((((((int64_t*)((({ auto scaly_t6 = (((uint64_t)(cell))); (scaly_t6 + (((uint64_t)(Cluster_desc_word(desc, 3ULL))))); })))))) + (int64_t)(0LL)))) = hi;
+    (*((((((void**)((({ auto scaly_t7 = (((uint64_t)(cell))); (scaly_t7 + (((uint64_t)(Cluster_desc_word(desc, 4ULL))))); })))))) + (int64_t)(0LL)))) = nullptr;
     uint64_t nout = 0ULL;
     uint64_t c = 0ULL;
     while ((c < ncap))
@@ -16105,7 +16105,7 @@ __attribute__((weak)) ClusterResult* Cluster_run_job(Page* rp, ClusterJob* job, 
                     {
                         length = (*(((rec) + (int64_t)(0LL))));
                     }
-                    data = ((((uint64_t)(buf))) - (((((uint64_t)(lo))) * w) * elem));
+                    data = ({ auto scaly_t8 = (((uint64_t)(buf))); (scaly_t8 - (((((uint64_t)(lo))) * w) * elem)); });
                 }
                 (*(((rec) + (int64_t)(0LL)))) = length;
                 if (((base == 3LL) ? true : (base == 5LL)))
@@ -16142,7 +16142,7 @@ __attribute__((weak)) ClusterResult* Cluster_run_job(Page* rp, ClusterJob* job, 
     {
         TaskPool* pool = TaskPool_default_pool();
         TaskGroup* g = TaskGroup_create();
-        int64_t step = (((((hi - lo) + parts) - 1LL)) / parts);
+        int64_t step = ({ auto scaly_t9 = ((((hi - lo) + parts) - 1LL)); (scaly_t9 / parts); });
         int64_t a = lo;
         while ((a < hi))
         {
@@ -16153,19 +16153,19 @@ __attribute__((weak)) ClusterResult* Cluster_run_job(Page* rp, ClusterJob* job, 
             }
             void* sub = Page_allocate(*(rp), size, 16ULL);
             memcpy(sub, cell, ((size_t)(size)));
-            (*((((((int64_t*)((((((uint64_t)(sub))) + (((uint64_t)(Cluster_desc_word(desc, 2ULL)))))))))) + (int64_t)(0LL)))) = a;
-            (*((((((int64_t*)((((((uint64_t)(sub))) + (((uint64_t)(Cluster_desc_word(desc, 3ULL)))))))))) + (int64_t)(0LL)))) = b;
+            (*((((((int64_t*)((({ auto scaly_t10 = (((uint64_t)(sub))); (scaly_t10 + (((uint64_t)(Cluster_desc_word(desc, 2ULL))))); })))))) + (int64_t)(0LL)))) = a;
+            (*((((((int64_t*)((({ auto scaly_t11 = (((uint64_t)(sub))); (scaly_t11 + (((uint64_t)(Cluster_desc_word(desc, 3ULL))))); })))))) + (int64_t)(0LL)))) = b;
             TaskPool_submit(pool, task, sub, g);
             a = b;
         }
         TaskGroup_wait(g);
         TaskGroup_dispose(g);
     }
-    Vector<Vector<uint8_t>>* outs = ({ Vector<Vector<uint8_t>>* scaly_t5 = (Vector<Vector<uint8_t>>*)scaly_rt_allocate((void*)(ap), sizeof(Vector<Vector<uint8_t>>), alignof(Vector<Vector<uint8_t>>)); *scaly_t5 = Vector<Vector<uint8_t>>{}; Vector_init3<Vector<uint8_t>>((*scaly_t5), nout); scaly_t5; });
+    Vector<Vector<uint8_t>>* outs = ({ Vector<Vector<uint8_t>>* scaly_t12 = (Vector<Vector<uint8_t>>*)scaly_rt_allocate((void*)(ap), sizeof(Vector<Vector<uint8_t>>), alignof(Vector<Vector<uint8_t>>)); *scaly_t12 = Vector<Vector<uint8_t>>{}; Vector_init3<Vector<uint8_t>>((*scaly_t12), nout); scaly_t12; });
     o = 0ULL;
     while ((o < nout))
     {
-        Vector<uint8_t>* b = ({ Vector<uint8_t>* scaly_t6 = (Vector<uint8_t>*)scaly_rt_allocate((void*)(ap), sizeof(Vector<uint8_t>), alignof(Vector<uint8_t>)); *scaly_t6 = Vector<uint8_t>{}; Vector_init52((*scaly_t6), (*(((lens) + (int64_t)(o))))); scaly_t6; });
+        Vector<uint8_t>* b = ({ Vector<uint8_t>* scaly_t13 = (Vector<uint8_t>*)scaly_rt_allocate((void*)(ap), sizeof(Vector<uint8_t>), alignof(Vector<uint8_t>)); *scaly_t13 = Vector<uint8_t>{}; Vector_init52((*scaly_t13), (*(((lens) + (int64_t)(o))))); scaly_t13; });
         memcpy(((void*)(((*b)).data)), ((void*)((*(((bufs) + (int64_t)(o)))))), ((size_t)((*(((lens) + (int64_t)(o)))))));
         Vector_put3<Vector<uint8_t>>((*outs), o, (*b));
         o = (o + 1ULL);
@@ -16316,11 +16316,11 @@ __attribute__((weak)) Vector<HelperFound> Helpers_find(scaly_frame* scaly_rp, in
     List<uint64_t>* ids = ({ List<uint64_t>* scaly_t4 = (List<uint64_t>*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(List<uint64_t>), alignof(List<uint64_t>)); *scaly_t4 = List<uint64_t>{(Node<uint64_t>*)(nullptr), (Node<uint64_t>*)(nullptr)}; scaly_t4; });
     Vector<uint8_t>* buf = ({ Vector<uint8_t>* scaly_t5 = (Vector<uint8_t>*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(Vector<uint8_t>), alignof(Vector<uint8_t>)); *scaly_t5 = Vector<uint8_t>{}; Vector_init52((*scaly_t5), 128ULL); scaly_t5; });
     uint8_t from[64] {};
-    int64_t limit = (scaly_eio_now_ns() + (ms * 1000000LL));
+    int64_t limit = ({ auto scaly_t6 = scaly_eio_now_ns(); (scaly_t6 + (ms * 1000000LL)); });
     int64_t deadline = limit;
     for (;;)
     {
-        int64_t left = (((deadline - scaly_eio_now_ns())) / 1000000LL);
+        int64_t left = ((({ auto scaly_t7 = deadline; (scaly_t7 - scaly_eio_now_ns()); })) / 1000000LL);
         if ((left <= 0LL))
         {
             break;
@@ -16332,17 +16332,17 @@ __attribute__((weak)) Vector<HelperFound> Helpers_find(scaly_frame* scaly_rp, in
         }
         if ((n == (((int64_t)(96ULL)))))
         {
-            Slice<uint8_t>* d = ({ Slice<uint8_t>* scaly_t6 = (Slice<uint8_t>*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(Slice<uint8_t>), alignof(Slice<uint8_t>)); *scaly_t6 = Slice<uint8_t>{96ULL, ((*buf)).data}; scaly_t6; });
+            Slice<uint8_t>* d = ({ Slice<uint8_t>* scaly_t8 = (Slice<uint8_t>*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(Slice<uint8_t>), alignof(Slice<uint8_t>)); *scaly_t8 = Slice<uint8_t>{96ULL, ((*buf)).data}; scaly_t8; });
             if (Cluster_datagram_ok((*d), 4995143225217403987ULL, key))
             {
                 uint64_t id = Cluster_word_at((*d), 3ULL);
                 bool seen = false;
-                for (auto scaly_t7 = List_get_iterator<uint64_t>(scaly_rp, (*ids));;)
+                for (auto scaly_t9 = List_get_iterator<uint64_t>(scaly_rp, (*ids));;)
                 {
-                    uint64_t* scaly_t7_at = (uint64_t*)ListIterator_next<uint64_t>(scaly_t7);
-                    if (scaly_t7_at == nullptr)
+                    uint64_t* scaly_t9_at = (uint64_t*)ListIterator_next<uint64_t>(scaly_t9);
+                    if (scaly_t9_at == nullptr)
                         break;
-                    uint64_t known = *scaly_t7_at;
+                    uint64_t known = *scaly_t9_at;
                     if ((known == id))
                     {
                         seen = true;
@@ -16351,7 +16351,7 @@ __attribute__((weak)) Vector<HelperFound> Helpers_find(scaly_frame* scaly_rp, in
                 if (((seen) == (false)))
                 {
                     List_add<uint64_t>((*ids), id);
-                    List_add3<HelperFound>((*found), scaly_lvalue((*({ HelperFound* scaly_t8 = (HelperFound*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(HelperFound), alignof(HelperFound)); *scaly_t8 = HelperFound{(*({ String* scaly_t9 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t9 = String{}; String_init6((*scaly_t9), ((const char*)(from))); scaly_t9; })), ((int32_t)(Cluster_word_at((*d), 4ULL))), ((int64_t)(Cluster_word_at((*d), 5ULL))), id}; scaly_t8; }))));
+                    List_add3<HelperFound>((*found), scaly_lvalue((*({ HelperFound* scaly_t10 = (HelperFound*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(HelperFound), alignof(HelperFound)); *scaly_t10 = HelperFound{(*({ String* scaly_t11 = (String*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(String), alignof(String)); *scaly_t11 = String{}; String_init6((*scaly_t11), ((const char*)(from))); scaly_t11; })), ((int32_t)(Cluster_word_at((*d), 4ULL))), ((int64_t)(Cluster_word_at((*d), 5ULL))), id}; scaly_t10; }))));
                     deadline = (scaly_eio_now_ns() + 150000000LL);
                     if ((deadline > limit))
                     {
@@ -16362,7 +16362,7 @@ __attribute__((weak)) Vector<HelperFound> Helpers_find(scaly_frame* scaly_rp, in
         }
     }
     close(mfd);
-    return (*({ Vector<HelperFound>* scaly_t11 = (Vector<HelperFound>*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(Vector<HelperFound>), alignof(Vector<HelperFound>)); *scaly_t11 = Vector<HelperFound>{}; Vector_init9<HelperFound>((*scaly_t11), (*found)); scaly_t11; }));
+    return (*({ Vector<HelperFound>* scaly_t13 = (Vector<HelperFound>*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(Vector<HelperFound>), alignof(Vector<HelperFound>)); *scaly_t13 = Vector<HelperFound>{}; Vector_init9<HelperFound>((*scaly_t13), (*found)); scaly_t13; }));
 }
 
 // packages/scaly/0.2.1/scaly/cluster.scaly
@@ -16398,7 +16398,7 @@ __attribute__((weak)) int64_t cluster_slot(void* desc)
     uint64_t k = 0ULL;
     while ((k < cluster_table_count))
     {
-        if (((((uint64_t)((*(((cluster_table) + (int64_t)(k))))))) == (((uint64_t)(desc)))))
+        if (({ auto scaly_t1 = (((uint64_t)((*(((cluster_table) + (int64_t)(k))))))); (scaly_t1 == (((uint64_t)(desc)))); }))
         {
             return ((int64_t)(k));
         }
@@ -16431,7 +16431,7 @@ __attribute__((weak)) void scaly_cluster_kept(void* desc)
         return;
     }
     double ns = ((double)(((scaly_eio_now_ns() - at))));
-    double round = ((double)((double)(((double)((double)(ns) * (double)((((double)((*(((cluster_loop_kept_cores) + (int64_t)(((uint64_t)(k))))))))))))) / (double)((((double)(rounds))))));
+    double round = ({ auto scaly_t1 = ((double)((double)(ns) * (double)((((double)((*(((cluster_loop_kept_cores) + (int64_t)(((uint64_t)(k)))))))))))); ((double)((double)(scaly_t1) / (double)((((double)(rounds)))))); });
     double old = (*(((cluster_loop_round) + (int64_t)(((uint64_t)(k))))));
     (*(((cluster_loop_round) + (int64_t)(((uint64_t)(k)))))) = (((double)(old) > (double)(((double)0))) ? ((double)((double)((((double)((double)(old) + (double)(((double)((double)(round) * (double)(((double)3))))))))) / (double)(((double)4)))) : round);
 }
@@ -16534,12 +16534,12 @@ __attribute__((weak)) int32_t cluster_offer_forced(void* desc, void* cell, int64
         Scheduler_create(Page_allocate_page());
     }
     uint64_t offer = cluster_offers;
-    int64_t chunk = ((((count + ((((int64_t)(n))) * 4LL)) - 1LL)) / (((((int64_t)(n))) * 4LL)));
+    int64_t chunk = ({ auto scaly_t1 = (((count + ((((int64_t)(n))) * 4LL)) - 1LL)); (scaly_t1 / (((((int64_t)(n))) * 4LL))); });
     if ((chunk < 1LL))
     {
         chunk = 1LL;
     }
-    int64_t stretches = ((((count + chunk) - 1LL)) / chunk);
+    int64_t stretches = ({ auto scaly_t2 = (((count + chunk) - 1LL)); (scaly_t2 / chunk); });
     Page* qp = Page_allocate_page();
     int64_t* queue = ((int64_t*)(Page_allocate(*(qp), ((((uint64_t)(stretches))) * 8ULL), 8ULL)));
     int64_t* busy = ((int64_t*)(Page_allocate(*(qp), (n * 8ULL), 8ULL)));
@@ -16548,7 +16548,7 @@ __attribute__((weak)) int32_t cluster_offer_forced(void* desc, void* cell, int64
     int64_t q = 0LL;
     while ((q < stretches))
     {
-        (*(((queue) + (int64_t)(((uint64_t)(q)))))) = ((((stretches - 1LL) - q)) * chunk);
+        (*(((queue) + (int64_t)(((uint64_t)(q)))))) = ({ auto scaly_t3 = (((stretches - 1LL) - q)); (scaly_t3 * chunk); });
         q = (q + 1LL);
     }
     int64_t queued = stretches;
@@ -16592,8 +16592,8 @@ __attribute__((weak)) int32_t cluster_offer_forced(void* desc, void* cell, int64
                 {
                     hi = count;
                 }
-                Cluster_trace_stretch(lo, hi, ((int64_t)(((k + 1ULL)))));
-                sent = (sent + Cluster_send_job((*(((cluster_peers) + (int64_t)(k)))), desc, cell, offer, lo, hi, keys, (*(((cluster_peer_keep) + (int64_t)(k))))));
+                ({ auto scaly_t4 = hi; Cluster_trace_stretch(lo, scaly_t4, ((int64_t)(((k + 1ULL))))); });
+                sent = ({ auto scaly_t5 = sent; (scaly_t5 + Cluster_send_job((*(((cluster_peers) + (int64_t)(k)))), desc, cell, offer, lo, hi, keys, (*(((cluster_peer_keep) + (int64_t)(k)))))); });
                 (*(((busy) + (int64_t)(k)))) = lo;
             }
             k = (k + 1ULL);
@@ -16624,7 +16624,7 @@ __attribute__((weak)) int32_t cluster_offer_forced(void* desc, void* cell, int64
             if ((((*(((live) + (int64_t)(k)))) == (uint8_t)1ULL) ? ((*(((busy) + (int64_t)(k)))) >= 0LL) : false))
             {
                 bool timed = false;
-                void* raw = Channel_receive_timeout(Cluster_channel((*(((cluster_peers) + (int64_t)(k)))), 901ULL), ((int32_t)(0LL)), (&(timed)));
+                void* raw = ({ auto scaly_t6 = Cluster_channel((*(((cluster_peers) + (int64_t)(k)))), 901ULL); Channel_receive_timeout(scaly_t6, ((int32_t)(0LL)), (&(timed))); });
                 if (((raw) != (nullptr)))
                 {
                     ReceivedRegion* rr = ((ReceivedRegion*)(raw));
@@ -16703,7 +16703,7 @@ __attribute__((weak)) int32_t cluster_offer_weighed(void* desc, void* cell, int6
 {
     int64_t left = (count - done);
     int64_t cores = ((workers > 0LL) ? workers : 1LL);
-    double here_ns = ((double)((double)(((double)((double)((((double)(left)))) * (double)(round)))) / (double)((((double)(cores))))));
+    double here_ns = ({ auto scaly_t1 = ((double)((double)((((double)(left)))) * (double)(round))); ((double)((double)(scaly_t1) / (double)((((double)(cores)))))); });
     if (((double)(here_ns) < (double)((((double)(20000000LL))))))
     {
         return (int32_t)0ULL;
@@ -16733,7 +16733,7 @@ __attribute__((weak)) int32_t cluster_offer_weighed(void* desc, void* cell, int6
     {
         share = 1LL;
     }
-    int64_t fair = (((left + (((int64_t)(n))))) / (((((int64_t)(n))) + 1LL)));
+    int64_t fair = ({ auto scaly_t2 = ((left + (((int64_t)(n))))); (scaly_t2 / (((((int64_t)(n))) + 1LL))); });
     Page* sp = Page_allocate_page();
     uint64_t* keys = Cluster_offer_keys(desc, cell, sp);
     int64_t* stretch = ((int64_t*)(Page_allocate(*(sp), (n * 8ULL), 8ULL)));
@@ -16748,7 +16748,7 @@ __attribute__((weak)) int32_t cluster_offer_weighed(void* desc, void* cell, int6
         NodePeer* peer = (*(((cluster_peers) + (int64_t)(k))));
         double lat = (*(((cluster_peer_lat) + (int64_t)(k))));
         double f = (*(((cluster_peer_factor) + (int64_t)(k))));
-        double per = ((double)((double)(((double)((double)(round) * (double)(f)))) / (double)((((double)((*(((cluster_peer_cores) + (int64_t)(k))))))))));
+        double per = ({ auto scaly_t3 = ((double)((double)(round) * (double)(f))); ((double)((double)(scaly_t3) / (double)((((double)((*(((cluster_peer_cores) + (int64_t)(k)))))))))); });
         int64_t s = ((int64_t)((((double)((double)((((double)((double)(lat) * (double)((((double)(50LL)))))))) / (double)(per))))));
         if ((s < share))
         {
@@ -16759,7 +16759,7 @@ __attribute__((weak)) int32_t cluster_offer_weighed(void* desc, void* cell, int6
             s = fair;
         }
         (*(((stretch) + (int64_t)(k)))) = s;
-        double each = ((double)((double)(((double)((double)(lat) + (double)(((double)((double)((((double)(((((((uint64_t)(s))) * (w)._1) * 2ULL)))))) * (double)(byte_ns))))))) + (double)(((double)((double)((((double)(s)))) * (double)(per))))));
+        double each = ({ auto scaly_t5 = ((double)((double)(lat) + (double)(((double)((double)((((double)(((({ auto scaly_t4 = (((uint64_t)(s))); (scaly_t4 * (w)._1); }) * 2ULL)))))) * (double)(byte_ns)))))); ((double)((double)(scaly_t5) + (double)(((double)((double)((((double)(s)))) * (double)(per)))))); });
         double first = ((double)((double)(each) + (double)(((double)((double)((((double)(Cluster_unsent_bytes(desc, cell, keys, (*(((cluster_peer_keep) + (int64_t)(k))))))))) * (double)(byte_ns))))));
         if (Cluster_tracing())
         {
@@ -16783,7 +16783,7 @@ __attribute__((weak)) int32_t cluster_offer_weighed(void* desc, void* cell, int6
         if (((peer->alive ? Cluster_serves(((NodePeer*)(peer)), desc) : false) ? ((double)(((double)((double)(first) * (double)(((double)1.25))))) < (double)(here_ns)) : false))
         {
             (*(((takes) + (int64_t)(k)))) = (uint8_t)1ULL;
-            rate = ((double)((double)(rate) + (double)(((double)((double)((((double)(s)))) / (double)(each))))));
+            rate = ({ auto scaly_t6 = rate; ((double)((double)(scaly_t6) + (double)(((double)((double)((((double)(s)))) / (double)(each)))))); });
             if (((double)(first) > (double)(tail)))
             {
                 tail = first;
@@ -16796,7 +16796,7 @@ __attribute__((weak)) int32_t cluster_offer_weighed(void* desc, void* cell, int6
         }
         k = (k + 1ULL);
     }
-    double with_ns = ((double)((double)(((double)((double)((((double)(left)))) / (double)(rate)))) + (double)(tail)));
+    double with_ns = ({ auto scaly_t8 = ({ auto scaly_t7 = (((double)(left))); ((double)((double)(scaly_t7) / (double)(rate))); }); ((double)((double)(scaly_t8) + (double)(tail))); });
     bool capped = false;
     if (((slot >= 0LL) ? (helpers > 0LL) : false))
     {
@@ -16915,7 +16915,7 @@ __attribute__((weak)) int32_t cluster_offer_weighed(void* desc, void* cell, int6
                 }
                 if ((lo >= 0LL))
                 {
-                    Cluster_trace_stretch(lo, hi, ((int64_t)(((k + 1ULL)))));
+                    ({ auto scaly_t9 = lo; auto scaly_t10 = hi; Cluster_trace_stretch(scaly_t9, scaly_t10, ((int64_t)(((k + 1ULL))))); });
                     (*(((sent_at) + (int64_t)(k)))) = scaly_eio_now_ns();
                     (*(((sent_bytes) + (int64_t)(k)))) = Cluster_send_job((*(((cluster_peers) + (int64_t)(k)))), desc, cell, offer, lo, hi, keys, (*(((cluster_peer_keep) + (int64_t)(k)))));
                     (*(((busy_lo) + (int64_t)(k)))) = lo;
@@ -16966,7 +16966,7 @@ __attribute__((weak)) int32_t cluster_offer_weighed(void* desc, void* cell, int6
                 {
                     parts = (hi - lo);
                 }
-                int64_t step = (((((hi - lo) + parts) - 1LL)) / parts);
+                int64_t step = ({ auto scaly_t11 = ((((hi - lo) + parts) - 1LL)); (scaly_t11 / parts); });
                 int64_t a = lo;
                 while ((a < hi))
                 {
@@ -16985,7 +16985,7 @@ __attribute__((weak)) int32_t cluster_offer_weighed(void* desc, void* cell, int6
                 here_busy = true;
                 here_at = scaly_eio_now_ns();
                 here_size = (hi - lo);
-                here_rounds = (here_rounds + ((hi - lo)));
+                here_rounds = ({ auto scaly_t12 = here_rounds; (scaly_t12 + ((hi - lo))); });
             }
         }
         bool outstanding = here_busy;
@@ -17009,7 +17009,7 @@ __attribute__((weak)) int32_t cluster_offer_weighed(void* desc, void* cell, int6
             if (((*(((busy_lo) + (int64_t)(k)))) >= 0LL))
             {
                 bool timed = false;
-                void* raw = Channel_receive_timeout(Cluster_channel((*(((cluster_peers) + (int64_t)(k)))), 901ULL), ((int32_t)(0LL)), (&(timed)));
+                void* raw = ({ auto scaly_t13 = Cluster_channel((*(((cluster_peers) + (int64_t)(k)))), 901ULL); Channel_receive_timeout(scaly_t13, ((int32_t)(0LL)), (&(timed))); });
                 bool gone = false;
                 if (((raw) != (nullptr)))
                 {
@@ -17020,8 +17020,8 @@ __attribute__((weak)) int32_t cluster_offer_weighed(void* desc, void* cell, int6
                     {
                         Cluster_take_result(desc, cell, ((ClusterResult*)(res)));
                         double rounds = ((double)(((res->hi - res->lo))));
-                        double took = ((double)(((scaly_eio_now_ns() - (*(((sent_at) + (int64_t)(k))))))));
-                        double moved = ((double)((double)((((double)((((*(((sent_bytes) + (int64_t)(k)))) + ((((uint64_t)(rounds))) * (w)._1))))))) * (double)(byte_ns)));
+                        double took = ((double)((({ auto scaly_t14 = scaly_eio_now_ns(); (scaly_t14 - (*(((sent_at) + (int64_t)(k))))); }))));
+                        double moved = ((double)((double)((((double)((({ auto scaly_t16 = (*(((sent_bytes) + (int64_t)(k)))); (scaly_t16 + ({ auto scaly_t15 = (((uint64_t)(rounds))); (scaly_t15 * (w)._1); })); })))))) * (double)(byte_ns)));
                         double beyond = ((double)((double)(((double)((double)(took) - (double)((*(((cluster_peer_lat) + (int64_t)(k)))))))) - (double)(moved)));
                         if (((double)(beyond) < (double)(((double)0))))
                         {
@@ -17029,7 +17029,7 @@ __attribute__((weak)) int32_t cluster_offer_weighed(void* desc, void* cell, int6
                         }
                         (*(((took_sum) + (int64_t)(k)))) = ((double)((double)((*(((took_sum) + (int64_t)(k))))) + (double)(beyond)));
                         (*(((rounds_sum) + (int64_t)(k)))) = ((double)((double)((*(((rounds_sum) + (int64_t)(k))))) + (double)(rounds)));
-                        out_rounds = (out_rounds + ((res->hi - res->lo)));
+                        out_rounds = ({ auto scaly_t17 = out_rounds; (scaly_t17 + ((res->hi - res->lo))); });
                         (*(((busy_lo) + (int64_t)(k)))) = (0LL - 1LL);
                     }
                     else
@@ -17064,7 +17064,7 @@ __attribute__((weak)) int32_t cluster_offer_weighed(void* desc, void* cell, int6
             TaskGroup_wait(g);
             TaskGroup_dispose(g);
             g = (TaskGroup*)(nullptr);
-            here_took = ((double)((double)(here_took) + (double)((((double)(((scaly_eio_now_ns() - here_at))))))));
+            here_took = ({ auto scaly_t19 = here_took; ((double)((double)(scaly_t19) + (double)((((double)((({ auto scaly_t18 = scaly_eio_now_ns(); (scaly_t18 - here_at); })))))))); });
             here_measured = (here_measured + here_size);
             here_busy = false;
             got = true;
@@ -17077,7 +17077,7 @@ __attribute__((weak)) int32_t cluster_offer_weighed(void* desc, void* cell, int6
     double now_round = round;
     if (((here_measured > 0LL) ? ((double)(here_took) > (double)(((double)0))) : false))
     {
-        now_round = ((double)((double)(((double)((double)(here_took) * (double)((((double)(cores))))))) / (double)((((double)(here_measured))))));
+        now_round = ({ auto scaly_t21 = ({ auto scaly_t20 = here_took; ((double)((double)(scaly_t20) * (double)((((double)(cores)))))); }); ((double)((double)(scaly_t21) / (double)((((double)(here_measured)))))); });
         if ((slot >= 0LL))
         {
             (*(((cluster_loop_round) + (int64_t)(((uint64_t)(slot)))))) = now_round;
@@ -17086,14 +17086,14 @@ __attribute__((weak)) int32_t cluster_offer_weighed(void* desc, void* cell, int6
     double took_all = ((double)(((scaly_eio_now_ns() - t0))));
     if (((slot >= 0LL) ? ((double)(took_all) > (double)(((double)0))) : false))
     {
-        (*(((cluster_loop_gain) + (int64_t)(((uint64_t)(slot)))))) = ((double)((double)(((double)((double)(((double)((double)((((double)(left)))) * (double)(now_round)))) / (double)((((double)(cores))))))) / (double)(took_all)));
+        (*(((cluster_loop_gain) + (int64_t)(((uint64_t)(slot)))))) = ((double)((double)(({ auto scaly_t23 = ({ auto scaly_t22 = (((double)(left))); ((double)((double)(scaly_t22) * (double)(now_round))); }); ((double)((double)(scaly_t23) / (double)((((double)(cores)))))); })) / (double)(took_all)));
     }
     k = 0ULL;
     while ((k < n))
     {
         if (((double)((*(((rounds_sum) + (int64_t)(k))))) > (double)(((double)0))))
         {
-            double f = ((double)((double)((*(((took_sum) + (int64_t)(k))))) / (double)((((double)((double)(((double)((double)((*(((rounds_sum) + (int64_t)(k))))) * (double)(now_round)))) / (double)((((double)((*(((cluster_peer_cores) + (int64_t)(k))))))))))))));
+            double f = ({ auto scaly_t25 = (*(((took_sum) + (int64_t)(k)))); ((double)((double)(scaly_t25) / (double)((({ auto scaly_t24 = ((double)((double)((*(((rounds_sum) + (int64_t)(k))))) * (double)(now_round))); ((double)((double)(scaly_t24) / (double)((((double)((*(((cluster_peer_cores) + (int64_t)(k)))))))))); }))))); });
             if (((double)(f) < (double)(((double)0.05))))
             {
                 f = ((double)0.05);
@@ -17359,7 +17359,7 @@ __attribute__((weak)) void Vector_init104(Vector<float>& scaly_self, Array<float
     if ((this_->length > 0ULL))
     {
         this_->data = ((float*)(Page_allocate(*(own_page), (this_->length * ((uint64_t)sizeof(float))), ((uint64_t)4))));
-        memcpy((void*)(this_->data), (void*)(Array_get_buffer<float>(array)), ((size_t)((this_->length * ((uint64_t)sizeof(float))))));
+        ({ auto scaly_t1 = this_->data; auto scaly_t2 = Array_get_buffer<float>(array); memcpy((void*)(scaly_t1), (void*)(scaly_t2), ((size_t)((this_->length * ((uint64_t)sizeof(float)))))); });
     }
     else
     {
@@ -17422,10 +17422,10 @@ __attribute__((weak)) void mm_tiled(Vector<float>& a, Vector<float>& b, Vector<f
             int64_t x = 0LL;
             while ((x < kk))
             {
-                float r0 = (*(((ap) + (int64_t)((((((it * 4LL) + 0LL)) * kk) + x)))));
-                float r1 = (*(((ap) + (int64_t)((((((it * 4LL) + 1LL)) * kk) + x)))));
-                float r2 = (*(((ap) + (int64_t)((((((it * 4LL) + 2LL)) * kk) + x)))));
-                float r3 = (*(((ap) + (int64_t)((((((it * 4LL) + 3LL)) * kk) + x)))));
+                float r0 = (*(((ap) + (int64_t)(({ auto scaly_t2 = ((((it * 4LL) + 0LL)) * kk); (scaly_t2 + x); })))));
+                float r1 = (*(((ap) + (int64_t)(({ auto scaly_t3 = ((((it * 4LL) + 1LL)) * kk); (scaly_t3 + x); })))));
+                float r2 = (*(((ap) + (int64_t)(({ auto scaly_t4 = ((((it * 4LL) + 2LL)) * kk); (scaly_t4 + x); })))));
+                float r3 = (*(((ap) + (int64_t)(({ auto scaly_t5 = ((((it * 4LL) + 3LL)) * kk); (scaly_t5 + x); })))));
                 float c0 = (*(((bp) + (int64_t)(((x * n) + j)))));
                 float c1 = (*(((bp) + (int64_t)((((x * n) + j) + 1LL)))));
                 float c2 = (*(((bp) + (int64_t)((((x * n) + j) + 2LL)))));
@@ -17448,22 +17448,22 @@ __attribute__((weak)) void mm_tiled(Vector<float>& a, Vector<float>& b, Vector<f
                 a33 = ((float)((float)(a33) + (float)(((float)((float)(r3) * (float)(c3))))));
                 x = (x + 1LL);
             }
-            Vector_put<float>(*(c), ((uint64_t)(((((((it * 4LL) + 0LL)) * n) + j)))), a00);
-            Vector_put<float>(*(c), ((uint64_t)((((((((it * 4LL) + 0LL)) * n) + j) + 1LL)))), a01);
-            Vector_put<float>(*(c), ((uint64_t)((((((((it * 4LL) + 0LL)) * n) + j) + 2LL)))), a02);
-            Vector_put<float>(*(c), ((uint64_t)((((((((it * 4LL) + 0LL)) * n) + j) + 3LL)))), a03);
-            Vector_put<float>(*(c), ((uint64_t)(((((((it * 4LL) + 1LL)) * n) + j)))), a10);
-            Vector_put<float>(*(c), ((uint64_t)((((((((it * 4LL) + 1LL)) * n) + j) + 1LL)))), a11);
-            Vector_put<float>(*(c), ((uint64_t)((((((((it * 4LL) + 1LL)) * n) + j) + 2LL)))), a12);
-            Vector_put<float>(*(c), ((uint64_t)((((((((it * 4LL) + 1LL)) * n) + j) + 3LL)))), a13);
-            Vector_put<float>(*(c), ((uint64_t)(((((((it * 4LL) + 2LL)) * n) + j)))), a20);
-            Vector_put<float>(*(c), ((uint64_t)((((((((it * 4LL) + 2LL)) * n) + j) + 1LL)))), a21);
-            Vector_put<float>(*(c), ((uint64_t)((((((((it * 4LL) + 2LL)) * n) + j) + 2LL)))), a22);
-            Vector_put<float>(*(c), ((uint64_t)((((((((it * 4LL) + 2LL)) * n) + j) + 3LL)))), a23);
-            Vector_put<float>(*(c), ((uint64_t)(((((((it * 4LL) + 3LL)) * n) + j)))), a30);
-            Vector_put<float>(*(c), ((uint64_t)((((((((it * 4LL) + 3LL)) * n) + j) + 1LL)))), a31);
-            Vector_put<float>(*(c), ((uint64_t)((((((((it * 4LL) + 3LL)) * n) + j) + 2LL)))), a32);
-            Vector_put<float>(*(c), ((uint64_t)((((((((it * 4LL) + 3LL)) * n) + j) + 3LL)))), a33);
+            ({ auto scaly_t7 = ((uint64_t)((({ auto scaly_t6 = ((((it * 4LL) + 0LL)) * n); (scaly_t6 + j); })))); Vector_put<float>(*(c), scaly_t7, a00); });
+            ({ auto scaly_t9 = ((uint64_t)(((({ auto scaly_t8 = ((((it * 4LL) + 0LL)) * n); (scaly_t8 + j); }) + 1LL)))); Vector_put<float>(*(c), scaly_t9, a01); });
+            ({ auto scaly_t11 = ((uint64_t)(((({ auto scaly_t10 = ((((it * 4LL) + 0LL)) * n); (scaly_t10 + j); }) + 2LL)))); Vector_put<float>(*(c), scaly_t11, a02); });
+            ({ auto scaly_t13 = ((uint64_t)(((({ auto scaly_t12 = ((((it * 4LL) + 0LL)) * n); (scaly_t12 + j); }) + 3LL)))); Vector_put<float>(*(c), scaly_t13, a03); });
+            ({ auto scaly_t15 = ((uint64_t)((({ auto scaly_t14 = ((((it * 4LL) + 1LL)) * n); (scaly_t14 + j); })))); Vector_put<float>(*(c), scaly_t15, a10); });
+            ({ auto scaly_t17 = ((uint64_t)(((({ auto scaly_t16 = ((((it * 4LL) + 1LL)) * n); (scaly_t16 + j); }) + 1LL)))); Vector_put<float>(*(c), scaly_t17, a11); });
+            ({ auto scaly_t19 = ((uint64_t)(((({ auto scaly_t18 = ((((it * 4LL) + 1LL)) * n); (scaly_t18 + j); }) + 2LL)))); Vector_put<float>(*(c), scaly_t19, a12); });
+            ({ auto scaly_t21 = ((uint64_t)(((({ auto scaly_t20 = ((((it * 4LL) + 1LL)) * n); (scaly_t20 + j); }) + 3LL)))); Vector_put<float>(*(c), scaly_t21, a13); });
+            ({ auto scaly_t23 = ((uint64_t)((({ auto scaly_t22 = ((((it * 4LL) + 2LL)) * n); (scaly_t22 + j); })))); Vector_put<float>(*(c), scaly_t23, a20); });
+            ({ auto scaly_t25 = ((uint64_t)(((({ auto scaly_t24 = ((((it * 4LL) + 2LL)) * n); (scaly_t24 + j); }) + 1LL)))); Vector_put<float>(*(c), scaly_t25, a21); });
+            ({ auto scaly_t27 = ((uint64_t)(((({ auto scaly_t26 = ((((it * 4LL) + 2LL)) * n); (scaly_t26 + j); }) + 2LL)))); Vector_put<float>(*(c), scaly_t27, a22); });
+            ({ auto scaly_t29 = ((uint64_t)(((({ auto scaly_t28 = ((((it * 4LL) + 2LL)) * n); (scaly_t28 + j); }) + 3LL)))); Vector_put<float>(*(c), scaly_t29, a23); });
+            ({ auto scaly_t31 = ((uint64_t)((({ auto scaly_t30 = ((((it * 4LL) + 3LL)) * n); (scaly_t30 + j); })))); Vector_put<float>(*(c), scaly_t31, a30); });
+            ({ auto scaly_t33 = ((uint64_t)(((({ auto scaly_t32 = ((((it * 4LL) + 3LL)) * n); (scaly_t32 + j); }) + 1LL)))); Vector_put<float>(*(c), scaly_t33, a31); });
+            ({ auto scaly_t35 = ((uint64_t)(((({ auto scaly_t34 = ((((it * 4LL) + 3LL)) * n); (scaly_t34 + j); }) + 2LL)))); Vector_put<float>(*(c), scaly_t35, a32); });
+            ({ auto scaly_t37 = ((uint64_t)(((({ auto scaly_t36 = ((((it * 4LL) + 3LL)) * n); (scaly_t36 + j); }) + 3LL)))); Vector_put<float>(*(c), scaly_t37, a33); });
             j = (j + 4LL);
         }
     }
@@ -17501,14 +17501,14 @@ __attribute__((weak)) void mm_tiled_dA(Vector<float>& gc, Vector<float>& b, Vect
             int64_t j = 0LL;
             while ((j < n))
             {
-                float d0 = (*(((gcp) + (int64_t)((((((it * 4LL) + 0LL)) * n) + j)))));
-                float d1 = (*(((gcp) + (int64_t)((((((it * 4LL) + 1LL)) * n) + j)))));
-                float d2 = (*(((gcp) + (int64_t)((((((it * 4LL) + 2LL)) * n) + j)))));
-                float d3 = (*(((gcp) + (int64_t)((((((it * 4LL) + 3LL)) * n) + j)))));
-                float k0 = (*(((bp) + (int64_t)(((((xt + 0LL)) * n) + j)))));
-                float k1 = (*(((bp) + (int64_t)(((((xt + 1LL)) * n) + j)))));
-                float k2 = (*(((bp) + (int64_t)(((((xt + 2LL)) * n) + j)))));
-                float k3 = (*(((bp) + (int64_t)(((((xt + 3LL)) * n) + j)))));
+                float d0 = (*(((gcp) + (int64_t)(({ auto scaly_t2 = ((((it * 4LL) + 0LL)) * n); (scaly_t2 + j); })))));
+                float d1 = (*(((gcp) + (int64_t)(({ auto scaly_t3 = ((((it * 4LL) + 1LL)) * n); (scaly_t3 + j); })))));
+                float d2 = (*(((gcp) + (int64_t)(({ auto scaly_t4 = ((((it * 4LL) + 2LL)) * n); (scaly_t4 + j); })))));
+                float d3 = (*(((gcp) + (int64_t)(({ auto scaly_t5 = ((((it * 4LL) + 3LL)) * n); (scaly_t5 + j); })))));
+                float k0 = (*(((bp) + (int64_t)(({ auto scaly_t6 = (((xt + 0LL)) * n); (scaly_t6 + j); })))));
+                float k1 = (*(((bp) + (int64_t)(({ auto scaly_t7 = (((xt + 1LL)) * n); (scaly_t7 + j); })))));
+                float k2 = (*(((bp) + (int64_t)(({ auto scaly_t8 = (((xt + 2LL)) * n); (scaly_t8 + j); })))));
+                float k3 = (*(((bp) + (int64_t)(({ auto scaly_t9 = (((xt + 3LL)) * n); (scaly_t9 + j); })))));
                 a00 = ((float)((float)(a00) + (float)(((float)((float)(d0) * (float)(k0))))));
                 a01 = ((float)((float)(a01) + (float)(((float)((float)(d0) * (float)(k1))))));
                 a02 = ((float)((float)(a02) + (float)(((float)((float)(d0) * (float)(k2))))));
@@ -17527,22 +17527,22 @@ __attribute__((weak)) void mm_tiled_dA(Vector<float>& gc, Vector<float>& b, Vect
                 a33 = ((float)((float)(a33) + (float)(((float)((float)(d3) * (float)(k3))))));
                 j = (j + 1LL);
             }
-            Vector_put<float>(*(ga), ((uint64_t)((((((((it * 4LL) + 0LL)) * kk) + xt) + 0LL)))), ((float)((float)((*(((gap) + (int64_t)(((((((it * 4LL) + 0LL)) * kk) + xt) + 0LL)))))) + (float)(a00))));
-            Vector_put<float>(*(ga), ((uint64_t)((((((((it * 4LL) + 0LL)) * kk) + xt) + 1LL)))), ((float)((float)((*(((gap) + (int64_t)(((((((it * 4LL) + 0LL)) * kk) + xt) + 1LL)))))) + (float)(a01))));
-            Vector_put<float>(*(ga), ((uint64_t)((((((((it * 4LL) + 0LL)) * kk) + xt) + 2LL)))), ((float)((float)((*(((gap) + (int64_t)(((((((it * 4LL) + 0LL)) * kk) + xt) + 2LL)))))) + (float)(a02))));
-            Vector_put<float>(*(ga), ((uint64_t)((((((((it * 4LL) + 0LL)) * kk) + xt) + 3LL)))), ((float)((float)((*(((gap) + (int64_t)(((((((it * 4LL) + 0LL)) * kk) + xt) + 3LL)))))) + (float)(a03))));
-            Vector_put<float>(*(ga), ((uint64_t)((((((((it * 4LL) + 1LL)) * kk) + xt) + 0LL)))), ((float)((float)((*(((gap) + (int64_t)(((((((it * 4LL) + 1LL)) * kk) + xt) + 0LL)))))) + (float)(a10))));
-            Vector_put<float>(*(ga), ((uint64_t)((((((((it * 4LL) + 1LL)) * kk) + xt) + 1LL)))), ((float)((float)((*(((gap) + (int64_t)(((((((it * 4LL) + 1LL)) * kk) + xt) + 1LL)))))) + (float)(a11))));
-            Vector_put<float>(*(ga), ((uint64_t)((((((((it * 4LL) + 1LL)) * kk) + xt) + 2LL)))), ((float)((float)((*(((gap) + (int64_t)(((((((it * 4LL) + 1LL)) * kk) + xt) + 2LL)))))) + (float)(a12))));
-            Vector_put<float>(*(ga), ((uint64_t)((((((((it * 4LL) + 1LL)) * kk) + xt) + 3LL)))), ((float)((float)((*(((gap) + (int64_t)(((((((it * 4LL) + 1LL)) * kk) + xt) + 3LL)))))) + (float)(a13))));
-            Vector_put<float>(*(ga), ((uint64_t)((((((((it * 4LL) + 2LL)) * kk) + xt) + 0LL)))), ((float)((float)((*(((gap) + (int64_t)(((((((it * 4LL) + 2LL)) * kk) + xt) + 0LL)))))) + (float)(a20))));
-            Vector_put<float>(*(ga), ((uint64_t)((((((((it * 4LL) + 2LL)) * kk) + xt) + 1LL)))), ((float)((float)((*(((gap) + (int64_t)(((((((it * 4LL) + 2LL)) * kk) + xt) + 1LL)))))) + (float)(a21))));
-            Vector_put<float>(*(ga), ((uint64_t)((((((((it * 4LL) + 2LL)) * kk) + xt) + 2LL)))), ((float)((float)((*(((gap) + (int64_t)(((((((it * 4LL) + 2LL)) * kk) + xt) + 2LL)))))) + (float)(a22))));
-            Vector_put<float>(*(ga), ((uint64_t)((((((((it * 4LL) + 2LL)) * kk) + xt) + 3LL)))), ((float)((float)((*(((gap) + (int64_t)(((((((it * 4LL) + 2LL)) * kk) + xt) + 3LL)))))) + (float)(a23))));
-            Vector_put<float>(*(ga), ((uint64_t)((((((((it * 4LL) + 3LL)) * kk) + xt) + 0LL)))), ((float)((float)((*(((gap) + (int64_t)(((((((it * 4LL) + 3LL)) * kk) + xt) + 0LL)))))) + (float)(a30))));
-            Vector_put<float>(*(ga), ((uint64_t)((((((((it * 4LL) + 3LL)) * kk) + xt) + 1LL)))), ((float)((float)((*(((gap) + (int64_t)(((((((it * 4LL) + 3LL)) * kk) + xt) + 1LL)))))) + (float)(a31))));
-            Vector_put<float>(*(ga), ((uint64_t)((((((((it * 4LL) + 3LL)) * kk) + xt) + 2LL)))), ((float)((float)((*(((gap) + (int64_t)(((((((it * 4LL) + 3LL)) * kk) + xt) + 2LL)))))) + (float)(a32))));
-            Vector_put<float>(*(ga), ((uint64_t)((((((((it * 4LL) + 3LL)) * kk) + xt) + 3LL)))), ((float)((float)((*(((gap) + (int64_t)(((((((it * 4LL) + 3LL)) * kk) + xt) + 3LL)))))) + (float)(a33))));
+            ({ auto scaly_t11 = ((uint64_t)(((({ auto scaly_t10 = ((((it * 4LL) + 0LL)) * kk); (scaly_t10 + xt); }) + 0LL)))); Vector_put<float>(*(ga), scaly_t11, ({ auto scaly_t13 = (*(((gap) + (int64_t)((({ auto scaly_t12 = ((((it * 4LL) + 0LL)) * kk); (scaly_t12 + xt); }) + 0LL))))); ((float)((float)(scaly_t13) + (float)(a00))); })); });
+            ({ auto scaly_t15 = ((uint64_t)(((({ auto scaly_t14 = ((((it * 4LL) + 0LL)) * kk); (scaly_t14 + xt); }) + 1LL)))); Vector_put<float>(*(ga), scaly_t15, ({ auto scaly_t17 = (*(((gap) + (int64_t)((({ auto scaly_t16 = ((((it * 4LL) + 0LL)) * kk); (scaly_t16 + xt); }) + 1LL))))); ((float)((float)(scaly_t17) + (float)(a01))); })); });
+            ({ auto scaly_t19 = ((uint64_t)(((({ auto scaly_t18 = ((((it * 4LL) + 0LL)) * kk); (scaly_t18 + xt); }) + 2LL)))); Vector_put<float>(*(ga), scaly_t19, ({ auto scaly_t21 = (*(((gap) + (int64_t)((({ auto scaly_t20 = ((((it * 4LL) + 0LL)) * kk); (scaly_t20 + xt); }) + 2LL))))); ((float)((float)(scaly_t21) + (float)(a02))); })); });
+            ({ auto scaly_t23 = ((uint64_t)(((({ auto scaly_t22 = ((((it * 4LL) + 0LL)) * kk); (scaly_t22 + xt); }) + 3LL)))); Vector_put<float>(*(ga), scaly_t23, ({ auto scaly_t25 = (*(((gap) + (int64_t)((({ auto scaly_t24 = ((((it * 4LL) + 0LL)) * kk); (scaly_t24 + xt); }) + 3LL))))); ((float)((float)(scaly_t25) + (float)(a03))); })); });
+            ({ auto scaly_t27 = ((uint64_t)(((({ auto scaly_t26 = ((((it * 4LL) + 1LL)) * kk); (scaly_t26 + xt); }) + 0LL)))); Vector_put<float>(*(ga), scaly_t27, ({ auto scaly_t29 = (*(((gap) + (int64_t)((({ auto scaly_t28 = ((((it * 4LL) + 1LL)) * kk); (scaly_t28 + xt); }) + 0LL))))); ((float)((float)(scaly_t29) + (float)(a10))); })); });
+            ({ auto scaly_t31 = ((uint64_t)(((({ auto scaly_t30 = ((((it * 4LL) + 1LL)) * kk); (scaly_t30 + xt); }) + 1LL)))); Vector_put<float>(*(ga), scaly_t31, ({ auto scaly_t33 = (*(((gap) + (int64_t)((({ auto scaly_t32 = ((((it * 4LL) + 1LL)) * kk); (scaly_t32 + xt); }) + 1LL))))); ((float)((float)(scaly_t33) + (float)(a11))); })); });
+            ({ auto scaly_t35 = ((uint64_t)(((({ auto scaly_t34 = ((((it * 4LL) + 1LL)) * kk); (scaly_t34 + xt); }) + 2LL)))); Vector_put<float>(*(ga), scaly_t35, ({ auto scaly_t37 = (*(((gap) + (int64_t)((({ auto scaly_t36 = ((((it * 4LL) + 1LL)) * kk); (scaly_t36 + xt); }) + 2LL))))); ((float)((float)(scaly_t37) + (float)(a12))); })); });
+            ({ auto scaly_t39 = ((uint64_t)(((({ auto scaly_t38 = ((((it * 4LL) + 1LL)) * kk); (scaly_t38 + xt); }) + 3LL)))); Vector_put<float>(*(ga), scaly_t39, ({ auto scaly_t41 = (*(((gap) + (int64_t)((({ auto scaly_t40 = ((((it * 4LL) + 1LL)) * kk); (scaly_t40 + xt); }) + 3LL))))); ((float)((float)(scaly_t41) + (float)(a13))); })); });
+            ({ auto scaly_t43 = ((uint64_t)(((({ auto scaly_t42 = ((((it * 4LL) + 2LL)) * kk); (scaly_t42 + xt); }) + 0LL)))); Vector_put<float>(*(ga), scaly_t43, ({ auto scaly_t45 = (*(((gap) + (int64_t)((({ auto scaly_t44 = ((((it * 4LL) + 2LL)) * kk); (scaly_t44 + xt); }) + 0LL))))); ((float)((float)(scaly_t45) + (float)(a20))); })); });
+            ({ auto scaly_t47 = ((uint64_t)(((({ auto scaly_t46 = ((((it * 4LL) + 2LL)) * kk); (scaly_t46 + xt); }) + 1LL)))); Vector_put<float>(*(ga), scaly_t47, ({ auto scaly_t49 = (*(((gap) + (int64_t)((({ auto scaly_t48 = ((((it * 4LL) + 2LL)) * kk); (scaly_t48 + xt); }) + 1LL))))); ((float)((float)(scaly_t49) + (float)(a21))); })); });
+            ({ auto scaly_t51 = ((uint64_t)(((({ auto scaly_t50 = ((((it * 4LL) + 2LL)) * kk); (scaly_t50 + xt); }) + 2LL)))); Vector_put<float>(*(ga), scaly_t51, ({ auto scaly_t53 = (*(((gap) + (int64_t)((({ auto scaly_t52 = ((((it * 4LL) + 2LL)) * kk); (scaly_t52 + xt); }) + 2LL))))); ((float)((float)(scaly_t53) + (float)(a22))); })); });
+            ({ auto scaly_t55 = ((uint64_t)(((({ auto scaly_t54 = ((((it * 4LL) + 2LL)) * kk); (scaly_t54 + xt); }) + 3LL)))); Vector_put<float>(*(ga), scaly_t55, ({ auto scaly_t57 = (*(((gap) + (int64_t)((({ auto scaly_t56 = ((((it * 4LL) + 2LL)) * kk); (scaly_t56 + xt); }) + 3LL))))); ((float)((float)(scaly_t57) + (float)(a23))); })); });
+            ({ auto scaly_t59 = ((uint64_t)(((({ auto scaly_t58 = ((((it * 4LL) + 3LL)) * kk); (scaly_t58 + xt); }) + 0LL)))); Vector_put<float>(*(ga), scaly_t59, ({ auto scaly_t61 = (*(((gap) + (int64_t)((({ auto scaly_t60 = ((((it * 4LL) + 3LL)) * kk); (scaly_t60 + xt); }) + 0LL))))); ((float)((float)(scaly_t61) + (float)(a30))); })); });
+            ({ auto scaly_t63 = ((uint64_t)(((({ auto scaly_t62 = ((((it * 4LL) + 3LL)) * kk); (scaly_t62 + xt); }) + 1LL)))); Vector_put<float>(*(ga), scaly_t63, ({ auto scaly_t65 = (*(((gap) + (int64_t)((({ auto scaly_t64 = ((((it * 4LL) + 3LL)) * kk); (scaly_t64 + xt); }) + 1LL))))); ((float)((float)(scaly_t65) + (float)(a31))); })); });
+            ({ auto scaly_t67 = ((uint64_t)(((({ auto scaly_t66 = ((((it * 4LL) + 3LL)) * kk); (scaly_t66 + xt); }) + 2LL)))); Vector_put<float>(*(ga), scaly_t67, ({ auto scaly_t69 = (*(((gap) + (int64_t)((({ auto scaly_t68 = ((((it * 4LL) + 3LL)) * kk); (scaly_t68 + xt); }) + 2LL))))); ((float)((float)(scaly_t69) + (float)(a32))); })); });
+            ({ auto scaly_t71 = ((uint64_t)(((({ auto scaly_t70 = ((((it * 4LL) + 3LL)) * kk); (scaly_t70 + xt); }) + 3LL)))); Vector_put<float>(*(ga), scaly_t71, ({ auto scaly_t73 = (*(((gap) + (int64_t)((({ auto scaly_t72 = ((((it * 4LL) + 3LL)) * kk); (scaly_t72 + xt); }) + 3LL))))); ((float)((float)(scaly_t73) + (float)(a33))); })); });
             xt = (xt + 4LL);
         }
     }
@@ -17606,22 +17606,22 @@ __attribute__((weak)) void mm_tiled_dB(Vector<float>& a, Vector<float>& gc, Vect
                 a33 = ((float)((float)(a33) + (float)(((float)((float)(r3) * (float)(d3))))));
                 i = (i + 1LL);
             }
-            Vector_put<float>(*(gb), ((uint64_t)(((((((xt * 4LL) + 0LL)) * n) + j)))), ((float)((float)((*(((gbp) + (int64_t)((((((xt * 4LL) + 0LL)) * n) + j)))))) + (float)(a00))));
-            Vector_put<float>(*(gb), ((uint64_t)((((((((xt * 4LL) + 0LL)) * n) + j) + 1LL)))), ((float)((float)((*(((gbp) + (int64_t)(((((((xt * 4LL) + 0LL)) * n) + j) + 1LL)))))) + (float)(a01))));
-            Vector_put<float>(*(gb), ((uint64_t)((((((((xt * 4LL) + 0LL)) * n) + j) + 2LL)))), ((float)((float)((*(((gbp) + (int64_t)(((((((xt * 4LL) + 0LL)) * n) + j) + 2LL)))))) + (float)(a02))));
-            Vector_put<float>(*(gb), ((uint64_t)((((((((xt * 4LL) + 0LL)) * n) + j) + 3LL)))), ((float)((float)((*(((gbp) + (int64_t)(((((((xt * 4LL) + 0LL)) * n) + j) + 3LL)))))) + (float)(a03))));
-            Vector_put<float>(*(gb), ((uint64_t)(((((((xt * 4LL) + 1LL)) * n) + j)))), ((float)((float)((*(((gbp) + (int64_t)((((((xt * 4LL) + 1LL)) * n) + j)))))) + (float)(a10))));
-            Vector_put<float>(*(gb), ((uint64_t)((((((((xt * 4LL) + 1LL)) * n) + j) + 1LL)))), ((float)((float)((*(((gbp) + (int64_t)(((((((xt * 4LL) + 1LL)) * n) + j) + 1LL)))))) + (float)(a11))));
-            Vector_put<float>(*(gb), ((uint64_t)((((((((xt * 4LL) + 1LL)) * n) + j) + 2LL)))), ((float)((float)((*(((gbp) + (int64_t)(((((((xt * 4LL) + 1LL)) * n) + j) + 2LL)))))) + (float)(a12))));
-            Vector_put<float>(*(gb), ((uint64_t)((((((((xt * 4LL) + 1LL)) * n) + j) + 3LL)))), ((float)((float)((*(((gbp) + (int64_t)(((((((xt * 4LL) + 1LL)) * n) + j) + 3LL)))))) + (float)(a13))));
-            Vector_put<float>(*(gb), ((uint64_t)(((((((xt * 4LL) + 2LL)) * n) + j)))), ((float)((float)((*(((gbp) + (int64_t)((((((xt * 4LL) + 2LL)) * n) + j)))))) + (float)(a20))));
-            Vector_put<float>(*(gb), ((uint64_t)((((((((xt * 4LL) + 2LL)) * n) + j) + 1LL)))), ((float)((float)((*(((gbp) + (int64_t)(((((((xt * 4LL) + 2LL)) * n) + j) + 1LL)))))) + (float)(a21))));
-            Vector_put<float>(*(gb), ((uint64_t)((((((((xt * 4LL) + 2LL)) * n) + j) + 2LL)))), ((float)((float)((*(((gbp) + (int64_t)(((((((xt * 4LL) + 2LL)) * n) + j) + 2LL)))))) + (float)(a22))));
-            Vector_put<float>(*(gb), ((uint64_t)((((((((xt * 4LL) + 2LL)) * n) + j) + 3LL)))), ((float)((float)((*(((gbp) + (int64_t)(((((((xt * 4LL) + 2LL)) * n) + j) + 3LL)))))) + (float)(a23))));
-            Vector_put<float>(*(gb), ((uint64_t)(((((((xt * 4LL) + 3LL)) * n) + j)))), ((float)((float)((*(((gbp) + (int64_t)((((((xt * 4LL) + 3LL)) * n) + j)))))) + (float)(a30))));
-            Vector_put<float>(*(gb), ((uint64_t)((((((((xt * 4LL) + 3LL)) * n) + j) + 1LL)))), ((float)((float)((*(((gbp) + (int64_t)(((((((xt * 4LL) + 3LL)) * n) + j) + 1LL)))))) + (float)(a31))));
-            Vector_put<float>(*(gb), ((uint64_t)((((((((xt * 4LL) + 3LL)) * n) + j) + 2LL)))), ((float)((float)((*(((gbp) + (int64_t)(((((((xt * 4LL) + 3LL)) * n) + j) + 2LL)))))) + (float)(a32))));
-            Vector_put<float>(*(gb), ((uint64_t)((((((((xt * 4LL) + 3LL)) * n) + j) + 3LL)))), ((float)((float)((*(((gbp) + (int64_t)(((((((xt * 4LL) + 3LL)) * n) + j) + 3LL)))))) + (float)(a33))));
+            ({ auto scaly_t3 = ((uint64_t)((({ auto scaly_t2 = ((((xt * 4LL) + 0LL)) * n); (scaly_t2 + j); })))); Vector_put<float>(*(gb), scaly_t3, ({ auto scaly_t5 = (*(((gbp) + (int64_t)(({ auto scaly_t4 = ((((xt * 4LL) + 0LL)) * n); (scaly_t4 + j); }))))); ((float)((float)(scaly_t5) + (float)(a00))); })); });
+            ({ auto scaly_t7 = ((uint64_t)(((({ auto scaly_t6 = ((((xt * 4LL) + 0LL)) * n); (scaly_t6 + j); }) + 1LL)))); Vector_put<float>(*(gb), scaly_t7, ({ auto scaly_t9 = (*(((gbp) + (int64_t)((({ auto scaly_t8 = ((((xt * 4LL) + 0LL)) * n); (scaly_t8 + j); }) + 1LL))))); ((float)((float)(scaly_t9) + (float)(a01))); })); });
+            ({ auto scaly_t11 = ((uint64_t)(((({ auto scaly_t10 = ((((xt * 4LL) + 0LL)) * n); (scaly_t10 + j); }) + 2LL)))); Vector_put<float>(*(gb), scaly_t11, ({ auto scaly_t13 = (*(((gbp) + (int64_t)((({ auto scaly_t12 = ((((xt * 4LL) + 0LL)) * n); (scaly_t12 + j); }) + 2LL))))); ((float)((float)(scaly_t13) + (float)(a02))); })); });
+            ({ auto scaly_t15 = ((uint64_t)(((({ auto scaly_t14 = ((((xt * 4LL) + 0LL)) * n); (scaly_t14 + j); }) + 3LL)))); Vector_put<float>(*(gb), scaly_t15, ({ auto scaly_t17 = (*(((gbp) + (int64_t)((({ auto scaly_t16 = ((((xt * 4LL) + 0LL)) * n); (scaly_t16 + j); }) + 3LL))))); ((float)((float)(scaly_t17) + (float)(a03))); })); });
+            ({ auto scaly_t19 = ((uint64_t)((({ auto scaly_t18 = ((((xt * 4LL) + 1LL)) * n); (scaly_t18 + j); })))); Vector_put<float>(*(gb), scaly_t19, ({ auto scaly_t21 = (*(((gbp) + (int64_t)(({ auto scaly_t20 = ((((xt * 4LL) + 1LL)) * n); (scaly_t20 + j); }))))); ((float)((float)(scaly_t21) + (float)(a10))); })); });
+            ({ auto scaly_t23 = ((uint64_t)(((({ auto scaly_t22 = ((((xt * 4LL) + 1LL)) * n); (scaly_t22 + j); }) + 1LL)))); Vector_put<float>(*(gb), scaly_t23, ({ auto scaly_t25 = (*(((gbp) + (int64_t)((({ auto scaly_t24 = ((((xt * 4LL) + 1LL)) * n); (scaly_t24 + j); }) + 1LL))))); ((float)((float)(scaly_t25) + (float)(a11))); })); });
+            ({ auto scaly_t27 = ((uint64_t)(((({ auto scaly_t26 = ((((xt * 4LL) + 1LL)) * n); (scaly_t26 + j); }) + 2LL)))); Vector_put<float>(*(gb), scaly_t27, ({ auto scaly_t29 = (*(((gbp) + (int64_t)((({ auto scaly_t28 = ((((xt * 4LL) + 1LL)) * n); (scaly_t28 + j); }) + 2LL))))); ((float)((float)(scaly_t29) + (float)(a12))); })); });
+            ({ auto scaly_t31 = ((uint64_t)(((({ auto scaly_t30 = ((((xt * 4LL) + 1LL)) * n); (scaly_t30 + j); }) + 3LL)))); Vector_put<float>(*(gb), scaly_t31, ({ auto scaly_t33 = (*(((gbp) + (int64_t)((({ auto scaly_t32 = ((((xt * 4LL) + 1LL)) * n); (scaly_t32 + j); }) + 3LL))))); ((float)((float)(scaly_t33) + (float)(a13))); })); });
+            ({ auto scaly_t35 = ((uint64_t)((({ auto scaly_t34 = ((((xt * 4LL) + 2LL)) * n); (scaly_t34 + j); })))); Vector_put<float>(*(gb), scaly_t35, ({ auto scaly_t37 = (*(((gbp) + (int64_t)(({ auto scaly_t36 = ((((xt * 4LL) + 2LL)) * n); (scaly_t36 + j); }))))); ((float)((float)(scaly_t37) + (float)(a20))); })); });
+            ({ auto scaly_t39 = ((uint64_t)(((({ auto scaly_t38 = ((((xt * 4LL) + 2LL)) * n); (scaly_t38 + j); }) + 1LL)))); Vector_put<float>(*(gb), scaly_t39, ({ auto scaly_t41 = (*(((gbp) + (int64_t)((({ auto scaly_t40 = ((((xt * 4LL) + 2LL)) * n); (scaly_t40 + j); }) + 1LL))))); ((float)((float)(scaly_t41) + (float)(a21))); })); });
+            ({ auto scaly_t43 = ((uint64_t)(((({ auto scaly_t42 = ((((xt * 4LL) + 2LL)) * n); (scaly_t42 + j); }) + 2LL)))); Vector_put<float>(*(gb), scaly_t43, ({ auto scaly_t45 = (*(((gbp) + (int64_t)((({ auto scaly_t44 = ((((xt * 4LL) + 2LL)) * n); (scaly_t44 + j); }) + 2LL))))); ((float)((float)(scaly_t45) + (float)(a22))); })); });
+            ({ auto scaly_t47 = ((uint64_t)(((({ auto scaly_t46 = ((((xt * 4LL) + 2LL)) * n); (scaly_t46 + j); }) + 3LL)))); Vector_put<float>(*(gb), scaly_t47, ({ auto scaly_t49 = (*(((gbp) + (int64_t)((({ auto scaly_t48 = ((((xt * 4LL) + 2LL)) * n); (scaly_t48 + j); }) + 3LL))))); ((float)((float)(scaly_t49) + (float)(a23))); })); });
+            ({ auto scaly_t51 = ((uint64_t)((({ auto scaly_t50 = ((((xt * 4LL) + 3LL)) * n); (scaly_t50 + j); })))); Vector_put<float>(*(gb), scaly_t51, ({ auto scaly_t53 = (*(((gbp) + (int64_t)(({ auto scaly_t52 = ((((xt * 4LL) + 3LL)) * n); (scaly_t52 + j); }))))); ((float)((float)(scaly_t53) + (float)(a30))); })); });
+            ({ auto scaly_t55 = ((uint64_t)(((({ auto scaly_t54 = ((((xt * 4LL) + 3LL)) * n); (scaly_t54 + j); }) + 1LL)))); Vector_put<float>(*(gb), scaly_t55, ({ auto scaly_t57 = (*(((gbp) + (int64_t)((({ auto scaly_t56 = ((((xt * 4LL) + 3LL)) * n); (scaly_t56 + j); }) + 1LL))))); ((float)((float)(scaly_t57) + (float)(a31))); })); });
+            ({ auto scaly_t59 = ((uint64_t)(((({ auto scaly_t58 = ((((xt * 4LL) + 3LL)) * n); (scaly_t58 + j); }) + 2LL)))); Vector_put<float>(*(gb), scaly_t59, ({ auto scaly_t61 = (*(((gbp) + (int64_t)((({ auto scaly_t60 = ((((xt * 4LL) + 3LL)) * n); (scaly_t60 + j); }) + 2LL))))); ((float)((float)(scaly_t61) + (float)(a32))); })); });
+            ({ auto scaly_t63 = ((uint64_t)(((({ auto scaly_t62 = ((((xt * 4LL) + 3LL)) * n); (scaly_t62 + j); }) + 3LL)))); Vector_put<float>(*(gb), scaly_t63, ({ auto scaly_t65 = (*(((gbp) + (int64_t)((({ auto scaly_t64 = ((((xt * 4LL) + 3LL)) * n); (scaly_t64 + j); }) + 3LL))))); ((float)((float)(scaly_t65) + (float)(a33))); })); });
             j = (j + 4LL);
         }
     }
@@ -17897,7 +17897,7 @@ __attribute__((weak)) int64_t Tape_sample(Tape& scaly_self, int64_t id, int64_t 
     int64_t j2 = 0LL;
     while ((j2 < n))
     {
-        sum = ((float)((float)(sum) + (float)(expf(((float)((float)((((float)((float)((*(((xp) + (int64_t)((off + j2)))))) - (float)(mx))))) * (float)(itemp)))))));
+        sum = ({ auto scaly_t1 = sum; ((float)((float)(scaly_t1) + (float)(expf(((float)((float)((((float)((float)((*(((xp) + (int64_t)((off + j2)))))) - (float)(mx))))) * (float)(itemp))))))); });
         j2 = (j2 + 1LL);
     }
     float target = ((float)((float)(u) * (float)(sum)));
@@ -17905,7 +17905,7 @@ __attribute__((weak)) int64_t Tape_sample(Tape& scaly_self, int64_t id, int64_t 
     int64_t j3 = 0LL;
     while ((j3 < n))
     {
-        acc = ((float)((float)(acc) + (float)(expf(((float)((float)((((float)((float)((*(((xp) + (int64_t)((off + j3)))))) - (float)(mx))))) * (float)(itemp)))))));
+        acc = ({ auto scaly_t2 = acc; ((float)((float)(scaly_t2) + (float)(expf(((float)((float)((((float)((float)((*(((xp) + (int64_t)((off + j3)))))) - (float)(mx))))) * (float)(itemp))))))); });
         if (((float)(acc) > (float)(target)))
         {
             return j3;
@@ -17953,13 +17953,13 @@ __attribute__((weak)) void Tape_adam_step(Tape& scaly_self, int64_t id, float lr
     while ((i < total))
     {
         float g = (*(((gp) + (int64_t)(i))));
-        float m = ((float)((float)(((float)((float)(b1) * (float)((*(((mp) + (int64_t)(i)))))))) + (float)(((float)((float)((((float)((float)(((float)1)) - (float)(b1))))) * (float)(g))))));
-        float v = ((float)((float)(((float)((float)(b2) * (float)((*(((mp) + (int64_t)((total + i))))))))) + (float)(((float)((float)(((float)((float)((((float)((float)(((float)1)) - (float)(b2))))) * (float)(g)))) * (float)(g))))));
+        float m = ({ auto scaly_t2 = ((float)((float)(b1) * (float)((*(((mp) + (int64_t)(i))))))); ((float)((float)(scaly_t2) + (float)(((float)((float)((((float)((float)(((float)1)) - (float)(b1))))) * (float)(g)))))); });
+        float v = ({ auto scaly_t3 = ((float)((float)(b2) * (float)((*(((mp) + (int64_t)((total + i)))))))); ((float)((float)(scaly_t3) + (float)(((float)((float)(((float)((float)((((float)((float)(((float)1)) - (float)(b2))))) * (float)(g)))) * (float)(g)))))); });
         (*(((mp) + (int64_t)(i)))) = m;
         (*(((mp) + (int64_t)((total + i))))) = v;
         float mhat = ((float)((float)(m) / (float)(bc1)));
         float vhat = ((float)((float)(v) / (float)(bc2)));
-        (*(((vp) + (int64_t)(i)))) = ((float)((float)((*(((vp) + (int64_t)(i))))) - (float)(((float)((float)(((float)((float)(lr) * (float)(mhat)))) / (float)((((float)((float)(sqrtf(vhat)) + (float)(e))))))))));
+        (*(((vp) + (int64_t)(i)))) = ({ auto scaly_t5 = (*(((vp) + (int64_t)(i)))); ((float)((float)(scaly_t5) - (float)(({ auto scaly_t4 = ((float)((float)(lr) * (float)(mhat))); ((float)((float)(scaly_t4) / (float)((((float)((float)(sqrtf(vhat)) + (float)(e))))))); })))); });
         i = (i + 1LL);
     }
 }
@@ -18150,7 +18150,7 @@ __attribute__((weak)) void Tape_fwd_matmul(Tape& scaly_self, int64_t id)
                 acc = ((float)((float)(acc) + (float)(((float)((float)((*(((ap) + (int64_t)(((i * kk) + x)))))) * (float)((*(((bp) + (int64_t)(((x * n) + j)))))))))));
                 x = (x + 1LL);
             }
-            Vector_put<float>(out, ((uint64_t)((((i * n) + j)))), acc);
+            ({ auto scaly_t2 = ((uint64_t)((((i * n) + j)))); Vector_put<float>(out, scaly_t2, acc); });
             j = (j + 1LL);
         }
     }
@@ -18201,7 +18201,7 @@ __attribute__((weak)) void Tape_bwd_matmul(Tape& scaly_self, int64_t id)
                     acc = ((float)((float)(acc) + (float)(((float)((float)((*(((gp) + (int64_t)(((i * n) + j)))))) * (float)((*(((bp) + (int64_t)(((x * n) + j)))))))))));
                     j = (j + 1LL);
                 }
-                Vector_put<float>(ga, ((uint64_t)((((i * kk) + x)))), ((float)((float)((*(((gap) + (int64_t)(((i * kk) + x)))))) + (float)(acc))));
+                ({ auto scaly_t2 = ((uint64_t)((((i * kk) + x)))); Vector_put<float>(ga, scaly_t2, ((float)((float)((*(((gap) + (int64_t)(((i * kk) + x)))))) + (float)(acc)))); });
                 x = (x + 1LL);
             }
         }
@@ -18217,9 +18217,9 @@ __attribute__((weak)) void Tape_bwd_matmul(Tape& scaly_self, int64_t id)
     }
     if (((did_dB) == (false)))
     {
-        for (int64_t scaly_t2 = 0, scaly_t2_end = kk; (int64_t)scaly_t2 < (int64_t)scaly_t2_end; scaly_t2++)
+        for (int64_t scaly_t3 = 0, scaly_t3_end = kk; (int64_t)scaly_t3 < (int64_t)scaly_t3_end; scaly_t3++)
         {
-            int64_t x2 = scaly_t2;
+            int64_t x2 = scaly_t3;
             int64_t j = 0LL;
             while ((j < n))
             {
@@ -18230,7 +18230,7 @@ __attribute__((weak)) void Tape_bwd_matmul(Tape& scaly_self, int64_t id)
                     acc = ((float)((float)(acc) + (float)(((float)((float)((*(((ap) + (int64_t)(((i2 * kk) + x2)))))) * (float)((*(((gp) + (int64_t)(((i2 * n) + j)))))))))));
                     i2 = (i2 + 1LL);
                 }
-                Vector_put<float>(gb, ((uint64_t)((((x2 * n) + j)))), ((float)((float)((*(((gbp) + (int64_t)(((x2 * n) + j)))))) + (float)(acc))));
+                ({ auto scaly_t4 = ((uint64_t)((((x2 * n) + j)))); Vector_put<float>(gb, scaly_t4, ((float)((float)((*(((gbp) + (int64_t)(((x2 * n) + j)))))) + (float)(acc)))); });
                 j = (j + 1LL);
             }
         }
@@ -18256,7 +18256,7 @@ __attribute__((weak)) void Tape_fwd_gelu(Tape& scaly_self, int64_t id)
             float v = (*(((xp) + (int64_t)(((i * n) + j)))));
             float inner = ((float)((float)(((float)0.7978845608)) * (float)((((float)((float)(v) + (float)(((float)((float)(((float)((float)(((float)((float)(((float)0.044715)) * (float)(v)))) * (float)(v)))) * (float)(v))))))))));
             float t = tanhf(inner);
-            float g = ((float)((float)(((float)((float)(((float)0.5)) * (float)(v)))) * (float)((((float)((float)(((float)1)) + (float)(t)))))));
+            float g = ({ auto scaly_t2 = ((float)((float)(((float)0.5)) * (float)(v))); ((float)((float)(scaly_t2) * (float)((((float)((float)(((float)1)) + (float)(t))))))); });
             Vector_put<float>(out, ((uint64_t)((((i * n) + j)))), g);
             j = (j + 1LL);
         }
@@ -18285,8 +18285,8 @@ __attribute__((weak)) void Tape_bwd_gelu(Tape& scaly_self, int64_t id)
             float inner = ((float)((float)(((float)0.7978845608)) * (float)((((float)((float)(v) + (float)(((float)((float)(((float)((float)(((float)((float)(((float)0.044715)) * (float)(v)))) * (float)(v)))) * (float)(v))))))))));
             float t = tanhf(inner);
             float dinner = ((float)((float)(((float)0.7978845608)) * (float)((((float)((float)(((float)1)) + (float)(((float)((float)(((float)((float)(((float)0.134145)) * (float)(v)))) * (float)(v))))))))));
-            float dg = ((float)((float)(((float)((float)(((float)0.5)) * (float)((((float)((float)(((float)1)) + (float)(t)))))))) + (float)(((float)((float)(((float)((float)(((float)((float)(((float)0.5)) * (float)(v)))) * (float)((((float)((float)(((float)1)) - (float)(((float)((float)(t) * (float)(t))))))))))) * (float)(dinner))))));
-            Vector_put<float>(ga, ((uint64_t)((((i * n) + j)))), ((float)((float)((*(((gxp) + (int64_t)(((i * n) + j)))))) + (float)(((float)((float)((*(((gp) + (int64_t)(((i * n) + j)))))) * (float)(dg)))))));
+            float dg = ({ auto scaly_t3 = ((float)((float)(((float)0.5)) * (float)((((float)((float)(((float)1)) + (float)(t))))))); ((float)((float)(scaly_t3) + (float)(((float)((float)(({ auto scaly_t2 = ((float)((float)(((float)0.5)) * (float)(v))); ((float)((float)(scaly_t2) * (float)((((float)((float)(((float)1)) - (float)(((float)((float)(t) * (float)(t)))))))))); })) * (float)(dinner)))))); });
+            ({ auto scaly_t4 = ((uint64_t)((((i * n) + j)))); Vector_put<float>(ga, scaly_t4, ((float)((float)((*(((gxp) + (int64_t)(((i * n) + j)))))) + (float)(((float)((float)((*(((gp) + (int64_t)(((i * n) + j)))))) * (float)(dg))))))); });
             j = (j + 1LL);
         }
     }
@@ -18362,8 +18362,8 @@ __attribute__((weak)) void Tape_bwd_softmax(Tape& scaly_self, int64_t id)
         int64_t j2 = 0LL;
         while ((j2 < n))
         {
-            float d = ((float)((float)((*(((yp) + (int64_t)(((i * n) + j2)))))) * (float)((((float)((float)((*(((gp) + (int64_t)(((i * n) + j2)))))) - (float)(dot)))))));
-            Vector_put<float>(ga, ((uint64_t)((((i * n) + j2)))), ((float)((float)((*(((gxp) + (int64_t)(((i * n) + j2)))))) + (float)(d))));
+            float d = ({ auto scaly_t2 = (*(((yp) + (int64_t)(((i * n) + j2))))); ((float)((float)(scaly_t2) * (float)((((float)((float)((*(((gp) + (int64_t)(((i * n) + j2)))))) - (float)(dot))))))); });
+            ({ auto scaly_t3 = ((uint64_t)((((i * n) + j2)))); Vector_put<float>(ga, scaly_t3, ((float)((float)((*(((gxp) + (int64_t)(((i * n) + j2)))))) + (float)(d)))); });
             j2 = (j2 + 1LL);
         }
     }
@@ -18394,7 +18394,7 @@ __attribute__((weak)) void Tape_fwd_layernorm(Tape& scaly_self, int64_t id)
             sum = ((float)((float)(sum) + (float)((*(((xp) + (int64_t)(((i * n) + j))))))));
             j = (j + 1LL);
         }
-        float mean = ((float)((float)(sum) / (float)((((float)(n))))));
+        float mean = ({ auto scaly_t2 = sum; ((float)((float)(scaly_t2) / (float)((((float)(n)))))); });
         float vsum = ((float)0);
         int64_t j2 = 0LL;
         while ((j2 < n))
@@ -18403,7 +18403,7 @@ __attribute__((weak)) void Tape_fwd_layernorm(Tape& scaly_self, int64_t id)
             vsum = ((float)((float)(vsum) + (float)(((float)((float)(d) * (float)(d))))));
             j2 = (j2 + 1LL);
         }
-        float denom = sqrtf(((float)((float)(((float)((float)(vsum) / (float)((((float)(n))))))) + (float)(e))));
+        float denom = sqrtf(((float)((float)(({ auto scaly_t3 = vsum; ((float)((float)(scaly_t3) / (float)((((float)(n)))))); })) + (float)(e))));
         float inv = ((float)((float)(((float)1)) / (float)(denom)));
         int64_t j3 = 0LL;
         while ((j3 < n))
@@ -18443,7 +18443,7 @@ __attribute__((weak)) void Tape_bwd_layernorm(Tape& scaly_self, int64_t id)
             sum = ((float)((float)(sum) + (float)((*(((xp) + (int64_t)(((i * n) + j))))))));
             j = (j + 1LL);
         }
-        float mean = ((float)((float)(sum) / (float)((((float)(n))))));
+        float mean = ({ auto scaly_t2 = sum; ((float)((float)(scaly_t2) / (float)((((float)(n)))))); });
         float vsum = ((float)0);
         int64_t j2 = 0LL;
         while ((j2 < n))
@@ -18452,7 +18452,7 @@ __attribute__((weak)) void Tape_bwd_layernorm(Tape& scaly_self, int64_t id)
             vsum = ((float)((float)(vsum) + (float)(((float)((float)(d) * (float)(d))))));
             j2 = (j2 + 1LL);
         }
-        float denom = sqrtf(((float)((float)(((float)((float)(vsum) / (float)((((float)(n))))))) + (float)(e))));
+        float denom = sqrtf(((float)((float)(({ auto scaly_t3 = vsum; ((float)((float)(scaly_t3) / (float)((((float)(n)))))); })) + (float)(e))));
         float inv = ((float)((float)(((float)1)) / (float)(denom)));
         float m1 = ((float)0);
         float m2 = ((float)0);
@@ -18465,8 +18465,8 @@ __attribute__((weak)) void Tape_bwd_layernorm(Tape& scaly_self, int64_t id)
             m2 = ((float)((float)(m2) + (float)(((float)((float)(dyhat) * (float)(xhat))))));
             j3 = (j3 + 1LL);
         }
-        m1 = ((float)((float)(m1) / (float)((((float)(n))))));
-        m2 = ((float)((float)(m2) / (float)((((float)(n))))));
+        m1 = ({ auto scaly_t4 = m1; ((float)((float)(scaly_t4) / (float)((((float)(n)))))); });
+        m2 = ({ auto scaly_t5 = m2; ((float)((float)(scaly_t5) / (float)((((float)(n)))))); });
         int64_t j4 = 0LL;
         while ((j4 < n))
         {
@@ -18499,7 +18499,7 @@ __attribute__((weak)) void Tape_fwd_embedding(Tape& scaly_self, int64_t id)
         int64_t j = 0LL;
         while ((j < dim))
         {
-            float v = (*(((tp) + (int64_t)((((((int64_t)(tokid))) * dim) + j)))));
+            float v = (*(((tp) + (int64_t)(({ auto scaly_t2 = ((((int64_t)(tokid))) * dim); (scaly_t2 + j); })))));
             Vector_put<float>(out, ((uint64_t)((((t * dim) + j)))), v);
             j = (j + 1LL);
         }
@@ -18524,7 +18524,7 @@ __attribute__((weak)) void Tape_bwd_embedding(Tape& scaly_self, int64_t id)
         int64_t j = 0LL;
         while ((j < dim))
         {
-            int64_t row = (((((int64_t)(tokid))) * dim) + j);
+            int64_t row = ({ auto scaly_t1 = ((((int64_t)(tokid))) * dim); (scaly_t1 + j); });
             (*(((gtp) + (int64_t)(row)))) = ((float)((float)((*(((gtp) + (int64_t)(row))))) + (float)((*(((gp) + (int64_t)(((t * dim) + j))))))));
             j = (j + 1LL);
         }
@@ -18601,15 +18601,15 @@ __attribute__((weak)) void Tape_fwd_crossent(Tape& scaly_self, int64_t id)
         int64_t j2 = 0LL;
         while ((j2 < n))
         {
-            sum = ((float)((float)(sum) + (float)(expf(((float)((float)((*(((xp) + (int64_t)(((i * n) + j2)))))) - (float)(mx)))))));
+            sum = ({ auto scaly_t1 = sum; ((float)((float)(scaly_t1) + (float)(expf(((float)((float)((*(((xp) + (int64_t)(((i * n) + j2)))))) - (float)(mx))))))); });
             j2 = (j2 + 1LL);
         }
-        float lse = ((float)((float)(mx) + (float)(logf(sum))));
+        float lse = ({ auto scaly_t2 = mx; ((float)((float)(scaly_t2) + (float)(logf(sum)))); });
         int64_t t = ((int64_t)((*(((tp) + (int64_t)(i))))));
         loss = ((float)((float)(((float)((float)(loss) + (float)(lse)))) - (float)((*(((xp) + (int64_t)(((i * n) + t))))))));
         i = (i + 1LL);
     }
-    Vector_put<float>(out, 0ULL, ((float)((float)(loss) / (float)((((float)(r)))))));
+    Vector_put<float>(out, 0ULL, ({ auto scaly_t3 = loss; ((float)((float)(scaly_t3) / (float)((((float)(r)))))); }));
 }
 
 // packages/scaly/0.2.1/scaly/tensor.scaly
@@ -18625,10 +18625,10 @@ __attribute__((weak)) void Tape_bwd_crossent(Tape& scaly_self, int64_t id)
     Vector<float> ga = na->grad;
     int64_t r = na->rows;
     int64_t n = na->cols;
-    float scale = ((float)((float)((*(((gp) + (int64_t)(0LL))))) / (float)((((float)(r))))));
-    for (int64_t scaly_t1 = 0, scaly_t1_end = r; (int64_t)scaly_t1 < (int64_t)scaly_t1_end; scaly_t1++)
+    float scale = ({ auto scaly_t1 = (*(((gp) + (int64_t)(0LL)))); ((float)((float)(scaly_t1) / (float)((((float)(r)))))); });
+    for (int64_t scaly_t2 = 0, scaly_t2_end = r; (int64_t)scaly_t2 < (int64_t)scaly_t2_end; scaly_t2++)
     {
-        int64_t i = scaly_t1;
+        int64_t i = scaly_t2;
         float mx = (*(((xp) + (int64_t)((i * n)))));
         int64_t j = 1LL;
         while ((j < n))
@@ -18644,7 +18644,7 @@ __attribute__((weak)) void Tape_bwd_crossent(Tape& scaly_self, int64_t id)
         int64_t j2 = 0LL;
         while ((j2 < n))
         {
-            sum = ((float)((float)(sum) + (float)(expf(((float)((float)((*(((xp) + (int64_t)(((i * n) + j2)))))) - (float)(mx)))))));
+            sum = ({ auto scaly_t3 = sum; ((float)((float)(scaly_t3) + (float)(expf(((float)((float)((*(((xp) + (int64_t)(((i * n) + j2)))))) - (float)(mx))))))); });
             j2 = (j2 + 1LL);
         }
         float inv = ((float)((float)(((float)1)) / (float)(sum)));
@@ -18657,7 +18657,7 @@ __attribute__((weak)) void Tape_bwd_crossent(Tape& scaly_self, int64_t id)
             {
                 p = ((float)((float)(p) - (float)(((float)1))));
             }
-            Vector_put<float>(ga, ((uint64_t)((((i * n) + j3)))), ((float)((float)((*(((gxp) + (int64_t)(((i * n) + j3)))))) + (float)(((float)((float)(scale) * (float)(p)))))));
+            ({ auto scaly_t4 = ((uint64_t)((((i * n) + j3)))); Vector_put<float>(ga, scaly_t4, ((float)((float)((*(((gxp) + (int64_t)(((i * n) + j3)))))) + (float)(((float)((float)(scale) * (float)(p))))))); });
             j3 = (j3 + 1LL);
         }
     }
@@ -18681,7 +18681,7 @@ __attribute__((weak)) void Tape_fwd_add(Tape& scaly_self, int64_t id)
         int64_t j = 0LL;
         while ((j < n))
         {
-            Vector_put<float>(out, ((uint64_t)((((i * n) + j)))), ((float)((float)((*(((xp) + (int64_t)(((i * n) + j)))))) + (float)((*(((yp) + (int64_t)(((i * n) + j)))))))));
+            ({ auto scaly_t2 = ((uint64_t)((((i * n) + j)))); Vector_put<float>(out, scaly_t2, ((float)((float)((*(((xp) + (int64_t)(((i * n) + j)))))) + (float)((*(((yp) + (int64_t)(((i * n) + j))))))))); });
             j = (j + 1LL);
         }
     }
@@ -18727,7 +18727,7 @@ __attribute__((weak)) void Tape_fwd_add_bcast(Tape& scaly_self, int64_t id)
         int64_t j = 0LL;
         while ((j < n))
         {
-            Vector_put<float>(out, ((uint64_t)((((i * n) + j)))), ((float)((float)((*(((xp) + (int64_t)(((i * n) + j)))))) + (float)((*(((yp) + (int64_t)((yb + j)))))))));
+            ({ auto scaly_t2 = ((uint64_t)((((i * n) + j)))); Vector_put<float>(out, scaly_t2, ((float)((float)((*(((xp) + (int64_t)(((i * n) + j)))))) + (float)((*(((yp) + (int64_t)((yb + j))))))))); });
             j = (j + 1LL);
         }
     }
@@ -18749,7 +18749,7 @@ __attribute__((weak)) void Tape_bwd_add_bcast(Tape& scaly_self, int64_t id)
     int64_t i = 0LL;
     while ((i < r))
     {
-        int64_t yb = (((i - (((i / yr)) * yr))) * n);
+        int64_t yb = ((({ auto scaly_t1 = i; (scaly_t1 - (((i / yr)) * yr)); })) * n);
         int64_t j = 0LL;
         while ((j < n))
         {
@@ -18805,7 +18805,7 @@ __attribute__((weak)) void Tape_fwd_attention(Tape& scaly_self, int64_t id)
                     c = (c + 1LL);
                 }
                 float sc = ((float)((float)(acc) * (float)(scale)));
-                Vector_put<float>(px, ((uint64_t)(((((((h * t) + i)) * w) + jw)))), sc);
+                Vector_put<float>(px, ((uint64_t)((({ auto scaly_t2 = ((((h * t) + i)) * w); (scaly_t2 + jw); })))), sc);
                 if ((jw == 0LL))
                 {
                     mx = sc;
@@ -18824,8 +18824,8 @@ __attribute__((weak)) void Tape_fwd_attention(Tape& scaly_self, int64_t id)
                 {
                     break;
                 }
-                float e = expf(((float)((float)((*(((pp) + (int64_t)((((((h * t) + i)) * w) + jw2)))))) - (float)(mx))));
-                Vector_put<float>(px, ((uint64_t)(((((((h * t) + i)) * w) + jw2)))), e);
+                float e = expf(({ auto scaly_t4 = (*(((pp) + (int64_t)(({ auto scaly_t3 = ((((h * t) + i)) * w); (scaly_t3 + jw2); }))))); ((float)((float)(scaly_t4) - (float)(mx))); }));
+                Vector_put<float>(px, ((uint64_t)((({ auto scaly_t5 = ((((h * t) + i)) * w); (scaly_t5 + jw2); })))), e);
                 sum = ((float)((float)(sum) + (float)(e)));
                 jw2 = (jw2 + 1LL);
             }
@@ -18837,8 +18837,8 @@ __attribute__((weak)) void Tape_fwd_attention(Tape& scaly_self, int64_t id)
                 {
                     break;
                 }
-                float scaled = ((float)((float)((*(((pp) + (int64_t)((((((h * t) + i)) * w) + jw3)))))) * (float)(inv)));
-                Vector_put<float>(px, ((uint64_t)(((((((h * t) + i)) * w) + jw3)))), scaled);
+                float scaled = ((float)((float)((*(((pp) + (int64_t)(({ auto scaly_t6 = ((((h * t) + i)) * w); (scaly_t6 + jw3); })))))) * (float)(inv)));
+                Vector_put<float>(px, ((uint64_t)((({ auto scaly_t7 = ((((h * t) + i)) * w); (scaly_t7 + jw3); })))), scaled);
                 jw3 = (jw3 + 1LL);
             }
             int64_t c2 = 0LL;
@@ -18848,10 +18848,10 @@ __attribute__((weak)) void Tape_fwd_attention(Tape& scaly_self, int64_t id)
                 int64_t j4 = ws;
                 while ((j4 <= i))
                 {
-                    acc2 = ((float)((float)(acc2) + (float)(((float)((float)((*(((pp) + (int64_t)((((((h * t) + i)) * w) + ((j4 - ws)))))))) * (float)((*(((vp) + (int64_t)((((j4 * d) + (h * dh)) + c2)))))))))));
+                    acc2 = ({ auto scaly_t10 = acc2; ((float)((float)(scaly_t10) + (float)(({ auto scaly_t9 = (*(((pp) + (int64_t)(({ auto scaly_t8 = ((((h * t) + i)) * w); (scaly_t8 + ((j4 - ws))); }))))); ((float)((float)(scaly_t9) * (float)((*(((vp) + (int64_t)((((j4 * d) + (h * dh)) + c2)))))))); })))); });
                     j4 = (j4 + 1LL);
                 }
-                Vector_put<float>(out, ((uint64_t)(((((((i * hs) + h)) * dh) + c2)))), acc2);
+                ({ auto scaly_t12 = ((uint64_t)((({ auto scaly_t11 = ((((i * hs) + h)) * dh); (scaly_t11 + c2); })))); Vector_put<float>(out, scaly_t12, acc2); });
                 c2 = (c2 + 1LL);
             }
             h = (h + 1LL);
@@ -18900,23 +18900,23 @@ __attribute__((weak)) void Tape_bwd_attention(Tape& scaly_self, int64_t id)
                     dp = ((float)((float)(dp) + (float)(((float)((float)((*(((gp) + (int64_t)((((i * d) + (h * dh)) + c)))))) * (float)((*(((vp) + (int64_t)((((j * d) + (h * dh)) + c)))))))))));
                     c = (c + 1LL);
                 }
-                (*(((pp) + (int64_t)((((dsoff + ((h * t) * w)) + (i * w)) + ((j - ws))))))) = dp;
-                ci = ((float)((float)(ci) + (float)(((float)((float)(dp) * (float)((*(((pp) + (int64_t)(((((h * t) * w) + (i * w)) + ((j - ws)))))))))))));
+                (*(((pp) + (int64_t)(({ auto scaly_t2 = ((dsoff + ((h * t) * w)) + (i * w)); (scaly_t2 + ((j - ws))); }))))) = dp;
+                ci = ({ auto scaly_t5 = ci; ((float)((float)(scaly_t5) + (float)(({ auto scaly_t4 = dp; ((float)((float)(scaly_t4) * (float)((*(((pp) + (int64_t)(({ auto scaly_t3 = (((h * t) * w) + (i * w)); (scaly_t3 + ((j - ws))); })))))))); })))); });
                 j = (j + 1LL);
             }
             int64_t j2 = ws;
             while ((j2 <= i))
             {
-                float ds = ((float)((float)((*(((pp) + (int64_t)(((((h * t) * w) + (i * w)) + ((j2 - ws)))))))) * (float)((((float)((float)((*(((pp) + (int64_t)((((dsoff + ((h * t) * w)) + (i * w)) + ((j2 - ws)))))))) - (float)(ci)))))));
-                (*(((pp) + (int64_t)((((dsoff + ((h * t) * w)) + (i * w)) + ((j2 - ws))))))) = ds;
+                float ds = ({ auto scaly_t9 = (*(((pp) + (int64_t)(({ auto scaly_t6 = (((h * t) * w) + (i * w)); (scaly_t6 + ((j2 - ws))); }))))); ((float)((float)(scaly_t9) * (float)((({ auto scaly_t8 = (*(((pp) + (int64_t)(({ auto scaly_t7 = ((dsoff + ((h * t) * w)) + (i * w)); (scaly_t7 + ((j2 - ws))); }))))); ((float)((float)(scaly_t8) - (float)(ci))); }))))); });
+                (*(((pp) + (int64_t)(({ auto scaly_t10 = ((dsoff + ((h * t) * w)) + (i * w)); (scaly_t10 + ((j2 - ws))); }))))) = ds;
                 j2 = (j2 + 1LL);
             }
             h = (h + 1LL);
         }
     }
-    for (int64_t scaly_t2 = 0, scaly_t2_end = t; (int64_t)scaly_t2 < (int64_t)scaly_t2_end; scaly_t2++)
+    for (int64_t scaly_t11 = 0, scaly_t11_end = t; (int64_t)scaly_t11 < (int64_t)scaly_t11_end; scaly_t11++)
     {
-        int64_t i2 = scaly_t2;
+        int64_t i2 = scaly_t11;
         int64_t ws2 = (((i2 / w)) * w);
         int64_t h = 0LL;
         while ((h < hs))
@@ -18928,7 +18928,7 @@ __attribute__((weak)) void Tape_bwd_attention(Tape& scaly_self, int64_t id)
                 int64_t j = ws2;
                 while ((j <= i2))
                 {
-                    acc = ((float)((float)(acc) + (float)(((float)((float)((*(((pp) + (int64_t)((((dsoff + ((h * t) * w)) + (i2 * w)) + ((j - ws2)))))))) * (float)((*(((kp) + (int64_t)((((j * d) + (h * dh)) + c)))))))))));
+                    acc = ({ auto scaly_t14 = acc; ((float)((float)(scaly_t14) + (float)(({ auto scaly_t13 = (*(((pp) + (int64_t)(({ auto scaly_t12 = ((dsoff + ((h * t) * w)) + (i2 * w)); (scaly_t12 + ((j - ws2))); }))))); ((float)((float)(scaly_t13) * (float)((*(((kp) + (int64_t)((((j * d) + (h * dh)) + c)))))))); })))); });
                     j = (j + 1LL);
                 }
                 (*(((gqp) + (int64_t)((((i2 * d) + (h * dh)) + c))))) = ((float)((float)((*(((gqp) + (int64_t)((((i2 * d) + (h * dh)) + c)))))) + (float)(((float)((float)(scale) * (float)(acc))))));
@@ -18937,9 +18937,9 @@ __attribute__((weak)) void Tape_bwd_attention(Tape& scaly_self, int64_t id)
             h = (h + 1LL);
         }
     }
-    for (int64_t scaly_t3 = 0, scaly_t3_end = t; (int64_t)scaly_t3 < (int64_t)scaly_t3_end; scaly_t3++)
+    for (int64_t scaly_t15 = 0, scaly_t15_end = t; (int64_t)scaly_t15 < (int64_t)scaly_t15_end; scaly_t15++)
     {
-        int64_t j5 = scaly_t3;
+        int64_t j5 = scaly_t15;
         int64_t wsj = (((j5 / w)) * w);
         int64_t wej = (wsj + w);
         int64_t jw = (j5 - wsj);
