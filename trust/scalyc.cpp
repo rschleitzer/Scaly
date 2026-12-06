@@ -14511,6 +14511,7 @@ struct Emitter_EmitterConfig
     bool cluster;
     bool library_linkage;
     bool c_library;
+    bool prelude_external;
     bool keep_main_frame;
     bool release;
     bool pgo_train;
@@ -15140,6 +15141,7 @@ struct Options
     bool plan_only;
     bool show_help;
     bool no_prelude;
+    bool prelude_external;
     bool no_tests;
     bool use_vis;
     bool no_use_vis;
@@ -16423,8 +16425,9 @@ Planner_NamespaceArm Planner_call_arm_namespace(scaly_frame*, Planner&, PlannedO
 MethodMatch* Planner_call_arm_static(scaly_frame*, Planner&, PlannedOperand&, String&, Vector<PlannedType>&, Vector<PlannedOperand>&) asm("_ZN7PlannerB6scalycB4v0_215call_arm_staticEPN4scaly6memory4PageE14PlannedOperandB6scalycB4v0_26String6VectorI11PlannedTypeB6scalycB4v0_2E6VectorI14PlannedOperandB6scalycB4v0_2E");
 void Planner_operation_arm(Planner&, PlannedOperand&, uint64_t) asm("_ZN7PlannerB6scalycB4v0_213operation_armE14PlannedOperandB6scalycB4v0_2m");
 PlannedType Planner_stamp_getref_local_pointee(scaly_frame*, PlannedType&) asm("_ZN7PlannerB6scalycB4v0_226stamp_getref_local_pointeeEPN4scaly6memory4PageE11PlannedTypeB6scalycB4v0_2");
-void Planner_report_receiver_arity(Planner&, bool, MethodMatch*, Vector<PlannedType>&, String&, Span&) asm("_ZN7PlannerB6scalycB4v0_221report_receiver_arityEb6OptionIR11MethodMatchB6scalycB4v0_2E6VectorI11PlannedTypeB6scalycB4v0_2E6String4SpanB6scalycB4v0_2");
+void Planner_report_receiver_arity(Planner&, bool, MethodMatch*, Vector<PlannedType>&, String&, Span&, PlannedOperand&) asm("_ZN7PlannerB6scalycB4v0_221report_receiver_arityEb6OptionIR11MethodMatchB6scalycB4v0_2E6VectorI11PlannedTypeB6scalycB4v0_2E6String4SpanB6scalycB4v0_214PlannedOperandB6scalycB4v0_2");
 void Planner_report_null_into_ref_arg(Planner&, Vector<PlannedOperand>&, Vector<PlannedType>&, String&) asm("_ZN7PlannerB6scalycB4v0_224report_null_into_ref_argE6VectorI14PlannedOperandB6scalycB4v0_2E6VectorI11PlannedTypeB6scalycB4v0_2E6String");
+bool Planner_proven_own_method(Planner&, PlannedOperand&, String&, PlannedType*) asm("_ZN7PlannerB6scalycB4v0_217proven_own_methodE14PlannedOperandB6scalycB4v0_26StringR11PlannedTypeB6scalycB4v0_2");
 bool Planner_is_lazy_real_union(String&, Vector<PlannedType>*) asm("_ZN7PlannerB6scalycB4v0_218is_lazy_real_unionE6String6OptionIR6VectorI11PlannedTypeB6scalycB4v0_2EE");
 void Planner_report_variant_arg_arity(Planner&, String&, String&, uint64_t, Span&) asm("_ZN7PlannerB6scalycB4v0_224report_variant_arg_arityE6String6Stringm4SpanB6scalycB4v0_2");
 void Planner_report_variant_payload_shape(Planner&, String&, String&, PlannedOperand*, Span&) asm("_ZN7PlannerB6scalycB4v0_228report_variant_payload_shapeE6String6String6OptionIR14PlannedOperandB6scalycB4v0_2E4SpanB6scalycB4v0_2");
@@ -16436,6 +16439,7 @@ bool Planner_rr_result_not_local(Planner&, MethodMatch&, Vector<PlannedOperand>&
 Vector<PlannedOperand>* Planner_restamp_putadd_constructions(scaly_frame*, Planner&, Vector<PlannedOperand>&, Lifetime&) asm("_ZN7PlannerB6scalycB4v0_228restamp_putadd_constructionsEPN4scaly6memory4PageE6VectorI14PlannedOperandB6scalycB4v0_2E8LifetimeB6scalycB4v0_2");
 PlannedOperand Planner_apply_call_result_hops(scaly_frame*, Planner&, PlannedOperand&, Vector<PlannedMemberAccess>&, uint64_t) asm("_ZN7PlannerB6scalycB4v0_222apply_call_result_hopsEPN4scaly6memory4PageE14PlannedOperandB6scalycB4v0_26VectorI19PlannedMemberAccessB6scalycB4v0_2Em");
 PlannedOperand Planner_plan_chained_method_call(scaly_frame*, Planner&, PlannedOperand&, String&, PlannedOperand&, bool*) asm("_ZN7PlannerB6scalycB4v0_224plan_chained_method_callEPN4scaly6memory4PageE14PlannedOperandB6scalycB4v0_26String14PlannedOperandB6scalycB4v0_2Rb");
+PlannedOperand Planner_without_last_hop(scaly_frame*, Planner&, PlannedOperand&, String&) asm("_ZN7PlannerB6scalycB4v0_216without_last_hopEPN4scaly6memory4PageE14PlannedOperandB6scalycB4v0_26String");
 bool Planner_array_contains_name_from(Planner&, Array<String>&, uint64_t, String&) asm("_ZN7PlannerB6scalycB4v0_224array_contains_name_fromE5ArrayI6StringEm6String");
 Planner_NamespaceArm Planner_call_arm_namespace_in(scaly_frame*, Planner&, PlannedOperand&, String&, Vector<PlannedType>&, Vector<PlannedOperand>&, PlannedType&, Array<PlannedType>*) asm("_ZN7PlannerB6scalycB4v0_221call_arm_namespace_inEPN4scaly6memory4PageE14PlannedOperandB6scalycB4v0_26String6VectorI11PlannedTypeB6scalycB4v0_2E6VectorI14PlannedOperandB6scalycB4v0_2E11PlannedTypeB6scalycB4v0_2R5ArrayI11PlannedTypeB6scalycB4v0_2E");
 String Planner_namespace_scope_of(scaly_frame*, Planner&, String&) asm("_ZN7PlannerB6scalycB4v0_218namespace_scope_ofEPN4scaly6memory4PageE6String");
@@ -16510,7 +16514,8 @@ PlannedType Planner_float_method_type(scaly_frame*, Planner&, PlannedType&, Stri
 void Planner_report_hidden_member(Planner&, String&, String&, Span&) asm("_ZN7PlannerB6scalycB4v0_220report_hidden_memberE6String6String4SpanB6scalycB4v0_2");
 uint64_t Planner_simd_lanes(String&) asm("_ZN7PlannerB6scalycB4v0_210simd_lanesE6String");
 PlannedType Planner_simd_mask_type(scaly_frame*, uint64_t) asm("_ZN7PlannerB6scalycB4v0_214simd_mask_typeEPN4scaly6memory4PageEm");
-PlannedOperand Planner_without_last_hop(scaly_frame*, Planner&, PlannedOperand&, String&) asm("_ZN7PlannerB6scalycB4v0_216without_last_hopEPN4scaly6memory4PageE14PlannedOperandB6scalycB4v0_26String");
+bool Planner_own_method_payload(Planner&, PlannedOperand&, String&, PlannedType*) asm("_ZN7PlannerB6scalycB4v0_218own_method_payloadE14PlannedOperandB6scalycB4v0_26StringR11PlannedTypeB6scalycB4v0_2");
+bool Planner_receiver_proven(Planner&, PlannedOperand&) asm("_ZN7PlannerB6scalycB4v0_215receiver_provenE14PlannedOperandB6scalycB4v0_2");
 bool Planner_is_float_name(String&) asm("_ZN7PlannerB6scalycB4v0_213is_float_nameE6String");
 int64_t Planner_float_method_arity(String&) asm("_ZN7PlannerB6scalycB4v0_218float_method_arityE6String");
 void StringBuilder_append5(StringBuilder&, int64_t) asm("_ZN13StringBuilder6appendEi");
@@ -18525,6 +18530,7 @@ LLVMOpaqueType* Emitter_union_data_type(Emitter&, uint64_t) asm("_ZN7EmitterB6sc
 LLVMOpaqueType* Emitter_emit_union_type(Emitter&, PlannedUnion&) asm("_ZN7EmitterB6scalycB4v0_215emit_union_typeE12PlannedUnionB6scalycB4v0_2");
 uint64_t Emitter_throws_wrapper_payload_size(Emitter&, LLVMOpaqueType*) asm("_ZN7EmitterB6scalycB4v0_227throws_wrapper_payload_sizeEP14LLVMOpaqueTypeB6scalycB4v0_2");
 LLVMOpaqueType* Emitter_build_throws_result_type(Emitter&, LLVMOpaqueType*, LLVMOpaqueType*, String&) asm("_ZN7EmitterB6scalycB4v0_224build_throws_result_typeEP14LLVMOpaqueTypeB6scalycB4v0_2P14LLVMOpaqueTypeB6scalycB4v0_26String");
+bool Emitter_body_elsewhere(Emitter&, PlannedFunction&) asm("_ZN7EmitterB6scalycB4v0_214body_elsewhereE15PlannedFunctionB6scalycB4v0_2");
 LLVMOpaqueValue* Emitter_emit_function_decl(Emitter&, PlannedFunction&) asm("_ZN7EmitterB6scalycB4v0_218emit_function_declE15PlannedFunctionB6scalycB4v0_2");
 bool Emitter_type_has_resolved_letter(PlannedType&) asm("_ZN7EmitterB6scalycB4v0_224type_has_resolved_letterE11PlannedTypeB6scalycB4v0_2");
 bool Emitter_signature_has_resolved_letter(PlannedFunction&) asm("_ZN7EmitterB6scalycB4v0_229signature_has_resolved_letterE15PlannedFunctionB6scalycB4v0_2");
@@ -53763,7 +53769,7 @@ __attribute__((weak)) PlannedOperand Planner_collapse_application(scaly_frame* s
                 {
                     rt = Planner_stamp_getref_local_pointee(scaly_rp, rt);
                 }
-                Planner_report_receiver_arity(*(this_), is_method_dispatch, match_ref, (*arg_types), fn_name, (result).loc);
+                Planner_report_receiver_arity(*(this_), is_method_dispatch, match_ref, (*arg_types), fn_name, (result).loc, receiver_op);
                 Array<PlannedOperand>* args_arr = ({ Array<PlannedOperand>* scaly_t25 = (Array<PlannedOperand>*)scaly_rt_allocate(scaly_rt_force_frame(scaly_rp), sizeof(Array<PlannedOperand>), alignof(Array<PlannedOperand>)); *scaly_t25 = Array<PlannedOperand>{}; (void)0; scaly_t25; });
                 if (is_method_dispatch)
                 {
@@ -53870,6 +53876,14 @@ __attribute__((weak)) PlannedOperand Planner_collapse_application(scaly_frame* s
                             if (String_equals(((receiver_op).result_type).name, scaly_lvalue(String{(uint8_t*)"\006Option"})))
                             {
                                 recv_is_option = true;
+                            }
+                        }
+                        if (recv_is_option)
+                        {
+                            PlannedType own_of = (receiver_op).result_type;
+                            if (Planner_proven_own_method(*(this_), receiver_op, fn_name, (&(own_of))))
+                            {
+                                recv_is_option = false;
                             }
                         }
                         if (((recv_is_option) == (false)))
@@ -54382,6 +54396,7 @@ __attribute__((weak)) PlannedOperand Planner_collapse_application(scaly_frame* s
 __attribute__((weak)) Planner_CallArm Planner_call_arm_chain(scaly_frame* scaly_rp, Planner& scaly_self, PlannedOperand& result, String& fn_name, Vector<PlannedType>& arg_types, Vector<PlannedOperand>& arg_ops, Planner_CallArm& state)
 {
     Planner* this_ = &scaly_self;
+    scaly_frame_guard scaly_local{{nullptr, scaly_rp}};
     MethodMatch* match_ref = (state).found;
     bool is_method_dispatch = (state).is_method_dispatch;
     PlannedOperand receiver_op = (state).receiver_op;
@@ -54400,6 +54415,11 @@ __attribute__((weak)) Planner_CallArm Planner_call_arm_chain(scaly_frame* scaly_
                     if (((*last_acc)).is_method)
                     {
                         PlannedType recv_type = ((*last_acc)).parent_type;
+                        PlannedType own_payload = recv_type;
+                        if (Planner_proven_own_method(*(this_), scaly_lvalue(Planner_without_last_hop(&scaly_local.f, *(this_), result, ((*last_acc)).name)), ((*last_acc)).name, (&(own_payload))))
+                        {
+                            recv_type = own_payload;
+                        }
                         MethodMatch* mm_ref = Planner_lookup_method(scaly_rp, *(this_), recv_type, ((*last_acc)).name, arg_types, arg_ops);
                         if (((mm_ref) != (nullptr)))
                         {
@@ -58953,6 +58973,86 @@ __attribute__((weak)) int64_t Planner_float_call_kind(Planner& scaly_self, Plann
 }
 
 // packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
+__attribute__((weak)) bool Planner_proven_own_method(Planner& scaly_self, PlannedOperand& recv, String& method_name, PlannedType* out)
+{
+    Planner* this_ = &scaly_self;
+    if (((Planner_own_method_payload(*(this_), recv, method_name, out)) == (false)))
+    {
+        return false;
+    }
+    return Planner_receiver_proven(*(this_), recv);
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
+__attribute__((weak)) bool Planner_own_method_payload(Planner& scaly_self, PlannedOperand& recv, String& method_name, PlannedType* out)
+{
+    Planner* this_ = &scaly_self;
+    scaly_frame_guard scaly_local{{nullptr, nullptr}};
+    if (((((!(String_equals(method_name, scaly_lvalue(String{(uint8_t*)"\006unwrap"})))) ? (!(String_equals(method_name, scaly_lvalue(String{(uint8_t*)"\011unwrap_or"})))) : false) ? (!(String_equals(method_name, scaly_lvalue(String{(uint8_t*)"\007is_some"})))) : false) ? (!(String_equals(method_name, scaly_lvalue(String{(uint8_t*)"\007is_none"})))) : false))
+    {
+        return false;
+    }
+    PlannedType po_payload = (recv).result_type;
+    if (((Planner_npo_option_payload((recv).result_type, (&(po_payload)))) == (false)))
+    {
+        return false;
+    }
+    if ((((po_payload).generics) == (nullptr)))
+    {
+        return false;
+    }
+    Vector<PlannedType> po_gens = ((*((po_payload).generics)));
+    if (((po_gens).length != 1ULL))
+    {
+        return false;
+    }
+    PlannedType* po_tp = Vector_get<PlannedType>(po_gens, 0ULL);
+    if (((po_tp) == (nullptr)))
+    {
+        return false;
+    }
+    PlannedType po_target = ((*(po_tp)));
+    if (((Planner_lookup_methods(&scaly_local.f, *(this_), (po_target).name, method_name)).length == 0ULL))
+    {
+        return false;
+    }
+    (*(out)) = po_payload;
+    return true;
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
+__attribute__((weak)) bool Planner_receiver_proven(Planner& scaly_self, PlannedOperand& recv)
+{
+    Planner* this_ = &scaly_self;
+    scaly_frame_guard scaly_local{{nullptr, nullptr}};
+    if ((((recv).member_access) != (nullptr)))
+    {
+        String* po_path = ({ String* scaly_t1 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t1 = String{}; String_init3((*scaly_t1)); scaly_t1; });
+        if ((Planner_operand_path(*(this_), recv, (&((*po_path)))) ? Planner_path_is_narrowed(*(this_), (*po_path)) : false))
+        {
+            return true;
+        }
+        return false;
+    }
+    {
+        auto&& scaly_t2 = (recv).expr;
+        if (scaly_t2.tag == 2)
+        {
+            PlannedVariable pv = scaly_payload<PlannedVariable>(scaly_t2);
+            LocalBinding* pb = Planner_lookup_local_binding(*(this_), (pv).name);
+            if ((((pb) != (nullptr)) ? pb->is_narrowed : false))
+            {
+                return true;
+            }
+        }
+        else
+        {
+        }
+    }
+    return false;
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
 __attribute__((weak)) PlannedOperand Planner_without_last_hop(scaly_frame* scaly_rp, Planner& scaly_self, PlannedOperand& op, String& m)
 {
     Planner* this_ = &scaly_self;
@@ -61760,6 +61860,11 @@ __attribute__((weak)) PlannedOperand Planner_plan_chained_method_call(scaly_fram
     {
         (*(found)) = true;
         return Planner_plan_float_method(scaly_rp, *(this_), scaly_lvalue(Planner_without_last_hop(scaly_rp, *(this_), result, method_name)), method_name, (*arg_ops), next_args);
+    }
+    PlannedType own_payload = recv_type;
+    if (Planner_proven_own_method(*(this_), scaly_lvalue(Planner_without_last_hop(&scaly_local.f, *(this_), result, method_name)), method_name, (&(own_payload))))
+    {
+        recv_type = own_payload;
     }
     MethodMatch* match_ref = Planner_lookup_method(scaly_rp, *(this_), recv_type, method_name, (*arg_types), (*arg_ops));
     if (((match_ref) == (nullptr)))
@@ -72914,7 +73019,7 @@ __attribute__((weak)) void Planner_report_null_test_on_ref(Planner& scaly_self, 
 }
 
 // packages/scalyc/0.2.1/scalyc/compiler/Planner.scaly
-__attribute__((weak)) void Planner_report_receiver_arity(Planner& scaly_self, bool is_dispatch, MethodMatch* match_ref, Vector<PlannedType>& arg_types, String& fn_name, Span& loc)
+__attribute__((weak)) void Planner_report_receiver_arity(Planner& scaly_self, bool is_dispatch, MethodMatch* match_ref, Vector<PlannedType>& arg_types, String& fn_name, Span& loc, PlannedOperand& receiver)
 {
     Planner* this_ = &scaly_self;
     scaly_frame_guard scaly_local{{nullptr, nullptr}};
@@ -72967,6 +73072,13 @@ __attribute__((weak)) void Planner_report_receiver_arity(Planner& scaly_self, bo
     if ((((m).takes_this) == (false)))
     {
         StringBuilder_append2((*rsb), scaly_lvalue(String{(uint8_t*)"\120 (the receiver fills the first parameter of a member that does not declare this)"}));
+    }
+    PlannedType ra_own = (receiver).result_type;
+    if (Planner_own_method_payload(*(this_), receiver, fn_name, (&(ra_own))))
+    {
+        StringBuilder_append2((*rsb), scaly_lvalue(String{(uint8_t*)"\121 - on an optional this name is the Option\047s own; behind a null test of the name ("}));
+        StringBuilder_append2((*rsb), scaly_lvalue(String{(uint8_t*)"\060let x ...  if x = null ...) it is the method of "}));
+        StringBuilder_append2((*rsb), scaly_lvalue(Planner_get_readable_name(&scaly_local.f, ra_own)));
     }
     String rmsg = StringBuilder_to_string(&scaly_local.f, (*rsb));
     Planner_add_diagnostic(*(this_), loc, scaly_lvalue((*({ String* scaly_t2 = (String*)scaly_rt_allocate(scaly_rt_page_get((void*)this_), sizeof(String), alignof(String)); *scaly_t2 = String{}; String_init2((*scaly_t2), rmsg); scaly_t2; }))));
@@ -142704,6 +142816,7 @@ __attribute__((weak)) void Emitter_EmitterConfig_init(Emitter_EmitterConfig& sca
     this_->cluster = false;
     this_->library_linkage = false;
     this_->c_library = false;
+    this_->prelude_external = false;
     this_->keep_main_frame = false;
     this_->release = false;
     this_->pgo_train = false;
@@ -147727,6 +147840,10 @@ __attribute__((weak)) LLVMOpaqueValue* Emitter_emit_function_decl(Emitter& scaly
             0LL;
         }
     }
+    if (Emitter_body_elsewhere(*(this_), func))
+    {
+        is_extern = true;
+    }
     LLVMOpaqueValue* llvm_func = LLVMGetNamedFunction(this_->llvm_module, func_cstr);
     if (((is_extern) == (false)))
     {
@@ -149599,6 +149716,10 @@ __attribute__((weak)) bool Emitter_emit_function_body_into(Emitter& scaly_self, 
     this_->parfor_file = (func).file;
     StackVectors_scan(this_->stack_vectors, func);
     this_->stack_vectors_fn = llvm_func;
+    if (Emitter_body_elsewhere(*(this_), func))
+    {
+        return true;
+    }
     {
         auto&& scaly_t2 = (func).impl;
         if (scaly_t2.tag == 1)
@@ -151875,6 +151996,24 @@ __attribute__((weak)) bool Emitter_write_bitcode_to_file(Emitter& scaly_self, St
         return false;
     }
     return (({ auto scaly_t2 = this_->llvm_module; LLVMWriteBitcodeToFile(scaly_t2, String_to_c_string(&scaly_local.f, filename)); }) == (int32_t)0ULL);
+}
+
+// packages/scalyc/0.2.1/scalyc/compiler/Emitter.scaly
+__attribute__((weak)) bool Emitter_body_elsewhere(Emitter& scaly_self, PlannedFunction& func)
+{
+    Emitter* this_ = &scaly_self;
+    if ((((this_->config).prelude_external) == (false)))
+    {
+        return false;
+    }
+    if (String_ends_with((func).file, scaly_lvalue(String{(uint8_t*)"\016/prelude.scaly"})))
+    {
+        return true;
+    }
+    else
+    {
+        return String_equals((func).file, scaly_lvalue(String{(uint8_t*)"\015prelude.scaly"}));
+    }
 }
 
 // packages/scalyc/0.2.1/scalyc/compiler/Emitter.scaly
@@ -179640,7 +179779,14 @@ __attribute__((weak)) bool tool_compile_package(String& name, String& root, Stri
         scaly_t17;
     });
     ((*o)).selected_versions = (*({ String* scaly_t19 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t19 = String{}; String_init2((*scaly_t19), selection); scaly_t19; }));
-    ((*o)).no_prelude = true;
+    if (String_equals(name, scaly_lvalue(String{(uint8_t*)"\005scaly"})))
+    {
+        ((*o)).no_prelude = true;
+    }
+    else
+    {
+        ((*o)).prelude_external = true;
+    }
     ((*o)).no_tests = true;
     ((*o)).target_triple = (*({ String* scaly_t20 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t20 = String{}; String_init2((*scaly_t20), given_triple); scaly_t20; }));
     ((*o)).target_cpu = (*({ String* scaly_t21 = (String*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(String), alignof(String)); *scaly_t21 = String{}; String_init2((*scaly_t21), cpu); scaly_t21; }));
@@ -187624,6 +187770,7 @@ __attribute__((weak)) void Options_init(Options& scaly_self)
     this_->plan_only = false;
     this_->show_help = false;
     this_->no_prelude = false;
+    this_->prelude_external = false;
     this_->no_tests = false;
     this_->use_vis = false;
     this_->no_use_vis = false;
@@ -189358,6 +189505,7 @@ __attribute__((weak)) int64_t cli_run(Options& opts)
     (config).page_size = Planner_page_size_constant((*planner));
     (config).library_linkage = (opts).library;
     (config).c_library = (opts).c_library;
+    (config).prelude_external = (opts).prelude_external;
     (config).code_parts = (opts).code_parts;
     (config).parts_tag = (opts).input_file;
     if (((opts).release ? (opts).tool_build : false))
@@ -190299,7 +190447,8 @@ __attribute__((weak)) bool cli_compile_dep_package_to_object(String& entry_file_
         }
     }
     String dep_name = cli_extract_program_name(&scaly_local.f, entry_file);
-    Program dep_model = Modeler_build_program_selected(&scaly_local.f, entry_file, dep_name, syntax, false, selected);
+    bool dep_prelude = ((String_equals(dep_name, scaly_lvalue(String{(uint8_t*)"\005scaly"}))) == (false));
+    Program dep_model = Modeler_build_program_selected(&scaly_local.f, entry_file, dep_name, syntax, dep_prelude, selected);
     if (Modeler_had_errors())
     {
         return false;
@@ -190317,6 +190466,7 @@ __attribute__((weak)) bool cli_compile_dep_package_to_object(String& entry_file_
     }
     Emitter_EmitterConfig dep_config = ({ Emitter_EmitterConfig scaly_t4{}; Emitter_EmitterConfig_init(scaly_t4); scaly_t4; });
     (dep_config).emit_debug_info = false;
+    (dep_config).prelude_external = dep_prelude;
     Emitter* dep_emitter = ({ Emitter* scaly_t5 = (Emitter*)scaly_rt_allocate(scaly_rt_force_frame(&scaly_local.f), sizeof(Emitter), alignof(Emitter)); *scaly_t5 = Emitter{}; Emitter_init((*scaly_t5), dep_config); scaly_t5; });
     bool dep_emit_ok = Emitter_emit((*dep_emitter), *(dep_plan), dep_name);
     if (((dep_emit_ok) == (false)))
@@ -190355,6 +190505,10 @@ __attribute__((weak)) bool cli_compile_dep_package_to_object(String& entry_file_
             if (scaly_t8_at == nullptr)
                 break;
             PlannedFunction* f = scaly_t8_at;
+            if (Emitter_body_elsewhere((*dep_emitter), *(f)))
+            {
+                continue;
+            }
             String* durable_name = ({ String* scaly_t9 = (String*)scaly_rt_allocate((void*)(sym_page), sizeof(String), alignof(String)); *scaly_t9 = String{}; String_init2((*scaly_t9), f->mangled_name); scaly_t9; });
             Array_add<String>(*(syms), (*durable_name));
         }
