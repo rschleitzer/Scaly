@@ -16666,7 +16666,7 @@ define Planner
                         ; The receiver about to be prepended occupies one
                         ; parameter — see report_receiver_arity#. ONE statement:
                         ; an inline branch here perturbs the s178 alloca pool.
-                        this.report_receiver_arity(is_method_dispatch, match_ref, arg_types, fn_name, result.loc)
+                        this.report_receiver_arity(is_method_dispatch, match_ref, arg_types, fn_name, result.loc, receiver_op)
                         var args_arr Array[PlannedOperand]()
                         if is_method_dispatch
                             args_arr.add receiver_op
@@ -16793,6 +16793,15 @@ define Planner
                                 {
                                     if receiver_op.result_type.name = "Option"
                                         recv_is_option := true
+                                }
+                                ; ... and not the method of what a proven
+                                ; receiver refers to, which is a call like
+                                ; any other (proven_own_method#)
+                                if recv_is_option
+                                {
+                                    var own_of: PlannedType receiver_op.result_type
+                                    if this.proven_own_method(receiver_op, fn_name, &own_of)
+                                        recv_is_option := false
                                 }
                                 if recv_is_option = false
                                     call_is_intrinsic := false
@@ -17471,7 +17480,12 @@ define Planner
                             let last_acc (*last_p)
                             if last_acc.is_method
                             {
-                                let recv_type last_acc.parent_type
+                                var recv_type last_acc.parent_type
+                                ; behind a null test the name is its own
+                                ; type's where that has it (proven_own_method#)
+                                var own_payload: PlannedType recv_type
+                                if this.proven_own_method(this.without_last_hop(result, last_acc.name), last_acc.name, &own_payload)
+                                    recv_type := own_payload
                                 let mm_ref this.lookup_method(recv_type, last_acc.name, arg_types, arg_ops)
                                 if mm_ref <> null
                                 {
@@ -23313,6 +23327,80 @@ define Planner
             0
         }
 
+        ; proven_own_method#: is `method_name` on this receiver the method of
+        ; what the receiver REFERS to, and not the Option's own?
+        ;
+        ; Four names belong to the Option whatever it holds: unwrap,
+        ; unwrap_or, is_some, is_none (lookup_method_in# and the hop lookup
+        ; keep them from the auto-deref every other method takes). A type
+        ; that has a method of one of these names could therefore not be
+        ; called through a `ref[T]?` at all -- not even behind the null test
+        ; that makes every other method of it callable (until 2026-12-06:
+        ; "wrong number of arguments for Option.unwrap").
+        ;
+        ; The rule: where a null test has PROVEN the receiver (the same fact
+        ; option_arg_reaches_plain_ref# asks: a narrowed name, or a narrowed
+        ; path) and the type it refers to declares a method of that name, the
+        ; name is that type's. Without the proof, and for a type without such
+        ; a method, it stays the Option's. `out` is then the payload (`ref[T]`
+        ; or `pointer[T]`), which the method lookup takes instead of the
+        ; Option.
+        procedure proven_own_method(mutable this: Planner, recv: PlannedOperand, method_name: String, mutable out: ref[PlannedType]) returns bool
+        {
+            if this.own_method_payload(recv, method_name, out) = false
+                return false
+            this.receiver_proven(recv)
+        }
+
+        ; own_method_payload#: one of the Option's four names on a receiver
+        ; whose pointee declares a method of that name; `out` is the payload
+        procedure own_method_payload(mutable this: Planner, recv: PlannedOperand, method_name: String, mutable out: ref[PlannedType]) returns bool
+        {
+            if method_name <> "unwrap" and method_name <> "unwrap_or" and method_name <> "is_some" and method_name <> "is_none"
+                return false
+            var po_payload: PlannedType recv.result_type
+            if Planner.npo_option_payload(recv.result_type, &po_payload) = false
+                return false
+            if po_payload.generics = null
+                return false
+            let po_gens (*po_payload.generics)
+            if po_gens.length <> 1
+                return false
+            let po_tp po_gens.get 0
+            if po_tp = null
+                return false
+            let po_target (*po_tp)
+            if this.lookup_methods(po_target.name, method_name).length = 0
+                return false
+            out := po_payload
+            true
+        }
+
+        ; receiver_proven#: has a null test proven this operand -- a narrowed
+        ; name, or a narrowed path (the facts of define_narrowed# and
+        ; define_narrowed_path#, with their lifetimes)?
+        procedure receiver_proven(mutable this: Planner, recv: PlannedOperand) returns bool
+        {
+            if recv.member_access <> null
+            {
+                var po_path String()
+                if this.operand_path(recv, &po_path) and this.path_is_narrowed(po_path)
+                    return true
+                return false
+            }
+            choose recv.expr
+                when pv: scalyc.compiler.Plan.PlannedVariable
+                {
+                    let pb this.lookup_local_binding(pv.name)
+                    if pb <> null and pb.is_narrowed
+                        return true
+                }
+                else
+                {
+                }
+            false
+        }
+
         ; the receiver of a method hop: the operand without its last member
         ; access where that is the method `m` (a call result carries it)
         procedure without_last_hop(mutable this: Planner, op: PlannedOperand, m: String) returns PlannedOperand
@@ -26275,6 +26363,9 @@ define Planner
                 found := true
                 return this.plan_float_method(this.without_last_hop(result, method_name), method_name, arg_ops, next_args)
             }
+            var own_payload: PlannedType recv_type
+            if this.proven_own_method(this.without_last_hop(result, method_name), method_name, &own_payload)
+                recv_type := own_payload
             let match_ref this.lookup_method(recv_type, method_name, arg_types, arg_ops)
             if match_ref = null
             {
@@ -37317,7 +37408,8 @@ define Planner
             match_ref: ref[MethodMatch]?,
             arg_types: Vector[PlannedType],
             fn_name: String,
-            loc: Span
+            loc: Span,
+            receiver: PlannedOperand
         )
         {
             if is_dispatch = false
@@ -37361,6 +37453,16 @@ define Planner
             ; diagnostics are Scaly strings like any other.
             if m.takes_this = false
                 rsb.append " (the receiver fills the first parameter of a member that does not declare this)"
+            ; one of the Option's own names on an optional whose type has a
+            ; method of that name too: say which one this is, and how the
+            ; other is reached (proven_own_method#)
+            var ra_own: PlannedType receiver.result_type
+            if this.own_method_payload(receiver, fn_name, &ra_own)
+            {
+                rsb.append " - on an optional this name is the Option's own; behind a null test of the name ("
+                rsb.append "let x ...  if x = null ...) it is the method of "
+                rsb.append(Planner.get_readable_name(ra_own))
+            }
             ; Same idiom as report_unknown_identifier# right below: this function
             ; has no caller page in scope, and add_diagnostic stores the message
             ; beyond the frame that builds it — so pin it to the Planner's page.

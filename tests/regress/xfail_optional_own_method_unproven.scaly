@@ -1,0 +1,19 @@
+; Regression (2026-12-06), the other side of optional_own_method.scaly: on an
+; optional that no null test has proven, `unwrap` is the Option's own even
+; where the type it holds declares an `unwrap` too -- and the message says
+; so, and how the type's method is reached.
+;
+; xfail: on an optional this name is the Option's own
+define Box (var n: int)
+{
+    procedure unwrap(mutable this: ref[Box], by: int, more: int) returns int
+    {
+        n := n + by + more
+        n
+    }
+}
+procedure u(mutable p: ref[Box]?) returns int
+    p.unwrap(2, 3)
+var bx Box(1)
+let r u(&bx)
+print("PASS")

@@ -15,6 +15,19 @@
       chains. A null test proves its name for what follows it in the chain:
       in <literal>p &lt;&gt; null and p.x = 7</literal> the right side reads
       <literal>p.x</literal> only where <literal>p</literal> is there.</para>
+    <para>Four method names are the option's own on a value that may be
+      nothing: <literal>unwrap</literal>, <literal>unwrap_or</literal>,
+      <literal>is_some</literal> and <literal>is_none</literal>. Where the
+      type behind a <literal>ref[T]?</literal> declares a method of one of
+      these names itself, a null test decides which is meant: behind a test
+      that has proven the name, it is the method of <literal>T</literal>,
+      as every other method of <literal>T</literal> is; without one it is
+      the option's.</para>
+    <programlisting>if kept = null
+    return 0
+kept.unwrap(2, 3)      ; Box.unwrap: kept is proven
+
+let b other.unwrap()   ; the option's: the Box, or a trap</programlisting>
   </section>
 
   &generated-controlflow;

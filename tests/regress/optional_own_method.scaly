@@ -1,0 +1,85 @@
+; Regression (2026-12-06): a method named like one of the Option's own --
+; unwrap, unwrap_or, is_some, is_none -- could not be called through a
+; `ref[T]?` at all: the four names were the Option's whatever the receiver
+; held and whatever a null test had proven ("wrong number of arguments for
+; Option.unwrap: got 2, expected 0"), while every other method of T was
+; reached through the optional. Behind a null test that proves the receiver
+; -- a narrowed name, or a narrowed path in the first statement of the
+; guarded block -- the name is now T's where T declares it
+; (Planner.proven_own_method#). Without the proof it stays the Option's (u1:
+; `m.unwrap()` hands out the Box, whose own `unwrap` is then called on it),
+; and a type without such a method keeps the Option's behind a test too (n1).
+; Expected: PASS
+define Box (var n: int)
+{
+    procedure unwrap(mutable this: ref[Box], by: int, more: int) returns int
+    {
+        n := n + by + more
+        n
+    }
+    function unwrap_or(this, other: int, third: int) returns int
+        n + other + third
+    function is_some(this, wanted: int) returns bool
+        n = wanted
+    function is_none(this, wanted: int) returns bool
+        n <> wanted
+}
+define Plain (var n: int)
+define Shelf (var box: ref[Box]?)
+
+; a name, proven until the routine ends
+procedure l1(mutable p: ref[Box]?) returns int
+{
+    if p = null
+        return 0 - 1
+    p.unwrap(2, 3)
+}
+function l2(p: ref[Box]?) returns int
+{
+    if p <> null
+        return p.unwrap_or(10, 20)
+    0 - 1
+}
+function l3(p: ref[Box]?) returns int
+{
+    if p <> null and p.is_some(1) and p.is_none(2)
+        return 1
+    0
+}
+; a path, proven for the first statement of the guarded block
+procedure s1(mutable s: ref[Shelf]) returns int
+{
+    if s.box <> null
+        return s.box.unwrap(100, 200)
+    0 - 1
+}
+; no test: the Option's own, and then the Box's on what that hands out
+procedure u1(mutable p: ref[Box]?) returns int
+{
+    let b p.unwrap()
+    b.unwrap(1000, 2000)
+}
+; a type without such a method: the Option's own, behind a test too
+function n1(p: ref[Plain]?) returns int
+{
+    if p = null
+        return 0 - 1
+    let q p.unwrap()
+    q.n
+}
+var bx Box(1)
+var by Box(1)
+var bz Box(1)
+var pl Plain(7)
+var sh Shelf(&bz)
+let r1 l1(&bx)
+let r2 l1(null)
+let r3 l2(&by)
+let r4 l3(&by)
+let r5 s1(&sh)
+let r6 u1(&bx)
+let r7 n1(&pl)
+if r1 = 6 and r2 = 0 - 1 and r3 = 31 and r4 = 1 and r5 = 301 and r6 = 3006 and r7 = 7
+    print("PASS")
+else
+    print("FAIL `r1` `r2` `r3` `r4` `r5` `r6` `r7`")
