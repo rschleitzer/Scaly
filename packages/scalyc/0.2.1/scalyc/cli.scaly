@@ -67,6 +67,7 @@ define Options
     plan_only: bool         ; --plan: just run planner
     show_help: bool
     no_prelude: bool        ; --no-prelude: skip auto-loading prelude
+    prelude_external: bool  ; a package compiled for a program: it sees the prelude, whose bodies are the program's
     no_tests: bool          ; --no-tests: omit test/test_* functions (seed build)
     use_vis: bool           ; --use-vis: advisory use-visibility measurement
     no_use_vis: bool        ; --no-use-vis: disable strict use visibility
@@ -130,6 +131,7 @@ define Options
         plan_only := false
         show_help := false
         no_prelude := false
+        prelude_external := false
         no_tests := false
         use_vis := false
         no_use_vis := false
@@ -1502,6 +1504,7 @@ define cli
         config.page_size := planner.page_size_constant()
         config.library_linkage := opts.library
         config.c_library := opts.c_library
+        config.prelude_external := opts.prelude_external
         config.code_parts := opts.code_parts
         config.parts_tag := opts.input_file
         ; --release: the program and its packages are optimised as one module
@@ -2360,7 +2363,10 @@ define cli
             when program: Success
                 syntax := program
         let dep_name cli.extract_program_name(entry_file)
-        let dep_model Modeler.build_program_selected(entry_file, dep_name, syntax, false, selected)
+        ; the prelude as the program has it, its bodies the program's
+        ; (Emitter.body_elsewhere#); the standard library stays without
+        let dep_prelude dep_name.equals("scaly") = false
+        let dep_model Modeler.build_program_selected(entry_file, dep_name, syntax, dep_prelude, selected)
         if Modeler.had_errors()
             return false
         var dep_planner Planner.Planner(entry_file)
@@ -2372,6 +2378,7 @@ define cli
             return false
         var dep_config EmitterConfig()
         dep_config.emit_debug_info := false
+        dep_config.prelude_external := dep_prelude
         var dep_emitter Emitter.Emitter(dep_config)
         let dep_emit_ok dep_emitter.emit(dep_plan, dep_name)
         if dep_emit_ok = false
@@ -2410,6 +2417,9 @@ define cli
             let sym_page Page.get(syms)
             for f in dep_plan.functions
             {
+                ; (not the prelude's: the package declares them only)
+                if dep_emitter.body_elsewhere(f)
+                    continue
                 let durable_name String^sym_page(f.mangled_name)
                 syms.add durable_name
             }

@@ -704,7 +704,13 @@ define tool
         o.compile_only := true
         o.defs_file := "`base`.defs"
         o.selected_versions := String(selection)
-        o.no_prelude := true
+        ; a package sees the prelude as the program does (`print` in a package
+        ; is the program's `print`) but leaves its bodies to the program; the
+        ; standard library is what the prelude is made of and stays without
+        if name.equals("scaly")
+            o.no_prelude := true
+        else
+            o.prelude_external := true
         o.no_tests := true
         o.target_triple := String(given_triple)
         o.target_cpu := String(cpu)

@@ -82,6 +82,11 @@
 #   pkgglobals a package's global read from outside: the live cell on all three
 #              routes, a generic's own package's constant in either order of
 #              the program's declarations, a bare name of two packages refused
+#   pkgprint   a package's module calls the prelude's `print`: the program
+#              using it runs on all three routes with the text said once,
+#              the package's own test passes, and a function of the package
+#              that prints without saying `io` is refused there as it is in a
+#              program
 #   next       `scaly next <package> <version>`: the directory renamed, what
 #              names it following, published things left alone, a path
 #              behind a variable named as not followed; its three
@@ -752,6 +757,34 @@ done
 printf 'package alpha 0.1.0\npackage beta 0.1.0\n\nprint("`LIMIT`")\n' > "$pg/bare.scaly"
 out=$(cd "$pg" && SCALY_HOME="$here" "$scaly_abs" run bare.scaly 2>&1); rc=$?
 [ "$rc" != 0 ] && echo "$out" | grep -q 'LIMIT is declared by two packages, alpha v0_1 and beta v0_1' && ok || bad "pkgglobals: a bare name of two packages: rc=$rc '$(echo "$out" | head -1)'"
+
+# pkgprint: the prelude in a package. A package is compiled apart from the
+# program and was compiled WITHOUT the prelude: `print` in one of its modules
+# was unknown ("it is a member of the namespace 'Console'") although the same
+# package passed `scaly test`, where it is the root and has the prelude
+# (until 2026-12-06). Now a package sees the prelude and declares its
+# routines; the bodies are the program's (Emitter.body_elsewhere#).
+pp="$TMP/pkgprint"
+mkdir -p "$pp/packages/talk/0.1.0/talk"
+printf 'package scaly 0.2.0\n\ndefine talk\n{\n    module Say\n}\n' > "$pp/packages/talk/0.1.0/talk.scaly"
+printf 'define Say\n{\n    procedure say(n: int) returns int io\n    {\n        print "said `n`"\n        n + 1\n    }\n\n    procedure test_say() returns int io\n    {\n        if say(1) <> 2\n            return 1\n        0\n    }\n}\n' > "$pp/packages/talk/0.1.0/talk/Say.scaly"
+printf 'package talk 0.1.0\n\nuse talk.Say.Say\n\nlet n Say.say 41\nprint "back `n`"\n' > "$pp/main.scaly"
+for route in "run main.scaly" "build main.scaly -o $TMP/pp_a$SCALY_EXE" "build main.scaly --release -o $TMP/pp_b$SCALY_EXE"; do
+  # shellcheck disable=SC2086
+  out=$(cd "$pp" && SCALY_HOME="$here" "$scaly_abs" $route 2>&1); rc=$?
+  case "$route" in
+    *pp_a*) [ "$rc" = 0 ] && out=$("$TMP/pp_a$SCALY_EXE") ;;
+    *pp_b*) [ "$rc" = 0 ] && out=$("$TMP/pp_b$SCALY_EXE") ;;
+  esac
+  [ "$(echo "$out" | tr -d '\r' | tr '\n' '|')" = "said 41|back 42|" ] && ok || bad "pkgprint (${route%% *} ${route##*main.scaly}): rc=$rc got '$(echo "$out" | head -2 | tr '\n' '|')'"
+done
+out=$(cd "$pp" && SCALY_HOME="$here" "$scaly_abs" test packages/talk/0.1.0/talk.scaly 2>&1); rc=$?
+[ "$rc" = 0 ] && echo "$out" | grep -q '1 passed' && ok || bad "pkgprint: the package's own test: rc=$rc '$(echo "$out" | tail -1)'"
+# ... and what a body does is still read: printing without `io` is refused
+# in the package compiled for a program, as it is in the program itself
+printf 'define Say\n{\n    function say(n: int) returns int\n    {\n        print "said `n`"\n        n + 1\n    }\n}\n' > "$pp/packages/talk/0.1.0/talk/Say.scaly"
+out=$(cd "$pp" && SCALY_HOME="$here" "$scaly_abs" build main.scaly -o "$TMP/pp_c$SCALY_EXE" 2>&1); rc=$?
+[ "$rc" != 0 ] && echo "$out" | grep -q 'function say performs I/O' && ok || bad "pkgprint: printing in a function of the package is not refused: rc=$rc '$(echo "$out" | head -1)'"
 
 # next: `scaly next <package> <version>` begins a package's next version -- the
 # directory renamed, every tracked file that names it following, a

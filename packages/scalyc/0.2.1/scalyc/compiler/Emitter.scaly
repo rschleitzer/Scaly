@@ -206,6 +206,7 @@ define Emitter
         cluster: bool               ; --cluster: a parallel loop whose rounds can travel is offered to helpers first
         library_linkage: bool       ; a package archive: linkonce_odr bodies kept as weak_odr before -O
         c_library: bool             ; `scaly build --library`: exported routines and no program (a module without `_start`)
+        prelude_external: bool      ; a package's object: the prelude's routines are declared, their bodies are in the program's
         keep_main_frame: bool       ; the REPL: main's frame page is the session's, never released
         release: bool               ; `scaly build --release`: one module of the whole program, internal definitions hidden
         pgo_train: bool             ; `--pgo-train`: the release module instrumented, its run writes a profile
@@ -231,6 +232,7 @@ define Emitter
             cluster := false
             library_linkage := false
             c_library := false
+            prelude_external := false
             keep_main_frame := false
             release := false
             pgo_train := false
@@ -6154,6 +6156,10 @@ define Emitter
                     is_extern := true
                 else
                     0
+            ; a routine of the prelude in a package's object: declared, as an
+            ; extern is -- the program's object has the body
+            if this.body_elsewhere(func)
+                is_extern := true
 
             ; s187: for an EXTERN declaration, reuse an existing same-named
             ; function instead of letting LLVMAddFunction auto-rename it to
@@ -7844,6 +7850,11 @@ define Emitter
             ; which of its local Vectors may live on the machine stack
             stack_vectors.scan(func)
             stack_vectors_fn := llvm_func
+
+            ; ... and the prelude's in a package's object, whose bodies are the
+            ; program's (body_elsewhere#)
+            if this.body_elsewhere(func)
+                return true
 
             ; Skip extern functions - they have no body
             choose func.impl
@@ -10440,6 +10451,21 @@ define Emitter
         ; tool compares the lists of a program's packages
         ; (tool.check_definitions#) -- no mangled name carries its package, so
         ; two packages defining one symbol would be one body after the link.
+        ; body_elsewhere#: a routine of the prelude where the prelude is
+        ; EXTERNAL (config.prelude_external: a package compiled for a
+        ; program). The prelude hangs under the main module of every
+        ; compilation that sees it, so that `print` means the same in a
+        ; package as in a program; its bodies are emitted once, by the
+        ; program. A package plans them like any other routine -- every check
+        ; reads the body -- and only this object declares what the program's
+        ; defines, under the same mangled name.
+        function body_elsewhere(this, func: PlannedFunction) returns bool
+        {
+            if config.prelude_external = false
+                return false
+            func.file.ends_with("/prelude.scaly") or func.file.equals("prelude.scaly")
+        }
+
         procedure defined_symbols(mutable this) returns String
         {
             var sb StringBuilder()

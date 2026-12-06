@@ -104,6 +104,11 @@ if b.area() = 12
       statement. Pass <option>--no-prelude</option> to compile without it, for
       bare-metal or embedded targets. See <xref linkend="stdlib"/> for
       what the standard library provides.</para>
+    <para>With it come the routines <code>print</code> and
+      <code>println</code>, which need no <code>use</code> either. They
+      mean the same in the modules of a package as in a program: a package
+      that prints is compiled against their declarations, and the program
+      it is built into has their bodies, once.</para>
     <section xml:id="mod-package-source">
       <title>Packages from a git repository</title>
       <para>A declaration may name where its package comes from, as a string
