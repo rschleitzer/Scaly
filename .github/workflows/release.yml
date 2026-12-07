@@ -169,6 +169,9 @@ jobs:
         if: matrix.system == 'linux-x86_64'
         run: |
           set -e
+          # the runner's package index is as old as its image: a version it
+          # names may be gone from the archive (404), so it is read anew
+          sudo apt-get update
           sudo apt-get install -y qemu-user
           bin="$RUNNER_TEMP/home/libexec/scalyc"
           if ! env -u LD_LIBRARY_PATH SCALY_HOME="$PWD" \
