@@ -423,7 +423,7 @@ tables-index-1.html, the letters at its head: E H L P T W
   tides
       neap   [Reading a Table -&#62; reading.html#reading-indexterm-4]
       spring   [Reading a Table -&#62; reading.html#reading-indexterm-3]
-  &#60;b class="command"&#62;tides&#60;/b&#62; (command)   [The Program -&#62;
+  &#60;code class="command"&#62;tides&#60;/code&#62; (command)   [The Program -&#62;
       tables-chapter-2.html#tables-indexterm-11]
   west port   [Other Ports -&#62; reading.html#reading-indexterm-8]
 where the first of them leads, in reading.html:
@@ -663,8 +663,14 @@ definitions the chapter does not print as the file has them: none</pre>
 <div class="varlistentry">
 <dt class="term"><code class="code">%html-dir%</code><span id="html-param-pages-indexterm-6" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">The directory the pages are written into, made where
-            the engine is started: "site", "out/html".
-            <code class="code">#f</code>: where the engine is started.</p>
+            the engine is started: "site", "out/html". With the
+            engine started beside the document, the pictures the
+            document names from where it lies are found from the
+            pages. A path that begins with a slash is one from
+            the top of the file system and is taken as it is
+            ("/srv/www/book"): the pages then say
+            <code class="code">%html-media-base%</code>. <code class="code">#f</code>:
+            where the engine is started.</p>
 <pre class="programlisting">
 <code>(define %html-dir% #f)</code></pre>
 </dd>
@@ -672,10 +678,17 @@ definitions the chapter does not print as the file has them: none</pre>
 <div class="varlistentry">
 <dt class="term"><code class="code">%html-media-base%</code><span id="html-param-pages-indexterm-7" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">What is put before the address of a picture that is
-            said from where the document lies ("fig/plan.svg").
+            said from where the document lies ("fig/plan.svg"):
+            the way from the pages to the document's directory,
+            ending in a slash ("../", "https://a.example/b/").
             <code class="code">#f</code>: nothing where the pages are written
             beside the document, and the way back up from
-            <code class="code">%html-dir%</code>.</p>
+            <code class="code">%html-dir%</code> – right where the engine is
+            started beside the document. Started elsewhere (in
+            the directory of the pages, with the document one
+            above), or with a <code class="code">%html-dir%</code> from the
+            top of the file system, the stylesheets cannot know
+            the way: say it.</p>
 <pre class="programlisting">
 <code>(define %html-media-base% #f)</code></pre>
 </dd>

@@ -1387,7 +1387,14 @@ $ <kbd class="userinput">SP_ENCODING=utf-8 dazzle -t pdf -o dazzle-book.pdf -d s
         a page here and there ends early. A line of a listing that is
         longer than the page is wide is broken, with the sign ¬ at
         the end of what was broken off and the rest two characters in
-        (<a class="xref" href="paragraphs.html#paragraphs-asis-wrap">Section 17.7</a>). The index stands in two
+        (<a class="xref" href="paragraphs.html#paragraphs-asis-wrap">Section 17.7</a>). A long name in the
+        text is divided at its own characters with nothing put in,
+        behind a hyphen, an underscore, a slash or a colon and before a
+        point, and only where five letters or digits of it stand on
+        either side, so that a short name goes to the next line whole;
+        a name that had to be cut elsewhere, in a narrow column of a
+        table, has the same sign at the end of its line
+        (<a class="xref" href="paragraphs.html#paragraphs-names">Section 17.9</a>). The index stands in two
         columns that end at one height on its last page
         (<a class="xref" href="extensions.html#extensions-own-columns">Section 37.5.1</a>), and it names a page
         once however often its term stands there
@@ -1400,6 +1407,15 @@ $ <kbd class="userinput">SP_ENCODING=utf-8 dazzle -t pdf -o dazzle-book.pdf -d s
         <a class="xref" href="extensions.html#extensions-footnotes">Section 37.6</a>, the numbered listings
         as tables. Whoever wants to see a large stylesheet for this
         engine at work can read them there.</p>
+<p class="para">The copy has a second stylesheet,
+        <code class="filename">html.dsl</code>, which makes pages of HTML of the
+        same document with the transformation backend
+        (<a class="xref" href="transform-backend.html#transform-backend-html">Section 28.5.1</a>): a page for the
+        book, for each part, chapter and appendix, and one for the
+        index, in a directory that the command names, with a style
+        sheet and two scripts beside them:</p>
+<pre class="screen">
+$ <kbd class="userinput">SP_ENCODING=utf-8 dazzle -t sgml-html -V '(define %html-dir% "site")' -d docbook/dsssl/html.dsl docbook/xml.dcl dazzle-book.xml</kbd></pre>
 <p class="para">The document is checked against its document type like any
         document; a parser that validates, such as
         <b class="command">xmllint</b> with <code class="option">--valid</code>, takes

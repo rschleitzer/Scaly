@@ -302,7 +302,10 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o space.json 
 <p class="para">In its description the first line stands 24 points below the top
       margin. A space is <dfn class="firstterm">conditional</dfn><span id="paragraphs-space-indexterm-7" class="indexterm"></span> unless it
       says otherwise, and a conditional space is one that vanishes at the
-      beginning of a page.</p>
+      beginning of a page. It vanishes before what stands first on the
+      page and nowhere else: a paragraph that came to the page with its
+      heading has the space between the two
+      (<a class="xref" href="paragraphs.html#paragraphs-keeps">Section 17.5</a>).</p>
 </section>
 <section id="paragraphs-heights" class="section">
 <h2 class="title"><span class="label">17.4. </span>The height of a line</h2>
@@ -643,6 +646,36 @@ page
 ...</pre>
 <p class="para">Now the signals of the first night are divided two and two,
       and the caption of the second begins a page by itself.</p>
+<p class="para"><span id="paragraphs-keeps-indexterm-14" class="indexterm"></span>What goes along to the next page takes its place at the
+      top there, and the block it stays with stands under it as it
+      would anywhere. The space before a block is dropped at the top
+      of a page (<a class="xref" href="paragraphs.html#paragraphs-space">Section 17.3</a>), and a block
+      that brought its heading along is not at the top: the heading
+      is. The stylesheet <code class="filename">keeps-room.dsl</code> is
+      <code class="filename">keeps.dsl</code> with 6 points after a
+      heading:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element head
+  (make paragraph
+    font-weight: 'bold
+    keep-with-next?: #t
+    space-after: 6pt
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o room.json -d keeps-room.dsl xml.dcl log.xml &#38;&#38; sh lines.sh room.json | sed -n "1,9p"</kbd>
+page
+  28   34  Wind from the west.
+  28   46  Two boats out.
+  28   58  Rain at nine.
+  28   70  Both back by ten.
+page
+  28   34  The catch
+  28   52  Herring for the most part, and more of
+  28   64  it than the quay could sell before</pre>
+<p class="para">The heading of the first day stands at the top margin of
+      the second page, and the paragraph begins 18 points under it:
+      a line, and the 6 points the two have between them in the
+      middle of a page.</p>
 <p class="para"><code class="literal">keep:</code> is taken on a paragraph, a display
       group, a table and a displayed box, and so are the other two;
       on a display group, <code class="literal">keep-with-next?:</code> speaks
@@ -668,7 +701,7 @@ page
 </li>
 <li class="listitem"><p class="para">What stands in one cell of a table is divided between
           pages only where the row is higher than a page
-          (<a class="xref" href="tables.html#tables-pages">Section 20.7</a>).<span id="paragraphs-keeps-indexterm-14" class="indexterm"></span></p>
+          (<a class="xref" href="tables.html#tables-pages">Section 20.7</a>).<span id="paragraphs-keeps-indexterm-15" class="indexterm"></span></p>
 </li>
 </ul>
 </div>
@@ -1057,23 +1090,27 @@ status 0
       typewriter face, and not for the sentences of a paragraph,
       which have a point in <span class="quote">“e.g.”</span> and a colon in a time
       of day. The notice <code class="filename">names.xml</code> is one
-      paragraph with six names in it:</p>
+      paragraph with seven names in it:</p>
 <pre class="programlisting">
 <code class="language-xml">  &#60;p&#62;The tables lie in
     &#60;name&#62;/var/harbour/westhaven-tides-1997.txt&#60;/name&#62; and are printed
     by &#60;name&#62;tide_table_printer&#60;/name&#62;, version &#60;name&#62;0.2.38&#60;/name&#62;,
-    with &#60;name&#62;--high-water-only&#60;/name&#62; or &#60;name&#62;-q&#60;/name&#62;; the
-    keeper's own program is
-    &#60;name&#62;lighthousekeepersalmanack&#60;/name&#62;.&#60;/p&#62;</code></pre>
+    which takes &#60;name&#62;--high-water-only&#60;/name&#62; and &#60;name&#62;-q&#60;/name&#62;. The
+    keeper's own program is &#60;name&#62;lighthousekeepersalmanack&#60;/name&#62;,
+    and it asks &#60;name&#62;is_harbourmasteronduty&#60;/name&#62; first.&#60;/p&#62;</code></pre>
 <p class="para">The stylesheet <code class="filename">names.dsl</code> sets the
       paragraph three times in a measure of 40 mm, and a mode decides
-      each time what is said of a name:</p>
+      each time what is said of a name: nothing; the two strings;
+      and the two strings with five letters asked for on either side
+      of a place, and a sign:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (typewriter behind before sign)
+<code class="language-dsssl">(define (typewriter behind before least sign)
   (make sequence
     font-family-name: "Courier"
     break-after-chars: behind
     break-before-chars: before
+    hyphenation-remain-char-count: least
+    hyphenation-push-char-count: least
     word-wrap-char: sign
     (process-children)))
 
@@ -1083,19 +1120,19 @@ status 0
              (process-children))
     (setting "The places of a name"
              (with-mode places (process-children)))
-    (setting "The places, and a sign"
+    (setting "Five letters, and a sign"
              (with-mode signed (process-children)))))
 
 (element name
-  (typewriter "" "" #f))
+  (typewriter "" "" 2 #f))
 
 (mode places
   (element name
-    (typewriter "-_/:" "." #f)))
+    (typewriter "-_/:" "." 2 #f)))
 
 (mode signed
   (element name
-    (typewriter "-_/:" "." #\+)))</code></pre>
+    (typewriter "-_/:" "." 5 #\+)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o names.json -d names.dsl xml.dcl names.xml &#38;&#38; sh lines.sh names.json</kbd>
 page
@@ -1105,52 +1142,63 @@ page
   28   70  en- tides-1997.txt and
   28   81  are printed by
   28   92  tide_table_printer ,
-  28  103  version 0.2.38 , with
-  28  114  --high- water- only or
-  28  125  -q ; the keeper's own
-  28  136  program is
+  28  103  version 0.2.38 , which
+  28  114  takes --high- water-
+  28  125  only and -q . The keeper's
+  28  136  own program is
   28  147  lighthousekeepersalm
-  28  158  anack .
-  28  177  The places of a name
-  28  188  The tables lie in /var/
-  28  199  harbour/ westhaven-
-  28  210  tides- 1997 .txt and are
-  28  221  printed by tide_ table_
-  28  232  printer , version 0.2.38 ,
-  28  243  with --high- water- only
-  28  254  or -q ; the keeper's own
-  28  265  program is
-  28  276  lighthousekeepersalm
-  28  287  anack .
-  28  306  The places, and a sign
-  28  317  The tables lie in /var/
-  28  328  harbour/ westhaven-
-  28  339  tides- 1997 .txt and are
-  28  350  printed by tide_ table_
-  28  361  printer , version 0.2.38 ,
-  28  372  with --high- water- only
-  28  383  or -q ; the keeper's own
-  28  394  program is
-  28  405  lighthousekeepersal +
-  28  416  manack .</pre>
+  28  158  anack , and it asks
+  28  169  is_harbourmasterondu
+  28  180  ty first.
+  28  199  The places of a name
+  28  210  The tables lie in /var/
+  28  221  harbour/ westhaven-
+  28  232  tides- 1997 .txt and are
+  28  243  printed by tide_ table_
+  28  254  printer , version 0.2.38 ,
+  28  265  which takes --high-
+  28  276  water- only and -q . The
+  28  287  keeper's own program is
+  28  298  lighthousekeepersalm
+  28  309  anack , and it asks is_
+  28  320  harbourmasteronduty
+  28  331  first.
+  28  350  Five letters, and a sign
+  28  361  The tables lie in
+  28  372  /var/ harbour/
+  28  383  westhaven- tides-
+  28  394  1997 .txt and are printed
+  28  405  by tide_ table_ printer ,
+  28  416  version 0.2.38 , which
+  28  427  takes
+  28  438  --high- water- only and
+  28  449  -q . The keeper's own
+  28  460  program is
+  28  471  lighthousekeepersal +
+  28  482  manack , and it asks
+  28  493  is_
+  28  504  harbourmasteronduty
+  28  515  first.</pre>
 <p class="para">In the first setting the path has no room behind
       <span class="quote">“lie in”</span>. It goes to the next line, and since that
       line does not hold it either, it is parted after twenty
-      characters, in the middle of a word; the name of the program
-      goes down whole and leaves the line before it half empty. (The
-      filter prints the pieces of a line with spaces between them,
-      and a piece ends where the face changes or where the line
-      could have ended. The hyphens of
+      characters, in the middle of a word. The name of the program
+      goes down whole and leaves the line before it half empty, and
+      the last name loses its two last letters to the next line.
+      (The filter prints the pieces of a line with spaces between
+      them, and a piece ends where the face changes or where the
+      line could have ended. The hyphens of
       <code class="literal">westhaven-tides</code> and of the option are such
       places with nothing said: a line may end behind a hyphen that
       stands between two letters,
-      <a class="xref" href="paragraphs.html#paragraphs-whitespace">Section 17.6</a>.)</p>
+      <a class="xref" href="paragraphs.html#paragraphs-whitespace">Section 17.6</a>, and the seventh line
+      does.)</p>
 <p class="para"><span id="paragraphs-names-indexterm-5" class="indexterm"></span>In the second setting the first line takes as much of the
       path as it has room for, up to a slash; the second ends behind
-      a hyphen of it, and the fourth behind an underscore of the
-      program's name. The
-      pieces show every place there is, and with them the rules by
-      which a place is found:</p>
+      a hyphen of it, the fourth behind an underscore of the
+      program's name, and the last name is divided behind
+      <code class="literal">is_</code>. The pieces show every place there is,
+      and with them the rules by which a place is found:</p>
 <div class="itemizedlist">
 <ul>
 <li class="listitem"><p class="para">The characters are taken run by run, and a run has one
@@ -1173,22 +1221,52 @@ page
           hyphens at the end of a line, and <code class="literal">-q</code> is
           whole.</p>
 </li>
-<li class="listitem"><p class="para">As many letters or digits of the word stand before a
-          place as <code class="literal">hyphenation-remain-char-count:</code>
-          says, and as many behind it as
-          <code class="literal">hyphenation-push-char-count:</code>
-          (<a class="xref" href="paragraphs.html#paragraphs-hyphenation">Section 17.8</a>): two each where
-          nothing is said, which keeps <span class="quote">“e.g.”</span>
-          whole.</p>
-</li>
 <li class="listitem"><p class="para">A place is not between two digits. The version
           <code class="literal">0.2.38</code> is one piece, and so would a
           time of day be.</p>
 </li>
+<li class="listitem"><p class="para">The hyphen is under these rules too. In any other text
+          a line may end behind a hyphen between two letters. In a
+          text that has either string it may do so only where the
+          hyphen is one of the characters named, and where the other
+          rules allow a place: a stylesheet that names
+          <code class="literal">"_/:"</code> keeps the option on one
+          line.</p>
+</li>
+<li class="listitem"><p class="para">A place asks for letters or digits of the word on both
+          sides of it: as many before it as
+          <code class="literal">hyphenation-remain-char-count:</code> says, and
+          as many behind it as
+          <code class="literal">hyphenation-push-char-count:</code>
+          (<a class="xref" href="paragraphs.html#paragraphs-hyphenation">Section 17.8</a>), two each where
+          nothing is said, which keeps <span class="quote">“e.g.”</span> whole. A
+          place that has fewer on one side is not lost. It is a
+          place of last resort, and the third setting is about
+          those.</p>
+</li>
 </ul>
 </div>
-<p class="para"><span id="paragraphs-names-indexterm-6" class="indexterm"></span>To the line such a place is what the hyphen in a compound
-      word is, a space that takes no room. The line ends at the last
+<p class="para"><span id="paragraphs-names-indexterm-6" class="indexterm"></span>The third setting asks for five on either side, as a
+      stylesheet does that wants a short name to stay whole. Six
+      places now have too few letters on one side: behind
+      <code class="literal">/var/</code>, <code class="literal">tide_</code>,
+      <code class="literal">--high-</code>, <code class="literal">water-</code> and
+      <code class="literal">is_</code>, and before <code class="literal">.txt</code>.
+      The pieces still show them. No line
+      ends at a place of last resort while the name has room in the
+      next line, so the first line does not take
+      <code class="literal">/var/</code> any more, and the option, which the
+      second setting divided, goes down whole and leaves
+      <span class="quote">“takes”</span> alone in its line. But a line that would
+      otherwise end inside the word by force ends at such a place,
+      where that saves the parting. The last name is wider than the
+      measure. The first setting cut it where the line ended; here
+      its line ends behind <code class="literal">is_</code>, and the rest is
+      whole. A narrow column of a table is where this counts most:
+      a name made of short parts is divided between two of them and
+      not where the column happens to end.</p>
+<p class="para"><span id="paragraphs-names-indexterm-7" class="indexterm"></span>To the line a place is what the hyphen in a compound word
+      is, a space that takes no room. The line ends at the last
       place it holds, also where a space stands earlier in it, and a
       justified line is not widened at one. Where a part of a name
       is set otherwise than the rest, in italics perhaps, there is a
@@ -1197,22 +1275,24 @@ page
       a language. Without them a name in a paragraph that asks for
       hyphenation is divided like any other word, and gets a hyphen
       that is not part of it.</p>
-<p class="para"><span id="paragraphs-names-indexterm-7" class="indexterm"></span>Only where no such place serves is a word parted where the
-      line ends. The keeper's program has no place at all, and in
-      the third setting its line says what happened: it ends with
-      the plus sign, which the stylesheet gave as
-      <code class="literal">word-wrap-char:</code>, and holds one letter less
-      than before, because room is left for the sign. The sign is
-      set in the face of the word it ends. It is the text's
-      characteristic and may be said for the names alone, as here,
-      or for a whole paragraph. Like the sign of a broken listing
-      (<a class="xref" href="paragraphs.html#paragraphs-asis-wrap">Section 17.7</a>) it is no character of
-      the document, and a page description with
+<p class="para"><span id="paragraphs-names-indexterm-8" class="indexterm"></span>Only where no place serves, not even one of last resort,
+      is a word parted where the line ends. The keeper's program has
+      no place at all, and in the third setting its line says what
+      happened: it ends with the plus sign, which the stylesheet
+      gave as <code class="literal">word-wrap-char:</code>, and holds one
+      letter less than before, because room is left for the sign.
+      The sign is set in the face of the word it ends. It is the
+      text's characteristic and may be said for the names alone, as
+      here, or for a whole paragraph. Like the sign of a broken
+      listing (<a class="xref" href="paragraphs.html#paragraphs-asis-wrap">Section 17.7</a>) it is no
+      character of the document, and a page description with
       <code class="option">--origins</code> has it as a run that names no
       element. A sign for names should be one that no name
       contains; the plus sign of this example is easy to read in a
       listing of lines and would be a poor choice for a book about
-      programs.</p>
+      programs. The names in the text of this book are set in this
+      way, with a sign of their own
+      (<a class="xref" href="appendix-building.html#appendix-building-book">Section D.8.3</a>).</p>
 <p class="para">The standard has a way of its own to say where a line may
       end, the characteristics
       <code class="literal">break-before-priority:</code> and
@@ -1234,7 +1314,7 @@ page
       capitals. A place is taken as a space is: a name is broken at
       its first place even where the line before it would have been
       full enough without it. And the other backends take the three
-      characteristics and make nothing of them.<span id="paragraphs-names-indexterm-8" class="indexterm"></span></p>
+      characteristics and make nothing of them.<span id="paragraphs-names-indexterm-9" class="indexterm"></span></p>
 </section>
 <section id="paragraphs-inline" class="section">
 <h2 class="title"><span class="label">17.10. </span>What stands in a line</h2>

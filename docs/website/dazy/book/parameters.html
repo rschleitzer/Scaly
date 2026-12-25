@@ -293,7 +293,7 @@ a line of the contents: "Tide Tables ... 1"</pre>
       chapter as it was made, and says how many parameters the file
       defines and whether each has its entry here:</p>
 <pre class="screen">
-param.dsl defines 185 parameters in 20 groups; the chapter lists 185 in 20
+param.dsl defines 190 parameters in 20 groups; the chapter lists 190 in 20
     sections
 defined and not in the chapter: none
 in the chapter and not defined: none
@@ -650,6 +650,62 @@ definitions the chapter does not print as the file has them: none</pre>
             for is left whole.</p>
 <pre class="programlisting">
 <code>(define %hyphenation% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%name-wrap%</code><span id="param-type-indexterm-20" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is a long name in a line of text – what the
+            typewriter face sets: a file, an option, a function,
+            a parameter; a command; an address written out –
+            broken at its own places with nothing put in, and
+            marked where a line ends in it without one?
+            <code class="code">#f</code>: a name is a word like another – it
+            goes to the next line whole, and one wider than its
+            line is parted where the line ends, with nothing
+            said. (A listing has its own switch,
+            <code class="code">%verbatim-wrap%</code>.)</p>
+<pre class="programlisting">
+<code>(define %name-wrap% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%name-wrap-after%</code><span id="param-type-indexterm-21" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The characters of a name a line may end behind.
+            Nothing is put in: a hyphen put into a name would be
+            read as one of its characters. "": none.</p>
+<pre class="programlisting">
+<code>(define %name-wrap-after% "-_/:")</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%name-wrap-before%</code><span id="param-type-indexterm-22" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The characters of a name a line may end before: a
+            point at the end of a line would be read as the end
+            of a sentence. "": none.</p>
+<pre class="programlisting">
+<code>(define %name-wrap-before% ".")</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%name-wrap-min%</code><span id="param-type-indexterm-23" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">So many letters or digits of a name stand at least
+            before such a place, and so many behind it: a short
+            name ("book.xml", "dazy.dsl", "-t") is never parted
+            and goes to the next line whole.</p>
+<pre class="programlisting">
+<code>(define %name-wrap-min% 5)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%name-wrap-char%</code><span id="param-type-indexterm-24" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The sign at the end of a line that ends in a name by
+            force – the name is wider than its line, and has no
+            place a line may end at there --: it says that the
+            name goes on in the next line. The not sign, as in a
+            listing (<code class="code">%verbatim-wrap-char%</code>).
+            <code class="code">#f</code>: no sign.</p>
+<pre class="programlisting">
+<code>(define %name-wrap-char% #\U-00AC)</code></pre>
 </dd>
 </div>
 </dl>
@@ -2661,7 +2717,10 @@ the console of the pages: nothing but the hints no command is made of</pre>
         <code class="code">%footnote-size-factor%</code>
         <code class="code">%verbatim-size-factor%</code>
         <code class="code">%ss-size-factor%</code> <code class="code">%ss-shift-factor%</code>
-        <code class="code">%default-quadding%</code> <code class="code">%hyphenation%</code></p>
+        <code class="code">%default-quadding%</code> <code class="code">%hyphenation%</code>
+        <code class="code">%name-wrap%</code> <code class="code">%name-wrap-after%</code>
+        <code class="code">%name-wrap-before%</code> <code class="code">%name-wrap-min%</code>
+        <code class="code">%name-wrap-char%</code></p>
 </li>
 <li class="listitem"><p class="para"><em class="emphasis">spacing and indents:</em>
         <code class="code">%para-sep%</code> <code class="code">%block-sep%</code>

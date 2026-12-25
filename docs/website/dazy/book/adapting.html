@@ -559,7 +559,8 @@ the command -- what set this command on its page, and from which rule that was
           &#60;- from docbook/dsssl/book.dsl: the rule of book
             &#60;- from docbook/dsssl/pages.dsl: the rule of root
   can be: own.dsl:27: (element command (mono-bold))
-  can be: docbook/dsssl/inlines.dsl: (element command (bold))</pre>
+  can be: docbook/dsssl/inlines.dsl: (element command (if (in-index-term?)
+      (mono) (name-bold)))</pre>
 <p class="para">The text of the command was set by the rule of
         <code class="filename">own.dsl</code>, come to from the rule of the
         paragraph it stands in. For an element that makes a paragraph

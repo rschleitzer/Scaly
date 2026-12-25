@@ -473,6 +473,12 @@ div.calloutlist dd > :last-child { margin-bottom: 0; }
 /* ----------------------------------------------------- in a line */
 
 code, kbd, samp, var.parameter, var.nonterminal, pre { font-family: var(--mono); font-size: 0.875em; }
+/* A long name in a line of text (a path, an option, a parameter) is broken
+   where its line ends and never makes its page wider than a narrow screen,
+   nor a table wider than its page: a column is as narrow as the table
+   needs it. A listing keeps its lines and scrolls in its own box. */
+code, samp, kbd, var { overflow-wrap: anywhere; }
+pre code, pre samp, pre kbd, pre var { overflow-wrap: normal; }
 code, samp { padding: 0.08em 0.3em; background: var(--soft); border-radius: 4px; }
 pre code, pre samp, a > code, h1 code, h2 code, h3 code, h4 code { background: none; padding: 0; }
 h1 code, h2 code, h3 code, h4 code { font-size: 0.92em; }

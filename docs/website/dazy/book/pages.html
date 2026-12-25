@@ -327,7 +327,13 @@ sets such a one without them. A broken line of a listing has no sign and
 goes on at the margin (such an engine takes asis-wrap-char: and
 asis-wrap-indent: and does nothing with them), and a paragraph is not kept
 with a row that is divided. One before page-footnote wants bop-footnotes #f
-too.</pre>
+too. An engine before 2026-12-25 takes break-after-chars:,
+break-before-chars: and word-wrap-char: without a word and does nothing with
+them: a name is a word – it goes to the next line whole or is broken behind
+a hyphen between two letters, however short the piece (ed-), and one wider
+than its line is parted where the line ends without a sign. And one that
+knows the three but not the places of last resort breaks a short name behind
+its hyphen (line- and height) whatever %name-wrap-min% says.</pre>
 <p class="para">None of it loses a character of the document. The pages are
       then other pages than those of this book, and three parameters
       are there to make them sound: <code class="code">%page-numbers-begin-with-text%</code>

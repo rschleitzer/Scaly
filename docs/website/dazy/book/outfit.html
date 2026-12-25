@@ -157,8 +157,8 @@ $ python3 outfit.py docbook
       SP_ENCODING=utf-8 dazzle -t pdf -o book.pdf -d docbook/dsssl/dazy.dsl
           docbook/xml.dcl book.xml
   or made pages of HTML, in a directory of their own beside the document:
-      mkdir site &#38;&#38; cd site &#38;&#38; SP_ENCODING=utf-8 dazzle -t sgml-html -d
-          ../docbook/dsssl/html.dsl ../docbook/xml.dcl ../book.xml
+      SP_ENCODING=utf-8 dazzle -t sgml-html -V '(define %html-dir% "site")' -d
+          docbook/dsssl/html.dsl docbook/xml.dcl book.xml
   It names its document type so:
       &#60;!DOCTYPE book PUBLIC "-//dazy//DTD DocBook V5.2.1-Based Variant dazy
           V1.0//EN" "docbook/dazy.dtd"&#62;
@@ -381,8 +381,8 @@ $ python3 outfit.py docbook
       SP_ENCODING=utf-8 dazzle -t pdf -o book.pdf -d docbook/dsssl/dazy.dsl
           docbook/xml.dcl book.xml
   or made pages of HTML, in a directory of their own beside the document:
-      mkdir site &#38;&#38; cd site &#38;&#38; SP_ENCODING=utf-8 dazzle -t sgml-html -d
-          ../docbook/dsssl/html.dsl ../docbook/xml.dcl ../book.xml
+      SP_ENCODING=utf-8 dazzle -t sgml-html -V '(define %html-dir% "site")' -d
+          docbook/dsssl/html.dsl docbook/xml.dcl book.xml
   It names its document type so:
       &#60;!DOCTYPE book PUBLIC "-//dazy//DTD DocBook V5.2.1-Based Variant dazy
           V1.0//EN" "docbook/dazy.dtd"&#62;
