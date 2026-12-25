@@ -1,1738 +1,205 @@
 <!DOCTYPE html>
-<html
-lang="en"
-><head
-><meta
-charset="utf-8"><meta
-name="viewport"
-content="width=device-width, initial-scale=1"><title
->Lexical Structure - The Scaly Programming Language</title
-><meta
-name="color-scheme"
-content="light dark"><link
-rel="stylesheet"
-href="../fonts/fonts.css"><link
-rel="stylesheet"
-href="book.css"><link
-rel="icon"
-href="../favicon.svg"
-type="image/svg+xml"><link
-rel="icon"
-href="../favicon.ico"
-sizes="16x16 32x32"><link
-rel="apple-touch-icon"
-href="../apple-touch-icon.png"><script
-src="theme.js"
-></script
-><script
-src="words.js"
-defer="defer"
-></script
-><script
-src="searchindex.js"
-defer="defer"
-></script
-><script
-src="runnable.js"
-defer="defer"
-></script
-><script
-src="runnable.js"
-defer="defer"
-></script
-><script
-src="book.js"
-defer="defer"
-></script
-></head
-><body
-><nav
-class="sidebar"
-id="sidebar"
-aria-label="Contents"
-><a
-class="sidebar-title"
-href="index.html"
->The Scaly Programming Language</a
-><ol
-class="toc"
-><li
-class="division"
-><span
-class="division-label"
->Part I</span
->First Steps</li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="introduction.htm"
-><span
-class="num"
->1.</span
->Introduction</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="introduction.htm#intro-overview"
-><span
-class="num"
->1.1</span
->Overview</a
-></li
-><li
-><a
-href="introduction.htm#intro-change"
-><span
-class="num"
->1.2</span
->A Language Still Changing</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="tutorial.htm"
-><span
-class="num"
->2.</span
->Tutorial</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="tutorial.htm#tut-getting-started"
-><span
-class="num"
->2.1</span
->Getting Started</a
-></li
-><li
-><a
-href="tutorial.htm#tut-vscode"
-><span
-class="num"
->2.2</span
->Using Scaly with Visual Studio Code on macOS and Linux</a
-></li
-><li
-><a
-href="tutorial.htm#tut-windows"
-><span
-class="num"
->2.3</span
->Scaly on Windows</a
-></li
-><li
-><a
-href="tutorial.htm#tut-tour"
-><span
-class="num"
->2.4</span
->A Tour of Scaly</a
-></li
-><li
-><a
-href="tutorial.htm#tut-together"
-><span
-class="num"
->2.5</span
->Putting It Together</a
-></li
-></ol
-></li
-><li
-class="division"
-><span
-class="division-label"
->Part II</span
->Scaling</li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-why.htm"
-><span
-class="num"
->3.</span
->Why Scaly Can Scale</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-why.htm#scaling-why-overview"
-><span
-class="num"
->3.1</span
->Two Rounds at Once</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-functions"
-><span
-class="num"
->3.2</span
->Functions Read, Procedures Write</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-mutable"
-><span
-class="num"
->3.3</span
->A Procedure Says What It Writes</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-regions"
-><span
-class="num"
->3.4</span
->Memory That Is Not Shared</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-same"
-><span
-class="num"
->3.5</span
->The Same Program on One Core</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-loops.htm"
-><span
-class="num"
->4.</span
->Loops on All Cores</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-loops.htm#scaling-loops-overview"
-><span
-class="num"
->4.1</span
->A Plain for</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-round"
-><span
-class="num"
->4.2</span
->What a Round May Do</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-order"
-><span
-class="num"
->4.3</span
->What Keeps a Loop in Order</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-reductions"
-><span
-class="num"
->4.4</span
->Sums, Products and the Largest</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-kept"
-><span
-class="num"
->4.5</span
->Values a Round Keeps</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-when"
-><span
-class="num"
->4.6</span
->When the Cores Are Worth It</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-forks.htm"
-><span
-class="num"
->5.</span
->Recursion That Forks</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-forks.htm#scaling-forks-overview"
-><span
-class="num"
->5.1</span
->Two Calls at Once</a
-></li
-><li
-><a
-href="scaling-forks.htm#scaling-forks-shape"
-><span
-class="num"
->5.2</span
->What Forks</a
-></li
-><li
-><a
-href="scaling-forks.htm#scaling-forks-when"
-><span
-class="num"
->5.3</span
->Forks Nobody Waits For</a
-></li
-><li
-><a
-href="scaling-forks.htm#scaling-forks-uneven"
-><span
-class="num"
->5.4</span
->An Uneven Tree</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-lanes.htm"
-><span
-class="num"
->6.</span
->Lanes</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-overview"
-><span
-class="num"
->6.1</span
->Four Numbers in One</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-masks"
-><span
-class="num"
->6.2</span
->Masks</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-memory"
-><span
-class="num"
->6.3</span
->Lanes from Memory</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-mandelbrot"
-><span
-class="num"
->6.4</span
->Mandelbrot, Eight Points at a Time</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-cores"
-><span
-class="num"
->6.5</span
->Lanes and Cores</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-connections.htm"
-><span
-class="num"
->7.</span
->Many Connections</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-connections.htm#scaling-connections-overview"
-><span
-class="num"
->7.1</span
->Waiting Is Not Working</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-server"
-><span
-class="num"
->7.2</span
->A Server</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-colorless"
-><span
-class="num"
->7.3</span
->The Same Calls Everywhere</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-cores"
-><span
-class="num"
->7.4</span
->One Scheduler per Core</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-memory"
-><span
-class="num"
->7.5</span
->A Region per Connection</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-gpu.htm"
-><span
-class="num"
->8.</span
->The Graphics Card</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-overview"
-><span
-class="num"
->8.1</span
->Thousands of Small Cores</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-kernel"
-><span
-class="num"
->8.2</span
->What a Card Can Run</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-exact"
-><span
-class="num"
->8.3</span
->The Same Numbers</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-where"
-><span
-class="num"
->8.4</span
->Where a Loop Runs</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-numbers"
-><span
-class="num"
->8.5</span
->The Numbers a Card Computes</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-machines.htm"
-><span
-class="num"
->9.</span
->More Than One Machine</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-machines.htm#scaling-machines-overview"
-><span
-class="num"
->9.1</span
->Where Memory Ends</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-for"
-><span
-class="num"
->9.2</span
->A for over Machines</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-nodes"
-><span
-class="num"
->9.3</span
->Nodes and Channels</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-messages"
-><span
-class="num"
->9.4</span
->A Message Is a Region</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-build"
-><span
-class="num"
->9.5</span
->One Program, One Build</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-bits"
-><span
-class="num"
->9.6</span
->The Same Bits on Every Processor</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-failure"
-><span
-class="num"
->9.7</span
->When a Node Fails</a
-></li
-></ol
-></li
-><li
-class="division"
-><span
-class="division-label"
->Part III</span
->Language Reference</li
-><li
-class="part current open"
-><div
-class="part-row"
-><a
-href="lexical.htm"
-aria-current="page"
-><span
-class="num"
->10.</span
->Lexical Structure</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="lexical.htm#lex-overview"
-><span
-class="num"
->10.1</span
->Overview</a
-></li
-><li
-><a
-href="lexical.htm#lex-whitespace"
-><span
-class="num"
->10.2</span
->Whitespace and Line Breaks</a
-></li
-><li
-><a
-href="lexical.htm#lex-comments"
-><span
-class="num"
->10.3</span
->Comments</a
-></li
-><li
-><a
-href="lexical.htm#lex-literals"
-><span
-class="num"
->10.4</span
->Literals</a
-></li
-><li
-><a
-href="lexical.htm#lex-operators"
-><span
-class="num"
->10.5</span
->Operators and Special Symbols</a
-></li
-><li
-><a
-href="lexical.htm#lex-identifiers"
-><span
-class="num"
->10.6</span
->Identifiers</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="types.htm"
-><span
-class="num"
->11.</span
->Type System</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="types.htm#types-overview"
-><span
-class="num"
->11.1</span
->Overview</a
-></li
-><li
-><a
-href="types.htm#types-intrinsic"
-><span
-class="num"
->11.2</span
->Intrinsic Types (Future Direction)</a
-></li
-><li
-><a
-href="types.htm#types-aliases"
-><span
-class="num"
->11.3</span
->Type Aliases (Future Direction)</a
-></li
-><li
-><a
-href="types.htm#types-prelude"
-><span
-class="num"
->11.4</span
->Backend Preludes (Future Direction)</a
-></li
-><li
-><a
-href="types.htm#types-literals"
-><span
-class="num"
->11.5</span
->Literal Type Inference</a
-></li
-><li
-><a
-href="types.htm#types-tuples"
-><span
-class="num"
->11.6</span
->Tuples and the Empty Tuple</a
-></li
-><li
-><a
-href="types.htm#types-references"
-><span
-class="num"
->11.7</span
->References</a
-></li
-><li
-><a
-href="types.htm#types-parameters"
-><span
-class="num"
->11.8</span
->Parameter Passing</a
-></li
-><li
-><a
-href="types.htm#types-constructors"
-><span
-class="num"
->11.9</span
->Constructors</a
-></li
-><li
-><a
-href="types.htm#types-closures"
-><span
-class="num"
->11.10</span
->Lambdas and Closures</a
-></li
-><li
-><a
-href="types.htm#types-errors"
-><span
-class="num"
->11.11</span
->Error Handling</a
-></li
-><li
-><a
-href="types.htm#types-unions"
-><span
-class="num"
->11.12</span
->Union Types</a
-></li
-><li
-><a
-href="types.htm#types-generics"
-><span
-class="num"
->11.13</span
->Generics</a
-></li
-><li
-><a
-href="types.htm#types-lifetimes"
-><span
-class="num"
->11.14</span
->Lifetimes and Memory Regions</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="grammar.htm"
-><span
-class="num"
->12.</span
->Grammar</a
-></div
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="definitions.htm"
-><span
-class="num"
->13.</span
->Definitions</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="definitions.htm#def-overview"
-><span
-class="num"
->13.1</span
->Overview</a
-></li
-><li
-><a
-href="definitions.htm#def-functions-operators"
-><span
-class="num"
->13.2</span
->Functions, Procedures, and Operators</a
-></li
-><li
-><a
-href="definitions.htm#category-DEFINITIONS"
-><span
-class="num"
->13.3</span
->Definitions</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="expressions.htm"
-><span
-class="num"
->14.</span
->Expressions</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="expressions.htm#expr-overview"
-><span
-class="num"
->14.1</span
->Overview</a
-></li
-><li
-><a
-href="expressions.htm#category-LITERALS"
-><span
-class="num"
->14.2</span
->Literals</a
-></li
-><li
-><a
-href="expressions.htm#category-OPERATIONS"
-><span
-class="num"
->14.3</span
->Operations</a
-></li
-><li
-><a
-href="expressions.htm#category-TUPLES"
-><span
-class="num"
->14.4</span
->Tuples and Function Values</a
-></li
-><li
-><a
-href="expressions.htm#category-COMPARISON-OPERATORS"
-><span
-class="num"
->14.5</span
->Comparison Operators</a
-></li
-><li
-><a
-href="expressions.htm#category-BOOLEAN-OPERATORS"
-><span
-class="num"
->14.6</span
->Boolean Operators</a
-></li
-><li
-><a
-href="expressions.htm#category-BITWISE-OPERATORS"
-><span
-class="num"
->14.7</span
->Bitwise Operators</a
-></li
-><li
-><a
-href="expressions.htm#category-LAMBDAS"
-><span
-class="num"
->14.8</span
->Lambdas</a
-></li
-><li
-><a
-href="expressions.htm#category-CHOOSE-EXPRESSIONS"
-><span
-class="num"
->14.9</span
->Choose Expressions</a
-></li
-><li
-><a
-href="expressions.htm#category-OPTIONAL-TYPES"
-><span
-class="num"
->14.10</span
->Optional Types</a
-></li
-><li
-><a
-href="expressions.htm#category-VARIANT-CONSTRUCTION"
-><span
-class="num"
->14.11</span
->Variant Construction</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="controlflow.htm"
-><span
-class="num"
->15.</span
->Control Flow</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="controlflow.htm#cf-overview"
-><span
-class="num"
->15.1</span
->Overview</a
-></li
-><li
-><a
-href="controlflow.htm#category-IF-EXPRESSIONS"
-><span
-class="num"
->15.2</span
->If Expressions</a
-></li
-><li
-><a
-href="controlflow.htm#category-WHILE-LOOPS"
-><span
-class="num"
->15.3</span
->While Loops</a
-></li
-><li
-><a
-href="controlflow.htm#category-FOR-LOOPS"
-><span
-class="num"
->15.4</span
->For Loops</a
-></li
-><li
-><a
-href="controlflow.htm#category-BREAK-CONTINUE"
-><span
-class="num"
->15.5</span
->Break and Continue</a
-></li
-><li
-><a
-href="controlflow.htm#category-REPEAT-LOOPS"
-><span
-class="num"
->15.6</span
->Repeat Loops</a
-></li
-><li
-><a
-href="controlflow.htm#category-VAR-SET"
-><span
-class="num"
->15.7</span
->Mutable Variables</a
-></li
-><li
-><a
-href="controlflow.htm#cf-match"
-><span
-class="num"
->15.8</span
->Match</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="modules.htm"
-><span
-class="num"
->16.</span
->Modules and Packages</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="modules.htm#mod-overview"
-><span
-class="num"
->16.1</span
->Overview</a
-></li
-><li
-><a
-href="modules.htm#mod-module"
-><span
-class="num"
->16.2</span
->Modules</a
-></li
-><li
-><a
-href="modules.htm#mod-package"
-><span
-class="num"
->16.3</span
->Packages</a
-></li
-><li
-><a
-href="modules.htm#mod-use"
-><span
-class="num"
->16.4</span
->Imports and Visibility</a
-></li
-></ol
-></li
-><li
-class="division"
->Appendices</li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="tools.htm"
-><span
-class="num"
->A.</span
->The Tools</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="tools.htm#tools-install"
-><span
-class="num"
->A.1</span
->Installation</a
-></li
-><li
-><a
-href="tools.htm#tools-scaly"
-><span
-class="num"
->A.2</span
->scaly</a
-></li
-><li
-><a
-href="tools.htm#tools-scalyc"
-><span
-class="num"
->A.3</span
->scalyc</a
-></li
-><li
-><a
-href="tools.htm#tools-scalyls"
-><span
-class="num"
->A.4</span
->scalyls</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="stdlib.htm"
-><span
-class="num"
->B.</span
->Standard Library and Packages</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="stdlib.htm#stdlib-overview"
-><span
-class="num"
->B.1</span
->The Standard Library</a
-></li
-><li
-><a
-href="stdlib.htm#stdlib-packages"
-><span
-class="num"
->B.2</span
->Packages Beside It</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="appendix-bootstrap.htm"
-><span
-class="num"
->C.</span
->Bootstrap History and the Seed</a
-></div
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="appendix-heritage.htm"
-><span
-class="num"
->D.</span
->On the Shoulders of Giants</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="appendix-heritage.htm#heritage-lexical"
-><span
-class="num"
->D.1</span
->The Text of a Program</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-bindings"
-><span
-class="num"
->D.2</span
->Names and Values</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-control"
-><span
-class="num"
->D.3</span
->Control Flow</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-types"
-><span
-class="num"
->D.4</span
->Types and Definitions</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-memory"
-><span
-class="num"
->D.5</span
->Memory</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-scaling"
-><span
-class="num"
->D.6</span
->Self-Scaling</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-modules"
-><span
-class="num"
->D.7</span
->Modules and Packages</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-cql"
-><span
-class="num"
->D.8</span
->An Unexpected Ancestor</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-own"
-><span
-class="num"
->D.9</span
->And What Is Scaly's Own?</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-implementation"
-><span
-class="num"
->D.10</span
->The Implementation</a
-></li
-></ol
-></li
-></ol
-></nav
-><div
-class="scrim"
-id="scrim"
-></div
-><div
-class="page"
-><header
-class="topbar"
-><div
-class="topbar-tools"
-><button
-id="toggle-sidebar"
-class="icon"
-type="button"
-aria-label="Contents"
-title="Contents"
-><svg
-viewBox="0 0 24 24"
-width="20"
-height="20"
-aria-hidden="true"
-><path
-d="M3 6h18M3 12h18M3 18h18"
-></path
-></svg
-></button
-><button
-id="toggle-theme"
-class="icon"
-type="button"
-aria-label="Theme"
-title="Theme"
-><svg
-viewBox="0 0 24 24"
-width="20"
-height="20"
-aria-hidden="true"
-><path
-d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"
-></path
-></svg
-></button
-><button
-id="toggle-search"
-class="icon"
-type="button"
-aria-label="Search (S)"
-title="Search (S)"
-><svg
-viewBox="0 0 24 24"
-width="20"
-height="20"
-aria-hidden="true"
-><path
-d="M10.5 3a7.5 7.5 0 1 0 4.6 13.4l4.7 4.7 1.4-1.4-4.7-4.7A7.5 7.5 0 0 0 10.5 3zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z"
-></path
-></svg
-></button
-></div
-><a
-class="topbar-title"
-href="index.html"
->The Scaly Programming Language</a
-><nav
-class="topbar-links"
-aria-label="Elsewhere"
-><a
-href="../play/tour.html"
->Tour</a
-><a
-href="scaly-spec.pdf"
->PDF</a
-><a
-href="https://github.com/rschleitzer/Scaly"
->GitHub</a
-><a
-href="../"
->scaly.io</a
-></nav
-></header
-><div
-class="search"
-id="search"
-hidden="hidden"
-><input
-type="search"
-id="search-input"
-placeholder="Search the book"
-aria-label="Search the book"
-autocomplete="off"
-spellcheck="false"><p
-class="search-summary"
-id="search-summary"
-></p
-><ol
-class="search-results"
-id="search-results"
-></ol
-></div
-><main
-class="content"
-id="content"
-><article
-><p
-class="part-label"
->Chapter 10</p
-><h1
-id="lexical"
->Lexical Structure</h1
-><section
-id="lex-overview"
-><h2
-><a
-class="header"
-href="#lex-overview"
->Overview</a
-></h2
-><p
->This chapter describes the lexical structure of Scaly: how source text
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 10. Lexical Structure – The Scaly Programming Language</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="The Scaly Programming Language">
+<link rel="up" href="reference.htm" title="Part III. Language Reference">
+<link rel="prev" href="reference.htm" title="Part III. Language Reference">
+<link rel="next" href="types.htm" title="Chapter 11. Type System">
+<link rel="index" href="index-index.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<a class="portal" href="../">scaly.io</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><a href="reference.htm">Part III. Language Reference</a></li><li><span aria-current="page">Chapter 10. Lexical Structure</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="reference.htm" title="Part III. Language Reference"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.htm" title="Part III. Language Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="types.htm" title="Chapter 11. Type System"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+</header>
+<main id="text">
+<section id="lexical" class="chapter">
+<h1 class="title"><span class="label">Chapter 10. </span>Lexical Structure</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="lexical.htm#lex-overview"><span class="label">10.1. </span>Overview</a></li>
+<li class="section"><a href="lexical.htm#lex-whitespace"><span class="label">10.2. </span>Whitespace and Line Breaks</a></li>
+<li class="section"><a href="lexical.htm#lex-comments"><span class="label">10.3. </span>Comments</a></li>
+<li class="section"><a href="lexical.htm#lex-literals"><span class="label">10.4. </span>Literals</a><ol>
+<li class="section"><a href="lexical.htm#lex-integers"><span class="label">10.4.1. </span>Integer Literals</a></li>
+<li class="section"><a href="lexical.htm#lex-floats"><span class="label">10.4.2. </span>Floating-Point Literals</a></li>
+<li class="section"><a href="lexical.htm#lex-strings"><span class="label">10.4.3. </span>String Literals</a></li>
+<li class="section"><a href="lexical.htm#lex-characters"><span class="label">10.4.4. </span>Character Literals</a></li>
+<li class="section"><a href="lexical.htm#lex-booleans"><span class="label">10.4.5. </span>Boolean Literals</a></li>
+</ol>
+</li>
+<li class="section"><a href="lexical.htm#lex-operators"><span class="label">10.5. </span>Operators and Special Symbols</a><ol>
+<li class="section"><a href="lexical.htm#lex-equals"><span class="label">10.5.1. </span>The Equals Sign</a></li>
+</ol>
+</li>
+<li class="section"><a href="lexical.htm#lex-identifiers"><span class="label">10.6. </span>Identifiers</a></li>
+</ol>
+</nav>
+<section id="lex-overview" class="section">
+<h2 class="title"><span class="label">10.1. </span>Overview</h2>
+<p class="para">This chapter describes the lexical structure of Scaly: how source text
       is divided into tokens. The lexer transforms a sequence of characters
-      into a sequence of tokens that the parser then processes.</p
-></section
-><section
-id="lex-whitespace"
-><h2
-><a
-class="header"
-href="#lex-whitespace"
->Whitespace and Line Breaks</a
-></h2
-><p
->Whitespace characters (space, tab) separate tokens but are otherwise
-      insignificant. Line breaks, however, are syntactically meaningful in
-      Scaly — they can terminate statements and declarations.</p
-><p
->A colon (<code
->:</code
->) can be used in place of a line break
-      when multiple statements should appear on a single line.</p
-></section
-><section
-id="lex-comments"
-><h2
-><a
-class="header"
-href="#lex-comments"
->Comments</a
-></h2
-><p
->Scaly supports two forms of comments:</p
-><ul
-><li
-><p
-><em
->Single-line comments</em
-> start with a semicolon
-        (<code
->;</code
->) and extend to the end of the line.</p
-></li
-><li
-><p
-><em
->Multi-line comments</em
-> start with
-        <code
->;*</code
-> and end with <code
->*;</code
->.</p
-></li
-></ul
-><pre
-class="listing"
-><code
->&#13;; This is a single-line comment
+      into a sequence of tokens that the parser then processes.</p>
+</section>
+<section id="lex-whitespace" class="section">
+<h2 class="title"><span class="label">10.2. </span>Whitespace and Line Breaks</h2>
+<p class="para">Whitespace characters (space, tab) separate tokens but are otherwise
+      insignificant. <span id="lex-whitespace-indexterm-1" class="indexterm"></span>Line breaks, however, are syntactically meaningful in
+      Scaly — they can terminate statements and declarations.</p>
+<p class="para">A colon (<code class="literal">:</code>) <span id="lex-whitespace-indexterm-2" class="indexterm"></span>can be used in place of a line break
+      when multiple statements should appear on a single line.</p>
+</section>
+<section id="lex-comments" class="section">
+<h2 class="title"><span class="label">10.3. </span>Comments</h2>
+<p class="para"><span id="lex-comments-indexterm-1" class="indexterm"></span><span id="lex-comments-indexterm-2" class="indexterm"></span>Scaly supports two forms of comments:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Single-line comments</em> start with a semicolon
+        (<code class="literal">;</code>) and extend to the end of the line.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Multi-line comments</em> start with
+        <code class="literal">;*</code> and end with <code class="literal">*;</code>.</p>
+</li>
+</ul>
+</div>
+<pre class="programlisting">
+<code>
+; This is a single-line comment
 
 ;* This is a
    multi-line comment *;
-    </code
-></pre
-></section
-><section
-id="lex-literals"
-><h2
-><a
-class="header"
-href="#lex-literals"
->Literals</a
-></h2
-><section
-id="lex-integers"
-><h3
-><a
-class="header"
-href="#lex-integers"
->Integer Literals</a
-></h3
-><p
->Integer literals represent whole numbers. They can be written in
-        decimal or hexadecimal notation.</p
-><pre
-class="listing"
-><code
->&#13;42        ; decimal
+    </code></pre>
+</section>
+<section id="lex-literals" class="section">
+<h2 class="title"><span class="label">10.4. </span>Literals</h2>
+<section id="lex-integers" class="section">
+<h3 class="title"><span class="label">10.4.1. </span>Integer Literals</h3>
+<p class="para"><span id="ix.literals" class="indexterm"></span>Integer literals represent whole numbers. They can be written in
+        decimal or hexadecimal notation.</p>
+<pre class="programlisting">
+<code>
+42        ; decimal
 0x2A      ; hexadecimal (same value)
-      </code
-></pre
-></section
-><section
-id="lex-floats"
-><h3
-><a
-class="header"
-href="#lex-floats"
->Floating-Point Literals</a
-></h3
-><p
->Floating-point literals represent decimal numbers with a fractional
-        part or an exponent.</p
-><pre
-class="listing"
-><code
->&#13;3.14159       ; pi
+      </code></pre>
+</section>
+<section id="lex-floats" class="section">
+<h3 class="title"><span class="label">10.4.2. </span>Floating-Point Literals</h3>
+<p class="para">Floating-point literals represent decimal numbers with a fractional
+        part or an exponent.</p>
+<pre class="programlisting">
+<code>
+3.14159       ; pi
 2.5e10        ; scientific notation
 1.0e-5        ; small number
-      </code
-></pre
-></section
-><section
-id="lex-strings"
-><h3
-><a
-class="header"
-href="#lex-strings"
->String Literals</a
-></h3
-><p
->String literals are enclosed in double quotes. The supported escape
-        sequences are <code
->\"</code
->, <code
->\\</code
->,
-        <code
->\'</code
->, <code
->\n</code
->, <code
->\r</code
->,
-        <code
->\t</code
->, <code
->\0</code
->, and
-        <code
->\uXXXX</code
-> (four hex digits, encoded as UTF-8).</p
-><pre
-class="listing"
-><code
->&#13;"Hello, World!"
+      </code></pre>
+</section>
+<section id="lex-strings" class="section">
+<h3 class="title"><span class="label">10.4.3. </span>String Literals</h3>
+<p class="para"><span id="lex-strings-indexterm-1" class="indexterm"></span><span id="lex-strings-indexterm-2" class="indexterm"></span>String literals are enclosed in double quotes. The supported escape
+        sequences are <code class="literal">\"</code>, <code class="literal">\\</code>,
+        <code class="literal">\'</code>, <code class="literal">\n</code>, <code class="literal">\r</code>,
+        <code class="literal">\t</code>, <code class="literal">\0</code>, and
+        <code class="literal">\uXXXX</code> (four hex digits, encoded as UTF-8).</p>
+<pre class="programlisting">
+<code>
+"Hello, World!"
 "Line 1\nLine 2"      ; with newline escape
 "Tab:\tValue"         ; with tab
 "Quote: \"nested\""   ; escaped quotes
 "\u0041"            ; Unicode escape - the letter A
-      </code
-></pre
-><p
->Strings can span multiple lines without any special syntax — newlines
-        are simply included as part of the string content:</p
-><pre
-class="listing"
-><code
->&#13;"This is a string
+      </code></pre>
+<p class="para">Strings can span multiple lines without any special syntax — newlines
+        are simply included as part of the string content:</p>
+<pre class="programlisting">
+<code>
+"This is a string
 that spans multiple
 lines."
-      </code
-></pre
-><p
->A backtick inside a string embeds an expression: the string is
+      </code></pre>
+<p class="para"><span id="lex-strings-indexterm-3" class="indexterm"></span><span id="lex-strings-indexterm-4" class="indexterm"></span>A backtick inside a string embeds an expression: the string is
         built from its parts, and each embedded value is written in the text
-        form of its type — a <code
->String</code
->, a
-        <code
->char</code
->, the bytes of a <code
->Slice[u8]</code
->,
-        an integer, a <code
->bool</code
->, or a floating-point number as
+        form of its type — a <code class="literal">String</code>, a
+        <code class="literal">char</code>, the bytes of a <code class="literal">Slice[u8]</code>,
+        an integer, a <code class="literal">bool</code>, or a floating-point number as
         the shortest text that reads back to it. A value of another type
-        needs a conversion inside the backticks, and <code
->\`</code
->
-        writes a backtick itself.</p
-><pre
-class="listing"
-><code
->&#13;let n 42
+        needs a conversion inside the backticks, and <code class="literal">\`</code>
+        writes a backtick itself.</p>
+<pre class="programlisting">
+<code>
+let n 42
 let x 0.1
 "The answer is `n`, not `n + 1`, and x is `x`"
                       ; The answer is 42, not 43, and x is 0.1
-      </code
-></pre
-><p
->Inside the backticks a string is written with its quotes
+      </code></pre>
+<p class="para">Inside the backticks a string is written with its quotes
         escaped, since an unescaped one would end the string around it:
-        <code
->"a `twice(\"ab\")` b"</code
->.</p
-><p
->A parameter that takes the bytes of a text is a
-        <code
->Slice[u8]</code
->, a view that owns nothing. A string is
+        <code class="literal">"a `twice(\"ab\")` b"</code>.</p>
+<p class="para"><span id="lex-strings-indexterm-5" class="indexterm"></span><span id="lex-strings-indexterm-6" class="indexterm"></span>A parameter that takes the bytes of a text is a
+        <code class="literal">Slice[u8]</code>, a view that owns nothing. A string is
         handed to it as its view: a literal is that view from the start, and
-        a <code
->String</code
-> — a variable, a field, a string built with
-        backticks — is passed as <code
->s.as_slice()</code
-> would pass
+        a <code class="literal">String</code> — a variable, a field, a string built with
+        backticks — is passed as <code class="literal">s.as_slice()</code> would pass
         it, for as long as the call lasts. A binding or a field of type
-        <code
->Slice[u8]</code
-> takes the conversion written
-        out.</p
-><pre
-class="listing"
-><code
->&#13;function vowels(text: Slice[u8]) returns int
+        <code class="literal">Slice[u8]</code> takes the conversion written
+        out.</p>
+<pre class="programlisting">
+<code>
+function vowels(text: Slice[u8]) returns int
     ...
 let name String("Ada")
 vowels(name)                    ; the view of name
 vowels("hello, `name`")         ; the view of the string built here
 let v: Slice[u8] name.as_slice()
-      </code
-></pre
-></section
-><section
-id="lex-characters"
-><h3
-><a
-class="header"
-href="#lex-characters"
->Character Literals</a
-></h3
-><p
->A character is written as a string literal of one character
-        wherever a <code
->char</code
-> is expected — a
-        <code
->char</code
-> parameter, a typed binding, or the cast
-        <code
->as char</code
->. Escapes count as one character.</p
-><pre
-class="listing"
-><code
->&#13;let a: char "a"        ; lowercase a
+      </code></pre>
+</section>
+<section id="lex-characters" class="section">
+<h3 class="title"><span class="label">10.4.4. </span>Character Literals</h3>
+<p class="para"><span id="lex-characters-indexterm-1" class="indexterm"></span>A character is written as a string literal of one character
+        wherever a <code class="literal">char</code> is expected — a
+        <code class="literal">char</code> parameter, a typed binding, or the cast
+        <code class="literal">as char</code>. Escapes count as one character.</p>
+<pre class="programlisting">
+<code>
+let a: char "a"        ; lowercase a
 let nl "\n" as char    ; newline character
-      </code
-></pre
-></section
-><section
-id="lex-booleans"
-><h3
-><a
-class="header"
-href="#lex-booleans"
->Boolean Literals</a
-></h3
-><p
->Boolean literals are <code
->true</code
-> and <code
->false</code
->.</p
-><pre
-class="listing"
-><code
->&#13;true
+      </code></pre>
+</section>
+<section id="lex-booleans" class="section">
+<h3 class="title"><span class="label">10.4.5. </span>Boolean Literals</h3>
+<p class="para"><span id="lex-booleans-indexterm-1" class="indexterm"></span><span id="lex-booleans-indexterm-2" class="indexterm"></span><span id="lex-booleans-indexterm-3" class="indexterm"></span>Boolean literals are <code class="literal">true</code> and <code class="literal">false</code>.</p>
+<pre class="programlisting">
+<code>
+true
 false
-      </code
-></pre
-></section
-></section
-><section
-id="lex-operators"
-><h2
-><a
-class="header"
-href="#lex-operators"
->Operators and Special Symbols</a
-></h2
-><section
-id="lex-equals"
-><h3
-><a
-class="header"
-href="#lex-equals"
->The Equals Sign</a
-></h3
-><p
->Unlike many programming languages, Scaly reserves the equals sign
-        (<code
->=</code
->) exclusively for equality comparison. It is
-        <em
->not</em
-> used for variable declarations or assignments.</p
-><pre
-class="listing"
-><code
->&#13;; Variable declaration (NO equals sign)
+      </code></pre>
+</section>
+</section>
+<section id="lex-operators" class="section">
+<h2 class="title"><span class="label">10.5. </span>Operators and Special Symbols</h2>
+<section id="lex-equals" class="section">
+<h3 class="title"><span class="label">10.5.1. </span>The Equals Sign</h3>
+<p class="para"><span id="lex-equals-indexterm-1" class="indexterm"></span><span id="lex-equals-indexterm-2" class="indexterm"></span>Unlike many programming languages, Scaly reserves the equals sign
+        (<code class="literal">=</code>) exclusively for equality comparison. It is
+        <em class="emphasis">not</em> used for variable declarations or assignments.</p>
+<pre class="programlisting">
+<code>
+; Variable declaration (NO equals sign)
 var x 42                  ; declares x with value 42
 let y: i32 100            ; with type annotation
 
@@ -1742,131 +209,56 @@ x := 43                   ; assigns 43 to x
 ; Equality comparison
 if x = 43                 ; tests if x equals 43
     print "x is 43"
-      </code
-></pre
-><p
->This design eliminates the classic confusion between assignment and
-        comparison that leads to bugs in C-style languages (<code
->if (x = 42)</code
->
-        vs <code
->if (x == 42)</code
->).</p
-><aside
-class="note"
-><p
-class="note-title"
->Note</p
-><p
->Because <code
->=</code
-> is just an operator like any other, the
-          standard library could define a unary <code
->=</code
-> operator
+      </code></pre>
+<p class="para">This design eliminates the classic confusion between assignment and
+        comparison that leads to bugs in C-style languages (<code class="literal">if (x = 42)</code>
+        vs <code class="literal">if (x == 42)</code>).</p>
+<aside class="note" role="note">
+<p class="title">Note</p>
+<p class="para">Because <code class="literal">=</code> is just an operator like any other, the
+          standard library could define a unary <code class="literal">=</code> operator
           that returns its argument unchanged. This would allow the syntax
-          <code
->let x = 42</code
-> to parse as <code
->let x (= 42)</code
->,
-          for those who prefer traditional declaration style.</p
-></aside
-></section
-></section
-><section
-id="lex-identifiers"
-><h2
-><a
-class="header"
-href="#lex-identifiers"
->Identifiers</a
-></h2
-><p
->Identifiers name variables, functions, types, and other entities.
-      Scaly supports three forms of identifiers:</p
-><ul
-><li
-><p
-><em
->Alphanumeric identifiers</em
-> start with a letter
-        and continue with letters, digits, or underscores.</p
-></li
-><li
-><p
-><em
->Operator identifiers</em
-> consist of operator
-        characters such as <code
->+</code
->, <code
->-</code
->,
-        <code
->*</code
->, <code
->/</code
->.</p
-></li
-><li
-><p
-><em
->String identifiers</em
-> are enclosed in single
-        quotes and can contain any characters.</p
-></li
-></ul
-><pre
-class="listing"
-><code
->&#13;myVariable        ; alphanumeric
+          <code class="literal">let x = 42</code> to parse as <code class="literal">let x (= 42)</code>,
+          for those who prefer traditional declaration style.</p>
+</aside>
+</section>
+</section>
+<section id="lex-identifiers" class="section">
+<h2 class="title"><span class="label">10.6. </span>Identifiers</h2>
+<p class="para"><span id="lex-identifiers-indexterm-1" class="indexterm"></span>Identifiers name variables, functions, types, and other entities.
+      Scaly supports three forms of identifiers:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Alphanumeric identifiers</em> start with a letter
+        and continue with letters, digits, or underscores.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Operator identifiers</em> consist of operator
+        characters such as <code class="literal">+</code>, <code class="literal">-</code>,
+        <code class="literal">*</code>, <code class="literal">/</code>.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">String identifiers</em> <span id="lex-identifiers-indexterm-2" class="indexterm"></span>are enclosed in single
+        quotes and can contain any characters.</p>
+</li>
+</ul>
+</div>
+<pre class="programlisting">
+<code>
+myVariable        ; alphanumeric
 calculate_total   ; with underscore
 ++                ; operator identifier
 'my identifier'   ; string identifier (with spaces)
-    </code
-></pre
-><p
->The form of an identifier does not by itself decide what it names. A
+    </code></pre>
+<p class="para">The form of an identifier does not by itself decide what it names. A
       variable, a function, or an operator may carry any of the three forms; an
-      operator-character name such as <code
->++</code
-> can name an ordinary
-      function, and a string identifier such as <code
->'divided by'</code
->
+      operator-character name such as <code class="literal">++</code> can name an ordinary
+      function, and a string identifier such as <code class="literal">'divided by'</code>
       can name an operator. What a name denotes is fixed by its declaration, not
-      by how it is spelled (see the chapter on definitions).</p
-></section
-></article
-><nav
-class="pager"
-aria-label="Chapters"
-><a
-class="prev"
-rel="prev"
-href="scaling-machines.htm"
-><span
-class="pager-label"
->Previous</span
-><span
-class="pager-title"
->More Than One Machine</span
-></a
-><a
-class="next"
-rel="next"
-href="types.htm"
-><span
-class="pager-label"
->Next</span
-><span
-class="pager-title"
->Type System</span
-></a
-></nav
-></main
-></div
-></body
-></html
->
+      by how it is spelled (see the chapter on definitions).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="reference.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part III. Language Reference</span></a><a rel="next" class="next" href="types.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 11. Type System</span></a></nav>
+</footer>
+</body>
+</html>

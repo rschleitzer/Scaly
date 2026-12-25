@@ -4,9 +4,9 @@
   "description": "Documentation for scaly.io projects",
   "type": "module",
   "scripts": {
-    "build": "./build.sh",
+    "build": "./books.sh scaly",
     "clean": "rm -rf output/*.html",
-    "watch": "nodemon --watch docs --watch build/templates -e xml,dsl,scm --exec './build.sh'"
+    "watch": "nodemon --watch docs --watch build/templates -e xml,dsl,scm --exec './books.sh scaly'"
   },
   "devDependencies": {
     "nodemon": "^3.0.0"

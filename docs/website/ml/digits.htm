@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5. Digits – Machine Learning with Scaly</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Machine Learning with Scaly">
+<link rel="up" href="index.html" title="Machine Learning with Scaly">
+<link rel="prev" href="tape.htm" title="Chapter 4. The Tape">
+<link rel="next" href="index-index.htm" title="Index">
+<link rel="index" href="index-index.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<a class="portal" href="../">scaly.io</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">Machine Learning with Scaly</a></li><li><span aria-current="page">Chapter 5. Digits</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="tape.htm" title="Chapter 4. The Tape"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="Machine Learning with Scaly"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="index-index.htm" title="Index"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="digits.de.htm" class="language">Deutsch</a><a href="scaly-ml.pdf">PDF</a><a href="../play/">The playground</a><a href="../lang/">The language</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+</header>
+<main id="text">
+<section id="digits" class="chapter">
+<h1 class="title"><span class="label">Chapter 5. </span>Digits</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="digits.htm#digits-data"><span class="label">5.1. </span>The Data</a></li>
+<li class="section"><a href="digits.htm#digits-softmax"><span class="label">5.2. </span>Ten Answers</a></li>
+<li class="section"><a href="digits.htm#digits-batches"><span class="label">5.3. </span>In Small Portions</a></li>
+<li class="section"><a href="digits.htm#digits-learned"><span class="label">5.4. </span>What the Network Learned</a></li>
+</ol>
+</nav>
+<p class="para"><span id="digits-indexterm-1" class="indexterm"></span>In this chapter we teach a network to read handwritten digits. A
+    point now has not two numbers but 784, a picture, and instead of two
+    kinds there are ten. The tape of chapter 4 stays; what comes in is a
+    new kind of output and another way of dealing with a lot of
+    data.</p>
+<section id="digits-data" class="section">
+<h2 class="title"><span class="label">5.1. </span>The Data</h2>
+<p class="para"><span id="digits-data-indexterm-1" class="indexterm"></span>The digits come from MNIST, a collection Yann LeCun, Corinna
+      Cortes and Christopher Burges put together from digits written by
+      high-school students and employees of the US Census Bureau. Each
+      digit is a picture of 28 by 28 points with grey values from 0 to 255;
+      60,000 pictures are there to learn from, another 10,000 for testing.
+      The first forty to learn from:</p>
+<figure class="informalfigure">
+<div class="mediaobject"><img src="fig/digits-samples.png" alt="Forty handwritten digits in four rows of ten, dark on a pale ground, the first row 5 0 4 1 9 2 1 3 1 4."></div>
+</figure>
+<p class="para">The collection is on the net as four packed files, free under the
+      CC BY-SA 3.0 licence. This is how you fetch them into a directory
+      <code class="filename">mnist</code> and unpack them:</p>
+<pre class="screen">
+$ mkdir mnist
+$ cd mnist
+$ for f in train-images-idx3-ubyte train-labels-idx1-ubyte \
+           t10k-images-idx3-ubyte t10k-labels-idx1-ubyte
+  do
+    curl -O https://ossci-datasets.s3.amazonaws.com/mnist/$f.gz
+    gunzip $f.gz
+  done
+$ cd ..</pre>
+<p class="para"><span id="digits-data-indexterm-2" class="indexterm"></span>A file of pictures begins with four numbers of four bytes each,
+      the highest place first: the mark 2051, the number of pictures, and
+      their rows and columns. Then come the grey values, picture by picture
+      and row by row, a byte for each point. <code class="literal">images</code> reads
+      them:</p>
+<pre class="programlisting fragment">
+<code>procedure images(path: String) returns Matrix
+{
+    let text File.read_to_string(path)
+    let bytes text.as_slice()
+    if bytes.length &#60; 16 or word(bytes, 0) &#60;&#62; 2051
+    {
+        print "no images in `path`"
+        return zeros(0, 784)
+    }
+    let count word(bytes, 4)
+    let size word(bytes, 8) * word(bytes, 12)
+    var X zeros(count, size)
+    for k in count * size
+        X.data.put(k, (bytes[(16 + k) as size_t] as f64) / 255.0)
+    X
+}</code></pre>
+<p class="para">Each picture becomes a row of a matrix with 784 columns, the grey
+      values divided by 255, so from 0 to 1. The file with the digits that
+      go with them is built the same way, with the mark 2049 and a byte for
+      each picture. <code class="literal">labels</code> writes each digit as a row of
+      ten places: a 1 at the place of the digit, 0 elsewhere. <span id="digits-data-indexterm-3" class="indexterm"></span>As
+      floating-point numbers the 60,000 pictures take 376 MB, eight times
+      as much as in the file; in exchange the program computes with them
+      like with any other matrix.</p>
+</section>
+<section id="digits-softmax" class="section">
+<h2 class="title"><span class="label">5.2. </span>Ten Answers</h2>
+<p class="para"><span id="digits-softmax-indexterm-1" class="indexterm"></span>So far our network had one output, and its sign was the kind.
+      For ten kinds it gets ten outputs, one for each digit, and reads the
+      digit whose output is largest. For learning we turn the ten numbers
+      <span class="inlineequation"><math><msub><mi>z</mi><mi>j</mi></msub></math></span> <span id="digits-softmax-indexterm-2" class="indexterm"></span><span id="digits-softmax-indexterm-3" class="indexterm"></span>into probabilities, which are positive and add up to 1. That is
+      what <em class="emphasis">softmax</em> does:</p>
+<figure class="informalequation">
+<div class="math"><math display="block"><msub><mi>p</mi><mi>j</mi></msub><mo>=</mo><mfrac><msup><mi>e</mi><msub><mi>z</mi><mi>j</mi></msub></msup><mrow><msub><mo>∑</mo><mrow><mi>k</mi></mrow></msub><msup><mi>e</mi><msub><mi>z</mi><mi>k</mi></msub></msup></mrow></mfrac></math></div>
+</figure>
+<p class="para">The exponential function makes every number positive, and divided
+      by the sum they all add up to 1. What is larger gets more, and
+      clearly so: if one output is larger than another by 1, its
+      probability is 2.7 times as large. The program first takes the
+      largest number of each row off all of them; that changes nothing in
+      the result, but the exponential function then does not overflow for
+      large numbers.</p>
+<p class="para"><span id="digits-softmax-indexterm-4" class="indexterm"></span><span id="digits-softmax-indexterm-5" class="indexterm"></span>As the loss we take the <em class="emphasis">cross-entropy</em>: for
+      each picture the negative logarithm of the probability the network
+      gives the right digit <span class="inlineequation"><math><msub><mi>t</mi><mi>i</mi></msub></math></span>, averaged over the <span class="inlineequation"><math><mi>n</mi></math></span> pictures:</p>
+<figure class="informalequation">
+<div class="math"><math display="block"><mi>L</mi><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><msub><mo>∑</mo><mrow><mi>i</mi></mrow></msub><mi>log</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><msub><mi>p</mi><mrow><mi>i</mi><mo>,</mo><msub><mi>t</mi><mi>i</mi></msub></mrow></msub><mo stretchy="false">)</mo></mrow></math></div>
+</figure>
+<p class="para">If the network gives the right digit the probability 1, the loss
+      is 0. If it gives it little, the loss grows without bound: a network
+      that is wrong with confidence pays a lot. For a picture of the digit
+      <span class="inlineequation"><math><mi>t</mi></math></span> the loss <span class="inlineequation"><math><mo>−</mo><mi>log</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><msub><mi>p</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow></math></span> reads with softmax:</p>
+<figure class="informalequation">
+<div class="math"><math display="block"><mo>−</mo><mi>log</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><msub><mi>p</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><mo>=</mo><mo>−</mo><msub><mi>z</mi><mi>t</mi></msub><mo>+</mo><mi>log</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><msub><mo>∑</mo><mrow><mi>k</mi></mrow></msub><msup><mi>e</mi><msub><mi>z</mi><mi>k</mi></msub></msup><mo stretchy="false">)</mo></mrow></math></div>
+</figure>
+<p class="para">Derived by <span class="inlineequation"><math><msub><mi>z</mi><mi>j</mi></msub></math></span>, the first part gives −1 if <span class="inlineequation"><math><mi>j</mi></math></span> is the right
+      digit, and 0 otherwise; the second gives <span class="inlineequation"><math><msub><mi>p</mi><mi>j</mi></msub></math></span>, the derivative of
+      the logarithm times that of <span class="inlineequation"><math><msup><mi>e</mi><msub><mi>z</mi><mi>j</mi></msub></msup></math></span>. With <span class="inlineequation"><math><msub><mi>y</mi><mi>j</mi></msub></math></span> equal to 1 at the
+      place of the right digit and 0 elsewhere, exactly the row
+      <code class="literal">labels</code> reads:</p>
+<figure class="informalequation">
+<div class="math"><math display="block"><mo lspace="0" rspace="0">∂</mo><mrow><mrow><mo stretchy="false">(</mo><mo>−</mo><mi>log</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><msub><mi>p</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><mo stretchy="false">)</mo></mrow></mrow><mo lspace="0" rspace="0">/</mo><mo lspace="0" rspace="0">∂</mo><msub><mi>z</mi><mi>j</mi></msub><mo>=</mo><msub><mi>p</mi><mi>j</mi></msub><mo>−</mo><msub><mi>y</mi><mi>j</mi></msub></math></div>
+</figure>
+<p class="para">The probabilities less the target; it hardly gets simpler. For
+      all pictures together, with <span class="inlineequation"><math><mi>P</mi></math></span> made of the rows of probabilities
+      and <span class="inlineequation"><math><mi>Y</mi></math></span> of those of the target, that is the rule</p>
+<figure class="informalequation">
+<div class="math"><math display="block"><msub><mi>G</mi><mi>Z</mi></msub><mo>=</mo><mrow><mo stretchy="false">(</mo><mi>P</mi><mo>−</mo><mi>Y</mi><mo stretchy="false">)</mo></mrow><mo lspace="0" rspace="0">/</mo><mi>n</mi></math></div>
+</figure>
+<p class="para"><span id="digits-softmax-indexterm-6" class="indexterm"></span>Like ReLU in chapter 4 this becomes a kind of entry with its rule.
+      Softmax and cross-entropy are <em class="emphasis">one</em> entry, because
+      their rule together is so simple:</p>
+<pre class="programlisting fragment">
+<code>function loss(z: Value, y: Value) returns Value
+{
+    var m zeros(1, 1)
+    m.put(0, 0, cross_entropy(softmax(z.at.value), y.at.value))
+    Value(&#38;# Entry(SOFTMAX_CE, z.at, y.at, m, zeros(1, 1), false))
+}</code></pre>
+<pre class="programlisting fragment">
+<code>procedure back_softmax_ce(G: Matrix, mutable z: ref[Entry], y: ref[Entry])
+{
+    let P softmax(z.value)
+    let Y y.value
+    let n P.rows as f64
+    for k in P.rows * P.cols
+    {
+        let d G.at(0, 0) * (P.data[k] - Y.data[k]) / n
+        z.grad.data.put(k, z.grad.data[k] + d)
+    }
+}</code></pre>
+</section>
+<section id="digits-batches" class="section">
+<h2 class="title"><span class="label">5.3. </span>In Small Portions</h2>
+<p class="para">A learning step over all 60,000 pictures costs a lot and still
+      moves the weights only once. <span id="digits-batches-indexterm-1" class="indexterm"></span><span id="digits-batches-indexterm-2" class="indexterm"></span>So for each step we take only 100
+      pictures, a <em class="emphasis">batch</em>, and get through all of them
+      once in 600 steps, an <em class="emphasis">epoch</em>. The derivative from
+      100 pictures is only an estimate of the whole one, but a good one, and
+      the network takes 600 steps where it took one before. <span id="digits-batches-indexterm-3" class="indexterm"></span><span id="digits-batches-indexterm-4" class="indexterm"></span><span id="digits-batches-indexterm-5" class="indexterm"></span>So that every
+      batch is a fair sample, we shuffle the pictures anew before every
+      epoch. This is called <em class="emphasis">stochastic gradient
+      descent</em>:</p>
+<pre class="programlisting fragment">
+<code>procedure epoch(mutable net: Net, X: Matrix, Y: Matrix, size: int,
+                rate: f64) returns f64 mutable seed
+{
+    var order Vector[int](X.rows)
+    for i in X.rows
+        order.put(i, i)
+    var i X.rows - 1
+    while i &#62; 0
+    {
+        let j (random() * ((i + 1) as f64)) as int
+        let t order[i]
+        order.put(i, order[j])
+        order.put(j, t)
+        i := i - 1
+    }
+    var sum 0.0
+    var batches 0
+    var from 0
+    while from + size &#60;= X.rows
+    {
+        sum := sum + learn(net, X, Y, order, from, size, rate)
+        batches := batches + 1
+        from := from + size
+    }
+    sum / (batches as f64)
+}</code></pre>
+<p class="para">The shuffle walks the order from the back to the front and swaps
+      each picture with a random one at its place or before it.
+      <code class="literal">learn</code> <span id="digits-batches-indexterm-6" class="indexterm"></span><span id="digits-batches-indexterm-7" class="indexterm"></span>takes a batch's rows out and takes a step
+      with them. It is a procedure of its own so that the batch and the
+      step's entries go with its page, like the report in chapter 3. <span id="digits-batches-indexterm-8" class="indexterm"></span><span id="digits-batches-indexterm-9" class="indexterm"></span>The
+      step itself is the one of chapter 4, with a hidden layer of 128
+      neurons and ten outputs:</p>
+<pre class="programlisting fragment">
+<code>procedure step(mutable net: Net, X: Matrix, Y: Matrix, rate: f64) returns f64
+{
+    let w1 leaf(net.W1)
+    let b1 leaf(net.b1)
+    let w2 leaf(net.W2)
+    let b2 leaf(net.b2)
+    let h relu(input(X) * w1 + b1)
+    var l loss(h * w2 + b2, input(Y))
+    backward(l)
+    descend(net.W1, w1, rate)
+    descend(net.b1, b1, rate)
+    descend(net.W2, w2, rate)
+    descend(net.b2, b2, rate)
+    l.at.value.at(0, 0)
+}</code></pre>
+<p class="para"><span id="digits-batches-indexterm-10" class="indexterm"></span><span id="digits-batches-indexterm-11" class="indexterm"></span><span id="digits-batches-indexterm-12" class="indexterm"></span>What is new is how the weights begin. A neuron of the first layer
+      adds up 784 inputs; with weights between −0.5 and 0.5 as before, its
+      sum would be far larger than an input. So we draw the weights between
+      <span class="inlineequation"><math><mo>−</mo><mi>r</mi></math></span> and <span class="inlineequation"><math><mi>r</mi></math></span>, with</p>
+<figure class="informalequation">
+<div class="math"><math display="block"><mi>r</mi><mo>=</mo><msqrt><mn>6</mn><mo lspace="0" rspace="0">/</mo><mi>m</mi></msqrt></math></div>
+</figure>
+<p class="para">for <span class="inlineequation"><math><mi>m</mi></math></span> inputs. Such a weight has the mean square <span class="inlineequation"><math><msup><mi>r</mi><mn>2</mn></msup><mo lspace="0" rspace="0">/</mo><mn>3</mn><mo>=</mo><mn>2</mn><mo lspace="0" rspace="0">/</mo><mi>m</mi></math></span>; summed
+      over <span class="inlineequation"><math><mi>m</mi></math></span> inputs, the sum stays as large as an input, and the factor
+      2 makes up for ReLU setting about half to 0. This choice comes from
+      Kaiming He and his colleagues:</p>
+<pre class="programlisting fragment">
+<code>procedure weights(inputs: int, outputs: int) returns Matrix mutable seed
+{
+    let r (6.0 / (inputs as f64)).sqrt()
+    var W zeros(inputs, outputs)
+    for k in inputs * outputs
+        W.data.put(k, between(0.0 - r, r))
+    W
+}</code></pre>
+<p class="para"><span id="digits-batches-indexterm-13" class="indexterm"></span>The learning rate is 0.5. With 0.1 the network learns too, but
+      more slowly: after one epoch it reads 92.8% of the test pictures
+      right instead of 96.0%.</p>
+<p class="para"><span id="digits-batches-indexterm-14" class="indexterm"></span>That leaves the computing time. The tape forms the derivatives
+      of every entry, the pictures' own too, and nobody needs those: the
+      pictures do not change. With 784 inputs that is a third of the whole
+      computation. So we give the pictures a kind of entry of their own
+      that has no derivatives, and the rule for the matrix product leaves
+      them out:</p>
+<pre class="programlisting fragment">
+<code>function input(m: Matrix) returns Value
+    Value(&#38;# Entry(INPUT, null, null, m, zeros(0, 0), false))</code></pre>
+<pre class="programlisting fragment">
+<code>procedure back_times(G: Matrix, mutable a: ref[Entry],
+                     mutable b: ref[Entry])
+{
+    if a.kind &#60;&#62; INPUT
+        add_to(a, times_transposed(G, b.value))
+    add_to(b, transposed_times(a.value, G))
+}</code></pre>
+<p class="para"><span id="digits-batches-indexterm-15" class="indexterm"></span><span id="digits-batches-indexterm-16" class="indexterm"></span><span id="digits-batches-indexterm-17" class="indexterm"></span>The rule is written differently here than in chapter 4: as the two
+      matrix products <span class="inlineequation"><math><msub><mi>G</mi><mi>C</mi></msub><msup><mi>B</mi><mi>T</mi></msup></math></span> and <span class="inlineequation"><math><msup><mi>A</mi><mi>T</mi></msup><msub><mi>G</mi><mi>C</mi></msub></math></span>, each a function that fills a
+      new matrix, and <code class="literal">add_to</code> adds them to the entry. That
+      way Scaly sees that every round of their loops fills a row of its own,
+      and spreads them over the cores. Written as in chapter 4, through the
+      reference, they ran one after the other.</p>
+</section>
+<section id="digits-learned" class="section">
+<h2 class="title"><span class="label">5.4. </span>What the Network Learned</h2>
+<p class="para">With the directory <code class="filename">mnist</code> beside the program
+      the network learns for five epochs and after each reads the 10,000
+      test pictures:</p>
+<pre class="screen">
+$ scaly build --release digits.scaly
+$ ./digits mnist
+before learning: test right 1067 of 10000
+epoch 1 loss 0.2738691846146279 test right 9601 of 10000
+epoch 2 loss 0.11677446704418663 test right 9699 of 10000
+epoch 3 loss 0.08362793928888966 test right 9728 of 10000
+epoch 4 loss 0.06582615550515401 test right 9744 of 10000
+epoch 5 loss 0.052938745420132174 test right 9757 of 10000</pre>
+<p class="para"><span id="digits-learned-indexterm-1" class="indexterm"></span><span id="digits-learned-indexterm-2" class="indexterm"></span>Before learning it reads 1067 test pictures right, as many as
+      guessing. After one epoch it is 96.0%, after five 97.6%. The program
+      takes 12 seconds for it on the M1 Pro with all ten cores, 59 with
+      one; the numbers are the same, digit for digit. <span id="digits-learned-indexterm-3" class="indexterm"></span>The whole program is
+      <a class="link" href="https://github.com/rschleitzer/Scaly/blob/master/docs/ml/prog/digits.scaly">on GitHub</a>.</p>
+<p class="para"><span id="digits-learned-indexterm-4" class="indexterm"></span>What has the network learned? Each of the 128 neurons of the
+      hidden layer has 784 weights, one for each point of the picture, and
+      we can show them as a picture. Shown here for each neuron is how its
+      weights changed while learning: orange where it learned to count ink
+      for itself, blue where against.</p>
+<figure class="informalfigure">
+<div class="mediaobject"><img src="fig/digits-weights.png" alt="128 small fields in eight rows of sixteen, each a pattern of orange and blue strokes and arcs in the middle, the border pale."></div>
+</figure>
+<p class="para">The border stays pale: no picture has ink there, so there is
+      nothing to learn. In the middle there are strokes and arcs, parts of
+      digits, but rarely a whole one. <span id="digits-learned-indexterm-5" class="indexterm"></span><span id="digits-learned-indexterm-6" class="indexterm"></span>A neuron does not recognize a digit,
+      it looks for a feature; only the ten outputs put the digits together
+      from the 128 features.</p>
+<p class="para">And what does the network read wrongly? The first twenty test
+      pictures it reads wrongly after five epochs:</p>
+<figure class="informalfigure">
+<div class="mediaobject"><img src="fig/digits-wrong.png" alt="Twenty handwritten digits in two rows of ten, many of them written unusually: a 4 with an open head, a 6 like a 0, a very thick 1."></div>
+</figure>
+<p class="para">The first is a 4 the network reads as a 2, the second a 6 read as
+      a 0, the third a 2 read as a 7. Some of them a person would look at
+      twice as well. Altogether the network reads 2.4% of the test pictures
+      wrongly. It sees every picture as 784 numbers without neighbourhood:
+      that two points lie side by side, it does not know. Networks that
+      know it get below 1%; they are the subject of a later chapter.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="tape.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 4. The Tape</span></a><a rel="next" class="next" href="index-index.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Index</span></a></nav>
+</footer>
+</body>
+</html>

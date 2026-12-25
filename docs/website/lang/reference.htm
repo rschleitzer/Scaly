@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part III. Language Reference – The Scaly Programming Language</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="The Scaly Programming Language">
+<link rel="up" href="index.html" title="The Scaly Programming Language">
+<link rel="prev" href="scaling-machines.htm" title="Chapter 9. More Than One Machine">
+<link rel="next" href="lexical.htm" title="Chapter 10. Lexical Structure">
+<link rel="index" href="index-index.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<a class="portal" href="../">scaly.io</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><span aria-current="page">Part III. Language Reference</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="scaling-machines.htm" title="Chapter 9. More Than One Machine"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The Scaly Programming Language"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="lexical.htm" title="Chapter 10. Lexical Structure"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+</header>
+<main id="text">
+<section id="reference" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Part III. </span>Language Reference</h1>
+</header>
+<nav class="toc page-toc" aria-label="Table of Contents">
+<p class="toc-title">Table of Contents</p>
+<ol>
+<li class="chapter"><a href="lexical.htm"><span class="label">Chapter 10. </span>Lexical Structure</a><ol>
+<li class="section"><a href="lexical.htm#lex-overview"><span class="label">10.1. </span>Overview</a></li>
+<li class="section"><a href="lexical.htm#lex-whitespace"><span class="label">10.2. </span>Whitespace and Line Breaks</a></li>
+<li class="section"><a href="lexical.htm#lex-comments"><span class="label">10.3. </span>Comments</a></li>
+<li class="section"><a href="lexical.htm#lex-literals"><span class="label">10.4. </span>Literals</a></li>
+<li class="section"><a href="lexical.htm#lex-operators"><span class="label">10.5. </span>Operators and Special Symbols</a></li>
+<li class="section"><a href="lexical.htm#lex-identifiers"><span class="label">10.6. </span>Identifiers</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="types.htm"><span class="label">Chapter 11. </span>Type System</a><ol>
+<li class="section"><a href="types.htm#types-overview"><span class="label">11.1. </span>Overview</a></li>
+<li class="section"><a href="types.htm#types-intrinsic"><span class="label">11.2. </span>Intrinsic Types (Future Direction)</a></li>
+<li class="section"><a href="types.htm#types-aliases"><span class="label">11.3. </span>Type Aliases (Future Direction)</a></li>
+<li class="section"><a href="types.htm#types-prelude"><span class="label">11.4. </span>Backend Preludes (Future Direction)</a></li>
+<li class="section"><a href="types.htm#types-literals"><span class="label">11.5. </span>Literal Type Inference</a></li>
+<li class="section"><a href="types.htm#types-tuples"><span class="label">11.6. </span>Tuples and the Empty Tuple</a></li>
+<li class="section"><a href="types.htm#types-references"><span class="label">11.7. </span>References</a></li>
+<li class="section"><a href="types.htm#types-parameters"><span class="label">11.8. </span>Parameter Passing</a></li>
+<li class="section"><a href="types.htm#types-constructors"><span class="label">11.9. </span>Constructors</a></li>
+<li class="section"><a href="types.htm#types-closures"><span class="label">11.10. </span>Lambdas and Closures</a></li>
+<li class="section"><a href="types.htm#types-errors"><span class="label">11.11. </span>Error Handling</a></li>
+<li class="section"><a href="types.htm#types-unions"><span class="label">11.12. </span>Union Types</a></li>
+<li class="section"><a href="types.htm#types-generics"><span class="label">11.13. </span>Generics</a></li>
+<li class="section"><a href="types.htm#types-lifetimes"><span class="label">11.14. </span>Lifetimes and Memory Regions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="grammar.htm"><span class="label">Chapter 12. </span>Grammar</a></li>
+<li class="chapter"><a href="definitions.htm"><span class="label">Chapter 13. </span>Definitions</a><ol>
+<li class="section"><a href="definitions.htm#def-overview"><span class="label">13.1. </span>Overview</a></li>
+<li class="section"><a href="definitions.htm#def-functions-operators"><span class="label">13.2. </span>Functions, Procedures, and Operators</a></li>
+<li class="section"><a href="definitions.htm#def-extern"><span class="label">13.3. </span>Routines of C and for C</a></li>
+<li class="section"><a href="definitions.htm#category-DEFINITIONS"><span class="label">13.4. </span>Definitions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="expressions.htm"><span class="label">Chapter 14. </span>Expressions</a><ol>
+<li class="section"><a href="expressions.htm#expr-overview"><span class="label">14.1. </span>Overview</a></li>
+<li class="section"><a href="expressions.htm#category-LITERALS"><span class="label">14.2. </span>Literals</a></li>
+<li class="section"><a href="expressions.htm#category-OPERATIONS"><span class="label">14.3. </span>Operations</a></li>
+<li class="section"><a href="expressions.htm#category-TUPLES"><span class="label">14.4. </span>Tuples and Function Values</a></li>
+<li class="section"><a href="expressions.htm#category-COMPARISON-OPERATORS"><span class="label">14.5. </span>Comparison Operators</a></li>
+<li class="section"><a href="expressions.htm#category-BOOLEAN-OPERATORS"><span class="label">14.6. </span>Boolean Operators</a></li>
+<li class="section"><a href="expressions.htm#category-BITWISE-OPERATORS"><span class="label">14.7. </span>Bitwise Operators</a></li>
+<li class="section"><a href="expressions.htm#category-LAMBDAS"><span class="label">14.8. </span>Lambdas</a></li>
+<li class="section"><a href="expressions.htm#category-CHOOSE-EXPRESSIONS"><span class="label">14.9. </span>Choose Expressions</a></li>
+<li class="section"><a href="expressions.htm#category-OPTIONAL-TYPES"><span class="label">14.10. </span>Optional Types</a></li>
+<li class="section"><a href="expressions.htm#category-VARIANT-CONSTRUCTION"><span class="label">14.11. </span>Variant Construction</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="controlflow.htm"><span class="label">Chapter 15. </span>Control Flow</a><ol>
+<li class="section"><a href="controlflow.htm#cf-overview"><span class="label">15.1. </span>Overview</a></li>
+<li class="section"><a href="controlflow.htm#category-IF-EXPRESSIONS"><span class="label">15.2. </span>If Expressions</a></li>
+<li class="section"><a href="controlflow.htm#category-WHILE-LOOPS"><span class="label">15.3. </span>While Loops</a></li>
+<li class="section"><a href="controlflow.htm#category-FOR-LOOPS"><span class="label">15.4. </span>For Loops</a></li>
+<li class="section"><a href="controlflow.htm#category-BREAK-CONTINUE"><span class="label">15.5. </span>Break and Continue</a></li>
+<li class="section"><a href="controlflow.htm#category-REPEAT-LOOPS"><span class="label">15.6. </span>Repeat Loops</a></li>
+<li class="section"><a href="controlflow.htm#category-VAR-SET"><span class="label">15.7. </span>Mutable Variables</a></li>
+<li class="section"><a href="controlflow.htm#cf-match"><span class="label">15.8. </span>Match</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="modules.htm"><span class="label">Chapter 16. </span>Modules and Packages</a><ol>
+<li class="section"><a href="modules.htm#mod-overview"><span class="label">16.1. </span>Overview</a></li>
+<li class="section"><a href="modules.htm#mod-module"><span class="label">16.2. </span>Modules</a></li>
+<li class="section"><a href="modules.htm#mod-package"><span class="label">16.3. </span>Packages</a></li>
+<li class="section"><a href="modules.htm#mod-use"><span class="label">16.4. </span>Imports and Visibility</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="scaling-machines.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 9. More Than One Machine</span></a><a rel="next" class="next" href="lexical.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 10. Lexical Structure</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part II. Scaling – The Scaly Programming Language</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="The Scaly Programming Language">
+<link rel="up" href="index.html" title="The Scaly Programming Language">
+<link rel="prev" href="tutorial.htm" title="Chapter 2. Tutorial">
+<link rel="next" href="scaling-why.htm" title="Chapter 3. Why Scaly Can Scale">
+<link rel="index" href="index-index.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<a class="portal" href="../">scaly.io</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><span aria-current="page">Part II. Scaling</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="tutorial.htm" title="Chapter 2. Tutorial"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The Scaly Programming Language"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="scaling-why.htm" title="Chapter 3. Why Scaly Can Scale"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+</header>
+<main id="text">
+<section id="scaling" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Part II. </span>Scaling</h1>
+</header>
+<nav class="toc page-toc" aria-label="Table of Contents">
+<p class="toc-title">Table of Contents</p>
+<ol>
+<li class="chapter"><a href="scaling-why.htm"><span class="label">Chapter 3. </span>Why Scaly Can Scale</a><ol>
+<li class="section"><a href="scaling-why.htm#scaling-why-overview"><span class="label">3.1. </span>Two Rounds at Once</a></li>
+<li class="section"><a href="scaling-why.htm#scaling-why-functions"><span class="label">3.2. </span>Functions Read, Procedures Write</a></li>
+<li class="section"><a href="scaling-why.htm#scaling-why-mutable"><span class="label">3.3. </span>A Procedure Says What It Writes</a></li>
+<li class="section"><a href="scaling-why.htm#scaling-why-regions"><span class="label">3.4. </span>Memory That Is Not Shared</a></li>
+<li class="section"><a href="scaling-why.htm#scaling-why-same"><span class="label">3.5. </span>The Same Program on One Core</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="scaling-loops.htm"><span class="label">Chapter 4. </span>Loops on All Cores</a><ol>
+<li class="section"><a href="scaling-loops.htm#scaling-loops-overview"><span class="label">4.1. </span>A Plain for</a></li>
+<li class="section"><a href="scaling-loops.htm#scaling-loops-round"><span class="label">4.2. </span>What a Round May Do</a></li>
+<li class="section"><a href="scaling-loops.htm#scaling-loops-order"><span class="label">4.3. </span>What Keeps a Loop in Order</a></li>
+<li class="section"><a href="scaling-loops.htm#scaling-loops-reductions"><span class="label">4.4. </span>Sums, Products and the Largest</a></li>
+<li class="section"><a href="scaling-loops.htm#scaling-loops-kept"><span class="label">4.5. </span>Values a Round Keeps</a></li>
+<li class="section"><a href="scaling-loops.htm#scaling-loops-when"><span class="label">4.6. </span>When the Cores Are Worth It</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="scaling-forks.htm"><span class="label">Chapter 5. </span>Recursion That Forks</a><ol>
+<li class="section"><a href="scaling-forks.htm#scaling-forks-overview"><span class="label">5.1. </span>Two Calls at Once</a></li>
+<li class="section"><a href="scaling-forks.htm#scaling-forks-shape"><span class="label">5.2. </span>What Forks</a></li>
+<li class="section"><a href="scaling-forks.htm#scaling-forks-when"><span class="label">5.3. </span>Forks Nobody Waits For</a></li>
+<li class="section"><a href="scaling-forks.htm#scaling-forks-uneven"><span class="label">5.4. </span>An Uneven Tree</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="scaling-lanes.htm"><span class="label">Chapter 6. </span>Lanes</a><ol>
+<li class="section"><a href="scaling-lanes.htm#scaling-lanes-overview"><span class="label">6.1. </span>Four Numbers in One</a></li>
+<li class="section"><a href="scaling-lanes.htm#scaling-lanes-masks"><span class="label">6.2. </span>Masks</a></li>
+<li class="section"><a href="scaling-lanes.htm#scaling-lanes-memory"><span class="label">6.3. </span>Lanes from Memory</a></li>
+<li class="section"><a href="scaling-lanes.htm#scaling-lanes-mandelbrot"><span class="label">6.4. </span>Mandelbrot, Eight Points at a Time</a></li>
+<li class="section"><a href="scaling-lanes.htm#scaling-lanes-cores"><span class="label">6.5. </span>Lanes and Cores</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="scaling-connections.htm"><span class="label">Chapter 7. </span>Many Connections</a><ol>
+<li class="section"><a href="scaling-connections.htm#scaling-connections-overview"><span class="label">7.1. </span>Waiting Is Not Working</a></li>
+<li class="section"><a href="scaling-connections.htm#scaling-connections-server"><span class="label">7.2. </span>A Server</a></li>
+<li class="section"><a href="scaling-connections.htm#scaling-connections-colorless"><span class="label">7.3. </span>The Same Calls Everywhere</a></li>
+<li class="section"><a href="scaling-connections.htm#scaling-connections-cores"><span class="label">7.4. </span>One Scheduler per Core</a></li>
+<li class="section"><a href="scaling-connections.htm#scaling-connections-memory"><span class="label">7.5. </span>A Region per Connection</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="scaling-gpu.htm"><span class="label">Chapter 8. </span>The Graphics Card</a><ol>
+<li class="section"><a href="scaling-gpu.htm#scaling-gpu-overview"><span class="label">8.1. </span>Thousands of Small Cores</a></li>
+<li class="section"><a href="scaling-gpu.htm#scaling-gpu-kernel"><span class="label">8.2. </span>What a Card Can Run</a></li>
+<li class="section"><a href="scaling-gpu.htm#scaling-gpu-exact"><span class="label">8.3. </span>The Same Numbers</a></li>
+<li class="section"><a href="scaling-gpu.htm#scaling-gpu-where"><span class="label">8.4. </span>Where a Loop Runs</a></li>
+<li class="section"><a href="scaling-gpu.htm#scaling-gpu-numbers"><span class="label">8.5. </span>The Numbers a Card Computes</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="scaling-machines.htm"><span class="label">Chapter 9. </span>More Than One Machine</a><ol>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-overview"><span class="label">9.1. </span>Where Memory Ends</a></li>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-for"><span class="label">9.2. </span>A for over Machines</a></li>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-nodes"><span class="label">9.3. </span>Nodes and Channels</a></li>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-messages"><span class="label">9.4. </span>A Message Is a Region</a></li>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-build"><span class="label">9.5. </span>One Program, One Build</a></li>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-bits"><span class="label">9.6. </span>The Same Bits on Every Processor</a></li>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-failure"><span class="label">9.7. </span>When a Node Fails</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="tutorial.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 2. Tutorial</span></a><a rel="next" class="next" href="scaling-why.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 3. Why Scaly Can Scale</span></a></nav>
+</footer>
+</body>
+</html>

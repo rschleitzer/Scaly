@@ -5,9 +5,9 @@
 ; writes it, and a production to itself -- but not one that is named like
 ; the keyword it writes (If and 'if'), which that keyword's line leads to.
 ; The chapters say where a keyword is explained; an index files these
-; places with those. #f here, and the productions have no lines of their
-; own.
-(define %index-productions% #f)
+; places with those. With #f here the productions have no lines of their
+; own, and a production is found by the keyword it writes alone.
+(define %index-productions% #t)
 
 (define (writes-keyword? syntax-node word)
     (not (node-list-empty?

@@ -1,1486 +1,89 @@
 <!DOCTYPE html>
-<html
-lang="en"
-><head
-><meta
-charset="utf-8"><meta
-name="viewport"
-content="width=device-width, initial-scale=1"><title
->Definitions - The Scaly Programming Language</title
-><meta
-name="color-scheme"
-content="light dark"><link
-rel="stylesheet"
-href="../fonts/fonts.css"><link
-rel="stylesheet"
-href="book.css"><link
-rel="icon"
-href="../favicon.svg"
-type="image/svg+xml"><link
-rel="icon"
-href="../favicon.ico"
-sizes="16x16 32x32"><link
-rel="apple-touch-icon"
-href="../apple-touch-icon.png"><script
-src="theme.js"
-></script
-><script
-src="words.js"
-defer="defer"
-></script
-><script
-src="searchindex.js"
-defer="defer"
-></script
-><script
-src="runnable.js"
-defer="defer"
-></script
-><script
-src="runnable.js"
-defer="defer"
-></script
-><script
-src="book.js"
-defer="defer"
-></script
-></head
-><body
-><nav
-class="sidebar"
-id="sidebar"
-aria-label="Contents"
-><a
-class="sidebar-title"
-href="index.html"
->The Scaly Programming Language</a
-><ol
-class="toc"
-><li
-class="division"
-><span
-class="division-label"
->Part I</span
->First Steps</li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="introduction.htm"
-><span
-class="num"
->1.</span
->Introduction</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="introduction.htm#intro-overview"
-><span
-class="num"
->1.1</span
->Overview</a
-></li
-><li
-><a
-href="introduction.htm#intro-change"
-><span
-class="num"
->1.2</span
->A Language Still Changing</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="tutorial.htm"
-><span
-class="num"
->2.</span
->Tutorial</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="tutorial.htm#tut-getting-started"
-><span
-class="num"
->2.1</span
->Getting Started</a
-></li
-><li
-><a
-href="tutorial.htm#tut-vscode"
-><span
-class="num"
->2.2</span
->Using Scaly with Visual Studio Code on macOS and Linux</a
-></li
-><li
-><a
-href="tutorial.htm#tut-windows"
-><span
-class="num"
->2.3</span
->Scaly on Windows</a
-></li
-><li
-><a
-href="tutorial.htm#tut-tour"
-><span
-class="num"
->2.4</span
->A Tour of Scaly</a
-></li
-><li
-><a
-href="tutorial.htm#tut-together"
-><span
-class="num"
->2.5</span
->Putting It Together</a
-></li
-></ol
-></li
-><li
-class="division"
-><span
-class="division-label"
->Part II</span
->Scaling</li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-why.htm"
-><span
-class="num"
->3.</span
->Why Scaly Can Scale</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-why.htm#scaling-why-overview"
-><span
-class="num"
->3.1</span
->Two Rounds at Once</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-functions"
-><span
-class="num"
->3.2</span
->Functions Read, Procedures Write</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-mutable"
-><span
-class="num"
->3.3</span
->A Procedure Says What It Writes</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-regions"
-><span
-class="num"
->3.4</span
->Memory That Is Not Shared</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-same"
-><span
-class="num"
->3.5</span
->The Same Program on One Core</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-loops.htm"
-><span
-class="num"
->4.</span
->Loops on All Cores</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-loops.htm#scaling-loops-overview"
-><span
-class="num"
->4.1</span
->A Plain for</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-round"
-><span
-class="num"
->4.2</span
->What a Round May Do</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-order"
-><span
-class="num"
->4.3</span
->What Keeps a Loop in Order</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-reductions"
-><span
-class="num"
->4.4</span
->Sums, Products and the Largest</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-kept"
-><span
-class="num"
->4.5</span
->Values a Round Keeps</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-when"
-><span
-class="num"
->4.6</span
->When the Cores Are Worth It</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-forks.htm"
-><span
-class="num"
->5.</span
->Recursion That Forks</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-forks.htm#scaling-forks-overview"
-><span
-class="num"
->5.1</span
->Two Calls at Once</a
-></li
-><li
-><a
-href="scaling-forks.htm#scaling-forks-shape"
-><span
-class="num"
->5.2</span
->What Forks</a
-></li
-><li
-><a
-href="scaling-forks.htm#scaling-forks-when"
-><span
-class="num"
->5.3</span
->Forks Nobody Waits For</a
-></li
-><li
-><a
-href="scaling-forks.htm#scaling-forks-uneven"
-><span
-class="num"
->5.4</span
->An Uneven Tree</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-lanes.htm"
-><span
-class="num"
->6.</span
->Lanes</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-overview"
-><span
-class="num"
->6.1</span
->Four Numbers in One</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-masks"
-><span
-class="num"
->6.2</span
->Masks</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-memory"
-><span
-class="num"
->6.3</span
->Lanes from Memory</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-mandelbrot"
-><span
-class="num"
->6.4</span
->Mandelbrot, Eight Points at a Time</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-cores"
-><span
-class="num"
->6.5</span
->Lanes and Cores</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-connections.htm"
-><span
-class="num"
->7.</span
->Many Connections</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-connections.htm#scaling-connections-overview"
-><span
-class="num"
->7.1</span
->Waiting Is Not Working</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-server"
-><span
-class="num"
->7.2</span
->A Server</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-colorless"
-><span
-class="num"
->7.3</span
->The Same Calls Everywhere</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-cores"
-><span
-class="num"
->7.4</span
->One Scheduler per Core</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-memory"
-><span
-class="num"
->7.5</span
->A Region per Connection</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-gpu.htm"
-><span
-class="num"
->8.</span
->The Graphics Card</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-overview"
-><span
-class="num"
->8.1</span
->Thousands of Small Cores</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-kernel"
-><span
-class="num"
->8.2</span
->What a Card Can Run</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-exact"
-><span
-class="num"
->8.3</span
->The Same Numbers</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-where"
-><span
-class="num"
->8.4</span
->Where a Loop Runs</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-numbers"
-><span
-class="num"
->8.5</span
->The Numbers a Card Computes</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-machines.htm"
-><span
-class="num"
->9.</span
->More Than One Machine</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-machines.htm#scaling-machines-overview"
-><span
-class="num"
->9.1</span
->Where Memory Ends</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-for"
-><span
-class="num"
->9.2</span
->A for over Machines</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-nodes"
-><span
-class="num"
->9.3</span
->Nodes and Channels</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-messages"
-><span
-class="num"
->9.4</span
->A Message Is a Region</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-build"
-><span
-class="num"
->9.5</span
->One Program, One Build</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-bits"
-><span
-class="num"
->9.6</span
->The Same Bits on Every Processor</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-failure"
-><span
-class="num"
->9.7</span
->When a Node Fails</a
-></li
-></ol
-></li
-><li
-class="division"
-><span
-class="division-label"
->Part III</span
->Language Reference</li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="lexical.htm"
-><span
-class="num"
->10.</span
->Lexical Structure</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="lexical.htm#lex-overview"
-><span
-class="num"
->10.1</span
->Overview</a
-></li
-><li
-><a
-href="lexical.htm#lex-whitespace"
-><span
-class="num"
->10.2</span
->Whitespace and Line Breaks</a
-></li
-><li
-><a
-href="lexical.htm#lex-comments"
-><span
-class="num"
->10.3</span
->Comments</a
-></li
-><li
-><a
-href="lexical.htm#lex-literals"
-><span
-class="num"
->10.4</span
->Literals</a
-></li
-><li
-><a
-href="lexical.htm#lex-operators"
-><span
-class="num"
->10.5</span
->Operators and Special Symbols</a
-></li
-><li
-><a
-href="lexical.htm#lex-identifiers"
-><span
-class="num"
->10.6</span
->Identifiers</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="types.htm"
-><span
-class="num"
->11.</span
->Type System</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="types.htm#types-overview"
-><span
-class="num"
->11.1</span
->Overview</a
-></li
-><li
-><a
-href="types.htm#types-intrinsic"
-><span
-class="num"
->11.2</span
->Intrinsic Types (Future Direction)</a
-></li
-><li
-><a
-href="types.htm#types-aliases"
-><span
-class="num"
->11.3</span
->Type Aliases (Future Direction)</a
-></li
-><li
-><a
-href="types.htm#types-prelude"
-><span
-class="num"
->11.4</span
->Backend Preludes (Future Direction)</a
-></li
-><li
-><a
-href="types.htm#types-literals"
-><span
-class="num"
->11.5</span
->Literal Type Inference</a
-></li
-><li
-><a
-href="types.htm#types-tuples"
-><span
-class="num"
->11.6</span
->Tuples and the Empty Tuple</a
-></li
-><li
-><a
-href="types.htm#types-references"
-><span
-class="num"
->11.7</span
->References</a
-></li
-><li
-><a
-href="types.htm#types-parameters"
-><span
-class="num"
->11.8</span
->Parameter Passing</a
-></li
-><li
-><a
-href="types.htm#types-constructors"
-><span
-class="num"
->11.9</span
->Constructors</a
-></li
-><li
-><a
-href="types.htm#types-closures"
-><span
-class="num"
->11.10</span
->Lambdas and Closures</a
-></li
-><li
-><a
-href="types.htm#types-errors"
-><span
-class="num"
->11.11</span
->Error Handling</a
-></li
-><li
-><a
-href="types.htm#types-unions"
-><span
-class="num"
->11.12</span
->Union Types</a
-></li
-><li
-><a
-href="types.htm#types-generics"
-><span
-class="num"
->11.13</span
->Generics</a
-></li
-><li
-><a
-href="types.htm#types-lifetimes"
-><span
-class="num"
->11.14</span
->Lifetimes and Memory Regions</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="grammar.htm"
-><span
-class="num"
->12.</span
->Grammar</a
-></div
-></li
-><li
-class="part current open"
-><div
-class="part-row"
-><a
-href="definitions.htm"
-aria-current="page"
-><span
-class="num"
->13.</span
->Definitions</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="definitions.htm#def-overview"
-><span
-class="num"
->13.1</span
->Overview</a
-></li
-><li
-><a
-href="definitions.htm#def-functions-operators"
-><span
-class="num"
->13.2</span
->Functions, Procedures, and Operators</a
-></li
-><li
-><a
-href="definitions.htm#category-DEFINITIONS"
-><span
-class="num"
->13.3</span
->Definitions</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="expressions.htm"
-><span
-class="num"
->14.</span
->Expressions</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="expressions.htm#expr-overview"
-><span
-class="num"
->14.1</span
->Overview</a
-></li
-><li
-><a
-href="expressions.htm#category-LITERALS"
-><span
-class="num"
->14.2</span
->Literals</a
-></li
-><li
-><a
-href="expressions.htm#category-OPERATIONS"
-><span
-class="num"
->14.3</span
->Operations</a
-></li
-><li
-><a
-href="expressions.htm#category-TUPLES"
-><span
-class="num"
->14.4</span
->Tuples and Function Values</a
-></li
-><li
-><a
-href="expressions.htm#category-COMPARISON-OPERATORS"
-><span
-class="num"
->14.5</span
->Comparison Operators</a
-></li
-><li
-><a
-href="expressions.htm#category-BOOLEAN-OPERATORS"
-><span
-class="num"
->14.6</span
->Boolean Operators</a
-></li
-><li
-><a
-href="expressions.htm#category-BITWISE-OPERATORS"
-><span
-class="num"
->14.7</span
->Bitwise Operators</a
-></li
-><li
-><a
-href="expressions.htm#category-LAMBDAS"
-><span
-class="num"
->14.8</span
->Lambdas</a
-></li
-><li
-><a
-href="expressions.htm#category-CHOOSE-EXPRESSIONS"
-><span
-class="num"
->14.9</span
->Choose Expressions</a
-></li
-><li
-><a
-href="expressions.htm#category-OPTIONAL-TYPES"
-><span
-class="num"
->14.10</span
->Optional Types</a
-></li
-><li
-><a
-href="expressions.htm#category-VARIANT-CONSTRUCTION"
-><span
-class="num"
->14.11</span
->Variant Construction</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="controlflow.htm"
-><span
-class="num"
->15.</span
->Control Flow</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="controlflow.htm#cf-overview"
-><span
-class="num"
->15.1</span
->Overview</a
-></li
-><li
-><a
-href="controlflow.htm#category-IF-EXPRESSIONS"
-><span
-class="num"
->15.2</span
->If Expressions</a
-></li
-><li
-><a
-href="controlflow.htm#category-WHILE-LOOPS"
-><span
-class="num"
->15.3</span
->While Loops</a
-></li
-><li
-><a
-href="controlflow.htm#category-FOR-LOOPS"
-><span
-class="num"
->15.4</span
->For Loops</a
-></li
-><li
-><a
-href="controlflow.htm#category-BREAK-CONTINUE"
-><span
-class="num"
->15.5</span
->Break and Continue</a
-></li
-><li
-><a
-href="controlflow.htm#category-REPEAT-LOOPS"
-><span
-class="num"
->15.6</span
->Repeat Loops</a
-></li
-><li
-><a
-href="controlflow.htm#category-VAR-SET"
-><span
-class="num"
->15.7</span
->Mutable Variables</a
-></li
-><li
-><a
-href="controlflow.htm#cf-match"
-><span
-class="num"
->15.8</span
->Match</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="modules.htm"
-><span
-class="num"
->16.</span
->Modules and Packages</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="modules.htm#mod-overview"
-><span
-class="num"
->16.1</span
->Overview</a
-></li
-><li
-><a
-href="modules.htm#mod-module"
-><span
-class="num"
->16.2</span
->Modules</a
-></li
-><li
-><a
-href="modules.htm#mod-package"
-><span
-class="num"
->16.3</span
->Packages</a
-></li
-><li
-><a
-href="modules.htm#mod-use"
-><span
-class="num"
->16.4</span
->Imports and Visibility</a
-></li
-></ol
-></li
-><li
-class="division"
->Appendices</li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="tools.htm"
-><span
-class="num"
->A.</span
->The Tools</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="tools.htm#tools-install"
-><span
-class="num"
->A.1</span
->Installation</a
-></li
-><li
-><a
-href="tools.htm#tools-scaly"
-><span
-class="num"
->A.2</span
->scaly</a
-></li
-><li
-><a
-href="tools.htm#tools-scalyc"
-><span
-class="num"
->A.3</span
->scalyc</a
-></li
-><li
-><a
-href="tools.htm#tools-scalyls"
-><span
-class="num"
->A.4</span
->scalyls</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="stdlib.htm"
-><span
-class="num"
->B.</span
->Standard Library and Packages</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="stdlib.htm#stdlib-overview"
-><span
-class="num"
->B.1</span
->The Standard Library</a
-></li
-><li
-><a
-href="stdlib.htm#stdlib-packages"
-><span
-class="num"
->B.2</span
->Packages Beside It</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="appendix-bootstrap.htm"
-><span
-class="num"
->C.</span
->Bootstrap History and the Seed</a
-></div
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="appendix-heritage.htm"
-><span
-class="num"
->D.</span
->On the Shoulders of Giants</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="appendix-heritage.htm#heritage-lexical"
-><span
-class="num"
->D.1</span
->The Text of a Program</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-bindings"
-><span
-class="num"
->D.2</span
->Names and Values</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-control"
-><span
-class="num"
->D.3</span
->Control Flow</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-types"
-><span
-class="num"
->D.4</span
->Types and Definitions</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-memory"
-><span
-class="num"
->D.5</span
->Memory</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-scaling"
-><span
-class="num"
->D.6</span
->Self-Scaling</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-modules"
-><span
-class="num"
->D.7</span
->Modules and Packages</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-cql"
-><span
-class="num"
->D.8</span
->An Unexpected Ancestor</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-own"
-><span
-class="num"
->D.9</span
->And What Is Scaly's Own?</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-implementation"
-><span
-class="num"
->D.10</span
->The Implementation</a
-></li
-></ol
-></li
-></ol
-></nav
-><div
-class="scrim"
-id="scrim"
-></div
-><div
-class="page"
-><header
-class="topbar"
-><div
-class="topbar-tools"
-><button
-id="toggle-sidebar"
-class="icon"
-type="button"
-aria-label="Contents"
-title="Contents"
-><svg
-viewBox="0 0 24 24"
-width="20"
-height="20"
-aria-hidden="true"
-><path
-d="M3 6h18M3 12h18M3 18h18"
-></path
-></svg
-></button
-><button
-id="toggle-theme"
-class="icon"
-type="button"
-aria-label="Theme"
-title="Theme"
-><svg
-viewBox="0 0 24 24"
-width="20"
-height="20"
-aria-hidden="true"
-><path
-d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"
-></path
-></svg
-></button
-><button
-id="toggle-search"
-class="icon"
-type="button"
-aria-label="Search (S)"
-title="Search (S)"
-><svg
-viewBox="0 0 24 24"
-width="20"
-height="20"
-aria-hidden="true"
-><path
-d="M10.5 3a7.5 7.5 0 1 0 4.6 13.4l4.7 4.7 1.4-1.4-4.7-4.7A7.5 7.5 0 0 0 10.5 3zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z"
-></path
-></svg
-></button
-></div
-><a
-class="topbar-title"
-href="index.html"
->The Scaly Programming Language</a
-><nav
-class="topbar-links"
-aria-label="Elsewhere"
-><a
-href="../play/tour.html"
->Tour</a
-><a
-href="scaly-spec.pdf"
->PDF</a
-><a
-href="https://github.com/rschleitzer/Scaly"
->GitHub</a
-><a
-href="../"
->scaly.io</a
-></nav
-></header
-><div
-class="search"
-id="search"
-hidden="hidden"
-><input
-type="search"
-id="search-input"
-placeholder="Search the book"
-aria-label="Search the book"
-autocomplete="off"
-spellcheck="false"><p
-class="search-summary"
-id="search-summary"
-></p
-><ol
-class="search-results"
-id="search-results"
-></ol
-></div
-><main
-class="content"
-id="content"
-><article
-><p
-class="part-label"
->Chapter 13</p
-><h1
-id="definitions"
->Definitions</h1
-><section
-id="def-overview"
-><h2
-><a
-class="header"
-href="#def-overview"
->Overview</a
-></h2
-><p
->Definitions declare new types that can be used throughout a program.
-      Types can have properties, methods, and nested definitions.</p
-></section
-><section
-id="def-functions-operators"
-><h2
-><a
-class="header"
-href="#def-functions-operators"
->Functions, Procedures, and Operators</a
-></h2
-><p
->A routine is introduced by one of three keywords, and that keyword —
-      not the spelling of the name — decides how the routine behaves:</p
-><ul
-><li
-><p
-><em
->function</em
-> declares a pure function: its inputs
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 13. Definitions – The Scaly Programming Language</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="The Scaly Programming Language">
+<link rel="up" href="reference.htm" title="Part III. Language Reference">
+<link rel="prev" href="grammar.htm" title="Chapter 12. Grammar">
+<link rel="next" href="expressions.htm" title="Chapter 14. Expressions">
+<link rel="index" href="index-index.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<a class="portal" href="../">scaly.io</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><a href="reference.htm">Part III. Language Reference</a></li><li><span aria-current="page">Chapter 13. Definitions</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="grammar.htm" title="Chapter 12. Grammar"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.htm" title="Part III. Language Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="expressions.htm" title="Chapter 14. Expressions"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+</header>
+<main id="text">
+<section id="definitions" class="chapter">
+<h1 class="title"><span class="label">Chapter 13. </span>Definitions</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="definitions.htm#def-overview"><span class="label">13.1. </span>Overview</a></li>
+<li class="section"><a href="definitions.htm#def-functions-operators"><span class="label">13.2. </span>Functions, Procedures, and Operators</a></li>
+<li class="section"><a href="definitions.htm#def-extern"><span class="label">13.3. </span>Routines of C and for C</a><ol>
+<li class="section"><a href="definitions.htm#def-library"><span class="label">13.3.1. </span>A library</a></li>
+</ol>
+</li>
+<li class="section"><a href="definitions.htm#category-DEFINITIONS"><span class="label">13.4. </span>Definitions</a><ol>
+<li class="section"><a href="definitions.htm#tests-STRUCTURE-DEFINITIONS"><span class="label">13.4.1. </span>Structure Definitions</a></li>
+<li class="section"><a href="definitions.htm#tests-UNION-DEFINITIONS"><span class="label">13.4.2. </span>Union Definitions</a></li>
+<li class="section"><a href="definitions.htm#tests-FUNCTION-NAMES"><span class="label">13.4.3. </span>Function Names</a></li>
+<li class="section"><a href="definitions.htm#tests-EXTERN-ROUTINES"><span class="label">13.4.4. </span>Routines of C and for C</a></li>
+<li class="section"><a href="definitions.htm#tests-OPERATOR-DEFINITIONS"><span class="label">13.4.5. </span>Operator Definitions</a></li>
+<li class="section"><a href="definitions.htm#tests-LAZY-PARAMETERS"><span class="label">13.4.6. </span>Lazy Parameters</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<section id="def-overview" class="section">
+<h2 class="title"><span class="label">13.1. </span>Overview</h2>
+<p class="para">Definitions declare new types that can be used throughout a program.
+      Types can have properties, methods, and nested definitions.</p>
+</section>
+<section id="def-functions-operators" class="section">
+<h2 class="title"><span class="label">13.2. </span>Functions, Procedures, and Operators</h2>
+<p class="para"><span id="def-functions-operators-indexterm-1" class="indexterm"></span><span id="def-functions-operators-indexterm-2" class="indexterm"></span><span id="def-functions-operators-indexterm-3" class="indexterm"></span><span id="def-functions-operators-indexterm-4" class="indexterm"></span>A routine is introduced by one of three keywords, and that keyword —
+      not the spelling of the name — decides how the routine behaves:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">function</em> declares a pure function: its inputs
           are borrowed and immutable, and it returns a result without side
           effects. A function is applied prefix, by writing its name before a
-          parenthesized argument list.</p
-></li
-><li
-><p
-><em
->procedure</em
-> declares a routine that may mutate
-          its inputs and have side effects (builders, I/O).</p
-></li
-><li
-><p
-><em
->operator</em
-> declares an operator: a pure routine
+          parenthesized argument list.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">procedure</em> <span id="def-functions-operators-indexterm-5" class="indexterm"></span>declares a routine that may mutate
+          its inputs and have side effects (builders, I/O).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">operator</em> declares an operator: a pure routine
           applied infix between its two operands (or prefix, for a unary
-          operator).</p
-></li
-></ul
-><p
->The three identifier forms from the lexical chapter — alphanumeric,
+          operator).</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="def-functions-operators-indexterm-6" class="indexterm"></span>The three identifier forms from the lexical chapter — alphanumeric,
       operator-character, and single-quoted string identifiers — are
       interchangeable as names here. A function may be named with operator
       characters, and an operator may be named with letters or a quoted string;
       what makes one a function and the other an operator is the declaration
-      keyword, never the first character of the name.</p
-><pre
-class="listing"
-><code
->&#13;function 'add seven'(n: int) returns int      ; string-named function
+      keyword, never the first character of the name.</p>
+<pre class="programlisting">
+<code>
+function 'add seven'(n: int) returns int      ; string-named function
     n + 7
 
 function ++(n: int) returns int               ; operator-char-named function
@@ -1490,15 +93,12 @@ let a 'add seven'(35)                          ; applied prefix -&#62; 42
 let b ++(41)                                   ; applied prefix -&#62; 42
 let c ++ 41                                    ; one argument needs no parentheses -&#62; 42
 let c ++ 41                                    ; one argument needs no parentheses -&#62; 42
-    </code
-></pre
-><p
->Operators may be declared at the top level, not only as members of a
-      type. Like functions, they accept any of the three name forms:</p
-><pre
-class="listing"
-><code
->&#13;operator &#60;+&#62;(left: int, right: int) returns int    ; operator-char name
+    </code></pre>
+<p class="para"><span id="def-functions-operators-indexterm-7" class="indexterm"></span>Operators may be declared at the top level, not only as members of a
+      type. Like functions, they accept any of the three name forms:</p>
+<pre class="programlisting">
+<code>
+operator &#60;+&#62;(left: int, right: int) returns int    ; operator-char name
     left + right
 
 operator 'divided by'(left: int, right: int) returns int   ; quoted name
@@ -1506,537 +106,460 @@ operator 'divided by'(left: int, right: int) returns int   ; quoted name
 
 let c 40 &#60;+&#62; 2              ; infix -&#62; 42
 let d 84 'divided by' 2     ; infix -&#62; 42
-    </code
-></pre
-><p
->Built-in arithmetic, comparison, and logical operators carry their
-      usual precedences. A custom operator that no level of the operation
+    </code></pre>
+<p class="para">Built-in arithmetic, comparison, and logical operators carry their
+      usual precedences. <span id="def-functions-operators-indexterm-8" class="indexterm"></span>A custom operator that no level of the operation
       names — a text or single-quoted name, or a symbol such as
-      <code
->==</code
-> — binds most weakly of all, on a level of its own
-      below <code
->||</code
->, so the built-in arithmetic in an expression
+      <code class="literal">==</code> — binds most weakly of all, on a level of its own
+      below <code class="literal">||</code>, so the built-in arithmetic in an expression
       combines before it. For
-      example, given an operator <code
->'minus'</code
-> that subtracts its
+      example, given an operator <code class="literal">'minus'</code> that subtracts its
       right operand from its left,
-      <code
->20 'minus' 3 + 5</code
-> parses as
-      <code
->20 'minus' (3 + 5)</code
-> and yields <code
->12</code
->.</p
-><p
->An operator's right parameter may be declared <code
->lazy</code
->:
+      <code class="literal">20 'minus' 3 + 5</code> parses as
+      <code class="literal">20 'minus' (3 + 5)</code> and yields <code class="literal">12</code>.</p>
+<p class="para"><span id="def-functions-operators-indexterm-9" class="indexterm"></span><span id="def-functions-operators-indexterm-10" class="indexterm"></span><span id="def-functions-operators-indexterm-11" class="indexterm"></span><span id="def-functions-operators-indexterm-12" class="indexterm"></span>An operator's right parameter may be declared <code class="literal">lazy</code>:
       the caller's operand is handed over unevaluated, and the operator's body
       is put in where the operator stands. The standard library declares
-      <code
->and</code
-> and <code
->or</code
-> on
-      <code
->bool</code
-> this way, so the right operand runs only where
-      the left one does not decide:</p
-><pre
-class="listing"
-><code
->&#13;operator and(left: bool, right: lazy bool) returns bool
+      <code class="literal">and</code> and <code class="literal">or</code> on
+      <code class="literal">bool</code> this way, so the right operand runs only where
+      the left one does not decide:</p>
+<pre class="programlisting">
+<code>
+operator and(left: bool, right: lazy bool) returns bool
     if left: right else false
 
 let ok p &#60;&#62; null and p.x = 7   ; p.x is read only where p is there
-    </code
-></pre
-><p
->The right operand is planned where the body puts it, so a null test
-      on the left proves its name for it, as an <code
->if</code
-> proves it
+    </code></pre>
+<p class="para">The right operand is planned where the body puts it, so a null test
+      on the left proves its name for it, as an <code class="literal">if</code> proves it
       for its branch. A free function and a method may declare a lazy
       parameter too: the call is the body put in where it stands, ordinary
       arguments evaluated once in the order they are written, a lazy one
-      where the body names it:</p
-><pre
-class="listing"
-><code
->&#13;function or_else(v: int, fallback: lazy int) returns int
+      where the body names it:</p>
+<pre class="programlisting">
+<code>
+function or_else(v: int, fallback: lazy int) returns int
     if v &#60;&#62; 0: v else fallback
 
 let n or_else(cached, expensive())   ; expensive() runs only where cached is 0
-    </code
-></pre
-></section
-><section
-id="category-DEFINITIONS"
-><h2
-><a
-class="header"
-href="#category-DEFINITIONS"
->Definitions</a
-></h2
-><p
->Definitions declare new types that can be used throughout a program.</p
-><section
-id="tests-STRUCTURE-DEFINITIONS"
-><h3
-><a
-class="header"
-href="#tests-STRUCTURE-DEFINITIONS"
->Structure Definitions</a
-></h3
-><p
->The define keyword creates a new structure type with named properties.</p
-><div
-class="table-wrap"
-><table
-><thead
-><tr
-><th
->Input</th
-><th
->Result</th
-></tr
-></thead
-><tbody
-><tr
-><td
-><pre
-class="listing"
-><code
->define Point(x: int, y: int)
-Point(3, 4)</code
-></pre
-></td
-><td
-><code
->{"_type":"Point","x":3,"y":4}
-        </code
-></td
-></tr
-><tr
-><td
-><pre
-class="listing"
-><code
->define Point(x: int, y: int)
-Point(3, 4).x</code
-></pre
-></td
-><td
-><code
->3
-        </code
-></td
-></tr
-><tr
-><td
-><pre
-class="listing"
-><code
->define Point(x: int, y: int)
+    </code></pre>
+</section>
+<section id="def-extern" class="section">
+<h2 class="title"><span class="label">13.3. </span>Routines of C and for C</h2>
+<p class="para"><span id="ix.croutines" class="indexterm"></span><span id="def-extern-indexterm-2" class="indexterm"></span><span id="def-extern-indexterm-3" class="indexterm"></span>A function or a procedure whose declaration ends in
+      <code class="literal">extern</code> is a C routine. Its symbol is its own name,
+      unmangled, whatever namespace declares it, and it is called the C way:
+      its parameters as they stand, no page of the caller's, nothing thrown.
+      The keyword has two forms, told apart by what follows it on its
+      line.</p>
+<p class="para"><em class="emphasis">Alone</em>, <span id="def-extern-indexterm-4" class="indexterm"></span>it declares a routine that is defined
+      elsewhere — in the C library, or in an object or a library the program
+      is linked with (<code class="literal">extern c, m</code> at the head of a package
+      names libraries). The line ends the declaration:</p>
+<pre class="programlisting">
+<code>
+function abs(n: i32) returns i32 extern
+procedure qsort(mutable base: pointer[void], count: c_size, width: c_size, compare: pointer[void]) extern
+
+let d abs(0 - 42)                              ; 42
+    </code></pre>
+<p class="para">A <code class="literal">procedure</code> declared this way writes exactly the
+      parameters it marks <code class="literal">mutable</code>; a
+      <code class="literal">function</code> says nothing about what it writes.</p>
+<p class="para"><em class="emphasis">With a body</em> <span id="def-extern-indexterm-5" class="indexterm"></span>after it, the routine is defined
+      here and <em class="emphasis">exported</em>: it is the one definition of its
+      name, it stays in the program though nothing there calls it, C code
+      linked with the program may call it by that name, and a WebAssembly
+      module has it among its exports, where its host calls it. The body
+      starts on the line of <code class="literal">extern</code> — one operation, or a
+      block whose opening brace stands there:</p>
+<pre class="programlisting">
+<code>
+function add_seven(n: i32) returns i32 extern n + 7
+
+procedure store_sum(mutable into: pointer[i64], a: i64, b: i64) extern {
+    *into := a + b
+}
+
+let n add_seven(35)                            ; a call from Scaly: 42
+    </code></pre>
+<p class="para">The rule of the line is what keeps the two forms apart: after
+      <code class="literal">extern</code> a line break ends the routine, and the next
+      line is the next statement, as it always was.</p>
+<p class="para">An exported routine is nothing a C caller could not call. It takes
+      and answers numbers and pointers (a record parameter is handed over by
+      its address); its result is no record, which would be built on a
+      caller's page that a C caller does not have; it throws nothing; it is
+      neither generic nor a method, nor private; and only a function or a
+      procedure is exported, no operator and no initializer. The compiler
+      refuses the others. Two exported routines of one program cannot share a
+      name, and none can take the name of a C routine the program is linked
+      with: the linker reports the second definition.</p>
+<p class="para"><span id="def-extern-indexterm-6" class="indexterm"></span><span id="def-extern-indexterm-7" class="indexterm"></span>What an exported routine reads and writes between two calls lives
+      where the program's state lives: a <code class="literal">mutable</code> global
+      keeps its value from call to call, and memory the caller owns is
+      reached through the pointers it hands in.</p>
+<pre class="programlisting">
+<code>
+mutable counter: i32 0
+
+procedure bump(by: i32) returns i32 mutable counter extern {
+    counter := counter + by
+    counter
+}
+    </code></pre>
+<section id="def-library" class="section">
+<h3 class="title"><span class="label">13.3.1. </span>A library</h3>
+<p class="para"><span id="ix.library" class="indexterm"></span><span id="def-library-indexterm-2" class="indexterm"></span><span id="def-library-indexterm-3" class="indexterm"></span>A file that holds such routines and nothing at its top level
+        builds into a <em class="emphasis">library</em> instead of a program:</p>
+<pre class="programlisting">
+<code>
+scaly build --target wasm32-wasip1 --library store.scaly -o store.wasm
+      </code></pre>
+<p class="para">The WebAssembly module this writes has no start of its own. <span id="def-library-indexterm-4" class="indexterm"></span><span id="def-library-indexterm-5" class="indexterm"></span>Its
+        host instantiates it once, calls <code class="literal">_initialize</code>, and
+        then calls the exported routines as often as it likes; the standard
+        library's <code class="filename">web/library.mjs</code> is that host for a
+        web page and for node, beside <code class="filename">web/wasi.mjs</code>, the
+        host of a program. A library is so far built for WebAssembly
+        only. (A package without programs is called a library too
+        (<a class="xref" href="modules.htm#mod-package">Section 16.3</a>): that one is linked into a Scaly
+        program, this one is called by a host that is none.)</p>
+<p class="para"><span id="def-library-indexterm-6" class="indexterm"></span>Nothing starts a library, so it has no program: a statement at
+        its top level is refused, and so is a <code class="literal">main</code>. What
+        should run first stands in an exported routine the host calls
+        first. A file that exports nothing is no library either.</p>
+<p class="para">Every call is a routine like any other: what it builds on its
+        way is given back when it returns, so a host may call a library a
+        thousand times in the memory the largest call took. <span id="def-library-indexterm-7" class="indexterm"></span>What is to stay
+        from call to call stays in the library's globals — a number as it
+        stands, everything else on a page of the library's own, which the
+        end of no routine gives back:</p>
+<pre class="programlisting">
+<code>
+define Notes(var lines: Array[String])
+
+mutable home: pointer[Page] null
+mutable notes: ref[Notes]? null
+
+procedure begin() mutable home, notes extern {
+    if notes &#60;&#62; null
+        return
+    let page Page.allocate_page() as pointer[Page]
+    home := page
+    notes := Notes^page(Array[String]^page())
+}
+
+procedure note(text: pointer[u8], length: i32) returns i32 mutable home, notes extern {
+    let page home
+    notes.lines.add(String^page(text as pointer[const_char], length as size_t))
+    notes.lines.length as i32
+}
+      </code></pre>
+<p class="para">Text crosses as an address and a length. The host's bytes are
+        the host's: it puts them into the module's memory for one call
+        (<code class="literal">put</code> of <code class="filename">library.mjs</code>), and a
+        routine that keeps them copies them, as <code class="literal">note</code>
+        does. The library's stay the library's: a routine answers their
+        address and the host reads them before it calls again. What a call
+        prints is written at once, not when a program would end, so its host
+        has the standard output of each call when that call returns. A call
+        that ends the program — <code class="literal">exit</code>, a panic — ends the
+        instance; the next call is answered by a new one, whose globals are
+        as the source writes them.<span id="def-library-indexterm-8" class="indexterm"></span><span id="def-library-indexterm-9" class="indexterm"></span><span id="def-library-indexterm-10" class="indexterm"></span><span id="def-library-indexterm-11" class="indexterm"></span><span id="def-library-indexterm-12" class="indexterm"></span><span id="def-library-indexterm-13" class="indexterm"></span></p>
+</section>
+</section>
+<section id="category-DEFINITIONS" class="section">
+<h2 class="title"><span class="label">13.4. </span>Definitions</h2>
+<p class="para">Definitions declare new types that can be used throughout a program.</p>
+<section id="tests-STRUCTURE-DEFINITIONS" class="section">
+<h3 class="title"><span class="label">13.4.1. </span>Structure Definitions</h3>
+<p class="para">The define keyword creates a new structure type with named properties.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Input</th>
+<th class="entry" scope="col">Result</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Point(x: int, y: int)
+Point(3, 4)</code></pre>
+</td>
+<td class="entry"><code class="literal">{"_type":"Point","x":3,"y":4}
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Point(x: int, y: int)
+Point(3, 4).x</code></pre>
+</td>
+<td class="entry"><code class="literal">3
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Point(x: int, y: int)
 let p Point(3, 4)
-p.x + p.y</code
-></pre
-></td
-><td
-><code
->7
-        </code
-></td
-></tr
-><tr
-><td
-><pre
-class="listing"
-><code
->define Point(x: int, y: int)
+p.x + p.y</code></pre>
+</td>
+<td class="entry"><code class="literal">7
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Point(x: int, y: int)
 define Rectangle(origin: Point, width: int, height: int)
-Rectangle(Point(0, 0), 10, 5).width</code
-></pre
-></td
-><td
-><code
->10
+Rectangle(Point(0, 0), 10, 5).width</code></pre>
+</td>
+<td class="entry"><code class="literal">10
 
-    </code
-></td
-></tr
-></tbody
-></table
-></div
-></section
-><section
-id="tests-UNION-DEFINITIONS"
-><h3
-><a
-class="header"
-href="#tests-UNION-DEFINITIONS"
->Union Definitions</a
-></h3
-><p
->Unions define types with multiple variants. Each variant can optionally carry a value.</p
-><div
-class="table-wrap"
-><table
-><thead
-><tr
-><th
->Input</th
-><th
->Result</th
-></tr
-></thead
-><tbody
-><tr
-><td
-><pre
-class="listing"
-><code
->define Option union(Some: int, None)
-Some(5)</code
-></pre
-></td
-><td
-><code
->{"_type":"Option","_variant":"Some","value":5}
-        </code
-></td
-></tr
-><tr
-><td
-><pre
-class="listing"
-><code
->define Option union(Some: int, None)
-None</code
-></pre
-></td
-><td
-><code
->{"_type":"Option","_variant":"None"}
-        </code
-></td
-></tr
-><tr
-><td
-><pre
-class="listing"
-><code
->define Result union(Ok: int, Err: String)
-Ok(42)</code
-></pre
-></td
-><td
-><code
->{"_type":"Result","_variant":"Ok","value":42}
-        </code
-></td
-></tr
-><tr
-><td
-><pre
-class="listing"
-><code
->define Result union(Ok: int, Err: String)
-Err("error")</code
-></pre
-></td
-><td
-><code
->{"_type":"Result","_variant":"Err","value":"error"}
-        </code
-></td
-></tr
-><tr
-><td
-><pre
-class="listing"
-><code
->define Option union(Some: int, None)
-Option.Some(5).value</code
-></pre
-></td
-><td
-><code
->5
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-UNION-DEFINITIONS" class="section">
+<h3 class="title"><span class="label">13.4.2. </span>Union Definitions</h3>
+<p class="para">Unions define types with multiple variants. Each variant can optionally carry a value.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Input</th>
+<th class="entry" scope="col">Result</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Option union(Some: int, None)
+Some(5)</code></pre>
+</td>
+<td class="entry"><code class="literal">{"_type":"Option","_variant":"Some","value":5}
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Option union(Some: int, None)
+None</code></pre>
+</td>
+<td class="entry"><code class="literal">{"_type":"Option","_variant":"None"}
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Result union(Ok: int, Err: String)
+Ok(42)</code></pre>
+</td>
+<td class="entry"><code class="literal">{"_type":"Result","_variant":"Ok","value":42}
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Result union(Ok: int, Err: String)
+Err("error")</code></pre>
+</td>
+<td class="entry"><code class="literal">{"_type":"Result","_variant":"Err","value":"error"}
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>define Option union(Some: int, None)
+Option.Some(5).value</code></pre>
+</td>
+<td class="entry"><code class="literal">5
 
-    </code
-></td
-></tr
-></tbody
-></table
-></div
-></section
-><section
-id="tests-FUNCTION-NAMES"
-><h3
-><a
-class="header"
-href="#tests-FUNCTION-NAMES"
->Function Names</a
-></h3
-><p
->A routine's role is set by its declaration keyword, not by how its
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-FUNCTION-NAMES" class="section">
+<h3 class="title"><span class="label">13.4.3. </span>Function Names</h3>
+<p class="para">A routine's role is set by its declaration keyword, not by how its
         name is spelled. A function may be named with ordinary letters, with a
         single-quoted string identifier (which may contain spaces), or with
         operator characters; in every case it is an ordinary function, applied
-        by writing its name before a parenthesized argument.</p
-><div
-class="table-wrap"
-><table
-><thead
-><tr
-><th
->Input</th
-><th
->Result</th
-></tr
-></thead
-><tbody
-><tr
-><td
-><pre
-class="listing"
-><code
->function 'add seven'(n: int) returns int
+        by writing its name before a parenthesized argument.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Input</th>
+<th class="entry" scope="col">Result</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>function 'add seven'(n: int) returns int
     n + 7
-'add seven'(35)</code
-></pre
-></td
-><td
-><code
->42
-        </code
-></td
-></tr
-><tr
-><td
-><pre
-class="listing"
-><code
->function ++(n: int) returns int
+'add seven'(35)</code></pre>
+</td>
+<td class="entry"><code class="literal">42
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>function ++(n: int) returns int
     n + 1
-++(41)</code
-></pre
-></td
-><td
-><code
->42
+++(41)</code></pre>
+</td>
+<td class="entry"><code class="literal">42
 
-    </code
-></td
-></tr
-></tbody
-></table
-></div
-></section
-><section
-id="tests-OPERATOR-DEFINITIONS"
-><h3
-><a
-class="header"
-href="#tests-OPERATOR-DEFINITIONS"
->Operator Definitions</a
-></h3
-><p
->The operator keyword declares an operator, applied infix between
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-EXTERN-ROUTINES" class="section">
+<h3 class="title"><span class="label">13.4.4. </span>Routines of C and for C</h3>
+<p class="para">A routine that ends in extern is a C routine: known by its own
+        name, unmangled, and called the C way. Alone, the keyword declares one
+        that is defined elsewhere, in the C library or in an object the program
+        is linked with. With a body after it on its line, the routine is
+        defined here and exported: C code may call it by name, and a
+        WebAssembly module has it among its exports. A call from Scaly looks
+        the same either way.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Input</th>
+<th class="entry" scope="col">Result</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>function abs(n: i32) returns i32 extern
+abs(0 - 42)</code></pre>
+</td>
+<td class="entry"><code class="literal">42
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>function add_seven(n: i32) returns i32 extern n + 7
+add_seven(35)</code></pre>
+</td>
+<td class="entry"><code class="literal">42
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>function area(w: i32, h: i32) returns i32 extern {
+    w * h
+}
+area(6, 7)</code></pre>
+</td>
+<td class="entry"><code class="literal">42
+
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-OPERATOR-DEFINITIONS" class="section">
+<h3 class="title"><span class="label">13.4.5. </span>Operator Definitions</h3>
+<p class="para">The operator keyword declares an operator, applied infix between
         its two operands. Like functions, operators may be named with operator
         characters or with a text or single-quoted name. Operators may be
         declared at the top level, not only inside a type. An operator that no
         level of the operation names, a text-named one among them, binds more
-        weakly than every level, so the arithmetic combines first.</p
-><div
-class="table-wrap"
-><table
-><thead
-><tr
-><th
->Input</th
-><th
->Result</th
-></tr
-></thead
-><tbody
-><tr
-><td
-><pre
-class="listing"
-><code
->operator &#60;+&#62;(left: int, right: int) returns int
+        weakly than every level, so the arithmetic combines first.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Input</th>
+<th class="entry" scope="col">Result</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>operator &#60;+&#62;(left: int, right: int) returns int
     left + right
-40 &#60;+&#62; 2</code
-></pre
-></td
-><td
-><code
->42
-        </code
-></td
-></tr
-><tr
-><td
-><pre
-class="listing"
-><code
->operator 'plus'(left: int, right: int) returns int
+40 &#60;+&#62; 2</code></pre>
+</td>
+<td class="entry"><code class="literal">42
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>operator 'plus'(left: int, right: int) returns int
     left + right
-40 'plus' 2</code
-></pre
-></td
-><td
-><code
->42
-        </code
-></td
-></tr
-><tr
-><td
-><pre
-class="listing"
-><code
->operator 'divided by'(left: int, right: int) returns int
+40 'plus' 2</code></pre>
+</td>
+<td class="entry"><code class="literal">42
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>operator 'divided by'(left: int, right: int) returns int
     left / right
-84 'divided by' 2</code
-></pre
-></td
-><td
-><code
->42
-        </code
-></td
-></tr
-><tr
-><td
-><pre
-class="listing"
-><code
->operator 'minus'(left: int, right: int) returns int
+84 'divided by' 2</code></pre>
+</td>
+<td class="entry"><code class="literal">42
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>operator 'minus'(left: int, right: int) returns int
     left - right
-20 'minus' 3 + 5</code
-></pre
-></td
-><td
-><code
->12
+20 'minus' 3 + 5</code></pre>
+</td>
+<td class="entry"><code class="literal">12
 
-    </code
-></td
-></tr
-></tbody
-></table
-></div
-></section
-><section
-id="tests-LAZY-PARAMETERS"
-><h3
-><a
-class="header"
-href="#tests-LAZY-PARAMETERS"
->Lazy Parameters</a
-></h3
-><p
->A parameter declared <code
->lazy</code
-> before its type receives its argument
+    </code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="tests-LAZY-PARAMETERS" class="section">
+<h3 class="title"><span class="label">13.4.6. </span>Lazy Parameters</h3>
+<p class="para">A parameter declared <code class="literal">lazy</code> before its type receives its argument
         unevaluated: the routine's body is put in where the call stands, and
         the argument runs where the body names it, and only there. This is how
-        the standard library declares <code
->and</code
-> and <code
->or</code
->, and it works for an ordinary
-        function as well.</p
-><div
-class="table-wrap"
-><table
-><thead
-><tr
-><th
->Input</th
-><th
->Result</th
-></tr
-></thead
-><tbody
-><tr
-><td
-><pre
-class="listing"
-><code
->function or_else(v: int, fallback: lazy int) returns int
+        the standard library declares <code class="literal">and</code> and <code class="literal">or</code>, and it works for an ordinary
+        function as well.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-none">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Input</th>
+<th class="entry" scope="col">Result</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>function or_else(v: int, fallback: lazy int) returns int
     if v &#60;&#62; 0: v else fallback
 procedure loud() returns int
 {
     print "evaluated"
     7
 }
-or_else(5, loud())</code
-></pre
-></td
-><td
-><code
->5
-        </code
-></td
-></tr
-><tr
-><td
-><pre
-class="listing"
-><code
->function or_else(v: int, fallback: lazy int) returns int
+or_else(5, loud())</code></pre>
+</td>
+<td class="entry"><code class="literal">5
+        </code></td>
+</tr>
+<tr class="row"><td class="entry"><pre class="programlisting">
+<code>function or_else(v: int, fallback: lazy int) returns int
     if v &#60;&#62; 0: v else fallback
-or_else(0, 6 * 7)</code
-></pre
-></td
-><td
-><code
->42
-</code
-></td
-></tr
-></tbody
-></table
-></div
-></section
-></section
-></article
-><nav
-class="pager"
-aria-label="Chapters"
-><a
-class="prev"
-rel="prev"
-href="grammar.htm"
-><span
-class="pager-label"
->Previous</span
-><span
-class="pager-title"
->Grammar</span
-></a
-><a
-class="next"
-rel="next"
-href="expressions.htm"
-><span
-class="pager-label"
->Next</span
-><span
-class="pager-title"
->Expressions</span
-></a
-></nav
-></main
-></div
-></body
-></html
->
+or_else(0, 6 * 7)</code></pre>
+</td>
+<td class="entry"><code class="literal">42
+</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="grammar.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 12. Grammar</span></a><a rel="next" class="next" href="expressions.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 14. Expressions</span></a></nav>
+</footer>
+</body>
+</html>

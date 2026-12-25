@@ -1,6 +1,6 @@
 Latin Modern Roman 10, version 2.004: lmroman10-regular.otf,
 lmroman10-italic.otf, lmroman10-bold.otf and lmroman10-bolditalic.otf, the
-text font of the PDF of Machine Learning with Scaly (docs/ml-pdf.sh), taken
+text font of the PDFs of Scaly's books (docs/books.sh), taken
 unchanged from lm2.004otf.zip of the GUST e-foundry
 (https://www.gust.org.pl/projects/e-foundry/latin-modern).
 

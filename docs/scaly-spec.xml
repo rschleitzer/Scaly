@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE book SYSTEM "docbook.dtd" [
+<!DOCTYPE book PUBLIC "-//dazy//DTD DocBook V5.2.1-Based Variant dazy V1.0//EN" "docbook/dazy.dtd" [
   <!ENTITY introduction SYSTEM "scaly/chapters/introduction.xml">
   <!ENTITY tutorial SYSTEM "scaly/chapters/tutorial.xml">
   <!ENTITY scaling-why SYSTEM "scaly/chapters/scaling-why.xml">
@@ -26,8 +26,15 @@
   <!ENTITY appendix-bootstrap SYSTEM "scaly/chapters/appendix-bootstrap.xml">
   <!ENTITY appendix-heritage SYSTEM "scaly/chapters/appendix-heritage.xml">
 ]>
-<book xmlns="http://docbook.org/ns/docbook" version="5.0">
+<book xmlns="http://docbook.org/ns/docbook" version="5.0" xml:id="scaly-spec">
   <title>The Scaly Programming Language</title>
+  <info>
+    <abstract>
+      <para>The language in three parts: a first program, how a program
+        scales, and the reference of what a program says and what it
+        means, down to the grammar.</para>
+    </abstract>
+  </info>
 
   <part xml:id="first-steps">
     <title>First Steps</title>
@@ -62,4 +69,5 @@
   &appendix-bootstrap;
   &appendix-heritage;
 
+  <index xml:id="index"/>
 </book>

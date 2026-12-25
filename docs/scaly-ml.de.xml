@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE book SYSTEM "docbook.dtd" [
+<!DOCTYPE book PUBLIC "-//dazy//DTD DocBook V5.2.1-Based Variant dazy V1.0//EN" "docbook/dazy.dtd" [
   <!ENTITY why SYSTEM "ml/de/why.xml">
   <!ENTITY field SYSTEM "ml/de/field.xml">
   <!ENTITY matrices SYSTEM "ml/de/matrices.xml">
@@ -9,7 +9,7 @@
 <!-- Machine Learning with Scaly in German (scaly-ml.xml says the rest).
      Every chapter and section has the id of its English twin, and the
      programs are the English ones, character for character. -->
-<book xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:mml="http://www.w3.org/1998/Math/MathML" version="5.0" xml:lang="de">
+<book xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:mml="http://www.w3.org/1998/Math/MathML" version="5.0" xml:id="scaly-ml" xml:lang="de">
   <title>Maschinelles Lernen mit Scaly</title>
   <info>
     <abstract>
@@ -23,4 +23,5 @@
 &matrices;
 &tape;
 &digits;
+  <index xml:id="index"/>
 </book>

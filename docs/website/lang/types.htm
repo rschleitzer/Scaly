@@ -1,1593 +1,166 @@
 <!DOCTYPE html>
-<html
-lang="en"
-><head
-><meta
-charset="utf-8"><meta
-name="viewport"
-content="width=device-width, initial-scale=1"><title
->Type System - The Scaly Programming Language</title
-><meta
-name="color-scheme"
-content="light dark"><link
-rel="stylesheet"
-href="../fonts/fonts.css"><link
-rel="stylesheet"
-href="book.css"><link
-rel="icon"
-href="../favicon.svg"
-type="image/svg+xml"><link
-rel="icon"
-href="../favicon.ico"
-sizes="16x16 32x32"><link
-rel="apple-touch-icon"
-href="../apple-touch-icon.png"><script
-src="theme.js"
-></script
-><script
-src="words.js"
-defer="defer"
-></script
-><script
-src="searchindex.js"
-defer="defer"
-></script
-><script
-src="runnable.js"
-defer="defer"
-></script
-><script
-src="runnable.js"
-defer="defer"
-></script
-><script
-src="book.js"
-defer="defer"
-></script
-></head
-><body
-><nav
-class="sidebar"
-id="sidebar"
-aria-label="Contents"
-><a
-class="sidebar-title"
-href="index.html"
->The Scaly Programming Language</a
-><ol
-class="toc"
-><li
-class="division"
-><span
-class="division-label"
->Part I</span
->First Steps</li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="introduction.htm"
-><span
-class="num"
->1.</span
->Introduction</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="introduction.htm#intro-overview"
-><span
-class="num"
->1.1</span
->Overview</a
-></li
-><li
-><a
-href="introduction.htm#intro-change"
-><span
-class="num"
->1.2</span
->A Language Still Changing</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="tutorial.htm"
-><span
-class="num"
->2.</span
->Tutorial</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="tutorial.htm#tut-getting-started"
-><span
-class="num"
->2.1</span
->Getting Started</a
-></li
-><li
-><a
-href="tutorial.htm#tut-vscode"
-><span
-class="num"
->2.2</span
->Using Scaly with Visual Studio Code on macOS and Linux</a
-></li
-><li
-><a
-href="tutorial.htm#tut-windows"
-><span
-class="num"
->2.3</span
->Scaly on Windows</a
-></li
-><li
-><a
-href="tutorial.htm#tut-tour"
-><span
-class="num"
->2.4</span
->A Tour of Scaly</a
-></li
-><li
-><a
-href="tutorial.htm#tut-together"
-><span
-class="num"
->2.5</span
->Putting It Together</a
-></li
-></ol
-></li
-><li
-class="division"
-><span
-class="division-label"
->Part II</span
->Scaling</li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-why.htm"
-><span
-class="num"
->3.</span
->Why Scaly Can Scale</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-why.htm#scaling-why-overview"
-><span
-class="num"
->3.1</span
->Two Rounds at Once</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-functions"
-><span
-class="num"
->3.2</span
->Functions Read, Procedures Write</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-mutable"
-><span
-class="num"
->3.3</span
->A Procedure Says What It Writes</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-regions"
-><span
-class="num"
->3.4</span
->Memory That Is Not Shared</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-same"
-><span
-class="num"
->3.5</span
->The Same Program on One Core</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-loops.htm"
-><span
-class="num"
->4.</span
->Loops on All Cores</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-loops.htm#scaling-loops-overview"
-><span
-class="num"
->4.1</span
->A Plain for</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-round"
-><span
-class="num"
->4.2</span
->What a Round May Do</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-order"
-><span
-class="num"
->4.3</span
->What Keeps a Loop in Order</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-reductions"
-><span
-class="num"
->4.4</span
->Sums, Products and the Largest</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-kept"
-><span
-class="num"
->4.5</span
->Values a Round Keeps</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-when"
-><span
-class="num"
->4.6</span
->When the Cores Are Worth It</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-forks.htm"
-><span
-class="num"
->5.</span
->Recursion That Forks</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-forks.htm#scaling-forks-overview"
-><span
-class="num"
->5.1</span
->Two Calls at Once</a
-></li
-><li
-><a
-href="scaling-forks.htm#scaling-forks-shape"
-><span
-class="num"
->5.2</span
->What Forks</a
-></li
-><li
-><a
-href="scaling-forks.htm#scaling-forks-when"
-><span
-class="num"
->5.3</span
->Forks Nobody Waits For</a
-></li
-><li
-><a
-href="scaling-forks.htm#scaling-forks-uneven"
-><span
-class="num"
->5.4</span
->An Uneven Tree</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-lanes.htm"
-><span
-class="num"
->6.</span
->Lanes</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-overview"
-><span
-class="num"
->6.1</span
->Four Numbers in One</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-masks"
-><span
-class="num"
->6.2</span
->Masks</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-memory"
-><span
-class="num"
->6.3</span
->Lanes from Memory</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-mandelbrot"
-><span
-class="num"
->6.4</span
->Mandelbrot, Eight Points at a Time</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-cores"
-><span
-class="num"
->6.5</span
->Lanes and Cores</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-connections.htm"
-><span
-class="num"
->7.</span
->Many Connections</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-connections.htm#scaling-connections-overview"
-><span
-class="num"
->7.1</span
->Waiting Is Not Working</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-server"
-><span
-class="num"
->7.2</span
->A Server</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-colorless"
-><span
-class="num"
->7.3</span
->The Same Calls Everywhere</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-cores"
-><span
-class="num"
->7.4</span
->One Scheduler per Core</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-memory"
-><span
-class="num"
->7.5</span
->A Region per Connection</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-gpu.htm"
-><span
-class="num"
->8.</span
->The Graphics Card</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-overview"
-><span
-class="num"
->8.1</span
->Thousands of Small Cores</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-kernel"
-><span
-class="num"
->8.2</span
->What a Card Can Run</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-exact"
-><span
-class="num"
->8.3</span
->The Same Numbers</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-where"
-><span
-class="num"
->8.4</span
->Where a Loop Runs</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-numbers"
-><span
-class="num"
->8.5</span
->The Numbers a Card Computes</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-machines.htm"
-><span
-class="num"
->9.</span
->More Than One Machine</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-machines.htm#scaling-machines-overview"
-><span
-class="num"
->9.1</span
->Where Memory Ends</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-for"
-><span
-class="num"
->9.2</span
->A for over Machines</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-nodes"
-><span
-class="num"
->9.3</span
->Nodes and Channels</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-messages"
-><span
-class="num"
->9.4</span
->A Message Is a Region</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-build"
-><span
-class="num"
->9.5</span
->One Program, One Build</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-bits"
-><span
-class="num"
->9.6</span
->The Same Bits on Every Processor</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-failure"
-><span
-class="num"
->9.7</span
->When a Node Fails</a
-></li
-></ol
-></li
-><li
-class="division"
-><span
-class="division-label"
->Part III</span
->Language Reference</li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="lexical.htm"
-><span
-class="num"
->10.</span
->Lexical Structure</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="lexical.htm#lex-overview"
-><span
-class="num"
->10.1</span
->Overview</a
-></li
-><li
-><a
-href="lexical.htm#lex-whitespace"
-><span
-class="num"
->10.2</span
->Whitespace and Line Breaks</a
-></li
-><li
-><a
-href="lexical.htm#lex-comments"
-><span
-class="num"
->10.3</span
->Comments</a
-></li
-><li
-><a
-href="lexical.htm#lex-literals"
-><span
-class="num"
->10.4</span
->Literals</a
-></li
-><li
-><a
-href="lexical.htm#lex-operators"
-><span
-class="num"
->10.5</span
->Operators and Special Symbols</a
-></li
-><li
-><a
-href="lexical.htm#lex-identifiers"
-><span
-class="num"
->10.6</span
->Identifiers</a
-></li
-></ol
-></li
-><li
-class="part current open"
-><div
-class="part-row"
-><a
-href="types.htm"
-aria-current="page"
-><span
-class="num"
->11.</span
->Type System</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="types.htm#types-overview"
-><span
-class="num"
->11.1</span
->Overview</a
-></li
-><li
-><a
-href="types.htm#types-intrinsic"
-><span
-class="num"
->11.2</span
->Intrinsic Types (Future Direction)</a
-></li
-><li
-><a
-href="types.htm#types-aliases"
-><span
-class="num"
->11.3</span
->Type Aliases (Future Direction)</a
-></li
-><li
-><a
-href="types.htm#types-prelude"
-><span
-class="num"
->11.4</span
->Backend Preludes (Future Direction)</a
-></li
-><li
-><a
-href="types.htm#types-literals"
-><span
-class="num"
->11.5</span
->Literal Type Inference</a
-></li
-><li
-><a
-href="types.htm#types-tuples"
-><span
-class="num"
->11.6</span
->Tuples and the Empty Tuple</a
-></li
-><li
-><a
-href="types.htm#types-references"
-><span
-class="num"
->11.7</span
->References</a
-></li
-><li
-><a
-href="types.htm#types-parameters"
-><span
-class="num"
->11.8</span
->Parameter Passing</a
-></li
-><li
-><a
-href="types.htm#types-constructors"
-><span
-class="num"
->11.9</span
->Constructors</a
-></li
-><li
-><a
-href="types.htm#types-closures"
-><span
-class="num"
->11.10</span
->Lambdas and Closures</a
-></li
-><li
-><a
-href="types.htm#types-errors"
-><span
-class="num"
->11.11</span
->Error Handling</a
-></li
-><li
-><a
-href="types.htm#types-unions"
-><span
-class="num"
->11.12</span
->Union Types</a
-></li
-><li
-><a
-href="types.htm#types-generics"
-><span
-class="num"
->11.13</span
->Generics</a
-></li
-><li
-><a
-href="types.htm#types-lifetimes"
-><span
-class="num"
->11.14</span
->Lifetimes and Memory Regions</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="grammar.htm"
-><span
-class="num"
->12.</span
->Grammar</a
-></div
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="definitions.htm"
-><span
-class="num"
->13.</span
->Definitions</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="definitions.htm#def-overview"
-><span
-class="num"
->13.1</span
->Overview</a
-></li
-><li
-><a
-href="definitions.htm#def-functions-operators"
-><span
-class="num"
->13.2</span
->Functions, Procedures, and Operators</a
-></li
-><li
-><a
-href="definitions.htm#category-DEFINITIONS"
-><span
-class="num"
->13.3</span
->Definitions</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="expressions.htm"
-><span
-class="num"
->14.</span
->Expressions</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="expressions.htm#expr-overview"
-><span
-class="num"
->14.1</span
->Overview</a
-></li
-><li
-><a
-href="expressions.htm#category-LITERALS"
-><span
-class="num"
->14.2</span
->Literals</a
-></li
-><li
-><a
-href="expressions.htm#category-OPERATIONS"
-><span
-class="num"
->14.3</span
->Operations</a
-></li
-><li
-><a
-href="expressions.htm#category-TUPLES"
-><span
-class="num"
->14.4</span
->Tuples and Function Values</a
-></li
-><li
-><a
-href="expressions.htm#category-COMPARISON-OPERATORS"
-><span
-class="num"
->14.5</span
->Comparison Operators</a
-></li
-><li
-><a
-href="expressions.htm#category-BOOLEAN-OPERATORS"
-><span
-class="num"
->14.6</span
->Boolean Operators</a
-></li
-><li
-><a
-href="expressions.htm#category-BITWISE-OPERATORS"
-><span
-class="num"
->14.7</span
->Bitwise Operators</a
-></li
-><li
-><a
-href="expressions.htm#category-LAMBDAS"
-><span
-class="num"
->14.8</span
->Lambdas</a
-></li
-><li
-><a
-href="expressions.htm#category-CHOOSE-EXPRESSIONS"
-><span
-class="num"
->14.9</span
->Choose Expressions</a
-></li
-><li
-><a
-href="expressions.htm#category-OPTIONAL-TYPES"
-><span
-class="num"
->14.10</span
->Optional Types</a
-></li
-><li
-><a
-href="expressions.htm#category-VARIANT-CONSTRUCTION"
-><span
-class="num"
->14.11</span
->Variant Construction</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="controlflow.htm"
-><span
-class="num"
->15.</span
->Control Flow</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="controlflow.htm#cf-overview"
-><span
-class="num"
->15.1</span
->Overview</a
-></li
-><li
-><a
-href="controlflow.htm#category-IF-EXPRESSIONS"
-><span
-class="num"
->15.2</span
->If Expressions</a
-></li
-><li
-><a
-href="controlflow.htm#category-WHILE-LOOPS"
-><span
-class="num"
->15.3</span
->While Loops</a
-></li
-><li
-><a
-href="controlflow.htm#category-FOR-LOOPS"
-><span
-class="num"
->15.4</span
->For Loops</a
-></li
-><li
-><a
-href="controlflow.htm#category-BREAK-CONTINUE"
-><span
-class="num"
->15.5</span
->Break and Continue</a
-></li
-><li
-><a
-href="controlflow.htm#category-REPEAT-LOOPS"
-><span
-class="num"
->15.6</span
->Repeat Loops</a
-></li
-><li
-><a
-href="controlflow.htm#category-VAR-SET"
-><span
-class="num"
->15.7</span
->Mutable Variables</a
-></li
-><li
-><a
-href="controlflow.htm#cf-match"
-><span
-class="num"
->15.8</span
->Match</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="modules.htm"
-><span
-class="num"
->16.</span
->Modules and Packages</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="modules.htm#mod-overview"
-><span
-class="num"
->16.1</span
->Overview</a
-></li
-><li
-><a
-href="modules.htm#mod-module"
-><span
-class="num"
->16.2</span
->Modules</a
-></li
-><li
-><a
-href="modules.htm#mod-package"
-><span
-class="num"
->16.3</span
->Packages</a
-></li
-><li
-><a
-href="modules.htm#mod-use"
-><span
-class="num"
->16.4</span
->Imports and Visibility</a
-></li
-></ol
-></li
-><li
-class="division"
->Appendices</li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="tools.htm"
-><span
-class="num"
->A.</span
->The Tools</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="tools.htm#tools-install"
-><span
-class="num"
->A.1</span
->Installation</a
-></li
-><li
-><a
-href="tools.htm#tools-scaly"
-><span
-class="num"
->A.2</span
->scaly</a
-></li
-><li
-><a
-href="tools.htm#tools-scalyc"
-><span
-class="num"
->A.3</span
->scalyc</a
-></li
-><li
-><a
-href="tools.htm#tools-scalyls"
-><span
-class="num"
->A.4</span
->scalyls</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="stdlib.htm"
-><span
-class="num"
->B.</span
->Standard Library and Packages</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="stdlib.htm#stdlib-overview"
-><span
-class="num"
->B.1</span
->The Standard Library</a
-></li
-><li
-><a
-href="stdlib.htm#stdlib-packages"
-><span
-class="num"
->B.2</span
->Packages Beside It</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="appendix-bootstrap.htm"
-><span
-class="num"
->C.</span
->Bootstrap History and the Seed</a
-></div
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="appendix-heritage.htm"
-><span
-class="num"
->D.</span
->On the Shoulders of Giants</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="appendix-heritage.htm#heritage-lexical"
-><span
-class="num"
->D.1</span
->The Text of a Program</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-bindings"
-><span
-class="num"
->D.2</span
->Names and Values</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-control"
-><span
-class="num"
->D.3</span
->Control Flow</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-types"
-><span
-class="num"
->D.4</span
->Types and Definitions</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-memory"
-><span
-class="num"
->D.5</span
->Memory</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-scaling"
-><span
-class="num"
->D.6</span
->Self-Scaling</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-modules"
-><span
-class="num"
->D.7</span
->Modules and Packages</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-cql"
-><span
-class="num"
->D.8</span
->An Unexpected Ancestor</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-own"
-><span
-class="num"
->D.9</span
->And What Is Scaly's Own?</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-implementation"
-><span
-class="num"
->D.10</span
->The Implementation</a
-></li
-></ol
-></li
-></ol
-></nav
-><div
-class="scrim"
-id="scrim"
-></div
-><div
-class="page"
-><header
-class="topbar"
-><div
-class="topbar-tools"
-><button
-id="toggle-sidebar"
-class="icon"
-type="button"
-aria-label="Contents"
-title="Contents"
-><svg
-viewBox="0 0 24 24"
-width="20"
-height="20"
-aria-hidden="true"
-><path
-d="M3 6h18M3 12h18M3 18h18"
-></path
-></svg
-></button
-><button
-id="toggle-theme"
-class="icon"
-type="button"
-aria-label="Theme"
-title="Theme"
-><svg
-viewBox="0 0 24 24"
-width="20"
-height="20"
-aria-hidden="true"
-><path
-d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"
-></path
-></svg
-></button
-><button
-id="toggle-search"
-class="icon"
-type="button"
-aria-label="Search (S)"
-title="Search (S)"
-><svg
-viewBox="0 0 24 24"
-width="20"
-height="20"
-aria-hidden="true"
-><path
-d="M10.5 3a7.5 7.5 0 1 0 4.6 13.4l4.7 4.7 1.4-1.4-4.7-4.7A7.5 7.5 0 0 0 10.5 3zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z"
-></path
-></svg
-></button
-></div
-><a
-class="topbar-title"
-href="index.html"
->The Scaly Programming Language</a
-><nav
-class="topbar-links"
-aria-label="Elsewhere"
-><a
-href="../play/tour.html"
->Tour</a
-><a
-href="scaly-spec.pdf"
->PDF</a
-><a
-href="https://github.com/rschleitzer/Scaly"
->GitHub</a
-><a
-href="../"
->scaly.io</a
-></nav
-></header
-><div
-class="search"
-id="search"
-hidden="hidden"
-><input
-type="search"
-id="search-input"
-placeholder="Search the book"
-aria-label="Search the book"
-autocomplete="off"
-spellcheck="false"><p
-class="search-summary"
-id="search-summary"
-></p
-><ol
-class="search-results"
-id="search-results"
-></ol
-></div
-><main
-class="content"
-id="content"
-><article
-><p
-class="part-label"
->Chapter 11</p
-><h1
-id="types"
->Type System</h1
-><section
-id="types-overview"
-><h2
-><a
-class="header"
-href="#types-overview"
->Overview</a
-></h2
-><p
->Scaly currently recognizes a fixed set of primitive types — integers,
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 11. Type System – The Scaly Programming Language</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="The Scaly Programming Language">
+<link rel="up" href="reference.htm" title="Part III. Language Reference">
+<link rel="prev" href="lexical.htm" title="Chapter 10. Lexical Structure">
+<link rel="next" href="grammar.htm" title="Chapter 12. Grammar">
+<link rel="index" href="index-index.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<a class="portal" href="../">scaly.io</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><a href="reference.htm">Part III. Language Reference</a></li><li><span aria-current="page">Chapter 11. Type System</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="lexical.htm" title="Chapter 10. Lexical Structure"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.htm" title="Part III. Language Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="grammar.htm" title="Chapter 12. Grammar"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+</header>
+<main id="text">
+<section id="types" class="chapter">
+<h1 class="title"><span class="label">Chapter 11. </span>Type System</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="types.htm#types-overview"><span class="label">11.1. </span>Overview</a></li>
+<li class="section"><a href="types.htm#types-intrinsic"><span class="label">11.2. </span>Intrinsic Types (Future Direction)</a></li>
+<li class="section"><a href="types.htm#types-aliases"><span class="label">11.3. </span>Type Aliases (Future Direction)</a></li>
+<li class="section"><a href="types.htm#types-prelude"><span class="label">11.4. </span>Backend Preludes (Future Direction)</a></li>
+<li class="section"><a href="types.htm#types-literals"><span class="label">11.5. </span>Literal Type Inference</a></li>
+<li class="section"><a href="types.htm#types-tuples"><span class="label">11.6. </span>Tuples and the Empty Tuple</a></li>
+<li class="section"><a href="types.htm#types-references"><span class="label">11.7. </span>References</a><ol>
+<li class="section"><a href="types.htm#types-pointers"><span class="label">11.7.1. </span>Low-Level Pointers</a></li>
+<li class="section"><a href="types.htm#types-option"><span class="label">11.7.2. </span>Nullable Values</a></li>
+</ol>
+</li>
+<li class="section"><a href="types.htm#types-parameters"><span class="label">11.8. </span>Parameter Passing</a><ol>
+<li class="section"><a href="types.htm#types-params-implementation"><span class="label">11.8.1. </span>Implementation</a></li>
+<li class="section"><a href="types.htm#types-params-mutation"><span class="label">11.8.2. </span>Mutation via Procedures</a></li>
+</ol>
+</li>
+<li class="section"><a href="types.htm#types-constructors"><span class="label">11.9. </span>Constructors</a><ol>
+<li class="section"><a href="types.htm#types-constructors-implicit"><span class="label">11.9.1. </span>Implicit Constructors</a></li>
+<li class="section"><a href="types.htm#types-constructors-explicit"><span class="label">11.9.2. </span>Explicit Constructors</a></li>
+<li class="section"><a href="types.htm#types-constructors-this"><span class="label">11.9.3. </span>The <code class="literal">this</code> Prefix</a></li>
+<li class="section"><a href="types.htm#types-constructors-complete"><span class="label">11.9.4. </span>Complete Initialization</a></li>
+<li class="section"><a href="types.htm#types-constructors-return"><span class="label">11.9.5. </span>Constructor Return</a></li>
+<li class="section"><a href="types.htm#types-constructors-allocating"><span class="label">11.9.6. </span>Types That Allocate</a></li>
+</ol>
+</li>
+<li class="section"><a href="types.htm#types-closures"><span class="label">11.10. </span>Lambdas and Closures</a><ol>
+<li class="section"><a href="types.htm#types-closures-capture"><span class="label">11.10.1. </span>Capturing Variables</a></li>
+<li class="section"><a href="types.htm#types-closures-delegates"><span class="label">11.10.2. </span>Function Types: Delegates</a></li>
+<li class="section"><a href="types.htm#types-closures-lifetime"><span class="label">11.10.3. </span>Closure Lifetime</a></li>
+<li class="section"><a href="types.htm#types-closures-impl"><span class="label">11.10.4. </span>Implementation</a></li>
+</ol>
+</li>
+<li class="section"><a href="types.htm#types-errors"><span class="label">11.11. </span>Error Handling</a><ol>
+<li class="section"><a href="types.htm#types-errors-throws"><span class="label">11.11.1. </span>The <code class="literal">throws</code> Clause</a></li>
+<li class="section"><a href="types.htm#types-errors-single"><span class="label">11.11.2. </span>Single Error Type</a></li>
+<li class="section"><a href="types.htm#types-errors-try"><span class="label">11.11.3. </span>The <code class="literal">try</code>/<code class="literal">when</code> Pattern</a></li>
+<li class="section"><a href="types.htm#types-errors-propagate"><span class="label">11.11.4. </span>Error Propagation</a></li>
+<li class="section"><a href="types.htm#types-errors-lifetime"><span class="label">11.11.5. </span>Error Lifetime</a></li>
+</ol>
+</li>
+<li class="section"><a href="types.htm#types-unions"><span class="label">11.12. </span>Union Types</a><ol>
+<li class="section"><a href="types.htm#types-unions-layout"><span class="label">11.12.1. </span>Memory Layout</a></li>
+<li class="section"><a href="types.htm#types-unions-choose"><span class="label">11.12.2. </span>Pattern Matching with <code class="literal">choose</code></a></li>
+<li class="section"><a href="types.htm#types-unions-option"><span class="label">11.12.3. </span>Option Type</a></li>
+<li class="section"><a href="types.htm#types-unions-optimization"><span class="label">11.12.4. </span>Option Optimization</a></li>
+</ol>
+</li>
+<li class="section"><a href="types.htm#types-generics"><span class="label">11.13. </span>Generics</a><ol>
+<li class="section"><a href="types.htm#types-generics-mono"><span class="label">11.13.1. </span>Monomorphization</a></li>
+<li class="section"><a href="types.htm#types-generics-mangling"><span class="label">11.13.2. </span>Name Mangling</a></li>
+</ol>
+</li>
+<li class="section"><a href="types.htm#types-lifetimes"><span class="label">11.14. </span>Lifetimes and Memory Regions</a><ol>
+<li class="section"><a href="types.htm#types-lifetime-inference"><span class="label">11.14.1. </span>Allocation Is Inferred</a></li>
+<li class="section"><a href="types.htm#types-escape"><span class="label">11.14.2. </span>Escape Checking</a></li>
+<li class="section"><a href="types.htm#types-lifetime-explicit"><span class="label">11.14.3. </span>Explicit Lifetime Suffixes</a></li>
+<li class="section"><a href="types.htm#types-lifetime-byvalue"><span class="label">11.14.4. </span>By-Value Returns</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<section id="types-overview" class="section">
+<h2 class="title"><span class="label">11.1. </span>Overview</h2>
+<p class="para"><span id="types-overview-indexterm-1" class="indexterm"></span><span id="types-overview-indexterm-2" class="indexterm"></span>Scaly currently recognizes a fixed set of primitive types — integers,
       floats, booleans, and pointer types — which the LLVM-based emitter maps to
       the corresponding LLVM types. A possible future direction, described in the
       following sections, is to make the type system fully backend-agnostic, with
       even the primitive types supplied by a backend-specific prelude rather than
-      built into the compiler.</p
-></section
-><section
-id="types-intrinsic"
-><h2
-><a
-class="header"
-href="#types-intrinsic"
->Intrinsic Types (Future Direction)</a
-></h2
-><aside
-class="note"
-><p
-class="note-title"
->Note</p
-><p
->The mechanism described in this section and the two that follow
-        (<em
->Type Aliases</em
-> and <em
->Backend Preludes</em
->)
+      built into the compiler.</p>
+</section>
+<section id="types-intrinsic" class="section">
+<h2 class="title"><span class="label">11.2. </span>Intrinsic Types (Future Direction)</h2>
+<aside class="note" role="note">
+<p class="title">Note</p>
+<p class="para">The mechanism described in this section and the two that follow
+        (<em class="emphasis">Type Aliases</em> and <em class="emphasis">Backend Preludes</em>)
         is a planned design, not current behavior. Today the compiler knows its
-        primitive types directly and targets LLVM only.</p
-></aside
-><p
->An <em
->intrinsic type</em
-> is a type whose implementation is
+        primitive types directly and targets LLVM only.</p>
+</aside>
+<p class="para"><span id="types-intrinsic-indexterm-1" class="indexterm"></span>An <em class="emphasis">intrinsic type</em> is a type whose implementation is
       provided by the backend, not by Scaly code. Under this design, intrinsic
-      types would be declared using the <code
->intrinsic</code
-> keyword:</p
-><pre
-class="listing"
-><code
->&#13;define i32 intrinsic
+      types would be declared using the <code class="literal">intrinsic</code> keyword:</p>
+<pre class="programlisting">
+<code>
+define i32 intrinsic
 define i64 intrinsic
 define f64 intrinsic
-    </code
-></pre
-><p
->The compiler would not interpret these definitions — it would simply record
+    </code></pre>
+<p class="para">The compiler would not interpret these definitions — it would simply record
       that these types exist and are intrinsic. The backend (Emitter) would be
-      responsible for mapping intrinsic types to the target platform's representation.</p
-><p
->This design would enable Scaly to target any backend:</p
-><ul
-><li
-><p
-><em
->LLVM</em
->: <code
->i32</code
->, <code
->i64</code
->, <code
->f32</code
->, <code
->f64</code
-></p
-></li
-><li
-><p
-><em
->JavaScript</em
->: <code
->number</code
->, <code
->string</code
->, <code
->boolean</code
-></p
-></li
-><li
-><p
-><em
->WebAssembly</em
->: <code
->i32</code
->, <code
->i64</code
->, <code
->f32</code
->, <code
->f64</code
-></p
-></li
-><li
-><p
-><em
->JVM</em
->: <code
->int</code
->, <code
->long</code
->, <code
->float</code
->, <code
->double</code
-></p
-></li
-></ul
-></section
-><section
-id="types-aliases"
-><h2
-><a
-class="header"
-href="#types-aliases"
->Type Aliases (Future Direction)</a
-></h2
-><p
->Type aliases provide human-friendly names for intrinsic or compound types:</p
-><pre
-class="listing"
-><code
->&#13;define bool i1
+      responsible for mapping intrinsic types to the target platform's representation.</p>
+<p class="para">This design would enable Scaly to target any backend:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">LLVM</em>: <code class="literal">i32</code>, <code class="literal">i64</code>, <code class="literal">f32</code>, <code class="literal">f64</code></p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">JavaScript</em>: <code class="literal">number</code>, <code class="literal">string</code>, <code class="literal">boolean</code></p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">WebAssembly</em>: <code class="literal">i32</code>, <code class="literal">i64</code>, <code class="literal">f32</code>, <code class="literal">f64</code></p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">JVM</em>: <code class="literal">int</code>, <code class="literal">long</code>, <code class="literal">float</code>, <code class="literal">double</code></p>
+</li>
+</ul>
+</div>
+</section>
+<section id="types-aliases" class="section">
+<h2 class="title"><span class="label">11.3. </span>Type Aliases (Future Direction)</h2>
+<p class="para">Type aliases provide human-friendly names for intrinsic or compound types:</p>
+<pre class="programlisting">
+<code>
+define bool i1
 define char i32       ; Unicode scalar value
 define int i64        ; Platform word size
 define size_t u64
-    </code
-></pre
-><p
->The alias and its target are interchangeable — <code
->bool</code
-> and
-      <code
->i1</code
-> refer to the same type.</p
-></section
-><section
-id="types-prelude"
-><h2
-><a
-class="header"
-href="#types-prelude"
->Backend Preludes (Future Direction)</a
-></h2
-><p
->Each backend provides a <em
->prelude</em
-> file that defines the
+    </code></pre>
+<p class="para">The alias and its target are interchangeable — <code class="literal">bool</code> and
+      <code class="literal">i1</code> refer to the same type.</p>
+</section>
+<section id="types-prelude" class="section">
+<h2 class="title"><span class="label">11.4. </span>Backend Preludes (Future Direction)</h2>
+<p class="para">Each backend provides a <em class="emphasis">prelude</em> file that defines the
       intrinsic types and their aliases for that target. The prelude is implicitly
-      loaded before any user code.</p
-><figure
-class="example"
-><figcaption
->LLVM Prelude (excerpt)</figcaption
-><pre
-class="listing"
-><code
->&#13;; Intrinsic types (LLVM native)
+      loaded before any user code.</p>
+<figure id="types-prelude-example-1" class="example">
+<figcaption class="title"><span class="label">Example 11.1. </span>LLVM Prelude (excerpt)</figcaption>
+<pre class="programlisting">
+<code>
+; Intrinsic types (LLVM native)
 define i1 intrinsic
 define i8 intrinsic
 define i16 intrinsic
@@ -1602,17 +175,13 @@ define bool i1
 define char i32
 define int i64
 define size_t u64
-      </code
-></pre
-></figure
-><figure
-class="example"
-><figcaption
->JavaScript Prelude (excerpt)</figcaption
-><pre
-class="listing"
-><code
->&#13;; Intrinsic types (JavaScript native)
+      </code></pre>
+</figure>
+<figure id="types-prelude-example-2" class="example">
+<figcaption class="title"><span class="label">Example 11.2. </span>JavaScript Prelude (excerpt)</figcaption>
+<pre class="programlisting">
+<code>
+; Intrinsic types (JavaScript native)
 define number intrinsic
 define string intrinsic
 define boolean intrinsic
@@ -1621,264 +190,129 @@ define boolean intrinsic
 define int number
 define float number
 define bool boolean
-      </code
-></pre
-></figure
-></section
-><section
-id="types-literals"
-><h2
-><a
-class="header"
-href="#types-literals"
->Literal Type Inference</a
-></h2
-><p
->Numeric and other literals do not have an inherent type. Their type is
+      </code></pre>
+</figure>
+</section>
+<section id="types-literals" class="section">
+<h2 class="title"><span class="label">11.5. </span>Literal Type Inference</h2>
+<p class="para"><span id="types-literals-indexterm-1" class="indexterm"></span>Numeric and other literals do not have an inherent type. Their type is
       inferred from context — the parameter a literal is passed to, the
-      annotation on its binding, or the other operand of an operation:</p
-><pre
-class="listing"
-><code
->&#13;function double(x: i32) returns i32 { x * 2 }
+      annotation on its binding, or the other operand of an operation:</p>
+<pre class="programlisting">
+<code>
+function double(x: i32) returns i32 { x * 2 }
 
 double(42)           ; 42 inferred as i32 from parameter type
 
 let y: i64 100       ; 100 inferred as i64 from annotation
 let z y + 50         ; 50 inferred as i64 to match y
-    </code
-></pre
-><p
->When nothing constrains an integer literal, it defaults to
-      <code
->int</code
-> (the platform word size), so the common case needs
-      no annotation:</p
-><pre
-class="listing"
-><code
->&#13;let x 42             ; x is int
-    </code
-></pre
-><p
->An integer constant — a literal, a <code
->define</code
->
-      declared <code
->int</code
->, and an operation over such — keeps its
+    </code></pre>
+<p class="para"><span id="types-literals-indexterm-2" class="indexterm"></span>When nothing constrains an integer literal, it defaults to
+      <code class="literal">int</code> (the platform word size), so the common case needs
+      no annotation:</p>
+<pre class="programlisting">
+<code>
+let x 42             ; x is int
+    </code></pre>
+<p class="para"><span id="types-literals-indexterm-3" class="indexterm"></span>An integer constant — a literal, a <code class="literal">define</code>
+      declared <code class="literal">int</code>, and an operation over such — keeps its
       exact value until it meets the type it is used as, and then it must fit
       that type. A constant that does not fit is a compile-time error, never a
-      value cut to the width:</p
-><pre
-class="listing"
-><code
->&#13;let a: u8 200 + 55   ; 255
+      value cut to the width:</p>
+<pre class="programlisting">
+<code>
+let a: u8 200 + 55   ; 255
 let b: u8 300        ; error: the constant 300 does not fit u8
 let c: u32 0 - 1     ; error: the constant -1 does not fit u32
 let d: u8 ~0         ; 255: the complement in the target's width
-    </code
-></pre
-><p
->Scaly does <em
->not</em
-> support type suffixes on literals
-      (such as <code
->42i32</code
->). Where a different width matters,
-      annotate the binding (<code
->let x: i32 42</code
->) or cast
-      (<code
->42 as i32</code
->).</p
-></section
-><section
-id="types-tuples"
-><h2
-><a
-class="header"
-href="#types-tuples"
->Tuples and the Empty Tuple</a
-></h2
-><p
->A tuple is an anonymous record, written in parentheses:
-      <code
->(1, "one")</code
->, or with labels,
-      <code
->(x: 1, y: 2)</code
->. Its type is written the same way,
-      <code
->(int, String)</code
->, and it may stand wherever a type
+    </code></pre>
+<p class="para">Scaly does <em class="emphasis">not</em> support type suffixes on literals
+      (such as <code class="literal">42i32</code>). <span id="types-literals-indexterm-4" class="indexterm"></span>Where a different width matters,
+      annotate the binding (<code class="literal">let x: i32 42</code>) or cast
+      (<code class="literal">42 as i32</code>).</p>
+</section>
+<section id="types-tuples" class="section">
+<h2 class="title"><span class="label">11.6. </span>Tuples and the Empty Tuple</h2>
+<p class="para"><span id="types-tuples-indexterm-1" class="indexterm"></span>A tuple is an anonymous record, written in parentheses:
+      <code class="literal">(1, "one")</code>, or with labels,
+      <code class="literal">(x: 1, y: 2)</code>. Its type is written the same way,
+      <code class="literal">(int, String)</code>, and it may stand wherever a type
       may: as a parameter, a result, a field or a generic argument. A
-      labelled component is read by its label, <code
->t.x</code
->; an
+      labelled component is read by its label, <code class="literal">t.x</code>; an
       unlabelled one is reached by decomposition,
-      <code
->let (a, b) t</code
->. A routine returns several values as a
-      tuple:</p
-><pre
-class="listing"
-><code
->&#13;function divide(n: int, d: int) returns (int, int)
+      <code class="literal">let (a, b) t</code>. <span id="types-tuples-indexterm-2" class="indexterm"></span>A routine returns several values as a
+      tuple:</p>
+<pre class="programlisting">
+<code>
+function divide(n: int, d: int) returns (int, int)
     (n / d, n % d)
 
 let (q, r) divide(17, 5)     ; q is 3, r is 2
-    </code
-></pre
-><p
->A parenthesized single value is that value, so
-      <code
->(a)</code
-> is <code
->a</code
->. The empty tuple
-      <code
->()</code
-> is the type of no value: a routine that answers
-      nothing returns <code
->()</code
->, which the word
-      <code
->void</code
-> also names. It holds no bytes, so
-      <code
->Result[(), Error]</code
-> or <code
->Vector[()]</code
->
+    </code></pre>
+<p class="para">A parenthesized single value is that value, so
+      <code class="literal">(a)</code> is <code class="literal">a</code>. The empty tuple
+      <code class="literal">()</code> <span id="types-tuples-indexterm-3" class="indexterm"></span><span id="types-tuples-indexterm-4" class="indexterm"></span>is the type of no value: a routine that answers
+      nothing returns <code class="literal">()</code>, which the word
+      <code class="literal">void</code> also names. It holds no bytes, so
+      <code class="literal">Result[(), Error]</code> or <code class="literal">Vector[()]</code>
       cost nothing beyond their other parts. A call that answers
-      <code
->()</code
-> where a type is declared is a compile-time
-      error.</p
-></section
-><section
-id="types-references"
-><h2
-><a
-class="header"
-href="#types-references"
->References</a
-></h2
-><p
->By default, values flow through functions by value: a function parameter
-      gets read-only access to its argument, and a function returns a value.</p
-><p
->To refer to an existing value without copying it, Scaly provides the
-      reference type <code
->ref[T]</code
-> — a non-owning, borrowed reference
-      to a <code
->T</code
->. References are used for parameters and for nullable
-      fields, written <code
->ref[T]?</code
->. Like <code
->pointer[T]</code
->,
+      <code class="literal">()</code> where a type is declared is a compile-time
+      error.</p>
+</section>
+<section id="types-references" class="section">
+<h2 class="title"><span class="label">11.7. </span>References</h2>
+<p class="para">By default, values flow through functions by value: a function parameter
+      gets read-only access to its argument, and a function returns a value.</p>
+<p class="para"><span id="types-references-indexterm-1" class="indexterm"></span><span id="types-references-indexterm-2" class="indexterm"></span><span id="types-references-indexterm-3" class="indexterm"></span>To refer to an existing value without copying it, Scaly provides the
+      reference type <code class="literal">ref[T]</code> — a non-owning, borrowed reference
+      to a <code class="literal">T</code>. References are used for parameters and for nullable
+      fields, written <code class="literal">ref[T]?</code>. Like <code class="literal">pointer[T]</code>,
       a reference is represented as a machine pointer, but it carries borrow
-      semantics rather than the unchecked, low-level meaning of a raw pointer.</p
-><section
-id="types-pointers"
-><h3
-><a
-class="header"
-href="#types-pointers"
->Low-Level Pointers</a
-></h3
-><p
->For low-level implementation of data structures like <code
->Page</code
->,
-        <code
->HashMap</code
->, or <code
->List</code
->, the type
-        <code
->pointer[T]</code
-> is available. This is an escape hatch for
-        implementors, not for everyday code.</p
-><pre
-class="listing"
-><code
->&#13;; Low-level list node (internal implementation)
+      semantics rather than the unchecked, low-level meaning of a raw pointer.</p>
+<section id="types-pointers" class="section">
+<h3 class="title"><span class="label">11.7.1. </span>Low-Level Pointers</h3>
+<p class="para"><span id="types-pointers-indexterm-1" class="indexterm"></span><span id="types-pointers-indexterm-2" class="indexterm"></span>For low-level implementation of data structures like <code class="literal">Page</code>,
+        <code class="literal">HashMap</code>, or <code class="literal">List</code>, the type
+        <code class="literal">pointer[T]</code> is available. This is an escape hatch for
+        implementors, not for everyday code.</p>
+<pre class="programlisting">
+<code>
+; Low-level list node (internal implementation)
 define Node[T]
 (
     data: T
     next: pointer[Node[T]]    ; raw pointer for linked structure
 )
-      </code
-></pre
-></section
-><section
-id="types-option"
-><h3
-><a
-class="header"
-href="#types-option"
->Nullable Values</a
-></h3
-><p
->For nullable values, use <code
->Option[T]</code
-> from the
-        standard library — a proper sum type with <code
->Some(value)</code
->
-        and <code
->None</code
-> variants, matched with
-        <code
->choose</code
->:</p
-><pre
-class="listing"
-><code
->&#13;let o Option[int].Some(7)
+      </code></pre>
+</section>
+<section id="types-option" class="section">
+<h3 class="title"><span class="label">11.7.2. </span>Nullable Values</h3>
+<p class="para"><span id="types-option-indexterm-1" class="indexterm"></span><span id="types-option-indexterm-2" class="indexterm"></span><span id="types-option-indexterm-3" class="indexterm"></span>For nullable values, use <code class="literal">Option[T]</code> from the
+        standard library — a proper sum type with <code class="literal">Some(value)</code>
+        and <code class="literal">None</code> variants, matched with
+        <code class="literal">choose</code>:</p>
+<pre class="programlisting">
+<code>
+let o Option[int].Some(7)
 choose o
     when v: Some
         print "got a value"
     else
         print "empty"
-      </code
-></pre
-><p
->For many element types the compiler optimizes
-        <code
->Option[T]</code
-> to a simple nullable pointer — no space
-        overhead for the tag (see <a
-href="#types-unions-optimization"
->Option Optimization</a
->).</p
-></section
-></section
-><section
-id="types-parameters"
-><h2
-><a
-class="header"
-href="#types-parameters"
->Parameter Passing</a
-></h2
-><p
->All <em
->function</em
-> parameters are
-      <em
->borrowed</em
-> — functions receive read-only access to
-      their arguments. The caller retains ownership.</p
-><pre
-class="listing"
-><code
->&#13;define Point ( x: int, y: int )
+      </code></pre>
+<p class="para">For many element types the compiler optimizes
+        <code class="literal">Option[T]</code> to a simple nullable pointer — no space
+        overhead for the tag (see <a class="xref" href="types.htm#types-unions-optimization">Section 11.12.4</a>).</p>
+</section>
+</section>
+<section id="types-parameters" class="section">
+<h2 class="title"><span class="label">11.8. </span>Parameter Passing</h2>
+<p class="para"><span id="types-parameters-indexterm-1" class="indexterm"></span><span id="types-parameters-indexterm-2" class="indexterm"></span>All <em class="emphasis">function</em> parameters are
+      <em class="emphasis">borrowed</em> — functions receive read-only access to
+      their arguments. The caller retains ownership.</p>
+<pre class="programlisting">
+<code>
+define Point ( x: int, y: int )
 
 function distance_squared(a: Point, b: Point) returns int
 {
@@ -1890,67 +324,36 @@ function distance_squared(a: Point, b: Point) returns int
 let origin Point(0, 0)
 let target Point(3, 4)
 distance_squared(origin, target)    ; origin and target unchanged
-    </code
-></pre
-><section
-id="types-params-implementation"
-><h3
-><a
-class="header"
-href="#types-params-implementation"
->Implementation</a
-></h3
-><p
->The implementation of parameter passing depends on the execution context,
-        but the semantics remain identical:</p
-><ul
-><li
-><p
-><em
->Same thread/stack</em
->: A pointer is passed.
-          No copying occurs. The function reads through the pointer.</p
-></li
-><li
-><p
-><em
->Different thread/GPU/remote</em
->: The entire
+    </code></pre>
+<section id="types-params-implementation" class="section">
+<h3 class="title"><span class="label">11.8.1. </span>Implementation</h3>
+<p class="para"><span id="types-params-implementation-indexterm-1" class="indexterm"></span>The implementation of parameter passing depends on the execution context,
+        but the semantics remain identical:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Same thread/stack</em>: A pointer is passed.
+          No copying occurs. The function reads through the pointer.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Different thread/GPU/remote</em>: The entire
           data tree is copied to the target execution context. The function still
-          has read-only access — same semantics, different mechanism.</p
-></li
-></ul
-><p
->This design means code doesn't change based on where it executes. A function
-        that works locally works identically when distributed.</p
-></section
-><section
-id="types-params-mutation"
-><h3
-><a
-class="header"
-href="#types-params-mutation"
->Mutation via Procedures</a
-></h3
-><p
->To modify data, use a <code
->procedure</code
-> instead of a
-        function, and mark each parameter it writes <code
->mutable</code
->
-        — the receiver <code
->this</code
-> included. A field that may
-        change after its object is built is declared <code
->var</code
->;
+          has read-only access — same semantics, different mechanism.</p>
+</li>
+</ul>
+</div>
+<p class="para">This design means code doesn't change based on where it executes. A function
+        that works locally works identically when distributed.</p>
+</section>
+<section id="types-params-mutation" class="section">
+<h3 class="title"><span class="label">11.8.2. </span>Mutation via Procedures</h3>
+<p class="para"><span id="types-params-mutation-indexterm-1" class="indexterm"></span><span id="types-params-mutation-indexterm-2" class="indexterm"></span><span id="types-params-mutation-indexterm-3" class="indexterm"></span>To modify data, use a <code class="literal">procedure</code> instead of a
+        function, and mark each parameter it writes <code class="literal">mutable</code>
+        — the receiver <code class="literal">this</code> included. <span id="types-params-mutation-indexterm-4" class="indexterm"></span><span id="types-params-mutation-indexterm-5" class="indexterm"></span>A field that may
+        change after its object is built is declared <code class="literal">var</code>;
         every other field is fixed once the object exists. The caller sees the
-        change:</p
-><pre
-class="listing"
-><code
->&#13;define Point(var x: int, var y: int)
+        change:</p>
+<pre class="programlisting">
+<code>
+define Point(var x: int, var y: int)
 
 procedure move(mutable p: Point, dx: int)
     p.x := p.x + dx
@@ -1958,72 +361,40 @@ procedure move(mutable p: Point, dx: int)
 var pos Point(0, 0)
 move(pos, 5)
 print "pos.x is now `pos.x`"
-      </code
-></pre
-><p
->The compiler checks the marks against the bodies: a procedure
+      </code></pre>
+<p class="para">The compiler checks the marks against the bodies: a procedure
         that writes a parameter it does not mark, a function that writes
         anything its parameters reach, and a store into a field that is not
-        <code
->var</code
-> are errors. So the distinction between
+        <code class="literal">var</code> are errors. So the distinction between
         functions (pure, read-only) and procedures (may mutate) is explicit in
         the code, and a reader knows from a signature which arguments a call
-        may change.</p
-></section
-></section
-><section
-id="types-constructors"
-><h2
-><a
-class="header"
-href="#types-constructors"
->Constructors</a
-></h2
-><p
->Constructors create instances of types. Scaly provides both implicit and
-      explicit constructors.</p
-><section
-id="types-constructors-implicit"
-><h3
-><a
-class="header"
-href="#types-constructors-implicit"
->Implicit Constructors</a
-></h3
-><p
->If all members of a type are public, an implicit constructor is generated
-        that takes all fields as parameters in declaration order:</p
-><pre
-class="listing"
-><code
->&#13;define Point ( x: int, y: int )
+        may change.</p>
+</section>
+</section>
+<section id="types-constructors" class="section">
+<h2 class="title"><span class="label">11.9. </span>Constructors</h2>
+<p class="para"><span id="ix.constructors" class="indexterm"></span>Constructors create instances of types. Scaly provides both implicit and
+      explicit constructors.</p>
+<section id="types-constructors-implicit" class="section">
+<h3 class="title"><span class="label">11.9.1. </span>Implicit Constructors</h3>
+<p class="para">If all members of a type are public, an implicit constructor is generated
+        that takes all fields as parameters in declaration order:</p>
+<pre class="programlisting">
+<code>
+define Point ( x: int, y: int )
 
 let p Point(10, 20)    ; implicit constructor
-      </code
-></pre
-></section
-><section
-id="types-constructors-explicit"
-><h3
-><a
-class="header"
-href="#types-constructors-explicit"
->Explicit Constructors</a
-></h3
-><p
->Use <code
->init</code
-> for explicit constructors when you need
+      </code></pre>
+</section>
+<section id="types-constructors-explicit" class="section">
+<h3 class="title"><span class="label">11.9.2. </span>Explicit Constructors</h3>
+<p class="para">Use <code class="literal">init</code> <span id="types-constructors-explicit-indexterm-1" class="indexterm"></span>for explicit constructors when you need
         default values for some fields or different construction signatures. An
-        explicit <code
->init</code
-> coexists with the implicit all-fields
-        constructor:</p
-><pre
-class="listing"
-><code
->&#13;define Point
+        explicit <code class="literal">init</code> coexists with the implicit all-fields
+        constructor:</p>
+<pre class="programlisting">
+<code>
+define Point
 (
     x: int
     y: int
@@ -2038,240 +409,126 @@ class="listing"
 
 let p1 Point(10, 20)    ; implicit constructor
 let p2 Point(5)         ; convenience init - Point(5, 5)
-      </code
-></pre
-></section
-><section
-id="types-constructors-this"
-><h3
-><a
-class="header"
-href="#types-constructors-this"
->The <code
->this</code
-> Prefix</a
-></h3
-><p
->The <code
->this.</code
-> prefix is optional when unambiguous, but
-        recommended for clarity:</p
-><pre
-class="listing"
-><code
->&#13;init(x: int, y: int) {
+      </code></pre>
+</section>
+<section id="types-constructors-this" class="section">
+<h3 class="title"><span class="label">11.9.3. </span>The <code class="literal">this</code> Prefix</h3>
+<p class="para">The <code class="literal">this.</code> <span id="types-constructors-this-indexterm-1" class="indexterm"></span>prefix is optional when unambiguous, but
+        recommended for clarity:</p>
+<pre class="programlisting">
+<code>
+init(x: int, y: int) {
     this.x := x    ; clear: field x gets parameter x
     this.y := y
 }
-      </code
-></pre
-><p
->When parameter names shadow field names, <code
->this.</code
-> is
-        required to disambiguate. Avoid <code
->x := x</code
-> — it's confusing
-        even if technically resolvable.</p
-></section
-><section
-id="types-constructors-complete"
-><h3
-><a
-class="header"
-href="#types-constructors-complete"
->Complete Initialization</a
-></h3
-><p
->Every constructor should initialize all fields. The compiler does
-        not yet enforce this: a field an <code
->init</code
-> forgets to set
+      </code></pre>
+<p class="para">When parameter names shadow field names, <code class="literal">this.</code> is
+        required to disambiguate. Avoid <code class="literal">x := x</code> — it's confusing
+        even if technically resolvable.</p>
+</section>
+<section id="types-constructors-complete" class="section">
+<h3 class="title"><span class="label">11.9.4. </span>Complete Initialization</h3>
+<p class="para">Every constructor should initialize all fields. The compiler does
+        not yet enforce this: a field an <code class="literal">init</code> forgets to set
         contains an undefined value, not an implicit default (no automatic 0,
         false, or null). Enforcement as a compile-time error is planned; until
         then, treat a missing assignment in an
-        <code
->init</code
-> as a bug.</p
-></section
-><section
-id="types-constructors-return"
-><h3
-><a
-class="header"
-href="#types-constructors-return"
->Constructor Return</a
-></h3
-><p
-><code
->init</code
-> implicitly returns <code
->this</code
->,
-        enabling direct binding:</p
-><pre
-class="listing"
-><code
->&#13;let p Point(10, 20)    ; init returns the new Point
-      </code
-></pre
-></section
-><section
-id="types-constructors-allocating"
-><h3
-><a
-class="header"
-href="#types-constructors-allocating"
->Types That Allocate</a
-></h3
-><p
->Some types are value types (the struct itself can live on the
-        stack) but allocate internal data — <code
->String</code
->,
-        <code
->Array</code
->, and the other containers. Their constructors
-        are ordinary <code
->init</code
-> definitions; the region their
+        <code class="literal">init</code> as a bug.</p>
+</section>
+<section id="types-constructors-return" class="section">
+<h3 class="title"><span class="label">11.9.5. </span>Constructor Return</h3>
+<p class="para"><code class="literal">init</code> implicitly returns <code class="literal">this</code>,
+        enabling direct binding:</p>
+<pre class="programlisting">
+<code>
+let p Point(10, 20)    ; init returns the new Point
+      </code></pre>
+</section>
+<section id="types-constructors-allocating" class="section">
+<h3 class="title"><span class="label">11.9.6. </span>Types That Allocate</h3>
+<p class="para"><span id="types-constructors-allocating-indexterm-1" class="indexterm"></span>Some types are value types (the struct itself can live on the
+        stack) but allocate internal data — <code class="literal">String</code>,
+        <code class="literal">Array</code>, and the other containers. Their constructors
+        are ordinary <code class="literal">init</code> definitions; the region their
         internal data is allocated in is chosen by the compiler from how the
-        constructed value is used (see <a
-href="#types-lifetimes"
->Lifetimes and Memory Regions</a
->). No
-        special constructor syntax is involved.</p
-></section
-></section
-><section
-id="types-closures"
-><h2
-><a
-class="header"
-href="#types-closures"
->Lambdas and Closures</a
-></h2
-><p
->A lambda is an anonymous function defined with backslash syntax —
-      parameters, a colon, and a body:</p
-><pre
-class="listing"
-><code
->&#13;\x: x * 2                    ; single parameter
+        constructed value is used (see <a class="xref" href="types.htm#types-lifetimes">Section 11.14</a>). No
+        special constructor syntax is involved.</p>
+</section>
+</section>
+<section id="types-closures" class="section">
+<h2 class="title"><span class="label">11.10. </span>Lambdas and Closures</h2>
+<p class="para"><span id="types-closures-indexterm-1" class="indexterm"></span><span id="types-closures-indexterm-2" class="indexterm"></span>A lambda is an anonymous function defined with backslash syntax —
+      parameters, a colon, and a body:</p>
+<pre class="programlisting">
+<code>
+\x: x * 2                    ; single parameter
 \x y: x + y                  ; multiple parameters
-    </code
-></pre
-><p
->A lambda bound with <code
->let</code
-> is called like a named
+    </code></pre>
+<p class="para">A lambda bound with <code class="literal">let</code> is called like a named
       function. Its parameter types are inferred at each call site (the lambda
-      is specialized per call, like a local generic function):</p
-><pre
-class="listing"
-><code
->&#13;let inc \x: x + 1
+      is specialized per call, like a local generic function):</p>
+<pre class="programlisting">
+<code>
+let inc \x: x + 1
 inc(41)                      ; 42
-    </code
-></pre
-><section
-id="types-closures-capture"
-><h3
-><a
-class="header"
-href="#types-closures-capture"
->Capturing Variables</a
-></h3
-><p
->Lambdas can capture variables from their enclosing scope. Captures
-        are <em
->by value</em
->: the lambda receives a copy at the
+    </code></pre>
+<section id="types-closures-capture" class="section">
+<h3 class="title"><span class="label">11.10.1. </span>Capturing Variables</h3>
+<p class="para"><span id="types-closures-capture-indexterm-1" class="indexterm"></span>Lambdas can capture variables from their enclosing scope. Captures
+        are <em class="emphasis">by value</em>: the lambda receives a copy at the
         call, so later changes to the original are not seen by the closure, and
         an assignment to a captured name inside the lambda changes
-        only the closure's copy — the original stays untouched:</p
-><pre
-class="listing"
-><code
->&#13;let multiplier 10
+        only the closure's copy — the original stays untouched:</p>
+<pre class="programlisting">
+<code>
+let multiplier 10
 let scale \x: x * multiplier    ; captures multiplier by value
 
 scale(5)    ; returns 50
-      </code
-></pre
-></section
-><section
-id="types-closures-delegates"
-><h3
-><a
-class="header"
-href="#types-closures-delegates"
->Function Types: Delegates</a
-></h3
-><p
->To pass a lambda as a value — to a parameter, into a field, or as a
+      </code></pre>
+</section>
+<section id="types-closures-delegates" class="section">
+<h3 class="title"><span class="label">11.10.2. </span>Function Types: Delegates</h3>
+<p class="para"><span id="types-closures-delegates-indexterm-1" class="indexterm"></span><span id="types-closures-delegates-indexterm-2" class="indexterm"></span>To pass a lambda as a value — to a parameter, into a field, or as a
         return value — the function type must be named. A
-        <code
->delegate</code
-> definition supplies that name:</p
-><pre
-class="listing"
-><code
->&#13;define IntFn delegate(int) returns int
+        <code class="literal">delegate</code> definition supplies that name:</p>
+<pre class="programlisting">
+<code>
+define IntFn delegate(int) returns int
 
 function apply(f: IntFn, x: int) returns int
     f(x)
 
 let g: IntFn \x: x + 1
 apply(g, 5)                  ; 6
-      </code
-></pre
-><p
->A delegate-typed value is a closure: a record holding the captures
-        plus the code to run. Calling through it is an indirect call.</p
-><p
->A named function becomes such a value where a delegate type is
+      </code></pre>
+<p class="para">A delegate-typed value is a closure: a record holding the captures
+        plus the code to run. Calling through it is an indirect call.</p>
+<p class="para"><span id="types-closures-delegates-indexterm-3" class="indexterm"></span>A named function becomes such a value where a delegate type is
         declared, chosen among its overloads by the delegate's signature; so
-        does a method bound to its receiver, written without its tuple:</p
-><pre
-class="listing"
-><code
->&#13;function twice(n: int) returns int
+        does a method bound to its receiver, written without its tuple:</p>
+<pre class="programlisting">
+<code>
+function twice(n: int) returns int
     n * 2
 
 apply(twice, 21)             ; 42
 let c Counter(40)
 apply(c.plus, 2)             ; c.plus is the method bound to c
-      </code
-></pre
-><p
->Bound to a name without a delegate type, a function stays a
-        compile-time value: <code
->let g twice</code
-> costs nothing, and
-        <code
->g(21)</code
-> is a direct call.</p
-></section
-><section
-id="types-closures-lifetime"
-><h3
-><a
-class="header"
-href="#types-closures-lifetime"
->Closure Lifetime</a
-></h3
-><p
->A closure bound to a local variable lives on the stack frame and
-        dies with it. A closure <em
->returned</em
-> from a function
+      </code></pre>
+<p class="para">Bound to a name without a delegate type, a function stays a
+        compile-time value: <code class="literal">let g twice</code> costs nothing, and
+        <code class="literal">g(21)</code> is a direct call.</p>
+</section>
+<section id="types-closures-lifetime" class="section">
+<h3 class="title"><span class="label">11.10.3. </span>Closure Lifetime</h3>
+<p class="para"><span id="types-closures-lifetime-indexterm-1" class="indexterm"></span><span id="types-closures-lifetime-indexterm-2" class="indexterm"></span>A closure bound to a local variable lives on the stack frame and
+        dies with it. A closure <em class="emphasis">returned</em> from a function
         must outlive the frame, so the compiler allocates it on the caller's
-        region automatically — factory functions work:</p
-><pre
-class="listing"
-><code
->&#13;define IntFn delegate(int) returns int
+        region automatically — factory functions work:</p>
+<pre class="programlisting">
+<code>
+define IntFn delegate(int) returns int
 
 function make_adder(n: int) returns IntFn
 {
@@ -2280,20 +537,15 @@ function make_adder(n: int) returns IntFn
 
 let add5 make_adder(5)
 let r add5(2)                ; 7
-      </code
-></pre
-><p
->What is <em
->not</em
-> allowed is smuggling a
+      </code></pre>
+<p class="para">What is <em class="emphasis">not</em> allowed is smuggling a
         stack-allocated closure out of its frame — returning a local binding,
         storing it into an object that outlives the frame, or passing it to a
         callee that stores it. The compiler rejects these with a hard
-        error:</p
-><pre
-class="listing"
-><code
->&#13;function bad(n: int) returns IntFn
+        error:</p>
+<pre class="programlisting">
+<code>
+function bad(n: int) returns IntFn
 {
     let g: IntFn \x: x + n
     return g
@@ -2301,82 +553,43 @@ class="listing"
     ; cannot be returned - return the lambda directly (return \x: ...)
     ; so it is allocated on the caller's region
 }
-      </code
-></pre
-></section
-><section
-id="types-closures-impl"
-><h3
-><a
-class="header"
-href="#types-closures-impl"
->Implementation</a
-></h3
-><p
->A named-called lambda costs nothing at runtime: each call site is
+      </code></pre>
+</section>
+<section id="types-closures-impl" class="section">
+<h3 class="title"><span class="label">11.10.4. </span>Implementation</h3>
+<p class="para">A named-called lambda costs nothing at runtime: each call site is
         monomorphized into a direct call, with captures passed as leading
         arguments. A delegate-typed closure is a small record — a code pointer
         plus the captured values — and calling it is one indirect call. No
-        garbage collector is involved either way.</p
-></section
-></section
-><section
-id="types-errors"
-><h2
-><a
-class="header"
-href="#types-errors"
->Error Handling</a
-></h2
-><p
->Scaly uses explicit error handling. There are no exceptions or stack unwinding —
-    errors are values returned from functions or procedures.</p
-><section
-id="types-errors-throws"
-><h3
-><a
-class="header"
-href="#types-errors-throws"
->The <code
->throws</code
-> Clause</a
-></h3
-><p
->Functions or procedures that can fail declare their error type with <code
->throws</code
->:</p
-><pre
-class="listing"
-><code
->&#13;function parse(input: String) returns AST throws ParseError
+        garbage collector is involved either way.</p>
+</section>
+</section>
+<section id="types-errors" class="section">
+<h2 class="title"><span class="label">11.11. </span>Error Handling</h2>
+<p class="para"><span id="ix.errors" class="indexterm"></span><span id="types-errors-indexterm-2" class="indexterm"></span>Scaly uses explicit error handling. There are no exceptions or stack unwinding —
+    errors are values returned from functions or procedures.</p>
+<section id="types-errors-throws" class="section">
+<h3 class="title"><span class="label">11.11.1. </span>The <code class="literal">throws</code> Clause</h3>
+<p class="para"><span id="types-errors-throws-indexterm-1" class="indexterm"></span><span id="types-errors-throws-indexterm-2" class="indexterm"></span>Functions or procedures that can fail declare their error type with <code class="literal">throws</code>:</p>
+<pre class="programlisting">
+<code>
+function parse(input: String) returns AST throws ParseError
 {
     if invalid(input)
         throw ParseError.InvalidSyntax(String("expected expression"))
     ...
 }
-      </code
-></pre
-><p
->Under the hood, this is equivalent to returning <code
->Result[AST, ParseError]</code
->,
-        but with dedicated syntax for clarity.</p
-></section
-><section
-id="types-errors-single"
-><h3
-><a
-class="header"
-href="#types-errors-single"
->Single Error Type</a
-></h3
-><p
->A function can only throw one error type. To represent multiple error
-        kinds, use a union:</p
-><pre
-class="listing"
-><code
->&#13;define FileError union
+      </code></pre>
+<p class="para">Under the hood, this is equivalent to returning <code class="literal">Result[AST, ParseError]</code>,
+        but with dedicated syntax for clarity.</p>
+</section>
+<section id="types-errors-single" class="section">
+<h3 class="title"><span class="label">11.11.2. </span>Single Error Type</h3>
+<p class="para">A function can only throw one error type. To represent multiple error
+        kinds, use a union:</p>
+<pre class="programlisting">
+<code>
+define FileError union
 (
     NotFound: String
     PermissionDenied: String
@@ -2387,123 +600,62 @@ function read_file(path: String) returns String throws FileError
 {
     ...
 }
-      </code
-></pre
-><p
->This ensures a clear error signature and enables the <code
->try</code
->/<code
->when</code
->
-        pattern for handling specific variants.</p
-></section
-><section
-id="types-errors-try"
-><h3
-><a
-class="header"
-href="#types-errors-try"
->The <code
->try</code
->/<code
->when</code
-> Pattern</a
-></h3
-><p
->Handle errors with <code
->try</code
-> and <code
->when</code
->
+      </code></pre>
+<p class="para">This ensures a clear error signature and enables the <code class="literal">try</code>/<code class="literal">when</code>
+        pattern for handling specific variants.</p>
+</section>
+<section id="types-errors-try" class="section">
+<h3 class="title"><span class="label">11.11.3. </span>The <code class="literal">try</code>/<code class="literal">when</code> Pattern</h3>
+<p class="para"><span id="types-errors-try-indexterm-1" class="indexterm"></span><span id="types-errors-try-indexterm-2" class="indexterm"></span><span id="types-errors-try-indexterm-3" class="indexterm"></span>Handle errors with <code class="literal">try</code> and <code class="literal">when</code>
         clauses. On success, the binding holds the result and the
-        <code
->when</code
-> arms are skipped; on failure, the matching arm
-        runs with the error value bound:</p
-><pre
-class="listing"
-><code
->&#13;try let v read_thing(false)
+        <code class="literal">when</code> arms are skipped; on failure, the matching arm
+        runs with the error value bound:</p>
+<pre class="programlisting">
+<code>
+try let v read_thing(false)
     when e: NotFound
         print "not found"
     else
         print "other error"
-      </code
-></pre
-><p
->If not all error variants are covered by <code
->when</code
->
-        arms, an <code
->else</code
-> clause is required.</p
-></section
-><section
-id="types-errors-propagate"
-><h3
-><a
-class="header"
-href="#types-errors-propagate"
->Error Propagation</a
-></h3
-><p
->Use <code
->else throw</code
-> to re-throw errors to the caller:</p
-><pre
-class="listing"
-><code
->&#13;function process(x: int) returns int throws E
+      </code></pre>
+<p class="para">If not all error variants are covered by <code class="literal">when</code>
+        arms, an <code class="literal">else</code> clause is required.</p>
+</section>
+<section id="types-errors-propagate" class="section">
+<h3 class="title"><span class="label">11.11.4. </span>Error Propagation</h3>
+<p class="para">Use <code class="literal">else throw</code> <span id="types-errors-propagate-indexterm-1" class="indexterm"></span>to re-throw errors to the caller:</p>
+<pre class="programlisting">
+<code>
+function process(x: int) returns int throws E
 {
     try let v inner(x)
         else throw    ; re-throws E to the caller
 
     v * 2
 }
-      </code
-></pre
-><p
->When the error type matches exactly, the error propagates automatically.
-        This simplifies deeply nested code like parsers and visitors.</p
-></section
-><section
-id="types-errors-lifetime"
-><h3
-><a
-class="header"
-href="#types-errors-lifetime"
->Error Lifetime</a
-></h3
-><p
->Thrown values live in an exception region the caller provides. The
+      </code></pre>
+<p class="para">When the error type matches exactly, the error propagates automatically.
+        This simplifies deeply nested code like parsers and visitors.</p>
+</section>
+<section id="types-errors-lifetime" class="section">
+<h3 class="title"><span class="label">11.11.5. </span>Error Lifetime</h3>
+<p class="para"><span id="types-errors-lifetime-indexterm-1" class="indexterm"></span><span id="types-errors-lifetime-indexterm-2" class="indexterm"></span>Thrown values live in an exception region the caller provides. The
         compiler infers this from throw position; the explicit thrown-lifetime
-        suffix <code
->!</code
-> may also be written on the thrown
-        construction:</p
-><pre
-class="listing"
-><code
->&#13;throw ParseError.InvalidSyntax(msg)!   ; explicit thrown lifetime</code
-></pre
-></section
-></section
-><section
-id="types-unions"
-><h2
-><a
-class="header"
-href="#types-unions"
->Union Types</a
-></h2
-><p
->A union type (also called sum type or tagged union) can hold one of
+        suffix <code class="literal">!</code> may also be written on the thrown
+        construction:</p>
+<pre class="programlisting">
+<code>
+throw ParseError.InvalidSyntax(msg)!   ; explicit thrown lifetime</code></pre>
+</section>
+</section>
+<section id="types-unions" class="section">
+<h2 class="title"><span class="label">11.12. </span>Union Types</h2>
+<p class="para"><span id="types-unions-indexterm-1" class="indexterm"></span>A union type (also called sum type or tagged union) can hold one of
       several variants. Each variant optionally carries a payload of a single
-      type (use a struct for several fields):</p
-><pre
-class="listing"
-><code
->&#13;define Rectangle ( width: f64, height: f64 )
+      type (use a struct for several fields):</p>
+<pre class="programlisting">
+<code>
+define Rectangle ( width: f64, height: f64 )
 
 define Shape union
 (
@@ -2513,79 +665,38 @@ define Shape union
 )
 
 let s Shape.Circle(5.0)
-    </code
-></pre
-><section
-id="types-unions-layout"
-><h3
-><a
-class="header"
-href="#types-unions-layout"
->Memory Layout</a
-></h3
-><p
->A union is stored as a tag plus the largest variant:</p
-><pre
-class="listing"
-><code
->&#13;Shape = { tag: u8, data: [size of largest variant] }
-      </code
-></pre
-><p
->Unions can contain other unions. Nested unions contribute their full
-        size (tag + data) when computing the parent union's size.</p
-></section
-><section
-id="types-unions-choose"
-><h3
-><a
-class="header"
-href="#types-unions-choose"
->Pattern Matching with <code
->choose</code
-></a
-></h3
-><p
->Use <code
->choose</code
->-<code
->when</code
-> to match on variants.
-        Each <code
->when</code
-> clause names a binding, then the variant, then
-        the result; the binding is bound to the variant's payload:</p
-><pre
-class="listing"
-><code
->&#13;choose s
+    </code></pre>
+<section id="types-unions-layout" class="section">
+<h3 class="title"><span class="label">11.12.1. </span>Memory Layout</h3>
+<p class="para">A union is stored as a tag plus the largest variant:</p>
+<pre class="programlisting">
+<code>
+Shape = { tag: u8, data: [size of largest variant] }
+      </code></pre>
+<p class="para">Unions can contain other unions. Nested unions contribute their full
+        size (tag + data) when computing the parent union's size.</p>
+</section>
+<section id="types-unions-choose" class="section">
+<h3 class="title"><span class="label">11.12.2. </span>Pattern Matching with <code class="literal">choose</code></h3>
+<p class="para">Use <code class="literal">choose</code>-<code class="literal">when</code> <span id="types-unions-choose-indexterm-1" class="indexterm"></span><span id="types-unions-choose-indexterm-2" class="indexterm"></span><span id="types-unions-choose-indexterm-3" class="indexterm"></span>to match on variants.
+        Each <code class="literal">when</code> clause names a binding, then the variant, then
+        the result; the binding is bound to the variant's payload:</p>
+<pre class="programlisting">
+<code>
+choose s
     when r: Circle: r * r * 3.14
     when b: Box: b.width * b.height
-    else 0.0</code
-></pre
-><p
->If not all variants are covered, an <code
->else</code
-> clause is
-        required.</p
-></section
-><section
-id="types-unions-option"
-><h3
-><a
-class="header"
-href="#types-unions-option"
->Option Type</a
-></h3
-><p
-><code
->Option[T]</code
-> is the standard library's union for
-        nullable values:</p
-><pre
-class="listing"
-><code
->&#13;define Option[T] union
+    else 0.0</code></pre>
+<p class="para">If not all variants are covered, an <code class="literal">else</code> clause is
+        required.</p>
+</section>
+<section id="types-unions-option" class="section">
+<h3 class="title"><span class="label">11.12.3. </span>Option Type</h3>
+<p class="para"><code class="literal">Option[T]</code> <span id="types-unions-option-indexterm-1" class="indexterm"></span>is the standard library's union for
+        nullable values:</p>
+<pre class="programlisting">
+<code>
+define Option[T] union
 (
     Some: T
     None
@@ -2595,53 +706,28 @@ let o Option[int].Some(7)
 choose o
     when v: Some: process(v)
     else handle_not_found()
-      </code
-></pre
-></section
-><section
-id="types-unions-optimization"
-><h3
-><a
-class="header"
-href="#types-unions-optimization"
->Option Optimization</a
-></h3
-><p
->For non-pointer types, <code
->Option[T]</code
-> optimizes to a pointer:</p
-><ul
-><li
-><p
-><code
->None</code
-> = null pointer</p
-></li
-><li
-><p
-><code
->Some(value)</code
-> = pointer to value</p
-></li
-></ul
-><p
->Note that if T is itself a pointer, the Option Optimization leads to a pointer to another pointer which could be null itself.</p
-></section
-></section
-><section
-id="types-generics"
-><h2
-><a
-class="header"
-href="#types-generics"
->Generics</a
-></h2
-><p
->Scaly supports generic types with type parameters in square brackets:</p
-><pre
-class="listing"
-><code
->&#13;define Pair[T] ( first: T, second: T )
+      </code></pre>
+</section>
+<section id="types-unions-optimization" class="section">
+<h3 class="title"><span class="label">11.12.4. </span>Option Optimization</h3>
+<p class="para"><span id="types-unions-optimization-indexterm-1" class="indexterm"></span>For non-pointer types, <code class="literal">Option[T]</code> optimizes to a pointer:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="literal">None</code> = null pointer</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">Some(value)</code> = pointer to value</p>
+</li>
+</ul>
+</div>
+<p class="para">Note that if T is itself a pointer, the Option Optimization leads to a pointer to another pointer which could be null itself.</p>
+</section>
+</section>
+<section id="types-generics" class="section">
+<h2 class="title"><span class="label">11.13. </span>Generics</h2>
+<p class="para"><span id="ix.generics" class="indexterm"></span>Scaly supports generic types with type parameters in square brackets:</p>
+<pre class="programlisting">
+<code>
+define Pair[T] ( first: T, second: T )
 {
     function sum(this) returns T
         first + second
@@ -2649,37 +735,21 @@ class="listing"
 
 let p Pair[int](20, 22)
 p.sum()                      ; 42
-    </code
-></pre
-><p
->The type arguments are written where a generic type is
+    </code></pre>
+<p class="para">The type arguments are written where a generic type is
       constructed: they are not inferred from the values, and
-      <code
->Pair(20, 22)</code
-> is an error that says so. A tuple type
-      is an argument like any other: <code
->Array[(n: int, s: String)]()</code
->.</p
-><p
->A record declared inside a generic record is generic in the outer
-      record's parameters: <code
->Tally</code
-> inside
-      <code
->Shell[T]</code
-> holds a <code
->T</code
->, and each
-      instance of <code
->Shell</code
-> has its own. It is named through an
+      <code class="literal">Pair(20, 22)</code> is an error that says so. A tuple type
+      is an argument like any other: <code class="literal">Array[(n: int, s: String)]()</code>.</p>
+<p class="para">A record declared inside a generic record is generic in the outer
+      record's parameters: <code class="literal">Tally</code> inside
+      <code class="literal">Shell[T]</code> holds a <code class="literal">T</code>, and each
+      instance of <code class="literal">Shell</code> has its own. It is named through an
       instance of the outer record, or with the arguments at the end, the
       outer record's first; both spellings are the same type, for a value and
-      for a type alike:</p
-><pre
-class="listing"
-><code
->&#13;define Shell[T] ( item: T )
+      for a type alike:</p>
+<pre class="programlisting">
+<code>
+define Shell[T] ( item: T )
 {
     define Tally ( n: T )
     {
@@ -2691,294 +761,165 @@ class="listing"
 let t: Shell[int].Tally Shell[int].Tally(5)
 let u: Shell.Tally[int] t
 print "`t.get() + u.get()`"    ; 10
-    </code
-></pre
-><p
->The standard library's containers are generic the same way:
-      <code
->Vector[T]</code
->, <code
->List[T]</code
->,
-      <code
->HashMap[K, V]</code
->, <code
->Option[T]</code
->,
-      <code
->Result[T, E]</code
->.</p
-><section
-id="types-generics-mono"
-><h3
-><a
-class="header"
-href="#types-generics-mono"
->Monomorphization</a
-></h3
-><p
->Generics are implemented via <em
->monomorphization</em
->: each
+    </code></pre>
+<p class="para">The standard library's containers are generic the same way:
+      <code class="literal">Vector[T]</code>, <code class="literal">List[T]</code>,
+      <code class="literal">HashMap[K, V]</code>, <code class="literal">Option[T]</code>,
+      <code class="literal">Result[T, E]</code>.</p>
+<section id="types-generics-mono" class="section">
+<h3 class="title"><span class="label">11.13.1. </span>Monomorphization</h3>
+<p class="para"><span id="types-generics-mono-indexterm-1" class="indexterm"></span>Generics are implemented via <em class="emphasis">monomorphization</em>: each
         concrete instantiation becomes a completely separate type at compile time.
-        <code
->Pair[int]</code
-> and <code
->Pair[String]</code
-> share no
-        code at runtime — each has its own specialized implementation.</p
-><p
->Benefits:</p
-><ul
-><li
-><p
->No runtime overhead — no type descriptors or vtables</p
-></li
-><li
-><p
->Full optimization — the compiler sees concrete types</p
-></li
-><li
-><p
->No boxing — primitives stay primitives</p
-></li
-></ul
-><p
->Trade-offs:</p
-><ul
-><li
-><p
->Larger binaries — each instantiation duplicates code</p
-></li
-><li
-><p
->Longer compile times — more code to generate</p
-></li
-></ul
-></section
-><section
-id="types-generics-mangling"
-><h3
-><a
-class="header"
-href="#types-generics-mangling"
->Name Mangling</a
-></h3
-><p
->The Planner generates unique mangled names for each instantiation,
-        following Itanium ABI conventions:</p
-><pre
-class="listing"
-><code
->&#13;List[int]            → _ZN4ListIiE...
+        <code class="literal">Pair[int]</code> and <code class="literal">Pair[String]</code> share no
+        code at runtime — each has its own specialized implementation.</p>
+<p class="para">Benefits:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">No runtime overhead — no type descriptors or vtables</p>
+</li>
+<li class="listitem"><p class="para">Full optimization — the compiler sees concrete types</p>
+</li>
+<li class="listitem"><p class="para">No boxing — primitives stay primitives</p>
+</li>
+</ul>
+</div>
+<p class="para">Trade-offs:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Larger binaries — each instantiation duplicates code</p>
+</li>
+<li class="listitem"><p class="para">Longer compile times — more code to generate</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="types-generics-mangling" class="section">
+<h3 class="title"><span class="label">11.13.2. </span>Name Mangling</h3>
+<p class="para"><span id="types-generics-mangling-indexterm-1" class="indexterm"></span>The Planner generates unique mangled names for each instantiation,
+        following Itanium ABI conventions:</p>
+<pre class="programlisting">
+<code>
+List[int]            → _ZN4ListIiE...
 List[String]         → _ZN4ListI6StringE...
 HashMap[String, int] → _ZN7HashMapI6StringiE...
-      </code
-></pre
-><p
->These names are compatible with <code
->c++filt</code
-> for debugging.</p
-></section
-></section
-><section
-id="types-lifetimes"
-><h2
-><a
-class="header"
-href="#types-lifetimes"
->Lifetimes and Memory Regions</a
-></h2
-><p
->Scaly uses Region-Based Memory Management (RBMM). Instead of garbage
+      </code></pre>
+<p class="para">These names are compatible with <code class="literal">c++filt</code> for debugging.</p>
+</section>
+</section>
+<section id="types-lifetimes" class="section">
+<h2 class="title"><span class="label">11.14. </span>Lifetimes and Memory Regions</h2>
+<p class="para"><span id="types-lifetimes-indexterm-1" class="indexterm"></span><span id="types-lifetimes-indexterm-2" class="indexterm"></span><span id="types-lifetimes-indexterm-3" class="indexterm"></span>Scaly uses Region-Based Memory Management (RBMM). Instead of garbage
       collection or manual malloc/free, values that need the heap are allocated
       in memory regions (pages) that are deallocated in bulk when their owning
-      scope exits.</p
-><section
-id="types-lifetime-inference"
-><h3
-><a
-class="header"
-href="#types-lifetime-inference"
->Allocation Is Inferred</a
-></h3
-><p
->Ordinary code carries no memory-management annotations at all. A
+      scope exits.</p>
+<section id="types-lifetime-inference" class="section">
+<h3 class="title"><span class="label">11.14.1. </span>Allocation Is Inferred</h3>
+<p class="para"><span id="types-lifetime-inference-indexterm-1" class="indexterm"></span>Ordinary code carries no memory-management annotations at all. A
         constructed value lives on the stack when that suffices; when its
         internals allocate, or the value must outlive the statement that
         created it, the compiler places the allocation in an appropriate
-        region:</p
-><ul
-><li
-><p
->A value used only within the current function gets a
-          <em
->local</em
-> region, freed when the scope
-          exits.</p
-></li
-><li
-><p
->A value returned from a function is placed in the
-          <em
->caller's</em
-> region, so it survives the
-          return.</p
-></li
-><li
-><p
->A thrown error value is placed in the exception region
-          the caller provides.</p
-></li
-></ul
-><p
->The standard library and the Scaly compiler itself are written in
-        exactly this annotation-free style.</p
-></section
-><section
-id="types-escape"
-><h3
-><a
-class="header"
-href="#types-escape"
->Escape Checking</a
-></h3
-><p
->The compiler proves that no reference outlives the memory it points
+        region:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A value used only within the current function gets a
+          <em class="emphasis">local</em> region, freed when the scope
+          exits.</p>
+</li>
+<li class="listitem"><p class="para"><span id="types-lifetime-inference-indexterm-2" class="indexterm"></span>A value returned from a function is placed in the
+          <em class="emphasis">caller's</em> region, so it survives the
+          return.</p>
+</li>
+<li class="listitem"><p class="para">A thrown error value is placed in the exception region
+          the caller provides.</p>
+</li>
+</ul>
+</div>
+<p class="para">The standard library and the Scaly compiler itself are written in
+        exactly this annotation-free style.</p>
+</section>
+<section id="types-escape" class="section">
+<h3 class="title"><span class="label">11.14.2. </span>Escape Checking</h3>
+<p class="para"><span id="types-escape-indexterm-1" class="indexterm"></span>The compiler proves that no reference outlives the memory it points
         into. A reference to a local that would escape the frame — through a
         return, through a store into an object that outlives the frame, or by
         being passed to a callee that stores it — is a hard compile-time
-        error:</p
-><pre
-class="listing"
-><code
->&#13;function dangling() returns pointer[int]
+        error:</p>
+<pre class="programlisting">
+<code>
+function dangling() returns pointer[int]
 {
     var local 5
     return &#38;local
 }
 ; error: reference into a local page escapes via return - allocate the
 ; target with '#' (caller page) or '^name' (region) so it outlives the use
-      </code
-></pre
-><p
->The check is interprocedural (it follows the value through calls
+      </code></pre>
+<p class="para">The check is interprocedural (it follows the value through calls
         into callees that store their parameters, and through closures) and
-        conservative: code it accepts is safe.</p
-></section
-><section
-id="types-lifetime-explicit"
-><h3
-><a
-class="header"
-href="#types-lifetime-explicit"
->Explicit Lifetime Suffixes</a
-></h3
-><p
->When a value must be placed in a region the inference would not
+        conservative: code it accepts is safe.</p>
+</section>
+<section id="types-lifetime-explicit" class="section">
+<h3 class="title"><span class="label">11.14.3. </span>Explicit Lifetime Suffixes</h3>
+<p class="para"><span id="types-lifetime-explicit-indexterm-1" class="indexterm"></span>When a value must be placed in a region the inference would not
         choose — most commonly a heap object returned by pointer — an explicit
         lifetime suffix on the constructor call says where it lives. The suffix
-        goes between the type and the argument list:</p
-><dl
-><dt
->Caller (<code
->#</code
->)</dt
-><dd
-><p
->The value is allocated in the caller's region. It
+        goes between the type and the argument list:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Caller (<code class="literal">#</code>)</dt>
+<dd class="listitem"><p class="para"><span id="types-lifetime-explicit-indexterm-2" class="indexterm"></span>The value is allocated in the caller's region. It
             survives the function return and is freed with the caller's scope.
-            Used for returning heap-allocated values by pointer.</p
-></dd
-><dt
->Reference (<code
->^name</code
->)</dt
-><dd
-><p
->The value is allocated in the same region as the
+            Used for returning heap-allocated values by pointer.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Reference (<code class="literal">^name</code>)</dt>
+<dd class="listitem"><p class="para"><span id="types-lifetime-explicit-indexterm-3" class="indexterm"></span>The value is allocated in the same region as the
             named value — for tying an allocation's lifetime to a specific
             longer-lived object, such as a collection it is stored
-            into.</p
-></dd
-><dt
->Thrown (<code
->!</code
->)</dt
-><dd
-><p
->The value is allocated in the exception region. The
+            into.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Thrown (<code class="literal">!</code>)</dt>
+<dd class="listitem"><p class="para"><span id="types-lifetime-explicit-indexterm-4" class="indexterm"></span>The value is allocated in the exception region. The
             compiler infers this for values in throw position, so writing it is
-            rarely necessary.</p
-></dd
-></dl
-><pre
-class="listing"
-><code
->&#13;define Node ( data: int )
+            rarely necessary.</p>
+</dd>
+</div>
+</dl>
+</div>
+<pre class="programlisting">
+<code>
+define Node ( data: int )
 
 function create_node(data: int) returns pointer[Node]
     Node#(data)              ; allocated in the caller's region
 
 let n create_node(7)
 (*n).data                    ; 7 — valid in the caller's scope
-      </code
-></pre
-></section
-><section
-id="types-lifetime-byvalue"
-><h3
-><a
-class="header"
-href="#types-lifetime-byvalue"
->By-Value Returns</a
-></h3
-><p
->Functions can return values by value — the simplest and most common
-        case, and the reason most code needs no lifetime suffix at all:</p
-><pre
-class="listing"
-><code
->&#13;function create_point(x: int, y: int) returns Point
+      </code></pre>
+</section>
+<section id="types-lifetime-byvalue" class="section">
+<h3 class="title"><span class="label">11.14.4. </span>By-Value Returns</h3>
+<p class="para"><span id="types-lifetime-byvalue-indexterm-1" class="indexterm"></span>Functions can return values by value — the simplest and most common
+        case, and the reason most code needs no lifetime suffix at all:</p>
+<pre class="programlisting">
+<code>
+function create_point(x: int, y: int) returns Point
 {
     Point(x, y)    ; constructed and returned by value
 }
-      </code
-></pre
-><p
->By-value return avoids region allocation entirely. The value is
-        constructed directly in the caller's stack frame or register.</p
-></section
-></section
-></article
-><nav
-class="pager"
-aria-label="Chapters"
-><a
-class="prev"
-rel="prev"
-href="lexical.htm"
-><span
-class="pager-label"
->Previous</span
-><span
-class="pager-title"
->Lexical Structure</span
-></a
-><a
-class="next"
-rel="next"
-href="grammar.htm"
-><span
-class="pager-label"
->Next</span
-><span
-class="pager-title"
->Grammar</span
-></a
-></nav
-></main
-></div
-></body
-></html
->
+      </code></pre>
+<p class="para">By-value return avoids region allocation entirely. The value is
+        constructed directly in the caller's stack frame or register.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="lexical.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 10. Lexical Structure</span></a><a rel="next" class="next" href="grammar.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 12. Grammar</span></a></nav>
+</footer>
+</body>
+</html>

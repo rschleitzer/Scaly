@@ -8,7 +8,7 @@ computes every point and writes them as picture.<width>x<height>.rgba, four
 bytes a point -- red, green, blue, opacity --, in its working directory.
 Each is run with this tree's tool, `scaly run`, in a directory of its own,
 and its picture is written as <out-dir>/fig/<name>.png, the name the
-program's file has; the book's pages show it (dsssl/scaly-book.dsl,
+program's file has; the book's pages show it (dsssl/scaly-html.dsl,
 imagedata fileref="fig/<name>.png"). A program may draw instead
 (scaly/draw.scaly): the drawing it shows, drawing-1.svg, is written as
 <out-dir>/fig/<name>.svg, told where the formula font lies (fonts/ beside
@@ -28,7 +28,7 @@ import zlib
 def png(width, height, rgba):
     # a picture whose every point is opaque is written without its opacity
     # (colour type 2, not 6): smaller, and a PDF takes it as it is, where it
-    # would have to unpack one with an alpha channel (docs/ml-pdf.sh)
+    # would have to unpack one with an alpha channel (docs/books.sh)
     opaque = all(rgba[i] == 255 for i in range(3, len(rgba), 4))
     channels = 3 if opaque else 4
     if opaque:

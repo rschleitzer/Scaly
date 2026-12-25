@@ -1,6 +1,7 @@
 // runnable.js - written by docs/runnable.py: the listings of the book that
 // run as a program (the FNV-1a hash of their text), which get a Run button
 window.SCALY_RUNNABLE = [
+  "01b45429",
   "01e05c3c",
   "034dfb65",
   "039dbdb6",
@@ -117,6 +118,7 @@ window.SCALY_RUNNABLE = [
   "ba8fe8f4",
   "bb3c773b",
   "bed7e1b3",
+  "bf7ddda9",
   "c0e7cea9",
   "c2dd9dca",
   "c2f267e0",

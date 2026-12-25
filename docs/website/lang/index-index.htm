@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Index – The Scaly Programming Language</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="The Scaly Programming Language">
+<link rel="up" href="index.html" title="The Scaly Programming Language">
+<link rel="prev" href="appendix-heritage.htm" title="Appendix D. On the Shoulders of Giants">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page index">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<a class="portal" href="../">scaly.io</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><span aria-current="page">Index</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="appendix-heritage.htm" title="Appendix D. On the Shoulders of Giants"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The Scaly Programming Language"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><span class="next"></span></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+</header>
+<main id="text">
+<section id="index" class="index">
+<h1 class="title">Index</h1>
+<nav class="index-letters" aria-label="Letters"><a href="#index-symbols">Symbols</a> <a href="#index-A">A</a> <a href="#index-B">B</a> <a href="#index-C">C</a> <a href="#index-D">D</a> <a href="#index-E">E</a> <a href="#index-F">F</a> <a href="#index-G">G</a> <a href="#index-H">H</a> <a href="#index-I">I</a> <a href="#index-J">J</a> <a href="#index-K">K</a> <a href="#index-L">L</a> <a href="#index-M">M</a> <a href="#index-N">N</a> <a href="#index-O">O</a> <a href="#index-P">P</a> <a href="#index-R">R</a> <a href="#index-S">S</a> <a href="#index-T">T</a> <a href="#index-U">U</a> <a href="#index-V">V</a> <a href="#index-W">W</a> <a href="#index-X">X</a> </nav>
+<div class="index-letter"><h2 id="index-symbols">Symbols</h2>
+<ul class="index-entries">
+<li id="index-entry-1"><span class="primary"><code class="code">!</code> (thrown value)</span><span class="places"> <a href="types.htm#types-errors-lifetime-indexterm-2">Error Lifetime</a>, <a href="types.htm#types-lifetime-explicit-indexterm-4">Explicit Lifetime Suffixes</a></span></li>
+<li id="index-entry-2"><span class="primary"><code class="code">#</code> (caller's region)</span><span class="places"> <a href="types.htm#types-lifetime-explicit-indexterm-2">Explicit Lifetime Suffixes</a></span></li>
+<li id="index-entry-3"><span class="primary"><code class="code">&#38;</code> (address of)</span><span class="places"> <a href="scaling-loops.htm#scaling-loops-kept-indexterm-2">Values a Round Keeps</a>, <a href="scaling-connections.htm#scaling-connections-server-indexterm-6">A Server</a>, <a href="appendix-heritage.htm#heritage-types-indexterm-18">Types and Definitions</a></span></li>
+<li id="index-entry-4"><span class="primary"><code class="code">&#38;</code> <code class="code">|</code> (bitwise)</span><span class="places"> <a href="expressions.htm#tests-BOOLEAN-AND-OR">Boolean And/Or</a></span></li>
+<li id="index-entry-5"><span class="primary"><code class="code">&#38;&#38;</code> <code class="code">||</code> (<code class="code">and</code>, <code class="code">or</code>)</span><span class="places"> <a href="expressions.htm#tests-BOOLEAN-AND-OR">Boolean And/Or</a></span></li>
+<li id="index-entry-6"><span class="primary"><code class="code">'…'</code> (identifier in quotes)</span><span class="places"> <a href="lexical.htm#lex-identifiers-indexterm-2">Identifiers</a></span></li>
+<li id="index-entry-7"><span class="primary"><code class="code">()</code> (empty tuple)</span><span class="places"> <a href="types.htm#types-tuples-indexterm-3">Tuples and the Empty Tuple</a></span></li>
+<li id="index-entry-8"><span class="primary"><code class="code">*</code> <code class="code">/</code> <code class="code">%</code> (operators)</span><span class="places"> <a href="expressions.htm#tests-OPERATOR-CHAINS">Operator Chains</a></span></li>
+<li id="index-entry-9"><span class="primary"><code class="code">+</code> <code class="code">-</code> (operators)</span><span class="places"> <a href="expressions.htm#tests-OPERATOR-CHAINS">Operator Chains</a></span></li>
+<li id="index-entry-10"><span class="primary"><code class="code">:</code> (colon)</span><span class="places"> <a href="lexical.htm#lex-whitespace-indexterm-2">Whitespace and Line Breaks</a>, <a href="appendix-heritage.htm#heritage-bindings-indexterm-5">Names and Values</a></span></li>
+<li id="index-entry-11"><span class="primary"><code class="code">:=</code> (assignment)</span><span class="places"> <strong><a href="controlflow.htm#category-VAR-SET">Mutable Variables</a></strong>, <a href="tutorial.htm#tut-values-indexterm-5">Values and Bindings</a>, <a href="appendix-heritage.htm#heritage-bindings-indexterm-1">Names and Values</a></span></li>
+<li id="index-entry-12"><span class="primary"><code class="code">;</code> (comment)</span><span class="places"> <a href="lexical.htm#lex-comments-indexterm-2">Comments</a>, <a href="appendix-heritage.htm#heritage-own-indexterm-6">And What Is Scaly's Own?</a></span></li>
+<li id="index-entry-13"><span class="primary"><code class="code">&#60;</code> <code class="code">&#62;</code> <code class="code">&#60;=</code> <code class="code">&#62;=</code> (comparison)</span><span class="places"> <a href="expressions.htm#tests-RELATIONAL">Relational Operators</a></span></li>
+<li id="index-entry-14"><span class="primary"><code class="code">&#60;&#60;</code> <code class="code">&#62;&#62;</code> (shifts)</span><span class="places"> <a href="expressions.htm#tests-BIT-SHIFTS">Bit Shifts</a></span></li>
+<li id="index-entry-15"><span class="primary"><code class="code">&#60;&#62;</code> (inequality)</span><span class="places"> <a href="expressions.htm#tests-EQUALITY">Equality</a>, <a href="appendix-heritage.htm#heritage-lexical-indexterm-6">The Text of a Program</a></span></li>
+<li id="index-entry-16"><span class="primary"><code class="code">=</code> (equality)</span><span class="places"> <strong><a href="lexical.htm#lex-equals-indexterm-1">The Equals Sign</a></strong>, <a href="tutorial.htm#tut-values-indexterm-7">Values and Bindings</a>, <a href="expressions.htm#tests-EQUALITY">Equality</a>, <a href="appendix-heritage.htm#heritage-lexical-indexterm-5">The Text of a Program</a></span></li>
+<li id="index-entry-17"><span class="primary"><code class="code">?</code> (optional type)</span><span class="places"> <a href="expressions.htm#tests-OPTIONAL-SUGAR">Optional Type Sugar</a>, <a href="appendix-heritage.htm#heritage-types-indexterm-14">Types and Definitions</a></span></li>
+<li id="index-entry-18"><span class="primary"><code class="code">[]</code> (indexing)</span><span class="places"> <a href="expressions.htm#expr-overview-indexterm-5">Overview</a>, <a href="stdlib.htm#stdlib-overview-indexterm-17">The Standard Library</a></span></li>
+<li id="index-entry-19"><span class="primary"><code class="code">\</code> (lambda)</span><span class="places"> <a href="types.htm#types-closures-indexterm-2">Lambdas and Closures</a></span></li>
+<li id="index-entry-20"><span class="primary"><code class="code">^</code> (region of a named value)</span><span class="places"> <a href="types.htm#types-lifetime-explicit-indexterm-3">Explicit Lifetime Suffixes</a></span></li>
+<li id="index-entry-21"><span class="primary"><code class="code">`</code> (in a string)</span><span class="places"> <a href="lexical.htm#lex-strings-indexterm-4">String Literals</a></span></li>
+<li id="index-entry-22"><span class="primary"><code class="filename">~</code> (complement)</span><span class="places"> <a href="expressions.htm#tests-BOOLEAN-NEGATION">Boolean Negation</a></span></li>
+</ul>
+</div>
+<div class="index-letter"><h2 id="index-A">A</h2>
+<ul class="index-entries">
+<li id="index-entry-23"><span class="primary"><code class="code">Action</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Action">Grammar</a></span></li>
+<li id="index-entry-24"><span class="primary">Ada</span><span class="places"> <a href="appendix-heritage.htm#heritage-control-indexterm-3">Control Flow</a>, <a href="appendix-heritage.htm#heritage-types-indexterm-6">Types and Definitions</a>, <a href="appendix-heritage.htm#heritage-modules-indexterm-2">Modules and Packages</a></span></li>
+<li id="index-entry-25"><span class="primary">AI assistants, writing Scaly with</span><span class="places"> <a href="tutorial.htm#tut-vscode-ai-indexterm-1">Writing Scaly with GitHub Copilot</a></span></li>
+<li id="index-entry-26"><span class="primary">ALGOL</span><span class="places"> <a href="appendix-heritage.htm#heritage-bindings-indexterm-3">Names and Values</a>, <a href="appendix-heritage.htm#heritage-types-indexterm-4">Types and Definitions</a></span></li>
+<li id="index-entry-27"><span class="primary"><code class="code">alignof</code> (keyword)</span><span class="places"> <a href="grammar.htm#prod.AlignOf">Grammar</a></span></li>
+<li id="index-entry-28"><span class="primary"><code class="code">and</code> (operator)</span><span class="places"> <strong><a href="expressions.htm#tests-BOOLEAN-AND-OR">Boolean And/Or</a></strong>, <a href="definitions.htm#def-functions-operators-indexterm-11">Functions, Procedures, and Operators</a></span></li>
+<li id="index-entry-29"><span class="primary"><code class="code">any</code> and <code class="code">all</code> (lanes)</span><span class="places"> <a href="scaling-lanes.htm#scaling-lanes-masks-indexterm-3">Masks</a></span></li>
+<li id="index-entry-30"><span class="primary"><code class="code">Array</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Array">Grammar</a></span></li>
+<li id="index-entry-31"><span class="primary"><code class="code">Array[T]</code></span><span class="places"> <a href="stdlib.htm#stdlib-overview-indexterm-10">The Standard Library</a></span></li>
+<li id="index-entry-32"><span class="primary"><code class="code">as</code> (keyword)</span><span class="places"> <strong><a href="expressions.htm#tests-CASTS-WHOLE-OPERATION">Casts Take the Whole Operation</a></strong>, <a href="grammar.htm#prod.As">Grammar</a></span></li>
+<li id="index-entry-33"><span class="primary">assignment</span><span class="places"> <strong><a href="controlflow.htm#category-VAR-SET">Mutable Variables</a></strong>, <a href="tutorial.htm#tut-values-indexterm-6">Values and Bindings</a>, <a href="appendix-heritage.htm#heritage-bindings-indexterm-2">Names and Values</a></span></li>
+<li id="index-entry-34"><span class="primary"><code class="code">as_slice</code> (method)</span><span class="places"> <a href="lexical.htm#lex-strings-indexterm-6">String Literals</a></span></li>
+<li id="index-entry-35"><span class="primary"><code class="code">async</code>, none</span><span class="places"> <a href="scaling-connections.htm#scaling-connections-overview-indexterm-2">Waiting Is Not Working</a></span></li>
+<li id="index-entry-36"><span class="primary"><code class="code">atomic</code> (keyword)</span><span class="places"> <a href="grammar.htm#prod.Atomic">Grammar</a></span></li>
+<li id="index-entry-37"><span class="primary"><code class="code">Attribute</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Attribute">Grammar</a></span></li>
+</ul>
+</div>
+<div class="index-letter"><h2 id="index-B">B</h2>
+<ul class="index-entries">
+<li id="index-entry-38"><span class="primary"><code class="code">Becomes</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Becomes">Grammar</a></span></li>
+<li id="index-entry-39"><span class="primary"><code class="code">Binding</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Binding">Grammar</a></span></li>
+<li id="index-entry-40"><span class="primary"><code class="code">BindingAnnotation</code> (production)</span><span class="places"> <a href="grammar.htm#prod.BindingAnnotation">Grammar</a></span></li>
+<li id="index-entry-41"><span class="primary">bindings</span><span class="places"> <a href="tutorial.htm#tut-values-indexterm-1">Values and Bindings</a>, <a href="expressions.htm#tests-LET-BINDINGS">Let Bindings</a>, <a href="controlflow.htm#category-VAR-SET">Mutable Variables</a></span></li>
+<li id="index-entry-42"><span class="primary"><code class="code">BindingSpec</code> (production)</span><span class="places"> <a href="grammar.htm#prod.BindingSpec">Grammar</a></span></li>
+<li id="index-entry-43"><span class="primary"><code class="code">Block</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Block">Grammar</a></span></li>
+<li id="index-entry-44"><span class="primary">blocking calls</span><span class="places"> <a href="scaling-connections.htm#scaling-connections-colorless-indexterm-1">The Same Calls Everywhere</a></span></li>
+<li id="index-entry-45"><span class="primary"><code class="code">Body</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Body">Grammar</a></span></li>
+<li id="index-entry-46"><span class="primary"><code class="code">bool</code> (type)</span><span class="places"> <a href="lexical.htm#lex-booleans-indexterm-2">Boolean Literals</a></span></li>
+<li id="index-entry-47"><span class="primary">bootstrap</span><span class="refers">; <i>see </i><a href="#index-entry-360">seed</a></span></li>
+<li id="index-entry-48"><span class="primary">borrowing</span><span class="places"> <a href="types.htm#types-references-indexterm-3">References</a>, <a href="types.htm#types-parameters-indexterm-2">Parameter Passing</a></span></li>
+<li id="index-entry-49"><span class="primary"><code class="code">Branch</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Branch">Grammar</a></span></li>
+<li id="index-entry-50"><span class="primary"><code class="code">break</code> (keyword)</span><span class="places"> <strong><a href="controlflow.htm#tests-BREAK-STATEMENTS">Break Statements</a></strong>, <a href="grammar.htm#prod.Break">Grammar</a></span></li>
+<li id="index-entry-51"><span class="primary">breakpoints</span><span class="refers">; <i>see </i><a href="#index-entry-89">debugger</a></span></li>
+<li id="index-entry-52"><span class="primary">browser, Scaly in a</span><span class="places"> <a href="tutorial.htm#tut-getting-started-indexterm-1">Getting Started</a>, <a href="tutorial.htm#tut-tour-indexterm-2">A Tour of Scaly</a>, <a href="scaling-gpu.htm#scaling-gpu-where-indexterm-4">Where a Loop Runs</a>, <a href="scaling-gpu.htm#scaling-gpu-numbers-indexterm-11">The Numbers a Card Computes</a></span></li>
+<li id="index-entry-53"><span class="primary">builds</span><span class="places"> <strong><a href="tools.htm#tut-production-indexterm-1">Building for Production</a></strong>, <a href="tools.htm#tools-scalyc-indexterm-7">scalyc</a></span></li>
+</ul>
+</div>
+<div class="index-letter"><h2 id="index-C">C</h2>
+<ul class="index-entries">
+<li id="index-entry-54"><span class="primary"><code class="option">-c</code> and <code class="option">-S</code></span><span class="places"> <a href="tools.htm#tools-scalyc-indexterm-4">scalyc</a></span></li>
+<li id="index-entry-55"><span class="primary">C libraries, linking</span><span class="places"> <a href="definitions.htm#def-extern-indexterm-4">Routines of C and for C</a>, <a href="tools.htm#tools-scalyc-indexterm-9">scalyc</a></span></li>
+<li id="index-entry-56"><span class="primary">C routines</span><span class="places"> <a href="definitions.htm#ix.croutines">Routines of C and for C</a></span></li>
+<li id="index-entry-57"><span class="primary">cache</span><span class="places"> <a href="modules.htm#mod-package-cache-indexterm-1">The cache</a></span></li>
+<li id="index-entry-58"><span class="primary"><code class="code">Call</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Call">Grammar</a></span></li>
+<li id="index-entry-59"><span class="primary">calls</span><ul>
+<li><span class="secondary">before the operators around them</span><span class="places"> <a href="expressions.htm#expr-overview-indexterm-19">Overview</a>, <a href="expressions.htm#tests-APPLICATION">Application Before Operators</a></span></li>
+<li><span class="secondary">without parentheses</span><span class="places"> <a href="tutorial.htm#tut-operators-indexterm-4">Operators and Operations</a>, <a href="expressions.htm#expr-overview-indexterm-21">Overview</a>, <a href="appendix-heritage.htm#heritage-bindings-indexterm-9">Names and Values</a></span></li>
+</ul>
+</li>
+<li id="index-entry-60"><span class="primary"><code class="code">case</code> (keyword)</span><span class="places"> <strong><a href="controlflow.htm#cf-match-indexterm-2">Match</a></strong>, <a href="grammar.htm#prod.Case">Grammar</a></span></li>
+<li id="index-entry-61"><span class="primary">casts</span><span class="places"> <strong><a href="expressions.htm#tests-CASTS-WHOLE-OPERATION">Casts Take the Whole Operation</a></strong>, <a href="types.htm#types-literals-indexterm-4">Literal Type Inference</a></span></li>
+<li id="index-entry-62"><span class="primary">channels</span><span class="places"> <a href="scaling-machines.htm#scaling-machines-nodes-indexterm-2">Nodes and Channels</a>, <a href="appendix-heritage.htm#heritage-scaling-indexterm-4">Self-Scaling</a></span></li>
+<li id="index-entry-63"><span class="primary"><code class="code">char</code> (type)</span><span class="places"> <a href="lexical.htm#lex-characters-indexterm-1">Character Literals</a></span></li>
+<li id="index-entry-64"><span class="primary"><code class="option">--check</code> (of <code class="command">scaly publish</code>)</span><span class="places"> <a href="modules.htm#mod-package-versions-indexterm-5">Versions, and what publishing means</a></span></li>
+<li id="index-entry-65"><span class="primary"><code class="code">choose</code> (keyword)</span><span class="places"> <strong><a href="types.htm#types-unions-choose-indexterm-1">Pattern Matching with <code class="literal">choose</code></a></strong>, <a href="tutorial.htm#tut-unions-indexterm-3">Unions, Options, and choose</a>, <a href="grammar.htm#prod.Choose">Grammar</a>, <a href="expressions.htm#category-CHOOSE-EXPRESSIONS">Choose Expressions</a></span></li>
+<li id="index-entry-66"><span class="primary"><code class="code">Class</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Class">Grammar</a></span></li>
+<li id="index-entry-67"><span class="primary">Clinical Quality Language</span><span class="places"> <a href="appendix-heritage.htm#heritage-cql-indexterm-1">An Unexpected Ancestor</a></span></li>
+<li id="index-entry-68"><span class="primary">closures</span><span class="places"> <strong><a href="types.htm#types-closures-delegates-indexterm-2">Function Types: Delegates</a></strong>, <a href="types.htm#types-closures-capture-indexterm-1">Capturing Variables</a>, <a href="types.htm#types-closures-lifetime-indexterm-1">Closure Lifetime</a>, <a href="expressions.htm#tests-LAMBDA-CAPTURES">Captures</a></span></li>
+<li id="index-entry-69"><span class="primary">CLU</span><span class="places"> <a href="appendix-heritage.htm#heritage-control-indexterm-2">Control Flow</a>, <a href="appendix-heritage.htm#heritage-types-indexterm-7">Types and Definitions</a></span></li>
+<li id="index-entry-70"><span class="primary"><code class="option">--cluster</code></span><span class="places"> <a href="scaling-machines.htm#scaling-machines-for-indexterm-2">A for over Machines</a></span></li>
+<li id="index-entry-71"><span class="primary"><code class="code">Cluster.accept</code></span><span class="places"> <a href="scaling-machines.htm#scaling-machines-nodes-indexterm-4">Nodes and Channels</a></span></li>
+<li id="index-entry-72"><span class="primary"><code class="code">Cluster.connect</code></span><span class="places"> <a href="scaling-machines.htm#scaling-machines-nodes-indexterm-3">Nodes and Channels</a></span></li>
+<li id="index-entry-73"><span class="primary"><code class="code">Cluster.disconnect</code></span><span class="places"> <a href="scaling-machines.htm#scaling-machines-nodes-indexterm-7">Nodes and Channels</a></span></li>
+<li id="index-entry-74"><span class="primary">clusters</span><span class="places"> <strong><a href="scaling-machines.htm#scaling-machines-overview-indexterm-1">Where Memory Ends</a></strong></span><ul>
+<li><span class="secondary">build of every node</span><span class="places"> <a href="scaling-machines.htm#scaling-machines-build-indexterm-1">One Program, One Build</a></span></li>
+<li><span class="secondary">helpers and coordinator</span><span class="places"> <a href="scaling-machines.htm#scaling-machines-for-indexterm-4">A for over Machines</a></span></li>
+<li><span class="secondary">key</span><span class="places"> <a href="scaling-machines.htm#scaling-machines-failure-indexterm-4">When a Node Fails</a></span></li>
+<li><span class="secondary">nodes and channels</span><span class="places"> <a href="scaling-machines.htm#scaling-machines-nodes-indexterm-1">Nodes and Channels</a></span></li>
+<li><span class="secondary">when a node fails</span><span class="places"> <a href="scaling-machines.htm#scaling-machines-failure-indexterm-1">When a Node Fails</a></span></li>
+</ul>
+</li>
+<li id="index-entry-75"><span class="primary">comments</span><span class="places"> <strong><a href="lexical.htm#lex-comments-indexterm-1">Comments</a></strong>, <a href="appendix-heritage.htm#heritage-lexical-indexterm-1">The Text of a Program</a></span></li>
+<li id="index-entry-76"><span class="primary">compiler</span><span class="places"> <a href="tools.htm#tools-scalyc-indexterm-2">scalyc</a></span></li>
+<li id="index-entry-77"><span class="primary"><code class="code">Component</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Component">Grammar</a></span></li>
+<li id="index-entry-78"><span class="primary"><code class="code">compress</code> (package)</span><span class="places"> <a href="stdlib.htm#stdlib-packages-indexterm-7">Packages Beside It</a></span></li>
+<li id="index-entry-79"><span class="primary"><code class="code">Concept</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Concept">Grammar</a></span></li>
+<li id="index-entry-80"><span class="primary"><code class="code">Condition</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Condition">Grammar</a></span></li>
+<li id="index-entry-81"><span class="primary">conditions</span><span class="places"> <strong><a href="controlflow.htm#cf-overview-indexterm-1">Overview</a></strong>, <a href="controlflow.htm#category-IF-EXPRESSIONS">If Expressions</a></span></li>
+<li id="index-entry-82"><span class="primary">connections</span><span class="places"> <a href="scaling-connections.htm#scaling-connections-overview-indexterm-1">Waiting Is Not Working</a></span></li>
+<li id="index-entry-83"><span class="primary"><code class="code">Constant</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Constant">Grammar</a></span></li>
+<li id="index-entry-84"><span class="primary">constants</span><span class="places"> <a href="types.htm#types-literals-indexterm-3">Literal Type Inference</a>, <a href="modules.htm#mod-package-source-indexterm-6">Packages from a git repository</a></span></li>
+<li id="index-entry-85"><span class="primary">constructors</span><span class="places"> <a href="types.htm#ix.constructors">Constructors</a></span></li>
+<li id="index-entry-86"><span class="primary"><code class="code">continue</code> (keyword)</span><span class="places"> <strong><a href="controlflow.htm#tests-CONTINUE-STATEMENTS">Continue Statements</a></strong>, <a href="grammar.htm#prod.Continue">Grammar</a></span></li>
+<li id="index-entry-87"><span class="primary">cores</span><ul>
+<li><span class="secondary">a scheduler on each</span><span class="places"> <a href="scaling-connections.htm#scaling-connections-cores-indexterm-2">One Scheduler per Core</a></span></li>
+<li><span class="secondary">one or all, the same output</span><span class="places"> <a href="scaling-why.htm#scaling-why-same-indexterm-1">The Same Program on One Core</a></span></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="index-letter"><h2 id="index-D">D</h2>
+<ul class="index-entries">
+<li id="index-entry-88"><span class="primary">debug information</span><span class="refers">; <i>see </i><a href="#index-entry-129"><code class="option">-g</code></a></span></li>
+<li id="index-entry-89"><span class="primary">debugger</span><ul>
+<li><span class="secondary">arguments and environment</span><span class="places"> <a href="tutorial.htm#tut-vscode-args-indexterm-4">Arguments and the Environment</a>, <a href="tutorial.htm#tut-windows-vscode-args-indexterm-1">Arguments and the Environment</a>, <a href="tutorial.htm#tut-windows-vs-args-indexterm-1">Arguments and the Environment</a></span></li>
+<li><span class="secondary">breakpoints and stepping</span><span class="places"> <a href="tutorial.htm#tut-vscode-breakpoints-setting-indexterm-1">Breakpoints in Scaly Files</a>, <a href="tutorial.htm#tut-windows-vscode-debug-indexterm-1">Setting a Breakpoint and Stepping</a>, <a href="tutorial.htm#tut-windows-vs-debug-indexterm-1">Setting a Breakpoint and Stepping</a></span></li>
+<li><span class="secondary">call stack</span><span class="places"> <a href="tutorial.htm#tut-vscode-callstack-indexterm-1">Stepping into Functions and the Call Stack</a>, <a href="tutorial.htm#tut-windows-vscode-callstack-indexterm-1">Stepping into Functions and the Call Stack</a>, <a href="tutorial.htm#tut-windows-vs-callstack-indexterm-1">Stepping into Functions and the Call Stack</a></span></li>
+<li><span class="secondary">starting</span><span class="places"> <a href="tutorial.htm#tut-vscode-launch-indexterm-1">Starting the Debugger</a></span></li>
+<li><span class="secondary">what it shows</span><span class="places"> <a href="tutorial.htm#tut-vscode-limits-indexterm-1">What the Debugger Shows</a>, <a href="tutorial.htm#tut-windows-vscode-limits-indexterm-1">What the Debugger Shows</a>, <a href="tutorial.htm#tut-windows-vs-limits-indexterm-1">What Visual Studio Shows</a></span></li>
+</ul>
+</li>
+<li id="index-entry-90"><span class="primary"><code class="code">Declaration</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Declaration">Grammar</a></span></li>
+<li id="index-entry-91"><span class="primary"><code class="code">DecomposedName</code> (production)</span><span class="places"> <a href="grammar.htm#prod.DecomposedName">Grammar</a></span></li>
+<li id="index-entry-92"><span class="primary"><code class="code">Decomposition</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Decomposition">Grammar</a></span></li>
+<li id="index-entry-93"><span class="primary"><code class="code">define</code> (keyword)</span><span class="places"> <strong><a href="appendix-heritage.htm#heritage-own-indexterm-2">And What Is Scaly's Own?</a></strong>, <a href="tutorial.htm#tut-structs-indexterm-2">Structures and Methods</a>, <a href="grammar.htm#prod.Definition">Grammar</a>, <a href="definitions.htm#tests-STRUCTURE-DEFINITIONS">Structure Definitions</a></span></li>
+<li id="index-entry-94"><span class="primary"><code class="code">Definition</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Definition">Grammar</a></span></li>
+<li id="index-entry-95"><span class="primary"><code class="code">delegate</code> (keyword)</span><span class="places"> <strong><a href="types.htm#types-closures-delegates-indexterm-1">Function Types: Delegates</a></strong>, <a href="grammar.htm#prod.Delegate">Grammar</a>, <a href="expressions.htm#tests-LAMBDA-DELEGATES">Delegate Values</a></span></li>
+<li id="index-entry-96"><span class="primary"><code class="code">div</code> and <code class="code">mod</code> (operators)</span><span class="places"> <a href="expressions.htm#tests-OPERATOR-CHAINS">Operator Chains</a></span></li>
+<li id="index-entry-97"><span class="primary">diverse double-compiling</span><span class="places"> <a href="appendix-bootstrap.htm#appendix-bootstrap-indexterm-5">Bootstrap History and the Seed</a></span></li>
+<li id="index-entry-98"><span class="primary"><code class="code">double</code> (type)</span><span class="places"> <a href="scaling-gpu.htm#scaling-gpu-numbers-indexterm-3">The Numbers a Card Computes</a></span></li>
+</ul>
+</div>
+<div class="index-letter"><h2 id="index-E">E</h2>
+<ul class="index-entries">
+<li id="index-entry-99"><span class="primary"><code class="code">Element</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Element">Grammar</a></span></li>
+<li id="index-entry-100"><span class="primary"><code class="code">else</code> (keyword)</span><span class="places"> <strong><a href="controlflow.htm#tests-IF-ELSE-IF-STATEMENT">Else-If Chains without a Final Else</a></strong>, <a href="types.htm#types-errors-try-indexterm-3">The <code class="literal">try</code>/<code class="literal">when</code> Pattern</a>, <a href="grammar.htm#prod.Else">Grammar</a></span></li>
+<li id="index-entry-101"><span class="primary"><code class="option">--emit-cpp</code></span><span class="places"> <a href="appendix-bootstrap.htm#appendix-bootstrap-indexterm-6">Bootstrap History and the Seed</a></span></li>
+<li id="index-entry-102"><span class="primary"><code class="code">Empty</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Empty">Grammar</a></span></li>
+<li id="index-entry-103"><span class="primary">equals sign</span><span class="places"> <a href="lexical.htm#lex-equals-indexterm-2">The Equals Sign</a></span></li>
+<li id="index-entry-104"><span class="primary">errors</span><span class="places"> <a href="types.htm#ix.errors">Error Handling</a></span></li>
+<li id="index-entry-105"><span class="primary">escape checking</span><span class="places"> <strong><a href="types.htm#types-escape-indexterm-1">Escape Checking</a></strong>, <a href="types.htm#types-closures-lifetime-indexterm-2">Closure Lifetime</a>, <a href="appendix-heritage.htm#heritage-memory-indexterm-2">Memory</a></span></li>
+<li id="index-entry-106"><span class="primary">escape sequences</span><span class="places"> <a href="lexical.htm#lex-strings-indexterm-2">String Literals</a></span></li>
+<li id="index-entry-107"><span class="primary">exceptions, none</span><span class="refers">; <i>see </i><a href="#index-entry-104">errors</a></span></li>
+<li id="index-entry-108"><span class="primary"><code class="option">--export</code></span><span class="places"> <a href="tools.htm#tools-scaly-indexterm-13">scaly</a></span></li>
+<li id="index-entry-109"><span class="primary"><code class="code">Export</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Export">Grammar</a></span></li>
+<li id="index-entry-110"><span class="primary">exported routines</span><span class="refers">; <i>see </i><a href="#index-entry-56">C routines</a></span></li>
+<li id="index-entry-111"><span class="primary"><code class="code">Expression</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Expression">Grammar</a></span></li>
+<li id="index-entry-112"><span class="primary">expressions</span><span class="places"> <a href="expressions.htm#expr-overview-indexterm-2">Overview</a></span></li>
+<li id="index-entry-113"><span class="primary"><code class="code">Extension</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Extension">Grammar</a></span></li>
+<li id="index-entry-114"><span class="primary"><code class="code">extern</code> (keyword)</span><span class="places"> <strong><a href="definitions.htm#def-extern-indexterm-2">Routines of C and for C</a></strong>, <a href="grammar.htm#prod.Extern">Grammar</a></span></li>
+</ul>
+</div>
+<div class="index-letter"><h2 id="index-F">F</h2>
+<ul class="index-entries">
+<li id="index-entry-115"><span class="primary"><code class="code">f32</code> and <code class="code">i32</code> (types)</span><span class="places"> <a href="scaling-gpu.htm#scaling-gpu-overview-indexterm-4">Thousands of Small Cores</a>, <a href="scaling-gpu.htm#scaling-gpu-numbers-indexterm-2">The Numbers a Card Computes</a></span></li>
+<li id="index-entry-116"><span class="primary"><code class="code">f64x4</code> (vector type)</span><span class="places"> <a href="scaling-lanes.htm#scaling-lanes-overview-indexterm-4">Four Numbers in One</a></span></li>
+<li id="index-entry-117"><span class="primary">fibers</span><span class="places"> <a href="stdlib.htm#stdlib-overview-indexterm-19">The Standard Library</a>, <a href="appendix-heritage.htm#heritage-scaling-indexterm-3">Self-Scaling</a></span></li>
+<li id="index-entry-118"><span class="primary"><code class="code">Field</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Field">Grammar</a></span></li>
+<li id="index-entry-119"><span class="primary">fields</span><span class="places"> <a href="tutorial.htm#tut-procedures-indexterm-4">Procedures and Mutation</a>, <a href="types.htm#types-params-mutation-indexterm-4">Mutation via Procedures</a></span></li>
+<li id="index-entry-120"><span class="primary"><code class="code">File</code> (production)</span><span class="places"> <a href="grammar.htm#prod.File">Grammar</a></span></li>
+<li id="index-entry-121"><span class="primary">floating point</span><ul>
+<li><span class="secondary">exact or relaxed</span><span class="places"> <a href="scaling-gpu.htm#scaling-gpu-numbers-indexterm-5">The Numbers a Card Computes</a></span></li>
+<li><span class="secondary">on a graphics card</span><span class="places"> <a href="scaling-gpu.htm#scaling-gpu-exact-indexterm-2">The Same Numbers</a></span></li>
+<li><span class="secondary">same bits on every processor</span><span class="places"> <a href="scaling-machines.htm#scaling-machines-bits-indexterm-1">The Same Bits on Every Processor</a></span></li>
+<li><span class="secondary">sums, order of</span><span class="places"> <a href="scaling-loops.htm#scaling-loops-reductions-indexterm-2">Sums, Products and the Largest</a>, <a href="scaling-forks.htm#scaling-forks-uneven-indexterm-2">An Uneven Tree</a>, <a href="scaling-lanes.htm#scaling-lanes-memory-indexterm-6">Lanes from Memory</a></span></li>
+</ul>
+</li>
+<li id="index-entry-122"><span class="primary"><code class="code">fma</code> (lanes)</span><span class="places"> <a href="scaling-lanes.htm#scaling-lanes-memory-indexterm-4">Lanes from Memory</a></span></li>
+<li id="index-entry-123"><span class="primary"><code class="code">for</code> (keyword)</span><span class="places"> <strong><a href="scaling-loops.htm#scaling-loops-overview-indexterm-3">A Plain for</a></strong>, <a href="tutorial.htm#tut-control-flow-indexterm-3">Control Flow</a>, <a href="grammar.htm#prod.For">Grammar</a>, <a href="controlflow.htm#category-FOR-LOOPS">For Loops</a></span></li>
+<li id="index-entry-124"><span class="primary">foreign functions</span><span class="refers">; <i>see </i><a href="#index-entry-56">C routines</a></span></li>
+<li id="index-entry-125"><span class="primary">forks</span><span class="places"> <strong><a href="scaling-forks.htm#scaling-forks-overview-indexterm-1">Two Calls at Once</a></strong>, <a href="scaling-forks.htm#scaling-forks-shape-indexterm-1">What Forks</a>, <a href="scaling-forks.htm#scaling-forks-when-indexterm-1">Forks Nobody Waits For</a>, <a href="scaling-forks.htm#scaling-forks-uneven-indexterm-1">An Uneven Tree</a></span></li>
+<li id="index-entry-126"><span class="primary"><code class="code">function</code> (keyword)</span><span class="places"> <strong><a href="definitions.htm#def-functions-operators-indexterm-2">Functions, Procedures, and Operators</a></strong>, <a href="tutorial.htm#tut-functions-indexterm-1">Functions</a>, <a href="grammar.htm#prod.Function">Grammar</a></span></li>
+<li id="index-entry-127"><span class="primary">functions</span><span class="places"> <strong><a href="definitions.htm#def-functions-operators-indexterm-1">Functions, Procedures, and Operators</a></strong></span><ul>
+<li><span class="secondary">as values</span><span class="places"> <a href="types.htm#types-closures-delegates-indexterm-3">Function Types: Delegates</a>, <a href="expressions.htm#tests-FUNCTION-VALUES">Functions as Values</a></span></li>
+<li><span class="secondary">pure</span><span class="places"> <a href="scaling-why.htm#scaling-why-functions-indexterm-1">Functions Read, Procedures Write</a>, <a href="appendix-heritage.htm#heritage-types-indexterm-3">Types and Definitions</a></span></li>
+</ul>
+</li>
+<li id="index-entry-128"><span class="primary">fused multiply-add</span><span class="places"> <a href="scaling-lanes.htm#scaling-lanes-memory-indexterm-5">Lanes from Memory</a>, <a href="scaling-machines.htm#scaling-machines-bits-indexterm-4">The Same Bits on Every Processor</a></span></li>
+</ul>
+</div>
+<div class="index-letter"><h2 id="index-G">G</h2>
+<ul class="index-entries">
+<li id="index-entry-129"><span class="primary"><code class="option">-g</code></span><span class="places"> <strong><a href="tools.htm#tools-scalyc-indexterm-6">scalyc</a></strong>, <a href="tutorial.htm#tut-vscode-debug-indexterm-1">Setting a Breakpoint and Stepping</a>, <a href="tools.htm#tools-scaly-indexterm-9">scaly</a></span></li>
+<li id="index-entry-130"><span class="primary">garbage collection, none</span><span class="refers">; <i>see </i><a href="#index-entry-298">regions</a></span></li>
+<li id="index-entry-131"><span class="primary"><code class="code">GenericArgument</code> (production)</span><span class="places"> <a href="grammar.htm#prod.GenericArgument">Grammar</a></span></li>
+<li id="index-entry-132"><span class="primary"><code class="code">GenericArguments</code> (production)</span><span class="places"> <a href="grammar.htm#prod.GenericArguments">Grammar</a></span></li>
+<li id="index-entry-133"><span class="primary"><code class="code">GenericParameter</code> (production)</span><span class="places"> <a href="grammar.htm#prod.GenericParameter">Grammar</a></span></li>
+<li id="index-entry-134"><span class="primary"><code class="code">GenericParameters</code> (production)</span><span class="places"> <a href="grammar.htm#prod.GenericParameters">Grammar</a></span></li>
+<li id="index-entry-135"><span class="primary">generics</span><span class="places"> <a href="types.htm#ix.generics">Generics</a></span></li>
+<li id="index-entry-136"><span class="primary"><code class="code">get</code> (method)</span><span class="places"> <a href="stdlib.htm#stdlib-overview-indexterm-15">The Standard Library</a></span></li>
+<li id="index-entry-137"><span class="primary">GitHub Copilot</span><span class="places"> <a href="tutorial.htm#tut-vscode-ai-indexterm-2">Writing Scaly with GitHub Copilot</a>, <a href="tutorial.htm#tut-windows-vscode-lsp-indexterm-2">Checking the Language Server</a></span></li>
+<li id="index-entry-138"><span class="primary"><code class="code">GlobalReads</code> (production)</span><span class="places"> <a href="grammar.htm#prod.GlobalReads">Grammar</a></span></li>
+<li id="index-entry-139"><span class="primary">globals</span><ul>
+<li><span class="secondary">between two calls</span><span class="places"> <a href="definitions.htm#def-extern-indexterm-7">Routines of C and for C</a>, <a href="definitions.htm#def-library-indexterm-7">A library</a></span></li>
+<li><span class="secondary">in a loop</span><span class="places"> <a href="scaling-loops.htm#scaling-loops-order-indexterm-2">What Keeps a Loop in Order</a></span></li>
+<li><span class="secondary">of a package</span><span class="places"> <a href="modules.htm#mod-package-source-indexterm-5">Packages from a git repository</a></span></li>
+<li><span class="secondary">written by a procedure</span><span class="places"> <a href="scaling-why.htm#scaling-why-mutable-indexterm-3">A Procedure Says What It Writes</a></span></li>
+</ul>
+</li>
+<li id="index-entry-140"><span class="primary"><code class="code">GlobalWrites</code> (production)</span><span class="places"> <a href="grammar.htm#prod.GlobalWrites">Grammar</a></span></li>
+<li id="index-entry-141"><span class="primary"><code class="option">--gpu</code></span><span class="places"> <strong><a href="scaling-gpu.htm#scaling-gpu-overview-indexterm-7">Thousands of Small Cores</a></strong>, <a href="tools.htm#tools-scaly-indexterm-4">scaly</a></span></li>
+<li id="index-entry-142"><span class="primary">GPU</span><span class="refers">; <i>see </i><a href="#index-entry-146">graphics card</a></span></li>
+<li id="index-entry-143"><span class="primary"><code class="option">--gpu-msl</code> and <code class="option">--gpu-wgsl</code></span><span class="places"> <a href="scaling-gpu.htm#scaling-gpu-numbers-indexterm-10">The Numbers a Card Computes</a></span></li>
+<li id="index-entry-144"><span class="primary"><code class="option">--gpu-plan</code></span><span class="places"> <a href="scaling-gpu.htm#scaling-gpu-overview-indexterm-5">Thousands of Small Cores</a></span></li>
+<li id="index-entry-145"><span class="primary">grammar</span><span class="places"> <strong><a href="grammar.htm#grammar-indexterm-1">Grammar</a></strong>, <a href="appendix-heritage.htm#heritage-implementation-indexterm-4">The Implementation</a></span></li>
+<li id="index-entry-146"><span class="primary">graphics card</span><span class="places"> <strong><a href="scaling-gpu.htm#scaling-gpu-overview-indexterm-1">Thousands of Small Cores</a></strong></span><ul>
+<li><span class="secondary">numbers it computes</span><span class="places"> <a href="scaling-gpu.htm#scaling-gpu-numbers-indexterm-1">The Numbers a Card Computes</a></span></li>
+<li><span class="secondary">same numbers as the processor</span><span class="places"> <a href="scaling-gpu.htm#scaling-gpu-exact-indexterm-1">The Same Numbers</a></span></li>
+<li><span class="secondary">which loops go to it</span><span class="places"> <a href="scaling-gpu.htm#scaling-gpu-where-indexterm-1">Where a Loop Runs</a></span></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="index-letter"><h2 id="index-H">H</h2>
+<ul class="index-entries">
+<li id="index-entry-147"><span class="primary"><code class="code">HashMap[K, V]</code> and <code class="code">HashSet[T]</code></span><span class="places"> <a href="stdlib.htm#stdlib-overview-indexterm-12">The Standard Library</a></span></li>
+<li id="index-entry-148"><span class="primary">heartbeat</span><ul>
+<li><span class="secondary">between nodes</span><span class="places"> <a href="scaling-machines.htm#scaling-machines-failure-indexterm-2">When a Node Fails</a></span></li>
+<li><span class="secondary">of forks</span><span class="places"> <a href="scaling-forks.htm#scaling-forks-when-indexterm-2">Forks Nobody Waits For</a>, <a href="appendix-heritage.htm#heritage-scaling-indexterm-2">Self-Scaling</a></span></li>
+</ul>
+</li>
+<li id="index-entry-149"><span class="primary"><code class="code">:help</code> (in the interactive session)</span><span class="places"> <a href="tutorial.htm#tut-repl-indexterm-4">Trying Things Out</a></span></li>
+<li id="index-entry-150"><span class="primary"><code class="option">--help</code> (of <code class="command">scalyc</code>)</span><span class="places"> <a href="tools.htm#tools-scalyc-indexterm-16">scalyc</a></span></li>
+<li id="index-entry-151"><span class="primary">heritage of the language</span><span class="places"> <a href="appendix-heritage.htm#ix.heritage">On the Shoulders of Giants</a></span></li>
+<li id="index-entry-152"><span class="primary"><code class="code">http</code> (package)</span><span class="places"> <strong><a href="stdlib.htm#stdlib-packages-indexterm-3">Packages Beside It</a></strong>, <a href="scaling-connections.htm#scaling-connections-server-indexterm-2">A Server</a></span></li>
+<li id="index-entry-153"><span class="primary"><code class="code">https</code> and <code class="code">h3</code> (packages)</span><span class="places"> <a href="stdlib.htm#stdlib-packages-indexterm-4">Packages Beside It</a></span></li>
+</ul>
+</div>
+<div class="index-letter"><h2 id="index-I">I</h2>
+<ul class="index-entries">
+<li id="index-entry-154"><span class="primary">identifiers</span><span class="places"> <strong><a href="lexical.htm#lex-identifiers-indexterm-1">Identifiers</a></strong>, <a href="definitions.htm#def-functions-operators-indexterm-6">Functions, Procedures, and Operators</a>, <a href="expressions.htm#tests-IDENTIFIER-SHAPES">Identifier Shapes</a></span></li>
+<li id="index-entry-155"><span class="primary"><code class="code">if</code> (keyword)</span><span class="places"> <strong><a href="controlflow.htm#cf-overview-indexterm-2">Overview</a></strong>, <a href="tutorial.htm#tut-control-flow-indexterm-1">Control Flow</a>, <a href="grammar.htm#prod.If">Grammar</a>, <a href="controlflow.htm#category-IF-EXPRESSIONS">If Expressions</a></span></li>
+<li id="index-entry-156"><span class="primary"><code class="code">Immutable</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Immutable">Grammar</a></span></li>
+<li id="index-entry-157"><span class="primary"><code class="code">Implementation</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Implementation">Grammar</a></span></li>
+<li id="index-entry-158"><span class="primary">imports</span><span class="places"> <a href="modules.htm#ix.imports">Imports and Visibility</a></span></li>
+<li id="index-entry-159"><span class="primary"><code class="code">in</code> (keyword)</span><span class="places"> <a href="grammar.htm#prod.For">Grammar</a></span></li>
+<li id="index-entry-160"><span class="primary">index out of bounds</span><span class="places"> <a href="scaling-lanes.htm#scaling-lanes-overview-indexterm-8">Four Numbers in One</a>, <a href="scaling-gpu.htm#scaling-gpu-exact-indexterm-3">The Same Numbers</a>, <a href="stdlib.htm#stdlib-overview-indexterm-4">The Standard Library</a></span></li>
+<li id="index-entry-161"><span class="primary"><code class="code">init</code> (keyword)</span><span class="places"> <strong><a href="types.htm#types-constructors-explicit-indexterm-1">Explicit Constructors</a></strong>, <a href="grammar.htm#prod.Init">Grammar</a></span></li>
+<li id="index-entry-162"><span class="primary"><code class="code">Initializer</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Initializer">Grammar</a></span></li>
+<li id="index-entry-163"><span class="primary"><code class="code">InnerType</code> (production)</span><span class="places"> <a href="grammar.htm#prod.InnerType">Grammar</a></span></li>
+<li id="index-entry-164"><span class="primary">installing</span><span class="places"> <strong><a href="tools.htm#ix.installing">Installation</a></strong></span><ul>
+<li><span class="secondary">by one command</span><span class="places"> <a href="tutorial.htm#tut-install-indexterm-1">Installing Scaly</a></span></li>
+<li><span class="secondary">on Windows</span><span class="places"> <a href="tutorial.htm#tut-install-indexterm-2">Installing Scaly</a>, <a href="tutorial.htm#tut-windows-vscode-extension-indexterm-1">Installing Scaly, VS Code and the Extensions</a>, <a href="tutorial.htm#tut-windows-vs-install-indexterm-2">Installing Visual Studio, Scaly and the Extension</a></span></li>
+<li><span class="secondary">programs of a package</span><span class="places"> <a href="tools.htm#tut-install-program-indexterm-1">Installing a Program</a></span></li>
+</ul>
+</li>
+<li id="index-entry-165"><span class="primary"><code class="filename">install.sh</code> and <code class="filename">install.ps1</code></span><span class="places"> <a href="tools.htm#tools-install-indexterm-2">Installation</a></span></li>
+<li id="index-entry-166"><span class="primary"><code class="code">instruction</code> (keyword)</span><span class="places"> <a href="grammar.htm#prod.Instruction">Grammar</a></span></li>
+<li id="index-entry-167"><span class="primary"><code class="code">int</code> (type)</span><span class="places"> <a href="scaling-gpu.htm#scaling-gpu-numbers-indexterm-4">The Numbers a Card Computes</a>, <a href="types.htm#types-literals-indexterm-2">Literal Type Inference</a></span></li>
+<li id="index-entry-168"><span class="primary">interactive session</span><span class="places"> <strong><a href="tutorial.htm#tut-repl-indexterm-1">Trying Things Out</a></strong>, <a href="tools.htm#tools-scaly-indexterm-2">scaly</a></span></li>
+<li id="index-entry-169"><span class="primary">interface of a package</span><span class="places"> <a href="modules.htm#mod-package-cache-indexterm-3">The cache</a>, <a href="appendix-heritage.htm#heritage-modules-indexterm-3">Modules and Packages</a></span></li>
+<li id="index-entry-170"><span class="primary">interpolation</span><span class="places"> <a href="lexical.htm#lex-strings-indexterm-3">String Literals</a></span></li>
+<li id="index-entry-171"><span class="primary"><code class="code">intrinsic</code> (keyword)</span><span class="places"> <a href="types.htm#types-intrinsic-indexterm-1">Intrinsic Types (Future Direction)</a>, <a href="grammar.htm#prod.Intrinsic">Grammar</a></span></li>
+<li id="index-entry-172"><span class="primary"><code class="code">io</code> (keyword)</span><span class="places"> <a href="grammar.htm#prod.Io">Grammar</a></span></li>
+<li id="index-entry-173"><span class="primary"><code class="code">iota</code> (lanes)</span><span class="places"> <a href="scaling-lanes.htm#scaling-lanes-overview-indexterm-6">Four Numbers in One</a></span></li>
+<li id="index-entry-174"><span class="primary"><code class="code">is</code> (keyword)</span><span class="places"> <strong><a href="expressions.htm#tests-VARIANT-IS">Variant Is Expression</a></strong>, <a href="grammar.htm#prod.Is">Grammar</a>, <a href="expressions.htm#tests-CASTS-WHOLE-OPERATION">Casts Take the Whole Operation</a></span></li>
+<li id="index-entry-175"><span class="primary"><code class="code">is_some</code> and <code class="code">is_none</code></span><span class="places"> <a href="controlflow.htm#cf-overview-indexterm-10">Overview</a></span></li>
+<li id="index-entry-176"><span class="primary"><code class="code">Item</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Item">Grammar</a></span></li>
+</ul>
+</div>
+<div class="index-letter"><h2 id="index-J">J</h2>
+<ul class="index-entries">
+<li id="index-entry-177"><span class="primary"><code class="option">--jit</code> and <code class="option">--run</code></span><span class="places"> <a href="tools.htm#tools-scalyc-indexterm-12">scalyc</a></span></li>
+<li id="index-entry-178"><span class="primary"><code class="code">json</code> (package)</span><span class="places"> <a href="stdlib.htm#stdlib-packages-indexterm-6">Packages Beside It</a></span></li>
+</ul>
+</div>
+<div class="index-letter"><h2 id="index-K">K</h2>
+<ul class="index-entries">
+<li id="index-entry-179"><span class="primary">kernels</span><span class="places"> <strong><a href="scaling-gpu.htm#scaling-gpu-kernel-indexterm-1">What a Card Can Run</a></strong>, <a href="scaling-gpu.htm#scaling-gpu-overview-indexterm-6">Thousands of Small Cores</a></span></li>
+</ul>
+</div>
+<div class="index-letter"><h2 id="index-L">L</h2>
+<ul class="index-entries">
+<li id="index-entry-180"><span class="primary"><code class="option">-L</code> and <code class="option">-l</code></span><span class="places"> <a href="tools.htm#tools-scaly-indexterm-12">scaly</a>, <a href="tools.htm#tools-scalyc-indexterm-8">scalyc</a></span></li>
+<li id="index-entry-181"><span class="primary"><code class="code">label</code> (keyword)</span><span class="places"> <strong><a href="controlflow.htm#tests-LABELED-LOOPS">Labeled Break and Continue</a></strong>, <a href="grammar.htm#prod.Label">Grammar</a></span></li>
+<li id="index-entry-182"><span class="primary"><code class="code">Lambda</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Lambda">Grammar</a></span></li>
+<li id="index-entry-183"><span class="primary">lambdas</span><span class="places"> <strong><a href="types.htm#types-closures-indexterm-1">Lambdas and Closures</a></strong>, <a href="expressions.htm#category-LAMBDAS">Lambdas</a></span></li>
+<li id="index-entry-184"><span class="primary">lanes</span><span class="places"> <strong><a href="scaling-lanes.htm#scaling-lanes-overview-indexterm-1">Four Numbers in One</a></strong>, <a href="scaling-lanes.htm#scaling-lanes-memory-indexterm-1">Lanes from Memory</a>, <a href="scaling-lanes.htm#scaling-lanes-cores-indexterm-1">Lanes and Cores</a></span></li>
+<li id="index-entry-185"><span class="primary">language server</span><span class="places"> <strong><a href="tools.htm#tools-scalyls-indexterm-2">scalyls</a></strong></span><ul>
+<li><span class="secondary">in Visual Studio</span><span class="places"> <a href="tutorial.htm#tut-windows-vs-folder-indexterm-1">Opening the Folder and Checking the Language Server</a></span></li>
+<li><span class="secondary">in Visual Studio Code</span><span class="places"> <a href="tutorial.htm#tut-vscode-lsp-indexterm-1">What the Language Server Gives You</a>, <a href="tutorial.htm#tut-windows-vscode-lsp-indexterm-1">Checking the Language Server</a></span></li>
+</ul>
+</li>
+<li id="index-entry-186"><span class="primary"><code class="filename">launch.json</code></span><span class="places"> <a href="tutorial.htm#tut-vscode-launch-indexterm-3">Starting the Debugger</a>, <a href="tutorial.htm#tut-vscode-args-indexterm-5">Arguments and the Environment</a>, <a href="tutorial.htm#tut-windows-vscode-args-indexterm-2">Arguments and the Environment</a></span></li>
+<li id="index-entry-187"><span class="primary"><code class="code">lazy</code> (keyword)</span><span class="places"> <strong><a href="definitions.htm#def-functions-operators-indexterm-10">Functions, Procedures, and Operators</a></strong>, <a href="grammar.htm#prod.Lazy">Grammar</a>, <a href="definitions.htm#tests-LAZY-PARAMETERS">Lazy Parameters</a></span></li>
+<li id="index-entry-188"><span class="primary"><code class="code">let</code> (keyword)</span><span class="places"> <strong><a href="expressions.htm#tests-LET-BINDINGS">Let Bindings</a></strong>, <a href="tutorial.htm#tut-values-indexterm-3">Values and Bindings</a>, <a href="grammar.htm#prod.Let">Grammar</a></span></li>
+<li id="index-entry-189"><span class="primary"><code class="code">LetBinding</code> (production)</span><span class="places"> <a href="grammar.htm#prod.LetBinding">Grammar</a></span></li>
+<li id="index-entry-190"><span class="primary"><code class="option">--lib</code></span><span class="places"> <a href="modules.htm#mod-package-new-indexterm-3">Starting a package</a>, <a href="tools.htm#tools-scaly-indexterm-18">scaly</a></span></li>
+<li id="index-entry-191"><span class="primary">libraries</span><ul>
+<li><span class="secondary">called by a host</span><span class="places"> <a href="definitions.htm#ix.library">A library</a></span></li>
+<li><span class="secondary">packages without programs</span><span class="places"> <a href="modules.htm#mod-package-programs-indexterm-6">The programs of a package</a></span></li>
+</ul>
+</li>
+<li id="index-entry-192"><span class="primary"><code class="code">Libraries</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Libraries">Grammar</a></span></li>
+<li id="index-entry-193"><span class="primary"><code class="option">--library</code></span><span class="places"> <a href="definitions.htm#def-library-indexterm-2">A library</a>, <a href="tools.htm#tools-scaly-indexterm-14">scaly</a></span></li>
+<li id="index-entry-194"><span class="primary"><code class="code">Library</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Library">Grammar</a></span></li>
+<li id="index-entry-195"><span class="primary">license</span><span class="places"> <a href="tools.htm#tools-install-indexterm-4">Installation</a></span></li>
+<li id="index-entry-196"><span class="primary"><code class="code">Lifetime</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Lifetime">Grammar</a></span></li>
+<li id="index-entry-197"><span class="primary">lifetime suffixes</span><span class="places"> <strong><a href="types.htm#types-lifetime-explicit-indexterm-1">Explicit Lifetime Suffixes</a></strong>, <a href="appendix-heritage.htm#heritage-own-indexterm-8">And What Is Scaly's Own?</a></span></li>
+<li id="index-entry-198"><span class="primary">lifetimes</span><span class="refers">; <i>see </i><a href="#index-entry-298">regions</a></span></li>
+<li id="index-entry-199"><span class="primary">line breaks</span><span class="places"> <a href="lexical.htm#lex-whitespace-indexterm-1">Whitespace and Line Breaks</a>, <a href="appendix-heritage.htm#heritage-own-indexterm-5">And What Is Scaly's Own?</a></span></li>
+<li id="index-entry-200"><span class="primary"><code class="code">linked</code> (keyword)</span><span class="places"> <a href="grammar.htm#prod.Linked">Grammar</a></span></li>
+<li id="index-entry-201"><span class="primary"><code class="code">List[T]</code></span><span class="places"> <a href="stdlib.htm#stdlib-overview-indexterm-11">The Standard Library</a></span></li>
+<li id="index-entry-202"><span class="primary"><code class="code">Literal</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Literal">Grammar</a></span></li>
+<li id="index-entry-203"><span class="primary">literals</span><span class="places"> <strong><a href="lexical.htm#ix.literals">Integer Literals</a></strong>, <a href="types.htm#types-literals-indexterm-1">Literal Type Inference</a>, <a href="expressions.htm#category-LITERALS">Literals</a></span></li>
+<li id="index-entry-204"><span class="primary">LLVM</span><span class="places"> <a href="types.htm#types-overview-indexterm-2">Overview</a>, <a href="tools.htm#tools-install-ready-indexterm-4">Ready to run, or built on your machine</a>, <a href="appendix-heritage.htm#heritage-implementation-indexterm-3">The Implementation</a></span></li>
+<li id="index-entry-205"><span class="primary"><code class="code">load</code> (lanes)</span><span class="places"> <a href="scaling-lanes.htm#scaling-lanes-memory-indexterm-2">Lanes from Memory</a></span></li>
+<li id="index-entry-206"><span class="primary"><code class="code">loop</code> (keyword)</span><span class="places"> <strong><a href="controlflow.htm#tests-LABELED-LOOPS">Labeled Break and Continue</a></strong>, <a href="grammar.htm#prod.Loop">Grammar</a></span></li>
+<li id="index-entry-207"><span class="primary"><code class="option">--loop-census</code></span><span class="places"> <a href="tools.htm#tools-scalyc-indexterm-15">scalyc</a></span></li>
+<li id="index-entry-208"><span class="primary">loops</span><ul>
+<li><span class="secondary">in parallel</span><span class="places"> <a href="scaling-loops.htm#scaling-loops-overview-indexterm-1">A Plain for</a></span></li>
+<li><span class="secondary">kept in order</span><span class="places"> <a href="scaling-loops.htm#scaling-loops-order-indexterm-1">What Keeps a Loop in Order</a></span></li>
+<li><span class="secondary">on a graphics card</span><span class="places"> <a href="scaling-gpu.htm#scaling-gpu-where-indexterm-2">Where a Loop Runs</a></span></li>
+<li><span class="secondary">over machines</span><span class="places"> <a href="scaling-machines.htm#scaling-machines-for-indexterm-1">A for over Machines</a></span></li>
+<li><span class="secondary">when worth splitting</span><span class="places"> <a href="scaling-loops.htm#scaling-loops-when-indexterm-1">When the Cores Are Worth It</a></span></li>
+<li><span class="secondary">with a label</span><span class="places"> <a href="controlflow.htm#tests-LABELED-LOOPS">Labeled Break and Continue</a></span></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="index-letter"><h2 id="index-M">M</h2>
+<ul class="index-entries">
+<li id="index-entry-209"><span class="primary">machines, more than one</span><span class="refers">; <i>see </i><a href="#index-entry-74">clusters</a></span></li>
+<li id="index-entry-210"><span class="primary">Mandelbrot set (example)</span><span class="places"> <a href="scaling-loops.htm#scaling-loops-overview-indexterm-4">A Plain for</a>, <a href="scaling-lanes.htm#scaling-lanes-mandelbrot-indexterm-1">Mandelbrot, Eight Points at a Time</a>, <a href="scaling-gpu.htm#scaling-gpu-overview-indexterm-3">Thousands of Small Cores</a></span></li>
+<li id="index-entry-211"><span class="primary">masks</span><span class="places"> <a href="scaling-lanes.htm#scaling-lanes-masks-indexterm-1">Masks</a></span></li>
+<li id="index-entry-212"><span class="primary"><code class="code">match</code> (keyword)</span><span class="places"> <strong><a href="controlflow.htm#cf-match-indexterm-1">Match</a></strong>, <a href="grammar.htm#prod.Match">Grammar</a></span></li>
+<li id="index-entry-213"><span class="primary">mathematical functions</span><span class="places"> <a href="scaling-machines.htm#scaling-machines-bits-indexterm-2">The Same Bits on Every Processor</a></span></li>
+<li id="index-entry-214"><span class="primary"><code class="option">-mcpu=</code></span><span class="places"> <strong><a href="tools.htm#tut-production-indexterm-4">Building for Production</a></strong>, <a href="scaling-lanes.htm#scaling-lanes-cores-indexterm-2">Lanes and Cores</a>, <a href="tools.htm#tools-scaly-indexterm-7">scaly</a>, <a href="tools.htm#tools-scalyc-indexterm-11">scalyc</a></span></li>
+<li id="index-entry-215"><span class="primary"><code class="code">Member</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Member">Grammar</a></span></li>
+<li id="index-entry-216"><span class="primary"><code class="code">MemberAccess</code> (production)</span><span class="places"> <a href="grammar.htm#prod.MemberAccess">Grammar</a></span></li>
+<li id="index-entry-217"><span class="primary">memory management</span><span class="refers">; <i>see </i><a href="#index-entry-298">regions</a></span></li>
+<li id="index-entry-218"><span class="primary">messages</span><span class="places"> <strong><a href="scaling-machines.htm#scaling-machines-messages-indexterm-1">A Message Is a Region</a></strong>, <a href="scaling-machines.htm#scaling-machines-failure-indexterm-3">When a Node Fails</a></span></li>
+<li id="index-entry-219"><span class="primary">Metal</span><span class="places"> <a href="scaling-gpu.htm#scaling-gpu-overview-indexterm-9">Thousands of Small Cores</a>, <a href="scaling-gpu.htm#scaling-gpu-numbers-indexterm-7">The Numbers a Card Computes</a></span></li>
+<li id="index-entry-220"><span class="primary"><code class="code">Method</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Method">Grammar</a></span></li>
+<li id="index-entry-221"><span class="primary">methods</span><span class="places"> <a href="tutorial.htm#tut-structs-indexterm-3">Structures and Methods</a>, <a href="expressions.htm#tests-FUNCTION-VALUES">Functions as Values</a></span></li>
+<li id="index-entry-222"><span class="primary"><code class="code">min_lane</code> and <code class="code">max_lane</code></span><span class="places"> <a href="scaling-lanes.htm#scaling-lanes-masks-indexterm-5">Masks</a></span></li>
+<li id="index-entry-223"><span class="primary">ML and Haskell</span><span class="places"> <a href="appendix-heritage.htm#heritage-lexical-indexterm-4">The Text of a Program</a>, <a href="appendix-heritage.htm#heritage-bindings-indexterm-10">Names and Values</a>, <a href="appendix-heritage.htm#heritage-types-indexterm-11">Types and Definitions</a></span></li>
+<li id="index-entry-224"><span class="primary"><code class="code">Model</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Model">Grammar</a></span></li>
+<li id="index-entry-225"><span class="primary"><code class="code">module</code> (keyword)</span><span class="places"> <strong><a href="modules.htm#mod-module-indexterm-2">Modules</a></strong>, <a href="tutorial.htm#tut-modules-indexterm-2">Modules and Imports</a>, <a href="grammar.htm#prod.Module">Grammar</a></span></li>
+<li id="index-entry-226"><span class="primary">modules</span><span class="places"> <strong><a href="modules.htm#mod-module-indexterm-1">Modules</a></strong>, <a href="tutorial.htm#tut-modules-indexterm-1">Modules and Imports</a></span></li>
+<li id="index-entry-227"><span class="primary">monomorphization</span><span class="places"> <a href="types.htm#types-generics-mono-indexterm-1">Monomorphization</a></span></li>
+<li id="index-entry-228"><span class="primary"><code class="code">mul_add</code> (method)</span><span class="places"> <a href="scaling-machines.htm#scaling-machines-bits-indexterm-3">The Same Bits on Every Processor</a></span></li>
+<li id="index-entry-229"><span class="primary"><code class="code">mul_error</code> (method)</span><span class="places"> <a href="scaling-machines.htm#scaling-machines-bits-indexterm-5">The Same Bits on Every Processor</a></span></li>
+<li id="index-entry-230"><span class="primary"><code class="code">Mutability</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Mutability">Grammar</a></span></li>
+<li id="index-entry-231"><span class="primary"><code class="code">mutable</code> (keyword)</span><span class="places"> <strong><a href="types.htm#types-params-mutation-indexterm-2">Mutation via Procedures</a></strong>, <a href="tutorial.htm#tut-procedures-indexterm-3">Procedures and Mutation</a>, <a href="scaling-why.htm#scaling-why-mutable-indexterm-2">A Procedure Says What It Writes</a>, <a href="grammar.htm#prod.Writable">Grammar</a></span></li>
+</ul>
+</div>
+<div class="index-letter"><h2 id="index-N">N</h2>
+<ul class="index-entries">
+<li id="index-entry-232"><span class="primary"><code class="code">Name</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Name">Grammar</a></span></li>
+<li id="index-entry-233"><span class="primary"><code class="code">Named</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Named">Grammar</a></span></li>
+<li id="index-entry-234"><span class="primary"><code class="code">Namespace</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Namespace">Grammar</a></span></li>
+<li id="index-entry-235"><span class="primary">namespaces</span><span class="places"> <a href="modules.htm#mod-use-default-indexterm-1">What Is Visible Without an Import</a>, <a href="appendix-heritage.htm#heritage-own-indexterm-3">And What Is Scaly's Own?</a></span></li>
+<li id="index-entry-236"><span class="primary"><code class="option">--no-prelude</code></span><span class="places"> <strong><a href="tools.htm#tools-scalyc-indexterm-13">scalyc</a></strong>, <a href="modules.htm#mod-package-indexterm-7">Packages</a></span></li>
+<li id="index-entry-237"><span class="primary"><code class="code">not</code> (operator)</span><span class="places"> <a href="expressions.htm#tests-BOOLEAN-NEGATION">Boolean Negation</a></span></li>
+<li id="index-entry-238"><span class="primary"><code class="option">--no-use-vis</code> and <code class="option">--use-vis</code></span><span class="places"> <a href="modules.htm#mod-use-diagnostic-indexterm-2">When a Type Is Not Visible</a></span></li>
+<li id="index-entry-239"><span class="primary"><code class="code">null</code></span><span class="places"> <a href="expressions.htm#tests-IS-NULL-CHECK">Is Null Check</a>, <a href="controlflow.htm#cf-overview-indexterm-7">Overview</a>, <a href="appendix-heritage.htm#heritage-types-indexterm-12">Types and Definitions</a></span></li>
+<li id="index-entry-240"><span class="primary">nullable values</span><span class="refers">; <i>see </i><a href="#index-entry-251">optional values</a></span></li>
+</ul>
+</div>
+<div class="index-letter"><h2 id="index-O">O</h2>
+<ul class="index-entries">
+<li id="index-entry-241"><span class="primary"><code class="option">-o</code></span><span class="places"> <a href="tools.htm#tools-scalyc-indexterm-3">scalyc</a></span></li>
+<li id="index-entry-242"><span class="primary"><code class="option">-O0</code> to <code class="option">-O3</code></span><span class="places"> <a href="tools.htm#tools-scalyc-indexterm-5">scalyc</a></span></li>
+<li id="index-entry-243"><span class="primary"><code class="code">Object</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Object">Grammar</a></span></li>
+<li id="index-entry-244"><span class="primary"><code class="code">Operand</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Operand">Grammar</a></span></li>
+<li id="index-entry-245"><span class="primary"><code class="code">Operation</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Operation">Grammar</a></span></li>
+<li id="index-entry-246"><span class="primary">operations</span><span class="places"> <strong><a href="expressions.htm#expr-overview-indexterm-3">Overview</a></strong>, <a href="expressions.htm#category-OPERATIONS">Operations</a>, <a href="appendix-heritage.htm#heritage-own-indexterm-4">And What Is Scaly's Own?</a></span></li>
+<li id="index-entry-247"><span class="primary"><code class="code">operator</code> (keyword)</span><span class="places"> <strong><a href="definitions.htm#def-functions-operators-indexterm-4">Functions, Procedures, and Operators</a></strong>, <a href="grammar.htm#prod.Operator">Grammar</a></span></li>
+<li id="index-entry-248"><span class="primary">operators</span><ul>
+<li><span class="secondary">as identifiers</span><span class="places"> <a href="tutorial.htm#tut-operators-indexterm-1">Operators and Operations</a>, <a href="appendix-heritage.htm#heritage-lexical-indexterm-3">The Text of a Program</a></span></li>
+<li><span class="secondary">binding strength</span><span class="places"> <strong><a href="expressions.htm#expr-overview-indexterm-11">Overview</a></strong>, <a href="tutorial.htm#tut-operators-indexterm-2">Operators and Operations</a>, <a href="definitions.htm#def-functions-operators-indexterm-8">Functions, Procedures, and Operators</a>, <a href="expressions.htm#tests-OPERATOR-CHAINS">Operator Chains</a></span></li>
+<li><span class="secondary">declaring</span><span class="places"> <a href="definitions.htm#def-functions-operators-indexterm-7">Functions, Procedures, and Operators</a>, <a href="definitions.htm#tests-OPERATOR-DEFINITIONS">Operator Definitions</a></span></li>
+<li><span class="secondary">prefix</span><span class="places"> <a href="tutorial.htm#tut-operators-indexterm-3">Operators and Operations</a>, <a href="expressions.htm#tests-PREFIX-FUNCTIONS">Prefix Operators</a></span></li>
+</ul>
+</li>
+<li id="index-entry-249"><span class="primary">optimisation</span><span class="places"> <a href="tools.htm#tut-production-indexterm-2">Building for Production</a></span></li>
+<li id="index-entry-250"><span class="primary"><code class="code">Optional</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Optional">Grammar</a></span></li>
+<li id="index-entry-251"><span class="primary">optional values</span><span class="places"> <strong><a href="types.htm#types-option-indexterm-1">Nullable Values</a></strong></span><ul>
+<li><span class="secondary">as a null pointer</span><span class="places"> <a href="types.htm#types-unions-optimization-indexterm-1">Option Optimization</a></span></li>
+<li><span class="secondary">methods</span><span class="places"> <a href="controlflow.htm#cf-overview-indexterm-8">Overview</a></span></li>
+<li><span class="secondary">null tests</span><span class="places"> <a href="expressions.htm#tests-IS-NULL-CHECK">Is Null Check</a>, <a href="controlflow.htm#cf-overview-indexterm-6">Overview</a></span></li>
+<li><span class="secondary">written <code class="code">T?</code></span><span class="places"> <a href="expressions.htm#tests-OPTIONAL-SUGAR">Optional Type Sugar</a>, <a href="appendix-heritage.htm#heritage-types-indexterm-13">Types and Definitions</a></span></li>
+</ul>
+</li>
+<li id="index-entry-252"><span class="primary"><code class="code">Option[T]</code></span><span class="places"> <strong><a href="types.htm#types-unions-option-indexterm-1">Option Type</a></strong>, <a href="tutorial.htm#tut-unions-indexterm-2">Unions, Options, and choose</a>, <a href="types.htm#types-option-indexterm-3">Nullable Values</a>, <a href="stdlib.htm#stdlib-overview-indexterm-13">The Standard Library</a></span></li>
+<li id="index-entry-253"><span class="primary"><code class="code">or</code> (operator)</span><span class="places"> <strong><a href="expressions.htm#tests-BOOLEAN-AND-OR">Boolean And/Or</a></strong>, <a href="definitions.htm#def-functions-operators-indexterm-12">Functions, Procedures, and Operators</a></span></li>
+<li id="index-entry-254"><span class="primary"><code class="code">os.arguments</code></span><span class="places"> <a href="tutorial.htm#tut-vscode-args-indexterm-1">Arguments and the Environment</a></span></li>
+<li id="index-entry-255"><span class="primary"><code class="code">os.environment_variable</code></span><span class="places"> <a href="tutorial.htm#tut-vscode-args-indexterm-2">Arguments and the Environment</a></span></li>
+</ul>
+</div>
+<div class="index-letter"><h2 id="index-P">P</h2>
+<ul class="index-entries">
+<li id="index-entry-256"><span class="primary"><code class="code">package</code> (keyword)</span><span class="places"> <strong><a href="modules.htm#mod-package-indexterm-2">Packages</a></strong>, <a href="tutorial.htm#tut-modules-indexterm-4">Modules and Imports</a>, <a href="grammar.htm#prod.Package">Grammar</a></span></li>
+<li id="index-entry-257"><span class="primary">package versions</span><span class="places"> <strong><a href="modules.htm#ix.pkgver">Versions, and what publishing means</a></strong>, <a href="modules.htm#mod-package-indexterm-5">Packages</a></span></li>
+<li id="index-entry-258"><span class="primary">packages</span><span class="places"> <strong><a href="modules.htm#mod-package-indexterm-1">Packages</a></strong></span><ul>
+<li><span class="secondary">from a git repository</span><span class="places"> <a href="modules.htm#mod-package-source-indexterm-1">Packages from a git repository</a></span></li>
+<li><span class="secondary">names of, its own</span><span class="places"> <a href="modules.htm#mod-package-source-indexterm-4">Packages from a git repository</a></span></li>
+<li><span class="secondary">programs of</span><span class="places"> <a href="modules.htm#mod-package-programs-indexterm-1">The programs of a package</a></span></li>
+<li><span class="secondary">starting one</span><span class="places"> <a href="modules.htm#mod-package-new-indexterm-1">Starting a package</a></span></li>
+<li><span class="secondary">that come with the toolchain</span><span class="places"> <a href="stdlib.htm#stdlib-packages-indexterm-2">Packages Beside It</a></span></li>
+<li><span class="secondary">where one is looked for</span><span class="places"> <a href="modules.htm#mod-package-indexterm-3">Packages</a></span></li>
+</ul>
+</li>
+<li id="index-entry-259"><span class="primary">parallel loops</span><span class="refers">; <i>see </i><a href="#index-entry-208">loops</a></span></li>
+<li id="index-entry-260"><span class="primary"><code class="code">ParameterAnnotation</code> (production)</span><span class="places"> <a href="grammar.htm#prod.ParameterAnnotation">Grammar</a></span></li>
+<li id="index-entry-261"><span class="primary">parameters</span><span class="places"> <strong><a href="types.htm#types-parameters-indexterm-1">Parameter Passing</a></strong>, <a href="types.htm#types-params-implementation-indexterm-1">Implementation</a>, <a href="types.htm#types-params-mutation-indexterm-3">Mutation via Procedures</a>, <a href="definitions.htm#def-functions-operators-indexterm-9">Functions, Procedures, and Operators</a></span></li>
+<li id="index-entry-262"><span class="primary"><code class="code">Parameters</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Parameters">Grammar</a></span></li>
+<li id="index-entry-263"><span class="primary"><code class="code">ParameterSet</code> (production)</span><span class="places"> <a href="grammar.htm#prod.ParameterSet">Grammar</a></span></li>
+<li id="index-entry-264"><span class="primary">parentheses</span><span class="places"> <a href="expressions.htm#expr-overview-indexterm-9">Overview</a>, <a href="expressions.htm#tests-PARENTHESES-GROUPING">Parentheses and Grouping</a>, <a href="appendix-heritage.htm#heritage-own-indexterm-7">And What Is Scaly's Own?</a></span></li>
+<li id="index-entry-265"><span class="primary"><code class="code">Part</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Part">Grammar</a></span></li>
+<li id="index-entry-266"><span class="primary">Pascal</span><span class="places"> <a href="appendix-heritage.htm#heritage-lexical-indexterm-7">The Text of a Program</a>, <a href="appendix-heritage.htm#heritage-bindings-indexterm-6">Names and Values</a>, <a href="appendix-heritage.htm#heritage-control-indexterm-1">Control Flow</a>, <a href="appendix-heritage.htm#heritage-types-indexterm-5">Types and Definitions</a></span></li>
+<li id="index-entry-267"><span class="primary">pattern matching</span><span class="places"> <a href="types.htm#types-unions-choose-indexterm-3">Pattern Matching with <code class="literal">choose</code></a></span></li>
+<li id="index-entry-268"><span class="primary"><code class="code">pending</code> (keyword)</span><span class="places"> <a href="grammar.htm#prod.Pending">Grammar</a></span></li>
+<li id="index-entry-269"><span class="primary">pending types</span><span class="places"> <a href="expressions.htm#expr-overview-indexterm-13">Overview</a>, <a href="stdlib.htm#stdlib-overview-indexterm-24">The Standard Library</a>, <a href="appendix-heritage.htm#heritage-lexical-indexterm-8">The Text of a Program</a></span></li>
+<li id="index-entry-270"><span class="primary"><code class="code">pg</code>, <code class="code">redis</code>, <code class="code">sqlite</code>, <code class="code">tds</code> (packages)</span><span class="places"> <a href="stdlib.htm#stdlib-packages-indexterm-8">Packages Beside It</a></span></li>
+<li id="index-entry-271"><span class="primary"><code class="option">--pgo-train</code> and <code class="option">--pgo</code></span><span class="places"> <strong><a href="tools.htm#tut-production-indexterm-5">Building for Production</a></strong>, <a href="tools.htm#tools-scaly-indexterm-8">scaly</a></span></li>
+<li id="index-entry-272"><span class="primary">pointers</span><span class="places"> <a href="types.htm#types-pointers-indexterm-1">Low-Level Pointers</a></span></li>
+<li id="index-entry-273"><span class="primary"><code class="code">pointer[T]</code></span><span class="places"> <a href="types.htm#types-pointers-indexterm-2">Low-Level Pointers</a></span></li>
+<li id="index-entry-274"><span class="primary">precedence</span><span class="refers">; <i>see </i><a href="#index-entry-248">operators</a></span></li>
+<li id="index-entry-275"><span class="primary">prelude</span><span class="places"> <strong><a href="modules.htm#mod-package-indexterm-6">Packages</a></strong>, <a href="stdlib.htm#stdlib-overview-indexterm-2">The Standard Library</a>, <a href="appendix-heritage.htm#heritage-modules-indexterm-4">Modules and Packages</a></span></li>
+<li id="index-entry-276"><span class="primary"><code class="code">print</code> (routine)</span><span class="places"> <strong><a href="modules.htm#mod-package-indexterm-8">Packages</a></strong>, <a href="tutorial.htm#tut-tour-indexterm-1">A Tour of Scaly</a>, <a href="scaling-why.htm#scaling-why-mutable-indexterm-4">A Procedure Says What It Writes</a></span></li>
+<li id="index-entry-277"><span class="primary"><code class="code">println</code> (routine)</span><span class="places"> <a href="modules.htm#mod-package-indexterm-9">Packages</a></span></li>
+<li id="index-entry-278"><span class="primary"><code class="code">private</code> (keyword)</span><span class="places"> <a href="grammar.htm#prod.Private">Grammar</a></span></li>
+<li id="index-entry-279"><span class="primary"><code class="code">procedure</code> (keyword)</span><span class="places"> <strong><a href="definitions.htm#def-functions-operators-indexterm-3">Functions, Procedures, and Operators</a></strong>, <a href="tutorial.htm#tut-procedures-indexterm-2">Procedures and Mutation</a>, <a href="grammar.htm#prod.Procedure">Grammar</a></span></li>
+<li id="index-entry-280"><span class="primary">procedures</span><span class="places"> <strong><a href="scaling-why.htm#scaling-why-mutable-indexterm-1">A Procedure Says What It Writes</a></strong>, <a href="tutorial.htm#tut-procedures-indexterm-1">Procedures and Mutation</a>, <a href="types.htm#types-params-mutation-indexterm-1">Mutation via Procedures</a>, <a href="definitions.htm#def-functions-operators-indexterm-5">Functions, Procedures, and Operators</a></span></li>
+<li id="index-entry-281"><span class="primary">productions</span><span class="places"> <a href="grammar.htm#grammar-indexterm-2">Grammar</a></span></li>
+<li id="index-entry-282"><span class="primary">profile-guided optimisation</span><span class="places"> <a href="tools.htm#tut-production-indexterm-6">Building for Production</a></span></li>
+<li id="index-entry-283"><span class="primary"><code class="code">Program</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Program">Grammar</a></span></li>
+<li id="index-entry-284"><span class="primary">programs</span><ul>
+<li><span class="secondary">arguments and environment</span><span class="places"> <a href="tutorial.htm#tut-vscode-args-indexterm-3">Arguments and the Environment</a></span></li>
+<li><span class="secondary">of a package</span><span class="places"> <a href="modules.htm#mod-package-programs-indexterm-2">The programs of a package</a></span></li>
+<li><span class="secondary">statements at the top level</span><span class="places"> <a href="tutorial.htm#tut-hello-indexterm-1">Hello, World!</a>, <a href="definitions.htm#def-library-indexterm-6">A library</a>, <a href="modules.htm#mod-module-indexterm-3">Modules</a></span></li>
+</ul>
+</li>
+<li id="index-entry-285"><span class="primary"><code class="filename">programs/</code> (directory of a package)</span><span class="places"> <a href="modules.htm#mod-package-programs-indexterm-3">The programs of a package</a></span></li>
+<li id="index-entry-286"><span class="primary"><code class="code">Property</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Property">Grammar</a></span></li>
+<li id="index-entry-287"><span class="primary"><code class="filename">published</code> (record of a package)</span><span class="places"> <a href="modules.htm#mod-package-versions-indexterm-2">Versions, and what publishing means</a></span></li>
+<li id="index-entry-288"><span class="primary">publishing a package</span><span class="places"> <a href="modules.htm#mod-package-versions-indexterm-3">Versions, and what publishing means</a></span></li>
+<li id="index-entry-289"><span class="primary">pure functions</span><span class="refers">; <i>see </i><a href="#index-entry-127">functions</a></span></li>
+<li id="index-entry-290"><span class="primary"><code class="code">put</code> (method)</span><span class="places"> <strong><a href="stdlib.htm#stdlib-overview-indexterm-16">The Standard Library</a></strong>, <a href="scaling-loops.htm#scaling-loops-round-indexterm-2">What a Round May Do</a></span></li>
+</ul>
+</div>
+<div class="index-letter"><h2 id="index-R">R</h2>
+<ul class="index-entries">
+<li id="index-entry-291"><span class="primary"><code class="code">ReadGlobal</code> (production)</span><span class="places"> <a href="grammar.htm#prod.ReadGlobal">Grammar</a></span></li>
+<li id="index-entry-292"><span class="primary"><code class="code">reads</code> (keyword)</span><span class="places"> <a href="grammar.htm#prod.GlobalReads">Grammar</a></span></li>
+<li id="index-entry-293"><span class="primary">recursion</span><span class="refers">; <i>see </i><a href="#index-entry-125">forks</a></span></li>
+<li id="index-entry-294"><span class="primary">reductions</span><span class="places"> <strong><a href="scaling-loops.htm#scaling-loops-reductions-indexterm-1">Sums, Products and the Largest</a></strong></span><ul>
+<li><span class="secondary">on a graphics card</span><span class="places"> <a href="scaling-gpu.htm#scaling-gpu-exact-indexterm-4">The Same Numbers</a></span></li>
+<li><span class="secondary">over machines</span><span class="places"> <a href="scaling-machines.htm#scaling-machines-for-indexterm-5">A for over Machines</a></span></li>
+</ul>
+</li>
+<li id="index-entry-295"><span class="primary"><code class="code">Reference</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Reference">Grammar</a></span></li>
+<li id="index-entry-296"><span class="primary">references</span><span class="places"> <a href="types.htm#types-references-indexterm-1">References</a></span></li>
+<li id="index-entry-297"><span class="primary"><code class="code">ref[T]</code></span><span class="places"> <a href="types.htm#types-references-indexterm-2">References</a></span></li>
+<li id="index-entry-298"><span class="primary">regions</span><span class="places"> <strong><a href="types.htm#types-lifetimes-indexterm-1">Lifetimes and Memory Regions</a></strong></span><ul>
+<li><span class="secondary">history</span><span class="places"> <a href="appendix-heritage.htm#heritage-memory-indexterm-1">Memory</a></span></li>
+<li><span class="secondary">inferred</span><span class="places"> <a href="types.htm#types-lifetime-inference-indexterm-1">Allocation Is Inferred</a></span></li>
+<li><span class="secondary">not shared between cores</span><span class="places"> <a href="scaling-why.htm#scaling-why-regions-indexterm-1">Memory That Is Not Shared</a></span></li>
+<li><span class="secondary">of a task</span><span class="places"> <a href="scaling-connections.htm#scaling-connections-memory-indexterm-1">A Region per Connection</a></span></li>
+<li><span class="secondary">sent as messages</span><span class="places"> <a href="scaling-machines.htm#scaling-machines-messages-indexterm-2">A Message Is a Region</a></span></li>
+</ul>
+</li>
+<li id="index-entry-299"><span class="primary"><code class="code">relaxed</code> (keyword)</span><span class="places"> <strong><a href="scaling-gpu.htm#scaling-gpu-numbers-indexterm-6">The Numbers a Card Computes</a></strong>, <a href="scaling-machines.htm#scaling-machines-bits-indexterm-6">The Same Bits on Every Processor</a>, <a href="grammar.htm#prod.Relaxed">Grammar</a></span></li>
+<li id="index-entry-300"><span class="primary"><code class="option">--release</code></span><span class="places"> <strong><a href="tools.htm#tut-production-indexterm-3">Building for Production</a></strong>, <a href="tutorial.htm#tut-hello-indexterm-5">Hello, World!</a>, <a href="tools.htm#tools-scaly-indexterm-6">scaly</a></span></li>
+<li id="index-entry-301"><span class="primary"><code class="code">Remote[T]</code></span><span class="places"> <a href="scaling-machines.htm#scaling-machines-nodes-indexterm-5">Nodes and Channels</a></span></li>
+<li id="index-entry-302"><span class="primary"><code class="code">repeat</code> (keyword)</span><span class="places"> <strong><a href="controlflow.htm#category-REPEAT-LOOPS">Repeat Loops</a></strong>, <a href="grammar.htm#prod.Repeat">Grammar</a></span></li>
+<li id="index-entry-303"><span class="primary">REPL</span><span class="places"> <a href="tutorial.htm#tut-repl-indexterm-2">Trying Things Out</a></span></li>
+<li id="index-entry-304"><span class="primary">results</span><ul>
+<li><span class="secondary">by value</span><span class="places"> <a href="types.htm#types-lifetime-byvalue-indexterm-1">By-Value Returns</a></span></li>
+<li><span class="secondary">in the caller's region</span><span class="places"> <a href="types.htm#types-lifetime-inference-indexterm-2">Allocation Is Inferred</a></span></li>
+<li><span class="secondary">last expression of a body</span><span class="places"> <a href="tutorial.htm#tut-functions-indexterm-3">Functions</a>, <a href="appendix-heritage.htm#heritage-bindings-indexterm-7">Names and Values</a></span></li>
+<li><span class="secondary">several, as a tuple</span><span class="places"> <a href="types.htm#types-tuples-indexterm-2">Tuples and the Empty Tuple</a></span></li>
+</ul>
+</li>
+<li id="index-entry-305"><span class="primary"><code class="code">Result[T, E]</code></span><span class="places"> <a href="types.htm#types-errors-throws-indexterm-2">The <code class="literal">throws</code> Clause</a>, <a href="stdlib.htm#stdlib-overview-indexterm-14">The Standard Library</a></span></li>
+<li id="index-entry-306"><span class="primary"><code class="code">return</code> (keyword)</span><span class="places"> <a href="tutorial.htm#tut-functions-indexterm-4">Functions</a>, <a href="grammar.htm#prod.Return">Grammar</a></span></li>
+<li id="index-entry-307"><span class="primary"><code class="code">returns</code> (keyword)</span><span class="places"> <a href="tutorial.htm#tut-functions-indexterm-2">Functions</a>, <a href="grammar.htm#prod.Returns">Grammar</a></span></li>
+<li id="index-entry-308"><span class="primary">rounds of a loop</span><ul>
+<li><span class="secondary">values one keeps</span><span class="places"> <a href="scaling-loops.htm#scaling-loops-kept-indexterm-1">Values a Round Keeps</a></span></li>
+<li><span class="secondary">what one may do</span><span class="places"> <a href="scaling-loops.htm#scaling-loops-round-indexterm-1">What a Round May Do</a></span></li>
+</ul>
+</li>
+<li id="index-entry-309"><span class="primary"><code class="code">Routine</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Routine">Grammar</a></span></li>
+<li id="index-entry-310"><span class="primary">Rust</span><span class="places"> <a href="appendix-heritage.htm#heritage-bindings-indexterm-12">Names and Values</a>, <a href="appendix-heritage.htm#heritage-types-indexterm-8">Types and Definitions</a>, <a href="appendix-heritage.htm#heritage-memory-indexterm-3">Memory</a>, <a href="appendix-heritage.htm#heritage-modules-indexterm-1">Modules and Packages</a></span></li>
+</ul>
+</div>
+<div class="index-letter"><h2 id="index-S">S</h2>
+<ul class="index-entries">
+<li id="index-entry-311"><span class="primary"><code class="command">scaly</code></span><span class="places"> <strong><a href="tools.htm#tools-scaly-indexterm-1">scaly</a></strong>, <a href="tutorial.htm#tut-install-indexterm-3">Installing Scaly</a></span></li>
+<li id="index-entry-312"><span class="primary"><code class="filename">~/.scaly</code></span><span class="places"> <a href="tutorial.htm#tut-install-indexterm-6">Installing Scaly</a>, <a href="modules.htm#mod-package-cache-indexterm-5">The cache</a>, <a href="tools.htm#tools-install-indexterm-3">Installation</a></span></li>
+<li id="index-entry-313"><span class="primary"><code class="command">scaly build</code></span><span class="places"> <strong><a href="tools.htm#tools-scaly-indexterm-5">scaly</a></strong>, <a href="tutorial.htm#tut-hello-indexterm-4">Hello, World!</a></span></li>
+<li id="index-entry-314"><span class="primary"><code class="command">scaly clean</code></span><span class="places"> <a href="modules.htm#mod-package-cache-indexterm-4">The cache</a>, <a href="tools.htm#tools-scaly-indexterm-22">scaly</a></span></li>
+<li id="index-entry-315"><span class="primary"><code class="command">scaly install</code></span><span class="places"> <strong><a href="modules.htm#mod-package-programs-indexterm-4">The programs of a package</a></strong>, <a href="tools.htm#tools-scaly-indexterm-19">scaly</a>, <a href="tools.htm#tut-install-program-indexterm-2">Installing a Program</a></span></li>
+<li id="index-entry-316"><span class="primary"><code class="command">scaly new</code></span><span class="places"> <strong><a href="tools.htm#tools-scaly-indexterm-17">scaly</a></strong>, <a href="tutorial.htm#tut-hello-indexterm-6">Hello, World!</a>, <a href="modules.htm#mod-package-new-indexterm-2">Starting a package</a></span></li>
+<li id="index-entry-317"><span class="primary"><code class="command">scaly next</code></span><span class="places"> <a href="modules.htm#mod-package-versions-indexterm-7">Versions, and what publishing means</a>, <a href="tools.htm#tools-scaly-indexterm-24">scaly</a></span></li>
+<li id="index-entry-318"><span class="primary"><code class="command">scaly publish</code></span><span class="places"> <strong><a href="modules.htm#mod-package-versions-indexterm-4">Versions, and what publishing means</a></strong>, <a href="tools.htm#tools-scaly-indexterm-23">scaly</a></span></li>
+<li id="index-entry-319"><span class="primary"><code class="command">scaly run</code></span><span class="places"> <strong><a href="tools.htm#tools-scaly-indexterm-3">scaly</a></strong>, <a href="tutorial.htm#tut-hello-indexterm-3">Hello, World!</a></span></li>
+<li id="index-entry-320"><span class="primary"><code class="command">scaly test</code></span><span class="places"> <strong><a href="tools.htm#tools-scaly-indexterm-15">scaly</a></strong>, <a href="tutorial.htm#tut-hello-indexterm-8">Hello, World!</a></span></li>
+<li id="index-entry-321"><span class="primary"><code class="command">scaly uninstall</code></span><span class="places"> <a href="modules.htm#mod-package-programs-indexterm-7">The programs of a package</a>, <a href="tools.htm#tools-scaly-indexterm-20">scaly</a></span></li>
+<li id="index-entry-322"><span class="primary"><code class="command">scaly update</code></span><span class="places"> <a href="modules.htm#mod-package-source-indexterm-3">Packages from a git repository</a>, <a href="tools.htm#tools-scaly-indexterm-21">scaly</a></span></li>
+<li id="index-entry-323"><span class="primary"><code class="envar">SCALY_ACCEPT_LICENSE</code></span><span class="places"> <a href="tools.htm#tools-install-indexterm-5">Installation</a></span></li>
+<li id="index-entry-324"><span class="primary"><code class="envar">SCALY_BIN</code></span><span class="places"> <a href="modules.htm#mod-package-programs-indexterm-5">The programs of a package</a></span></li>
+<li id="index-entry-325"><span class="primary"><code class="envar">SCALY_BUILD_TOOLS</code></span><span class="places"> <a href="tools.htm#tools-install-ready-indexterm-1">Ready to run, or built on your machine</a></span></li>
+<li id="index-entry-326"><span class="primary"><code class="command">scalyc</code></span><span class="places"> <strong><a href="tools.htm#tools-scalyc-indexterm-1">scalyc</a></strong>, <a href="tutorial.htm#tut-install-indexterm-4">Installing Scaly</a></span></li>
+<li id="index-entry-327"><span class="primary"><code class="envar">SCALY_CACHE</code></span><span class="places"> <a href="modules.htm#mod-package-cache-indexterm-2">The cache</a></span></li>
+<li id="index-entry-328"><span class="primary"><code class="code">scaly.cluster</code></span><span class="places"> <a href="stdlib.htm#stdlib-overview-indexterm-21">The Standard Library</a></span></li>
+<li id="index-entry-329"><span class="primary"><code class="envar">SCALY_CLUSTER</code></span><span class="places"> <a href="scaling-machines.htm#scaling-machines-for-indexterm-6">A for over Machines</a></span></li>
+<li id="index-entry-330"><span class="primary"><code class="envar">SCALY_CLUSTER_HELPERS</code></span><span class="places"> <a href="scaling-machines.htm#scaling-machines-for-indexterm-10">A for over Machines</a></span></li>
+<li id="index-entry-331"><span class="primary"><code class="filename">~/.scaly/cluster.key</code></span><span class="places"> <a href="scaling-machines.htm#scaling-machines-failure-indexterm-6">When a Node Fails</a></span></li>
+<li id="index-entry-332"><span class="primary"><code class="envar">SCALY_CLUSTER_KEY</code></span><span class="places"> <a href="scaling-machines.htm#scaling-machines-failure-indexterm-5">When a Node Fails</a></span></li>
+<li id="index-entry-333"><span class="primary"><code class="envar">SCALY_CLUSTER_PORT</code></span><span class="places"> <a href="scaling-machines.htm#scaling-machines-for-indexterm-9">A for over Machines</a></span></li>
+<li id="index-entry-334"><span class="primary"><code class="envar">SCALY_CLUSTER_TRACE</code></span><span class="places"> <a href="scaling-machines.htm#scaling-machines-for-indexterm-7">A for over Machines</a></span></li>
+<li id="index-entry-335"><span class="primary"><code class="code">scaly.containers</code></span><span class="places"> <a href="stdlib.htm#stdlib-overview-indexterm-5">The Standard Library</a></span></li>
+<li id="index-entry-336"><span class="primary"><code class="code">scaly.debugAdapter.path</code> (setting)</span><span class="places"> <a href="tutorial.htm#tut-vscode-launch-indexterm-2">Starting the Debugger</a></span></li>
+<li id="index-entry-337"><span class="primary"><code class="code">scaly.fiber</code></span><span class="places"> <a href="stdlib.htm#stdlib-overview-indexterm-18">The Standard Library</a></span></li>
+<li id="index-entry-338"><span class="primary"><code class="envar">SCALY_FROM_SEED</code></span><span class="places"> <a href="tools.htm#tools-install-ready-indexterm-3">Ready to run, or built on your machine</a></span></li>
+<li id="index-entry-339"><span class="primary"><code class="envar">SCALY_GPU</code></span><span class="places"> <a href="scaling-gpu.htm#scaling-gpu-overview-indexterm-8">Thousands of Small Cores</a></span></li>
+<li id="index-entry-340"><span class="primary"><code class="code">scalygpu</code> (package)</span><span class="places"> <a href="stdlib.htm#stdlib-packages-indexterm-9">Packages Beside It</a></span></li>
+<li id="index-entry-341"><span class="primary"><code class="envar">SCALY_GPU_BACKEND</code></span><span class="places"> <a href="scaling-gpu.htm#scaling-gpu-numbers-indexterm-9">The Numbers a Card Computes</a></span></li>
+<li id="index-entry-342"><span class="primary"><code class="envar">SCALY_GPU_REPORT</code></span><span class="places"> <a href="scaling-gpu.htm#scaling-gpu-where-indexterm-3">Where a Loop Runs</a></span></li>
+<li id="index-entry-343"><span class="primary"><code class="option">--scaly-helper</code></span><span class="places"> <a href="scaling-machines.htm#scaling-machines-for-indexterm-3">A for over Machines</a></span></li>
+<li id="index-entry-344"><span class="primary"><code class="envar">SCALY_HOME</code></span><span class="places"> <a href="modules.htm#mod-package-indexterm-4">Packages</a></span></li>
+<li id="index-entry-345"><span class="primary"><code class="command">scalyls</code></span><span class="places"> <strong><a href="tools.htm#tools-scalyls-indexterm-1">scalyls</a></strong>, <a href="tutorial.htm#tut-install-indexterm-5">Installing Scaly</a></span></li>
+<li id="index-entry-346"><span class="primary"><code class="code">scaly.memory</code></span><span class="places"> <a href="stdlib.htm#stdlib-overview-indexterm-3">The Standard Library</a></span></li>
+<li id="index-entry-347"><span class="primary"><code class="code">scaly.operation</code> and <code class="code">scaly.logic</code></span><span class="places"> <a href="stdlib.htm#stdlib-overview-indexterm-23">The Standard Library</a></span></li>
+<li id="index-entry-348"><span class="primary"><code class="code">scaly.os</code></span><span class="places"> <a href="stdlib.htm#stdlib-overview-indexterm-20">The Standard Library</a></span></li>
+<li id="index-entry-349"><span class="primary"><code class="envar">SCALY_PACKAGES</code></span><span class="places"> <a href="modules.htm#mod-package-source-indexterm-2">Packages from a git repository</a></span></li>
+<li id="index-entry-350"><span class="primary"><code class="envar">SCALY_POISON</code></span><span class="places"> <a href="appendix-heritage.htm#heritage-memory-indexterm-4">Memory</a></span></li>
+<li id="index-entry-351"><span class="primary">Scaly's own inventions</span><span class="places"> <a href="appendix-heritage.htm#ix.own">And What Is Scaly's Own?</a></span></li>
+<li id="index-entry-352"><span class="primary"><code class="code">scaly.server.path</code> (setting)</span><span class="places"> <a href="tutorial.htm#tut-vscode-extension-indexterm-3">Installing the Scaly Extension</a>, <a href="tutorial.htm#tut-windows-vscode-extension-indexterm-5">Installing Scaly, VS Code and the Extensions</a></span></li>
+<li id="index-entry-353"><span class="primary"><code class="code">scaly.tensor</code></span><span class="places"> <a href="stdlib.htm#stdlib-overview-indexterm-22">The Standard Library</a></span></li>
+<li id="index-entry-354"><span class="primary"><code class="code">scaly.tool.path</code> (setting)</span><span class="places"> <a href="tutorial.htm#tut-windows-vscode-extension-indexterm-6">Installing Scaly, VS Code and the Extensions</a></span></li>
+<li id="index-entry-355"><span class="primary"><code class="envar">SCALY_VERSION</code></span><span class="places"> <a href="tools.htm#tools-install-versions-indexterm-2">Versions, updates, removal</a></span></li>
+<li id="index-entry-356"><span class="primary"><code class="envar">SCALY_WORKERS</code></span><span class="places"> <a href="scaling-why.htm#scaling-why-same-indexterm-2">The Same Program on One Core</a></span></li>
+<li id="index-entry-357"><span class="primary">scheduler</span><span class="places"> <strong><a href="scaling-connections.htm#scaling-connections-overview-indexterm-4">Waiting Is Not Working</a></strong>, <a href="scaling-connections.htm#scaling-connections-cores-indexterm-1">One Scheduler per Core</a></span></li>
+<li id="index-entry-358"><span class="primary"><code class="code">Scheduler.sleep</code></span><span class="places"> <a href="scaling-connections.htm#scaling-connections-server-indexterm-3">A Server</a></span></li>
+<li id="index-entry-359"><span class="primary">Scheme and Lisp</span><span class="places"> <a href="appendix-heritage.htm#heritage-lexical-indexterm-2">The Text of a Program</a>, <a href="appendix-heritage.htm#heritage-bindings-indexterm-8">Names and Values</a>, <a href="appendix-heritage.htm#heritage-control-indexterm-4">Control Flow</a>, <a href="appendix-heritage.htm#heritage-types-indexterm-17">Types and Definitions</a></span></li>
+<li id="index-entry-360"><span class="primary">seed</span><span class="places"> <strong><a href="appendix-bootstrap.htm#appendix-bootstrap-indexterm-1">Bootstrap History and the Seed</a></strong>, <a href="tools.htm#tools-install-ready-indexterm-2">Ready to run, or built on your machine</a>, <a href="appendix-heritage.htm#heritage-implementation-indexterm-2">The Implementation</a></span></li>
+<li id="index-entry-361"><span class="primary"><code class="code">select</code> (lanes)</span><span class="places"> <a href="scaling-lanes.htm#scaling-lanes-masks-indexterm-2">Masks</a></span></li>
+<li id="index-entry-362"><span class="primary">self-hosted compiler</span><span class="places"> <a href="appendix-bootstrap.htm#appendix-bootstrap-indexterm-2">Bootstrap History and the Seed</a>, <a href="appendix-heritage.htm#heritage-implementation-indexterm-1">The Implementation</a></span></li>
+<li id="index-entry-363"><span class="primary">self-scaling</span><span class="places"> <strong><a href="introduction.htm#intro-overview-indexterm-1">Overview</a></strong>, <a href="scaling-why.htm#scaling-why-overview-indexterm-1">Two Rounds at Once</a>, <a href="appendix-heritage.htm#heritage-scaling-indexterm-1">Self-Scaling</a></span></li>
+<li id="index-entry-364"><span class="primary"><code class="code">send</code> and <code class="code">receive</code> (of a channel)</span><span class="places"> <a href="scaling-machines.htm#scaling-machines-nodes-indexterm-6">Nodes and Channels</a></span></li>
+<li id="index-entry-365"><span class="primary"><code class="code">serve</code> and <code class="code">start</code> (of a server)</span><span class="places"> <a href="scaling-connections.htm#scaling-connections-server-indexterm-5">A Server</a>, <a href="scaling-connections.htm#scaling-connections-cores-indexterm-3">One Scheduler per Core</a></span></li>
+<li id="index-entry-366"><span class="primary">servers</span><span class="places"> <a href="scaling-connections.htm#scaling-connections-server-indexterm-1">A Server</a></span></li>
+<li id="index-entry-367"><span class="primary"><code class="code">shared</code> (keyword)</span><span class="places"> <a href="scaling-loops.htm#scaling-loops-order-indexterm-3">What Keeps a Loop in Order</a>, <a href="grammar.htm#prod.Shared">Grammar</a></span></li>
+<li id="index-entry-368"><span class="primary">SIMD</span><span class="refers">; <i>see </i><a href="#index-entry-184">lanes</a></span></li>
+<li id="index-entry-369"><span class="primary"><code class="code">sizeof</code> (keyword)</span><span class="places"> <a href="grammar.htm#prod.SizeOf">Grammar</a></span></li>
+<li id="index-entry-370"><span class="primary"><code class="code">Slice[T]</code></span><span class="places"> <strong><a href="stdlib.htm#stdlib-overview-indexterm-8">The Standard Library</a></strong>, <a href="lexical.htm#lex-strings-indexterm-5">String Literals</a></span></li>
+<li id="index-entry-371"><span class="primary">sockets</span><span class="places"> <a href="scaling-connections.htm#scaling-connections-colorless-indexterm-3">The Same Calls Everywhere</a>, <a href="scaling-connections.htm#scaling-connections-cores-indexterm-4">One Scheduler per Core</a></span></li>
+<li id="index-entry-372"><span class="primary"><code class="code">Source</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Source">Grammar</a></span></li>
+<li id="index-entry-373"><span class="primary"><code class="code">splat</code> (lanes)</span><span class="places"> <a href="scaling-lanes.htm#scaling-lanes-overview-indexterm-5">Four Numbers in One</a></span></li>
+<li id="index-entry-374"><span class="primary">standard library</span><span class="places"> <strong><a href="stdlib.htm#stdlib-overview-indexterm-1">The Standard Library</a></strong>, <a href="stdlib.htm#stdlib-packages-indexterm-1">Packages Beside It</a></span></li>
+<li id="index-entry-375"><span class="primary"><code class="code">Statement</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Statement">Grammar</a></span></li>
+<li id="index-entry-376"><span class="primary"><code class="code">store</code> (lanes)</span><span class="places"> <a href="scaling-lanes.htm#scaling-lanes-memory-indexterm-3">Lanes from Memory</a></span></li>
+<li id="index-entry-377"><span class="primary"><code class="code">String</code> (type)</span><span class="places"> <a href="stdlib.htm#stdlib-overview-indexterm-6">The Standard Library</a></span></li>
+<li id="index-entry-378"><span class="primary"><code class="code">StringBuilder</code></span><span class="places"> <a href="stdlib.htm#stdlib-overview-indexterm-7">The Standard Library</a></span></li>
+<li id="index-entry-379"><span class="primary">strings</span><span class="places"> <a href="lexical.htm#lex-strings-indexterm-1">String Literals</a></span></li>
+<li id="index-entry-380"><span class="primary"><code class="code">Structure</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Structure">Grammar</a></span></li>
+<li id="index-entry-381"><span class="primary">structures</span><span class="places"> <strong><a href="tutorial.htm#tut-structs-indexterm-1">Structures and Methods</a></strong>, <a href="definitions.htm#tests-STRUCTURE-DEFINITIONS">Structure Definitions</a>, <a href="appendix-heritage.htm#heritage-types-indexterm-1">Types and Definitions</a></span></li>
+<li id="index-entry-382"><span class="primary"><code class="code">sum</code> and <code class="code">product</code> (lanes)</span><span class="places"> <a href="scaling-lanes.htm#scaling-lanes-masks-indexterm-4">Masks</a></span></li>
+<li id="index-entry-383"><span class="primary">Swift</span><span class="places"> <a href="appendix-heritage.htm#heritage-bindings-indexterm-4">Names and Values</a>, <a href="appendix-heritage.htm#heritage-types-indexterm-2">Types and Definitions</a></span></li>
+</ul>
+</div>
+<div class="index-letter"><h2 id="index-T">T</h2>
+<ul class="index-entries">
+<li id="index-entry-384"><span class="primary"><code class="option">--target</code></span><span class="places"> <strong><a href="tools.htm#tools-scalyc-indexterm-10">scalyc</a></strong>, <a href="tools.htm#tools-scaly-indexterm-11">scaly</a></span></li>
+<li id="index-entry-385"><span class="primary"><code class="code">Target</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Target">Grammar</a></span></li>
+<li id="index-entry-386"><span class="primary"><code class="option">--task-plan</code></span><span class="places"> <strong><a href="scaling-why.htm#scaling-why-functions-indexterm-3">Functions Read, Procedures Write</a></strong>, <a href="scaling-forks.htm#scaling-forks-overview-indexterm-3">Two Calls at Once</a>, <a href="tools.htm#tools-scalyc-indexterm-14">scalyc</a></span></li>
+<li id="index-entry-387"><span class="primary">tasks</span><span class="places"> <strong><a href="scaling-connections.htm#scaling-connections-overview-indexterm-3">Waiting Is Not Working</a></strong>, <a href="scaling-connections.htm#scaling-connections-colorless-indexterm-2">The Same Calls Everywhere</a>, <a href="scaling-connections.htm#scaling-connections-memory-indexterm-2">A Region per Connection</a></span></li>
+<li id="index-entry-388"><span class="primary"><code class="code">TcpListener.listen</code></span><span class="places"> <a href="scaling-connections.htm#scaling-connections-server-indexterm-4">A Server</a></span></li>
+<li id="index-entry-389"><span class="primary">tests</span><span class="places"> <strong><a href="tutorial.htm#tut-windows-vs-test-indexterm-1">Tests in the Test Explorer</a></strong>, <a href="tutorial.htm#tut-hello-indexterm-7">Hello, World!</a>, <a href="tools.htm#tools-scaly-indexterm-16">scaly</a></span></li>
+<li id="index-entry-390"><span class="primary"><code class="code">Then</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Then">Grammar</a></span></li>
+<li id="index-entry-391"><span class="primary"><code class="code">this</code> (receiver)</span><span class="places"> <a href="tutorial.htm#tut-structs-indexterm-4">Structures and Methods</a>, <a href="types.htm#types-constructors-this-indexterm-1">The <code class="literal">this</code> Prefix</a></span></li>
+<li id="index-entry-392"><span class="primary"><code class="code">throw</code> (keyword)</span><span class="places"> <strong><a href="types.htm#types-errors-propagate-indexterm-1">Error Propagation</a></strong>, <a href="grammar.htm#prod.Throw">Grammar</a></span></li>
+<li id="index-entry-393"><span class="primary"><code class="code">Thrown</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Thrown">Grammar</a></span></li>
+<li id="index-entry-394"><span class="primary"><code class="code">throws</code> (keyword)</span><span class="places"> <strong><a href="types.htm#types-errors-throws-indexterm-1">The <code class="literal">throws</code> Clause</a></strong>, <a href="grammar.htm#prod.Throws">Grammar</a></span></li>
+<li id="index-entry-395"><span class="primary"><code class="code">tls</code> (package)</span><span class="places"> <a href="stdlib.htm#stdlib-packages-indexterm-5">Packages Beside It</a></span></li>
+<li id="index-entry-396"><span class="primary">top-level statements</span><span class="refers">; <i>see </i><a href="#index-entry-284">programs</a></span></li>
+<li id="index-entry-397"><span class="primary"><code class="code">true</code> and <code class="code">false</code></span><span class="places"> <a href="lexical.htm#lex-booleans-indexterm-3">Boolean Literals</a></span></li>
+<li id="index-entry-398"><span class="primary">trusting trust</span><span class="places"> <a href="appendix-bootstrap.htm#appendix-bootstrap-indexterm-4">Bootstrap History and the Seed</a></span></li>
+<li id="index-entry-399"><span class="primary"><code class="code">try</code> (keyword)</span><span class="places"> <strong><a href="types.htm#types-errors-try-indexterm-1">The <code class="literal">try</code>/<code class="literal">when</code> Pattern</a></strong>, <a href="grammar.htm#prod.Try">Grammar</a></span></li>
+<li id="index-entry-400"><span class="primary">tuples</span><span class="places"> <strong><a href="types.htm#types-tuples-indexterm-1">Tuples and the Empty Tuple</a></strong>, <a href="expressions.htm#category-TUPLES">Tuples and Function Values</a>, <a href="expressions.htm#tests-TUPLE-APPLICATION">Applying a Bound Tuple</a></span></li>
+<li id="index-entry-401"><span class="primary"><code class="code">TupleType</code> (production)</span><span class="places"> <a href="grammar.htm#prod.TupleType">Grammar</a></span></li>
+<li id="index-entry-402"><span class="primary"><code class="code">TupleTypeComponent</code> (production)</span><span class="places"> <a href="grammar.htm#prod.TupleTypeComponent">Grammar</a></span></li>
+<li id="index-entry-403"><span class="primary"><code class="code">Type</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Type">Grammar</a></span></li>
+<li id="index-entry-404"><span class="primary"><code class="code">TypeAnnotation</code> (production)</span><span class="places"> <a href="grammar.htm#prod.TypeAnnotation">Grammar</a></span></li>
+<li id="index-entry-405"><span class="primary"><code class="code">TypeName</code> (production)</span><span class="places"> <a href="grammar.htm#prod.TypeName">Grammar</a></span></li>
+<li id="index-entry-406"><span class="primary">types, primitive</span><span class="places"> <a href="types.htm#types-overview-indexterm-1">Overview</a>, <a href="appendix-heritage.htm#heritage-bindings-indexterm-11">Names and Values</a></span></li>
+</ul>
+</div>
+<div class="index-letter"><h2 id="index-U">U</h2>
+<ul class="index-entries">
+<li id="index-entry-407"><span class="primary"><code class="code">union</code> (keyword)</span><span class="places"> <a href="tutorial.htm#tut-unions-indexterm-1">Unions, Options, and choose</a>, <a href="grammar.htm#prod.Union">Grammar</a>, <a href="definitions.htm#tests-UNION-DEFINITIONS">Union Definitions</a></span></li>
+<li id="index-entry-408"><span class="primary">unions</span><span class="places"> <strong><a href="types.htm#types-unions-indexterm-1">Union Types</a></strong>, <a href="expressions.htm#category-VARIANT-CONSTRUCTION">Variant Construction</a></span></li>
+<li id="index-entry-409"><span class="primary"><code class="code">unwrap</code> and <code class="code">unwrap_or</code></span><span class="places"> <a href="controlflow.htm#cf-overview-indexterm-9">Overview</a></span></li>
+<li id="index-entry-410"><span class="primary"><code class="code">use</code> (keyword)</span><span class="places"> <strong><a href="modules.htm#mod-use-indexterm-3">Imports and Visibility</a></strong>, <a href="tutorial.htm#tut-modules-indexterm-3">Modules and Imports</a>, <a href="grammar.htm#prod.Use">Grammar</a></span></li>
+</ul>
+</div>
+<div class="index-letter"><h2 id="index-V">V</h2>
+<ul class="index-entries">
+<li id="index-entry-411"><span class="primary"><code class="code">Value</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Value">Grammar</a></span></li>
+<li id="index-entry-412"><span class="primary"><code class="code">var</code> (keyword)</span><span class="places"> <strong><a href="controlflow.htm#category-VAR-SET">Mutable Variables</a></strong>, <a href="tutorial.htm#tut-values-indexterm-4">Values and Bindings</a>, <a href="types.htm#types-params-mutation-indexterm-5">Mutation via Procedures</a>, <a href="grammar.htm#prod.Var">Grammar</a></span></li>
+<li id="index-entry-413"><span class="primary"><code class="code">Variable</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Variable">Grammar</a></span></li>
+<li id="index-entry-414"><span class="primary">variables</span><span class="refers">; <i>see </i><a href="#index-entry-41">bindings</a></span></li>
+<li id="index-entry-415"><span class="primary"><code class="code">Variant</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Variant">Grammar</a></span></li>
+<li id="index-entry-416"><span class="primary"><code class="code">Vector</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Vector">Grammar</a></span></li>
+<li id="index-entry-417"><span class="primary">vector types</span><span class="places"> <strong><a href="scaling-lanes.htm#scaling-lanes-overview-indexterm-3">Four Numbers in One</a></strong></span></li>
+<li id="index-entry-418"><span class="primary"><code class="code">Vector[T]</code></span><span class="places"> <a href="stdlib.htm#stdlib-overview-indexterm-9">The Standard Library</a></span></li>
+<li id="index-entry-419"><span class="primary"><code class="code">Version</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Version">Grammar</a></span></li>
+<li id="index-entry-420"><span class="primary">versions of Scaly</span><span class="places"> <a href="introduction.htm#intro-change-indexterm-1">A Language Still Changing</a>, <a href="tools.htm#tools-install-versions-indexterm-3">Versions, updates, removal</a></span></li>
+<li id="index-entry-421"><span class="primary">visibility</span><span class="refers">; <i>see </i><a href="#index-entry-158">imports</a></span></li>
+<li id="index-entry-422"><span class="primary">Visual Studio</span><span class="places"> <strong><a href="tutorial.htm#tut-windows-vs-indexterm-1">Using Scaly with Visual Studio</a></strong>, <a href="tutorial.htm#tut-windows-vs-install-indexterm-1">Installing Visual Studio, Scaly and the Extension</a>, <a href="tutorial.htm#tut-windows-vs-build-indexterm-1">Building and Running</a>, <a href="tutorial.htm#tut-windows-vs-test-indexterm-2">Tests in the Test Explorer</a></span></li>
+<li id="index-entry-423"><span class="primary">Visual Studio Code</span><span class="places"> <strong><a href="tutorial.htm#tut-vscode-indexterm-1">Using Scaly with Visual Studio Code on macOS and Linux</a></strong></span><ul>
+<li><span class="secondary">extension and settings</span><span class="places"> <a href="tutorial.htm#tut-vscode-extension-indexterm-1">Installing the Scaly Extension</a>, <a href="tutorial.htm#tut-windows-vscode-extension-indexterm-4">Installing Scaly, VS Code and the Extensions</a></span></li>
+<li><span class="secondary">on Windows</span><span class="places"> <a href="tutorial.htm#tut-windows-vscode-extension-indexterm-3">Installing Scaly, VS Code and the Extensions</a></span></li>
+<li><span class="secondary">tasks</span><span class="places"> <a href="tutorial.htm#tut-vscode-tasks-indexterm-1">Run, Build and Test</a>, <a href="tutorial.htm#tut-windows-vscode-tasks-indexterm-1">Run, Build and Test</a></span></li>
+</ul>
+</li>
+<li id="index-entry-424"><span class="primary"><code class="code">void</code></span><span class="places"> <a href="types.htm#types-tuples-indexterm-4">Tuples and the Empty Tuple</a></span></li>
+<li id="index-entry-425"><span class="primary">VS Code</span><span class="refers">; <i>see </i><a href="#index-entry-423">Visual Studio Code</a></span></li>
+</ul>
+</div>
+<div class="index-letter"><h2 id="index-W">W</h2>
+<ul class="index-entries">
+<li id="index-entry-426"><span class="primary">WebAssembly</span><ul>
+<li><span class="secondary">in a cluster</span><span class="places"> <a href="scaling-machines.htm#scaling-machines-build-indexterm-3">One Program, One Build</a></span></li>
+<li><span class="secondary">libraries for a host</span><span class="places"> <a href="definitions.htm#def-library-indexterm-3">A library</a></span></li>
+<li><span class="secondary">with a graphics card</span><span class="places"> <a href="scaling-gpu.htm#scaling-gpu-numbers-indexterm-12">The Numbers a Card Computes</a></span></li>
+</ul>
+</li>
+<li id="index-entry-427"><span class="primary">WebGPU</span><span class="places"> <a href="scaling-gpu.htm#scaling-gpu-overview-indexterm-10">Thousands of Small Cores</a>, <a href="scaling-gpu.htm#scaling-gpu-numbers-indexterm-8">The Numbers a Card Computes</a></span></li>
+<li id="index-entry-428"><span class="primary"><code class="filename">web/gpu-host.mjs</code></span><span class="places"> <a href="scaling-gpu.htm#scaling-gpu-numbers-indexterm-13">The Numbers a Card Computes</a></span></li>
+<li id="index-entry-429"><span class="primary"><code class="filename">web/library.mjs</code></span><span class="places"> <a href="definitions.htm#def-library-indexterm-4">A library</a></span></li>
+<li id="index-entry-430"><span class="primary"><code class="filename">web/wasi.mjs</code></span><span class="places"> <a href="definitions.htm#def-library-indexterm-5">A library</a></span></li>
+<li id="index-entry-431"><span class="primary"><code class="code">when</code> (keyword)</span><span class="places"> <strong><a href="types.htm#types-unions-choose-indexterm-2">Pattern Matching with <code class="literal">choose</code></a></strong>, <a href="tutorial.htm#tut-unions-indexterm-4">Unions, Options, and choose</a>, <a href="types.htm#types-errors-try-indexterm-2">The <code class="literal">try</code>/<code class="literal">when</code> Pattern</a>, <a href="grammar.htm#prod.When">Grammar</a>, <a href="expressions.htm#tests-CHOOSE-MULTIPLE-WHEN">Multiple When Clauses</a></span></li>
+<li id="index-entry-432"><span class="primary"><code class="code">:where</code> (in the interactive session)</span><span class="places"> <a href="tutorial.htm#tut-repl-indexterm-3">Trying Things Out</a></span></li>
+<li id="index-entry-433"><span class="primary"><code class="code">while</code> (keyword)</span><span class="places"> <strong><a href="controlflow.htm#category-WHILE-LOOPS">While Loops</a></strong>, <a href="tutorial.htm#tut-control-flow-indexterm-2">Control Flow</a>, <a href="grammar.htm#prod.While">Grammar</a></span></li>
+<li id="index-entry-434"><span class="primary">Windows</span><span class="places"> <strong><a href="tutorial.htm#tut-windows-indexterm-1">Scaly on Windows</a></strong>, <a href="tutorial.htm#tut-windows-vscode-extension-indexterm-2">Installing Scaly, VS Code and the Extensions</a>, <a href="tutorial.htm#tut-windows-vs-install-indexterm-3">Installing Visual Studio, Scaly and the Extension</a>, <a href="scaling-machines.htm#scaling-machines-build-indexterm-2">One Program, One Build</a></span></li>
+<li id="index-entry-435"><span class="primary"><code class="code">with</code> (lanes)</span><span class="places"> <a href="scaling-lanes.htm#scaling-lanes-overview-indexterm-7">Four Numbers in One</a></span></li>
+<li id="index-entry-436"><span class="primary">workers, pool of</span><span class="places"> <a href="scaling-loops.htm#scaling-loops-when-indexterm-2">When the Cores Are Worth It</a>, <a href="scaling-forks.htm#scaling-forks-when-indexterm-3">Forks Nobody Waits For</a></span></li>
+<li id="index-entry-437"><span class="primary"><code class="code">Writable</code> (production)</span><span class="places"> <a href="grammar.htm#prod.Writable">Grammar</a></span></li>
+<li id="index-entry-438"><span class="primary"><code class="code">WrittenGlobal</code> (production)</span><span class="places"> <a href="grammar.htm#prod.WrittenGlobal">Grammar</a></span></li>
+</ul>
+</div>
+<div class="index-letter"><h2 id="index-X">X</h2>
+<ul class="index-entries">
+<li id="index-entry-439"><span class="primary"><code class="code">xor</code> (operator)</span><span class="places"> <a href="expressions.htm#tests-BOOLEAN-AND-OR">Boolean And/Or</a></span></li>
+</ul>
+</div>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="appendix-heritage.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Appendix D. On the Shoulders of Giants</span></a><span class="next"></span></nav>
+</footer>
+</body>
+</html>

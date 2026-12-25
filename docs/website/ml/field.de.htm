@@ -1,2473 +1,402 @@
 <!DOCTYPE html>
-<html
-lang="de"
-><head
-><meta
-charset="utf-8"><meta
-name="viewport"
-content="width=device-width, initial-scale=1"><title
->Ein erstes Modell - Maschinelles Lernen mit Scaly</title
-><meta
-name="color-scheme"
-content="light dark"><link
-rel="stylesheet"
-href="../fonts/fonts.css"><link
-rel="stylesheet"
-href="book.css"><link
-rel="icon"
-href="../favicon.svg"
-type="image/svg+xml"><link
-rel="icon"
-href="../favicon.ico"
-sizes="16x16 32x32"><link
-rel="apple-touch-icon"
-href="../apple-touch-icon.png"><script
-src="theme.js"
-></script
-><script
-src="words.js"
-defer="defer"
-></script
-><script
-src="searchindex.de.js"
-defer="defer"
-></script
-><script
-src="runnable.js"
-defer="defer"
-></script
-><script
-src="runnable.js"
-defer="defer"
-></script
-><script
-src="book.js"
-defer="defer"
-></script
-></head
-><body
-><nav
-class="sidebar"
-id="sidebar"
-aria-label="Inhalt"
-><a
-class="sidebar-title"
-href="index.de.html"
->Maschinelles Lernen mit Scaly</a
-><ol
-class="toc"
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="why.de.htm"
-><span
-class="num"
->1.</span
->Warum ohne Python</a
-><button
-class="fold"
-type="button"
-aria-label="Abschnitte zeigen"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="why.de.htm#why-two"
-><span
-class="num"
->1.1</span
->Zwei Sprachen</a
-></li
-><li
-><a
-href="why.de.htm#why-one"
-><span
-class="num"
->1.2</span
->Eine Sprache bis auf die Karte</a
-></li
-><li
-><a
-href="why.de.htm#why-cost"
-><span
-class="num"
->1.3</span
->Was wir aufgeben</a
-></li
-></ol
-></li
-><li
-class="part current open"
-><div
-class="part-row"
-><a
-href="field.de.htm"
-aria-current="page"
-><span
-class="num"
->2.</span
->Ein erstes Modell</a
-><button
-class="fold"
-type="button"
-aria-label="Abschnitte zeigen"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="field.de.htm#field-points"
-><span
-class="num"
->2.1</span
->Zwei Sorten von Punkten</a
-></li
-><li
-><a
-href="field.de.htm#field-neuron"
-><span
-class="num"
->2.2</span
->Ein Neuron</a
-></li
-><li
-><a
-href="field.de.htm#field-loss"
-><span
-class="num"
->2.3</span
->Wie falsch</a
-></li
-><li
-><a
-href="field.de.htm#field-gradient"
-><span
-class="num"
->2.4</span
->Bergab</a
-></li
-><li
-><a
-href="field.de.htm#field-features"
-><span
-class="num"
->2.5</span
->Bessere Eingaben</a
-></li
-><li
-><a
-href="field.de.htm#field-hidden"
-><span
-class="num"
->2.6</span
->Verborgene Schichten</a
-></li
-><li
-><a
-href="field.de.htm#field-backprop"
-><span
-class="num"
->2.7</span
->Backpropagation</a
-></li
-><li
-><a
-href="field.de.htm#field-field"
-><span
-class="num"
->2.8</span
->Das Spielfeld</a
-></li
-><li
-><a
-href="field.de.htm#field-test"
-><span
-class="num"
->2.9</span
->Verallgemeinerung</a
-></li
-><li
-><a
-href="field.de.htm#field-program"
-><span
-class="num"
->2.10</span
->Das Programm des Spielfelds</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="matrices.de.htm"
-><span
-class="num"
->3.</span
->Viele Punkte auf einmal</a
-><button
-class="fold"
-type="button"
-aria-label="Abschnitte zeigen"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="matrices.de.htm#matrices-rows"
-><span
-class="num"
->3.1</span
->Eine Zeile je Punkt</a
-></li
-><li
-><a
-href="matrices.de.htm#matrices-backprop"
-><span
-class="num"
->3.2</span
->Backpropagation mit Matrizen</a
-></li
-><li
-><a
-href="matrices.de.htm#matrices-memory"
-><span
-class="num"
->3.3</span
->Wo die Zahlen liegen</a
-></li
-><li
-><a
-href="matrices.de.htm#matrices-fast"
-><span
-class="num"
->3.4</span
->Schnell</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="tape.de.htm"
-><span
-class="num"
->4.</span
->Das Band</a
-><button
-class="fold"
-type="button"
-aria-label="Abschnitte zeigen"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="tape.de.htm#tape-values"
-><span
-class="num"
->4.1</span
->Werte, die sich ihre Herkunft merken</a
-></li
-><li
-><a
-href="tape.de.htm#tape-back"
-><span
-class="num"
->4.2</span
->Der Weg zurück</a
-></li
-><li
-><a
-href="tape.de.htm#tape-same"
-><span
-class="num"
->4.3</span
->Dieselben Zahlen</a
-></li
-><li
-><a
-href="tape.de.htm#tape-relu"
-><span
-class="num"
->4.4</span
->Eine andere Aktivierung</a
-></li
-></ol
-></li
-></ol
-></nav
-><div
-class="scrim"
-id="scrim"
-></div
-><div
-class="page"
-><header
-class="topbar"
-><div
-class="topbar-tools"
-><button
-id="toggle-sidebar"
-class="icon"
-type="button"
-aria-label="Inhalt"
-title="Inhalt"
-><svg
-viewBox="0 0 24 24"
-width="20"
-height="20"
-aria-hidden="true"
-><path
-d="M3 6h18M3 12h18M3 18h18"
-></path
-></svg
-></button
-><button
-id="toggle-theme"
-class="icon"
-type="button"
-aria-label="Farben"
-title="Farben"
-><svg
-viewBox="0 0 24 24"
-width="20"
-height="20"
-aria-hidden="true"
-><path
-d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"
-></path
-></svg
-></button
-><button
-id="toggle-search"
-class="icon"
-type="button"
-aria-label="Suchen (S)"
-title="Suchen (S)"
-><svg
-viewBox="0 0 24 24"
-width="20"
-height="20"
-aria-hidden="true"
-><path
-d="M10.5 3a7.5 7.5 0 1 0 4.6 13.4l4.7 4.7 1.4-1.4-4.7-4.7A7.5 7.5 0 0 0 10.5 3zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z"
-></path
-></svg
-></button
-></div
-><a
-class="topbar-title"
-href="index.de.html"
->Maschinelles Lernen mit Scaly</a
-><nav
-class="topbar-links"
-aria-label="Anderswo"
-><a
-href="field.htm"
->English</a
-><a
-href="scaly-ml.de.pdf"
->PDF</a
-><a
-href="../play/"
->Der Playground</a
-><a
-href="../lang/"
->Die Sprache</a
-><a
-href="https://github.com/rschleitzer/Scaly"
->GitHub</a
-><a
-href="../"
->scaly.io</a
-></nav
-></header
-><div
-class="search"
-id="search"
-hidden="hidden"
-><input
-type="search"
-id="search-input"
-placeholder="Im Buch suchen"
-aria-label="Im Buch suchen"
-autocomplete="off"
-spellcheck="false"><p
-class="search-summary"
-id="search-summary"
-></p
-><ol
-class="search-results"
-id="search-results"
-></ol
-></div
-><main
-class="content"
-id="content"
-><article
-><p
-class="part-label"
->Kapitel 2</p
-><h1
-id="field"
->Ein erstes Modell</h1
-><p
->In diesem Kapitel wollen wir ein Programm entwickeln, das zwischen
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 2. Ein erstes Modell – Maschinelles Lernen mit Scaly</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.de.html" title="Maschinelles Lernen mit Scaly">
+<link rel="up" href="index.de.html" title="Maschinelles Lernen mit Scaly">
+<link rel="prev" href="why.de.htm" title="Kapitel 1. Warum ohne Python">
+<link rel="next" href="matrices.de.htm" title="Kapitel 3. Viele Punkte auf einmal">
+<link rel="index" href="index-index.de.htm" title="Stichwortverzeichnis">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<a class="portal" href="../">scaly.io</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.de.html">Maschinelles Lernen mit Scaly</a></li><li><span aria-current="page">Kapitel 2. Ein erstes Modell</span></li></ol></nav>
+<div class="search" data-source="dazy-index.de.js" data-label="Im Index suchen"><a href="index-index.de.htm">Stichwortverzeichnis</a></div>
+<nav class="steps" aria-label="Seiten"><a rel="prev" class="prev" href="why.de.htm" title="Kapitel 1. Warum ohne Python"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="index.de.html" title="Maschinelles Lernen mit Scaly"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="next" class="next" href="matrices.de.htm" title="Kapitel 3. Viele Punkte auf einmal"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Anderswo"><a href="field.htm" class="language">English</a><a href="scaly-ml.de.pdf">PDF</a><a href="../play/">Der Playground</a><a href="../lang/">Die Sprache</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+</header>
+<main id="text">
+<section id="field" class="chapter">
+<h1 class="title"><span class="label">Kapitel 2. </span>Ein erstes Modell</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="field.de.htm#field-points"><span class="label">2.1. </span>Zwei Sorten von Punkten</a></li>
+<li class="section"><a href="field.de.htm#field-neuron"><span class="label">2.2. </span>Ein Neuron</a></li>
+<li class="section"><a href="field.de.htm#field-loss"><span class="label">2.3. </span>Wie falsch</a></li>
+<li class="section"><a href="field.de.htm#field-gradient"><span class="label">2.4. </span>Bergab</a></li>
+<li class="section"><a href="field.de.htm#field-features"><span class="label">2.5. </span>Bessere Eingaben</a></li>
+<li class="section"><a href="field.de.htm#field-hidden"><span class="label">2.6. </span>Verborgene Schichten</a></li>
+<li class="section"><a href="field.de.htm#field-backprop"><span class="label">2.7. </span>Backpropagation</a></li>
+<li class="section"><a href="field.de.htm#field-field"><span class="label">2.8. </span>Das Spielfeld</a></li>
+<li class="section"><a href="field.de.htm#field-test"><span class="label">2.9. </span>Verallgemeinerung</a></li>
+<li class="section"><a href="field.de.htm#field-program"><span class="label">2.10. </span>Das Programm des Spielfelds</a></li>
+</ol>
+</nav>
+<p class="para">In diesem Kapitel wollen wir ein Programm entwickeln, das zwischen
     zwei Sorten von Punkten unterscheiden kann. Wir beginnen mit einem
     einzelnen Neuron und bauen dann aus Schichten von Neuronen ein kleines
-    Netz, das seine Gewichte selbst findet.</p
-><section
-id="field-points"
-><h2
-><a
-class="header"
-href="#field-points"
->Zwei Sorten von Punkten</a
-></h2
-><p
->Gegeben sei eine Ebene mit den Koordinaten <math
-><mi
->x</mi
-></math
->
-      und <math
-><mi
->y</mi
-></math
->, jeweils von -6 bis +6. In diese Ebene setzen
+    Netz, das seine Gewichte selbst findet.</p>
+<section id="field-points" class="section">
+<h2 class="title"><span class="label">2.1. </span>Zwei Sorten von Punkten</h2>
+<p class="para">Gegeben sei eine Ebene mit den Koordinaten <span class="inlineequation"><math><mi>x</mi></math></span>
+      und <span class="inlineequation"><math><mi>y</mi></math></span>, jeweils von -6 bis +6. In diese Ebene setzen
       wir Punkte zweier Sorten: orange und blau. In den Programmen wird die
-      Sorte eines Punkts durch eine Zahl dargestellt: <code
->1</code
->
-      für orange und <code
->-1</code
-> für blau.</p
-><p
->Ein <em
->Modell</em
-> ist eine Funktion, die aus den
-      Koordinaten <math
-><mi
->x</mi
-></math
-> und <math
-><mi
->y</mi
-></math
-> eines Orts
+      Sorte eines Punkts durch eine Zahl dargestellt: <code class="literal">1</code>
+      für orange und <code class="literal">-1</code> für blau.</p>
+<p class="para"><span id="field-points-indexterm-1" class="indexterm"></span>Ein <em class="emphasis">Modell</em> ist eine Funktion, die aus den
+      Koordinaten <span class="inlineequation"><math><mi>x</mi></math></span> und <span class="inlineequation"><math><mi>y</mi></math></span> eines Orts
       in dieser Ebene eine Vermutung über die Sorte eines Punkts an diesem
       Ort berechnet, einen Wert zwischen -1 und +1. Bei -1 ist sich das
       Modell sicher, dass dort ein blauer Punkt liegt, bei +1 sagt es mit
       Sicherheit einen orangen voraus. Werte dazwischen drücken Unsicherheit
       aus: Das Vorzeichen sagt, welche Sorte das Modell eher vermutet, und
       je näher der Wert an 0 liegt, desto unsicherer ist es; bei 0 kann es
-      sich nicht entscheiden.</p
-><p
->Eine solche Funktion könnten wir beliebig formulieren, etwa</p
-><div
-class="beside"
-><div
-class="equation"
-><math
-display="block"
-><mrow
-><mi
->f</mi
-><mo
->⁡</mo
-><mrow
-><mo
-stretchy="false"
->(</mo
-><mi
->x</mi
-><mo
->,</mo
-><mi
->y</mi
-><mo
-stretchy="false"
->)</mo
-></mrow
-></mrow
-><mo
->=</mo
-><mfrac
-><mi
->x</mi
-><mn
->6</mn
-></mfrac
-></math
-></div
-><img
-src="fig/model-linear.png"
-alt="Die Ebene, gefärbt nach f(x, y) = x / 6: links blau, rechts orange, in der Mitte blass."
-loading="lazy"></div
-><p
->Sie ist am rechten Rand +1, am linken -1 und auf der senkrechten
+      sich nicht entscheiden.</p>
+<p class="para">Eine solche Funktion könnten wir beliebig formulieren, etwa</p>
+<figure class="informalfigure beside">
+<figure class="informalequation">
+<div class="math"><math display="block"><mrow><mi>f</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mfrac><mi>x</mi><mn>6</mn></mfrac></math></div>
+</figure>
+<div class="mediaobject"><img src="fig/model-linear.png" alt="Die Ebene, gefärbt nach f(x, y) = x / 6: links blau, rechts orange, in der Mitte blass."></div>
+</figure>
+<p class="para">Sie ist am rechten Rand +1, am linken -1 und auf der senkrechten
       Achse 0: Rechts vermutet sie orange, links blau, und je näher zur
-      Mitte, desto unsicherer ist sie. Oder</p
-><div
-class="beside"
-><div
-class="equation"
-><math
-display="block"
-><mrow
-><mi
->f</mi
-><mo
->⁡</mo
-><mrow
-><mo
-stretchy="false"
->(</mo
-><mi
->x</mi
-><mo
->,</mo
-><mi
->y</mi
-><mo
-stretchy="false"
->)</mo
-></mrow
-></mrow
-><mo
->=</mo
-><mn
->1</mn
-><mo
->−</mo
-><mfrac
-><mrow
-><msup
-><mi
->x</mi
-><mn
->2</mn
-></msup
-><mo
->+</mo
-><msup
-><mi
->y</mi
-><mn
->2</mn
-></msup
-></mrow
-><mn
->36</mn
-></mfrac
-></math
-></div
-><img
-src="fig/model-quadratic.png"
-alt="Die Ebene, gefärbt nach f(x, y) = 1 − (x² + y²)/36: eine orange Scheibe in der Mitte, blaue Ecken."
-loading="lazy"></div
-><p
->Sie ist im Mittelpunkt +1, in den vier Ecken −1, denn dort ist
-      <math
-><msup
-><mi
->x</mi
-><mn
->2</mn
-></msup
-><mo
->+</mo
-><msup
-><mi
->y</mi
-><mn
->2</mn
-></msup
-><mo
->=</mo
-><mn
->36</mn
-><mo
->+</mo
-><mn
->36</mn
-><mo
->=</mo
-><mn
->72</mn
-></math
->, und auf dem Kreis mit dem Radius 6 um den Mittelpunkt, wo
-      <math
-><msup
-><mi
->x</mi
-><mn
->2</mn
-></msup
-><mo
->+</mo
-><msup
-><mi
->y</mi
-><mn
->2</mn
-></msup
-><mo
->=</mo
-><mn
->36</mn
-></math
-> ist, ist sie 0. Ob eine solche Funktion die Sorte der Punkte gut
+      Mitte, desto unsicherer ist sie. Oder</p>
+<figure class="informalfigure beside">
+<figure class="informalequation">
+<div class="math"><math display="block"><mrow><mi>f</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow><mn>36</mn></mfrac></math></div>
+</figure>
+<div class="mediaobject"><img src="fig/model-quadratic.png" alt="Die Ebene, gefärbt nach f(x, y) = 1 − (x² + y²)/36: eine orange Scheibe in der Mitte, blaue Ecken."></div>
+</figure>
+<p class="para">Sie ist im Mittelpunkt +1, in den vier Ecken −1, denn dort ist
+      <span class="inlineequation"><math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>36</mn><mo>+</mo><mn>36</mn><mo>=</mo><mn>72</mn></math></span>, und auf dem Kreis mit dem Radius 6 um den Mittelpunkt, wo
+      <span class="inlineequation"><math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>36</mn></math></span> ist, ist sie 0. Ob eine solche Funktion die Sorte der Punkte gut
       vorhersagen kann, hängt davon ab, wie sie liegen: Die erste passt zu Punkten, die rechts orange und
       links blau sind, die zweite zu einer orangen Scheibe in einem blauen
-      Ring.</p
-><p
->Maschinelles Lernen hingegen denkt sich die Formel nicht aus. Es
-      legt nur ihre allgemeine <em
->Form</em
-> fest, eine Formel
-      mit offenen Zahlen, den <em
->Parametern</em
->. Im zweiten
-      Beispiel könnte die 36 eine solche offene Zahl sein, <math
-><mrow
-><mi
->f</mi
-><mo
->⁡</mo
-><mrow
-><mo
-stretchy="false"
->(</mo
-><mi
->x</mi
-><mo
->,</mo
-><mi
->y</mi
-><mo
-stretchy="false"
->)</mo
-></mrow
-></mrow
-><mo
->=</mo
-><mn
->1</mn
-><mo
->−</mo
-><mrow
-><mo
-stretchy="false"
->(</mo
-><msup
-><mi
->x</mi
-><mn
->2</mn
-></msup
-><mo
->+</mo
-><msup
-><mi
->y</mi
-><mn
->2</mn
-></msup
-><mo
-stretchy="false"
->)</mo
-></mrow
-><mo
-lspace="0"
-rspace="0"
->/</mo
-><mi
->c</mi
-></math
->, und
-      <math
-><mi
->c</mi
-></math
-> gäbe an, wie groß die orange Scheibe ist; wo die Formel dabei
+      Ring.</p>
+<p class="para">Maschinelles Lernen hingegen denkt sich die Formel nicht aus. <span id="field-points-indexterm-2" class="indexterm"></span>Es
+      legt nur ihre allgemeine <em class="emphasis">Form</em> fest, eine Formel
+      mit offenen Zahlen, den <em class="emphasis">Parametern</em>. Im zweiten
+      Beispiel könnte die 36 eine solche offene Zahl sein, <span class="inlineequation"><math><mrow><mi>f</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mn>1</mn><mo>−</mo><mrow><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><mo lspace="0" rspace="0">/</mo><mi>c</mi></math></span>, und
+      <span class="inlineequation"><math><mi>c</mi></math></span> gäbe an, wie groß die orange Scheibe ist; wo die Formel dabei
       unter −1 fällt, zählt sie als −1. Welche
       Werte die Parameter bekommen, findet ein Programm aus Beispielen
-      heraus, aus Punkten, deren Sorte bekannt ist. Dieses Finden nennt
-      dieses Buch <em
->Lernen</em
->, und eine Funktion mit
-      gefundenen Parametern ein <em
->trainiertes Modell</em
->.</p
-><aside
-class="tryit"
-><p
-class="note-title"
->Ausprobieren</p
-><p
->Was eine offene Zahl bewirkt, kannst du selbst ausprobieren:
-        <a
-href="../play/model/#lang=de"
->Öffne die Seite mit dem Modell <math
-><mrow
-><mi
->f</mi
-><mo
->⁡</mo
-><mrow
-><mo
-stretchy="false"
->(</mo
-><mi
->x</mi
-><mo
->,</mo
-><mi
->y</mi
-><mo
-stretchy="false"
->)</mo
-></mrow
-></mrow
-><mo
->=</mo
-><mn
->1</mn
-><mo
->−</mo
-><mrow
-><mo
-stretchy="false"
->(</mo
-><msup
-><mi
->x</mi
-><mn
->2</mn
-></msup
-><mo
->+</mo
-><msup
-><mi
->y</mi
-><mn
->2</mn
-></msup
-><mo
-stretchy="false"
->)</mo
-></mrow
-><mo
-lspace="0"
-rspace="0"
->/</mo
-><mi
->c</mi
-></math
-></a
->
-        und schieb <math
-><mi
->c</mi
-></math
-> hin und her. Die Färbung folgt der Formel: Ein großes
-        <math
-><mi
->c</mi
-></math
-> macht die orange Scheibe groß, ein kleines klein.</p
-></aside
-></section
-><section
-id="field-neuron"
-><h2
-><a
-class="header"
-href="#field-neuron"
->Ein Neuron</a
-></h2
-><p
->Die einfachste Form einer solchen Funktion ist ein
-      <em
->Neuron</em
->. Es multipliziert jede seiner Eingaben
-      mit einer eigenen Zahl, seinem <em
->Gewicht</em
->, zählt
+      heraus, aus Punkten, deren Sorte bekannt ist. <span id="field-points-indexterm-3" class="indexterm"></span>Dieses Finden nennt
+      dieses Buch <em class="emphasis">Lernen</em>, und eine Funktion mit
+      gefundenen Parametern ein <em class="emphasis">trainiertes Modell</em>.</p>
+<aside class="sidebar tryit">
+<p class="para"><span id="field-points-indexterm-4" class="indexterm"></span>Was eine offene Zahl bewirkt, kannst du selbst ausprobieren:
+        <a class="link" href="../play/model/#lang=de">Öffne die Seite mit dem Modell <span class="inlineequation"><math><mrow><mi>f</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mn>1</mn><mo>−</mo><mrow><mo stretchy="false">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><mo lspace="0" rspace="0">/</mo><mi>c</mi></math></span></a>
+        und schieb <span class="inlineequation"><math><mi>c</mi></math></span> hin und her. Die Färbung folgt der Formel: Ein großes
+        <span class="inlineequation"><math><mi>c</mi></math></span> macht die orange Scheibe groß, ein kleines klein.</p>
+</aside>
+</section>
+<section id="field-neuron" class="section">
+<h2 class="title"><span class="label">2.2. </span>Ein Neuron</h2>
+<p class="para"><span id="field-neuron-indexterm-1" class="indexterm"></span><span id="field-neuron-indexterm-2" class="indexterm"></span><span id="field-neuron-indexterm-3" class="indexterm"></span>Die einfachste Form einer solchen Funktion ist ein
+      <em class="emphasis">Neuron</em>. Es multipliziert jede seiner Eingaben
+      mit einer eigenen Zahl, seinem <em class="emphasis">Gewicht</em>, zählt
       alles zusammen und addiert noch eine Zahl, seinen
-      <em
->Bias</em
->:</p
-><div
-class="equation"
-><math
-display="block"
-><mi
->z</mi
-><mo
->=</mo
-><msub
-><mi
->w</mi
-><mn
->1</mn
-></msub
-><mi
->x</mi
-><mo
->+</mo
-><msub
-><mi
->w</mi
-><mn
->2</mn
-></msub
-><mi
->y</mi
-><mo
->+</mo
-><mi
->b</mi
-></math
-></div
-><p
->Das Ergebnis <math
-><mi
->z</mi
-></math
-> heißt die <em
->gewichtete Summe</em
->
+      <em class="emphasis">Bias</em>:</p>
+<figure class="informalequation">
+<div class="math"><math display="block"><mi>z</mi><mo>=</mo><msub><mi>w</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><mi>y</mi><mo>+</mo><mi>b</mi></math></div>
+</figure>
+<p class="para">Das Ergebnis <span class="inlineequation"><math><mi>z</mi></math></span> <span id="field-neuron-indexterm-4" class="indexterm"></span>heißt die <em class="emphasis">gewichtete Summe</em>
       des Neurons. Wo sie positiv ist, vermutet das Neuron orange, wo sie
-      negativ ist, blau. Die Punkte, an denen <math
-><mi
->z</mi
-></math
->
+      negativ ist, blau. Die Punkte, an denen <span class="inlineequation"><math><mi>z</mi></math></span>
       genau 0 ist, bilden eine Gerade; ein Neuron teilt die Ebene also
-      durch eine Gerade: Die Gewichte drehen sie, der Bias verschiebt sie.</p
-><p
->Nun wollen wir versuchen, das Neuron so anzupassen, dass es die
+      durch eine Gerade: Die Gewichte drehen sie, der Bias verschiebt sie.</p>
+<p class="para">Nun wollen wir versuchen, das Neuron so anzupassen, dass es die
       Farbe von sechs Punkten, die wir willkürlich in der Ebene verteilen,
       möglichst gut bestimmen kann: drei orange und drei blaue. Wir beginnen
-      mit den Gewichten 1 und 1 und dem Bias 0:</p
-><div
-class="beside"
-><div
-class="equation"
-><math
-display="block"
-><mi
->z</mi
-><mo
->=</mo
-><mi
->x</mi
-><mo
->+</mo
-><mi
->y</mi
-></math
-></div
-><img
-src="fig/neuron-xy.png"
-alt="Die Ebene, durch die Gerade x + y = 0 geteilt, oben rechts orange, unten links blau; sechs Punkte, um einen orangen auf der blauen Seite ein dunkler Ring."
-loading="lazy"></div
-><p
->Fünf der sechs liegen auf der richtigen Seite; der eingekreiste ist
-      orange, liegt aber unterhalb der Geraden. Mit <math
-><msub
-><mi
->w</mi
-><mn
->2</mn
-></msub
-><mo
->=</mo
-><mn
->0</mn
-></math
-> dreht sich die
-      Gerade zur senkrechten Achse, und alle sechs stimmen:</p
-><div
-class="beside"
-><div
-class="equation"
-><math
-display="block"
-><mi
->z</mi
-><mo
->=</mo
-><mi
->x</mi
-></math
-></div
-><img
-src="fig/neuron-x.png"
-alt="Die Ebene, durch die senkrechte Achse geteilt, rechts orange, links blau; alle sechs Punkte auf der Seite ihrer Farbe."
-loading="lazy"></div
-><p
->Die Gewichte und den Bias schrittweise zu verändern, bis die
+      mit den Gewichten 1 und 1 und dem Bias 0:</p>
+<figure class="informalfigure beside">
+<figure class="informalequation">
+<div class="math"><math display="block"><mi>z</mi><mo>=</mo><mi>x</mi><mo>+</mo><mi>y</mi></math></div>
+</figure>
+<div class="mediaobject"><img src="fig/neuron-xy.png" alt="Die Ebene, durch die Gerade x + y = 0 geteilt, oben rechts orange, unten links blau; sechs Punkte, um einen orangen auf der blauen Seite ein dunkler Ring."></div>
+</figure>
+<p class="para">Fünf der sechs liegen auf der richtigen Seite; der eingekreiste ist
+      orange, liegt aber unterhalb der Geraden. Mit <span class="inlineequation"><math><msub><mi>w</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></math></span> dreht sich die
+      Gerade zur senkrechten Achse, und alle sechs stimmen:</p>
+<figure class="informalfigure beside">
+<figure class="informalequation">
+<div class="math"><math display="block"><mi>z</mi><mo>=</mo><mi>x</mi></math></div>
+</figure>
+<div class="mediaobject"><img src="fig/neuron-x.png" alt="Die Ebene, durch die senkrechte Achse geteilt, rechts orange, links blau; alle sechs Punkte auf der Seite ihrer Farbe."></div>
+</figure>
+<p class="para"><span id="field-neuron-indexterm-5" class="indexterm"></span>Die Gewichte und den Bias schrittweise zu verändern, bis die
       Vermutungen stimmen, ist das Wesen dessen, was wir als Lernen
-      bezeichnen wollen.</p
-><aside
-class="tryit"
-><p
-class="note-title"
->Ausprobieren</p
-><p
-><a
-href="../play/model/#model=neuron&#38;lang=de"
->Öffne die Seite mit dem Neuron</a
->
-        und zieh an <math
-><msub
-><mi
->w</mi
-><mn
->1</mn
-></msub
-></math
->,
-        <math
-><msub
-><mi
->w</mi
-><mn
->2</mn
-></msub
-></math
->
-        und <math
-><mi
->b</mi
-></math
->:
+      bezeichnen wollen.</p>
+<aside class="sidebar tryit">
+<p class="para"><a class="link" href="../play/model/#model=neuron&#38;lang=de">Öffne die Seite mit dem Neuron</a>
+        und zieh an <span class="inlineequation"><math><msub><mi>w</mi><mn>1</mn></msub></math></span>,
+        <span class="inlineequation"><math><msub><mi>w</mi><mn>2</mn></msub></math></span>
+        und <span class="inlineequation"><math><mi>b</mi></math></span>:
         Die Gerade dreht und verschiebt sich, und die Seite zählt, wie viele
         der sechs Punkte richtig liegen. Mit Klick und Rechtsklick kannst
         du auch eigene Punkte setzen. Unter dem Bild steht die Funktion in
-        Scaly, die die Seite dafür rechnet.</p
-></aside
-></section
-><section
-id="field-loss"
-><h2
-><a
-class="header"
-href="#field-loss"
->Wie falsch</a
-></h2
-><p
->Um die Gewichte von selbst zu ändern, braucht ein Programm ein
+        Scaly, die die Seite dafür rechnet.</p>
+</aside>
+</section>
+<section id="field-loss" class="section">
+<h2 class="title"><span class="label">2.3. </span>Wie falsch</h2>
+<p class="para">Um die Gewichte von selbst zu ändern, braucht ein Programm ein
       Maß dafür, wie falsch das Neuron liegt. Dieses Maß ist eine Zahl, die
       kleiner wird, wenn das Neuron besser wird. Die falschen Vermutungen zu zählen taugt dafür
       nicht: Eine kleine Änderung eines Gewichts ändert meist gar keine
       Vermutung, also sagt die Anzahl nicht, in welche Richtung zu
-      drehen ist.</p
-><p
->Deshalb bilden wir die gewichtete Summe <math
-><mi
->z</mi
-></math
-> zuerst mit einer
+      drehen ist.</p>
+<p class="para"><span id="field-loss-indexterm-1" class="indexterm"></span><span id="field-loss-indexterm-2" class="indexterm"></span>Deshalb bilden wir die gewichtete Summe <span class="inlineequation"><math><mi>z</mi></math></span> zuerst mit einer
       glatten Funktion auf eine Zahl zwischen −1 und 1 ab, hier mit dem
-      Tangens hyperbolicus:</p
-><div
-class="beside"
-><div
-class="equation"
-><math
-display="block"
-><mi
->a</mi
-><mo
->=</mo
-><mrow
-><mi
->tanh</mi
-><mo
->⁡</mo
-><mrow
-><mo
-stretchy="false"
->(</mo
-><mi
->z</mi
-><mo
-stretchy="false"
->)</mo
-></mrow
-></mrow
-></math
-></div
-><img
-src="fig/tanh.png"
-alt="Die Kurve von tanh: links nahe −1, steigt durch den Ursprung und nähert sich rechts 1; gestrichelt die Linien bei 1 und −1."
-loading="lazy"></div
-><p
->Mit dieser Funktion kann das Modell so antworten, wie es zu
+      Tangens hyperbolicus:</p>
+<figure class="informalfigure beside">
+<figure class="informalequation">
+<div class="math"><math display="block"><mi>a</mi><mo>=</mo><mrow><mi>tanh</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></mrow></math></div>
+</figure>
+<div class="mediaobject"><img src="fig/tanh.png" alt="Die Kurve von tanh: links nahe −1, steigt durch den Ursprung und nähert sich rechts 1; gestrichelt die Linien bei 1 und −1."></div>
+</figure>
+<p class="para">Mit dieser Funktion kann das Modell so antworten, wie es zu
       Beginn des Kapitels verlangt war: nahe +1 oder -1, wo es sich sicher ist, nahe 0,
-      wo nicht. Eine solche Funktion wollen wir die
-      <em
->Aktivierungsfunktion</em
-> des Neurons nennen und
-      <math
-><mi
->a</mi
-></math
-> seine Antwort für einen bestimmten Punkt der Ebene. Jetzt lässt sich die Antwort mit
-      der Sorte <math
-><mi
->t</mi
-></math
-> vergleichen, die der Punkt wirklich
-      hat:</p
-><div
-class="equation"
-><math
-display="block"
-><mi
->L</mi
-><mo
->=</mo
-><mfrac
-><mn
->1</mn
-><mn
->2</mn
-></mfrac
-><msup
-><mrow
-><mo
-stretchy="false"
->(</mo
-><mi
->a</mi
-><mo
->−</mo
-><mi
->t</mi
-><mo
-stretchy="false"
->)</mo
-></mrow
-><mn
->2</mn
-></msup
-></math
-></div
-><p
-><math
-><mi
->L</mi
-></math
-> ist der <em
->Fehler</em
-> eines Punkts
-      (englisch <em
->loss</em
->): 0, wo die Antwort genau die
+      wo nicht. <span id="field-loss-indexterm-3" class="indexterm"></span>Eine solche Funktion wollen wir die
+      <em class="emphasis">Aktivierungsfunktion</em> des Neurons nennen und
+      <span class="inlineequation"><math><mi>a</mi></math></span> seine Antwort für einen bestimmten Punkt der Ebene. Jetzt lässt sich die Antwort mit
+      der Sorte <span class="inlineequation"><math><mi>t</mi></math></span> vergleichen, die der Punkt wirklich
+      hat:</p>
+<figure class="informalequation">
+<div class="math"><math display="block"><mi>L</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></math></div>
+</figure>
+<p class="para"><span class="inlineequation"><math><mi>L</mi></math></span> <span id="field-loss-indexterm-4" class="indexterm"></span><span id="field-loss-indexterm-5" class="indexterm"></span><span id="field-loss-indexterm-6" class="indexterm"></span>ist der <em class="emphasis">Fehler</em> eines Punkts
+      (englisch <em class="emphasis">loss</em>): 0, wo die Antwort genau die
       Sorte ist, größer, je weiter sie davon weg ist, und jede kleine
       Änderung eines Gewichts ändert ihn ein wenig. Der Mittelwert der
       Fehler aller Punkte ist der Fehler des Neurons, und das ist das Maß,
-      das wir gesucht haben.</p
-><p
->Der Tangens hyperbolicus ist nicht die einzige mögliche
-      Aktivierungsfunktion. In großen Netzen nimmt man heute meist eine noch einfachere Funktion,
-      <em
->ReLU</em
->: <math
-><mrow
-><mi
->max</mi
-><mo
->⁡</mo
-><mrow
-><mo
-stretchy="false"
->(</mo
-><mn
->0</mn
-><mo
->,</mo
-><mi
->z</mi
-><mo
-stretchy="false"
->)</mo
-></mrow
-></mrow
-></math
->, also <math
-><mi
->z</mi
-></math
-> selbst, wo <math
-><mi
->z</mi
-></math
-> positiv ist,
-      sonst 0. Ihre Steigung ist für positive <math
-><mi
->z</mi
-></math
-> immer 1, während die von
+      das wir gesucht haben.</p>
+<p class="para">Der Tangens hyperbolicus ist nicht die einzige mögliche
+      Aktivierungsfunktion. <span id="field-loss-indexterm-7" class="indexterm"></span>In großen Netzen nimmt man heute meist eine noch einfachere Funktion,
+      <em class="emphasis">ReLU</em>: <span class="inlineequation"><math><mrow><mi>max</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mn>0</mn><mo>,</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></mrow></math></span>, also <span class="inlineequation"><math><mi>z</mi></math></span> selbst, wo <span class="inlineequation"><math><mi>z</mi></math></span> positiv ist,
+      sonst 0. Ihre Steigung ist für positive <span class="inlineequation"><math><mi>z</mi></math></span> immer 1, während die von
       tanh weit außen fast 0 wird. Was das beim Lernen ausmacht, zeigt sich
-      im nächsten Abschnitt.</p
-></section
-><section
-id="field-gradient"
-><h2
-><a
-class="header"
-href="#field-gradient"
->Bergab</a
-></h2
-><p
->Der Fehler unseres Neurons ist also eine Funktion der drei Werte
-      <math
-><msub
-><mi
->w</mi
-><mn
->1</mn
-></msub
-></math
->, <math
-><msub
-><mi
->w</mi
-><mn
->2</mn
-></msub
-></math
-> und <math
-><mi
->b</mi
-></math
->. Nun wollen wir die Werte finden, für die er
+      im nächsten Abschnitt.</p>
+</section>
+<section id="field-gradient" class="section">
+<h2 class="title"><span class="label">2.4. </span>Bergab</h2>
+<p class="para">Der Fehler unseres Neurons ist also eine Funktion der drei Werte
+      <span class="inlineequation"><math><msub><mi>w</mi><mn>1</mn></msub></math></span>, <span class="inlineequation"><math><msub><mi>w</mi><mn>2</mn></msub></math></span> und <span class="inlineequation"><math><mi>b</mi></math></span>. Nun wollen wir die Werte finden, für die er
       möglichst klein wird. Alle Kombinationen auszuprobieren geht nicht:
       Jeder der drei Werte kann jede Zahl sein, es gibt also unendlich
       viele. Selbst wenn wir für jeden Wert nur 100 Zahlen durchprobierten,
-      wären das <math
-><msup
-><mn
->100</mn
-><mn
->3</mn
-></msup
-></math
->, eine Million Kombinationen, und für jede
+      wären das <span class="inlineequation"><math><msup><mn>100</mn><mn>3</mn></msup></math></span>, eine Million Kombinationen, und für jede
       müssten wir den Fehler über alle Punkte ausrechnen. Für drei Werte
       schafft ein Rechner das noch, aber schon das Netz für XOR, das wir
-      später bauen, hat 13 Zahlen und damit <math
-><msup
-><mn
->100</mn
-><mn
->13</mn
-></msup
-><mo
->=</mo
-><msup
-><mn
->10</mn
-><mn
->26</mn
-></msup
-></math
->
+      später bauen, hat 13 Zahlen und damit <span class="inlineequation"><math><msup><mn>100</mn><mn>13</mn></msup><mo>=</mo><msup><mn>10</mn><mn>26</mn></msup></math></span>
       Kombinationen, und große Netze haben Millionen von Gewichten. Deshalb
       beginnen wir mit irgendwelchen Werten und bewegen
       uns von dort Schritt für Schritt in die Richtung, in der der Fehler am
       stärksten abnimmt, mit allen drei Werten zugleich. Welche Richtung das
       ist, lässt sich für jeden Wert einzeln ablesen: Wie stark ändert sich
-      der Fehler, wenn sich der Wert ein wenig ändert? Das ist die
-      <em
->partielle Ableitung</em
-> des Fehlers nach diesem Wert, für
-      <math
-><msub
-><mi
->w</mi
-><mn
->1</mn
-></msub
-></math
-> geschrieben <math
-><mo
-lspace="0"
-rspace="0"
->∂</mo
-><mi
->L</mi
-><mo
-lspace="0"
-rspace="0"
->/</mo
-><mo
-lspace="0"
-rspace="0"
->∂</mo
-><msub
-><mi
->w</mi
-><mn
->1</mn
-></msub
-></math
->. Partiell
+      der Fehler, wenn sich der Wert ein wenig ändert? <span id="field-gradient-indexterm-1" class="indexterm"></span>Das ist die
+      <em class="emphasis">partielle Ableitung</em> des Fehlers nach diesem Wert, für
+      <span class="inlineequation"><math><msub><mi>w</mi><mn>1</mn></msub></math></span> geschrieben <span class="inlineequation"><math><mo lspace="0" rspace="0">∂</mo><mi>L</mi><mo lspace="0" rspace="0">/</mo><mo lspace="0" rspace="0">∂</mo><msub><mi>w</mi><mn>1</mn></msub></math></span>. Partiell
       heißt sie, weil sich nur dieser eine Wert ändert und die anderen
-      festgehalten werden; das runde <math
-><mo
-lspace="0"
-rspace="0"
->∂</mo
-></math
-> statt eines <math
-><mi
->d</mi
-></math
-> zeigt das an.</p
-><p
->Der Fehler hängt nicht direkt von <math
-><msub
-><mi
->w</mi
-><mn
->1</mn
-></msub
-></math
-> ab. Er
-      hängt von der Antwort <math
-><mi
->a</mi
-></math
-> ab, die Antwort von der
-      Summe <math
-><mi
->z</mi
-></math
-> und die Summe von <math
-><msub
-><mi
->w</mi
-><mn
->1</mn
-></msub
-></math
->.
+      festgehalten werden; das runde <span class="inlineequation"><math><mo lspace="0" rspace="0">∂</mo></math></span> statt eines <span class="inlineequation"><math><mi>d</mi></math></span> zeigt das an.</p>
+<p class="para">Der Fehler hängt nicht direkt von <span class="inlineequation"><math><msub><mi>w</mi><mn>1</mn></msub></math></span> ab. Er
+      hängt von der Antwort <span class="inlineequation"><math><mi>a</mi></math></span> ab, die Antwort von der
+      Summe <span class="inlineequation"><math><mi>z</mi></math></span> und die Summe von <span class="inlineequation"><math><msub><mi>w</mi><mn>1</mn></msub></math></span>.
       Jedes Glied dieser Kette hat eine Ableitung, die sich leicht
-      ausrechnen lässt:</p
-><ul
-><li
-><p
->Wie stark ändert sich der Fehler, wenn sich die
-        Antwort ändert? <math
-><mfrac
-><mrow
-><mo
-lspace="0"
-rspace="0"
->∂</mo
-><mi
->L</mi
-></mrow
-><mrow
-><mo
-lspace="0"
-rspace="0"
->∂</mo
-><mi
->a</mi
-></mrow
-></mfrac
-><mo
->=</mo
-><mi
->a</mi
-><mo
->−</mo
-><mi
->t</mi
-></math
->, die Ableitung von <math
-><mfrac
-><mn
->1</mn
-><mn
->2</mn
-></mfrac
-><msup
-><mrow
-><mo
-stretchy="false"
->(</mo
-><mi
->a</mi
-><mo
->−</mo
-><mi
->t</mi
-><mo
-stretchy="false"
->)</mo
-></mrow
-><mn
->2</mn
-></msup
-></math
->.</p
-></li
-><li
-><p
->Wie stark ändert sich die Antwort, wenn sich die
-        Summe ändert? <math
-><mfrac
-><mrow
-><mo
-lspace="0"
-rspace="0"
->∂</mo
-><mi
->a</mi
-></mrow
-><mrow
-><mo
-lspace="0"
-rspace="0"
->∂</mo
-><mi
->z</mi
-></mrow
-></mfrac
-><mo
->=</mo
-><mn
->1</mn
-><mo
->−</mo
-><msup
-><mi
->a</mi
-><mn
->2</mn
-></msup
-></math
->, die Ableitung von tanh.</p
-></li
-><li
-><p
->Wie stark ändert sich die Summe, wenn sich <math
-><msub
-><mi
->w</mi
-><mn
->1</mn
-></msub
-></math
->
-        ändert? <math
-><mfrac
-><mrow
-><mo
-lspace="0"
-rspace="0"
->∂</mo
-><mi
->z</mi
-></mrow
-><mrow
-><mo
-lspace="0"
-rspace="0"
->∂</mo
-><msub
-><mi
->w</mi
-><mn
->1</mn
-></msub
-></mrow
-></mfrac
-><mo
->=</mo
-><mi
->x</mi
-></math
->, denn <math
-><msub
-><mi
->w</mi
-><mn
->1</mn
-></msub
-></math
-> wird mit <math
-><mi
->x</mi
-></math
-> multipliziert.</p
-></li
-></ul
-><p
->Die <em
->Kettenregel</em
-> sagt: Die Ableitung der ganzen
-      Kette ist das Produkt der Ableitungen ihrer Glieder.</p
-><div
-class="equation"
-><math
-display="block"
-><mfrac
-><mrow
-><mo
-lspace="0"
-rspace="0"
->∂</mo
-><mi
->L</mi
-></mrow
-><mrow
-><mo
-lspace="0"
-rspace="0"
->∂</mo
-><msub
-><mi
->w</mi
-><mn
->1</mn
-></msub
-></mrow
-></mfrac
-><mo
->=</mo
-><mfrac
-><mrow
-><mo
-lspace="0"
-rspace="0"
->∂</mo
-><mi
->L</mi
-></mrow
-><mrow
-><mo
-lspace="0"
-rspace="0"
->∂</mo
-><mi
->a</mi
-></mrow
-></mfrac
-><mo
->·</mo
-><mfrac
-><mrow
-><mo
-lspace="0"
-rspace="0"
->∂</mo
-><mi
->a</mi
-></mrow
-><mrow
-><mo
-lspace="0"
-rspace="0"
->∂</mo
-><mi
->z</mi
-></mrow
-></mfrac
-><mo
->·</mo
-><mfrac
-><mrow
-><mo
-lspace="0"
-rspace="0"
->∂</mo
-><mi
->z</mi
-></mrow
-><mrow
-><mo
-lspace="0"
-rspace="0"
->∂</mo
-><msub
-><mi
->w</mi
-><mn
->1</mn
-></msub
-></mrow
-></mfrac
-><mo
->=</mo
-><mrow
-><mo
-stretchy="false"
->(</mo
-><mi
->a</mi
-><mo
->−</mo
-><mi
->t</mi
-><mo
-stretchy="false"
->)</mo
-></mrow
-><mrow
-><mo
-stretchy="false"
->(</mo
-><mn
->1</mn
-><mo
->−</mo
-><msup
-><mi
->a</mi
-><mn
->2</mn
-></msup
-><mo
-stretchy="false"
->)</mo
-></mrow
-><mi
->x</mi
-></math
-></div
-><p
->Für <math
-><msub
-><mi
->w</mi
-><mn
->2</mn
-></msub
-></math
-> ist der letzte Faktor
-      <math
-><mi
->y</mi
-></math
->, für den Bias 1. Über alle Punkte
-      zusammengezählt und durch ihre Anzahl geteilt, sind diese partiellen
-      Ableitungen der <em
->Gradient</em
->: die Richtung, in der der Fehler am
-      schnellsten steigt. Ein Schritt des
-      <em
->Gradientenabstiegs</em
-> bewegt jeden der drei Werte
-      ein wenig in die andere Richtung,</p
-><div
-class="equation"
-><math
-display="block"
-><msub
-><mi
->w</mi
-><mn
->1</mn
-></msub
-><mo
->←</mo
-><msub
-><mi
->w</mi
-><mn
->1</mn
-></msub
-><mo
->−</mo
-><mi
->η</mi
-><mfrac
-><mrow
-><mo
-lspace="0"
-rspace="0"
->∂</mo
-><mi
->L</mi
-></mrow
-><mrow
-><mo
-lspace="0"
-rspace="0"
->∂</mo
-><msub
-><mi
->w</mi
-><mn
->1</mn
-></msub
-></mrow
-></mfrac
-></math
-></div
-><p
->wobei die kleine Zahl <math
-><mi
->η</mi
-></math
-> die
-      <em
->Lernrate</em
-> ist.</p
-><p
->Und wann hört man auf? Wenn der Fehler klein genug ist, oder wenn
+      ausrechnen lässt:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Wie stark ändert sich der Fehler, wenn sich die
+        Antwort ändert? <span class="inlineequation"><math><mfrac><mrow><mo lspace="0" rspace="0">∂</mo><mi>L</mi></mrow><mrow><mo lspace="0" rspace="0">∂</mo><mi>a</mi></mrow></mfrac><mo>=</mo><mi>a</mi><mo>−</mo><mi>t</mi></math></span>, die Ableitung von <span class="inlineequation"><math><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></math></span>.</p>
+</li>
+<li class="listitem"><p class="para">Wie stark ändert sich die Antwort, wenn sich die
+        Summe ändert? <span class="inlineequation"><math><mfrac><mrow><mo lspace="0" rspace="0">∂</mo><mi>a</mi></mrow><mrow><mo lspace="0" rspace="0">∂</mo><mi>z</mi></mrow></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><msup><mi>a</mi><mn>2</mn></msup></math></span>, die Ableitung von tanh.</p>
+</li>
+<li class="listitem"><p class="para">Wie stark ändert sich die Summe, wenn sich <span class="inlineequation"><math><msub><mi>w</mi><mn>1</mn></msub></math></span>
+        ändert? <span class="inlineequation"><math><mfrac><mrow><mo lspace="0" rspace="0">∂</mo><mi>z</mi></mrow><mrow><mo lspace="0" rspace="0">∂</mo><msub><mi>w</mi><mn>1</mn></msub></mrow></mfrac><mo>=</mo><mi>x</mi></math></span>, denn <span class="inlineequation"><math><msub><mi>w</mi><mn>1</mn></msub></math></span> wird mit <span class="inlineequation"><math><mi>x</mi></math></span> multipliziert.</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="field-gradient-indexterm-2" class="indexterm"></span>Die <em class="emphasis">Kettenregel</em> sagt: Die Ableitung der ganzen
+      Kette ist das Produkt der Ableitungen ihrer Glieder.</p>
+<figure class="informalequation">
+<div class="math"><math display="block"><mfrac><mrow><mo lspace="0" rspace="0">∂</mo><mi>L</mi></mrow><mrow><mo lspace="0" rspace="0">∂</mo><msub><mi>w</mi><mn>1</mn></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mo lspace="0" rspace="0">∂</mo><mi>L</mi></mrow><mrow><mo lspace="0" rspace="0">∂</mo><mi>a</mi></mrow></mfrac><mo>·</mo><mfrac><mrow><mo lspace="0" rspace="0">∂</mo><mi>a</mi></mrow><mrow><mo lspace="0" rspace="0">∂</mo><mi>z</mi></mrow></mfrac><mo>·</mo><mfrac><mrow><mo lspace="0" rspace="0">∂</mo><mi>z</mi></mrow><mrow><mo lspace="0" rspace="0">∂</mo><msub><mi>w</mi><mn>1</mn></msub></mrow></mfrac><mo>=</mo><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><mi>x</mi></math></div>
+</figure>
+<p class="para">Für <span class="inlineequation"><math><msub><mi>w</mi><mn>2</mn></msub></math></span> ist der letzte Faktor
+      <span class="inlineequation"><math><mi>y</mi></math></span>, für den Bias 1. Über alle Punkte
+      zusammengezählt und durch ihre Anzahl geteilt, <span id="field-gradient-indexterm-3" class="indexterm"></span>sind diese partiellen
+      Ableitungen der <em class="emphasis">Gradient</em>: die Richtung, in der der Fehler am
+      schnellsten steigt. <span id="field-gradient-indexterm-4" class="indexterm"></span>Ein Schritt des
+      <em class="emphasis">Gradientenabstiegs</em> bewegt jeden der drei Werte
+      ein wenig in die andere Richtung,</p>
+<figure class="informalequation">
+<div class="math"><math display="block"><msub><mi>w</mi><mn>1</mn></msub><mo>←</mo><msub><mi>w</mi><mn>1</mn></msub><mo>−</mo><mi>η</mi><mfrac><mrow><mo lspace="0" rspace="0">∂</mo><mi>L</mi></mrow><mrow><mo lspace="0" rspace="0">∂</mo><msub><mi>w</mi><mn>1</mn></msub></mrow></mfrac></math></div>
+</figure>
+<p class="para"><span id="field-gradient-indexterm-5" class="indexterm"></span>wobei die kleine Zahl <span class="inlineequation"><math><mi>η</mi></math></span> die
+      <em class="emphasis">Lernrate</em> ist.</p>
+<p class="para"><span id="field-gradient-indexterm-6" class="indexterm"></span>Und wann hört man auf? Wenn der Fehler klein genug ist, oder wenn
       er kaum noch sinkt. Die Seiten dieses Kapitels hören auf, sobald der
       Fehler unter 0,02 liegt oder in hundert Schritten um weniger als
       0,0001 gesunken ist. Eine solche Regel heißt
-      <em
->Abbruchkriterium</em
->.</p
-><aside
-class="tryit"
-><p
-class="note-title"
->Ausprobieren</p
-><p
-><a
-href="../play/model/#model=descent&#38;lang=de"
->Öffne die Seite, auf der das Neuron lernt.</a
->
+      <em class="emphasis">Abbruchkriterium</em>.</p>
+<aside class="sidebar tryit">
+<p class="para"><a class="link" href="../play/model/#model=descent&#38;lang=de">Öffne die Seite, auf der das Neuron lernt.</a>
         Es beginnt bei Werten, die schlecht raten: Nur zwei der sechs Punkte
-        stimmen. Drück mehrmals nacheinander auf „Ein Schritt“: <math
-><msub
-><mi
->w</mi
-><mn
->1</mn
-></msub
-></math
->, <math
-><msub
-><mi
->w</mi
-><mn
->2</mn
-></msub
-></math
-> und <math
-><mi
->b</mi
-></math
-> rücken jeweils ein
+        stimmen. Drück mehrmals nacheinander auf „Ein Schritt“: <span class="inlineequation"><math><msub><mi>w</mi><mn>1</mn></msub></math></span>, <span class="inlineequation"><math><msub><mi>w</mi><mn>2</mn></msub></math></span> und <span class="inlineequation"><math><mi>b</mi></math></span> rücken jeweils ein
         Stück, die Gerade dreht sich, der Fehler sinkt. Drück „Lernen“: Nach gut zwanzig Schritten stimmen alle sechs, nach gut achtzig liegt der
-        Fehler unter 0,02, und das Lernen hört auf. <math
-><msub
-><mi
->w</mi
-><mn
->2</mn
-></msub
-></math
-> ist dann fast 0,
+        Fehler unter 0,02, und das Lernen hört auf. <span class="inlineequation"><math><msub><mi>w</mi><mn>2</mn></msub></math></span> ist dann fast 0,
         wie bei unserem Versuch von Hand. Mit der Lernrate 0,01 geht es viel
-        langsamer. Unter dem Bild steht der Schritt in Scaly.</p
-></aside
-><p
->Probier auch die Startwerte <math
-><msub
-><mi
->w</mi
-><mn
->1</mn
-></msub
-><mo
->=</mo
-><msub
-><mi
->w</mi
-><mn
->2</mn
-></msub
-><mo
->=</mo
-><mrow
-><mo
->−</mo
-><mn
->3</mn
-></mrow
-></math
->
-      (<a
-href="../play/model/#model=descent&#38;w1=-3&#38;w2=-3&#38;lang=de"
->die Seite mit diesen Werten</a
->):
+        langsamer. Unter dem Bild steht der Schritt in Scaly.</p>
+</aside>
+<p class="para">Probier auch die Startwerte <span class="inlineequation"><math><msub><mi>w</mi><mn>1</mn></msub><mo>=</mo><msub><mi>w</mi><mn>2</mn></msub><mo>=</mo><mrow><mo>−</mo><mn>3</mn></mrow></math></span>
+      (<a class="link" href="../play/model/#model=descent&#38;w1=-3&#38;w2=-3&#38;lang=de">die Seite mit diesen Werten</a>):
       Dann rührt sich das Neuron kaum, und nach hundert Schritten hält die
       Seite an, weil der Fehler nicht mehr sinkt. Fast alle Punkte liegen auf der
       falschen Seite, und zwar weit weg von der Geraden, wo tanh fast ±1 ist
-      und kaum noch steigt. Weil der Faktor <math
-><mn
->1</mn
-><mo
->−</mo
-><msup
-><mi
->a</mi
-><mn
->2</mn
-></msup
-></math
-> dort fast 0 ist, ist es
-      auch der Gradient: Ein Neuron, das sich sicher irrt, lernt kaum. Man
-      nennt das <em
->Sättigung</em
->, und deshalb beginnt man mit
-      kleinen Gewichten.</p
-></section
-><section
-id="field-features"
-><h2
-><a
-class="header"
-href="#field-features"
->Bessere Eingaben</a
-></h2
-><p
->Unser Neuron teilt die Ebene durch eine Gerade. Manche Anordnungen
+      und kaum noch steigt. Weil der Faktor <span class="inlineequation"><math><mn>1</mn><mo>−</mo><msup><mi>a</mi><mn>2</mn></msup></math></span> dort fast 0 ist, ist es
+      auch der Gradient: <span id="field-gradient-indexterm-7" class="indexterm"></span><span id="field-gradient-indexterm-8" class="indexterm"></span>Ein Neuron, das sich sicher irrt, lernt kaum. Man
+      nennt das <em class="emphasis">Sättigung</em>, und deshalb beginnt man mit
+      kleinen Gewichten.</p>
+</section>
+<section id="field-features" class="section">
+<h2 class="title"><span class="label">2.5. </span>Bessere Eingaben</h2>
+<p class="para">Unser Neuron teilt die Ebene durch eine Gerade. Manche Anordnungen
       von Punkten kann man aber nicht durch eine Gerade teilen,
       beispielsweise eine Scheibe oranger Punkte in einem Ring blauer: Jede
-      Gerade hat dann Orange und Blau auf beiden Seiten.</p
-><aside
-class="tryit"
-><p
-class="note-title"
->Ausprobieren</p
-><p
-><a
-href="../play/model/#model=descent&#38;lang=de"
->Öffne die Seite, auf der das Neuron lernt,</a
->
+      Gerade hat dann Orange und Blau auf beiden Seiten.</p>
+<aside class="sidebar tryit">
+<p class="para"><a class="link" href="../play/model/#model=descent&#38;lang=de">Öffne die Seite, auf der das Neuron lernt,</a>
         und leg selbst ungünstige Punkte: einige orange in die Mitte und
         einen Ring blauer darum. Ein Klick setzt einen orangen Punkt, ein
         Rechtsklick einen blauen, ein Klick auf einen Punkt entfernt ihn.
         Drück „Lernen“: Das Neuron findet keine Gerade, die passt, gibt
         sich mit einer Ebene zufrieden, die überall unsicher ist, und hält
-        an, weil der Fehler nicht mehr sinkt.</p
-></aside
-><p
->Dem Neuron fehlt dabei nicht die Rechenkunst, sondern der richtige
-      Blick auf die Punkte. Geben wir ihm statt <math
-><mi
->x</mi
-></math
-> und <math
-><mi
->y</mi
-></math
-> deren Quadrate
-      als Eingaben:</p
-><div
-class="equation"
-><math
-display="block"
-><mi
->z</mi
-><mo
->=</mo
-><msub
-><mi
->w</mi
-><mn
->1</mn
-></msub
-><msup
-><mi
->x</mi
-><mn
->2</mn
-></msup
-><mo
->+</mo
-><msub
-><mi
->w</mi
-><mn
->2</mn
-></msub
-><msup
-><mi
->y</mi
-><mn
->2</mn
-></msup
-><mo
->+</mo
-><mi
->b</mi
-></math
-></div
-><p
->Mit <math
-><msub
-><mi
->w</mi
-><mn
->1</mn
-></msub
-><mo
->=</mo
-><msub
-><mi
->w</mi
-><mn
->2</mn
-></msub
-><mo
->=</mo
-><mrow
-><mo
->−</mo
-><mn
->1</mn
-></mrow
-></math
-> und <math
-><mi
->b</mi
-><mo
->=</mo
-><mn
->9</mn
-></math
-> etwa ist <math
-><mi
->z</mi
-></math
-> genau dort 0, wo <math
-><msup
-><mi
->x</mi
-><mn
->2</mn
-></msup
-><mo
->+</mo
-><msup
-><mi
->y</mi
-><mn
->2</mn
-></msup
-><mo
->=</mo
-><mn
->9</mn
-></math
-> ist, auf
-      dem Kreis mit dem Radius 3 um den Mittelpunkt. Innen ist <math
-><mi
->z</mi
-></math
-> positiv,
-      außen negativ:</p
-><div
-class="beside"
-><div
-class="equation"
-><math
-display="block"
-><mi
->z</mi
-><mo
->=</mo
-><mrow
-><mo
->−</mo
-><msup
-><mi
->x</mi
-><mn
->2</mn
-></msup
-></mrow
-><mo
->−</mo
-><msup
-><mi
->y</mi
-><mn
->2</mn
-></msup
-><mo
->+</mo
-><mn
->9</mn
-></math
-></div
-><img
-src="fig/squares-plane.png"
-alt="Die Ebene mit einem orangen Kreis vom Radius 3 um den Mittelpunkt, sonst blau; die orangen Punkte der Scheibe liegen im Kreis, die blauen des Rings draußen."
-loading="lazy"></div
-><p
->Warum kann das Neuron das plötzlich? Nennen wir seine neuen
-      Eingaben <math
-><mi
->u</mi
-><mo
->=</mo
-><msup
-><mi
->x</mi
-><mn
->2</mn
-></msup
-></math
-> und <math
-><mi
->v</mi
-><mo
->=</mo
-><msup
-><mi
->y</mi
-><mn
->2</mn
-></msup
-></math
->. Dann ist <math
-><mi
->z</mi
-><mo
->=</mo
-><msub
-><mi
->w</mi
-><mn
->1</mn
-></msub
-><mi
->u</mi
-><mo
->+</mo
-><msub
-><mi
->w</mi
-><mn
->2</mn
-></msub
-><mi
->v</mi
-><mo
->+</mo
-><mi
->b</mi
-></math
-> wieder eine Gerade, nur nicht in
-      der Ebene von <math
-><mi
->x</mi
-></math
-> und <math
-><mi
->y</mi
-></math
->, sondern in der von <math
-><mi
->u</mi
-></math
-> und <math
-><mi
->v</mi
-></math
->. Trägt man
+        an, weil der Fehler nicht mehr sinkt.</p>
+</aside>
+<p class="para"><span id="field-features-indexterm-1" class="indexterm"></span>Dem Neuron fehlt dabei nicht die Rechenkunst, sondern der richtige
+      Blick auf die Punkte. Geben wir ihm statt <span class="inlineequation"><math><mi>x</mi></math></span> und <span class="inlineequation"><math><mi>y</mi></math></span> deren Quadrate
+      als Eingaben:</p>
+<figure class="informalequation">
+<div class="math"><math display="block"><mi>z</mi><mo>=</mo><msub><mi>w</mi><mn>1</mn></msub><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi></math></div>
+</figure>
+<p class="para">Mit <span class="inlineequation"><math><msub><mi>w</mi><mn>1</mn></msub><mo>=</mo><msub><mi>w</mi><mn>2</mn></msub><mo>=</mo><mrow><mo>−</mo><mn>1</mn></mrow></math></span> und <span class="inlineequation"><math><mi>b</mi><mo>=</mo><mn>9</mn></math></span> etwa ist <span class="inlineequation"><math><mi>z</mi></math></span> genau dort 0, wo <span class="inlineequation"><math><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo>=</mo><mn>9</mn></math></span> ist, auf
+      dem Kreis mit dem Radius 3 um den Mittelpunkt. Innen ist <span class="inlineequation"><math><mi>z</mi></math></span> positiv,
+      außen negativ:</p>
+<figure class="informalfigure beside">
+<figure class="informalequation">
+<div class="math"><math display="block"><mi>z</mi><mo>=</mo><mrow><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><mo>−</mo><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><mn>9</mn></math></div>
+</figure>
+<div class="mediaobject"><img src="fig/squares-plane.png" alt="Die Ebene mit einem orangen Kreis vom Radius 3 um den Mittelpunkt, sonst blau; die orangen Punkte der Scheibe liegen im Kreis, die blauen des Rings draußen."></div>
+</figure>
+<p class="para">Warum kann das Neuron das plötzlich? Nennen wir seine neuen
+      Eingaben <span class="inlineequation"><math><mi>u</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></math></span> und <span class="inlineequation"><math><mi>v</mi><mo>=</mo><msup><mi>y</mi><mn>2</mn></msup></math></span>. Dann ist <span class="inlineequation"><math><mi>z</mi><mo>=</mo><msub><mi>w</mi><mn>1</mn></msub><mi>u</mi><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><mi>v</mi><mo>+</mo><mi>b</mi></math></span> wieder eine Gerade, nur nicht in
+      der Ebene von <span class="inlineequation"><math><mi>x</mi></math></span> und <span class="inlineequation"><math><mi>y</mi></math></span>, sondern in der von <span class="inlineequation"><math><mi>u</mi></math></span> und <span class="inlineequation"><math><mi>v</mi></math></span>. Trägt man
       die Punkte dort ein, liegt die Scheibe nahe am Nullpunkt und der Ring
-      weiter draußen, und eine Gerade trennt sie:</p
-><div
-class="beside"
-><div
-class="equation"
-><math
-display="block"
-><mi
->z</mi
-><mo
->=</mo
-><mrow
-><mo
->−</mo
-><mi
->u</mi
-></mrow
-><mo
->−</mo
-><mi
->v</mi
-><mo
->+</mo
-><mn
->9</mn
-></math
-></div
-><img
-src="fig/squares-space.png"
-alt="Dieselben Punkte über u = x² und v = y²: die orangen nahe am Nullpunkt unterhalb einer schrägen Geraden, die blauen weiter draußen darüber."
-loading="lazy"></div
-><p
->Das Neuron zieht also noch immer eine Gerade, aber in den
+      weiter draußen, und eine Gerade trennt sie:</p>
+<figure class="informalfigure beside">
+<figure class="informalequation">
+<div class="math"><math display="block"><mi>z</mi><mo>=</mo><mrow><mo>−</mo><mi>u</mi></mrow><mo>−</mo><mi>v</mi><mo>+</mo><mn>9</mn></math></div>
+</figure>
+<div class="mediaobject"><img src="fig/squares-space.png" alt="Dieselben Punkte über u = x² und v = y²: die orangen nahe am Nullpunkt unterhalb einer schrägen Geraden, die blauen weiter draußen darüber."></div>
+</figure>
+<p class="para">Das Neuron zieht also noch immer eine Gerade, aber in den
       Eingaben, die es bekommt; auf der Ebene der Punkte wird daraus ein
-      Kreis. Auszuwählen, was ein Modell sieht, heißt
-      <em
->Feature Engineering</em
->, und gute Eingaben können ein
-      schweres Problem leicht machen.</p
-><aside
-class="tryit"
-><p
-class="note-title"
->Ausprobieren</p
-><p
-><a
-href="../play/model/#model=squares&#38;lang=de"
->Öffne die Seite mit dem Neuron, das x² und y² bekommt.</a
->
+      Kreis. <span id="field-features-indexterm-2" class="indexterm"></span>Auszuwählen, was ein Modell sieht, heißt
+      <em class="emphasis">Feature Engineering</em>, und gute Eingaben können ein
+      schweres Problem leicht machen.</p>
+<aside class="sidebar tryit">
+<p class="para"><a class="link" href="../play/model/#model=squares&#38;lang=de">Öffne die Seite mit dem Neuron, das x² und y² bekommt.</a>
         Es beginnt bei Scheibe und Ring und rät zunächst schlecht. Drück
         „Lernen“: Nach gut zwanzig Schritten stimmen alle Punkte, und die
         orange Fläche legt sich um die Scheibe; nach gut zweihundert liegt
         der Fehler unter 0,02. Auch hier kannst du Punkte
-        setzen und entfernen.</p
-></aside
-></section
-><section
-id="field-hidden"
-><h2
-><a
-class="header"
-href="#field-hidden"
->Verborgene Schichten</a
-></h2
-><p
->Für eine Scheibe sind die richtigen Eingaben leicht zu erraten,
-      für die meisten Daten nicht. Deshalb überlassen wir es Neuronen, die
+        setzen und entfernen.</p>
+</aside>
+</section>
+<section id="field-hidden" class="section">
+<h2 class="title"><span class="label">2.6. </span>Verborgene Schichten</h2>
+<p class="para">Für eine Scheibe sind die richtigen Eingaben leicht zu erraten,
+      für die meisten Daten nicht. <span id="field-hidden-indexterm-1" class="indexterm"></span>Deshalb überlassen wir es Neuronen, die
       Eingaben zu berechnen. Erst diese Idee macht neuronale Netze
-      stark.</p
-><p
->Nehmen wir statt eines Neurons mehrere. Jedes von ihnen bekommt
-      dieselben Eingaben <math
-><mi
->x</mi
-></math
-> und <math
-><mi
->y</mi
-></math
->, hat aber eigene Gewichte und einen
+      stark.</p>
+<p class="para">Nehmen wir statt eines Neurons mehrere. Jedes von ihnen bekommt
+      dieselben Eingaben <span class="inlineequation"><math><mi>x</mi></math></span> und <span class="inlineequation"><math><mi>y</mi></math></span>, hat aber eigene Gewichte und einen
       eigenen Bias und zieht damit seine eigene Gerade; seine Antwort sagt,
-      auf welcher Seite davon ein Punkt liegt. Neuronen, die so dieselben
-      Eingaben lesen, bilden eine <em
->Schicht</em
->. Jetzt bilden
-      wir eine weitere Schicht. Sie bekommt nicht <math
-><mi
->x</mi
-></math
-> und <math
-><mi
->y</mi
-></math
->, sondern die
-      Antworten der Neuronen der ersten Schicht, und besteht hier aus einem
-      einzigen Neuron, der <em
->Ausgabe</em
->. Die Rechnung läuft
-      also in zwei Stufen: Aus <math
-><mi
->x</mi
-></math
-> und <math
-><mi
->y</mi
-></math
-> berechnet die erste Schicht ihre
-      Antworten, aus diesen Antworten berechnet die Ausgabe ihre. Von außen
+      auf welcher Seite davon ein Punkt liegt. <span id="field-hidden-indexterm-2" class="indexterm"></span>Neuronen, die so dieselben
+      Eingaben lesen, bilden eine <em class="emphasis">Schicht</em>. Jetzt bilden
+      wir eine weitere Schicht. Sie bekommt nicht <span class="inlineequation"><math><mi>x</mi></math></span> und <span class="inlineequation"><math><mi>y</mi></math></span>, sondern die
+      Antworten der Neuronen der ersten Schicht, <span id="field-hidden-indexterm-3" class="indexterm"></span>und besteht hier aus einem
+      einzigen Neuron, der <em class="emphasis">Ausgabe</em>. Die Rechnung läuft
+      also in zwei Stufen: Aus <span class="inlineequation"><math><mi>x</mi></math></span> und <span class="inlineequation"><math><mi>y</mi></math></span> berechnet die erste Schicht ihre
+      Antworten, aus diesen Antworten berechnet die Ausgabe ihre. <span id="field-hidden-indexterm-4" class="indexterm"></span>Von außen
       sieht man nur die Eingaben und die Ausgabe; die Schicht dazwischen
-      heißt deshalb <em
->verborgene Schicht</em
->, ihre Antworten
-      sind Zwischenergebnisse.</p
-><p
->Am besten sieht man das an den Daten, die XOR heißen: orange oben
+      heißt deshalb <em class="emphasis">verborgene Schicht</em>, ihre Antworten
+      sind Zwischenergebnisse.</p>
+<p class="para"><span id="field-hidden-indexterm-5" class="indexterm"></span>Am besten sieht man das an den Daten, die XOR heißen: orange oben
       rechts und unten links, blau in den beiden anderen Ecken. Keine
       einzelne Gerade teilt sie. Zwei Neuronen in einer verborgenen Schicht
       können es, wenn jedes eine der orangen Ecken abschneidet. Ihre Antwort
-      sei hier einfach das Vorzeichen <math
-><mi
->sgn</mi
-></math
-> ihrer gewichteten Summe, +1 oder
-      −1. Das erste sagt +1 nur oben rechts:</p
-><div
-class="beside"
-><div
-class="equation"
-><math
-display="block"
-><msub
-><mi
->h</mi
-><mn
->1</mn
-></msub
-><mo
->=</mo
-><mrow
-><mi
->sgn</mi
-><mo
->⁡</mo
-><mrow
-><mo
-stretchy="false"
->(</mo
-><mi
->x</mi
-><mo
->+</mo
-><mi
->y</mi
-><mo
->−</mo
-><mn
->3</mn
-><mo
-stretchy="false"
->)</mo
-></mrow
-></mrow
-></math
-></div
-><img
-src="fig/xor-h1.png"
-alt="Die Ebene mit den XOR-Punkten, orange nur jenseits der Geraden x + y = 3 oben rechts, sonst blau."
-loading="lazy"></div
-><p
->das zweite nur unten links:</p
-><div
-class="beside"
-><div
-class="equation"
-><math
-display="block"
-><msub
-><mi
->h</mi
-><mn
->2</mn
-></msub
-><mo
->=</mo
-><mrow
-><mi
->sgn</mi
-><mo
->⁡</mo
-><mrow
-><mo
-stretchy="false"
->(</mo
-><mrow
-><mo
->−</mo
-><mi
->x</mi
-></mrow
-><mo
->−</mo
-><mi
->y</mi
-><mo
->−</mo
-><mn
->3</mn
-><mo
-stretchy="false"
->)</mo
-></mrow
-></mrow
-></math
-></div
-><img
-src="fig/xor-h2.png"
-alt="Die Ebene mit den XOR-Punkten, orange nur jenseits der Geraden x + y = −3 unten links, sonst blau."
-loading="lazy"></div
-><p
->Die Ausgabe liest die beiden Antworten. Sagt eines der beiden +1,
-      ist <math
-><mi
->z</mi
-><mo
->=</mo
-><msub
-><mi
->h</mi
-><mn
->1</mn
-></msub
-><mo
->+</mo
-><msub
-><mi
->h</mi
-><mn
->2</mn
-></msub
-><mo
->+</mo
-><mn
->1</mn
-></math
-> gleich +1, also orange; sagen beide −1, ist es −1, also
-      blau:</p
-><div
-class="beside"
-><div
-class="equation"
-><math
-display="block"
-><mi
->z</mi
-><mo
->=</mo
-><msub
-><mi
->h</mi
-><mn
->1</mn
-></msub
-><mo
->+</mo
-><msub
-><mi
->h</mi
-><mn
->2</mn
-></msub
-><mo
->+</mo
-><mn
->1</mn
-></math
-></div
-><img
-src="fig/xor-out.png"
-alt="Die Ebene mit den XOR-Punkten: orange in den Ecken oben rechts und unten links, dazwischen ein blaues Band; jeder Punkt liegt auf der Seite seiner Farbe."
-loading="lazy"></div
-><p
->Wie die Ausgabe das schafft, sieht man, wenn man jeden Punkt
+      sei hier einfach das Vorzeichen <span class="inlineequation"><math><mi>sgn</mi></math></span> ihrer gewichteten Summe, +1 oder
+      −1. Das erste sagt +1 nur oben rechts:</p>
+<figure class="informalfigure beside">
+<figure class="informalequation">
+<div class="math"><math display="block"><msub><mi>h</mi><mn>1</mn></msub><mo>=</mo><mrow><mi>sgn</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo></mrow></mrow></math></div>
+</figure>
+<div class="mediaobject"><img src="fig/xor-h1.png" alt="Die Ebene mit den XOR-Punkten, orange nur jenseits der Geraden x + y = 3 oben rechts, sonst blau."></div>
+</figure>
+<p class="para">das zweite nur unten links:</p>
+<figure class="informalfigure beside">
+<figure class="informalequation">
+<div class="math"><math display="block"><msub><mi>h</mi><mn>2</mn></msub><mo>=</mo><mrow><mi>sgn</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mrow><mo>−</mo><mi>x</mi></mrow><mo>−</mo><mi>y</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo></mrow></mrow></math></div>
+</figure>
+<div class="mediaobject"><img src="fig/xor-h2.png" alt="Die Ebene mit den XOR-Punkten, orange nur jenseits der Geraden x + y = −3 unten links, sonst blau."></div>
+</figure>
+<p class="para">Die Ausgabe liest die beiden Antworten. Sagt eines der beiden +1,
+      ist <span class="inlineequation"><math><mi>z</mi><mo>=</mo><msub><mi>h</mi><mn>1</mn></msub><mo>+</mo><msub><mi>h</mi><mn>2</mn></msub><mo>+</mo><mn>1</mn></math></span> gleich +1, also orange; sagen beide −1, ist es −1, also
+      blau:</p>
+<figure class="informalfigure beside">
+<figure class="informalequation">
+<div class="math"><math display="block"><mi>z</mi><mo>=</mo><msub><mi>h</mi><mn>1</mn></msub><mo>+</mo><msub><mi>h</mi><mn>2</mn></msub><mo>+</mo><mn>1</mn></math></div>
+</figure>
+<div class="mediaobject"><img src="fig/xor-out.png" alt="Die Ebene mit den XOR-Punkten: orange in den Ecken oben rechts und unten links, dazwischen ein blaues Band; jeder Punkt liegt auf der Seite seiner Farbe."></div>
+</figure>
+<p class="para">Wie die Ausgabe das schafft, sieht man, wenn man jeden Punkt
       dorthin setzt, wohin ihn die verborgene Schicht bringt. Die Ausgabe
-      ist ein Neuron wie unser erstes, nur heißen ihre Eingaben <math
-><msub
-><mi
->h</mi
-><mn
->1</mn
-></msub
-></math
-> und
-      <math
-><msub
-><mi
->h</mi
-><mn
->2</mn
-></msub
-></math
-> statt <math
-><mi
->x</mi
-></math
-> und <math
-><mi
->y</mi
-></math
->. Sie sieht also nicht die Ebene der Punkte,
-      sondern eine neue Ebene mit den Achsen <math
-><msub
-><mi
->h</mi
-><mn
->1</mn
-></msub
-></math
-> und <math
-><msub
-><mi
->h</mi
-><mn
->2</mn
-></msub
-></math
->, und darin hat
-      jeder Punkt den Ort <math
-><mo
-stretchy="false"
->(</mo
-><msub
-><mi
->h</mi
-><mn
->1</mn
-></msub
-><mo
->,</mo
-><msub
-><mi
->h</mi
-><mn
->2</mn
-></msub
-><mo
-stretchy="false"
->)</mo
-></math
->: Die drei orangen Punkte oben rechts
-      landen bei <math
-><mo
-stretchy="false"
->(</mo
-><mrow
-><mo
->+</mo
-><mn
->1</mn
-></mrow
-><mo
->,</mo
-><mrow
-><mo
->−</mo
-><mn
->1</mn
-></mrow
-><mo
-stretchy="false"
->)</mo
-></math
->, die drei unten links bei <math
-><mo
-stretchy="false"
->(</mo
-><mrow
-><mo
->−</mo
-><mn
->1</mn
-></mrow
-><mo
->,</mo
-><mrow
-><mo
->+</mo
-><mn
->1</mn
-></mrow
-><mo
-stretchy="false"
->)</mo
-></math
-> und alle
-      sechs blauen bei <math
-><mo
-stretchy="false"
->(</mo
-><mrow
-><mo
->−</mo
-><mn
->1</mn
-></mrow
-><mo
->,</mo
-><mrow
-><mo
->−</mo
-><mn
->1</mn
-></mrow
-><mo
-stretchy="false"
->)</mo
-></math
->. In dieser Ebene trennt eine einzige
+      ist ein Neuron wie unser erstes, nur heißen ihre Eingaben <span class="inlineequation"><math><msub><mi>h</mi><mn>1</mn></msub></math></span> und
+      <span class="inlineequation"><math><msub><mi>h</mi><mn>2</mn></msub></math></span> statt <span class="inlineequation"><math><mi>x</mi></math></span> und <span class="inlineequation"><math><mi>y</mi></math></span>. Sie sieht also nicht die Ebene der Punkte,
+      sondern eine neue Ebene mit den Achsen <span class="inlineequation"><math><msub><mi>h</mi><mn>1</mn></msub></math></span> und <span class="inlineequation"><math><msub><mi>h</mi><mn>2</mn></msub></math></span>, und darin hat
+      jeder Punkt den Ort <span class="inlineequation"><math><mo stretchy="false">(</mo><msub><mi>h</mi><mn>1</mn></msub><mo>,</mo><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false">)</mo></math></span>: Die drei orangen Punkte oben rechts
+      landen bei <span class="inlineequation"><math><mo stretchy="false">(</mo><mrow><mo>+</mo><mn>1</mn></mrow><mo>,</mo><mrow><mo>−</mo><mn>1</mn></mrow><mo stretchy="false">)</mo></math></span>, die drei unten links bei <span class="inlineequation"><math><mo stretchy="false">(</mo><mrow><mo>−</mo><mn>1</mn></mrow><mo>,</mo><mrow><mo>+</mo><mn>1</mn></mrow><mo stretchy="false">)</mo></math></span> und alle
+      sechs blauen bei <span class="inlineequation"><math><mo stretchy="false">(</mo><mrow><mo>−</mo><mn>1</mn></mrow><mo>,</mo><mrow><mo>−</mo><mn>1</mn></mrow><mo stretchy="false">)</mo></math></span>. In dieser Ebene trennt eine einzige
       Gerade die beiden Sorten, und genau diese Gerade zieht die
-      Ausgabe:</p
-><div
-class="beside"
-><div
-class="equation"
-><math
-display="block"
-><msub
-><mi
->h</mi
-><mn
->1</mn
-></msub
-><mo
->+</mo
-><msub
-><mi
->h</mi
-><mn
->2</mn
-></msub
-><mo
->+</mo
-><mn
->1</mn
-><mo
->=</mo
-><mn
->0</mn
-></math
-></div
-><img
-src="fig/xor-space.png"
-alt="Die Ebene der Antworten h1 und h2: ein oranger Punkt bei (+1, −1), einer bei (−1, +1), ein blauer bei (−1, −1); die Gerade h1 + h2 + 1 = 0 trennt den blauen unten links von den orangen."
-loading="lazy"></div
-><p
->Die Ausgabe verknüpft die beiden Geraden zu einem
-      <q
->oder</q
->: orange, wenn das erste oder das zweite Neuron ja
+      Ausgabe:</p>
+<figure class="informalfigure beside">
+<figure class="informalequation">
+<div class="math"><math display="block"><msub><mi>h</mi><mn>1</mn></msub><mo>+</mo><msub><mi>h</mi><mn>2</mn></msub><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></math></div>
+</figure>
+<div class="mediaobject"><img src="fig/xor-space.png" alt="Die Ebene der Antworten h1 und h2: ein oranger Punkt bei (+1, −1), einer bei (−1, +1), ein blauer bei (−1, −1); die Gerade h1 + h2 + 1 = 0 trennt den blauen unten links von den orangen."></div>
+</figure>
+<p class="para">Die Ausgabe verknüpft die beiden Geraden zu einem
+      <span class="quote">„oder“</span>: orange, wenn das erste oder das zweite Neuron ja
       sagt. Zwei Geraden und ein Neuron, das sie verbindet, schaffen, was
       eine Gerade allein nicht kann. Mit mehr Neuronen und mehr Schichten
-      lassen sich auf diese Weise beliebig verwickelte Grenzen bilden.</p
-><aside
-class="tryit"
-><p
-class="note-title"
->Ausprobieren</p
-><p
-><a
-href="../play/model/#model=hidden&#38;lang=de"
->Öffne die Seite mit einem Netz aus einer verborgenen Schicht.</a
->
+      lassen sich auf diese Weise beliebig verwickelte Grenzen bilden.</p>
+<aside class="sidebar tryit">
+<p class="para"><a class="link" href="../play/model/#model=hidden&#38;lang=de">Öffne die Seite mit einem Netz aus einer verborgenen Schicht.</a>
         Es hat drei verborgene Neuronen und beginnt bei den XOR-Punkten mit
         kleinen Gewichten, die nur die Hälfte der Punkte richtig raten. Drück
         „Lernen“: Nach knapp dreißig Schritten stimmen alle zwölf, nach gut hundert liegt der Fehler unter 0,02, und das Lernen hört auf. Die kleinen
@@ -2475,295 +404,73 @@ href="../play/model/#model=hidden&#38;lang=de"
         Ausgabe verbindet sie. Weiter unten auf der Seite steht das Netz in
         Schichten übereinander, mit den Gewichten als Linien; zieh mit der
         Maus daran, um es zu drehen. Wie das Netz seine dreizehn Zahlen
-        findet, zeigt der nächste Abschnitt.</p
-></aside
-><p
->Dabei kommt es auf die Aktivierungsfunktion an. Gäbe jedes Neuron einfach
+        findet, zeigt der nächste Abschnitt.</p>
+</aside>
+<p class="para"><span id="field-hidden-indexterm-6" class="indexterm"></span>Dabei kommt es auf die Aktivierungsfunktion an. Gäbe jedes Neuron einfach
       seine gewichtete Summe weiter, dann würde die Ausgabe Summen von
-      Summen addieren, und das ist wieder nur eine gewichtete Summe von <math
-><mi
->x</mi
-></math
->
-      und <math
-><mi
->y</mi
-></math
->, also wieder nur eine Gerade. Erst die Aktivierungsfunktion, die die
+      Summen addieren, und das ist wieder nur eine gewichtete Summe von <span class="inlineequation"><math><mi>x</mi></math></span>
+      und <span class="inlineequation"><math><mi>y</mi></math></span>, also wieder nur eine Gerade. Erst die Aktivierungsfunktion, die die
       Summe jedes Neurons verbiegt, lässt die Schichten mehr können als ein
       einzelnes Neuron. In unserem Beispiel von Hand ist das das Vorzeichen,
-      im Netz aus dem Kasten oben der Tangens hyperbolicus.</p
-></section
-><section
-id="field-backprop"
-><h2
-><a
-class="header"
-href="#field-backprop"
->Backpropagation</a
-></h2
-><p
->Wie lernt ein verborgenes Neuron? Seine Gewichte sind so weit vom
+      im Netz aus dem Kasten oben der Tangens hyperbolicus.</p>
+</section>
+<section id="field-backprop" class="section">
+<h2 class="title"><span class="label">2.7. </span>Backpropagation</h2>
+<p class="para"><span id="field-backprop-indexterm-1" class="indexterm"></span>Wie lernt ein verborgenes Neuron? Seine Gewichte sind so weit vom
       Fehler entfernt wie nur möglich, hinter dem Ausgabeneuron. Die
       Kettenregel funktioniert trotzdem, mit einer Kette, die ein Glied
       länger ist. Der Kniff liegt in der Reihenfolge, in der sie gerechnet
-      wird.</p
-><p
->Zuerst wird alles vorwärts gerechnet, wie bisher: die Antwort
-      <math
-><msub
-><mi
->h</mi
-><mi
->j</mi
-></msub
-></math
-> jedes verborgenen Neurons, dann die Summe der
-      Ausgabe und ihre Antwort <math
-><mi
->a</mi
-></math
->. Dann rückwärts. Der
+      wird.</p>
+<p class="para">Zuerst wird alles vorwärts gerechnet, wie bisher: die Antwort
+      <span class="inlineequation"><math><msub><mi>h</mi><mi>j</mi></msub></math></span> jedes verborgenen Neurons, dann die Summe der
+      Ausgabe und ihre Antwort <span class="inlineequation"><math><mi>a</mi></math></span>. Dann rückwärts. <span id="field-backprop-indexterm-2" class="indexterm"></span>Der
       Anteil des Ausgabeneurons am Fehler, der Fehler nach seiner Summe,
-      ist das bekannte</p
-><div
-class="equation"
-><math
-display="block"
-><mi
->d</mi
-><mo
->=</mo
-><mrow
-><mo
-stretchy="false"
->(</mo
-><mi
->a</mi
-><mo
->−</mo
-><mi
->t</mi
-><mo
-stretchy="false"
->)</mo
-></mrow
-><mrow
-><mo
-stretchy="false"
->(</mo
-><mn
->1</mn
-><mo
->−</mo
-><msup
-><mi
->a</mi
-><mn
->2</mn
-></msup
-><mo
-stretchy="false"
->)</mo
-></mrow
-></math
-></div
-><p
->und die Ableitungen seiner Gewichte folgen daraus wie bei einem
-      einzelnen Neuron: <math
-><mi
->d</mi
-><msub
-><mi
->h</mi
-><mi
->j</mi
-></msub
-></math
-> für das Gewicht
-      <math
-><msub
-><mi
->v</mi
-><mi
->j</mi
-></msub
-></math
->, das das verborgene Neuron <math
-><mi
->j</mi
-></math
->
-      liest. Das verborgene Neuron <math
-><mi
->j</mi
-></math
-> erreicht den Fehler
+      ist das bekannte</p>
+<figure class="informalequation">
+<div class="math"><math display="block"><mi>d</mi><mo>=</mo><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow></math></div>
+</figure>
+<p class="para">und die Ableitungen seiner Gewichte folgen daraus wie bei einem
+      einzelnen Neuron: <span class="inlineequation"><math><mi>d</mi><msub><mi>h</mi><mi>j</mi></msub></math></span> für das Gewicht
+      <span class="inlineequation"><math><msub><mi>v</mi><mi>j</mi></msub></math></span>, das das verborgene Neuron <span class="inlineequation"><math><mi>j</mi></math></span>
+      liest. Das verborgene Neuron <span class="inlineequation"><math><mi>j</mi></math></span> erreicht den Fehler
       über dieses Gewicht, also ist die Steigung nach seiner Antwort
-      <math
-><mi
->d</mi
-><msub
-><mi
->v</mi
-><mi
->j</mi
-></msub
-></math
->, und durch sein eigenes tanh wird sein Anteil
-      am Fehler zu</p
-><div
-class="equation"
-><math
-display="block"
-><msub
-><mi
->d</mi
-><mi
->j</mi
-></msub
-><mo
->=</mo
-><mi
->d</mi
-><msub
-><mi
->v</mi
-><mi
->j</mi
-></msub
-><mrow
-><mo
-stretchy="false"
->(</mo
-><mn
->1</mn
-><mo
->−</mo
-><msup
-><msub
-><mi
->h</mi
-><mi
->j</mi
-></msub
-><mn
->2</mn
-></msup
-><mo
-stretchy="false"
->)</mo
-></mrow
-></math
-></div
-><p
->Von da an sind seine Gewichte wieder die eines einzelnen Neurons:
-      <math
-><msub
-><mi
->d</mi
-><mi
->j</mi
-></msub
-><mi
->x</mi
-></math
->, <math
-><msub
-><mi
->d</mi
-><mi
->j</mi
-></msub
-><mi
->y</mi
-></math
-> und
-      <math
-><msub
-><mi
->d</mi
-><mi
->j</mi
-></msub
-></math
-> für seinen Bias. Der Fehler wird Schicht für
+      <span class="inlineequation"><math><mi>d</mi><msub><mi>v</mi><mi>j</mi></msub></math></span>, und durch sein eigenes tanh wird sein Anteil
+      am Fehler zu</p>
+<figure class="informalequation">
+<div class="math"><math display="block"><msub><mi>d</mi><mi>j</mi></msub><mo>=</mo><mi>d</mi><msub><mi>v</mi><mi>j</mi></msub><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><msub><mi>h</mi><mi>j</mi></msub><mn>2</mn></msup><mo stretchy="false">)</mo></mrow></math></div>
+</figure>
+<p class="para">Von da an sind seine Gewichte wieder die eines einzelnen Neurons:
+      <span class="inlineequation"><math><msub><mi>d</mi><mi>j</mi></msub><mi>x</mi></math></span>, <span class="inlineequation"><math><msub><mi>d</mi><mi>j</mi></msub><mi>y</mi></math></span> und
+      <span class="inlineequation"><math><msub><mi>d</mi><mi>j</mi></msub></math></span> für seinen Bias. <span id="field-backprop-indexterm-3" class="indexterm"></span><span id="field-backprop-indexterm-4" class="indexterm"></span>Der Fehler wird Schicht für
       Schicht rückwärts durch das Netz gereicht, der Anteil jeder Schicht
       aus dem Anteil der Schicht nach ihr berechnet. Das ist die
-      <em
->Backpropagation</em
->, die Rückwärtsrechnung durch das
+      <em class="emphasis">Backpropagation</em>, die Rückwärtsrechnung durch das
       Netz, und sie ist das ganze
-      Geheimnis, wie Netze jeder Tiefe lernen.</p
-><aside
-class="tryit"
-><p
-class="note-title"
->Ausprobieren</p
-><p
-><a
-href="../play/model/#model=hidden&#38;lang=de"
->Öffne noch einmal die Seite mit dem Netz für XOR.</a
->
-        Unter dem Bild steht jetzt die Prozedur
-        <code
->network_step</code
->: die Backpropagation, so wie
+      Geheimnis, wie Netze jeder Tiefe lernen.</p>
+<aside class="sidebar tryit">
+<p class="para"><a class="link" href="../play/model/#model=hidden&#38;lang=de">Öffne noch einmal die Seite mit dem Netz für XOR.</a>
+        <span id="field-backprop-indexterm-5" class="indexterm"></span>Unter dem Bild steht jetzt die Prozedur
+        <code class="literal">network_step</code>: die Backpropagation, so wie
         hier hergeleitet. Für jeden Punkt rechnet sie vorwärts die
-        Antworten <math
-><msub
-><mi
->h</mi
-><mi
->j</mi
-></msub
-></math
-> und <math
-><mi
->a</mi
-></math
->, dann rückwärts
-        <math
-><mi
->d</mi
-></math
-> und daraus jedes <math
-><msub
-><mi
->d</mi
-><mi
->j</mi
-></msub
-></math
->, und am Ende
+        Antworten <span class="inlineequation"><math><msub><mi>h</mi><mi>j</mi></msub></math></span> und <span class="inlineequation"><math><mi>a</mi></math></span>, dann rückwärts
+        <span class="inlineequation"><math><mi>d</mi></math></span> und daraus jedes <span class="inlineequation"><math><msub><mi>d</mi><mi>j</mi></msub></math></span>, und am Ende
         schiebt sie jede der dreizehn Zahlen ein Stück gegen ihren
         Gradienten. Jeder Druck auf „Ein Schritt“ ist ein Aufruf dieser
-        Prozedur.</p
-></aside
-><p
->Die verborgenen Neuronen auf der Seite beginnen mit Absicht bei
+        Prozedur.</p>
+</aside>
+<p class="para"><span id="field-backprop-indexterm-6" class="indexterm"></span>Die verborgenen Neuronen auf der Seite beginnen mit Absicht bei
       verschiedenen Gewichten. Hätten alle gleich begonnen, würden sie gleich antworten,
       in jedem Schritt denselben Gradienten bekommen und für immer gleich
       bleiben, drei Kopien einer Geraden. Deshalb beginnt ein Netz meist
-      mit zufälligen Gewichten.</p
-><p
->Mehr braucht ein Netz zum Lernen nicht, ganz gleich, wie viele
+      mit zufälligen Gewichten.</p>
+<p class="para">Mehr braucht ein Netz zum Lernen nicht, ganz gleich, wie viele
       Schichten es hat: vorwärts rechnen, den Fehler rückwärts verteilen,
-      jedes Gewicht ein Stück gegen seinen Gradienten schieben.</p
-></section
-><section
-id="field-field"
-><h2
-><a
-class="header"
-href="#field-field"
->Das Spielfeld</a
-></h2
-><p
->Die Netze in unseren Kästen waren klein und für je eine Aufgabe
-      gebaut. Das <em
->Spielfeld</em
-> ist eine Seite, auf der du
+      jedes Gewicht ein Stück gegen seinen Gradienten schieben.</p>
+</section>
+<section id="field-field" class="section">
+<h2 class="title"><span class="label">2.8. </span>Das Spielfeld</h2>
+<p class="para">Die Netze in unseren Kästen waren klein und für je eine Aufgabe
+      gebaut. Das <em class="emphasis">Spielfeld</em> <span id="field-field-indexterm-1" class="indexterm"></span>ist eine Seite, auf der du
       ein Netz selbst zusammenstellst und ihm beim Lernen zusiehst. Du
       wählst die Punkte, die Eingaben, wie viele verborgene Schichten es
       hat und wie viele Neuronen in jeder, und wie es lernt. Gerechnet wird
@@ -2772,290 +479,90 @@ href="#field-field"
       nebeneinander drei Teile, von links nach rechts die Daten, das Netz
       und die Ausgabe; auf einem schmalen Bildschirm stehen sie
       untereinander. Das Bild zeigt die Seite mit der Spirale, nach gut
-      2000 Schritten.</p
-><div
-class="figure"
-><a
-href="fig/field.de.png"
-><img
-src="fig/field.de.png"
-alt="Das Spielfeld: oben die Leiste mit Pause, Ein Schritt, Neu beginnen, dem Zähler der Schritte, Lernrate, Aktivierungsfunktion, Regularisierung und Tempo; darunter links die Daten mit der gewählten Spirale, in der Mitte das Netz mit den sieben Eingaben, zwei verborgenen Schichten aus sechs und vier Neuronen und der Ausgabe, rechts die beiden Fehler, ihr Verlauf und die Ebene mit den Punkten der Spirale."
-loading="lazy"></a
-></div
-><dl
-><dt
->Die Leiste</dt
-><dd
-><p
-><span
-class="gui"
->Pause</span
-> hält das Netz an; derselbe Knopf
-            heißt dann <span
-class="gui"
->Lernen</span
-> und lässt es weiterlernen.
-            Solange es angehalten ist, macht <span
-class="gui"
->Ein Schritt</span
->
+      2000 Schritten.</p>
+<figure class="informalfigure">
+<div class="mediaobject"><img src="fig/field.de.png" alt="Das Spielfeld: oben die Leiste mit Pause, Ein Schritt, Neu beginnen, dem Zähler der Schritte, Lernrate, Aktivierungsfunktion, Regularisierung und Tempo; darunter links die Daten mit der gewählten Spirale, in der Mitte das Netz mit den sieben Eingaben, zwei verborgenen Schichten aus sechs und vier Neuronen und der Ausgabe, rechts die beiden Fehler, ihr Verlauf und die Ebene mit den Punkten der Spirale."></div>
+</figure>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Die Leiste</dt>
+<dd class="listitem"><p class="para"><span class="guilabel">Pause</span> hält das Netz an; derselbe Knopf
+            heißt dann <span class="guilabel">Lernen</span> und lässt es weiterlernen.
+            Solange es angehalten ist, macht <span class="guilabel">Ein Schritt</span>
             genau einen Schritt des Gradientenabstiegs über alle Punkte,
-            aus denen es lernt. <span
-class="gui"
->Neu beginnen</span
-> gibt dem Netz
+            aus denen es lernt. <span class="guilabel">Neu beginnen</span> gibt dem Netz
             neue zufällige Gewichte und behält die Punkte. Daneben zählt die
-            Seite die Schritte seit dem Beginn.</p
-><p
->Die <span
-class="gui"
->Lernrate</span
-> ist die aus dem Abschnitt
+            Seite die Schritte seit dem Beginn.</p>
+<p class="para">Die <span class="guilabel">Lernrate</span> <span id="field-field-indexterm-2" class="indexterm"></span><span id="field-field-indexterm-3" class="indexterm"></span><span id="field-field-indexterm-4" class="indexterm"></span>ist die aus dem Abschnitt
             „Bergab“, wählbar von 0,001 bis 3. Unter
-            <span
-class="gui"
->Aktivierungsfunktion</span
-> stehen vier zur Wahl,
+            <span class="guilabel">Aktivierungsfunktion</span> stehen vier zur Wahl,
             für die Neuronen der verborgenen Schichten: der Tangens
             hyperbolicus, ReLU, die Sigmoidfunktion
-            <math
-><mrow
-><mi
->σ</mi
-><mo
->⁡</mo
-><mrow
-><mo
-stretchy="false"
->(</mo
-><mi
->z</mi
-><mo
-stretchy="false"
->)</mo
-></mrow
-></mrow
-><mo
->=</mo
-><mfrac
-><mn
->1</mn
-><mrow
-><mn
->1</mn
-><mo
->+</mo
-><msup
-><mi
->e</mi
-><mrow
-><mo
->−</mo
-><mi
->z</mi
-></mrow
-></msup
-></mrow
-></mfrac
-></math
->,
+            <span class="inlineequation"><math><mrow><mi>σ</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></mrow><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi></mrow></msup></mrow></mfrac></math></span>,
             die zwischen 0 und 1 verläuft statt zwischen −1 und +1, und
-            <span
-class="gui"
->keine</span
->. Ohne Aktivierungsfunktion gibt jedes
+            <span class="guilabel">keine</span>. Ohne Aktivierungsfunktion gibt jedes
             verborgene Neuron seine gewichtete Summe einfach weiter, und das
             ganze Netz zieht, wie viele Schichten es auch hat, nur eine
             Gerade. Das Ausgabeneuron antwortet immer mit dem Tangens
-            hyperbolicus. Die <span
-class="gui"
->Regularisierung (L2)</span
->
-            erklärt der nächste Abschnitt.</p
-><p
->Das <span
-class="gui"
->Tempo</span
-> sagt, wie viele Schritte das
+            hyperbolicus. Die <span class="guilabel">Regularisierung (L2)</span>
+            erklärt der nächste Abschnitt.</p>
+<p class="para">Das <span class="guilabel">Tempo</span> sagt, wie viele Schritte das
             Netz zwischen zwei Bildern macht, in fünf Stufen von 1 bis 100.
             Die Seite zeichnet höchstens alle 30 Millisekunden ein
-            Bild.</p
-></dd
-><dt
->Die Daten</dt
-><dd
-><p
->Fünf kleine Bilder wählen die Punkte:
-            <span
-class="gui"
->Kreis</span
->, eine Scheibe in einem Ring;
-            <span
-class="gui"
->XOR</span
->, die vier Viertel der Ebene, die Sorte
+            Bild.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Daten</dt>
+<dd class="listitem"><p class="para">Fünf kleine Bilder wählen die Punkte:
+            <span class="guilabel">Kreis</span>, eine Scheibe in einem Ring;
+            <span class="guilabel">XOR</span>, die vier Viertel der Ebene, die Sorte
             nach dem Vorzeichen von
-            <math
-><mi
->x</mi
-><mi
->y</mi
-></math
->;
-            <span
-class="gui"
->Wolken</span
->, zwei Haufen um
-            <math
-><mrow
-><mo
-stretchy="false"
->(</mo
-><mn
->2</mn
-><mo
->,</mo
-><mn
->2</mn
-><mo
-stretchy="false"
->)</mo
-></mrow
-></math
->
+            <span class="inlineequation"><math><mi>x</mi><mi>y</mi></math></span>;
+            <span class="guilabel">Wolken</span>, zwei Haufen um
+            <span class="inlineequation"><math><mrow><mo stretchy="false">(</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></math></span>
             und
-            <math
-><mrow
-><mo
-stretchy="false"
->(</mo
-><mrow
-><mo
->−</mo
-><mn
->2</mn
-></mrow
-><mo
->,</mo
-><mrow
-><mo
->−</mo
-><mn
->2</mn
-></mrow
-><mo
-stretchy="false"
->)</mo
-></mrow
-></math
->;
-            <span
-class="gui"
->Spirale</span
->, zwei ineinander gewundene Arme;
-            und <span
-class="gui"
->Eigene</span
->, eine leere Ebene. In sie setzt
+            <span class="inlineequation"><math><mrow><mo stretchy="false">(</mo><mrow><mo>−</mo><mn>2</mn></mrow><mo>,</mo><mrow><mo>−</mo><mn>2</mn></mrow><mo stretchy="false">)</mo></mrow></math></span>;
+            <span class="guilabel">Spirale</span>, zwei ineinander gewundene Arme;
+            und <span class="guilabel">Eigene</span>, eine leere Ebene. In sie setzt
             du selbst Punkte, mit einem Klick einen orangen, mit
             Umschalt-Klick oder Rechtsklick einen blauen. Für die anderen
             vier zieht die Seite 300 Punkte, zur Hälfte von jeder
-            Sorte.</p
-><p
->Der Regler <span
-class="gui"
->Rauschen</span
-> verschiebt jeden
+            Sorte.</p>
+<p class="para">Der Regler <span class="guilabel">Rauschen</span> <span id="field-field-indexterm-5" class="indexterm"></span>verschiebt jeden
             Punkt zufällig, bis zu 50 %, so dass die Sorten ineinander
             greifen; bei den Wolken macht er statt dessen die Haufen
-            breiter. <span
-class="gui"
->Neue Punkte</span
-> zieht dieselbe
+            breiter. <span class="guilabel">Neue Punkte</span> zieht dieselbe
             Anordnung neu. Ein Wechsel der Daten tauscht nur die Punkte aus,
-            das Netz lernt mit seinen bisherigen Gewichten weiter.</p
-></dd
-><dt
->Das Netz</dt
-><dd
-><p
->Das Netz steht in Spalten, von links nach rechts in der
-            Reihenfolge, in der gerechnet wird. Die erste Spalte sind die
+            das Netz lernt mit seinen bisherigen Gewichten weiter.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Das Netz</dt>
+<dd class="listitem"><p class="para">Das Netz steht in Spalten, von links nach rechts in der
+            Reihenfolge, in der gerechnet wird. <span id="field-field-indexterm-6" class="indexterm"></span>Die erste Spalte sind die
             sieben möglichen Eingaben:
-            <math
-><mi
->x</mi
-></math
->,
-            <math
-><mi
->y</mi
-></math
->,
-            <math
-><msup
-><mi
->x</mi
-><mn
->2</mn
-></msup
-></math
->,
-            <math
-><msup
-><mi
->y</mi
-><mn
->2</mn
-></msup
-></math
->,
-            <math
-><mi
->x</mi
-><mi
->y</mi
-></math
->,
-            <math
-><mi
->sin</mi
-><mo
->⁡</mo
-><mspace
-width="0.1667em"
-></mspace
-><mi
->x</mi
-></math
->
+            <span class="inlineequation"><math><mi>x</mi></math></span>,
+            <span class="inlineequation"><math><mi>y</mi></math></span>,
+            <span class="inlineequation"><math><msup><mi>x</mi><mn>2</mn></msup></math></span>,
+            <span class="inlineequation"><math><msup><mi>y</mi><mn>2</mn></msup></math></span>,
+            <span class="inlineequation"><math><mi>x</mi><mi>y</mi></math></span>,
+            <span class="inlineequation"><math><mi>sin</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>x</mi></math></span>
             und
-            <math
-><mi
->sin</mi
-><mo
->⁡</mo
-><mspace
-width="0.1667em"
-></mspace
-><mi
->y</mi
-></math
->.
+            <span class="inlineequation"><math><mi>sin</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>y</mi></math></span>.
             Die Quadrate kennst du aus dem Abschnitt „Bessere Eingaben“; neu
             sind die Sinus der beiden Koordinaten, die über die Ebene hin
             knapp zweimal auf und ab gehen. Ein Klick auf eine Eingabe gibt sie dem
             Netz oder nimmt sie ihm weg. Eine weggenommene ist blass und
-            durchgestrichen, und eine bleibt immer.</p
-><p
->Danach kommen die verborgenen Schichten, jede eine Spalte.
+            durchgestrichen, und eine bleibt immer.</p>
+<p class="para"><span id="field-field-indexterm-7" class="indexterm"></span>Danach kommen die verborgenen Schichten, jede eine Spalte.
             Mit − und + über dem Netz nimmst du eine Schicht weg oder fügst
             eine hinzu, bis zu sechs; mit − und + über einer Spalte ein
             Neuron dieser Schicht, bis zu acht. Ohne verborgene Schicht ist
             das Netz ein einzelnes Neuron wie am Anfang des Kapitels. Die
-            letzte Spalte ist das Ausgabeneuron.</p
-><p
->Jedes Neuron, auch jede Eingabe, ist ein kleines Quadrat. Es
+            letzte Spalte ist das Ausgabeneuron.</p>
+<p class="para">Jedes Neuron, auch jede Eingabe, ist ein kleines Quadrat. Es
             zeigt, was das Neuron über der ganzen Ebene antwortet, orange,
             wo die Antwort positiv ist, blau, wo sie negativ ist, so wie
             unsere Bilder für XOR. Die Linien zwischen den Quadraten sind die
@@ -3064,276 +571,119 @@ width="0.1667em"
             rechts, umso schneller, je stärker das Gewicht ist. Ändert sich
             die Form des Netzes, seine Eingaben oder seine
             Aktivierungsfunktion, beginnt es mit neuen zufälligen Gewichten
-            von vorn.</p
-></dd
-><dt
->Die Ausgabe</dt
-><dd
-><p
->Oben stehen zwei Zahlen, der <span
-class="gui"
->Fehler beim
-            Training</span
-> und der <span
-class="gui"
->Fehler beim Test</span
->,
+            von vorn.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Ausgabe</dt>
+<dd class="listitem"><p class="para"><span id="field-field-indexterm-8" class="indexterm"></span>Oben stehen zwei Zahlen, der <span class="guilabel">Fehler beim
+            Training</span> und der <span class="guilabel">Fehler beim Test</span>,
             darunter ihr Verlauf seit dem letzten Neubeginn: der
             Trainingsfehler durchgezogen, der Testfehler gestrichelt. Was
             Trainings- und Testpunkte sind, erklärt der nächste
-            Abschnitt.</p
-><p
->Das große Bild ist die Ebene, von −6 bis 6 in beiden
+            Abschnitt.</p>
+<p class="para">Das große Bild ist die Ebene, von −6 bis 6 in beiden
             Richtungen, mit allen Punkten. Unter ihnen liegt die Antwort des
             Ausgabeneurons an jeder Stelle, je kräftiger die Farbe, desto
-            näher an +1 oder −1. <span
-class="gui"
->Nur die Entscheidung</span
->
+            näher an +1 oder −1. <span class="guilabel">Nur die Entscheidung</span>
             zeigt statt dessen nur, auf welcher Seite der Null die Antwort
             liegt, und damit die Grenze, die das Netz zieht.
-            <span
-class="gui"
->Testpunkte zeigen</span
-> blendet die umrandeten
-            Punkte ein und aus.</p
-></dd
-></dl
-><p
->Unter den drei Teilen sagt die Seite in wenigen Sätzen, was
+            <span class="guilabel">Testpunkte zeigen</span> blendet die umrandeten
+            Punkte ein und aus.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Unter den drei Teilen sagt die Seite in wenigen Sätzen, was
       geschieht, und ganz unten lässt sich das Programm aufklappen, von dem
       der letzte Abschnitt dieses Kapitels handelt. Die Links in den Kästen
       stellen die Seite gleich passend ein. Was sie wählen, steht in der
       Adresse hinter dem #. Ohne solche Angaben beginnt die Seite mit dem
       Kreis, den Eingaben
-      <math
-><mi
->x</mi
-></math
->
+      <span class="inlineequation"><math><mi>x</mi></math></span>
       und
-      <math
-><mi
->y</mi
-></math
->
-      und zwei verborgenen Schichten aus vier und zwei Neuronen.</p
-><aside
-class="tryit"
-><p
-class="note-title"
->Ausprobieren</p
-><p
-><a
-href="../play/field/#data=spiral&#38;inputs=x,y&#38;hidden=4&#38;speed=30&#38;lang=de"
->Öffne das Spielfeld mit der Spirale, nur <math
-><mi
->x</mi
-></math
-> und <math
-><mi
->y</mi
-></math
-> als Eingaben und einer verborgenen Schicht aus vier Neuronen.</a
->
+      <span class="inlineequation"><math><mi>y</mi></math></span>
+      und zwei verborgenen Schichten aus vier und zwei Neuronen.</p>
+<aside class="sidebar tryit">
+<p class="para"><a class="link" href="../play/field/#data=spiral&#38;inputs=x,y&#38;hidden=4&#38;speed=30&#38;lang=de">Öffne das Spielfeld mit der Spirale, nur <span class="inlineequation"><math><mi>x</mi></math></span> und <span class="inlineequation"><math><mi>y</mi></math></span> als Eingaben und einer verborgenen Schicht aus vier Neuronen.</a>
         Das Netz lernt sofort los, aber sein Fehler fällt nur langsam und
         bleibt hoch: vier Geraden reichen für die Spirale nicht.
-        Klick dann in der Spalte der Eingaben auf <span
-class="gui"
->sin x</span
->
-        und <span
-class="gui"
->sin y</span
->. Das Netz beginnt neu, und nach
-        einigen Sekunden ist sein Fehler auf einen Bruchteil gefallen.</p
-></aside
-></section
-><section
-id="field-test"
-><h2
-><a
-class="header"
-href="#field-test"
->Verallgemeinerung</a
-></h2
-><p
->Bisher hat das Netz aus allen Punkten gelernt, und wir haben nur
-      gefragt, wie gut es eben diese Punkte trifft. Ein Modell soll aber
+        Klick dann in der Spalte der Eingaben auf <span class="guilabel">sin x</span>
+        und <span class="guilabel">sin y</span>. Das Netz beginnt neu, und nach
+        einigen Sekunden ist sein Fehler auf einen Bruchteil gefallen.</p>
+</aside>
+</section>
+<section id="field-test" class="section">
+<h2 class="title"><span class="label">2.9. </span>Verallgemeinerung</h2>
+<p class="para">Bisher hat das Netz aus allen Punkten gelernt, und wir haben nur
+      gefragt, wie gut es eben diese Punkte trifft. <span id="field-test-indexterm-1" class="indexterm"></span><span id="field-test-indexterm-2" class="indexterm"></span>Ein Modell soll aber
       auch Punkte richtig einordnen, die es nie gesehen hat. Deshalb teilt
       das Spielfeld seine Punkte in zwei Hälften. Aus der einen lernt das
-      Netz: Das sind die <em
->Trainingspunkte</em
->, und ihr
-      mittlerer Fehler, der <em
->Trainingsfehler</em
->, ist der
+      Netz: <span id="field-test-indexterm-3" class="indexterm"></span><span id="field-test-indexterm-4" class="indexterm"></span>Das sind die <em class="emphasis">Trainingspunkte</em>, und ihr
+      mittlerer Fehler, der <em class="emphasis">Trainingsfehler</em>, ist der
       Fehler, den der Gradientenabstieg verkleinert. Die andere Hälfte, die
-      <em
->Testpunkte</em
->, umrandet gezeichnet, hält das
+      <em class="emphasis">Testpunkte</em>, umrandet gezeichnet, hält das
       Spielfeld zurück:
       Aus ihnen lernt das Netz nie. Ihr mittlerer Fehler, der
-      <em
->Testfehler</em
->, sagt, wie gut das Netz
-      <em
->verallgemeinert</em
->.</p
-><p
->Wenn die Daten verrauscht sind und das Netz groß ist, gehen die
+      <em class="emphasis">Testfehler</em>, sagt, wie gut das Netz
+      <em class="emphasis">verallgemeinert</em>.</p>
+<p class="para"><span id="field-test-indexterm-5" class="indexterm"></span>Wenn die Daten verrauscht sind und das Netz groß ist, gehen die
       beiden Fehler auseinander. Das Netz lernt die Trainingspunkte immer
       besser, ihr Rauschen eingeschlossen, und zieht Grenzen um einzelne
-      verirrte Punkte. Der Testfehler hört dann auf zu fallen und steigt
-      wieder. Das ist <em
->Überanpassung</em
-> (englisch
-      <em
->overfitting</em
->). Ein Mittel dagegen ist
-      <em
->Regularisierung</em
->: Zum Fehler kommt für jedes
-      Gewicht <math
-><mi
->w</mi
-></math
-> ein Strafterm <math
-><mi
->λ</mi
-><msup
-><mi
->w</mi
-><mn
->2</mn
-></msup
-></math
-> hinzu.
-      <math
-><mi
->λ</mi
-></math
-> ist eine kleine Zahl, die wir wählen. Große Gewichte
+      verirrte Punkte. <span id="field-test-indexterm-6" class="indexterm"></span><span id="field-test-indexterm-7" class="indexterm"></span>Der Testfehler hört dann auf zu fallen und steigt
+      wieder. Das ist <em class="emphasis">Überanpassung</em> (englisch
+      <em class="emphasis">overfitting</em>). <span id="field-test-indexterm-8" class="indexterm"></span>Ein Mittel dagegen ist
+      <em class="emphasis">Regularisierung</em>: Zum Fehler kommt für jedes
+      Gewicht <span class="inlineequation"><math><mi>w</mi></math></span> ein Strafterm <span class="inlineequation"><math><mi>λ</mi><msup><mi>w</mi><mn>2</mn></msup></math></span> hinzu.
+      <span class="inlineequation"><math><mi>λ</mi></math></span> ist eine kleine Zahl, die wir wählen. Große Gewichte
       werden dadurch teuer. Die Ableitung des Strafterms ist
-      <math
-><mn
->2</mn
-><mi
->λ</mi
-><mi
->w</mi
-></math
->, also zieht jeder Schritt des Gradientenabstiegs jedes
+      <span class="inlineequation"><math><mn>2</mn><mi>λ</mi><mi>w</mi></math></span>, also zieht jeder Schritt des Gradientenabstiegs jedes
       Gewicht ein Stück zur Null. Kleinere Gewichte geben glattere Grenzen,
       denn ein Neuron mit kleinen Gewichten geht nur langsam von −1 nach +1
       über. Weil der Strafterm das Quadrat der Gewichte ist, heißt diese
-      Form <em
->L2-Regularisierung</em
->.</p
-><aside
-class="tryit"
-><p
-class="note-title"
->Ausprobieren</p
-><p
-><a
-href="../play/field/#data=spiral&#38;noise=30&#38;hidden=8,8,8,8&#38;inputs=x,y,sinx,siny&#38;speed=30&#38;lang=de"
->Öffne die Spirale mit 30 % Rauschen und vier verborgenen Schichten zu acht.</a
->
+      Form <em class="emphasis">L2-Regularisierung</em>.</p>
+<aside class="sidebar tryit">
+<p class="para"><a class="link" href="../play/field/#data=spiral&#38;noise=30&#38;hidden=8,8,8,8&#38;inputs=x,y,sinx,siny&#38;speed=30&#38;lang=de">Öffne die Spirale mit 30 % Rauschen und vier verborgenen Schichten zu acht.</a>
         Nach einigen Sekunden liegt der Trainingsfehler weit unter dem
         Testfehler, und während der Trainingsfehler weiter fällt, steigt der
         Testfehler. Die Ebene zeigt Inseln um einzelne Punkte. Wähl 0,01
-        unter <span
-class="gui"
->Regularisierung (L2)</span
-> und klick auf
-        <span
-class="gui"
->Neu beginnen</span
->: Der Strafterm hält die Gewichte
+        unter <span class="guilabel">Regularisierung (L2)</span> und klick auf
+        <span class="guilabel">Neu beginnen</span>: Der Strafterm hält die Gewichte
         klein. Der Trainingsfehler bleibt höher, aber der Testfehler bleibt
         deutlich unter dem von vorher und steigt kaum noch, und die Grenzen
-        sind glatter.</p
-></aside
-></section
-><section
-id="field-program"
-><h2
-><a
-class="header"
-href="#field-program"
->Das Programm des Spielfelds</a
-></h2
-><p
->Hinter der Seite steht ein einziges Scaly-Programm,
-      <code
-class="filename"
->field.scaly</code
->, für WebAssembly gebaut. Es ist das
-      Programm der <a
-href="../play/model/#model=hidden&#38;lang=de"
->Seite mit dem Netz für XOR</a
->,
-      erwachsen geworden: alles, was die Seite einstellen lässt, und die
-      Backpropagation, die <code
->network_step</code
-> für ein Netz
+        sind glatter.</p>
+</aside>
+</section>
+<section id="field-program" class="section">
+<h2 class="title"><span class="label">2.10. </span>Das Programm des Spielfelds</h2>
+<p class="para"><span id="field-program-indexterm-1" class="indexterm"></span><span id="field-program-indexterm-2" class="indexterm"></span><span id="field-program-indexterm-3" class="indexterm"></span>Hinter der Seite steht ein einziges Scaly-Programm,
+      <code class="filename">field.scaly</code>, für WebAssembly gebaut. Es ist das
+      Programm der <a class="link" href="../play/model/#model=hidden&#38;lang=de">Seite mit dem Netz für XOR</a>,
+      erwachsen geworden: <span id="field-program-indexterm-4" class="indexterm"></span>alles, was die Seite einstellen lässt, und die
+      Backpropagation, die <code class="literal">network_step</code> für ein Netz
       mit einer verborgenen Schicht ausschreibt, hier in Schleifen über
       beliebig viele Schichten. Die Zahlen, die die Seite zeigt, liest sie
-      direkt aus dem Speicher des Programms, ohne Kopie. Das Bild der Ebene
-      ist ein <code
->for</code
-> über ihre 6400 Punkte, das Scaly von
+      direkt aus dem Speicher des Programms, ohne Kopie. <span id="field-program-indexterm-5" class="indexterm"></span>Das Bild der Ebene
+      ist ein <code class="literal">for</code> über ihre 6400 Punkte, das Scaly von
       selbst auf die Kerne des Rechners verteilt. Dasselbe Programm läuft
-      auch ohne Seite, auf der Kommandozeile: <code
->field 0 500</code
->
+      auch ohne Seite, auf der Kommandozeile: <code class="literal">field 0 500</code>
       lässt das Netz mit verborgenen Schichten aus vier und zwei Neuronen
       500 Schritte am Kreis lernen, schreibt alle hundert Schritte die
       beiden Fehler hin und am Ende, wie viele der 200 Testpunkte es richtig
       einordnet. Der Quelltext liegt
-      <a
-href="https://github.com/rschleitzer/Scaly/blob/master/web/field/field.scaly"
->auf GitHub</a
->.</p
-><p
->Alles, was dieses Kapitel von Hand hergeleitet hat, die
+      <a class="link" href="https://github.com/rschleitzer/Scaly/blob/master/web/field/field.scaly">auf GitHub</a>.</p>
+<p class="para">Alles, was dieses Kapitel von Hand hergeleitet hat, die
       Kettenregel durch jedes Glied und den Gradienten jedes Gewichts, kann
       auch ein Programm herleiten. Davon handeln die nächsten Kapitel:
       zuerst, wie man die Rechnung für alle Punkte auf einmal schreibt, mit
       Matrizen, und wie Scaly diese vielen Zahlen hält und schnell
       verrechnet; dann ein Band, das die Rechnung vorwärts aufzeichnet und
-      rückwärts abspielt, um jede Ableitung zu bekommen.</p
-></section
-></article
-><nav
-class="pager"
-aria-label="Kapitel"
-><a
-class="prev"
-rel="prev"
-href="why.de.htm"
-><span
-class="pager-label"
->Zurück</span
-><span
-class="pager-title"
->Warum ohne Python</span
-></a
-><a
-class="next"
-rel="next"
-href="matrices.de.htm"
-><span
-class="pager-label"
->Weiter</span
-><span
-class="pager-title"
->Viele Punkte auf einmal</span
-></a
-></nav
-></main
-></div
-></body
-></html
->
+      rückwärts abspielt, um jede Ableitung zu bekommen.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="why.de.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 1. Warum ohne Python</span></a><a rel="next" class="next" href="matrices.de.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 3. Viele Punkte auf einmal</span></a></nav>
+</footer>
+</body>
+</html>

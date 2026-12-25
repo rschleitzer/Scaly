@@ -93,8 +93,10 @@ declarations break.
    release as the latest. `--dry-run` shows the
    uploads and sends nothing. It says so when the run's commit and this
    tree's differ.
-7. **The documentation.** `docs/html.sh` regenerates the pages from
-   `docs/scaly/`; commit them; `docs/deploy.sh` puts the website up.
+7. **The documentation.** `docs/books.sh` sets the books anew -- the
+   pages and the PDF of the language book from `docs/scaly/`, those of
+   the ML book, and the two books of dazy and dazzle from their
+   checkouts; commit the pages; `docs/deploy.sh` puts the website up.
 
 A push proves nothing by itself: no workflow verifies a commit. The bar on a
 machine is the gate; the release workflow checks one thing, the seed against

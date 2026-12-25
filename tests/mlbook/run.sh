@@ -5,10 +5,13 @@
 # German book (docs/scaly-ml.de.xml) is the English one translated: the same
 # chapters and sections, by id and in order, and in each the same programs
 # and screens, character for character, and the same formulas (parity.py);
-# every formula reaches the page as MathML a browser sets (mathml.py),
-# every picture's program draws its picture (docs/figures.py), and both
-# books set as PDF with their formula font (docs/ml-pdf.sh's way), and
-# every program beside the book (docs/ml/prog/) prints what it must.
+# every formula reaches the page as MathML a browser sets (mathml.py) and
+# both books' pages have the names the site has for them, every picture's
+# program draws its picture (docs/figures.py), and both books set as PDF
+# with their formula font (docs/books.sh's way: the dazy stylesheets for
+# DocBook in docs/docbook under docs/dsssl/scaly-html.dsl and
+# scaly-print.dsl), and every program beside the book (docs/ml/prog/)
+# prints what it must.
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 BIN="${1:-$ROOT/scalyc/build/scalyc}"
@@ -21,26 +24,54 @@ cd "$ROOT" || exit 1
 py_lf() { ( set -o pipefail; python3 "$@" | tr -d '\r' ); }
 rc=0
 python3 "$HERE/parity.py" docs/scaly-ml.xml docs/scaly-ml.de.xml || rc=1
-# the formulas as the stylesheet sets them (mathml.py), where the engine is
+# the pages as the stylesheets set them (docs/books.sh's way), where the
+# engine is and has the output option they are written for: both
+# languages into one directory, the German pages with .de in their names,
+# without a word of the engine; every page the site has had is among them
+# (a chapter is its id and .htm: an address that goes breaks a link), and
+# the formulas are MathML a browser sets (mathml.py). An engine without
+# -t sgml-html takes the option for -t sgml and writes other pages: the
+# part is SKIPPED by name with it.
 DAZZLE="${DAZZLE:-$ROOT/scalyc/build/dazzle}"
-if [ -x "$DAZZLE" ]; then
-  TMP="$(mktemp -d)"
-  for book in scaly-ml.xml scaly-ml.de.xml; do
-    (cd "$TMP" && SP_ENCODING=utf-8 \
-       "$DAZZLE" -t sgml -d "$ROOT/docs/dsssl/scaly-book.dsl" "$ROOT/docs/$book") || rc=1
-  done
-  python3 "$HERE/mathml.py" "$TMP"/*.htm || rc=1
-  rm -rf "$TMP"
+html_engine() {
+  printf '(declare-flow-object-class element "UNREGISTERED::James Clark//Flow Object Class::element")\n(root (make element gi: "p" (literal "\n" "x")))\n' > "$1/option.dsl"
+  printf '<!DOCTYPE d [<!ELEMENT d (#PCDATA)>]><d>x</d>\n' > "$1/option.sgml"
+  [ "$("$DAZZLE" -t sgml-html -d "$1/option.dsl" "$1/option.sgml" 2>/dev/null | tr -d '\r\n')" = "<p>x</p>" ]
+}
+if [ ! -x "$DAZZLE" ]; then
+  echo "pages: SKIPPED (no engine at $DAZZLE -- ./mkp builds it)"
 else
-  echo "mathml: SKIPPED (no engine at $DAZZLE -- ./mkp builds it)"
+  TMP="$(mktemp -d)"
+  if ! html_engine "$TMP"; then
+    echo "pages: SKIPPED (the engine at $DAZZLE has no -t sgml-html, a dazzle of 2026-12-25 -- ./mkp builds it from the dazzle checkout)"
+  else
+    mkdir "$TMP/ml"
+    for book in scaly-ml.xml: scaly-ml.de.xml:.de; do
+      suffix=${book#*:}; book=${book%%:*}
+      if ! (cd "$TMP/ml" && SP_ENCODING=utf-8 "$DAZZLE" -t sgml-html ${suffix:+-V "(define %book-suffix% \"$suffix\")"} \
+              -d "$ROOT/docs/dsssl/scaly-html.dsl" "$ROOT/docs/docbook/xml.dcl" "$ROOT/docs/$book" 2> "$TMP/$book.err") \
+         || [ -s "$TMP/$book.err" ]; then
+        echo "mlbook: the pages of $book do not set"; head -5 "$TMP/$book.err"; rc=1
+      fi
+    done
+    gone=0
+    for page in index.html index.de.html index-index.htm index-index.de.htm dazy-index.js dazy-index.de.js dazy.css dazy-search.js \
+                $(git ls-files docs/website/ml 2> /dev/null | sed -n 's|^docs/website/ml/\([^/]*\.html*\)$|\1|p'); do
+      [ -s "$TMP/ml/$page" ] || { echo "mlbook: $page is not among the pages -- the site has that address"; gone=1; rc=1; }
+    done
+    [ $gone = 0 ] && echo "pages: $(ls "$TMP/ml"/*.htm "$TMP/ml"/index*.html | wc -l | tr -d ' ') pages in both languages, every address of the site among them"
+    python3 "$HERE/mathml.py" "$TMP/ml"/*.htm || rc=1
+  fi
+  rm -rf "$TMP"
 fi
 CHAPTERS=($(py_lf "$HERE/parity.py" --chapters docs/scaly-ml.xml))
 # every picture's program (docs/ml/fig) runs and writes its picture
 # (docs/figures.py)
 FIG="$(mktemp -d)"
 python3 docs/figures.py "$FIG" "$("$ROOT/tools/scaly-of.sh" "$BIN")" docs/ml/fig/*.scaly || rc=1
-# the books as PDF (docs/ml-pdf.sh's way, beside those pictures): the engine
+# the books as PDF (docs/books.sh's way, beside those pictures): the engine
 # sets both without a word on stderr, with the formulas' font embedded
+# and the text in the Latin Modern of docs/book/fonts
 if [ -x "$DAZZLE" ]; then
   cp docs/ml/shot/*.png "$FIG/fig/"
   FONTS="$ROOT/docs/book/fonts"
@@ -49,11 +80,13 @@ if [ -x "$DAZZLE" ]; then
   done
   for book in scaly-ml scaly-ml.de; do
     if ! (cd "$FIG" && DAZZLE_FONTS="$FONTS" SP_ENCODING=utf-8 "$DAZZLE" -t pdf -o "$book.pdf" \
-            -d "$ROOT/docs/dsssl/scaly-ml-print.dsl" "$ROOT/docs/$book.xml" 2> "$book.err") \
+            -d "$ROOT/docs/dsssl/scaly-print.dsl" "$ROOT/docs/docbook/xml.dcl" "$ROOT/docs/$book.xml" 2> "$book.err") \
        || [ -s "$FIG/$book.err" ]; then
       echo "mlbook: the PDF $book does not set"; head -5 "$FIG/$book.err"; rc=1
     elif ! grep -aq "/FontFile3" "$FIG/$book.pdf"; then
       echo "mlbook: the PDF $book has no formula font"; rc=1
+    elif ! grep -aq "LMRoman10" "$FIG/$book.pdf"; then
+      echo "mlbook: the PDF $book is not set in the Latin Modern of docs/book/fonts"; rc=1
     fi
   done
   [ $rc -eq 0 ] && echo "pdf: both books set"

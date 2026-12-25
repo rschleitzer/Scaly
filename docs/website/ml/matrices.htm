@@ -1,707 +1,90 @@
 <!DOCTYPE html>
-<html
-lang="en"
-><head
-><meta
-charset="utf-8"><meta
-name="viewport"
-content="width=device-width, initial-scale=1"><title
->Many Points at Once - Machine Learning with Scaly</title
-><meta
-name="color-scheme"
-content="light dark"><link
-rel="stylesheet"
-href="../fonts/fonts.css"><link
-rel="stylesheet"
-href="book.css"><link
-rel="icon"
-href="../favicon.svg"
-type="image/svg+xml"><link
-rel="icon"
-href="../favicon.ico"
-sizes="16x16 32x32"><link
-rel="apple-touch-icon"
-href="../apple-touch-icon.png"><script
-src="theme.js"
-></script
-><script
-src="words.js"
-defer="defer"
-></script
-><script
-src="searchindex.js"
-defer="defer"
-></script
-><script
-src="runnable.js"
-defer="defer"
-></script
-><script
-src="runnable.js"
-defer="defer"
-></script
-><script
-src="book.js"
-defer="defer"
-></script
-></head
-><body
-><nav
-class="sidebar"
-id="sidebar"
-aria-label="Contents"
-><a
-class="sidebar-title"
-href="index.html"
->Machine Learning with Scaly</a
-><ol
-class="toc"
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="why.htm"
-><span
-class="num"
->1.</span
->Why Without Python</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="why.htm#why-two"
-><span
-class="num"
->1.1</span
->Two Languages</a
-></li
-><li
-><a
-href="why.htm#why-one"
-><span
-class="num"
->1.2</span
->One Language Down to the Card</a
-></li
-><li
-><a
-href="why.htm#why-cost"
-><span
-class="num"
->1.3</span
->What We Give Up</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="field.htm"
-><span
-class="num"
->2.</span
->A First Model</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="field.htm#field-points"
-><span
-class="num"
->2.1</span
->Two Kinds of Points</a
-></li
-><li
-><a
-href="field.htm#field-neuron"
-><span
-class="num"
->2.2</span
->One Neuron</a
-></li
-><li
-><a
-href="field.htm#field-loss"
-><span
-class="num"
->2.3</span
->How Wrong</a
-></li
-><li
-><a
-href="field.htm#field-gradient"
-><span
-class="num"
->2.4</span
->Downhill</a
-></li
-><li
-><a
-href="field.htm#field-features"
-><span
-class="num"
->2.5</span
->Better Inputs</a
-></li
-><li
-><a
-href="field.htm#field-hidden"
-><span
-class="num"
->2.6</span
->Hidden Layers</a
-></li
-><li
-><a
-href="field.htm#field-backprop"
-><span
-class="num"
->2.7</span
->Backpropagation</a
-></li
-><li
-><a
-href="field.htm#field-field"
-><span
-class="num"
->2.8</span
->The Field</a
-></li
-><li
-><a
-href="field.htm#field-test"
-><span
-class="num"
->2.9</span
->Generalization</a
-></li
-><li
-><a
-href="field.htm#field-program"
-><span
-class="num"
->2.10</span
->The Field's Program</a
-></li
-></ol
-></li
-><li
-class="part current open"
-><div
-class="part-row"
-><a
-href="matrices.htm"
-aria-current="page"
-><span
-class="num"
->3.</span
->Many Points at Once</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="matrices.htm#matrices-rows"
-><span
-class="num"
->3.1</span
->A Row for Each Point</a
-></li
-><li
-><a
-href="matrices.htm#matrices-backprop"
-><span
-class="num"
->3.2</span
->Backpropagation with Matrices</a
-></li
-><li
-><a
-href="matrices.htm#matrices-memory"
-><span
-class="num"
->3.3</span
->Where the Numbers Live</a
-></li
-><li
-><a
-href="matrices.htm#matrices-fast"
-><span
-class="num"
->3.4</span
->Fast</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="tape.htm"
-><span
-class="num"
->4.</span
->The Tape</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="tape.htm#tape-values"
-><span
-class="num"
->4.1</span
->Values That Remember Where They Came From</a
-></li
-><li
-><a
-href="tape.htm#tape-back"
-><span
-class="num"
->4.2</span
->The Way Back</a
-></li
-><li
-><a
-href="tape.htm#tape-same"
-><span
-class="num"
->4.3</span
->The Same Numbers</a
-></li
-><li
-><a
-href="tape.htm#tape-relu"
-><span
-class="num"
->4.4</span
->Another Activation</a
-></li
-></ol
-></li
-></ol
-></nav
-><div
-class="scrim"
-id="scrim"
-></div
-><div
-class="page"
-><header
-class="topbar"
-><div
-class="topbar-tools"
-><button
-id="toggle-sidebar"
-class="icon"
-type="button"
-aria-label="Contents"
-title="Contents"
-><svg
-viewBox="0 0 24 24"
-width="20"
-height="20"
-aria-hidden="true"
-><path
-d="M3 6h18M3 12h18M3 18h18"
-></path
-></svg
-></button
-><button
-id="toggle-theme"
-class="icon"
-type="button"
-aria-label="Theme"
-title="Theme"
-><svg
-viewBox="0 0 24 24"
-width="20"
-height="20"
-aria-hidden="true"
-><path
-d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"
-></path
-></svg
-></button
-><button
-id="toggle-search"
-class="icon"
-type="button"
-aria-label="Search (S)"
-title="Search (S)"
-><svg
-viewBox="0 0 24 24"
-width="20"
-height="20"
-aria-hidden="true"
-><path
-d="M10.5 3a7.5 7.5 0 1 0 4.6 13.4l4.7 4.7 1.4-1.4-4.7-4.7A7.5 7.5 0 0 0 10.5 3zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z"
-></path
-></svg
-></button
-></div
-><a
-class="topbar-title"
-href="index.html"
->Machine Learning with Scaly</a
-><nav
-class="topbar-links"
-aria-label="Elsewhere"
-><a
-href="matrices.de.htm"
->Deutsch</a
-><a
-href="scaly-ml.pdf"
->PDF</a
-><a
-href="../play/"
->The playground</a
-><a
-href="../lang/"
->The language</a
-><a
-href="https://github.com/rschleitzer/Scaly"
->GitHub</a
-><a
-href="../"
->scaly.io</a
-></nav
-></header
-><div
-class="search"
-id="search"
-hidden="hidden"
-><input
-type="search"
-id="search-input"
-placeholder="Search the book"
-aria-label="Search the book"
-autocomplete="off"
-spellcheck="false"><p
-class="search-summary"
-id="search-summary"
-></p
-><ol
-class="search-results"
-id="search-results"
-></ol
-></div
-><main
-class="content"
-id="content"
-><article
-><p
-class="part-label"
->Chapter 3</p
-><h1
-id="matrices"
->Many Points at Once</h1
-><p
->Our network computes point by point so far. In this chapter we
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3. Many Points at Once – Machine Learning with Scaly</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="Machine Learning with Scaly">
+<link rel="up" href="index.html" title="Machine Learning with Scaly">
+<link rel="prev" href="field.htm" title="Chapter 2. A First Model">
+<link rel="next" href="tape.htm" title="Chapter 4. The Tape">
+<link rel="index" href="index-index.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<a class="portal" href="../">scaly.io</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">Machine Learning with Scaly</a></li><li><span aria-current="page">Chapter 3. Many Points at Once</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="field.htm" title="Chapter 2. A First Model"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="Machine Learning with Scaly"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="tape.htm" title="Chapter 4. The Tape"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="matrices.de.htm" class="language">Deutsch</a><a href="scaly-ml.pdf">PDF</a><a href="../play/">The playground</a><a href="../lang/">The language</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+</header>
+<main id="text">
+<section id="matrices" class="chapter">
+<h1 class="title"><span class="label">Chapter 3. </span>Many Points at Once</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="matrices.htm#matrices-rows"><span class="label">3.1. </span>A Row for Each Point</a></li>
+<li class="section"><a href="matrices.htm#matrices-backprop"><span class="label">3.2. </span>Backpropagation with Matrices</a></li>
+<li class="section"><a href="matrices.htm#matrices-memory"><span class="label">3.3. </span>Where the Numbers Live</a></li>
+<li class="section"><a href="matrices.htm#matrices-fast"><span class="label">3.4. </span>Fast</a></li>
+</ol>
+</nav>
+<p class="para">Our network computes point by point so far. In this chapter we
     write the same computation for all points at once, with matrices, and
     see how Scaly holds the many numbers and computes with them
-    fast.</p
-><section
-id="matrices-rows"
-><h2
-><a
-class="header"
-href="#matrices-rows"
->A Row for Each Point</a
-></h2
-><p
->A neuron forms its weighted sum for one point,
-      <math
-><mi
->z</mi
-><mo
->=</mo
-><msub
-><mi
->w</mi
-><mn
->1</mn
-></msub
-><mi
->x</mi
-><mo
->+</mo
-><msub
-><mi
->w</mi
-><mn
->2</mn
-></msub
-><mi
->y</mi
-><mo
->+</mo
-><mi
->b</mi
-></math
->. For the 200 training points of the circle
+    fast.</p>
+<section id="matrices-rows" class="section">
+<h2 class="title"><span class="label">3.1. </span>A Row for Each Point</h2>
+<p class="para"><span id="matrices-rows-indexterm-1" class="indexterm"></span>A neuron forms its weighted sum for one point,
+      <span class="inlineequation"><math><mi>z</mi><mo>=</mo><msub><mi>w</mi><mn>1</mn></msub><mi>x</mi><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><mi>y</mi><mo>+</mo><mi>b</mi></math></span>. For the 200 training points of the circle
       those are 200 sums, and a layer of four neurons forms 800. Writing
       the inputs of all points one below the other, a row for each point,
-      gives a table of 200 rows and 2 columns, a
-      <em
->matrix</em
-> <math
-><mi
->X</mi
-></math
->. The layer's weights we
-      write as a matrix <math
-><mi
->W</mi
-></math
-> too, a column for each neuron, so 2
-      rows and 4 columns.</p
-><p
->The sum of neuron <math
-><mi
->j</mi
-></math
-> for point <math
-><mi
->i</mi
-></math
-> is then
-      row <math
-><mi
->i</mi
-></math
-> of <math
-><mi
->X</mi
-></math
-> with column <math
-><mi
->j</mi
-></math
-> of
-      <math
-><mi
->W</mi
-></math
->, multiplied number by number and added up, plus the
-      neuron's bias:</p
-><div
-class="beside"
-><div
-class="equation"
-><math
-display="block"
-><msub
-><mi
->z</mi
-><mrow
-><mi
->i</mi
-><mi
->j</mi
-></mrow
-></msub
-><mo
->=</mo
-><msub
-><mi
->x</mi
-><mrow
-><mi
->i</mi
-><mn
->1</mn
-></mrow
-></msub
-><msub
-><mi
->w</mi
-><mrow
-><mn
->1</mn
-><mi
->j</mi
-></mrow
-></msub
-><mo
->+</mo
-><msub
-><mi
->x</mi
-><mrow
-><mi
->i</mi
-><mn
->2</mn
-></mrow
-></msub
-><msub
-><mi
->w</mi
-><mrow
-><mn
->2</mn
-><mi
->j</mi
-></mrow
-></msub
-><mo
->+</mo
-><msub
-><mi
->b</mi
-><mi
->j</mi
-></msub
-></math
-></div
-><object
-type="image/svg+xml"
-data="fig/matmul.svg"
-role="img"
-aria-label="Three blocks of cells: on the left X, a row for each point and two columns, on top W with two rows and a column for each neuron, below it Z. One row of X and one column of W are orange, and where they cross in Z the one number they make together is strong orange."
->Three blocks of cells: on the left X, a row for each point and two columns, on top W with two rows and a column for each neuron, below it Z. One row of X and one column of W are orange, and where they cross in Z the one number they make together is strong orange.</object
-></div
-><p
->All these sums together are a matrix again, <math
-><mi
->Z</mi
-></math
->, a
-      row for each point and a column for each neuron. The computation that
-      forms it from <math
-><mi
->X</mi
-></math
-> and <math
-><mi
->W</mi
-></math
-> is called the
-      <em
->matrix product</em
-> and is written like a
-      multiplication:</p
-><div
-class="equation"
-><math
-display="block"
-><mi
->Z</mi
-><mo
->=</mo
-><mi
->X</mi
-><mi
->W</mi
-><mo
->+</mo
-><mi
->b</mi
-><mspace
-width="2em"
-></mspace
-><mi
->H</mi
-><mo
->=</mo
-><mi
->tanh</mi
-><mo
->⁡</mo
-><mrow
-><mo
-stretchy="false"
->(</mo
-><mi
->Z</mi
-><mo
-stretchy="false"
->)</mo
-></mrow
-></math
-></div
-><p
->The bias is added to every row, and tanh acts on each number by
+      <span id="matrices-rows-indexterm-2" class="indexterm"></span>gives a table of 200 rows and 2 columns, a
+      <em class="emphasis">matrix</em> <span class="inlineequation"><math><mi>X</mi></math></span>. The layer's weights we
+      write as a matrix <span class="inlineequation"><math><mi>W</mi></math></span> too, a column for each neuron, so 2
+      rows and 4 columns.</p>
+<p class="para">The sum of neuron <span class="inlineequation"><math><mi>j</mi></math></span> for point <span class="inlineequation"><math><mi>i</mi></math></span> is then
+      row <span class="inlineequation"><math><mi>i</mi></math></span> of <span class="inlineequation"><math><mi>X</mi></math></span> with column <span class="inlineequation"><math><mi>j</mi></math></span> of
+      <span class="inlineequation"><math><mi>W</mi></math></span>, multiplied number by number and added up, plus the
+      neuron's bias:</p>
+<figure class="informalfigure beside">
+<figure class="informalequation">
+<div class="math"><math display="block"><msub><mi>z</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>x</mi><mrow><mi>i</mi><mn>1</mn></mrow></msub><msub><mi>w</mi><mrow><mn>1</mn><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>x</mi><mrow><mi>i</mi><mn>2</mn></mrow></msub><msub><mi>w</mi><mrow><mn>2</mn><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>b</mi><mi>j</mi></msub></math></div>
+</figure>
+<div class="mediaobject"><object type="image/svg+xml" data="fig/matmul.svg" role="img" aria-label="Three blocks of cells: on the left X, a row for each point and two columns, on top W with two rows and a column for each neuron, below it Z. One row of X and one column of W are orange, and where they cross in Z the one number they make together is strong orange.">Three blocks of cells: on the left X, a row for each point and two columns, on top W with two rows and a column for each neuron, below it Z. One row of X and one column of W are orange, and where they cross in Z the one number they make together is strong orange.</object></div>
+</figure>
+<p class="para">All these sums together are a matrix again, <span class="inlineequation"><math><mi>Z</mi></math></span>, a
+      row for each point and a column for each neuron. <span id="matrices-rows-indexterm-3" class="indexterm"></span>The computation that
+      forms it from <span class="inlineequation"><math><mi>X</mi></math></span> and <span class="inlineequation"><math><mi>W</mi></math></span> is called the
+      <em class="emphasis">matrix product</em> and is written like a
+      multiplication:</p>
+<figure class="informalequation">
+<div class="math"><math display="block"><mi>Z</mi><mo>=</mo><mi>X</mi><mi>W</mi><mo>+</mo><mi>b</mi><mspace width="2em"></mspace><mi>H</mi><mo>=</mo><mi>tanh</mi><mo>⁡</mo><mrow><mo stretchy="false">(</mo><mi>Z</mi><mo stretchy="false">)</mo></mrow></math></div>
+</figure>
+<p class="para"><span id="matrices-rows-indexterm-4" class="indexterm"></span>The bias is added to every row, and tanh acts on each number by
       itself. Every further layer is the same line again, with
-      <math
-><mi
->H</mi
-></math
-> instead of <math
-><mi
->X</mi
-></math
-> as its input. The whole forward
-      computation of our network is three such lines.</p
-><aside
-class="tryit"
-><p
-class="note-title"
->Try it</p
-><p
-><a
-href="../play/matmul/#lang=en"
->Watch the matrix product as an animation.</a
->
-        For a small example, <math
-><mi
->X</mi
-></math
-> with three rows and <math
-><mi
->W</mi
-></math
->
-        with three columns, one number of <math
-><mi
->Z</mi
-></math
-> appears after the
-        other: row <math
-><mi
->i</mi
-></math
-> and column <math
-><mi
->j</mi
-></math
-> light up, then the two
+      <span class="inlineequation"><math><mi>H</mi></math></span> instead of <span class="inlineequation"><math><mi>X</mi></math></span> as its input. The whole forward
+      computation of our network is three such lines.</p>
+<aside class="sidebar tryit">
+<p class="para"><span id="matrices-rows-indexterm-5" class="indexterm"></span><a class="link" href="../play/matmul/#lang=en">Watch the matrix product as an animation.</a>
+        For a small example, <span class="inlineequation"><math><mi>X</mi></math></span> with three rows and <span class="inlineequation"><math><mi>W</mi></math></span>
+        with three columns, one number of <span class="inlineequation"><math><mi>Z</mi></math></span> appears after the
+        other: row <span class="inlineequation"><math><mi>i</mi></math></span> and column <span class="inlineequation"><math><mi>j</mi></math></span> light up, then the two
         pairs of numbers that are multiplied, and below them the calculation
-        runs along. With <span
-class="gui"
->One step</span
-> you can work it out
-        with it at your own pace.</p
-></aside
-><p
->What do we gain by this? The computation is exactly the same:
+        runs along. With <span class="guilabel">One step</span> you can work it out
+        with it at your own pace.</p>
+</aside>
+<p class="para">What do we gain by this? The computation is exactly the same:
       the same multiplications and additions in the same order, and the
       program of this chapter arrives number for number at the field's
       result. Gained are three things. The program becomes clearer: the
@@ -712,504 +95,57 @@ class="gui"
       neurons none of this shows yet, the matrices are tiny. And it
       prepares the next chapter: a program that forms derivatives by
       itself then needs a rule for a handful of matrix operations instead
-      of for every single multiplication.</p
-></section
-><section
-id="matrices-backprop"
-><h2
-><a
-class="header"
-href="#matrices-backprop"
->Backpropagation with Matrices</a
-></h2
-><p
->Backwards it works the same way. In chapter 2 every neuron had,
+      of for every single multiplication.</p>
+</section>
+<section id="matrices-backprop" class="section">
+<h2 class="title"><span class="label">3.2. </span>Backpropagation with Matrices</h2>
+<p class="para"><span id="matrices-backprop-indexterm-1" class="indexterm"></span>Backwards it works the same way. <span id="matrices-backprop-indexterm-2" class="indexterm"></span>In chapter 2 every neuron had,
       for every point, its share of the error, the error after its sum.
       Write these shares one under the other as well, a row for each point
-      and a column for each neuron, and they make a matrix <math
-><mi
->D</mi
-></math
-> the
-      size of <math
-><mi
->Z</mi
-></math
->: <math
-><msub
-><mi
->d</mi
-><mrow
-><mi
->i</mi
-><mi
->j</mi
-></mrow
-></msub
-></math
-> is neuron <math
-><mi
->j</mi
-></math
->'s share of the
-      error for point <math
-><mi
->i</mi
-></math
->. For the output it is a single column,
-      row by row the familiar <math
-><mrow
-><mo
-stretchy="false"
->(</mo
-><mi
->a</mi
-><mo
->−</mo
-><mi
->t</mi
-><mo
-stretchy="false"
->)</mo
-></mrow
-><mrow
-><mo
-stretchy="false"
->(</mo
-><mn
->1</mn
-><mo
->−</mo
-><msup
-><mi
->a</mi
-><mn
->2</mn
-></msup
-><mo
-stretchy="false"
->)</mo
-></mrow
-></math
->.</p
-><p
->One layer further forward, neuron <math
-><mi
->k</mi
-></math
-> gets its share
+      and a column for each neuron, and they make a matrix <span class="inlineequation"><math><mi>D</mi></math></span> the
+      size of <span class="inlineequation"><math><mi>Z</mi></math></span>: <span class="inlineequation"><math><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></math></span> is neuron <span class="inlineequation"><math><mi>j</mi></math></span>'s share of the
+      error for point <span class="inlineequation"><math><mi>i</mi></math></span>. For the output it is a single column,
+      row by row the familiar <span class="inlineequation"><math><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>a</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow></math></span>.</p>
+<p class="para">One layer further forward, neuron <span class="inlineequation"><math><mi>k</mi></math></span> gets its share
       through all the weights with which the neurons of the layer behind
-      read its answer, and through its own tanh:</p
-><div
-class="equation"
-><math
-display="block"
-><msub
-><mrow
-><mi
->d</mi
-><mo
->′</mo
-></mrow
-><mrow
-><mi
->i</mi
-><mi
->k</mi
-></mrow
-></msub
-><mo
->=</mo
-><mrow
-><mo
-stretchy="false"
->(</mo
-><msub
-><mo
->∑</mo
-><mrow
-><mi
->j</mi
-></mrow
-></msub
-><msub
-><mi
->d</mi
-><mrow
-><mi
->i</mi
-><mi
->j</mi
-></mrow
-></msub
-><msub
-><mi
->w</mi
-><mrow
-><mi
->k</mi
-><mi
->j</mi
-></mrow
-></msub
-><mo
-stretchy="false"
->)</mo
-></mrow
-><mrow
-><mo
-stretchy="false"
->(</mo
-><mn
->1</mn
-><mo
->−</mo
-><msubsup
-><mi
->h</mi
-><mrow
-><mi
->i</mi
-><mi
->k</mi
-></mrow
-><mn
->2</mn
-></msubsup
-><mo
-stretchy="false"
->)</mo
-></mrow
-></math
-></div
-><p
->With a single output the sum has one term, and that is the
-      <math
-><mi
->d</mi
-><msub
-><mi
->v</mi
-><mrow
-><mi
->j</mi
-></mrow
-></msub
-></math
-> of chapter 2. The sum itself is a matrix product again: row
-      <math
-><mi
->i</mi
-></math
-> of <math
-><mi
->D</mi
-></math
-> with row <math
-><mi
->k</mi
-></math
-> of <math
-><mi
->W</mi
-></math
->.
-      To make that a row times a column, <math
-><mi
->W</mi
-></math
-> is mirrored, its rows
-      becoming columns; that is called the <em
->transpose</em
->
-      <math
-><msup
-><mi
->W</mi
-><mi
->T</mi
-></msup
-></math
->. The tanh acts on each number on its own,
-      number times number at the same place, written <math
-><mo
->⊙</mo
-></math
->:</p
-><div
-class="equation"
-><math
-display="block"
-><mi
->D</mi
-><mo
->′</mo
-><mo
->=</mo
-><mrow
-><mo
-stretchy="false"
->(</mo
-><mi
->D</mi
-><msup
-><mi
->W</mi
-><mi
->T</mi
-></msup
-><mo
-stretchy="false"
->)</mo
-></mrow
-><mo
->⊙</mo
-><mrow
-><mo
-stretchy="false"
->(</mo
-><mn
->1</mn
-><mo
->−</mo
-><msup
-><mi
->H</mi
-><mn
->2</mn
-></msup
-><mo
-stretchy="false"
->)</mo
-></mrow
-></math
-></div
-><p
->What remains are the derivatives of the weights. In chapter 2
-      every point added to weight <math
-><msub
-><mi
->v</mi
-><mrow
-><mi
->j</mi
-></mrow
-></msub
-></math
-> the product <math
-><mi
->d</mi
-><msub
-><mi
->h</mi
-><mrow
-><mi
->j</mi
-></mrow
-></msub
-></math
->: the answer
+      read its answer, and through its own tanh:</p>
+<figure class="informalequation">
+<div class="math"><math display="block"><msub><mrow><mi>d</mi><mo>′</mo></mrow><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>=</mo><mrow><mo stretchy="false">(</mo><msub><mo>∑</mo><mrow><mi>j</mi></mrow></msub><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>w</mi><mrow><mi>k</mi><mi>j</mi></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msubsup><mi>h</mi><mrow><mi>i</mi><mi>k</mi></mrow><mn>2</mn></msubsup><mo stretchy="false">)</mo></mrow></math></div>
+</figure>
+<p class="para">With a single output the sum has one term, and that is the
+      <span class="inlineequation"><math><mi>d</mi><msub><mi>v</mi><mrow><mi>j</mi></mrow></msub></math></span> of chapter 2. The sum itself is a matrix product again: row
+      <span class="inlineequation"><math><mi>i</mi></math></span> of <span class="inlineequation"><math><mi>D</mi></math></span> with row <span class="inlineequation"><math><mi>k</mi></math></span> of <span class="inlineequation"><math><mi>W</mi></math></span>.
+      To make that a row times a column, <span class="inlineequation"><math><mi>W</mi></math></span> is mirrored, <span id="matrices-backprop-indexterm-3" class="indexterm"></span>its rows
+      becoming columns; that is called the <em class="emphasis">transpose</em>
+      <span class="inlineequation"><math><msup><mi>W</mi><mi>T</mi></msup></math></span>. The tanh acts on each number on its own,
+      number times number at the same place, written <span class="inlineequation"><math><mo>⊙</mo></math></span>:</p>
+<figure class="informalequation">
+<div class="math"><math display="block"><mi>D</mi><mo>′</mo><mo>=</mo><mrow><mo stretchy="false">(</mo><mi>D</mi><msup><mi>W</mi><mi>T</mi></msup><mo stretchy="false">)</mo></mrow><mo>⊙</mo><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>H</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow></math></div>
+</figure>
+<p class="para"><span id="matrices-backprop-indexterm-4" class="indexterm"></span>What remains are the derivatives of the weights. In chapter 2
+      every point added to weight <span class="inlineequation"><math><msub><mi>v</mi><mrow><mi>j</mi></mrow></msub></math></span> the product <span class="inlineequation"><math><mi>d</mi><msub><mi>h</mi><mrow><mi>j</mi></mrow></msub></math></span>: the answer
       the weight reads, times the share of the neuron that reads it. Added
       up over all points and divided by their number, that was the
-      derivative. For <math
-><msub
-><mi
->w</mi
-><mrow
-><mi
->k</mi
-><mi
->j</mi
-></mrow
-></msub
-></math
-> it is the same, point <math
-><mi
->i</mi
-></math
-> adds
-      <math
-><msub
-><mi
->h</mi
-><mrow
-><mi
->i</mi
-><mi
->k</mi
-></mrow
-></msub
-><msub
-><mi
->d</mi
-><mrow
-><mi
->i</mi
-><mi
->j</mi
-></mrow
-></msub
-></math
->, and the sum over all points is row <math
-><mi
->k</mi
-></math
-> of
-      <math
-><msup
-><mi
->H</mi
-><mi
->T</mi
-></msup
-></math
-> times column <math
-><mi
->j</mi
-></math
-> of <math
-><mi
->D</mi
-></math
->:</p
-><div
-class="equation"
-><math
-display="block"
-><msub
-><mo
->∑</mo
-><mrow
-><mi
->i</mi
-></mrow
-></msub
-><msub
-><mi
->h</mi
-><mrow
-><mi
->i</mi
-><mi
->k</mi
-></mrow
-></msub
-><msub
-><mi
->d</mi
-><mrow
-><mi
->i</mi
-><mi
->j</mi
-></mrow
-></msub
-><mo
->=</mo
-><msub
-><mrow
-><mo
-stretchy="false"
->(</mo
-><msup
-><mi
->H</mi
-><mi
->T</mi
-></msup
-><mi
->D</mi
-><mo
-stretchy="false"
->)</mo
-></mrow
-><mrow
-><mi
->k</mi
-><mi
->j</mi
-></mrow
-></msub
-></math
-></div
-><p
->All these sums together are the matrix product <math
-><msup
-><mi
->H</mi
-><mi
->T</mi
-></msup
-><mi
->D</mi
-></math
->,
-      the size of <math
-><mi
->W</mi
-></math
->, one number for each weight. The bias reads
+      derivative. For <span class="inlineequation"><math><msub><mi>w</mi><mrow><mi>k</mi><mi>j</mi></mrow></msub></math></span> it is the same, point <span class="inlineequation"><math><mi>i</mi></math></span> adds
+      <span class="inlineequation"><math><msub><mi>h</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></math></span>, and the sum over all points is row <span class="inlineequation"><math><mi>k</mi></math></span> of
+      <span class="inlineequation"><math><msup><mi>H</mi><mi>T</mi></msup></math></span> times column <span class="inlineequation"><math><mi>j</mi></math></span> of <span class="inlineequation"><math><mi>D</mi></math></span>:</p>
+<figure class="informalequation">
+<div class="math"><math display="block"><msub><mo>∑</mo><mrow><mi>i</mi></mrow></msub><msub><mi>h</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><msub><mi>d</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mrow><mo stretchy="false">(</mo><msup><mi>H</mi><mi>T</mi></msup><mi>D</mi><mo stretchy="false">)</mo></mrow><mrow><mi>k</mi><mi>j</mi></mrow></msub></math></div>
+</figure>
+<p class="para">All these sums together are the matrix product <span class="inlineequation"><math><msup><mi>H</mi><mi>T</mi></msup><mi>D</mi></math></span>,
+      the size of <span class="inlineequation"><math><mi>W</mi></math></span>, one number for each weight. The bias reads
       a 1 instead of an answer, so its sums are simply the column sums of
-      <math
-><mi
->D</mi
-></math
->. With that a whole learning step is written in
-      matrices: forwards, each layer's <math
-><mi
->Z</mi
-></math
-> and <math
-><mi
->H</mi
-></math
->;
-      backwards, each layer's <math
-><mi
->D</mi
-></math
->, from it <math
-><msup
-><mi
->H</mi
-><mi
->T</mi
-></msup
-><mi
->D</mi
-></math
-> and the
+      <span class="inlineequation"><math><mi>D</mi></math></span>. <span id="matrices-backprop-indexterm-5" class="indexterm"></span>With that a whole learning step is written in
+      matrices: forwards, each layer's <span class="inlineequation"><math><mi>Z</mi></math></span> and <span class="inlineequation"><math><mi>H</mi></math></span>;
+      backwards, each layer's <span class="inlineequation"><math><mi>D</mi></math></span>, from it <span class="inlineequation"><math><msup><mi>H</mi><mi>T</mi></msup><mi>D</mi></math></span> and the
       column sums; and then every weight is decreased by its derivative as
       before, divided by the number of points and times the learning
-      rate.</p
-><p
->In the program of this chapter each of these formulas is a
-      function. <code
->back</code
-> makes from the <math
-><mi
->D</mi
-></math
-> of a layer, its weights <math
-><mi
->W</mi
-></math
->
-      and the answers <math
-><mi
->H</mi
-></math
-> of the layer before it that layer's <math
-><mi
->D</mi
-><mo
->′</mo
-></math
->:</p
-><pre
-class="listing fragment"
-><code
->function back(D: Matrix, W: Matrix, H: Matrix) returns Matrix
+      rate.</p>
+<p class="para"><span id="matrices-backprop-indexterm-6" class="indexterm"></span>In the program of this chapter each of these formulas is a
+      function. <code class="literal">back</code> makes from the <span class="inlineequation"><math><mi>D</mi></math></span> of a layer, its weights <span class="inlineequation"><math><mi>W</mi></math></span>
+      and the answers <span class="inlineequation"><math><mi>H</mi></math></span> of the layer before it that layer's <span class="inlineequation"><math><mi>D</mi><mo>′</mo></math></span>:</p>
+<pre class="programlisting fragment">
+<code>function back(D: Matrix, W: Matrix, H: Matrix) returns Matrix
 {
     var below zeros(D.rows, W.rows)
     for i in D.rows
@@ -1230,110 +166,21 @@ class="listing fragment"
         }
     }
     below
-}</code
-></pre
-><p
->The outer loop goes over the points <math
-><mi
->i</mi
-></math
->, the middle one over
-      the neurons <math
-><mi
->k</mi
-></math
-> of the layer before, the inner one makes the sum over
-      <math
-><mi
->j</mi
-></math
->. In doing so it reads row <math
-><mi
->k</mi
-></math
-> of <math
-><mi
->W</mi
-></math
->, and that is column <math
-><mi
->k</mi
-></math
-> of
-      <math
-><msup
-><mi
->W</mi
-><mi
->T</mi
-></msup
-></math
->: the transpose is never written down, it is enough to read <math
-><mi
->W</mi
-></math
->
-      the other way round. And the <math
-><mo
->⊙</mo
-></math
-> is the multiplication in
-      <code
->below.put</code
->, each sum times the slope of its own tanh.</p
-><p
-><code
->weight_grad</code
-> is the matrix product <math
-><msup
-><mi
->H</mi
-><mi
->T</mi
-></msup
-><mi
->D</mi
-></math
-> in the same
-      pattern; here too <math
-><msup
-><mi
->H</mi
-><mi
->T</mi
-></msup
-></math
-> is never written down, the inner loop reads
-      column <math
-><mi
->k</mi
-></math
-> of <math
-><mi
->H</mi
-></math
->. <code
->bias_grad</code
-> adds up the columns of <math
-><mi
->D</mi
-></math
->,
-      <code
->out_share</code
-> makes the <math
-><mi
->D</mi
-></math
-> of the output, and <code
->descend</code
->
-      decreases every number of a matrix by its derivative. That makes the
-      whole learning step:</p
-><pre
-class="listing fragment"
-><code
->procedure step(mutable net: Net, X: Matrix, T: Matrix, rate: f64)
+}</code></pre>
+<p class="para">The outer loop goes over the points <span class="inlineequation"><math><mi>i</mi></math></span>, the middle one over
+      the neurons <span class="inlineequation"><math><mi>k</mi></math></span> of the layer before, the inner one makes the sum over
+      <span class="inlineequation"><math><mi>j</mi></math></span>. In doing so it reads row <span class="inlineequation"><math><mi>k</mi></math></span> of <span class="inlineequation"><math><mi>W</mi></math></span>, and that is column <span class="inlineequation"><math><mi>k</mi></math></span> of
+      <span class="inlineequation"><math><msup><mi>W</mi><mi>T</mi></msup></math></span>: the transpose is never written down, it is enough to read <span class="inlineequation"><math><mi>W</mi></math></span>
+      the other way round. And the <span class="inlineequation"><math><mo>⊙</mo></math></span> is the multiplication in
+      <code class="literal">below.put</code>, each sum times the slope of its own tanh.</p>
+<p class="para"><span id="matrices-backprop-indexterm-7" class="indexterm"></span><span id="matrices-backprop-indexterm-8" class="indexterm"></span><span id="matrices-backprop-indexterm-9" class="indexterm"></span><code class="literal">weight_grad</code> is the matrix product <span class="inlineequation"><math><msup><mi>H</mi><mi>T</mi></msup><mi>D</mi></math></span> in the same
+      pattern; here too <span class="inlineequation"><math><msup><mi>H</mi><mi>T</mi></msup></math></span> is never written down, the inner loop reads
+      column <span class="inlineequation"><math><mi>k</mi></math></span> of <span class="inlineequation"><math><mi>H</mi></math></span>. <code class="literal">bias_grad</code> adds up the columns of <span class="inlineequation"><math><mi>D</mi></math></span>,
+      <code class="literal">out_share</code> makes the <span class="inlineequation"><math><mi>D</mi></math></span> of the output, and <code class="literal">descend</code>
+      decreases every number of a matrix by its derivative. <span id="matrices-backprop-indexterm-10" class="indexterm"></span>That makes the
+      whole learning step:</p>
+<pre class="programlisting fragment">
+<code>procedure step(mutable net: Net, X: Matrix, T: Matrix, rate: f64)
 {
     ; forward, layer by layer
     let H1 layer(X, net.W1, net.b1)
@@ -1350,81 +197,23 @@ class="listing fragment"
     descend(net.b2, bias_grad(D2), rate, X.rows)
     descend(net.W1, weight_grad(X, D1), rate, X.rows)
     descend(net.b1, bias_grad(D1), rate, X.rows)
-}</code
-></pre
-><p
->At the top the three lines forward, below them the three
-      backward, from the output to the input, because each <math
-><mi
->D</mi
-></math
-> comes from
-      the <math
-><mi
->D</mi
-></math
-> of the layer behind it. Only when all the <math
-><mi
->D</mi
-></math
-> are there do
-      the weights change: <code
->back</code
-> needs the old ones. The points appear
-      in these lines only as <code
->X.rows</code
->, their number, which
-      <code
->descend</code
-> divides by. The whole program is <a
-href="https://github.com/rschleitzer/Scaly/blob/master/docs/ml/prog/circle.scaly"
->on
-      GitHub</a
->.</p
-></section
-><section
-id="matrices-memory"
-><h2
-><a
-class="header"
-href="#matrices-memory"
->Where the Numbers Live</a
-></h2
-><p
->In the program a matrix is a record of its two sizes and a
-      <code
->Vector[f64]</code
-> with its numbers, row after row. Rows and columns
-      count from 0 there, and the number in row <math
-><mi
->i</mi
-></math
-> and column <math
-><mi
->j</mi
-></math
-> is at
-      place <math
-><mi
->i</mi
-><mo
->·</mo
-><mi
->n</mi
-><mo
->+</mo
-><mi
->j</mi
-></math
-> when the matrix has <math
-><mi
->n</mi
-></math
-> columns:</p
-><pre
-class="listing fragment"
-><code
->define Matrix(rows: int, cols: int, data: Vector[f64])
+}</code></pre>
+<p class="para">At the top the three lines forward, below them the three
+      backward, from the output to the input, because each <span class="inlineequation"><math><mi>D</mi></math></span> comes from
+      the <span class="inlineequation"><math><mi>D</mi></math></span> of the layer behind it. Only when all the <span class="inlineequation"><math><mi>D</mi></math></span> are there do
+      the weights change: <code class="literal">back</code> needs the old ones. The points appear
+      in these lines only as <code class="literal">X.rows</code>, their number, which
+      <code class="literal">descend</code> divides by. <span id="matrices-backprop-indexterm-11" class="indexterm"></span>The whole program is <a class="link" href="https://github.com/rschleitzer/Scaly/blob/master/docs/ml/prog/circle.scaly">on
+      GitHub</a>.</p>
+</section>
+<section id="matrices-memory" class="section">
+<h2 class="title"><span class="label">3.3. </span>Where the Numbers Live</h2>
+<p class="para"><span id="matrices-memory-indexterm-1" class="indexterm"></span>In the program a matrix is a record of its two sizes and a
+      <code class="literal">Vector[f64]</code> with its numbers, row after row. Rows and columns
+      count from 0 there, and the number in row <span class="inlineequation"><math><mi>i</mi></math></span> and column <span class="inlineequation"><math><mi>j</mi></math></span> is at
+      place <span class="inlineequation"><math><mi>i</mi><mo>·</mo><mi>n</mi><mo>+</mo><mi>j</mi></math></span> when the matrix has <span class="inlineequation"><math><mi>n</mi></math></span> columns:</p>
+<pre class="programlisting fragment">
+<code>define Matrix(rows: int, cols: int, data: Vector[f64])
 {
     function at(this, i: int, j: int) returns f64
         this.data[i * this.cols + j]
@@ -1439,121 +228,58 @@ function zeros(rows: int, cols: int) returns Matrix
     for k in rows * cols
         data.put(k, 0.0)
     Matrix(rows, cols, data)
-}</code
-></pre
-><p
-><code
->zeros</code
-> makes a matrix in which every number is 0. The
-      <code
->#</code
-> after the type says where its numbers live; more on that in
-      a moment.</p
-><p
->A learning step makes quite a few such matrices: forward the
-      answers of the three layers, backward the three <math
-><mi
->D</mi
-></math
->, and the
+}</code></pre>
+<p class="para"><span id="matrices-memory-indexterm-2" class="indexterm"></span><span id="matrices-memory-indexterm-3" class="indexterm"></span><code class="literal">zeros</code> makes a matrix in which every number is 0. The
+      <code class="literal">#</code> after the type says where its numbers live; more on that in
+      a moment.</p>
+<p class="para">A learning step makes quite a few such matrices: forward the
+      answers of the three layers, backward the three <span class="inlineequation"><math><mi>D</mi></math></span>, and the
       derivatives of the weights. Together that is a good 2800 numbers or
       22 KB a step, 1.1 GB for 50,000 steps. Only one step of it is ever
       needed: once the weights have changed, everything else is out of
-      date.</p
-><p
->Other languages clear such intermediate values away with a
-      <em
->garbage collector</em
->, which looks from time to
+      date.</p>
+<p class="para"><span id="matrices-memory-indexterm-4" class="indexterm"></span>Other languages clear such intermediate values away with a
+      <em class="emphasis">garbage collector</em>, which looks from time to
       time at what the program can still reach; in C you give each one
-      back with <code
->free</code
->. Scaly does neither. What a call makes lives on
+      back with <code class="literal">free</code>. Scaly does neither. <span id="matrices-memory-indexterm-5" class="indexterm"></span>What a call makes lives on
       a memory page of that call, and when it returns, the whole page is
       freed at once. What it returns must outlive that, so it makes it
-      right away on its caller's page. That is the <code
->#</code
-> in
-      <code
->zeros</code
->. That <code
->layer</code
->, <code
->back</code
-> and the other functions
-      return their result from <code
->zeros</code
->, the compiler sees by itself,
+      right away on its caller's page. That is the <code class="literal">#</code> in
+      <code class="literal">zeros</code>. That <code class="literal">layer</code>, <code class="literal">back</code> and the other functions
+      return their result from <code class="literal">zeros</code>, the compiler sees by itself,
       and it hands the page on. So all the matrices of a learning step
-      live on the page of <code
->step</code
->, and that is freed when <code
->step</code
->
+      live on the page of <code class="literal">step</code>, and that is freed when <code class="literal">step</code>
       returns. Only the weights stay: the main program made them, and
-      <code
->descend</code
-> writes into them.</p
-><p
->Measured, the program needs at most 2.08 MB of memory with 500
+      <code class="literal">descend</code> writes into them.</p>
+<p class="para"><span id="matrices-memory-indexterm-6" class="indexterm"></span>Measured, the program needs at most 2.08 MB of memory with 500
       steps, and just as much with 50,000 steps. The learning steps come
-      and go, and the memory does not grow with them.</p
-><p
->There is one trap. The main program has a page too, and it lives
+      and go, and the memory does not grow with them.</p>
+<p class="para">There is one trap. The main program has a page too, and it lives
       until the end. Write the output of the losses straight into the main
       loop, and the answers it computes for it lie on that page and stay:
       after 50,000 steps, with an output every 100 steps, that is 18.7 MB.
       So the output is a procedure of its own, and what comes about in it
-      goes with it:</p
-><pre
-class="listing fragment"
-><code
->procedure report(step: int, net: Net, X: Matrix, T: Matrix,
+      goes with it:</p>
+<pre class="programlisting fragment">
+<code>procedure report(step: int, net: Net, X: Matrix, T: Matrix,
                  TX: Matrix, TT: Matrix)
 {
     let train loss(answer(net, X), T)
     let test loss(answer(net, TX), TT)
     print "step `step` train `train` test `test`"
-}</code
-></pre
-></section
-><section
-id="matrices-fast"
-><h2
-><a
-class="header"
-href="#matrices-fast"
->Fast</a
-></h2
-><p
->That leaves the question of how fast all this is. For our circle
-      it is hardly worth asking: built with <code
-class="command"
->scaly build
-      --release</code
->, the program takes a hundredth of a second for its
-      500 learning steps. With images it is another matter; the handwritten
-      digits of MNIST are 60,000 images of 784 points each. How the time
-      grows with the size shows in the matrix product on its own, <math
-><mi
->C</mi
-><mo
->=</mo
-><mi
->A</mi
-><mi
->B</mi
-></math
-> for
-      two square matrices of <math
-><mi
->n</mi
-></math
-> rows and columns:</p
-><pre
-class="listing fragment"
-><code
->function product(A: Vector[f32], B: Vector[f32], n: int) returns Vector[f32]
+}</code></pre>
+</section>
+<section id="matrices-fast" class="section">
+<h2 class="title"><span class="label">3.4. </span>Fast</h2>
+<p class="para"><span id="matrices-fast-indexterm-1" class="indexterm"></span>That leaves the question of how fast all this is. For our circle
+      it is hardly worth asking: built with <b class="command">scaly build
+      --release</b>, the program takes a hundredth of a second for its
+      500 learning steps. With images it is another matter; <span id="matrices-fast-indexterm-2" class="indexterm"></span>the handwritten
+      digits of MNIST are 60,000 images of 784 points each. <span id="matrices-fast-indexterm-3" class="indexterm"></span><span id="matrices-fast-indexterm-4" class="indexterm"></span>How the time
+      grows with the size shows in the matrix product on its own, <span class="inlineequation"><math><mi>C</mi><mo>=</mo><mi>A</mi><mi>B</mi></math></span> for
+      two square matrices of <span class="inlineequation"><math><mi>n</mi></math></span> rows and columns:</p>
+<pre class="programlisting fragment">
+<code>function product(A: Vector[f32], B: Vector[f32], n: int) returns Vector[f32]
 {
     var C Vector[f32]#((n * n) as size_t)
     for t in n * n
@@ -1571,216 +297,93 @@ class="listing fragment"
         C.put(t as size_t, s)
     }
     C
-}</code
-></pre
-><p
->A round of the loop makes one number of <math
-><mi
->C</mi
-></math
->, row <math
-><mi
->i</mi
-></math
-> of <math
-><mi
->A</mi
-></math
->
-      times column <math
-><mi
->j</mi
-></math
-> of <math
-><mi
->B</mi
-></math
->. Here the matrices are just their
-      <code
->Vector</code
->, row after row, and their numbers are <code
->f32</code
-> instead
-      of <code
->f64</code
->: they take half the memory, and that is how a graphics
-      card computes. The time for one product, measured on a MacBook Pro
+}</code></pre>
+<p class="para">A round of the loop makes one number of <span class="inlineequation"><math><mi>C</mi></math></span>, row <span class="inlineequation"><math><mi>i</mi></math></span> of <span class="inlineequation"><math><mi>A</mi></math></span>
+      times column <span class="inlineequation"><math><mi>j</mi></math></span> of <span class="inlineequation"><math><mi>B</mi></math></span>. <span id="matrices-fast-indexterm-5" class="indexterm"></span>Here the matrices are just their
+      <code class="literal">Vector</code>, row after row, and their numbers are <code class="literal">f32</code> instead
+      of <code class="literal">f64</code>: they take half the memory, and that is how a graphics
+      card computes. <span id="matrices-fast-indexterm-6" class="indexterm"></span><span id="matrices-fast-indexterm-7" class="indexterm"></span>The time for one product, measured on a MacBook Pro
       with an M1 Pro, with one core, with all ten, on the graphics card,
-      and as Scaly decides by itself:</p
-><div
-class="table-wrap"
-><table
-><thead
-><tr
-><th
->n</th
-><th
->one core</th
-><th
->all cores</th
-><th
->card</th
-><th
->Scaly decides</th
-></tr
-></thead
-><tbody
-><tr
-><td
->64</td
-><td
->0.18 ms</td
-><td
->0.10 ms</td
-><td
->0.33 ms</td
-><td
->0.12 ms</td
-></tr
-><tr
-><td
->128</td
-><td
->1.7 ms</td
-><td
->0.29 ms</td
-><td
->0.43 ms</td
-><td
->0.33 ms</td
-></tr
-><tr
-><td
->256</td
-><td
->15.6 ms</td
-><td
->2.0 ms</td
-><td
->1.06 ms</td
-><td
->1.7 ms</td
-></tr
-><tr
-><td
->512</td
-><td
->127 ms</td
-><td
->17.9 ms</td
-><td
->5.0 ms</td
-><td
->5.0 ms</td
-></tr
-><tr
-><td
->1024</td
-><td
->1.08 s</td
-><td
->0.20 s</td
-><td
->35 ms</td
-><td
->35 ms</td
-></tr
-><tr
-><td
->2048</td
-><td
->25.4 s</td
-><td
->8.0 s</td
-><td
->0.27 s</td
-><td
->0.27 s</td
-></tr
-></tbody
-></table
-></div
-><p
->With one core the time grows like <math
-><msup
-><mi
->n</mi
-><mn
->3</mn
-></msup
-></math
->: twice the size is eight
+      and as Scaly decides by itself:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">n</th>
+<th class="entry" scope="col">one core</th>
+<th class="entry" scope="col">all cores</th>
+<th class="entry" scope="col">card</th>
+<th class="entry" scope="col">Scaly decides</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">64</td>
+<td class="entry">0.18 ms</td>
+<td class="entry">0.10 ms</td>
+<td class="entry">0.33 ms</td>
+<td class="entry">0.12 ms</td>
+</tr>
+<tr class="row"><td class="entry">128</td>
+<td class="entry">1.7 ms</td>
+<td class="entry">0.29 ms</td>
+<td class="entry">0.43 ms</td>
+<td class="entry">0.33 ms</td>
+</tr>
+<tr class="row"><td class="entry">256</td>
+<td class="entry">15.6 ms</td>
+<td class="entry">2.0 ms</td>
+<td class="entry">1.06 ms</td>
+<td class="entry">1.7 ms</td>
+</tr>
+<tr class="row"><td class="entry">512</td>
+<td class="entry">127 ms</td>
+<td class="entry">17.9 ms</td>
+<td class="entry">5.0 ms</td>
+<td class="entry">5.0 ms</td>
+</tr>
+<tr class="row"><td class="entry">1024</td>
+<td class="entry">1.08 s</td>
+<td class="entry">0.20 s</td>
+<td class="entry">35 ms</td>
+<td class="entry">35 ms</td>
+</tr>
+<tr class="row"><td class="entry">2048</td>
+<td class="entry">25.4 s</td>
+<td class="entry">8.0 s</td>
+<td class="entry">0.27 s</td>
+<td class="entry">0.27 s</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">With one core the time grows like <span class="inlineequation"><math><msup><mi>n</mi><mn>3</mn></msup></math></span>: twice the size is eight
       times the work. Only from 1024 to 2048 it takes about 24 times as long. The
-      numbers of a column of <math
-><mi
->B</mi
-></math
-> lie far apart in memory, each <math
-><mi
->n</mi
-></math
-> places
-      after the one before, and at 2048 they no longer fit into the
+      numbers of a column of <span class="inlineequation"><math><mi>B</mi></math></span> lie far apart in memory, each <span class="inlineequation"><math><mi>n</mi></math></span> places
+      after the one before, and at 2048 <span id="matrices-fast-indexterm-8" class="indexterm"></span>they no longer fit into the
       processor's fast intermediate memory, the cache; it then mostly waits
       for memory. All cores together are faster from 64 on, at 1024 a good
       five times. The graphics card overtakes them between 128 and 256, and
-      at 2048 it computes thirty times as fast as all the cores.</p
-><p
->The last column is the one that matters. The program says only
-      <code
->for</code
->; where it goes, Scaly decides while it runs: it measures
+      at 2048 it computes thirty times as fast as all the cores.</p>
+<p class="para"><span id="matrices-fast-indexterm-9" class="indexterm"></span>The last column is the one that matters. The program says only
+      <code class="literal">for</code>; where it goes, Scaly decides while it runs: it measures
       what a round costs and hands the loop to the cores or to the card
       where that pays. It makes the faster choice; only at 256, where cores
       and card are close, it switches between the two and ends up in
       between. And
       everywhere the result is the same, bit for bit: the card adds up every
-      sum in the same order as the processor.</p
-><p
->The loops of our circle program are of the same kind. Each round
+      sum in the same order as the processor.</p>
+<p class="para"><span id="matrices-fast-indexterm-10" class="indexterm"></span><span id="matrices-fast-indexterm-11" class="indexterm"></span>The loops of our circle program are of the same kind. Each round
       fills one row of the matrix it writes, and so that Scaly sees this,
       the inner loops run up to that matrix's number of columns:
-      <code
->while j &#60; H.cols</code
-> in <code
->layer</code
->. So Scaly spreads all six
+      <code class="literal">while j &#60; H.cols</code> in <code class="literal">layer</code>. So Scaly spreads all six
       loops over the points across the cores by itself as soon as that
-      pays; with 200 points it does not pay yet. The whole measuring
-      program is <a
-href="https://github.com/rschleitzer/Scaly/blob/master/docs/ml/prog/product.scaly"
->on GitHub</a
->.</p
-></section
-></article
-><nav
-class="pager"
-aria-label="Chapters"
-><a
-class="prev"
-rel="prev"
-href="field.htm"
-><span
-class="pager-label"
->Previous</span
-><span
-class="pager-title"
->A First Model</span
-></a
-><a
-class="next"
-rel="next"
-href="tape.htm"
-><span
-class="pager-label"
->Next</span
-><span
-class="pager-title"
->The Tape</span
-></a
-></nav
-></main
-></div
-></body
-></html
->
+      pays; with 200 points it does not pay yet. <span id="matrices-fast-indexterm-12" class="indexterm"></span>The whole measuring
+      program is <a class="link" href="https://github.com/rschleitzer/Scaly/blob/master/docs/ml/prog/product.scaly">on GitHub</a>.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="field.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 2. A First Model</span></a><a rel="next" class="next" href="tape.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 4. The Tape</span></a></nav>
+</footer>
+</body>
+</html>

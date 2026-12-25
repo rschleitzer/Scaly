@@ -1,2535 +1,422 @@
 <!DOCTYPE html>
-<html
-lang="en"
-><head
-><meta
-charset="utf-8"><meta
-name="viewport"
-content="width=device-width, initial-scale=1"><title
->The Scaly Programming Language</title
-><meta
-name="color-scheme"
-content="light dark"><link
-rel="stylesheet"
-href="../fonts/fonts.css"><link
-rel="stylesheet"
-href="book.css"><link
-rel="icon"
-href="../favicon.svg"
-type="image/svg+xml"><link
-rel="icon"
-href="../favicon.ico"
-sizes="16x16 32x32"><link
-rel="apple-touch-icon"
-href="../apple-touch-icon.png"><script
-src="theme.js"
-></script
-><script
-src="words.js"
-defer="defer"
-></script
-><script
-src="searchindex.js"
-defer="defer"
-></script
-><script
-src="runnable.js"
-defer="defer"
-></script
-><script
-src="runnable.js"
-defer="defer"
-></script
-><script
-src="book.js"
-defer="defer"
-></script
-></head
-><body
-><nav
-class="sidebar"
-id="sidebar"
-aria-label="Contents"
-><a
-class="sidebar-title"
-href="index.html"
->The Scaly Programming Language</a
-><ol
-class="toc"
-><li
-class="division"
-><span
-class="division-label"
->Part I</span
->First Steps</li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="introduction.htm"
-><span
-class="num"
->1.</span
->Introduction</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="introduction.htm#intro-overview"
-><span
-class="num"
->1.1</span
->Overview</a
-></li
-><li
-><a
-href="introduction.htm#intro-change"
-><span
-class="num"
->1.2</span
->A Language Still Changing</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="tutorial.htm"
-><span
-class="num"
->2.</span
->Tutorial</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="tutorial.htm#tut-getting-started"
-><span
-class="num"
->2.1</span
->Getting Started</a
-></li
-><li
-><a
-href="tutorial.htm#tut-vscode"
-><span
-class="num"
->2.2</span
->Using Scaly with Visual Studio Code on macOS and Linux</a
-></li
-><li
-><a
-href="tutorial.htm#tut-windows"
-><span
-class="num"
->2.3</span
->Scaly on Windows</a
-></li
-><li
-><a
-href="tutorial.htm#tut-tour"
-><span
-class="num"
->2.4</span
->A Tour of Scaly</a
-></li
-><li
-><a
-href="tutorial.htm#tut-together"
-><span
-class="num"
->2.5</span
->Putting It Together</a
-></li
-></ol
-></li
-><li
-class="division"
-><span
-class="division-label"
->Part II</span
->Scaling</li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-why.htm"
-><span
-class="num"
->3.</span
->Why Scaly Can Scale</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-why.htm#scaling-why-overview"
-><span
-class="num"
->3.1</span
->Two Rounds at Once</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-functions"
-><span
-class="num"
->3.2</span
->Functions Read, Procedures Write</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-mutable"
-><span
-class="num"
->3.3</span
->A Procedure Says What It Writes</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-regions"
-><span
-class="num"
->3.4</span
->Memory That Is Not Shared</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-same"
-><span
-class="num"
->3.5</span
->The Same Program on One Core</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-loops.htm"
-><span
-class="num"
->4.</span
->Loops on All Cores</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-loops.htm#scaling-loops-overview"
-><span
-class="num"
->4.1</span
->A Plain for</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-round"
-><span
-class="num"
->4.2</span
->What a Round May Do</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-order"
-><span
-class="num"
->4.3</span
->What Keeps a Loop in Order</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-reductions"
-><span
-class="num"
->4.4</span
->Sums, Products and the Largest</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-kept"
-><span
-class="num"
->4.5</span
->Values a Round Keeps</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-when"
-><span
-class="num"
->4.6</span
->When the Cores Are Worth It</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-forks.htm"
-><span
-class="num"
->5.</span
->Recursion That Forks</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-forks.htm#scaling-forks-overview"
-><span
-class="num"
->5.1</span
->Two Calls at Once</a
-></li
-><li
-><a
-href="scaling-forks.htm#scaling-forks-shape"
-><span
-class="num"
->5.2</span
->What Forks</a
-></li
-><li
-><a
-href="scaling-forks.htm#scaling-forks-when"
-><span
-class="num"
->5.3</span
->Forks Nobody Waits For</a
-></li
-><li
-><a
-href="scaling-forks.htm#scaling-forks-uneven"
-><span
-class="num"
->5.4</span
->An Uneven Tree</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-lanes.htm"
-><span
-class="num"
->6.</span
->Lanes</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-overview"
-><span
-class="num"
->6.1</span
->Four Numbers in One</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-masks"
-><span
-class="num"
->6.2</span
->Masks</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-memory"
-><span
-class="num"
->6.3</span
->Lanes from Memory</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-mandelbrot"
-><span
-class="num"
->6.4</span
->Mandelbrot, Eight Points at a Time</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-cores"
-><span
-class="num"
->6.5</span
->Lanes and Cores</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-connections.htm"
-><span
-class="num"
->7.</span
->Many Connections</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-connections.htm#scaling-connections-overview"
-><span
-class="num"
->7.1</span
->Waiting Is Not Working</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-server"
-><span
-class="num"
->7.2</span
->A Server</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-colorless"
-><span
-class="num"
->7.3</span
->The Same Calls Everywhere</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-cores"
-><span
-class="num"
->7.4</span
->One Scheduler per Core</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-memory"
-><span
-class="num"
->7.5</span
->A Region per Connection</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-gpu.htm"
-><span
-class="num"
->8.</span
->The Graphics Card</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-overview"
-><span
-class="num"
->8.1</span
->Thousands of Small Cores</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-kernel"
-><span
-class="num"
->8.2</span
->What a Card Can Run</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-exact"
-><span
-class="num"
->8.3</span
->The Same Numbers</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-where"
-><span
-class="num"
->8.4</span
->Where a Loop Runs</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-numbers"
-><span
-class="num"
->8.5</span
->The Numbers a Card Computes</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-machines.htm"
-><span
-class="num"
->9.</span
->More Than One Machine</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-machines.htm#scaling-machines-overview"
-><span
-class="num"
->9.1</span
->Where Memory Ends</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-for"
-><span
-class="num"
->9.2</span
->A for over Machines</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-nodes"
-><span
-class="num"
->9.3</span
->Nodes and Channels</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-messages"
-><span
-class="num"
->9.4</span
->A Message Is a Region</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-build"
-><span
-class="num"
->9.5</span
->One Program, One Build</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-bits"
-><span
-class="num"
->9.6</span
->The Same Bits on Every Processor</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-failure"
-><span
-class="num"
->9.7</span
->When a Node Fails</a
-></li
-></ol
-></li
-><li
-class="division"
-><span
-class="division-label"
->Part III</span
->Language Reference</li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="lexical.htm"
-><span
-class="num"
->10.</span
->Lexical Structure</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="lexical.htm#lex-overview"
-><span
-class="num"
->10.1</span
->Overview</a
-></li
-><li
-><a
-href="lexical.htm#lex-whitespace"
-><span
-class="num"
->10.2</span
->Whitespace and Line Breaks</a
-></li
-><li
-><a
-href="lexical.htm#lex-comments"
-><span
-class="num"
->10.3</span
->Comments</a
-></li
-><li
-><a
-href="lexical.htm#lex-literals"
-><span
-class="num"
->10.4</span
->Literals</a
-></li
-><li
-><a
-href="lexical.htm#lex-operators"
-><span
-class="num"
->10.5</span
->Operators and Special Symbols</a
-></li
-><li
-><a
-href="lexical.htm#lex-identifiers"
-><span
-class="num"
->10.6</span
->Identifiers</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="types.htm"
-><span
-class="num"
->11.</span
->Type System</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="types.htm#types-overview"
-><span
-class="num"
->11.1</span
->Overview</a
-></li
-><li
-><a
-href="types.htm#types-intrinsic"
-><span
-class="num"
->11.2</span
->Intrinsic Types (Future Direction)</a
-></li
-><li
-><a
-href="types.htm#types-aliases"
-><span
-class="num"
->11.3</span
->Type Aliases (Future Direction)</a
-></li
-><li
-><a
-href="types.htm#types-prelude"
-><span
-class="num"
->11.4</span
->Backend Preludes (Future Direction)</a
-></li
-><li
-><a
-href="types.htm#types-literals"
-><span
-class="num"
->11.5</span
->Literal Type Inference</a
-></li
-><li
-><a
-href="types.htm#types-tuples"
-><span
-class="num"
->11.6</span
->Tuples and the Empty Tuple</a
-></li
-><li
-><a
-href="types.htm#types-references"
-><span
-class="num"
->11.7</span
->References</a
-></li
-><li
-><a
-href="types.htm#types-parameters"
-><span
-class="num"
->11.8</span
->Parameter Passing</a
-></li
-><li
-><a
-href="types.htm#types-constructors"
-><span
-class="num"
->11.9</span
->Constructors</a
-></li
-><li
-><a
-href="types.htm#types-closures"
-><span
-class="num"
->11.10</span
->Lambdas and Closures</a
-></li
-><li
-><a
-href="types.htm#types-errors"
-><span
-class="num"
->11.11</span
->Error Handling</a
-></li
-><li
-><a
-href="types.htm#types-unions"
-><span
-class="num"
->11.12</span
->Union Types</a
-></li
-><li
-><a
-href="types.htm#types-generics"
-><span
-class="num"
->11.13</span
->Generics</a
-></li
-><li
-><a
-href="types.htm#types-lifetimes"
-><span
-class="num"
->11.14</span
->Lifetimes and Memory Regions</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="grammar.htm"
-><span
-class="num"
->12.</span
->Grammar</a
-></div
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="definitions.htm"
-><span
-class="num"
->13.</span
->Definitions</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="definitions.htm#def-overview"
-><span
-class="num"
->13.1</span
->Overview</a
-></li
-><li
-><a
-href="definitions.htm#def-functions-operators"
-><span
-class="num"
->13.2</span
->Functions, Procedures, and Operators</a
-></li
-><li
-><a
-href="definitions.htm#category-DEFINITIONS"
-><span
-class="num"
->13.3</span
->Definitions</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="expressions.htm"
-><span
-class="num"
->14.</span
->Expressions</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="expressions.htm#expr-overview"
-><span
-class="num"
->14.1</span
->Overview</a
-></li
-><li
-><a
-href="expressions.htm#category-LITERALS"
-><span
-class="num"
->14.2</span
->Literals</a
-></li
-><li
-><a
-href="expressions.htm#category-OPERATIONS"
-><span
-class="num"
->14.3</span
->Operations</a
-></li
-><li
-><a
-href="expressions.htm#category-TUPLES"
-><span
-class="num"
->14.4</span
->Tuples and Function Values</a
-></li
-><li
-><a
-href="expressions.htm#category-COMPARISON-OPERATORS"
-><span
-class="num"
->14.5</span
->Comparison Operators</a
-></li
-><li
-><a
-href="expressions.htm#category-BOOLEAN-OPERATORS"
-><span
-class="num"
->14.6</span
->Boolean Operators</a
-></li
-><li
-><a
-href="expressions.htm#category-BITWISE-OPERATORS"
-><span
-class="num"
->14.7</span
->Bitwise Operators</a
-></li
-><li
-><a
-href="expressions.htm#category-LAMBDAS"
-><span
-class="num"
->14.8</span
->Lambdas</a
-></li
-><li
-><a
-href="expressions.htm#category-CHOOSE-EXPRESSIONS"
-><span
-class="num"
->14.9</span
->Choose Expressions</a
-></li
-><li
-><a
-href="expressions.htm#category-OPTIONAL-TYPES"
-><span
-class="num"
->14.10</span
->Optional Types</a
-></li
-><li
-><a
-href="expressions.htm#category-VARIANT-CONSTRUCTION"
-><span
-class="num"
->14.11</span
->Variant Construction</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="controlflow.htm"
-><span
-class="num"
->15.</span
->Control Flow</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="controlflow.htm#cf-overview"
-><span
-class="num"
->15.1</span
->Overview</a
-></li
-><li
-><a
-href="controlflow.htm#category-IF-EXPRESSIONS"
-><span
-class="num"
->15.2</span
->If Expressions</a
-></li
-><li
-><a
-href="controlflow.htm#category-WHILE-LOOPS"
-><span
-class="num"
->15.3</span
->While Loops</a
-></li
-><li
-><a
-href="controlflow.htm#category-FOR-LOOPS"
-><span
-class="num"
->15.4</span
->For Loops</a
-></li
-><li
-><a
-href="controlflow.htm#category-BREAK-CONTINUE"
-><span
-class="num"
->15.5</span
->Break and Continue</a
-></li
-><li
-><a
-href="controlflow.htm#category-REPEAT-LOOPS"
-><span
-class="num"
->15.6</span
->Repeat Loops</a
-></li
-><li
-><a
-href="controlflow.htm#category-VAR-SET"
-><span
-class="num"
->15.7</span
->Mutable Variables</a
-></li
-><li
-><a
-href="controlflow.htm#cf-match"
-><span
-class="num"
->15.8</span
->Match</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="modules.htm"
-><span
-class="num"
->16.</span
->Modules and Packages</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="modules.htm#mod-overview"
-><span
-class="num"
->16.1</span
->Overview</a
-></li
-><li
-><a
-href="modules.htm#mod-module"
-><span
-class="num"
->16.2</span
->Modules</a
-></li
-><li
-><a
-href="modules.htm#mod-package"
-><span
-class="num"
->16.3</span
->Packages</a
-></li
-><li
-><a
-href="modules.htm#mod-use"
-><span
-class="num"
->16.4</span
->Imports and Visibility</a
-></li
-></ol
-></li
-><li
-class="division"
->Appendices</li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="tools.htm"
-><span
-class="num"
->A.</span
->The Tools</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="tools.htm#tools-install"
-><span
-class="num"
->A.1</span
->Installation</a
-></li
-><li
-><a
-href="tools.htm#tools-scaly"
-><span
-class="num"
->A.2</span
->scaly</a
-></li
-><li
-><a
-href="tools.htm#tools-scalyc"
-><span
-class="num"
->A.3</span
->scalyc</a
-></li
-><li
-><a
-href="tools.htm#tools-scalyls"
-><span
-class="num"
->A.4</span
->scalyls</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="stdlib.htm"
-><span
-class="num"
->B.</span
->Standard Library and Packages</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="stdlib.htm#stdlib-overview"
-><span
-class="num"
->B.1</span
->The Standard Library</a
-></li
-><li
-><a
-href="stdlib.htm#stdlib-packages"
-><span
-class="num"
->B.2</span
->Packages Beside It</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="appendix-bootstrap.htm"
-><span
-class="num"
->C.</span
->Bootstrap History and the Seed</a
-></div
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="appendix-heritage.htm"
-><span
-class="num"
->D.</span
->On the Shoulders of Giants</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="appendix-heritage.htm#heritage-lexical"
-><span
-class="num"
->D.1</span
->The Text of a Program</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-bindings"
-><span
-class="num"
->D.2</span
->Names and Values</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-control"
-><span
-class="num"
->D.3</span
->Control Flow</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-types"
-><span
-class="num"
->D.4</span
->Types and Definitions</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-memory"
-><span
-class="num"
->D.5</span
->Memory</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-scaling"
-><span
-class="num"
->D.6</span
->Self-Scaling</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-modules"
-><span
-class="num"
->D.7</span
->Modules and Packages</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-cql"
-><span
-class="num"
->D.8</span
->An Unexpected Ancestor</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-own"
-><span
-class="num"
->D.9</span
->And What Is Scaly's Own?</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-implementation"
-><span
-class="num"
->D.10</span
->The Implementation</a
-></li
-></ol
-></li
-></ol
-></nav
-><div
-class="scrim"
-id="scrim"
-></div
-><div
-class="page"
-><header
-class="topbar"
-><div
-class="topbar-tools"
-><button
-id="toggle-sidebar"
-class="icon"
-type="button"
-aria-label="Contents"
-title="Contents"
-><svg
-viewBox="0 0 24 24"
-width="20"
-height="20"
-aria-hidden="true"
-><path
-d="M3 6h18M3 12h18M3 18h18"
-></path
-></svg
-></button
-><button
-id="toggle-theme"
-class="icon"
-type="button"
-aria-label="Theme"
-title="Theme"
-><svg
-viewBox="0 0 24 24"
-width="20"
-height="20"
-aria-hidden="true"
-><path
-d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"
-></path
-></svg
-></button
-><button
-id="toggle-search"
-class="icon"
-type="button"
-aria-label="Search (S)"
-title="Search (S)"
-><svg
-viewBox="0 0 24 24"
-width="20"
-height="20"
-aria-hidden="true"
-><path
-d="M10.5 3a7.5 7.5 0 1 0 4.6 13.4l4.7 4.7 1.4-1.4-4.7-4.7A7.5 7.5 0 0 0 10.5 3zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z"
-></path
-></svg
-></button
-></div
-><a
-class="topbar-title"
-href="index.html"
->The Scaly Programming Language</a
-><nav
-class="topbar-links"
-aria-label="Elsewhere"
-><a
-href="../play/tour.html"
->Tour</a
-><a
-href="scaly-spec.pdf"
->PDF</a
-><a
-href="https://github.com/rschleitzer/Scaly"
->GitHub</a
-><a
-href="../"
->scaly.io</a
-></nav
-></header
-><div
-class="search"
-id="search"
-hidden="hidden"
-><input
-type="search"
-id="search-input"
-placeholder="Search the book"
-aria-label="Search the book"
-autocomplete="off"
-spellcheck="false"><p
-class="search-summary"
-id="search-summary"
-></p
-><ol
-class="search-results"
-id="search-results"
-></ol
-></div
-><main
-class="content"
-id="content"
-><article
-><div
-class="title-page"
-><h1
->The Scaly Programming Language</h1
-><p
-class="lead"
->The language in three parts: a first program, how a program scales, and the reference
-of what a program says and what it means, down to the grammar.</p
-><p
-class="actions"
-><a
-class="button primary"
-href="introduction.htm"
->Start reading</a
-><a
-class="button"
-href="../play/tour.html"
->Take the tour in the browser</a
-><a
-class="button"
-href="scaly-spec.pdf"
->The PDF</a
-></p
-></div
-><h2
-id="contents"
->Contents</h2
-><ol
-class="contents"
-><li
-class="division"
-><span
-class="division-label"
->Part I</span
->First Steps</li
-><li
-><a
-href="introduction.htm"
-><span
-class="num"
->1</span
->Introduction</a
-><ol
-><li
-><a
-href="introduction.htm#intro-overview"
-><span
-class="num"
->1.1</span
->Overview</a
-></li
-><li
-><a
-href="introduction.htm#intro-change"
-><span
-class="num"
->1.2</span
->A Language Still Changing</a
-></li
-></ol
-></li
-><li
-><a
-href="tutorial.htm"
-><span
-class="num"
->2</span
->Tutorial</a
-><ol
-><li
-><a
-href="tutorial.htm#tut-getting-started"
-><span
-class="num"
->2.1</span
->Getting Started</a
-></li
-><li
-><a
-href="tutorial.htm#tut-vscode"
-><span
-class="num"
->2.2</span
->Using Scaly with Visual Studio Code on macOS and Linux</a
-></li
-><li
-><a
-href="tutorial.htm#tut-windows"
-><span
-class="num"
->2.3</span
->Scaly on Windows</a
-></li
-><li
-><a
-href="tutorial.htm#tut-tour"
-><span
-class="num"
->2.4</span
->A Tour of Scaly</a
-></li
-><li
-><a
-href="tutorial.htm#tut-together"
-><span
-class="num"
->2.5</span
->Putting It Together</a
-></li
-></ol
-></li
-><li
-class="division"
-><span
-class="division-label"
->Part II</span
->Scaling</li
-><li
-><a
-href="scaling-why.htm"
-><span
-class="num"
->3</span
->Why Scaly Can Scale</a
-><ol
-><li
-><a
-href="scaling-why.htm#scaling-why-overview"
-><span
-class="num"
->3.1</span
->Two Rounds at Once</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-functions"
-><span
-class="num"
->3.2</span
->Functions Read, Procedures Write</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-mutable"
-><span
-class="num"
->3.3</span
->A Procedure Says What It Writes</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-regions"
-><span
-class="num"
->3.4</span
->Memory That Is Not Shared</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-same"
-><span
-class="num"
->3.5</span
->The Same Program on One Core</a
-></li
-></ol
-></li
-><li
-><a
-href="scaling-loops.htm"
-><span
-class="num"
->4</span
->Loops on All Cores</a
-><ol
-><li
-><a
-href="scaling-loops.htm#scaling-loops-overview"
-><span
-class="num"
->4.1</span
->A Plain for</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-round"
-><span
-class="num"
->4.2</span
->What a Round May Do</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-order"
-><span
-class="num"
->4.3</span
->What Keeps a Loop in Order</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-reductions"
-><span
-class="num"
->4.4</span
->Sums, Products and the Largest</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-kept"
-><span
-class="num"
->4.5</span
->Values a Round Keeps</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-when"
-><span
-class="num"
->4.6</span
->When the Cores Are Worth It</a
-></li
-></ol
-></li
-><li
-><a
-href="scaling-forks.htm"
-><span
-class="num"
->5</span
->Recursion That Forks</a
-><ol
-><li
-><a
-href="scaling-forks.htm#scaling-forks-overview"
-><span
-class="num"
->5.1</span
->Two Calls at Once</a
-></li
-><li
-><a
-href="scaling-forks.htm#scaling-forks-shape"
-><span
-class="num"
->5.2</span
->What Forks</a
-></li
-><li
-><a
-href="scaling-forks.htm#scaling-forks-when"
-><span
-class="num"
->5.3</span
->Forks Nobody Waits For</a
-></li
-><li
-><a
-href="scaling-forks.htm#scaling-forks-uneven"
-><span
-class="num"
->5.4</span
->An Uneven Tree</a
-></li
-></ol
-></li
-><li
-><a
-href="scaling-lanes.htm"
-><span
-class="num"
->6</span
->Lanes</a
-><ol
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-overview"
-><span
-class="num"
->6.1</span
->Four Numbers in One</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-masks"
-><span
-class="num"
->6.2</span
->Masks</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-memory"
-><span
-class="num"
->6.3</span
->Lanes from Memory</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-mandelbrot"
-><span
-class="num"
->6.4</span
->Mandelbrot, Eight Points at a Time</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-cores"
-><span
-class="num"
->6.5</span
->Lanes and Cores</a
-></li
-></ol
-></li
-><li
-><a
-href="scaling-connections.htm"
-><span
-class="num"
->7</span
->Many Connections</a
-><ol
-><li
-><a
-href="scaling-connections.htm#scaling-connections-overview"
-><span
-class="num"
->7.1</span
->Waiting Is Not Working</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-server"
-><span
-class="num"
->7.2</span
->A Server</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-colorless"
-><span
-class="num"
->7.3</span
->The Same Calls Everywhere</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-cores"
-><span
-class="num"
->7.4</span
->One Scheduler per Core</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-memory"
-><span
-class="num"
->7.5</span
->A Region per Connection</a
-></li
-></ol
-></li
-><li
-><a
-href="scaling-gpu.htm"
-><span
-class="num"
->8</span
->The Graphics Card</a
-><ol
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-overview"
-><span
-class="num"
->8.1</span
->Thousands of Small Cores</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-kernel"
-><span
-class="num"
->8.2</span
->What a Card Can Run</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-exact"
-><span
-class="num"
->8.3</span
->The Same Numbers</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-where"
-><span
-class="num"
->8.4</span
->Where a Loop Runs</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-numbers"
-><span
-class="num"
->8.5</span
->The Numbers a Card Computes</a
-></li
-></ol
-></li
-><li
-><a
-href="scaling-machines.htm"
-><span
-class="num"
->9</span
->More Than One Machine</a
-><ol
-><li
-><a
-href="scaling-machines.htm#scaling-machines-overview"
-><span
-class="num"
->9.1</span
->Where Memory Ends</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-for"
-><span
-class="num"
->9.2</span
->A for over Machines</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-nodes"
-><span
-class="num"
->9.3</span
->Nodes and Channels</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-messages"
-><span
-class="num"
->9.4</span
->A Message Is a Region</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-build"
-><span
-class="num"
->9.5</span
->One Program, One Build</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-bits"
-><span
-class="num"
->9.6</span
->The Same Bits on Every Processor</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-failure"
-><span
-class="num"
->9.7</span
->When a Node Fails</a
-></li
-></ol
-></li
-><li
-class="division"
-><span
-class="division-label"
->Part III</span
->Language Reference</li
-><li
-><a
-href="lexical.htm"
-><span
-class="num"
->10</span
->Lexical Structure</a
-><ol
-><li
-><a
-href="lexical.htm#lex-overview"
-><span
-class="num"
->10.1</span
->Overview</a
-></li
-><li
-><a
-href="lexical.htm#lex-whitespace"
-><span
-class="num"
->10.2</span
->Whitespace and Line Breaks</a
-></li
-><li
-><a
-href="lexical.htm#lex-comments"
-><span
-class="num"
->10.3</span
->Comments</a
-></li
-><li
-><a
-href="lexical.htm#lex-literals"
-><span
-class="num"
->10.4</span
->Literals</a
-></li
-><li
-><a
-href="lexical.htm#lex-operators"
-><span
-class="num"
->10.5</span
->Operators and Special Symbols</a
-></li
-><li
-><a
-href="lexical.htm#lex-identifiers"
-><span
-class="num"
->10.6</span
->Identifiers</a
-></li
-></ol
-></li
-><li
-><a
-href="types.htm"
-><span
-class="num"
->11</span
->Type System</a
-><ol
-><li
-><a
-href="types.htm#types-overview"
-><span
-class="num"
->11.1</span
->Overview</a
-></li
-><li
-><a
-href="types.htm#types-intrinsic"
-><span
-class="num"
->11.2</span
->Intrinsic Types (Future Direction)</a
-></li
-><li
-><a
-href="types.htm#types-aliases"
-><span
-class="num"
->11.3</span
->Type Aliases (Future Direction)</a
-></li
-><li
-><a
-href="types.htm#types-prelude"
-><span
-class="num"
->11.4</span
->Backend Preludes (Future Direction)</a
-></li
-><li
-><a
-href="types.htm#types-literals"
-><span
-class="num"
->11.5</span
->Literal Type Inference</a
-></li
-><li
-><a
-href="types.htm#types-tuples"
-><span
-class="num"
->11.6</span
->Tuples and the Empty Tuple</a
-></li
-><li
-><a
-href="types.htm#types-references"
-><span
-class="num"
->11.7</span
->References</a
-></li
-><li
-><a
-href="types.htm#types-parameters"
-><span
-class="num"
->11.8</span
->Parameter Passing</a
-></li
-><li
-><a
-href="types.htm#types-constructors"
-><span
-class="num"
->11.9</span
->Constructors</a
-></li
-><li
-><a
-href="types.htm#types-closures"
-><span
-class="num"
->11.10</span
->Lambdas and Closures</a
-></li
-><li
-><a
-href="types.htm#types-errors"
-><span
-class="num"
->11.11</span
->Error Handling</a
-></li
-><li
-><a
-href="types.htm#types-unions"
-><span
-class="num"
->11.12</span
->Union Types</a
-></li
-><li
-><a
-href="types.htm#types-generics"
-><span
-class="num"
->11.13</span
->Generics</a
-></li
-><li
-><a
-href="types.htm#types-lifetimes"
-><span
-class="num"
->11.14</span
->Lifetimes and Memory Regions</a
-></li
-></ol
-></li
-><li
-><a
-href="grammar.htm"
-><span
-class="num"
->12</span
->Grammar</a
-></li
-><li
-><a
-href="definitions.htm"
-><span
-class="num"
->13</span
->Definitions</a
-><ol
-><li
-><a
-href="definitions.htm#def-overview"
-><span
-class="num"
->13.1</span
->Overview</a
-></li
-><li
-><a
-href="definitions.htm#def-functions-operators"
-><span
-class="num"
->13.2</span
->Functions, Procedures, and Operators</a
-></li
-><li
-><a
-href="definitions.htm#category-DEFINITIONS"
-><span
-class="num"
->13.3</span
->Definitions</a
-></li
-></ol
-></li
-><li
-><a
-href="expressions.htm"
-><span
-class="num"
->14</span
->Expressions</a
-><ol
-><li
-><a
-href="expressions.htm#expr-overview"
-><span
-class="num"
->14.1</span
->Overview</a
-></li
-><li
-><a
-href="expressions.htm#category-LITERALS"
-><span
-class="num"
->14.2</span
->Literals</a
-></li
-><li
-><a
-href="expressions.htm#category-OPERATIONS"
-><span
-class="num"
->14.3</span
->Operations</a
-></li
-><li
-><a
-href="expressions.htm#category-TUPLES"
-><span
-class="num"
->14.4</span
->Tuples and Function Values</a
-></li
-><li
-><a
-href="expressions.htm#category-COMPARISON-OPERATORS"
-><span
-class="num"
->14.5</span
->Comparison Operators</a
-></li
-><li
-><a
-href="expressions.htm#category-BOOLEAN-OPERATORS"
-><span
-class="num"
->14.6</span
->Boolean Operators</a
-></li
-><li
-><a
-href="expressions.htm#category-BITWISE-OPERATORS"
-><span
-class="num"
->14.7</span
->Bitwise Operators</a
-></li
-><li
-><a
-href="expressions.htm#category-LAMBDAS"
-><span
-class="num"
->14.8</span
->Lambdas</a
-></li
-><li
-><a
-href="expressions.htm#category-CHOOSE-EXPRESSIONS"
-><span
-class="num"
->14.9</span
->Choose Expressions</a
-></li
-><li
-><a
-href="expressions.htm#category-OPTIONAL-TYPES"
-><span
-class="num"
->14.10</span
->Optional Types</a
-></li
-><li
-><a
-href="expressions.htm#category-VARIANT-CONSTRUCTION"
-><span
-class="num"
->14.11</span
->Variant Construction</a
-></li
-></ol
-></li
-><li
-><a
-href="controlflow.htm"
-><span
-class="num"
->15</span
->Control Flow</a
-><ol
-><li
-><a
-href="controlflow.htm#cf-overview"
-><span
-class="num"
->15.1</span
->Overview</a
-></li
-><li
-><a
-href="controlflow.htm#category-IF-EXPRESSIONS"
-><span
-class="num"
->15.2</span
->If Expressions</a
-></li
-><li
-><a
-href="controlflow.htm#category-WHILE-LOOPS"
-><span
-class="num"
->15.3</span
->While Loops</a
-></li
-><li
-><a
-href="controlflow.htm#category-FOR-LOOPS"
-><span
-class="num"
->15.4</span
->For Loops</a
-></li
-><li
-><a
-href="controlflow.htm#category-BREAK-CONTINUE"
-><span
-class="num"
->15.5</span
->Break and Continue</a
-></li
-><li
-><a
-href="controlflow.htm#category-REPEAT-LOOPS"
-><span
-class="num"
->15.6</span
->Repeat Loops</a
-></li
-><li
-><a
-href="controlflow.htm#category-VAR-SET"
-><span
-class="num"
->15.7</span
->Mutable Variables</a
-></li
-><li
-><a
-href="controlflow.htm#cf-match"
-><span
-class="num"
->15.8</span
->Match</a
-></li
-></ol
-></li
-><li
-><a
-href="modules.htm"
-><span
-class="num"
->16</span
->Modules and Packages</a
-><ol
-><li
-><a
-href="modules.htm#mod-overview"
-><span
-class="num"
->16.1</span
->Overview</a
-></li
-><li
-><a
-href="modules.htm#mod-module"
-><span
-class="num"
->16.2</span
->Modules</a
-></li
-><li
-><a
-href="modules.htm#mod-package"
-><span
-class="num"
->16.3</span
->Packages</a
-></li
-><li
-><a
-href="modules.htm#mod-use"
-><span
-class="num"
->16.4</span
->Imports and Visibility</a
-></li
-></ol
-></li
-><li
-class="division"
->Appendices</li
-><li
-><a
-href="tools.htm"
-><span
-class="num"
->A</span
->The Tools</a
-><ol
-><li
-><a
-href="tools.htm#tools-install"
-><span
-class="num"
->A.1</span
->Installation</a
-></li
-><li
-><a
-href="tools.htm#tools-scaly"
-><span
-class="num"
->A.2</span
->scaly</a
-></li
-><li
-><a
-href="tools.htm#tools-scalyc"
-><span
-class="num"
->A.3</span
->scalyc</a
-></li
-><li
-><a
-href="tools.htm#tools-scalyls"
-><span
-class="num"
->A.4</span
->scalyls</a
-></li
-></ol
-></li
-><li
-><a
-href="stdlib.htm"
-><span
-class="num"
->B</span
->Standard Library and Packages</a
-><ol
-><li
-><a
-href="stdlib.htm#stdlib-overview"
-><span
-class="num"
->B.1</span
->The Standard Library</a
-></li
-><li
-><a
-href="stdlib.htm#stdlib-packages"
-><span
-class="num"
->B.2</span
->Packages Beside It</a
-></li
-></ol
-></li
-><li
-><a
-href="appendix-bootstrap.htm"
-><span
-class="num"
->C</span
->Bootstrap History and the Seed</a
-></li
-><li
-><a
-href="appendix-heritage.htm"
-><span
-class="num"
->D</span
->On the Shoulders of Giants</a
-><ol
-><li
-><a
-href="appendix-heritage.htm#heritage-lexical"
-><span
-class="num"
->D.1</span
->The Text of a Program</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-bindings"
-><span
-class="num"
->D.2</span
->Names and Values</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-control"
-><span
-class="num"
->D.3</span
->Control Flow</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-types"
-><span
-class="num"
->D.4</span
->Types and Definitions</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-memory"
-><span
-class="num"
->D.5</span
->Memory</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-scaling"
-><span
-class="num"
->D.6</span
->Self-Scaling</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-modules"
-><span
-class="num"
->D.7</span
->Modules and Packages</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-cql"
-><span
-class="num"
->D.8</span
->An Unexpected Ancestor</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-own"
-><span
-class="num"
->D.9</span
->And What Is Scaly's Own?</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-implementation"
-><span
-class="num"
->D.10</span
->The Implementation</a
-></li
-></ol
-></li
-></ol
-></article
-><nav
-class="pager"
-aria-label="Chapters"
-><span
-class="prev"
-></span
-><a
-class="next"
-rel="next"
-href="introduction.htm"
-><span
-class="pager-label"
->Next</span
-><span
-class="pager-title"
->Introduction</span
-></a
-></nav
-></main
-></div
-></body
-></html
->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Scaly Programming Language</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="next" href="first-steps.htm" title="Part I. First Steps">
+<link rel="index" href="index-index.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page book">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<a class="portal" href="../">scaly.io</a>
+<nav class="trail" aria-label="You are here"><ol><li><span aria-current="page">The Scaly Programming Language</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
+<nav class="steps" aria-label="Pages"><span class="prev"></span><a rel="next" class="next" href="first-steps.htm" title="Part I. First Steps"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+</header>
+<main id="text">
+<section id="scaly-spec" class="book">
+<header class="titlepage">
+<h1 class="title">The Scaly Programming Language</h1>
+</header>
+<div class="titlepage-more">
+<div class="abstract">
+<p class="para">The language in three parts: a first program, how a program
+        scales, and the reference of what a program says and what it
+        means, down to the grammar.</p>
+</div>
+</div>
+<p class="actions"><a class="button primary" href="introduction.htm">Start reading</a><a class="button" href="../play/tour.html">Take the tour in the browser</a><a class="button" href="scaly-spec.pdf">The PDF</a></p>
+<nav class="toc" aria-label="Table of Contents">
+<p class="toc-title">Table of Contents</p>
+<ol>
+<li class="part"><a href="first-steps.htm"><span class="label">Part I. </span>First Steps</a><ol>
+<li class="chapter"><a href="introduction.htm"><span class="label">Chapter 1. </span>Introduction</a><ol>
+<li class="section"><a href="introduction.htm#intro-overview"><span class="label">1.1. </span>Overview</a></li>
+<li class="section"><a href="introduction.htm#intro-change"><span class="label">1.2. </span>A Language Still Changing</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="tutorial.htm"><span class="label">Chapter 2. </span>Tutorial</a><ol>
+<li class="section"><a href="tutorial.htm#tut-getting-started"><span class="label">2.1. </span>Getting Started</a><ol>
+<li class="section"><a href="tutorial.htm#tut-install"><span class="label">2.1.1. </span>Installing Scaly</a></li>
+<li class="section"><a href="tutorial.htm#tut-hello"><span class="label">2.1.2. </span>Hello, World!</a></li>
+<li class="section"><a href="tutorial.htm#tut-repl"><span class="label">2.1.3. </span>Trying Things Out</a></li>
+</ol>
+</li>
+<li class="section"><a href="tutorial.htm#tut-vscode"><span class="label">2.2. </span>Using Scaly with Visual Studio Code on macOS and Linux</a><ol>
+<li class="section"><a href="tutorial.htm#tut-vscode-extension"><span class="label">2.2.1. </span>Installing the Scaly Extension</a></li>
+<li class="section"><a href="tutorial.htm#tut-vscode-lsp"><span class="label">2.2.2. </span>What the Language Server Gives You</a></li>
+<li class="section"><a href="tutorial.htm#tut-vscode-ai"><span class="label">2.2.3. </span>Writing Scaly with GitHub Copilot</a></li>
+<li class="section"><a href="tutorial.htm#tut-vscode-tasks"><span class="label">2.2.4. </span>Run, Build and Test</a></li>
+<li class="section"><a href="tutorial.htm#tut-vscode-launch"><span class="label">2.2.5. </span>Starting the Debugger</a></li>
+<li class="section"><a href="tutorial.htm#tut-vscode-breakpoints-setting"><span class="label">2.2.6. </span>Breakpoints in Scaly Files</a></li>
+<li class="section"><a href="tutorial.htm#tut-vscode-debug"><span class="label">2.2.7. </span>Setting a Breakpoint and Stepping</a></li>
+<li class="section"><a href="tutorial.htm#tut-vscode-callstack"><span class="label">2.2.8. </span>Stepping into Functions and the Call Stack</a></li>
+<li class="section"><a href="tutorial.htm#tut-vscode-args"><span class="label">2.2.9. </span>Arguments and the Environment</a></li>
+<li class="section"><a href="tutorial.htm#tut-vscode-limits"><span class="label">2.2.10. </span>What the Debugger Shows</a></li>
+</ol>
+</li>
+<li class="section"><a href="tutorial.htm#tut-windows"><span class="label">2.3. </span>Scaly on Windows</a><ol>
+<li class="section"><a href="tutorial.htm#tut-windows-vscode"><span class="label">2.3.1. </span>Using Scaly with Visual Studio Code on Windows</a></li>
+<li class="section"><a href="tutorial.htm#tut-windows-vs"><span class="label">2.3.2. </span>Using Scaly with Visual Studio</a></li>
+</ol>
+</li>
+<li class="section"><a href="tutorial.htm#tut-tour"><span class="label">2.4. </span>A Tour of Scaly</a><ol>
+<li class="section"><a href="tutorial.htm#tut-values"><span class="label">2.4.1. </span>Values and Bindings</a></li>
+<li class="section"><a href="tutorial.htm#tut-operators"><span class="label">2.4.2. </span>Operators and Operations</a></li>
+<li class="section"><a href="tutorial.htm#tut-control-flow"><span class="label">2.4.3. </span>Control Flow</a></li>
+<li class="section"><a href="tutorial.htm#tut-functions"><span class="label">2.4.4. </span>Functions</a></li>
+<li class="section"><a href="tutorial.htm#tut-procedures"><span class="label">2.4.5. </span>Procedures and Mutation</a></li>
+<li class="section"><a href="tutorial.htm#tut-structs"><span class="label">2.4.6. </span>Structures and Methods</a></li>
+<li class="section"><a href="tutorial.htm#tut-unions"><span class="label">2.4.7. </span>Unions, Options, and choose</a></li>
+<li class="section"><a href="tutorial.htm#tut-modules"><span class="label">2.4.8. </span>Modules and Imports</a></li>
+</ol>
+</li>
+<li class="section"><a href="tutorial.htm#tut-together"><span class="label">2.5. </span>Putting It Together</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="part"><a href="scaling.htm"><span class="label">Part II. </span>Scaling</a><ol>
+<li class="chapter"><a href="scaling-why.htm"><span class="label">Chapter 3. </span>Why Scaly Can Scale</a><ol>
+<li class="section"><a href="scaling-why.htm#scaling-why-overview"><span class="label">3.1. </span>Two Rounds at Once</a></li>
+<li class="section"><a href="scaling-why.htm#scaling-why-functions"><span class="label">3.2. </span>Functions Read, Procedures Write</a></li>
+<li class="section"><a href="scaling-why.htm#scaling-why-mutable"><span class="label">3.3. </span>A Procedure Says What It Writes</a></li>
+<li class="section"><a href="scaling-why.htm#scaling-why-regions"><span class="label">3.4. </span>Memory That Is Not Shared</a></li>
+<li class="section"><a href="scaling-why.htm#scaling-why-same"><span class="label">3.5. </span>The Same Program on One Core</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="scaling-loops.htm"><span class="label">Chapter 4. </span>Loops on All Cores</a><ol>
+<li class="section"><a href="scaling-loops.htm#scaling-loops-overview"><span class="label">4.1. </span>A Plain for</a></li>
+<li class="section"><a href="scaling-loops.htm#scaling-loops-round"><span class="label">4.2. </span>What a Round May Do</a></li>
+<li class="section"><a href="scaling-loops.htm#scaling-loops-order"><span class="label">4.3. </span>What Keeps a Loop in Order</a></li>
+<li class="section"><a href="scaling-loops.htm#scaling-loops-reductions"><span class="label">4.4. </span>Sums, Products and the Largest</a></li>
+<li class="section"><a href="scaling-loops.htm#scaling-loops-kept"><span class="label">4.5. </span>Values a Round Keeps</a></li>
+<li class="section"><a href="scaling-loops.htm#scaling-loops-when"><span class="label">4.6. </span>When the Cores Are Worth It</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="scaling-forks.htm"><span class="label">Chapter 5. </span>Recursion That Forks</a><ol>
+<li class="section"><a href="scaling-forks.htm#scaling-forks-overview"><span class="label">5.1. </span>Two Calls at Once</a></li>
+<li class="section"><a href="scaling-forks.htm#scaling-forks-shape"><span class="label">5.2. </span>What Forks</a></li>
+<li class="section"><a href="scaling-forks.htm#scaling-forks-when"><span class="label">5.3. </span>Forks Nobody Waits For</a></li>
+<li class="section"><a href="scaling-forks.htm#scaling-forks-uneven"><span class="label">5.4. </span>An Uneven Tree</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="scaling-lanes.htm"><span class="label">Chapter 6. </span>Lanes</a><ol>
+<li class="section"><a href="scaling-lanes.htm#scaling-lanes-overview"><span class="label">6.1. </span>Four Numbers in One</a></li>
+<li class="section"><a href="scaling-lanes.htm#scaling-lanes-masks"><span class="label">6.2. </span>Masks</a></li>
+<li class="section"><a href="scaling-lanes.htm#scaling-lanes-memory"><span class="label">6.3. </span>Lanes from Memory</a></li>
+<li class="section"><a href="scaling-lanes.htm#scaling-lanes-mandelbrot"><span class="label">6.4. </span>Mandelbrot, Eight Points at a Time</a></li>
+<li class="section"><a href="scaling-lanes.htm#scaling-lanes-cores"><span class="label">6.5. </span>Lanes and Cores</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="scaling-connections.htm"><span class="label">Chapter 7. </span>Many Connections</a><ol>
+<li class="section"><a href="scaling-connections.htm#scaling-connections-overview"><span class="label">7.1. </span>Waiting Is Not Working</a></li>
+<li class="section"><a href="scaling-connections.htm#scaling-connections-server"><span class="label">7.2. </span>A Server</a></li>
+<li class="section"><a href="scaling-connections.htm#scaling-connections-colorless"><span class="label">7.3. </span>The Same Calls Everywhere</a></li>
+<li class="section"><a href="scaling-connections.htm#scaling-connections-cores"><span class="label">7.4. </span>One Scheduler per Core</a></li>
+<li class="section"><a href="scaling-connections.htm#scaling-connections-memory"><span class="label">7.5. </span>A Region per Connection</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="scaling-gpu.htm"><span class="label">Chapter 8. </span>The Graphics Card</a><ol>
+<li class="section"><a href="scaling-gpu.htm#scaling-gpu-overview"><span class="label">8.1. </span>Thousands of Small Cores</a></li>
+<li class="section"><a href="scaling-gpu.htm#scaling-gpu-kernel"><span class="label">8.2. </span>What a Card Can Run</a></li>
+<li class="section"><a href="scaling-gpu.htm#scaling-gpu-exact"><span class="label">8.3. </span>The Same Numbers</a></li>
+<li class="section"><a href="scaling-gpu.htm#scaling-gpu-where"><span class="label">8.4. </span>Where a Loop Runs</a></li>
+<li class="section"><a href="scaling-gpu.htm#scaling-gpu-numbers"><span class="label">8.5. </span>The Numbers a Card Computes</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="scaling-machines.htm"><span class="label">Chapter 9. </span>More Than One Machine</a><ol>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-overview"><span class="label">9.1. </span>Where Memory Ends</a></li>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-for"><span class="label">9.2. </span>A for over Machines</a></li>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-nodes"><span class="label">9.3. </span>Nodes and Channels</a></li>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-messages"><span class="label">9.4. </span>A Message Is a Region</a></li>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-build"><span class="label">9.5. </span>One Program, One Build</a></li>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-bits"><span class="label">9.6. </span>The Same Bits on Every Processor</a></li>
+<li class="section"><a href="scaling-machines.htm#scaling-machines-failure"><span class="label">9.7. </span>When a Node Fails</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="part"><a href="reference.htm"><span class="label">Part III. </span>Language Reference</a><ol>
+<li class="chapter"><a href="lexical.htm"><span class="label">Chapter 10. </span>Lexical Structure</a><ol>
+<li class="section"><a href="lexical.htm#lex-overview"><span class="label">10.1. </span>Overview</a></li>
+<li class="section"><a href="lexical.htm#lex-whitespace"><span class="label">10.2. </span>Whitespace and Line Breaks</a></li>
+<li class="section"><a href="lexical.htm#lex-comments"><span class="label">10.3. </span>Comments</a></li>
+<li class="section"><a href="lexical.htm#lex-literals"><span class="label">10.4. </span>Literals</a><ol>
+<li class="section"><a href="lexical.htm#lex-integers"><span class="label">10.4.1. </span>Integer Literals</a></li>
+<li class="section"><a href="lexical.htm#lex-floats"><span class="label">10.4.2. </span>Floating-Point Literals</a></li>
+<li class="section"><a href="lexical.htm#lex-strings"><span class="label">10.4.3. </span>String Literals</a></li>
+<li class="section"><a href="lexical.htm#lex-characters"><span class="label">10.4.4. </span>Character Literals</a></li>
+<li class="section"><a href="lexical.htm#lex-booleans"><span class="label">10.4.5. </span>Boolean Literals</a></li>
+</ol>
+</li>
+<li class="section"><a href="lexical.htm#lex-operators"><span class="label">10.5. </span>Operators and Special Symbols</a><ol>
+<li class="section"><a href="lexical.htm#lex-equals"><span class="label">10.5.1. </span>The Equals Sign</a></li>
+</ol>
+</li>
+<li class="section"><a href="lexical.htm#lex-identifiers"><span class="label">10.6. </span>Identifiers</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="types.htm"><span class="label">Chapter 11. </span>Type System</a><ol>
+<li class="section"><a href="types.htm#types-overview"><span class="label">11.1. </span>Overview</a></li>
+<li class="section"><a href="types.htm#types-intrinsic"><span class="label">11.2. </span>Intrinsic Types (Future Direction)</a></li>
+<li class="section"><a href="types.htm#types-aliases"><span class="label">11.3. </span>Type Aliases (Future Direction)</a></li>
+<li class="section"><a href="types.htm#types-prelude"><span class="label">11.4. </span>Backend Preludes (Future Direction)</a></li>
+<li class="section"><a href="types.htm#types-literals"><span class="label">11.5. </span>Literal Type Inference</a></li>
+<li class="section"><a href="types.htm#types-tuples"><span class="label">11.6. </span>Tuples and the Empty Tuple</a></li>
+<li class="section"><a href="types.htm#types-references"><span class="label">11.7. </span>References</a><ol>
+<li class="section"><a href="types.htm#types-pointers"><span class="label">11.7.1. </span>Low-Level Pointers</a></li>
+<li class="section"><a href="types.htm#types-option"><span class="label">11.7.2. </span>Nullable Values</a></li>
+</ol>
+</li>
+<li class="section"><a href="types.htm#types-parameters"><span class="label">11.8. </span>Parameter Passing</a><ol>
+<li class="section"><a href="types.htm#types-params-implementation"><span class="label">11.8.1. </span>Implementation</a></li>
+<li class="section"><a href="types.htm#types-params-mutation"><span class="label">11.8.2. </span>Mutation via Procedures</a></li>
+</ol>
+</li>
+<li class="section"><a href="types.htm#types-constructors"><span class="label">11.9. </span>Constructors</a><ol>
+<li class="section"><a href="types.htm#types-constructors-implicit"><span class="label">11.9.1. </span>Implicit Constructors</a></li>
+<li class="section"><a href="types.htm#types-constructors-explicit"><span class="label">11.9.2. </span>Explicit Constructors</a></li>
+<li class="section"><a href="types.htm#types-constructors-this"><span class="label">11.9.3. </span>The <code class="literal">this</code> Prefix</a></li>
+<li class="section"><a href="types.htm#types-constructors-complete"><span class="label">11.9.4. </span>Complete Initialization</a></li>
+<li class="section"><a href="types.htm#types-constructors-return"><span class="label">11.9.5. </span>Constructor Return</a></li>
+<li class="section"><a href="types.htm#types-constructors-allocating"><span class="label">11.9.6. </span>Types That Allocate</a></li>
+</ol>
+</li>
+<li class="section"><a href="types.htm#types-closures"><span class="label">11.10. </span>Lambdas and Closures</a><ol>
+<li class="section"><a href="types.htm#types-closures-capture"><span class="label">11.10.1. </span>Capturing Variables</a></li>
+<li class="section"><a href="types.htm#types-closures-delegates"><span class="label">11.10.2. </span>Function Types: Delegates</a></li>
+<li class="section"><a href="types.htm#types-closures-lifetime"><span class="label">11.10.3. </span>Closure Lifetime</a></li>
+<li class="section"><a href="types.htm#types-closures-impl"><span class="label">11.10.4. </span>Implementation</a></li>
+</ol>
+</li>
+<li class="section"><a href="types.htm#types-errors"><span class="label">11.11. </span>Error Handling</a><ol>
+<li class="section"><a href="types.htm#types-errors-throws"><span class="label">11.11.1. </span>The <code class="literal">throws</code> Clause</a></li>
+<li class="section"><a href="types.htm#types-errors-single"><span class="label">11.11.2. </span>Single Error Type</a></li>
+<li class="section"><a href="types.htm#types-errors-try"><span class="label">11.11.3. </span>The <code class="literal">try</code>/<code class="literal">when</code> Pattern</a></li>
+<li class="section"><a href="types.htm#types-errors-propagate"><span class="label">11.11.4. </span>Error Propagation</a></li>
+<li class="section"><a href="types.htm#types-errors-lifetime"><span class="label">11.11.5. </span>Error Lifetime</a></li>
+</ol>
+</li>
+<li class="section"><a href="types.htm#types-unions"><span class="label">11.12. </span>Union Types</a><ol>
+<li class="section"><a href="types.htm#types-unions-layout"><span class="label">11.12.1. </span>Memory Layout</a></li>
+<li class="section"><a href="types.htm#types-unions-choose"><span class="label">11.12.2. </span>Pattern Matching with <code class="literal">choose</code></a></li>
+<li class="section"><a href="types.htm#types-unions-option"><span class="label">11.12.3. </span>Option Type</a></li>
+<li class="section"><a href="types.htm#types-unions-optimization"><span class="label">11.12.4. </span>Option Optimization</a></li>
+</ol>
+</li>
+<li class="section"><a href="types.htm#types-generics"><span class="label">11.13. </span>Generics</a><ol>
+<li class="section"><a href="types.htm#types-generics-mono"><span class="label">11.13.1. </span>Monomorphization</a></li>
+<li class="section"><a href="types.htm#types-generics-mangling"><span class="label">11.13.2. </span>Name Mangling</a></li>
+</ol>
+</li>
+<li class="section"><a href="types.htm#types-lifetimes"><span class="label">11.14. </span>Lifetimes and Memory Regions</a><ol>
+<li class="section"><a href="types.htm#types-lifetime-inference"><span class="label">11.14.1. </span>Allocation Is Inferred</a></li>
+<li class="section"><a href="types.htm#types-escape"><span class="label">11.14.2. </span>Escape Checking</a></li>
+<li class="section"><a href="types.htm#types-lifetime-explicit"><span class="label">11.14.3. </span>Explicit Lifetime Suffixes</a></li>
+<li class="section"><a href="types.htm#types-lifetime-byvalue"><span class="label">11.14.4. </span>By-Value Returns</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="chapter"><a href="grammar.htm"><span class="label">Chapter 12. </span>Grammar</a></li>
+<li class="chapter"><a href="definitions.htm"><span class="label">Chapter 13. </span>Definitions</a><ol>
+<li class="section"><a href="definitions.htm#def-overview"><span class="label">13.1. </span>Overview</a></li>
+<li class="section"><a href="definitions.htm#def-functions-operators"><span class="label">13.2. </span>Functions, Procedures, and Operators</a></li>
+<li class="section"><a href="definitions.htm#def-extern"><span class="label">13.3. </span>Routines of C and for C</a><ol>
+<li class="section"><a href="definitions.htm#def-library"><span class="label">13.3.1. </span>A library</a></li>
+</ol>
+</li>
+<li class="section"><a href="definitions.htm#category-DEFINITIONS"><span class="label">13.4. </span>Definitions</a><ol>
+<li class="section"><a href="definitions.htm#tests-STRUCTURE-DEFINITIONS"><span class="label">13.4.1. </span>Structure Definitions</a></li>
+<li class="section"><a href="definitions.htm#tests-UNION-DEFINITIONS"><span class="label">13.4.2. </span>Union Definitions</a></li>
+<li class="section"><a href="definitions.htm#tests-FUNCTION-NAMES"><span class="label">13.4.3. </span>Function Names</a></li>
+<li class="section"><a href="definitions.htm#tests-EXTERN-ROUTINES"><span class="label">13.4.4. </span>Routines of C and for C</a></li>
+<li class="section"><a href="definitions.htm#tests-OPERATOR-DEFINITIONS"><span class="label">13.4.5. </span>Operator Definitions</a></li>
+<li class="section"><a href="definitions.htm#tests-LAZY-PARAMETERS"><span class="label">13.4.6. </span>Lazy Parameters</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="chapter"><a href="expressions.htm"><span class="label">Chapter 14. </span>Expressions</a><ol>
+<li class="section"><a href="expressions.htm#expr-overview"><span class="label">14.1. </span>Overview</a></li>
+<li class="section"><a href="expressions.htm#category-LITERALS"><span class="label">14.2. </span>Literals</a><ol>
+<li class="section"><a href="expressions.htm#tests-BOOLEAN-LITERALS"><span class="label">14.2.1. </span>Boolean Literals</a></li>
+<li class="section"><a href="expressions.htm#tests-INTEGER-LITERALS"><span class="label">14.2.2. </span>Integer Literals</a></li>
+<li class="section"><a href="expressions.htm#tests-HEX-LITERALS"><span class="label">14.2.3. </span>Hexadecimal Literals</a></li>
+<li class="section"><a href="expressions.htm#tests-FLOAT-LITERALS"><span class="label">14.2.4. </span>Floating-Point Literals</a></li>
+<li class="section"><a href="expressions.htm#tests-STRING-LITERALS"><span class="label">14.2.5. </span>String Literals</a></li>
+<li class="section"><a href="expressions.htm#tests-CHARACTER-LITERALS"><span class="label">14.2.6. </span>Character Literals</a></li>
+</ol>
+</li>
+<li class="section"><a href="expressions.htm#category-OPERATIONS"><span class="label">14.3. </span>Operations</a><ol>
+<li class="section"><a href="expressions.htm#tests-PREFIX-FUNCTIONS"><span class="label">14.3.1. </span>Prefix Operators</a></li>
+<li class="section"><a href="expressions.htm#tests-OPERATOR-CHAINS"><span class="label">14.3.2. </span>Operator Chains</a></li>
+<li class="section"><a href="expressions.htm#tests-APPLICATION"><span class="label">14.3.3. </span>Application Before Operators</a></li>
+<li class="section"><a href="expressions.htm#tests-PARENTHESES-GROUPING"><span class="label">14.3.4. </span>Parentheses and Grouping</a></li>
+<li class="section"><a href="expressions.htm#tests-CASTS-WHOLE-OPERATION"><span class="label">14.3.5. </span>Casts Take the Whole Operation</a></li>
+<li class="section"><a href="expressions.htm#tests-IDENTIFIER-SHAPES"><span class="label">14.3.6. </span>Identifier Shapes</a></li>
+<li class="section"><a href="expressions.htm#tests-LET-BINDINGS"><span class="label">14.3.7. </span>Let Bindings</a></li>
+</ol>
+</li>
+<li class="section"><a href="expressions.htm#category-TUPLES"><span class="label">14.4. </span>Tuples and Function Values</a><ol>
+<li class="section"><a href="expressions.htm#tests-TUPLE-VALUES"><span class="label">14.4.1. </span>Tuples</a></li>
+<li class="section"><a href="expressions.htm#tests-TUPLE-APPLICATION"><span class="label">14.4.2. </span>Applying a Bound Tuple</a></li>
+<li class="section"><a href="expressions.htm#tests-FUNCTION-VALUES"><span class="label">14.4.3. </span>Functions as Values</a></li>
+</ol>
+</li>
+<li class="section"><a href="expressions.htm#category-COMPARISON-OPERATORS"><span class="label">14.5. </span>Comparison Operators</a><ol>
+<li class="section"><a href="expressions.htm#tests-EQUALITY"><span class="label">14.5.1. </span>Equality</a></li>
+<li class="section"><a href="expressions.htm#tests-RELATIONAL"><span class="label">14.5.2. </span>Relational Operators</a></li>
+</ol>
+</li>
+<li class="section"><a href="expressions.htm#category-BOOLEAN-OPERATORS"><span class="label">14.6. </span>Boolean Operators</a><ol>
+<li class="section"><a href="expressions.htm#tests-BOOLEAN-NEGATION"><span class="label">14.6.1. </span>Boolean Negation</a></li>
+<li class="section"><a href="expressions.htm#tests-BOOLEAN-AND-OR"><span class="label">14.6.2. </span>Boolean And/Or</a></li>
+</ol>
+</li>
+<li class="section"><a href="expressions.htm#category-BITWISE-OPERATORS"><span class="label">14.7. </span>Bitwise Operators</a><ol>
+<li class="section"><a href="expressions.htm#tests-BIT-SHIFTS"><span class="label">14.7.1. </span>Bit Shifts</a></li>
+</ol>
+</li>
+<li class="section"><a href="expressions.htm#category-LAMBDAS"><span class="label">14.8. </span>Lambdas</a><ol>
+<li class="section"><a href="expressions.htm#tests-LAMBDA-APPLICATION"><span class="label">14.8.1. </span>Lambda Application</a></li>
+<li class="section"><a href="expressions.htm#tests-LAMBDA-CAPTURES"><span class="label">14.8.2. </span>Captures</a></li>
+<li class="section"><a href="expressions.htm#tests-LAMBDA-BLOCK-CAPTURES"><span class="label">14.8.3. </span>Captures in Braced Bodies</a></li>
+<li class="section"><a href="expressions.htm#tests-LAMBDA-EMBEDDED"><span class="label">14.8.4. </span>Embedded Calls</a></li>
+<li class="section"><a href="expressions.htm#tests-LAMBDA-DELEGATES"><span class="label">14.8.5. </span>Delegate Values</a></li>
+<li class="section"><a href="expressions.htm#tests-LAMBDA-CLOSURES"><span class="label">14.8.6. </span>Closures</a></li>
+</ol>
+</li>
+<li class="section"><a href="expressions.htm#category-CHOOSE-EXPRESSIONS"><span class="label">14.9. </span>Choose Expressions</a><ol>
+<li class="section"><a href="expressions.htm#tests-CHOOSE-ON-VARIANTS"><span class="label">14.9.1. </span>Choose on Variant Construction</a></li>
+<li class="section"><a href="expressions.htm#tests-CHOOSE-BINDING"><span class="label">14.9.2. </span>Choose with Binding</a></li>
+<li class="section"><a href="expressions.htm#tests-CHOOSE-MULTIPLE-WHEN"><span class="label">14.9.3. </span>Multiple When Clauses</a></li>
+</ol>
+</li>
+<li class="section"><a href="expressions.htm#category-OPTIONAL-TYPES"><span class="label">14.10. </span>Optional Types</a><ol>
+<li class="section"><a href="expressions.htm#tests-IS-NULL-CHECK"><span class="label">14.10.1. </span>Is Null Check</a></li>
+<li class="section"><a href="expressions.htm#tests-OPTIONAL-SUGAR"><span class="label">14.10.2. </span>Optional Type Sugar</a></li>
+<li class="section"><a href="expressions.htm#tests-GENERIC-OPTION"><span class="label">14.10.3. </span>Generic Option Types</a></li>
+</ol>
+</li>
+<li class="section"><a href="expressions.htm#category-VARIANT-CONSTRUCTION"><span class="label">14.11. </span>Variant Construction</a><ol>
+<li class="section"><a href="expressions.htm#tests-VARIANT-CONSTRUCT"><span class="label">14.11.1. </span>Construct Variants</a></li>
+<li class="section"><a href="expressions.htm#tests-VARIANT-IS"><span class="label">14.11.2. </span>Variant Is Expression</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="chapter"><a href="controlflow.htm"><span class="label">Chapter 15. </span>Control Flow</a><ol>
+<li class="section"><a href="controlflow.htm#cf-overview"><span class="label">15.1. </span>Overview</a></li>
+<li class="section"><a href="controlflow.htm#category-IF-EXPRESSIONS"><span class="label">15.2. </span>If Expressions</a><ol>
+<li class="section"><a href="controlflow.htm#tests-IF-BASIC"><span class="label">15.2.1. </span>Basic If</a></li>
+<li class="section"><a href="controlflow.htm#tests-IF-WITH-BINDINGS"><span class="label">15.2.2. </span>If with Bindings</a></li>
+<li class="section"><a href="controlflow.htm#tests-IF-ELSE-IF-STATEMENT"><span class="label">15.2.3. </span>Else-If Chains without a Final Else</a></li>
+</ol>
+</li>
+<li class="section"><a href="controlflow.htm#category-WHILE-LOOPS"><span class="label">15.3. </span>While Loops</a><ol>
+<li class="section"><a href="controlflow.htm#tests-WHILE-BASIC"><span class="label">15.3.1. </span>Basic While</a></li>
+<li class="section"><a href="controlflow.htm#tests-WHILE-ACCUMULATION"><span class="label">15.3.2. </span>While with Accumulation</a></li>
+</ol>
+</li>
+<li class="section"><a href="controlflow.htm#category-FOR-LOOPS"><span class="label">15.4. </span>For Loops</a><ol>
+<li class="section"><a href="controlflow.htm#tests-FOR-BASIC"><span class="label">15.4.1. </span>Basic For</a></li>
+<li class="section"><a href="controlflow.htm#tests-FOR-ACCUMULATION"><span class="label">15.4.2. </span>For with Accumulation</a></li>
+</ol>
+</li>
+<li class="section"><a href="controlflow.htm#category-BREAK-CONTINUE"><span class="label">15.5. </span>Break and Continue</a><ol>
+<li class="section"><a href="controlflow.htm#tests-BREAK-STATEMENTS"><span class="label">15.5.1. </span>Break Statements</a></li>
+<li class="section"><a href="controlflow.htm#tests-CONTINUE-STATEMENTS"><span class="label">15.5.2. </span>Continue Statements</a></li>
+<li class="section"><a href="controlflow.htm#tests-NESTED-LOOPS"><span class="label">15.5.3. </span>Nested Loops</a></li>
+<li class="section"><a href="controlflow.htm#tests-LABELED-LOOPS"><span class="label">15.5.4. </span>Labeled Break and Continue</a></li>
+</ol>
+</li>
+<li class="section"><a href="controlflow.htm#category-REPEAT-LOOPS"><span class="label">15.6. </span>Repeat Loops</a><ol>
+<li class="section"><a href="controlflow.htm#tests-REPEAT-BASIC"><span class="label">15.6.1. </span>Repeat and Break Value</a></li>
+</ol>
+</li>
+<li class="section"><a href="controlflow.htm#category-VAR-SET"><span class="label">15.7. </span>Mutable Variables</a><ol>
+<li class="section"><a href="controlflow.htm#tests-VAR-BASIC"><span class="label">15.7.1. </span>Var and Assignment</a></li>
+</ol>
+</li>
+<li class="section"><a href="controlflow.htm#cf-match"><span class="label">15.8. </span>Match</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="modules.htm"><span class="label">Chapter 16. </span>Modules and Packages</a><ol>
+<li class="section"><a href="modules.htm#mod-overview"><span class="label">16.1. </span>Overview</a></li>
+<li class="section"><a href="modules.htm#mod-module"><span class="label">16.2. </span>Modules</a></li>
+<li class="section"><a href="modules.htm#mod-package"><span class="label">16.3. </span>Packages</a><ol>
+<li class="section"><a href="modules.htm#mod-package-source"><span class="label">16.3.1. </span>Packages from a git repository</a></li>
+<li class="section"><a href="modules.htm#mod-package-cache"><span class="label">16.3.2. </span>The cache</a></li>
+<li class="section"><a href="modules.htm#mod-package-versions"><span class="label">16.3.3. </span>Versions, and what publishing means</a></li>
+<li class="section"><a href="modules.htm#mod-package-new"><span class="label">16.3.4. </span>Starting a package</a></li>
+<li class="section"><a href="modules.htm#mod-package-programs"><span class="label">16.3.5. </span>The programs of a package</a></li>
+</ol>
+</li>
+<li class="section"><a href="modules.htm#mod-use"><span class="label">16.4. </span>Imports and Visibility</a><ol>
+<li class="section"><a href="modules.htm#mod-use-default"><span class="label">16.4.1. </span>What Is Visible Without an Import</a></li>
+<li class="section"><a href="modules.htm#mod-use-explicit"><span class="label">16.4.2. </span>Importing a Single Type</a></li>
+<li class="section"><a href="modules.htm#mod-use-glob"><span class="label">16.4.3. </span>Importing Everything from a Module</a></li>
+<li class="section"><a href="modules.htm#mod-use-diagnostic"><span class="label">16.4.4. </span>When a Type Is Not Visible</a></li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="appendix"><a href="tools.htm"><span class="label">Appendix A. </span>The Tools</a><ol>
+<li class="section"><a href="tools.htm#tools-install"><span class="label">A.1. </span>Installation</a><ol>
+<li class="section"><a href="tools.htm#tools-install-ready"><span class="label">A.1.1. </span>Ready to run, or built on your machine</a></li>
+<li class="section"><a href="tools.htm#tools-install-versions"><span class="label">A.1.2. </span>Versions, updates, removal</a></li>
+</ol>
+</li>
+<li class="section"><a href="tools.htm#tools-scaly"><span class="label">A.2. </span>scaly</a><ol>
+<li class="section"><a href="tools.htm#tut-production"><span class="label">A.2.1. </span>Building for Production</a></li>
+<li class="section"><a href="tools.htm#tut-install-program"><span class="label">A.2.2. </span>Installing a Program</a></li>
+</ol>
+</li>
+<li class="section"><a href="tools.htm#tools-scalyc"><span class="label">A.3. </span>scalyc</a></li>
+<li class="section"><a href="tools.htm#tools-scalyls"><span class="label">A.4. </span>scalyls</a></li>
+</ol>
+</li>
+<li class="appendix"><a href="stdlib.htm"><span class="label">Appendix B. </span>Standard Library and Packages</a><ol>
+<li class="section"><a href="stdlib.htm#stdlib-overview"><span class="label">B.1. </span>The Standard Library</a></li>
+<li class="section"><a href="stdlib.htm#stdlib-packages"><span class="label">B.2. </span>Packages Beside It</a></li>
+</ol>
+</li>
+<li class="appendix"><a href="appendix-bootstrap.htm"><span class="label">Appendix C. </span>Bootstrap History and the Seed</a></li>
+<li class="appendix"><a href="appendix-heritage.htm"><span class="label">Appendix D. </span>On the Shoulders of Giants</a><ol>
+<li class="section"><a href="appendix-heritage.htm#heritage-lexical"><span class="label">D.1. </span>The Text of a Program</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-bindings"><span class="label">D.2. </span>Names and Values</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-control"><span class="label">D.3. </span>Control Flow</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-types"><span class="label">D.4. </span>Types and Definitions</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-memory"><span class="label">D.5. </span>Memory</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-scaling"><span class="label">D.6. </span>Self-Scaling</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-modules"><span class="label">D.7. </span>Modules and Packages</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-cql"><span class="label">D.8. </span>An Unexpected Ancestor</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-own"><span class="label">D.9. </span>And What Is Scaly's Own?</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-implementation"><span class="label">D.10. </span>The Implementation</a></li>
+</ol>
+</li>
+<li class="index"><a href="index-index.htm">Index</a></li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><span class="prev"></span><a rel="next" class="next" href="first-steps.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part I. First Steps</span></a></nav>
+</footer>
+</body>
+</html>

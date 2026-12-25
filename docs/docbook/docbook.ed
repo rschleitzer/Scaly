@@ -1,0 +1,209 @@
+<!-- app/handles/docbook.ed: what DocBook's elements are for, said to
+     whoever edits a DocBook document (the hints of web/hints.mjs).
+
+     Processing instructions and nothing else: no declaration of DocBook is
+     in here, and none is changed. The application lays these under every
+     DocBook document whose document type says nothing of its own; a
+     document type that wants them among its declarations takes this file
+     in as a parameter entity:
+
+       <!ENTITY % ed SYSTEM "docbook.ed"> %ed;
+
+     A tip is one line, and says WHEN an element is taken and not the one
+     beside it. A hint about an element a version of DocBook has not is
+     passed over there. -->
+<?ed-version 1?>
+
+<!-- ======== in a line of text: what a hand calls them ======== -->
+<?ed element="emphasis" role="italic" tip="Stress in a sentence; for a term where it is introduced take firstterm, for the title of a work citetitle"?>
+<?ed element="emphasis" attr="role" value="strong" role="bold" tip="Set heavy and not slanted: what must not be missed; stress in a sentence is emphasis without a role"?>
+<?ed element="emphasis" attr="role" value="bold" role="bold"?>
+<?ed element="subscript" role="sub" tip="Set small and low: the 2 of H2O, an index"?>
+<?ed element="superscript" role="sup" tip="Set small and high: a power, an ordinal"?>
+<?ed element="code" role="code" tip="A piece of a program in a sentence; for what is typed or shown take userinput or computeroutput, for one fixed value literal"?>
+
+<!-- ======== paragraphs and around them ======== -->
+<?ed element="para" role="paragraph" tip="A paragraph; it may hold a list or a listing, which simpara may not"?>
+<?ed element="itemizedlist" role="list-unordered" tip="A list whose items have no order; where the order matters take orderedlist, for terms with their explanations variablelist"?>
+<?ed element="orderedlist" role="list-ordered" preferred="yes" tip="A list whose items are counted: steps, ranks; for steps of a task procedure says more"?>
+<?ed element="listitem" role="list-item" tip="An item of a list; it holds paragraphs, not text"?>
+<?ed element="listitem" context="varlistentry" role="definition" tip="What is said of the term: paragraphs, not text"?>
+<?ed element="programlisting" role="codeblock" tip="A program or a part of one, its lines kept; for what a screen shows take screen, for the form of a call synopsis"?>
+<?ed element="screen" role="codeblock" tip="What a terminal shows, its lines kept: a command and its answer"?>
+<?ed element="literallayout" role="codeblock" tip="Text whose lines are kept and which is no program: an address, a verse"?>
+<?ed element="synopsis" role="codeblock" tip="The form of a command or a call, its lines kept"?>
+<?ed element="enumsynopsis" tip="The form of an enumeration, part by part: its name and its values; written as text with its lines kept it is synopsis"?>
+<?ed element="macrosynopsis" tip="The form of a macro, part by part: its name and what it takes"?>
+<?ed element="typedefsynopsis" tip="The form of a second name for a type, part by part"?>
+<?ed element="unionsynopsis" tip="The form of a union of types, part by part: its name and the types"?>
+<?ed element="packagesynopsis" tip="What a package holds, part by part: the synopses of its functions, classes and types"?>
+
+<!-- ======== sections and their headings ======== -->
+<?ed element="title" context="sect1" role="heading" level="1"?>
+<?ed element="title" context="sect2" role="heading" level="2"?>
+<?ed element="title" context="sect3" role="heading" level="3"?>
+<?ed element="title" context="sect4" role="heading" level="4"?>
+<?ed element="title" context="sect5" role="heading" level="5"?>
+<?ed element="title" context="section" role="heading" level="depth"?>
+<?ed element="title" tip="The heading of what it is the first element of"?>
+<?ed element="title" context="figure" role="caption" tip="The caption of the figure"?>
+<?ed element="title" context="table" role="caption" tip="The caption of the table"?>
+<?ed element="title" context="example" role="caption" tip="The caption of the example"?>
+<?ed element="caption" role="caption" tip="What is said under a picture or a table; its title, which is counted and listed, is title"?>
+<?ed element="bridgehead" role="heading" level="3" tip="A heading that begins no section: nothing is in it, and it is in no table of contents"?>
+<?ed element="title" context="book" tip="The title of the book"?>
+<?ed element="titleabbrev" role="meta" tip="A short form of the title, for a running head or a reference"?>
+<?ed element="subtitle" tip="A second line under the title"?>
+<?ed element="section" tip="A section that may stand in a section of its name, as deep as needed; sect1 to sect5 say their depth in their name"?>
+<?ed element="sect1" tip="A section of the first level; section does not say its depth and moves more easily"?>
+<?ed element="sect2" tip="A section in a sect1"?>
+<?ed element="sect3" tip="A section in a sect2"?>
+<?ed element="sect4" tip="A section in a sect3"?>
+<?ed element="sect5" tip="A section in a sect4, the deepest there is"?>
+<?ed element="simplesect" tip="A section that holds no further section"?>
+<?ed element="book" tip="A book: chapters, perhaps in parts, with a preface and appendixes"?>
+<?ed element="part" tip="A group of chapters in a book"?>
+<?ed element="chapter" tip="A chapter of a book"?>
+<?ed element="appendix" tip="A chapter behind the chapters, counted with letters"?>
+<?ed element="preface" tip="What is said before the first chapter, not counted"?>
+<?ed element="article" tip="A text that stands alone and has sections, not chapters"?>
+<?ed element="topic" tip="A text on one matter that belongs to no order of chapters, to be put together with others; in a book that is read through take chapter"?>
+<?ed element="info" tip="What is known ABOUT what it stands in: author, date, abstract; none of it is text of the document"?>
+<?ed element="info" context="book" role="title-page" tip="The title of the book and what is known about it: on its title page"?>
+<?ed element="info" context="article" role="title-page" tip="The title of the article and what is known about it"?>
+<?ed element="info" context="set" role="title-page" tip="The title of the set and what is known about it"?>
+<?ed element="keywordset" role="meta" tip="Words the text is found by; they are no part of it"?>
+<?ed element="subjectset" role="meta" tip="The subjects of the text, in the terms of a list of subjects; no part of it"?>
+<?ed element="meta" tip="Something known about the document that no element of info says: a name, and what is said under it"?>
+<?ed element="givenname" tip="The name a person was given, wherever it stands in the whole name; firstname says where it stands"?>
+<?ed element="abstract" tip="What the text says, in a few paragraphs"?>
+
+<!-- ======== blocks ======== -->
+<?ed element="simpara" tip="A paragraph that holds text alone; para takes lists and listings too"?>
+<?ed element="formalpara" tip="A paragraph with a title of its own"?>
+<?ed element="blockquote" role="quote" tip="Words of another, set apart; in a sentence take quote"?>
+<?ed element="note" role="note" tip="Something beside the matter that the reader may pass over; what he must not miss is important, what may do harm warning"?>
+<?ed element="tip" role="note" tip="Advice that makes something easier, and can be passed over"?>
+<?ed element="important" role="note" tip="What the reader must not miss; where harm is possible take caution or warning"?>
+<?ed element="caution" role="note" tip="Something may be lost or broken; where a person may be harmed take warning"?>
+<?ed element="warning" role="note" tip="A person may be harmed, or much be lost"?>
+<?ed element="danger" role="note" tip="A person will be harmed where this is not heeded: the gravest of them; where harm is possible and not at hand take warning"?>
+<?ed element="sidebar" role="note" tip="A text beside the text, with a title: read by itself, at any time"?>
+<?ed element="example" tip="An example with a title, counted and listed; without a title informalexample"?>
+<?ed element="informalexample" tip="An example without a title, not counted"?>
+<?ed element="figure" role="figure" tip="A picture with a title, counted and listed; without a title informalfigure"?>
+<?ed element="informalfigure" role="figure" tip="A picture without a title, not counted"?>
+<?ed element="formalgroup" tip="Several figures, tables, examples or equations under one title: the parts of a figure, each with a title of its own"?>
+<?ed element="mediaobject" tip="A picture as a block: one imageobject for each form it is kept in; in a line take inlinemediaobject"?>
+<?ed element="inlinemediaobject" tip="A picture in a line of text"?>
+<?ed element="imageobject" tip="One form of the picture; the first one that can be shown is"?>
+<?ed element="imagedata" role="image" src="fileref" tip="The file of the picture"?>
+<?ed element="variablelist" role="list-terms" tip="Terms, each with what is said of it; for items without a term take itemizedlist"?>
+<?ed element="varlistentry" tip="A term, or several, and what is said of them"?>
+<?ed element="term" role="term" tip="What the entry explains"?>
+<?ed element="simplelist" tip="Short members side by side or in a sentence: names, values; for whole sentences take itemizedlist"?>
+<?ed element="member" tip="One of the members of a simplelist: text, no paragraph"?>
+<?ed element="procedure" role="list-ordered" tip="Steps of a task, one after the other"?>
+<?ed element="step" role="list-item" tip="One step of a procedure"?>
+<?ed element="substeps" role="list-ordered" tip="The steps a step is done in"?>
+<?ed element="result" tip="What a step or a whole procedure leaves behind when it is done"?>
+<?ed element="footnote" role="footnote" tip="A remark set at the foot of the page, its mark where this stands"?>
+<?ed element="remark" tip="A word among those who write; no part of what is published"?>
+
+<!-- ======== tables ======== -->
+<?ed element="table" role="table" tip="A table with a title, counted and listed; without a title informaltable"?>
+<?ed element="informaltable" role="table" tip="A table without a title, not counted"?>
+<?ed element="tgroup" role="table" preferred="yes" columns="cols" around="informaltable" tip="The columns and rows of a table; a table that changes its columns has more than one"?>
+<?ed element="colspec" role="column" width="colwidth" name="colname" align="align" tip="One column: its name and its width"?>
+<?ed element="thead" role="table-head" tip="The rows that head the columns, said again on every page"?>
+<?ed element="tfoot" role="table-foot" tip="The rows that close the table"?>
+<?ed element="tbody" tip="The rows of the table"?>
+<?ed element="row" role="row" tip="A row of cells"?>
+<?ed element="entry" role="cell" align="align" tip="A cell: text, or paragraphs"?>
+<?ed element="tr" role="row" tip="A row of a table written as HTML writes one: the table holds its rows itself, without tgroup"?>
+<?ed element="td" role="cell" align="align" tip="A cell of such a row"?>
+<?ed element="th" role="cell" align="align" tip="A cell that heads a column or a row"?>
+<?ed element="col" role="column" width="width" align="align" tip="One column of such a table: its width"?>
+
+<!-- ======== in a line of text: what a word IS ======== -->
+<?ed element="literal" tip="One fixed value, taken as it is written: a number, a keyword; a piece of a program is code"?>
+<?ed element="replaceable" tip="A word that stands for what the reader puts there himself"?>
+<?ed element="filename" tip="The name of a file or of a directory"?>
+<?ed element="command" tip="The name of a program that is run; what is typed with it is userinput"?>
+<?ed element="option" tip="An option of a command, with its dashes"?>
+<?ed element="envar" tip="A variable of the environment"?>
+<?ed element="userinput" tip="What the reader types, character for character"?>
+<?ed element="computeroutput" tip="What the machine answers"?>
+<?ed element="prompt" tip="What the machine shows before it takes a line"?>
+<?ed element="keycap" tip="A key by what is written on it: Enter, F1"?>
+<?ed element="keycombo" tip="Keys pressed together"?>
+<?ed element="guilabel" tip="What is written on a screen beside a field or over a group"?>
+<?ed element="guibutton" tip="What is written on a button"?>
+<?ed element="guimenu" tip="The name of a menu"?>
+<?ed element="guimenuitem" tip="A line of a menu"?>
+<?ed element="menuchoice" tip="The way through menus to a line of one"?>
+<?ed element="application" tip="The name of a program as a product; the program that is run is command"?>
+<?ed element="varname" tip="The name of a variable"?>
+<?ed element="function" tip="The name of a function"?>
+<?ed element="parameter" tip="The name of a parameter"?>
+<?ed element="classname" tip="The name of a class"?>
+<?ed element="type" tip="The name of a type"?>
+<?ed element="constant" tip="The name of a constant"?>
+<?ed element="enumname" tip="The name of an enumeration"?>
+<?ed element="enumidentifier" tip="The name of one value of an enumeration"?>
+<?ed element="enumvalue" tip="What one value of an enumeration is: its number"?>
+<?ed element="macroname" tip="The name of a macro"?>
+<?ed element="templatename" tip="The name of a template"?>
+<?ed element="typedefname" tip="The second name a type is given"?>
+<?ed element="unionname" tip="The name of a union of types"?>
+<?ed element="buildtarget" tip="What a build is asked to make, by its name"?>
+<?ed element="tag" tip="A piece of markup: the name of an element or of an attribute"?>
+<?ed element="firstterm" tip="A term where it is introduced; any later use is plain text or glossterm"?>
+<?ed element="glossterm" tip="A term the glossary explains"?>
+<?ed element="citetitle" tip="The title of a work that is cited"?>
+<?ed element="quote" tip="Words of another in a sentence; the quotation marks are made for it"?>
+<?ed element="phrase" tip="A run of text that is nothing else, to carry an attribute"?>
+<?ed element="abbrev" tip="An abbreviation, written with a period or spoken letter by letter"?>
+<?ed element="acronym" tip="An abbreviation spoken as a word"?>
+<?ed element="trademark" tip="A name that is a mark; its sign is made for it"?>
+<?ed element="email" tip="An address of mail"?>
+<?ed element="uri" tip="An address of the web, written out; with xlink:href it leads there"?>
+<?ed element="lineannotation" tip="A remark in a listing that is no part of the program"?>
+
+<!-- ======== what leads somewhere ======== -->
+<?ed element="xref" role="reference" tip="A reference to an element of this document; its text is made from what it refers to"?>
+<?ed element="link" tip="Text of one's own that leads to an element of this document (linkend), or to an address (xlink:href)"?>
+<?ed element="olink" tip="A reference into another document, by that document's name and an ID in it"?>
+<?ed element="anchor" tip="A place a reference can lead to, where no element has an ID"?>
+<?ed element="indexterm" role="meta" tip="An entry of the index for the place it stands at; set there only where the stylesheet shows index terms"?>
+
+<!-- ======== grammars ======== -->
+<?ed element="productionset" tip="The productions of a grammar, set as one table"?>
+<?ed element="production" tip="One rule: what is defined, and what it is made of"?>
+<?ed element="lhs" tip="The name the rule defines"?>
+<?ed element="rhs" tip="What the name is made of"?>
+<?ed element="nonterminal" tip="A name another rule defines; def says which"?>
+<?ed element="sbr" tip="A new line in the right side of a rule"?>
+
+<!-- ======== attributes ======== -->
+<?ed attlist="emphasis" attr="role" tip="strong or bold: set heavy and not slanted"?>
+<?ed attlist="programlisting" attr="language" tip="The language of the program, for who colours it"?>
+<?ed attlist="orderedlist" attr="numeration" tip="What the items are counted with"?>
+<?ed attlist="orderedlist" attr="numeration" value="arabic" tip="1, 2, 3"?>
+<?ed attlist="orderedlist" attr="numeration" value="loweralpha" tip="a, b, c"?>
+<?ed attlist="orderedlist" attr="numeration" value="upperalpha" tip="A, B, C"?>
+<?ed attlist="orderedlist" attr="numeration" value="lowerroman" tip="i, ii, iii"?>
+<?ed attlist="orderedlist" attr="numeration" value="upperroman" tip="I, II, III"?>
+<?ed attlist="orderedlist" attr="inheritnum" tip="Whether an item of a list in a list says the number of the item it is in"?>
+<?ed attlist="orderedlist" attr="continuation" tip="Whether the count goes on from the list before"?>
+<?ed attlist="itemizedlist" attr="mark" tip="The sign before every item"?>
+<?ed attlist="xref" attr="linkend" tip="The ID of the element referred to"?>
+<?ed attlist="link" attr="linkend" tip="The ID of an element of this document the text leads to"?>
+<?ed attlist="nonterminal" attr="def" tip="The ID of the production that defines the name"?>
+<?ed attlist="imagedata" attr="fileref" tip="The file of the picture, from where the document lies"?>
+<?ed attlist="imagedata" attr="width" tip="How wide the picture is set"?>
+<?ed attlist="tgroup" attr="cols" tip="How many columns the table has"?>
+<?ed attlist="colspec" attr="colwidth" tip="The width of the column: a length, or a share (2*)"?>
+<?ed attlist="entry" attr="align" tip="Where the text stands in the cell"?>
+<?ed attlist="olink" attr="targetdoc" tip="The name of the other document"?>
+<?ed attlist="olink" attr="targetptr" tip="The ID in the other document"?>

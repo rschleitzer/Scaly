@@ -1,2495 +1,668 @@
 <!DOCTYPE html>
-<html
-lang="en"
-><head
-><meta
-charset="utf-8"><meta
-name="viewport"
-content="width=device-width, initial-scale=1"><title
->On the Shoulders of Giants - The Scaly Programming Language</title
-><meta
-name="color-scheme"
-content="light dark"><link
-rel="stylesheet"
-href="../fonts/fonts.css"><link
-rel="stylesheet"
-href="book.css"><link
-rel="icon"
-href="../favicon.svg"
-type="image/svg+xml"><link
-rel="icon"
-href="../favicon.ico"
-sizes="16x16 32x32"><link
-rel="apple-touch-icon"
-href="../apple-touch-icon.png"><script
-src="theme.js"
-></script
-><script
-src="words.js"
-defer="defer"
-></script
-><script
-src="searchindex.js"
-defer="defer"
-></script
-><script
-src="runnable.js"
-defer="defer"
-></script
-><script
-src="runnable.js"
-defer="defer"
-></script
-><script
-src="book.js"
-defer="defer"
-></script
-></head
-><body
-><nav
-class="sidebar"
-id="sidebar"
-aria-label="Contents"
-><a
-class="sidebar-title"
-href="index.html"
->The Scaly Programming Language</a
-><ol
-class="toc"
-><li
-class="division"
-><span
-class="division-label"
->Part I</span
->First Steps</li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="introduction.htm"
-><span
-class="num"
->1.</span
->Introduction</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="introduction.htm#intro-overview"
-><span
-class="num"
->1.1</span
->Overview</a
-></li
-><li
-><a
-href="introduction.htm#intro-change"
-><span
-class="num"
->1.2</span
->A Language Still Changing</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="tutorial.htm"
-><span
-class="num"
->2.</span
->Tutorial</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="tutorial.htm#tut-getting-started"
-><span
-class="num"
->2.1</span
->Getting Started</a
-></li
-><li
-><a
-href="tutorial.htm#tut-vscode"
-><span
-class="num"
->2.2</span
->Using Scaly with Visual Studio Code on macOS and Linux</a
-></li
-><li
-><a
-href="tutorial.htm#tut-windows"
-><span
-class="num"
->2.3</span
->Scaly on Windows</a
-></li
-><li
-><a
-href="tutorial.htm#tut-tour"
-><span
-class="num"
->2.4</span
->A Tour of Scaly</a
-></li
-><li
-><a
-href="tutorial.htm#tut-together"
-><span
-class="num"
->2.5</span
->Putting It Together</a
-></li
-></ol
-></li
-><li
-class="division"
-><span
-class="division-label"
->Part II</span
->Scaling</li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-why.htm"
-><span
-class="num"
->3.</span
->Why Scaly Can Scale</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-why.htm#scaling-why-overview"
-><span
-class="num"
->3.1</span
->Two Rounds at Once</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-functions"
-><span
-class="num"
->3.2</span
->Functions Read, Procedures Write</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-mutable"
-><span
-class="num"
->3.3</span
->A Procedure Says What It Writes</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-regions"
-><span
-class="num"
->3.4</span
->Memory That Is Not Shared</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-same"
-><span
-class="num"
->3.5</span
->The Same Program on One Core</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-loops.htm"
-><span
-class="num"
->4.</span
->Loops on All Cores</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-loops.htm#scaling-loops-overview"
-><span
-class="num"
->4.1</span
->A Plain for</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-round"
-><span
-class="num"
->4.2</span
->What a Round May Do</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-order"
-><span
-class="num"
->4.3</span
->What Keeps a Loop in Order</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-reductions"
-><span
-class="num"
->4.4</span
->Sums, Products and the Largest</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-kept"
-><span
-class="num"
->4.5</span
->Values a Round Keeps</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-when"
-><span
-class="num"
->4.6</span
->When the Cores Are Worth It</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-forks.htm"
-><span
-class="num"
->5.</span
->Recursion That Forks</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-forks.htm#scaling-forks-overview"
-><span
-class="num"
->5.1</span
->Two Calls at Once</a
-></li
-><li
-><a
-href="scaling-forks.htm#scaling-forks-shape"
-><span
-class="num"
->5.2</span
->What Forks</a
-></li
-><li
-><a
-href="scaling-forks.htm#scaling-forks-when"
-><span
-class="num"
->5.3</span
->Forks Nobody Waits For</a
-></li
-><li
-><a
-href="scaling-forks.htm#scaling-forks-uneven"
-><span
-class="num"
->5.4</span
->An Uneven Tree</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-lanes.htm"
-><span
-class="num"
->6.</span
->Lanes</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-overview"
-><span
-class="num"
->6.1</span
->Four Numbers in One</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-masks"
-><span
-class="num"
->6.2</span
->Masks</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-memory"
-><span
-class="num"
->6.3</span
->Lanes from Memory</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-mandelbrot"
-><span
-class="num"
->6.4</span
->Mandelbrot, Eight Points at a Time</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-cores"
-><span
-class="num"
->6.5</span
->Lanes and Cores</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-connections.htm"
-><span
-class="num"
->7.</span
->Many Connections</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-connections.htm#scaling-connections-overview"
-><span
-class="num"
->7.1</span
->Waiting Is Not Working</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-server"
-><span
-class="num"
->7.2</span
->A Server</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-colorless"
-><span
-class="num"
->7.3</span
->The Same Calls Everywhere</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-cores"
-><span
-class="num"
->7.4</span
->One Scheduler per Core</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-memory"
-><span
-class="num"
->7.5</span
->A Region per Connection</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-gpu.htm"
-><span
-class="num"
->8.</span
->The Graphics Card</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-overview"
-><span
-class="num"
->8.1</span
->Thousands of Small Cores</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-kernel"
-><span
-class="num"
->8.2</span
->What a Card Can Run</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-exact"
-><span
-class="num"
->8.3</span
->The Same Numbers</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-where"
-><span
-class="num"
->8.4</span
->Where a Loop Runs</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-numbers"
-><span
-class="num"
->8.5</span
->The Numbers a Card Computes</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-machines.htm"
-><span
-class="num"
->9.</span
->More Than One Machine</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-machines.htm#scaling-machines-overview"
-><span
-class="num"
->9.1</span
->Where Memory Ends</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-for"
-><span
-class="num"
->9.2</span
->A for over Machines</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-nodes"
-><span
-class="num"
->9.3</span
->Nodes and Channels</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-messages"
-><span
-class="num"
->9.4</span
->A Message Is a Region</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-build"
-><span
-class="num"
->9.5</span
->One Program, One Build</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-bits"
-><span
-class="num"
->9.6</span
->The Same Bits on Every Processor</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-failure"
-><span
-class="num"
->9.7</span
->When a Node Fails</a
-></li
-></ol
-></li
-><li
-class="division"
-><span
-class="division-label"
->Part III</span
->Language Reference</li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="lexical.htm"
-><span
-class="num"
->10.</span
->Lexical Structure</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="lexical.htm#lex-overview"
-><span
-class="num"
->10.1</span
->Overview</a
-></li
-><li
-><a
-href="lexical.htm#lex-whitespace"
-><span
-class="num"
->10.2</span
->Whitespace and Line Breaks</a
-></li
-><li
-><a
-href="lexical.htm#lex-comments"
-><span
-class="num"
->10.3</span
->Comments</a
-></li
-><li
-><a
-href="lexical.htm#lex-literals"
-><span
-class="num"
->10.4</span
->Literals</a
-></li
-><li
-><a
-href="lexical.htm#lex-operators"
-><span
-class="num"
->10.5</span
->Operators and Special Symbols</a
-></li
-><li
-><a
-href="lexical.htm#lex-identifiers"
-><span
-class="num"
->10.6</span
->Identifiers</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="types.htm"
-><span
-class="num"
->11.</span
->Type System</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="types.htm#types-overview"
-><span
-class="num"
->11.1</span
->Overview</a
-></li
-><li
-><a
-href="types.htm#types-intrinsic"
-><span
-class="num"
->11.2</span
->Intrinsic Types (Future Direction)</a
-></li
-><li
-><a
-href="types.htm#types-aliases"
-><span
-class="num"
->11.3</span
->Type Aliases (Future Direction)</a
-></li
-><li
-><a
-href="types.htm#types-prelude"
-><span
-class="num"
->11.4</span
->Backend Preludes (Future Direction)</a
-></li
-><li
-><a
-href="types.htm#types-literals"
-><span
-class="num"
->11.5</span
->Literal Type Inference</a
-></li
-><li
-><a
-href="types.htm#types-tuples"
-><span
-class="num"
->11.6</span
->Tuples and the Empty Tuple</a
-></li
-><li
-><a
-href="types.htm#types-references"
-><span
-class="num"
->11.7</span
->References</a
-></li
-><li
-><a
-href="types.htm#types-parameters"
-><span
-class="num"
->11.8</span
->Parameter Passing</a
-></li
-><li
-><a
-href="types.htm#types-constructors"
-><span
-class="num"
->11.9</span
->Constructors</a
-></li
-><li
-><a
-href="types.htm#types-closures"
-><span
-class="num"
->11.10</span
->Lambdas and Closures</a
-></li
-><li
-><a
-href="types.htm#types-errors"
-><span
-class="num"
->11.11</span
->Error Handling</a
-></li
-><li
-><a
-href="types.htm#types-unions"
-><span
-class="num"
->11.12</span
->Union Types</a
-></li
-><li
-><a
-href="types.htm#types-generics"
-><span
-class="num"
->11.13</span
->Generics</a
-></li
-><li
-><a
-href="types.htm#types-lifetimes"
-><span
-class="num"
->11.14</span
->Lifetimes and Memory Regions</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="grammar.htm"
-><span
-class="num"
->12.</span
->Grammar</a
-></div
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="definitions.htm"
-><span
-class="num"
->13.</span
->Definitions</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="definitions.htm#def-overview"
-><span
-class="num"
->13.1</span
->Overview</a
-></li
-><li
-><a
-href="definitions.htm#def-functions-operators"
-><span
-class="num"
->13.2</span
->Functions, Procedures, and Operators</a
-></li
-><li
-><a
-href="definitions.htm#category-DEFINITIONS"
-><span
-class="num"
->13.3</span
->Definitions</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="expressions.htm"
-><span
-class="num"
->14.</span
->Expressions</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="expressions.htm#expr-overview"
-><span
-class="num"
->14.1</span
->Overview</a
-></li
-><li
-><a
-href="expressions.htm#category-LITERALS"
-><span
-class="num"
->14.2</span
->Literals</a
-></li
-><li
-><a
-href="expressions.htm#category-OPERATIONS"
-><span
-class="num"
->14.3</span
->Operations</a
-></li
-><li
-><a
-href="expressions.htm#category-TUPLES"
-><span
-class="num"
->14.4</span
->Tuples and Function Values</a
-></li
-><li
-><a
-href="expressions.htm#category-COMPARISON-OPERATORS"
-><span
-class="num"
->14.5</span
->Comparison Operators</a
-></li
-><li
-><a
-href="expressions.htm#category-BOOLEAN-OPERATORS"
-><span
-class="num"
->14.6</span
->Boolean Operators</a
-></li
-><li
-><a
-href="expressions.htm#category-BITWISE-OPERATORS"
-><span
-class="num"
->14.7</span
->Bitwise Operators</a
-></li
-><li
-><a
-href="expressions.htm#category-LAMBDAS"
-><span
-class="num"
->14.8</span
->Lambdas</a
-></li
-><li
-><a
-href="expressions.htm#category-CHOOSE-EXPRESSIONS"
-><span
-class="num"
->14.9</span
->Choose Expressions</a
-></li
-><li
-><a
-href="expressions.htm#category-OPTIONAL-TYPES"
-><span
-class="num"
->14.10</span
->Optional Types</a
-></li
-><li
-><a
-href="expressions.htm#category-VARIANT-CONSTRUCTION"
-><span
-class="num"
->14.11</span
->Variant Construction</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="controlflow.htm"
-><span
-class="num"
->15.</span
->Control Flow</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="controlflow.htm#cf-overview"
-><span
-class="num"
->15.1</span
->Overview</a
-></li
-><li
-><a
-href="controlflow.htm#category-IF-EXPRESSIONS"
-><span
-class="num"
->15.2</span
->If Expressions</a
-></li
-><li
-><a
-href="controlflow.htm#category-WHILE-LOOPS"
-><span
-class="num"
->15.3</span
->While Loops</a
-></li
-><li
-><a
-href="controlflow.htm#category-FOR-LOOPS"
-><span
-class="num"
->15.4</span
->For Loops</a
-></li
-><li
-><a
-href="controlflow.htm#category-BREAK-CONTINUE"
-><span
-class="num"
->15.5</span
->Break and Continue</a
-></li
-><li
-><a
-href="controlflow.htm#category-REPEAT-LOOPS"
-><span
-class="num"
->15.6</span
->Repeat Loops</a
-></li
-><li
-><a
-href="controlflow.htm#category-VAR-SET"
-><span
-class="num"
->15.7</span
->Mutable Variables</a
-></li
-><li
-><a
-href="controlflow.htm#cf-match"
-><span
-class="num"
->15.8</span
->Match</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="modules.htm"
-><span
-class="num"
->16.</span
->Modules and Packages</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="modules.htm#mod-overview"
-><span
-class="num"
->16.1</span
->Overview</a
-></li
-><li
-><a
-href="modules.htm#mod-module"
-><span
-class="num"
->16.2</span
->Modules</a
-></li
-><li
-><a
-href="modules.htm#mod-package"
-><span
-class="num"
->16.3</span
->Packages</a
-></li
-><li
-><a
-href="modules.htm#mod-use"
-><span
-class="num"
->16.4</span
->Imports and Visibility</a
-></li
-></ol
-></li
-><li
-class="division"
->Appendices</li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="tools.htm"
-><span
-class="num"
->A.</span
->The Tools</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="tools.htm#tools-install"
-><span
-class="num"
->A.1</span
->Installation</a
-></li
-><li
-><a
-href="tools.htm#tools-scaly"
-><span
-class="num"
->A.2</span
->scaly</a
-></li
-><li
-><a
-href="tools.htm#tools-scalyc"
-><span
-class="num"
->A.3</span
->scalyc</a
-></li
-><li
-><a
-href="tools.htm#tools-scalyls"
-><span
-class="num"
->A.4</span
->scalyls</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="stdlib.htm"
-><span
-class="num"
->B.</span
->Standard Library and Packages</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="stdlib.htm#stdlib-overview"
-><span
-class="num"
->B.1</span
->The Standard Library</a
-></li
-><li
-><a
-href="stdlib.htm#stdlib-packages"
-><span
-class="num"
->B.2</span
->Packages Beside It</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="appendix-bootstrap.htm"
-><span
-class="num"
->C.</span
->Bootstrap History and the Seed</a
-></div
-></li
-><li
-class="part current open"
-><div
-class="part-row"
-><a
-href="appendix-heritage.htm"
-aria-current="page"
-><span
-class="num"
->D.</span
->On the Shoulders of Giants</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="appendix-heritage.htm#heritage-lexical"
-><span
-class="num"
->D.1</span
->The Text of a Program</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-bindings"
-><span
-class="num"
->D.2</span
->Names and Values</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-control"
-><span
-class="num"
->D.3</span
->Control Flow</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-types"
-><span
-class="num"
->D.4</span
->Types and Definitions</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-memory"
-><span
-class="num"
->D.5</span
->Memory</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-scaling"
-><span
-class="num"
->D.6</span
->Self-Scaling</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-modules"
-><span
-class="num"
->D.7</span
->Modules and Packages</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-cql"
-><span
-class="num"
->D.8</span
->An Unexpected Ancestor</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-own"
-><span
-class="num"
->D.9</span
->And What Is Scaly's Own?</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-implementation"
-><span
-class="num"
->D.10</span
->The Implementation</a
-></li
-></ol
-></li
-></ol
-></nav
-><div
-class="scrim"
-id="scrim"
-></div
-><div
-class="page"
-><header
-class="topbar"
-><div
-class="topbar-tools"
-><button
-id="toggle-sidebar"
-class="icon"
-type="button"
-aria-label="Contents"
-title="Contents"
-><svg
-viewBox="0 0 24 24"
-width="20"
-height="20"
-aria-hidden="true"
-><path
-d="M3 6h18M3 12h18M3 18h18"
-></path
-></svg
-></button
-><button
-id="toggle-theme"
-class="icon"
-type="button"
-aria-label="Theme"
-title="Theme"
-><svg
-viewBox="0 0 24 24"
-width="20"
-height="20"
-aria-hidden="true"
-><path
-d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"
-></path
-></svg
-></button
-><button
-id="toggle-search"
-class="icon"
-type="button"
-aria-label="Search (S)"
-title="Search (S)"
-><svg
-viewBox="0 0 24 24"
-width="20"
-height="20"
-aria-hidden="true"
-><path
-d="M10.5 3a7.5 7.5 0 1 0 4.6 13.4l4.7 4.7 1.4-1.4-4.7-4.7A7.5 7.5 0 0 0 10.5 3zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z"
-></path
-></svg
-></button
-></div
-><a
-class="topbar-title"
-href="index.html"
->The Scaly Programming Language</a
-><nav
-class="topbar-links"
-aria-label="Elsewhere"
-><a
-href="../play/tour.html"
->Tour</a
-><a
-href="scaly-spec.pdf"
->PDF</a
-><a
-href="https://github.com/rschleitzer/Scaly"
->GitHub</a
-><a
-href="../"
->scaly.io</a
-></nav
-></header
-><div
-class="search"
-id="search"
-hidden="hidden"
-><input
-type="search"
-id="search-input"
-placeholder="Search the book"
-aria-label="Search the book"
-autocomplete="off"
-spellcheck="false"><p
-class="search-summary"
-id="search-summary"
-></p
-><ol
-class="search-results"
-id="search-results"
-></ol
-></div
-><main
-class="content"
-id="content"
-><article
-><p
-class="part-label"
->Appendix D</p
-><h1
-id="appendix-heritage"
->On the Shoulders of Giants</h1
-><p
->Hardly anything in Scaly is new. Almost every spelling and almost
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appendix D. On the Shoulders of Giants – The Scaly Programming Language</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="The Scaly Programming Language">
+<link rel="up" href="index.html" title="The Scaly Programming Language">
+<link rel="prev" href="appendix-bootstrap.htm" title="Appendix C. Bootstrap History and the Seed">
+<link rel="next" href="index-index.htm" title="Index">
+<link rel="index" href="index-index.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page appendix">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<a class="portal" href="../">scaly.io</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><span aria-current="page">Appendix D. On the Shoulders of Giants</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="appendix-bootstrap.htm" title="Appendix C. Bootstrap History and the Seed"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The Scaly Programming Language"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="index-index.htm" title="Index"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+</header>
+<main id="text">
+<section id="appendix-heritage" class="appendix">
+<h1 class="title"><span class="label">Appendix D. </span>On the Shoulders of Giants</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="appendix-heritage.htm#heritage-lexical"><span class="label">D.1. </span>The Text of a Program</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-bindings"><span class="label">D.2. </span>Names and Values</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-control"><span class="label">D.3. </span>Control Flow</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-types"><span class="label">D.4. </span>Types and Definitions</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-memory"><span class="label">D.5. </span>Memory</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-scaling"><span class="label">D.6. </span>Self-Scaling</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-modules"><span class="label">D.7. </span>Modules and Packages</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-cql"><span class="label">D.8. </span>An Unexpected Ancestor</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-own"><span class="label">D.9. </span>And What Is Scaly's Own?</a></li>
+<li class="section"><a href="appendix-heritage.htm#heritage-implementation"><span class="label">D.10. </span>The Implementation</a></li>
+</ol>
+</nav>
+<p class="para"><span id="ix.heritage" class="indexterm"></span>Hardly anything in Scaly is new. Almost every spelling and almost
     every mechanism was invented by somebody else, often decades ago, and
     reached Scaly through a chain of languages that each kept what worked.
     This appendix follows those chains: for each detail it names the language
     or the work where the idea appeared first, as far as that can be told, and
-    the languages that carried it on.</p
-><p
->Two cautions. A first appearance is hard to prove — where an earlier
+    the languages that carried it on.</p>
+<p class="para">Two cautions. A first appearance is hard to prove — where an earlier
     source turns up, this appendix is wrong and wants correcting. And an entry
     says where an idea comes from, not that Scaly's author took it from there:
     many of these ideas arrived second or third hand, and some were found
-    again before their history was looked up.</p
-><section
-id="heritage-lexical"
-><h2
-><a
-class="header"
-href="#heritage-lexical"
->The Text of a Program</a
-></h2
-><dl
-><dt
->Comments that begin with <code
->;</code
-></dt
-><dd
-><p
->The semicolon opens a comment in most assembly
+    again before their history was looked up.</p>
+<section id="heritage-lexical" class="section">
+<h2 class="title"><span class="label">D.1. </span>The Text of a Program</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Comments that begin with <code class="literal">;</code></dt>
+<dd class="listitem"><p class="para"><span id="heritage-lexical-indexterm-1" class="indexterm"></span><span id="heritage-lexical-indexterm-2" class="indexterm"></span>The semicolon opens a comment in most assembly
           languages since the 1960s, and in Lisp and its descendants. Scaly
           has it from Scheme: the compiler's own parser is generated by
           stylesheets written in DSSSL, which is a Scheme
-          dialect.</p
-></dd
-><dt
->Block comments <code
->;* … *;</code
-></dt
-><dd
-><p
->The bracketing pair with an asterisk is PL/I's
-          <code
->/* … */</code
-> (1964), which B and C made universal.
+          dialect.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Block comments <code class="literal">;* … *;</code></dt>
+<dd class="listitem"><p class="para">The bracketing pair with an asterisk is PL/I's
+          <code class="literal">/* … */</code> (1964), which B and C made universal.
           Scaly keeps the shape and exchanges the slash for its own comment
-          sign.</p
-></dd
-><dt
->The line as a statement, the colon between two on one line</dt
-><dd
-><p
->That a line break ends a statement is as old as
+          sign.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The line as a statement, the colon between two on one line</dt>
+<dd class="listitem"><p class="para">That a line break ends a statement is as old as
           Fortran (1957). Putting a second statement on the same line after a
-          colon is the habit of the BASIC dialects of the 1970s.</p
-></dd
-><dt
->Blocks in braces</dt
-><dd
-><p
->Block structure — a group of statements that counts as
+          colon is the habit of the BASIC dialects of the 1970s.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Blocks in braces</dt>
+<dd class="listitem"><p class="para">Block structure — a group of statements that counts as
           one and has names of its own — is ALGOL 60's, written
-          <code
->begin</code
-> … <code
->end</code
->. CPL bracketed its
-          blocks with the section sign, BCPL with <code
->$(</code
-> and
-          <code
->$)</code
->, and B (Ken Thompson, 1969) with the braces
+          <code class="literal">begin</code> … <code class="literal">end</code>. CPL bracketed its
+          blocks with the section sign, BCPL with <code class="literal">$(</code> and
+          <code class="literal">$)</code>, and B (Ken Thompson, 1969) with the braces
           that C handed to everybody. Opening each brace on a line of its own
           is the style named after Eric Allman, whose BSD sources made it
           known; it keeps the vertical alignment of
-          <code
->begin</code
-> and <code
->end</code
->.</p
-></dd
-><dt
->Operators are identifiers</dt
-><dd
-><p
->That an operator is an ordinary name made of operator
+          <code class="literal">begin</code> and <code class="literal">end</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Operators are identifiers</dt>
+<dd class="listitem"><p class="para"><span id="heritage-lexical-indexterm-3" class="indexterm"></span><span id="heritage-lexical-indexterm-4" class="indexterm"></span>That an operator is an ordinary name made of operator
           characters, and its meaning an ordinary definition, is the way of
           ML and Haskell, and of Smalltalk's binary messages; Scala showed
           that it carries a whole language without a single operator built
-          into the grammar. The words <code
->and</code
->,
-          <code
->or</code
-> and <code
->not</code
-> are ALGOL 60's
-          logical operators in the spelling ALGOL 68 and Pascal gave them.</p
-></dd
-><dt
-><code
->=</code
-> compares, <code
->&#60;&#62;</code
-> is unequal</dt
-><dd
-><p
->The equals sign for equality is mathematics', and
+          into the grammar. The words <code class="literal">and</code>,
+          <code class="literal">or</code> and <code class="literal">not</code> are ALGOL 60's
+          logical operators in the spelling ALGOL 68 and Pascal gave them.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">=</code> compares, <code class="literal">&#60;&#62;</code> is unequal</dt>
+<dd class="listitem"><p class="para"><span id="heritage-lexical-indexterm-5" class="indexterm"></span><span id="heritage-lexical-indexterm-6" class="indexterm"></span><span id="heritage-lexical-indexterm-7" class="indexterm"></span>The equals sign for equality is mathematics', and
           ALGOL 60 kept it that way by giving the assignment a sign of its
-          own. <code
->&#60;&#62;</code
-> is how Pascal, BASIC and SQL write
-          ALGOL's ≠ on a keyboard that has none.</p
-></dd
-><dt
->Precedence</dt
-><dd
-><p
->The order of the levels — multiplication before
+          own. <code class="literal">&#60;&#62;</code> is how Pascal, BASIC and SQL write
+          ALGOL's ≠ on a keyboard that has none.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Precedence</dt>
+<dd class="listitem"><p class="para"><span id="heritage-lexical-indexterm-8" class="indexterm"></span>The order of the levels — multiplication before
           addition, then shifts, comparisons, equality, and the bitwise
           operators below those — is C's table, which C has from B. It is
           not a table in the compiler: the levels are written in the
           standard library as types whose values wait for what follows, and
-          the planner reads an operation by them.</p
-></dd
-><dt
->Hexadecimal literals with <code
->0x</code
-></dt
-><dd
-><p
->C.</p
-></dd
-><dt
->Expressions embedded in a string</dt
-><dd
-><p
->Interpolation comes from the Unix shell, where
-          <code
->$name</code
-> inside double quotes is replaced by its
+          the planner reads an operation by them.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Hexadecimal literals with <code class="literal">0x</code></dt>
+<dd class="listitem"><p class="para">C.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Expressions embedded in a string</dt>
+<dd class="listitem"><p class="para">Interpolation comes from the Unix shell, where
+          <code class="literal">$name</code> inside double quotes is replaced by its
           value; Perl, Ruby and Swift extended it from names to expressions.
           The backtick as the sign of something to be evaluated in place is
-          the shell's too.</p
-></dd
-></dl
-></section
-><section
-id="heritage-bindings"
-><h2
-><a
-class="header"
-href="#heritage-bindings"
->Names and Values</a
-></h2
-><dl
-><dt
->The assignment <code
->:=</code
-></dt
-><dd
-><p
->ALGOL 58, the preliminary report that preceded
+          the shell's too.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="heritage-bindings" class="section">
+<h2 class="title"><span class="label">D.2. </span>Names and Values</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The assignment <code class="literal">:=</code></dt>
+<dd class="listitem"><p class="para"><span id="heritage-bindings-indexterm-1" class="indexterm"></span><span id="heritage-bindings-indexterm-2" class="indexterm"></span><span id="heritage-bindings-indexterm-3" class="indexterm"></span>ALGOL 58, the preliminary report that preceded
           ALGOL 60, and through ALGOL 60 the whole family: Simula, Pascal,
           Modula, Ada, Smalltalk in its ASCII form. The sign reads
-          <q
->becomes</q
-> and leaves <code
->=</code
-> to mean what
+          <span class="quote">“becomes”</span> and leaves <code class="literal">=</code> to mean what
           it means in mathematics. Before it, Zuse's Plankalkül and
           Rutishauser's notation wrote an arrow pointing at the target. Go
           uses the same sign for a declaration; Scaly does not — a name is
-          introduced by <code
->let</code
-> or <code
->var</code
->, and
-          <code
->:=</code
-> only ever changes one that exists.</p
-></dd
-><dt
-><code
->let</code
-> and <code
->var</code
-></dt
-><dd
-><p
-><code
->let</code
-> for a name bound to a value is
+          introduced by <code class="literal">let</code> or <code class="literal">var</code>, and
+          <code class="literal">:=</code> only ever changes one that exists.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">let</code> and <code class="literal">var</code></dt>
+<dd class="listitem"><p class="para"><code class="literal">let</code> <span id="heritage-bindings-indexterm-4" class="indexterm"></span>for a name bound to a value is
           Peter Landin's ISWIM (1966), and from there ML and every functional
-          language; <code
->var</code
-> for something that varies is
+          language; <code class="literal">var</code> for something that varies is
           Pascal's (1970). The pair as two keywords of equal rank, one for
           the name that stays and one for the name that changes, is Swift's
-          (2014) — Scala and Kotlin write <code
->val</code
-> and
-          <code
->var</code
->.</p
-></dd
-><dt
->The name first, then a colon, then the type: <code
->count: int</code
-></dt
-><dd
-><p
->Parameters, fields, typed bindings and the arms of a
+          (2014) — Scala and Kotlin write <code class="literal">val</code> and
+          <code class="literal">var</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The name first, then a colon, then the type: <code class="literal">count: int</code></dt>
+<dd class="listitem"><p class="para"><span id="heritage-bindings-indexterm-5" class="indexterm"></span><span id="heritage-bindings-indexterm-6" class="indexterm"></span>Parameters, fields, typed bindings and the arms of a
           union are all declared this way, and among programming languages
           it is Pascal's way (Niklaus Wirth, 1970). ALGOL 60 and Wirth's own
-          ALGOL W before it put the type first, <code
->integer n</code
->,
+          ALGOL W before it put the type first, <code class="literal">integer n</code>,
           and C followed them. Older languages had the name in front — COBOL
           (1959) and PL/I (1964) write a name and then its attributes — but
           without the colon. The colon itself is older than programming: it
           is how mathematics states what a thing is,
-          <code
->f: A → B</code
->, and from there it entered type theory
+          <code class="literal">f: A → B</code>, and from there it entered type theory
           (N. G. de Bruijn's Automath, 1967) and ML, independently of Pascal.
           Nearly every language designed since 2000 has gone back to this
           order, because a type that may be left out is easier to leave out
-          at the end.</p
-></dd
-><dt
->The value of a body is its last expression</dt
-><dd
-><p
->Lisp (1958), where everything is an expression; then
+          at the end.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The value of a body is its last expression</dt>
+<dd class="listitem"><p class="para"><span id="heritage-bindings-indexterm-7" class="indexterm"></span><span id="heritage-bindings-indexterm-8" class="indexterm"></span>Lisp (1958), where everything is an expression; then
           ALGOL 68 and BLISS among the block-structured languages, and today
-          Ruby, Scala and Rust. The conditional <em
->expression</em
->
-          itself — an <code
->if</code
-> that has a value — is John
-          McCarthy's invention, taken into ALGOL 60.</p
-></dd
-><dt
->A call without parentheses</dt
-><dd
-><p
->Application by juxtaposition, <code
->print
-          "x"</code
->, is the notation of the lambda calculus and of ML and
+          Ruby, Scala and Rust. The conditional <em class="emphasis">expression</em>
+          itself — an <code class="literal">if</code> that has a value — is John
+          McCarthy's invention, taken into ALGOL 60.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A call without parentheses</dt>
+<dd class="listitem"><p class="para"><span id="heritage-bindings-indexterm-9" class="indexterm"></span><span id="heritage-bindings-indexterm-10" class="indexterm"></span>Application by juxtaposition, <code class="literal">print
+          "x"</code>, is the notation of the lambda calculus and of ML and
           Haskell; Logo and Ruby brought it to imperative code. That the
           argument list in parentheses is a tuple — one value — is ML's view
-          of a function of several arguments.</p
-></dd
-><dt
->Integer and float types named by their width</dt
-><dd
-><p
-><code
->i32</code
->, <code
->u8</code
->,
-          <code
->f64</code
-> are Rust's names, which follow LLVM's.
-          <code
->size_t</code
-> is C's. The vector types
-          <code
->f64x4</code
->, <code
->u8x16</code
-> are named as in
-          Rust's portable SIMD and in WebAssembly.</p
-></dd
-></dl
-></section
-><section
-id="heritage-control"
-><h2
-><a
-class="header"
-href="#heritage-control"
->Control Flow</a
-></h2
-><dl
-><dt
-><code
->while</code
->, <code
->repeat</code
->, <code
->for … in</code
-></dt
-><dd
-><p
-><code
->while</code
-> began as a clause of
-          ALGOL 60's <code
->for</code
-> statement and became a statement
-          of its own in ALGOL W, BCPL and Pascal. <code
->repeat</code
->
+          of a function of several arguments.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Integer and float types named by their width</dt>
+<dd class="listitem"><p class="para"><code class="literal">i32</code>, <code class="literal">u8</code>,
+          <code class="literal">f64</code> <span id="heritage-bindings-indexterm-11" class="indexterm"></span><span id="heritage-bindings-indexterm-12" class="indexterm"></span>are Rust's names, which follow LLVM's.
+          <code class="literal">size_t</code> is C's. The vector types
+          <code class="literal">f64x4</code>, <code class="literal">u8x16</code> are named as in
+          Rust's portable SIMD and in WebAssembly.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="heritage-control" class="section">
+<h2 class="title"><span class="label">D.3. </span>Control Flow</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">while</code>, <code class="literal">repeat</code>, <code class="literal">for … in</code></dt>
+<dd class="listitem"><p class="para"><code class="literal">while</code> <span id="heritage-control-indexterm-1" class="indexterm"></span><span id="heritage-control-indexterm-2" class="indexterm"></span>began as a clause of
+          ALGOL 60's <code class="literal">for</code> statement and became a statement
+          of its own in ALGOL W, BCPL and Pascal. <code class="literal">repeat</code>
           is Pascal's word; the unconditional loop it stands for in Scaly is
-          BCPL's <code
->REPEAT</code
->. A <code
->for</code
-> that
+          BCPL's <code class="literal">REPEAT</code>. A <code class="literal">for</code> that
           walks over the elements of a collection instead of counting comes
           from CLU's iterators (1975); the spelling with
-          <code
->in</code
-> is the Bourne shell's and Python's.</p
-></dd
-><dt
-><code
->break</code
->, <code
->continue</code
->, named loops</dt
-><dd
-><p
-><code
->break</code
-> is BCPL's and B's,
-          <code
->continue</code
-> C's. Leaving an outer loop by its name
-          is Ada's (<code
->exit Outer</code
->), taken up by Java's
-          labelled <code
->break</code
->. A loop that yields the value its
-          <code
->break</code
-> carries is Rust's
-          <code
->loop</code
->.</p
-></dd
-><dt
-><code
->match</code
-> and <code
->case</code
-></dt
-><dd
-><p
->The case statement was proposed by Tony Hoare and
-          appeared in ALGOL W (1966); C's <code
->switch</code
-> is its
-          best-known child.</p
-></dd
-><dt
->A self tail call is a loop</dt
-><dd
-><p
->Scheme (Steele and Sussman, 1975) was the first
+          <code class="literal">in</code> is the Bourne shell's and Python's.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">break</code>, <code class="literal">continue</code>, named loops</dt>
+<dd class="listitem"><p class="para"><code class="literal">break</code> <span id="heritage-control-indexterm-3" class="indexterm"></span>is BCPL's and B's,
+          <code class="literal">continue</code> C's. Leaving an outer loop by its name
+          is Ada's (<code class="literal">exit Outer</code>), taken up by Java's
+          labelled <code class="literal">break</code>. A loop that yields the value its
+          <code class="literal">break</code> carries is Rust's
+          <code class="literal">loop</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">match</code> and <code class="literal">case</code></dt>
+<dd class="listitem"><p class="para">The case statement was proposed by Tony Hoare and
+          appeared in ALGOL W (1966); C's <code class="literal">switch</code> is its
+          best-known child.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A self tail call is a loop</dt>
+<dd class="listitem"><p class="para"><span id="heritage-control-indexterm-4" class="indexterm"></span>Scheme (Steele and Sussman, 1975) was the first
           language to require that a call in tail position take no stack,
-          and so made recursion a legitimate way to write a loop.</p
-></dd
-></dl
-></section
-><section
-id="heritage-types"
-><h2
-><a
-class="header"
-href="#heritage-types"
->Types and Definitions</a
-></h2
-><dl
-><dt
->A structure declared with its fields in parentheses, constructed by a call</dt
-><dd
-><p
->Simula 67: a class is declared with parameters, the
+          and so made recursion a legitimate way to write a loop.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="heritage-types" class="section">
+<h2 class="title"><span class="label">D.4. </span>Types and Definitions</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">A structure declared with its fields in parentheses, constructed by a call</dt>
+<dd class="listitem"><p class="para"><span id="heritage-types-indexterm-1" class="indexterm"></span>Simula 67: a class is declared with parameters, the
           parameters are its attributes, and creating an object is handing
           over their values. Most languages after it separated the fields
           from the constructor that fills them and then spent decades
           removing the repetition again — Scala's class parameters (2004),
           Kotlin's primary constructor (2011), the records of C# and Java.
-          Scaly's <code
->define Point (x: int, y: int)</code
-> with
-          <code
->Point(1, 2)</code
-> is that form, and like Scala, Kotlin
-          and Swift it needs no <code
->new</code
->.</p
-></dd
-><dt
-><code
->init</code
-> and <code
->this</code
-></dt
-><dd
-><p
-><code
->init</code
-> as the name of the routine
+          Scaly's <code class="literal">define Point (x: int, y: int)</code> with
+          <code class="literal">Point(1, 2)</code> is that form, and like Scala, Kotlin
+          and Swift it needs no <code class="literal">new</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">init</code> and <code class="literal">this</code></dt>
+<dd class="listitem"><p class="para"><code class="literal">init</code> <span id="heritage-types-indexterm-2" class="indexterm"></span>as the name of the routine
           that initializes an object is Objective-C's convention, made a
-          keyword by Swift. <code
->this</code
-> is Simula's, through C++.
+          keyword by Swift. <code class="literal">this</code> is Simula's, through C++.
           Writing the receiver as the first parameter of a method follows
-          Python's <code
->self</code
-> and Rust's.</p
-></dd
-><dt
-><code
->function</code
-> and <code
->procedure</code
-></dt
-><dd
-><p
->The two words are ALGOL's and Pascal's, where they
+          Python's <code class="literal">self</code> and Rust's.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">function</code> and <code class="literal">procedure</code></dt>
+<dd class="listitem"><p class="para"><span id="heritage-types-indexterm-3" class="indexterm"></span><span id="heritage-types-indexterm-4" class="indexterm"></span><span id="heritage-types-indexterm-5" class="indexterm"></span>The two words are ALGOL's and Pascal's, where they
           only say whether there is a result. That a function is
-          <em
->checked</em
-> to have no effect — no write, no
+          <em class="emphasis">checked</em> to have no effect — no write, no
           global state, no input or output — goes back to Euclid (1977), a
           language designed for verifiable programs; Ada's functions with
-          <code
->in</code
-> parameters only, Fortran 95's
-          <code
->PURE</code
-> and Nim's <code
->func</code
-> beside
-          <code
->proc</code
-> are the same idea.</p
-></dd
-><dt
-><code
->mutable</code
-> on a parameter that is written</dt
-><dd
-><p
->Ada's parameter modes (<code
->in</code
->,
-          <code
->out</code
->, <code
->in out</code
->, 1983) are the
+          <code class="literal">in</code> parameters only, Fortran 95's
+          <code class="literal">PURE</code> and Nim's <code class="literal">func</code> beside
+          <code class="literal">proc</code> are the same idea.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">mutable</code> on a parameter that is written</dt>
+<dd class="listitem"><p class="para"><span id="heritage-types-indexterm-6" class="indexterm"></span>Ada's parameter modes (<code class="literal">in</code>,
+          <code class="literal">out</code>, <code class="literal">in out</code>, 1983) are the
           first to make a routine say in its signature what it changes;
-          Swift's <code
->inout</code
-> and Rust's
-          <code
->&#38;mut</code
-> are the modern forms. A field that
+          Swift's <code class="literal">inout</code> and Rust's
+          <code class="literal">&#38;mut</code> are the modern forms. A field that
           cannot change unless it says so is ML's default, and
-          Rust's.</p
-></dd
-><dt
-><code
->returns</code
-> and <code
->throws</code
-></dt
-><dd
-><p
->CLU (Barbara Liskov, 1975) wrote a procedure's
-          result as <code
->returns (int)</code
-> and its exceptions as
-          <code
->signals (…)</code
-> after the parameter list.
-          <code
->throws</code
-> is Java's word for the second.</p
-><p
->What happens underneath is Rust's. A routine that can fail
-          returns a <code
->Result[Payload, Error]</code
-> — a union of
+          Rust's.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">returns</code> and <code class="literal">throws</code></dt>
+<dd class="listitem"><p class="para"><span id="heritage-types-indexterm-7" class="indexterm"></span>CLU (Barbara Liskov, 1975) wrote a procedure's
+          result as <code class="literal">returns (int)</code> and its exceptions as
+          <code class="literal">signals (…)</code> after the parameter list.
+          <code class="literal">throws</code> is Java's word for the second.</p>
+<p class="para"><span id="heritage-types-indexterm-8" class="indexterm"></span><span id="heritage-types-indexterm-9" class="indexterm"></span>What happens underneath is Rust's. A routine that can fail
+          returns a <code class="literal">Result[Payload, Error]</code> — a union of
           the value and the error — and nothing is unwound: Rust's
-          <code
->Result</code
-> gave that type its name and made it the
+          <code class="literal">Result</code> gave that type its name and made it the
           one way a systems language reports failure, after Haskell's
-          <code
->Either</code
-> had shown that an error can be an
-          ordinary value. And <code
->try</code
-> descends from Rust's
-          <code
->try!</code
-> macro, the predecessor of its
-          <code
->?</code
-> operator: look at the result, go on with the
+          <code class="literal">Either</code> had shown that an error can be an
+          ordinary value. And <code class="literal">try</code> descends from Rust's
+          <code class="literal">try!</code> macro, the predecessor of its
+          <code class="literal">?</code> operator: look at the result, go on with the
           value, or return the error to the caller at once — which Scaly
-          spells <code
->else throw</code
->. Swift (2015) put the
-          vocabulary of exceptions, <code
->throws</code
-> and
-          <code
->try</code
->, on the same mechanism, and Scaly follows it
-          in the words.</p
-></dd
-><dt
->Unions and <code
->choose</code
-></dt
-><dd
-><p
->A type that is one of several named alternatives,
+          spells <code class="literal">else throw</code>. Swift (2015) put the
+          vocabulary of exceptions, <code class="literal">throws</code> and
+          <code class="literal">try</code>, on the same mechanism, and Scaly follows it
+          in the words.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Unions and <code class="literal">choose</code></dt>
+<dd class="listitem"><p class="para"><span id="heritage-types-indexterm-10" class="indexterm"></span><span id="heritage-types-indexterm-11" class="indexterm"></span>A type that is one of several named alternatives,
           each with its own payload, taken apart by a construct that names
           the alternative and binds the payload: ALGOL 68's united modes and
           conformity clause are the first form, Hope (Edinburgh, 1980) and
           ML made it the centre of a language as algebraic data types with
           pattern matching, and Rust and Swift brought it to systems
-          programming. The word <code
->when</code
-> for an arm is
-          Ada's.</p
-></dd
-><dt
-><code
->Option</code
->, the <code
->?</code
->, and <code
->null</code
-></dt
-><dd
-><p
->The null reference is Tony Hoare's, introduced into
+          programming. The word <code class="literal">when</code> for an arm is
+          Ada's.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">Option</code>, the <code class="literal">?</code>, and <code class="literal">null</code></dt>
+<dd class="listitem"><p class="para"><span id="heritage-types-indexterm-12" class="indexterm"></span><span id="heritage-types-indexterm-13" class="indexterm"></span><span id="heritage-types-indexterm-14" class="indexterm"></span>The null reference is Tony Hoare's, introduced into
           ALGOL W in 1965 and later called by him his billion-dollar
-          mistake. The repair — a separate type for <q
->a value or
-          nothing</q
-> — is ML's <code
->option</code
->. The question
+          mistake. The repair — a separate type for <span class="quote">“a value or
+          nothing”</span> — is ML's <code class="literal">option</code>. The question
           mark after a type is C#'s (2005), and Swift and Kotlin made
-          <code
->T?</code
-> the only type that can hold
-          <code
->null</code
->, as Scaly does. That an optional reference
+          <code class="literal">T?</code> the only type that can hold
+          <code class="literal">null</code>, as Scaly does. That an optional reference
           costs no extra space, the null address serving as the empty case,
-          is known from Rust.</p
-></dd
-><dt
->Generics in square brackets</dt
-><dd
-><p
->CLU had parameterized types written
-          <code
->array[int]</code
->; Eiffel and Scala kept the brackets
+          is known from Rust.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Generics in square brackets</dt>
+<dd class="listitem"><p class="para"><span id="heritage-types-indexterm-15" class="indexterm"></span><span id="heritage-types-indexterm-16" class="indexterm"></span>CLU had parameterized types written
+          <code class="literal">array[int]</code>; Eiffel and Scala kept the brackets
           where C++ and Java chose angle brackets and the parsing trouble
           that comes with them. Compiling one copy of the code per type
           argument is how Ada's generics and C++'s templates were always
           implemented. The names of those copies in the object file follow
           the Itanium C++ ABI, so that every existing debugger and linker
-          tool can read them.</p
-></dd
-><dt
->Lambdas and delegates</dt
-><dd
-><p
->The anonymous function is Alonzo Church's lambda
-          calculus (1930s) and Lisp's <code
->LAMBDA</code
->; the
+          tool can read them.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Lambdas and delegates</dt>
+<dd class="listitem"><p class="para"><span id="heritage-types-indexterm-17" class="indexterm"></span>The anonymous function is Alonzo Church's lambda
+          calculus (1930s) and Lisp's <code class="literal">LAMBDA</code>; the
           backslash as the nearest ASCII character to λ is Haskell's.
-          <code
->delegate</code
-> for the named type of a function value
-          together with what it captured is C#'s.</p
-></dd
-><dt
-><code
->ref[T]</code
-> beside <code
->pointer[T]</code
->, <code
->&#38;</code
-> and <code
->*</code
-></dt
-><dd
-><p
->The address-of and dereference operators are B's.
+          <code class="literal">delegate</code> for the named type of a function value
+          together with what it captured is C#'s.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">ref[T]</code> beside <code class="literal">pointer[T]</code>, <code class="literal">&#38;</code> and <code class="literal">*</code></dt>
+<dd class="listitem"><p class="para"><span id="heritage-types-indexterm-18" class="indexterm"></span>The address-of and dereference operators are B's.
           The reference — an address that is used as if it were the thing
           itself and cannot do arithmetic — is C++'s (1985).
-          </p
-></dd
-><dt
-><code
->is</code
-> and <code
->as</code
-></dt
-><dd
-><p
->The type test written <code
->v IS T</code
-> is
-          Oberon's (Niklaus Wirth, 1987). The pair — <code
->is</code
->
-          to ask for a type and <code
->as</code
-> to convert to it, both
+          </p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">is</code> and <code class="literal">as</code></dt>
+<dd class="listitem"><p class="para">The type test written <code class="literal">v IS T</code> is
+          Oberon's (Niklaus Wirth, 1987). The pair — <code class="literal">is</code>
+          to ask for a type and <code class="literal">as</code> to convert to it, both
           written after the value — is Object Pascal's as Delphi had it
           (1995), and went with its designer, Anders Hejlsberg, into C#
           (2000). Swift, Kotlin and the Clinical Quality Language have the
-          pair from there; Rust has <code
->as</code
->.</p
-></dd
-></dl
-></section
-><section
-id="heritage-memory"
-><h2
-><a
-class="header"
-href="#heritage-memory"
->Memory</a
-></h2
-><p
->Scaly frees memory by region: every object belongs to a page that
+          pair from there; Rust has <code class="literal">as</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="heritage-memory" class="section">
+<h2 class="title"><span class="label">D.5. </span>Memory</h2>
+<p class="para"><span id="heritage-memory-indexterm-1" class="indexterm"></span>Scaly frees memory by region: every object belongs to a page that
       belongs to a call or to a longer-lived owner, and the whole region goes
       at once. Allocating by lifetime instead of by object is old systems
       practice — the arenas, zones and pools of compilers and servers,
       described by David Hanson in 1990. Making it a property of the
-      <em
->language</em
->, with the compiler working out which
+      <em class="emphasis">language</em>, with the compiler working out which
       region each value belongs to, is the work of Mads Tofte and Jean-Pierre
       Talpin (1994) and its implementation in the ML Kit. Cyclone (2002)
       brought regions to a C-like language and had the programmer name them;
-      Rust's lifetimes descend from Cyclone.</p
-><p
->Scaly stands closer to Tofte and Talpin than to Rust: the regions
+      Rust's lifetimes descend from Cyclone.</p>
+<p class="para"><span id="heritage-memory-indexterm-2" class="indexterm"></span><span id="heritage-memory-indexterm-3" class="indexterm"></span>Scaly stands closer to Tofte and Talpin than to Rust: the regions
       are inferred, ordinary code names none, and what the programmer sees is
       a refusal when a value would outlive its region. That check is escape
       analysis — the analysis Java and Go compilers use to decide what may
-      live on the stack — turned from an optimization into a rule.</p
-><p
->The pattern <code
->0xDD</code
-> that <code
->SCALY_POISON</code
->
-      writes over released memory is the one Microsoft's debug heap writes
-      over freed blocks.</p
-></section
-><section
-id="heritage-scaling"
-><h2
-><a
-class="header"
-href="#heritage-scaling"
->Self-Scaling</a
-></h2
-><p
->That a plain loop runs in parallel when the compiler can prove it
+      live on the stack — turned from an optimization into a rule.</p>
+<p class="para">The pattern <code class="literal">0xDD</code> that <code class="literal">SCALY_POISON</code>
+      <span id="heritage-memory-indexterm-4" class="indexterm"></span>writes over released memory is the one Microsoft's debug heap writes
+      over freed blocks.</p>
+</section>
+<section id="heritage-scaling" class="section">
+<h2 class="title"><span class="label">D.6. </span>Self-Scaling</h2>
+<p class="para"><span id="heritage-scaling-indexterm-1" class="indexterm"></span>That a plain loop runs in parallel when the compiler can prove it
       safe, with no syntax to ask for it, is the promise of the
       auto-parallelizing Fortran compilers of the 1980s; Fortress (Guy
       Steele, Sun, 2006) made the parallel loop the default of a language,
       and ParaSail (Tucker Taft, 2009) built a whole language around
       implicit parallelism without a global heap. What they needed and what
-      Scaly has in its checked <code
->function</code
-> is a way to know
-      that a body has no effects.</p
-><p
->The engine underneath is Cilk's (MIT, 1994): fork-join tasks
+      Scaly has in its checked <code class="literal">function</code> is a way to know
+      that a body has no effects.</p>
+<p class="para"><span id="heritage-scaling-indexterm-2" class="indexterm"></span>The engine underneath is Cilk's (MIT, 1994): fork-join tasks
       scheduled by work stealing. When a potential fork becomes a real one
       is decided by heartbeat scheduling (Acar, Charguéraud, Guatto, Rainey
       and Sieczkowski, 2018), which bounds the cost of parallelism against
-      the work done.</p
-><p
->Fibers are coroutines (Melvin Conway, 1963); the routine that
+      the work done.</p>
+<p class="para"><span id="heritage-scaling-indexterm-3" class="indexterm"></span><span id="heritage-scaling-indexterm-4" class="indexterm"></span>Fibers are coroutines (Melvin Conway, 1963); the routine that
       switches between them is modelled on Boost.Context. Channels come from
       Tony Hoare's Communicating Sequential Processes (1978) by way of occam
       and Go, and from Go comes the principle that a routine doing
       input and output looks like any other and needs no
-      <code
->async</code
-> mark.</p
-></section
-><section
-id="heritage-modules"
-><h2
-><a
-class="header"
-href="#heritage-modules"
->Modules and Packages</a
-></h2
-><dl
-><dt
-><code
->module</code
-> and <code
->use</code
-></dt
-><dd
-><p
->The module as the unit that hides its insides is
-          Modula's (Niklaus Wirth, 1975), and <code
->use</code
-> to make
+      <code class="literal">async</code> mark.</p>
+</section>
+<section id="heritage-modules" class="section">
+<h2 class="title"><span class="label">D.7. </span>Modules and Packages</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">module</code> and <code class="literal">use</code></dt>
+<dd class="listitem"><p class="para"><span id="heritage-modules-indexterm-1" class="indexterm"></span><span id="heritage-modules-indexterm-2" class="indexterm"></span>The module as the unit that hides its insides is
+          Modula's (Niklaus Wirth, 1975), and <code class="literal">use</code> to make
           another unit's names visible is Ada's. The system as Scaly has it
           is Rust's: a file declares its child modules by name
-          (<code
->module parser</code
->, Rust's
-          <code
->mod parser;</code
->) and the compiler finds the file;
-          the modules form a tree of paths; <code
->use</code
-> shortens
+          (<code class="literal">module parser</code>, Rust's
+          <code class="literal">mod parser;</code>) and the compiler finds the file;
+          the modules form a tree of paths; <code class="literal">use</code> shortens
           a path to its last name or, with a star, opens a whole module;
           and a package has one root file from which everything else is
-          reached.</p
-></dd
-><dt
->The interface beside the implementation</dt
-><dd
-><p
->Modula-2's definition modules and Ada's package
+          reached.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The interface beside the implementation</dt>
+<dd class="listitem"><p class="para"><span id="heritage-modules-indexterm-3" class="indexterm"></span>Modula-2's definition modules and Ada's package
           specifications separated what a unit promises from how it keeps
           the promise, and were written by hand. Scaly's are generated from
-          the sources, as Swift's module interfaces are.</p
-></dd
-><dt
->The prelude</dt
-><dd
-><p
->A standard library that is visible without being
-          asked for, under that name, is Haskell's.</p
-></dd
-><dt
->A package is its sources</dt
-><dd
-><p
->Go: packages are distributed as source and compiled
-          into a cache on the machine that uses them.</p
-></dd
-></dl
-></section
-><section
-id="heritage-cql"
-><h2
-><a
-class="header"
-href="#heritage-cql"
->An Unexpected Ancestor</a
-></h2
-><p
->The Clinical Quality Language is a language of the health-care
+          the sources, as Swift's module interfaces are.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The prelude</dt>
+<dd class="listitem"><p class="para"><span id="heritage-modules-indexterm-4" class="indexterm"></span>A standard library that is visible without being
+          asked for, under that name, is Haskell's.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A package is its sources</dt>
+<dd class="listitem"><p class="para">Go: packages are distributed as source and compiled
+          into a cache on the machine that uses them.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="heritage-cql" class="section">
+<h2 class="title"><span class="label">D.8. </span>An Unexpected Ancestor</h2>
+<p class="para"><span id="heritage-cql-indexterm-1" class="indexterm"></span>The Clinical Quality Language is a language of the health-care
       standards body HL7 for stating clinical rules and quality measures — a
       pure expression language over patient data, and no relative of any
-      systems language. Scaly's author worked with it, and it left marks:</p
-><ul
-><li
-><p
-><code
->define</code
-> as the one word that
+      systems language. Scaly's author worked with it, and it left marks:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="literal">define</code> as the one word that
         introduces a named thing. A CQL library is a list of
-        <code
->define</code
-> statements, each a name and what it stands
-        for.</p
-></li
-><li
-><p
->The logical operators as words, including
-        <code
->xor</code
->; CQL writes <code
->and</code
->,
-        <code
->or</code
->, <code
->not</code
->,
-        <code
->xor</code
-> and has no symbols for them.</p
-></li
-><li
-><p
-><code
->is</code
-> and <code
->as</code
-> after
+        <code class="literal">define</code> statements, each a name and what it stands
+        for.</p>
+</li>
+<li class="listitem"><p class="para">The logical operators as words, including
+        <code class="literal">xor</code>; CQL writes <code class="literal">and</code>,
+        <code class="literal">or</code>, <code class="literal">not</code>,
+        <code class="literal">xor</code> and has no symbols for them.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">is</code> and <code class="literal">as</code> after
         a value, to test its type and to convert it — which CQL in turn has
-        from C#.</p
-></li
-><li
-><p
->A function's result type after the word
-        <code
->returns</code
->.</p
-></li
-><li
-><p
->An identifier in quotes, which may then contain
-        spaces or any other character.</p
-></li
-><li
-><p
->The version of a library named where the library is
+        from C#.</p>
+</li>
+<li class="listitem"><p class="para">A function's result type after the word
+        <code class="literal">returns</code>.</p>
+</li>
+<li class="listitem"><p class="para">An identifier in quotes, which may then contain
+        spaces or any other character.</p>
+</li>
+<li class="listitem"><p class="para">The version of a library named where the library is
         asked for, in the source text itself and not in a file beside
-        it.</p
-></li
-><li
-><p
-><code
->=</code
-> for equality in a language whose
-        definitions have no need of it for anything else.</p
-></li
-></ul
-></section
-><section
-id="heritage-own"
-><h2
-><a
-class="header"
-href="#heritage-own"
->And What Is Scaly's Own?</a
-></h2
-><p
->Less than one would like to claim. The honest account of four
-      candidates:</p
-><dl
-><dt
->One <code
->define</code
-> for everything</dt
-><dd
-><p
->A structure, a union, a namespace, a constant, a
-          type alias and a delegate type are all a <code
->define</code
->
+        it.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">=</code> for equality in a language whose
+        definitions have no need of it for anything else.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="heritage-own" class="section">
+<h2 class="title"><span class="label">D.9. </span>And What Is Scaly's Own?</h2>
+<p class="para"><span id="ix.own" class="indexterm"></span>Less than one would like to claim. The honest account of four
+      candidates:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">One <code class="literal">define</code> for everything</dt>
+<dd class="listitem"><p class="para"><span id="heritage-own-indexterm-2" class="indexterm"></span><span id="heritage-own-indexterm-3" class="indexterm"></span>A structure, a union, a namespace, a constant, a
+          type alias and a delegate type are all a <code class="literal">define</code>
           followed by what the name stands for; a structure without fields
-          <em
->is</em
-> a namespace. The ambition is not new: BETA
+          <em class="emphasis">is</em> a namespace. The ambition is not new: BETA
           (Kristensen, Madsen, Møller-Pedersen and Nygaard, from 1976) folded
           class, procedure, function and type into a single construct, the
           pattern, and Zig binds structures, unions and namespaces alike
           with an ordinary constant declaration. Scaly's form — one keyword,
           and the shape of what follows decides — was arrived at on its own,
           and no other language is known to draw the line in the same
-          place.</p
-></dd
-><dt
->Precedence is not part of the grammar</dt
-><dd
-><p
->Not Scaly's invention. Prolog let a program declare
+          place.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Precedence is not part of the grammar</dt>
+<dd class="listitem"><p class="para">Not Scaly's invention. Prolog let a program declare
           its operators and their priorities in the 1970s, ML and Haskell
           have fixity declarations, Swift has precedence groups; all of them
           parse an expression as a flat sequence first and give it structure
-          afterwards, as Scaly does.</p
-></dd
-><dt
->The operation, read strictly from left to right</dt
-><dd
-><p
->Smalltalk reads its binary messages from left to
+          afterwards, as Scaly does.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The operation, read strictly from left to right</dt>
+<dd class="listitem"><p class="para"><span id="heritage-own-indexterm-4" class="indexterm"></span>Smalltalk reads its binary messages from left to
           right with no precedence at all, APL from right to left, and Pony
           refuses to choose and demands parentheses. What Scaly is building
-          goes one step further: the <em
->type</em
-> of the value
+          goes one step further: the <em class="emphasis">type</em> of the value
           so far says what the next thing means — an argument, a member, an
           operator that leaves a value waiting for its right side, as a
           section does in Haskell. That combination has no model that the
           author knows of. It is also not finished: the binding strength of
           the operators is such a protocol of waiting types already, but a
           step is still chosen by the shape of what follows as well as by
-          the type.</p
-></dd
-><dt
->No semicolons</dt
-><dd
-><p
->The line end as a separator is Fortran's and
+          the type.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">No semicolons</dt>
+<dd class="listitem"><p class="para"><span id="heritage-own-indexterm-5" class="indexterm"></span><span id="heritage-own-indexterm-6" class="indexterm"></span>The line end as a separator is Fortran's and
           BASIC's, and Python, Go, Swift, Kotlin and Scala all found ways to
           spare the programmer the semicolon. Scaly's part is small: the
           line end and the colon are the same token, so that the grammar
           needs no rule about where a statement may continue, and the
-          semicolon, no longer wanted, became the comment sign.</p
-></dd
-></dl
-><p
->One thing is a discipline more than an invention, and the author
-      held to it throughout: <em
->every sign means one thing.</em
->
+          semicolon, no longer wanted, became the comment sign.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="heritage-own-indexterm-7" class="indexterm"></span>One thing is a discipline more than an invention, and the author
+      held to it throughout: <em class="emphasis">every sign means one thing.</em>
       Parentheses are always a tuple — a parameter list is a tuple, the
       fields of a structure are a tuple, the arguments of a call are a
       tuple, and because a tuple of one is that one, a single argument needs
       no parentheses at all. Braces are always a block. Brackets are always
       a list, of values or of types. And no arithmetic sign is borrowed for
-      something that is not arithmetic: <code
->&#60;</code
-> and
-      <code
->&#62;</code
-> compare and never enclose type arguments,
-      <code
->=</code
-> compares and never assigns, and the signs that
-      are not arithmetic — <code
->#</code
->, <code
->^</code
->,
-      <code
->!</code
->, <code
->?</code
->, the colon, the backslash —
+      something that is not arithmetic: <code class="literal">&#60;</code> and
+      <code class="literal">&#62;</code> compare and never enclose type arguments,
+      <code class="literal">=</code> compares and never assigns, and the signs that
+      are not arithmetic — <code class="literal">#</code>, <code class="literal">^</code>,
+      <code class="literal">!</code>, <code class="literal">?</code>, the colon, the backslash —
       are kept out of operators altogether. Most languages descended from C
       give up each of these somewhere: parentheses that group, call and
       cast, braces that are blocks here and values there, angle brackets
       that are generics until they are a shift. The exceptions Scaly allows
-      itself are inherited ones — the <code
->=</code
-> inside ALGOL's
-      <code
->:=</code
->, and B's prefix <code
->*</code
-> and
-      <code
->&#38;</code
-> for following and taking an address.</p
-><p
->What does seem to be Scaly's own lies elsewhere. The lifetime
-      suffixes on a construction — <code
->#</code
-> for the caller's
-      region, <code
->^name</code
-> for a named one, <code
->!</code
->
+      itself are inherited ones — the <code class="literal">=</code> inside ALGOL's
+      <code class="literal">:=</code>, and B's prefix <code class="literal">*</code> and
+      <code class="literal">&#38;</code> for following and taking an address.</p>
+<p class="para"><span id="heritage-own-indexterm-8" class="indexterm"></span>What does seem to be Scaly's own lies elsewhere. The lifetime
+      suffixes on a construction — <code class="literal">#</code> for the caller's
+      region, <code class="literal">^name</code> for a named one, <code class="literal">!</code>
       for a thrown value — are a notation found nowhere else, small as it
       is. So is the pairing that gives the language its name: regions the
       compiler infers, functions the compiler checks to be pure, and a plain
-      <code
->for</code
-> that runs in parallel because of both. Each
+      <code class="literal">for</code> that runs in parallel because of both. Each
       part has a history told above; that one language rests all three on
       each other is new. And no other compiler is known whose grammar is an
-      SGML document.</p
-></section
-><section
-id="heritage-implementation"
-><h2
-><a
-class="header"
-href="#heritage-implementation"
->The Implementation</a
-></h2
-><dl
-><dt
->A compiler written in its own language</dt
-><dd
-><p
->The Lisp compiler of Timothy Hart and Michael Levin
+      SGML document.<span id="heritage-own-indexterm-9" class="indexterm"></span></p>
+</section>
+<section id="heritage-implementation" class="section">
+<h2 class="title"><span class="label">D.10. </span>The Implementation</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">A compiler written in its own language</dt>
+<dd class="listitem"><p class="para"><span id="heritage-implementation-indexterm-1" class="indexterm"></span><span id="heritage-implementation-indexterm-2" class="indexterm"></span>The Lisp compiler of Timothy Hart and Michael Levin
           (1962) is the first that compiled itself. Shipping the compiler in
           a portable intermediate form, so that a new machine can build it
           without already having it, is the Pascal-P kit from Zurich (1970s);
           Scaly's seed is the same idea with LLVM's textual IR in place of
-          P-code.</p
-></dd
-><dt
->LLVM</dt
-><dd
-><p
->Everything behind the emitter — optimization, code
+          P-code.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">LLVM</dt>
+<dd class="listitem"><p class="para"><span id="heritage-implementation-indexterm-3" class="indexterm"></span>Everything behind the emitter — optimization, code
           generation for every target, the in-process JIT — is LLVM, begun
           by Chris Lattner and Vikram Adve at the University of Illinois in
-          2000. Debug information is DWARF.</p
-></dd
-><dt
->The grammar as a document</dt
-><dd
-><p
->Scaly's grammar is an SGML document (Charles
+          2000. Debug information is DWARF.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The grammar as a document</dt>
+<dd class="listitem"><p class="para"><span id="heritage-implementation-indexterm-4" class="indexterm"></span>Scaly's grammar is an SGML document (Charles
           Goldfarb; ISO 8879, 1986), and parser, syntax tree and editor
           grammar are generated from it by DSSSL stylesheets
           (ISO/IEC 10179, 1996). The tools were James Clark's SP and Jade,
           and are now ports of them written in Scaly. This book is DocBook,
-          produced by the same route.</p
-></dd
-><dt
->Tests inside the prose</dt
-><dd
-><p
->The chapters on expressions, definitions and control
+          produced by the same route.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Tests inside the prose</dt>
+<dd class="listitem"><p class="para">The chapters on expressions, definitions and control
           flow are generated from documents whose examples are executed as
           tests. That a program and its explanation are one text is Donald
-          Knuth's literate programming (1984).</p
-></dd
-><dt
->The REPL and the language server</dt
-><dd
-><p
->The read-eval-print loop is Lisp's, in name and in
+          Knuth's literate programming (1984).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The REPL and the language server</dt>
+<dd class="listitem"><p class="para">The read-eval-print loop is Lisp's, in name and in
           substance. The language server speaks the protocol Microsoft
-          published in 2016 for Visual Studio Code.</p
-></dd
-></dl
-></section
-></article
-><nav
-class="pager"
-aria-label="Chapters"
-><a
-class="prev"
-rel="prev"
-href="appendix-bootstrap.htm"
-><span
-class="pager-label"
->Previous</span
-><span
-class="pager-title"
->Bootstrap History and the Seed</span
-></a
-><span
-class="next"
-></span
-></nav
-></main
-></div
-></body
-></html
->
+          published in 2016 for Visual Studio Code.<span id="heritage-implementation-indexterm-5" class="indexterm"></span></p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="appendix-bootstrap.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Appendix C. Bootstrap History and the Seed</span></a><a rel="next" class="next" href="index-index.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Index</span></a></nav>
+</footer>
+</body>
+</html>

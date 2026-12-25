@@ -1,0 +1,206 @@
+;; references.dsl -- what a reference says: the text of an xref, of a
+;; link without text, of a reference to a reference page.
+;;
+;; Nothing here says how it is set. The text is made of the element
+;; referred to -- its label, its title shown again, the word for it --,
+;; and whoever sets it (links.dsl for pages, html-links.dsl for HTML) puts
+;; the link around it. Two things differ between the two and are asked of
+;; them: the page an element stands on (reference-page: #f where there
+;; are no pages) and a text set in italics (reference-posture).
+
+;; What an xref says, without the link: where it is shown again -- in a
+;; title in the contents -- it is text.
+(define (xref-text)
+  (let ((to (target-of (attr "linkend")))
+        (end (target-of (attr "endterm"))))
+    (cond ((node-list-empty? to) (literal (gentext "xref-missing")))
+          ((attr-text "xreflabel" to) (literal (attr-text "xreflabel" to)))
+          ((not (node-list-empty? end))
+           (with-mode again (process-node-list (children end))))
+          ((styled-reference to (attr-text "xrefstyle")) (styled-reference to (attr-text "xrefstyle")))
+          (else (reference-text to)))))
+
+;; What a reference says where it says how (xrefstyle), as the
+;; stylesheets for XSL read it:
+;;
+;;   select: label title page       pieces, a comma between them -- label
+;;                                  ("Chapter 3"), labelname ("Chapter"),
+;;                                  labelnumber ("3"), title, quotedtitle,
+;;                                  page, pageabbrev, Page, nopage
+;;   template: see %n, %t (p. %p)   a text with %n the number, %t the
+;;                                  title, %p the page
+;;
+;; #f for a style that is neither: the reference is set as any other.
+(define (styled-reference to how)
+  (cond ((not how) #f)
+        ((starts-with? how "select:")
+         (let loop ((words (split-names (substring how 7 (string-length how))))
+                    (first? #t)
+                    (out (empty-sosofo)))
+           (if (null? words)
+               out
+               (let ((piece (reference-piece to (car words))))
+                 (if piece
+                     (loop (cdr words) #f
+                           (sosofo-append out (literal (if first? "" ", ")) piece))
+                     (loop (cdr words) first? out))))))
+        ((starts-with? how "template:")
+         (reference-template to (string-trim (substring how 9 (string-length how)))))
+        (else #f)))
+
+;; One piece of a reference by its word; #f where the element has no such
+;; thing, or the word asks for nothing.
+(define (reference-piece to word)
+  (let ((label (label-of to))
+        (title? (not (node-list-empty? (title-of to)))))
+    (cond ((equal? word "label")
+           (if label
+               (let ((template (gentext (string-append "xref-" (reference-kind (gi to))) to)))
+                 (literal (if (> (string-length template) 0) (fill-in template "%n" label) label)))
+               #f))
+          ((equal? word "labelname")
+           (if (> (string-length (element-word to)) 0) (literal (element-word to)) #f))
+          ((equal? word "labelnumber") (if label (literal label) #f))
+          ((equal? word "title") (if title? (title-again to) #f))
+          ((equal? word "quotedtitle") (if title? (titled-reference to) #f))
+          ((member word '("page" "Page"))
+           (reference-page to (if (equal? word "Page") "xref-Page" "xref-page")))
+          ((equal? word "pageabbrev")
+           (reference-page to "xref-pageabbrev"))
+          (else #f))))
+
+;; A template with its places filled: %n, %t, %p.
+(define (reference-template to template)
+  (let loop ((i 0) (from 0) (out (empty-sosofo)))
+    (cond ((>= (+ i 1) (string-length template))
+           (sosofo-append out (literal (substring template from (string-length template)))))
+          ((and (equal? (string-ref template i) #\%)
+                (member (string-ref template (+ i 1)) '(#\n #\t #\p)))
+           (loop (+ i 2) (+ i 2)
+                 (sosofo-append out
+                   (literal (substring template from i))
+                   (case (string-ref template (+ i 1))
+                     ((#\n) (literal (let ((label (label-of to))) (if label label ""))))
+                     ((#\t) (title-again to))
+                     (else (let ((page (reference-page to #f)))
+                             (if page page (empty-sosofo))))))))
+          (else (loop (+ i 1) from out)))))
+
+;; The same where a text is shown AGAIN (a title in the contents, the text
+;; of a term in a reference): the label alone, or the word for the
+;; element, never the element's text again -- a reference in a text to
+;; that text itself would be set without end.
+(define (xref-text-short)
+  (let ((to (target-of (attr "linkend"))))
+    (cond ((node-list-empty? to) (literal (gentext "xref-missing")))
+          ((attr-text "xreflabel" to) (literal (attr-text "xreflabel" to)))
+          (else
+           (let* ((g (gi to))
+                  (label (label-of to))
+                  (template (gentext (string-append "xref-" (reference-kind g)) to)))
+             (cond ((and label (> (string-length template) 0))
+                    (literal (fill-in template "%n" label)))
+                   (label (literal label))
+                   ((> (string-length (element-word to)) 0) (literal (element-word to)))
+                   (else (literal (gentext "xref-missing")))))))))
+
+(define (reference-kind g)
+  (if (member g '("section" "sect1" "sect2" "sect3" "sect4" "sect5" "simplesect" "refsection" "refsect1" "refsect2" "refsect3"))
+      "section"
+      g))
+
+;; What a reference to an entry of a bibliography says: its title
+;; (biblio-xref-title), else its abbreviation, else its number where the
+;; entries have numbers; #f where it has none of them -- then its ID is
+;; said, in brackets.
+(define (entry-reference to)
+  (let ((title (first-child to "title"))
+        (abbrev (first-child to "abbrev")))
+    (cond ((and biblio-xref-title (not (node-list-empty? title)))
+           (reference-posture #t
+             (with-mode again (process-node-list (children title)))))
+          ((not (node-list-empty? abbrev))
+           (sosofo-append
+             (literal "[")
+             (with-mode again (process-node-list (children abbrev)))
+             (literal "]")))
+          (biblio-number
+           (literal "[" (number->string (entry-number to)) "]"))
+          (else #f))))
+
+;; What a reference to an element says: "Chapter 3", "Section 2.1",
+;; "Figure 4.2" for what has a number; the title in quotation marks for
+;; what has a title and no number; the element's own text for a term; and
+;; the word for the element for anything else.
+(define (reference-text to)
+  (let* ((g (gi to))
+         (label (label-of to))
+         (kind (reference-kind g))
+         (template (gentext (string-append "xref-" kind) to)))
+    (cond ((and label (> (string-length template) 0))
+           (literal (fill-in template "%n" label)))
+          (label (literal label))
+          ((equal? g "refentry") (refentry-reference to))
+          ((and (member g '("biblioentry" "bibliomixed")) (entry-reference to)) (entry-reference to))
+          ((not (node-list-empty? (title-of to)))
+           (titled-reference to))
+          ((member g '("term" "glossterm" "firstterm" "biblioentry" "bibliomixed" "phrase" "anchor" "seg" "member"))
+           (if (member g '("anchor" "biblioentry" "bibliomixed"))
+               (literal "[" (let ((id (attr-text "xml:id" to))) (if id id (gentext "xref-missing"))) "]")
+               (with-mode again (process-node-list (children to)))))
+          ((member g '("varlistentry" "glossentry"))
+           (with-mode again
+             (process-node-list
+               (children (let ((term (first-child to (if (equal? g "varlistentry") "term" "glossterm"))))
+                           (if (node-list-empty? term) to term))))))
+          ((equal? g "footnote") (literal (footnote-number to)))
+          ((equal? g "co") (literal "(" (number->string (element-number to)) ")"))
+          ((> (string-length (element-word to)) 0) (literal (element-word to)))
+          (else (literal (gentext "xref-missing"))))))
+
+(define (titled-reference to)
+  (let* ((template (gentext "xref-title" to))
+         (at (let loop ((i 0))
+               (cond ((> (+ i 2) (string-length template)) #f)
+                     ((equal? (substring template i (+ i 2)) "%t") i)
+                     (else (loop (+ i 1)))))))
+    (if at
+        (sosofo-append
+          (literal (substring template 0 at))
+          (title-again to)
+          (literal (substring template (+ at 2) (string-length template))))
+        (title-again to))))
+
+;; ------------------------------------------------------ reference pages
+
+;; What a reference page is called, shown again: in its heading, in the
+;; contents, at the head of its pages.
+(define (refentry-name-again nd)
+  (let* ((meta (first-child nd "refmeta"))
+         (title (if (node-list-empty? meta) meta (first-child meta "refentrytitle")))
+         (names (first-child nd "refnamediv"))
+         (name (if (node-list-empty? names) names (first-child names "refname"))))
+    (cond ((not (node-list-empty? title))
+           (with-mode again (process-node-list (children title))))
+          ((not (node-list-empty? name))
+           (with-mode again (process-node-list (children name))))
+          (else (empty-sosofo)))))
+
+;; What a reference to a reference page says: its title, or its first
+;; name, and the section of the manual behind it.
+(define (refentry-reference to)
+  (let* ((meta (first-child to "refmeta"))
+         (title (if (node-list-empty? meta) meta (first-child meta "refentrytitle")))
+         (volume (if (node-list-empty? meta) meta (first-child meta "manvolnum")))
+         (names (first-child to "refnamediv"))
+         (name (if (node-list-empty? names) names (first-child names "refname"))))
+    (reference-posture %refentry-xref-italic%
+      (sosofo-append
+        (with-mode again
+          (process-node-list (children (if (node-list-empty? title) name title))))
+        (if (and %refentry-xref-manvolnum% (not (node-list-empty? volume)))
+            (sosofo-append
+              (literal "(")
+              (with-mode again (process-node-list (children volume)))
+              (literal ")"))
+            (empty-sosofo))))))

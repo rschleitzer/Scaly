@@ -1,0 +1,9 @@
+  -- What a DocBook document is read with: the DTD of dazy for DocBook, by
+     its public identifier.
+
+     The SGML declaration for XML (xml.dcl) is NOT named here. It is given
+     to dazzle as a file, before the document. A catalogue that names a
+     declaration gives it to every file read beside it or with it, a
+     stylesheet too, and a stylesheet is no XML. --
+
+PUBLIC "-//dazy//DTD DocBook V5.2.1-Based Variant dazy V1.0//EN" "dazy.dtd"

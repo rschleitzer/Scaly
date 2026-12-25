@@ -1,1483 +1,76 @@
 <!DOCTYPE html>
-<html
-lang="en"
-><head
-><meta
-charset="utf-8"><meta
-name="viewport"
-content="width=device-width, initial-scale=1"><title
->Many Connections - The Scaly Programming Language</title
-><meta
-name="color-scheme"
-content="light dark"><link
-rel="stylesheet"
-href="../fonts/fonts.css"><link
-rel="stylesheet"
-href="book.css"><link
-rel="icon"
-href="../favicon.svg"
-type="image/svg+xml"><link
-rel="icon"
-href="../favicon.ico"
-sizes="16x16 32x32"><link
-rel="apple-touch-icon"
-href="../apple-touch-icon.png"><script
-src="theme.js"
-></script
-><script
-src="words.js"
-defer="defer"
-></script
-><script
-src="searchindex.js"
-defer="defer"
-></script
-><script
-src="runnable.js"
-defer="defer"
-></script
-><script
-src="runnable.js"
-defer="defer"
-></script
-><script
-src="book.js"
-defer="defer"
-></script
-></head
-><body
-><nav
-class="sidebar"
-id="sidebar"
-aria-label="Contents"
-><a
-class="sidebar-title"
-href="index.html"
->The Scaly Programming Language</a
-><ol
-class="toc"
-><li
-class="division"
-><span
-class="division-label"
->Part I</span
->First Steps</li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="introduction.htm"
-><span
-class="num"
->1.</span
->Introduction</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="introduction.htm#intro-overview"
-><span
-class="num"
->1.1</span
->Overview</a
-></li
-><li
-><a
-href="introduction.htm#intro-change"
-><span
-class="num"
->1.2</span
->A Language Still Changing</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="tutorial.htm"
-><span
-class="num"
->2.</span
->Tutorial</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="tutorial.htm#tut-getting-started"
-><span
-class="num"
->2.1</span
->Getting Started</a
-></li
-><li
-><a
-href="tutorial.htm#tut-vscode"
-><span
-class="num"
->2.2</span
->Using Scaly with Visual Studio Code on macOS and Linux</a
-></li
-><li
-><a
-href="tutorial.htm#tut-windows"
-><span
-class="num"
->2.3</span
->Scaly on Windows</a
-></li
-><li
-><a
-href="tutorial.htm#tut-tour"
-><span
-class="num"
->2.4</span
->A Tour of Scaly</a
-></li
-><li
-><a
-href="tutorial.htm#tut-together"
-><span
-class="num"
->2.5</span
->Putting It Together</a
-></li
-></ol
-></li
-><li
-class="division"
-><span
-class="division-label"
->Part II</span
->Scaling</li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-why.htm"
-><span
-class="num"
->3.</span
->Why Scaly Can Scale</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-why.htm#scaling-why-overview"
-><span
-class="num"
->3.1</span
->Two Rounds at Once</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-functions"
-><span
-class="num"
->3.2</span
->Functions Read, Procedures Write</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-mutable"
-><span
-class="num"
->3.3</span
->A Procedure Says What It Writes</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-regions"
-><span
-class="num"
->3.4</span
->Memory That Is Not Shared</a
-></li
-><li
-><a
-href="scaling-why.htm#scaling-why-same"
-><span
-class="num"
->3.5</span
->The Same Program on One Core</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-loops.htm"
-><span
-class="num"
->4.</span
->Loops on All Cores</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-loops.htm#scaling-loops-overview"
-><span
-class="num"
->4.1</span
->A Plain for</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-round"
-><span
-class="num"
->4.2</span
->What a Round May Do</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-order"
-><span
-class="num"
->4.3</span
->What Keeps a Loop in Order</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-reductions"
-><span
-class="num"
->4.4</span
->Sums, Products and the Largest</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-kept"
-><span
-class="num"
->4.5</span
->Values a Round Keeps</a
-></li
-><li
-><a
-href="scaling-loops.htm#scaling-loops-when"
-><span
-class="num"
->4.6</span
->When the Cores Are Worth It</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-forks.htm"
-><span
-class="num"
->5.</span
->Recursion That Forks</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-forks.htm#scaling-forks-overview"
-><span
-class="num"
->5.1</span
->Two Calls at Once</a
-></li
-><li
-><a
-href="scaling-forks.htm#scaling-forks-shape"
-><span
-class="num"
->5.2</span
->What Forks</a
-></li
-><li
-><a
-href="scaling-forks.htm#scaling-forks-when"
-><span
-class="num"
->5.3</span
->Forks Nobody Waits For</a
-></li
-><li
-><a
-href="scaling-forks.htm#scaling-forks-uneven"
-><span
-class="num"
->5.4</span
->An Uneven Tree</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-lanes.htm"
-><span
-class="num"
->6.</span
->Lanes</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-overview"
-><span
-class="num"
->6.1</span
->Four Numbers in One</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-masks"
-><span
-class="num"
->6.2</span
->Masks</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-memory"
-><span
-class="num"
->6.3</span
->Lanes from Memory</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-mandelbrot"
-><span
-class="num"
->6.4</span
->Mandelbrot, Eight Points at a Time</a
-></li
-><li
-><a
-href="scaling-lanes.htm#scaling-lanes-cores"
-><span
-class="num"
->6.5</span
->Lanes and Cores</a
-></li
-></ol
-></li
-><li
-class="part current open"
-><div
-class="part-row"
-><a
-href="scaling-connections.htm"
-aria-current="page"
-><span
-class="num"
->7.</span
->Many Connections</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-connections.htm#scaling-connections-overview"
-><span
-class="num"
->7.1</span
->Waiting Is Not Working</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-server"
-><span
-class="num"
->7.2</span
->A Server</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-colorless"
-><span
-class="num"
->7.3</span
->The Same Calls Everywhere</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-cores"
-><span
-class="num"
->7.4</span
->One Scheduler per Core</a
-></li
-><li
-><a
-href="scaling-connections.htm#scaling-connections-memory"
-><span
-class="num"
->7.5</span
->A Region per Connection</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-gpu.htm"
-><span
-class="num"
->8.</span
->The Graphics Card</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-overview"
-><span
-class="num"
->8.1</span
->Thousands of Small Cores</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-kernel"
-><span
-class="num"
->8.2</span
->What a Card Can Run</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-exact"
-><span
-class="num"
->8.3</span
->The Same Numbers</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-where"
-><span
-class="num"
->8.4</span
->Where a Loop Runs</a
-></li
-><li
-><a
-href="scaling-gpu.htm#scaling-gpu-numbers"
-><span
-class="num"
->8.5</span
->The Numbers a Card Computes</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="scaling-machines.htm"
-><span
-class="num"
->9.</span
->More Than One Machine</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="scaling-machines.htm#scaling-machines-overview"
-><span
-class="num"
->9.1</span
->Where Memory Ends</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-for"
-><span
-class="num"
->9.2</span
->A for over Machines</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-nodes"
-><span
-class="num"
->9.3</span
->Nodes and Channels</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-messages"
-><span
-class="num"
->9.4</span
->A Message Is a Region</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-build"
-><span
-class="num"
->9.5</span
->One Program, One Build</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-bits"
-><span
-class="num"
->9.6</span
->The Same Bits on Every Processor</a
-></li
-><li
-><a
-href="scaling-machines.htm#scaling-machines-failure"
-><span
-class="num"
->9.7</span
->When a Node Fails</a
-></li
-></ol
-></li
-><li
-class="division"
-><span
-class="division-label"
->Part III</span
->Language Reference</li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="lexical.htm"
-><span
-class="num"
->10.</span
->Lexical Structure</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="lexical.htm#lex-overview"
-><span
-class="num"
->10.1</span
->Overview</a
-></li
-><li
-><a
-href="lexical.htm#lex-whitespace"
-><span
-class="num"
->10.2</span
->Whitespace and Line Breaks</a
-></li
-><li
-><a
-href="lexical.htm#lex-comments"
-><span
-class="num"
->10.3</span
->Comments</a
-></li
-><li
-><a
-href="lexical.htm#lex-literals"
-><span
-class="num"
->10.4</span
->Literals</a
-></li
-><li
-><a
-href="lexical.htm#lex-operators"
-><span
-class="num"
->10.5</span
->Operators and Special Symbols</a
-></li
-><li
-><a
-href="lexical.htm#lex-identifiers"
-><span
-class="num"
->10.6</span
->Identifiers</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="types.htm"
-><span
-class="num"
->11.</span
->Type System</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="types.htm#types-overview"
-><span
-class="num"
->11.1</span
->Overview</a
-></li
-><li
-><a
-href="types.htm#types-intrinsic"
-><span
-class="num"
->11.2</span
->Intrinsic Types (Future Direction)</a
-></li
-><li
-><a
-href="types.htm#types-aliases"
-><span
-class="num"
->11.3</span
->Type Aliases (Future Direction)</a
-></li
-><li
-><a
-href="types.htm#types-prelude"
-><span
-class="num"
->11.4</span
->Backend Preludes (Future Direction)</a
-></li
-><li
-><a
-href="types.htm#types-literals"
-><span
-class="num"
->11.5</span
->Literal Type Inference</a
-></li
-><li
-><a
-href="types.htm#types-tuples"
-><span
-class="num"
->11.6</span
->Tuples and the Empty Tuple</a
-></li
-><li
-><a
-href="types.htm#types-references"
-><span
-class="num"
->11.7</span
->References</a
-></li
-><li
-><a
-href="types.htm#types-parameters"
-><span
-class="num"
->11.8</span
->Parameter Passing</a
-></li
-><li
-><a
-href="types.htm#types-constructors"
-><span
-class="num"
->11.9</span
->Constructors</a
-></li
-><li
-><a
-href="types.htm#types-closures"
-><span
-class="num"
->11.10</span
->Lambdas and Closures</a
-></li
-><li
-><a
-href="types.htm#types-errors"
-><span
-class="num"
->11.11</span
->Error Handling</a
-></li
-><li
-><a
-href="types.htm#types-unions"
-><span
-class="num"
->11.12</span
->Union Types</a
-></li
-><li
-><a
-href="types.htm#types-generics"
-><span
-class="num"
->11.13</span
->Generics</a
-></li
-><li
-><a
-href="types.htm#types-lifetimes"
-><span
-class="num"
->11.14</span
->Lifetimes and Memory Regions</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="grammar.htm"
-><span
-class="num"
->12.</span
->Grammar</a
-></div
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="definitions.htm"
-><span
-class="num"
->13.</span
->Definitions</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="definitions.htm#def-overview"
-><span
-class="num"
->13.1</span
->Overview</a
-></li
-><li
-><a
-href="definitions.htm#def-functions-operators"
-><span
-class="num"
->13.2</span
->Functions, Procedures, and Operators</a
-></li
-><li
-><a
-href="definitions.htm#category-DEFINITIONS"
-><span
-class="num"
->13.3</span
->Definitions</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="expressions.htm"
-><span
-class="num"
->14.</span
->Expressions</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="expressions.htm#expr-overview"
-><span
-class="num"
->14.1</span
->Overview</a
-></li
-><li
-><a
-href="expressions.htm#category-LITERALS"
-><span
-class="num"
->14.2</span
->Literals</a
-></li
-><li
-><a
-href="expressions.htm#category-OPERATIONS"
-><span
-class="num"
->14.3</span
->Operations</a
-></li
-><li
-><a
-href="expressions.htm#category-TUPLES"
-><span
-class="num"
->14.4</span
->Tuples and Function Values</a
-></li
-><li
-><a
-href="expressions.htm#category-COMPARISON-OPERATORS"
-><span
-class="num"
->14.5</span
->Comparison Operators</a
-></li
-><li
-><a
-href="expressions.htm#category-BOOLEAN-OPERATORS"
-><span
-class="num"
->14.6</span
->Boolean Operators</a
-></li
-><li
-><a
-href="expressions.htm#category-BITWISE-OPERATORS"
-><span
-class="num"
->14.7</span
->Bitwise Operators</a
-></li
-><li
-><a
-href="expressions.htm#category-LAMBDAS"
-><span
-class="num"
->14.8</span
->Lambdas</a
-></li
-><li
-><a
-href="expressions.htm#category-CHOOSE-EXPRESSIONS"
-><span
-class="num"
->14.9</span
->Choose Expressions</a
-></li
-><li
-><a
-href="expressions.htm#category-OPTIONAL-TYPES"
-><span
-class="num"
->14.10</span
->Optional Types</a
-></li
-><li
-><a
-href="expressions.htm#category-VARIANT-CONSTRUCTION"
-><span
-class="num"
->14.11</span
->Variant Construction</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="controlflow.htm"
-><span
-class="num"
->15.</span
->Control Flow</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="controlflow.htm#cf-overview"
-><span
-class="num"
->15.1</span
->Overview</a
-></li
-><li
-><a
-href="controlflow.htm#category-IF-EXPRESSIONS"
-><span
-class="num"
->15.2</span
->If Expressions</a
-></li
-><li
-><a
-href="controlflow.htm#category-WHILE-LOOPS"
-><span
-class="num"
->15.3</span
->While Loops</a
-></li
-><li
-><a
-href="controlflow.htm#category-FOR-LOOPS"
-><span
-class="num"
->15.4</span
->For Loops</a
-></li
-><li
-><a
-href="controlflow.htm#category-BREAK-CONTINUE"
-><span
-class="num"
->15.5</span
->Break and Continue</a
-></li
-><li
-><a
-href="controlflow.htm#category-REPEAT-LOOPS"
-><span
-class="num"
->15.6</span
->Repeat Loops</a
-></li
-><li
-><a
-href="controlflow.htm#category-VAR-SET"
-><span
-class="num"
->15.7</span
->Mutable Variables</a
-></li
-><li
-><a
-href="controlflow.htm#cf-match"
-><span
-class="num"
->15.8</span
->Match</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="modules.htm"
-><span
-class="num"
->16.</span
->Modules and Packages</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="modules.htm#mod-overview"
-><span
-class="num"
->16.1</span
->Overview</a
-></li
-><li
-><a
-href="modules.htm#mod-module"
-><span
-class="num"
->16.2</span
->Modules</a
-></li
-><li
-><a
-href="modules.htm#mod-package"
-><span
-class="num"
->16.3</span
->Packages</a
-></li
-><li
-><a
-href="modules.htm#mod-use"
-><span
-class="num"
->16.4</span
->Imports and Visibility</a
-></li
-></ol
-></li
-><li
-class="division"
->Appendices</li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="tools.htm"
-><span
-class="num"
->A.</span
->The Tools</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="tools.htm#tools-install"
-><span
-class="num"
->A.1</span
->Installation</a
-></li
-><li
-><a
-href="tools.htm#tools-scaly"
-><span
-class="num"
->A.2</span
->scaly</a
-></li
-><li
-><a
-href="tools.htm#tools-scalyc"
-><span
-class="num"
->A.3</span
->scalyc</a
-></li
-><li
-><a
-href="tools.htm#tools-scalyls"
-><span
-class="num"
->A.4</span
->scalyls</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="stdlib.htm"
-><span
-class="num"
->B.</span
->Standard Library and Packages</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="stdlib.htm#stdlib-overview"
-><span
-class="num"
->B.1</span
->The Standard Library</a
-></li
-><li
-><a
-href="stdlib.htm#stdlib-packages"
-><span
-class="num"
->B.2</span
->Packages Beside It</a
-></li
-></ol
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="appendix-bootstrap.htm"
-><span
-class="num"
->C.</span
->Bootstrap History and the Seed</a
-></div
-></li
-><li
-class="part"
-><div
-class="part-row"
-><a
-href="appendix-heritage.htm"
-><span
-class="num"
->D.</span
->On the Shoulders of Giants</a
-><button
-class="fold"
-type="button"
-aria-label="Show the sections"
-></button
-></div
-><ol
-class="sections"
-><li
-><a
-href="appendix-heritage.htm#heritage-lexical"
-><span
-class="num"
->D.1</span
->The Text of a Program</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-bindings"
-><span
-class="num"
->D.2</span
->Names and Values</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-control"
-><span
-class="num"
->D.3</span
->Control Flow</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-types"
-><span
-class="num"
->D.4</span
->Types and Definitions</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-memory"
-><span
-class="num"
->D.5</span
->Memory</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-scaling"
-><span
-class="num"
->D.6</span
->Self-Scaling</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-modules"
-><span
-class="num"
->D.7</span
->Modules and Packages</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-cql"
-><span
-class="num"
->D.8</span
->An Unexpected Ancestor</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-own"
-><span
-class="num"
->D.9</span
->And What Is Scaly's Own?</a
-></li
-><li
-><a
-href="appendix-heritage.htm#heritage-implementation"
-><span
-class="num"
->D.10</span
->The Implementation</a
-></li
-></ol
-></li
-></ol
-></nav
-><div
-class="scrim"
-id="scrim"
-></div
-><div
-class="page"
-><header
-class="topbar"
-><div
-class="topbar-tools"
-><button
-id="toggle-sidebar"
-class="icon"
-type="button"
-aria-label="Contents"
-title="Contents"
-><svg
-viewBox="0 0 24 24"
-width="20"
-height="20"
-aria-hidden="true"
-><path
-d="M3 6h18M3 12h18M3 18h18"
-></path
-></svg
-></button
-><button
-id="toggle-theme"
-class="icon"
-type="button"
-aria-label="Theme"
-title="Theme"
-><svg
-viewBox="0 0 24 24"
-width="20"
-height="20"
-aria-hidden="true"
-><path
-d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"
-></path
-></svg
-></button
-><button
-id="toggle-search"
-class="icon"
-type="button"
-aria-label="Search (S)"
-title="Search (S)"
-><svg
-viewBox="0 0 24 24"
-width="20"
-height="20"
-aria-hidden="true"
-><path
-d="M10.5 3a7.5 7.5 0 1 0 4.6 13.4l4.7 4.7 1.4-1.4-4.7-4.7A7.5 7.5 0 0 0 10.5 3zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z"
-></path
-></svg
-></button
-></div
-><a
-class="topbar-title"
-href="index.html"
->The Scaly Programming Language</a
-><nav
-class="topbar-links"
-aria-label="Elsewhere"
-><a
-href="../play/tour.html"
->Tour</a
-><a
-href="scaly-spec.pdf"
->PDF</a
-><a
-href="https://github.com/rschleitzer/Scaly"
->GitHub</a
-><a
-href="../"
->scaly.io</a
-></nav
-></header
-><div
-class="search"
-id="search"
-hidden="hidden"
-><input
-type="search"
-id="search-input"
-placeholder="Search the book"
-aria-label="Search the book"
-autocomplete="off"
-spellcheck="false"><p
-class="search-summary"
-id="search-summary"
-></p
-><ol
-class="search-results"
-id="search-results"
-></ol
-></div
-><main
-class="content"
-id="content"
-><article
-><p
-class="part-label"
->Chapter 7</p
-><h1
-id="scaling-connections"
->Many Connections</h1
-><section
-id="scaling-connections-overview"
-><h2
-><a
-class="header"
-href="#scaling-connections-overview"
->Waiting Is Not Working</a
-></h2
-><p
->The programs of the previous chapters keep every core busy with
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7. Many Connections – The Scaly Programming Language</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="book.css">
+<link rel="home" href="index.html" title="The Scaly Programming Language">
+<link rel="up" href="scaling.htm" title="Part II. Scaling">
+<link rel="prev" href="scaling-lanes.htm" title="Chapter 6. Lanes">
+<link rel="next" href="scaling-gpu.htm" title="Chapter 8. The Graphics Card">
+<link rel="index" href="index-index.htm" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="words.js" defer="defer"></script>
+<script src="runnable.js" defer="defer"></script>
+<script src="book.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<a class="portal" href="../">scaly.io</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><a href="scaling.htm">Part II. Scaling</a></li><li><span aria-current="page">Chapter 7. Many Connections</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="scaling-lanes.htm" title="Chapter 6. Lanes"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="scaling.htm" title="Part II. Scaling"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="scaling-gpu.htm" title="Chapter 8. The Graphics Card"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+</header>
+<main id="text">
+<section id="scaling-connections" class="chapter">
+<h1 class="title"><span class="label">Chapter 7. </span>Many Connections</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="scaling-connections.htm#scaling-connections-overview"><span class="label">7.1. </span>Waiting Is Not Working</a></li>
+<li class="section"><a href="scaling-connections.htm#scaling-connections-server"><span class="label">7.2. </span>A Server</a></li>
+<li class="section"><a href="scaling-connections.htm#scaling-connections-colorless"><span class="label">7.3. </span>The Same Calls Everywhere</a></li>
+<li class="section"><a href="scaling-connections.htm#scaling-connections-cores"><span class="label">7.4. </span>One Scheduler per Core</a></li>
+<li class="section"><a href="scaling-connections.htm#scaling-connections-memory"><span class="label">7.5. </span>A Region per Connection</a></li>
+</ol>
+</nav>
+<section id="scaling-connections-overview" class="section">
+<h2 class="title"><span class="label">7.1. </span>Waiting Is Not Working</h2>
+<p class="para">The programs of the previous chapters keep every core busy with
       arithmetic. A server is busy differently: most of the time its
       connections wait — for the next request of a client, for a database,
       for a file. Ten thousand open connections may need the processor for a
-      few hundred of them at any moment. What scales a server is how little a
-      waiting connection costs.</p
-><p
->A thread per connection costs a stack of megabytes and a place in
+      few hundred of them at any moment. <span id="scaling-connections-overview-indexterm-1" class="indexterm"></span>What scales a server is how little a
+      waiting connection costs.</p>
+<p class="para">A thread per connection costs a stack of megabytes and a place in
       the operating system's scheduler, and ten thousand of them are too
-      many. The usual way out is to write the server as callbacks or with
-      <code
->async</code
-> and <code
->await</code
->, and every function that may
+      many. <span id="scaling-connections-overview-indexterm-2" class="indexterm"></span>The usual way out is to write the server as callbacks or with
+      <code class="code">async</code> and <code class="code">await</code>, and every function that may
       wait has to be written that way too: the waiting becomes part of each
       function's type, and the program splits into two kinds of
-      code.</p
-><p
->Scaly does neither. A connection is a task:
+      code.</p>
+<p class="para"><span id="scaling-connections-overview-indexterm-3" class="indexterm"></span><span id="scaling-connections-overview-indexterm-4" class="indexterm"></span>Scaly does neither. A connection is a <dfn class="firstterm">task</dfn>:
       a small stack of its own (128 KB, of which only what is touched costs
       memory) and a region of its own, run by a
-      scheduler that switches between tasks in user
+      <dfn class="firstterm">scheduler</dfn> that switches between tasks in user
       space. When a task reads from a socket that has nothing to read, it is
       parked, and the scheduler runs another; when data arrives, the task
       continues where it stopped. The read is an ordinary call — the same
-      call that, in a program without a scheduler, simply blocks.</p
-></section
-><section
-id="scaling-connections-server"
-><h2
-><a
-class="header"
-href="#scaling-connections-server"
->A Server</a
-></h2
-><p
->The <code
->http</code
-> package of the standard library is a server
+      call that, in a program without a scheduler, simply blocks.</p>
+</section>
+<section id="scaling-connections-server" class="section">
+<h2 class="title"><span class="label">7.2. </span>A Server</h2>
+<p class="para">The <code class="code">http</code> <span id="scaling-connections-server-indexterm-1" class="indexterm"></span><span id="scaling-connections-server-indexterm-2" class="indexterm"></span>package of the standard library is a server
       built that way. A handler takes the request and the response, a
-      router maps paths to handlers, and <code
->serve</code
-> runs it:</p
-><pre
-class="listing fragment"
-><code
->package http 0.2.0
+      router maps paths to handlers, and <code class="code">serve</code> runs it:</p>
+<pre class="programlisting fragment">
+<code>package http 0.2.0
 
 use http.Request.Request
 use http.Response.Response
@@ -1491,30 +84,18 @@ procedure hello(req: ref[Request], mutable res: ref[Response])
 
 var app Router.create(Page.allocate_page())
 app.get("/hello/{name}", &#38;hello)
-serve(app, 8080)</code
-></pre
-><p
->Run, it answers <code
-class="userinput"
->curl localhost:8080/hello/book</code
->
-      with <code
-class="computeroutput"
->hello, book</code
->, and goes on serving
+serve(app, 8080)</code></pre>
+<p class="para">Run, it answers <kbd class="userinput">curl localhost:8080/hello/book</kbd>
+      with <samp class="computeroutput">hello, book</samp>, and goes on serving
       until it is stopped. The program the book
       checks is one that stops by itself: a server that answers each
       request after a pause, and a hundred clients in the same program that
-      ask at once. The handler sleeps with <code
->Scheduler.sleep</code
->,
+      ask at once. <span id="scaling-connections-server-indexterm-3" class="indexterm"></span>The handler sleeps with <code class="code">Scheduler.sleep</code>,
       which parks its task, not a thread; each client is a task too, on a
       scheduler of the program's own, and counts how many clients are
-      waiting for an answer at the same moment:</p
-><pre
-class="listing"
-><code
->package http 0.2.0
+      waiting for an answer at the same moment:</p>
+<pre class="programlisting">
+<code>package http 0.2.0
 
 use http.Request.Request
 use http.Response.Response
@@ -1574,149 +155,75 @@ Scheduler.run()
 
 server.shutdown()
 server.wait()
-print "`answered` of 100 answered, at most `most` waiting at once"</code
-></pre
-><pre
-class="screen"
-><code
->$ scaly run waits.scaly
+print "`answered` of 100 answered, at most `most` waiting at once"</code></pre>
+<pre class="screen">
+$ scaly run waits.scaly
 100 of 100 answered, at most 100 waiting at once
 $ SCALY_WORKERS=1 scaly run waits.scaly
-100 of 100 answered, at most 100 waiting at once</code
-></pre
-><p
-><code
->TcpListener.listen(0)</code
-> takes a free port on the local
-      machine, and <code
->start</code
-> serves it on threads of its own and
-      returns at once, where <code
->serve</code
-> would not return;
-      <code
->shutdown</code
-> and <code
->wait</code
-> end it. The router and the
-      clients' scheduler each get a page to live on. <code
->&#38;delay</code
->
-      and <code
->&#38;client</code
-> hand the procedures themselves to the
-      router and the scheduler.</p
-><p
->All hundred clients waited at the same time, with all cores and
+100 of 100 answered, at most 100 waiting at once</pre>
+<p class="para"><code class="code">TcpListener.listen(0)</code> <span id="scaling-connections-server-indexterm-4" class="indexterm"></span><span id="scaling-connections-server-indexterm-5" class="indexterm"></span>takes a free port on the local
+      machine, and <code class="code">start</code> serves it on threads of its own and
+      returns at once, where <code class="code">serve</code> would not return;
+      <code class="code">shutdown</code> and <code class="code">wait</code> end it. The router and the
+      clients' scheduler each get a page to live on. <code class="code">&#38;delay</code>
+      and <code class="code">&#38;client</code> <span id="scaling-connections-server-indexterm-6" class="indexterm"></span>hand the procedures themselves to the
+      router and the scheduler.</p>
+<p class="para">All hundred clients waited at the same time, with all cores and
       with one: a hundred requests that take a tenth of a second each were
-      answered, built with <code
-class="userinput"
->scaly build --release</code
->,
+      answered, built with <kbd class="userinput">scaly build --release</kbd>,
       after 0.11 seconds. A thousand clients took 0.15 seconds: the server
-      held a thousand parked tasks, not a thousand threads.</p
-></section
-><section
-id="scaling-connections-colorless"
-><h2
-><a
-class="header"
-href="#scaling-connections-colorless"
->The Same Calls Everywhere</a
-></h2
-><p
->Look at <code
->client</code
-> again: it connects, writes and reads
+      held a thousand parked tasks, not a thousand threads.</p>
+</section>
+<section id="scaling-connections-colorless" class="section">
+<h2 class="title"><span class="label">7.3. </span>The Same Calls Everywhere</h2>
+<p class="para">Look at <code class="code">client</code> again: it connects, writes and reads
       with the calls a program without any scheduler would use, and nothing
-      in its declaration says that it may wait. Whether a call blocks or
-      parks is decided when it runs, not written in the program:</p
-><ul
-><li
-><p
->outside a scheduler, <code
->read</code
-> blocks the
-        thread, as in any program;</p
-></li
-><li
-><p
->inside a task, it parks the task and lets the
-        scheduler run the others until data arrives;</p
-></li
-><li
-><p
->a call the operating system can only do blocking —
-        <code
->connect</code
->, which resolves a name and shakes hands, and
+      in its declaration says that it may wait. <span id="scaling-connections-colorless-indexterm-1" class="indexterm"></span><span id="scaling-connections-colorless-indexterm-2" class="indexterm"></span>Whether a call blocks or
+      parks is decided when it runs, not written in the program:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">outside a scheduler, <code class="code">read</code> blocks the
+        thread, as in any program;</p>
+</li>
+<li class="listitem"><p class="para">inside a task, it parks the task and lets the
+        scheduler run the others until data arrives;</p>
+</li>
+<li class="listitem"><p class="para">a call the operating system can only do blocking —
+        <code class="code">connect</code>, which resolves a name and shakes hands, and
         the reads of a file — goes to a pool of helper threads, and the task
-        parks until it is done.</p
-></li
-></ul
-><p
->So there is one kind of function. A procedure that reads a
+        parks until it is done.</p>
+</li>
+</ul>
+</div>
+<p class="para">So there is one kind of function. A procedure that reads a
       configuration file is called from a handler, from a test and from
-      <code
->main</code
-> alike, and code written before anyone thought of a
-      server runs inside one unchanged. One limit is named: a socket is read
+      <code class="code">main</code> alike, and code written before anyone thought of a
+      server runs inside one unchanged. <span id="scaling-connections-colorless-indexterm-3" class="indexterm"></span>One limit is named: a socket is read
       and written by one task at a time, not by a reader and a writer in
-      parallel.</p
-></section
-><section
-id="scaling-connections-cores"
-><h2
-><a
-class="header"
-href="#scaling-connections-cores"
->One Scheduler per Core</a
-></h2
-><p
->A scheduler runs on one thread, and one thread uses one core.
-      <code
->serve</code
-> and <code
->start</code
-> therefore run one scheduler
-      per core — as many as <code
-class="envar"
->SCALY_WORKERS</code
-> allows — and the
+      parallel.</p>
+</section>
+<section id="scaling-connections-cores" class="section">
+<h2 class="title"><span class="label">7.4. </span>One Scheduler per Core</h2>
+<p class="para"><span id="scaling-connections-cores-indexterm-1" class="indexterm"></span><span id="scaling-connections-cores-indexterm-2" class="indexterm"></span><span id="scaling-connections-cores-indexterm-3" class="indexterm"></span>A scheduler runs on one thread, and one thread uses one core.
+      <code class="code">serve</code> and <code class="code">start</code> therefore run one scheduler
+      per core — as many as <code class="envar">SCALY_WORKERS</code> allows — and the
       connections are spread over them. On Linux each scheduler has a
       listener of its own on the same port, and the kernel hands each new
       connection to one of them; on macOS and Windows one scheduler accepts
       and passes the connections round. A connection stays on the scheduler
       that took it, so its task never moves between cores, and its memory
-      stays with one core's caches.</p
-><p
->Each scheduler waits for its sockets with what the operating
-      system offers for many at once — <code
->io_uring</code
-> or
-      <code
->epoll</code
-> on Linux, <code
->kqueue</code
-> on macOS, I/O
+      stays with one core's caches.</p>
+<p class="para"><span id="scaling-connections-cores-indexterm-4" class="indexterm"></span>Each scheduler waits for its sockets with what the operating
+      system offers for many at once — <code class="code">io_uring</code> or
+      <code class="code">epoll</code> on Linux, <code class="code">kqueue</code> on macOS, I/O
       completion ports on Windows — and none of that shows in the program.
       The checked program above ran its server on ten schedulers and on
-      one, and printed the same.</p
-></section
-><section
-id="scaling-connections-memory"
-><h2
-><a
-class="header"
-href="#scaling-connections-memory"
->A Region per Connection</a
-></h2
-><p
->Every task allocates from its own region
-      (<a
-href="scaling-why.htm#scaling-why-regions"
->Memory That Is Not Shared</a
->). For a server that settles
+      one, and printed the same.</p>
+</section>
+<section id="scaling-connections-memory" class="section">
+<h2 class="title"><span class="label">7.5. </span>A Region per Connection</h2>
+<p class="para"><span id="scaling-connections-memory-indexterm-1" class="indexterm"></span><span id="scaling-connections-memory-indexterm-2" class="indexterm"></span>Every task allocates from its own region
+      (<a class="xref" href="scaling-why.htm#scaling-why-regions">Section 3.4</a>). For a server that settles
       what else would be its hardest question: a request builds its
       strings, its parsed headers and its answer in the region of the
       handler's call, and all of it is released at once when the handler
@@ -1724,42 +231,16 @@ href="scaling-why.htm#scaling-why-regions"
       A connection that ends gives back its stack and its region, and the
       records of a finished task are reused for the next connection, so a
       server does not grow with the number of connections it has
-      served.</p
-><p
->Neither is shared between the schedulers, so they never take
+      served.</p>
+<p class="para">Neither is shared between the schedulers, so they never take
       turns at an allocator or a lock for memory. A connection costs what
       it uses, its stack, and nothing per request that outlives the
-      request.</p
-></section
-></article
-><nav
-class="pager"
-aria-label="Chapters"
-><a
-class="prev"
-rel="prev"
-href="scaling-lanes.htm"
-><span
-class="pager-label"
->Previous</span
-><span
-class="pager-title"
->Lanes</span
-></a
-><a
-class="next"
-rel="next"
-href="scaling-gpu.htm"
-><span
-class="pager-label"
->Next</span
-><span
-class="pager-title"
->The Graphics Card</span
-></a
-></nav
-></main
-></div
-></body
-></html
->
+      request.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="scaling-lanes.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 6. Lanes</span></a><a rel="next" class="next" href="scaling-gpu.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 8. The Graphics Card</span></a></nav>
+</footer>
+</body>
+</html>

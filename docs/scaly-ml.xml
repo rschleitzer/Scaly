@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE book SYSTEM "docbook.dtd" [
+<!DOCTYPE book PUBLIC "-//dazy//DTD DocBook V5.2.1-Based Variant dazy V1.0//EN" "docbook/dazy.dtd" [
   <!ENTITY why SYSTEM "ml/why.xml">
   <!ENTITY field SYSTEM "ml/field.xml">
   <!ENTITY matrices SYSTEM "ml/matrices.xml">
@@ -7,12 +7,13 @@
   <!ENTITY digits SYSTEM "ml/digits.xml">
 ]>
 <!-- Machine Learning with Scaly: a book of its own beside the specification,
-     in English and in German (scaly-ml.de.xml), set by the same stylesheet
-     (dsssl/scaly-book.dsl; ml.sh writes both into website/ml/). Its pages,
+     in English and in German (scaly-ml.de.xml), set by the same stylesheets
+     (dsssl/scaly-html.dsl and scaly-print.dsl over the outfit for DocBook in
+     docbook/; books.sh writes both into website/ml/). Its pages,
      the field and those to come, stand under web/ and are linked from the
      boxes marked role="tryit". The programs are the same in both languages:
      tests/mlbook/run.sh runs every one and checks both. -->
-<book xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:mml="http://www.w3.org/1998/Math/MathML" version="5.0">
+<book xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:mml="http://www.w3.org/1998/Math/MathML" version="5.0" xml:id="scaly-ml">
   <title>Machine Learning with Scaly</title>
   <info>
     <abstract>
@@ -26,4 +27,5 @@
 &matrices;
 &tape;
 &digits;
+  <index xml:id="index"/>
 </book>

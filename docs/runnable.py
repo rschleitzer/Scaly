@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """docs/runnable.py <lang-dir> <scaly> -- which listings of the book run.
 
-Every listing of the pages docs/html.sh wrote (a pre of class "listing", not
-one marked a fragment) is run as a program with this tree's tool, `scaly run`,
+Every listing of the pages docs/books.sh wrote (a pre of class
+"programlisting", not one marked a fragment) is run as a program with this
+tree's tool, `scaly run`,
 and the ones that end with status 0 go into <lang-dir>/runnable.js: the FNV-1a
 hash of their text, as book.js computes it, which then gives them a Run button
 that runs them in the page. A listing that is a piece of a program, a shell
@@ -16,12 +17,14 @@ import subprocess
 import sys
 import tempfile
 
-LISTING = re.compile(r'<pre\s+class="(listing[^"]*)"\s*><code\s*>(.*?)</code\s*></pre', re.S)
+LISTING = re.compile(r'<pre\s+class="(programlisting[^"]*)"[^>]*>\s*<code[^>]*>(.*?)</code\s*></pre', re.S)
+TAG = re.compile(r'<[^>]*>')
 
 
 def text_of(body):
-    # as book.js reads it: the text, no line ends before it, no white space after
-    return re.sub(r'\s+$', '', re.sub(r'^[\r\n]+', '', html.unescape(body)))
+    # as book.js reads it: the text (a place an index term marks in it is no
+    # text), no line ends before it, no white space after
+    return re.sub(r'\s+$', '', re.sub(r'^[\r\n]+', '', html.unescape(TAG.sub('', body))))
 
 
 def fnv1a(text):

@@ -1,128 +1,68 @@
-// book.js -- what the pages of the book do (docs/dsssl/scaly-book.dsl writes
-// them): the contents in the sidebar, the theme, the search over
-// searchindex.js, a copy button on every listing and Scaly coloured in it
-// with the words of words.js (generated from scaly.sgm), a Run button on
-// every listing runnable.js names (docs/runnable.py ran it) that runs it in
-// the page with the compiler of /play/, and the keys: S or / searches, the
-// arrows turn the page.
+// book.js -- what the pages of Scaly's books do beside what the dazy
+// stylesheets for DocBook give them (docs/dsssl/scaly-html.dsl writes the
+// pages and names this file; the search of the index is the stylesheets'
+// own script): the site's icon, a copy button on every listing and Scaly
+// coloured in it with the words of words.js (generated from scaly.sgm), and
+// a Run button on every listing runnable.js names (docs/runnable.py ran it)
+// that runs it in the page with the compiler of /play/. The arrow keys turn
+// the page.
 (function () {
   'use strict';
-  const $ = id => document.getElementById(id);
-  const root = document.documentElement;
-  const body = document.body;
-  const store = {
-    get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
-    set(key, value) { try { if (value === null) localStorage.removeItem(key); else localStorage.setItem(key, value); } catch (e) { } },
-  };
-  const narrow = window.matchMedia('(max-width: 1079px)');
+  const german = (document.documentElement.lang || '').startsWith('de');
+  const say = german
+    ? { copy: 'Kopieren', copied: 'Kopiert', select: 'Markieren und kopieren', run: 'Ausführen', stop: 'Anhalten',
+        run_title: 'Dieses Programm in der Seite ausführen', loading: 'Der Compiler wird geladen …',
+        once: ' (einmal für diese Seite)', running: 'Übersetzen und ausführen …', stopped: 'Angehalten.',
+        ran: ms => `Lief ${ms} ms.`, ran_silent: ms => `Lief ${ms} ms und gab nichts aus.`,
+        ended: (status, ms) => `Endete mit Status ${status} nach ${ms} ms.`, failed: 'Der Lauf schlug fehl: ',
+        no_compiler: 'Der Compiler ließ sich nicht laden: ' }
+    : { copy: 'Copy', copied: 'Copied', select: 'Select and copy', run: 'Run', stop: 'Stop',
+        run_title: 'Run this program in the page', loading: 'Loading the compiler…',
+        once: ' (once for this page)', running: 'Compiling and running…', stopped: 'Stopped.',
+        ran: ms => `Ran in ${ms} ms.`, ran_silent: ms => `Ran in ${ms} ms and printed nothing.`,
+        ended: (status, ms) => `Ended with status ${status} after ${ms} ms.`, failed: 'The run failed: ',
+        no_compiler: 'Could not load the compiler: ' };
 
-  // ------------------------------------------------------------ the sidebar
+  // ------------------------------------------------------------- the icon
+  // (the site's own, one directory up; the stylesheets name none)
 
-  const sidebar = $('sidebar');
-  if (root.classList.contains('sidebar-closed-early')) {
-    body.classList.add('sidebar-closed');
-    root.classList.remove('sidebar-closed-early');
+  for (const [rel, href, more] of [['icon', '../favicon.svg', { type: 'image/svg+xml' }],
+                                   ['icon', '../favicon.ico', { sizes: '16x16 32x32' }],
+                                   ['apple-touch-icon', '../apple-touch-icon.png', {}]]) {
+    const link = document.createElement('link');
+    link.rel = rel;
+    link.href = href;
+    for (const name in more) link.setAttribute(name, more[name]);
+    document.head.appendChild(link);
   }
 
-  function set_sidebar(open) {
-    if (narrow.matches) {
-      body.classList.toggle('sidebar-open', open);
-      body.classList.remove('sidebar-closed');
-    } else {
-      body.classList.toggle('sidebar-closed', !open);
-      body.classList.remove('sidebar-open');
-      store.set('scaly-book-sidebar', open ? null : 'closed');
-    }
-    $('toggle-sidebar').setAttribute('aria-expanded', String(open));
-  }
-  function sidebar_open() {
-    return narrow.matches ? body.classList.contains('sidebar-open') : !body.classList.contains('sidebar-closed');
-  }
-  $('toggle-sidebar').addEventListener('click', () => set_sidebar(!sidebar_open()));
-  $('scrim').addEventListener('click', () => set_sidebar(false));
-  narrow.addEventListener('change', () => body.classList.remove('sidebar-open'));
-  sidebar.addEventListener('click', e => {
-    const fold = e.target.closest('.fold');
-    if (fold) {
-      const part = fold.closest('.part');
-      part.classList.toggle('open');
-      fold.setAttribute('aria-expanded', String(part.classList.contains('open')));
-      return;
-    }
-    if (e.target.closest('a') && narrow.matches) set_sidebar(false);
-  });
+  // -------------------------------------------------------- the contents
+  // (the first page's table of contents had this name on the site before)
 
-  // the sidebar keeps its place from page to page
-  const scroll_key = 'scaly-book-sidebar-scroll';
-  try {
-    const kept = sessionStorage.getItem(scroll_key);
-    if (kept !== null) sidebar.scrollTop = Number(kept);
-    else sidebar.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'center' });
-  } catch (e) { }
-  window.addEventListener('pagehide', () => {
-    try { sessionStorage.setItem(scroll_key, String(sidebar.scrollTop)); } catch (e) { }
-  });
-
-  // the section being read, marked in the sidebar
-  const current = sidebar.querySelector('.part.current');
-  const marks = current ? [...current.querySelectorAll('.sections a')] : [];
-  const targets = marks.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
-  let marked_link = null;
-  function mark_section() {
-    let at = null;
-    for (const t of targets) {
-      if (t.getBoundingClientRect().top < 120) at = t; else break;
-    }
-    const link = at ? marks[targets.indexOf(at)] : null;
-    if (link === marked_link) return;
-    marked_link?.classList.remove('active');
-    link?.classList.add('active');
-    marked_link = link;
+  const contents = document.querySelector('body.book main nav.toc');
+  if (contents && !contents.id && !document.getElementById('contents')) {
+    contents.id = 'contents';
+    if (location.hash === '#contents') contents.scrollIntoView();
   }
-  let pending = false;
-  window.addEventListener('scroll', () => {
-    if (pending) return;
-    pending = true;
-    requestAnimationFrame(() => { pending = false; mark_section(); });
-  }, { passive: true });
-  mark_section();
 
-  // -------------------------------------------------------------- the theme
+  // --------------------------------------------------- a place that moved
+  // An address of the site may name a section that stands in another
+  // chapter by now (tutorial.htm#tut-production is in the appendix on the
+  // tools): where this page has no such place, the titles of the book --
+  // the file the search reads, a script that sets one variable -- say where
+  // it is, and the page goes there.
 
-  const theme_button = $('toggle-theme');
-  let menu = null;
-  function close_menu() {
-    menu?.remove();
-    menu = null;
-    theme_button.setAttribute('aria-expanded', 'false');
+  const wanted = decodeURIComponent(location.hash.slice(1));
+  const source = document.querySelector('.search[data-source]');
+  if (wanted && wanted !== 'contents' && !document.getElementById(wanted) && source) {
+    const data = document.createElement('script');
+    data.src = source.getAttribute('data-source');
+    data.addEventListener('load', () => {
+      const moved = ((window.dazyIndex || {}).titles || []).find(t => String(t[2]).endsWith('#' + wanted));
+      if (moved) location.replace(moved[2]);
+    });
+    document.head.appendChild(data);
   }
-  theme_button.addEventListener('click', e => {
-    e.stopPropagation();
-    if (menu) { close_menu(); return; }
-    const chosen = store.get('scaly-book-theme') || 'system';
-    menu = document.createElement('ul');
-    menu.className = 'theme-menu';
-    menu.setAttribute('role', 'menu');
-    for (const [value, label] of [['system', 'As the system'], ['light', 'Light'], ['dark', 'Dark']]) {
-      const li = document.createElement('li');
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = label;
-      b.setAttribute('role', 'menuitemradio');
-      b.setAttribute('aria-checked', String(value === chosen));
-      b.addEventListener('click', () => {
-        if (value === 'system') delete root.dataset.theme; else root.dataset.theme = value;
-        store.set('scaly-book-theme', value === 'system' ? null : value);
-        close_menu();
-      });
-      li.appendChild(b);
-      menu.appendChild(li);
-    }
-    document.querySelector('.topbar').appendChild(menu);
-    theme_button.setAttribute('aria-expanded', 'true');
-    menu.querySelector('[aria-checked="true"]').focus();
-  });
-  document.addEventListener('click', e => { if (menu && !menu.contains(e.target)) close_menu(); });
 
   // ------------------------------------------------------- listings: Scaly
 
@@ -189,29 +129,33 @@
     return b;
   }
 
-  for (const pre of document.querySelectorAll('.content pre')) {
+  // a listing with numbered lines or callout marks (div.listing) has its
+  // columns beside it and is left alone
+  for (const pre of document.querySelectorAll('main pre.programlisting, main pre.screen')) {
+    if (pre.parentElement.classList.contains('listing')) continue;
+    const listing = pre.classList.contains('programlisting');
     const code = pre.querySelector('code') || pre;
     // a listing begun on the line after its tag keeps no empty first line
     const text = code.textContent.replace(/^[\r\n]+/, '').replace(/\s+$/, '');
     code.textContent = text;
-    if (pre.classList.contains('listing') && looks_like_scaly(text)) highlight(code);
+    if (listing && looks_like_scaly(text)) highlight(code);
     const tools = document.createElement('div');
     tools.className = 'tools';
-    const copy = tool('Copy', async () => {
+    const copy = tool(say.copy, async () => {
       try {
         await navigator.clipboard.writeText(text);
-        copy.textContent = 'Copied';
+        copy.textContent = say.copied;
       } catch (e) {
-        copy.textContent = 'Select and copy';
+        copy.textContent = say.select;
       }
-      setTimeout(() => { copy.textContent = 'Copy'; }, 1500);
+      setTimeout(() => { copy.textContent = say.copy; }, 1500);
     });
     copy.className = 'copy';
     tools.appendChild(copy);
-    if (pre.classList.contains('listing') && runnable.has(fnv1a(text))) {
-      const run = tool('Run', () => run_listing(pre, text, run));
+    if (listing && !pre.classList.contains('fragment') && runnable.has(fnv1a(text))) {
+      const run = tool(say.run, () => run_listing(pre, text, run));
       run.className = 'run';
-      run.title = 'Run this program in the page';
+      run.title = say.run_title;
       tools.appendChild(run);
       pre.classList.add('runnable');
     }
@@ -246,7 +190,7 @@
 
   // The drawings a run showed (scaly/draw.scaly: drawing-<n>.svg), below
   // its output.
-  function show_drawings(pre, box, drawings) {
+  function show_drawings(box, drawings) {
     const url = d => URL.createObjectURL(new Blob([d.text], { type: 'image/svg+xml' }));
     for (const d of drawings) {
       const img = document.createElement('img');
@@ -262,26 +206,26 @@
     if (button._worker) {
       button._worker.terminate();
       button._worker = null;
-      button.textContent = 'Run';
-      output_for(pre).querySelector('.run-status').textContent = 'Stopped.';
+      button.textContent = say.run;
+      output_for(pre).querySelector('.run-status').textContent = say.stopped;
       return;
     }
     const box = output_for(pre);
     const status = box.querySelector('.run-status');
     const out = box.querySelector('code');
-    const say = (t, cls = '') => { status.textContent = t; status.className = 'run-status ' + cls; };
+    const tell = (t, cls = '') => { status.textContent = t; status.className = 'run-status ' + cls; };
     out.textContent = '';
+    for (const img of box.querySelectorAll('img.run-drawing')) img.remove();
     box.classList.remove('has-output');
-    button.textContent = 'Stop';
-    button._stopping = false;
-    say('Loading the compiler…');
-    load_compiler(t => say(t + ' (once for this page)')).then(({ module, files }) => {
-      if (button.textContent !== 'Stop') return;
+    button.textContent = say.stop;
+    tell(say.loading);
+    load_compiler(t => tell(t + say.once)).then(({ module, files }) => {
+      if (button.textContent !== say.stop) return;
       const worker = new Worker(new URL('../play/worker.mjs', location.href), { type: 'module' });
       button._worker = worker;
       const decoders = { out: new TextDecoder(), err: new TextDecoder() };
       const t0 = performance.now();
-      say('Compiling and running…');
+      tell(say.running);
       const show = (bytes, kind) => {
         const s = document.createElement('span');
         if (kind === 'err') s.className = 'stderr';
@@ -292,140 +236,35 @@
       const finish = (t, cls) => {
         worker.terminate();
         button._worker = null;
-        button.textContent = 'Run';
-        say(t, cls);
+        button.textContent = say.run;
+        tell(t, cls);
       };
       worker.onmessage = ({ data }) => {
         if (data.type === 'out' || data.type === 'err') show(data.bytes, data.type);
         else if (data.type === 'exit') {
-          show_drawings(pre, box, data.drawings || []);
+          show_drawings(box, data.drawings || []);
           const ms = Math.round(performance.now() - t0);
           if (data.status === 0)
-            finish(box.classList.contains('has-output') ? `Ran in ${ms} ms.` : `Ran in ${ms} ms and printed nothing.`, 'ok');
-          else finish(`Ended with status ${data.status} after ${ms} ms.`, 'bad');
-        } else if (data.type === 'crash') finish('The run failed: ' + data.text, 'bad');
+            finish(box.classList.contains('has-output') ? say.ran(ms) : say.ran_silent(ms), 'ok');
+          else finish(say.ended(data.status, ms), 'bad');
+        } else if (data.type === 'crash') finish(say.failed + data.text, 'bad');
       };
-      worker.onerror = e => finish('The run failed: ' + e.message, 'bad');
+      worker.onerror = e => finish(say.failed + e.message, 'bad');
       worker.postMessage({ module, files: { ...files, '/work/main.scaly': text }, args: ['scaly', 'run', 'main.scaly'] });
     }, e => {
-      button.textContent = 'Run';
-      say('Could not load the compiler: ' + (e.message || e), 'bad');
+      button.textContent = say.run;
+      tell(say.no_compiler + (e.message || e), 'bad');
     });
   }
 
-  // ------------------------------------------------------------- the search
-
-  const panel = $('search');
-  const input = $('search-input');
-  const results = $('search-results');
-  const summary = $('search-summary');
-  const search_button = $('toggle-search');
-  const index = (window.SEARCH_INDEX || []).map(([file, anchor, number, title, text]) => ({
-    file, anchor, number, title, text,
-    title_lc: title.toLowerCase(), text_lc: text.toLowerCase(),
-  }));
-  let selected = -1;
-
-  function open_search(open) {
-    panel.hidden = !open;
-    search_button.setAttribute('aria-expanded', String(open));
-    if (open) { input.focus(); input.select(); }
-  }
-  search_button.addEventListener('click', () => open_search(panel.hidden));
-
-  function escape(s) {
-    return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  }
-  function marked(text, terms) {
-    let html = escape(text);
-    for (const t of terms) {
-      const re = new RegExp('(' + escape(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
-      html = html.replace(re, '<mark>$1</mark>');
-    }
-    return html;
-  }
-  function snippet(entry, terms) {
-    const text = entry.text;
-    if (!text) return '';
-    let at = -1;
-    for (const t of terms) {
-      const i = entry.text_lc.indexOf(t);
-      if (i >= 0 && (at < 0 || i < at)) at = i;
-    }
-    if (at < 0) return text.slice(0, 160) + (text.length > 160 ? '…' : '');
-    const from = Math.max(0, text.lastIndexOf(' ', Math.max(0, at - 60)) + 1);
-    const to = Math.min(text.length, from + 180);
-    return (from > 0 ? '…' : '') + text.slice(from, to) + (to < text.length ? '…' : '');
-  }
-
-  function search() {
-    const terms = input.value.toLowerCase().split(/\s+/).filter(t => t.length > 0);
-    results.replaceChildren();
-    selected = -1;
-    if (terms.length === 0) { summary.textContent = ''; return; }
-    const found = [];
-    for (const e of index) {
-      let score = 0;
-      let all = true;
-      for (const t of terms) {
-        const in_title = e.title_lc.includes(t);
-        const in_text = e.text_lc.includes(t);
-        if (!in_title && !in_text) { all = false; break; }
-        score += (in_title ? 10 : 0) + (in_text ? 1 : 0);
-        if (new RegExp('\\b' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(e.title_lc)) score += 5;
-      }
-      if (all) found.push([score, e]);
-    }
-    found.sort((a, b) => b[0] - a[0]);
-    summary.textContent = found.length === 0 ? 'Nothing found.'
-      : found.length === 1 ? 'One section.' : found.length + ' sections' + (found.length > 40 ? ', the first 40:' : '.');
-    for (const [, e] of found.slice(0, 40)) {
-      const li = document.createElement('li');
-      const a = document.createElement('a');
-      a.href = e.file + (e.anchor ? '#' + e.anchor : '');
-      a.innerHTML = '<span class="result-title"><span class="num">' + escape(e.number) + '</span>'
-        + marked(e.title, terms) + '</span><span class="result-text">' + marked(snippet(e, terms), terms) + '</span>';
-      a.addEventListener('click', () => open_search(false));
-      li.appendChild(a);
-      results.appendChild(li);
-    }
-  }
-  input.addEventListener('input', search);
-  input.addEventListener('keydown', e => {
-    const links = [...results.querySelectorAll('a')];
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      e.preventDefault();
-      if (links.length === 0) return;
-      selected = (selected + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length;
-      links.forEach((a, i) => a.classList.toggle('selected', i === selected));
-      links[selected].scrollIntoView({ block: 'nearest' });
-    } else if (e.key === 'Enter' && links.length > 0) {
-      links[Math.max(0, selected)].click();
-    } else if (e.key === 'Escape') {
-      open_search(false);
-      search_button.focus();
-    }
-  });
-
   // --------------------------------------------------------------- the keys
+  // (the search has its own: / goes to its box)
 
   document.addEventListener('keydown', e => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
-    if (typing) return;
-    if (e.key === 's' || e.key === 'S' || e.key === '/') {
-      e.preventDefault();
-      open_search(true);
-    } else if (e.key === 'Escape') {
-      if (menu) close_menu();
-      else if (!panel.hidden) open_search(false);
-      else if (narrow.matches && sidebar_open()) set_sidebar(false);
-    } else if (e.key === 'ArrowLeft') {
-      const prev = document.querySelector('.pager a.prev');
-      if (prev) location.href = prev.href;
-    } else if (e.key === 'ArrowRight') {
-      const next = document.querySelector('.pager a.next');
-      if (next) location.href = next.href;
-    }
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')) return;
+    const way = e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : null;
+    const link = way && document.querySelector('.page-top .steps a.' + way);
+    if (link) location.href = link.href;
   });
 })();

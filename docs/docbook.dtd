@@ -4200,8 +4200,8 @@
 
 <!-- Presentation MathML, as DocBook 5 lets an equation hold it (mml:math
      in equation, informalequation and inlineequation): the elements and
-     attributes a book here uses. dsssl/scaly-book.dsl hands them on to the
-     page as MathML, which the browser sets. -->
+     attributes a book here uses, handed on to the page as MathML, which
+     the browser sets. -->
 <!ENTITY % mml.pres "mml:mrow|mml:mi|mml:mn|mml:mo|mml:mtext|mml:mspace|mml:mfrac|mml:msub|mml:msup|mml:msubsup|mml:msqrt|mml:mroot|mml:mover|mml:munder|mml:munderover|mml:mtable|mml:mstyle|mml:mpadded|mml:mphantom">
 <!ENTITY % mml.att "
 	display	CDATA	#IMPLIED
