@@ -11,15 +11,15 @@
   <section xml:id="lex-whitespace">
     <title>Whitespace and Line Breaks</title>
     <para>Whitespace characters (space, tab) separate tokens but are otherwise
-      insignificant. Line breaks, however, are syntactically meaningful in
+      insignificant. <indexterm><primary>line breaks</primary></indexterm>Line breaks, however, are syntactically meaningful in
       Scaly — they can terminate statements and declarations.</para>
-    <para>A colon (<literal>:</literal>) can be used in place of a line break
+    <para>A colon (<literal>:</literal>) <indexterm><primary sortas=":"><code>:</code> (colon)</primary></indexterm>can be used in place of a line break
       when multiple statements should appear on a single line.</para>
   </section>
 
   <section xml:id="lex-comments">
     <title>Comments</title>
-    <para>Scaly supports two forms of comments:</para>
+    <para><indexterm significance="preferred"><primary>comments</primary></indexterm><indexterm><primary sortas=";"><code>;</code> (comment)</primary></indexterm>Scaly supports two forms of comments:</para>
     <itemizedlist>
       <listitem>
         <para><emphasis>Single-line comments</emphasis> start with a semicolon
@@ -43,7 +43,7 @@
 
     <section xml:id="lex-integers">
       <title>Integer Literals</title>
-      <para>Integer literals represent whole numbers. They can be written in
+      <para><indexterm significance="preferred" class="startofrange" xml:id="ix.literals"><primary>literals</primary></indexterm>Integer literals represent whole numbers. They can be written in
         decimal or hexadecimal notation.</para>
       <programlisting>
 42        ; decimal
@@ -64,7 +64,7 @@
 
     <section xml:id="lex-strings">
       <title>String Literals</title>
-      <para>String literals are enclosed in double quotes. The supported escape
+      <para><indexterm><primary>strings</primary></indexterm><indexterm><primary>escape sequences</primary></indexterm>String literals are enclosed in double quotes. The supported escape
         sequences are <literal>\"</literal>, <literal>\\</literal>,
         <literal>\'</literal>, <literal>\n</literal>, <literal>\r</literal>,
         <literal>\t</literal>, <literal>\0</literal>, and
@@ -83,7 +83,7 @@
 that spans multiple
 lines."
       </programlisting>
-      <para>A backtick inside a string embeds an expression: the string is
+      <para><indexterm><primary>interpolation</primary></indexterm><indexterm><primary sortas="`"><code>`</code> (in a string)</primary></indexterm>A backtick inside a string embeds an expression: the string is
         built from its parts, and each embedded value is written in the text
         form of its type — a <literal>String</literal>, a
         <literal>char</literal>, the bytes of a <literal>Slice[u8]</literal>,
@@ -100,7 +100,7 @@ let x 0.1
       <para>Inside the backticks a string is written with its quotes
         escaped, since an unescaped one would end the string around it:
         <literal>"a `twice(\"ab\")` b"</literal>.</para>
-      <para>A parameter that takes the bytes of a text is a
+      <para><indexterm><primary><code>Slice[T]</code></primary></indexterm><indexterm><primary><code>as_slice</code> (method)</primary></indexterm>A parameter that takes the bytes of a text is a
         <literal>Slice[u8]</literal>, a view that owns nothing. A string is
         handed to it as its view: a literal is that view from the start, and
         a <literal>String</literal> — a variable, a field, a string built with
@@ -120,7 +120,7 @@ let v: Slice[u8] name.as_slice()
 
     <section xml:id="lex-characters">
       <title>Character Literals</title>
-      <para>A character is written as a string literal of one character
+      <para><indexterm><primary><code>char</code> (type)</primary></indexterm>A character is written as a string literal of one character
         wherever a <literal>char</literal> is expected — a
         <literal>char</literal> parameter, a typed binding, or the cast
         <literal>as char</literal>. Escapes count as one character.</para>
@@ -132,7 +132,7 @@ let nl "\n" as char    ; newline character
 
     <section xml:id="lex-booleans">
       <title>Boolean Literals</title>
-      <para>Boolean literals are <literal>true</literal> and <literal>false</literal>.</para>
+      <para><indexterm class="endofrange" startref="ix.literals"/><indexterm><primary><code>bool</code> (type)</primary></indexterm><indexterm><primary><code>true</code> and <code>false</code></primary></indexterm>Boolean literals are <literal>true</literal> and <literal>false</literal>.</para>
       <programlisting>
 true
 false
@@ -146,7 +146,7 @@ false
 
     <section xml:id="lex-equals">
       <title>The Equals Sign</title>
-      <para>Unlike many programming languages, Scaly reserves the equals sign
+      <para><indexterm significance="preferred"><primary sortas="="><code>=</code> (equality)</primary></indexterm><indexterm><primary>equals sign</primary></indexterm>Unlike many programming languages, Scaly reserves the equals sign
         (<literal>=</literal>) exclusively for equality comparison. It is
         <emphasis>not</emphasis> used for variable declarations or assignments.</para>
       <programlisting>
@@ -177,7 +177,7 @@ if x = 43                 ; tests if x equals 43
 
   <section xml:id="lex-identifiers">
     <title>Identifiers</title>
-    <para>Identifiers name variables, functions, types, and other entities.
+    <para><indexterm significance="preferred"><primary>identifiers</primary></indexterm>Identifiers name variables, functions, types, and other entities.
       Scaly supports three forms of identifiers:</para>
     <itemizedlist>
       <listitem>
@@ -190,7 +190,7 @@ if x = 43                 ; tests if x equals 43
         <literal>*</literal>, <literal>/</literal>.</para>
       </listitem>
       <listitem>
-        <para><emphasis>String identifiers</emphasis> are enclosed in single
+        <para><emphasis>String identifiers</emphasis> <indexterm><primary sortas="'"><code>'…'</code> (identifier in quotes)</primary></indexterm>are enclosed in single
         quotes and can contain any characters.</para>
       </listitem>
     </itemizedlist>

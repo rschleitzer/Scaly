@@ -1,7 +1,7 @@
 <chapter xml:id="digits">
   <title>Digits</title>
 
-  <para>In this chapter we teach a network to read handwritten digits. A
+  <para><indexterm><primary>handwritten digits</primary></indexterm>In this chapter we teach a network to read handwritten digits. A
     point now has not two numbers but 784, a picture, and instead of two
     kinds there are ten. The tape of chapter 4 stays; what comes in is a
     new kind of output and another way of dealing with a lot of
@@ -9,7 +9,7 @@
 
   <section xml:id="digits-data">
     <title>The Data</title>
-    <para>The digits come from MNIST, a collection Yann LeCun, Corinna
+    <para><indexterm significance="preferred"><primary>MNIST</primary></indexterm>The digits come from MNIST, a collection Yann LeCun, Corinna
       Cortes and Christopher Burges put together from digits written by
       high-school students and employees of the US Census Bureau. Each
       digit is a picture of 28 by 28 points with grey values from 0 to 255;
@@ -33,7 +33,7 @@ $ for f in train-images-idx3-ubyte train-labels-idx1-ubyte \
     gunzip $f.gz
   done
 $ cd ..</screen>
-    <para>A file of pictures begins with four numbers of four bytes each,
+    <para><indexterm><primary><literal>images</literal> and <literal>labels</literal> (procedures)</primary></indexterm>A file of pictures begins with four numbers of four bytes each,
       the highest place first: the mark 2051, the number of pictures, and
       their rows and columns. Then come the grey values, picture by picture
       and row by row, a byte for each point. <literal>images</literal> reads
@@ -58,7 +58,7 @@ $ cd ..</screen>
       values divided by 255, so from 0 to 1. The file with the digits that
       go with them is built the same way, with the mark 2049 and a byte for
       each picture. <literal>labels</literal> writes each digit as a row of
-      ten places: a 1 at the place of the digit, 0 elsewhere. As
+      ten places: a 1 at the place of the digit, 0 elsewhere. <indexterm><primary>floating-point numbers</primary></indexterm>As
       floating-point numbers the 60,000 pictures take 376 MB, eight times
       as much as in the file; in exchange the program computes with them
       like with any other matrix.</para>
@@ -66,10 +66,10 @@ $ cd ..</screen>
 
   <section xml:id="digits-softmax">
     <title>Ten Answers</title>
-    <para>So far our network had one output, and its sign was the kind.
+    <para><indexterm><primary>output (of a network)</primary></indexterm>So far our network had one output, and its sign was the kind.
       For ten kinds it gets ten outputs, one for each digit, and reads the
       digit whose output is largest. For learning we turn the ten numbers
-      <inlineequation><mml:math><mml:msub><mml:mi>z</mml:mi><mml:mi>j</mml:mi></mml:msub></mml:math></inlineequation> into probabilities, which are positive and add up to 1. That is
+      <inlineequation><mml:math><mml:msub><mml:mi>z</mml:mi><mml:mi>j</mml:mi></mml:msub></mml:math></inlineequation> <indexterm><primary>probabilities</primary></indexterm><indexterm><primary>softmax</primary></indexterm>into probabilities, which are positive and add up to 1. That is
       what <emphasis>softmax</emphasis> does:</para>
     <informalequation><mml:math><mml:msub><mml:mi>p</mml:mi><mml:mi>j</mml:mi></mml:msub><mml:mo>=</mml:mo><mml:mfrac><mml:msup><mml:mi>e</mml:mi><mml:msub><mml:mi>z</mml:mi><mml:mi>j</mml:mi></mml:msub></mml:msup><mml:mrow><mml:msub><mml:mo>∑</mml:mo><mml:mrow><mml:mi>k</mml:mi></mml:mrow></mml:msub><mml:msup><mml:mi>e</mml:mi><mml:msub><mml:mi>z</mml:mi><mml:mi>k</mml:mi></mml:msub></mml:msup></mml:mrow></mml:mfrac></mml:math></informalequation>
     <para>The exponential function makes every number positive, and divided
@@ -79,7 +79,7 @@ $ cd ..</screen>
       largest number of each row off all of them; that changes nothing in
       the result, but the exponential function then does not overflow for
       large numbers.</para>
-    <para>As the loss we take the <emphasis>cross-entropy</emphasis>: for
+    <para><indexterm><primary>cross-entropy</primary></indexterm><indexterm><primary>loss</primary><secondary>cross-entropy</secondary></indexterm>As the loss we take the <emphasis>cross-entropy</emphasis>: for
       each picture the negative logarithm of the probability the network
       gives the right digit <inlineequation><mml:math><mml:msub><mml:mi>t</mml:mi><mml:mi>i</mml:mi></mml:msub></mml:math></inlineequation>, averaged over the <inlineequation><mml:math><mml:mi>n</mml:mi></mml:math></inlineequation> pictures:</para>
     <informalequation><mml:math><mml:mi>L</mml:mi><mml:mo>=</mml:mo><mml:mo>−</mml:mo><mml:mfrac><mml:mn>1</mml:mn><mml:mi>n</mml:mi></mml:mfrac><mml:msub><mml:mo>∑</mml:mo><mml:mrow><mml:mi>i</mml:mi></mml:mrow></mml:msub><mml:mi>log</mml:mi><mml:mo>&#x2061;</mml:mo><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:msub><mml:mi>p</mml:mi><mml:mrow><mml:mi>i</mml:mi><mml:mo>,</mml:mo><mml:msub><mml:mi>t</mml:mi><mml:mi>i</mml:mi></mml:msub></mml:mrow></mml:msub><mml:mo stretchy="false">)</mml:mo></mml:mrow></mml:math></informalequation>
@@ -98,7 +98,7 @@ $ cd ..</screen>
       all pictures together, with <inlineequation><mml:math><mml:mi>P</mml:mi></mml:math></inlineequation> made of the rows of probabilities
       and <inlineequation><mml:math><mml:mi>Y</mml:mi></mml:math></inlineequation> of those of the target, that is the rule</para>
     <informalequation><mml:math><mml:msub><mml:mi>G</mml:mi><mml:mi>Z</mml:mi></mml:msub><mml:mo>=</mml:mo><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:mi>P</mml:mi><mml:mo>−</mml:mo><mml:mi>Y</mml:mi><mml:mo stretchy="false">)</mml:mo></mml:mrow><mml:mo lspace="0" rspace="0">/</mml:mo><mml:mi>n</mml:mi></mml:math></informalequation>
-    <para>Like ReLU in chapter 4 this becomes a kind of entry with its rule.
+    <para><indexterm><primary>tape</primary><secondary>a new kind of entry</secondary></indexterm>Like ReLU in chapter 4 this becomes a kind of entry with its rule.
       Softmax and cross-entropy are <emphasis>one</emphasis> entry, because
       their rule together is so simple:</para>
     <programlisting role="fragment">function loss(z: Value, y: Value) returns Value
@@ -123,11 +123,11 @@ $ cd ..</screen>
   <section xml:id="digits-batches">
     <title>In Small Portions</title>
     <para>A learning step over all 60,000 pictures costs a lot and still
-      moves the weights only once. So for each step we take only 100
+      moves the weights only once. <indexterm><primary>batch</primary></indexterm><indexterm><primary>epoch</primary></indexterm>So for each step we take only 100
       pictures, a <emphasis>batch</emphasis>, and get through all of them
       once in 600 steps, an <emphasis>epoch</emphasis>. The derivative from
       100 pictures is only an estimate of the whole one, but a good one, and
-      the network takes 600 steps where it took one before. So that every
+      the network takes 600 steps where it took one before. <indexterm><primary>stochastic gradient descent</primary></indexterm><indexterm><primary>gradient descent</primary></indexterm><indexterm><primary>shuffling</primary></indexterm>So that every
       batch is a fair sample, we shuffle the pictures anew before every
       epoch. This is called <emphasis>stochastic gradient
       descent</emphasis>:</para>
@@ -159,9 +159,9 @@ $ cd ..</screen>
 }</programlisting>
     <para>The shuffle walks the order from the back to the front and swaps
       each picture with a random one at its place or before it.
-      <literal>learn</literal> takes a batch's rows out and takes a step
+      <literal>learn</literal> <indexterm><primary><literal>learn</literal> (procedure)</primary></indexterm><indexterm><primary>memory pages</primary></indexterm>takes a batch's rows out and takes a step
       with them. It is a procedure of its own so that the batch and the
-      step's entries go with its page, like the report in chapter 3. The
+      step's entries go with its page, like the report in chapter 3. <indexterm><primary><literal>step</literal> (procedure)</primary></indexterm><indexterm><primary>learning step</primary></indexterm>The
       step itself is the one of chapter 4, with a hidden layer of 128
       neurons and ten outputs:</para>
     <programlisting role="fragment">procedure step(mutable net: Net, X: Matrix, Y: Matrix, rate: f64) returns f64
@@ -179,7 +179,7 @@ $ cd ..</screen>
     descend(net.b2, b2, rate)
     l.at.value.at(0, 0)
 }</programlisting>
-    <para>What is new is how the weights begin. A neuron of the first layer
+    <para><indexterm><primary>weights</primary><secondary>at the start</secondary></indexterm><indexterm><primary>He initialization</primary></indexterm><indexterm><primary>ReLU</primary></indexterm>What is new is how the weights begin. A neuron of the first layer
       adds up 784 inputs; with weights between −0.5 and 0.5 as before, its
       sum would be far larger than an input. So we draw the weights between
       <inlineequation><mml:math><mml:mo>−</mml:mo><mml:mi>r</mml:mi></mml:math></inlineequation> and <inlineequation><mml:math><mml:mi>r</mml:mi></mml:math></inlineequation>, with</para>
@@ -196,10 +196,10 @@ $ cd ..</screen>
         W.data.put(k, between(0.0 - r, r))
     W
 }</programlisting>
-    <para>The learning rate is 0.5. With 0.1 the network learns too, but
+    <para><indexterm><primary>learning rate</primary></indexterm>The learning rate is 0.5. With 0.1 the network learns too, but
       more slowly: after one epoch it reads 92.8% of the test pictures
       right instead of 96.0%.</para>
-    <para>That leaves the computing time. The tape forms the derivatives
+    <para><indexterm><primary>tape</primary><secondary>entries without derivatives</secondary></indexterm>That leaves the computing time. The tape forms the derivatives
       of every entry, the pictures' own too, and nobody needs those: the
       pictures do not change. With 784 inputs that is a third of the whole
       computation. So we give the pictures a kind of entry of their own
@@ -214,7 +214,7 @@ $ cd ..</screen>
         add_to(a, times_transposed(G, b.value))
     add_to(b, transposed_times(a.value, G))
 }</programlisting>
-    <para>The rule is written differently here than in chapter 4: as the two
+    <para><indexterm><primary>matrix product</primary><secondary>its rule on the way back</secondary></indexterm><indexterm><primary><literal>add_to</literal></primary></indexterm><indexterm><primary>loops</primary><secondary>written so that they spread</secondary></indexterm>The rule is written differently here than in chapter 4: as the two
       matrix products <inlineequation><mml:math><mml:msub><mml:mi>G</mml:mi><mml:mi>C</mml:mi></mml:msub><mml:msup><mml:mi>B</mml:mi><mml:mi>T</mml:mi></mml:msup></mml:math></inlineequation> and <inlineequation><mml:math><mml:msup><mml:mi>A</mml:mi><mml:mi>T</mml:mi></mml:msup><mml:msub><mml:mi>G</mml:mi><mml:mi>C</mml:mi></mml:msub></mml:math></inlineequation>, each a function that fills a
       new matrix, and <literal>add_to</literal> adds them to the entry. That
       way Scaly sees that every round of their loops fills a row of its own,
@@ -235,12 +235,12 @@ epoch 2 loss 0.11677446704418663 test right 9699 of 10000
 epoch 3 loss 0.08362793928888966 test right 9728 of 10000
 epoch 4 loss 0.06582615550515401 test right 9744 of 10000
 epoch 5 loss 0.052938745420132174 test right 9757 of 10000</screen>
-    <para>Before learning it reads 1067 test pictures right, as many as
+    <para><indexterm><primary>measurements</primary><secondary>reading the digits</secondary></indexterm><indexterm><primary>cores</primary></indexterm>Before learning it reads 1067 test pictures right, as many as
       guessing. After one epoch it is 96.0%, after five 97.6%. The program
       takes 12 seconds for it on the M1&#xA0;Pro with all ten cores, 59 with
-      one; the numbers are the same, digit for digit. The whole program is
+      one; the numbers are the same, digit for digit. <indexterm><primary>programs of the book</primary><secondary>the digits</secondary></indexterm>The whole program is
       <link xlink:href="https://github.com/rschleitzer/Scaly/blob/master/docs/ml/prog/digits.scaly">on GitHub</link>.</para>
-    <para>What has the network learned? Each of the 128 neurons of the
+    <para><indexterm><primary>weights</primary><secondary>shown as pictures</secondary></indexterm>What has the network learned? Each of the 128 neurons of the
       hidden layer has 784 weights, one for each point of the picture, and
       we can show them as a picture. Shown here for each neuron is how its
       weights changed while learning: orange where it learned to count ink
@@ -253,7 +253,7 @@ epoch 5 loss 0.052938745420132174 test right 9757 of 10000</screen>
     </informalfigure>
     <para>The border stays pale: no picture has ink there, so there is
       nothing to learn. In the middle there are strokes and arcs, parts of
-      digits, but rarely a whole one. A neuron does not recognize a digit,
+      digits, but rarely a whole one. <indexterm><primary>features, learned</primary></indexterm><indexterm><primary>neuron</primary></indexterm>A neuron does not recognize a digit,
       it looks for a feature; only the ten outputs put the digits together
       from the 128 features.</para>
     <para>And what does the network read wrongly? The first twenty test

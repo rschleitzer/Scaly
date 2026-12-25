@@ -13,7 +13,7 @@
     <para>Most languages give the compiler no way to prove it. Any call may
       write through any pointer it was handed, change a global, or print; so
       parallel code is written by hand, with threads, locks and a library,
-      and getting it right is the programmer's business. Scaly gives the
+      and getting it right is the programmer's business. <indexterm><primary>self-scaling</primary></indexterm>Scaly gives the
       compiler three facts, and checks every one of them in every compile:
       what a routine may write is part of its declaration, a
       <code>function</code> writes nothing and does no input or output, and
@@ -30,7 +30,7 @@
   <section xml:id="scaling-why-functions">
     <title>Functions Read, Procedures Write</title>
     <para>A <code>function</code> reads its arguments and returns a value.
-      That is not a convention but a rule the compiler enforces: a function
+      <indexterm><primary>functions</primary><secondary>pure</secondary></indexterm><indexterm><primary>pure functions</primary><see>functions</see></indexterm>That is not a convention but a rule the compiler enforces: a function
       writes nothing its parameters reach, reads no global that can change,
       and performs no input or output — not even through the routines it
       calls. A function that prints is refused:</para>
@@ -63,7 +63,7 @@ task-plan: squares.scaly:6:1: parallel
 task-plan: squares.scaly:10:1: parallel
 $ SCALY_WORKERS=1 scaly run squares.scaly
 sum of squares below 1000: 332833500</screen>
-    <para><option>--task-plan</option> shows the compiler's decision for each
+    <para><option>--task-plan</option> <indexterm significance="preferred"><primary><option>--task-plan</option></primary></indexterm>shows the compiler's decision for each
       <code>for</code> of the file: both loops run in parallel. The first
       writes to <code>squares</code>, which the loop did not make — but each
       round only to the slot its own <code>i</code> names, so no two rounds
@@ -76,9 +76,9 @@ sum of squares below 1000: 332833500</screen>
 
   <section xml:id="scaling-why-mutable">
     <title>A Procedure Says What It Writes</title>
-    <para>A <code>procedure</code> may change things, and its declaration
+    <para>A <code>procedure</code> <indexterm significance="preferred"><primary>procedures</primary></indexterm><indexterm><primary><code>mutable</code> (keyword)</primary></indexterm>may change things, and its declaration
       says which: each parameter it writes is marked <code>mutable</code>,
-      the receiver <code>this</code> included, and each global it writes is
+      the receiver <code>this</code> included, <indexterm><primary>globals</primary><secondary>written by a procedure</secondary></indexterm>and each global it writes is
       named after its signature. The compiler checks the marks against the
       body, so they cannot lie (<xref linkend="types-params-mutation"/>).
       A loop that hands its own state to a procedure that writes it keeps its
@@ -95,7 +95,7 @@ print "`log.length` entries, the last one `log[4]`"</programlisting>
 $ scalyc --task-plan record.scaly
 task-plan: 1 for-loops, 0 parallelizable
 task-plan: record.scaly:5:1: blocked: transitively impure call record</screen>
-    <para>A loop that prints keeps its order for the same reason:
+    <para><indexterm><primary><code>print</code> (routine)</primary></indexterm>A loop that prints keeps its order for the same reason:
       <code>print</code> is a procedure that reaches the world outside the
       program, and the lines come out as the rounds were written.</para>
     <programlisting>for i in 3
@@ -111,7 +111,7 @@ round 2</screen>
 
   <section xml:id="scaling-why-regions">
     <title>Memory That Is Not Shared</title>
-    <para>The third fact is about memory. Scaly has no heap that every part
+    <para><indexterm><primary>regions</primary><secondary>not shared between cores</secondary></indexterm><indexterm><primary>garbage collection, none</primary><see>regions</see></indexterm>The third fact is about memory. Scaly has no heap that every part
       of a program allocates from and a collector cleans up; memory belongs
       to regions — pages that belong to a call, or to an owner that lives
       longer — and a region is released as a whole. The compiler works out
@@ -130,10 +130,10 @@ round 2</screen>
 
   <section xml:id="scaling-why-same">
     <title>The Same Program on One Core</title>
-    <para>Because a loop runs in parallel only where its rounds cannot see
+    <para><indexterm><primary>cores</primary><secondary>one or all, the same output</secondary></indexterm>Because a loop runs in parallel only where its rounds cannot see
       each other, a program prints the same whether it runs on one core or
       on all of them. The environment variable <envar>SCALY_WORKERS</envar>
-      caps how many cores a program uses; with
+      <indexterm><primary><envar>SCALY_WORKERS</envar></primary></indexterm>caps how many cores a program uses; with
       <userinput>SCALY_WORKERS=1</userinput> it runs every loop on one, as
       the last command of <filename>squares.scaly</filename> did — which is
       also how you measure what the other cores bring.</para>

@@ -11,29 +11,29 @@
     <para>Die Rückwärtsrechnung aus Kapitel 3 folgt einem Muster. Zu jedem
       Schritt vorwärts gehört ein Schritt rückwärts, und welcher, hängt nur
       davon ab, was vorwärts gerechnet wurde: ein Matrixprodukt, eine Summe,
-      ein tanh. Merkt sich jeder Wert, wie er entstanden ist, kann ein
+      ein tanh. <indexterm><primary>automatisches Differenzieren</primary></indexterm><indexterm significance="preferred"><primary>Band</primary></indexterm>Merkt sich jeder Wert, wie er entstanden ist, kann ein
       Programm diesen Weg rückwärts gehen, ohne dass wir ihn hinschreiben.
       Das heißt <emphasis>automatisches Differenzieren</emphasis>, und die
       Aufzeichnung, die es dabei abschreitet, heißt das
       <emphasis>Band</emphasis>.</para>
-    <para>In unserem Programm hat jeder Wert dafür einen Eintrag:</para>
+    <para><indexterm><primary><literal>Entry</literal> (Typ)</primary></indexterm>In unserem Programm hat jeder Wert dafür einen Eintrag:</para>
     <programlisting role="fragment">define Entry(kind: int, a: ref[Entry]?, b: ref[Entry]?, value: Matrix,
              var grad: Matrix, var seen: bool)</programlisting>
     <para><literal>kind</literal> sagt, was gerechnet wurde, <literal>a</literal> und
       <literal>b</literal> sind die Einträge, aus denen der Wert entstand, und
-      <literal>value</literal> ist der Wert selbst, eine Matrix. Das Fragezeichen
+      <literal>value</literal> ist der Wert selbst, eine Matrix. <indexterm><primary>Verweise</primary></indexterm>Das Fragezeichen
       hinter <literal>ref[Entry]</literal> heißt, dass ein Verweis fehlen darf: Ein
       tanh hat nur ein <literal>a</literal>, die Punkte und die Gewichte, mit denen
       die Rechnung beginnt, haben keins. <literal>grad</literal> ist so groß wie
       <literal>value</literal> und nimmt auf dem Weg zurück die Ableitungen auf;
       <literal>seen</literal> brauchen wir dort auch.</para>
-    <para>Für eine Matrix <inlineequation><mml:math><mml:mi>A</mml:mi></mml:math></inlineequation> schreiben wir diese Ableitungen als Matrix
+    <para>Für eine Matrix <inlineequation><mml:math><mml:mi>A</mml:mi></mml:math></inlineequation> <indexterm><primary>Ableitungen</primary><secondary>als Matrix</secondary></indexterm>schreiben wir diese Ableitungen als Matrix
       <inlineequation><mml:math><mml:msub><mml:mi>G</mml:mi><mml:mi>A</mml:mi></mml:msub></mml:math></inlineequation>, gleich groß:</para>
     <informalequation><mml:math><mml:msub><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:msub><mml:mi>G</mml:mi><mml:mi>A</mml:mi></mml:msub><mml:mo stretchy="false">)</mml:mo></mml:mrow><mml:mrow><mml:mi>i</mml:mi><mml:mi>j</mml:mi></mml:mrow></mml:msub><mml:mo>=</mml:mo><mml:mo lspace="0" rspace="0">∂</mml:mo><mml:mi>L</mml:mi><mml:mo lspace="0" rspace="0">/</mml:mo><mml:mo lspace="0" rspace="0">∂</mml:mo><mml:msub><mml:mi>a</mml:mi><mml:mrow><mml:mi>i</mml:mi><mml:mi>j</mml:mi></mml:mrow></mml:msub></mml:math></informalequation>
     <para>Die Zahl an Stelle <literal>i, j</literal> sagt, wie stark sich der
       Fehler <inlineequation><mml:math><mml:mi>L</mml:mi></mml:math></inlineequation> ändert, wenn sich <inlineequation><mml:math><mml:msub><mml:mi>a</mml:mi><mml:mrow><mml:mi>i</mml:mi><mml:mi>j</mml:mi></mml:mrow></mml:msub></mml:math></inlineequation> ein wenig ändert. Das <inlineequation><mml:math><mml:mi>D</mml:mi></mml:math></inlineequation>
       aus Kapitel 3 ist so eine Matrix, das <inlineequation><mml:math><mml:msub><mml:mi>G</mml:mi><mml:mi>Z</mml:mi></mml:msub></mml:math></inlineequation> einer Schicht.</para>
-    <para>Ein Wert der Rechnung ist ein Verweis auf seinen Eintrag, und für
+    <para><indexterm><primary><literal>Value</literal> (Typ)</primary></indexterm><indexterm><primary>Operatoren, für einen Typ geschrieben</primary></indexterm>Ein Wert der Rechnung ist ein Verweis auf seinen Eintrag, und für
       Werte schreiben wir die Operatoren <literal>*</literal> und
       <literal>+</literal> selbst:</para>
     <programlisting role="fragment">define Value(at: ref[Entry])
@@ -50,7 +50,7 @@
         Value(&amp;# Entry(PLUS, this.at, other.at, m, zeros(m.rows, m.cols), false))
     }
 }</programlisting>
-    <para>Jeder rechnet mit den Matrizen seiner beiden Werte, mit
+    <para><indexterm><primary><literal>product</literal> und <literal>plus</literal> (Funktionen)</primary></indexterm><indexterm><primary><literal>leaf</literal> (Funktion)</primary></indexterm><indexterm><primary>tanh</primary></indexterm>Jeder rechnet mit den Matrizen seiner beiden Werte, mit
       <literal>product</literal>, dem Matrixprodukt, und mit <literal>plus</literal>,
       das eine Zeile wie den Bias zu jeder Zeile zählt. Für das Ergebnis legt er
       einen neuen Eintrag an, der auf die beiden zeigt. Matrizen, mit denen
@@ -67,15 +67,15 @@ function tanh(x: Value) returns Value
 }</programlisting>
     <para>Damit schreibt sich eine Schicht so wie ihre Formeln <inlineequation><mml:math><mml:mi>Z</mml:mi><mml:mo>=</mml:mo><mml:mi>X</mml:mi><mml:mi>W</mml:mi><mml:mo>+</mml:mo><mml:mi>b</mml:mi></mml:math></inlineequation> und
       <inlineequation><mml:math><mml:mi>H</mml:mi><mml:mo>=</mml:mo><mml:mi>tanh</mml:mi><mml:mo>&#x2061;</mml:mo><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:mi>Z</mml:mi><mml:mo stretchy="false">)</mml:mo></mml:mrow></mml:math></inlineequation>, in einer Zeile: <literal>tanh(leaf(X) * w1 + b1)</literal>.</para>
-    <para>Bibliotheken wie PyTorch führen das Band als Liste: Jede Rechnung
+    <para><indexterm><primary>PyTorch</primary></indexterm>Bibliotheken wie PyTorch führen das Band als Liste: Jede Rechnung
       hängt sich an, während sie läuft. In Scaly geht das nicht so.
-      Operatoren und Funktionen sind rein, sie geben ihr Ergebnis zurück und
+      <indexterm><primary>reine Funktionen</primary></indexterm>Operatoren und Funktionen sind rein, sie geben ihr Ergebnis zurück und
       ändern sonst nichts, auch keine Liste außerhalb. Darum zeigt hier jeder
-      Eintrag auf die, aus denen er entstand. Zusammen bilden die Einträge
+      Eintrag auf die, aus denen er entstand. <indexterm><primary>Graph der Rechnung</primary></indexterm>Zusammen bilden die Einträge
       einen Graphen, der vom Fehler bis zu den Punkten und Gewichten reicht,
       und die Reihenfolge, das eigentliche Band, bildet erst der Weg zurück
       aus ihm.</para>
-    <para>Bleibt die Frage, wo die Einträge liegen. <literal>&amp;# Entry(…)</literal>
+    <para><indexterm><primary>Speicherseiten</primary></indexterm><indexterm><primary sortas="#"><literal>#</literal> (auf der Seite des Aufrufers)</primary></indexterm>Bleibt die Frage, wo die Einträge liegen. <literal>&amp;# Entry(…)</literal>
       legt einen Eintrag an und gibt mit <literal>&amp;</literal> einen Verweis
       darauf. Das <literal>#</literal> sagt wie in <literal>zeros</literal>, wo: auf der
       Seite des Aufrufers. Aufgerufen werden die Operatoren und
@@ -89,12 +89,12 @@ function tanh(x: Value) returns Value
 
   <section xml:id="tape-back">
     <title>Der Weg zurück</title>
-    <para>Am Ende der Vorwärtsrechnung steht der Fehler <inlineequation><mml:math><mml:mi>L</mml:mi></mml:math></inlineequation>, eine Matrix
+    <para><indexterm><primary>Band</primary><secondary>der Weg zurück</secondary></indexterm><indexterm><primary>Backpropagation</primary></indexterm>Am Ende der Vorwärtsrechnung steht der Fehler <inlineequation><mml:math><mml:mi>L</mml:mi></mml:math></inlineequation>, eine Matrix
       mit einer einzigen Zahl, und seine Ableitung nach sich selbst ist 1.
       Von dort geht es zurück: Jeder Eintrag reicht seine Ableitungen an die
       Einträge weiter, aus denen er entstand. Das darf er erst, wenn alle
       Einträge, die ihn lesen, ihm ihren Teil schon gegeben haben.
-      <literal>order</literal> bringt die Einträge dafür in eine Reihenfolge, jeden
+      <literal>order</literal> <indexterm><primary><literal>order</literal> und <literal>backward</literal> (Prozeduren)</primary></indexterm>bringt die Einträge dafür in eine Reihenfolge, jeden
       nach denen, aus denen er entstand, und <literal>backward</literal> geht sie
       von hinten nach vorn ab:</para>
     <programlisting role="fragment">procedure order(mutable e: ref[Entry], mutable tape: Array[ref[Entry]])
@@ -128,7 +128,7 @@ procedure backward(mutable loss: Value)
       dafür, dass ein Eintrag, den zwei Rechnungen lesen, nur einmal aufs
       Band kommt. In unserem Netz liest jeden Wert nur eine Rechnung, aber
       so stimmt <literal>backward</literal> für jede.</para>
-    <para>Was ein Eintrag weiterreicht, hängt nur von seiner Art ab. Für das
+    <para><indexterm><primary>Matrixprodukt</primary><secondary>seine Regel auf dem Weg zurück</secondary></indexterm>Was ein Eintrag weiterreicht, hängt nur von seiner Art ab. Für das
       Matrixprodukt:</para>
     <informalequation><mml:math><mml:mi>C</mml:mi><mml:mo>=</mml:mo><mml:mi>A</mml:mi><mml:mi>B</mml:mi><mml:mspace width="2em"/><mml:msub><mml:mi>G</mml:mi><mml:mi>A</mml:mi></mml:msub><mml:mo>=</mml:mo><mml:msub><mml:mi>G</mml:mi><mml:mi>C</mml:mi></mml:msub><mml:msup><mml:mi>B</mml:mi><mml:mi>T</mml:mi></mml:msup><mml:mo>,</mml:mo><mml:mspace width="2em"/><mml:msub><mml:mi>G</mml:mi><mml:mi>B</mml:mi></mml:msub><mml:mo>=</mml:mo><mml:msup><mml:mi>A</mml:mi><mml:mi>T</mml:mi></mml:msup><mml:msub><mml:mi>G</mml:mi><mml:mi>C</mml:mi></mml:msub></mml:math></informalequation>
     <para>Das sind die beiden Produkte aus Kapitel 3: <inlineequation><mml:math><mml:msub><mml:mi>G</mml:mi><mml:mi>C</mml:mi></mml:msub><mml:msup><mml:mi>B</mml:mi><mml:mi>T</mml:mi></mml:msup></mml:math></inlineequation> ist das
@@ -136,7 +136,7 @@ procedure backward(mutable loss: Value)
       das <inlineequation><mml:math><mml:msup><mml:mi>H</mml:mi><mml:mi>T</mml:mi></mml:msup><mml:mi>D</mml:mi></mml:math></inlineequation>, die Ableitung der Gewichte. Die Summe <inlineequation><mml:math><mml:mi>C</mml:mi><mml:mo>=</mml:mo><mml:mi>A</mml:mi><mml:mo>+</mml:mo><mml:mi>b</mml:mi></mml:math></inlineequation> reicht
       <inlineequation><mml:math><mml:msub><mml:mi>G</mml:mi><mml:mi>C</mml:mi></mml:msub></mml:math></inlineequation> unverändert weiter, an <inlineequation><mml:math><mml:mi>A</mml:mi></mml:math></inlineequation> und an <inlineequation><mml:math><mml:mi>b</mml:mi></mml:math></inlineequation>; weil <inlineequation><mml:math><mml:mi>b</mml:mi></mml:math></inlineequation> zu jeder
       Zeile gezählt wurde, bekommt es die Spaltensummen, wie der Bias in
-      Kapitel 3. Für tanh wird jede Zahl mit der Steigung an ihrer Stelle
+      Kapitel 3. <indexterm><primary>tanh</primary></indexterm>Für tanh wird jede Zahl mit der Steigung an ihrer Stelle
       malgenommen:</para>
     <informalequation><mml:math><mml:mi>H</mml:mi><mml:mo>=</mml:mo><mml:mi>tanh</mml:mi><mml:mo>&#x2061;</mml:mo><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:mi>Z</mml:mi><mml:mo stretchy="false">)</mml:mo></mml:mrow><mml:mspace width="2em"/><mml:msub><mml:mi>G</mml:mi><mml:mi>Z</mml:mi></mml:msub><mml:mo>=</mml:mo><mml:msub><mml:mi>G</mml:mi><mml:mi>H</mml:mi></mml:msub><mml:mo>⊙</mml:mo><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:mn>1</mml:mn><mml:mo>−</mml:mo><mml:msup><mml:mi>H</mml:mi><mml:mn>2</mml:mn></mml:msup><mml:mo stretchy="false">)</mml:mo></mml:mrow></mml:math></informalequation>
     <para>Und für den Fehler, den Mittelwert über die <inlineequation><mml:math><mml:mi>n</mml:mi></mml:math></inlineequation> Punkte:</para>
@@ -150,7 +150,7 @@ procedure backward(mutable loss: Value)
     <para>Lesen zwei Rechnungen denselben Wert, kommen bei seinem Eintrag
       zwei Ableitungen an, und sie zählen sich zusammen. Darum zählen die
       Regeln im Programm zu <literal>grad</literal> dazu, statt es zu setzen.
-      <literal>back</literal> wählt die Regel nach der Art des Eintrags:</para>
+      <literal>back</literal> <indexterm><primary><literal>back</literal> (Prozedur)</primary></indexterm>wählt die Regel nach der Art des Eintrags:</para>
     <programlisting role="fragment">procedure back(mutable e: ref[Entry])
 {
     let a e.a
@@ -177,7 +177,7 @@ procedure backward(mutable loss: Value)
         a.grad.data.put(k, a.grad.data[k] + G.data[k] * (1.0 - h * h))
     }
 }</programlisting>
-    <para>Und das ist der ganze Lernschritt:</para>
+    <para><indexterm><primary>Lernschritt</primary></indexterm><indexterm><primary><literal>step</literal> (Prozedur)</primary></indexterm>Und das ist der ganze Lernschritt:</para>
     <programlisting role="fragment">procedure step(mutable net: Net, X: Matrix, T: Matrix, rate: f64)
 {
     let w1 leaf(net.W1)
@@ -205,7 +205,7 @@ procedure backward(mutable loss: Value)
       Gewicht um sie, mal die Lernrate. Ein anderes Netz, mit einer Schicht
       mehr oder einer anderen Aktivierung, braucht keine neue
       Rückwärtsrechnung, nur für jede neue Art von Rechnung ihre Regel; der
-      letzte Abschnitt probiert das aus. Das ganze Programm steht <link xlink:href="https://github.com/rschleitzer/Scaly/blob/master/docs/ml/prog/tape.scaly">auf GitHub</link>.</para>
+      letzte Abschnitt probiert das aus. <indexterm><primary>Programme des Buchs</primary><secondary>Band</secondary></indexterm>Das ganze Programm steht <link xlink:href="https://github.com/rschleitzer/Scaly/blob/master/docs/ml/prog/tape.scaly">auf GitHub</link>.</para>
   </section>
 
   <section xml:id="tape-same">
@@ -226,7 +226,7 @@ procedure backward(mutable loss: Value)
         </tbody>
       </tgroup>
     </informaltable>
-    <para>Die Abweichung steht in der 16. oder 17. Stelle, und mit dem Band
+    <para><indexterm><primary>Rundung</primary></indexterm><indexterm><primary>Kommazahlen</primary></indexterm>Die Abweichung steht in der 16. oder 17. Stelle, und mit dem Band
       hat sie nichts zu tun: Das Programm rechnet in einer anderen
       Reihenfolge. Kapitel 3 beginnt jede Summe mit dem Bias, das Band zählt
       ihn zuletzt dazu. Kapitel 3 teilt die fertige Ableitung durch die Zahl
@@ -235,7 +235,7 @@ procedure backward(mutable loss: Value)
       und jede Rechnung rundet auf sie. In anderer Reihenfolge wird an
       anderen Stellen gerundet. Am Ergebnis ändert das nichts: Beide
       Programme raten 188 der 200 Testpunkte richtig.</para>
-    <para>Ganz umsonst ist das Band nicht. Es legt für jeden Wert eine
+    <para><indexterm><primary>Band</primary><secondary>was es kostet</secondary></indexterm><indexterm><primary>Messungen</primary><secondary>Band</secondary></indexterm><indexterm><primary>Messungen</primary><secondary>Speicher</secondary></indexterm><indexterm><primary><command>scaly build --release</command></primary></indexterm>Ganz umsonst ist das Band nicht. Es legt für jeden Wert eine
       zweite Matrix an, und es bildet auch Ableitungen, die niemand braucht,
       die nach den Punkten. Für 50 000 Lernschritte braucht es 1,65 Sekunden
       statt 1,02, beide mit <command>scaly build --release</command> gebaut, auf
@@ -246,7 +246,7 @@ procedure backward(mutable loss: Value)
 
   <section xml:id="tape-relu">
     <title>Eine andere Aktivierung</title>
-    <para>Was bringt das Band, wenn es dieselben Zahlen langsamer
+    <para><indexterm significance="preferred"><primary>ReLU</primary></indexterm><indexterm><primary>Aktivierungsfunktion</primary></indexterm><indexterm><primary>Band</primary><secondary>eine neue Art von Eintrag</secondary></indexterm>Was bringt das Band, wenn es dieselben Zahlen langsamer
       ausrechnet? Es zahlt sich aus, sobald sich das Netz ändert. Nehmen wir
       in den beiden verborgenen Schichten statt tanh die Aktivierung, die
       Kapitel 2 für große Netze erwähnt hat, ReLU:</para>
@@ -259,7 +259,7 @@ procedure backward(mutable loss: Value)
     let m apply_relu(x.at.value)
     Value(&amp;# Entry(RELU, x.at, null, m, zeros(m.rows, m.cols), false))
 }</programlisting>
-    <para><literal>apply_relu</literal> setzt jede negative Zahl auf 0. Die
+    <para><literal>apply_relu</literal> <indexterm><primary><literal>relu</literal> und <literal>apply_relu</literal></primary></indexterm>setzt jede negative Zahl auf 0. Die
       Steigung von ReLU ist 1, wo die Summe positiv ist, und sonst 0. Die
       Regel reicht <inlineequation><mml:math><mml:msub><mml:mi>G</mml:mi><mml:mi>H</mml:mi></mml:msub></mml:math></inlineequation> also dort unverändert weiter, wo <inlineequation><mml:math><mml:msub><mml:mi>z</mml:mi><mml:mrow><mml:mi>i</mml:mi><mml:mi>j</mml:mi></mml:mrow></mml:msub><mml:mo>></mml:mo><mml:mn>0</mml:mn></mml:math></inlineequation> ist, und
       sonst nichts. Ob die Summe positiv war, sieht sie an der Antwort,
@@ -284,7 +284,7 @@ procedure backward(mutable loss: Value)
       Operation, die nicht einfach Zahl für Zahl wirkt, die Kette neu
       herleiten. Mit dem Band bleibt jede Regel bei ihrer Operation, und wie
       die Regeln sich verketten, ergibt sich aus dem Netz.</para>
-    <para>Ob die neue Regel stimmt, lässt sich am Spielfeld aus Kapitel 2
+    <para><indexterm><primary>Spielfeld</primary></indexterm>Ob die neue Regel stimmt, lässt sich am Spielfeld aus Kapitel 2
       prüfen: Sein Programm kann ReLU auch, mit einer Rückwärtsrechnung von
       Hand. Aus denselben Startgewichten druckt das Programm dieses
       Abschnitts dieselben Fehler wie das Spielfeld, wieder bis auf die
@@ -295,6 +295,6 @@ procedure backward(mutable loss: Value)
       schnell: Nach 2500 Schritten stimmen alle 200. Mit tanh war das schon
       nach 1000 Schritten so. Welche Aktivierung besser ist, hängt vom Netz
       und von den Daten ab, und ausprobieren lässt es sich jetzt mit einem
-      Wort. Das Programm mit ReLU steht <link xlink:href="https://github.com/rschleitzer/Scaly/blob/master/docs/ml/prog/relu.scaly">auf GitHub</link>.</para>
+      Wort. <indexterm><primary>Programme des Buchs</primary><secondary>Band</secondary></indexterm>Das Programm mit ReLU steht <link xlink:href="https://github.com/rschleitzer/Scaly/blob/master/docs/ml/prog/relu.scaly">auf GitHub</link>.</para>
   </section>
 </chapter>

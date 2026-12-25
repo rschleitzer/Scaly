@@ -5,7 +5,7 @@
     <title>Where Memory Ends</title>
     <para>Everything so far scaled inside one machine: the cores of the
       earlier chapters share its memory, and the compiler hands them work
-      on its own. Past the machine's edge memory is no longer shared, a
+      on its own. <indexterm significance="preferred"><primary>clusters</primary></indexterm><indexterm><primary>machines, more than one</primary><see>clusters</see></indexterm>Past the machine's edge memory is no longer shared, a
       message takes a fraction of a millisecond instead of a few
       nanoseconds, and the other side may stop answering. Scaly does not
       hide that edge. A <code>for</code> whose rounds are pure may still
@@ -64,10 +64,10 @@ $ ./primes --scaly-helper=once &amp;
 $ ./primes --scaly-helper=once &amp;
 $ SCALY_CLUSTER=on ./primes
 216816 primes below 3000000</screen>
-    <para>Built with <code>--cluster</code>, every <code>for</code> whose
+    <para>Built with <code>--cluster</code>, <indexterm><primary>loops</primary><secondary>over machines</secondary></indexterm><indexterm><primary><option>--cluster</option></primary></indexterm>every <code>for</code> whose
       rounds can travel is described to the runtime — which part of the
       program runs a round, and what it reads and writes. Started with
-      <code>--scaly-helper</code>, the same program does not run its main:
+      <code>--scaly-helper</code>, <indexterm><primary><option>--scaly-helper</option></primary></indexterm><indexterm><primary>clusters</primary><secondary>helpers and coordinator</secondary></indexterm>the same program does not run its main:
       it announces itself on the local network and waits for rounds.
       Started as it is, it is the coordinator, and where one of its loops
       is heavy enough it looks for helpers of its own build, hands each a
@@ -81,7 +81,7 @@ $ SCALY_CLUSTER=on ./primes
       and those they <code>put</code> into at the counter — or in a row of
       their own, <code>out.put(i * w + c, x)</code> with <code>c</code>
       counted below <code>w</code>, as a round of a training puts the
-      gradient of its example. A reduction, a
+      gradient of its example. <indexterm><primary>reductions</primary><secondary>over machines</secondary></indexterm>A reduction, a
       value a round keeps, a string or a reference keeps the loop on this
       machine — nothing is said, it runs as before. The count of this
       program is such a reduction, and so it is added up here, after the
@@ -93,7 +93,7 @@ $ SCALY_CLUSTER=on ./primes
       follows what each helper keeps by the same rule, so the two agree
       without asking, and a helper lets the oldest go beyond half a
       gigabyte.</para>
-    <para>Whether a loop goes out is measured as the driver measures the
+    <para><indexterm><primary><envar>SCALY_CLUSTER</envar></primary></indexterm><indexterm><primary><envar>SCALY_CLUSTER_TRACE</envar></primary></indexterm>Whether a loop goes out is measured as the driver measures the
       cores and the card (<xref linkend="scaling-loops-when"/>,
       <xref linkend="scaling-gpu-where"/>): a loop that would take this
       machine less than 20 milliseconds is never offered; the helpers take
@@ -107,7 +107,7 @@ $ SCALY_CLUSTER=on ./primes
       decision. <code>--scaly-helper=once</code> ends a helper when its
       coordinator lets go; without it a helper serves one coordinator after
       the other until it is stopped.</para>
-    <para>A coordinator finds its helpers by asking on a multicast group of
+    <para><indexterm><primary>clusters</primary><secondary>helpers and coordinator</secondary></indexterm><indexterm><primary><envar>SCALY_CLUSTER_PORT</envar></primary></indexterm><indexterm><primary><envar>SCALY_CLUSTER_HELPERS</envar></primary></indexterm>A coordinator finds its helpers by asking on a multicast group of
       the local network, and a helper also announces itself there every
       two seconds. Where a network passes no multicast to a machine — a
       virtual machine behind a bridge often hears nothing — the helpers
@@ -131,7 +131,7 @@ $ SCALY_CLUSTER=on ./primes
 
   <section xml:id="scaling-machines-nodes">
     <title>Nodes and Channels</title>
-    <para>The same count, said explicitly, on three worker nodes. One
+    <para><indexterm><primary>clusters</primary><secondary>nodes and channels</secondary></indexterm><indexterm><primary>channels</primary></indexterm>The same count, said explicitly, on three worker nodes. One
       program plays both roles: started
       without an argument it coordinates, with one it works. The
       coordinator listens on a port, hands each worker that connects a
@@ -235,12 +235,12 @@ $ ./primes
       machines the workers name the coordinator's host instead of
       <code>localhost</code>, and every node is given the cluster's key
       (below, <xref linkend="scaling-machines-failure"/>).
-      <code>Cluster.connect</code> keeps trying for as long as its last
+      <code>Cluster.connect</code> <indexterm><primary><code>Cluster.connect</code></primary></indexterm><indexterm><primary><code>Cluster.accept</code></primary></indexterm>keeps trying for as long as its last
       argument says, in milliseconds, because a worker may start before
       the coordinator listens; <code>Cluster.accept</code> waits for the
       next node to connect. Either answers the connection to the other
       node, or <code>null</code>.</para>
-    <para>A <code>Remote[T]</code> is a channel to that node for messages
+    <para>A <code>Remote[T]</code> <indexterm><primary><code>Remote[T]</code></primary></indexterm><indexterm><primary><code>send</code> and <code>receive</code> (of a channel)</primary></indexterm><indexterm><primary><code>Cluster.disconnect</code></primary></indexterm>is a channel to that node for messages
       of one type, named by a number both sides agree on: here 1 for the
       shares and 2 for the counts. <code>send</code> hands a message over
       and returns at once; <code>receive</code> waits for the next one and
@@ -256,7 +256,7 @@ $ ./primes
   <section xml:id="scaling-machines-messages">
     <title>A Message Is a Region</title>
     <para><code>counts.send(Count(n, "…"))</code> builds the
-      <code>Count</code> — the record and the string in it — on a page of
+      <code>Count</code> <indexterm significance="preferred"><primary>messages</primary></indexterm><indexterm><primary>regions</primary><secondary>sent as messages</secondary></indexterm>— the record and the string in it — on a page of
       its own, and the send ships that page and releases it. What is sent
       is gone from the sender; nothing on the other side can point back
       into it. The receiving node's pages hold the same bytes at other
@@ -270,7 +270,7 @@ $ ./primes
       not ship, so a name is refused:</para>
     <programlisting role="fragment">let c Count(n, "`share.from` to `share.to`")
 counts.send(c)      ; error: send builds the message on a page of its own</programlisting>
-    <para>A message may hold records, unions, strings and the containers
+    <para><indexterm><primary>messages</primary></indexterm>A message may hold records, unions, strings and the containers
       of the standard library — <code>Vector</code>, <code>Array</code>,
       <code>List</code>, <code>HashMap</code> — nested as deep as the
       program likes. What only makes sense in one process cannot be sent,
@@ -280,7 +280,7 @@ counts.send(c)      ; error: send builds the message on a page of its own</progr
 
   <section xml:id="scaling-machines-build">
     <title>One Program, One Build</title>
-    <para>Pages shipped as they are only make sense to a program that
+    <para><indexterm><primary>clusters</primary><secondary>build of every node</secondary></indexterm>Pages shipped as they are only make sense to a program that
       lays out its records the same way. So the nodes of a cluster run one
       build of one program — which is why the transcript builds once and
       starts the result four times. Two nodes check it before anything
@@ -293,7 +293,7 @@ counts.send(c)      ; error: send builds the message on a page of its own</progr
       compiler for an arm64 Mac, an x86_64 Linux server or an arm64 Linux
       board has one stamp, and their nodes form one cluster: on all of
       them a record is laid out alike — 64-bit pointers, little-endian —,
-      and the nodes tell each other so when they connect. A Windows PC
+      and the nodes tell each other so when they connect. <indexterm><primary>Windows</primary></indexterm><indexterm><primary>WebAssembly</primary><secondary>in a cluster</secondary></indexterm>A Windows PC
       joins them too: what its linker needs on top is left out of the
       stamp. A build for WebAssembly, with pointers of four bytes, joins
       only its own kind.</para>
@@ -301,14 +301,14 @@ counts.send(c)      ; error: send builds the message on a page of its own</progr
 
   <section xml:id="scaling-machines-bits">
     <title>The Same Bits on Every Processor</title>
-    <para>A round must compute the same on a helper as at home, or the
+    <para><indexterm><primary>floating point</primary><secondary>same bits on every processor</secondary></indexterm>A round must compute the same on a helper as at home, or the
       result would depend on who ran what. Addition, subtraction,
       multiplication, division and the square root are rounded exactly
       as IEEE 754 says on every processor, and the compiler never fuses
       a multiplication with an addition on its own. The C library's
       <code>exp</code>, <code>sin</code> or <code>log</code> are another
       matter: each system approximates them its own way, and the last
-      bit differs between them. So the standard library brings its own,
+      bit differs between them. <indexterm><primary>mathematical functions</primary></indexterm>So the standard library brings its own,
       written in Scaly from those exact operations: <code>exp</code>,
       <code>exp2</code>, <code>expm1</code>, <code>log</code>,
       <code>log2</code>, <code>log10</code>, <code>log1p</code>,
@@ -332,7 +332,7 @@ print "`bits`"</programlisting>
 4602308182625945072</screen>
     <para>The last line is what every processor of one class prints. The
       classes are two, and one operation tells them apart:
-      <code>x.mul_add(y, z)</code>, <code>x * y + z</code> with one
+      <code>x.mul_add(y, z)</code>, <code>x * y + z</code> <indexterm><primary><code>mul_add</code> (method)</primary></indexterm><indexterm><primary>fused multiply-add</primary></indexterm>with one
       rounding where the processor has a fused multiply-add — an arm64
       processor always, an x86_64 one from Haswell on, in a build for
       <code>-mcpu=x86-64-v3</code> or <code>-mcpu=native</code> on such a
@@ -343,7 +343,7 @@ print "`bits`"</programlisting>
       <emphasis>relaxed</emphasis>, as fast and within one unit in the
       last place (two for <code>tan</code>, <code>atan2</code> and
       <code>hypot</code>), but not the same bits.
-      <code>x.mul_error(y)</code>, the rounding error of a product, is
+      <code>x.mul_error(y)</code>, <indexterm><primary><code>mul_error</code> (method)</primary></indexterm>the rounding error of a product, is
       exact in both: where a result would suffer — <code>pow</code> —
       the library uses it.</para>
     <para>Each node announces its class when it is found and when it
@@ -351,7 +351,7 @@ print "`bits`"</programlisting>
       or through <code>exp</code>, <code>sin</code> and the rest — goes
       only to helpers of the coordinator's class; every other loop goes
       to every helper, other loops of the same program too. Written
-      <code>relaxed</code> (<xref linkend="scaling-gpu-numbers"/>), such a
+      <code>relaxed</code> (<xref linkend="scaling-gpu-numbers"/>), <indexterm><primary><code>relaxed</code> (keyword)</primary></indexterm>such a
       loop may go to the other class as well, and its results may then
       differ in the last bits, as on a card under WebGPU:</para>
     <programlisting role="fragment">for i in n
@@ -368,17 +368,17 @@ relaxed for i in n
 
   <section xml:id="scaling-machines-failure">
     <title>When a Node Fails</title>
-    <para>A node that crashes, loses its network or stops answering looks
+    <para><indexterm><primary>clusters</primary><secondary>when a node fails</secondary></indexterm>A node that crashes, loses its network or stops answering looks
       the same from the other side as one that said goodbye: its channels
       close, and a <code>receive</code> waiting on one of them answers
       <code>null</code>. That is why the coordinator asks <code>if c
       &lt;&gt; null</code>: with a worker killed in the middle of its share
       it prints the counts of the others and finishes. A silent node is
-      noticed by its silence — the nodes exchange a heartbeat every half
+      noticed by its silence — <indexterm><primary>heartbeat</primary><secondary>between nodes</secondary></indexterm>the nodes exchange a heartbeat every half
       second when nothing else flows, and one silent for two and a half
       seconds is taken for gone. That is a suspicion, not a proof; a node
       that was only slow finds its connection closed.</para>
-    <para>A send never waits for an answer and is never retried: a
+    <para><indexterm><primary>messages</primary></indexterm>A send never waits for an answer and is never retried: a
       message arrives at most once, the messages of one channel in the
       order they were sent, and a message sent to a node that is gone is
       dropped. Whether a lost share is sent to another worker is the
@@ -388,7 +388,7 @@ relaxed for i in n
       one node summing them in a fixed order and sending the sum back.
       Its loss is the same to the last bit as on one node, and with one
       worker killed mid-run the others finish the training.</para>
-    <para>Who may join is decided before the first message. A cluster
+    <para><indexterm><primary>clusters</primary><secondary>key</secondary></indexterm><indexterm><primary><envar>SCALY_CLUSTER_KEY</envar></primary></indexterm><indexterm><primary><filename>~/.scaly/cluster.key</filename></primary></indexterm>Who may join is decided before the first message. A cluster
       without a key stays on one machine: a node listens on the loopback
       only and refuses a peer from anywhere else. Across machines every
       node holds the same key — in the environment as

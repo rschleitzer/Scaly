@@ -8,11 +8,11 @@
 
   <section xml:id="matrices-rows">
     <title>A Row for Each Point</title>
-    <para>A neuron forms its weighted sum for one point,
+    <para><indexterm><primary>weighted sum</primary></indexterm>A neuron forms its weighted sum for one point,
       <inlineequation><mml:math><mml:mi>z</mml:mi><mml:mo>=</mml:mo><mml:msub><mml:mi>w</mml:mi><mml:mn>1</mml:mn></mml:msub><mml:mi>x</mml:mi><mml:mo>+</mml:mo><mml:msub><mml:mi>w</mml:mi><mml:mn>2</mml:mn></mml:msub><mml:mi>y</mml:mi><mml:mo>+</mml:mo><mml:mi>b</mml:mi></mml:math></inlineequation>. For the 200 training points of the circle
       those are 200 sums, and a layer of four neurons forms 800. Writing
       the inputs of all points one below the other, a row for each point,
-      gives a table of 200 rows and 2 columns, a
+      <indexterm><primary>matrix</primary></indexterm>gives a table of 200 rows and 2 columns, a
       <emphasis>matrix</emphasis> <inlineequation><mml:math><mml:mi>X</mml:mi></mml:math></inlineequation>. The layer's weights we
       write as a matrix <inlineequation><mml:math><mml:mi>W</mml:mi></mml:math></inlineequation> too, a column for each neuron, so 2
       rows and 4 columns.</para>
@@ -28,17 +28,17 @@
       </mediaobject>
     </informalfigure>
     <para>All these sums together are a matrix again, <inlineequation><mml:math><mml:mi>Z</mml:mi></mml:math></inlineequation>, a
-      row for each point and a column for each neuron. The computation that
+      row for each point and a column for each neuron. <indexterm significance="preferred"><primary>matrix product</primary></indexterm>The computation that
       forms it from <inlineequation><mml:math><mml:mi>X</mml:mi></mml:math></inlineequation> and <inlineequation><mml:math><mml:mi>W</mml:mi></mml:math></inlineequation> is called the
       <emphasis>matrix product</emphasis> and is written like a
       multiplication:</para>
     <informalequation><mml:math><mml:mi>Z</mml:mi><mml:mo>=</mml:mo><mml:mi>X</mml:mi><mml:mi>W</mml:mi><mml:mo>+</mml:mo><mml:mi>b</mml:mi><mml:mspace width="2em"/><mml:mi>H</mml:mi><mml:mo>=</mml:mo><mml:mi>tanh</mml:mi><mml:mo>&#x2061;</mml:mo><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:mi>Z</mml:mi><mml:mo stretchy="false">)</mml:mo></mml:mrow></mml:math></informalequation>
-    <para>The bias is added to every row, and tanh acts on each number by
+    <para><indexterm><primary>bias</primary></indexterm>The bias is added to every row, and tanh acts on each number by
       itself. Every further layer is the same line again, with
       <inlineequation><mml:math><mml:mi>H</mml:mi></mml:math></inlineequation> instead of <inlineequation><mml:math><mml:mi>X</mml:mi></mml:math></inlineequation> as its input. The whole forward
       computation of our network is three such lines.</para>
     <sidebar role="tryit">
-      <para><link xlink:href="../play/matmul/#lang=en">Watch the matrix product as an animation.</link>
+      <para><indexterm><primary>pages beside the book</primary></indexterm><link xlink:href="../play/matmul/#lang=en">Watch the matrix product as an animation.</link>
         For a small example, <inlineequation><mml:math><mml:mi>X</mml:mi></mml:math></inlineequation> with three rows and <inlineequation><mml:math><mml:mi>W</mml:mi></mml:math></inlineequation>
         with three columns, one number of <inlineequation><mml:math><mml:mi>Z</mml:mi></mml:math></inlineequation> appears after the
         other: row <inlineequation><mml:math><mml:mi>i</mml:mi></mml:math></inlineequation> and column <inlineequation><mml:math><mml:mi>j</mml:mi></mml:math></inlineequation> light up, then the two
@@ -62,7 +62,7 @@
 
   <section xml:id="matrices-backprop">
     <title>Backpropagation with Matrices</title>
-    <para>Backwards it works the same way. In chapter 2 every neuron had,
+    <para><indexterm><primary>backpropagation</primary></indexterm>Backwards it works the same way. <indexterm><primary>share of the error</primary></indexterm>In chapter 2 every neuron had,
       for every point, its share of the error, the error after its sum.
       Write these shares one under the other as well, a row for each point
       and a column for each neuron, and they make a matrix <inlineequation><mml:math><mml:mi>D</mml:mi></mml:math></inlineequation> the
@@ -76,12 +76,12 @@
     <para>With a single output the sum has one term, and that is the
       <inlineequation><mml:math><mml:mi>d</mml:mi><mml:msub><mml:mi>v</mml:mi><mml:mrow><mml:mi>j</mml:mi></mml:mrow></mml:msub></mml:math></inlineequation> of chapter 2. The sum itself is a matrix product again: row
       <inlineequation><mml:math><mml:mi>i</mml:mi></mml:math></inlineequation> of <inlineequation><mml:math><mml:mi>D</mml:mi></mml:math></inlineequation> with row <inlineequation><mml:math><mml:mi>k</mml:mi></mml:math></inlineequation> of <inlineequation><mml:math><mml:mi>W</mml:mi></mml:math></inlineequation>.
-      To make that a row times a column, <inlineequation><mml:math><mml:mi>W</mml:mi></mml:math></inlineequation> is mirrored, its rows
+      To make that a row times a column, <inlineequation><mml:math><mml:mi>W</mml:mi></mml:math></inlineequation> is mirrored, <indexterm><primary>transpose</primary></indexterm>its rows
       becoming columns; that is called the <emphasis>transpose</emphasis>
       <inlineequation><mml:math><mml:msup><mml:mi>W</mml:mi><mml:mi>T</mml:mi></mml:msup></mml:math></inlineequation>. The tanh acts on each number on its own,
       number times number at the same place, written <inlineequation><mml:math><mml:mo>⊙</mml:mo></mml:math></inlineequation>:</para>
     <informalequation><mml:math><mml:mi>D</mml:mi><mml:mo>′</mml:mo><mml:mo>=</mml:mo><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:mi>D</mml:mi><mml:msup><mml:mi>W</mml:mi><mml:mi>T</mml:mi></mml:msup><mml:mo stretchy="false">)</mml:mo></mml:mrow><mml:mo>⊙</mml:mo><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:mn>1</mml:mn><mml:mo>−</mml:mo><mml:msup><mml:mi>H</mml:mi><mml:mn>2</mml:mn></mml:msup><mml:mo stretchy="false">)</mml:mo></mml:mrow></mml:math></informalequation>
-    <para>What remains are the derivatives of the weights. In chapter 2
+    <para><indexterm><primary>derivatives</primary><secondary>of the weights</secondary></indexterm>What remains are the derivatives of the weights. In chapter 2
       every point added to weight <inlineequation><mml:math><mml:msub><mml:mi>v</mml:mi><mml:mrow><mml:mi>j</mml:mi></mml:mrow></mml:msub></mml:math></inlineequation> the product <inlineequation><mml:math><mml:mi>d</mml:mi><mml:msub><mml:mi>h</mml:mi><mml:mrow><mml:mi>j</mml:mi></mml:mrow></mml:msub></mml:math></inlineequation>: the answer
       the weight reads, times the share of the neuron that reads it. Added
       up over all points and divided by their number, that was the
@@ -92,13 +92,13 @@
     <para>All these sums together are the matrix product <inlineequation><mml:math><mml:msup><mml:mi>H</mml:mi><mml:mi>T</mml:mi></mml:msup><mml:mi>D</mml:mi></mml:math></inlineequation>,
       the size of <inlineequation><mml:math><mml:mi>W</mml:mi></mml:math></inlineequation>, one number for each weight. The bias reads
       a 1 instead of an answer, so its sums are simply the column sums of
-      <inlineequation><mml:math><mml:mi>D</mml:mi></mml:math></inlineequation>. With that a whole learning step is written in
+      <inlineequation><mml:math><mml:mi>D</mml:mi></mml:math></inlineequation>. <indexterm><primary>learning step</primary></indexterm>With that a whole learning step is written in
       matrices: forwards, each layer's <inlineequation><mml:math><mml:mi>Z</mml:mi></mml:math></inlineequation> and <inlineequation><mml:math><mml:mi>H</mml:mi></mml:math></inlineequation>;
       backwards, each layer's <inlineequation><mml:math><mml:mi>D</mml:mi></mml:math></inlineequation>, from it <inlineequation><mml:math><mml:msup><mml:mi>H</mml:mi><mml:mi>T</mml:mi></mml:msup><mml:mi>D</mml:mi></mml:math></inlineequation> and the
       column sums; and then every weight is decreased by its derivative as
       before, divided by the number of points and times the learning
       rate.</para>
-    <para>In the program of this chapter each of these formulas is a
+    <para><indexterm><primary><literal>back</literal> (function)</primary></indexterm>In the program of this chapter each of these formulas is a
       function. <literal>back</literal> makes from the <inlineequation><mml:math><mml:mi>D</mml:mi></mml:math></inlineequation> of a layer, its weights <inlineequation><mml:math><mml:mi>W</mml:mi></mml:math></inlineequation>
       and the answers <inlineequation><mml:math><mml:mi>H</mml:mi></mml:math></inlineequation> of the layer before it that layer's <inlineequation><mml:math><mml:mi>D</mml:mi><mml:mo>′</mml:mo></mml:math></inlineequation>:</para>
     <programlisting role="fragment">function back(D: Matrix, W: Matrix, H: Matrix) returns Matrix
@@ -129,11 +129,11 @@
       <inlineequation><mml:math><mml:msup><mml:mi>W</mml:mi><mml:mi>T</mml:mi></mml:msup></mml:math></inlineequation>: the transpose is never written down, it is enough to read <inlineequation><mml:math><mml:mi>W</mml:mi></mml:math></inlineequation>
       the other way round. And the <inlineequation><mml:math><mml:mo>⊙</mml:mo></mml:math></inlineequation> is the multiplication in
       <literal>below.put</literal>, each sum times the slope of its own tanh.</para>
-    <para><literal>weight_grad</literal> is the matrix product <inlineequation><mml:math><mml:msup><mml:mi>H</mml:mi><mml:mi>T</mml:mi></mml:msup><mml:mi>D</mml:mi></mml:math></inlineequation> in the same
+    <para><indexterm><primary><literal>weight_grad</literal> and <literal>bias_grad</literal></primary></indexterm><indexterm><primary><literal>out_share</literal></primary></indexterm><indexterm><primary><literal>descend</literal> (procedure)</primary></indexterm><literal>weight_grad</literal> is the matrix product <inlineequation><mml:math><mml:msup><mml:mi>H</mml:mi><mml:mi>T</mml:mi></mml:msup><mml:mi>D</mml:mi></mml:math></inlineequation> in the same
       pattern; here too <inlineequation><mml:math><mml:msup><mml:mi>H</mml:mi><mml:mi>T</mml:mi></mml:msup></mml:math></inlineequation> is never written down, the inner loop reads
       column <inlineequation><mml:math><mml:mi>k</mml:mi></mml:math></inlineequation> of <inlineequation><mml:math><mml:mi>H</mml:mi></mml:math></inlineequation>. <literal>bias_grad</literal> adds up the columns of <inlineequation><mml:math><mml:mi>D</mml:mi></mml:math></inlineequation>,
       <literal>out_share</literal> makes the <inlineequation><mml:math><mml:mi>D</mml:mi></mml:math></inlineequation> of the output, and <literal>descend</literal>
-      decreases every number of a matrix by its derivative. That makes the
+      decreases every number of a matrix by its derivative. <indexterm><primary><literal>step</literal> (procedure)</primary></indexterm>That makes the
       whole learning step:</para>
     <programlisting role="fragment">procedure step(mutable net: Net, X: Matrix, T: Matrix, rate: f64)
 {
@@ -158,12 +158,12 @@
       the <inlineequation><mml:math><mml:mi>D</mml:mi></mml:math></inlineequation> of the layer behind it. Only when all the <inlineequation><mml:math><mml:mi>D</mml:mi></mml:math></inlineequation> are there do
       the weights change: <literal>back</literal> needs the old ones. The points appear
       in these lines only as <literal>X.rows</literal>, their number, which
-      <literal>descend</literal> divides by. The whole program is <link xlink:href="https://github.com/rschleitzer/Scaly/blob/master/docs/ml/prog/circle.scaly">on
+      <literal>descend</literal> divides by. <indexterm><primary>programs of the book</primary><secondary>the circle, with matrices</secondary></indexterm>The whole program is <link xlink:href="https://github.com/rschleitzer/Scaly/blob/master/docs/ml/prog/circle.scaly">on
       GitHub</link>.</para>
   </section>
   <section xml:id="matrices-memory">
     <title>Where the Numbers Live</title>
-    <para>In the program a matrix is a record of its two sizes and a
+    <para><indexterm><primary><literal>Matrix</literal> (type)</primary></indexterm>In the program a matrix is a record of its two sizes and a
       <literal>Vector[f64]</literal> with its numbers, row after row. Rows and columns
       count from 0 there, and the number in row <inlineequation><mml:math><mml:mi>i</mml:mi></mml:math></inlineequation> and column <inlineequation><mml:math><mml:mi>j</mml:mi></mml:math></inlineequation> is at
       place <inlineequation><mml:math><mml:mi>i</mml:mi><mml:mo>·</mml:mo><mml:mi>n</mml:mi><mml:mo>+</mml:mo><mml:mi>j</mml:mi></mml:math></inlineequation> when the matrix has <inlineequation><mml:math><mml:mi>n</mml:mi></mml:math></inlineequation> columns:</para>
@@ -183,7 +183,7 @@ function zeros(rows: int, cols: int) returns Matrix
         data.put(k, 0.0)
     Matrix(rows, cols, data)
 }</programlisting>
-    <para><literal>zeros</literal> makes a matrix in which every number is 0. The
+    <para><indexterm><primary><literal>zeros</literal> (function)</primary></indexterm><indexterm><primary sortas="#"><literal>#</literal> (on the caller's page)</primary></indexterm><literal>zeros</literal> makes a matrix in which every number is 0. The
       <literal>#</literal> after the type says where its numbers live; more on that in
       a moment.</para>
     <para>A learning step makes quite a few such matrices: forward the
@@ -192,10 +192,10 @@ function zeros(rows: int, cols: int) returns Matrix
       22 KB a step, 1.1 GB for 50,000 steps. Only one step of it is ever
       needed: once the weights have changed, everything else is out of
       date.</para>
-    <para>Other languages clear such intermediate values away with a
+    <para><indexterm><primary>garbage collector</primary></indexterm>Other languages clear such intermediate values away with a
       <emphasis>garbage collector</emphasis>, which looks from time to
       time at what the program can still reach; in C you give each one
-      back with <literal>free</literal>. Scaly does neither. What a call makes lives on
+      back with <literal>free</literal>. Scaly does neither. <indexterm significance="preferred"><primary>memory pages</primary></indexterm>What a call makes lives on
       a memory page of that call, and when it returns, the whole page is
       freed at once. What it returns must outlive that, so it makes it
       right away on its caller's page. That is the <literal>#</literal> in
@@ -205,7 +205,7 @@ function zeros(rows: int, cols: int) returns Matrix
       live on the page of <literal>step</literal>, and that is freed when <literal>step</literal>
       returns. Only the weights stay: the main program made them, and
       <literal>descend</literal> writes into them.</para>
-    <para>Measured, the program needs at most 2.08 MB of memory with 500
+    <para><indexterm><primary>measurements</primary><secondary>memory</secondary></indexterm>Measured, the program needs at most 2.08 MB of memory with 500
       steps, and just as much with 50,000 steps. The learning steps come
       and go, and the memory does not grow with them.</para>
     <para>There is one trap. The main program has a page too, and it lives
@@ -224,11 +224,11 @@ function zeros(rows: int, cols: int) returns Matrix
   </section>
   <section xml:id="matrices-fast">
     <title>Fast</title>
-    <para>That leaves the question of how fast all this is. For our circle
+    <para><indexterm><primary><command>scaly build --release</command></primary></indexterm>That leaves the question of how fast all this is. For our circle
       it is hardly worth asking: built with <command>scaly build
       --release</command>, the program takes a hundredth of a second for its
-      500 learning steps. With images it is another matter; the handwritten
-      digits of MNIST are 60,000 images of 784 points each. How the time
+      500 learning steps. With images it is another matter; <indexterm><primary>MNIST</primary></indexterm>the handwritten
+      digits of MNIST are 60,000 images of 784 points each. <indexterm><primary>matrix product</primary><secondary>measured</secondary></indexterm><indexterm><primary>measurements</primary><secondary>the matrix product</secondary></indexterm>How the time
       grows with the size shows in the matrix product on its own, <inlineequation><mml:math><mml:mi>C</mml:mi><mml:mo>=</mml:mo><mml:mi>A</mml:mi><mml:mi>B</mml:mi></mml:math></inlineequation> for
       two square matrices of <inlineequation><mml:math><mml:mi>n</mml:mi></mml:math></inlineequation> rows and columns:</para>
     <programlisting role="fragment">function product(A: Vector[f32], B: Vector[f32], n: int) returns Vector[f32]
@@ -251,10 +251,10 @@ function zeros(rows: int, cols: int) returns Matrix
     C
 }</programlisting>
     <para>A round of the loop makes one number of <inlineequation><mml:math><mml:mi>C</mml:mi></mml:math></inlineequation>, row <inlineequation><mml:math><mml:mi>i</mml:mi></mml:math></inlineequation> of <inlineequation><mml:math><mml:mi>A</mml:mi></mml:math></inlineequation>
-      times column <inlineequation><mml:math><mml:mi>j</mml:mi></mml:math></inlineequation> of <inlineequation><mml:math><mml:mi>B</mml:mi></mml:math></inlineequation>. Here the matrices are just their
+      times column <inlineequation><mml:math><mml:mi>j</mml:mi></mml:math></inlineequation> of <inlineequation><mml:math><mml:mi>B</mml:mi></mml:math></inlineequation>. <indexterm><primary><literal>f32</literal> and <literal>f64</literal></primary></indexterm>Here the matrices are just their
       <literal>Vector</literal>, row after row, and their numbers are <literal>f32</literal> instead
       of <literal>f64</literal>: they take half the memory, and that is how a graphics
-      card computes. The time for one product, measured on a MacBook Pro
+      card computes. <indexterm><primary>cores</primary></indexterm><indexterm><primary>graphics card</primary></indexterm>The time for one product, measured on a MacBook Pro
       with an M1 Pro, with one core, with all ten, on the graphics card,
       and as Scaly decides by itself:</para>
     <informaltable>
@@ -275,12 +275,12 @@ function zeros(rows: int, cols: int) returns Matrix
     <para>With one core the time grows like <inlineequation><mml:math><mml:msup><mml:mi>n</mml:mi><mml:mn>3</mml:mn></mml:msup></mml:math></inlineequation>: twice the size is eight
       times the work. Only from 1024 to 2048 it takes about 24 times as long. The
       numbers of a column of <inlineequation><mml:math><mml:mi>B</mml:mi></mml:math></inlineequation> lie far apart in memory, each <inlineequation><mml:math><mml:mi>n</mml:mi></mml:math></inlineequation> places
-      after the one before, and at 2048 they no longer fit into the
+      after the one before, and at 2048 <indexterm><primary>cache</primary></indexterm>they no longer fit into the
       processor's fast intermediate memory, the cache; it then mostly waits
       for memory. All cores together are faster from 64 on, at 1024 a good
       five times. The graphics card overtakes them between 128 and 256, and
       at 2048 it computes thirty times as fast as all the cores.</para>
-    <para>The last column is the one that matters. The program says only
+    <para><indexterm><primary>loops</primary><secondary>spread by themselves</secondary></indexterm>The last column is the one that matters. The program says only
       <literal>for</literal>; where it goes, Scaly decides while it runs: it measures
       what a round costs and hands the loop to the cores or to the card
       where that pays. It makes the faster choice; only at 256, where cores
@@ -288,12 +288,12 @@ function zeros(rows: int, cols: int) returns Matrix
       between. And
       everywhere the result is the same, bit for bit: the card adds up every
       sum in the same order as the processor.</para>
-    <para>The loops of our circle program are of the same kind. Each round
+    <para><indexterm><primary>loops</primary><secondary>written so that they spread</secondary></indexterm><indexterm><primary><literal>layer</literal> (function)</primary></indexterm>The loops of our circle program are of the same kind. Each round
       fills one row of the matrix it writes, and so that Scaly sees this,
       the inner loops run up to that matrix's number of columns:
       <literal>while j &lt; H.cols</literal> in <literal>layer</literal>. So Scaly spreads all six
       loops over the points across the cores by itself as soon as that
-      pays; with 200 points it does not pay yet. The whole measuring
+      pays; with 200 points it does not pay yet. <indexterm><primary>programs of the book</primary><secondary>the matrix product, measured</secondary></indexterm>The whole measuring
       program is <link xlink:href="https://github.com/rschleitzer/Scaly/blob/master/docs/ml/prog/product.scaly">on GitHub</link>.</para>
   </section>
 </chapter>

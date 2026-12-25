@@ -3,7 +3,7 @@
 
   <section xml:id="cf-overview">
     <title>Overview</title>
-    <para>Conditions and loops are expressions like every other construct: an
+    <para><indexterm significance="preferred"><primary>conditions</primary></indexterm><indexterm significance="preferred"><primary><code>if</code> (keyword)</primary></indexterm><indexterm zone="category-IF-EXPRESSIONS"><primary>conditions</primary></indexterm><indexterm zone="category-IF-EXPRESSIONS"><primary><code>if</code> (keyword)</primary></indexterm><indexterm significance="preferred" zone="tests-IF-ELSE-IF-STATEMENT"><primary><code>else</code> (keyword)</primary></indexterm>Conditions and loops are expressions like every other construct: an
       <literal>if</literal> with both branches has a value, and a
       <literal>repeat</literal> loop answers the operand of the
       <literal>break</literal> that ends it. A condition needs no parentheses;
@@ -12,17 +12,17 @@
       without an <literal>else</literal> runs the statement when the condition
       is <emphasis>true</emphasis>, and control continues after it.</para>
     <para>Conditions are written as <literal>and</literal>/<literal>or</literal>
-      chains. A null test proves its name for what follows it in the chain:
+      chains. <indexterm><primary>optional values</primary><secondary>null tests</secondary></indexterm><indexterm><primary><code>null</code></primary></indexterm>A null test proves its name for what follows it in the chain:
       in <literal>p &lt;&gt; null and p.x = 7</literal> the right side reads
       <literal>p.x</literal> only where <literal>p</literal> is there.</para>
-    <para>Four method names are the option's own on a value that may be
+    <para><indexterm><primary>optional values</primary><secondary>methods</secondary></indexterm><indexterm><primary><code>unwrap</code> and <code>unwrap_or</code></primary></indexterm><indexterm><primary><code>is_some</code> and <code>is_none</code></primary></indexterm>Four method names are the option's own on a value that may be
       nothing: <literal>unwrap</literal>, <literal>unwrap_or</literal>,
       <literal>is_some</literal> and <literal>is_none</literal>. Where the
       type behind a <literal>ref[T]?</literal> declares a method of one of
       these names itself, a null test decides which is meant: behind a test
       that has proven the name, it is the method of <literal>T</literal>,
       as every other method of <literal>T</literal> is; without one it is
-      the option's.</para>
+      the option's.<indexterm significance="preferred" zone="category-WHILE-LOOPS"><primary><code>while</code> (keyword)</primary></indexterm><indexterm zone="category-FOR-LOOPS"><primary><code>for</code> (keyword)</primary></indexterm><indexterm significance="preferred" zone="tests-BREAK-STATEMENTS"><primary><code>break</code> (keyword)</primary></indexterm><indexterm significance="preferred" zone="tests-CONTINUE-STATEMENTS"><primary><code>continue</code> (keyword)</primary></indexterm><indexterm zone="tests-LABELED-LOOPS"><primary>loops</primary><secondary>with a label</secondary></indexterm><indexterm significance="preferred" zone="tests-LABELED-LOOPS"><primary><code>label</code> (keyword)</primary></indexterm><indexterm significance="preferred" zone="tests-LABELED-LOOPS"><primary><code>loop</code> (keyword)</primary></indexterm><indexterm significance="preferred" zone="category-REPEAT-LOOPS"><primary><code>repeat</code> (keyword)</primary></indexterm><indexterm zone="category-VAR-SET"><primary>bindings</primary></indexterm><indexterm significance="preferred" zone="category-VAR-SET"><primary><code>var</code> (keyword)</primary></indexterm><indexterm significance="preferred" zone="category-VAR-SET"><primary sortas=":="><code>:=</code> (assignment)</primary></indexterm><indexterm significance="preferred" zone="category-VAR-SET"><primary>assignment</primary></indexterm></para>
     <programlisting>if kept = null
     return 0
 kept.unwrap(2, 3)      ; Box.unwrap: kept is proven
@@ -34,7 +34,7 @@ let b other.unwrap()   ; the option's: the Box, or a trap</programlisting>
 
   <section xml:id="cf-match">
     <title>Match</title>
-    <para><literal>match</literal> compares one value against a list of
+    <para><literal>match</literal> <indexterm significance="preferred"><primary><code>match</code> (keyword)</primary></indexterm><indexterm significance="preferred"><primary><code>case</code> (keyword)</primary></indexterm>compares one value against a list of
       <literal>case</literal> alternatives and takes the first that is equal;
       one case may name several values, and <literal>else</literal> takes the
       rest. It works on numbers, characters and strings, which it compares by

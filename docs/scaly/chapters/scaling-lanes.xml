@@ -3,7 +3,7 @@
 
   <section xml:id="scaling-lanes-overview">
     <title>Four Numbers in One</title>
-    <para>A core can do more than one thing per instruction. Its vector
+    <para><indexterm significance="preferred"><primary>lanes</primary></indexterm><indexterm><primary>SIMD</primary><see>lanes</see></indexterm>A core can do more than one thing per instruction. Its vector
       registers hold several numbers side by side — two, four or more
       doubles, sixteen or thirty-two bytes —, and one instruction adds or
       multiplies all of them at once, each in its own <firstterm>lane</firstterm>.
@@ -11,7 +11,7 @@
       cores; lanes multiply it once more, on each of them.</para>
     <para>A compiler can sometimes find lanes in a loop by itself, but not
       in a loop that stops early or that takes a different path for each
-      number. So Scaly lets a program say it: a vector type holds a fixed
+      number. So Scaly lets a program say it: <indexterm significance="preferred"><primary>vector types</primary></indexterm>a vector type holds a fixed
       number of values as one value, and its operators work lane by
       lane.</para>
     <programlisting>let a f64x4(1.0, 2.0, 3.0, 4.0)
@@ -23,18 +23,18 @@ let e a.with(2, 9.0) * 2.0
 print "`e[0]` `e[1]` `e[2]` `e[3]`"</programlisting>
     <screen>10.5 11.25 12 12.75
 2 4 18 8</screen>
-    <para><code>f64x4(…)</code> gives each lane its value,
+    <para><code>f64x4(…)</code> <indexterm><primary><code>f64x4</code> (vector type)</primary></indexterm><indexterm><primary><code>splat</code> (lanes)</primary></indexterm><indexterm><primary><code>iota</code> (lanes)</primary></indexterm><indexterm><primary><code>with</code> (lanes)</primary></indexterm>gives each lane its value,
       <code>splat</code> the same value to every lane, and
       <code>iota(base, step)</code> counts up from <code>base</code>.
       <code>a * b + c</code> is four multiplications and four additions,
       done as one of each. A scalar on one side of an operator stands for
       itself in every lane, as the <code>2.0</code> does. <code>d[i]</code>
-      reads a lane and stops the program with exit code 15 when there is no
+      <indexterm><primary>index out of bounds</primary></indexterm>reads a lane and stops the program with exit code 15 when there is no
       lane <code>i</code>; <code>a.with(i, x)</code> is a copy of
       <code>a</code> with one lane replaced. A vector is a value like a
       <code>double</code>: it is copied, passed and returned in registers,
       and it never lives on a page.</para>
-    <para>The types are named by their element and their number of lanes:
+    <para><indexterm><primary>vector types</primary></indexterm>The types are named by their element and their number of lanes:
       <code>f64x2</code>, <code>f64x4</code>, <code>f64x8</code>;
       <code>f32x4</code>, <code>f32x8</code>, <code>f32x16</code>;
       <code>i64x2</code>, <code>i64x4</code>, <code>i32x4</code>,
@@ -47,7 +47,7 @@ print "`e[0]` `e[1]` `e[2]` `e[3]`"</programlisting>
 
   <section xml:id="scaling-lanes-masks">
     <title>Masks</title>
-    <para>A comparison of two vectors compares lane by lane, and its
+    <para><indexterm><primary>masks</primary></indexterm>A comparison of two vectors compares lane by lane, and its
       answer is a <firstterm>mask</firstterm> — <code>mask2</code> to
       <code>mask32</code>, one flag per lane. A mask answers questions about
       its lanes, combines with <code>and</code>, <code>or</code> and
@@ -62,7 +62,7 @@ print "sum `a.sum()`, largest `a.max_lane()`"</programlisting>
     <screen>2 lanes above 2.5, any: true, all: false
 1 2 2.5 2.5
 sum 10, largest 4</screen>
-    <para>Masks are how a vector program takes a different path per lane:
+    <para><indexterm><primary><code>select</code> (lanes)</primary></indexterm><indexterm><primary><code>any</code> and <code>all</code> (lanes)</primary></indexterm><indexterm><primary><code>sum</code> and <code>product</code> (lanes)</primary></indexterm><indexterm><primary><code>min_lane</code> and <code>max_lane</code></primary></indexterm>Masks are how a vector program takes a different path per lane:
       it computes both paths for all lanes and keeps, with
       <code>select</code>, what each lane should have. And
       <code>any</code> and <code>all</code> are how it leaves a loop: when
@@ -75,7 +75,7 @@ sum 10, largest 4</screen>
 
   <section xml:id="scaling-lanes-memory">
     <title>Lanes from Memory</title>
-    <para><code>f64x4.load(xs, i)</code> reads the elements
+    <para><code>f64x4.load(xs, i)</code> <indexterm><primary>lanes</primary></indexterm><indexterm><primary><code>load</code> (lanes)</primary></indexterm><indexterm><primary><code>store</code> (lanes)</primary></indexterm>reads the elements
       <code>xs[i]</code> to <code>xs[i + 3]</code> of a
       <code>Slice</code>, <code>Vector</code> or <code>Array</code> as one
       vector, and <code>v.store(ys, i)</code> writes them. Each checks once
@@ -110,11 +110,11 @@ for i in n
 }
 print "a · b = `dot(a, b)`"</programlisting>
     <screen>a · b = 500500</screen>
-    <para><code>v.fma(w, acc)</code> is <code>v * w + acc</code> with one
+    <para><code>v.fma(w, acc)</code> is <code>v * w + acc</code> <indexterm><primary><code>fma</code> (lanes)</primary></indexterm><indexterm><primary>fused multiply-add</primary></indexterm>with one
       rounding instead of two; <code>sqrt</code>, <code>abs</code>,
       <code>floor</code>, <code>min</code> and <code>max</code> work lane
       by lane as well. The four lanes of <code>acc</code> are four running
-      sums, added up at the end. That is a different order of additions
+      sums, added up at the end. <indexterm><primary>floating point</primary><secondary>sums, order of</secondary></indexterm>That is a different order of additions
       than a loop over one element at a time, and for numbers that are not
       whole it can change the last digits; the order is written in the
       program, so the result is the same on every run and every
@@ -125,7 +125,7 @@ print "a · b = `dot(a, b)`"</programlisting>
     <title>Mandelbrot, Eight Points at a Time</title>
     <para>The program of <xref linkend="scaling-loops-overview"/> counts one
       point after the other, and each point leaves its loop when it escapes.
-      With lanes, a row is counted eight points at a time, as two
+      <indexterm><primary>Mandelbrot set (example)</primary></indexterm>With lanes, a row is counted eight points at a time, as two
       <code>f64x4</code> — two, because while one multiplication is still
       in flight the core can already start the other. The eight points go
       through their iterations together; every eight iterations the
@@ -231,7 +231,7 @@ mandelbrot 2000: 1588053 points inside</screen>
 
   <section xml:id="scaling-lanes-cores">
     <title>Lanes and Cores</title>
-    <para>Lanes and cores combine because they divide the work at
+    <para><indexterm><primary>lanes</primary></indexterm>Lanes and cores combine because they divide the work at
       different places: the lanes inside one round, the cores across the
       rounds. What the compiler checks for a <code>for</code> does not
       change. One thing a round may not do with lanes is store a vector
@@ -261,7 +261,7 @@ task-plan: double.scaly:7:1: blocked: SIMD store</screen>
       whose rounds load and compute and hand back numbers — a sum, a
       count, a slot of their own — runs on all cores with its lanes, as
       the rows of the Mandelbrot set do.</para>
-    <para>Which instructions the lanes become depends on the processor the
+    <para><indexterm><primary><option>-mcpu=</option></primary></indexterm>Which instructions the lanes become depends on the processor the
       program is compiled for, and without being told, the compiler
       compiles for a generic one of the target's family: on x86-64 that
       means no AVX, even where the machine has it.

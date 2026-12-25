@@ -1,7 +1,7 @@
 <chapter xml:id="grammar">
   <title>Grammar</title>
 
-  <para>This chapter presents the complete grammar of the Scaly programming language
+  <para><indexterm significance="preferred"><primary>grammar</primary></indexterm><indexterm><primary>productions</primary></indexterm>This chapter presents the complete grammar of the Scaly programming language
     in a formal notation. Each production defines a syntactic construct, with
     nonterminals linking to their definitions.</para>
 

@@ -1,7 +1,7 @@
 <appendix xml:id="appendix-bootstrap">
   <title>Bootstrap History and the Seed</title>
 
-  <para>Scaly is self-hosted, and the committed <emphasis>seed</emphasis> — the
+  <para><indexterm significance="preferred"><primary>seed</primary></indexterm><indexterm><primary>self-hosted compiler</primary></indexterm><indexterm><primary>bootstrap</primary><see>seed</see></indexterm>Scaly is self-hosted, and the committed <emphasis>seed</emphasis> — the
     compiler emitted as its own textual LLVM IR under
     <filename>seed/</filename> — is the sole bootstrap root. The normal way to
     build the compiler is from that seed — it is what the installer of
@@ -27,7 +27,7 @@
     has no build, and it cannot parse the current language. Today's build
     needs no C++ toolchain; C++ comes back only as a check on the seed.</para>
 
-  <para>A compiler that compiles itself could carry something its sources do
+  <para><indexterm><primary>trusting trust</primary></indexterm><indexterm><primary>diverse double-compiling</primary></indexterm><indexterm><primary><option>--emit-cpp</option></primary></indexterm>A compiler that compiles itself could carry something its sources do
     not say and hand it on through every seed — Ken Thompson's
     <emphasis>Reflections on Trusting Trust</emphasis>. So the repository also
     holds the compiler as C++, under <filename>trust/</filename>, written by

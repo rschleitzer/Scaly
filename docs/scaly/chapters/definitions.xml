@@ -9,7 +9,7 @@
 
   <section xml:id="def-functions-operators">
     <title>Functions, Procedures, and Operators</title>
-    <para>A routine is introduced by one of three keywords, and that keyword —
+    <para><indexterm significance="preferred"><primary>functions</primary></indexterm><indexterm significance="preferred"><primary><code>function</code> (keyword)</primary></indexterm><indexterm significance="preferred"><primary><code>procedure</code> (keyword)</primary></indexterm><indexterm significance="preferred"><primary><code>operator</code> (keyword)</primary></indexterm>A routine is introduced by one of three keywords, and that keyword —
       not the spelling of the name — decides how the routine behaves:</para>
     <itemizedlist>
       <listitem>
@@ -19,7 +19,7 @@
           parenthesized argument list.</para>
       </listitem>
       <listitem>
-        <para><emphasis>procedure</emphasis> declares a routine that may mutate
+        <para><emphasis>procedure</emphasis> <indexterm><primary>procedures</primary></indexterm>declares a routine that may mutate
           its inputs and have side effects (builders, I/O).</para>
       </listitem>
       <listitem>
@@ -29,7 +29,7 @@
       </listitem>
     </itemizedlist>
 
-    <para>The three identifier forms from the lexical chapter — alphanumeric,
+    <para><indexterm><primary>identifiers</primary></indexterm>The three identifier forms from the lexical chapter — alphanumeric,
       operator-character, and single-quoted string identifiers — are
       interchangeable as names here. A function may be named with operator
       characters, and an operator may be named with letters or a quoted string;
@@ -49,7 +49,7 @@ let c ++ 41                                    ; one argument needs no parenthes
 let c ++ 41                                    ; one argument needs no parentheses -> 42
     </programlisting>
 
-    <para>Operators may be declared at the top level, not only as members of a
+    <para><indexterm><primary>operators</primary><secondary>declaring</secondary></indexterm>Operators may be declared at the top level, not only as members of a
       type. Like functions, they accept any of the three name forms:</para>
 
     <programlisting>
@@ -64,7 +64,7 @@ let d 84 'divided by' 2     ; infix -> 42
     </programlisting>
 
     <para>Built-in arithmetic, comparison, and logical operators carry their
-      usual precedences. A custom operator that no level of the operation
+      usual precedences. <indexterm><primary>operators</primary><secondary>binding strength</secondary></indexterm>A custom operator that no level of the operation
       names — a text or single-quoted name, or a symbol such as
       <literal>==</literal> — binds most weakly of all, on a level of its own
       below <literal>||</literal>, so the built-in arithmetic in an expression
@@ -74,7 +74,7 @@ let d 84 'divided by' 2     ; infix -> 42
       <literal>20 'minus' 3 + 5</literal> parses as
       <literal>20 'minus' (3 + 5)</literal> and yields <literal>12</literal>.</para>
 
-    <para>An operator's right parameter may be declared <literal>lazy</literal>:
+    <para><indexterm><primary>parameters</primary></indexterm><indexterm significance="preferred"><primary><code>lazy</code> (keyword)</primary></indexterm><indexterm><primary><code>and</code> (operator)</primary></indexterm><indexterm><primary><code>or</code> (operator)</primary></indexterm>An operator's right parameter may be declared <literal>lazy</literal>:
       the caller's operand is handed over unevaluated, and the operator's body
       is put in where the operator stands. The standard library declares
       <literal>and</literal> and <literal>or</literal> on
@@ -105,14 +105,14 @@ let n or_else(cached, expensive())   ; expensive() runs only where cached is 0
 
   <section xml:id="def-extern">
     <title>Routines of C and for C</title>
-    <para>A function or a procedure whose declaration ends in
+    <para><indexterm class="startofrange" xml:id="ix.croutines"><primary>C routines</primary></indexterm><indexterm significance="preferred"><primary><code>extern</code> (keyword)</primary></indexterm><indexterm><primary>foreign functions</primary><see>C routines</see></indexterm>A function or a procedure whose declaration ends in
       <literal>extern</literal> is a C routine. Its symbol is its own name,
       unmangled, whatever namespace declares it, and it is called the C way:
       its parameters as they stand, no page of the caller's, nothing thrown.
       The keyword has two forms, told apart by what follows it on its
       line.</para>
 
-    <para><emphasis>Alone</emphasis>, it declares a routine that is defined
+    <para><emphasis>Alone</emphasis>, <indexterm><primary>C libraries, linking</primary></indexterm>it declares a routine that is defined
       elsewhere — in the C library, or in an object or a library the program
       is linked with (<literal>extern c, m</literal> at the head of a package
       names libraries). The line ends the declaration:</para>
@@ -128,7 +128,7 @@ let d abs(0 - 42)                              ; 42
       parameters it marks <literal>mutable</literal>; a
       <literal>function</literal> says nothing about what it writes.</para>
 
-    <para><emphasis>With a body</emphasis> after it, the routine is defined
+    <para><emphasis>With a body</emphasis> <indexterm><primary>exported routines</primary><see>C routines</see></indexterm>after it, the routine is defined
       here and <emphasis>exported</emphasis>: it is the one definition of its
       name, it stays in the program though nothing there calls it, C code
       linked with the program may call it by that name, and a WebAssembly
@@ -160,7 +160,7 @@ let n add_seven(35)                            ; a call from Scaly: 42
       name, and none can take the name of a C routine the program is linked
       with: the linker reports the second definition.</para>
 
-    <para>What an exported routine reads and writes between two calls lives
+    <para><indexterm class="endofrange" startref="ix.croutines"/><indexterm><primary>globals</primary><secondary>between two calls</secondary></indexterm>What an exported routine reads and writes between two calls lives
       where the program's state lives: a <literal>mutable</literal> global
       keeps its value from call to call, and memory the caller owns is
       reached through the pointers it hands in.</para>
@@ -176,14 +176,14 @@ procedure bump(by: i32) returns i32 mutable counter extern {
 
     <section xml:id="def-library">
       <title>A library</title>
-      <para>A file that holds such routines and nothing at its top level
+      <para><indexterm class="startofrange" xml:id="ix.library"><primary>libraries</primary><secondary>called by a host</secondary></indexterm><indexterm><primary><option>--library</option></primary></indexterm><indexterm><primary>WebAssembly</primary><secondary>libraries for a host</secondary></indexterm>A file that holds such routines and nothing at its top level
         builds into a <emphasis>library</emphasis> instead of a program:</para>
 
       <programlisting>
 scaly build --target wasm32-wasip1 --library store.scaly -o store.wasm
       </programlisting>
 
-      <para>The WebAssembly module this writes has no start of its own. Its
+      <para>The WebAssembly module this writes has no start of its own. <indexterm><primary><filename>web/library.mjs</filename></primary></indexterm><indexterm><primary><filename>web/wasi.mjs</filename></primary></indexterm>Its
         host instantiates it once, calls <literal>_initialize</literal>, and
         then calls the exported routines as often as it likes; the standard
         library's <filename>web/library.mjs</filename> is that host for a
@@ -193,14 +193,14 @@ scaly build --target wasm32-wasip1 --library store.scaly -o store.wasm
         (<xref linkend="mod-package"/>): that one is linked into a Scaly
         program, this one is called by a host that is none.)</para>
 
-      <para>Nothing starts a library, so it has no program: a statement at
+      <para><indexterm><primary>programs</primary><secondary>statements at the top level</secondary></indexterm>Nothing starts a library, so it has no program: a statement at
         its top level is refused, and so is a <literal>main</literal>. What
         should run first stands in an exported routine the host calls
         first. A file that exports nothing is no library either.</para>
 
       <para>Every call is a routine like any other: what it builds on its
         way is given back when it returns, so a host may call a library a
-        thousand times in the memory the largest call took. What is to stay
+        thousand times in the memory the largest call took. <indexterm><primary>globals</primary><secondary>between two calls</secondary></indexterm>What is to stay
         from call to call stays in the library's globals — a number as it
         stands, everything else on a page of the library's own, which the
         end of no routine gives back:</para>
@@ -236,7 +236,7 @@ procedure note(text: pointer[u8], length: i32) returns i32 mutable home, notes e
         has the standard output of each call when that call returns. A call
         that ends the program — <literal>exit</literal>, a panic — ends the
         instance; the next call is answered by a new one, whose globals are
-        as the source writes them.</para>
+        as the source writes them.<indexterm class="endofrange" startref="ix.library"/><indexterm zone="tests-STRUCTURE-DEFINITIONS"><primary>structures</primary></indexterm><indexterm zone="tests-STRUCTURE-DEFINITIONS"><primary><code>define</code> (keyword)</primary></indexterm><indexterm zone="tests-UNION-DEFINITIONS"><primary><code>union</code> (keyword)</primary></indexterm><indexterm zone="tests-OPERATOR-DEFINITIONS"><primary>operators</primary><secondary>declaring</secondary></indexterm><indexterm zone="tests-LAZY-PARAMETERS"><primary><code>lazy</code> (keyword)</primary></indexterm></para>
     </section>
   </section>
 

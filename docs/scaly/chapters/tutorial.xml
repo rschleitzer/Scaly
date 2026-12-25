@@ -8,7 +8,7 @@
 
   <section xml:id="tut-getting-started">
     <title>Getting Started</title>
-    <para>To try Scaly before installing anything, a browser is enough. The
+    <para><indexterm><primary>browser, Scaly in a</primary></indexterm>To try Scaly before installing anything, a browser is enough. The
       tour at <uri xlink:href="https://scaly.io/play/tour.html">scaly.io/play/tour.html</uri>
       runs the programs of <xref linkend="tut-tour"/> step by step, and you
       can change them; the REPL at
@@ -18,7 +18,7 @@
 
     <section xml:id="tut-install">
       <title>Installing Scaly</title>
-      <para>Scaly is installed by one command. On macOS and Linux, in a
+      <para><indexterm><primary>installing</primary><secondary>by one command</secondary></indexterm>Scaly is installed by one command. On macOS and Linux, in a
         terminal:</para>
       <programlisting>curl -fsSL https://scaly.io/install.sh | sh</programlisting>
       <para>On macOS 26.4 and newer, Terminal stops a pasted command
@@ -26,11 +26,11 @@
         Paste Blocked</quote> — this one too. Choose <guibutton>Paste
         Anyway</guibutton>; the script it runs can be read first at
         <uri xlink:href="https://scaly.io/install.sh">scaly.io/install.sh</uri>.</para>
-      <para>On Windows, in PowerShell (<xref linkend="tut-windows"/> goes
+      <para><indexterm><primary>installing</primary><secondary>on Windows</secondary></indexterm>On Windows, in PowerShell (<xref linkend="tut-windows"/> goes
         through the installation there step by step, and through working with
         VS Code and Visual Studio):</para>
       <programlisting>irm https://scaly.io/install.ps1 | iex</programlisting>
-      <para>Open a new terminal afterwards. The installer has put three
+      <para>Open a new terminal afterwards. <indexterm><primary><command>scaly</command></primary></indexterm><indexterm><primary><command>scalyc</command></primary></indexterm><indexterm><primary><command>scalyls</command></primary></indexterm><indexterm><primary><filename>~/.scaly</filename></primary></indexterm>The installer has put three
         commands on your <envar>PATH</envar>: <command>scaly</command>, the
         tool you will use most, <command>scalyc</command>, the compiler by
         itself, and <command>scalyls</command>, the language server your
@@ -43,7 +43,7 @@
 
     <section xml:id="tut-hello">
       <title>Hello, World!</title>
-      <para>A Scaly program is just a file of statements — there is no
+      <para><indexterm><primary>programs</primary><secondary>statements at the top level</secondary></indexterm><indexterm><primary>top-level statements</primary><see>programs</see></indexterm>A Scaly program is just a file of statements — there is no
         <code>main</code> function to declare and nothing to import. Put this
         single line in a file called <filename>hello.scaly</filename>:</para>
       <programlisting>print "Hello, World!"</programlisting>
@@ -51,15 +51,15 @@
       <programlisting>scaly run hello.scaly</programlisting>
       <para>The program prints:</para>
       <screen>Hello, World!</screen>
-      <para><userinput>scaly run</userinput> compiles the file in memory and
-        runs it at once; nothing is left on disk. To get a program you can keep
+      <para><userinput>scaly run</userinput> <indexterm><primary><command>scaly run</command></primary></indexterm>compiles the file in memory and
+        runs it at once; nothing is left on disk. <indexterm><primary><command>scaly build</command></primary></indexterm>To get a program you can keep
         and hand to someone else, build it:</para>
       <programlisting>scaly build hello.scaly -o hello
 ./hello</programlisting>
-      <para>Add <option>--release</option> for the optimised build: the whole
+      <para>Add <option>--release</option> <indexterm><primary><option>--release</option></primary></indexterm>for the optimised build: the whole
         program — your code, the standard library and every package it uses —
         is optimised as one piece.</para>
-      <para><userinput>scaly new hello</userinput> writes such a start for
+      <para><userinput>scaly new hello</userinput> <indexterm><primary><command>scaly new</command></primary></indexterm><indexterm><primary>tests</primary></indexterm><indexterm><primary><command>scaly test</command></primary></indexterm>writes such a start for
         you: a directory <filename>hello</filename> with
         <filename>hello.scaly</filename> in it — a function, a test for it
         (<userinput>scaly test hello.scaly</userinput> runs every function
@@ -71,7 +71,7 @@
 
     <section xml:id="tut-repl">
       <title>Trying Things Out</title>
-      <para><command>scaly</command> without arguments starts an interactive
+      <para><command>scaly</command> <indexterm significance="preferred"><primary>interactive session</primary></indexterm><indexterm><primary>REPL</primary></indexterm>without arguments starts an interactive
         session. An expression shows its value and its type; a
         <code>let</code> or <code>var</code> keeps a value for the entries that
         follow:</para>
@@ -85,9 +85,9 @@ scaly> :where name
     the value   8 bytes, on the session page of its entry
     its text    5 bytes, on a page of its own
 scaly> :quit</screen>
-      <para><userinput>:where</userinput> shows where a value lives — Scaly
+      <para><userinput>:where</userinput> <indexterm><primary><code>:where</code> (in the interactive session)</primary></indexterm>shows where a value lives — Scaly
         manages memory in regions, and here you can watch it do so.
-        <userinput>:help</userinput> lists the other commands.</para>
+        <userinput>:help</userinput> <indexterm><primary><code>:help</code> (in the interactive session)</primary></indexterm>lists the other commands.</para>
     </section>
   </section>
 
@@ -95,7 +95,7 @@ scaly> :quit</screen>
     <title>Using Scaly with Visual Studio Code on macOS and Linux</title>
     <para>On Windows, follow <xref linkend="tut-windows"/> instead: the
       installation is different there.</para>
-    <para>You can drive the whole edit-compile-run-debug loop from
+    <para><indexterm significance="preferred"><primary>Visual Studio Code</primary></indexterm><indexterm><primary>VS Code</primary><see>Visual Studio Code</see></indexterm>You can drive the whole edit-compile-run-debug loop from
       <application>Visual Studio Code</application>. The
       <emphasis>Scaly</emphasis> extension provides syntax highlighting and
       connects the editor to the <command>scalyls</command> language server
@@ -109,7 +109,7 @@ scaly> :quit</screen>
 
     <section xml:id="tut-vscode-extension">
       <title>Installing the Scaly Extension</title>
-      <para>The Scaly extension is distributed as a <filename>.vsix</filename>
+      <para><indexterm><primary>Visual Studio Code</primary><secondary>extension and settings</secondary></indexterm>The Scaly extension is distributed as a <filename>.vsix</filename>
         package on scaly.io. Download
         <uri xlink:href="https://scaly.io/downloads/scaly-vscode.vsix">scaly.io/downloads/scaly-vscode.vsix</uri>,
         then install it from within VS Code: open the
@@ -121,7 +121,7 @@ scaly> :quit</screen>
         <envar>PATH</envar>, so install the toolchain first
         (<xref linkend="tut-install"/>). If VS Code was already running when
         you installed the toolchain, restart it (not just the window) so its
-        process picks up the updated <envar>PATH</envar>. Should the server
+        process picks up the updated <envar>PATH</envar>. <indexterm><primary>Visual Studio Code</primary><secondary>extension and settings</secondary></indexterm><indexterm><primary><code>scaly.server.path</code> (setting)</primary></indexterm>Should the server
         binary live somewhere unusual, point the
         <code>scaly.server.path</code> setting at it.</para>
     </section>
@@ -136,7 +136,7 @@ scaly> :quit</screen>
 let d double(21)
 if d = 42
     print "doubled!"</programlisting>
-      <para>As you type, the language server is at work. Things to try:</para>
+      <para><indexterm><primary>language server</primary><secondary>in Visual Studio Code</secondary></indexterm>As you type, the language server is at work. Things to try:</para>
       <itemizedlist>
         <listitem>
           <para><emphasis>Diagnostics</emphasis> — misspell a call (say,
@@ -187,7 +187,7 @@ if d = 42
 
     <section xml:id="tut-vscode-ai">
       <title>Writing Scaly with GitHub Copilot</title>
-      <para>An AI assistant has seen little Scaly. Left to itself it writes
+      <para><indexterm><primary>AI assistants, writing Scaly with</primary></indexterm>An AI assistant has seen little Scaly. Left to itself it writes
         what looks like Rust or Swift, and Scaly differs exactly there:
         <code>=</code> compares and <code>:=</code> assigns,
         <code>not</code> negates, a function cannot print. Two things make it
@@ -197,7 +197,7 @@ if d = 42
         terminal at the folder's root:</para>
       <programlisting>mkdir -p .github
 curl -fsSL https://scaly.io/AGENTS.md -o .github/copilot-instructions.md</programlisting>
-      <para>GitHub Copilot reads
+      <para><indexterm><primary>GitHub Copilot</primary></indexterm>GitHub Copilot reads
         <filename>.github/copilot-instructions.md</filename> with every chat
         request in this folder. Other assistants read the same text under the
         name <filename>AGENTS.md</filename> at the folder's root.</para>
@@ -215,7 +215,7 @@ curl -fsSL https://scaly.io/AGENTS.md -o .github/copilot-instructions.md</progra
 
     <section xml:id="tut-vscode-tasks">
       <title>Run, Build and Test</title>
-      <para>The extension offers three tasks for the file in the active
+      <para><indexterm><primary>Visual Studio Code</primary><secondary>tasks</secondary></indexterm>The extension offers three tasks for the file in the active
         editor, with no <filename>tasks.json</filename> to write.
         <guimenu>Terminal</guimenu> &gt; <guimenuitem>Run Task…</guimenuitem>
         lists them under <guilabel>scaly</guilabel>:</para>
@@ -249,16 +249,16 @@ curl -fsSL https://scaly.io/AGENTS.md -o .github/copilot-instructions.md</progra
 
     <section xml:id="tut-vscode-launch">
       <title>Starting the Debugger</title>
-      <para>Debugging needs nothing more. The extension drives
+      <para><indexterm><primary>debugger</primary><secondary>starting</secondary></indexterm>Debugging needs nothing more. The extension drives
         <command>lldb-dap</command>, the debugger that comes with Apple's
         Command Line Tools (the installer fetches them where they are
         missing), with Xcode, and with LLVM — on Ubuntu,
         <userinput>sudo apt install lldb-21</userinput>. Open a
         <filename>.scaly</filename> file and press <keycap>F5</keycap>: the
         extension builds it with debug information and starts it under the
-        debugger. Should <command>lldb-dap</command> live somewhere unusual,
+        debugger. <indexterm><primary><code>scaly.debugAdapter.path</code> (setting)</primary></indexterm>Should <command>lldb-dap</command> live somewhere unusual,
         point the <code>scaly.debugAdapter.path</code> setting at it.</para>
-      <para>For a configuration of your own — arguments, an environment,
+      <para><indexterm><primary><filename>launch.json</filename></primary></indexterm>For a configuration of your own — arguments, an environment,
         another program — you write a <filename>.vscode/launch.json</filename>,
         and that needs a folder open (<guimenu>File</guimenu> &gt;
         <guimenuitem>Open Folder…</guimenuitem>), not just a file. Open the
@@ -294,7 +294,7 @@ curl -fsSL https://scaly.io/AGENTS.md -o .github/copilot-instructions.md</progra
 
     <section xml:id="tut-vscode-breakpoints-setting">
       <title>Breakpoints in Scaly Files</title>
-      <para>VS Code only lets you set breakpoints in files whose language an
+      <para><indexterm><primary>debugger</primary><secondary>breakpoints and stepping</secondary></indexterm><indexterm><primary>breakpoints</primary><see>debugger</see></indexterm>VS Code only lets you set breakpoints in files whose language an
         installed extension has declared debuggable. The Scaly extension from
         <xref linkend="tut-vscode-extension"/> does exactly that for
         <filename>.scaly</filename> files, so with it installed, clicking in
@@ -339,14 +339,14 @@ else
             end.</para>
         </listitem>
       </itemizedlist>
-      <para>Breakpoints, stepping, and variable inspection all rely on the
+      <para>Breakpoints, stepping, and variable inspection <indexterm><primary><option>-g</option></primary></indexterm><indexterm><primary>debug information</primary><see><option>-g</option></see></indexterm>all rely on the
         <option>-g</option> debug information; without it the program still runs,
         but the debugger has no source lines to stop on.</para>
     </section>
 
     <section xml:id="tut-vscode-callstack">
       <title>Stepping into Functions and the Call Stack</title>
-      <para>Stepping becomes more interesting once a function is involved.
+      <para><indexterm><primary>debugger</primary><secondary>call stack</secondary></indexterm>Stepping becomes more interesting once a function is involved.
         <keycap>F10</keycap> (<guimenuitem>Step Over</guimenuitem>) runs a call as
         a single step; <keycap>F11</keycap> (<guimenuitem>Step Into</guimenuitem>)
         descends into the called function so you can watch it run. Put this
@@ -399,14 +399,14 @@ if greeting.length = 0
     greeting := "Hello"
 for name in os.arguments()
     print "`greeting`, `name`!"</programlisting>
-      <para><code>os.arguments()</code> answers the arguments the program
+      <para><code>os.arguments()</code> <indexterm><primary><code>os.arguments</code></primary></indexterm><indexterm><primary><code>os.environment_variable</code></primary></indexterm><indexterm><primary>programs</primary><secondary>arguments and environment</secondary></indexterm>answers the arguments the program
         was started with, its own name left out;
         <code>os.environment_variable</code> reads a variable of the
         environment, and is empty where it is not set. In a terminal:</para>
       <screen>$ GREETING=Hi scaly run greet.scaly Ada Grace
 Hi, Ada!
 Hi, Grace!</screen>
-      <para>Under the debugger, the arguments and the environment come from
+      <para><indexterm><primary>debugger</primary><secondary>arguments and environment</secondary></indexterm><indexterm><primary><filename>launch.json</filename></primary></indexterm>Under the debugger, the arguments and the environment come from
         <filename>.vscode/launch.json</filename> (<xref
         linkend="tut-vscode-launch"/> says how to create one). A
         <filename>launch.json</filename> may hold several configurations; the
@@ -452,7 +452,7 @@ Hi, Grace!</screen>
       <para>For whichever stack frame is selected:</para>
       <itemizedlist>
         <listitem>
-          <para>Breakpoints land on top-level statements, bindings and
+          <para><indexterm><primary>debugger</primary><secondary>what it shows</secondary></indexterm>Breakpoints land on top-level statements, bindings and
             function bodies, and line by line inside loop and conditional
             bodies — on a single statement within a <code>while</code>,
             <code>for</code>, <code>if</code> or <code>choose</code>, not just
@@ -479,7 +479,7 @@ Hi, Grace!</screen>
 
   <section xml:id="tut-windows">
     <title>Scaly on Windows</title>
-    <para>Everything in this chapter works on Windows 10 and 11, on x64 and on
+    <para><indexterm significance="preferred"><primary>Windows</primary></indexterm>Everything in this chapter works on Windows 10 and 11, on x64 and on
       Arm. Choose how you want to work: in Visual Studio Code
       (<xref linkend="tut-windows-vscode"/>) or in Visual Studio
       (<xref linkend="tut-windows-vs"/>).</para>
@@ -499,7 +499,7 @@ Hi, Grace!</screen>
               line (a right-click pastes) and press
               <keycap>Enter</keycap>:</para>
             <programlisting>irm https://scaly.io/install.ps1 | iex</programlisting>
-            <para>Along with Scaly, the installer sets up Microsoft's C++
+            <para><indexterm><primary>installing</primary><secondary>on Windows</secondary></indexterm><indexterm><primary>Windows</primary></indexterm><indexterm><primary>Visual Studio Code</primary><secondary>on Windows</secondary></indexterm>Along with Scaly, the installer sets up Microsoft's C++
               build tools, which Scaly needs to build programs. This download
               is several gigabytes and takes a few minutes. When Windows asks
               whether to allow the installation, answer
@@ -540,7 +540,7 @@ Hi, Grace!</screen>
               <guibutton>Install C/C++</guibutton>.</para>
           </listitem>
         </orderedlist>
-        <para>The Scaly extension launches <command>scalyls</command> and
+        <para><indexterm><primary>Visual Studio Code</primary><secondary>extension and settings</secondary></indexterm><indexterm><primary><code>scaly.server.path</code> (setting)</primary></indexterm><indexterm><primary><code>scaly.tool.path</code> (setting)</primary></indexterm>The Scaly extension launches <command>scalyls</command> and
           <command>scaly</command> from your <envar>PATH</envar>; should they
           live somewhere unusual, point the <code>scaly.server.path</code> and
           <code>scaly.tool.path</code> settings at them.</para>
@@ -584,7 +584,7 @@ if d = 42
           </listitem>
           <listitem>
             <para>Change <code>double(21)</code> to
-              <code>doubel(21)</code>. A red squiggle appears under it, and the
+              <code>doubel(21)</code>. <indexterm><primary>language server</primary><secondary>in Visual Studio Code</secondary></indexterm>A red squiggle appears under it, and the
               <guilabel>Problems</guilabel> panel
               (<keycap>Ctrl</keycap>+<keycap>Shift</keycap>+<keycap>M</keycap>)
               shows <computeroutput>function not found:
@@ -606,7 +606,7 @@ if d = 42
           server does. If the squiggle never appears, VS Code did not find
           the language server: close all of its windows and start it
           again.</para>
-        <para>To write Scaly with GitHub Copilot, follow
+        <para><indexterm><primary>GitHub Copilot</primary></indexterm>To write Scaly with GitHub Copilot, follow
           <xref linkend="tut-vscode-ai"/>; in PowerShell the reference for
           assistants is fetched with:</para>
         <programlisting>mkdir -Force .github
@@ -615,7 +615,7 @@ irm https://scaly.io/AGENTS.md -OutFile .github\copilot-instructions.md</program
 
       <section xml:id="tut-windows-vscode-tasks">
         <title>Run, Build and Test</title>
-        <para>With <filename>double.scaly</filename> in the editor, choose
+        <para><indexterm><primary>Visual Studio Code</primary><secondary>tasks</secondary></indexterm>With <filename>double.scaly</filename> in the editor, choose
           <guimenu>Terminal</guimenu> &gt; <guimenuitem>Run Task…</guimenuitem>,
           then <guilabel>scaly</guilabel>. Three tasks are offered:</para>
         <variablelist>
@@ -669,7 +669,7 @@ else
     print "unexpected area"</programlisting>
           </listitem>
           <listitem>
-            <para>Click in the gutter to the left of the line number of
+            <para><indexterm><primary>debugger</primary><secondary>breakpoints and stepping</secondary></indexterm>Click in the gutter to the left of the line number of
               <code>var area width * height</code>. A red dot appears: a
               breakpoint. (<keycap>F9</keycap> sets one on the line the cursor
               is in.)</para>
@@ -742,7 +742,7 @@ else
               h</code>.</para>
           </listitem>
           <listitem>
-            <para>The <guilabel>Call Stack</guilabel> pane, in the
+            <para><indexterm><primary>debugger</primary><secondary>call stack</secondary></indexterm>The <guilabel>Call Stack</guilabel> pane, in the
               <guilabel>Run and Debug</guilabel> view below
               <guilabel>Variables</guilabel>, lists two frames:
               <code>area</code> on top, <code>main</code> below it, each with
@@ -763,7 +763,7 @@ else
 
       <section xml:id="tut-windows-vscode-args">
         <title>Arguments and the Environment</title>
-        <para>A program that is started with arguments and an environment
+        <para><indexterm><primary>debugger</primary><secondary>arguments and environment</secondary></indexterm><indexterm><primary><filename>launch.json</filename></primary></indexterm>A program that is started with arguments and an environment
           gets them under the debugger from a
           <filename>.vscode\launch.json</filename>.</para>
         <orderedlist>
@@ -856,7 +856,7 @@ for name in os.arguments()
         <title>What the Debugger Shows</title>
         <itemizedlist>
           <listitem>
-            <para>Breakpoints land on top-level statements, bindings and
+            <para><indexterm><primary>debugger</primary><secondary>what it shows</secondary></indexterm>Breakpoints land on top-level statements, bindings and
               function bodies, and line by line inside loop and conditional
               bodies.</para>
           </listitem>
@@ -882,7 +882,7 @@ for name in os.arguments()
 
     <section xml:id="tut-windows-vs">
       <title>Using Scaly with Visual Studio</title>
-      <para>Visual Studio works on a folder of <filename>.scaly</filename>
+      <para><indexterm significance="preferred"><primary>Visual Studio</primary></indexterm>Visual Studio works on a folder of <filename>.scaly</filename>
         files, without a project file. The Scaly extension colours the source,
         runs the language server, builds and debugs a file with
         <keycap>F5</keycap>, and lists its tests in the
@@ -892,7 +892,7 @@ for name in os.arguments()
 
       <section xml:id="tut-windows-vs-install">
         <title>Installing Visual Studio, Scaly and the Extension</title>
-        <para>Install Visual Studio first. Scaly builds programs with its C++
+        <para><indexterm><primary>Visual Studio</primary></indexterm><indexterm><primary>installing</primary><secondary>on Windows</secondary></indexterm><indexterm><primary>Windows</primary></indexterm>Install Visual Studio first. Scaly builds programs with its C++
           tools, and when it finds them, it installs nothing of its own.</para>
         <orderedlist>
           <listitem>
@@ -1007,7 +1007,7 @@ if d = 42
           </listitem>
           <listitem>
             <para>Change <code>double(21)</code> to
-              <code>doubel(21)</code>. A red squiggle appears under it, and the
+              <code>doubel(21)</code>. <indexterm><primary>language server</primary><secondary>in Visual Studio</secondary></indexterm>A red squiggle appears under it, and the
               <guilabel>Error List</guilabel> (<guimenu>View</guimenu> &gt;
               <guimenuitem>Error List</guimenuitem>) shows
               <computeroutput>function not found: doubel</computeroutput>:
@@ -1036,7 +1036,7 @@ if d = 42
         <title>Building and Running</title>
         <orderedlist>
           <listitem>
-            <para>Right-click <filename>double.scaly</filename> in the
+            <para><indexterm><primary>Visual Studio</primary></indexterm>Right-click <filename>double.scaly</filename> in the
               <guilabel>Solution Explorer</guilabel> and choose
               <guimenuitem>Build</guimenuitem>. The
               <guilabel>Output</guilabel> window (<guimenu>View</guimenu>
@@ -1077,7 +1077,7 @@ else
     print "unexpected area"</programlisting>
           </listitem>
           <listitem>
-            <para>Click in the grey margin left of <code>var area width *
+            <para><indexterm><primary>debugger</primary><secondary>breakpoints and stepping</secondary></indexterm>Click in the grey margin left of <code>var area width *
               height</code>, or put the cursor on that line and press
               <keycap>F9</keycap>. A red dot appears: a breakpoint.</para>
           </listitem>
@@ -1147,7 +1147,7 @@ else
               h</code>.</para>
           </listitem>
           <listitem>
-            <para>The <guilabel>Call Stack</guilabel> window
+            <para><indexterm><primary>debugger</primary><secondary>call stack</secondary></indexterm>The <guilabel>Call Stack</guilabel> window
               (<guimenu>Debug</guimenu> &gt; <guimenuitem>Windows</guimenuitem>
               &gt; <guimenuitem>Call Stack</guimenuitem>, or
               <keycap>Ctrl</keycap>+<keycap>Alt</keycap>+<keycap>C</keycap>)
@@ -1185,7 +1185,7 @@ for name in os.arguments()
               environment and is empty if the variable is not set.</para>
           </listitem>
           <listitem>
-            <para>Right-click <filename>greet.scaly</filename>, in the
+            <para>Right-click <filename>greet.scaly</filename>, <indexterm><primary>debugger</primary><secondary>arguments and environment</secondary></indexterm>in the
               <guilabel>Solution Explorer</guilabel> or in the editor, and
               choose <guimenuitem>Scaly Launch Settings…</guimenuitem>. In the
               dialog, type <userinput>Ada Grace</userinput> under
@@ -1220,7 +1220,7 @@ for name in os.arguments()
         <title>Tests in the Test Explorer</title>
         <orderedlist>
           <listitem>
-            <para>Add <filename>sums.scaly</filename> to the folder. A test
+            <para>Add <filename>sums.scaly</filename> to the folder. <indexterm significance="preferred"><primary>tests</primary></indexterm><indexterm><primary>Visual Studio</primary></indexterm>A test
               is a function whose name is <code>test</code> or begins with
               <code>test_</code>, that takes nothing and answers an
               <code>int</code>: 0 when it passes, anything else when it
@@ -1265,7 +1265,7 @@ function test_wrong() returns int
         <title>What Visual Studio Shows</title>
         <itemizedlist>
           <listitem>
-            <para>The <guilabel>Locals</guilabel> and
+            <para><indexterm><primary>debugger</primary><secondary>what it shows</secondary></indexterm>The <guilabel>Locals</guilabel> and
               <guilabel>Autos</guilabel> windows show a function's arguments
               and its bindings: numbers and booleans; structures, unions and
               pointers with their fields to expand; a <code>String</code> as
@@ -1279,7 +1279,7 @@ function test_wrong() returns int
               Scaly.</para>
           </listitem>
           <listitem>
-            <para>Visual Studio does not show code lenses or the call
+            <para><indexterm><primary>debugger</primary><secondary>what it shows</secondary></indexterm>Visual Studio does not show code lenses or the call
               hierarchy for Scaly, though the language server offers both;
               VS Code shows them.</para>
           </listitem>
@@ -1302,9 +1302,9 @@ function test_wrong() returns int
       programs. If something is not fully explained here, do not worry —
       every feature is covered in detail in the rest of this specification, and
       each part of the tour points you to the relevant chapter. Each program
-      prints what it computes; <code>print</code> writes a line:</para>
+      prints what it computes; <code>print</code> <indexterm><primary><code>print</code> (routine)</primary></indexterm>writes a line:</para>
       <programlisting>print "Hello from Scaly"</programlisting>
-    <para role="spec-only">The same tour runs in the browser, step by step:
+    <para role="spec-only"><indexterm><primary>browser, Scaly in a</primary></indexterm>The same tour runs in the browser, step by step:
       <uri xlink:href="https://scaly.io/play/tour.html">scaly.io/play/tour.html</uri>.
       There every program of this section stands in an editor with a
       <guibutton>Run</guibutton> button — change it, run it again, try what
@@ -1314,24 +1314,24 @@ function test_wrong() returns int
 
     <section xml:id="tut-values">
       <title>Values and Bindings</title>
-      <para>Bind a value to a name with <code>let</code>. There is no equals
+      <para><indexterm><primary>bindings</primary></indexterm><indexterm><primary>variables</primary><see>bindings</see></indexterm><indexterm><primary><code>let</code> (keyword)</primary></indexterm>Bind a value to a name with <code>let</code>. There is no equals
         sign — the name is followed directly by its value. Use <code>var</code>
-        for a binding you intend to change, and <code>:=</code> to change it.
+        <indexterm><primary><code>var</code> (keyword)</primary></indexterm><indexterm><primary sortas=":="><code>:=</code> (assignment)</primary></indexterm><indexterm><primary>assignment</primary></indexterm>for a binding you intend to change, and <code>:=</code> to change it.
         A semicolon starts a comment, and backticks inside a string put a
         value into the text.</para>
       <programlisting>let answer 42        ; immutable binding
 var count 0          ; mutable binding
 count := count + 1   ; assignment is :=
 print "answer is `answer`, count is `count`"</programlisting>
-      <para>The equals sign <code>=</code> is reserved for comparison, so it
+      <para>The equals sign <code>=</code> <indexterm><primary sortas="="><code>=</code> (equality)</primary></indexterm>is reserved for comparison, so it
         never gets confused with assignment. See <xref linkend="lexical"/> for
         the full lexical rules.</para>
     </section>
 
     <section xml:id="tut-operators">
       <title>Operators and Operations</title>
-      <para>Operators are ordinary identifiers, not keywords baked into the
-        grammar. An operation is read from left to right; when operators are
+      <para><indexterm><primary>operators</primary><secondary>as identifiers</secondary></indexterm>Operators are ordinary identifiers, not keywords baked into the
+        grammar. An operation is read from left to right; <indexterm><primary>operators</primary><secondary>binding strength</secondary></indexterm>when operators are
         chained, they combine by the binding strength the standard library
         gives them — multiplication binds tighter than addition, comparison
         weaker than both:</para>
@@ -1341,9 +1341,9 @@ if result = 23
     print "got 23"
 else
     print "unexpected"</programlisting>
-      <para>Parentheses group explicitly, and an operator written where a value
+      <para>Parentheses group explicitly, and <indexterm><primary>operators</primary><secondary>prefix</secondary></indexterm>an operator written where a value
         is expected acts as a prefix (<code>-x</code>, <code>not done</code>,
-        <code>a - -2</code>). A call takes its arguments before the operators
+        <code>a - -2</code>). <indexterm><primary>calls</primary><secondary>without parentheses</secondary></indexterm>A call takes its arguments before the operators
         around it combine, and a call without parentheses takes exactly one
         argument: <code>print "hi"</code> is <code>print("hi")</code>, but an
         argument that is itself a call takes its parentheses,
@@ -1353,7 +1353,7 @@ else
 
     <section xml:id="tut-control-flow">
       <title>Control Flow</title>
-      <para><code>if</code> chooses between branches. Single-statement branches
+      <para><code>if</code> <indexterm><primary><code>if</code> (keyword)</primary></indexterm>chooses between branches. Single-statement branches
         need no braces; the condition needs no parentheses:</para>
       <programlisting>let n 7
 if n &lt; 0
@@ -1362,7 +1362,7 @@ else if n = 0
     print "zero"
 else
     print "positive"</programlisting>
-      <para><code>while</code> repeats as long as its condition holds. Use braces
+      <para><code>while</code> <indexterm><primary><code>while</code> (keyword)</primary></indexterm>repeats as long as its condition holds. Use braces
         for a multi-statement body:</para>
       <programlisting>var sum 0
 var i 1
@@ -1372,7 +1372,7 @@ while i &lt;= 10
     i := i + 1
 }
 print "the sum is `sum`"</programlisting>
-      <para><code>for</code> iterates. <code>for i in 4</code> runs
+      <para><code>for</code> <indexterm><primary><code>for</code> (keyword)</primary></indexterm>iterates. <code>for i in 4</code> runs
         <code>i</code> from 0 up to — but not including — 4:</para>
       <programlisting>var total 0
 for i in 4
@@ -1382,7 +1382,7 @@ print "0 + 1 + 2 + 3 is `total`"</programlisting>
 
     <section xml:id="tut-functions">
       <title>Functions</title>
-      <para>A function declares its parameter types and return type. The value
+      <para><indexterm><primary><code>function</code> (keyword)</primary></indexterm><indexterm><primary><code>returns</code> (keyword)</primary></indexterm>A function declares its parameter types and return type. <indexterm><primary>results</primary><secondary>last expression of a body</secondary></indexterm><indexterm><primary><code>return</code> (keyword)</primary></indexterm>The value
         of the last expression is returned automatically — no <code>return</code>
         keyword is needed for the final result. A single-expression body needs no
         braces:</para>
@@ -1404,10 +1404,10 @@ print "5! is `factorial(5)`"</programlisting>
 
     <section xml:id="tut-procedures">
       <title>Procedures and Mutation</title>
-      <para>A <code>procedure</code> is like a function but may change its inputs
-        and perform side effects. It says which inputs it changes: a parameter
+      <para>A <code>procedure</code> <indexterm><primary>procedures</primary></indexterm><indexterm><primary><code>procedure</code> (keyword)</primary></indexterm>is like a function but may change its inputs
+        and perform side effects. It says which inputs it changes: <indexterm><primary><code>mutable</code> (keyword)</primary></indexterm>a parameter
         it writes is marked <code>mutable</code>, the receiver
-        <code>this</code> included, and a field that may change after the
+        <code>this</code> included, <indexterm><primary>fields</primary></indexterm>and a field that may change after the
         object is built is declared <code>var</code>. A reader always knows
         which calls can mutate state, and the compiler checks it. See
         <xref linkend="types-params-mutation"/> for the details.</para>
@@ -1428,8 +1428,8 @@ print "the counter is at `c.get()`"</programlisting>
 
     <section xml:id="tut-structs">
       <title>Structures and Methods</title>
-      <para>Define a structure by listing its fields. A structure with public
-        fields gets a constructor that takes them in order. Methods are
+      <para><indexterm significance="preferred"><primary>structures</primary></indexterm><indexterm><primary><code>define</code> (keyword)</primary></indexterm>Define a structure by listing its fields. A structure with public
+        fields gets a constructor that takes them in order. <indexterm><primary>methods</primary></indexterm><indexterm><primary><code>this</code> (receiver)</primary></indexterm>Methods are
         functions or procedures whose first parameter is <code>this</code>:</para>
       <programlisting>define Point(x: int, y: int)
 {
@@ -1445,14 +1445,14 @@ print "the distance squared is `p.distance_squared()`"</programlisting>
 
     <section xml:id="tut-unions">
       <title>Unions, Options, and choose</title>
-      <para>A <code>union</code> holds one of several variants. Each variant may
-        carry a payload. The most common union is <code>Option</code>, which
+      <para>A <code>union</code> <indexterm><primary><code>union</code> (keyword)</primary></indexterm>holds one of several variants. Each variant may
+        carry a payload. <indexterm><primary><code>Option[T]</code></primary></indexterm>The most common union is <code>Option</code>, which
         represents a value that may be absent:</para>
       <programlisting role="fragment">define Option union(Some: int, None)
 
 let present Option.Some(42)
 let absent  Option.None</programlisting>
-      <para>Match on a union with <code>choose</code>. Each <code>when</code>
+      <para><indexterm><primary><code>choose</code> (keyword)</primary></indexterm><indexterm><primary><code>when</code> (keyword)</primary></indexterm>Match on a union with <code>choose</code>. Each <code>when</code>
         clause names a binding, then the variant, then the result; the binding
         is bound to the variant's payload. An <code>else</code> clause handles
         the remaining variants:</para>
@@ -1472,9 +1472,9 @@ print "`or_zero(Option.Some(7))` and `or_zero(Option.None)`"</programlisting>
 
     <section xml:id="tut-modules">
       <title>Modules and Imports</title>
-      <para>Split a program across files with <code>module</code>: the
+      <para><indexterm><primary>modules</primary></indexterm><indexterm><primary><code>module</code> (keyword)</primary></indexterm>Split a program across files with <code>module</code>: the
         statement <code>module shapes</code> loads the sibling file
-        <filename>shapes.scaly</filename>. A type defined there stays hidden
+        <filename>shapes.scaly</filename>. <indexterm><primary><code>use</code> (keyword)</primary></indexterm>A type defined there stays hidden
         until the using file imports it with <code>use</code>:</para>
       <programlisting role="fragment">; shapes.scaly
 define Box(width: int, height: int)
@@ -1496,7 +1496,7 @@ if b.area() = 12
       <para>Code that several programs share is a <emphasis>package</emphasis>,
         and a package somebody else wrote is one line away:</para>
       <programlisting role="fragment">package json 0.1.3 "github.com/someone/json"</programlisting>
-      <para><command>scaly</command> fetches it from that git repository the
+      <para><command>scaly</command> <indexterm><primary><code>package</code> (keyword)</primary></indexterm>fetches it from that git repository the
         first time the program is run, tested or built; and
         <userinput>scaly install</userinput> builds the programs such a
         package offers and puts them on your <envar>PATH</envar>. See

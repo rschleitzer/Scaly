@@ -7,16 +7,16 @@
       arithmetic. A server is busy differently: most of the time its
       connections wait — for the next request of a client, for a database,
       for a file. Ten thousand open connections may need the processor for a
-      few hundred of them at any moment. What scales a server is how little a
+      few hundred of them at any moment. <indexterm><primary>connections</primary></indexterm>What scales a server is how little a
       waiting connection costs.</para>
     <para>A thread per connection costs a stack of megabytes and a place in
       the operating system's scheduler, and ten thousand of them are too
-      many. The usual way out is to write the server as callbacks or with
+      many. <indexterm><primary><code>async</code>, none</primary></indexterm>The usual way out is to write the server as callbacks or with
       <code>async</code> and <code>await</code>, and every function that may
       wait has to be written that way too: the waiting becomes part of each
       function's type, and the program splits into two kinds of
       code.</para>
-    <para>Scaly does neither. A connection is a <firstterm>task</firstterm>:
+    <para><indexterm significance="preferred"><primary>tasks</primary></indexterm><indexterm significance="preferred"><primary>scheduler</primary></indexterm>Scaly does neither. A connection is a <firstterm>task</firstterm>:
       a small stack of its own (128 KB, of which only what is touched costs
       memory) and a region of its own, run by a
       <firstterm>scheduler</firstterm> that switches between tasks in user
@@ -28,7 +28,7 @@
 
   <section xml:id="scaling-connections-server">
     <title>A Server</title>
-    <para>The <code>http</code> package of the standard library is a server
+    <para>The <code>http</code> <indexterm><primary>servers</primary></indexterm><indexterm><primary><code>http</code> (package)</primary></indexterm>package of the standard library is a server
       built that way. A handler takes the request and the response, a
       router maps paths to handlers, and <code>serve</code> runs it:</para>
     <programlisting role="fragment">package http 0.2.0
@@ -51,7 +51,7 @@ serve(app, 8080)</programlisting>
       until it is stopped. The program the book
       checks is one that stops by itself: a server that answers each
       request after a pause, and a hundred clients in the same program that
-      ask at once. The handler sleeps with <code>Scheduler.sleep</code>,
+      ask at once. <indexterm><primary><code>Scheduler.sleep</code></primary></indexterm>The handler sleeps with <code>Scheduler.sleep</code>,
       which parks its task, not a thread; each client is a task too, on a
       scheduler of the program's own, and counts how many clients are
       waiting for an answer at the same moment:</para>
@@ -120,12 +120,12 @@ print "`answered` of 100 answered, at most `most` waiting at once"</programlisti
 100 of 100 answered, at most 100 waiting at once
 $ SCALY_WORKERS=1 scaly run waits.scaly
 100 of 100 answered, at most 100 waiting at once</screen>
-    <para><code>TcpListener.listen(0)</code> takes a free port on the local
+    <para><code>TcpListener.listen(0)</code> <indexterm><primary><code>TcpListener.listen</code></primary></indexterm><indexterm><primary><code>serve</code> and <code>start</code> (of a server)</primary></indexterm>takes a free port on the local
       machine, and <code>start</code> serves it on threads of its own and
       returns at once, where <code>serve</code> would not return;
       <code>shutdown</code> and <code>wait</code> end it. The router and the
       clients' scheduler each get a page to live on. <code>&amp;delay</code>
-      and <code>&amp;client</code> hand the procedures themselves to the
+      and <code>&amp;client</code> <indexterm><primary sortas="&amp;"><code>&amp;</code> (address of)</primary></indexterm>hand the procedures themselves to the
       router and the scheduler.</para>
     <para>All hundred clients waited at the same time, with all cores and
       with one: a hundred requests that take a tenth of a second each were
@@ -138,7 +138,7 @@ $ SCALY_WORKERS=1 scaly run waits.scaly
     <title>The Same Calls Everywhere</title>
     <para>Look at <code>client</code> again: it connects, writes and reads
       with the calls a program without any scheduler would use, and nothing
-      in its declaration says that it may wait. Whether a call blocks or
+      in its declaration says that it may wait. <indexterm><primary>blocking calls</primary></indexterm><indexterm><primary>tasks</primary></indexterm>Whether a call blocks or
       parks is decided when it runs, not written in the program:</para>
     <itemizedlist>
       <listitem><para>outside a scheduler, <code>read</code> blocks the
@@ -153,14 +153,14 @@ $ SCALY_WORKERS=1 scaly run waits.scaly
     <para>So there is one kind of function. A procedure that reads a
       configuration file is called from a handler, from a test and from
       <code>main</code> alike, and code written before anyone thought of a
-      server runs inside one unchanged. One limit is named: a socket is read
+      server runs inside one unchanged. <indexterm><primary>sockets</primary></indexterm>One limit is named: a socket is read
       and written by one task at a time, not by a reader and a writer in
       parallel.</para>
   </section>
 
   <section xml:id="scaling-connections-cores">
     <title>One Scheduler per Core</title>
-    <para>A scheduler runs on one thread, and one thread uses one core.
+    <para><indexterm><primary>scheduler</primary></indexterm><indexterm><primary>cores</primary><secondary>a scheduler on each</secondary></indexterm><indexterm><primary><code>serve</code> and <code>start</code> (of a server)</primary></indexterm>A scheduler runs on one thread, and one thread uses one core.
       <code>serve</code> and <code>start</code> therefore run one scheduler
       per core — as many as <envar>SCALY_WORKERS</envar> allows — and the
       connections are spread over them. On Linux each scheduler has a
@@ -169,7 +169,7 @@ $ SCALY_WORKERS=1 scaly run waits.scaly
       and passes the connections round. A connection stays on the scheduler
       that took it, so its task never moves between cores, and its memory
       stays with one core's caches.</para>
-    <para>Each scheduler waits for its sockets with what the operating
+    <para><indexterm><primary>sockets</primary></indexterm>Each scheduler waits for its sockets with what the operating
       system offers for many at once — <code>io_uring</code> or
       <code>epoll</code> on Linux, <code>kqueue</code> on macOS, I/O
       completion ports on Windows — and none of that shows in the program.
@@ -179,7 +179,7 @@ $ SCALY_WORKERS=1 scaly run waits.scaly
 
   <section xml:id="scaling-connections-memory">
     <title>A Region per Connection</title>
-    <para>Every task allocates from its own region
+    <para><indexterm><primary>regions</primary><secondary>of a task</secondary></indexterm><indexterm><primary>tasks</primary></indexterm>Every task allocates from its own region
       (<xref linkend="scaling-why-regions"/>). For a server that settles
       what else would be its hardest question: a request builds its
       strings, its parsed headers and its answer in the region of the

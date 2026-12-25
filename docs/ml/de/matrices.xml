@@ -8,11 +8,11 @@
 
   <section xml:id="matrices-rows">
     <title>Eine Zeile je Punkt</title>
-    <para>Ein Neuron bildet für einen Punkt seine gewichtete Summe
+    <para><indexterm><primary>gewichtete Summe</primary></indexterm>Ein Neuron bildet für einen Punkt seine gewichtete Summe
       <inlineequation><mml:math><mml:mi>z</mml:mi><mml:mo>=</mml:mo><mml:msub><mml:mi>w</mml:mi><mml:mn>1</mml:mn></mml:msub><mml:mi>x</mml:mi><mml:mo>+</mml:mo><mml:msub><mml:mi>w</mml:mi><mml:mn>2</mml:mn></mml:msub><mml:mi>y</mml:mi><mml:mo>+</mml:mo><mml:mi>b</mml:mi></mml:math></inlineequation>. Für die 200 Trainingspunkte des Kreises sind
       das 200 Summen, und eine Schicht aus vier Neuronen bildet 800.
       Schreiben wir die Eingaben aller Punkte untereinander, eine Zeile je
-      Punkt, entsteht eine Tabelle aus 200 Zeilen und 2 Spalten, eine
+      Punkt, <indexterm><primary>Matrix</primary></indexterm>entsteht eine Tabelle aus 200 Zeilen und 2 Spalten, eine
       <emphasis>Matrix</emphasis> <inlineequation><mml:math><mml:mi>X</mml:mi></mml:math></inlineequation>. Die Gewichte der Schicht
       schreiben wir ebenso als Matrix <inlineequation><mml:math><mml:mi>W</mml:mi></mml:math></inlineequation>, eine Spalte je
       Neuron, also 2 Zeilen und 4 Spalten.</para>
@@ -28,17 +28,17 @@
       </mediaobject>
     </informalfigure>
     <para>Alle diese Summen zusammen sind wieder eine Matrix
-      <inlineequation><mml:math><mml:mi>Z</mml:mi></mml:math></inlineequation>, eine Zeile je Punkt und eine Spalte je Neuron. Die
+      <inlineequation><mml:math><mml:mi>Z</mml:mi></mml:math></inlineequation>, eine Zeile je Punkt und eine Spalte je Neuron. <indexterm significance="preferred"><primary>Matrixprodukt</primary></indexterm>Die
       Rechnung, die sie aus <inlineequation><mml:math><mml:mi>X</mml:mi></mml:math></inlineequation> und <inlineequation><mml:math><mml:mi>W</mml:mi></mml:math></inlineequation> bildet, heißt
       <emphasis>Matrixprodukt</emphasis> und wird geschrieben wie eine
       Multiplikation:</para>
     <informalequation><mml:math><mml:mi>Z</mml:mi><mml:mo>=</mml:mo><mml:mi>X</mml:mi><mml:mi>W</mml:mi><mml:mo>+</mml:mo><mml:mi>b</mml:mi><mml:mspace width="2em"/><mml:mi>H</mml:mi><mml:mo>=</mml:mo><mml:mi>tanh</mml:mi><mml:mo>&#x2061;</mml:mo><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:mi>Z</mml:mi><mml:mo stretchy="false">)</mml:mo></mml:mrow></mml:math></informalequation>
-    <para>Den Bias zählen wir dabei zu jeder Zeile, und tanh wirkt auf jede
+    <para><indexterm><primary>Bias</primary></indexterm>Den Bias zählen wir dabei zu jeder Zeile, und tanh wirkt auf jede
       Zahl für sich. Jede weitere Schicht ist dieselbe Zeile noch einmal,
       mit <inlineequation><mml:math><mml:mi>H</mml:mi></mml:math></inlineequation> statt <inlineequation><mml:math><mml:mi>X</mml:mi></mml:math></inlineequation> als Eingabe. Die ganze
       Vorwärtsrechnung unseres Netzes sind drei solche Zeilen.</para>
     <sidebar role="tryit">
-      <para><link xlink:href="../play/matmul/#lang=de">Sieh dir das Matrixprodukt als Animation an.</link>
+      <para><indexterm><primary>Seiten neben dem Buch</primary></indexterm><link xlink:href="../play/matmul/#lang=de">Sieh dir das Matrixprodukt als Animation an.</link>
         Für ein kleines Beispiel, <inlineequation><mml:math><mml:mi>X</mml:mi></mml:math></inlineequation> mit drei Zeilen, <inlineequation><mml:math><mml:mi>W</mml:mi></mml:math></inlineequation>
         mit drei Spalten, entsteht dort eine Zahl von <inlineequation><mml:math><mml:mi>Z</mml:mi></mml:math></inlineequation> nach der
         anderen: Zeile <inlineequation><mml:math><mml:mi>i</mml:mi></mml:math></inlineequation> und Spalte <inlineequation><mml:math><mml:mi>j</mml:mi></mml:math></inlineequation> leuchten auf, dann
@@ -63,7 +63,7 @@
 
   <section xml:id="matrices-backprop">
     <title>Backpropagation mit Matrizen</title>
-    <para>Rückwärts geht es genauso. In Kapitel 2 hatte jedes Neuron für
+    <para><indexterm><primary>Backpropagation</primary></indexterm>Rückwärts geht es genauso. <indexterm><primary>Anteil am Fehler</primary></indexterm>In Kapitel 2 hatte jedes Neuron für
       jeden Punkt seinen Anteil am Fehler, den Fehler nach seiner Summe.
       Schreiben wir auch diese Anteile untereinander, eine Zeile je Punkt
       und eine Spalte je Neuron, entsteht eine Matrix <inlineequation><mml:math><mml:mi>D</mml:mi></mml:math></inlineequation>, so groß
@@ -78,12 +78,12 @@
       ist das <inlineequation><mml:math><mml:mi>d</mml:mi><mml:msub><mml:mi>v</mml:mi><mml:mrow><mml:mi>j</mml:mi></mml:mrow></mml:msub></mml:math></inlineequation> aus Kapitel 2. Die Summe selbst ist wieder ein
       Matrixprodukt: Zeile <inlineequation><mml:math><mml:mi>i</mml:mi></mml:math></inlineequation> von <inlineequation><mml:math><mml:mi>D</mml:mi></mml:math></inlineequation> mit Zeile
       <inlineequation><mml:math><mml:mi>k</mml:mi></mml:math></inlineequation> von <inlineequation><mml:math><mml:mi>W</mml:mi></mml:math></inlineequation>. Damit daraus Zeile mal Spalte wird,
-      wird <inlineequation><mml:math><mml:mi>W</mml:mi></mml:math></inlineequation> gespiegelt, seine Zeilen werden Spalten; das heißt
+      wird <inlineequation><mml:math><mml:mi>W</mml:mi></mml:math></inlineequation> gespiegelt, <indexterm><primary>Transponierte</primary></indexterm>seine Zeilen werden Spalten; das heißt
       die <emphasis>Transponierte</emphasis> <inlineequation><mml:math><mml:msup><mml:mi>W</mml:mi><mml:mi>T</mml:mi></mml:msup></mml:math></inlineequation>. Das
       tanh wirkt auf jede Zahl für sich, Zahl mal Zahl an derselben Stelle,
       geschrieben <inlineequation><mml:math><mml:mo>⊙</mml:mo></mml:math></inlineequation>:</para>
     <informalequation><mml:math><mml:mi>D</mml:mi><mml:mo>′</mml:mo><mml:mo>=</mml:mo><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:mi>D</mml:mi><mml:msup><mml:mi>W</mml:mi><mml:mi>T</mml:mi></mml:msup><mml:mo stretchy="false">)</mml:mo></mml:mrow><mml:mo>⊙</mml:mo><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:mn>1</mml:mn><mml:mo>−</mml:mo><mml:msup><mml:mi>H</mml:mi><mml:mn>2</mml:mn></mml:msup><mml:mo stretchy="false">)</mml:mo></mml:mrow></mml:math></informalequation>
-    <para>Bleiben die Ableitungen der Gewichte. In Kapitel 2 trug jeder
+    <para><indexterm><primary>Ableitungen</primary><secondary>der Gewichte</secondary></indexterm>Bleiben die Ableitungen der Gewichte. In Kapitel 2 trug jeder
       Punkt zum Gewicht <inlineequation><mml:math><mml:msub><mml:mi>v</mml:mi><mml:mrow><mml:mi>j</mml:mi></mml:mrow></mml:msub></mml:math></inlineequation> das Produkt <inlineequation><mml:math><mml:mi>d</mml:mi><mml:msub><mml:mi>h</mml:mi><mml:mrow><mml:mi>j</mml:mi></mml:mrow></mml:msub></mml:math></inlineequation> bei: die Antwort, die
       das Gewicht liest, mal den Anteil des Neurons, das sie liest. Über alle
       Punkte zusammengezählt und durch ihre Anzahl geteilt, war das die
@@ -94,13 +94,13 @@
     <para>Alle diese Summen zusammen sind das Matrixprodukt <inlineequation><mml:math><mml:msup><mml:mi>H</mml:mi><mml:mi>T</mml:mi></mml:msup><mml:mi>D</mml:mi></mml:math></inlineequation>,
       so groß wie <inlineequation><mml:math><mml:mi>W</mml:mi></mml:math></inlineequation>, eine Zahl für jedes Gewicht. Der Bias liest
       statt einer Antwort immer 1, seine Summen sind darum einfach die
-      Spaltensummen von <inlineequation><mml:math><mml:mi>D</mml:mi></mml:math></inlineequation>. Damit ist ein ganzer Lernschritt in
+      Spaltensummen von <inlineequation><mml:math><mml:mi>D</mml:mi></mml:math></inlineequation>. <indexterm><primary>Lernschritt</primary></indexterm>Damit ist ein ganzer Lernschritt in
       Matrizen geschrieben: vorwärts für jede Schicht ihr
       <inlineequation><mml:math><mml:mi>Z</mml:mi></mml:math></inlineequation> und <inlineequation><mml:math><mml:mi>H</mml:mi></mml:math></inlineequation>, rückwärts für jede Schicht ihr
       <inlineequation><mml:math><mml:mi>D</mml:mi></mml:math></inlineequation>, daraus <inlineequation><mml:math><mml:msup><mml:mi>H</mml:mi><mml:mi>T</mml:mi></mml:msup><mml:mi>D</mml:mi></mml:math></inlineequation> und die Spaltensummen, und dann
       wird jedes Gewicht wie bisher um seine Ableitung verringert, geteilt
       durch die Anzahl der Punkte und mal die Lernrate.</para>
-    <para>Im Programm dieses Kapitels ist jede dieser Formeln eine
+    <para><indexterm><primary><literal>back</literal> (Funktion)</primary></indexterm>Im Programm dieses Kapitels ist jede dieser Formeln eine
       Funktion. <literal>back</literal> bildet aus dem <inlineequation><mml:math><mml:mi>D</mml:mi></mml:math></inlineequation> einer Schicht, ihren Gewichten
       <inlineequation><mml:math><mml:mi>W</mml:mi></mml:math></inlineequation> und den Antworten <inlineequation><mml:math><mml:mi>H</mml:mi></mml:math></inlineequation> der Schicht davor deren <inlineequation><mml:math><mml:mi>D</mml:mi><mml:mo>′</mml:mo></mml:math></inlineequation>:</para>
     <programlisting role="fragment">function back(D: Matrix, W: Matrix, H: Matrix) returns Matrix
@@ -132,12 +132,12 @@
       andersherum zu lesen. Und das <inlineequation><mml:math><mml:mo>⊙</mml:mo></mml:math></inlineequation> ist das Malnehmen in
       <literal>below.put</literal>, jede Summe mal die Steigung ihres eigenen
       tanh.</para>
-    <para><literal>weight_grad</literal> ist das Matrixprodukt <inlineequation><mml:math><mml:msup><mml:mi>H</mml:mi><mml:mi>T</mml:mi></mml:msup><mml:mi>D</mml:mi></mml:math></inlineequation> nach demselben
+    <para><indexterm><primary><literal>weight_grad</literal> und <literal>bias_grad</literal></primary></indexterm><indexterm><primary><literal>out_share</literal></primary></indexterm><indexterm><primary><literal>descend</literal> (Prozedur)</primary></indexterm><literal>weight_grad</literal> ist das Matrixprodukt <inlineequation><mml:math><mml:msup><mml:mi>H</mml:mi><mml:mi>T</mml:mi></mml:msup><mml:mi>D</mml:mi></mml:math></inlineequation> nach demselben
       Muster; auch <inlineequation><mml:math><mml:msup><mml:mi>H</mml:mi><mml:mi>T</mml:mi></mml:msup></mml:math></inlineequation> wird nicht hingeschrieben, die innere Schleife liest
       Spalte <inlineequation><mml:math><mml:mi>k</mml:mi></mml:math></inlineequation> von <inlineequation><mml:math><mml:mi>H</mml:mi></mml:math></inlineequation>. <literal>bias_grad</literal> zählt die Spalten von <inlineequation><mml:math><mml:mi>D</mml:mi></mml:math></inlineequation>
       zusammen, <literal>out_share</literal> bildet das <inlineequation><mml:math><mml:mi>D</mml:mi></mml:math></inlineequation> der Ausgabe, und
       <literal>descend</literal> verringert jede Zahl einer Matrix um ihre Ableitung.
-      Damit ist der ganze Lernschritt:</para>
+      <indexterm><primary><literal>step</literal> (Prozedur)</primary></indexterm>Damit ist der ganze Lernschritt:</para>
     <programlisting role="fragment">procedure step(mutable net: Net, X: Matrix, T: Matrix, rate: f64)
 {
     ; forward, layer by layer
@@ -161,12 +161,12 @@
       Schicht dahinter. Erst wenn alle <inlineequation><mml:math><mml:mi>D</mml:mi></mml:math></inlineequation> da sind, ändern sich die
       Gewichte: <literal>back</literal> braucht die alten. Die Punkte kommen in diesen
       Zeilen nur noch als <literal>X.rows</literal> vor, ihre Anzahl, durch die
-      <literal>descend</literal> teilt. Das ganze Programm steht <link xlink:href="https://github.com/rschleitzer/Scaly/blob/master/docs/ml/prog/circle.scaly">auf
+      <literal>descend</literal> teilt. <indexterm><primary>Programme des Buchs</primary><secondary>Kreis, mit Matrizen</secondary></indexterm>Das ganze Programm steht <link xlink:href="https://github.com/rschleitzer/Scaly/blob/master/docs/ml/prog/circle.scaly">auf
       GitHub</link>.</para>
   </section>
   <section xml:id="matrices-memory">
     <title>Wo die Zahlen liegen</title>
-    <para>Eine Matrix ist im Programm ein Record aus ihren beiden Größen und
+    <para><indexterm><primary><literal>Matrix</literal> (Typ)</primary></indexterm>Eine Matrix ist im Programm ein Record aus ihren beiden Größen und
       einem <literal>Vector[f64]</literal> mit ihren Zahlen, Zeile für Zeile
       hintereinander. Zeilen und Spalten zählen dort von 0 an, und die Zahl
       in Zeile <inlineequation><mml:math><mml:mi>i</mml:mi></mml:math></inlineequation> und Spalte <inlineequation><mml:math><mml:mi>j</mml:mi></mml:math></inlineequation> steht an Stelle <inlineequation><mml:math><mml:mi>i</mml:mi><mml:mo>·</mml:mo><mml:mi>n</mml:mi><mml:mo>+</mml:mo><mml:mi>j</mml:mi></mml:math></inlineequation>, wenn die Matrix <inlineequation><mml:math><mml:mi>n</mml:mi></mml:math></inlineequation>
@@ -187,7 +187,7 @@ function zeros(rows: int, cols: int) returns Matrix
         data.put(k, 0.0)
     Matrix(rows, cols, data)
 }</programlisting>
-    <para><literal>zeros</literal> legt eine Matrix an, in der jede Zahl 0 ist. Das
+    <para><indexterm><primary><literal>zeros</literal> (Funktion)</primary></indexterm><indexterm><primary sortas="#"><literal>#</literal> (auf der Seite des Aufrufers)</primary></indexterm><literal>zeros</literal> legt eine Matrix an, in der jede Zahl 0 ist. Das
       <literal>#</literal> hinter dem Typ sagt, wo ihre Zahlen liegen; dazu
       gleich.</para>
     <para>Ein Lernschritt legt eine ganze Reihe solcher Matrizen an:
@@ -196,10 +196,10 @@ function zeros(rows: int, cols: int) returns Matrix
       oder 22 KB je Schritt, für 50 000 Schritte 1,1 GB. Gebraucht wird
       davon immer nur ein Schritt: Sind die Gewichte verändert, ist alles
       andere überholt.</para>
-    <para>Andere Sprachen räumen solche Zwischenwerte mit einem
+    <para><indexterm><primary>Garbage Collector</primary></indexterm>Andere Sprachen räumen solche Zwischenwerte mit einem
       <emphasis>Garbage Collector</emphasis> weg, der von Zeit zu Zeit
       nachsieht, was das Programm noch erreicht; in C gibt man jeden
-      einzeln mit <literal>free</literal> zurück. Scaly tut keins von beiden. Was ein
+      einzeln mit <literal>free</literal> zurück. Scaly tut keins von beiden. <indexterm significance="preferred"><primary>Speicherseiten</primary></indexterm>Was ein
       Aufruf anlegt, liegt auf einer Speicherseite dieses Aufrufs, und
       kehrt er zurück, wird die ganze Seite auf einmal frei. Was er
       zurückgibt, muss das überleben, und das legt er darum gleich auf der
@@ -210,7 +210,7 @@ function zeros(rows: int, cols: int) returns Matrix
       Seite von <literal>step</literal>, und die wird frei, wenn <literal>step</literal>
       zurückkehrt. Nur die Gewichte bleiben: Sie hat das Hauptprogramm
       angelegt, und <literal>descend</literal> schreibt in sie hinein.</para>
-    <para>Gemessen braucht das Programm mit 500 Schritten höchstens 2,08 MB
+    <para><indexterm><primary>Messungen</primary><secondary>Speicher</secondary></indexterm>Gemessen braucht das Programm mit 500 Schritten höchstens 2,08 MB
       Speicher und mit 50 000 Schritten genauso viel. Die Lernschritte
       kommen und gehen, der Speicher wächst nicht mit.</para>
     <para>Eine Falle gibt es dabei. Auch das Hauptprogramm hat eine Seite,
@@ -229,12 +229,12 @@ function zeros(rows: int, cols: int) returns Matrix
   </section>
   <section xml:id="matrices-fast">
     <title>Schnell</title>
-    <para>Bleibt die Frage, wie schnell das alles geht. Für unseren Kreis
+    <para><indexterm><primary><command>scaly build --release</command></primary></indexterm>Bleibt die Frage, wie schnell das alles geht. Für unseren Kreis
       ist sie kaum der Rede wert: Mit <command>scaly build --release</command>
       gebaut, braucht das Programm für seine 500 Lernschritte eine
-      Hundertstelsekunde. Bei Bildern sieht das anders aus; die
+      Hundertstelsekunde. Bei Bildern sieht das anders aus; <indexterm><primary>MNIST</primary></indexterm>die
       handgeschriebenen Ziffern von MNIST sind 60 000 Bilder mit je 784
-      Punkten. Wie die Zeit mit der Größe wächst, zeigt das Matrixprodukt
+      Punkten. <indexterm><primary>Matrixprodukt</primary><secondary>gemessen</secondary></indexterm><indexterm><primary>Messungen</primary><secondary>Matrixprodukt</secondary></indexterm>Wie die Zeit mit der Größe wächst, zeigt das Matrixprodukt
       für sich, <inlineequation><mml:math><mml:mi>C</mml:mi><mml:mo>=</mml:mo><mml:mi>A</mml:mi><mml:mi>B</mml:mi></mml:math></inlineequation> für zwei quadratische Matrizen mit <inlineequation><mml:math><mml:mi>n</mml:mi></mml:math></inlineequation> Zeilen und
       Spalten:</para>
     <programlisting role="fragment">function product(A: Vector[f32], B: Vector[f32], n: int) returns Vector[f32]
@@ -257,10 +257,10 @@ function zeros(rows: int, cols: int) returns Matrix
     C
 }</programlisting>
     <para>Eine Runde der Schleife bildet eine Zahl von <inlineequation><mml:math><mml:mi>C</mml:mi></mml:math></inlineequation>, Zeile <inlineequation><mml:math><mml:mi>i</mml:mi></mml:math></inlineequation> von
-      <inlineequation><mml:math><mml:mi>A</mml:mi></mml:math></inlineequation> mal Spalte <inlineequation><mml:math><mml:mi>j</mml:mi></mml:math></inlineequation> von <inlineequation><mml:math><mml:mi>B</mml:mi></mml:math></inlineequation>. Die Matrizen sind hier nur ihr
+      <inlineequation><mml:math><mml:mi>A</mml:mi></mml:math></inlineequation> mal Spalte <inlineequation><mml:math><mml:mi>j</mml:mi></mml:math></inlineequation> von <inlineequation><mml:math><mml:mi>B</mml:mi></mml:math></inlineequation>. <indexterm><primary><literal>f32</literal> und <literal>f64</literal></primary></indexterm>Die Matrizen sind hier nur ihr
       <literal>Vector</literal>, Zeile für Zeile, und ihre Zahlen sind <literal>f32</literal> statt
       <literal>f64</literal>: Sie brauchen halb so viel Speicher, und so rechnet eine
-      Grafikkarte. Die Zeit für ein Produkt, gemessen auf einem MacBook Pro
+      Grafikkarte. <indexterm><primary>Kerne</primary></indexterm><indexterm><primary>Grafikkarte</primary></indexterm>Die Zeit für ein Produkt, gemessen auf einem MacBook Pro
       mit M1 Pro, mit einem Kern, mit allen zehn, auf der Grafikkarte
       und so, wie Scaly selbst entscheidet:</para>
     <informaltable>
@@ -281,13 +281,13 @@ function zeros(rows: int, cols: int) returns Matrix
     <para>Mit einem Kern wächst die Zeit wie <inlineequation><mml:math><mml:msup><mml:mi>n</mml:mi><mml:mn>3</mml:mn></mml:msup></mml:math></inlineequation>: Doppelte Größe ist
       achtfache Arbeit. Nur von 1024 auf 2048 dauert es rund 24-mal so lange. Die
       Zahlen einer Spalte von <inlineequation><mml:math><mml:mi>B</mml:mi></mml:math></inlineequation> liegen im Speicher weit auseinander, jede
-      <inlineequation><mml:math><mml:mi>n</mml:mi></mml:math></inlineequation> Plätze nach der vorigen, und bei 2048 passen sie nicht mehr in den
+      <inlineequation><mml:math><mml:mi>n</mml:mi></mml:math></inlineequation> Plätze nach der vorigen, und bei 2048 <indexterm><primary>Cache</primary></indexterm>passen sie nicht mehr in den
       schnellen Zwischenspeicher des Prozessors, den Cache; er wartet dann
       vor allem auf den Speicher. Alle Kerne zusammen sind schon bei 64
       schneller, bei 1024 gut fünfmal. Die Grafikkarte überholt sie zwischen
       128 und 256, und bei 2048 rechnet sie dreißigmal so schnell wie alle
       Kerne.</para>
-    <para>Die letzte Spalte ist die, auf die es ankommt. Im Programm steht
+    <para><indexterm><primary>Schleifen</primary><secondary>von selbst verteilt</secondary></indexterm>Die letzte Spalte ist die, auf die es ankommt. Im Programm steht
       nur ein <literal>for</literal>; wohin es geht, entscheidet Scaly, während es läuft:
       Es misst, was eine Runde kostet, und gibt die Schleife an die Kerne
       oder an die Karte, wo sich das lohnt. Es trifft dabei die schnellere Wahl,
@@ -295,12 +295,12 @@ function zeros(rows: int, cols: int) returns Matrix
       zwischen beiden und landet dazwischen. Und überall kommt dasselbe heraus, Bit für
       Bit: Die Karte rechnet jede Summe in derselben Reihenfolge wie der
       Prozessor.</para>
-    <para>Die Schleifen unseres Kreisprogramms sind von derselben Art. Jede
+    <para><indexterm><primary>Schleifen</primary><secondary>so geschrieben, dass sie sich verteilen</secondary></indexterm><indexterm><primary><literal>layer</literal> (Funktion)</primary></indexterm>Die Schleifen unseres Kreisprogramms sind von derselben Art. Jede
       Runde füllt eine Zeile der Matrix, in die sie schreibt, und damit
       Scaly das sieht, laufen die inneren Schleifen bis zu deren
       Spaltenzahl: <literal>while j &lt; H.cols</literal> in <literal>layer</literal>. Alle sechs
       Schleifen über die Punkte verteilt Scaly darum selbst auf die Kerne,
-      sobald sich das lohnt; bei 200 Punkten lohnt es sich noch nicht. Das
+      sobald sich das lohnt; bei 200 Punkten lohnt es sich noch nicht. <indexterm><primary>Programme des Buchs</primary><secondary>Matrixprodukt, gemessen</secondary></indexterm>Das
       ganze Messprogramm steht <link xlink:href="https://github.com/rschleitzer/Scaly/blob/master/docs/ml/prog/product.scaly">auf GitHub</link>.</para>
   </section>
 </chapter>

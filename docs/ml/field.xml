@@ -12,7 +12,7 @@
       points of two kinds: orange and blue. In the programs the kind of a
       point is represented by a number: <literal>1</literal> for orange and
       <literal>-1</literal> for blue.</para>
-    <para>A <emphasis>model</emphasis> is a function that computes, from the
+    <para><indexterm significance="preferred"><primary>model</primary></indexterm>A <emphasis>model</emphasis> is a function that computes, from the
       coordinates <inlineequation><mml:math><mml:mi>x</mml:mi></mml:math></inlineequation> and <inlineequation><mml:math><mml:mi>y</mml:mi></mml:math></inlineequation> of a place
       in this plane, a guess of the kind of a point at that place: a value
       between -1 and +1. At -1 the model is sure that a blue point lies
@@ -44,17 +44,17 @@
       the first suits points that are orange on the right and blue on the
       left, the second an orange disc in a blue ring.</para>
     <para>Machine learning, on the other hand, does not make the formula
-      up. It fixes only its general <emphasis>form</emphasis>, a formula
+      up. <indexterm><primary>parameters</primary></indexterm>It fixes only its general <emphasis>form</emphasis>, a formula
       with numbers left open, the <emphasis>parameters</emphasis>. In the
       second example the 36 could be such an open number, <inlineequation><mml:math><mml:mrow><mml:mi>f</mml:mi><mml:mo>&#x2061;</mml:mo><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:mi>x</mml:mi><mml:mo>,</mml:mo><mml:mi>y</mml:mi><mml:mo stretchy="false">)</mml:mo></mml:mrow></mml:mrow><mml:mo>=</mml:mo><mml:mn>1</mml:mn><mml:mo>−</mml:mo><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:msup><mml:mi>x</mml:mi><mml:mn>2</mml:mn></mml:msup><mml:mo>+</mml:mo><mml:msup><mml:mi>y</mml:mi><mml:mn>2</mml:mn></mml:msup><mml:mo stretchy="false">)</mml:mo></mml:mrow><mml:mo lspace="0" rspace="0">/</mml:mo><mml:mi>c</mml:mi></mml:math></inlineequation>, and
       <inlineequation><mml:math><mml:mi>c</mml:mi></mml:math></inlineequation> would decide how large the orange disc is; where the formula
       falls below −1, it counts as −1. Which
       values the parameters get, a program finds out from examples, points
-      whose kind is known. Finding them is what this book calls
+      whose kind is known. <indexterm significance="preferred"><primary>learning</primary></indexterm>Finding them is what this book calls
       <emphasis>learning</emphasis>, and a function with its parameters found
       a <emphasis>trained model</emphasis>.</para>
     <sidebar role="tryit">
-      <para>What an open number does, you can try for yourself:
+      <para><indexterm><primary>pages beside the book</primary></indexterm>What an open number does, you can try for yourself:
         <link xlink:href="../play/model/">open the page with the model <inlineequation><mml:math><mml:mrow><mml:mi>f</mml:mi><mml:mo>&#x2061;</mml:mo><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:mi>x</mml:mi><mml:mo>,</mml:mo><mml:mi>y</mml:mi><mml:mo stretchy="false">)</mml:mo></mml:mrow></mml:mrow><mml:mo>=</mml:mo><mml:mn>1</mml:mn><mml:mo>−</mml:mo><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:msup><mml:mi>x</mml:mi><mml:mn>2</mml:mn></mml:msup><mml:mo>+</mml:mo><mml:msup><mml:mi>y</mml:mi><mml:mn>2</mml:mn></mml:msup><mml:mo stretchy="false">)</mml:mo></mml:mrow><mml:mo lspace="0" rspace="0">/</mml:mo><mml:mi>c</mml:mi></mml:math></inlineequation></link>
         and move <inlineequation><mml:math><mml:mi>c</mml:mi></mml:math></inlineequation> back and forth. The colouring follows the formula: a
         large <inlineequation><mml:math><mml:mi>c</mml:mi></mml:math></inlineequation> makes the orange disc large, a small one small.</para>
@@ -63,12 +63,12 @@
 
   <section xml:id="field-neuron">
     <title>One Neuron</title>
-    <para>The simplest form of such a function is a <emphasis>neuron</emphasis>. It
+    <para><indexterm significance="preferred"><primary>neuron</primary></indexterm><indexterm significance="preferred"><primary>weights</primary></indexterm><indexterm significance="preferred"><primary>bias</primary></indexterm>The simplest form of such a function is a <emphasis>neuron</emphasis>. It
       multiplies each of its inputs by a number of its own, its
       <emphasis>weight</emphasis>, adds them up and adds one more number,
       its <emphasis>bias</emphasis>:</para>
     <informalequation><mml:math><mml:mi>z</mml:mi><mml:mo>=</mml:mo><mml:msub><mml:mi>w</mml:mi><mml:mn>1</mml:mn></mml:msub><mml:mi>x</mml:mi><mml:mo>+</mml:mo><mml:msub><mml:mi>w</mml:mi><mml:mn>2</mml:mn></mml:msub><mml:mi>y</mml:mi><mml:mo>+</mml:mo><mml:mi>b</mml:mi></mml:math></informalequation>
-    <para>The result <inlineequation><mml:math><mml:mi>z</mml:mi></mml:math></inlineequation> is called the neuron's <emphasis>weighted
+    <para>The result <inlineequation><mml:math><mml:mi>z</mml:mi></mml:math></inlineequation> <indexterm><primary>weighted sum</primary></indexterm>is called the neuron's <emphasis>weighted
       sum</emphasis>. Where it is positive the neuron guesses orange,
       where it is negative, blue. The points where <inlineequation><mml:math><mml:mi>z</mml:mi></mml:math></inlineequation> is
       exactly 0 form a straight line, so a neuron parts the plane by a
@@ -94,7 +94,7 @@
         <imageobject><imagedata fileref="fig/neuron-x.png"/></imageobject>
       </mediaobject>
     </informalfigure>
-    <para>Changing the weights and the bias step by step until the
+    <para><indexterm><primary>learning</primary></indexterm>Changing the weights and the bias step by step until the
       guesses are right is the essence of what we shall call
       learning.</para>
     <sidebar role="tryit">
@@ -116,7 +116,7 @@
       as the neuron gets better. Counting the wrong guesses does not serve: a
       small change of a weight usually changes no guess at all, so the
       count does not say which way to turn.</para>
-    <para>So we first map the weighted sum <inlineequation><mml:math><mml:mi>z</mml:mi></mml:math></inlineequation> to a number between −1
+    <para><indexterm significance="preferred"><primary>tanh</primary></indexterm><indexterm><primary>hyperbolic tangent</primary><see>tanh</see></indexterm>So we first map the weighted sum <inlineequation><mml:math><mml:mi>z</mml:mi></mml:math></inlineequation> to a number between −1
       and 1 by a smooth function, here the hyperbolic tangent:</para>
     <informalfigure role="beside">
       <informalequation><mml:math><mml:mi>a</mml:mi><mml:mo>=</mml:mo><mml:mrow><mml:mi>tanh</mml:mi><mml:mo>&#x2061;</mml:mo><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:mi>z</mml:mi><mml:mo stretchy="false">)</mml:mo></mml:mrow></mml:mrow></mml:math></informalequation>
@@ -126,18 +126,18 @@
       </mediaobject>
     </informalfigure>
     <para>With this function the model can answer as the beginning of the
-      chapter asked: near +1 or -1 where it is sure, near 0 where it is not. Such a function we shall call the neuron's
+      chapter asked: near +1 or -1 where it is sure, near 0 where it is not. <indexterm significance="preferred"><primary>activation function</primary></indexterm>Such a function we shall call the neuron's
       <emphasis>activation function</emphasis>, and <inlineequation><mml:math><mml:mi>a</mml:mi></mml:math></inlineequation> its answer for a
       particular point of the plane.
       Now the answer can be compared with the kind
       <inlineequation><mml:math><mml:mi>t</mml:mi></mml:math></inlineequation> the point really has:</para>
     <informalequation><mml:math><mml:mi>L</mml:mi><mml:mo>=</mml:mo><mml:mfrac><mml:mn>1</mml:mn><mml:mn>2</mml:mn></mml:mfrac><mml:msup><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:mi>a</mml:mi><mml:mo>−</mml:mo><mml:mi>t</mml:mi><mml:mo stretchy="false">)</mml:mo></mml:mrow><mml:mn>2</mml:mn></mml:msup></mml:math></informalequation>
-    <para><inlineequation><mml:math><mml:mi>L</mml:mi></mml:math></inlineequation> is the <emphasis>loss</emphasis> of one point: 0 where
+    <para><inlineequation><mml:math><mml:mi>L</mml:mi></mml:math></inlineequation> <indexterm significance="preferred"><primary>loss</primary></indexterm>is the <emphasis>loss</emphasis> of one point: 0 where
       the answer is exactly the kind, larger the further it is from it,
       and every small change of a weight changes it a little. The mean of
       the losses of all points is the neuron's loss, and that is the
       measure we were looking for.</para>
-    <para>The hyperbolic tangent is not the only possible activation function. In large networks
+    <para>The hyperbolic tangent is not the only possible activation function. <indexterm><primary>ReLU</primary></indexterm>In large networks
       one mostly takes an even simpler function today,
       <emphasis>ReLU</emphasis>: <inlineequation><mml:math><mml:mrow><mml:mi>max</mml:mi><mml:mo>&#x2061;</mml:mo><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:mn>0</mml:mn><mml:mo>,</mml:mo><mml:mi>z</mml:mi><mml:mo stretchy="false">)</mml:mo></mml:mrow></mml:mrow></mml:math></inlineequation>, that is <inlineequation><mml:math><mml:mi>z</mml:mi></mml:math></inlineequation> itself where <inlineequation><mml:math><mml:mi>z</mml:mi></mml:math></inlineequation> is
       positive and 0 elsewhere. Its slope is always 1 for positive <inlineequation><mml:math><mml:mi>z</mml:mi></mml:math></inlineequation>,
@@ -161,7 +161,7 @@
       there step by step in the direction in which the loss falls fastest,
       with all three values at once. Which direction that is can be read
       off each value separately: how much does the loss change when the
-      value changes a little? That is the <emphasis>partial
+      value changes a little? <indexterm><primary>derivatives</primary><secondary>partial</secondary></indexterm>That is the <emphasis>partial
       derivative</emphasis> of the loss with respect to that value, for <inlineequation><mml:math><mml:msub><mml:mi>w</mml:mi><mml:mn>1</mml:mn></mml:msub></mml:math></inlineequation> written <inlineequation><mml:math><mml:mo lspace="0" rspace="0">∂</mml:mo><mml:mi>L</mml:mi><mml:mo lspace="0" rspace="0">/</mml:mo><mml:mo lspace="0" rspace="0">∂</mml:mo><mml:msub><mml:mi>w</mml:mi><mml:mn>1</mml:mn></mml:msub></mml:math></inlineequation>. It is
       partial because only this one value changes while the others are
       held fixed; the round <inlineequation><mml:math><mml:mo lspace="0" rspace="0">∂</mml:mo></mml:math></inlineequation> instead of a <inlineequation><mml:math><mml:mi>d</mml:mi></mml:math></inlineequation> marks that.</para>
@@ -177,19 +177,19 @@
       <listitem><para>How much does the sum change when <inlineequation><mml:math><mml:msub><mml:mi>w</mml:mi><mml:mn>1</mml:mn></mml:msub></mml:math></inlineequation>
         changes? <inlineequation><mml:math><mml:mfrac><mml:mrow><mml:mo lspace="0" rspace="0">∂</mml:mo><mml:mi>z</mml:mi></mml:mrow><mml:mrow><mml:mo lspace="0" rspace="0">∂</mml:mo><mml:msub><mml:mi>w</mml:mi><mml:mn>1</mml:mn></mml:msub></mml:mrow></mml:mfrac><mml:mo>=</mml:mo><mml:mi>x</mml:mi></mml:math></inlineequation>, because <inlineequation><mml:math><mml:msub><mml:mi>w</mml:mi><mml:mn>1</mml:mn></mml:msub></mml:math></inlineequation> is multiplied by <inlineequation><mml:math><mml:mi>x</mml:mi></mml:math></inlineequation>.</para></listitem>
     </itemizedlist>
-    <para>The <emphasis>chain rule</emphasis> says that the derivative of the
+    <para><indexterm significance="preferred"><primary>chain rule</primary></indexterm>The <emphasis>chain rule</emphasis> says that the derivative of the
       whole chain is the product of the derivatives of its links:</para>
     <informalequation><mml:math><mml:mfrac><mml:mrow><mml:mo lspace="0" rspace="0">∂</mml:mo><mml:mi>L</mml:mi></mml:mrow><mml:mrow><mml:mo lspace="0" rspace="0">∂</mml:mo><mml:msub><mml:mi>w</mml:mi><mml:mn>1</mml:mn></mml:msub></mml:mrow></mml:mfrac><mml:mo>=</mml:mo><mml:mfrac><mml:mrow><mml:mo lspace="0" rspace="0">∂</mml:mo><mml:mi>L</mml:mi></mml:mrow><mml:mrow><mml:mo lspace="0" rspace="0">∂</mml:mo><mml:mi>a</mml:mi></mml:mrow></mml:mfrac><mml:mo>·</mml:mo><mml:mfrac><mml:mrow><mml:mo lspace="0" rspace="0">∂</mml:mo><mml:mi>a</mml:mi></mml:mrow><mml:mrow><mml:mo lspace="0" rspace="0">∂</mml:mo><mml:mi>z</mml:mi></mml:mrow></mml:mfrac><mml:mo>·</mml:mo><mml:mfrac><mml:mrow><mml:mo lspace="0" rspace="0">∂</mml:mo><mml:mi>z</mml:mi></mml:mrow><mml:mrow><mml:mo lspace="0" rspace="0">∂</mml:mo><mml:msub><mml:mi>w</mml:mi><mml:mn>1</mml:mn></mml:msub></mml:mrow></mml:mfrac><mml:mo>=</mml:mo><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:mi>a</mml:mi><mml:mo>−</mml:mo><mml:mi>t</mml:mi><mml:mo stretchy="false">)</mml:mo></mml:mrow><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:mn>1</mml:mn><mml:mo>−</mml:mo><mml:msup><mml:mi>a</mml:mi><mml:mn>2</mml:mn></mml:msup><mml:mo stretchy="false">)</mml:mo></mml:mrow><mml:mi>x</mml:mi></mml:math></informalequation>
     <para>For <inlineequation><mml:math><mml:msub><mml:mi>w</mml:mi><mml:mn>2</mml:mn></mml:msub></mml:math></inlineequation> the last factor is <inlineequation><mml:math><mml:mi>y</mml:mi></mml:math></inlineequation>,
       for the bias it is 1. Added up over all points and divided by their
-      number, these partial derivatives are the <emphasis>gradient</emphasis>: the
-      direction in which the loss rises fastest. One step of
+      number, <indexterm><primary>gradient</primary></indexterm>these partial derivatives are the <emphasis>gradient</emphasis>: the
+      direction in which the loss rises fastest. <indexterm significance="preferred"><primary>gradient descent</primary></indexterm>One step of
       <emphasis>gradient descent</emphasis> moves each of the three values
       a little the other way,</para>
     <informalequation><mml:math><mml:msub><mml:mi>w</mml:mi><mml:mn>1</mml:mn></mml:msub><mml:mo>←</mml:mo><mml:msub><mml:mi>w</mml:mi><mml:mn>1</mml:mn></mml:msub><mml:mo>−</mml:mo><mml:mi>η</mml:mi><mml:mfrac><mml:mrow><mml:mo lspace="0" rspace="0">∂</mml:mo><mml:mi>L</mml:mi></mml:mrow><mml:mrow><mml:mo lspace="0" rspace="0">∂</mml:mo><mml:msub><mml:mi>w</mml:mi><mml:mn>1</mml:mn></mml:msub></mml:mrow></mml:mfrac></mml:math></informalequation>
-    <para>where the small number <inlineequation><mml:math><mml:mi>η</mml:mi></mml:math></inlineequation> is the
+    <para><indexterm significance="preferred"><primary>learning rate</primary></indexterm>where the small number <inlineequation><mml:math><mml:mi>η</mml:mi></mml:math></inlineequation> is the
       <emphasis>learning rate</emphasis>.</para>
-    <para>And when does one stop? When the loss is small enough, or when it
+    <para><indexterm><primary>stopping criterion</primary></indexterm>And when does one stop? When the loss is small enough, or when it
       hardly falls any more. The pages of this chapter stop as soon as the
       loss is below 0.02 or has fallen by less than 0.0001 over a hundred
       steps. Such a rule is called a <emphasis>stopping
@@ -208,7 +208,7 @@
       stops, since the loss no longer falls. Nearly all points lie on the wrong
       side, and far from the line, where tanh is nearly ±1 and hardly rises
       any more. Since the factor <inlineequation><mml:math><mml:mn>1</mml:mn><mml:mo>−</mml:mo><mml:msup><mml:mi>a</mml:mi><mml:mn>2</mml:mn></mml:msup></mml:math></inlineequation> is nearly 0 there, so is the
-      gradient: a neuron that is sure and wrong hardly learns. This is
+      gradient: <indexterm><primary>saturation</primary></indexterm><indexterm><primary>weights</primary><secondary>at the start</secondary></indexterm>a neuron that is sure and wrong hardly learns. This is
       called <emphasis>saturation</emphasis>, and it is why one begins with
       small weights.</para>
   </section>
@@ -228,7 +228,7 @@
         for a plane that is unsure everywhere, and stops, since the loss no
         longer falls.</para>
     </sidebar>
-    <para>What the neuron lacks is not skill at sums but the right view of
+    <para><indexterm><primary>inputs</primary></indexterm>What the neuron lacks is not skill at sums but the right view of
       the points. Let us give it the squares of <inlineequation><mml:math><mml:mi>x</mml:mi></mml:math></inlineequation> and <inlineequation><mml:math><mml:mi>y</mml:mi></mml:math></inlineequation> as its inputs
       instead:</para>
     <informalequation><mml:math><mml:mi>z</mml:mi><mml:mo>=</mml:mo><mml:msub><mml:mi>w</mml:mi><mml:mn>1</mml:mn></mml:msub><mml:msup><mml:mi>x</mml:mi><mml:mn>2</mml:mn></mml:msup><mml:mo>+</mml:mo><mml:msub><mml:mi>w</mml:mi><mml:mn>2</mml:mn></mml:msub><mml:msup><mml:mi>y</mml:mi><mml:mn>2</mml:mn></mml:msup><mml:mo>+</mml:mo><mml:mi>b</mml:mi></mml:math></informalequation>
@@ -255,7 +255,7 @@
       </mediaobject>
     </informalfigure>
     <para>So the neuron still draws a line, but a line in the inputs it is
-      given; on the plane of the points it becomes a circle. Choosing what a
+      given; on the plane of the points it becomes a circle. <indexterm><primary>feature engineering</primary></indexterm>Choosing what a
       model sees is called <emphasis>feature engineering</emphasis>, and
       good inputs can make a hard problem easy.</para>
     <sidebar role="tryit">
@@ -271,22 +271,22 @@
   <section xml:id="field-hidden">
     <title>Hidden Layers</title>
     <para>For a disc the right inputs are easy to guess; for most data
-      they are not. So we leave it to neurons to compute the inputs. It is
+      they are not. <indexterm><primary>neural networks</primary></indexterm>So we leave it to neurons to compute the inputs. It is
       this idea that makes neural networks strong.</para>
     <para>Let us take several neurons instead of one. Each of them is given
       the same inputs <inlineequation><mml:math><mml:mi>x</mml:mi></mml:math></inlineequation> and <inlineequation><mml:math><mml:mi>y</mml:mi></mml:math></inlineequation>, but has weights and a bias of its own
       and so draws a line of its own; its answer says on which side of it a
-      point lies. Neurons that read the same inputs like this form a
+      point lies. <indexterm><primary>layers</primary></indexterm>Neurons that read the same inputs like this form a
       <emphasis>layer</emphasis>. Now we form
       one more layer. It is given not <inlineequation><mml:math><mml:mi>x</mml:mi></mml:math></inlineequation> and <inlineequation><mml:math><mml:mi>y</mml:mi></mml:math></inlineequation> but the answers of the
-      neurons of the first layer, and here it consists of a single neuron,
+      neurons of the first layer, <indexterm><primary>output (of a network)</primary></indexterm>and here it consists of a single neuron,
       the <emphasis>output</emphasis>. So the computation runs in two
       stages: from <inlineequation><mml:math><mml:mi>x</mml:mi></mml:math></inlineequation> and <inlineequation><mml:math><mml:mi>y</mml:mi></mml:math></inlineequation> the first layer computes its answers, and from
-      those answers the output computes its own. From outside one sees only
+      those answers the output computes its own. <indexterm significance="preferred"><primary>hidden layers</primary></indexterm>From outside one sees only
       the inputs and the output, so the layer in between is called a
       <emphasis>hidden layer</emphasis>; its answers are intermediate
       results.</para>
-    <para>The data that shows it best is called XOR: orange at the upper
+    <para><indexterm><primary>XOR</primary></indexterm>The data that shows it best is called XOR: orange at the upper
       right and the lower left, blue at the other two corners. No single
       line parts them. Two neurons in a hidden layer can, if each cuts off
       one of the orange corners. Let their answer here simply be the sign
@@ -347,7 +347,7 @@
         to turn it. How the network finds its thirteen numbers is the next
         section’s subject.</para>
     </sidebar>
-    <para>The activation function matters here. If each neuron simply passed on its
+    <para><indexterm><primary>activation function</primary></indexterm>The activation function matters here. If each neuron simply passed on its
       weighted sum, the output would add up sums of sums, which is again
       only a weighted sum of <inlineequation><mml:math><mml:mi>x</mml:mi></mml:math></inlineequation> and <inlineequation><mml:math><mml:mi>y</mml:mi></mml:math></inlineequation>, so again only a line. Only the
       activation function, which bends each neuron's sum, lets the layers do more
@@ -357,13 +357,13 @@
 
   <section xml:id="field-backprop">
     <title>Backpropagation</title>
-    <para>How does a hidden neuron learn? Its weights are as far from the
+    <para><indexterm><primary>chain rule</primary></indexterm>How does a hidden neuron learn? Its weights are as far from the
       loss as can be, behind the output neuron. The chain rule still
       works, with a chain one link longer. The clever part is the order
       in which it is computed.</para>
     <para>First everything is computed forward, as before: each hidden
       neuron's answer <inlineequation><mml:math><mml:msub><mml:mi>h</mml:mi><mml:mi>j</mml:mi></mml:msub></mml:math></inlineequation>, then the output's sum and its
-      answer <inlineequation><mml:math><mml:mi>a</mml:mi></mml:math></inlineequation>. Then backward. The output neuron's
+      answer <inlineequation><mml:math><mml:mi>a</mml:mi></mml:math></inlineequation>. Then backward. <indexterm><primary>share of the error</primary></indexterm>The output neuron's
       share of the error, the loss by its sum, is the familiar</para>
     <informalequation><mml:math><mml:mi>d</mml:mi><mml:mo>=</mml:mo><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:mi>a</mml:mi><mml:mo>−</mml:mo><mml:mi>t</mml:mi><mml:mo stretchy="false">)</mml:mo></mml:mrow><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:mn>1</mml:mn><mml:mo>−</mml:mo><mml:msup><mml:mi>a</mml:mi><mml:mn>2</mml:mn></mml:msup><mml:mo stretchy="false">)</mml:mo></mml:mrow></mml:math></informalequation>
     <para>and its weights' derivatives follow from it as for a single
@@ -376,14 +376,14 @@
     <informalequation><mml:math><mml:msub><mml:mi>d</mml:mi><mml:mi>j</mml:mi></mml:msub><mml:mo>=</mml:mo><mml:mi>d</mml:mi><mml:msub><mml:mi>v</mml:mi><mml:mi>j</mml:mi></mml:msub><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:mn>1</mml:mn><mml:mo>−</mml:mo><mml:msup><mml:msub><mml:mi>h</mml:mi><mml:mi>j</mml:mi></mml:msub><mml:mn>2</mml:mn></mml:msup><mml:mo stretchy="false">)</mml:mo></mml:mrow></mml:math></informalequation>
     <para>From there its weights are once more a single neuron's:
       <inlineequation><mml:math><mml:msub><mml:mi>d</mml:mi><mml:mi>j</mml:mi></mml:msub><mml:mi>x</mml:mi></mml:math></inlineequation>, <inlineequation><mml:math><mml:msub><mml:mi>d</mml:mi><mml:mi>j</mml:mi></mml:msub><mml:mi>y</mml:mi></mml:math></inlineequation> and
-      <inlineequation><mml:math><mml:msub><mml:mi>d</mml:mi><mml:mi>j</mml:mi></mml:msub></mml:math></inlineequation> for its bias. The error is handed back through
+      <inlineequation><mml:math><mml:msub><mml:mi>d</mml:mi><mml:mi>j</mml:mi></mml:msub></mml:math></inlineequation> for its bias. <indexterm significance="preferred"><primary>backpropagation</primary></indexterm><indexterm><primary>backward computation</primary><see>backpropagation</see></indexterm>The error is handed back through
       the network layer by layer, each layer's share computed from the
       share of the layer after it. That is
       <emphasis>backpropagation</emphasis>, and it is the whole secret of
       how networks of any depth learn.</para>
     <sidebar role="tryit">
       <para><link xlink:href="../play/model/#model=hidden">Open the page with the network for XOR once more.</link>
-        Below the picture there is now the procedure
+        <indexterm><primary><literal>network_step</literal></primary></indexterm>Below the picture there is now the procedure
         <literal>network_step</literal>: backpropagation as derived here.
         For each point it computes forward the answers <inlineequation><mml:math><mml:msub><mml:mi>h</mml:mi><mml:mi>j</mml:mi></mml:msub></mml:math></inlineequation> and <inlineequation><mml:math><mml:mi>a</mml:mi></mml:math></inlineequation>,
         then back <inlineequation><mml:math><mml:mi>d</mml:mi></mml:math></inlineequation> and from it each <inlineequation><mml:math><mml:msub><mml:mi>d</mml:mi><mml:mi>j</mml:mi></mml:msub></mml:math></inlineequation>, and at the end it
@@ -391,7 +391,7 @@
         Each press of <guilabel>One step</guilabel> is one call of this
         procedure.</para>
     </sidebar>
-    <para>The hidden neurons on the page start from different weights on
+    <para><indexterm><primary>weights</primary><secondary>at the start</secondary></indexterm>The hidden neurons on the page start from different weights on
       purpose. Had
       they all started alike, they would answer alike, get the same
       gradient in every step and stay alike forever, three copies of one
@@ -405,7 +405,7 @@
   <section xml:id="field-field">
     <title>The Field</title>
     <para>The networks in our boxes were small and each built for one
-      task. The <emphasis>field</emphasis> is a page on which you put a
+      task. The <emphasis>field</emphasis> <indexterm significance="preferred"><primary>field (the page)</primary></indexterm>is a page on which you put a
       network together yourself and watch it learn. You choose the
       points, the inputs, how many hidden layers it has and how many
       neurons in each, and how it learns. It computes exactly as the last
@@ -431,7 +431,7 @@
             it learns from. <guilabel>Start again</guilabel> gives the
             network new random weights and keeps the points. Beside them
             the page counts the steps since the start.</para>
-          <para>The <guilabel>Learning rate</guilabel> is the one from the
+          <para>The <guilabel>Learning rate</guilabel> <indexterm><primary>learning rate</primary></indexterm><indexterm><primary>activation function</primary></indexterm><indexterm><primary>sigmoid function</primary></indexterm>is the one from the
             section “Downhill”, to choose from 0.001 to 3. Under
             <guilabel>Activation function</guilabel> there are four to
             choose from, for the neurons of the hidden layers: the
@@ -467,7 +467,7 @@
             put points yourself, an orange one with a click, a blue one with
             a shift-click or a right-click. For the other four the page
             draws 300 points, half of each kind.</para>
-          <para>The <guilabel>Noise</guilabel> slider moves each point at
+          <para>The <guilabel>Noise</guilabel> <indexterm><primary>noise</primary></indexterm>slider moves each point at
             random, up to 50 %, so that the kinds reach into each other; for
             the clouds it makes the heaps wider instead.
             <guilabel>New points</guilabel> draws the same arrangement
@@ -479,7 +479,7 @@
         <term>The network</term>
         <listitem>
           <para>The network stands in columns, from left to right in the
-            order in which it is computed. The first column holds the
+            order in which it is computed. <indexterm><primary>inputs</primary></indexterm>The first column holds the
             seven possible inputs:
             <inlineequation><mml:math><mml:mi>x</mml:mi></mml:math></inlineequation>,
             <inlineequation><mml:math><mml:mi>y</mml:mi></mml:math></inlineequation>,
@@ -494,7 +494,7 @@
             less than twice across the plane. A click on an input gives it
             to the network or takes it away. One taken away is pale and
             struck through, and one always stays.</para>
-          <para>Then come the hidden layers, each a column. With − and +
+          <para><indexterm><primary>hidden layers</primary></indexterm>Then come the hidden layers, each a column. With − and +
             above the network you take a layer away or add one, up to six;
             with − and + above a column, a neuron of that layer, up to
             eight. Without a hidden layer the network is a single neuron as
@@ -514,7 +514,7 @@
       <varlistentry>
         <term>The output</term>
         <listitem>
-          <para>At the top stand two numbers, the <guilabel>Training
+          <para><indexterm><primary>loss</primary><secondary>of training and test points</secondary></indexterm>At the top stand two numbers, the <guilabel>Training
             loss</guilabel> and the <guilabel>Test loss</guilabel>, below
             them their course since the last start: the training loss
             solid, the test loss dashed. What training and test points are
@@ -552,21 +552,21 @@
   <section xml:id="field-test">
     <title>Generalization</title>
     <para>So far the network has learned from all the points, and we have
-      only asked how well it meets those very points. But a model is meant
+      only asked how well it meets those very points. <indexterm><primary>model</primary></indexterm><indexterm><primary>generalization</primary></indexterm>But a model is meant
       to place points rightly that it has never seen as well. That is why
       the field splits its points into two halves. The network learns
-      from the one: these are the <emphasis>training points</emphasis>,
+      from the one: <indexterm><primary>training points and test points</primary></indexterm><indexterm><primary>loss</primary><secondary>of training and test points</secondary></indexterm>these are the <emphasis>training points</emphasis>,
       and their mean loss, the <emphasis>training loss</emphasis>, is the
       loss gradient descent makes smaller. The other half, the
       <emphasis>test points</emphasis>, drawn with a ring, the field holds
       back: the network never learns from them. Their mean loss, the
       <emphasis>test loss</emphasis>, says how well the network
       <emphasis>generalizes</emphasis>.</para>
-    <para>When the data is noisy and the network large, the two losses
+    <para><indexterm><primary>noise</primary></indexterm>When the data is noisy and the network large, the two losses
       part ways. The network learns the training points ever better, their
-      noise included, and draws borders around single stray points. The
+      noise included, and draws borders around single stray points. <indexterm><primary>overfitting</primary></indexterm>The
       test loss then stops falling and rises again. That is
-      <emphasis>overfitting</emphasis>. One remedy is
+      <emphasis>overfitting</emphasis>. <indexterm><primary>regularization (L2)</primary></indexterm>One remedy is
       <emphasis>regularization</emphasis>: for every weight <inlineequation><mml:math><mml:mi>w</mml:mi></mml:math></inlineequation> a
       penalty <inlineequation><mml:math><mml:mi>λ</mml:mi><mml:msup><mml:mi>w</mml:mi><mml:mn>2</mml:mn></mml:msup></mml:math></inlineequation> is added to the loss. <inlineequation><mml:math><mml:mi>λ</mml:mi></mml:math></inlineequation> is a small
       number we choose. Large weights become expensive. The penalty's
@@ -590,14 +590,14 @@
 
   <section xml:id="field-program">
     <title>The Field's Program</title>
-    <para>Behind the page stands one Scaly program,
+    <para><indexterm><primary>field (the page)</primary></indexterm><indexterm><primary>WebAssembly</primary></indexterm><indexterm><primary>programs of the book</primary><secondary>the field</secondary></indexterm>Behind the page stands one Scaly program,
       <filename>field.scaly</filename>, built for WebAssembly. It is the
       program of the <link xlink:href="../play/model/#model=hidden">page with the network for XOR</link>
-      grown up: everything the page lets you set, and the backpropagation
+      grown up: <indexterm><primary><literal>network_step</literal></primary></indexterm>everything the page lets you set, and the backpropagation
       that <literal>network_step</literal> writes out for a network with
       one hidden layer, here in loops over any number of layers. The
       numbers the page shows it reads straight out of the program's
-      memory, without a copy. The picture of the plane is a
+      memory, without a copy. <indexterm><primary>loops</primary><secondary>spread by themselves</secondary></indexterm>The picture of the plane is a
       <literal>for</literal> over its 6400 points, which Scaly spreads over
       the cores of the machine by itself. The same program also runs
       without the page, on the command line: <literal>field 0 500</literal>

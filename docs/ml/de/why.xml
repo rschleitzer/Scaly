@@ -7,11 +7,11 @@
 
   <section xml:id="why-two">
     <title>Zwei Sprachen</title>
-    <para>Ein neuronales Netz rechnet sehr viele sehr einfache Dinge:
+    <para><indexterm><primary>neuronale Netze</primary></indexterm>Ein neuronales Netz rechnet sehr viele sehr einfache Dinge:
       Multiplikationen, Additionen, hier und da ein tanh. In Python
       geschrieben, ist jedes davon langsam, denn Python sieht bei jeder Zahl
       aufs Neue nach, was für ein Wert sie ist und was ein Pluszeichen für
-      sie bedeutet. Deshalb rechnet in Python kaum jemand selbst. Die Arbeit
+      sie bedeutet. Deshalb rechnet in Python kaum jemand selbst. <indexterm><primary>Python</primary></indexterm><indexterm><primary>NumPy</primary></indexterm><indexterm><primary>PyTorch</primary></indexterm>Die Arbeit
       tun Bibliotheken, die in C, C++ oder CUDA geschrieben sind, NumPy für
       Matrizen, PyTorch und JAX für ganze Netze, und Python sagt ihnen nur,
       was sie tun sollen.</para>
@@ -21,7 +21,7 @@
       beide. Man arbeitet dann mit zwei Sprachen, und was eigentlich
       gerechnet wird, steht in der, die man gerade nicht vor sich
       hat.</para>
-    <para>Wie groß der Unterschied ist, zeigt das Programm aus Kapitel 3,
+    <para><indexterm><primary>Messungen</primary><secondary>gegen Python und NumPy</secondary></indexterm><indexterm><primary>Programme des Buchs</primary><secondary>Kreis, mit Matrizen</secondary></indexterm>Wie groß der Unterschied ist, zeigt das Programm aus Kapitel 3,
       das einen Kreis lernt: einmal in Python, Schleife für Schleife wie in
       Scaly, einmal mit NumPy, wo jede Schicht eine Zeile ist, und einmal in
       Scaly. Alle drei lernen dasselbe Netz auf denselben Punkten von
@@ -45,7 +45,7 @@
       Rechnung selbst.</para>
     <para>Die Zahlen, die die Programme unterwegs ausgeben, sind bis zum
       200. Schritt bei Python und Scaly dieselben, Ziffer für Ziffer;
-      danach weichen die letzten Stellen ab. Python nimmt tanh aus der
+      danach weichen die letzten Stellen ab. <indexterm><primary>Rundung</primary></indexterm>Python nimmt tanh aus der
       C-Bibliothek des Systems, Scaly sein eigenes, und die beiden
       unterscheiden sich in etwa einem von zweihundert Fällen in der letzten
       Stelle; meist liegt dann Scalys Ergebnis näher am genauen Wert. NumPy
@@ -58,31 +58,31 @@
 
   <section xml:id="why-one">
     <title>Eine Sprache bis auf die Karte</title>
-    <para>In Scaly gibt es die zweite Sprache nicht. Eine Schleife, die du
+    <para>In Scaly gibt es die zweite Sprache nicht. <indexterm><primary>LLVM</primary></indexterm>Eine Schleife, die du
       schreibst, wird über LLVM in Maschinencode übersetzt, wie ein
       C-Programm; sie ist schnell, weil sie selbst schnell ist, und nicht,
       weil eine Bibliothek sie ersetzt. Das Programm, das du liest, ist das
       Programm, das rechnet.</para>
-    <para>Und es skaliert von selbst. Ein <literal>for</literal>, dessen Runden
+    <para><indexterm><primary>Schleifen</primary><secondary>von selbst verteilt</secondary></indexterm><indexterm><primary>Kerne</primary></indexterm><indexterm><primary>Grafikkarte</primary></indexterm>Und es skaliert von selbst. Ein <literal>for</literal>, dessen Runden
       voneinander unabhängig sind, verteilt Scaly auf die Kerne des
       Prozessors und auf die Grafikkarte, wo es sich lohnt, ohne dass im
-      Programm etwas davon steht. Den Speicher räumt kein Garbage Collector
+      Programm etwas davon steht. <indexterm><primary>Garbage Collector</primary></indexterm>Den Speicher räumt kein Garbage Collector
       auf: Jeder Aufruf gibt frei, was er angelegt hat, wenn er zurückkehrt.
-      Beides sehen wir in Kapitel 3 genauer an. Und dieselben Programme
+      Beides sehen wir in Kapitel 3 genauer an. <indexterm><primary>WebAssembly</primary></indexterm><indexterm><primary>Seiten neben dem Buch</primary></indexterm>Und dieselben Programme
       laufen auch im Browser: Die Seiten neben diesem Buch rechnen mit
       Scaly-Programmen, für WebAssembly gebaut.</para>
   </section>
 
   <section xml:id="why-cost">
     <title>Was wir aufgeben</title>
-    <para>Das hat seinen Preis. Um Python herum ist ein großer Vorrat
+    <para>Das hat seinen Preis. <indexterm><primary>Python</primary></indexterm>Um Python herum ist ein großer Vorrat
       entstanden: fertige Netze, trainierte Gewichte, Bibliotheken für jedes
       Datenformat, Werkzeuge zum Anschauen. Davon können wir nichts nehmen.
       Wir schreiben jedes Stück selbst, vom einzelnen Neuron bis zum
       Lernschritt, und genau darum geht es in diesem Buch: Was ein Netz tut,
       steht dann vor dir, im Text und im Programm.</para>
     <para>Auch in der Geschwindigkeit haben die großen Bibliotheken einen
-      Vorsprung, wo sie für eine Aufgabe von Hand optimiert sind. Ein
+      Vorsprung, wo sie für eine Aufgabe von Hand optimiert sind. <indexterm><primary>NumPy</primary></indexterm><indexterm><primary>Matrixprodukt</primary><secondary>gemessen</secondary></indexterm>Ein
       Matrixprodukt mit 2048 Zeilen und Spalten rechnet NumPy auf diesem Mac
       in 9 Millisekunden, mit Apples Bibliothek Accelerate; die schlichte
       Schleife aus Kapitel 3 braucht dafür auf der Grafikkarte

@@ -7,7 +7,7 @@
       it:</para>
     <itemizedlist>
       <listitem>
-        <para><emphasis>Self-scaling</emphasis> — A plain
+        <para><emphasis>Self-scaling</emphasis> — <indexterm significance="preferred"><primary>self-scaling</primary></indexterm>A plain
         <code>for</code> loop is spread across the cores when the compiler can
         prove that its iterations are independent and the work pays for it;
         there is no syntax to ask for it. The proof rests on the difference
@@ -38,13 +38,13 @@
 
   <section xml:id="intro-change">
     <title>A Language Still Changing</title>
-    <para>Scaly is below version 1.0, and it is still changing. Its syntax,
+    <para><indexterm><primary>versions of Scaly</primary></indexterm>Scaly is below version 1.0, and it is still changing. Its syntax,
       its rules and its standard library move where something better is
       found — recently the assignment became <code>:=</code>, and the
       precedence table of the compiler gave way to the binding strengths the
       standard library declares. A version below 1.0 promises nothing about
       the next one.</para>
-    <para>What stays is a version that is out. A published toolchain and a
+    <para><indexterm><primary>versions of Scaly</primary></indexterm>What stays is a version that is out. A published toolchain and a
       published package do not change afterwards, so a program can go on
       using the ones it was written with: the toolchain by its number
       (<xref linkend="tools-install-versions"/>), a package by the version

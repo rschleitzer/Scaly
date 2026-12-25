@@ -3,7 +3,7 @@
 
   <section xml:id="scaling-forks-overview">
     <title>Two Calls at Once</title>
-    <para>A recursion that splits its problem in two and calls itself on
+    <para><indexterm significance="preferred"><primary>forks</primary></indexterm><indexterm><primary>recursion</primary><see>forks</see></indexterm>A recursion that splits its problem in two and calls itself on
       each half has the same independence a loop has: the two calls read
       their arguments and nothing the other one writes. When the function
       is declared a <code>function</code>, the compiler knows it, and the
@@ -25,7 +25,7 @@ fork-plan: 1 fork pairs
 fork-plan: fib.scaly:5:5: fib + fib
 $ SCALY_WORKERS=1 scaly run fib.scaly
 fib(35) is 9227465</screen>
-    <para>Again there is no annotation. <option>--task-plan</option>, which
+    <para>Again there is no annotation. <option>--task-plan</option>, <indexterm><primary><option>--task-plan</option></primary></indexterm>which
       reports the loops of a file, reports its recursion as well: below the
       loops, one line for each pair of calls that may run on two cores.
       Built with
@@ -39,7 +39,7 @@ fib(35) is 9227465</screen>
 
   <section xml:id="scaling-forks-shape">
     <title>What Forks</title>
-    <para>The compiler looks for two shapes in a function that calls
+    <para><indexterm><primary>forks</primary></indexterm>The compiler looks for two shapes in a function that calls
       itself: the two calls on both sides of one operator, as in
       <code>fib</code>, and two bindings in a row, each a call, the second
       one not using the first:</para>
@@ -152,7 +152,7 @@ fork-plan: others.scaly:12:5: three + three</screen>
 
   <section xml:id="scaling-forks-when">
     <title>Forks Nobody Waits For</title>
-    <para>A recursion has many more pairs of calls than a machine has
+    <para><indexterm><primary>forks</primary></indexterm>A recursion has many more pairs of calls than a machine has
       cores: <code>fib(35)</code> makes some thirty million calls. Handing
       each pair to the pool would cost far more than the additions it
       spares, and deciding at each pair whether it is worth it costs too
@@ -162,7 +162,7 @@ fork-plan: others.scaly:12:5: three + three</screen>
       notes its first call as one another core <emphasis>could</emphasis>
       take — a few writes into a list of its own thread, no lock —, runs the
       second call itself, and then takes the first back and runs it, unless
-      someone took it meanwhile. While such a recursion runs, a clock beats
+      someone took it meanwhile. <indexterm><primary>heartbeat</primary><secondary>of forks</secondary></indexterm><indexterm><primary>workers, pool of</primary></indexterm>While such a recursion runs, a clock beats
       every tenth of a millisecond. On a beat, if a worker of the pool has
       nothing to do, the oldest noted call of a thread is offered, and the
       idle worker takes it: the oldest is the one nearest the top of the
@@ -176,7 +176,7 @@ fork-plan: others.scaly:12:5: three + three</screen>
       was built, 200 000 separate runs of <code>fib(15)</code> took about
       three times as long as the plain function. A recursion whose calls
       compute something pays nothing measurable.</para>
-    <para>Three things keep a recursion on one core: a pool of one worker
+    <para><indexterm><primary>forks</primary></indexterm>Three things keep a recursion on one core: a pool of one worker
       (<userinput>SCALY_WORKERS=1</userinput>), a call made inside a
       <code>try</code> — a fault on another core could not reach its
       handler —, and a build with <option>-g</option>, whose debugger
@@ -187,7 +187,7 @@ fork-plan: others.scaly:12:5: three + three</screen>
 
   <section xml:id="scaling-forks-uneven">
     <title>An Uneven Tree</title>
-    <para>A loop splits its range into parts of equal size; a recursion
+    <para><indexterm><primary>forks</primary></indexterm>A loop splits its range into parts of equal size; a recursion
       splits where the problem does, and the halves may differ by orders
       of magnitude. Adaptive integration is such a problem: it halves an
       interval until two estimates of the area agree, so it goes deep where
@@ -236,7 +236,7 @@ the area under g from 0 to 3: 23048.968067792208</screen>
       on the next beat a core is free, however deep the recursion below it
       goes. With <userinput>scaly run</userinput>, one core took 0.35
       seconds and all of them 0.09.</para>
-    <para>The result has every digit of the sequential one. The two halves
+    <para><indexterm><primary>floating point</primary><secondary>sums, order of</secondary></indexterm>The result has every digit of the sequential one. The two halves
       of an interval may be computed on two cores, but their sum is formed
       where it is written, left half plus right half, so the floating-point
       additions happen in the same order either way.</para>

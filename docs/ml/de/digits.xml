@@ -1,7 +1,7 @@
 <chapter xml:id="digits">
   <title>Ziffern</title>
 
-  <para>In diesem Kapitel bringen wir einem Netz bei, handgeschriebene
+  <para><indexterm><primary>Ziffern, handgeschriebene</primary></indexterm>In diesem Kapitel bringen wir einem Netz bei, handgeschriebene
     Ziffern zu lesen. Ein Punkt hat jetzt nicht mehr zwei Zahlen, sondern
     784, ein Bild, und statt zwei Sorten gibt es zehn. Das Band aus
     Kapitel 4 bleibt; dazu kommen eine neue Art von Ausgabe und ein
@@ -9,7 +9,7 @@
 
   <section xml:id="digits-data">
     <title>Die Daten</title>
-    <para>Die Ziffern stammen aus MNIST, einer Sammlung, die Yann LeCun,
+    <para><indexterm significance="preferred"><primary>MNIST</primary></indexterm>Die Ziffern stammen aus MNIST, einer Sammlung, die Yann LeCun,
       Corinna Cortes und Christopher Burges aus Ziffern zusammengestellt
       haben, die Schüler und Mitarbeiter der amerikanischen
       Volkszählungsbehörde geschrieben hatten. Jede Ziffer ist ein Bild aus
@@ -34,7 +34,7 @@ $ for f in train-images-idx3-ubyte train-labels-idx1-ubyte \
     gunzip $f.gz
   done
 $ cd ..</screen>
-    <para>Eine Datei mit Bildern beginnt mit vier Zahlen zu je vier Bytes,
+    <para><indexterm><primary><literal>images</literal> und <literal>labels</literal> (Prozeduren)</primary></indexterm>Eine Datei mit Bildern beginnt mit vier Zahlen zu je vier Bytes,
       die höchste Stelle zuerst: der Kennung 2051, der Anzahl der Bilder
       und ihren Zeilen und Spalten. Dahinter folgen die Grauwerte, Bild für
       Bild und Zeile für Zeile, ein Byte je Punkt. <literal>images</literal>
@@ -59,7 +59,7 @@ $ cd ..</screen>
       Grauwerte durch 255 geteilt, also von 0 bis 1. Die Datei mit den
       Ziffern dazu ist ebenso gebaut, mit der Kennung 2049 und einem Byte
       je Bild. <literal>labels</literal> schreibt jede Ziffer als Zeile mit
-      zehn Stellen: eine 1 an der Stelle der Ziffer, sonst 0. Als
+      zehn Stellen: eine 1 an der Stelle der Ziffer, sonst 0. <indexterm><primary>Kommazahlen</primary></indexterm>Als
       Kommazahlen belegen die 60 000 Bilder 376 MB, achtmal so viel wie in
       der Datei; dafür rechnet das Programm mit ihnen wie mit jeder anderen
       Matrix.</para>
@@ -67,10 +67,10 @@ $ cd ..</screen>
 
   <section xml:id="digits-softmax">
     <title>Zehn Antworten</title>
-    <para>Bisher hatte unser Netz eine Ausgabe, und ihr Vorzeichen war die
+    <para><indexterm><primary>Ausgabe (eines Netzes)</primary></indexterm>Bisher hatte unser Netz eine Ausgabe, und ihr Vorzeichen war die
       Sorte. Für zehn Sorten bekommt es zehn Ausgaben, eine je Ziffer, und
       liest die Ziffer, deren Ausgabe am größten ist. Zum Lernen machen wir
-      aus den zehn Zahlen <inlineequation><mml:math><mml:msub><mml:mi>z</mml:mi><mml:mi>j</mml:mi></mml:msub></mml:math></inlineequation> Wahrscheinlichkeiten, die positiv sind und
+      aus den zehn Zahlen <inlineequation><mml:math><mml:msub><mml:mi>z</mml:mi><mml:mi>j</mml:mi></mml:msub></mml:math></inlineequation> <indexterm><primary>Wahrscheinlichkeiten</primary></indexterm><indexterm><primary>softmax</primary></indexterm>Wahrscheinlichkeiten, die positiv sind und
       zusammen 1 ergeben. Das leistet <emphasis>softmax</emphasis>:</para>
     <informalequation><mml:math><mml:msub><mml:mi>p</mml:mi><mml:mi>j</mml:mi></mml:msub><mml:mo>=</mml:mo><mml:mfrac><mml:msup><mml:mi>e</mml:mi><mml:msub><mml:mi>z</mml:mi><mml:mi>j</mml:mi></mml:msub></mml:msup><mml:mrow><mml:msub><mml:mo>∑</mml:mo><mml:mrow><mml:mi>k</mml:mi></mml:mrow></mml:msub><mml:msup><mml:mi>e</mml:mi><mml:msub><mml:mi>z</mml:mi><mml:mi>k</mml:mi></mml:msub></mml:msup></mml:mrow></mml:mfrac></mml:math></informalequation>
     <para>Die Exponentialfunktion macht jede Zahl positiv, und geteilt
@@ -80,7 +80,7 @@ $ cd ..</screen>
       größte Zahl jeder Zeile von allen ab; am Ergebnis ändert das nichts,
       aber die Exponentialfunktion läuft dann bei großen Zahlen nicht
       über.</para>
-    <para>Als Fehler nehmen wir die <emphasis>Kreuzentropie</emphasis>: für
+    <para><indexterm><primary>Kreuzentropie</primary></indexterm><indexterm><primary>Fehler</primary><secondary>Kreuzentropie</secondary></indexterm>Als Fehler nehmen wir die <emphasis>Kreuzentropie</emphasis>: für
       jedes Bild den negativen Logarithmus der Wahrscheinlichkeit, die das
       Netz der richtigen Ziffer <inlineequation><mml:math><mml:msub><mml:mi>t</mml:mi><mml:mi>i</mml:mi></mml:msub></mml:math></inlineequation> gibt, gemittelt über die <inlineequation><mml:math><mml:mi>n</mml:mi></mml:math></inlineequation>
       Bilder:</para>
@@ -101,7 +101,7 @@ $ cd ..</screen>
       Wahrscheinlichkeiten und <inlineequation><mml:math><mml:mi>Y</mml:mi></mml:math></inlineequation> aus denen des Ziels, ist das die
       Regel</para>
     <informalequation><mml:math><mml:msub><mml:mi>G</mml:mi><mml:mi>Z</mml:mi></mml:msub><mml:mo>=</mml:mo><mml:mrow><mml:mo stretchy="false">(</mml:mo><mml:mi>P</mml:mi><mml:mo>−</mml:mo><mml:mi>Y</mml:mi><mml:mo stretchy="false">)</mml:mo></mml:mrow><mml:mo lspace="0" rspace="0">/</mml:mo><mml:mi>n</mml:mi></mml:math></informalequation>
-    <para>Wie ReLU in Kapitel 4 wird das eine Art von Eintrag mit seiner
+    <para><indexterm><primary>Band</primary><secondary>eine neue Art von Eintrag</secondary></indexterm>Wie ReLU in Kapitel 4 wird das eine Art von Eintrag mit seiner
       Regel. Softmax und Kreuzentropie sind dabei <emphasis>ein</emphasis>
       Eintrag, weil ihre gemeinsame Regel so einfach ist:</para>
     <programlisting role="fragment">function loss(z: Value, y: Value) returns Value
@@ -126,11 +126,11 @@ $ cd ..</screen>
   <section xml:id="digits-batches">
     <title>In kleinen Portionen</title>
     <para>Ein Lernschritt über alle 60 000 Bilder kostet viel und bewegt die
-      Gewichte doch nur einmal. Wir nehmen deshalb für jeden Schritt nur 100
+      Gewichte doch nur einmal. <indexterm><primary>Batch</primary></indexterm><indexterm><primary>Epoche</primary></indexterm>Wir nehmen deshalb für jeden Schritt nur 100
       Bilder, einen <emphasis>Batch</emphasis>, und kommen so in 600
       Schritten einmal durch alle, eine <emphasis>Epoche</emphasis>. Die
       Ableitung aus 100 Bildern ist nur eine Schätzung der ganzen, aber eine
-      gute, und das Netz macht 600 Schritte, wo es sonst einen machte. Damit
+      gute, und das Netz macht 600 Schritte, wo es sonst einen machte. <indexterm><primary>stochastischer Gradientenabstieg</primary></indexterm><indexterm><primary>Gradientenabstieg</primary></indexterm><indexterm><primary>Mischen</primary></indexterm>Damit
       jeder Batch eine faire Stichprobe ist, mischen wir die Bilder vor
       jeder Epoche neu. Das heißt <emphasis>stochastischer
       Gradientenabstieg</emphasis>:</para>
@@ -162,10 +162,10 @@ $ cd ..</screen>
 }</programlisting>
     <para>Das Mischen geht die Reihenfolge von hinten nach vorn durch und
       tauscht jedes Bild mit einem zufälligen an seiner Stelle oder davor.
-      <literal>learn</literal> holt die Zeilen eines Batches heraus und macht
+      <literal>learn</literal> <indexterm><primary><literal>learn</literal> (Prozedur)</primary></indexterm><indexterm><primary>Speicherseiten</primary></indexterm>holt die Zeilen eines Batches heraus und macht
       mit ihnen einen Schritt. Es ist eine Prozedur für sich, damit der
       Batch und die Einträge des Schritts mit ihrer Seite gehen, wie die
-      Ausgabe in Kapitel 3. Der Schritt selbst ist der aus Kapitel 4, mit
+      Ausgabe in Kapitel 3. <indexterm><primary><literal>step</literal> (Prozedur)</primary></indexterm><indexterm><primary>Lernschritt</primary></indexterm>Der Schritt selbst ist der aus Kapitel 4, mit
       einer verborgenen Schicht aus 128 Neuronen und zehn Ausgaben:</para>
     <programlisting role="fragment">procedure step(mutable net: Net, X: Matrix, Y: Matrix, rate: f64) returns f64
 {
@@ -182,7 +182,7 @@ $ cd ..</screen>
     descend(net.b2, b2, rate)
     l.at.value.at(0, 0)
 }</programlisting>
-    <para>Neu ist, wie die Gewichte beginnen. Ein Neuron der ersten Schicht
+    <para><indexterm><primary>Gewichte</primary><secondary>zu Beginn</secondary></indexterm><indexterm><primary>He-Initialisierung</primary></indexterm><indexterm><primary>ReLU</primary></indexterm>Neu ist, wie die Gewichte beginnen. Ein Neuron der ersten Schicht
       zählt 784 Eingaben zusammen; mit Gewichten zwischen −0,5 und 0,5 wie
       bisher wäre seine Summe viel größer als eine Eingabe. Wir ziehen die
       Gewichte deshalb zwischen <inlineequation><mml:math><mml:mo>−</mml:mo><mml:mi>r</mml:mi></mml:math></inlineequation> und <inlineequation><mml:math><mml:mi>r</mml:mi></mml:math></inlineequation>, mit</para>
@@ -200,10 +200,10 @@ $ cd ..</screen>
         W.data.put(k, between(0.0 - r, r))
     W
 }</programlisting>
-    <para>Die Lernrate ist 0,5. Mit 0,1 lernt das Netz auch, aber langsamer:
+    <para><indexterm><primary>Lernrate</primary></indexterm>Die Lernrate ist 0,5. Mit 0,1 lernt das Netz auch, aber langsamer:
       Nach einer Epoche liest es 92,8 % der Testbilder richtig statt
       96,0 %.</para>
-    <para>Bleibt die Rechenzeit. Das Band bildet für jeden Eintrag seine
+    <para><indexterm><primary>Band</primary><secondary>Einträge ohne Ableitungen</secondary></indexterm>Bleibt die Rechenzeit. Das Band bildet für jeden Eintrag seine
       Ableitungen, auch für die Bilder selbst, und die braucht niemand: Die
       Bilder ändern sich nicht. Bei 784 Eingaben ist das ein Drittel der
       ganzen Rechnung. Wir geben den Bildern deshalb eine eigene Art von
@@ -218,7 +218,7 @@ $ cd ..</screen>
         add_to(a, times_transposed(G, b.value))
     add_to(b, transposed_times(a.value, G))
 }</programlisting>
-    <para>Die Regel ist hier anders geschrieben als in Kapitel 4: als die
+    <para><indexterm><primary>Matrixprodukt</primary><secondary>seine Regel auf dem Weg zurück</secondary></indexterm><indexterm><primary><literal>add_to</literal></primary></indexterm><indexterm><primary>Schleifen</primary><secondary>so geschrieben, dass sie sich verteilen</secondary></indexterm>Die Regel ist hier anders geschrieben als in Kapitel 4: als die
       beiden Matrixprodukte <inlineequation><mml:math><mml:msub><mml:mi>G</mml:mi><mml:mi>C</mml:mi></mml:msub><mml:msup><mml:mi>B</mml:mi><mml:mi>T</mml:mi></mml:msup></mml:math></inlineequation> und <inlineequation><mml:math><mml:msup><mml:mi>A</mml:mi><mml:mi>T</mml:mi></mml:msup><mml:msub><mml:mi>G</mml:mi><mml:mi>C</mml:mi></mml:msub></mml:math></inlineequation>, jedes eine Funktion, die
       eine neue Matrix füllt, und <literal>add_to</literal> zählt sie zum
       Eintrag dazu. So sieht Scaly, dass jede Runde ihrer Schleifen eine
@@ -240,13 +240,13 @@ epoch 2 loss 0.11677446704418663 test right 9699 of 10000
 epoch 3 loss 0.08362793928888966 test right 9728 of 10000
 epoch 4 loss 0.06582615550515401 test right 9744 of 10000
 epoch 5 loss 0.052938745420132174 test right 9757 of 10000</screen>
-    <para>Vor dem Lernen liest es 1067 Testbilder richtig, so viel wie
+    <para><indexterm><primary>Messungen</primary><secondary>Ziffern lesen</secondary></indexterm><indexterm><primary>Kerne</primary></indexterm>Vor dem Lernen liest es 1067 Testbilder richtig, so viel wie
       Raten. Nach einer Epoche sind es 96,0 %, nach fünf 97,6 %. Das
       Programm braucht dafür auf dem M1&#xA0;Pro mit allen zehn Kernen
       12 Sekunden, mit einem 59; die Zahlen sind dieselben, Ziffer für
-      Ziffer. Das ganze
+      Ziffer. <indexterm><primary>Programme des Buchs</primary><secondary>Ziffern</secondary></indexterm>Das ganze
       Programm steht <link xlink:href="https://github.com/rschleitzer/Scaly/blob/master/docs/ml/prog/digits.scaly">auf GitHub</link>.</para>
-    <para>Was hat das Netz gelernt? Jedes der 128 Neuronen der verborgenen
+    <para><indexterm><primary>Gewichte</primary><secondary>als Bilder gezeigt</secondary></indexterm>Was hat das Netz gelernt? Jedes der 128 Neuronen der verborgenen
       Schicht hat 784 Gewichte, eines je Punkt des Bildes, und wir können
       sie als Bild zeigen. Hier ist für jedes Neuron gezeigt, wie sich seine
       Gewichte beim Lernen verändert haben: orange, wo es gelernt hat, Tinte
@@ -259,7 +259,7 @@ epoch 5 loss 0.052938745420132174 test right 9757 of 10000</screen>
     </informalfigure>
     <para>Der Rand bleibt hell: Dort hat kein Bild Tinte, also gibt es dort
       nichts zu lernen. In der Mitte sieht man Striche und Bögen, Teile von
-      Ziffern, aber selten eine ganze. Ein Neuron erkennt keine Ziffer, es
+      Ziffern, aber selten eine ganze. <indexterm><primary>Merkmale, gelernte</primary></indexterm><indexterm><primary>Neuron</primary></indexterm>Ein Neuron erkennt keine Ziffer, es
       achtet auf ein Merkmal; erst die zehn Ausgaben setzen aus den 128
       Merkmalen die Ziffern zusammen.</para>
     <para>Und was liest das Netz falsch? Die ersten zwanzig Testbilder, die

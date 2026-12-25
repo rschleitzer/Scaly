@@ -25,7 +25,7 @@
 
   <section xml:id="mod-module">
     <title>Modules</title>
-    <para>Every source file is a module. The statement
+    <para><indexterm significance="preferred"><primary>modules</primary></indexterm><indexterm significance="preferred"><primary><code>module</code> (keyword)</primary></indexterm>Every source file is a module. The statement
       <code>module shapes</code> loads the file
       <filename>shapes.scaly</filename> from the directory of the file that
       declares it and makes it part of the program:</para>
@@ -49,19 +49,19 @@ if b.area() = 12
       <code>module lexer</code>, the child is loaded from
       <filename>compiler/lexer.scaly</filename>. This mirrors how the standard
       library and the compiler themselves are laid out.</para>
-    <para>Top-level statements of a loaded module are ignored — only its
+    <para><indexterm><primary>programs</primary><secondary>statements at the top level</secondary></indexterm>Top-level statements of a loaded module are ignored — only its
       definitions become part of the program. Programs have top-level
       statements; libraries consist of definitions only.</para>
   </section>
 
   <section xml:id="mod-package">
     <title>Packages</title>
-    <para>A package is a source distribution. Its version is encoded in its
+    <para><indexterm significance="preferred"><primary>packages</primary></indexterm>A package is a source distribution. Its version is encoded in its
       filesystem path — <filename>packages/scaly/0.2.1/</filename> — and that
       path is the single source of truth; there is no separate version
       manifest. The statement</para>
     <programlisting>package scaly 0.2.0</programlisting>
-    <para>declares a dependency on that package. A package is looked for
+    <para><indexterm significance="preferred"><primary><code>package</code> (keyword)</primary></indexterm><indexterm><primary>packages</primary><secondary>where one is looked for</secondary></indexterm><indexterm><primary><envar>SCALY_HOME</envar></primary></indexterm>declares a dependency on that package. A package is looked for
       among the packages of the installation,
       <filename>$SCALY_HOME/packages/</filename> (the installed programs set
       <envar>SCALY_HOME</envar> themselves), and then among the project's own,
@@ -72,7 +72,7 @@ if b.area() = 12
       <envar>SCALY_HOME</envar> only the current directory is searched. A
       declared package that is nowhere fails the compile with an error naming
       the places.</para>
-    <para>The version in a declaration is a <emphasis>minimum</emphasis>. One
+    <para><indexterm><primary>package versions</primary></indexterm>The version in a declaration is a <emphasis>minimum</emphasis>. One
       compilation takes one version of a package, and where a program reaches
       the same package through several declarations — its own and those of
       the packages it uses — it takes the highest version any of them names:
@@ -98,20 +98,20 @@ if b.area() = 12
       file declares the packages it uses itself, so a program names only the
       packages it calls directly; circular package dependencies are
       forbidden.</para>
-    <para>The standard library package <code>scaly</code> is the implicit
+    <para>The standard library package <code>scaly</code> <indexterm significance="preferred"><primary>prelude</primary></indexterm><indexterm><primary><option>--no-prelude</option></primary></indexterm>is the implicit
       <emphasis>prelude</emphasis>: every program depends on it automatically,
       and its types are visible everywhere without any <code>use</code>
       statement. Pass <option>--no-prelude</option> to compile without it, for
       bare-metal or embedded targets. See <xref linkend="stdlib"/> for
       what the standard library provides.</para>
-    <para>With it come the routines <code>print</code> and
+    <para><indexterm significance="preferred"><primary><code>print</code> (routine)</primary></indexterm><indexterm><primary><code>println</code> (routine)</primary></indexterm>With it come the routines <code>print</code> and
       <code>println</code>, which need no <code>use</code> either. They
       mean the same in the modules of a package as in a program: a package
       that prints is compiled against their declarations, and the program
       it is built into has their bodies, once.</para>
     <section xml:id="mod-package-source">
       <title>Packages from a git repository</title>
-      <para>A declaration may name where its package comes from, as a string
+      <para><indexterm><primary>packages</primary><secondary>from a git repository</secondary></indexterm>A declaration may name where its package comes from, as a string
         after the version:</para>
       <programlisting>package json 0.1.3 "github.com/someone/json"</programlisting>
       <para>The source is a git repository that holds the package at
@@ -129,7 +129,7 @@ if b.area() = 12
         they compile it, and what the fetched packages declare in their turn;
         <command>scalyc</command> never reaches the network and says which
         commands do. This needs <command>git</command> on the
-        <envar>PATH</envar>. A fetched package is kept under
+        <envar>PATH</envar>. <indexterm><primary><envar>SCALY_PACKAGES</envar></primary></indexterm>A fetched package is kept under
         <filename>~/.scaly/packages/</filename>
         (<envar>SCALY_PACKAGES</envar> names another place), by source, name
         and version, with its files read-only; nothing is written into the
@@ -146,14 +146,14 @@ if b.area() = 12
         with both commits named. A version taken from a head is a version
         still being written, and it stays what it was when it was fetched
         until <userinput>scaly update <replaceable>file</replaceable></userinput>
-        fetches the heads of such versions that the program uses again,
+        <indexterm><primary><command>scaly update</command></primary></indexterm>fetches the heads of such versions that the program uses again,
         naming for each the commit it moved from and the one it moved to; a
         published version it leaves as it is. One package comes from one source: a program
         that reaches it through two different sources is refused, while two
         spellings of one address are one source.</para>
       <para>A package may bring C or assembly files, which are compiled on the
         machine that builds it; the tool says so when it fetches one.</para>
-      <para>What a package defines is the package's own: two packages may
+      <para><indexterm><primary>packages</primary><secondary>names of, its own</secondary></indexterm>What a package defines is the package's own: two packages may
         each define a function, a record with its methods or a mutable global
         of one name, and each keeps its own. A record of one package is
         another type than a same-named record of another, and a name written
@@ -162,7 +162,7 @@ if b.area() = 12
         their methods and hand each back to its package; handing one
         package's record to the other is refused like any wrong type. The
         standard library's names and a program's own are not marked.</para>
-      <para>A package's constants and mutable globals are its own as well.
+      <para><indexterm><primary>globals</primary><secondary>of a package</secondary></indexterm><indexterm><primary>constants</primary></indexterm>A package's constants and mutable globals are its own as well.
         A mutable global is one cell wherever it is read: a program that
         names a package's counter reads the counter the package's routines
         write. A bare name means the global of the package it is written in
@@ -177,11 +177,11 @@ if b.area() = 12
     </section>
     <section xml:id="mod-package-cache">
       <title>The cache</title>
-      <para>A package is compiled once. The first program that uses it has
+      <para><indexterm><primary>cache</primary></indexterm><indexterm><primary><envar>SCALY_CACHE</envar></primary></indexterm>A package is compiled once. The first program that uses it has
         it compiled into the cache, <filename>~/.scaly/cache</filename>
         (<envar>SCALY_CACHE</envar> names another place); every later build
         links what lies there. Beside the compiled package lies its
-        <emphasis>interface</emphasis> — the package as a caller sees it,
+        <emphasis>interface</emphasis> <indexterm><primary>interface of a package</primary></indexterm>— the package as a caller sees it,
         every declaration and no body — and that is what the compiler reads
         from then on instead of the sources. Nothing of this is written into
         a project or a package, and nothing of it is ever committed.</para>
@@ -189,7 +189,7 @@ if b.area() = 12
         it: the compiler, every file of the package, and the versions of the
         packages it declares. So an entry is never wrong, only no longer
         asked for — a changed package or a new compiler leaves the files of
-        the state before. <userinput>scaly clean</userinput> empties the
+        the state before. <userinput>scaly clean</userinput> <indexterm><primary><command>scaly clean</command></primary></indexterm><indexterm><primary><filename>~/.scaly</filename></primary></indexterm>empties the
         cache; what is needed is made again by the next build. The packages
         that were fetched (<filename>~/.scaly/packages</filename>) and the
         programs that were installed (<filename>~/.scaly/bin</filename>) are
@@ -197,14 +197,14 @@ if b.area() = 12
     </section>
     <section xml:id="mod-package-versions">
       <title>Versions, and what publishing means</title>
-      <para>The rules of a package's versions are few, and the tool checks
+      <para><indexterm significance="preferred" class="startofrange" xml:id="ix.pkgver"><primary>package versions</primary></indexterm>The rules of a package's versions are few, and the tool checks
         them.</para>
       <para><emphasis>A version is a directory.</emphasis>
         <filename>packages/json/0.1.3/</filename> is version 0.1.3 of
         <code>json</code>, and the next version is another directory beside
         it. There are no tags, no registry and no manifest.</para>
       <para><emphasis>Published is what the package's record names.</emphasis>
-        Beside its version directories a package keeps the file
+        <indexterm><primary><filename>published</filename> (record of a package)</primary></indexterm><indexterm><primary>publishing a package</primary></indexterm>Beside its version directories a package keeps the file
         <filename>packages/json/published</filename>, a line for each
         published version:</para>
       <programlisting>0.1.2 8c1f0e…  5d2a97…
@@ -269,7 +269,7 @@ scaly publish</programlisting>
       <para>Both run at the root of the package's repository and speak with
         the remote <literal>origin</literal> (another remote, an address or a
         path may follow). <userinput>scaly publish --check</userinput>
-        changes nothing: it says whether every published version is still
+        <indexterm significance="preferred"><primary><command>scaly publish</command></primary></indexterm><indexterm><primary><option>--check</option> (of <command>scaly publish</command>)</primary></indexterm>changes nothing: it says whether every published version is still
         what its line names, whether the remote's record is still all here,
         and whether every new version's number says what it changed. A
         version that understates its change is refused with the declarations
@@ -285,7 +285,7 @@ scaly publish</programlisting>
         the remote out of reach. It belongs in the package's own test run, so
         a change to a published version is noticed before it is pushed and
         not by the first program that fetches it.</para>
-      <para><userinput>scaly publish</userinput> checks the same and then
+      <para><userinput>scaly publish</userinput> <indexterm><primary>publishing a package</primary></indexterm>checks the same and then
         publishes what is new: each new version gets its line — the commit is
         the current one, so the version must be committed —, the record is
         committed, and both commits are pushed. From then on the version is
@@ -297,7 +297,7 @@ scaly publish</programlisting>
         may be copied, and then both versions lie side by side; it may as
         well be <emphasis>renamed</emphasis>, because the published one
         lives on at its commit, and then the tree holds one directory per
-        package. <userinput>scaly next json 0.1.4</userinput>, at the root
+        package. <userinput>scaly next json 0.1.4</userinput>, <indexterm><primary><command>scaly next</command></primary></indexterm>at the root
         of the repository, does that: it renames the directory with git and
         rewrites every tracked file that names it (a script, a test). It
         wants a tree without uncommitted changes and a number higher than
@@ -316,13 +316,13 @@ scaly publish</programlisting>
         says <code>package json 0.1.3</code> builds against a tree or an
         installation that has <filename>packages/json/0.1.4/</filename>
         alone. A version of another line never stands in, and neither does a
-        lower one.</para>
+        lower one.<indexterm class="endofrange" startref="ix.pkgver"/></para>
     </section>
     <section xml:id="mod-package-new">
       <title>Starting a package</title>
       <programlisting>scaly new shapes --lib</programlisting>
       <para>creates <filename>shapes/packages/shapes/0.1.0/shapes.scaly</filename>:
-        a package with one function and its test. Its root file declares the
+        <indexterm><primary>packages</primary><secondary>starting one</secondary></indexterm><indexterm><primary><command>scaly new</command></primary></indexterm><indexterm><primary><option>--lib</option></primary></indexterm>a package with one function and its test. Its root file declares the
         packages it uses — the standard library too, which only a program gets
         without saying so:</para>
       <programlisting>package scaly 0.2.0
@@ -348,7 +348,7 @@ define shapes
     </section>
     <section xml:id="mod-package-programs">
       <title>The programs of a package</title>
-      <para>A package that is a library first may still bring programs — a
+      <para><indexterm><primary>packages</primary><secondary>programs of</secondary></indexterm><indexterm><primary>programs</primary><secondary>of a package</secondary></indexterm><indexterm><primary><filename>programs/</filename> (directory of a package)</primary></indexterm>A package that is a library first may still bring programs — a
         parser its validator and its normalizer, say. The programs a package
         offers are the files of the directory <filename>programs/</filename>
         beside its root file, each a program named after its file:</para>
@@ -369,14 +369,14 @@ print(shapes.greeting("world"))</programlisting>
         stay outside <filename>programs/</filename> and are not offered.</para>
       <programlisting>scaly install github.com/someone/shapes shapes 0.1.0
 scaly install github.com/someone/shapes shapes 0.1.0 shapes_check</programlisting>
-      <para>fetches the package from that repository, builds its programs —
+      <para><indexterm significance="preferred"><primary><command>scaly install</command></primary></indexterm><indexterm><primary><envar>SCALY_BIN</envar></primary></indexterm>fetches the package from that repository, builds its programs —
         all of them, or the one named — optimised as
         <userinput>scaly build --release</userinput> does, and puts them
         beside <command>scaly</command> itself, in
         <filename>~/.scaly/bin</filename> (<envar>SCALY_BIN</envar> names
-        another place). A package without <filename>programs/</filename> is a
+        another place). A package without <filename>programs/</filename> <indexterm><primary>libraries</primary><secondary>packages without programs</secondary></indexterm>is a
         library, and <command>scaly install</command> says so.</para>
-      <para><userinput>scaly install</userinput> without arguments lists what
+      <para><userinput>scaly install</userinput> <indexterm><primary><command>scaly uninstall</command></primary></indexterm>without arguments lists what
         it has installed — program, package, version and source —, and
         <userinput>scaly uninstall shapes_check</userinput> removes one of
         those. It goes by its own record and removes nothing else of that
@@ -386,7 +386,7 @@ scaly install github.com/someone/shapes shapes 0.1.0 shapes_check</programlistin
 
   <section xml:id="mod-use">
     <title>Imports and Visibility</title>
-    <para>Type definitions are private to their module by default. A type
+    <para><indexterm class="startofrange" xml:id="ix.imports"><primary>imports</primary></indexterm><indexterm><primary>visibility</primary><see>imports</see></indexterm><indexterm significance="preferred"><primary><code>use</code> (keyword)</primary></indexterm>Type definitions are private to their module by default. A type
       defined in another module — even one loaded into the same program with
       <code>module</code> — is hidden until the current file imports it with a
       <code>use</code> statement. This keeps every file's dependencies
@@ -407,7 +407,7 @@ scaly install github.com/someone/shapes shapes 0.1.0 shapes_check</programlistin
         </listitem>
         <listitem>
           <para>The namespace of a <emphasis>declared child module</emphasis>.
-            When a file declares <code>module geometry</code> and
+            <indexterm><primary>namespaces</primary></indexterm>When a file declares <code>module geometry</code> and
             <filename>geometry.scaly</filename> defines a namespace of the
             same name, that namespace is visible in the declaring file, so its
             members can be reached qualified:</para>
@@ -465,7 +465,7 @@ if b.area() = 12
         it:</para>
       <programlisting>myprog.scaly:3:7: error: function not found: Box - defined in
     myprog.shapes but not visible here; add: use myprog.shapes.Box</programlisting>
-      <para>Two compiler flags support working with visibility:
+      <para><indexterm class="endofrange" startref="ix.imports"/><indexterm><primary><option>--no-use-vis</option> and <option>--use-vis</option></primary></indexterm>Two compiler flags support working with visibility:
         <option>--no-use-vis</option> disables enforcement entirely (every
         type in the program is visible everywhere, the pre-visibility
         behavior), and <option>--use-vis</option> prints an advisory report of

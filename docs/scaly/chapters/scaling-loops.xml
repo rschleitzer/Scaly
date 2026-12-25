@@ -3,9 +3,9 @@
 
   <section xml:id="scaling-loops-overview">
     <title>A Plain for</title>
-    <para>Scaly has no parallel loop. It has <code>for</code>, and the
+    <para><indexterm><primary>loops</primary><secondary>in parallel</secondary></indexterm><indexterm><primary>parallel loops</primary><see>loops</see></indexterm><indexterm significance="preferred"><primary><code>for</code> (keyword)</primary></indexterm>Scaly has no parallel loop. It has <code>for</code>, and the
       compiler decides for each <code>for</code> of a program whether its
-      rounds may run at the same time. This chapter is built around one
+      rounds may run at the same time. <indexterm><primary>Mandelbrot set (example)</primary></indexterm>This chapter is built around one
       program: how many points of a grid lie in the Mandelbrot set. Each
       row of the grid is counted by a function, and a <code>for</code> over
       the rows puts each count into a slot of its own:</para>
@@ -71,7 +71,7 @@ mandelbrot 2000: 1588053 points inside</screen>
 
   <section xml:id="scaling-loops-round">
     <title>What a Round May Do</title>
-    <para>A round runs in parallel with the others when nothing it does can
+    <para><indexterm><primary>rounds of a loop</primary><secondary>what one may do</secondary></indexterm>A round runs in parallel with the others when nothing it does can
       be seen by another round. The compiler checks each <code>for</code> for
       that, and it accepts a body whose rounds do only these things:</para>
     <itemizedlist>
@@ -84,7 +84,7 @@ mandelbrot 2000: 1588053 points inside</screen>
       <listitem><para>make values of their own — bindings inside the body,
         strings, records — which are gone when the round
         ends unless the round keeps them;</para></listitem>
-      <listitem><para>write a slot of a vector made before the loop with
+      <listitem><para><indexterm><primary><code>put</code> (method)</primary></indexterm>write a slot of a vector made before the loop with
         <code>put</code>, at an index of which the compiler can see that
         no two rounds compute the same one: the loop's counter, the
         counter plus or minus a value that stays the same, or a row of a
@@ -102,7 +102,7 @@ mandelbrot 2000: 1588053 points inside</screen>
 
   <section xml:id="scaling-loops-order">
     <title>What Keeps a Loop in Order</title>
-    <para>Everything else keeps a loop sequential: its rounds run one after
+    <para><indexterm><primary>loops</primary><secondary>kept in order</secondary></indexterm>Everything else keeps a loop sequential: its rounds run one after
       the other, in the order they are written, exactly as they would in a
       language that never runs anything in parallel. Three loops that each
       look harmless:</para>
@@ -143,7 +143,7 @@ task-plan: order.scaly:13:1: blocked: writes loop-external first</screen>
       which round is the first is again a question of order. Each verdict
       names the first reason the compiler found; a loop may have more than
       one.</para>
-    <para>The other reasons are of the same kind. A loop keeps its order
+    <para>The other reasons are of the same kind. <indexterm><primary>globals</primary><secondary>in a loop</secondary></indexterm><indexterm><primary><code>shared</code> (keyword)</primary></indexterm>A loop keeps its order
       when a round reads a global that can change
       (<code>mutable</code> or <code>shared</code>), writes one, reaches
       the world outside the program, writes a slot of a vector at an index
@@ -164,7 +164,7 @@ task-plan: order.scaly:13:1: blocked: writes loop-external first</screen>
 
   <section xml:id="scaling-loops-reductions">
     <title>Sums, Products and the Largest</title>
-    <para>A loop that folds its rounds into one variable writes something
+    <para><indexterm significance="preferred"><primary>reductions</primary></indexterm>A loop that folds its rounds into one variable writes something
       it did not make, and still runs in parallel when the fold is one the
       compiler knows: <code>v := v + e</code> and the same with
       <code>-</code> and <code>*</code>, the bitwise <code>|</code>,
@@ -202,7 +202,7 @@ task-plan: areas.scaly:6:1: parallel</screen>
       <code>a</code>, an element <code>v[i]</code>, a field, a call of a
       function; a round that compares one value and takes another computes
       no maximum, and its loop stays in order.</para>
-    <para>Floating-point addition is not associative: added in another
+    <para><indexterm><primary>floating point</primary><secondary>sums, order of</secondary></indexterm>Floating-point addition is not associative: added in another
       order, the same numbers give a slightly different sum. A parallel sum
       of floating-point numbers that depended on how the range was split
       would print different digits on another machine, or on the same one
@@ -228,7 +228,7 @@ $ SCALY_WORKERS=1 scaly run leibniz.scaly
 
   <section xml:id="scaling-loops-kept">
     <title>Values a Round Keeps</title>
-    <para>A round may build a value and keep it: put a string or a record
+    <para><indexterm><primary>rounds of a loop</primary><secondary>values one keeps</secondary></indexterm>A round may build a value and keep it: put a string or a record
       it made into its slot of a vector that outlives the loop.</para>
     <programlisting>function caption(i: int) returns String
     "row `i`: `i * i`"
@@ -249,7 +249,7 @@ task-plan: captions.scaly:6:1: parallel</screen>
       the loop ends, those pages are handed to the region of the code around
       the loop, and the captions live exactly as long as they would have.
       Nothing is copied, and the parts never share an allocator
-      (<xref linkend="scaling-why-regions"/>). What a round keeps must be a
+      (<xref linkend="scaling-why-regions"/>). <indexterm><primary sortas="&amp;"><code>&amp;</code> (address of)</primary></indexterm>What a round keeps must be a
       value it built — a reference to something else is refused, and so is
       a body that takes an address with <code>&amp;</code>, which could
       point into the round's own stack frame.</para>
@@ -257,7 +257,7 @@ task-plan: captions.scaly:6:1: parallel</screen>
 
   <section xml:id="scaling-loops-when">
     <title>When the Cores Are Worth It</title>
-    <para>That a loop <emphasis>may</emphasis> run in parallel does not mean
+    <para>That a loop <emphasis>may</emphasis> run in parallel <indexterm><primary>loops</primary><secondary>when worth splitting</secondary></indexterm>does not mean
       that it should. Waking other cores costs time, and a loop of a few
       dozen cheap rounds is done before they would be awake. Whether the
       cores are worth it depends on how many rounds there are and how much
@@ -268,7 +268,7 @@ task-plan: captions.scaly:6:1: parallel</screen>
       each time, the first one placed by what the compiler estimated for the
       body — it reads the clock and works out what a round costs. As soon
       as the rounds still to run promise more work than splitting costs,
-      about a tenth of a millisecond of it, they are cut into parts and
+      about a tenth of a millisecond of it, <indexterm><primary>workers, pool of</primary></indexterm>they are cut into parts and
       handed to a pool of workers, one per core. A short loop ends before
       its first checkpoint and pays nothing for having been eligible. A loop
       that has run often remembers what its rounds cost, and the next time

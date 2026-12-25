@@ -408,11 +408,19 @@ of what a program says and what it means, down to the grammar.")))
 (define (js-string s)
   (string-append "\"" (list->string (js-chars (string->list s) #f '())) "\""))
 
+;; the text of a node as a reader sees it: an index term is in the
+;; document for the index of the printed book and says nothing where it
+;; stands
+(define (shown-text n)
+  (cond ((equal? (gi n) "indexterm") "")
+        ((node-list-empty? (select-elements (descendants n) "indexterm")) (data n))
+        (else (apply string-append (map shown-text (node-list->items (children n)))))))
+
 ;; the text of an element without its title and its sections, a space
 ;; between its children (a paragraph does not run into the next)
 (define (own-text nd)
   (apply string-append
-         (map (lambda (n) (string-append (data n) " "))
+         (map (lambda (n) (string-append (shown-text n) " "))
               (node-list->items
                 (node-list-filter
                   (lambda (n) (not (or (equal? (gi n) "section") (equal? (gi n) "title"))))
@@ -628,6 +636,8 @@ window.SEARCH_INDEX = [
 (element subscript (make element gi: "sub" (process-children)))
 (element superscript (make element gi: "sup" (process-children)))
 (element info (empty-sosofo))
+;; an index term is the printed book's: nothing of it on a page
+(element indexterm (empty-sosofo))
 
 (element example
   (make element gi: "figure" attributes: (if (id) (list (list "class" "example") (list "id" (id))) '(("class" "example")))

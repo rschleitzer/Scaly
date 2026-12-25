@@ -94,6 +94,8 @@
           (process-node-list (select-elements (children tour) "section")))))))
 
 (element section (steps-of (current-node)))
+;; an index term is the printed book's: nothing of it in a step
+(element indexterm (empty-sosofo))
 (element para (make element gi: "p" (process-children)))
 (element programlisting
   (make element gi: "pre" attributes: '(("class" "fragment")) (process-children)))

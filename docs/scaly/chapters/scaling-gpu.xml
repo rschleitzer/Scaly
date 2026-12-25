@@ -3,7 +3,7 @@
 
   <section xml:id="scaling-gpu-overview">
     <title>Thousands of Small Cores</title>
-    <para>A graphics card is a machine of its own beside the processor:
+    <para><indexterm significance="preferred"><primary>graphics card</primary></indexterm><indexterm><primary>GPU</primary><see>graphics card</see></indexterm>A graphics card is a machine of its own beside the processor:
       thousands of small cores that run one routine for every element of a
       large range at once, with memory of their own or, on many laptops, the
       processor's memory shared. What it runs well is exactly what the
@@ -11,7 +11,7 @@
       (<xref linkend="scaling-loops"/>): rounds that read what they are
       given, compute, and put one result into a slot of their own.</para>
     <para>So a program does not say "run this on the graphics card". It
-      writes the loop. Here is the program of
+      writes the loop. <indexterm><primary>Mandelbrot set (example)</primary></indexterm><indexterm><primary><code>f32</code> and <code>i32</code> (types)</primary></indexterm>Here is the program of
       <xref linkend="scaling-loops-overview"/> once more, with one change:
       it computes in <code>f32</code> and <code>i32</code>, the numbers
       every card has, where the original computed in <code>double</code>
@@ -66,15 +66,15 @@ $ SCALY_GPU=on ./mandelbrot
 mandelbrot 2000: 1588044 points inside
 $ SCALY_GPU=off ./mandelbrot
 mandelbrot 2000: 1588044 points inside</screen>
-    <para><option>--gpu-plan</option> says for every parallel
+    <para><option>--gpu-plan</option> <indexterm><primary><option>--gpu-plan</option></primary></indexterm><indexterm><primary>kernels</primary></indexterm>says for every parallel
       <code>for</code> whether a card could run it: the loop over the rows
       is a <firstterm>kernel</firstterm> — a routine a card runs once
       per round —, with the vector it writes, the values it reads from
       around it, and the functions it calls. A program built with
-      <option>--gpu</option> carries each of its kernels along, and decides
+      <option>--gpu</option> <indexterm significance="preferred"><primary><option>--gpu</option></primary></indexterm>carries each of its kernels along, and decides
       while it runs, loop by loop, whether the card or the processor's
       cores compute it (<xref linkend="scaling-gpu-where"/>).
-      <envar>SCALY_GPU</envar> takes the decision away from it:
+      <envar>SCALY_GPU</envar> <indexterm><primary><envar>SCALY_GPU</envar></primary></indexterm>takes the decision away from it:
       <userinput>on</userinput> sends every kernel to the card,
       <userinput>off</userinput> none.</para>
     <para>All three runs print the same count, and that is a promise, not
@@ -88,7 +88,7 @@ mandelbrot 2000: 1588044 points inside</screen>
       <code>n</code> at 8000, the program took 4.0 seconds on one core,
       0.52 on all ten, and 0.06 where the card counted the rows — 0.02
       of them for the rows themselves.</para>
-    <para>The card is reached through Metal, on a Mac, and — for the
+    <para><indexterm><primary>Metal</primary></indexterm><indexterm><primary>WebGPU</primary></indexterm>The card is reached through Metal, on a Mac, and — for the
       loops that allow it — through WebGPU
       (<xref linkend="scaling-gpu-numbers"/>). On a system without either,
       <option>--gpu</option> builds the program without its kernels, and
@@ -97,7 +97,7 @@ mandelbrot 2000: 1588044 points inside</screen>
 
   <section xml:id="scaling-gpu-kernel">
     <title>What a Card Can Run</title>
-    <para>A card has no pages, no strings and no stack to speak of. It has
+    <para><indexterm significance="preferred"><primary>kernels</primary></indexterm>A card has no pages, no strings and no stack to speak of. It has
       numbers, arrays of numbers, and one routine. A parallel
       <code>for</code> is a kernel when its rounds get by with that:</para>
     <itemizedlist>
@@ -180,7 +180,7 @@ gpu-plan: kernels.scaly:30:1: kernel (metal, webgpu): reduces sum; in out</scree
 
   <section xml:id="scaling-gpu-exact">
     <title>The Same Numbers</title>
-    <para>A loop that prints one result on the processor and another on
+    <para><indexterm><primary>graphics card</primary><secondary>same numbers as the processor</secondary></indexterm><indexterm><primary>floating point</primary><secondary>on a graphics card</secondary></indexterm>A loop that prints one result on the processor and another on
       the card would make every run a question of where it happened to
       run. So the rule is the one that already holds between one core and
       ten: the program cannot tell. For whole numbers every card keeps it
@@ -192,7 +192,7 @@ gpu-plan: kernels.scaly:30:1: kernel (metal, webgpu): reduces sum; in out</scree
       or square root. What comes back is equal to the processor's result
       bit for bit, not merely close to it.</para>
     <para>The other half of the promise is what happens when a round goes
-      wrong. On the processor an index outside its vector stops the
+      wrong. <indexterm><primary>index out of bounds</primary></indexterm>On the processor an index outside its vector stops the
       program with exit code 15, and a division by zero stops it too. A
       card cannot stop a program. Its round raises a flag instead and
       computes nothing; when the card is done and the flag is up, all of
@@ -200,7 +200,7 @@ gpu-plan: kernels.scaly:30:1: kernel (metal, webgpu): reduces sum; in out</scree
       — which stops in the round it always stopped in, with the exit
       code it always had. Nothing a card computed is ever kept from a loop
       the processor would not have finished.</para>
-    <para>A sum is where a card would most naturally break the promise.
+    <para><indexterm><primary>reductions</primary><secondary>on a graphics card</secondary></indexterm>A sum is where a card would most naturally break the promise.
       Thousands of small cores add up thousands of numbers as a tree, in
       whatever order their work falls, and a floating-point sum depends on
       its order: the last digits of a tree are not those of a loop. So a
@@ -221,7 +221,7 @@ gpu-plan: kernels.scaly:30:1: kernel (metal, webgpu): reduces sum; in out</scree
 
   <section xml:id="scaling-gpu-where">
     <title>Where a Loop Runs</title>
-    <para>A card is fast and far away. Handing it a loop means copying the
+    <para><indexterm><primary>graphics card</primary><secondary>which loops go to it</secondary></indexterm><indexterm><primary>loops</primary><secondary>on a graphics card</secondary></indexterm>A card is fast and far away. Handing it a loop means copying the
       loop's vectors over, waking the card, waiting for it, and copying
       the results back: a few tenths of a millisecond on the laptop of
       these measurements, whether the loop has eight rounds or eight
@@ -243,7 +243,7 @@ gpu-plan: kernels.scaly:30:1: kernel (metal, webgpu): reduces sum; in out</scree
       a translation, but comes back again and again, is tried on the card
       once the work it has brought adds up to one: from then on it is
       measured like any other, and goes where it is faster.</para>
-    <para><envar>SCALY_GPU_REPORT</envar> makes a program say at its end
+    <para><envar>SCALY_GPU_REPORT</envar> <indexterm><primary><envar>SCALY_GPU_REPORT</envar></primary></indexterm>makes a program say at its end
       where each loop went. The program of this chapter with its 2000
       rows, and then with 8000:</para>
     <screen role="sample">$ SCALY_GPU_REPORT=1 ./mandelbrot
@@ -271,7 +271,7 @@ mandelbrot 8000: 25402925 points inside</screen>
       with a loop, <userinput>off</userinput> for finding out what it
       costs to do without; a program that is to be fast sets
       neither.</para>
-    <para>The Scaly Playground lets you watch all of this in a browser, on
+    <para><indexterm><primary>browser, Scaly in a</primary></indexterm>The Scaly Playground lets you watch all of this in a browser, on
       the cores and the graphics card of your own machine: its chapter
       <quote>Many Cores, and the Card</quote> races a loop over one, two,
       four and all cores and the card, draws from what size on the card
@@ -283,10 +283,10 @@ mandelbrot 8000: 25402925 points inside</screen>
 
   <section xml:id="scaling-gpu-numbers">
     <title>The Numbers a Card Computes</title>
-    <para>Which loops a card can take depends on which numbers it has, and
+    <para><indexterm><primary>graphics card</primary><secondary>numbers it computes</secondary></indexterm>Which loops a card can take depends on which numbers it has, and
       cards differ. Two rules cover them:</para>
     <itemizedlist>
-      <listitem><para><emphasis>A card computes in 32 bits.</emphasis> No
+      <listitem><para><emphasis>A card computes in 32 bits.</emphasis> <indexterm><primary><code>f32</code> and <code>i32</code> (types)</primary></indexterm><indexterm><primary><code>double</code> (type)</primary></indexterm><indexterm><primary><code>int</code> (type)</primary></indexterm>No
         card reached today has 64-bit floating-point numbers, and the
         cards a browser reaches (WebGPU) have no 64-bit integers either.
         A loop that computes with <code>double</code> stays on the
@@ -299,7 +299,7 @@ mandelbrot 8000: 25402925 points inside</screen>
         not count, as long as the range it counts fits into
         32 bits.</para></listitem>
       <listitem><para><emphasis>Floating point is exact or
-        relaxed.</emphasis> Unless the program says otherwise, a loop with
+        relaxed.</emphasis> <indexterm><primary>floating point</primary><secondary>exact or relaxed</secondary></indexterm>Unless the program says otherwise, a loop with
         floating-point numbers may only go where every operation is
         rounded exactly as on the processor. Metal can be told to; WebGPU
         cannot — its specification lets a card reorder a sum, fuse a
@@ -326,7 +326,7 @@ $ scalyc --gpu-plan relaxed.scaly
 gpu-plan: 2 for-loops, 2 parallel, 2 kernels
 gpu-plan: relaxed.scaly:7:1: kernel (metal): out exact; calls half; not webgpu: floating point, and the loop is not relaxed
 gpu-plan: relaxed.scaly:9:9: kernel (metal, webgpu): out loose; calls half</screen>
-    <para><code>relaxed</code> stands before a loop or before a block, and
+    <para><code>relaxed</code> <indexterm significance="preferred"><primary><code>relaxed</code> (keyword)</primary></indexterm>stands before a loop or before a block, and
       on a card it holds for everything the loop's rounds compute,
       including the functions they call. It allows, it does not require.
       On the processor it allows one thing: the operations the loop's body
@@ -345,7 +345,7 @@ gpu-plan: relaxed.scaly:9:9: kernel (metal, webgpu): out loose; calls half</scre
       rows are a kernel for Metal as they stand, and would be one for
       WebGPU if the loop were relaxed. Counted there, the 2000 rows came
       to 1588048 points, four more than everywhere else.</para>
-    <para>A program built with <option>--gpu</option> carries a kernel in
+    <para>A program built with <option>--gpu</option> <indexterm><primary>Metal</primary></indexterm><indexterm><primary>WebGPU</primary></indexterm><indexterm><primary><envar>SCALY_GPU_BACKEND</envar></primary></indexterm><indexterm><primary><option>--gpu-msl</option> and <option>--gpu-wgsl</option></primary></indexterm>carries a kernel in
       both languages where both may run it, Metal's and WebGPU's, and
       uses Metal unless told otherwise.
       <userinput>SCALY_GPU_BACKEND=webgpu</userinput> sends the loops that
@@ -357,7 +357,7 @@ gpu-plan: relaxed.scaly:9:9: kernel (metal, webgpu): out loose; calls half</scre
       three times as long as one through Metal.
       <option>--gpu-msl</option> and <option>--gpu-wgsl</option> print
       the kernels as the compiler writes them.</para>
-    <para>A browser is the other place with such a card. Built with
+    <para><indexterm><primary>browser, Scaly in a</primary></indexterm><indexterm><primary>WebAssembly</primary><secondary>with a graphics card</secondary></indexterm><indexterm><primary><filename>web/gpu-host.mjs</filename></primary></indexterm>A browser is the other place with such a card. Built with
       <userinput>scaly build --target wasm32-wasip1 --gpu</userinput>, a
       program carries its kernels for WebGPU alone and asks the page it
       runs in for the card; a page that has none to give — or the

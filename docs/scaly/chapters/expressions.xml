@@ -3,10 +3,10 @@
 
   <section xml:id="expr-overview">
     <title>Overview</title>
-    <para>Expressions are the core computational units of Scaly. Every
+    <para><indexterm zone="category-LITERALS"><primary>literals</primary></indexterm>Expressions are the core computational units of Scaly. <indexterm><primary>expressions</primary></indexterm>Every
       expression evaluates to a value; one that answers nothing answers the
       empty tuple <literal>()</literal>. An expression is an
-      <emphasis>operation</emphasis>: a sequence of things — values, names,
+      <emphasis>operation</emphasis>: <indexterm significance="preferred"><primary>operations</primary></indexterm>a sequence of things — values, names,
       operator names, tuples, vector literals and blocks — that the compiler
       reads from left to right. It holds one current value, and the
       <emphasis>type</emphasis> of that value says what the next thing
@@ -24,7 +24,7 @@
           <row>
             <entry>none, a prefix, or one waiting for its operand</entry>
             <entry>an operator name</entry>
-            <entry>a prefix: it takes the next value (<literal>-x</literal>, <literal>a - -2</literal>, <literal>not not a</literal>)</entry>
+            <entry><indexterm zone="tests-PREFIX-FUNCTIONS"><primary>operators</primary><secondary>prefix</secondary></indexterm>a prefix: it takes the next value (<literal>-x</literal>, <literal>a - -2</literal>, <literal>not not a</literal>)</entry>
           </row>
           <row>
             <entry>a value</entry>
@@ -54,30 +54,30 @@
           <row>
             <entry>a value</entry>
             <entry>a vector literal</entry>
-            <entry>indexing (<literal>v[i]</literal>)</entry>
+            <entry><indexterm><primary sortas="[]"><code>[]</code> (indexing)</primary></indexterm>indexing (<literal>v[i]</literal>)</entry>
           </row>
           <row>
             <entry>any</entry>
             <entry><literal>as T</literal>, <literal>is T</literal></entry>
-            <entry>the cast or the test of the whole operation so far</entry>
+            <entry><indexterm significance="preferred" zone="tests-CASTS-WHOLE-OPERATION"><primary>casts</primary></indexterm><indexterm significance="preferred" zone="tests-CASTS-WHOLE-OPERATION"><primary><code>as</code> (keyword)</primary></indexterm><indexterm zone="tests-CASTS-WHOLE-OPERATION"><primary><code>is</code> (keyword)</primary></indexterm>the cast or the test of the whole operation so far</entry>
           </row>
         </tbody>
       </tgroup>
     </informaltable>
-    <para>Parentheses make a tuple (and a tuple of one value is that value, so
+    <para><indexterm><primary>parentheses</primary></indexterm><indexterm zone="tests-PARENTHESES-GROUPING"><primary>parentheses</primary></indexterm>Parentheses make a tuple (and a tuple of one value is that value, so
       they also group), brackets a vector literal, braces a block, and the dot
-      a member. Nothing else structures a sequence: there is no precedence
+      a member. Nothing else structures a sequence: <indexterm significance="preferred"><primary>operators</primary><secondary>binding strength</secondary></indexterm><indexterm><primary>precedence</primary><see>operators</see></indexterm><indexterm><primary>pending types</primary></indexterm>there is no precedence
       table in the compiler. How strongly operators bind is stated by the
       standard library, as a protocol of <emphasis>pending</emphasis> types:
       <literal>a +</literal> answers a value that waits for its right operand,
-      and the protocol decides what an operator after it means. The levels,
+      and the protocol decides what an operator after it means. <indexterm zone="category-OPERATIONS"><primary>operations</primary></indexterm><indexterm zone="tests-OPERATOR-CHAINS"><primary>operators</primary><secondary>binding strength</secondary></indexterm><indexterm zone="tests-OPERATOR-CHAINS"><primary sortas="*"><code>*</code> <code>/</code> <code>%</code> (operators)</primary></indexterm><indexterm zone="tests-OPERATOR-CHAINS"><primary sortas="+"><code>+</code> <code>-</code> (operators)</primary></indexterm><indexterm zone="tests-OPERATOR-CHAINS"><primary><code>div</code> and <code>mod</code> (operators)</primary></indexterm>The levels,
       strongest first, are listed under <xref linkend="category-OPERATIONS"/>.</para>
     <para>Two consequences are worth knowing before reading the rest of this
       chapter:</para>
     <itemizedlist>
       <listitem>
         <para><emphasis>Application is stronger than waiting.</emphasis>
-          Before an operator takes what follows, that thing takes what is
+          <indexterm><primary>calls</primary><secondary>before the operators around them</secondary></indexterm><indexterm zone="tests-APPLICATION"><primary>calls</primary><secondary>before the operators around them</secondary></indexterm>Before an operator takes what follows, that thing takes what is
           applied to it: <literal>a + f(1)</literal> adds the call's result,
           <literal>a + v[i]</literal> the element.</para>
       </listitem>
@@ -86,7 +86,7 @@
           thing.</emphasis> <literal>print f(x)</literal> is
           <literal>(print f)(x)</literal>, which the compiler reports; an
           argument that is itself a call, an indexing or a construction takes
-          its parentheses: <literal>print(f(x))</literal>.</para>
+          its parentheses:<indexterm><primary>calls</primary><secondary>without parentheses</secondary></indexterm><indexterm zone="tests-IDENTIFIER-SHAPES"><primary>identifiers</primary></indexterm><indexterm zone="tests-LET-BINDINGS"><primary>bindings</primary></indexterm><indexterm significance="preferred" zone="tests-LET-BINDINGS"><primary><code>let</code> (keyword)</primary></indexterm><indexterm zone="category-TUPLES"><primary>tuples</primary></indexterm><indexterm zone="tests-TUPLE-APPLICATION"><primary>tuples</primary></indexterm><indexterm zone="tests-FUNCTION-VALUES"><primary>functions</primary><secondary>as values</secondary></indexterm><indexterm zone="tests-FUNCTION-VALUES"><primary>methods</primary></indexterm><indexterm zone="tests-EQUALITY"><primary sortas="="><code>=</code> (equality)</primary></indexterm><indexterm zone="tests-EQUALITY"><primary sortas="&lt;&gt;"><code>&lt;&gt;</code> (inequality)</primary></indexterm><indexterm zone="tests-RELATIONAL"><primary sortas="&lt;"><code>&lt;</code> <code>&gt;</code> <code>&lt;=</code> <code>&gt;=</code> (comparison)</primary></indexterm><indexterm zone="tests-BOOLEAN-NEGATION"><primary><code>not</code> (operator)</primary></indexterm><indexterm zone="tests-BOOLEAN-NEGATION"><primary sortas="~"><filename>~</filename> (complement)</primary></indexterm><indexterm significance="preferred" zone="tests-BOOLEAN-AND-OR"><primary><code>and</code> (operator)</primary></indexterm><indexterm significance="preferred" zone="tests-BOOLEAN-AND-OR"><primary><code>or</code> (operator)</primary></indexterm><indexterm zone="tests-BOOLEAN-AND-OR"><primary sortas="&amp;&amp;"><code>&amp;&amp;</code> <code>||</code> (<code>and</code>, <code>or</code>)</primary></indexterm><indexterm zone="tests-BOOLEAN-AND-OR"><primary sortas="&amp;"><code>&amp;</code> <code>|</code> (bitwise)</primary></indexterm><indexterm zone="tests-BOOLEAN-AND-OR"><primary><code>xor</code> (operator)</primary></indexterm><indexterm zone="tests-BIT-SHIFTS"><primary sortas="&lt;&lt;"><code>&lt;&lt;</code> <code>&gt;&gt;</code> (shifts)</primary></indexterm><indexterm zone="category-LAMBDAS"><primary>lambdas</primary></indexterm><indexterm zone="tests-LAMBDA-CAPTURES"><primary>closures</primary></indexterm><indexterm zone="tests-LAMBDA-DELEGATES"><primary><code>delegate</code> (keyword)</primary></indexterm><indexterm zone="category-CHOOSE-EXPRESSIONS"><primary><code>choose</code> (keyword)</primary></indexterm><indexterm zone="tests-CHOOSE-MULTIPLE-WHEN"><primary><code>when</code> (keyword)</primary></indexterm><indexterm zone="tests-IS-NULL-CHECK"><primary>optional values</primary><secondary>null tests</secondary></indexterm><indexterm zone="tests-IS-NULL-CHECK"><primary><code>null</code></primary></indexterm><indexterm zone="tests-OPTIONAL-SUGAR"><primary>optional values</primary><secondary>written <code>T?</code></secondary></indexterm><indexterm zone="tests-OPTIONAL-SUGAR"><primary sortas="?"><code>?</code> (optional type)</primary></indexterm><indexterm zone="category-VARIANT-CONSTRUCTION"><primary>unions</primary></indexterm><indexterm significance="preferred" zone="tests-VARIANT-IS"><primary><code>is</code> (keyword)</primary></indexterm> <literal>print(f(x))</literal>.</para>
       </listitem>
     </itemizedlist>
   </section>
