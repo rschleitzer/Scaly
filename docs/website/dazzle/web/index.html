@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <title>The engine in a web page — dazzle — scaly.io</title>
+    <meta name="description" content="dazzle as WebAssembly: the DSSSL engine and its parser in a web page, set again at every change, the pages drawn on a canvas as the PDF has them. Engine, Session, and what each costs.">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+    <div class="top-in">
+        <a class="logo" href="../../"><img src="../../scaly-lizard.svg" width="32" height="32" alt=""><span class="logo-text">scaly<span class="logo-tld">.io</span></span></a>
+        <nav aria-label="dazzle">
+            <a class="product" href="../">dazzle</a>
+            <a href="../dsssl/">DSSSL</a>
+            <a href="../vscode/">In an editor</a>
+            <a href="../web/" aria-current="page">In your page</a>
+            <a href="../install/">Install</a>
+            <a href="../book/">Book</a>
+            <span class="sep" aria-hidden="true"></span>
+            <a href="../../dazy/">dazy</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+<div class="container">
+    <h1>The engine in a page of your own.</h1>
+    <p class="lead">Both programs, the engine and the parser, run in a web page, compiled to WebAssembly. What they ask of the system the page answers in JavaScript, with a file system in memory. <strong>The files of the page are what the program reads, and nothing leaves the page.</strong></p>
+
+    <section aria-labelledby="pieces">
+        <p class="section-label" id="pieces">The pieces</p>
+        <p>A release has them built, the same for every system: <code>dazzle-&lt;day&gt;-&lt;commit&gt;-web.tar.gz</code>, 3.7 MB, on the <a href="https://github.com/rschleitzer/dazzle/releases/latest">newest release</a>. Unpack it where the page is served from.</p>
+        <div class="scroll">
+        <table class="plain">
+            <tr><th>File</th><th>What it is</th></tr>
+            <tr><td><code>engine.wasm</code>, <code>engine.mjs</code></td><td>the engine as a library: one instance, called for every run (<code>Engine</code>, <code>Session</code>)</td></tr>
+            <tr><td><code>pages.mjs</code></td><td>pages drawn on a canvas from the engine's page description</td></tr>
+            <tr><td><code>dazzle.wasm</code>, <code>onsgmls.wasm</code></td><td>the engine and the parser as the programs they are on a command line</td></tr>
+            <tr><td><code>dssslls.wasm</code>, <code>dssslls.mjs</code></td><td>the <a href="../vscode/#page">language server</a> as a library, and what speaks the protocol to it</td></tr>
+            <tr><td><code>wasi.mjs</code>, <code>library.mjs</code>, <code>run.mjs</code></td><td>the WASI host of a page with its files in memory, what calls a library's routines, and the same host under node</td></tr>
+        </table>
+        </div>
+    </section>
+
+    <section aria-labelledby="run">
+        <p class="section-label" id="run">Set a document, again and again</p>
+        <p>A page that sets a document again at every change need not start the program anew each time. <code>Engine</code> keeps one instance and calls it for every run, with the arguments of the program, over the same files in memory:</p>
+        <pre class="code"><code>import { MemoryFiles } from './wasi.mjs';
+import { Engine } from './engine.mjs';
+
+const module = await WebAssembly.compileStreaming(fetch('engine.wasm'));
+const files = new MemoryFiles({ '/work/doc.xml': xml, '/work/doc.dsl': dsl });
+const engine = new Engine(module, { cwd: '/work', files });
+const { status, stderr } = await engine.run(['-t', 'canvas', '-o', 'pages.json', '-d', 'doc.dsl', 'doc.xml']);
+files.text('/work/pages.json');     // the page description
+files.write('/work/doc.xml', next);  // ... and the next run sets that</code></pre>
+        <p>What a run allocated it has given back when it returns, so a thousand runs take the memory of the largest one.</p>
+        <p>With <code>-t canvas</code> the PDF backend writes the pages it sets as a description, and <code>pages.mjs</code> draws it: every character where the layout put it, never where the browser's own shaping would. So the canvas shows the page of the PDF.</p>
+        <pre class="code"><code>import { load_fonts, draw_page } from './pages.mjs';
+
+const description = JSON.parse(files.text('/work/pages.json'));
+const faces = await load_fonts(description, path =&gt; files.read(path));
+draw_page(canvas, description, 0, { faces, scale: 1.5 });</code></pre>
+        <p class="muted">A font file laid into the engine's files is the file the canvas draws with. A standard font (Helvetica, Times, Courier) has no file and is drawn with what the browser has under that name: its glyphs may differ, their places do not. The stylesheet at the head of <a href="../">the first page</a> is set this way, by <a href="../live.mjs">live.mjs</a>.</p>
+    </section>
+
+    <section aria-labelledby="session">
+        <p class="section-label" id="session">A page that edits what it sets</p>
+        <p>An editor asks more: a key is to be on the page before the next one. <code>Session</code> keeps what need not be done again.</p>
+        <pre class="code"><code>import { Session } from './engine.mjs';
+
+const session = new Session(module, { cwd: '/work', files });
+const args = ['-t', 'canvas', '--origins', '--apart', '-o', 'pages.json', '-d', 'doc.dsl', 'doc.xml'];
+let { status, head, count, changed } = await session.set(args);  // the pages, each [number, its JSON]
+({ status, changed } = await session.type(element, from, length, text));   // a key
+files.write('/work/doc.xml', split);
+({ status, changed } = await session.change(args, { parent, at, was, now }));   // a paragraph split</code></pre>
+        <ul class="plain">
+            <li><strong>The pages one by one.</strong> A session says of a setting only the pages that are other than it said them last.</li>
+            <li><strong>The stylesheet is read once.</strong> The first setting runs the engine until the stylesheet is loaded and keeps the bytes of its memory; every later one puts them back and goes on from there.</li>
+            <li><strong>A key is set from what the engine kept.</strong> <code>type</code> says that the text of an element is another: the tree of flow objects is laid out again, and the pages that changed are written. No stylesheet is evaluated and no document parsed.</li>
+            <li><strong>A change that is more than text</strong>, a paragraph split or a phrase marked, has one element processed again, into what the engine kept of the setting before.</li>
+            <li><strong>Where the text comes from.</strong> With <code>--origins</code> the description says for every piece of text on a page which characters of the document it is, and which rule of the stylesheet made each line. An editor needs both ways: from a place on the page to the character, and back.</li>
+        </ul>
+        <div class="facts" style="margin-top:18px">
+            <div class="fact"><b>7 ms</b><span>for a document of nine pages in an instance that is kept; 3 ms for one of one to three pages.</span></div>
+            <div class="fact"><b>750 ms</b><span>for a setting of the DSSSL standard in a session: a DocBook book of 314 pages, with the print stylesheets of 1.79.</span></div>
+            <div class="fact"><b>42 ms</b><span>for a key in it where the lines stay on their pages; 155 ms where a line more moves 250 pages.</span></div>
+        </div>
+        <p class="facts-note">Measured on an Apple M4 under node 22, as the <a href="https://github.com/rschleitzer/dazzle#in-the-browser">README</a> states it. <a href="../../dazy/">dazy</a> is the editor built on this.</p>
+    </section>
+
+    <section aria-labelledby="build">
+        <p class="section-label" id="build">From the sources</p>
+        <p>Building the modules takes a <a href="https://github.com/WebAssembly/wasi-sdk">wasi-sdk</a>, whose clang compiles the C the programs use, and an installed <a href="../../download/">Scaly</a>. The repository has two pages of its own, one for the parser and one for the engine:</p>
+        <pre class="code"><code>web/onsgmls/build.sh &amp;&amp; python3 -m http.server -d web/onsgmls\nweb/dazzle/build.sh  &amp;&amp; python3 -m http.server -d web/dazzle</code></pre>
+        <p class="muted">A page must come over HTTP: a browser loads no module from a file.</p>
+    </section>
+
+    <section aria-labelledby="not">
+        <p class="section-label" id="not">Not here</p>
+        <ul class="plain not-here">
+            <li>For a change that is more than text, the layout begins at the first page every time, and the changed document is read whole. That is most of what such a change still takes: 115 ms where few pages move, some 250 ms where every page behind it does, in the book of 314 pages.</li>
+            <li>What <code>type</code> and <code>change</code> set is for the time until the next whole setting: a number of a note behind one that came in, a reference to a heading, a table of contents follow then.</li>
+            <li>A session keeps the memory of its largest setting, room for the changes, and the bytes of the stylesheet loaded: 80 MB for the print stylesheets of 1.79.</li>
+            <li>In a page the language server names no command: the page sets the document itself, with the engine it has.</li>
+        </ul>
+        <p class="muted" style="margin-top:14px">In the book: <a href="../book/browser.html">the engine in a web page</a>, and <a href="../book/page-description.html">the page description</a>.</p>
+    </section>
+</div>
+</main>
+
+<footer class="footer">
+    <a href="../../">scaly.io</a>
+    <a href="../">dazzle</a>
+    <a href="../../dazy/">dazy</a>
+    <a href="https://github.com/rschleitzer/dazzle">GitHub</a>
+    <span class="grow"></span>
+    <span>Made by Ralf Schleitzer</span>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

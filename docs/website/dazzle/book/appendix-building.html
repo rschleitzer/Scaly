@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appendix D. Installing, Building and Testing dazzle – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="index.html" title="The dazzle Book">
+<link rel="prev" href="appendix-messages.html" title="Appendix C. Messages">
+<link rel="next" href="appendix-heritage.html" title="Appendix E. From Jade to dazzle">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page appendix">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><span aria-current="page">Appendix D. Installing, Building and Testing dazzle</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="appendix-messages.html" title="Appendix C. Messages"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The dazzle Book"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="appendix-heritage.html" title="Appendix E. From Jade to dazzle"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="appendix-building" class="appendix">
+<h1 class="title"><span class="label">Appendix D. </span>Installing, Building and Testing dazzle</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="appendix-building.html#appendix-building-install"><span class="label">D.1. </span>Installing without a checkout</a><ol>
+<li class="section"><a href="appendix-building.html#appendix-building-install-release"><span class="label">D.1.1. </span>What a release holds</a></li>
+<li class="section"><a href="appendix-building.html#appendix-building-install-script"><span class="label">D.1.2. </span>The two scripts</a></li>
+<li class="section"><a href="appendix-building.html#appendix-building-install-tried"><span class="label">D.1.3. </span>The script, tried without a release</a></li>
+<li class="section"><a href="appendix-building.html#appendix-building-install-checksum"><span class="label">D.1.4. </span>An archive fetched by hand</a></li>
+<li class="section"><a href="appendix-building.html#appendix-building-install-unsigned"><span class="label">D.1.5. </span>Programs that nobody signed</a></li>
+<li class="section"><a href="appendix-building.html#appendix-building-install-scaly"><span class="label">D.1.6. </span>With the Scaly tools</a></li>
+</ol>
+</li>
+<li class="section"><a href="appendix-building.html#appendix-building-need"><span class="label">D.2. </span>What is needed to build</a></li>
+<li class="section"><a href="appendix-building.html#appendix-building-programs"><span class="label">D.3. </span>The three programs</a></li>
+<li class="section"><a href="appendix-building.html#appendix-building-web"><span class="label">D.4. </span>The modules for a web page</a></li>
+<li class="section"><a href="appendix-building.html#appendix-building-editor"><span class="label">D.5. </span>The extension for an editor</a></li>
+<li class="section"><a href="appendix-building.html#appendix-building-release"><span class="label">D.6. </span>How a release is made</a><ol>
+<li class="section"><a href="appendix-building.html#appendix-building-release-proof"><span class="label">D.6.1. </span>The proof</a></li>
+</ol>
+</li>
+<li class="section"><a href="appendix-building.html#appendix-building-tests"><span class="label">D.7. </span>The suites</a></li>
+<li class="section"><a href="appendix-building.html#appendix-building-examples"><span class="label">D.8. </span>The examples of this book</a><ol>
+<li class="section"><a href="appendix-building.html#appendix-building-examples-directory"><span class="label">D.8.1. </span>A directory</a></li>
+<li class="section"><a href="appendix-building.html#appendix-building-examples-chapters"><span class="label">D.8.2. </span>From the examples to the chapters</a></li>
+<li class="section"><a href="appendix-building.html#appendix-building-book"><span class="label">D.8.3. </span>Setting the book</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para">dazzle is handed out built, for six systems, and it is built
+    from its sources with the tools of the language it is written in,
+    Scaly. This appendix says both. It begins with what a release holds
+    and what the scripts do that install one. Then it builds: the three
+    programs for the command line, the modules for a web page, the
+    extension for an editor, and a release out of all of them. Then it
+    describes the suites that hold the programs to what they are
+    supposed to do, and at the end the suite this book brings with it,
+    its own examples.</p>
+<p class="para">The commands that build, and those that run the suites, are not
+    among the recorded commands of this book. They need the Scaly tools and
+    take from seconds to minutes, and what they print is of the machine.
+    Those that build from a checkout were each run as they stand here, in
+    a clean copy of the sources, when this appendix was written. What was
+    not run, because it fetches from the network or takes too long, is
+    named where it stands.</p>
+<section id="appendix-building-install" class="section">
+<h2 class="title"><span class="label">D.1. </span>Installing without a checkout</h2>
+<p class="para"><a class="xref" href="first-run.html#first-run-setup">Section 1.2</a> installed the programs with
+      one line. This section says what that line fetches and what it
+      does, and what else it can be asked for.</p>
+<section id="appendix-building-install-release" class="section">
+<h3 class="title"><span class="label">D.1.1. </span>What a release holds</h3>
+<p class="para"><span id="appendix-building-install-release-indexterm-1" class="indexterm"></span>The releases are on the page
+        <code class="uri">https://github.com/rschleitzer/dazzle/releases</code>. One
+        is named by the day and the commit of the sources it was built
+        from,
+        <code class="literal"><var class="replaceable">day</var>-<var class="replaceable">commit</var></code>,
+        and so are its files. The versions of the packages do not tell
+        two releases apart: a version is published with a release and
+        worked on in between. A program of a release says all three,
+        its version, the day and the commit, where one built by hand
+        says the version alone.</p>
+<p class="para">A release has an archive of the programs for each of six
+        systems:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 60%"><col style="width: 40%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">System</th>
+<th class="entry" scope="col">The archive's name ends in</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">macOS 26 on Apple silicon</td>
+<td class="entry"><code class="filename">-darwin-arm64.tar.gz</code></td>
+</tr>
+<tr class="row"><td class="entry">macOS 15 and newer on Intel</td>
+<td class="entry"><code class="filename">-darwin-x86_64.tar.gz</code></td>
+</tr>
+<tr class="row"><td class="entry">Linux on x86-64 with the C library glibc 2.34 or
+                newer (RHEL 9 and its rebuilds, Debian 12, Ubuntu 22.04
+                and later)</td>
+<td class="entry"><code class="filename">-linux-x86_64.tar.gz</code></td>
+</tr>
+<tr class="row"><td class="entry">Linux on arm64, the same</td>
+<td class="entry"><code class="filename">-linux-aarch64.tar.gz</code></td>
+</tr>
+<tr class="row"><td class="entry">Windows 10 and newer on x64</td>
+<td class="entry"><code class="filename">-windows-x86_64.zip</code></td>
+</tr>
+<tr class="row"><td class="entry">Windows 11 on arm64</td>
+<td class="entry"><code class="filename">-windows-arm64.zip</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Each begins
+        <code class="filename">dazzle-<var class="replaceable">day</var>-<var class="replaceable">commit</var></code>
+        and unpacks into one directory of its own name, with these
+        files:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 29%"><col style="width: 71%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">File</th>
+<th class="entry" scope="col">What it is</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">dazzle</code>,
+                <code class="filename">onsgmls</code>,
+                <code class="filename">dssslls</code></td>
+<td class="entry"><span id="appendix-building-install-release-indexterm-2" class="indexterm"></span>the engine, the parser and the language server;
+                on Windows each with <code class="filename">.exe</code> behind
+                its name. They need nothing beside them and may lie
+                anywhere.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">xml.dcl</code></td>
+<td class="entry"><span id="appendix-building-install-release-indexterm-3" class="indexterm"></span>the SGML declaration for XML, the file named
+                before an XML document on every command line</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">dsssl/</code></td>
+<td class="entry">the catalog and the three document types that read
+                a stylesheet, with the prolog of definitions. The
+                engine carries all of them inside itself and needs no
+                file; they are here for <b class="command">onsgmls</b> and
+                for any other SGML tool that is to read a stylesheet,
+                which is told of them by
+                <span id="appendix-building-install-release-indexterm-4" class="indexterm"></span><code class="literal">SGML_CATALOG_FILES</code>
+                (<a class="xref" href="command-line.html#command-line-catalogs">Section 33.7</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">VERSION</code></td>
+<td class="entry">what this build is: the engine's version, the day,
+                the commit and the system in its first line, and in its
+                second the version of the package that writes PDF, with
+                the state of its sources. An archive whose programs
+                were built with what another system measured
+                (<a class="xref" href="appendix-building.html#appendix-building-release">Section D.6</a>) says that
+                in a line more.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">README.txt</code>,
+                <code class="filename">LICENSE</code></td>
+<td class="entry">what lies in the archive, in a dozen lines, and
+                the licence (<a class="xref" href="appendix-heritage.html#appendix-heritage-licence">Section E.4</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Beside the six archives a release has the same programs for
+        a web page (<a class="xref" href="appendix-building.html#appendix-building-web">Section D.4</a>), the
+        extension for Visual Studio Code as seven packages
+        (<a class="xref" href="appendix-building.html#appendix-building-editor">Section D.5</a>), and this book as a
+        PDF, set by the engine of that release. Every file has a second
+        one beside it, its name with <code class="filename">.sha256</code>
+        behind, that holds its checksum, and a file
+        <code class="filename">SHA256SUMS</code> has the checksums of all of
+        them.</p>
+</section>
+<section id="appendix-building-install-script" class="section">
+<h3 class="title"><span class="label">D.1.2. </span>The two scripts</h3>
+<p class="para"><span id="appendix-building-install-script-indexterm-1" class="indexterm"></span><span id="appendix-building-install-script-indexterm-2" class="indexterm"></span><span id="appendix-building-install-script-indexterm-3" class="indexterm"></span>The archive for a machine is fetched, checked and laid out
+        by a script, <code class="filename">install.sh</code> on macOS and Linux
+        and <code class="filename">install.ps1</code> on Windows, both in the top
+        directory of dazzle's repository. The lines that run them
+        without a copy of anything are those of the first
+        chapter:</p>
+<pre class="screen">
+$ <kbd class="userinput">curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.sh | sh</kbd>
+PS&#62; <kbd class="userinput">irm https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.ps1 | iex</kbd></pre>
+<p class="para">What either does, in this order:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">It asks the machine which of the six systems it is, and
+            says so and ends where it is none of them. A shell that
+            runs translated on Apple silicon, and a PowerShell for x64
+            on an arm64 Windows, are not believed: the machine itself is
+            asked.</p>
+</li>
+<li class="listitem"><p class="para">It finds the newest release, by following the address
+            that always leads to it, unless a release was named.</p>
+</li>
+<li class="listitem"><p class="para">It fetches the archive and its checksum into a
+            directory it makes inside
+            <code class="filename">.dazzle</code>, so that nothing of a run lies
+            anywhere else, not even for a moment.
+            <code class="filename">install.sh</code> fetches with
+            <b class="command">curl</b> or with <b class="command">wget</b>,
+            whichever is there.</p>
+</li>
+<li class="listitem"><p class="para"><span id="appendix-building-install-script-indexterm-4" class="indexterm"></span>It computes the SHA-256 of the archive and holds it
+            against the one fetched. An archive that differs is not
+            unpacked, and neither is one that has no checksum beside
+            it.</p>
+</li>
+<li class="listitem"><p class="para">It unpacks the archive and starts the engine it found
+            there, once, to see that it runs on this machine. Only then
+            is anything that was installed before replaced.</p>
+</li>
+<li class="listitem"><p class="para"><span id="appendix-building-install-script-indexterm-5" class="indexterm"></span>It moves the files into place: the three programs into
+            <code class="filename">.dazzle/bin</code>, and
+            <code class="filename">xml.dcl</code>, <code class="filename">dsssl</code>,
+            <code class="filename">VERSION</code>,
+            <code class="filename">README.txt</code> and
+            <code class="filename">LICENSE</code> beside that directory.</p>
+</li>
+<li class="listitem"><p class="para">It says what it installed, in the engine's own words
+            for its version, where <code class="filename">xml.dcl</code> lies,
+            how to see that the shell finds the engine, and how to take
+            it all away again.
+            <code class="filename">install.sh</code> then says the line that
+            puts the programs on the search path, as the shell it was
+            started from writes it, and the file of that shell the line
+            belongs in; it writes into no such file.
+            <code class="filename">install.ps1</code> adds the directory to the
+            search path of the user, not of the machine, and to that of
+            the terminal it runs in.</p>
+</li>
+</ol>
+</div>
+<p class="para">A run that fails at any of these leaves what was installed
+        before as it was, and no directory it made.</p>
+<p class="para"><span id="appendix-building-install-script-indexterm-6" class="indexterm"></span>The scripts take a handful of requests. Behind a pipe
+        <code class="filename">install.sh</code> gets them as
+        <code class="literal">sh -s -- <var class="replaceable">options</var></code>;
+        <code class="filename">install.ps1</code>, which has no command line
+        when it is piped, reads them from the environment. Run as a
+        file each takes them as options:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 33%"><col style="width: 27%"><col style="width: 40%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Request</th>
+<th class="entry" scope="col"><code class="filename">install.sh</code></th>
+<th class="entry" scope="col"><code class="filename">install.ps1</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">a release by its name, not the newest</td>
+<td class="entry"><code class="option">--version</code>
+                <var class="replaceable">name</var></td>
+<td class="entry"><code class="literal">$env:DAZZLE_VERSION</code>,
+                <code class="option">-Version</code></td>
+</tr>
+<tr class="row"><td class="entry">another directory than
+                <code class="filename">.dazzle</code> under the home
+                directory</td>
+<td class="entry"><code class="option">--prefix</code>
+                <var class="replaceable">directory</var></td>
+<td class="entry"><code class="literal">$env:DAZZLE_PREFIX</code>,
+                <code class="option">-Prefix</code></td>
+</tr>
+<tr class="row"><td class="entry">an archive that lies in a directory of this
+                machine, with its checksum, or at another address</td>
+<td class="entry"><code class="option">--from</code>
+                <var class="replaceable">where</var></td>
+<td class="entry"><code class="literal">$env:DAZZLE_INSTALL_BASE</code>,
+                <code class="option">-From</code></td>
+</tr>
+<tr class="row"><td class="entry">take away what was installed</td>
+<td class="entry"><code class="option">--uninstall</code></td>
+<td class="entry"><code class="literal">$env:DAZZLE_UNINSTALL = '1'</code>,
+                <code class="option">-Uninstall</code></td>
+</tr>
+<tr class="row"><td class="entry">leave the search path alone</td>
+<td class="entry">(it always does)</td>
+<td class="entry"><code class="literal">$env:DAZZLE_NO_MODIFY_PATH = '1'</code>,
+                <code class="option">-NoPath</code></td>
+</tr>
+<tr class="row"><td class="entry">say these options, and do nothing</td>
+<td class="entry"><code class="option">--help</code></td>
+<td class="entry"><code class="literal">$env:DAZZLE_HELP = '1'</code>,
+                <code class="option">-Help</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><code class="filename">install.sh</code> reads the same variables as
+        well, so that a request may stand in the environment
+        there too. To renew an installation the line is typed again:
+        the newest release takes the place of the one that is there.
+        To go back, the older release is named. And</p>
+<pre class="screen">
+$ <kbd class="userinput">curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.sh | sh -s -- --uninstall</kbd>
+PS&#62; <kbd class="userinput">$env:DAZZLE_UNINSTALL = '1'; irm https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.ps1 | iex</kbd></pre>
+<p class="para"><span id="appendix-building-install-script-indexterm-7" class="indexterm"></span><span id="appendix-building-install-script-indexterm-8" class="indexterm"></span>removes the files the script laid out, the directory
+        <code class="filename">.dazzle</code> itself if nothing else is in it,
+        and the directory <code class="filename">.cache/dazzle</code>, where the
+        engine keeps the catalog it carries
+        (<a class="xref" href="command-line.html#command-line-catalogs">Section 33.7</a>). On Windows the entry
+        in the search path goes with it; on macOS and Linux the line in
+        the shell's file was written by you and is yours to take
+        out. An installation at another place, made with
+        <code class="option">--prefix</code>, is taken away with the same option
+        and the same directory, and then
+        <code class="filename">.cache/dazzle</code> stays, and the script says
+        so: that directory belongs to every dazzle of the user, not to
+        the one installation, and another may still need it.</p>
+</section>
+<section id="appendix-building-install-tried" class="section">
+<h3 class="title"><span class="label">D.1.3. </span>The script, tried without a release</h3>
+<p class="para"><span id="ix.appendix-building-install-tried.1" class="indexterm"></span>The examples of this book fetch nothing, so they cannot
+        install a release. They can try everything of
+        <code class="filename">install.sh</code> that happens after the fetching,
+        with the option <code class="option">--from</code> and an archive made on
+        the spot. Two small scripts set that up.
+        <code class="filename">at-home.sh</code> runs the installation script as
+        a user would whose home directory is the directory
+        <code class="filename">home</code> beside it, so that nothing of the
+        machine the examples run on is touched, and takes out of what
+        the script says the three things that differ from one machine
+        to the next:</p>
+<pre class="programlisting">
+<code># at-home.sh [options] -- install.sh as a user whose home directory is
+# ./home runs it, so that nothing of this machine's is touched; and what
+# differs from machine to machine is taken out of what the script says:
+# the directory all this happens in, the system's name, the version.
+HOME="$PWD/home" SHELL=/bin/sh sh install.sh "$@" 2&#62;&#38;1 | sed -E \
+  -e "s|$PWD/||g" \
+  -e 's/(darwin|linux)-(arm64|x86_64|aarch64)/SYSTEM/g' \
+  -e 's/version "[^"]*"/version "..."/'</code></pre>
+<p class="para">And <code class="filename">pack.sh</code> makes a stand-in for a
+        download: the engine that is on the search path, with
+        <code class="filename">xml.dcl</code> and a file
+        <code class="filename">VERSION</code>, laid out and named as the archive
+        of a release is, and its checksum beside it. It is no release.
+        The parser and the language server are missing from it, and so
+        are the other files.</p>
+<pre class="programlisting">
+<code># pack.sh &#60;directory&#62; -- a stand-in for a download: the engine on the PATH
+# and two files, laid out and named as an archive of a release is, with
+# its checksum beside it. Which system the archive must be named for is
+# asked of the installation script, which says what it found missing.
+set -e
+mkdir -p "$1"
+system="$(sh install.sh --from "$1" 2&#62;&#38;1 |
+  sed -n 's/.*no archive for \([^ ]*\) lies in.*/\1/p')"
+name="dazzle-2026-01-31-0123abc-$system"
+mkdir -p "packing/$name"
+cp "$(command -v dazzle)" "packing/$name/dazzle"
+cp xml.dcl "packing/$name/xml.dcl"
+echo "dazzle 0.0.0 2026-01-31 0123abc for $system" &#62; "packing/$name/VERSION"
+tar -czf "$1/$name.tar.gz" -C packing "$name"
+rm -r packing
+cd "$1"
+if command -v sha256sum &#62; /dev/null
+then sha256sum "$name.tar.gz"
+else shasum -a 256 "$name.tar.gz"
+fi &#62; "$name.tar.gz.sha256"</code></pre>
+<p class="para">Asked for help, the script says what it is and what it
+        takes, and does nothing. These are the lines about its
+        options:</p>
+<pre class="screen">
+$ <kbd class="userinput">sh install.sh --help</kbd>
+...
+Puts dazzle, onsgmls and dssslls of a release under ~/.dazzle and says the
+line that puts ~/.dazzle/bin on your PATH. Nothing is built, no password is
+asked for, nothing is written outside your home directory.
+
+  --version &#60;tag&#62;   that release (2026-12-24-0123abc), not the newest
+  --prefix &#60;dir&#62;    another directory than ~/.dazzle
+  --from &#60;where&#62;    take the archive from a directory of this machine, or
+                    from another address than GitHub's
+  --uninstall       remove what this script installed; without --prefix
+                    also ~/.cache/dazzle, the engine's catalog
+  --help            say this, and do nothing
+
+In the environment: DAZZLE_VERSION, DAZZLE_PREFIX, DAZZLE_INSTALL_BASE,
+DAZZLE_UNINSTALL=1.
+...</pre>
+<p class="para">The name behind <code class="option">--version</code> there is an
+        example of the form of one, no release. The script answers the
+        same way where it comes through a pipe, as it does from the
+        network; here the file stands in for the download, and three
+        of the lines are enough to see it:</p>
+<pre class="screen">
+$ <kbd class="userinput">cat install.sh | sh -s -- --help | sed -n 15,17p</kbd>
+  --uninstall       remove what this script installed; without --prefix
+                    also ~/.cache/dazzle, the engine's catalog
+  --help            say this, and do nothing</pre>
+<p class="para">An option it does not
+        know ends the run before anything is done:</p>
+<pre class="screen">
+$ <kbd class="userinput">sh install.sh --quiet</kbd>
+dazzle-install: error: no such option: --quiet (--version &#60;tag&#62;, --prefix &#60;dir&#62;, --from &#60;where&#62;, --uninstall)</pre>
+<p class="para">Handed a directory in which no archive lies, it says which
+        system it looked for. <code class="literal">SYSTEM</code> stands for the
+        name of that system here, by the doing of
+        <code class="filename">at-home.sh</code>, and it is this line
+        <code class="filename">pack.sh</code> reads the name from:</p>
+<pre class="screen">
+$ <kbd class="userinput">mkdir fetched; sh at-home.sh --from fetched</kbd>
+dazzle-install: error: no archive for SYSTEM lies in fetched</pre>
+<p class="para">With the archive made, the script installs it:</p>
+<pre class="screen">
+$ <kbd class="userinput">sh pack.sh fetched; sh at-home.sh --from fetched</kbd>
+dazzle-install: this release has no onsgmls
+dazzle-install: this release has no dssslls
+dazzle-install: installed dazzle into home/.dazzle/bin
+dazzle-install: "dazzle" version "..."
+dazzle-install: home/.dazzle/bin is not on your PATH. This line puts it there; add it to home/.profile:
+
+    export PATH="home/.dazzle/bin:$PATH"
+
+dazzle-install: the SGML declaration for XML lies at home/.dazzle/xml.dcl -- name it before an XML document:
+
+    dazzle -t pdf -o out.pdf -d style.dsl home/.dazzle/xml.dcl document.xml
+
+dazzle-install: to see that the engine is found: dazzle --help  (dazzle -v says its version and then reads a document)
+dazzle-install: to remove it all again: sh install.sh --uninstall  (or the line above with `| sh -s -- --uninstall`)</pre>
+<p class="para">The first two lines are said of every archive that lacks a
+        program, as one of a release from before the language server
+        was among them does. Then come what was installed, the version
+        in the engine's words, the line for the search path, here for a
+        shell that reads <code class="filename">.profile</code>, the place of
+        <code class="filename">xml.dcl</code>, the question by which one sees
+        that the shell finds the engine, and the way back. Where a line
+        says <code class="filename">home/.dazzle</code>, a real run says the
+        whole path of <code class="filename">.dazzle</code> in the home
+        directory. What lies there now:</p>
+<pre class="screen">
+$ <kbd class="userinput">find home -type f | sort</kbd>
+home/.dazzle/VERSION
+home/.dazzle/bin/dazzle
+home/.dazzle/xml.dcl</pre>
+<p class="para">An archive that is not the one its checksum was computed of
+        is not installed. The command adds a word to the end of the
+        archive and tries again; what was installed stays as it was,
+        and nothing of the failed run lies beside it:</p>
+<pre class="screen">
+$ <kbd class="userinput">for a in fetched/*.tar.gz; do echo more &#62;&#62; $a; done; sh at-home.sh --from fetched; find home -type f | sort</kbd>
+dazzle-install: error: the checksum of dazzle-2026-01-31-0123abc-SYSTEM.tar.gz is not the one published beside it: the download is damaged, or not what was released
+home/.dazzle/VERSION
+home/.dazzle/bin/dazzle
+home/.dazzle/xml.dcl</pre>
+<p class="para">Nor is an archive installed that has no checksum beside
+        it:</p>
+<pre class="screen">
+$ <kbd class="userinput">rm fetched/*.sha256; sh at-home.sh --from fetched</kbd>
+dazzle-install: error: no checksum beside dazzle-2026-01-31-0123abc-SYSTEM.tar.gz: it is not installed unchecked</pre>
+<p class="para">The download has done its work and is removed, and the
+        installation with it. Of the home directory nothing is left but
+        itself:</p>
+<pre class="screen">
+$ <kbd class="userinput">rm -r fetched; sh at-home.sh --uninstall; find home | sort</kbd>
+dazzle-install: removed home/.dazzle
+dazzle-install: if a line of your shell's profile puts home/.dazzle/bin on the PATH, take it out
+home</pre>
+<p class="para">The engine had not run on a stylesheet in that home
+        directory, so there was no <code class="filename">.cache/dazzle</code>
+        to remove; where there is one, the script says in a line of its
+        own that it removed it, or, for an installation at another
+        place, that it left it. Asked a second time it finds nothing
+        that is its own, and touches nothing:</p>
+<pre class="screen">
+$ <kbd class="userinput">sh at-home.sh --uninstall</kbd>
+dazzle-install: error: no dazzle is installed in home/.dazzle (there is no VERSION file of it there)</pre>
+<p class="para">What these commands do not try is the fetching, the six
+        real archives, and <code class="filename">install.ps1</code>. Those are
+        tried where a release is made: each archive is installed by the
+        script of its system, on a machine that has built nothing,
+        before the release is handed out
+        (<a class="xref" href="appendix-building.html#appendix-building-release-proof">Section D.6.1</a>).<span id="appendix-building-install-tried-indexterm-2" class="indexterm"></span></p>
+</section>
+<section id="appendix-building-install-checksum" class="section">
+<h3 class="title"><span class="label">D.1.4. </span>An archive fetched by hand</h3>
+<p class="para"><span id="appendix-building-install-checksum-indexterm-1" class="indexterm"></span><span id="appendix-building-install-checksum-indexterm-2" class="indexterm"></span>The page of a release offers every file for download, and
+        nothing obliges anyone to run a script. An archive is fetched
+        with the file of its checksum, and the two are held against
+        each other by the tool the system has for it:</p>
+<pre class="screen">
+$ <kbd class="userinput">shasum -a 256 -c dazzle-<var class="replaceable">day</var>-<var class="replaceable">commit</var>-darwin-arm64.tar.gz.sha256</kbd>
+$ <kbd class="userinput">sha256sum -c dazzle-<var class="replaceable">day</var>-<var class="replaceable">commit</var>-linux-x86_64.tar.gz.sha256</kbd>
+PS&#62; <kbd class="userinput">(Get-FileHash -Algorithm SHA256 dazzle-<var class="replaceable">day</var>-<var class="replaceable">commit</var>-windows-x86_64.zip).Hash</kbd></pre>
+<p class="para">The first two lines, for macOS and for Linux, read the
+        checksum from the file, which is written as those tools write
+        it: sixty-four digits, two blanks, the name of the archive.
+        They answer with the name and <code class="literal">OK</code>. The third
+        prints the digits, in capitals, to be compared with those in
+        the file. The file <code class="filename">SHA256SUMS</code> is written
+        the same way and serves for all the files of a release
+        together. These lines need a release and are not among the
+        recorded commands of this book.</p>
+<p class="para">What a checksum is good for should not be overrated. It
+        lies on the same server as the archive: it catches a download
+        that was damaged or cut short, and it would not catch a release
+        that was forged as a whole.</p>
+<p class="para">The archive is then unpacked anywhere and its programs are
+        put into a directory of the search path; or the directory it
+        was fetched into is handed to the script, which does the
+        rest:</p>
+<pre class="screen">
+$ <kbd class="userinput">sh install.sh --from ~/Downloads</kbd>
+PS&#62; <kbd class="userinput">powershell -ExecutionPolicy Bypass -File install.ps1 -From $env:USERPROFILE\Downloads</kbd></pre>
+<p class="para">The script is then a file too, fetched from the repository
+        like the archive; the second line is how a Windows that runs no
+        script from a file by itself is asked to run this one. Of
+        several archives for its system that lie in the directory, the
+        script takes the one with the latest name.</p>
+</section>
+<section id="appendix-building-install-unsigned" class="section">
+<h3 class="title"><span class="label">D.1.5. </span>Programs that nobody signed</h3>
+<p class="para"><span id="appendix-building-install-unsigned-indexterm-1" class="indexterm"></span><span id="appendix-building-install-unsigned-indexterm-2" class="indexterm"></span>The programs of a release are not signed. Apple has not
+        notarised them and no certificate that Windows knows stands
+        behind them; nobody but the repository vouches for what they
+        are. What that means in practice depends on how they reached
+        the machine.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A file fetched by <b class="command">curl</b> or by
+            PowerShell carries no mark of having come from the network.
+            The programs the two scripts install therefore start
+            without a question, on macOS and on Windows.</p>
+</li>
+<li class="listitem"><p class="para">A file downloaded with a browser carries that mark, and
+            so does everything unpacked from it. macOS then refuses to
+            open the programs, because their developer cannot be
+            verified, and Windows asks through its SmartScreen before it
+            starts one. Handed such an archive with
+            <code class="option">--from</code> or <code class="option">-From</code>, the
+            scripts take the mark off the files they unpack, and by hand
+            it is one command, <b class="command">xattr -dr com.apple.quarantine
+            <var class="replaceable">directory</var></b> on macOS and
+            <b class="command">Unblock-File</b> for each file in PowerShell.
+            Either way it is you who decide to trust the programs.</p>
+</li>
+<li class="listitem"><p class="para">Where Windows runs with Smart App Control switched on,
+            it starts no unsigned program at all, and no script changes
+            that. There the programs are built on the machine.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="appendix-building-install-scaly" class="section">
+<h3 class="title"><span class="label">D.1.6. </span>With the Scaly tools</h3>
+<p class="para"><span id="appendix-building-install-scaly-indexterm-1" class="indexterm"></span>For a system no archive is made for, and for whoever has
+        the Scaly tools anyway
+        (<a class="xref" href="appendix-building.html#appendix-building-need">Section D.2</a>), the tool fetches the
+        sources of a package, builds its program and installs it beside
+        <b class="command">scaly</b> on the search path:</p>
+<pre class="screen">
+$ <kbd class="userinput">scaly install github.com/rschleitzer/dazzle dazzle <var class="replaceable">version</var></kbd>
+$ <kbd class="userinput">scaly install github.com/rschleitzer/dazzle opensp <var class="replaceable">version</var></kbd></pre>
+<p class="para">The first line installs the program
+        <b class="command">dazzle</b>, the second the parser
+        <b class="command">onsgmls</b>. The versions are those of the
+        packages; the repository's own description names the current
+        ones. The language server is not published as a package: it
+        comes with a release, or out of a checkout. Nor does a package
+        bring <code class="filename">xml.dcl</code>, which is
+        <code class="filename">upstream/pubtext/xml.dcl</code> of the
+        repository. The two lines are given as the repository's
+        description has them, and were not run for this appendix.</p>
+</section>
+</section>
+<section id="appendix-building-need" class="section">
+<h2 class="title"><span class="label">D.2. </span>What is needed to build</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="appendix-building-need-indexterm-1" class="indexterm"></span><span id="appendix-building-need-indexterm-2" class="indexterm"></span><em class="emphasis">Scaly</em>, installed: the tool
+          <b class="command">scaly</b> with the compiler and the standard
+          library. On macOS and Linux
+          <b class="command">curl -fsSL https://scaly.io/install.sh | sh</b>
+          installs it, on Windows
+          <b class="command">irm https://scaly.io/install.ps1 | iex</b>;
+          <code class="uri">https://scaly.io/download/</code> has the details.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">git</em>, for the sources and for one
+          package the engine uses, the one that writes PDF files. The
+          compiler fetches that package the first time it is asked for,
+          so the first build needs the network.</p>
+</li>
+<li class="listitem"><p class="para">For the modules of a web page, a
+          <em class="emphasis">wasi-sdk</em>: its C compiler builds the few
+          pieces of C the programs use. And for the suites that run
+          those modules, <em class="emphasis">node</em>.</p>
+</li>
+</ul>
+</div>
+<p class="para">Nothing else: no C++ compiler, no make, no TeX.</p>
+</section>
+<section id="appendix-building-programs" class="section">
+<h2 class="title"><span class="label">D.3. </span>The three programs</h2>
+<p class="para"><span id="appendix-building-programs-indexterm-1" class="indexterm"></span>In a checkout of the sources, from its top directory:</p>
+<pre class="screen">
+$ <kbd class="userinput">ulimit -s 65520</kbd>
+$ <kbd class="userinput">scaly build packages/dazzle/$(tools/version.sh dazzle)/programs/dazzle.scaly --release -o dazzle</kbd>
+$ <kbd class="userinput">scaly build packages/opensp/$(tools/version.sh opensp)/programs/onsgmls.scaly --release -o onsgmls</kbd>
+$ <kbd class="userinput">scaly build packages/dssslls/$(tools/version.sh dssslls)/programs/dssslls.scaly --release -o dssslls</kbd></pre>
+<p class="para">The pieces of these lines:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The stack</dt>
+<dd class="listitem"><p class="para">Compiling the engine needs a stack of 64 megabytes,
+            which <b class="command">ulimit -s 65520</b> gives the shell and
+            what it starts, on macOS and Linux. Without it the compiler
+            fails in the package <code class="filename">dazzle</code>. On Windows
+            the compiler brings its own.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The packages</dt>
+<dd class="listitem"><p class="para">The sources are three packages under
+            <code class="filename">packages</code>: <code class="filename">opensp</code>,
+            the parser; <code class="filename">dazzle</code>, the engine with all
+            its backends; and <code class="filename">dssslls</code>, the language
+            server. Each has a directory for its version, and in it a
+            directory <code class="filename">programs</code> with the file a
+            program is built from. The engine uses the parser, and the
+            language server uses both: the engine is linked into it, so
+            that it knows of the language what the engine knows
+            (<a class="xref" href="language-server.html">Chapter 38, “Writing Stylesheets in an Editor”</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><b class="command">tools/version.sh</b></dt>
+<dd class="listitem"><p class="para">prints the version of a package that is being worked on,
+            the highest directory of that package. The scripts of the
+            repository all ask it, and none names a version.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option">--release</code></dt>
+<dd class="listitem"><p class="para">builds with optimisation. Without it the program is
+            built faster and runs several times slower; for trying a
+            change that is the right trade.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The package for PDF</dt>
+<dd class="listitem"><p class="para">is not in the repository. The compiler fetches it with
+            git into the directory of packages of the installation, once.
+            To work on it alongside, a checkout of it is linked in as
+            <code class="filename">packages/pdf</code>; the packages of the
+            repository come before fetched ones.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A program built this way carries what it needs: the prolog of
+      definitions and the catalog with the document types that read a
+      stylesheet are inside it, and it lays them into a directory
+      <code class="filename">.cache/dazzle</code> under the home directory the
+      first time it runs, since the parser reads them as files. It can
+      be copied anywhere and run from any directory.
+      <b class="command">dazzle -v</b> says the version of its
+      package, and no day and no commit: those are put in where a
+      release is built
+      (<a class="xref" href="appendix-building.html#appendix-building-release">Section D.6</a>).</p>
+<p class="para">The first thing to do with a new engine is a small run that
+      goes through the parser, the interpreter and a backend. The
+      directory of this appendix's examples has one,
+      <code class="filename">hello.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">;; A first run of a new build: the parser, the interpreter, a backend.
+(element hello
+  (make simple-page-sequence
+    (make paragraph
+      (process-children)
+      (literal ", and six times seven is "
+               (number-&#62;string (* 6 7))
+               "."))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d hello.dsl xml.dcl hello.xml</kbd>
+The engine was built, and six times seven is 42.</pre>
+<p class="para">and with the backend that sets pages, where the first five
+      characters of the file tell a PDF:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t pdf -o hello.pdf -d hello.dsl xml.dcl hello.xml &#38;&#38; head -c 5 hello.pdf</kbd>
+%PDF-</pre>
+<p class="para">The C++ original the programs were ported from is in the
+      directory <code class="filename">upstream</code>, and is built there by
+      its own script, <b class="command">./build.sh</b>, with a C++ compiler;
+      that was not tried for this appendix. Nothing of dazzle needs it; it is the reference the suites' expected results were
+      taken from (<a class="xref" href="appendix-heritage.html">Appendix E, “From Jade to dazzle”</a>).</p>
+</section>
+<section id="appendix-building-web" class="section">
+<h2 class="title"><span class="label">D.4. </span>The modules for a web page</h2>
+<p class="para"><span id="appendix-building-web-indexterm-1" class="indexterm"></span><span id="appendix-building-web-indexterm-2" class="indexterm"></span><a class="xref" href="browser.html">Chapter 39, “The Engine in a Web Page”</a> describes what the modules do. They
+      need no building either: a release has them as one archive,
+      <code class="filename">dazzle-<var class="replaceable">day</var>-<var class="replaceable">commit</var>-web.tar.gz</code>,
+      the same for every system, since a module of WebAssembly runs
+      wherever a browser or node does. It unpacks into a directory of
+      its own name that holds the files of the table below, and with
+      them <code class="filename">pages.mjs</code>, which draws pages on a
+      canvas (<a class="xref" href="browser.html#browser-drawing">Section 39.6</a>),
+      <code class="filename">xml.dcl</code>, a file
+      <code class="filename">VERSION</code>, the licence, and a
+      <code class="filename">README.md</code> with the lines by which a page
+      takes the engine in. That directory is served over HTTP as it is,
+      or its files are laid among those of a page.</p>
+<p class="para">From the sources the modules are built by one script, which
+      takes the program and a directory for the result:</p>
+<pre class="screen">
+$ <kbd class="userinput">ulimit -s 65520</kbd>
+$ <kbd class="userinput">web/build.sh dazzle <var class="replaceable">directory</var></kbd>
+$ <kbd class="userinput">web/build.sh dssslls <var class="replaceable">directory</var></kbd>
+$ <kbd class="userinput">web/build.sh onsgmls <var class="replaceable">directory</var></kbd></pre>
+<p class="para">The script finds the wasi-sdk in the variable
+      <code class="literal">WASI_SDK</code>, or takes the last directory
+      <code class="filename">wasi-sdk-*</code> under <code class="filename">opt</code> in
+      the home directory; without one it says so and ends with the
+      status 3. After the three lines the directory holds:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">File</th>
+<th class="entry" scope="col">What it is</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">dazzle.wasm</code>,
+              <code class="filename">onsgmls.wasm</code></td>
+<td class="entry">the two programs</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">engine.wasm</code>,
+              <code class="filename">engine.mjs</code></td>
+<td class="entry">the engine as a library, and the module that keeps
+              it</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">dssslls.wasm</code>,
+              <code class="filename">dssslls.mjs</code></td>
+<td class="entry">the language server as a library, and the module
+              that keeps it</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">wasi.mjs</code>,
+              <code class="filename">library.mjs</code></td>
+<td class="entry">what answers a program and a library in a page,
+              copied from the Scaly installation</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">run.mjs</code></td>
+<td class="entry">runs a program module on the command line, under
+              node, over the files of the disk</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">This is the directory the examples of
+      <a class="xref" href="browser.html">Chapter 39, “The Engine in a Web Page”</a> want as <code class="literal">DAZZLE_WEB</code>,
+      and the directory a release's archive unpacks into serves as
+      well.
+      The two pages that come with dazzle are built by scripts of their
+      own, <b class="command">web/onsgmls/build.sh</b> and
+      <b class="command">web/dazzle/build.sh</b>, each into the directory of
+      its page, which is then served over HTTP
+      (<a class="xref" href="browser.html#browser-pages-serving">Section 39.2.3</a>).</p>
+</section>
+<section id="appendix-building-editor" class="section">
+<h2 class="title"><span class="label">D.5. </span>The extension for an editor</h2>
+<p class="para"><span id="appendix-building-editor-indexterm-1" class="indexterm"></span>The language server is a program, and an editor that speaks
+      the Language Server Protocol starts it and talks to it over its
+      standard input and output. For Visual Studio Code the sources have
+      an extension that does this, in the directory
+      <code class="filename">editors/vscode</code>: a manifest, a grammar that
+      colours a stylesheet before the server has answered, and some
+      thirty lines that start the server.</p>
+<p class="para"><span id="appendix-building-editor-indexterm-2" class="indexterm"></span>A release has the extension as packages the editor installs,
+      one for each of the six systems, with that system's
+      <b class="command">dssslls</b> and <b class="command">dazzle</b> and the
+      file <code class="filename">xml.dcl</code> inside it:</p>
+<pre class="screen">
+$ <kbd class="userinput">code --install-extension dsssl-<var class="replaceable">version</var>-<var class="replaceable">target</var>.vsix</kbd></pre>
+<p class="para">The version is the extension's own. The target is the name
+      Visual Studio Code knows a system by, which is not always the
+      name the archive of the programs has:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">The archive of the programs</th>
+<th class="entry" scope="col">The package of the extension</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">-darwin-arm64.tar.gz</code></td>
+<td class="entry"><code class="filename">-darwin-arm64.vsix</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">-darwin-x86_64.tar.gz</code></td>
+<td class="entry"><code class="filename">-darwin-x64.vsix</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">-linux-x86_64.tar.gz</code></td>
+<td class="entry"><code class="filename">-linux-x64.vsix</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">-linux-aarch64.tar.gz</code></td>
+<td class="entry"><code class="filename">-linux-arm64.vsix</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">-windows-x86_64.zip</code></td>
+<td class="entry"><code class="filename">-win32-x64.vsix</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">-windows-arm64.zip</code></td>
+<td class="entry"><code class="filename">-win32-arm64.vsix</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">An extension installed from such a package starts the
+      programs it brought along, unless its settings name others, and
+      reads the <code class="filename">xml.dcl</code> it brought before a
+      document in XML where the folder of the workspace has none. It
+      needs no installation of dazzle beside it and fetches nothing
+      when it is first used: it works without the network, and it runs
+      nothing it did not come with. A seventh package,
+      <code class="filename">dsssl-<var class="replaceable">version</var>.vsix</code>
+      without a target, has no program in it and is for every other
+      system; it starts the <b class="command">dssslls</b> and the
+      <b class="command">dazzle</b> of the search path. The extension is
+      not in the editor's Marketplace: the page of a release is where
+      it comes from. For any other editor the server is the program
+      <b class="command">dssslls</b> of the archive
+      (<a class="xref" href="language-server.html#language-server-editors">Section 38.11</a>).</p>
+<p class="para">To work on the extension it is started from a checkout. It
+      then needs <b class="command">dssslls</b> and, for
+      checking and building from the editor, <b class="command">dazzle</b>:
+      on the search path, or named in its settings. It also needs the library
+      with which an extension speaks to a language server; the command
+      <b class="command">npm ci</b> in the directory of the extension
+      fetches it, eight packages in versions the extension pins. Then
+      the editor is started with the extension from the checkout, or a
+      package is made of it by hand:</p>
+<pre class="screen">
+$ <kbd class="userinput">code --extensionDevelopmentPath=$PWD/editors/vscode <var class="replaceable">directory</var></kbd>
+$ <kbd class="userinput">(cd editors/vscode &#38;&#38; npx @vscode/vsce package)</kbd></pre>
+<p class="para">The second line writes a file
+      <code class="filename">dsssl-<var class="replaceable">version</var>.vsix</code>
+      with no program in it, the seventh package of a release. None of
+      the lines of this section was run for this appendix, which was
+      written without fetching anything: the first needs a release and
+      the others <b class="command">npm</b>'s packages; they are as the
+      extension's own description gives them.
+      <a class="xref" href="language-server.html">Chapter 38, “Writing Stylesheets in an Editor”</a> says what the extension then
+      does.</p>
+</section>
+<section id="appendix-building-release" class="section">
+<h2 class="title"><span class="label">D.6. </span>How a release is made</h2>
+<p class="para"><span id="appendix-building-release-indexterm-1" class="indexterm"></span>What a release holds is made by four scripts in the directory
+      <code class="filename">tools</code> of the sources. Each runs on a
+      developer's machine exactly as it runs where the releases are
+      made, and each takes a directory for what it makes, by default
+      <code class="filename">dist</code>:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><b class="command">tools/release.sh</b></dt>
+<dd class="listitem"><p class="para">builds the archive of the three programs for the system
+            it runs on. It puts the day and the commit into the line the
+            engine says its version with, for the length of the build.
+            <b class="command">dazzle</b> and <b class="command">onsgmls</b>
+            are built twice: once so that they count what they do, then
+            run on a body of real work, the generators and documents of
+            the Scaly repository, and then again with what was counted,
+            so that the compiler knows which paths are the busy ones.
+            <b class="command">dssslls</b> is built once, optimised: an
+            editor waits for it by the key, not by the minute. Nothing
+            is packed that has not passed its checks. The engine built
+            this way must write the generated files of the Scaly
+            repository, which are kept there, byte for byte; the parser
+            must write for every document what the counting one wrote;
+            the language server must say what it knows of the language;
+            and the engine must pass its suites
+            (<a class="xref" href="appendix-building.html#appendix-building-tests">Section D.7</a>). Beside Scaly
+            the script needs the tool that merges such counts, of the
+            LLVM the compiler was built with. A machine that has no
+            such LLVM borrows: the script writes what it counted into a
+            directory on request (<code class="literal">RELEASE_PROFILES_OUT</code>),
+            and on another machine builds with the counts of such a
+            directory (<code class="literal">RELEASE_PROFILES</code>) and trains
+            nothing. The counts are taken before the compiler has chosen
+            a processor, so they fit another one in all but a few
+            functions; those are built without their counts, the script
+            says how many, and so does the file
+            <code class="filename">VERSION</code> of the archive. The checks are
+            the same either way.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><b class="command">tools/release-web.sh</b></dt>
+<dd class="listitem"><p class="para">builds the three programs for a web page into one
+            directory, as <a class="xref" href="appendix-building.html#appendix-building-web">Section D.4</a> did by
+            hand, adds the files that are not built, and packs it.
+            Before that the engine's module must set the first document
+            of this book under node to the very flow object tree the
+            first chapter shows, and the language server's module must
+            answer as a page asks it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><b class="command">tools/release-vsix.sh</b></dt>
+<dd class="listitem"><p class="para">makes the packages of the extension out of the archives
+            that lie in its directory: for each it finds, the package of
+            that system, with the two programs and
+            <code class="filename">xml.dcl</code> taken out of the archive; and
+            the one without a program. It builds nothing, and so one
+            machine makes the packages for all six systems.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><b class="command">tools/release-book.sh</b></dt>
+<dd class="listitem"><p class="para">sets this book, with the engine named by
+            <code class="literal">DAZZLE</code> or found on the search path. The
+            engine must end without an error, say none, and write a PDF
+            of no fewer pages than the script asks for. It says which
+            fonts the PDF was set in, since those are the fonts of the
+            machine. Setting the book is one more test of the engine
+            that was just built.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Of the four, the last was run for this appendix. The others
+      were not: the first fetches
+      what it trains on and takes some minutes, the second builds for
+      as long, the third fetches its packer. All of them are run where
+      a release is made.</p>
+<p class="para">That place is a workflow of the repository,
+      <code class="filename">.github/workflows/release.yml</code>, which is
+      started by hand and runs on machines of GitHub's. It has a job for
+      each thing a release holds: six that run
+      <b class="command">tools/release.sh</b>, one on a machine of each
+      system; one for the web page, one for the book, one for the
+      extension. The two for Linux build inside a container of the
+      oldest system the archive is promised for, since a program for
+      Linux runs with the C library it was built against and with newer
+      ones, and a step of their own then looks through the programs for
+      any symbol that asks for a newer library than that one, glibc
+      2.34. The job for the Mac with a processor of Intel's is the one
+      that borrows: no LLVM of the kind is to be had for that system,
+      and it builds with what the job for Apple silicon counted, after
+      which the same checks run there as everywhere. The modules for
+      a web page, the book and the packages of the extension are made
+      on Linux. The book is set by the engine of the archive for
+      Linux on x86-64, installed by <code class="filename">install.sh</code>,
+      in the Liberation fonts, which have the widths of the fonts the
+      stylesheets ask for; set on a Mac, its pages have that system's
+      fonts.</p>
+<section id="appendix-building-release-proof" class="section">
+<h3 class="title"><span class="label">D.6.1. </span>The proof</h3>
+<p class="para"><span id="appendix-building-release-proof-indexterm-1" class="indexterm"></span>A program that runs on the machine that built it has proved
+        little. So each of the six archives is tried once more, by a job
+        of its own, on a second machine of its system that has built
+        nothing. There is no Scaly there, and of the sources only the two
+        installation scripts, the directory of this book's first
+        chapter among the examples, and the test itself with what it
+        reads. The job first makes sure that no
+        <b class="command">dazzle</b> is on that machine already. Then one
+        program, <code class="filename">tests/release/proof.mjs</code>, run by
+        node, does what a reader does first, and more:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">It runs the installation script of the system,
+            <code class="filename">install.sh</code> or
+            <code class="filename">install.ps1</code>, with the archive's
+            directory as where to take it from and a scratch directory
+            as the home directory. The three programs,
+            <code class="filename">xml.dcl</code> and the other files must lie
+            under <code class="filename">.dazzle</code> there, and nothing of the
+            run beside them. On Windows the search path of the user
+            must name the directory; elsewhere the script must have
+            said the line.</p>
+</li>
+<li class="listitem"><p class="para">The engine, found by its name on the search path, must
+            say the version, the day and the commit that the archive's
+            file <code class="filename">VERSION</code> says.</p>
+</li>
+<li class="listitem"><p class="para">The commands of
+            <a class="xref" href="first-run.html">Chapter 1, “A First Run”</a> are run as the book prints them,
+            with the installed <code class="filename">xml.dcl</code> copied
+            beside the files, and every file written is held against
+            what the book shows: the flow object trees, the messages,
+            those of the three mistakes the chapter makes on purpose
+            among them. Of a PDF it is asked that it is one and has a
+            page. On Windows the lines end in two characters and the
+            engine may name itself with the extension of its file; both
+            are taken out before the comparison, and nothing else
+            is.</p>
+</li>
+<li class="listitem"><p class="para">The parser reads the first document.</p>
+</li>
+<li class="listitem"><p class="para">The language server says what it knows of the language
+            (<a class="xref" href="appendix-procedures.html#appendix-procedures-made">Section A.6</a>), and is then
+            started as an editor starts it and spoken to over its
+            standard input and output: it must find the three mistakes
+            of the chapter's faulty stylesheet at their places, none in
+            the good one, answer a question about a flow object class,
+            and run the engine on the document from there, to its
+            verdict and to a PDF.</p>
+</li>
+<li class="listitem"><p class="para">The server is tried with file names as Windows writes
+            them, and with texts whose lines end in two
+            characters.</p>
+</li>
+<li class="listitem"><p class="para">The installation script is asked for its help, as a
+            file and through a pipe, and must say its options and
+            install nothing. Then it installs a second time, at another
+            place, and takes that installation away again: the programs
+            of the first and the catalog the engine laid out for itself
+            must still be there.</p>
+</li>
+<li class="listitem"><p class="para">The installation script is run once more, to take
+            everything away. Nothing may be left, of the installation
+            or of what the engine kept for itself, and on Windows the
+            entry must be gone from the search path.</p>
+</li>
+</ol>
+</div>
+<p class="para">Only when every job has succeeded, the six proofs among
+        them, is anything handed out, and then everything at once: the
+        last job, which runs only where it was asked for when the
+        workflow was started, checks that all the files are there, each
+        with a checksum that fits it, writes
+        <code class="filename">SHA256SUMS</code>, and makes the release. It is
+        marked as unfinished while the files are being hung on it and
+        becomes the newest, the one the installation scripts find, when
+        the last is there.</p>
+<p class="para">One thing of this is worth knowing to whoever changes this
+        book. The directory of the first chapter's examples is run on
+        six systems, two of them Windows, and without a shell: a
+        command that is one of the three programs and plain words is
+        taken apart at its blanks and started. One that needs a shell,
+        for a pipe, a variable or a quoted blank, is passed over, and
+        the proof says its name; at least four must be started as they
+        stand, the first run of the chapter among them. What a command
+        there prints must not depend on the system.</p>
+</section>
+</section>
+<section id="appendix-building-tests" class="section">
+<h2 class="title"><span class="label">D.7. </span>The suites</h2>
+<p class="para"><span id="appendix-building-tests-indexterm-1" class="indexterm"></span>One script builds what it needs and runs every suite, and
+      prints a line for each:</p>
+<pre class="screen">
+$ <kbd class="userinput">tests/run.sh</kbd></pre>
+<p class="para">It needs the checkout and an installed Scaly, and it takes a
+      while: it builds every program in every form first. It is described
+      here from its text; of its suites, the two at the end of this
+      section were run for this appendix. A suite whose
+      tool is missing, the wasi-sdk, a node that starts, a Chrome, is
+      skipped and says so by name. The status is 0 when every suite
+      passed; the log of a suite that failed is kept, and the line of
+      that suite says where.</p>
+<p class="para">What the suites hold the programs against is, almost
+      everywhere, the C++ original. Its output for a large number of
+      documents and stylesheets was recorded once, and the files are in
+      the repository; the original itself is not run and need not be
+      built.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Suite</th>
+<th class="entry" scope="col">What it holds</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">sgml</code></td>
+<td class="entry">The parser: a corpus of SGML and XML documents, the
+              events and the exit code of each against the
+              original's.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">opensp</code>,
+              <code class="literal">cmscratch</code>,
+              <code class="literal">quiet</code></td>
+<td class="entry">The parser's own tests, written in Scaly; two
+              smaller gates of its memory and of its option
+              <code class="option">-s</code>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">dazzle-prims</code>,
+              <code class="literal">dazzle-engine</code>,
+              <code class="literal">dazzle-grove</code>,
+              <code class="literal">dazzle-flowobj</code></td>
+<td class="entry">The interpreter: the built-in procedures, the forms
+              and patterns, the grove, the flow object classes, each
+              against the original.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">dazzle-fot</code>,
+              <code class="literal">dazzle-rtf</code>,
+              <code class="literal">dazzle-tex</code>,
+              <code class="literal">dazzle-mif</code>,
+              <code class="literal">dazzle-html</code>,
+              <code class="literal">dazzle-cli</code>,
+              <code class="literal">dazzle-coding</code></td>
+<td class="entry">The backends the original has, byte for byte against
+              its output, and the encodings of everything a backend
+              writes.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">dazzle-pdf</code></td>
+<td class="entry">The backend the original does not have. Its expected
+              files are its own, looked at when they were frozen: PDF
+              files, and the page descriptions of the same
+              documents.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">dazzle-unit</code>,
+              <code class="literal">dazzle-framemark</code>,
+              <code class="literal">dazzle-specarena</code></td>
+<td class="entry">The engine's own tests, and two gates of its
+              memory.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">dazzle-wasm</code>,
+              <code class="literal">sgml-wasm</code></td>
+<td class="entry">The same expected files again, with the programs
+              built for a web page and run under the page's
+              host.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">dazzle-resident</code>,
+              <code class="literal">dazzle-session</code>,
+              <code class="literal">dazzle-origins</code></td>
+<td class="entry">The engine as a library: a hundred runs in one
+              instance and the memory they take; a document that is
+              edited, each key and each change against a run of the
+              whole; and every piece of text of a page against the
+              characters of the document it says it is.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">dssslls</code>,
+              <code class="literal">dssslls-wasm</code></td>
+<td class="entry">The language server, spoken to as an editor speaks
+              to it: what it knows against the engine, each of its
+              features, a hand that types, and no error where the
+              engine has none, on the stylesheets of this book's
+              examples among others.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">page</code>,
+              <code class="literal">dazzle-page</code></td>
+<td class="entry">The two pages in a Chrome without a window, used as
+              a reader uses them.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The suites of the engine and the corpus run with a setting of
+      the Scaly runtime that overwrites every piece of memory when it is
+      released, so that a mistake with memory shows at once and not by
+      chance.</p>
+<p class="para">A suite can be run alone, and given programs that are built
+      already. Two that take seconds, with what they said when this
+      appendix was written:</p>
+<pre class="screen">
+$ <kbd class="userinput">tests/sgml/run.sh ./onsgmls</kbd>
+380 of 380 models ESIS-identical
+$ <kbd class="userinput">DAZZLE_PREBUILT=./dazzle tests/dazzle/grove/run.sh</kbd>
+dazzle-grove: PASS</pre>
+</section>
+<section id="appendix-building-examples" class="section">
+<h2 class="title"><span class="label">D.8. </span>The examples of this book</h2>
+<p class="para"><span id="appendix-building-examples-indexterm-1" class="indexterm"></span>Every command this book shows, with what it printed and the
+      files it wrote, lies in the directory
+      <code class="filename">book/examples</code> of dazzle's sources, a
+      directory for each chapter. A script runs them all again and
+      compares:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE=./dazzle DSSSLLS=./dssslls DAZZLE_WEB=<var class="replaceable">directory</var> book/examples/run.sh</kbd></pre>
+<p class="para">It prints a line for each directory and, at the end, how many
+      commands it ran, <span class="quote">“all as the book shows them”</span>, or
+      that it failed. The variables say which programs are tried:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">DAZZLE</code></dt>
+<dd class="listitem"><p class="para">the engine; without the variable, the
+            <b class="command">dazzle</b> on the path.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">DSSSLLS</code></dt>
+<dd class="listitem"><p class="para">the language server; without it, the
+            <b class="command">dssslls</b> on the path, if there is
+            one.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">DAZZLE_WEB</code></dt>
+<dd class="listitem"><p class="para">the directory with the modules for a page
+            (<a class="xref" href="appendix-building.html#appendix-building-web">Section D.4</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">XML_DCL</code></dt>
+<dd class="listitem"><p class="para">the SGML declaration for XML; without it, the file
+            <code class="filename">upstream/pubtext/xml.dcl</code> of the
+            sources, which is the file a release installs.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Only the engine is required. A directory that needs more says
+      so in a file <code class="filename">needs</code>, a word a line:
+      <code class="literal">dssslls</code>, <code class="literal">node</code>,
+      <code class="literal">python3</code>, <code class="literal">web</code> for the
+      modules and node together, or <code class="literal">install</code> for the
+      installation script, which is <code class="filename">install.sh</code> of
+      the sources unless <code class="literal">INSTALL_SH</code> names another
+      and is then laid beside the files of the directory. Where a need
+      is not met the directory is skipped, and the last line names
+      it. Directories given as
+      arguments are the only ones run.</p>
+<section id="appendix-building-examples-directory" class="section">
+<h3 class="title"><span class="label">D.8.1. </span>A directory</h3>
+<p class="para"><span id="appendix-building-examples-directory-indexterm-1" class="indexterm"></span>A directory holds the files of its chapter's examples,
+        documents, stylesheets and whatever else, and for each command
+        a file <code class="filename"><var class="replaceable">name</var>.cmd</code>
+        with one command line as the book prints it. The script copies
+        the directory to a scratch place, lays
+        <code class="filename">xml.dcl</code> beside the files, puts the programs
+        on the path and runs each command there, in the order of their
+        names.</p>
+<p class="para">What the commands are expected to leave behind is in the
+        subdirectory <code class="filename">expected</code>:
+        <code class="filename"><var class="replaceable">name</var>.out</code> for
+        what a command wrote to its standard output,
+        <code class="filename"><var class="replaceable">name</var>.err</code> for its
+        standard error output, and every file a command wrote, at the
+        place it wrote it. No file means nothing was written. A PDF is
+        not compared, since it holds the fonts of the machine it was
+        set on; it must be there and begin as a PDF does.</p>
+<p class="para">When a directory differs, the script prints the difference:
+        the lines the book shows with a minus, the lines the engine now
+        gives with a plus. There are two reasons this can happen, and
+        they call for opposite reactions. Either the engine has a new
+        defect, and the difference is the report of it. Or the engine
+        was changed on purpose, and the book now says something that is
+        no longer true. Then</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE=./dazzle book/examples/run.sh --record <var class="replaceable">directory</var></kbd></pre>
+<p class="para">writes <code class="filename">expected</code> anew from what the
+        engine gives. That is for looking at with the differences of
+        the version control beside it, not for making a failure go
+        away: every changed line is a sentence of the book to read
+        again.</p>
+</section>
+<section id="appendix-building-examples-chapters" class="section">
+<h3 class="title"><span class="label">D.8.2. </span>From the examples to the chapters</h3>
+<p class="para"><span id="appendix-building-examples-chapters-indexterm-1" class="indexterm"></span>The chapters are not written with their listings in them. A
+        chapter is a template in <code class="filename">book/src</code>, and the
+        script <b class="command">book/tools/build.py</b> makes the file in
+        <code class="filename">book/chapters</code> from it by putting in, at
+        each mark, what the examples hold. A mark is a word and its
+        arguments between two pairs of at signs:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Mark</th>
+<th class="entry" scope="col">What is put in</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">file</code>
+                <var class="replaceable">path</var></td>
+<td class="entry">a file of the examples, whole</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">body</code>
+                <var class="replaceable">path</var></td>
+<td class="entry">a stylesheet without its first line</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">flines</code>
+                <var class="replaceable">path first last</var></td>
+<td class="entry">some lines of a file</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">sexp</code>
+                <var class="replaceable">path beginning</var></td>
+<td class="entry">the forms of a stylesheet that begin so, a blank
+                line between them; <code class="literal">sexp1</code> puts none
+                between</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">cmd</code>
+                <var class="replaceable">directory/name</var></td>
+<td class="entry">the command line of a
+                <code class="filename">.cmd</code> file</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">exp</code>
+                <var class="replaceable">directory/file</var></td>
+<td class="entry">a file of <code class="filename">expected</code>,
+                whole</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">lines</code>
+                <var class="replaceable">path first last</var></td>
+<td class="entry">some lines of a file of
+                <code class="filename">expected</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">bench</code>
+                <var class="replaceable">stylesheet</var></td>
+<td class="entry">the expressions of a workbench, each with the value
+                the engine reported for it</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">defs</code>
+                <var class="replaceable">stylesheet</var></td>
+<td class="entry">the definitions a workbench has before its
+                expressions</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">ref</code>
+                <var class="replaceable">table</var></td>
+<td class="entry">a table of the two appendices of reference, made
+                from what the engine says of the language</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">So a listing cannot drift from the file that was run, and
+        an output in the book is the output that was compared. A change
+        to an example is made in the example; a change to the text in
+        the template; then</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 book/tools/build.py <var class="replaceable">chapter</var></kbd></pre>
+<p class="para">writes the chapter again, or all of them without an
+        argument. The file in <code class="filename">book/chapters</code> is
+        never edited by hand.</p>
+<p class="para">The script does three more things on the way, so that
+        none of them is written by hand in a template. It lays the
+        index terms into the text: a term for every form, procedure,
+        class, characteristic and option in the sections that the table
+        <code class="filename">book/src/index.txt</code> names as explaining it,
+        for every term a chapter introduces, and for what that table
+        says a section or a paragraph is about. It numbers the lines of a listing that a message shown
+        in the same chapter names a line of. And it writes the tables
+        of the two appendices of reference
+        (<a class="xref" href="appendix-procedures.html#appendix-procedures-made">Section A.6</a>).</p>
+</section>
+<section id="appendix-building-book" class="section">
+<h3 class="title"><span class="label">D.8.3. </span>Setting the book</h3>
+<p class="para"><span id="appendix-building-book-indexterm-1" class="indexterm"></span>The book as a whole is the file
+        <code class="filename">book/dazzle-book.xml</code>, which takes in a file
+        for each chapter. It is DocBook, and it is set by the engine it
+        describes:</p>
+<pre class="screen">
+$ <kbd class="userinput">cd book</kbd>
+$ <kbd class="userinput">SP_ENCODING=utf-8 dazzle -t pdf -o dazzle-book.pdf -d style/dazzle-book.dsl docbook/xml.dcl dazzle-book.xml</kbd></pre>
+<p class="para"><span id="appendix-building-book-indexterm-2" class="indexterm"></span>What it is read and set with lies in
+        <code class="filename">book/docbook</code>: a document type for DocBook
+        5.2, the SGML declaration for XML, and DSSSL stylesheets for
+        DocBook written for dazzle. They are not dazzle's. They are a
+        copy of the outfit for DocBook that the editor dazy keeps, laid
+        there by a script of that project, and the file
+        <code class="filename">dazy.outfit</code> in the directory says of which
+        version and holds a checksum of every file. Nothing in that
+        directory is changed here; the file
+        <code class="filename">LICENSE</code> in it is the licence of the copy,
+        which is dazy's and not dazzle's. What the book wants otherwise
+        it says in a stylesheet of its own over the copy,
+        <code class="filename">book/style/dazzle-book.dsl</code>, in the way of
+        <a class="xref" href="organising.html#organising-use">Section 23.3</a>: a specification that uses the
+        other and defines four parameters again, for contents that stop
+        at the sections of a chapter, remarks and annotations that are
+        not printed, and a number at every line of a numbered
+        listing. It has a directory to
+        itself and does not lie beside the document, where a file named
+        <code class="filename">catalog</code> with an SGML declaration would
+        reach it too
+        (<a class="xref" href="command-line.html#command-line-catalogs-declaration">Section 33.7.2</a>).</p>
+<p class="para">The rest is as the stylesheets come. The pages before the
+        first chapter are counted in small Roman numerals and those of
+        the text from 1 through all the chapters
+        (<a class="xref" href="pages.html#pages-numbers">Section 18.2</a>). A listing is divided between
+        two pages only so that three of its lines or more stand at the
+        foot of the one and at the head of the other, and one of fewer
+        than six lines not at all; and a paragraph that ends with a
+        colon stays on the page of the listing, the list or the table
+        it announces (<a class="xref" href="paragraphs.html#paragraphs-keeps">Section 17.5</a>). That is why
+        a page here and there ends early. A line of a listing that is
+        longer than the page is wide is broken, with the sign ¬ at
+        the end of what was broken off and the rest two characters in
+        (<a class="xref" href="paragraphs.html#paragraphs-asis-wrap">Section 17.7</a>). The index stands in two
+        columns that end at one height on its last page
+        (<a class="xref" href="extensions.html#extensions-own-columns">Section 37.5.1</a>), and it names a page
+        once however often its term stands there
+        (<a class="xref" href="extensions.html#extensions-own-once">Section 37.5.5</a>).</p>
+<p class="para">The stylesheets make of the document what the reader of
+        this book has before them, with the means of this book's
+        chapters: the contents and the index out of the document by
+        modes and node lists, the numbers of the pages they name by
+        indirect sosofos, the footnotes by the extension class of
+        <a class="xref" href="extensions.html#extensions-footnotes">Section 37.6</a>, the numbered listings
+        as tables. Whoever wants to see a large stylesheet for this
+        engine at work can read them there.</p>
+<p class="para">The document is checked against its document type like any
+        document; a parser that validates, such as
+        <b class="command">xmllint</b> with <code class="option">--valid</code>, takes
+        the document type as it lies in the copy.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="appendix-messages.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Appendix C. Messages</span></a><a rel="next" class="next" href="appendix-heritage.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Appendix E. From Jade to dazzle</span></a></nav>
+</footer>
+</body>
+</html>

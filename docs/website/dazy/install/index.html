@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <title>Install dazy — dazy — scaly.io</title>
+    <meta name="description" content="Install dazy on macOS, Linux or Windows with one line: where it goes, what the installer checks, what it means that the programs are not signed, and how it is removed.">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+    <div class="top-in">
+        <a class="logo" href="../../"><img src="../../scaly-lizard.svg" width="32" height="32" alt=""><span class="logo-text">scaly<span class="logo-tld">.io</span></span></a>
+        <nav aria-label="dazy">
+            <a class="product" href="../">dazy</a>
+            <a href="../docbook/">DocBook</a>
+            <a href="../types/">Your document type</a>
+            <a href="../embed/">In your page</a>
+            <a href="../install/" aria-current="page">Install</a>
+            <a href="../book/">Book</a>
+            <span class="sep" aria-hidden="true"></span>
+            <a href="../../dazzle/">dazzle</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+<div class="container">
+    <h1>Install dazy.</h1>
+    <p class="lead">One line. It fetches the application for your system, built and ready to run, and puts it under one directory of yours. Nothing is built, and no administrator rights are asked for.</p>
+
+    <div class="install">
+        <div data-os="posix">
+            <p class="install-label">Install on <span data-os-name>macOS and Linux</span></p>
+            <div class="install-cmd">
+            <code class="install-text"><span class="prompt">$ </span>curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazy/main/install.sh | sh</code>
+            <button class="copy-btn" type="button" aria-label="Copy the install command" data-copy="curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazy/main/install.sh | sh"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+        </div>
+            <p class="install-label">Then</p>
+            <div class="install-cmd">
+            <code class="install-text"><span class="prompt">$ </span>mkdir mybook &amp;&amp; ~/.dazy/bin/dazy mybook</code>
+            <button class="copy-btn" type="button" aria-label="Copy the command" data-copy="mkdir mybook &amp;&amp; ~/.dazy/bin/dazy mybook"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+        </div>
+        </div>
+        <div data-os="windows">
+            <p class="install-label">Install on Windows, in PowerShell</p>
+            <div class="install-cmd">
+            <code class="install-text"><span class="prompt">&gt; </span>irm https://raw.githubusercontent.com/rschleitzer/dazy/main/install.ps1 | iex</code>
+            <button class="copy-btn" type="button" aria-label="Copy the install command for Windows" data-copy="irm https://raw.githubusercontent.com/rschleitzer/dazy/main/install.ps1 | iex"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+        </div>
+            <p class="install-label">Then</p>
+            <div class="install-cmd">
+            <code class="install-text"><span class="prompt">&gt; </span>mkdir mybook; &amp; "$env:USERPROFILE\.dazy\bin\dazy.cmd" mybook</code>
+            <button class="copy-btn" type="button" aria-label="Copy the command" data-copy="mkdir mybook; &amp; &quot;$env:USERPROFILE\.dazy\bin\dazy.cmd&quot; mybook"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+        </div>
+        </div>
+        <p class="foot"><code>dazy</code> says an address of your machine: open it in a browser, and the page offers to begin a book in the empty directory. <button type="button" class="linklike other-systems">The other systems</button></p>
+    </div>
+
+    <section aria-labelledby="systems">
+        <p class="section-label" id="systems">The systems</p>
+        <div class="scroll">
+        <table class="plain">
+            <tr><th>System</th><th>Archive of a release</th></tr>
+            <tr><td>macOS 13 and newer on Apple silicon</td><td><code>dazy-&lt;day&gt;-&lt;commit&gt;-darwin-arm64.tar.gz</code></td></tr>
+            <tr><td>macOS 13 and newer on Intel</td><td><code>…-darwin-x86_64.tar.gz</code></td></tr>
+            <tr><td>Linux on x86-64, glibc 2.34 and newer (RHEL 9, Debian 12, Ubuntu 22.04 …)</td><td><code>…-linux-x86_64.tar.gz</code></td></tr>
+            <tr><td>Linux on arm64, the same</td><td><code>…-linux-aarch64.tar.gz</code></td></tr>
+            <tr><td>Windows 10 and newer on x64</td><td><code>…-windows-x86_64.zip</code></td></tr>
+            <tr><td>Windows 11 on arm64</td><td><code>…-windows-arm64.zip</code></td></tr>
+        </table>
+        </div>
+        <p class="muted">Each is 3.1 to 3.3 MB. The programs for macOS are built for macOS 13 and run by the release's tests on macOS 26 and 15. Elsewhere dazy is built from its sources.</p>
+    </section>
+
+    <section aria-labelledby="does">
+        <p class="section-label" id="does">What the installer does</p>
+        <ul class="plain">
+            <li>It takes the archive for your system from the newest release, holds it against the checksum published beside it, and starts the program once to see that it runs here. Only then does it put it in the place of an older one.</li>
+            <li>Everything goes under <code>~/.dazy</code>, on Windows <code>%USERPROFILE%\.dazy</code>: <code>app/</code> is the archive as it unpacks (the program, the page with the editor and the engine, the outfit for DocBook, the licences), <code>bin/dazy</code> the command. <code>DAZY_PREFIX</code> names another place.</li>
+            <li>It writes nothing else. The line that puts <code>dazy</code> on your <code>PATH</code> it says, and does not write.</li>
+            <li>Run again, it takes a newer release. <code>dazy --version</code> says which one is installed, and <code>DAZY_VERSION=2026-12-24-b8eedf5</code> names one that is not the newest.</li>
+            <li>A release may be out for a while before the archive of one system is. The installer then says so and installs nothing: run it again later, or name the release before.</li>
+        </ul>
+    </section>
+
+    <section aria-labelledby="not">
+        <p class="section-label" id="not">What it does not do</p>
+        <ul class="plain not-here">
+            <li><strong>The programs are not signed.</strong> No certificate of Apple's or of Microsoft's says who built them. The checksum says only that an archive is the one the repository's release workflow published: it catches a damaged download, not a forged release.</li>
+            <li>Installed by the line above the program starts, because what <code>curl</code> and PowerShell fetch is not marked as come from the web. An archive fetched with a browser is marked: macOS refuses the program until the mark is taken off (<code>xattr -dr com.apple.quarantine &lt;directory&gt;</code>), and Windows shows “Windows protected your PC” before its first start.</li>
+            <li>On Windows and Linux the program is new. It is built, installed and run there by the release workflow: started at an empty directory, a book begun, a sentence typed and saved. It has not been lived with as on macOS.</li>
+            <li>On Linux, asking for a directory in the page needs <code>zenity</code> or <code>kdialog</code>. Without one a directory is named when <code>dazy</code> is started.</li>
+        </ul>
+    </section>
+
+    <section aria-labelledby="keeps">
+        <p class="section-label" id="keeps">What the program keeps, and how it goes again</p>
+        <ul class="plain">
+            <li>The directories opened last lie in <code>~/.config/dazy</code>, on Windows <code>%APPDATA%\dazy</code>. What a directory is set with lies in the directory itself, in <code>.dazy/settings.json</code>.</li>
+            <li>The pages are set with the fonts of the machine where it has the usual ones (Times New Roman, Arial, Courier New, or Liberation and DejaVu), else with the standard fonts of a PDF. The font files are read and never written.</li>
+            <li>To remove it:
+                <div data-os="posix" style="margin-top:8px"><div class="install-cmd">
+            <code class="install-text"><span class="prompt">$ </span>curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazy/main/install.sh | sh -s -- uninstall</code>
+            <button class="copy-btn" type="button" aria-label="Copy the command that removes dazy" data-copy="curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazy/main/install.sh | sh -s -- uninstall"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+        </div></div>
+                <div data-os="windows" style="margin-top:8px"><div class="install-cmd">
+            <code class="install-text"><span class="prompt">&gt; </span>$env:DAZY_UNINSTALL = '1'; irm https://raw.githubusercontent.com/rschleitzer/dazy/main/install.ps1 | iex</code>
+            <button class="copy-btn" type="button" aria-label="Copy the command that removes dazy" data-copy="$env:DAZY_UNINSTALL = &#x27;1&#x27;; irm https://raw.githubusercontent.com/rschleitzer/dazy/main/install.ps1 | iex"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+        </div></div>
+                <span class="muted">Or remove the directory. What the program kept for you in its configuration directory is said, not removed.</span></li>
+        </ul>
+    </section>
+
+    <section aria-labelledby="options">
+        <p class="section-label" id="options">Starting it</p>
+        <pre class="code"><code>dazy [--port n] [--fonts &lt;directory&gt;]... [--no-fonts]\n     [--dictionary &lt;language&gt;=&lt;path without .aff and .dic&gt;]...\n     [--hyphenation &lt;directory of patterns&gt;]...\n     [&lt;directory&gt; [document [stylesheet [declaration]]]]</code></pre>
+        <p>Started without a directory it shows what there is to open. Dictionaries are files in hunspell's format, and hyphenation patterns files as TeX has them; neither comes with dazy, because each has a licence of its own.</p>
+    </section>
+
+    <section aria-labelledby="hand">
+        <p class="section-label" id="hand">By hand, and from the sources</p>
+        <p>The archives hang on the <a href="https://github.com/rschleitzer/dazy/releases/latest">releases</a>, a <code>.sha256</code> beside each. Unpack the one of your system and start <code>dazy &lt;directory&gt;</code> in it. A release also holds the editor for a page of your own (<a href="../embed/">the web archive</a>) and The dazy Book as a PDF.</p>
+        <p>Whoever would rather not run a program built elsewhere builds it, with an installed <a href="../../download/">Scaly</a>, a wasi-sdk and python3:</p>
+        <pre class="code"><code>git clone https://github.com/rschleitzer/dazzle.git &amp;&amp; git clone https://github.com/rschleitzer/dazy.git\nln -s ../../dazzle/packages/opensp dazy/packages/opensp\ncd dazy &amp;&amp; app/build.sh &lt;dir&gt;          # then: &lt;dir&gt;/dazy &lt;directory&gt;</code></pre>
+    </section>
+</div>
+</main>
+
+<footer class="footer">
+    <a href="../../">scaly.io</a>
+    <a href="../">dazy</a>
+    <a href="../../dazzle/">dazzle</a>
+    <a href="https://github.com/rschleitzer/dazy">GitHub</a>
+    <span class="grow"></span>
+    <span>Made by Ralf Schleitzer</span>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

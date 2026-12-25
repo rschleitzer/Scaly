@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 12. What Is Not There – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-editing.html" title="Part I. Editing on the Page">
+<link rel="prev" href="indexing.html" title="Chapter 11. Indexing a Book">
+<link rel="next" href="part-docbook.html" title="Part II. Setting DocBook">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-editing.html">Part I. Editing on the Page</a></li><li><span aria-current="page">Chapter 12. What Is Not There</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="indexing.html" title="Chapter 11. Indexing a Book"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-docbook.html" title="Part II. Setting DocBook"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="limits" class="chapter">
+<h1 class="title"><span class="label">Chapter 12. </span>What Is Not There</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="limits.html#limits-design"><span class="label">12.1. </span>Absent Because of What the Editor Is</a></li>
+<li class="section"><a href="limits.html#limits-yet"><span class="label">12.2. </span>Not Built Yet</a><ol>
+<li class="section"><a href="limits.html#limits-yet-elements"><span class="label">12.2.1. </span>Elements</a></li>
+<li class="section"><a href="limits.html#limits-yet-caret"><span class="label">12.2.2. </span>Caret, Selection and Clipboard</a></li>
+<li class="section"><a href="limits.html#limits-yet-files"><span class="label">12.2.3. </span>Files</a></li>
+<li class="section"><a href="limits.html#limits-yet-words"><span class="label">12.2.4. </span>Words</a></li>
+<li class="section"><a href="limits.html#limits-yet-reader"><span class="label">12.2.5. </span>Reading the Screen</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para"><span id="ix.limits" class="indexterm"></span>An honest manual says where its subject ends. Some things are
+    absent from the editor because of what it is; others are simply not
+    built yet. This chapter collects both for the author, with a pointer
+    to where each was mentioned; <a class="xref" href="not-here.html">Appendix D</a> has the
+    complete list.</p>
+<section id="limits-design" class="section">
+<h2 class="title"><span class="label">12.1. </span>Absent Because of What the Editor Is</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Tags in the text</dt>
+<dd class="listitem"><p class="para"><span id="limits-design-indexterm-1" class="indexterm"></span>The page stays the page that prints. Elements are shown
+            by the path, by frames, by the tree, and by the two tags
+            written beside the caret when it stands between elements.
+            There is no view of the page with tags in it, and no view of
+            the XML to type into.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Formatting</dt>
+<dd class="listitem"><p class="para"><span id="limits-design-indexterm-2" class="indexterm"></span>The editor has no formatting of its own: no command for a
+            font, a size or a distance that is not an element or an
+            attribute of the document type. How an element looks is the
+            stylesheet's affair. What you choose in the editor is what a
+            piece of text <em class="emphasis">is</em>; the second part of
+            this book is about what the page makes of that.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">An invalid document</dt>
+<dd class="listitem"><p class="para">The document type decides after every step, and a command
+            that would break it is not carried out. You cannot leave a
+            document half right to repair it later.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Anything beyond your machine and the open directory</dt>
+<dd class="listitem"><p class="para"><span id="limits-design-indexterm-3" class="indexterm"></span>Nothing is uploaded or downloaded, the program answers
+            your own machine only, and of your texts it reaches only the
+            files of the directories you opened. It writes a new file only
+            where none lies, and it never deletes one.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="limits-yet" class="section">
+<h2 class="title"><span class="label">12.2. </span>Not Built Yet</h2>
+<section id="limits-yet-elements" class="section">
+<h3 class="title"><span class="label">12.2.1. </span>Elements</h3>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="limits-yet-elements-indexterm-1" class="indexterm"></span><span id="limits-yet-elements-indexterm-2" class="indexterm"></span>Pictures and equations are shown and can be removed as a
+            whole, but there is no command that places or changes a
+            figure or an equation.</p>
+</li>
+<li class="listitem"><p class="para">There is no command that gives a table, a note or a
+            figure its title. A footnote has no button either; it comes
+            from the catalogue and is edited at the foot of its page
+            (<a class="xref" href="blocks.html#blocks-footnotes">Section 7.8</a>).</p>
+</li>
+<li class="listitem"><p class="para">Tables have no spanning cells, no column widths, and no
+            selection across cells that is removed from each (<a class="xref" href="blocks.html#blocks-tables-not">Section 7.6.3</a>).</p>
+</li>
+<li class="listitem"><p class="para">What the catalogue brings in is the least the document
+            type demands, not what you would want: a row with one cell, a
+            section without a title (<a class="xref" href="elements.html#elements-catalogue-whole">Section 5.4.2</a>).</p>
+</li>
+<li class="listitem"><p class="para">Wrapping offers one element around a selection, not two:
+            no list with its items around paragraphs (<a class="xref" href="structure.html#structure-wrap">Section 6.8</a>).</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="limits-yet-caret" class="section">
+<h3 class="title"><span class="label">12.2.2. </span>Caret, Selection and Clipboard</h3>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A click on the page never puts the caret between
+            elements (<a class="xref" href="structure.html#structure-there">Section 6.2</a>).</p>
+</li>
+<li class="listitem"><p class="para">Elements are copied as their text; nothing pastes an
+            element with its tags, so there is no cut and paste of a
+            section (<a class="xref" href="caret.html#caret-clipboard">Section 3.8</a>).</p>
+</li>
+<li class="listitem"><p class="para">After following a link there is no way back to where the
+            caret was (<a class="xref" href="links.html#links-not">Section 8.5</a>).</p>
+</li>
+<li class="listitem"><p class="para">A step taken again behind a footnote leaves the caret
+            in the line that calls the footnote, not in the footnote's
+            text (<a class="xref" href="blocks.html#blocks-footnotes">Section 7.8</a>).</p>
+</li>
+<li class="listitem"><p class="para">In a window narrower than a page the pages are scaled to
+            fit, down to seven tenths; narrower still, or with the
+            structure beside them in a window of some 800 points, the
+            window rolls sideways a little.</p>
+</li>
+<li class="listitem"><p class="para">Two places whose text is set alike show the same caret
+            (<a class="xref" href="caret.html#caret-places">Section 3.3</a>).</p>
+</li>
+<li class="listitem"><p class="para">The tree takes no keys and does not show the
+            selection.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="limits-yet-files" class="section">
+<h3 class="title"><span class="label">12.2.3. </span>Files</h3>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Where a file was changed in the same lines in the editor
+            and on disk, the disk wins and your typing in those lines is
+            kept nowhere. And once a file of the document has been taken
+            in, earlier steps cannot be undone (<a class="xref" href="files.html#files-outside">Section 10.4</a>).</p>
+</li>
+<li class="listitem"><p class="para">A new element that holds text is written on one line
+            (<a class="xref" href="files.html#files-diff">Section 10.2</a>).</p>
+</li>
+<li class="listitem"><p class="para">Documents whose files cannot be kept are not saved at
+            all (<a class="xref" href="files.html#files-held">Section 10.2.1</a>).</p>
+</li>
+<li class="listitem"><p class="para">A Linux without <b class="command">zenity</b> or
+            <b class="command">kdialog</b> has no dialog for choosing a
+            directory,
+            a directory cannot be taken off the list of those opened
+            last, and the document and the stylesheet of a directory
+            cannot be changed from within a document (<a class="xref" href="start.html#start-switch">Section 2.6</a>, <a class="xref" href="start.html#start-settings">Section 2.7</a>).</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="limits-yet-words" class="section">
+<h3 class="title"><span class="label">12.2.4. </span>Words</h3>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">The spelling check knows no grammar (<a class="xref" href="find-spell.html#spell-not">Section 9.3.6</a>).</p>
+</li>
+<li class="listitem"><p class="para"><span id="limits-yet-words-indexterm-1" class="indexterm"></span>Words are parted at the end of a line only where the
+            program was given the patterns of their language, and
+            patterns that come to the machine while a page is open are
+            not seen by it (<a class="xref" href="parameters.html#parameters-hyphenation">Section 15.11</a>).</p>
+</li>
+<li class="listitem"><p class="para">An <code class="code">olink</code> is not followed, and an address
+            without its scheme is not recognised (<a class="xref" href="links.html#links-not">Section 8.5</a>).</p>
+</li>
+<li class="listitem"><p class="para">A book has one index, not several by kind, and the
+            index beside the pages is not seen together with the
+            structure (<a class="xref" href="indexing.html#indexing-not">Section 11.9</a>).</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="limits-yet-reader" class="section">
+<h3 class="title"><span class="label">12.2.5. </span>Reading the Screen</h3>
+<p class="para"><span id="limits-yet-reader-indexterm-1" class="indexterm"></span><span id="limits-yet-reader-indexterm-2" class="indexterm"></span>The pages are pictures, and a picture says nothing to a
+        program that reads the screen to its user. The editor therefore
+        says in text what the pages show: the paragraph the caret is in,
+        the pages as paragraphs, headings, lists and tables, and in words
+        what only the looks of the page tell, such as the place of the
+        caret between two elements. All of this is built, but no screen
+        reader has been used to test it yet.<span id="limits-yet-reader-indexterm-3" class="indexterm"></span></p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="indexing.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 11. Indexing a Book</span></a><a rel="next" class="next" href="part-docbook.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part II. Setting DocBook</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <title>Write a book in DocBook — dazy — scaly.io</title>
+    <meta name="description" content="DocBook books in dazy: install, start it at an empty directory, begin a book. The outfit for DocBook: a document type for DocBook 5.2.1, DSSSL stylesheets for PDF and for HTML with a search of the index, kept as a copy in the book.">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+    <div class="top-in">
+        <a class="logo" href="../../"><img src="../../scaly-lizard.svg" width="32" height="32" alt=""><span class="logo-text">scaly<span class="logo-tld">.io</span></span></a>
+        <nav aria-label="dazy">
+            <a class="product" href="../">dazy</a>
+            <a href="../docbook/" aria-current="page">DocBook</a>
+            <a href="../types/">Your document type</a>
+            <a href="../embed/">In your page</a>
+            <a href="../install/">Install</a>
+            <a href="../book/">Book</a>
+            <span class="sep" aria-hidden="true"></span>
+            <a href="../../dazzle/">dazzle</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+<div class="container">
+    <h1>Write a book in DocBook.</h1>
+    <p class="lead">dazy comes with what a DocBook document is read, set and edited with: a document type for DocBook 5.2.1, stylesheets written for a page that is edited, and the hints that make the bar of buttons. <strong>A book keeps its own copy of all of it, so the page that was edited stays the page that is printed.</strong></p>
+
+    <section aria-labelledby="first">
+        <p class="section-label" id="first">From nothing to a first sentence</p>
+        <ol class="steps">
+            <li>Install the application. Nothing is built, and nothing is written outside <code>.dazy</code> in your home directory.
+                <div data-os="posix" style="margin-top:8px"><div class="install-cmd">
+            <code class="install-text"><span class="prompt">$ </span>curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazy/main/install.sh | sh</code>
+            <button class="copy-btn" type="button" aria-label="Copy the install command" data-copy="curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazy/main/install.sh | sh"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+        </div></div>
+                <div data-os="windows" style="margin-top:8px"><div class="install-cmd">
+            <code class="install-text"><span class="prompt">&gt; </span>irm https://raw.githubusercontent.com/rschleitzer/dazy/main/install.ps1 | iex</code>
+            <button class="copy-btn" type="button" aria-label="Copy the install command for Windows" data-copy="irm https://raw.githubusercontent.com/rschleitzer/dazy/main/install.ps1 | iex"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+        </div></div>
+            </li>
+            <li>Start it at an empty directory. It says an address of your machine and keeps running; open the address in a browser.
+                <div data-os="posix" style="margin-top:8px"><div class="install-cmd">
+            <code class="install-text"><span class="prompt">$ </span>mkdir mybook &amp;&amp; ~/.dazy/bin/dazy mybook</code>
+            <button class="copy-btn" type="button" aria-label="Copy the command" data-copy="mkdir mybook &amp;&amp; ~/.dazy/bin/dazy mybook"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+        </div></div>
+                <div data-os="windows" style="margin-top:8px"><div class="install-cmd">
+            <code class="install-text"><span class="prompt">&gt; </span>mkdir mybook; &amp; "$env:USERPROFILE\.dazy\bin\dazy.cmd" mybook</code>
+            <button class="copy-btn" type="button" aria-label="Copy the command" data-copy="mkdir mybook; &amp; &quot;$env:USERPROFILE\.dazy\bin\dazy.cmd&quot; mybook"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+        </div></div>
+                <pre class="code"><code><span class="out">dazy: http://127.0.0.1:52117/</span></code></pre>
+            </li>
+            <li>The page finds the directory empty and offers <em>begin a book here</em>. It lays the outfit for DocBook into <code>docbook/</code> and makes <code>book.xml</code>: a book of one chapter of one paragraph, set, with the caret in its title. Type.</li>
+            <li><kbd>Ctrl</kbd>+<kbd>S</kbd> saves it, on a Mac <kbd>Cmd</kbd>+<kbd>S</kbd>. The button <em>PDF</em> writes <code>book.pdf</code> beside it, from the same text with the same stylesheet.</li>
+        </ol>
+        <p class="muted">The program listens on your machine alone and reaches nothing outside the directories you open. It runs until you stop it in its terminal. <a href="../install/">More about the installer</a> · <button type="button" class="linklike other-systems">The other systems</button></p>
+    </section>
+
+    <section aria-labelledby="page">
+        <p class="section-label" id="page">What the page gives an author</p>
+        <figure class="shot">
+            <img src="../img/app-book.png" width="1440" height="900" alt="The application with The dazy Book open. Over the page a bar of buttons: bold, italic, subscript, superscript, code, then DocBook's elements by name, keycap, literal, filename and more, a field for any element, sections, lists and a table. Under it the row book, part, chapter, section, para. On the left the structure as a tree with the files of the chapters named beside them. In the middle the first page of chapter 1.">
+            <figcaption>The dazy Book, open in dazy. Nothing in this window is a preview: the page in the middle is the page of the PDF.</figcaption>
+        </figure>
+        <ul class="plain">
+            <li><strong>A bar made from the document type.</strong> Bold, italic and code by their keys; the elements DocBook has for a file name, a key, a command; sections, lists, a table with its rows and columns, a reference to anything with an ID.</li>
+            <li><strong>The path.</strong> The row under the bar names the elements the caret is in. A click on one opens its card with its attributes, and <em>insert …</em> lists what the document takes at this place, each with a line that says when to take it.</li>
+            <li><strong>The structure.</strong> A tree beside the pages, level by level, with the places between elements. A chapter that is a file of its own says so; an element can become a file of its own, and a file can stop being one.</li>
+            <li><strong>Footnotes where they print.</strong> A footnote is typed into at the foot of its page. Links are followed, a text is found and replaced, and spelling is checked against the dictionaries you start the program with.</li>
+            <li><strong>Your files.</strong> What is saved is the files the book was read from, changed where you changed them. Another program may change them meanwhile: dazy takes that in, and says so.</li>
+        </ul>
+    </section>
+
+    <section aria-labelledby="outfit">
+        <p class="section-label" id="outfit">The outfit</p>
+        <h2>Everything a book needs, in the book's own directory</h2>
+        <p>What a DocBook document is read, set and edited with is an outfit, and a book keeps a copy of it. These are files that print with <a href="../../dazzle/">dazzle</a> alone; nothing of the editor is among them.</p>
+        <div class="scroll">
+        <table class="plain">
+            <tr><th>File</th><th>What it is</th></tr>
+            <tr><td><code>docbook/dazy.dtd</code></td><td>DocBook 5.2.1 as a DTD, held against the schema of DocBook 5.2.1: 412 elements</td></tr>
+            <tr><td><code>docbook/dsssl/</code></td><td>the dazy stylesheets for DocBook: <code>dazy.dsl</code>, a file for each subject, and a README that lists the parameters</td></tr>
+            <tr><td><code>docbook/xml.dcl</code>, <code>catalog</code></td><td>the SGML declaration for XML, and the catalogue that names the document type</td></tr>
+            <tr><td><code>docbook/docbook.ed</code></td><td>the hints for whoever edits: tips for the elements, and what is bold, a list, a heading</td></tr>
+            <tr><td><code>docbook/dazy.outfit</code></td><td>the stamp: the version of the outfit, the day, and the SHA-256 of every file</td></tr>
+        </table>
+        </div>
+        <p>With a copy, a book is set in a terminal as it is set in the editor:</p>
+        <div class="install-cmd">
+            <code class="install-text"><span class="prompt">$ </span>SP_ENCODING=utf-8 dazzle -t pdf -o book.pdf -d docbook/dsssl/dazy.dsl docbook/xml.dcl book.xml</code>
+            <button class="copy-btn" type="button" aria-label="Copy the command" data-copy="SP_ENCODING=utf-8 dazzle -t pdf -o book.pdf -d docbook/dsssl/dazy.dsl docbook/xml.dcl book.xml"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+        </div>
+        <ul class="plain" style="margin-top:16px">
+            <li>By its stamp a copy is known to be unchanged. A newer outfit is written in its place only then, and only when you ask: the application says in its bar that there is one, with a button that takes it and one that says <em>not now</em>.</li>
+            <li>A copy you changed is left as it is, and the files that differ are named. What a book wants otherwise belongs in a stylesheet of its own over the copy's.</li>
+            <li>Without the application, a script of the repository lays the outfit into a directory: <code>python3 docbook/outfit.py &lt;directory&gt;</code>.</li>
+        </ul>
+    </section>
+
+    <section aria-labelledby="sheets">
+        <p class="section-label" id="sheets">The stylesheets</p>
+        <h2>Written for this engine, and for a page that is typed into</h2>
+        <p>They set a book, an article, or any element by itself: title pages, contents with their pages, lists of figures and tables, chapters and sections numbered, cross references that say what they refer to, footnotes at the foot of their page, admonitions, CALS and HTML tables, listings with numbered lines and callouts, pictures, MathML, a glossary, a bibliography, and an index made of the index terms of the text, in two columns. In the PDF: links, and the outline. The words the stylesheets write are English or German, by <code>xml:lang</code>.</p>
+        <div class="facts" style="margin-top:18px">
+            <div class="fact"><b>412</b><span>elements, each with a rule of its own. Nothing the document type takes is refused.</span></div>
+            <div class="fact"><b>185</b><span>parameters. 142 of the 157 of the DocBook DSSSL Stylesheets 1.79 are among them, under their names.</span></div>
+            <div class="fact"><b>0.17 s</b><span>for a book of 130 pages, where the engine takes 0.43 s with the stylesheets of 1.79.</span></div>
+        </div>
+        <p class="facts-note">6,800 lines with two languages, where 1.79 has 21,600 without its 38. The book <a href="../book/parameters.html">lists every parameter</a>.</p>
+
+        <h3>A stylesheet of the book's own</h3>
+        <p>A book says what it wants otherwise in a few lines over the copy: a parameter, a procedure, or a rule said again.</p>
+        <pre class="code"><code>&lt;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" [
+&lt;!ENTITY dazy.dsl SYSTEM "docbook/dsssl/dazy.dsl" CDATA DSSSL&gt;
+]&gt;
+&lt;style-sheet&gt;
+&lt;style-specification use="dazy"&gt;
+&lt;style-specification-body&gt;
+
+(define %bf-size% 11pt)          ; a parameter
+(define %two-side% #t)
+(define %toc-section-depth% 1)
+
+&lt;/style-specification-body&gt;
+&lt;/style-specification&gt;
+&lt;external-specification id="dazy" document="dazy.dsl"&gt;
+&lt;/style-sheet&gt;</code></pre>
+
+        <h3>The stylesheet beside its pages</h3>
+        <p>The application shows the files of the stylesheet beside the pages they set, with a language server for DSSSL in the page: what is wrong is said as it is typed, names are completed, <kbd>F12</kbd> goes to where a name is defined, <kbd>F2</kbd> gives it another name in every file. When the hand has rested for 0.7 s the pages follow. <em>its rules</em> says which rule set the part of the page the caret is in, and <em>on the pages</em> marks what a rule set.</p>
+        <figure class="shot">
+            <img src="../img/app-stylesheet.png" width="1440" height="900" loading="lazy" alt="The application with the stylesheet of The dazy Book beside its pages. On the right the text of dazy-book.dsl in colours: comments, definitions of parameters, a rule for the element keycap that makes a sequence. Left of it a page of chapter 1, scaled to fit, and the structure of the book.">
+            <figcaption>The book's own stylesheet beside the pages it sets. A change on the right is a change of the pages on the left.</figcaption>
+        </figure>
+    </section>
+
+    <section aria-labelledby="web">
+        <p class="section-label" id="web">Print and web from one source</p>
+        <h2>The same book as pages for a browser</h2>
+        <p>A second stylesheet of the outfit, <code>html.dsl</code>, makes of the document a directory of pages: HTML5, one style sheet, and no script a page needs to be read. The numbers, the labels, the contents, what a reference says and the order of the index are worked out by the same files that set the PDF.</p>
+        <pre class="code"><code>mkdir site &amp;&amp; cd site\nSP_ENCODING=utf-8 dazzle -t sgml-html -d ../docbook/dsssl/html.dsl ../docbook/xml.dcl ../book.xml</code></pre>
+        <ul class="plain">
+            <li><strong>A page for each part, chapter and appendix</strong>, named by the <code>xml:id</code> of its element, so an address stays what it is while the text elsewhere changes. Every address in the pages is relative: they are read from a file system and under any path of a server.</li>
+            <li><strong>The index as a page</strong>, filed exactly as the printed one is, each place a link to the term itself.</li>
+            <li><strong>A box on every page that searches that index as you type.</strong> An entry whose word begins with what was typed comes first; capitals and marks on letters are not told apart; <code>show</code> finds <code>%show-indexterms%</code>. It works from a file system, where a page may fetch nothing. Without scripts the box is a link to the index.</li>
+            <li><strong>Light or dark as the reader's system is</strong>, one column on a narrow screen, rules for paper, and nothing fetched from anywhere.</li>
+        </ul>
+        <figure class="shot">
+            <img class="only-light" src="../img/book-search-light.png" width="1100" height="700" loading="lazy" alt="A chapter of The dazy Book as a web page. In the box at its head the word “show” is typed, and under it stand the entries of the index that match: the parameters %show-annotations%, %show-comments%, %show-indexterms% in a typewriter face, each with the section it is explained in, then entries in which a word begins with “show”.">
+            <img class="only-dark" src="../img/book-search-dark.png" width="1100" height="700" loading="lazy" alt="The same page on a dark screen: the entries of the index that match “show”, under the box they were typed into.">
+            <figcaption><a href="../book/parameters.html">A chapter of The dazy Book</a> as these stylesheets write it, with four letters typed into its search. The two books on this site are set this way.</figcaption>
+        </figure>
+        <p class="muted">Not here, in HTML: a search of the whole text, colours for the words of a listing, pages in more than one directory. Pictures are named where the document names them and not copied beside the pages.</p>
+        <!-- until the release after 2026-12-24: the stylesheets for HTML came on 2026-12-25, with version 8 of the outfit -->
+        <p class="muted">The stylesheets for HTML are version 8 of the outfit, one day newer than the release of 2026-12-24. Until the next release they come from the repository: <code>python3 docbook/outfit.py &lt;directory&gt;</code> in a checkout of dazy lays the outfit with them, and they want a dazzle of 2026-12-25 or newer, which knows the output option <code>-t sgml-html</code>.</p>
+    </section>
+
+    <section aria-labelledby="index">
+        <p class="section-label" id="index">The index</p>
+        <h2>Made while you write, and looked at as it will be filed</h2>
+        <p>An index is made of the index terms in the text, and the stylesheets leave a term out of the page. The application has three things for whoever writes them.</p>
+        <ul class="plain">
+            <li><strong><em>terms</em> shows the index terms where they stand</strong>, small and in a colour of their own, and hides them again. It is a switch of the screen: no stylesheet is written, and the PDF is as the stylesheet says.</li>
+            <li><strong><em>index this</em> makes a term at the word</strong>, or a range over what is selected. While a part is typed the card offers the entries the book already has, each with the number of its places, so the same thing is not indexed under a third spelling.</li>
+            <li><strong>A panel shows the index as it will be filed.</strong> A line leads to its places, and the panel says what is to look at: a line with too many places, a secondary alone, entries alike, a <em>see</em> that leads nowhere.</li>
+            <li>A click on a page number of the index on the pages lands at that place of the text. And a name that is marked up in its term, a parameter or a key, is set as the text sets it: in print, on the index page, and in what the search shows.</li>
+        </ul>
+        <figure class="shot">
+            <img src="../img/app-index.png" width="1440" height="900" loading="lazy" alt="The application with the index of The dazy Book beside its pages. On the left a field for the first letters of an entry, the count of terms, lines and places, a mark that says 37 are to look at, and the entries in their order, parameters in a typewriter face and keys as keys, each with the number of its places. On the page three index terms stand in colour before the paragraph they are about. A line under the bar says that dazy has a newer outfit, with the buttons take version 8 and not now.">
+            <figcaption>The index of The dazy Book as it will be filed, beside its pages, with <em>terms</em> switched on: three terms stand in colour before their paragraph. The line over the pages is the outfit's: this copy is version 7, and dazy has version 8.</figcaption>
+        </figure>
+        <!-- until the release after 2026-12-24 -->
+        <p class="muted">This, too, came the day after the release of 2026-12-24 and is in the repository until the next one. A script says the same measures of an index in a terminal: <code>tools/index.py</code>.</p>
+    </section>
+
+    <section aria-labelledby="not">
+        <p class="section-label" id="not">Not here</p>
+        <ul class="plain not-here">
+            <li>Floats: a figure stands where it is written. Margins that change sides on a page printed on both. A table taken from one column to the next.</li>
+            <li><code>olink</code> is not resolved, and of the named styles of <code>xrefstyle</code> only <code>select:</code> and <code>template:</code> are read.</li>
+            <li>The index knows the Latin alphabet with its marks. A term in another script is filed behind it.</li>
+            <li>MathML is set and not edited on the page: a formula comes and goes as a whole.</li>
+            <li>Words are parted only where you lay pattern files beside the engine. None comes with dazy: each language's patterns are somebody's work under a licence of their own.</li>
+            <li>No command places a figure or an equation, sets the width of a column, or makes cells span.</li>
+        </ul>
+        <p class="muted" style="margin-top:14px">In the book: <a href="../book/outfit.html">The Outfit for DocBook</a>, <a href="../book/pages.html">how the pages are made</a>, <a href="../book/adapting.html">a stylesheet of one's own</a>.</p>
+    </section>
+</div>
+</main>
+
+<footer class="footer">
+    <a href="../../">scaly.io</a>
+    <a href="../">dazy</a>
+    <a href="../../dazzle/">dazzle</a>
+    <a href="https://github.com/rschleitzer/dazy">GitHub</a>
+    <span class="grow"></span>
+    <span>Made by Ralf Schleitzer</span>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

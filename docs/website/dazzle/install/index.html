@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <title>Install dazzle — dazzle — scaly.io</title>
+    <meta name="description" content="Install dazzle on macOS, Linux or Windows with one line: the three programs of a release, where they go, what the installer checks, what it means that they are not signed, and how they are removed.">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+    <div class="top-in">
+        <a class="logo" href="../../"><img src="../../scaly-lizard.svg" width="32" height="32" alt=""><span class="logo-text">scaly<span class="logo-tld">.io</span></span></a>
+        <nav aria-label="dazzle">
+            <a class="product" href="../">dazzle</a>
+            <a href="../dsssl/">DSSSL</a>
+            <a href="../vscode/">In an editor</a>
+            <a href="../web/">In your page</a>
+            <a href="../install/" aria-current="page">Install</a>
+            <a href="../book/">Book</a>
+            <span class="sep" aria-hidden="true"></span>
+            <a href="../../dazy/">dazy</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+<div class="container">
+    <h1>Install dazzle.</h1>
+    <p class="lead">One line. It fetches the three programs of a release, built and ready to run, and puts them under one directory of yours: the engine <code>dazzle</code>, the parser <code>onsgmls</code>, and <code>dssslls</code>, the language server.</p>
+
+    <div class="install">
+        <div data-os="posix">
+            <p class="install-label">Install on <span data-os-name>macOS and Linux</span></p>
+            <div class="install-cmd">
+            <code class="install-text"><span class="prompt">$ </span>curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.sh | sh</code>
+            <button class="copy-btn" type="button" aria-label="Copy the install command" data-copy="curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.sh | sh"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+        </div>
+            <p class="install-label">Then</p>
+            <div class="install-cmd">
+            <code class="install-text"><span class="prompt">$ </span>export PATH="$HOME/.dazzle/bin:$PATH" &amp;&amp; dazzle --help</code>
+            <button class="copy-btn" type="button" aria-label="Copy the command" data-copy="export PATH=&quot;$HOME/.dazzle/bin:$PATH&quot; &amp;&amp; dazzle --help"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+        </div>
+        </div>
+        <div data-os="windows">
+            <p class="install-label">Install on Windows, in PowerShell</p>
+            <div class="install-cmd">
+            <code class="install-text"><span class="prompt">&gt; </span>irm https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.ps1 | iex</code>
+            <button class="copy-btn" type="button" aria-label="Copy the install command for Windows" data-copy="irm https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.ps1 | iex"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+        </div>
+            <p class="install-label">Then</p>
+            <div class="install-cmd">
+            <code class="install-text"><span class="prompt">&gt; </span>dazzle --help</code>
+            <button class="copy-btn" type="button" aria-label="Copy the command" data-copy="dazzle --help"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+        </div>
+        </div>
+        <p class="foot">On macOS and Linux the script says the line that puts the programs on your <code>PATH</code> and leaves your shell's files alone. On Windows it adds the directory to your own <code>PATH</code>, not the machine's: open a new terminal. <button type="button" class="linklike other-systems">The other systems</button></p>
+    </div>
+
+    <section aria-labelledby="systems">
+        <p class="section-label" id="systems">The systems</p>
+        <div class="scroll">
+        <table class="plain">
+            <tr><th>System</th><th>Archive of a release</th></tr>
+            <tr><td>macOS 26 on Apple silicon</td><td><code>dazzle-&lt;day&gt;-&lt;commit&gt;-darwin-arm64.tar.gz</code></td></tr>
+            <tr><td>macOS 15 and newer on Intel</td><td><code>…-darwin-x86_64.tar.gz</code></td></tr>
+            <tr><td>Linux on x86-64, glibc 2.34 and newer (RHEL 9, Debian 12, Ubuntu 22.04 …)</td><td><code>…-linux-x86_64.tar.gz</code></td></tr>
+            <tr><td>Linux on arm64, the same</td><td><code>…-linux-aarch64.tar.gz</code></td></tr>
+            <tr><td>Windows 10 and newer on x64</td><td><code>…-windows-x86_64.zip</code></td></tr>
+            <tr><td>Windows 11 on arm64</td><td><code>…-windows-arm64.zip</code></td></tr>
+        </table>
+        </div>
+        <p class="muted">Each is 3.1 to 3.5 MB.</p>
+    </section>
+
+    <section aria-labelledby="does">
+        <p class="section-label" id="does">What the installer does</p>
+        <ul class="plain">
+            <li>It takes the archive of the newest release for the machine it runs on, holds it against the SHA-256 published beside it, and starts the engine once to see that it runs here. Only then does it lay the files out. A run that fails leaves what was installed before as it was.</li>
+            <li>It asks for no password and no administrator rights and writes nothing outside your home directory. The download itself is unpacked inside <code>.dazzle</code>.</li>
+        </ul>
+        <pre class="code"><code>~/.dazzle/bin/dazzle  onsgmls  dssslls     <span class="c">the programs</span>\n~/.dazzle/xml.dcl                          <span class="c">the SGML declaration for XML</span>\n~/.dazzle/dsssl/                           <span class="c">the catalog and the DTDs that read a stylesheet</span>\n~/.dazzle/LICENSE  VERSION  README.txt</code></pre>
+        <p class="muted">On Windows: <code>%USERPROFILE%\.dazzle</code>.</p>
+        <div class="scroll">
+        <table class="plain">
+            <tr><th></th><th>macOS, Linux (behind <code>sh -s --</code>)</th><th>Windows (in the environment)</th></tr>
+            <tr><td>a release by its name</td><td><code>--version 2026-12-24-6b066de</code></td><td><code>$env:DAZZLE_VERSION</code></td></tr>
+            <tr><td>another directory</td><td><code>--prefix &lt;dir&gt;</code></td><td><code>$env:DAZZLE_PREFIX</code></td></tr>
+            <tr><td>an archive you fetched yourself</td><td><code>--from &lt;dir&gt;</code></td><td><code>$env:DAZZLE_INSTALL_BASE</code></td></tr>
+            <tr><td>take it all away again</td><td><code>--uninstall</code></td><td><code>$env:DAZZLE_UNINSTALL = '1'</code></td></tr>
+            <tr><td>say the options, and do nothing</td><td><code>--help</code></td><td><code>$env:DAZZLE_HELP = '1'</code></td></tr>
+        </table>
+        </div>
+    </section>
+
+    <section aria-labelledby="not">
+        <p class="section-label" id="not">What it does not do</p>
+        <ul class="plain not-here">
+            <li><strong>The programs are not signed.</strong> Nobody but the repository vouches for them: no Apple notarisation, no certificate Windows knows. The checksum lies on the same server as the archive: it catches a damaged download, not a forged release.</li>
+            <li>A file fetched by <code>curl</code> or by PowerShell carries no mark of having come from the network, so the installed programs start without a question. An archive downloaded with a browser carries that mark: macOS then refuses the programs, and Windows asks through SmartScreen. Handed such an archive with <code>--from</code>, the script takes the mark off the files it unpacks, which is you deciding to trust them.</li>
+            <li>Where Windows runs with Smart App Control on, it starts no unsigned program at all, and no script changes that: build the programs there.</li>
+        </ul>
+    </section>
+
+    <section aria-labelledby="gone">
+        <p class="section-label" id="gone">Gone again</p>
+        <div data-os="posix"><div class="install-cmd">
+            <code class="install-text"><span class="prompt">$ </span>curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.sh | sh -s -- --uninstall</code>
+            <button class="copy-btn" type="button" aria-label="Copy the command that removes dazzle" data-copy="curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.sh | sh -s -- --uninstall"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+        </div></div>
+        <div data-os="windows"><div class="install-cmd">
+            <code class="install-text"><span class="prompt">&gt; </span>$env:DAZZLE_UNINSTALL = '1'; irm https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.ps1 | iex</code>
+            <button class="copy-btn" type="button" aria-label="Copy the command that removes dazzle" data-copy="$env:DAZZLE_UNINSTALL = &#x27;1&#x27;; irm https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.ps1 | iex"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+        </div></div>
+        <p class="muted" style="margin-top:10px">It removes the files the script laid out, the directory if nothing else is in it, and <code>~/.cache/dazzle</code>, where the engine keeps the catalog it carries. On Windows the entry in your <code>PATH</code> as well.</p>
+    </section>
+
+    <section aria-labelledby="more">
+        <p class="section-label" id="more">What else a release holds</p>
+        <ul class="plain">
+            <li><code>dsssl-&lt;version&gt;-&lt;target&gt;.vsix</code>: the <a href="../vscode/">extension for Visual Studio Code</a>, with the language server and the engine of one system in it.</li>
+            <li><code>dazzle-&lt;day&gt;-&lt;commit&gt;-web.tar.gz</code>: the programs as WebAssembly, with the modules that keep them <a href="../web/">in a web page</a>.</li>
+            <li><code>dazzle-book-&lt;day&gt;-&lt;commit&gt;.pdf</code>: <a href="../book/">The dazzle Book</a>, set by the engine of that release.</li>
+            <li><code>SHA256SUMS</code> over all of it. Nothing is published unless every archive was proved on a second machine of its system, with the installation script and the archive alone.</li>
+        </ul>
+    </section>
+
+    <section aria-labelledby="scaly">
+        <p class="section-label" id="scaly">With Scaly, and from the sources</p>
+        <p>For a system no archive is made for, with <a href="../../download/">Scaly installed</a> and <code>git</code> at hand:</p>
+        <pre class="code"><code>scaly install github.com/rschleitzer/dazzle dazzle 0.1.2     <span class="c"># the program dazzle</span>\nscaly install github.com/rschleitzer/dazzle opensp 0.1.0     <span class="c"># the program onsgmls</span></code></pre>
+        <p>It fetches the package and what it uses, builds its program and puts it beside <code>scaly</code> on the <code>PATH</code>. From a checkout, the three programs are three lines of <code>scaly build</code>: the <a href="https://github.com/rschleitzer/dazzle#build">README</a> has them.</p>
+    </section>
+</div>
+</main>
+
+<footer class="footer">
+    <a href="../../">scaly.io</a>
+    <a href="../">dazzle</a>
+    <a href="../../dazy/">dazy</a>
+    <a href="https://github.com/rschleitzer/dazzle">GitHub</a>
+    <span class="grow"></span>
+    <span>Made by Ralf Schleitzer</span>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

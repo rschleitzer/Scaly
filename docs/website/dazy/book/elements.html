@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5. The Path, the Cards and the Catalogue – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-editing.html" title="Part I. Editing on the Page">
+<link rel="prev" href="inline.html" title="Chapter 4. Marks and Elements in a Line">
+<link rel="next" href="structure.html" title="Chapter 6. The Structure: Between Elements, and the Tree">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-editing.html">Part I. Editing on the Page</a></li><li><span aria-current="page">Chapter 5. The Path, the Cards and the Catalogue</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="inline.html" title="Chapter 4. Marks and Elements in a Line"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="structure.html" title="Chapter 6. The Structure: Between Elements, and the Tree"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="elements" class="chapter">
+<h1 class="title"><span class="label">Chapter 5. </span>The Path, the Cards and the Catalogue</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="elements.html#elements-path"><span class="label">5.1. </span>The Path</a></li>
+<li class="section"><a href="elements.html#elements-frames"><span class="label">5.2. </span>Frames</a></li>
+<li class="section"><a href="elements.html#elements-card"><span class="label">5.3. </span>The Card of an Element</a><ol>
+<li class="section"><a href="elements.html#elements-attributes"><span class="label">5.3.1. </span>Attributes</a></li>
+<li class="section"><a href="elements.html#elements-pointer"><span class="label">5.3.2. </span>The Card Where the Pointer Is</a></li>
+</ol>
+</li>
+<li class="section"><a href="elements.html#elements-catalogue"><span class="label">5.4. </span>The Catalogue</a><ol>
+<li class="section"><a href="elements.html#elements-catalogue-choose"><span class="label">5.4.1. </span>Choosing</a></li>
+<li class="section"><a href="elements.html#elements-catalogue-whole"><span class="label">5.4.2. </span>What Comes In</a></li>
+<li class="section"><a href="elements.html#elements-tips"><span class="label">5.4.3. </span>Tips</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para">The page shows no tags, so the elements have to be seen another
+    way. This chapter is about the row of names under the bar: how it
+    shows where an element lies, how the card of an element shows and
+    changes its attributes, and how the catalogue brings in any element the
+    document takes.</p>
+<section id="elements-path" class="section">
+<h2 class="title"><span class="label">5.1. </span>The Path</h2>
+<p class="para"><span id="elements-path-indexterm-1" class="indexterm"></span>Under the bar stands a row of names, the
+      <dfn class="firstterm">path</dfn>. It names the elements the caret is in,
+      from the document element at the left down to the innermost at the
+      right:</p>
+<pre class="screen">
+book › chapter › section › itemizedlist › listitem › para › filename</pre>
+<p class="para">The row follows the caret with every key and every click. It is
+      the quickest answer to the question <span class="quote">“where am I?”</span>, and
+      in a few cases the only one, because two places can look the same on
+      the page (<a class="xref" href="caret.html#caret-places">Section 3.3</a>).</p>
+<p class="para">When exactly one element is all that is selected, for example the
+      <code class="code">filename</code> you have just laid over a word, the row names
+      that element too, behind the ones it is in. Its card is then one
+      click away.</p>
+<p class="para">Where the document type has a line of advice for an element, the
+      name shows it when the pointer rests on it.</p>
+</section>
+<section id="elements-frames" class="section">
+<h2 class="title"><span class="label">5.2. </span>Frames</h2>
+<p class="para"><span id="elements-frames-indexterm-1" class="indexterm"></span>Move the pointer over a name in the path. A frame appears on the
+      pages around what that element takes there:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">for an element that has lines to itself (a paragraph, a list
+          item, a row of a table, a section) a box around its lines, on
+          every page it reaches;</p>
+</li>
+<li class="listitem"><p class="para">for an element within a line a box on every line it is
+          in;</p>
+</li>
+<li class="listitem"><p class="para">for a reference, what the stylesheet wrote in its
+          place.</p>
+</li>
+</ul>
+</div>
+<p class="para">The frame takes no room; the page under it is the page that
+      prints. Move the pointer along the path from right to left and you
+      see the paragraph, the item, the list, the section and the chapter
+      light up in turn. The rows of the tree at the left do the same
+      (<a class="xref" href="structure.html#structure-tree">Section 6.9</a>).</p>
+</section>
+<section id="elements-card" class="section">
+<h2 class="title"><span class="label">5.3. </span>The Card of an Element</h2>
+<p class="para"><span id="elements-card-indexterm-1" class="indexterm"></span>Click a name in the path. A card opens under it, and the frame
+      of the element stays on the page while the card is open. From top to
+      bottom the card holds:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The name and its tip</dt>
+<dd class="listitem"><p class="para">The name of the element and, where the document type has
+            one, a line that says what the element is for.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Its attributes</dt>
+<dd class="listitem"><p class="para">See <a class="xref" href="elements.html#elements-attributes">Section 5.3.1</a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guibutton">insert before …</span> and <span class="guibutton">insert
+          behind …</span></dt>
+<dd class="listitem"><p class="para">The catalogue of the place before the element and of the
+            place behind it: what the document takes there (<a class="xref" href="elements.html#elements-catalogue">Section 5.4</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guibutton">wrap in …</span> and
+          <span class="guibutton">unwrap</span></dt>
+<dd class="listitem"><p class="para"><span id="elements-card-indexterm-2" class="indexterm"></span>An element laid around this one, and the tags of this one
+            taken away (<a class="xref" href="structure.html#structure-wrap">Section 6.8</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Its file</dt>
+<dd class="listitem"><p class="para">For an element that is a file of its own, or could be
+            one: the name of the file and the commands that make and end
+            one (<a class="xref" href="files.html#files-modules">Section 10.3</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The card opened from the path leaves the keyboard in the text:
+      you go on typing and moving the caret while it is open, and a click
+      into one of its fields takes the keys there.
+      <kbd class="keycap">Escape</kbd>, a second click on the name or a click
+      elsewhere closes it and gives the keys back to the text. A card
+      also closes when the caret leaves its element.</p>
+<section id="elements-attributes" class="section">
+<h3 class="title"><span class="label">5.3.1. </span>Attributes</h3>
+<p class="para"><span id="elements-attributes-indexterm-1" class="indexterm"></span>Under the heading <span class="guilabel">attributes</span> the card
+        shows a field for each attribute that matters at the
+        moment:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">those the element has;</p>
+</li>
+<li class="listitem"><p class="para">those the document type says it must have;</p>
+</li>
+<li class="listitem"><p class="para">those the document uses on other elements of the same
+            name.</p>
+</li>
+</ul>
+</div>
+<p class="para">Every other attribute the element is declared to have is in
+        the list <span class="guilabel">an attribute …</span> below the fields.
+        Choose one there, and it gets a field. DocBook declares some
+        twenty attributes on every element; you see the two or three your
+        document works with.</p>
+<p class="para">A field is what the declaration of the attribute makes
+        it:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">An attribute that takes one of a fixed set of values is a
+            list of those values. For example, <code class="code">numeration</code> of
+            an <code class="code">orderedlist</code> offers
+            <code class="literal">arabic</code>, <code class="literal">loweralpha</code> and
+            the others, each with a short explanation where the document
+            type gives one.</p>
+</li>
+<li class="listitem"><p class="para">An attribute that refers to an ID, like the
+            <code class="code">linkend</code> of an <code class="code">xref</code>, is a list of the
+            IDs the document has.</p>
+</li>
+<li class="listitem"><p class="para">An attribute that takes any text is a text field. It
+            offers the values this attribute already has elsewhere in the
+            document, the most frequent first. That is how an
+            <code class="code">emphasis</code> is made strong: click
+            <span class="guibutton">emphasis</span> in the path and choose
+            <code class="literal">strong</code> for its <code class="code">role</code> among the
+            roles the document knows.</p>
+</li>
+<li class="listitem"><p class="para">An attribute whose value the document type fixes is shown
+            and cannot be changed.</p>
+</li>
+</ul>
+</div>
+<p class="para">A value is taken when you leave the field or press
+        <kbd class="keycap">Enter</kbd>. Clearing a field removes the attribute.
+        The document type decides here as everywhere: if a value is not
+        accepted (a second element with the same <code class="code">xml:id</code>, a
+        required attribute removed) the field goes back to what it was and
+        the card says <samp class="computeroutput">the document does not take that
+        for</samp> and the name of the attribute.</p>
+<p class="para">An attribute changed is one thing to undo, like any other
+        command.</p>
+</section>
+<section id="elements-pointer" class="section">
+<h3 class="title"><span class="label">5.3.2. </span>The Card Where the Pointer Is</h3>
+<p class="para"><span id="elements-pointer-indexterm-1" class="indexterm"></span>You need not go up to the path. Click on the page with the
+        other button of the pointer. The caret goes there, and the card of
+        the innermost element at that point opens right at the pointer,
+        with the keyboard in the first of its attributes, or in the list
+        <span class="guilabel">an attribute …</span> where it shows none yet. On a
+        <code class="code">link</code> with an address, for instance, you click with
+        the other button, type the new address, and press
+        <kbd class="keycap">Enter</kbd>.</p>
+<p class="para">From the keyboard, the menu key or
+        <kbd class="keycap">Shift</kbd>+<kbd class="keycap">F10</kbd> opens the same card at
+        the caret.</p>
+<p class="para">This is the same card the path opens, with three small
+        differences. It opens for the innermost element only; for one
+        further out, use the path. It takes the keyboard at once, which
+        the card of the path does not. And on a word that is marked as
+        misspelled the other button opens the menu of that word first,
+        which has a line that leads on to the card of the element
+        (<a class="xref" href="find-spell.html#spell-menu">Section 9.3.4</a>). Neither card closes when you take
+        a value; close it with <kbd class="keycap">Escape</kbd> or a click
+        elsewhere.</p>
+</section>
+</section>
+<section id="elements-catalogue" class="section">
+<h2 class="title"><span class="label">5.4. </span>The Catalogue</h2>
+<p class="para"><span id="elements-catalogue-indexterm-1" class="indexterm"></span>The bar offers the elements the document already uses in its
+      text. The <dfn class="firstterm">catalogue</dfn> offers everything: every
+      element the document type allows at a given place, and only those.
+      It is not a list somebody wrote for DocBook. The editor asks the
+      content model of the DTD, the same that decides over every key, what
+      can stand at this place with what stands before and behind it.</p>
+<p class="para">The button <span class="guibutton">insert …</span> at the end of the
+      path opens the catalogue of the caret. With the caret in a paragraph
+      of a section it has three parts:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span class="guilabel">at the caret</span></dt>
+<dd class="listitem"><p class="para">What can stand in the text at the caret: the elements of
+            a line, such as <code class="code">emphasis</code>, <code class="code">quote</code> or
+            <code class="code">xref</code>, and, since a paragraph of DocBook may hold
+            them, lists, notes and listings in the middle of the
+            paragraph.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guilabel">before para</span></dt>
+<dd class="listitem"><p class="para">What can stand before the paragraph the caret is
+            in.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guilabel">behind para</span></dt>
+<dd class="listitem"><p class="para">What can stand behind it: another paragraph, a list, a
+            <code class="code">note</code>, a <code class="code">programlisting</code>, a
+            table.</p>
+</dd>
+</div>
+</dl>
+</div>
+<section id="elements-catalogue-choose" class="section">
+<h3 class="title"><span class="label">5.4.1. </span>Choosing</h3>
+<p class="para"><span id="elements-catalogue-choose-indexterm-1" class="indexterm"></span>The catalogue opens with the keyboard in a field at its top.
+        Type a few letters of a name and the lists shrink to the names
+        that contain them. One name is marked: the best of what is left.
+        A name that <em class="emphasis">is</em> what you typed goes before
+        names that begin with it, and those before names that merely
+        contain it, so <kbd class="userinput">title</kbd> marks
+        <code class="code">title</code> and not <code class="code">subtitle</code>.</p>
+<p class="para"><kbd class="keycap">Enter</kbd> takes the marked name.
+        <kbd class="keycap">Down</kbd> and <kbd class="keycap">Up</kbd> mark another. A
+        click on any name takes that one. <kbd class="keycap">Escape</kbd> closes
+        the catalogue without taking anything.</p>
+<p class="para">For example, to put a note behind the paragraph you are in:
+        click <span class="guibutton">insert …</span>, type
+        <kbd class="userinput">note</kbd>, and look where the name stands. It
+        appears three times: under <span class="guilabel">at the caret</span>,
+        where it is marked, under <span class="guilabel">before para</span> and
+        under <span class="guilabel">behind para</span>. <kbd class="keycap">Enter</kbd>
+        would take the marked one and lay the note into the middle of the
+        paragraph. Click the name under <span class="guilabel">behind para</span>,
+        or go there with <kbd class="keycap">Down</kbd> and then press
+        <kbd class="keycap">Enter</kbd>.</p>
+</section>
+<section id="elements-catalogue-whole" class="section">
+<h3 class="title"><span class="label">5.4.2. </span>What Comes In</h3>
+<p class="para"><span id="elements-catalogue-whole-indexterm-1" class="indexterm"></span><span id="elements-catalogue-whole-indexterm-2" class="indexterm"></span>An element chosen from the catalogue comes in
+        <em class="emphasis">whole</em>: with the least it must hold to be
+        valid, and the caret in the first place of it where text can
+        stand. A <code class="code">note</code> comes in with an empty paragraph, the
+        caret in that paragraph, and you start typing at once. Where a
+        content model leaves a choice, the editor takes the plain
+        paragraph.</p>
+<p class="para">The least is what the DTD demands, and sometimes less than
+        you want. A table row comes in with one cell. A
+        <code class="code">section</code> taken from the catalogue comes in with its
+        title and nothing under it, the caret in the title. For lists, sections and tables the second row of the bar has
+        commands that know better (<a class="xref" href="blocks.html">Chapter 7</a>).</p>
+<p class="para">Under <span class="guilabel">at the caret</span>, an element that
+        takes text behaves like a button of the bar: it is laid over the
+        selection, or comes in empty and waits for what you type.</p>
+<p class="para"><span id="elements-catalogue-whole-indexterm-3" class="indexterm"></span>An element that must have an attribute asks for it first, in
+        the same card: an <code class="code">xref</code> for its <code class="code">linkend</code>,
+        with the document's IDs to choose from. Fill it in and press
+        <span class="guibutton">insert</span>.</p>
+<p class="para">A few names in the catalogue are grey. The document takes them
+        at this place, but the editor cannot make them, because something
+        they must hold must in turn have an attribute that nobody has
+        given. In a document type whose <code class="code">figure</code> must
+        hold a picture, and whose picture must name its file, the figure
+        is such a name. With DocBook's document type there are
+        three, in a paragraph and between paragraphs alike:
+        <code class="code">calloutlist</code>, <code class="code">programlistingco</code> and
+        <code class="code">screenco</code>.</p>
+</section>
+<section id="elements-tips" class="section">
+<h3 class="title"><span class="label">5.4.3. </span>Tips</h3>
+<p class="para"><span id="elements-tips-indexterm-1" class="indexterm"></span>Knowing that the document takes <code class="code">note</code>,
+        <code class="code">tip</code>, <code class="code">important</code>, <code class="code">caution</code> and
+        <code class="code">warning</code> at a place does not tell you which one to
+        take. A document type can say that itself, in a line for each
+        element, and for DocBook the application brings such lines along,
+        for some hundred elements and for the attributes an author sets,
+        each saying when an element is the right one and not its
+        neighbour. For
+        <code class="code">note</code>:</p>
+<pre class="screen">
+Something beside the matter that the reader may pass over; what he must not miss is important, what may do harm warning</pre>
+<p class="para">You meet these tips in five places:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">on a button of the bar and on a name in the path, when the
+            pointer rests there;</p>
+</li>
+<li class="listitem"><p class="para">in a catalogue, on a line under the names, for the name
+            that is marked or under the pointer. The line stays in sight
+            while a long list scrolls;</p>
+</li>
+<li class="listitem"><p class="para">in the list of the field <span class="guilabel">element
+            …</span>, beside each name;</p>
+</li>
+<li class="listitem"><p class="para">in the card of an element, under its name;</p>
+</li>
+<li class="listitem"><p class="para">beside an attribute, and beside each value an attribute
+            can take.</p>
+</li>
+</ul>
+</div>
+<p class="para">A tip may depend on where the element stands. The
+        <code class="code">title</code> of a <code class="code">figure</code> is described as the
+        caption of the figure, a <code class="code">listitem</code> in a
+        <code class="code">varlistentry</code> as what is said of the term.</p>
+<p class="para">Whoever maintains a document type writes these lines; <a class="xref" href="hints.html">Chapter 19</a> says how.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="inline.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 4. Marks and Elements in a Line</span></a><a rel="next" class="next" href="structure.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 6. The Structure: Between Elements, and the Tree</span></a></nav>
+</footer>
+</body>
+</html>

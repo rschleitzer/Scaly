@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appendix D. What Is Not Here – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="index.html" title="The dazy Book">
+<link rel="prev" href="program.html" title="Appendix C. The Local Program">
+<link rel="next" href="index-index.html" title="Index">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page appendix">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><span aria-current="page">Appendix D. What Is Not Here</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="program.html" title="Appendix C. The Local Program"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The dazy Book"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="index-index.html" title="Index"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="not-here" class="appendix">
+<h1 class="title"><span class="label">Appendix D. </span>What Is Not Here</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="not-here.html#not-here-editing"><span class="label">D.1. </span>Editing</a></li>
+<li class="section"><a href="not-here.html#not-here-docbook"><span class="label">D.2. </span>DocBook</a></li>
+<li class="section"><a href="not-here.html#not-here-setting"><span class="label">D.3. </span>Setting and Speed</a></li>
+<li class="section"><a href="not-here.html#not-here-files"><span class="label">D.4. </span>Files, Fonts and the Program</a></li>
+<li class="section"><a href="not-here.html#not-here-type"><span class="label">D.5. </span>Hints, Handles and Stylesheets</a></li>
+<li class="section"><a href="not-here.html#not-here-sheets"><span class="label">D.6. </span>The dazy Stylesheets for DocBook</a></li>
+<li class="section"><a href="not-here.html#not-here-embedding"><span class="label">D.7. </span>The Editor in Another Page</a></li>
+<li class="section"><a href="not-here.html#not-here-untested"><span class="label">D.8. </span>What Has Not Been Tested</a></li>
+</ol>
+</nav>
+<p class="para"><span id="ix.nothere" class="indexterm"></span>The public record of the editor says for every capability what
+    is not there. This appendix collects those statements in one list,
+    ordered as this book is: for the author, for whoever sets up a
+    document type, and for whoever embeds the editor. Each points to the
+    place where the matter is explained. <a class="xref" href="limits.html">Chapter 12</a> has
+    the author's part in other words, with what is absent by
+    design.</p>
+<section id="not-here-editing" class="section">
+<h2 class="title"><span class="label">D.1. </span>Editing</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The caret and the page</dt>
+<dd class="listitem"><div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A click on the page puts the caret into text, never
+                between elements (<a class="xref" href="structure.html#structure-there">Section 6.2</a>).</p>
+</li>
+<li class="listitem"><p class="para">Paragraphs without content take no room on the page,
+                so several of them and the places between them show at
+                one height; the path and the tree tell them
+                apart.</p>
+</li>
+<li class="listitem"><p class="para">The catalogue shown under the caret lies over what
+                the page shows there.</p>
+</li>
+<li class="listitem"><p class="para">Two places whose text is set alike, as in a
+                <code class="code">phrase</code> within a paragraph, show the same
+                caret; only the path tells them apart (<a class="xref" href="caret.html#caret-places">Section 3.3</a>).</p>
+</li>
+<li class="listitem"><p class="para">An element without a character that already stands in
+                the document has no place in it for the keys.</p>
+</li>
+<li class="listitem"><p class="para">In a paragraph all of whose text is in elements, the
+                caret between the halves of a parted mark has the shape
+                of the character it stands at. The first step out of a
+                place made for what is typed next takes the place away
+                and leaves the caret where it stood before the mark was
+                switched. While such a place lies, the application says
+                <span class="quote">“changed”</span> (<a class="xref" href="inline.html#inline-empty">Section 4.3</a>).</p>
+</li>
+<li class="listitem"><p class="para">The tree takes no key and does not show what is
+                selected (<a class="xref" href="structure.html#structure-tree">Section 6.9</a>).</p>
+</li>
+</ul>
+</div>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Elements</dt>
+<dd class="listitem"><div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">No tags in the text (<a class="xref" href="limits.html#limits-design">Section 12.1</a>).</p>
+</li>
+<li class="listitem"><p class="para">What comes in from the catalogue is the least the
+                document type demands, not what a hand would want: a row
+                has one cell. An element that must hold one which must
+                have an attribute is named and not made, such as a figure
+                whose picture must name its file (<a class="xref" href="elements.html#elements-catalogue-whole">Section 5.4.2</a>).</p>
+</li>
+<li class="listitem"><p class="para">Elements selected as wholes are copied as their text,
+                and nothing puts an element with its tags in again (<a class="xref" href="caret.html#caret-clipboard">Section 3.8</a>).</p>
+</li>
+<li class="listitem"><p class="para">An element that stands in text and takes none, a
+                reference or an equation, has no button in the bar; it
+                comes in through the catalogue of the caret. The field
+                for elements offers what the document takes at the caret,
+                not what it takes over all that is selected. Where what
+                is selected reaches into other elements, the pieces of an
+                element laid over it come without the attributes that
+                were asked for (<a class="xref" href="inline.html#inline-field">Section 4.6</a>).</p>
+</li>
+<li class="listitem"><p class="para">The card of an element further out is opened from the
+                path, not at the element; a card opened at the element
+                does not close when a value is taken (<a class="xref" href="elements.html#elements-card">Section 5.3</a>).</p>
+</li>
+<li class="listitem"><p class="para">The attributes of a paragraph that becomes a list
+                item go with its name, where an item is a paragraph by
+                another name.</p>
+</li>
+</ul>
+</div>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Tables</dt>
+<dd class="listitem"><p class="para">No cells that span rows or columns, no widths of columns,
+            and nothing that takes what is selected across cells out of
+            each (<a class="xref" href="blocks.html#blocks-tables-not">Section 7.6.3</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Links</dt>
+<dd class="listitem"><p class="para">Not followed: what only a document type's own meaning
+            makes a link, as DocBook's <code class="code">olink</code>; a
+            <code class="code">uri</code> whose text is an address without its scheme;
+            an element that refers and has no text of its own under the
+            pointer, where the stylesheet made no link of it. There is no
+            way back to where the caret came from (<a class="xref" href="links.html#links-not">Section 8.5</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The index of a book</dt>
+<dd class="listitem"><p class="para">An index of a <code class="code">type</code>: every term is a line of
+            the one index. The <code class="code">zone</code> of a term is counted
+            and kept, not made or changed in the card. The card chooses
+            one element around a name, without attributes; markup in
+            the middle of a wording, an attribute of it, or one element
+            in another is kept where a part has it and made in the
+            file. The terms a book has already are not marked up by a
+            command of their own. The page of a place is counted from
+            the first page, not the number printed on it. The walk
+            through the places that are not indexed knows the wording
+            of the primary alone, and no other form of the word than a
+            plural. The path and the tree open the card every element
+            has, not the index's. The index beside the pages and the
+            structure are not seen side by side (<a class="xref" href="indexing.html#indexing-not">Section 11.9</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Spelling</dt>
+<dd class="listitem"><p class="para">No grammar; no word that is right and meant otherwise;
+            the spelling of one country is told from another's only by
+            the dictionary given. Two things a dictionary file may ask
+            are not understood and are named as such: reading a word
+            otherwise before it is looked up (<code class="literal">ICONV</code>,
+            but for the typographic apostrophe) and the rules for numbers
+            written with letters (<code class="literal">COMPOUNDRULE</code>) (<a class="xref" href="find-spell.html#spell-not">Section 9.3.6</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="not-here-docbook" class="section">
+<h2 class="title"><span class="label">D.2. </span>DocBook</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="not-here-docbook-indexterm-1" class="indexterm"></span>No command places or changes a figure or an equation.</p>
+</li>
+<li class="listitem"><p class="para">No command makes a title for a table, a note or a
+          figure.</p>
+</li>
+<li class="listitem"><p class="para">The widths in <code class="code">colspec</code> are not set. A footnote
+          has no command of its own: it comes from the catalogue. In a
+          text that is shown more than once, a title that is also in the
+          contents, a footnote is called at each showing unless the
+          stylesheet leaves it out there.</p>
+</li>
+<li class="listitem"><p class="para">A cell without content behind the first of a row whose
+          rule makes the cells has no place on the page until something
+          is typed into it; <kbd class="keycap">Tab</kbd> goes there all the
+          same.</p>
+</li>
+<li class="listitem"><p class="para">What a book's own stylesheet laid over the DocBook DSSSL
+          Stylesheets 1.79 sets was tried with three books, and one of the three stylesheets did
+          not set in the engine as a page runs it.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="not-here-setting" class="section">
+<h2 class="title"><span class="label">D.3. </span>Setting and Speed</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="not-here-setting-indexterm-1" class="indexterm"></span>A change that is more than text (the
+          <kbd class="keycap">Enter</kbd> key, a mark, an element come or gone)
+          has the document written and read whole and the layout begun at
+          the first page. In a book of three hundred pages that is a
+          fifth of a second.</p>
+</li>
+<li class="listitem"><p class="para">One key in some hundreds makes a line more that moves lines
+          to other pages, and takes about twice as long as the
+          others.</p>
+</li>
+<li class="listitem"><p class="para">Text shown where the stylesheet makes a string of it, the
+          number of an item behind one that came in, the table of
+          contents and what refers to a heading from elsewhere follow
+          when the hand rests (<a class="xref" href="pages.html#pages-pause">Section 14.5</a>, <a class="xref" href="stylesheet.html#stylesheet-keys">Section 21.14</a>).</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="not-here-files" class="section">
+<h2 class="title"><span class="label">D.4. </span>Files, Fonts and the Program</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">The files of a document are kept for XML in UTF-8 whose
+          entities hold no markup and where no file is read twice. Any
+          other document is written as the tree alone by a page of your
+          own, and not saved at all by the application (<a class="xref" href="files.html#files-held">Section 10.2.1</a>, <a class="xref" href="host.html#host-files-not">Section 25.6.1</a>).</p>
+</li>
+<li class="listitem"><p class="para">An element that was not read and takes text is written on
+          one line; what was read stays indented as it was where it
+          stands deeper or less deep now (<a class="xref" href="files.html#files-diff">Section 10.2</a>).</p>
+</li>
+<li class="listitem"><p class="para">Where a file of the document is taken in from the disk, the
+          document is opened anew and what was done before cannot be
+          taken back. What was typed into lines the other hand changed
+          too is gone with them and kept nowhere (<a class="xref" href="files.html#files-outside">Section 10.4</a>).</p>
+</li>
+<li class="listitem"><p class="para">A font family is found by its name between quotes in a
+          stylesheet and by the name of its file; a name a stylesheet
+          puts together, or a file named otherwise than its family, is
+          not taken. A font file of more than 12 MB is left. Nothing
+          notices a font that comes to the machine while the page is open
+          (<a class="xref" href="files.html#files-fonts">Section 10.5.1</a>).</p>
+</li>
+<li class="listitem"><p class="para">The dialog for a directory is the system's, and a Linux
+          without <b class="command">zenity</b> or <b class="command">kdialog</b>
+          has none. The programs handed out are not signed, and the
+          program for Windows and for Linux is new (<a class="xref" href="program.html#program-install">Section C.1</a>). A
+          directory cannot be taken off the list of those opened last. A
+          document or a stylesheet is not chosen from within a document,
+          and settings are cleared by editing their file. Which document
+          was open last is the browser's memory, by the address of the
+          program, and gone with another port (<a class="xref" href="start.html#start-switch">Section 2.6</a>, <a class="xref" href="start.html#start-settings">Section 2.7</a>).</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="not-here-type" class="section">
+<h2 class="title"><span class="label">D.5. </span>Hints, Handles and Stylesheets</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Roles that are read and checked and of which the editor
+          makes nothing: <code class="literal">quote</code>,
+          <code class="literal">image</code> and <code class="literal">figure</code>, for
+          which it has no command; a list told by the value of an
+          attribute; a table whose rows stand deeper than in an element
+          of it; a list of terms whose terms are its own children (<a class="xref" href="hints-reference.html#hr-left">Section B.6.3</a>).</p>
+</li>
+<li class="listitem"><p class="para">No role that depends on where the caret is: of several
+          candidates the preferred one is the role everywhere (<a class="xref" href="hints-reference.html#hr-preferred">Section B.5.3</a>).</p>
+</li>
+<li class="listitem"><p class="para">No icon in the bar for a role that is no mark and no list,
+          and none in the bar made of the handles (<a class="xref" href="hints-reference.html#hr-icons">Section B.5.5</a>).</p>
+</li>
+<li class="listitem"><p class="para">A value of an attribute that is not declared as a group of
+          names is taken as it is written. No help longer than a line. A
+          hint written in SGML's own syntax is read, and no test has
+          one (<a class="xref" href="hints-reference.html#hr-not">Section B.10</a>).</p>
+</li>
+<li class="listitem"><p class="para">In a stylesheet made from the document type (<a class="xref" href="stylesheet.html#stylesheet-made-not">Section 21.4</a>): a label before a number,
+          numbers of figures and tables and lists of them; an appendix
+          counted with letters; a heading that begins no section in the
+          contents; a text shown again with the marks it has in the
+          document; pages that differ left and right; cells that span; a
+          picture whose file is not there (nothing is shown, and no
+          message); a link to an address; and whatever the roles have no
+          word for, which is set by what it holds. The heading of what
+          holds sections has one size, whatever holds them, and a
+          chapter whose title the document type gives a level is no
+          chapter until <code class="code">%chapters%</code> names it. A stylesheet
+          that was kept gets no rule written into it when the document
+          type goes on: the application says what it lacks. And the bar
+          and the handles follow a document type that changed under an
+          open document only when the page is loaded again (<a class="xref" href="stylesheet.html#stylesheet-type">Section 21.3</a>).</p>
+</li>
+<li class="listitem"><p class="para">What a stylesheet needs of an element is known only when it
+          has refused it; the handles name what to ask for, the
+          stylesheet is not read for it (<a class="xref" href="stylesheet.html#stylesheet-refuses">Section 21.13</a>).</p>
+</li>
+<li class="listitem"><p class="para">The editor does not hide what a stylesheet does not show
+          (<a class="xref" href="stylesheet.html#stylesheet-not">Section 21.16</a>).</p>
+</li>
+<li class="listitem"><p class="para">Where the application shows a stylesheet beside its pages:
+          which rule set what a stylesheet writes beside the document's
+          text, and which expression of a rule made a part; folding,
+          fixes offered for a problem, finding in all files, a new file; a parameter for one
+          sitting (<a class="xref" href="adapting.html#adapting-not">Section 16.8</a>).</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="not-here-sheets" class="section">
+<h2 class="title"><span class="label">D.6. </span>The dazy Stylesheets for DocBook</h2>
+<p class="para"><span id="not-here-sheets-indexterm-1" class="indexterm"></span>What the stylesheets of <a class="xref" href="parameters.html">Chapter 15</a>, <a class="xref" href="adapting.html">Chapter 16</a> and <a class="xref" href="html.html">Chapter 17</a> do not do, as
+      their own <code class="filename">README.md</code> says it; the list is
+      taken from that file when this appendix is made. The parameters of the
+      DocBook DSSSL Stylesheets 1.79 that are not here are in <a class="xref" href="parameters.html#parameters-179">Section 15.12</a>.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><strong class="emphasis strong">In HTML:</strong> the pages of a
+        document in more than one directory; a search of the whole
+        TEXT (the box searches the index and the titles); an index
+        page for a document that has index terms and no
+        <code class="code">index</code> element (the box finds them all the
+        same); <code class="code">olink</code> resolved; colours for the words of
+        a listing (<code class="code">language</code> is the class
+        <code class="code">language-...</code> of its <code class="code">code</code>, for a
+        script of one's own); the pictures copied beside the pages
+        (they are addressed where they lie); a page number in a
+        reference; the pages of 1.79's HTML stylesheets by their
+        names (<code class="code">chunk</code>, <code class="code">html-manifest</code>,
+        <code class="code">%stylesheet%</code>: none of their parameters is taken
+        over).</p>
+</li>
+<li class="listitem"><p class="para"><strong class="emphasis strong">What the engine does not do
+        yet</strong>: floats (a figure stands where it is written,
+        and is not divided), margins that change sides on a page
+        printed on both, a table taken from one column to the next
+        (in columns a table that is divided goes on on the next
+        page), a matrix (<code class="code">mml:mtable</code> is set in a row),
+        the degree of a root in the hook of its sign.</p>
+</li>
+<li class="listitem"><p class="para"><strong class="emphasis strong"><code class="code">olink</code>
+        resolved</strong> (an <code class="code">olink</code> is its content,
+        or its <code class="code">targetptr</code>), and the named styles of
+        <code class="code">xrefstyle</code> (only <code class="code">select:</code> and
+        <code class="code">template:</code>).</p>
+</li>
+<li class="listitem"><p class="para"><strong class="emphasis strong">An index of anything but the
+        alphabet the stylesheet knows.</strong> The letters of the
+        Latin alphabet with their marks are in their order; a term
+        in another script is filed behind them, under its first
+        letter, in the order of the document (the engine compares
+        texts only by a language a stylesheet defines). And the word
+        of an entry is not said again where its lines go on in the
+        next COLUMN (in one column it is, see above).</p>
+</li>
+<li class="listitem"><p class="para"><strong class="emphasis strong">Patterns to part words
+        by.</strong> They are laid beside the engine by whoever
+        sets (see above).</p>
+</li>
+<li class="listitem"><p class="para"><strong class="emphasis strong">MathML edited on the
+        page.</strong> The signs of a formula are set one by one,
+        each spaced by its class; a formula comes and goes as a
+        whole. What is set: <code class="code">math mrow mi mn mo mtext mspace
+        mfrac msup msub msubsup msqrt mroot mover munder munderover
+        mstyle mpadded mtable mtr mtd</code> (<code class="code">mphantom</code>
+        is nothing).</p>
+</li>
+<li class="listitem"><p class="para"><strong class="emphasis strong">Places for what describes the
+        document</strong>: <code class="code">titleabbrev</code>,
+        <code class="code">alt</code>, <code class="code">keyword</code>,
+        <code class="code">subjectterm</code>, <code class="code">biblioid</code>,
+        <code class="code">refmiscinfo</code>, <code class="code">meta</code> take text and
+        are on no page; the parts of an <code class="code">indexterm</code> are
+        on one only with <code class="code">%show-indexterms%</code>, and an
+        index term in the <code class="code">info</code> of a chapter or a
+        section not then either.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="not-here-embedding" class="section">
+<h2 class="title"><span class="label">D.7. </span>The Editor in Another Page</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">No version, no package, and no written promise of
+          compatibility: the modules are files of the source (<a class="xref" href="host.html#host-stable">Section 25.8</a>).</p>
+</li>
+<li class="listitem"><p class="para">One document is open in a core at a time.</p>
+</li>
+<li class="listitem"><p class="para">A view that is not told to follows no link, and a view
+          that nobody listens to leaves the context menu to the browser
+          (<a class="xref" href="view-api.html#view-listen">Section 24.2</a>).</p>
+</li>
+<li class="listitem"><p class="para">The document type is read a second time for the hints
+          before an editor is made, since an editor has its handles from
+          its beginning (<a class="xref" href="pieces.html#pieces-second">Section 22.6</a>).</p>
+</li>
+<li class="listitem"><p class="para">The editor watches no file and stores nothing; both are the
+          page's (<a class="xref" href="host.html#host-files">Section 25.6</a>).</p>
+</li>
+<li class="listitem"><p class="para">The engine in a worker is part of the application's page,
+          not of the modules (<a class="xref" href="pieces.html#pieces-engines">Section 22.5</a>).</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="not-here-untested" class="section">
+<h2 class="title"><span class="label">D.8. </span>What Has Not Been Tested</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">No screen reader has read what the view says beside its
+          pages (<a class="xref" href="view-api.html#view-reader">Section 24.8</a>).</p>
+</li>
+<li class="listitem"><p class="para">The system's dialog for a directory was never driven by a
+          test; a test gives its answer in its place.</p>
+</li>
+<li class="listitem"><p class="para">The panels (bars, path, tree, menu of a word, find bar) are
+          not under test without a browser.</p>
+</li>
+<li class="listitem"><p class="para">No page of this book was held against the running editor
+          step by step.<span id="not-here-untested-indexterm-1" class="indexterm"></span> The examples of its parts for document types and
+          for pages were run as programs; the descriptions of the screen
+          in its first part were written from the source and the public
+          record.</p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="program.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Appendix C. The Local Program</span></a><a rel="next" class="next" href="index-index.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Index</span></a></nav>
+</footer>
+</body>
+</html>

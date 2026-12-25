@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 16. Flow Objects – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="typesetting.html" title="Part II. Typesetting">
+<link rel="prev" href="processing.html" title="Chapter 15. Rules and the Processing Model">
+<link rel="next" href="paragraphs.html" title="Chapter 17. Paragraphs and Lines">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="typesetting.html">Part II. Typesetting</a></li><li><span aria-current="page">Chapter 16. Flow Objects</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="processing.html" title="Chapter 15. Rules and the Processing Model"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="paragraphs.html" title="Chapter 17. Paragraphs and Lines"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="flow-objects" class="chapter">
+<h1 class="title"><span class="label">Chapter 16. </span>Flow Objects</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="flow-objects.html#flow-objects-kinds"><span class="label">16.1. </span>Classes, characteristics, content</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-specimen"><span class="label">16.2. </span>A specimen</a><ol>
+<li class="section"><a href="flow-objects.html#flow-objects-specimen-pages"><span class="label">16.2.1. </span>The page sequence</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-specimen-displayed"><span class="label">16.2.2. </span>Displayed: paragraph, display group, rule</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-specimen-inlined"><span class="label">16.2.3. </span>Inlined: sequence, score, link</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-specimen-lines"><span class="label">16.2.4. </span>Lines with parts: leader, line field, paragraph break</a></li>
+</ol>
+</li>
+<li class="section"><a href="flow-objects.html#flow-objects-inline"><span class="label">16.3. </span>More in a line</a><ol>
+<li class="section"><a href="flow-objects.html#flow-objects-inline-rules"><span class="label">16.3.1. </span>Rules in a line and across it</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-inline-fields"><span class="label">16.3.2. </span>Fields and scores</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-inline-shift"><span class="label">16.3.3. </span>Raised and lowered text, single characters, leaders</a></li>
+</ol>
+</li>
+<li class="section"><a href="flow-objects.html#flow-objects-elsewhere"><span class="label">16.4. </span>Classes treated elsewhere</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-plain"><span class="label">16.5. </span>Accepted, and set without their decoration</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-misfit"><span class="label">16.6. </span>A flow object in the wrong place</a><ol>
+<li class="section"><a href="flow-objects.html#flow-objects-misfit-nopage"><span class="label">16.6.1. </span>Nothing around it</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-misfit-nested"><span class="label">16.6.2. </span>A displayed object in a line, a page sequence in a page
+        sequence</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-misfit-errors"><span class="label">16.6.3. </span>What is reported</a></li>
+</ol>
+</li>
+<li class="section"><a href="flow-objects.html#flow-objects-summary"><span class="label">16.7. </span>The classes at a glance</a></li>
+</ol>
+</nav>
+<p class="para">A stylesheet for print makes flow objects, and the tutorial got by
+    with four classes of them: the simple page sequence, the paragraph, the
+    sequence and the rule. This chapter is a survey of all classes the PDF
+    backend sets, with what each is for and where this book treats it in
+    full. It also says what happens to a flow object in a place where it
+    does not belong, and names the classes that the engine accepts and the
+    PDF backend does not draw.</p>
+<section id="flow-objects-kinds" class="section">
+<h2 class="title"><span class="label">16.1. </span>Classes, characteristics, content</h2>
+<p class="para"><span id="flow-objects-kinds-indexterm-1" class="indexterm"></span><span id="flow-objects-kinds-indexterm-2" class="indexterm"></span>A flow object is of a <dfn class="firstterm">class</dfn>, which says
+      what kind of thing it is; it has
+      <dfn class="firstterm">characteristics</dfn>, which say how this one is to
+      look (<a class="xref" href="characteristics.html">Chapter 9, “Characteristics and Inheritance”</a>); and most classes have
+      content, a sosofo, which is what is set inside. A class without
+      content is <dfn class="firstterm">atomic</dfn><span id="flow-objects-kinds-indexterm-3" class="indexterm"></span>: a rule, a character, a
+      graphic.</p>
+<p class="para"><span id="flow-objects-kinds-indexterm-4" class="indexterm"></span>The classes fall into two kinds by the way they are placed on a
+      page.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Displayed</dt>
+<dd class="listitem"><p class="para">A displayed flow object takes the width of the area it
+            stands in and is stacked below what came before it. Paragraphs
+            are displayed, and so are display groups and tables.
+            Displayed flow objects have the characteristics of
+            <a class="xref" href="characteristics.html#characteristics-own">Section 9.2</a>:
+            <code class="literal">space-before:</code> and
+            <code class="literal">space-after:</code>, the keeps and the
+            breaks.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Inlined</dt>
+<dd class="listitem"><p class="para">An inlined flow object goes into a line of a paragraph,
+            beside what came before it, and is broken into lines with the
+            rest. Characters are inlined, and so are scores, line fields,
+            leaders and links.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Some classes can be either. A rule is displayed or inlined by
+      its orientation. A box, an external graphic and an included
+      container area are inlined unless they are given
+      <code class="literal">display?: #t</code>. And a sequence is neither: it has
+      no place of its own, and its content is placed as if the sequence
+      were not there, with the characteristics the sequence gave it.</p>
+<p class="para"><span id="flow-objects-kinds-indexterm-5" class="indexterm"></span>The surest way to see which flow objects a stylesheet made is
+      the backend that writes them down, <code class="option">-t fot</code>
+      (<a class="xref" href="first-run.html#first-run-fot">Section 1.5</a>). Whenever a page is not what you
+      expected, look there first: it shows the classes, their nesting and
+      every characteristic that was given.</p>
+</section>
+<section id="flow-objects-specimen" class="section">
+<h2 class="title"><span class="label">16.2. </span>A specimen</h2>
+<p class="para">The document <code class="filename">specimen.xml</code> has a little of
+      everything:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;!DOCTYPE specimen [
+  &#60;!ELEMENT specimen (title, (para | warning | entry | address)+)&#62;
+  &#60;!ELEMENT title    (#PCDATA)&#62;
+  &#60;!ELEMENT para     (#PCDATA | b | u | s | a)*&#62;
+  &#60;!ELEMENT warning  (para+)&#62;
+  &#60;!ATTLIST warning
+            id       ID     #REQUIRED&#62;
+  &#60;!ELEMENT entry    (#PCDATA)&#62;
+  &#60;!ATTLIST entry
+            price    CDATA  #REQUIRED&#62;
+  &#60;!ELEMENT address  (line+)&#62;
+  &#60;!ELEMENT line     (#PCDATA)&#62;
+  &#60;!ELEMENT b        (#PCDATA)&#62;
+  &#60;!ELEMENT u        (#PCDATA)&#62;
+  &#60;!ELEMENT s        (#PCDATA)&#62;
+  &#60;!ELEMENT a        (#PCDATA)&#62;
+  &#60;!ATTLIST a
+            to       IDREF  #REQUIRED&#62;
+]&#62;
+&#60;specimen&#62;
+  &#60;title&#62;A Specimen&#60;/title&#62;
+  &#60;para&#62;Running text with a &#60;b&#62;strong&#60;/b&#62; word, an &#60;u&#62;underlined&#60;/u&#62;
+    one and a &#60;s&#62;struck&#60;/s&#62; one. Before you go on, read
+    &#60;a to="hot"&#62;the warning&#60;/a&#62;.&#60;/para&#62;
+  &#60;entry price="4.50"&#62;Soup of the day&#60;/entry&#62;
+  &#60;entry price="12.00"&#62;Bread, cheese and pears&#60;/entry&#62;
+  &#60;warning id="hot"&#62;
+    &#60;para&#62;The pan is hot.&#60;/para&#62;
+    &#60;para&#62;The handle is hot too.&#60;/para&#62;
+  &#60;/warning&#62;
+  &#60;address&#62;
+    &#60;line&#62;The Kitchen Press&#60;/line&#62;
+    &#60;line&#62;12 Orchard Lane&#60;/line&#62;
+    &#60;line&#62;Appleby&#60;/line&#62;
+  &#60;/address&#62;
+  &#60;para&#62;A last paragraph after the address.&#60;/para&#62;
+&#60;/specimen&#62;</code></pre>
+<p class="para">The stylesheet <code class="filename">specimen.dsl</code> sets it on one
+      small page. Its rules are shown below, group by group.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o specimen.pdf -d specimen.dsl xml.dcl specimen.xml</kbd></pre>
+<p class="para">The page has the title in large bold type with a line under it
+      across the whole width. The first paragraph has one word in bold, one
+      underlined, one struck through, and the words <span class="quote">“the
+      warning”</span> in blue. Two lines of a price list follow, each with
+      its text at the left, its price at the right and a row of dots
+      between, the prices flush with the right margin. The warning stands
+      indented, on a grey ground, under the bold word
+      <span class="quote">“Warning”</span>. The address has three lines, indented like
+      the warning, and a last paragraph stands at the margin again.</p>
+<section id="flow-objects-specimen-pages" class="section">
+<h3 class="title"><span class="label">16.2.1. </span>The page sequence</h3>
+<pre class="programlisting">
+<code class="language-dsssl">(element specimen
+  (make simple-page-sequence
+    page-width: 148mm
+    page-height: 105mm
+    left-margin: 15mm
+    right-margin: 15mm
+    top-margin: 12mm
+    bottom-margin: 12mm
+    font-size: 11pt
+    line-spacing: 14pt
+    (process-children)))</code></pre>
+<p class="para">A <code class="literal">simple-page-sequence</code> makes pages of one
+        format, one after the other, as many as its content needs, with a
+        header and a footer if it is given them
+        (<a class="xref" href="stylesheet.html#stylesheet-pages">Section 12.3</a>). Its content is displayed
+        flow objects. For pages that differ from each other, for several
+        columns and for areas that are filled from different parts of the
+        content there are the classes <code class="literal">page-sequence</code>
+        and <code class="literal">column-set-sequence</code>; they and all
+        characteristics of pages are the subject of
+        <a class="xref" href="pages.html">Chapter 18, “Pages”</a>.</p>
+</section>
+<section id="flow-objects-specimen-displayed" class="section">
+<h3 class="title"><span class="label">16.2.2. </span>Displayed: paragraph, display group, rule</h3>
+<pre class="programlisting">
+<code class="language-dsssl">(element title
+  (sosofo-append
+    (make paragraph
+      font-size: 16pt
+      line-spacing: 20pt
+      font-weight: 'bold
+      (process-children))
+    (make rule
+      orientation: 'horizontal
+      line-thickness: 1pt
+      space-before: 2pt
+      space-after: 8pt)))
+
+(element para
+  (make paragraph
+    space-after: 6pt
+    (process-children)))
+
+(element warning
+  (make display-group
+    space-before: 8pt
+    space-after: 8pt
+    start-indent: 10mm
+    background-color: (color rgb 0.9 0.9 0.9)
+    (make paragraph
+      font-weight: 'bold
+      (literal "Warning"))
+    (process-children)))</code></pre>
+<p class="para"><span id="flow-objects-specimen-displayed-indexterm-1" class="indexterm"></span>The <code class="literal">paragraph</code> is the class that breaks
+        inlined content into lines. Nearly all text of a document is in
+        one. <a class="xref" href="paragraphs.html">Chapter 17, “Paragraphs and Lines”</a> has its characteristics: indents,
+        quadding, the spacing of lines, hyphenation, and what keeps lines
+        and paragraphs together.</p>
+<p class="para"><span id="flow-objects-specimen-displayed-indexterm-2" class="indexterm"></span>A <span id="flow-objects-specimen-displayed-indexterm-3" class="indexterm"></span><code class="literal">display-group</code> holds displayed flow
+        objects together. It makes nothing visible itself. It is there to
+        carry what belongs to several paragraphs at once: space before the
+        first and after the last, a break or a keep for the group as a
+        whole, and inherited characteristics for everything in it. In the
+        warning, the indent and the background are given once, to the
+        group, and the three paragraphs inherit them. On the page the
+        grey ground belongs to each paragraph by itself: where a paragraph
+        has space after it, the ground is interrupted.</p>
+<p class="para">A <span id="flow-objects-specimen-displayed-indexterm-4" class="indexterm"></span><code class="literal">rule</code> with the orientation
+        <code class="literal">'horizontal</code> is a displayed line across the
+        area, with <span id="flow-objects-specimen-displayed-indexterm-5" class="indexterm"></span><code class="literal">line-thickness:</code>,
+        <span id="flow-objects-specimen-displayed-indexterm-6" class="indexterm"></span><code class="literal">length:</code> if it is not to span the whole width,
+        indents and space like a paragraph, and
+        <code class="literal">color:</code>.</p>
+</section>
+<section id="flow-objects-specimen-inlined" class="section">
+<h3 class="title"><span class="label">16.2.3. </span>Inlined: sequence, score, link</h3>
+<pre class="programlisting">
+<code class="language-dsssl">(element b
+  (make sequence
+    font-weight: 'bold
+    (process-children)))
+
+(element u
+  (make score
+    type: 'after
+    (process-children)))
+
+(element specimen
+  (make simple-page-sequence
+    page-width: 148mm
+    page-height: 105mm
+    left-margin: 15mm
+    right-margin: 15mm
+    top-margin: 12mm
+    bottom-margin: 12mm
+    font-size: 11pt
+    line-spacing: 14pt
+    (process-children)))
+
+(element s
+  (make score
+    type: 'through
+    (process-children)))
+
+(element a
+  (make link
+    destination: (node-list-address
+                   (element-with-id (attribute-string "to")))
+    (make sequence
+      color: (color rgb 0 0 0.7)
+      (process-children))))
+
+(element address
+  (make paragraph
+    space-after: 6pt
+    start-indent: 10mm
+    (process-children)))</code></pre>
+<p class="para"><span id="flow-objects-specimen-inlined-indexterm-1" class="indexterm"></span>A <code class="literal">sequence</code> changes inherited
+        characteristics for its content and nothing else. It is the flow
+        object for everything in a line that differs only in font, size or
+        colour.</p>
+<p class="para"><span id="flow-objects-specimen-inlined-indexterm-2" class="indexterm"></span>A <span id="flow-objects-specimen-inlined-indexterm-3" class="indexterm"></span><code class="literal">score</code> draws a line along its content:
+        under it with <code class="literal">type: 'after</code>, through it with
+        <code class="literal">'through</code>, over it with
+        <code class="literal">'before</code>. A score goes on over the spaces between
+        its words and over a line break.</p>
+<p class="para">A <span id="flow-objects-specimen-inlined-indexterm-4" class="indexterm"></span><code class="literal">link</code> makes its content a place to click
+        in the PDF. Its characteristic <code class="literal">destination:</code> is
+        an address, and <code class="literal">node-list-address</code> makes the
+        address of a node: the link goes to where that node's own flow
+        objects begin, here to the warning. A link looks like nothing. The
+        stylesheet gives the reader a sign, here by a sequence with a
+        colour in it.</p>
+</section>
+<section id="flow-objects-specimen-lines" class="section">
+<h3 class="title"><span class="label">16.2.4. </span>Lines with parts: leader, line field, paragraph break</h3>
+<pre class="programlisting">
+<code class="language-dsssl">(element entry
+  (make paragraph
+    (process-children)
+    (make leader (literal " ."))
+    (make line-field
+      field-width: 15mm
+      field-align: 'end
+      (literal (attribute-string "price")))))
+
+(element address
+  (make paragraph
+    space-after: 6pt
+    start-indent: 10mm
+    (process-children)))
+
+(element line
+  (sosofo-append
+    (process-children)
+    (if (last-sibling?)
+        (empty-sosofo)
+        (make paragraph-break))))</code></pre>
+<p class="para">A <span id="flow-objects-specimen-lines-indexterm-1" class="indexterm"></span><code class="literal">leader</code> fills what is left of its line
+        with copies of its content. The copies of all lines stand in the
+        same columns of the page, so the dots of the two entries are
+        exactly under each other although the texts before them differ in
+        length.</p>
+<p class="para">A <span id="flow-objects-specimen-lines-indexterm-2" class="indexterm"></span><code class="literal">line-field</code> is a stretch of a line with a
+        fixed width, <span id="flow-objects-specimen-lines-indexterm-3" class="indexterm"></span><code class="literal">field-width:</code>, in which its content
+        is put at the start, in the middle or at the end
+        (<span id="flow-objects-specimen-lines-indexterm-4" class="indexterm"></span><code class="literal">field-align:</code>). The prices are in fields of the
+        same width, set at the end, which is what puts their last digits
+        under each other. The same class with the content at the start
+        makes the number or the bullet of a list item, as in
+        <a class="xref" href="stylesheet.html#stylesheet-recipe">Section 12.5</a>.</p>
+<p class="para"><span id="flow-objects-specimen-lines-indexterm-5" class="indexterm"></span>A <span id="flow-objects-specimen-lines-indexterm-6" class="indexterm"></span><code class="literal">paragraph-break</code> is atomic. It ends a
+        line inside a paragraph without ending the paragraph, so the three
+        lines of the address are one paragraph with one space after it and
+        are kept or broken as one. The flow object tree shows how the
+        pieces of an entry lie in their paragraph:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o specimen.fot -d specimen.dsl xml.dcl specimen.xml</kbd></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;paragraph&#62;
+&#60;a name="7"/&#62;
+&#60;text&#62;Soup of the day&#60;/text&#62;
+&#60;leader&#62;
+&#60;text&#62; .&#60;/text&#62;
+&#60;/leader&#62;
+&#60;line-field field-width="42.52pt" field-align="end"&#62;
+&#60;text&#62;4.50&#60;/text&#62;
+&#60;/line-field&#62;
+&#60;/paragraph&#62;</code></pre>
+</section>
+</section>
+<section id="flow-objects-inline" class="section">
+<h2 class="title"><span class="label">16.3. </span>More in a line</h2>
+<p class="para">The stylesheet <code class="filename">inline.dsl</code> needs no
+      document. It sets six sample paragraphs with a procedure
+      <code class="literal">sample</code>, which makes a paragraph of its
+      arguments:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (sample #!rest content)
+  (make paragraph
+    space-after: 8pt
+    (apply sosofo-append content)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o inline.pdf -d inline.dsl xml.dcl empty.xml</kbd></pre>
+<section id="flow-objects-inline-rules" class="section">
+<h3 class="title"><span class="label">16.3.1. </span>Rules in a line and across it</h3>
+<pre class="programlisting">
+<code class="language-dsssl">    (sample
+      (literal "A rule along the line [")
+      (make rule
+        orientation: 'escapement
+        length: 20mm
+        line-thickness: 2pt)
+      (literal "] and it goes on."))
+
+    (sample
+      (literal "A rule across the page [")
+      (make rule
+        orientation: 'horizontal
+        length: 40mm)
+      (literal "] and it goes on."))</code></pre>
+<p class="para"><span id="flow-objects-inline-rules-indexterm-1" class="indexterm"></span><span id="flow-objects-inline-rules-indexterm-2" class="indexterm"></span>With the orientation <code class="literal">'escapement</code> a rule is
+        inlined: the first sample has a thick line of 20 millimetres
+        between its brackets, on the baseline, and the text goes on behind
+        it. With <code class="literal">'horizontal</code> it is displayed even in
+        the middle of a paragraph: the second sample is broken after the
+        opening bracket, a line of 40 millimetres is drawn from the left
+        margin below that first line, and the rest of the paragraph
+        follows on a line of its own.</p>
+</section>
+<section id="flow-objects-inline-fields" class="section">
+<h3 class="title"><span class="label">16.3.2. </span>Fields and scores</h3>
+<pre class="programlisting">
+<code class="language-dsssl">    (sample
+      (literal "Fields: [")
+      (make line-field
+        field-width: 20mm
+        (literal "left"))
+      (literal "] [")
+      (make line-field
+        field-width: 20mm
+        field-align: 'center
+        (literal "mid"))
+      (literal "] [")
+      (make line-field
+        field-width: 20mm
+        field-align: 'end
+        (literal "right"))
+      (literal "]"))
+
+    (sample
+      (literal "Scores: ")
+      (make score type: 'before (literal "over"))
+      (literal " ")
+      (make score type: 'through (literal "through"))
+      (literal " ")
+      (make score type: 'after (literal "under"))
+      (literal " ")
+      (make score type: 4pt (literal "at four points")))</code></pre>
+<p class="para">The three fields of the third sample are equally wide, with
+        their words at the left, in the middle and at the right of the
+        space between the brackets. The fourth sample has a line over the
+        first word, through the second and under the third. A score whose
+        <span id="flow-objects-inline-fields-indexterm-1" class="indexterm"></span><code class="literal">type:</code> is a length puts its line that far below
+        the baseline: the last three words have theirs clearly lower than
+        the underline before them.</p>
+</section>
+<section id="flow-objects-inline-shift" class="section">
+<h3 class="title"><span class="label">16.3.3. </span>Raised and lowered text, single characters, leaders</h3>
+<pre class="programlisting">
+<code class="language-dsssl">    (sample
+      (literal "Raised")
+      (make sequence
+        font-size: 7pt
+        position-point-shift: 4pt
+        (literal "up"))
+      (literal " and lowered")
+      (make sequence
+        font-size: 7pt
+        position-point-shift: -2pt
+        (literal "down"))
+      (literal ", and one character: [")
+      (make character char: #\x)
+      (literal "]."))
+
+    (sample
+      (literal "Chapter One")
+      (make leader (literal "-"))
+      (literal "page 1"))))</code></pre>
+<p class="para"><span id="flow-objects-inline-shift-indexterm-1" class="indexterm"></span><span id="flow-objects-inline-shift-indexterm-2" class="indexterm"></span>The characteristic <span id="flow-objects-inline-shift-indexterm-3" class="indexterm"></span><code class="literal">position-point-shift:</code>
+        moves inlined content up, or down if it is negative. With a
+        smaller <code class="literal">font-size:</code> that is a superscript and a
+        subscript, and the fifth sample shows both.</p>
+<p class="para">A <span id="flow-objects-inline-shift-indexterm-4" class="indexterm"></span><code class="literal">character</code> flow object is one character.
+        The engine makes one for every character of the document
+        (<a class="xref" href="processing.html#processing-builtin">Section 15.7</a>), and
+        <code class="literal">literal</code> makes one for every character of its
+        string; to make one by hand is rarely needed.</p>
+<p class="para">The leader of the last sample repeats a hyphen, and its line
+        is filled from the title to the page number, which stands at the
+        right margin: a line of a table of contents. A leader pushes what
+        follows it to the end of the line.</p>
+</section>
+</section>
+<section id="flow-objects-elsewhere" class="section">
+<h2 class="title"><span class="label">16.4. </span>Classes treated elsewhere</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Tables</dt>
+<dd class="listitem"><p class="para"><code class="literal">table</code>,
+            <code class="literal">table-part</code>,
+            <code class="literal">table-column</code>,
+            <code class="literal">table-row</code>,
+            <code class="literal">table-cell</code> and
+            <code class="literal">table-border</code>: a table is displayed, and
+            everything about it is in <a class="xref" href="tables.html">Chapter 20, “Tables”</a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Pictures</dt>
+<dd class="listitem"><p class="para"><code class="literal">external-graphic</code> is an atomic flow
+            object that sets a picture from a file, inlined or displayed:
+            <a class="xref" href="graphics.html">Chapter 22, “Graphics and Mathematics”</a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Areas of a fixed size</dt>
+<dd class="listitem"><p class="para"><code class="literal">included-container-area</code> is an area with
+            a width and a height of its own, in which its content is set
+            as on a small page.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Numbers of pages</dt>
+<dd class="listitem"><p class="para">The sosofos that stand for the number of a page
+            (<a class="xref" href="modes.html#modes-pages">Section 11.4</a>) are not made with
+            <code class="literal">make</code>. They and everything else that is
+            counted are in <a class="xref" href="numbering.html">Chapter 21, “Numbering, Cross-References and Contents”</a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Fonts</dt>
+<dd class="listitem"><p class="para">No class of its own: fonts are inherited characteristics
+            of every flow object that has text in it, and
+            <a class="xref" href="fonts.html">Chapter 19, “Fonts and Characters”</a> has them.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Formulas</dt>
+<dd class="listitem"><p class="para"><code class="literal">math-sequence</code> and the classes that go
+            into one (<code class="literal">fraction</code>,
+            <code class="literal">script</code>, <code class="literal">radical</code>,
+            <code class="literal">fence</code>, <code class="literal">mark</code>,
+            <code class="literal">math-operator</code>,
+            <code class="literal">grid</code>) set mathematics.
+            <a class="xref" href="graphics.html#graphics-math">Section 22.4</a> shows what the backend makes
+            of them.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="flow-objects-plain" class="section">
+<h2 class="title"><span class="label">16.5. </span>Accepted, and set without their decoration</h2>
+<p class="para"><span id="flow-objects-plain-indexterm-1" class="indexterm"></span><span id="flow-objects-plain-indexterm-2" class="indexterm"></span>The standard has classes that the engine knows and the PDF
+      backend does not draw, or draws in one of their two forms only. A
+      stylesheet that makes them is not in error and loses no text; it
+      loses what the class would have added. The stylesheet
+      <code class="filename">plain.dsl</code> makes four of them, the first
+      twice:</p>
+<pre class="programlisting">
+<code class="language-dsssl">    (sample
+      (literal "Press ")
+      (make box
+        box-type: 'border
+        line-thickness: 1pt
+        (literal "Enter"))
+      (literal " to go on."))
+
+    (make box
+      display?: #t
+      box-type: 'border
+      line-thickness: 1pt
+      (sample (literal "A paragraph in a displayed box.")))
+
+    (make sideline
+      (sample (literal "A paragraph with a sideline.")))
+
+    (make side-by-side
+      (make side-by-side-item
+        (sample (literal "The left of two.")))
+      (make side-by-side-item
+        (sample (literal "The right of two."))))
+
+    (sample
+      (literal "A line with a note ")
+      (make marginalia (literal "for the margin"))
+      (literal " in it."))))
+</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o plain.pdf -d plain.dsl xml.dcl empty.xml</kbd></pre>
+<p class="para">The page has five paragraphs, and the only lines on it that
+      are not text are the frame of the second.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A <span id="flow-objects-plain-indexterm-3" class="indexterm"></span><code class="literal">box</code> with
+          <code class="literal">display?: #t</code> is set with its frame or its
+          ground, and with the space, the breaks and the keeps of a
+          display group (<a class="xref" href="paragraphs.html#paragraphs-boxes">Section 17.11</a>). A box in
+          a line is set as its content, like a sequence, without a
+          frame.</p>
+</li>
+<li class="listitem"><p class="para">A <span id="flow-objects-plain-indexterm-4" class="indexterm"></span><code class="literal">sideline</code> is set as its content, without
+          the line at its side.</p>
+</li>
+<li class="listitem"><p class="para">The items of a <span id="flow-objects-plain-indexterm-5" class="indexterm"></span><code class="literal">side-by-side</code> are set one
+          below the other.</p>
+</li>
+<li class="listitem"><p class="para">The content of a <span id="flow-objects-plain-indexterm-6" class="indexterm"></span><code class="literal">marginalia</code> stays in its
+          line.</p>
+</li>
+</ul>
+</div>
+<p class="para">What these classes are wanted for can mostly be had from the
+      classes that are drawn. A ground behind words in a line is
+      <code class="literal">background-color:</code>, as in the warning of the
+      specimen; a line above and below is a pair of rules; and two things
+      side by side are two cells of a row
+      (<a class="xref" href="tables.html">Chapter 20, “Tables”</a>).</p>
+<p class="para"><span id="flow-objects-plain-indexterm-7" class="indexterm"></span><code class="literal">scroll</code> is the page sequence of backends
+      that have no pages. The PDF backend has pages only: it sets what
+      a scroll holds as a display group, on the pages of whatever
+      sequence the scroll stands in, or of one with all the defaults
+      where it stands in none.</p>
+</section>
+<section id="flow-objects-misfit" class="section">
+<h2 class="title"><span class="label">16.6. </span>A flow object in the wrong place</h2>
+<p class="para"><span id="flow-objects-misfit-indexterm-1" class="indexterm"></span>The standard says for every class where it may stand. The engine
+      is lenient about it, and it is as well to know what it does, because
+      a stylesheet with such a mistake still gives pages.</p>
+<section id="flow-objects-misfit-nopage" class="section">
+<h3 class="title"><span class="label">16.6.1. </span>Nothing around it</h3>
+<pre class="programlisting">
+<code class="language-dsssl">(root
+  (sosofo-append
+    (make paragraph
+      (literal "A paragraph with no page sequence around it."))
+    (literal "And text with no paragraph around it.")))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o nopage.pdf -d nopage.dsl xml.dcl empty.xml</kbd></pre>
+<p class="para">A paragraph with no page sequence around it, and text with no
+        paragraph around it, are set all the same: on a page of the
+        default size, with the default margins and no header or footer,
+        each on a line of its own. This is what the very first stylesheets
+        of a beginner give, and why they give anything. No message says
+        that something is missing.</p>
+</section>
+<section id="flow-objects-misfit-nested" class="section">
+<h3 class="title"><span class="label">16.6.2. </span>A displayed object in a line, a page sequence in a page
+        sequence</h3>
+<pre class="programlisting">
+<code class="language-dsssl">(root
+  (make simple-page-sequence
+    page-width: 148mm
+    page-height: 105mm
+    (make paragraph
+      (literal "The outer paragraph begins, ")
+      (make paragraph
+        (literal "an inner paragraph stands in it,"))
+      (literal " and the outer paragraph goes on."))
+    (make simple-page-sequence
+      page-width: 105mm
+      page-height: 148mm
+      (make paragraph
+        (literal "A page sequence in a page sequence.")))
+    (make paragraph
+      (literal "The outer page sequence goes on."))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o nested.pdf -d nested.dsl xml.dcl empty.xml</kbd></pre>
+<p class="para"><span id="flow-objects-misfit-nested-indexterm-1" class="indexterm"></span>The file has three pages. On the first, the outer paragraph
+        is in three lines: its beginning, then the inner paragraph on a
+        line of its own, then its end. A displayed flow object inside a
+        paragraph ends the line before it and begins one after it, as the
+        horizontal rule did in <code class="filename">inline.dsl</code>. This is
+        allowed, and it is how a list or a quotation stands inside a
+        paragraph.</p>
+<p class="para"><span id="flow-objects-misfit-nested-indexterm-2" class="indexterm"></span>The inner page sequence has the second page to itself, in its
+        own format, upright where the others are oblong. The outer
+        sequence goes on with a third page. A page sequence anywhere but
+        at the top begins a new page and ends one, which is rarely what
+        was meant: a rule for an element inside a chapter that makes a
+        page sequence tears the chapter apart.</p>
+</section>
+<section id="flow-objects-misfit-errors" class="section">
+<h3 class="title"><span class="label">16.6.3. </span>What is reported</h3>
+<p class="para">A part of a table without its table is an error:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(root
+  (make simple-page-sequence
+    (make table-cell
+      (make paragraph
+        (literal "A cell without a table.")))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o cell.pdf -d cell.dsl xml.dcl empty.xml</kbd>
+dazzle:E: table-cell flow object not inside a table</pre>
+<p class="para">So are a class the engine does not know, a characteristic the
+        class does not have, and content for an atomic class. The
+        stylesheet <code class="filename">wrong.dsl</code> has one of each:</p>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  3 
+
+  5 
+
+
+
+
+ 10 
+
+</pre><pre class="programlisting">
+<code class="language-dsssl">(root
+  (make simple-page-sequence
+    (make paragraf
+      (literal "A class that does not exist."))
+    (make paragraph
+      colour: "red"
+      (literal "A characteristic that does not exist."))
+    (make rule
+      (literal "An atomic flow object with content."))))</code></pre></div>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o wrong.pdf -d wrong.dsl xml.dcl empty.xml</kbd>
+dazzle:wrong.dsl:10:5:E: content expression cannot be specified in make expression for atomic flow object class "rule"
+dazzle:wrong.dsl:7:5:E: "colour:" is not a valid keyword in a make expression for flow object class "paragraph"
+dazzle:wrong.dsl:5:5:E: "paragraf" is not the name of any flow object class</pre>
+<p class="para">Each message names the place of the <span id="flow-objects-misfit-errors-indexterm-1" class="indexterm"></span><code class="literal">make</code>
+        expression. A page is written nevertheless. It has the text of the
+        unknown class, bare; the second paragraph, without the
+        characteristic that does not exist; and the rule, without the
+        content it cannot have. A misspelt characteristic is the most
+        common of these mistakes, and the message is the only sign of it:
+        the page merely looks as if the characteristic had no
+        effect.</p>
+</section>
+</section>
+<section id="flow-objects-summary" class="section">
+<h2 class="title"><span class="label">16.7. </span>The classes at a glance</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col"><span id="flow-objects-summary-indexterm-1" class="indexterm"></span>Class</th>
+<th class="entry" scope="col">Placed</th>
+<th class="entry" scope="col">Makes</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">simple-page-sequence</code></td>
+<td class="entry">at the top</td>
+<td class="entry">pages of one format, with header and footer</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">page-sequence</code>,
+              <code class="literal">column-set-sequence</code></td>
+<td class="entry">at the top; displayed</td>
+<td class="entry">pages by page models; columns</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">paragraph</code></td>
+<td class="entry">displayed</td>
+<td class="entry">lines of its inlined content</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">display-group</code></td>
+<td class="entry">displayed</td>
+<td class="entry">nothing; holds displayed objects together</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table</code> and its parts</td>
+<td class="entry">displayed</td>
+<td class="entry">rows and columns of cells</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">rule</code></td>
+<td class="entry">displayed or inlined, by
+              <code class="literal">orientation:</code></td>
+<td class="entry">a line</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">external-graphic</code>,
+              <code class="literal">included-container-area</code></td>
+<td class="entry">inlined, or displayed with
+              <code class="literal">display?: #t</code></td>
+<td class="entry">a picture; an area of a fixed size</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">sequence</code></td>
+<td class="entry">as its content</td>
+<td class="entry">nothing; gives its content characteristics</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">character</code></td>
+<td class="entry">inlined</td>
+<td class="entry">one character</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">score</code></td>
+<td class="entry">inlined</td>
+<td class="entry">a line under, through or over its content</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">line-field</code></td>
+<td class="entry">inlined</td>
+<td class="entry">a stretch of a fixed width</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">leader</code></td>
+<td class="entry">inlined</td>
+<td class="entry">its content repeated to fill the line</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">link</code></td>
+<td class="entry">inlined</td>
+<td class="entry">a place to click that goes to a node</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">paragraph-break</code></td>
+<td class="entry">inlined</td>
+<td class="entry">the end of a line within a paragraph</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">math-sequence</code> and its parts</td>
+<td class="entry">inlined</td>
+<td class="entry">a formula</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">box</code></td>
+<td class="entry">inlined, or displayed with
+              <code class="literal">display?: #t</code></td>
+<td class="entry">displayed: a frame or a ground around its content;
+              inlined: its content only</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">sideline</code>,
+              <code class="literal">side-by-side</code>,
+              <code class="literal">marginalia</code></td>
+<td class="entry">as their content</td>
+<td class="entry">their content only</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="processing.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 15. Rules and the Processing Model</span></a><a rel="next" class="next" href="paragraphs.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 17. Paragraphs and Lines</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4. Decisions – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="tutorial.html" title="Part I. A Tutorial">
+<link rel="prev" href="definitions.html" title="Chapter 3. Names and Procedures">
+<link rel="next" href="lists.html" title="Chapter 5. Lists and Recursion">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="tutorial.html">Part I. A Tutorial</a></li><li><span aria-current="page">Chapter 4. Decisions</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="definitions.html" title="Chapter 3. Names and Procedures"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="lists.html" title="Chapter 5. Lists and Recursion"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="decisions" class="chapter">
+<h1 class="title"><span class="label">Chapter 4. </span>Decisions</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="decisions.html#decisions-if"><span class="label">4.1. </span><code class="literal">if</code>: one of two values</a></li>
+<li class="section"><a href="decisions.html#decisions-truth"><span class="label">4.2. </span>What counts as true</a></li>
+<li class="section"><a href="decisions.html#decisions-cond"><span class="label">4.3. </span><code class="literal">cond</code> and <code class="literal">case</code>: one of
+      many</a></li>
+<li class="section"><a href="decisions.html#decisions-andor"><span class="label">4.4. </span><code class="literal">and</code> and <code class="literal">or</code></a></li>
+<li class="section"><a href="decisions.html#decisions-exercises"><span class="label">4.5. </span>Exercises</a></li>
+<li class="section"><a href="decisions.html#decisions-solutions"><span class="label">4.6. </span>Solutions</a></li>
+</ol>
+</nav>
+<p class="para">A stylesheet decides all the time: a first paragraph is not
+    indented, a left page has its number on the left, a missing attribute
+    gets a default. This chapter covers the expressions that choose between
+    values: <code class="literal">if</code>, <code class="literal">cond</code> and
+    <code class="literal">case</code>, and the two that look like plain logic and are
+    more than that, <code class="literal">and</code> and <code class="literal">or</code>. It
+    also says precisely what counts as true.</p>
+<section id="decisions-if" class="section">
+<h2 class="title"><span class="label">4.1. </span><code class="literal">if</code>: one of two values</h2>
+<pre class="programlisting">
+<code class="language-dsssl">(if <var class="replaceable">test</var> <var class="replaceable">then</var> <var class="replaceable">else</var>)</code></pre>
+<p class="para"><span id="decisions-if-indexterm-1" class="indexterm"></span>An <span id="decisions-if-indexterm-2" class="indexterm"></span><code class="literal">if</code> has three parts. The test is evaluated
+      first. If it is true, the value of the whole is the value of the
+      second part; if not, the value of the third. The file
+      <code class="filename">if.dsl</code> defines two procedures that
+      decide,</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (page-side n)
+  (if (even? n) "left" "right"))
+
+(define (plural n word)
+  (if (= n 1)
+      (string-append "1 " word)
+      (string-append (number-&#62;string n) " " word "s")))</code></pre>
+<p class="para">and tries them:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(if (&#60; 1 2) "yes" "no")        ==&#62; "yes"
+(if (&#62; 1 2) "yes" "no")        ==&#62; "no"
+(page-side 7)                  ==&#62; "right"
+(page-side 8)                  ==&#62; "left"
+(plural 1 "page")              ==&#62; "1 page"
+(plural 12 "page")             ==&#62; "12 pages"
+(+ 100 (if (even? 7) 10 20))   ==&#62; 120</code></pre>
+<p class="para">If you know the <code class="literal">if</code> statement of other
+      languages, notice what is different. This <code class="literal">if</code> is an
+      expression. It does not choose which of two actions is carried out;
+      it <em class="emphasis">has</em> one of two values, and can therefore
+      stand wherever a value can: as the body of a procedure, or, as in the
+      last line of the list, as an argument in the middle of a sum. It is
+      what other languages write <code class="literal">test ? a : b</code>. And
+      because it must have a value either way, it has both parts
+      always: write the <var class="replaceable">else</var> even when it seems
+      there is nothing to say there. Later chapters show what the
+      <span class="quote">“nothing”</span> is for each kind of value: the empty string,
+      the empty list, the flow object that makes nothing.</p>
+<p class="para">Only one of the two parts is evaluated, the one that is chosen.
+      That matters where the other one would be an error:
+      <code class="literal">(if (= b 0) 0 (/ a b))</code> never divides by
+      zero.</p>
+</section>
+<section id="decisions-truth" class="section">
+<h2 class="title"><span class="label">4.2. </span>What counts as true</h2>
+<p class="para"><span id="decisions-truth-indexterm-1" class="indexterm"></span>The test of an <code class="literal">if</code> need not be a truth value.
+      The rule is short: <span id="decisions-truth-indexterm-2" class="indexterm"></span><code class="literal">#f</code> is false, and
+      <em class="emphasis">every other value</em> is true. The file
+      <code class="filename">truth.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(if #f "true" "false")         ==&#62; "false"
+(if #t "true" "false")         ==&#62; "true"
+(if 0 "true" "false")          ==&#62; "true"
+(if "" "true" "false")         ==&#62; "true"
+(if "no" "true" "false")       ==&#62; "true"
+(if (string-&#62;number "12") "a number" "not a number") ==&#62; "a number"
+(if (string-&#62;number "twelve") "a number" "not a number")
+  ==&#62; "not a number"</code></pre>
+<p class="para">The number 0 is true. The empty string is true. This is unlike
+      C, Python or JavaScript, and it is a rule to learn by heart, because
+      the language is built on it: many procedures give
+      <code class="literal">#f</code> to say <span class="quote">“there is none”</span> and a
+      useful value otherwise. <span id="decisions-truth-indexterm-3" class="indexterm"></span><code class="literal">string-&#62;number</code> is one. It
+      gives the number a string spells, or <code class="literal">#f</code> if the
+      string spells none, and so its result can be used as a test, as the
+      last two lines do. The procedure that reads an attribute of an
+      element (<a class="xref" href="tree.html">Chapter 7, “The Document as a Tree”</a>) works the same way: the value of
+      the attribute, or <code class="literal">#f</code> if the element has no such
+      attribute.</p>
+</section>
+<section id="decisions-cond" class="section">
+<h2 class="title"><span class="label">4.3. </span><code class="literal">cond</code> and <code class="literal">case</code>: one of
+      many</h2>
+<p class="para"><span id="decisions-cond-indexterm-1" class="indexterm"></span>For more than two ways to go, an <code class="literal">if</code> inside an
+      <code class="literal">if</code> inside an <code class="literal">if</code> soon becomes
+      unreadable. <span id="decisions-cond-indexterm-2" class="indexterm"></span><code class="literal">cond</code> lists tests with their
+      values:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(cond (<var class="replaceable">test</var> <var class="replaceable">expression</var>)
+      (<var class="replaceable">test</var> <var class="replaceable">expression</var>)
+      ...
+      (else <var class="replaceable">expression</var>))</code></pre>
+<p class="para">The tests are tried from the top. The first one that is true
+      decides: its expression is evaluated, and that is the value of the
+      <code class="literal">cond</code>. The clause that begins with
+      <code class="literal">else</code> is taken when no test was true.</p>
+<p class="para"><span id="decisions-cond-indexterm-3" class="indexterm"></span><code class="literal">case</code> is for the common situation in which
+      one value is compared with constants:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(case <var class="replaceable">expression</var>
+  ((<var class="replaceable">constant</var> ...) <var class="replaceable">expression</var>)
+  ...
+  (else <var class="replaceable">expression</var>))</code></pre>
+<p class="para">The value of the first expression is looked for among the
+      constants of each clause in turn. The constants of a clause stand in
+      parentheses, even when there is only one.</p>
+<p class="para">The file <code class="filename">cond.dsl</code> defines two procedures
+      with each:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (size n)
+  (cond ((&#60; n 10)  "small")
+        ((&#60; n 100) "medium")
+        (else      "large")))
+
+(define (sign n)
+  (cond ((&#60; n 0) -1)
+        ((= n 0) 0)
+        (else 1)))
+
+(define (heading-size level)
+  (case level
+    ((1)   24)
+    ((2)   18)
+    ((3 4) 14)
+    (else  12)))
+
+(define (unit-name abbreviation)
+  (case abbreviation
+    (("g")  "gram")
+    (("kg") "kilogram")
+    (("ml") "millilitre")
+    (else   abbreviation)))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(size 7)                       ==&#62; "small"
+(size 70)                      ==&#62; "medium"
+(size 700)                     ==&#62; "large"
+(sign -5)                      ==&#62; -1
+(heading-size 1)               ==&#62; 24
+(heading-size 4)               ==&#62; 14
+(heading-size 9)               ==&#62; 12
+(unit-name "kg")               ==&#62; "kilogram"
+(unit-name "cup")              ==&#62; "cup"</code></pre>
+<p class="para">In <code class="literal">size</code> the order of the clauses does the
+      work: the second test is reached only by numbers that are not below
+      10, so it need not say so. In <code class="literal">heading-size</code> the
+      levels 3 and 4 share a clause. <code class="literal">unit-name</code> compares
+      strings and, in its <code class="literal">else</code>, gives back what it was
+      given.</p>
+<p class="para">What if no clause fits and there is no
+      <code class="literal">else</code>? The stylesheet
+      <code class="filename">no-clause.dsl</code> has a <code class="literal">size</code>
+      without the last clause and asks it for the size of 700:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d no-clause.dsl xml.dcl empty.xml</kbd>
+dazzle:no-clause.dsl:4:3:E: no clause in cond expression matched</pre>
+<p class="para">An expression has to have a value, and here it has none. The same
+      happens with a <code class="literal">case</code>. End a
+      <code class="literal">cond</code> or a <code class="literal">case</code> with an
+      <code class="literal">else</code> unless you are sure that the clauses cover
+      everything, and when the message appears, look for the case you did
+      not think of.</p>
+</section>
+<section id="decisions-andor" class="section">
+<h2 class="title"><span class="label">4.4. </span><code class="literal">and</code> and <code class="literal">or</code></h2>
+<p class="para"><span id="decisions-andor-indexterm-1" class="indexterm"></span><a class="xref" href="expressions.html#expressions-booleans">Section 2.5</a> used
+      <span id="decisions-andor-indexterm-2" class="indexterm"></span><code class="literal">and</code> and <span id="decisions-andor-indexterm-3" class="indexterm"></span><code class="literal">or</code> to combine truth
+      values. With the rule about truth they turn out to do more. Both
+      evaluate their parts from left to right and stop as soon as the
+      answer is certain, and both give back the value that decided
+      it:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="literal">and</code> stops at the first part that is
+          <code class="literal">#f</code>, and its value is <code class="literal">#f</code>. If
+          none is, its value is the value of the last part.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">or</code> stops at the first part that is not
+          <code class="literal">#f</code>, and its value is the value of that part.
+          If all are <code class="literal">#f</code>, so is the
+          <code class="literal">or</code>.</p>
+</li>
+</ul>
+</div>
+<p class="para">The file <code class="filename">andor.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (title-or-default title)
+  (or title "Untitled"))
+
+(define (safe-ratio a b)
+  (and (not (= b 0))
+       (/ a b)))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(and 1 2 3)                    ==&#62; 3
+(and 1 #f 3)                   ==&#62; #f
+(or #f 2 3)                    ==&#62; 2
+(or #f #f)                     ==&#62; #f
+(title-or-default "Tomato Soup") ==&#62; "Tomato Soup"
+(title-or-default #f)          ==&#62; "Untitled"
+(safe-ratio 10 4)              ==&#62; 2.5
+(safe-ratio 10 0)              ==&#62; #f
+(or (string-&#62;number "x12") 0)  ==&#62; 0</code></pre>
+<p class="para">Two idioms come out of this, and stylesheets are full of them.
+      <code class="literal">(or <var class="replaceable">value</var>
+      <var class="replaceable">default</var>)</code> reads
+      <span class="quote">“the value, or if there is none, the default”</span>; it is the
+      usual way to deal with an attribute that may be missing. And
+      <code class="literal">(and <var class="replaceable">condition</var>
+      <var class="replaceable">value</var>)</code> reads <span class="quote">“the value,
+      but only if the condition holds”</span>; because
+      <code class="literal">and</code> stops early, the value is not even computed
+      when the condition fails, which is what keeps
+      <code class="literal">safe-ratio</code> from dividing by zero.</p>
+</section>
+<section id="decisions-exercises" class="section">
+<h2 class="title"><span class="label">4.5. </span>Exercises</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Define <code class="literal">absolute</code>, which gives a number
+          without its sign, using <code class="literal">if</code>.<sup class="footnote-call"><a id="decisions-exercises-footnote-1-call" href="decisions.html#decisions-exercises-footnote-1" role="doc-noteref">1</a></sup></p>
+</li>
+<li class="listitem"><p class="para">Define <code class="literal">largest</code>, which gives the largest of
+          three numbers, without using <code class="literal">max</code>.</p>
+</li>
+<li class="listitem"><p class="para">A year is a leap year if it can be divided by 4, except that
+          the years that can be divided by 100 are not, except that those
+          that can be divided by 400 are after all. Define the predicate
+          <code class="literal">leap-year?</code> with <code class="literal">and</code>,
+          <code class="literal">or</code> and <code class="literal">not</code>, and no
+          <code class="literal">if</code>.</p>
+</li>
+<li class="listitem"><p class="para">A recipe is marked as <code class="literal">"starter"</code>,
+          <code class="literal">"main"</code> or <code class="literal">"dessert"</code>.
+          Define <code class="literal">course-name</code>, which gives a heading for
+          each of the three and <code class="literal">"Other things"</code> for
+          anything else.</p>
+</li>
+<li class="listitem"><p class="para">Define <code class="literal">number-or-zero</code>, which gives the
+          number a string spells, and 0 if it spells none.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="decisions-solutions" class="section">
+<h2 class="title"><span class="label">4.6. </span>Solutions</h2>
+<p class="para">The definitions of <code class="filename">exercises.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (absolute n)
+  (if (&#60; n 0) (- n) n))
+
+(define (largest a b c)
+  (cond ((and (&#62;= a b) (&#62;= a c)) a)
+        ((&#62;= b c) b)
+        (else c)))
+
+(define (leap-year? year)
+  (or (= (remainder year 400) 0)
+      (and (= (remainder year 4) 0)
+           (not (= (remainder year 100) 0)))))
+
+(define (course-name course)
+  (case course
+    (("starter") "To begin with")
+    (("main")    "Main courses")
+    (("dessert") "To finish")
+    (else        "Other things")))
+
+(define (number-or-zero s)
+  (or (string-&#62;number s) 0))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(absolute -12)                 ==&#62; 12
+(absolute 12)                  ==&#62; 12
+(largest 3 9 4)                ==&#62; 9
+(largest 9 9 1)                ==&#62; 9
+(leap-year? 1900)              ==&#62; #f
+(leap-year? 2000)              ==&#62; #t
+(leap-year? 2024)              ==&#62; #t
+(course-name "dessert")        ==&#62; "To finish"
+(course-name "snack")          ==&#62; "Other things"
+(number-or-zero "250")         ==&#62; 250
+(number-or-zero "a pinch")     ==&#62; 0</code></pre>
+<p class="para"><code class="literal">leap-year?</code> needs no <code class="literal">if</code>
+      because its answer <em class="emphasis">is</em> the truth value of the
+      condition. Writing
+      <code class="literal">(if <var class="replaceable">condition</var> #t #f)</code> is
+      a habit worth losing early.</p>
+</section>
+</section>
+<section class="footnotes" role="doc-endnotes" aria-label="Notes">
+<ol>
+<li id="decisions-exercises-footnote-1" class="footnote" value="1"><p class="para">The language has <code class="literal">abs</code>; this is for practice.</p>
+<a class="footnote-back" href="#decisions-exercises-footnote-1-call" role="doc-backlink" aria-label="Back to the text">↩</a></li>
+</ol>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="definitions.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 3. Names and Procedures</span></a><a rel="next" class="next" href="lists.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 5. Lists and Recursion</span></a></nav>
+</footer>
+</body>
+</html>

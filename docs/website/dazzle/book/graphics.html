@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 22. Graphics and Mathematics – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="typesetting.html" title="Part II. Typesetting">
+<link rel="prev" href="numbering.html" title="Chapter 21. Numbering, Cross-References and Contents">
+<link rel="next" href="organising.html" title="Chapter 23. Organising a Stylesheet">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="typesetting.html">Part II. Typesetting</a></li><li><span aria-current="page">Chapter 22. Graphics and Mathematics</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="numbering.html" title="Chapter 21. Numbering, Cross-References and Contents"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="organising.html" title="Chapter 23. Organising a Stylesheet"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="graphics" class="chapter">
+<h1 class="title"><span class="label">Chapter 22. </span>Graphics and Mathematics</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="graphics.html#graphics-external"><span class="label">22.1. </span>A picture from a file</a></li>
+<li class="section"><a href="graphics.html#graphics-size"><span class="label">22.2. </span>Size and place</a></li>
+<li class="section"><a href="graphics.html#graphics-svg"><span class="label">22.3. </span>What of SVG is drawn</a></li>
+<li class="section"><a href="graphics.html#graphics-math"><span class="label">22.4. </span>Formulas</a><ol>
+<li class="section"><a href="graphics.html#graphics-math-sequence"><span class="label">22.4.1. </span>The row and its characters</a></li>
+<li class="section"><a href="graphics.html#graphics-math-ports"><span class="label">22.4.2. </span>Fractions, scripts and fences</a></li>
+<li class="section"><a href="graphics.html#graphics-math-page"><span class="label">22.4.3. </span>The page</a></li>
+<li class="section"><a href="graphics.html#graphics-math-limits"><span class="label">22.4.4. </span>What is set, and with which font</a></li>
+</ol>
+</li>
+<li class="section"><a href="graphics.html#graphics-exercises"><span class="label">22.5. </span>Exercises</a></li>
+<li class="section"><a href="graphics.html#graphics-solutions"><span class="label">22.6. </span>Solutions</a></li>
+</ol>
+</nav>
+<p class="para">Not everything on a page is text broken into lines. This chapter
+    is about the two other things the PDF backend sets: pictures that come
+    from files of their own, and formulas, which are built of flow objects
+    as paragraphs are but laid out by rules of their own. For both it says
+    plainly where the engine stops. It draws three kinds of files and of
+    one of them not everything, and of the flow objects the standard has
+    for mathematics it sets the common ones well, some roughly, and some
+    not at all.</p>
+<section id="graphics-external" class="section">
+<h2 class="title"><span class="label">22.1. </span>A picture from a file</h2>
+<p class="para"><span id="graphics-external-indexterm-1" class="indexterm"></span>The flow object for a picture is
+      <span id="graphics-external-indexterm-2" class="indexterm"></span><code class="literal">external-graphic</code>. It has no content. What it
+      shows is the file its characteristic
+      <span id="graphics-external-indexterm-3" class="indexterm"></span><code class="literal">entity-system-id:</code> names. The PDF backend reads
+      three kinds of files: PNG and JPEG, which are images made of
+      pixels, and SVG, which is a drawing made of shapes.</p>
+<p class="para">The document of this chapter is a guide to a walk,
+      <code class="filename">guide.xml</code>. It has pictures that stand between
+      the paragraphs, and a small one inside a sentence:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;!DOCTYPE guide [
+  &#60;!ELEMENT guide   (title, (para | picture)+)&#62;
+  &#60;!ELEMENT title   (#PCDATA)&#62;
+  &#60;!ELEMENT para    (#PCDATA | mark)*&#62;
+  &#60;!ELEMENT picture EMPTY&#62;
+  &#60;!ATTLIST picture
+            file    CDATA  #REQUIRED
+            width   CDATA  #IMPLIED&#62;
+  &#60;!ELEMENT mark    EMPTY&#62;
+  &#60;!ATTLIST mark
+            file    CDATA  #REQUIRED&#62;
+]&#62;
+&#60;guide&#62;
+  &#60;title&#62;The Ridge Path&#60;/title&#62;
+  &#60;para&#62;The path is marked with a white bar between two red ones,
+    &#60;mark file="waymark.png"/&#62;, painted on trees and stones. Where two
+    of them stand one above the other, the path turns.&#60;/para&#62;
+  &#60;picture file="waymark.png"/&#62;
+  &#60;para&#62;From the car park the path runs north for an hour.&#60;/para&#62;
+  &#60;picture file="compass.svg" width="30mm"/&#62;
+  &#60;para&#62;The ridge is reached in the evening light.&#60;/para&#62;
+  &#60;picture file="evening.jpg" width="45mm"/&#62;
+&#60;/guide&#62;</code></pre>
+<p class="para">Beside it lie the three files: <code class="filename">waymark.png</code>,
+      36 by 24 pixels and a hundred bytes; <code class="filename">evening.jpg</code>,
+      a photograph of sorts, 96 by 64 pixels; and
+      <code class="filename">compass.svg</code>, of which more below. The stylesheet
+      <code class="filename">plain.dsl</code> has the usual rules for the page, the
+      title and the paragraphs, and these two:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element picture
+  (make external-graphic
+    entity-system-id: (attribute-string "file")
+    display?: #t
+    space-after: 6pt))
+
+(element mark
+  (make external-graphic
+    entity-system-id: (attribute-string "file")))</code></pre>
+<p class="para">The difference between them is <span id="graphics-external-indexterm-4" class="indexterm"></span><code class="literal">display?:</code>. A
+      graphic with <code class="literal">display?: #t</code> is displayed: it stands
+      by itself between what is before and after it, as a paragraph does,
+      and takes the characteristics of displayed things,
+      <code class="literal">space-before:</code>, <code class="literal">space-after:</code>,
+      <code class="literal">keep-with-next?:</code> and the rest. Without it, the
+      graphic is inline. It stands in a line of text like a very large
+      character.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -d plain.dsl xml.dcl guide.xml; grep external-graphic guide.fot</kbd>
+<samp class="computeroutput">&#60;external-graphic entity-system-id="waymark.png" notation-system-id="" scale="max-uniform"/&#62;
+&#60;external-graphic entity-system-id="waymark.png" notation-system-id="" scale="max-uniform" display="true" space-after="6pt"/&#62;
+&#60;external-graphic entity-system-id="compass.svg" notation-system-id="" scale="max-uniform" display="true" space-after="6pt"/&#62;
+&#60;external-graphic entity-system-id="evening.jpg" notation-system-id="" scale="max-uniform" display="true" space-after="6pt"/&#62;</samp></pre>
+<p class="para">The flow object tree does not hold the pictures, only their
+      names; it is the backend that opens the files. A relative name is
+      looked for from the directory in which <b class="command">dazzle</b> is
+      run, not from where the document or the stylesheet lies.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o plain.pdf -d plain.dsl xml.dcl guide.xml</kbd></pre>
+<p class="para"><span id="graphics-external-indexterm-5" class="indexterm"></span>On the page each picture has its own size. An image has as
+      many points as it has pixels, unless the file states a resolution:
+      the waymark, a white bar between two red ones in a dark frame, is
+      36 points wide and 24 high, about half an inch. A drawing has the
+      size its <code class="literal">width</code> and <code class="literal">height</code>
+      say, and a unit of SVG is three quarters of a point: the compass,
+      120 units wide, takes 90 points. The displayed pictures stand at
+      the left margin, one under its paragraph each. The waymark inside
+      the sentence stands on the baseline of its line, and since it is
+      twice as high as the line spacing, the line is pushed down to make
+      room for it: the first paragraph has a gap in it.</p>
+<aside class="note" role="note">
+<p class="title">Note</p>
+<p class="para"><span id="graphics-external-indexterm-6" class="indexterm"></span>A file that is not there, or is none of the three kinds, is
+        left out without a word: no message, no empty frame, and the exit
+        code says nothing. If a picture is missing from a page, look at
+        the name and at the directory the command was run in.</p>
+</aside>
+</section>
+<section id="graphics-size" class="section">
+<h2 class="title"><span class="label">22.2. </span>Size and place</h2>
+<p class="para"><span id="graphics-size-indexterm-1" class="indexterm"></span><span id="graphics-size-indexterm-2" class="indexterm"></span>Three characteristics decide how large a graphic is:
+      <span id="graphics-size-indexterm-3" class="indexterm"></span><code class="literal">scale:</code>, <span id="graphics-size-indexterm-4" class="indexterm"></span><code class="literal">max-width:</code> and
+      <span id="graphics-size-indexterm-5" class="indexterm"></span><code class="literal">max-height:</code>. The stylesheet
+      <code class="filename">scales.dsl</code> ignores the text of the guide and
+      sets the waymark seven times, each with a caption that says how. One
+      of the seven:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (shown caption graphic)
+  (sosofo-append
+    (make paragraph
+      space-before: 6pt
+      (literal caption))
+    graphic))
+
+    (shown "max-width: 20mm max-height: 4mm"
+           (make external-graphic
+             entity-system-id: "waymark.png"
+             display?: #t
+             max-width: 20mm
+             max-height: 4mm))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o scales.pdf -d scales.dsl xml.dcl guide.xml</kbd></pre>
+<p class="para">What the page shows, from top to bottom:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">The stylesheet says</th>
+<th class="entry" scope="col">The waymark is</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">nothing</td>
+<td class="entry">36 by 24 points, its own size</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">scale: 2</code></td>
+<td class="entry">twice as wide and twice as high</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">scale: '(3 0.5)</code></td>
+<td class="entry">three times as wide and half as high: a flat
+              ribbon</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">max-width: 20mm</code></td>
+<td class="entry">20 mm wide, and as high as its shape then needs</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">max-height: 4mm</code></td>
+<td class="entry">4 mm high, and 6 mm wide</td>
+</tr>
+<tr class="row"><td class="entry">both maxima</td>
+<td class="entry">again 4 mm high and 6 wide: the largest that keeps
+              its shape within both</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">scale: 'max</code> and both maxima</td>
+<td class="entry">20 mm wide and 4 mm high, its shape given up</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The rule behind the table: <code class="literal">scale:</code> is a
+      factor, or a list of two, one across and one down, and then the
+      maxima play no part. Or it is one of two symbols.
+      <code class="literal">'max-uniform</code>, which it is when nothing is said,
+      makes the graphic as large as the maxima allow without changing its
+      shape; <code class="literal">'max</code> stretches it to both. Notice that a
+      maximum is not only a limit. The waymark is narrower than 20 mm, and
+      <code class="literal">max-width: 20mm</code> made it larger. With
+      <code class="literal">'max-uniform</code> a maximum is the size asked
+      for.</p>
+<p class="para">Two more things the page does not show. A graphic with neither
+      a factor nor a maximum that is wider than the text is made as wide
+      as the text; a factor or a maximum is taken at its word, and a
+      graphic that is too wide then runs over the margin. And a maximum
+      cannot be switched off with <code class="literal">#f</code>: both
+      characteristics take lengths only, so a rule that sometimes has a
+      width and sometimes has none needs two <code class="literal">make</code>
+      expressions. The first exercise is about that.</p>
+<p class="para">The stylesheet <code class="filename">sized.dsl</code> puts this to use
+      for the guide:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (millimetres text)
+  (* (string-&#62;number (substring text 0 (- (string-length text) 2)))
+     1mm))
+
+(element picture
+  (let ((width (attribute-string "width")))
+    (make external-graphic
+      entity-system-id: (attribute-string "file")
+      display?: #t
+      display-alignment: 'center
+      max-width: (if width (millimetres width) 20mm)
+      space-after: 6pt)))
+
+(element mark
+  (make external-graphic
+    entity-system-id: (attribute-string "file")
+    max-height: 6pt))</code></pre>
+<p class="para">A picture is as wide as the document says, or 20 mm, and
+      <code class="literal">display-alignment: 'center</code> puts it in the middle
+      of the line; <code class="literal">'start</code> and <code class="literal">'end</code>
+      are the other values. The mark in the sentence is 6 points high, the
+      height of a capital letter at this font size.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o sized.pdf -d sized.dsl xml.dcl guide.xml</kbd></pre>
+<p class="para">Now the first paragraph has three even lines, with a waymark the
+      size of a word in the second. Under it, centred, stand the waymark
+      at 20 mm, the compass at 30 and the evening sky at 45, each after its
+      paragraph. The image of 96 pixels, stretched to 45 mm, shows its
+      pixels as small squares: an image has the resolution it was made
+      with, and scaling it up does not add any. The drawing is as sharp at
+      any size.</p>
+</section>
+<section id="graphics-svg" class="section">
+<h2 class="title"><span class="label">22.3. </span>What of SVG is drawn</h2>
+<p class="para"><span id="graphics-svg-indexterm-1" class="indexterm"></span>An SVG file is not embedded as a picture. The engine reads it and
+      draws its shapes into the page as it draws its own rules and
+      borders. This is the compass:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"
+     viewBox="-60 -60 120 120"&#62;
+  &#60;title&#62;A compass rose&#60;/title&#62;
+  &#60;circle r="40" fill="#f4f0e0" stroke="#333333" stroke-width="2"/&#62;
+  &#60;circle r="35" fill="none" stroke="#333333" stroke-width="0.5"/&#62;
+  &#60;path d="M -24 -24 L 24 24 M -24 24 L 24 -24"
+        stroke="#999999" stroke-width="0.5"/&#62;
+  &#60;!-- the four points: one drawn in red, three turned and grey --&#62;
+  &#60;g fill="#999999"&#62;
+    &#60;polygon points="0,-32 5,0 -5,0" fill="#c81e1e"/&#62;
+    &#60;polygon points="0,-32 5,0 -5,0" transform="rotate(90)"/&#62;
+    &#60;polygon points="0,-32 5,0 -5,0" transform="rotate(180)"/&#62;
+    &#60;polygon points="0,-32 5,0 -5,0" transform="rotate(270)"/&#62;
+  &#60;/g&#62;
+  &#60;path d="M 0 -16 A 16 16 0 0 1 16 0" fill="none" stroke="#333333"/&#62;
+  &#60;circle r="3" fill="#333333"/&#62;
+  &#60;text x="0" y="-45" font-size="12" text-anchor="middle"
+        fill="#333333"&#62;N&#60;/text&#62;
+&#60;/svg&#62;</code></pre>
+<p class="para">On the page it is a cream disc in a dark ring, with a thin
+      circle inside it and two thin grey diagonals; four pointed needles
+      meet in the middle, the one to the north red and the other three
+      grey; a quarter of a circle is drawn from north to east; a dark dot
+      covers the centre; and above the ring stands an N. Everything the
+      file uses is drawn:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">the shapes <code class="literal">rect</code> (also with rounded
+          corners), <code class="literal">circle</code>, <code class="literal">ellipse</code>,
+          <code class="literal">line</code>, <code class="literal">polyline</code> and
+          <code class="literal">polygon</code>;</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">path</code> with all its commands, straight
+          lines, curves and arcs, absolute and relative;</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">g</code>, with what a group hands down to what
+          is in it (here the grey of the needles, which the red one
+          overrides), and <code class="literal">transform</code> on anything:
+          <code class="literal">translate</code>, <code class="literal">scale</code>,
+          <code class="literal">rotate</code>, <code class="literal">skewX</code>,
+          <code class="literal">skewY</code>, <code class="literal">matrix</code>;</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">fill</code> and <code class="literal">stroke</code> as
+          colours (<code class="literal">#rrggbb</code>, <code class="literal">#rgb</code>,
+          <code class="literal">rgb(...)</code>, the basic names),
+          <code class="literal">stroke-width</code>, the caps and joins of lines,
+          and <code class="literal">fill-rule</code>, written as attributes or in a
+          <code class="literal">style</code> attribute;</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">text</code> and <code class="literal">tspan</code>, with
+          <code class="literal">font-size</code>, <code class="literal">font-family</code>
+          and <code class="literal">text-anchor</code>; a text that names no family,
+          like the N, is set in a serif face;</p>
+</li>
+<li class="listitem"><p class="para">the size of the drawing from <code class="literal">width</code> and
+          <code class="literal">height</code>, with or without units, and a
+          <code class="literal">viewBox</code> mapped onto it.</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="graphics-svg-indexterm-2" class="indexterm"></span>What is not drawn, the engine says. The file
+      <code class="filename">broken.svg</code> collects five such things:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;svg xmlns="http://www.w3.org/2000/svg" width="120" height="60"&#62;
+  &#60;defs&#62;
+    &#60;linearGradient id="fade"&#62;
+      &#60;stop offset="0" stop-color="#ffffff"/&#62;
+      &#60;stop offset="1" stop-color="#c81e1e"/&#62;
+    &#60;/linearGradient&#62;
+  &#60;/defs&#62;
+  &#60;rect width="120" height="60" fill="url(#fade)"/&#62;
+  &#60;line x1="10" y1="50" x2="110" y2="50" stroke="black"
+        stroke-dasharray="4 2"/&#62;
+  &#60;image href="waymark.png" x="10" y="10" width="36" height="24"/&#62;
+  &#60;text x="60" y="30" transform="rotate(30 60 30)"&#62;turned&#60;/text&#62;
+  &#60;rect x="60" y="5" width="50" height="20" fill="black" opacity="0.5"/&#62;
+&#60;/svg&#62;</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o broken.pdf -d broken.dsl xml.dcl guide.xml</kbd>
+<samp class="computeroutput">dazzle:E: a gradient or a pattern of SVG is not supported: what is painted with one is left out
+dazzle:E: stroke-dasharray of SVG is not supported: the line is drawn solid
+dazzle:E: of SVG only g, rect, circle, ellipse, line, polyline, polygon, path, text and tspan are drawn: another element is left out with what is in it
+dazzle:E: text of SVG that is turned, skewed or mirrored is left out
+dazzle:E: opacity of SVG is not supported: what it says is drawn opaque</samp></pre>
+<p class="para">A shape filled with a gradient is left out; a dashed line is
+      drawn solid; an image inside the drawing is left out, as any
+      element is that the engine does not know (<code class="literal">use</code>
+      and <code class="literal">clipPath</code> among them); so is a text that is
+      turned; and what should be half transparent is opaque. Each is an
+      error, and the exit code of the run is 1, but the PDF is written,
+      here with a solid line and a black rectangle on it. One thing is
+      passed over silently: the rules of a <code class="literal">style</code>
+      element are not read, so a drawing that paints by classes comes out
+      black. Drawings from a program are best saved with plain attributes
+      and without effects. (The same stylesheet names a file
+      <code class="filename">nowhere.png</code>, and nothing is said about it, as
+      the note above warned.)</p>
+</section>
+<section id="graphics-math" class="section">
+<h2 class="title"><span class="label">22.4. </span>Formulas</h2>
+<p class="para"><span id="ix.graphics-math.1" class="indexterm"></span>A formula is a tree: a fraction has a numerator and a
+      denominator, each of which may hold a fraction again. The standard
+      has flow objects that say so, and the backend lays out what they
+      say. The document <code class="filename">formulas.xml</code> has a small
+      vocabulary of its own for formulas, made up for this chapter:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;!DOCTYPE notes [
+  &#60;!ENTITY % atoms "v | n | o | r | s | frac | paren | root | text"&#62;
+  &#60;!ELEMENT notes   (para | display)+&#62;
+  &#60;!ELEMENT para    (#PCDATA | math)*&#62;
+  &#60;!ELEMENT display (math)&#62;
+  &#60;!ELEMENT math    (%atoms;)+&#62;
+  &#60;!ELEMENT v       (#PCDATA)&#62;          &#60;!-- a variable --&#62;
+  &#60;!ELEMENT n       (#PCDATA)&#62;          &#60;!-- a number --&#62;
+  &#60;!ELEMENT o       (#PCDATA)&#62;          &#60;!-- a sign between two terms --&#62;
+  &#60;!ELEMENT r       (#PCDATA)&#62;          &#60;!-- a relation --&#62;
+  &#60;!ELEMENT s       ((%atoms;), (sup | sub)+)&#62;
+  &#60;!ELEMENT sup     (%atoms;)+&#62;
+  &#60;!ELEMENT sub     (%atoms;)+&#62;
+  &#60;!ELEMENT frac    (num, den)&#62;
+  &#60;!ELEMENT num     (%atoms;)+&#62;
+  &#60;!ELEMENT den     (%atoms;)+&#62;
+  &#60;!ELEMENT paren   (%atoms;)+&#62;
+  &#60;!ELEMENT root    (%atoms;)+&#62;
+  &#60;!ELEMENT text    (#PCDATA)&#62;
+]&#62;
+&#60;notes&#62;
+  &#60;para&#62;The mean of two numbers is
+    &#60;math&#62;&#60;v&#62;m&#60;/v&#62;&#60;r&#62;=&#60;/r&#62;&#60;frac&#62;&#60;num&#62;&#60;v&#62;a&#60;/v&#62;&#60;o&#62;+&#60;/o&#62;&#60;v&#62;b&#60;/v&#62;&#60;/num&#62;
+    &#60;den&#62;&#60;n&#62;2&#60;/n&#62;&#60;/den&#62;&#60;/frac&#62;&#60;/math&#62;, half their sum.&#60;/para&#62;
+  &#60;para&#62;Written by itself, the same formula has more room:&#60;/para&#62;
+  &#60;display&#62;&#60;math&#62;&#60;v&#62;m&#60;/v&#62;&#60;r&#62;=&#60;/r&#62;&#60;frac&#62;&#60;num&#62;&#60;v&#62;a&#60;/v&#62;&#60;o&#62;+&#60;/o&#62;&#60;v&#62;b&#60;/v&#62;&#60;/num&#62;
+    &#60;den&#62;&#60;n&#62;2&#60;/n&#62;&#60;/den&#62;&#60;/frac&#62;&#60;/math&#62;&#60;/display&#62;
+  &#60;para&#62;In a right triangle the sides obey&#60;/para&#62;
+  &#60;display&#62;&#60;math&#62;&#60;s&#62;&#60;v&#62;a&#60;/v&#62;&#60;sup&#62;&#60;n&#62;2&#60;/n&#62;&#60;/sup&#62;&#60;/s&#62;&#60;o&#62;+&#60;/o&#62;
+    &#60;s&#62;&#60;v&#62;b&#60;/v&#62;&#60;sup&#62;&#60;n&#62;2&#60;/n&#62;&#60;/sup&#62;&#60;/s&#62;&#60;r&#62;=&#60;/r&#62;
+    &#60;s&#62;&#60;v&#62;c&#60;/v&#62;&#60;sup&#62;&#60;n&#62;2&#60;/n&#62;&#60;/sup&#62;&#60;/s&#62;&#60;/math&#62;&#60;/display&#62;
+  &#60;para&#62;so that &#60;math&#62;&#60;v&#62;c&#60;/v&#62;&#60;r&#62;=&#60;/r&#62;&#60;root&#62;&#60;v&#62;s&#60;/v&#62;&#60;/root&#62;&#60;/math&#62;
+    where &#60;math&#62;&#60;v&#62;s&#60;/v&#62;&#60;/math&#62; is the sum of the squares. And for any
+    two numbers&#60;/para&#62;
+  &#60;display&#62;&#60;math&#62;&#60;paren&#62;&#60;v&#62;a&#60;/v&#62;&#60;o&#62;+&#60;/o&#62;&#60;v&#62;b&#60;/v&#62;&#60;/paren&#62;
+    &#60;paren&#62;&#60;v&#62;a&#60;/v&#62;&#60;o&#62;&#38;#8722;&#60;/o&#62;&#60;v&#62;b&#60;/v&#62;&#60;/paren&#62;&#60;r&#62;=&#60;/r&#62;
+    &#60;s&#62;&#60;v&#62;a&#60;/v&#62;&#60;sup&#62;&#60;n&#62;2&#60;/n&#62;&#60;/sup&#62;&#60;/s&#62;&#60;o&#62;&#38;#8722;&#60;/o&#62;
+    &#60;s&#62;&#60;v&#62;b&#60;/v&#62;&#60;sup&#62;&#60;n&#62;2&#60;/n&#62;&#60;/sup&#62;&#60;/s&#62;&#60;text&#62; whatever &#60;/text&#62;
+    &#60;s&#62;&#60;v&#62;a&#60;/v&#62;&#60;sub&#62;&#60;n&#62;1&#60;/n&#62;&#60;/sub&#62;&#60;/s&#62;&#60;text&#62; is.&#60;/text&#62;&#60;/math&#62;&#60;/display&#62;
+&#60;/notes&#62;</code></pre>
+<p class="para">A <code class="literal">math</code> is a row of atoms. The atoms are
+      variables, numbers, signs between terms, relations, an atom with
+      something raised or lowered (<code class="literal">s</code>), fractions,
+      parentheses, roots, and words. The stylesheet
+      <code class="filename">formulas.dsl</code> maps each onto a flow
+      object.</p>
+<section id="graphics-math-sequence" class="section">
+<h3 class="title"><span class="label">22.4.1. </span>The row and its characters</h3>
+<pre class="programlisting">
+<code class="language-dsssl">(define (characters string class)
+  (let loop ((rest (string-&#62;list string)))
+    (if (null? rest)
+        (empty-sosofo)
+        (sosofo-append
+          (make character
+            char: (car rest)
+            math-class: class)
+          (loop (cdr rest))))))
+
+(element math
+  (make math-sequence
+    (process-children)))
+
+(element v
+  (make sequence
+    font-posture: 'italic
+    (process-children)))
+
+(element o
+  (characters (data (current-node)) 'binary))
+
+(element r
+  (characters (data (current-node)) 'relation))</code></pre>
+<p class="para"><span id="graphics-math-sequence-indexterm-1" class="indexterm"></span>The row is a <span id="graphics-math-sequence-indexterm-2" class="indexterm"></span><code class="literal">math-sequence</code>. Inside it,
+        characters are not spaced like the letters of a word but by what
+        they <em class="emphasis">are</em>, and that is said by the
+        characteristic <span id="graphics-math-sequence-indexterm-3" class="indexterm"></span><code class="literal">math-class:</code> of a
+        <span id="graphics-math-sequence-indexterm-4" class="indexterm"></span><code class="literal">character</code> flow object:
+        <code class="literal">'ordinary</code>, <code class="literal">'operator</code>,
+        <code class="literal">'binary</code>, <code class="literal">'relation</code>,
+        <code class="literal">'opening</code>, <code class="literal">'closing</code>,
+        <code class="literal">'punctuation</code>, <code class="literal">'inner</code> or
+        <code class="literal">'space</code>. A plus sign that is
+        <code class="literal">'binary</code> gets a space on both sides, an equals
+        sign that is a <code class="literal">'relation</code> a larger one, and two
+        ordinary characters none.</p>
+<p class="para">The engine does not guess the class from the character. Text
+        that is simply processed inside a <code class="literal">math-sequence</code>
+        is all ordinary, and <code class="literal">a+b=c</code> comes out as tight
+        as it is written here. So the rules for <code class="literal">o</code> and
+        <code class="literal">r</code> do not process their children; they take the
+        text with <code class="literal">data</code> and make the characters
+        themselves, one <code class="literal">make character</code> for each, with
+        the class. Variables and numbers are ordinary, and
+        <code class="literal">process-children</code> will do for them; the
+        variables are put in italics. (The element <code class="literal">n</code> has no
+        rule at all.)</p>
+</section>
+<section id="graphics-math-ports" class="section">
+<h3 class="title"><span class="label">22.4.2. </span>Fractions, scripts and fences</h3>
+<pre class="programlisting">
+<code class="language-dsssl">(element frac
+  (make fraction
+    (process-children)))
+
+(element num
+  (make math-sequence
+    label: 'numerator
+    (process-children)))
+
+(element den
+  (make math-sequence
+    label: 'denominator
+    (process-children)))
+
+(element s
+  (make script
+    (process-children)))
+
+(element sup
+  (make math-sequence
+    label: 'post-sup
+    (process-children)))
+
+(element paren
+  (make fence
+    (make sequence
+      label: 'open
+      (characters "(" 'opening))
+    (make sequence
+      label: 'close
+      (characters ")" 'closing))
+    (process-children)))
+
+(element text
+  (make unmath
+    (process-children)))</code></pre>
+<p class="para"><span id="graphics-math-ports-indexterm-1" class="indexterm"></span><span id="graphics-math-ports-indexterm-2" class="indexterm"></span><span id="graphics-math-ports-indexterm-3" class="indexterm"></span>These flow objects have more than one place for content, and
+        <code class="literal">label:</code> says which is meant, as it did for the
+        header of a table in <a class="xref" href="tables.html">Chapter 20, “Tables”</a>. A
+        <span id="graphics-math-ports-indexterm-4" class="indexterm"></span><code class="literal">fraction</code> has the places
+        <code class="literal">numerator</code> and <code class="literal">denominator</code>.
+        A <span id="graphics-math-ports-indexterm-5" class="indexterm"></span><code class="literal">script</code> has its base as ordinary content and
+        the places <code class="literal">post-sup</code> and
+        <code class="literal">post-sub</code> for what is raised and lowered behind
+        it (the rule for <code class="literal">sub</code> is that for
+        <code class="literal">sup</code> with the other label). A
+        <span id="graphics-math-ports-indexterm-6" class="indexterm"></span><code class="literal">fence</code> has its content and the places
+        <code class="literal">open</code> and <code class="literal">close</code> for the two
+        signs around it. What goes into a place is again a
+        <code class="literal">math-sequence</code>, or for the fences a plain
+        <code class="literal">sequence</code>. And <span id="graphics-math-ports-indexterm-7" class="indexterm"></span><code class="literal">unmath</code> is the
+        way out: its content is set as text, upright and with the spaces
+        of words.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o formulas.fot -d formulas.dsl xml.dcl formulas.xml</kbd></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;math-sequence&#62;
+&#60;sequence font-posture="italic"&#62;
+&#60;a name="2"/&#62;
+&#60;a name="3"/&#62;
+&#60;text&#62;m&#60;/text&#62;
+&#60;/sequence&#62;
+&#60;a name="4"/&#62;
+&#60;character char="&#38;#61;" math-class="relation"
+/&#62;&#60;fraction&#62;
+&#60;fraction.fraction-bar/&#62;
+&#60;fraction.numerator&#62;
+&#60;math-sequence&#62;
+&#60;sequence font-posture="italic"&#62;
+&#60;a name="5"/&#62;
+&#60;a name="6"/&#62;
+&#60;a name="7"/&#62;
+&#60;text&#62;a&#60;/text&#62;
+&#60;/sequence&#62;
+&#60;a name="8"/&#62;
+&#60;character char="&#38;#43;" math-class="binary"
+/&#62;&#60;sequence font-posture="italic"&#62;
+&#60;a name="9"/&#62;
+&#60;text&#62;b&#60;/text&#62;
+&#60;/sequence&#62;
+&#60;/math-sequence&#62;
+&#60;/fraction.numerator&#62;
+&#60;fraction.denominator&#62;
+&#60;math-sequence&#62;
+&#60;a name="10"/&#62;
+&#60;a name="11"/&#62;
+&#60;text&#62;2&#60;/text&#62;
+&#60;/math-sequence&#62;
+&#60;/fraction.denominator&#62;
+&#60;/fraction&#62;
+&#60;/math-sequence&#62;</code></pre>
+<p class="para">The first formula of the document, as a tree: the places of
+        the fraction are elements of their own, and the fraction has
+        made a bar that no rule asked for.</p>
+</section>
+<section id="graphics-math-page" class="section">
+<h3 class="title"><span class="label">22.4.3. </span>The page</h3>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o formulas.pdf -d formulas.dsl xml.dcl formulas.xml</kbd></pre>
+<p class="para">In the first paragraph the mean stands in the line:
+        <em class="emphasis">m</em>, an equals sign with space around it, and
+        a small fraction, <em class="emphasis">a</em> + <em class="emphasis">b</em>
+        over 2, no higher than the line allows. Under the second
+        paragraph the same formula stands alone and centred, and now
+        the fraction is set in the size of the text, with a longer bar
+        and space around the plus sign. The third formula has three
+        squares, each 2 small and raised behind its letter. In the
+        sentence after it, <em class="emphasis">c</em> equals a root: a small
+        root sign set high, and a rule over the
+        <em class="emphasis">s</em>. The last formula has two pairs of
+        parentheses, true minus signs, two more squares, the words
+        <span class="quote">“whatever”</span> and <span class="quote">“is.”</span> upright in the
+        row, and between them an <em class="emphasis">a</em> with a lowered
+        1.</p>
+<p class="para"><span id="graphics-math-page-indexterm-1" class="indexterm"></span>The two settings of the mean differ because one stands in a
+        line and the other does not. That is the engine's own rule, and
+        the only one: a formula that is the whole content of its
+        paragraph is set in the display style, with room; a formula that
+        shares its paragraph with anything else, even with a number at
+        the end of the line, is set in the text style, small. The
+        characteristic the standard has for this choice,
+        <span id="graphics-math-page-indexterm-2" class="indexterm"></span><code class="literal">math-display-mode:</code>, is accepted and has no
+        effect.</p>
+</section>
+<section id="graphics-math-limits" class="section">
+<h3 class="title"><span class="label">22.4.4. </span>What is set, and with which font</h3>
+<p class="para"><span id="graphics-math-limits-indexterm-1" class="indexterm"></span>The flow objects of the example are those the backend sets
+        well. For the others, this is what a test page shows:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Flow object</th>
+<th class="entry" scope="col">On the page</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">math-sequence</code>,
+                <code class="literal">fraction</code>, <code class="literal">unmath</code>,
+                characters with a <code class="literal">math-class:</code></td>
+<td class="entry">set as described</td>
+</tr>
+<tr class="row"><td class="entry"><span id="graphics-math-limits-indexterm-2" class="indexterm"></span><code class="literal">script</code></td>
+<td class="entry"><code class="literal">post-sup</code> and
+                <code class="literal">post-sub</code> are set, also both at one
+                base; the four places before and above the base are
+                dropped</td>
+</tr>
+<tr class="row"><td class="entry"><span id="graphics-math-limits-indexterm-3" class="indexterm"></span><code class="literal">fence</code></td>
+<td class="entry">set, but the signs keep their size: around a
+                fraction of fractions they are too small</td>
+</tr>
+<tr class="row"><td class="entry"><span id="graphics-math-limits-indexterm-4" class="indexterm"></span><code class="literal">radical</code></td>
+<td class="entry">a root sign and a rule over the content; the sign
+                does not grow with what is under it, and a
+                <code class="literal">degree</code> is dropped</td>
+</tr>
+<tr class="row"><td class="entry"><span id="graphics-math-limits-indexterm-5" class="indexterm"></span><code class="literal">math-operator</code></td>
+<td class="entry">the operator with its limits raised and lowered
+                behind it, like scripts, in both styles</td>
+</tr>
+<tr class="row"><td class="entry"><span id="graphics-math-limits-indexterm-6" class="indexterm"></span><code class="literal">mark</code></td>
+<td class="entry">the mark behind its content, not over or under
+                it</td>
+</tr>
+<tr class="row"><td class="entry"><span id="graphics-math-limits-indexterm-7" class="indexterm"></span><code class="literal">grid</code>,
+                <span id="graphics-math-limits-indexterm-8" class="indexterm"></span><code class="literal">grid-cell</code></td>
+<td class="entry">the cells one after the other in a row</td>
+</tr>
+<tr class="row"><td class="entry"><span id="graphics-math-limits-indexterm-9" class="indexterm"></span><code class="literal">superscript</code>,
+                <span id="graphics-math-limits-indexterm-10" class="indexterm"></span><code class="literal">subscript</code></td>
+<td class="entry"><span id="graphics-math-limits-indexterm-11" class="indexterm"></span>their content in the line, neither raised nor
+                lowered</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">So sums with limits and roots over single letters can be
+        written, matrices cannot, and a root over anything tall will
+        collide with it. None of the lower rows is an error. The page is
+        simply not what the stylesheet meant, which is why a page with
+        formulas wants looking at.</p>
+<p class="para"><span id="graphics-math-limits-indexterm-12" class="indexterm"></span>No special font is needed. A formula is set in the font of
+        the text around it, and where things go (how far a superscript is
+        raised, how thick the bar of a fraction is, how much smaller a
+        script is) the engine takes from the font if the font says. Fonts
+        made for mathematics carry a table of such measures, the
+        OpenType table <code class="literal">MATH</code>; for a font without one
+        the engine uses measures of its own, which are those of a common
+        mathematical font. The pages described here were set in a
+        sans-serif text font and look right. A font made for formulas
+        makes them look better, because its letters and signs are drawn
+        for the purpose, and it has the signs to begin with: a text font
+        may lack a root or a summation sign, and with the standard fonts
+        of PDF, which the engine falls back to when it finds no font
+        files (<a class="xref" href="fonts.html">Chapter 19, “Fonts and Characters”</a>), both print as question
+        marks.<span id="graphics-math-limits-indexterm-13" class="indexterm"></span></p>
+</section>
+</section>
+<section id="graphics-exercises" class="section">
+<h2 class="title"><span class="label">22.5. </span>Exercises</h2>
+<p class="para">Both change <code class="filename">sized.dsl</code>.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">A picture for which the document gives no width should keep
+          its own size and not be blown up to 20 mm. Remember that
+          <code class="literal">max-width:</code> does not take
+          <code class="literal">#f</code>.</p>
+</li>
+<li class="listitem"><p class="para">The mark in a line is 6 points high whatever the size of
+          the text. Make it seven tenths of the font size of the place
+          where it stands (<a class="xref" href="characteristics.html#characteristics-relative">Section 9.3</a>).</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="graphics-solutions" class="section">
+<h2 class="title"><span class="label">22.6. </span>Solutions</h2>
+<p class="para">The stylesheet <code class="filename">exercises.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element picture
+  (let ((width (attribute-string "width")))
+    (if width
+        (make external-graphic
+          entity-system-id: (attribute-string "file")
+          display?: #t
+          display-alignment: 'center
+          max-width: (millimetres width)
+          space-after: 6pt)
+        (make external-graphic
+          entity-system-id: (attribute-string "file")
+          display?: #t
+          display-alignment: 'center
+          space-after: 6pt))))
+
+(element mark
+  (make external-graphic
+    entity-system-id: (attribute-string "file")
+    max-height: (* 0.7 (inherited-font-size))))</code></pre>
+<p class="para">The choice between a graphic with a maximum and one without is
+      made around the two <code class="literal">make</code> expressions, since it
+      cannot be made inside one. And <code class="literal">(inherited-font-size)</code>
+      may be asked where the value of a characteristic is computed; in a
+      heading the same rule would give a larger mark.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o exercises.pdf -d exercises.dsl xml.dcl guide.xml</kbd></pre>
+<p class="para">On this page the waymark under the first paragraph is back at
+      its own 36 points, centred, and the other two pictures are as
+      before; the mark in the sentence is a little larger than it was,
+      6.3 points.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="numbering.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 21. Numbering, Cross-References and Contents</span></a><a rel="next" class="next" href="organising.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 23. Organising a Stylesheet</span></a></nav>
+</footer>
+</body>
+</html>

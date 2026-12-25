@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 9. Characteristics and Inheritance – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="tutorial.html" title="Part I. A Tutorial">
+<link rel="prev" href="rules.html" title="Chapter 8. Construction Rules">
+<link rel="next" href="sosofos.html" title="Chapter 10. Sosofos Are Values">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="tutorial.html">Part I. A Tutorial</a></li><li><span aria-current="page">Chapter 9. Characteristics and Inheritance</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="rules.html" title="Chapter 8. Construction Rules"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="sosofos.html" title="Chapter 10. Sosofos Are Values"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="characteristics" class="chapter">
+<h1 class="title"><span class="label">Chapter 9. </span>Characteristics and Inheritance</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="characteristics.html#characteristics-inherit"><span class="label">9.1. </span>Set once, valid inside</a></li>
+<li class="section"><a href="characteristics.html#characteristics-own"><span class="label">9.2. </span>What is not inherited</a></li>
+<li class="section"><a href="characteristics.html#characteristics-relative"><span class="label">9.3. </span>Asking for what is inherited</a></li>
+<li class="section"><a href="characteristics.html#characteristics-style"><span class="label">9.4. </span>Styles with a name</a></li>
+<li class="section"><a href="characteristics.html#characteristics-initial"><span class="label">9.5. </span>Setting the initial values</a></li>
+<li class="section"><a href="characteristics.html#characteristics-exercises"><span class="label">9.6. </span>Exercises</a></li>
+<li class="section"><a href="characteristics.html#characteristics-solutions"><span class="label">9.7. </span>Solutions</a></li>
+</ol>
+</nav>
+<p class="para">A flow object has characteristics: the size of its font, the space
+    above it, the colour of its text. A stylesheet that had to state all of
+    them on every paragraph would be unreadable and impossible to change.
+    This chapter explains the mechanism that makes it unnecessary,
+    inheritance: how a value set in one place holds for everything inside,
+    how a rule asks what it has inherited, and how characteristics that
+    belong together are given a name.</p>
+<section id="characteristics-inherit" class="section">
+<h2 class="title"><span class="label">9.1. </span>Set once, valid inside</h2>
+<p class="para">The stylesheet <code class="filename">inherit.dsl</code> sets a font, a
+      size and a line spacing on the page sequence and nowhere else in the
+      body of the text:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element cookbook
+  (make simple-page-sequence
+    font-family-name: "Times New Roman"
+    font-size: 11pt
+    line-spacing: 14pt
+    (process-children)))
+
+(element title
+  (make paragraph
+    font-size: 20pt
+    line-spacing: 24pt
+    font-weight: 'bold
+    (process-children)))
+
+(element (recipe title)
+  (make paragraph
+    font-size: 14pt
+    line-spacing: 18pt
+    font-weight: 'bold
+    (process-children)))
+
+(element intro
+  (make paragraph
+    font-posture: 'italic
+    (process-children)))
+
+(element item (make paragraph (process-children)))
+(element step (make paragraph (process-children)))
+(element note (make paragraph (process-children)))
+
+(element em
+  (make sequence
+    font-weight: 'bold
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o inherit.fot -d inherit.dsl xml.dcl soup.xml</kbd></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;fot&#62;
+&#60;simple-page-sequence font-family-name="Times New Roman" font-size="11pt" line-spacing="14pt"&#62;
+&#60;paragraph font-size="20pt" line-spacing="24pt" font-weight="bold"&#62;
+&#60;a name="0"/&#62;
+&#60;a name="1"/&#62;
+&#60;text&#62;One Thing to Cook&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph font-size="14pt" line-spacing="18pt" font-weight="bold"&#62;
+&#60;a name="soup"/&#62;
+&#60;a name="3"/&#62;
+&#60;text&#62;Tomato Soup&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph font-posture="italic"&#62;
+&#60;a name="4"/&#62;
+&#60;text&#62;A soup for the end of summer, when tomatoes are
+      &#60;/text&#62;
+&#60;sequence font-weight="bold"&#62;
+&#60;a name="5"/&#62;
+&#60;text&#62;ripe&#60;/text&#62;
+&#60;/sequence&#62;
+&#60;text&#62; and cheap.&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph&#62;
+&#60;a name="6"/&#62;
+&#60;a name="7"/&#62;
+&#60;text&#62;tomatoes&#60;/text&#62;
+&#60;/paragraph&#62;
+...</code></pre>
+<p class="para">The flow object tree shows each characteristic exactly where
+      the stylesheet set it: the font on the page sequence, the sizes and
+      the weight on the titles, the posture on the introduction. The
+      paragraphs of the ingredients have none at all. But set it as
+      pages,</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o inherit.pdf -d inherit.dsl xml.dcl soup.xml</kbd></pre>
+<p class="para">and the whole page is in Times, the ingredients and steps in 11
+      point on lines 14 points apart. The titles are larger and bold, the
+      introduction is in italics, and the word <span class="quote">“ripe”</span> in it is
+      bold <em class="emphasis">and</em> italic: bold from the rule for
+      <code class="literal">em</code>, italic because it stands in the
+      introduction.</p>
+<p class="para">This is <dfn class="firstterm">inheritance</dfn><span id="characteristics-inherit-indexterm-1" class="indexterm"></span>. A characteristic set
+      on a flow object holds for that flow object and for every flow object
+      inside it, until one of them sets it again. A flow object inside
+      takes what it does not set itself from the one around it. Each
+      characteristic is inherited by itself: the
+      <code class="literal">sequence</code> of the <code class="literal">em</code> sets the
+      weight and takes the posture, the size and the family from
+      outside.</p>
+<p class="para">Inheritance runs along the tree of flow objects, not along the
+      tree of the document. Mostly the two have the same shape, because
+      rules put their children inside what they make, and then one may
+      think <span class="quote">“the <code class="literal">em</code> inherits from its
+      <code class="literal">intro</code>”</span>. It stops being true as soon as a
+      rule brings in a node from elsewhere with
+      <span id="characteristics-inherit-indexterm-2" class="indexterm"></span><code class="literal">process-node-list</code>: that node inherits from where
+      its flow objects are put, not from where it stands in the
+      document.</p>
+<p class="para">What does the outermost flow object inherit? Every characteristic
+      has an <dfn class="firstterm">initial value</dfn><span id="characteristics-inherit-indexterm-3" class="indexterm"></span>, fixed by the standard,
+      which holds where nothing was set. The stylesheet
+      <code class="filename">initial.dsl</code> asks for some of them (how it asks
+      is the subject of the section after next):</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o initial.fot -d initial.dsl xml.dcl soup.xml</kbd>
+dazzle:initial.dsl:8:22:I: debug ""iso-serif""
+dazzle:initial.dsl:9:22:I: debug "10pt"
+dazzle:initial.dsl:10:22:I: debug "medium"
+dazzle:initial.dsl:11:22:I: debug "upright"
+dazzle:initial.dsl:12:22:I: debug "12pt"
+dazzle:initial.dsl:13:22:I: debug "start"
+dazzle:initial.dsl:14:22:I: debug "0pt"</pre>
+<p class="para">A font of 10 points on lines of 12, upright, of medium weight;
+      paragraphs set flush at the start of the line, not indented. That is
+      what <a class="xref" href="first-run.html">Chapter 1, “A First Run”</a> got on its page for everything it
+      did not mention.</p>
+</section>
+<section id="characteristics-own" class="section">
+<h2 class="title"><span class="label">9.2. </span>What is not inherited</h2>
+<p class="para"><span id="characteristics-own-indexterm-1" class="indexterm"></span>Not every characteristic is handed down. Some describe the flow
+      object itself and nothing in it: the space above a paragraph, the
+      fact that it must stay on a page with the next one. The stylesheet
+      <code class="filename">group.dsl</code> puts the ingredients into a
+      <code class="literal">display-group</code> with four characteristics:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element ingredients
+  (make display-group
+    start-indent: 10mm
+    font-size: 9pt
+    space-before: 6pt
+    space-after: 6pt
+    (process-children)))</code></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;display-group space-before="6pt" space-after="6pt" start-indent="28.346pt" font-size="9pt"&#62;
+&#60;paragraph&#62;
+&#60;a name="6"/&#62;
+&#60;a name="7"/&#62;
+&#60;text&#62;tomatoes&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph&#62;
+&#60;a name="8"/&#62;
+&#60;text&#62;onions&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph&#62;
+&#60;a name="9"/&#62;
+&#60;text&#62;vegetable stock&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph&#62;
+&#60;a name="10"/&#62;
+&#60;text&#62;salt&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;/display-group&#62;</code></pre>
+<p class="para">On the page the four ingredients are set smaller than the rest
+      and moved in by a centimetre, each of them: the paragraphs inherited
+      <span id="characteristics-own-indexterm-2" class="indexterm"></span><code class="literal">font-size:</code> and
+      <span id="characteristics-own-indexterm-3" class="indexterm"></span><code class="literal">start-indent:</code> from the group. And there is space
+      above the first and below the last, but none between them:
+      <span id="characteristics-own-indexterm-4" class="indexterm"></span><code class="literal">space-before:</code> and
+      <span id="characteristics-own-indexterm-5" class="indexterm"></span><code class="literal">space-after:</code> are the group's own, and the
+      paragraphs in it have their own, which nobody set.</p>
+<p class="para"><span id="characteristics-own-indexterm-6" class="indexterm"></span>Which is which follows from what a characteristic means, and
+      with a little practice you will guess right. Of the ones a first
+      stylesheet uses:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Characteristic</th>
+<th class="entry" scope="col">Value</th>
+<th class="entry" scope="col">Inherited</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-7" class="indexterm"></span><code class="literal">font-family-name:</code></td>
+<td class="entry">a string, the name of the family</td>
+<td class="entry">yes</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">font-size:</code></td>
+<td class="entry">a length</td>
+<td class="entry">yes</td>
+</tr>
+<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-8" class="indexterm"></span><code class="literal">font-weight:</code></td>
+<td class="entry"><code class="literal">'medium</code>, <code class="literal">'bold</code>
+              and others</td>
+<td class="entry">yes</td>
+</tr>
+<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-9" class="indexterm"></span><code class="literal">font-posture:</code></td>
+<td class="entry"><code class="literal">'upright</code>,
+              <code class="literal">'italic</code>,
+              <code class="literal">'oblique</code></td>
+<td class="entry">yes</td>
+</tr>
+<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-10" class="indexterm"></span><code class="literal">line-spacing:</code></td>
+<td class="entry">a length, from one baseline to the next</td>
+<td class="entry">yes</td>
+</tr>
+<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-11" class="indexterm"></span><code class="literal">quadding:</code></td>
+<td class="entry"><code class="literal">'start</code>, <code class="literal">'end</code>,
+              <code class="literal">'center</code>,
+              <code class="literal">'justify</code></td>
+<td class="entry">yes</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">start-indent:</code>,
+              <span id="characteristics-own-indexterm-12" class="indexterm"></span><code class="literal">end-indent:</code></td>
+<td class="entry">a length, from the edge of the text area</td>
+<td class="entry">yes</td>
+</tr>
+<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-13" class="indexterm"></span><code class="literal">first-line-start-indent:</code></td>
+<td class="entry">a length, added for the first line of a
+              paragraph</td>
+<td class="entry">yes</td>
+</tr>
+<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-14" class="indexterm"></span><code class="literal">color:</code></td>
+<td class="entry">a colour (see below)</td>
+<td class="entry">yes</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">space-before:</code>,
+              <code class="literal">space-after:</code></td>
+<td class="entry">a length</td>
+<td class="entry">no</td>
+</tr>
+<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-15" class="indexterm"></span><code class="literal">keep-with-next?:</code></td>
+<td class="entry"><code class="literal">#t</code> or <code class="literal">#f</code></td>
+<td class="entry">no</td>
+</tr>
+<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-16" class="indexterm"></span><code class="literal">break-before:</code></td>
+<td class="entry"><code class="literal">'page</code> or
+              <code class="literal">#f</code></td>
+<td class="entry">no</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The measures of the page that
+      <a class="xref" href="stylesheet.html">Chapter 12, “A Complete Stylesheet”</a> sets on the page sequence
+      (<code class="literal">page-width:</code>, <code class="literal">left-margin:</code>
+      and their kin) are inherited too.
+      <a class="xref" href="flow-objects.html">Chapter 16, “Flow Objects”</a> has every class with all its
+      characteristics.</p>
+</section>
+<section id="characteristics-relative" class="section">
+<h2 class="title"><span class="label">9.3. </span>Asking for what is inherited</h2>
+<p class="para"><span id="characteristics-relative-indexterm-1" class="indexterm"></span><span id="characteristics-relative-indexterm-2" class="indexterm"></span><span id="characteristics-relative-indexterm-3" class="indexterm"></span>A title is to be one and a half times as large as the text
+      around it, whatever that is. An emphasized word is to be italic,
+      unless the text around it is italic already. For such rules a
+      stylesheet has to ask what it would inherit, and for every inherited
+      characteristic there are two procedures that answer. For
+      <code class="literal">font-size:</code> they are called</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="characteristics-relative-indexterm-4" class="indexterm"></span><code class="literal">(inherited-font-size)</code></dt>
+<dd class="listitem"><p class="para">the value the flow object being made takes from outside:
+            the one that holds if the <code class="literal">make</code> does not set
+            the characteristic;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="characteristics-relative-indexterm-5" class="indexterm"></span><code class="literal">(actual-font-size)</code></dt>
+<dd class="listitem"><p class="para">the value that holds for the flow object being made, with
+            what this <code class="literal">make</code> sets.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="characteristics-relative-indexterm-6" class="indexterm"></span>and for the others alike:
+      <code class="literal">(inherited-start-indent)</code>,
+      <code class="literal">(actual-line-spacing)</code>. The stylesheet
+      <code class="filename">relative.dsl</code> says nothing in absolute terms but
+      the size of the body text:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element cookbook
+  (make simple-page-sequence
+    font-size: 11pt
+    line-spacing: 14pt
+    (process-children)))
+
+(element title
+  (make paragraph
+    font-size: (* 2 (inherited-font-size))
+    line-spacing: (* 1.2 (actual-font-size))
+    (process-children)))
+
+(element (recipe title)
+  (make paragraph
+    font-size: (* 1.5 (inherited-font-size))
+    line-spacing: (* 1.2 (actual-font-size))
+    (process-children)))
+
+(element intro
+  (make paragraph
+    font-posture: 'italic
+    (process-children)))
+
+(element item (make paragraph (process-children)))
+(element step (make paragraph (process-children)))
+
+(element note
+  (make paragraph
+    font-size: (* 0.8 (inherited-font-size))
+    start-indent: (+ (inherited-start-indent) 10mm)
+    (process-children)))
+
+(element em
+  (make sequence
+    font-posture: (if (equal? (inherited-font-posture) 'italic)
+                      'upright
+                      'italic)
+    (process-children)))</code></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;fot&#62;
+&#60;simple-page-sequence font-size="11pt" line-spacing="14pt"&#62;
+&#60;paragraph font-size="22pt" line-spacing="26.4pt"&#62;
+&#60;a name="0"/&#62;
+&#60;a name="1"/&#62;
+&#60;text&#62;One Thing to Cook&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph font-size="16.5pt" line-spacing="19.8pt"&#62;
+&#60;a name="soup"/&#62;
+&#60;a name="3"/&#62;
+&#60;text&#62;Tomato Soup&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph font-posture="italic"&#62;
+&#60;a name="4"/&#62;
+&#60;text&#62;A soup for the end of summer, when tomatoes are
+      &#60;/text&#62;
+&#60;sequence font-posture="upright"&#62;
+&#60;a name="5"/&#62;
+&#60;text&#62;ripe&#60;/text&#62;
+&#60;/sequence&#62;
+&#60;text&#62; and cheap.&#60;/text&#62;
+&#60;/paragraph&#62;
+...</code></pre>
+<p class="para">The title of the book is twice 11 points, and its line spacing
+      1.2 times its own size: <code class="literal">(actual-font-size)</code> in the
+      value of <code class="literal">line-spacing:</code> is the 22 points the same
+      <code class="literal">make</code> has just asked for. The rule for
+      <code class="literal">em</code> is the first in this book that decides by what
+      it inherits: in the introduction, which is italic, the emphasized
+      word comes out upright. Change the 11 points on the page sequence,
+      and everything follows.</p>
+<p class="para">These procedures have a meaning only where a flow object is
+      being given its characteristics, and that is the only place they may
+      be called: in the value of a characteristic. The stylesheet
+      <code class="filename">outside.dsl</code> calls one in the content of a
+      <code class="literal">make</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element cookbook
+  (make simple-page-sequence
+    (literal "The size is "
+             (number-&#62;string (/ (inherited-font-size) 1pt)))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o outside.fot -d outside.dsl xml.dcl soup.xml</kbd>
+dazzle:outside.dsl:6:32:E: procedure can only be used in evaluation of characteristic value</pre>
+<p class="para">This is also why <code class="filename">initial.dsl</code> above looks as
+      it does: it wraps each question in the
+      <code class="literal">debug</code> procedure the workbench is built on, and
+      asks it in the value of the characteristic it is about.</p>
+</section>
+<section id="characteristics-style" class="section">
+<h2 class="title"><span class="label">9.4. </span>Styles with a name</h2>
+<p class="para">The two rules for titles in <code class="filename">inherit.dsl</code>
+      repeat themselves, and a real stylesheet has a dozen kinds of
+      heading. Characteristics that belong together can be made into a
+      value, a <dfn class="firstterm">style</dfn><span id="characteristics-style-indexterm-1" class="indexterm"></span>, and given a name. A
+      <code class="literal">make</code> takes a style with the keyword
+      <span id="characteristics-style-indexterm-2" class="indexterm"></span><code class="literal">use:</code>. The stylesheet
+      <code class="filename">style.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define heading
+  (style
+    font-family-name: "Helvetica"
+    font-weight: 'bold
+    color: (color (color-space
+                    "ISO/IEC 10179:1996//Color-Space Family::Device RGB")
+                  0.6 0.1 0.1)))
+
+(element title
+  (make paragraph
+    use: heading
+    font-size: 20pt
+    line-spacing: 24pt
+    (process-children)))
+
+(element (recipe title)
+  (make paragraph
+    use: heading
+    font-size: 14pt
+    line-spacing: 18pt
+    (process-children)))</code></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;paragraph font-size="20pt" line-spacing="24pt" font-family-name="Helvetica" font-weight="bold" color="#991A1A"&#62;
+&#60;a name="0"/&#62;
+&#60;a name="1"/&#62;
+&#60;text&#62;One Thing to Cook&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph font-size="14pt" line-spacing="18pt" font-family-name="Helvetica" font-weight="bold" color="#991A1A"&#62;
+&#60;a name="soup"/&#62;
+&#60;a name="3"/&#62;
+&#60;text&#62;Tomato Soup&#60;/text&#62;
+&#60;/paragraph&#62;</code></pre>
+<p class="para">What a <code class="literal">make</code> sets itself comes before what
+      its style says, so a rule can use a style and differ from it in one
+      point.</p>
+<p class="para">A style is a bundle of things to inherit, and only inherited
+      characteristics can be in it. The stylesheet
+      <code class="filename">not-inherited.dsl</code> puts
+      <code class="literal">space-before:</code> and
+      <code class="literal">keep-with-next?:</code> into a style:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o not-inherited.fot -d not-inherited.dsl xml.dcl soup.xml</kbd>
+dazzle:not-inherited.dsl:4:3:E: "space-before:" is not a valid keyword in a style expression
+dazzle:not-inherited.dsl:4:3:E: "keep-with-next?:" is not a valid keyword in a style expression</pre>
+<p class="para">Those two stay with the <code class="literal">make</code>. When you are
+      not sure whether a characteristic is inherited, this message is the
+      quickest way to find out.</p>
+<p class="para"><span id="characteristics-style-indexterm-3" class="indexterm"></span>The colour in the style needs a word. A colour is a value of its
+      own kind, made by the procedure <span id="characteristics-style-indexterm-4" class="indexterm"></span><code class="literal">color</code> from a
+      colour space and the numbers that space wants; a colour space is
+      made by <span id="characteristics-style-indexterm-5" class="indexterm"></span><code class="literal">color-space</code> from its standard name. For
+      red, green and blue, each between 0 and 1, the space is the one
+      named above. The flow object tree shows the result as
+      <code class="literal">#991A1A</code>, and on the page of
+      <code class="filename">style.pdf</code> the two titles are dark red, in a
+      sans-serif face, above text in Times. In a stylesheet with more than
+      one colour, define the colour space once and a small procedure
+      <code class="literal">rgb</code> on top of it.</p>
+</section>
+<section id="characteristics-initial" class="section">
+<h2 class="title"><span class="label">9.5. </span>Setting the initial values</h2>
+<p class="para"><span id="characteristics-initial-indexterm-1" class="indexterm"></span><code class="filename">style.dsl</code> does one more thing differently:
+      it does not set the font of the body on the page sequence. It
+      declares it:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(declare-initial-value font-family-name "Times New Roman")
+(declare-initial-value font-size 11pt)
+(declare-initial-value line-spacing 14pt)</code></pre>
+<p class="para"><span id="characteristics-initial-indexterm-2" class="indexterm"></span><code class="literal">declare-initial-value</code> replaces the initial
+      value of an inherited characteristic for the whole stylesheet. Like
+      a definition it stands at the top, and the name of the characteristic
+      is written without the colon. In the flow object tree the engine
+      shows these values on a <code class="literal">sequence</code> that it lays
+      around everything:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;sequence font-family-name="Times New Roman" font-size="11pt" line-spacing="14pt"&#62;
+&#60;simple-page-sequence&#62;</code></pre>
+<p class="para">Which of the two ways you take is a matter of taste for a
+      stylesheet with one page sequence. With several, the declarations
+      say it once.</p>
+</section>
+<section id="characteristics-exercises" class="section">
+<h2 class="title"><span class="label">9.6. </span>Exercises</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">In <code class="filename">inherit.dsl</code>, move
+          <code class="literal">font-size: 11pt</code> from the rule for
+          <code class="literal">cookbook</code> to the rule for
+          <code class="literal">step</code>. Before you run it: in which size are
+          the ingredients set now?</p>
+</li>
+<li class="listitem"><p class="para">Write a rule for <code class="literal">step</code> that sets a step a
+          tenth smaller than the text around it and moves it in by 5 mm
+          from wherever the text around it begins.</p>
+</li>
+<li class="listitem"><p class="para">Define a style <code class="literal">small-print</code>, 8 points on
+          lines of 10, and use it for the ingredients and for the notes;
+          set the notes in italics besides.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="characteristics-solutions" class="section">
+<h2 class="title"><span class="label">9.7. </span>Solutions</h2>
+<p class="para">1. In 10 points, the initial value. The size now holds for the
+      paragraphs of the steps and for what is inside them, and for nothing
+      else; the ingredients are not inside a step.</p>
+<p class="para">2. and 3. From the stylesheet
+      <code class="filename">exercises.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define small-print
+  (style
+    font-size: 8pt
+    line-spacing: 10pt))
+
+(element item
+  (make paragraph
+    use: small-print
+    (process-children)))
+
+(element step
+  (make paragraph
+    font-size: (* 0.9 (inherited-font-size))
+    start-indent: (+ (inherited-start-indent) 5mm)
+    (process-children)))
+
+(element note
+  (make paragraph
+    use: small-print
+    font-posture: 'italic
+    (process-children)))</code></pre>
+<p class="para">In the flow object tree a step is
+      <code class="literal">&#60;paragraph font-size="9.9pt"
+      start-indent="14.173pt"&#62;</code>, and a note
+      <code class="literal">&#60;paragraph font-posture="italic" font-size="8pt"
+      line-spacing="10pt"&#62;</code>.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="rules.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 8. Construction Rules</span></a><a rel="next" class="next" href="sosofos.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 10. Sosofos Are Values</span></a></nav>
+</footer>
+</body>
+</html>

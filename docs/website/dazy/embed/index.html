@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <title>The editor in a page of your own — dazy — scaly.io</title>
+    <meta name="description" content="dazy as an editing control in a web page: two WebAssembly libraries and JavaScript modules without dependencies, built in every release. The smallest page that edits, and what a host decides.">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+    <div class="top-in">
+        <a class="logo" href="../../"><img src="../../scaly-lizard.svg" width="32" height="32" alt=""><span class="logo-text">scaly<span class="logo-tld">.io</span></span></a>
+        <nav aria-label="dazy">
+            <a class="product" href="../">dazy</a>
+            <a href="../docbook/">DocBook</a>
+            <a href="../types/">Your document type</a>
+            <a href="../embed/" aria-current="page">In your page</a>
+            <a href="../install/">Install</a>
+            <a href="../book/">Book</a>
+            <span class="sep" aria-hidden="true"></span>
+            <a href="../../dazzle/">dazzle</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+<div class="container">
+    <h1>Put the editor into a page of your own.</h1>
+    <p class="lead">The editor the application shows is a set of modules that any web page can put together differently: two libraries in WebAssembly, and JavaScript modules without dependencies. <strong>The letter at the head of <a href="../">this site</a> is such a page.</strong></p>
+
+    <section aria-labelledby="pieces">
+        <p class="section-label" id="pieces">The pieces</p>
+        <p>A release has them built, in one archive that is the same for every system: <code>dazy-&lt;day&gt;-&lt;commit&gt;-web.zip</code>, 4 MB, on the <a href="https://github.com/rschleitzer/dazy/releases/latest">newest release</a>. Unpack it where your page is served from. Every file lies at its top, by the name the modules import it by.</p>
+        <div class="scroll">
+        <table class="plain">
+            <tr><th>Piece</th><th>What it gives</th><th>What it needs</th></tr>
+            <tr><td><code>core.wasm</code>, <code>core.mjs</code></td><td><code>Core</code>: the document. It parses the file with its DTD, takes every change as a step the DTD accepts or refuses, keeps the history, the caret, the misspelled words, and the files the document was read from.</td><td></td></tr>
+            <tr><td><code>engine.wasm</code>, <code>engine.mjs</code>, <code>pages.mjs</code></td><td><code>Engine</code> and <code>Session</code>: dazzle, the program that writes the PDF, as a library. It sets the pages; <code>pages.mjs</code> draws one onto a canvas.</td><td></td></tr>
+            <tr><td><code>editor.mjs</code></td><td><code>Editor</code>: every command by name, without a screen. It runs under node as well.</td><td>a core, an engine</td></tr>
+            <tr><td><code>view.mjs</code></td><td><code>View</code>: the pages on canvases, the caret, keys and pointer.</td><td>an editor, an element of your page</td></tr>
+            <tr><td><code>bar.mjs</code>, <code>elements.mjs</code></td><td>a bar of buttons, made of handles you give, or of the document type</td><td>editor, view</td></tr>
+            <tr><td><code>path.mjs</code>, <code>tree.mjs</code></td><td>the row of the elements the caret is in with their cards, and the structure as a tree</td><td>editor, view</td></tr>
+            <tr><td><code>words.mjs</code>, <code>find.mjs</code></td><td>the menu of a misspelled word, and the bar to find and replace</td><td>editor, view</td></tr>
+            <tr><td><code>hints.mjs</code></td><td>the hints of a document type read, and the handles, tips and icons made of them</td><td>a core with the document open</td></tr>
+        </table>
+        </div>
+        <p>The core and the engine do not know each other. Between them stands the editor: it takes the document from the core as XML, hands it to the engine, and reads the engine's description of the pages. Neither library reads from a server or a disk: your page lays the files of a document into a file system in memory, and decides where they come from and where they go.</p>
+    </section>
+
+    <section aria-labelledby="smallest">
+        <p class="section-label" id="smallest">The smallest page that edits</p>
+        <p>The HTML is an element for the pages and one for a line of text. This is the module, as the book prints it and as it was run in a browser:</p>
+        <pre class="code"><code>import { MemoryFiles } from './wasi.mjs';
+import { Core } from './core.mjs';
+import { Engine } from './engine.mjs';
+import { Editor, prolog_of } from './editor.mjs';
+import { View } from './view.mjs';
+
+const said = document.getElementById('said');
+
+// the files of the document, in memory: what the two libraries read
+const files = {};
+for (const name of ['xml.dcl', 'memo.dtd', 'memo.xml', 'memo.dsl']) {
+  const answer = await fetch('memo/' + name);
+  if (!answer.ok) throw new Error(`${name}: ${answer.status}`);
+  files['/work/' + name] = new Uint8Array(await answer.arrayBuffer());
+}
+
+// the core holds the document, the engine sets it
+const core = new Core(await WebAssembly.compileStreaming(fetch('core.wasm')),
+  { cwd: '/work', files: new MemoryFiles(files) });
+const engine = new Engine(await WebAssembly.compileStreaming(fetch('engine.wasm')),
+  { env: { DAZZLE_FONTS: '', SP_CHARSET_FIXED: 'YES', SP_ENCODING: 'XML' }, cwd: '/work', files: new MemoryFiles(files) });
+
+// the editor: the two, the stylesheet, and what a key means
+const text = new TextDecoder().decode(files['/work/memo.xml']);
+const editor = new Editor({
+  core, engine, prolog: prolog_of(text), stylesheet: 'memo.dsl', declaration: 'xml.dcl',
+  paragraph: 'p',
+  marks: { italic: 'em', bold: { element: 'em', attribute: 'kind', values: ['strong'] } },
+});
+const opened = await editor.open('memo.xml');
+if (opened.status !== 0) throw new Error(`memo.xml is not opened (${opened.status})\n${opened.messages}`);
+
+// the view: pages, caret, keys and pointer
+const view = new View(editor, document.getElementById('pages'), { label: 'Memo' });
+await view.refresh();
+view.on_change = async () =&gt; {
+  said.textContent = (await editor.path()).map(step =&gt; step.name).join(' &gt; ');
+};
+view.on_refused = () =&gt; { said.textContent = 'the document type does not take that here'; };
+await view.on_change();</code></pre>
+        <p>That is a complete editor for memos. A click puts the caret into the text, and the line at the top says <code>memo &gt; p</code>. Typing changes the document and the page. A double click selects a word, <kbd>Ctrl</kbd>+<kbd>B</kbd> makes it <code>&lt;em kind="strong"&gt;</code>, <kbd>Ctrl</kbd>+<kbd>Z</kbd> takes that back, Enter splits a paragraph. Copying, pasting, the arrow keys, dead keys and input methods work, since the view takes all keys through a text area that nobody sees.</p>
+        <p class="muted">The module of this site's first page is a second example, with a bar, the document as it is written, and the PDF: <a href="../live.mjs">live.mjs</a>.</p>
+    </section>
+
+    <section aria-labelledby="host">
+        <p class="section-label" id="host">What your page decides</p>
+        <ul class="plain">
+            <li><strong>What may be changed.</strong> A rule closes parts of a document to the user: by the name of an element, or by the value of an attribute, <em>locked</em> (nothing in it changes) or <em>atomic</em> (it comes and goes as a whole, and a click on it asks your page for a field). Your page may still change them.</li>
+            <li><strong>What it listens to.</strong> <code>view.on_change</code> after every command, <code>on_refused</code> where the document type did not take one, <code>on_atom</code> and <code>on_misspelled</code> for a click on a field and on a marked word.</li>
+            <li><strong>What it asks.</strong> The elements the caret is in, their attributes with what the DTD takes for each, what the document takes at a place, the document as it is written, the PDF.</li>
+            <li><strong>How much the engine keeps.</strong> With <code>Engine</code> the whole document is set for every change, which is right for a letter. With <code>Session</code> the stylesheet is read once and a key is set from what the engine kept: 51 ms in a book of 314 pages.</li>
+            <li><strong>What is said beside the canvas.</strong> A canvas says nothing to a screen reader. The view keeps the caret's paragraph in its text area, says the pages as paragraphs, headings, lists and tables beside each canvas, and says in words what only the looks of the page say. Your page names them (<code>label</code>, <code>page_label</code>, <code>announce</code>).</li>
+        </ul>
+    </section>
+
+    <section aria-labelledby="build">
+        <p class="section-label" id="build">From the sources</p>
+        <p>With an installed <a href="../../scaly/">Scaly</a> and a wasi-sdk, one script builds the core, takes the engine from a checkout of dazzle, and adds a sample page:</p>
+        <pre class="code"><code>git clone https://github.com/rschleitzer/dazzle.git &amp;&amp; git clone https://github.com/rschleitzer/dazy.git\nln -s ../../dazzle/packages/opensp dazy/packages/opensp\ncd dazy &amp;&amp; web/app/build.sh &lt;dir&gt;</code></pre>
+        <p class="muted">A page must come over HTTP, from any server of static files that sends <code>.wasm</code> as <code>application/wasm</code>.</p>
+    </section>
+
+    <section aria-labelledby="not">
+        <p class="section-label" id="not">Not here</p>
+        <ul class="plain not-here">
+            <li>No version, no package, and no written promise of compatibility: the modules are files of the source, and a release names the commit they were built from.</li>
+            <li>One document is open in a core at a time.</li>
+            <li>The editor watches no file and stores nothing; both are your page's.</li>
+            <li>The engine in a worker, which keeps a long setting from holding up the keys, is part of the application's page, not of the modules.</li>
+            <li>No screen reader has yet read what the view says beside its pages.</li>
+        </ul>
+        <p class="muted" style="margin-top:14px">The part of the book, command by command: <a href="../book/pieces.html">The Pieces</a>, <a href="../book/editor-api.html">the editor without a screen</a>, <a href="../book/view-api.html">the view</a>, <a href="../book/host.html">rules, fields and files of a host</a>.</p>
+    </section>
+</div>
+</main>
+
+<footer class="footer">
+    <a href="../../">scaly.io</a>
+    <a href="../">dazy</a>
+    <a href="../../dazzle/">dazzle</a>
+    <a href="https://github.com/rschleitzer/dazy">GitHub</a>
+    <span class="grow"></span>
+    <span>Made by Ralf Schleitzer</span>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

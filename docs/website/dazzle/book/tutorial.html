@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part I. A Tutorial – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="index.html" title="The dazzle Book">
+<link rel="prev" href="index.html" title="The dazzle Book">
+<link rel="next" href="first-run.html" title="Chapter 1. A First Run">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><span aria-current="page">Part I. A Tutorial</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="index.html" title="The dazzle Book"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The dazzle Book"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="first-run.html" title="Chapter 1. A First Run"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="tutorial" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Part I. </span>A Tutorial</h1>
+</header>
+<nav class="toc page-toc" aria-label="Table of Contents">
+<p class="toc-title">Table of Contents</p>
+<ol>
+<li class="chapter"><a href="first-run.html"><span class="label">Chapter 1. </span>A First Run</a><ol>
+<li class="section"><a href="first-run.html#first-run-what"><span class="label">1.1. </span>What dazzle does</a></li>
+<li class="section"><a href="first-run.html#first-run-setup"><span class="label">1.2. </span>What you need</a></li>
+<li class="section"><a href="first-run.html#first-run-document"><span class="label">1.3. </span>A document</a></li>
+<li class="section"><a href="first-run.html#first-run-stylesheet"><span class="label">1.4. </span>A stylesheet</a></li>
+<li class="section"><a href="first-run.html#first-run-fot"><span class="label">1.5. </span>Running it: the flow object tree</a></li>
+<li class="section"><a href="first-run.html#first-run-pdf"><span class="label">1.6. </span>Running it again: a page</a></li>
+<li class="section"><a href="first-run.html#first-run-errors"><span class="label">1.7. </span>When something is wrong</a></li>
+<li class="section"><a href="first-run.html#first-run-exercises"><span class="label">1.8. </span>Exercises</a></li>
+<li class="section"><a href="first-run.html#first-run-solutions"><span class="label">1.9. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="expressions.html"><span class="label">Chapter 2. </span>Expressions</a><ol>
+<li class="section"><a href="expressions.html#expressions-workbench"><span class="label">2.1. </span>A workbench</a></li>
+<li class="section"><a href="expressions.html#expressions-calls"><span class="label">2.2. </span>Calling a procedure</a></li>
+<li class="section"><a href="expressions.html#expressions-numbers"><span class="label">2.3. </span>Numbers</a></li>
+<li class="section"><a href="expressions.html#expressions-strings"><span class="label">2.4. </span>Strings</a></li>
+<li class="section"><a href="expressions.html#expressions-booleans"><span class="label">2.5. </span>True and false</a></li>
+<li class="section"><a href="expressions.html#expressions-values"><span class="label">2.6. </span>Expressions and nothing else</a></li>
+<li class="section"><a href="expressions.html#expressions-markup"><span class="label">2.7. </span>A trap: the stylesheet is a document</a></li>
+<li class="section"><a href="expressions.html#expressions-exercises"><span class="label">2.8. </span>Exercises</a></li>
+<li class="section"><a href="expressions.html#expressions-solutions"><span class="label">2.9. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="definitions.html"><span class="label">Chapter 3. </span>Names and Procedures</a><ol>
+<li class="section"><a href="definitions.html#definitions-names"><span class="label">3.1. </span>Giving a value a name</a></li>
+<li class="section"><a href="definitions.html#definitions-once"><span class="label">3.2. </span>A name stands for one value</a></li>
+<li class="section"><a href="definitions.html#definitions-procedures"><span class="label">3.3. </span>Procedures of your own</a></li>
+<li class="section"><a href="definitions.html#definitions-lambda"><span class="label">3.4. </span>Procedures are values</a></li>
+<li class="section"><a href="definitions.html#definitions-let"><span class="label">3.5. </span>Local names</a></li>
+<li class="section"><a href="definitions.html#definitions-arguments"><span class="label">3.6. </span>Arguments that may be left out</a></li>
+<li class="section"><a href="definitions.html#definitions-exercises"><span class="label">3.7. </span>Exercises</a></li>
+<li class="section"><a href="definitions.html#definitions-solutions"><span class="label">3.8. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="decisions.html"><span class="label">Chapter 4. </span>Decisions</a><ol>
+<li class="section"><a href="decisions.html#decisions-if"><span class="label">4.1. </span><code class="literal">if</code>: one of two values</a></li>
+<li class="section"><a href="decisions.html#decisions-truth"><span class="label">4.2. </span>What counts as true</a></li>
+<li class="section"><a href="decisions.html#decisions-cond"><span class="label">4.3. </span><code class="literal">cond</code> and <code class="literal">case</code>: one of
+      many</a></li>
+<li class="section"><a href="decisions.html#decisions-andor"><span class="label">4.4. </span><code class="literal">and</code> and <code class="literal">or</code></a></li>
+<li class="section"><a href="decisions.html#decisions-exercises"><span class="label">4.5. </span>Exercises</a></li>
+<li class="section"><a href="decisions.html#decisions-solutions"><span class="label">4.6. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="lists.html"><span class="label">Chapter 5. </span>Lists and Recursion</a><ol>
+<li class="section"><a href="lists.html#lists-lists"><span class="label">5.1. </span>Lists</a></li>
+<li class="section"><a href="lists.html#lists-quote"><span class="label">5.2. </span>Writing a list down</a></li>
+<li class="section"><a href="lists.html#lists-parts"><span class="label">5.3. </span>First and rest</a></li>
+<li class="section"><a href="lists.html#lists-recursion"><span class="label">5.4. </span>Repetition without loops</a></li>
+<li class="section"><a href="lists.html#lists-map"><span class="label">5.5. </span>One procedure for every member</a></li>
+<li class="section"><a href="lists.html#lists-loop"><span class="label">5.6. </span>A loop after all: the named <code class="literal">let</code></a></li>
+<li class="section"><a href="lists.html#lists-tables"><span class="label">5.7. </span>Lists as tables</a></li>
+<li class="section"><a href="lists.html#lists-exercises"><span class="label">5.8. </span>Exercises</a></li>
+<li class="section"><a href="lists.html#lists-solutions"><span class="label">5.9. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="quantities.html"><span class="label">Chapter 6. </span>Quantities, Symbols and Keywords</a><ol>
+<li class="section"><a href="quantities.html#quantities-lengths"><span class="label">6.1. </span>Lengths with units</a></li>
+<li class="section"><a href="quantities.html#quantities-arithmetic"><span class="label">6.2. </span>Computing with lengths</a></li>
+<li class="section"><a href="quantities.html#quantities-symbols"><span class="label">6.3. </span>Symbols</a></li>
+<li class="section"><a href="quantities.html#quantities-keywords"><span class="label">6.4. </span>Keywords</a></li>
+<li class="section"><a href="quantities.html#quantities-characters"><span class="label">6.5. </span>Characters</a></li>
+<li class="section"><a href="quantities.html#quantities-kinds"><span class="label">6.6. </span>The kinds of value so far</a></li>
+<li class="section"><a href="quantities.html#quantities-exercises"><span class="label">6.7. </span>Exercises</a></li>
+<li class="section"><a href="quantities.html#quantities-solutions"><span class="label">6.8. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="tree.html"><span class="label">Chapter 7. </span>The Document as a Tree</a><ol>
+<li class="section"><a href="tree.html#tree-cookbook"><span class="label">7.1. </span>A cookbook</a></li>
+<li class="section"><a href="tree.html#tree-nodes"><span class="label">7.2. </span>Nodes and node lists</a></li>
+<li class="section"><a href="tree.html#tree-attributes"><span class="label">7.3. </span>Attributes and text</a></li>
+<li class="section"><a href="tree.html#tree-search"><span class="label">7.4. </span>Finding nodes anywhere</a></li>
+<li class="section"><a href="tree.html#tree-position"><span class="label">7.5. </span>Where a node stands</a></li>
+<li class="section"><a href="tree.html#tree-through"><span class="label">7.6. </span>Going through a node list</a></li>
+<li class="section"><a href="tree.html#tree-current"><span class="label">7.7. </span>The current node goes without saying</a></li>
+<li class="section"><a href="tree.html#tree-exercises"><span class="label">7.8. </span>Exercises</a></li>
+<li class="section"><a href="tree.html#tree-solutions"><span class="label">7.9. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="rules.html"><span class="label">Chapter 8. </span>Construction Rules</a><ol>
+<li class="section"><a href="rules.html#rules-model"><span class="label">8.1. </span>How a document is processed</a></li>
+<li class="section"><a href="rules.html#rules-none"><span class="label">8.2. </span>No rules at all</a></li>
+<li class="section"><a href="rules.html#rules-make"><span class="label">8.3. </span>Making flow objects</a></li>
+<li class="section"><a href="rules.html#rules-which"><span class="label">8.4. </span>Which rule applies</a></li>
+<li class="section"><a href="rules.html#rules-sosofo"><span class="label">8.5. </span>What a rule may give back</a></li>
+<li class="section"><a href="rules.html#rules-children"><span class="label">8.6. </span>Choosing among the children</a></li>
+<li class="section"><a href="rules.html#rules-classes"><span class="label">8.7. </span>The flow objects of a first stylesheet</a></li>
+<li class="section"><a href="rules.html#rules-exercises"><span class="label">8.8. </span>Exercises</a></li>
+<li class="section"><a href="rules.html#rules-solutions"><span class="label">8.9. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="characteristics.html"><span class="label">Chapter 9. </span>Characteristics and Inheritance</a><ol>
+<li class="section"><a href="characteristics.html#characteristics-inherit"><span class="label">9.1. </span>Set once, valid inside</a></li>
+<li class="section"><a href="characteristics.html#characteristics-own"><span class="label">9.2. </span>What is not inherited</a></li>
+<li class="section"><a href="characteristics.html#characteristics-relative"><span class="label">9.3. </span>Asking for what is inherited</a></li>
+<li class="section"><a href="characteristics.html#characteristics-style"><span class="label">9.4. </span>Styles with a name</a></li>
+<li class="section"><a href="characteristics.html#characteristics-initial"><span class="label">9.5. </span>Setting the initial values</a></li>
+<li class="section"><a href="characteristics.html#characteristics-exercises"><span class="label">9.6. </span>Exercises</a></li>
+<li class="section"><a href="characteristics.html#characteristics-solutions"><span class="label">9.7. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="sosofos.html"><span class="label">Chapter 10. </span>Sosofos Are Values</a><ol>
+<li class="section"><a href="sosofos.html#sosofos-names"><span class="label">10.1. </span>A sosofo with a name</a></li>
+<li class="section"><a href="sosofos.html#sosofos-procedures"><span class="label">10.2. </span>Procedures that give sosofos</a></li>
+<li class="section"><a href="sosofos.html#sosofos-choose"><span class="label">10.3. </span>Choosing a sosofo</a></li>
+<li class="section"><a href="sosofos.html#sosofos-many"><span class="label">10.4. </span>Sosofos from recursion</a></li>
+<li class="section"><a href="sosofos.html#sosofos-why"><span class="label">10.5. </span>Why it is made this way</a></li>
+<li class="section"><a href="sosofos.html#sosofos-exercises"><span class="label">10.6. </span>Exercises</a></li>
+<li class="section"><a href="sosofos.html#sosofos-solutions"><span class="label">10.7. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="modes.html"><span class="label">Chapter 11. </span>Modes</a><ol>
+<li class="section"><a href="modes.html#modes-problem"><span class="label">11.1. </span>The same element twice</a></li>
+<li class="section"><a href="modes.html#modes-mode"><span class="label">11.2. </span>A second set of rules</a></li>
+<li class="section"><a href="modes.html#modes-fallback"><span class="label">11.3. </span>A mode says only what is different</a></li>
+<li class="section"><a href="modes.html#modes-pages"><span class="label">11.4. </span>Page numbers and links</a></li>
+<li class="section"><a href="modes.html#modes-exercises"><span class="label">11.5. </span>Exercises</a></li>
+<li class="section"><a href="modes.html#modes-solutions"><span class="label">11.6. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="stylesheet.html"><span class="label">Chapter 12. </span>A Complete Stylesheet</a><ol>
+<li class="section"><a href="stylesheet.html#stylesheet-plan"><span class="label">12.1. </span>The plan</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-parameters"><span class="label">12.2. </span>Parameters and helpers</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-pages"><span class="label">12.3. </span>The pages</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-front"><span class="label">12.4. </span>The title and the contents</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-recipe"><span class="label">12.5. </span>A recipe</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-inline"><span class="label">12.6. </span>In a line</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-run"><span class="label">12.7. </span>The book</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-layer"><span class="label">12.8. </span>A stylesheet on top of another</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-exercises"><span class="label">12.9. </span>Exercises</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-solutions"><span class="label">12.10. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="first-transformation.html"><span class="label">Chapter 13. </span>A First Transformation</a><ol>
+<li class="section"><a href="first-transformation.html#first-transformation-backend"><span class="label">13.1. </span>The transformation backend</a></li>
+<li class="section"><a href="first-transformation.html#first-transformation-html"><span class="label">13.2. </span>Elements: the cookbook as HTML</a></li>
+<li class="section"><a href="first-transformation.html#first-transformation-text"><span class="label">13.3. </span>Text as it is, and files</a></li>
+<li class="section"><a href="first-transformation.html#first-transformation-model"><span class="label">13.4. </span>From a model to code</a></li>
+<li class="section"><a href="first-transformation.html#first-transformation-next"><span class="label">13.5. </span>Where to go from here</a></li>
+<li class="section"><a href="first-transformation.html#first-transformation-exercises"><span class="label">13.6. </span>Exercises</a></li>
+<li class="section"><a href="first-transformation.html#first-transformation-solutions"><span class="label">13.7. </span>Solutions</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="index.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">The dazzle Book</span></a><a rel="next" class="next" href="first-run.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 1. A First Run</span></a></nav>
+</footer>
+</body>
+</html>

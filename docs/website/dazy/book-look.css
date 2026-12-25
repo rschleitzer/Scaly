@@ -1,0 +1,35 @@
+/* The books under dazy/book/ and dazzle/book/ in the colours and the faces
+   of scaly.io -- stone and emerald, light and dark, DM Sans and JetBrains
+   Mono --: said over the colours and the two families of dazy.css, which
+   the dazy stylesheets for DocBook write beside the pages (docs/books.sh
+   names this file to them, and before it fonts/fonts.css at the top of the
+   site, where the faces are). Nothing else is changed. */
+:root {
+  --sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace;
+  --bg: #fafaf9;
+  --fg: #1c1917;
+  --muted: #6b645f;
+  --line: #e7e5e4;
+  --soft: #f1f1ef;
+  --raised: #ffffff;
+  --link: #047857;
+  --visited: #0f766e;
+  --mark: #d1fae5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131715;
+    --fg: #e7e5e4;
+    --muted: #a8a29e;
+    --line: #2a302d;
+    --soft: #1a1f1c;
+    --raised: #1f2723;
+    --link: #6ee7b7;
+    --visited: #5eead4;
+    --mark: #064e3b;
+  }
+}
+
+/* the two entries book-look.js puts before the trail are never cut short */
+.trail li.portal { flex: 0 0 auto; overflow: visible; }

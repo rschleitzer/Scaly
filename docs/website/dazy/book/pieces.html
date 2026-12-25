@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 22. The Pieces – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-embedding.html" title="Part IV. The Editor in a Page of Your Own">
+<link rel="prev" href="part-embedding.html" title="Part IV. The Editor in a Page of Your Own">
+<link rel="next" href="editor-api.html" title="Chapter 23. The Editor Without a Screen">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-embedding.html">Part IV. The Editor in a Page of Your Own</a></li><li><span aria-current="page">Chapter 22. The Pieces</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="part-embedding.html" title="Part IV. The Editor in a Page of Your Own"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-embedding.html" title="Part IV. The Editor in a Page of Your Own"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="editor-api.html" title="Chapter 23. The Editor Without a Screen"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="pieces" class="chapter">
+<h1 class="title"><span class="label">Chapter 22. </span>The Pieces</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="pieces.html#pieces-overview"><span class="label">22.1. </span>Two Libraries and Some Modules</a></li>
+<li class="section"><a href="pieces.html#pieces-build"><span class="label">22.2. </span>Getting the Pieces</a></li>
+<li class="section"><a href="pieces.html#pieces-files"><span class="label">22.3. </span>The Files of a Document</a></li>
+<li class="section"><a href="pieces.html#pieces-page"><span class="label">22.4. </span>The Smallest Page</a></li>
+<li class="section"><a href="pieces.html#pieces-engines"><span class="label">22.5. </span>An Engine That Keeps Its Pages</a></li>
+<li class="section"><a href="pieces.html#pieces-second"><span class="label">22.6. </span>A Second Page: Hints, a Bar, the Path</a></li>
+<li class="section"><a href="pieces.html#pieces-larger"><span class="label">22.7. </span>Two Larger Examples</a></li>
+<li class="section"><a href="pieces.html#pieces-stable"><span class="label">22.8. </span>What You Can Rely On</a></li>
+</ol>
+</nav>
+<p class="para">The editor the application shows is a set of modules that any web
+    page can put together differently. This chapter introduces them and
+    builds the smallest page that edits a document, then a second one with
+    a bar and the path, so that the chapters that follow have something to
+    extend. Both pages were run in a browser as they are printed
+    here.</p>
+<section id="pieces-overview" class="section">
+<h2 class="title"><span class="label">22.1. </span>Two Libraries and Some Modules</h2>
+<p class="para"><span id="pieces-overview-indexterm-1" class="indexterm"></span>Two pieces are WebAssembly, built from other languages; the rest
+      is JavaScript modules without dependencies.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The core, <code class="filename">core.wasm</code></dt>
+<dd class="listitem"><p class="para"><span id="pieces-overview-indexterm-2" class="indexterm"></span>Holds the document. It parses the file with its DTD, keeps
+            the tree, takes every change as a step that the DTD accepts
+            or refuses, keeps the history for undo, the caret and the
+            selection as places that move with the text, the words that
+            are misspelled, and the files the document was read from, so
+            that it can write them back. <code class="filename">core.mjs</code>
+            holds it for a page as the class <code class="code">Core</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The engine, <code class="filename">engine.wasm</code></dt>
+<dd class="listitem"><p class="para"><span id="pieces-overview-indexterm-3" class="indexterm"></span>Sets the pages: dazzle, the same program that writes the
+            PDF, built as a library. <code class="filename">engine.mjs</code> holds
+            it as <code class="code">Engine</code>, which sets the whole document every
+            time, or as <code class="code">Session</code>, which keeps what it made
+            (<a class="xref" href="pieces.html#pieces-engines">Section 22.5</a>).
+            <code class="filename">pages.mjs</code> draws a page it described onto
+            a canvas.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The two do not know each other. Between them stands the
+      editor: it takes the document from the core as XML, hands it to the
+      engine, and reads the engine's description of the pages.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Module</th>
+<th class="entry" scope="col">What it gives</th>
+<th class="entry" scope="col">What it needs</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">editor.mjs</code>, with <code class="filename">geometry.mjs</code> and <code class="filename">clipboard.mjs</code></td>
+<td class="entry"><code class="code">Editor</code>: every command by name, no screen. Runs under node as well.</td>
+<td class="entry">a core, an engine</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">view.mjs</code>, with <code class="filename">blocks.mjs</code> and <code class="filename">pages.mjs</code></td>
+<td class="entry"><code class="code">View</code>: the pages on canvases, the caret, keys and pointer</td>
+<td class="entry">an editor, an element of the page</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">hints.mjs</code>, <code class="filename">icons.mjs</code></td>
+<td class="entry">the hints of a document type read, and the handles, tips and icons made of them</td>
+<td class="entry">a core with the document open</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">bar.mjs</code></td>
+<td class="entry"><code class="code">bar</code>: buttons made of the handles</td>
+<td class="entry">editor, view</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">elements.mjs</code></td>
+<td class="entry"><code class="code">element_bar</code>: buttons made of the document type</td>
+<td class="entry">editor, view</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">path.mjs</code></td>
+<td class="entry"><code class="code">path_bar</code>: the row of the elements the caret is in, their cards, the catalogue</td>
+<td class="entry">editor, view</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tree.mjs</code></td>
+<td class="entry"><code class="code">tree_panel</code>: the structure, level by level</td>
+<td class="entry">editor, view</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">words.mjs</code>, <code class="filename">find.mjs</code></td>
+<td class="entry"><code class="code">words</code>: the menu of a misspelled word; <code class="code">finder</code>: the bar to find and replace</td>
+<td class="entry">editor, view</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A page takes the editor and the view, and of the panels those it
+      wants. Every panel is a function that is given an element of your
+      page and fills it; none of them is needed by another, except that
+      the path uses the view to draw frames, and the bar of the document
+      type can use a path for its cards.</p>
+</section>
+<section id="pieces-build" class="section">
+<h2 class="title"><span class="label">22.2. </span>Getting the Pieces</h2>
+<p class="para"><span id="pieces-build-indexterm-1" class="indexterm"></span>From the source of dazy, with the tools named in <a class="xref" href="program.html#program-build">Section C.2</a>:</p>
+<pre class="screen">
+<kbd class="userinput">web/build.sh <var class="replaceable">directory</var></kbd></pre>
+<p class="para">writes <code class="filename">core.wasm</code> and beside it
+      <code class="filename">core.mjs</code>, <code class="filename">library.mjs</code>,
+      <code class="filename">wasi.mjs</code>, <code class="filename">editor.mjs</code>,
+      <code class="filename">geometry.mjs</code>,
+      <code class="filename">clipboard.mjs</code>,
+      <code class="filename">blocks.mjs</code>, <code class="filename">hints.mjs</code> and
+      <code class="filename">icons.mjs</code>: all that an editor without a screen
+      needs but the engine. The engine comes from the source of
+      dazzle:</p>
+<pre class="screen">
+<kbd class="userinput">web/build.sh dazzle <var class="replaceable">directory</var></kbd></pre>
+<p class="para">writes <code class="filename">engine.wasm</code> and
+      <code class="filename">engine.mjs</code>; <code class="filename">pages.mjs</code> lies
+      in dazzle's <code class="filename">web/dazzle</code>. The view and the panels
+      are plain files in dazy's <code class="filename">web</code>, copied as they
+      are.</p>
+<p class="para">One script does all of it and adds a sample page:</p>
+<pre class="screen">
+<kbd class="userinput">web/app/build.sh <var class="replaceable">directory</var></kbd>
+<kbd class="userinput">python3 -m http.server -d <var class="replaceable">directory</var></kbd></pre>
+<p class="para">A page must come over HTTP; a browser loads no module from a
+      file. Any server of static files will do, as long as it sends
+      <code class="filename">.wasm</code> files as
+      <code class="literal">application/wasm</code>.</p>
+</section>
+<section id="pieces-files" class="section">
+<h2 class="title"><span class="label">22.3. </span>The Files of a Document</h2>
+<p class="para"><span id="pieces-files-indexterm-1" class="indexterm"></span>Neither library reads from a server or a disk. Each is given a
+      file system in memory, a <code class="code">MemoryFiles</code> of
+      <code class="filename">wasi.mjs</code>, made from an object of paths and
+      bytes, and reads what lies there. The page fetches the files, or
+      has them from wherever it keeps documents, and lays them into both.
+      A document needs:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">the document itself, and every file it refers to as an
+          external entity;</p>
+</li>
+<li class="listitem"><p class="para">its DTD, with every file the DTD refers to;</p>
+</li>
+<li class="listitem"><p class="para"><span id="pieces-files-indexterm-2" class="indexterm"></span>for XML, the SGML declaration for XML,
+          <code class="filename">xml.dcl</code>: the parser of both libraries is an
+          SGML parser, and this file tells it how XML is written;</p>
+</li>
+<li class="listitem"><p class="para">for the engine, the stylesheet and what it refers to, and
+          the files of the fonts and images it names.</p>
+</li>
+</ul>
+</div>
+<p class="para">The examples put everything into one directory
+      <code class="filename">/work</code> and make that the working directory of
+      both libraries, so that names are resolved as they are on a disk.
+      The editor writes the document it wants set into that directory
+      under the name <code class="filename">dazy-document.xml</code>, and the
+      engine writes its answer beside it; choose another directory with
+      the option <code class="code">work</code> if that is in your way.</p>
+</section>
+<section id="pieces-page" class="section">
+<h2 class="title"><span class="label">22.4. </span>The Smallest Page</h2>
+<p class="para"><span id="pieces-page-indexterm-1" class="indexterm"></span>A page for the memo of <a class="xref" href="setup.html#setup-example">Section 18.1</a>. The
+      HTML gives the view an element to fill, and the style sheet says
+      how the few things the view makes look:</p>
+<pre class="programlisting">
+<code>&#60;!doctype html&#62;
+&#60;html lang="en"&#62;
+&#60;head&#62;
+&#60;meta charset="utf-8"&#62;
+&#60;title&#62;A memo&#60;/title&#62;
+&#60;style&#62;
+  body { margin: 0; background: #e9e9ec; font: 14px system-ui, sans-serif; }
+  #said { padding: 8px 16px; min-height: 1.2em; }
+  #pages { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 16px; }
+  .dazy-page { position: relative; background: #fff; cursor: text; line-height: 0; }
+  .dazy-caret { position: absolute; width: 1.5px; margin-left: -0.75px; background: #000; pointer-events: none; visibility: hidden; }
+  .dazy-focused .dazy-caret { visibility: visible; }
+  .dazy-selection { position: absolute; background: rgba(50, 110, 240, .28); pointer-events: none; }
+  .dazy-input { position: absolute; width: 1px; padding: 0; border: 0; margin: 0; opacity: 0; resize: none; overflow: hidden; pointer-events: none; }
+&#60;/style&#62;
+&#60;/head&#62;
+&#60;body&#62;
+&#60;div id="said"&#62;loading&#60;/div&#62;
+&#60;div id="pages"&#62;&#60;/div&#62;
+&#60;script type="module" src="page.mjs"&#62;&#60;/script&#62;
+&#60;/body&#62;
+&#60;/html&#62;</code></pre>
+<p class="para">The module:</p>
+<pre class="programlisting">
+<code>import { MemoryFiles } from './wasi.mjs';
+import { Core } from './core.mjs';
+import { Engine } from './engine.mjs';
+import { Editor, prolog_of } from './editor.mjs';
+import { View } from './view.mjs';
+
+const said = document.getElementById('said');
+
+// the files of the document, in memory: what the two libraries read
+const files = {};
+for (const name of ['xml.dcl', 'memo.dtd', 'memo.xml', 'memo.dsl']) {
+  const answer = await fetch('memo/' + name);
+  if (!answer.ok) throw new Error(`${name}: ${answer.status}`);
+  files['/work/' + name] = new Uint8Array(await answer.arrayBuffer());
+}
+
+// the core holds the document, the engine sets it
+const core = new Core(await WebAssembly.compileStreaming(fetch('core.wasm')),
+  { cwd: '/work', files: new MemoryFiles(files) });
+const engine = new Engine(await WebAssembly.compileStreaming(fetch('engine.wasm')),
+  { env: { DAZZLE_FONTS: '', SP_CHARSET_FIXED: 'YES', SP_ENCODING: 'XML' }, cwd: '/work', files: new MemoryFiles(files) });
+
+// the editor: the two, the stylesheet, and what a key means
+const text = new TextDecoder().decode(files['/work/memo.xml']);
+const editor = new Editor({
+  core, engine, prolog: prolog_of(text), stylesheet: 'memo.dsl', declaration: 'xml.dcl',
+  paragraph: 'p',
+  marks: { italic: 'em', bold: { element: 'em', attribute: 'kind', values: ['strong'] } },
+});
+const opened = await editor.open('memo.xml');
+if (opened.status !== 0) throw new Error(`memo.xml is not opened (${opened.status})\n${opened.messages}`);
+
+// the view: pages, caret, keys and pointer
+const view = new View(editor, document.getElementById('pages'), { label: 'Memo' });
+await view.refresh();
+view.on_change = async () =&#62; {
+  said.textContent = (await editor.path()).map(step =&#62; step.name).join(' &#62; ');
+};
+view.on_refused = () =&#62; { said.textContent = 'the document type does not take that here'; };
+await view.on_change();
+
+// for a look from the console
+globalThis.dazy = { core, engine, editor, view };</code></pre>
+<p class="para">That is a complete editor for memos. Served and opened, the
+      page shows the memo as its stylesheet sets it. A click puts the
+      caret into the text and the line at the top says
+      <samp class="computeroutput">memo &#62; p</samp>. Typing changes the
+      document and the page. A double click selects a word, and
+      <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">B</kbd> (on a Mac the command key)
+      makes it <code class="literal">&#60;em kind="strong"&#62;</code>;
+      <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">Z</kbd> takes that back.
+      <kbd class="keycap">Enter</kbd> splits a paragraph. Copying, pasting, the
+      arrow keys, dead keys and input methods work, since the view takes
+      all keys through a text area that nobody sees.</p>
+<p class="para">What the pieces of the module are for:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The environment of the engine</dt>
+<dd class="listitem"><p class="para"><span id="pieces-page-indexterm-2" class="indexterm"></span><span id="pieces-page-indexterm-3" class="indexterm"></span><code class="literal">SP_ENCODING: 'XML'</code> and
+            <code class="literal">SP_CHARSET_FIXED: 'YES'</code> tell the parser in
+            the engine that the characters of a document are Unicode and
+            that a file is encoded as XML says it is.
+            <code class="literal">DAZZLE_FONTS: ''</code> says that there are no
+            directories of font files, so the engine sets with the
+            standard fonts (Helvetica, Times, Courier), which have no
+            file, and the canvas draws with what the browser has under
+            those names. A page that wants its own fonts lays their
+            files into a directory of the engine's files and names that
+            directory here.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">prolog_of</code></dt>
+<dd class="listitem"><p class="para"><span id="pieces-page-indexterm-4" class="indexterm"></span><span id="pieces-page-indexterm-5" class="indexterm"></span>The core holds the document element. What stands before
+            it in the file (the XML declaration, the document type
+            declaration, comments) the editor must give the engine with
+            every setting, and <code class="code">prolog_of</code> cuts it from the
+            text of the file.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The style sheet of the page</dt>
+<dd class="listitem"><p class="para">The view makes elements with classes and leaves their
+            looks to you. <code class="literal">dazy-page</code> is the frame of a
+            page, which must be positioned, since caret and selection are
+            placed in it; <code class="literal">dazy-caret</code> the caret, which
+            the example shows only while the container has
+            <code class="literal">dazy-focused</code>;
+            <code class="literal">dazy-selection</code> a box of the selection;
+            <code class="literal">dazy-input</code> the text area, which must stay
+            in the page and out of sight. Further classes appear with
+            what uses them: <code class="literal">dazy-gap</code>,
+            <code class="literal">dazy-gap-line</code> and
+            <code class="literal">dazy-gap-tags</code> for the caret between
+            elements, <code class="literal">dazy-misspelled</code> under a word,
+            <code class="literal">dazy-extent</code> around an element pointed
+            at.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">on_change</code></dt>
+<dd class="listitem"><p class="para">Called after every command, when the screen is up to
+            date. Here it shows the path; a bar shows there what the
+            selection has.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="pieces-engines" class="section">
+<h2 class="title"><span class="label">22.5. </span>An Engine That Keeps Its Pages</h2>
+<p class="para"><span id="pieces-engines-indexterm-1" class="indexterm"></span><span id="pieces-engines-indexterm-2" class="indexterm"></span><code class="code">Engine</code> sets the whole document for every key. For a
+      memo that is the simplest and fast enough: a few milliseconds a
+      key for some pages. For a book it is not, and
+      <code class="filename">engine.mjs</code> has a second class with the same
+      constructor, <code class="code">Session</code>, which keeps what it made. The
+      editor notices by itself: given an engine that has
+      <code class="code">set</code> and <code class="code">type</code>, it reads only the pages
+      that differ, has a key set from the pages kept, and a change that
+      is more than text set with what the engine kept (<a class="xref" href="stylesheet.html#stylesheet-keys">Section 21.14</a>).</p>
+<p class="para"><span id="pieces-engines-indexterm-3" class="indexterm"></span><span id="pieces-engines-indexterm-4" class="indexterm"></span>The price is one duty. After keys set from the pages kept, the
+      pages may be behind in what the stylesheet makes elsewhere of the
+      new text, and the editor says so in <code class="code">editor.loose</code>. The
+      page decides when the hand rests and then calls
+      <code class="code">editor.settle()</code>, which sets the whole document if it
+      is loose. The second page below waits seven tenths of a second, as
+      the application does.</p>
+<p class="para">A setting of a long book takes most of a second, and a page
+      that runs the engine itself does not answer in that time. The
+      application therefore runs its engine in a worker, behind an object
+      of its own that has the methods of a <code class="code">Session</code> (<code class="filename">beside.mjs</code>
+      and <code class="filename">engine-worker.mjs</code> in its page). They are
+      part of the application, not of the modules in
+      <code class="filename">web</code>, but they show the whole of what the
+      editor asks of an engine: <code class="code">files</code> with
+      <code class="code">write</code>, <code class="code">read</code> and <code class="code">text</code>,
+      <code class="code">run</code>, <code class="code">set</code>, <code class="code">type</code>, and
+      optionally <code class="code">change</code> and <code class="code">renew</code>.</p>
+</section>
+<section id="pieces-second" class="section">
+<h2 class="title"><span class="label">22.6. </span>A Second Page: Hints, a Bar, the Path</h2>
+<p class="para"><span id="pieces-second-indexterm-1" class="indexterm"></span>The memo's document type has hints (<a class="xref" href="hints.html">Chapter 19</a>).
+      A page can let them make the handles, and add a bar and the path.
+      The HTML gets two more elements, <code class="literal">bar</code> and
+      <code class="literal">path</code>, before the pages; the module
+      becomes:</p>
+<pre class="programlisting">
+<code>import { MemoryFiles } from './wasi.mjs';
+import { Core, ATOMIC } from './core.mjs';
+import { Session } from './engine.mjs';
+import { Editor, prolog_of } from './editor.mjs';
+import { View } from './view.mjs';
+import { hints_of } from './hints.mjs';
+import { bar } from './bar.mjs';
+import { path_bar } from './path.mjs';
+
+const said = document.getElementById('said');
+const files = {};
+for (const name of ['xml.dcl', 'memo.dtd', 'memo.ed', 'memo.xml', 'memo.dsl']) {
+  const answer = await fetch('hinted/' + name);
+  if (!answer.ok) throw new Error(`${name}: ${answer.status}`);
+  files['/work/' + name] = new Uint8Array(await answer.arrayBuffer());
+}
+const core = new Core(await WebAssembly.compileStreaming(fetch('core.wasm')),
+  { cwd: '/work', files: new MemoryFiles(files) });
+// an engine that keeps what it made: a key is set from its pages
+const engine = new Session(await WebAssembly.compileStreaming(fetch('engine.wasm')),
+  { env: { DAZZLE_FONTS: '', SP_CHARSET_FIXED: 'YES', SP_ENCODING: 'XML' }, cwd: '/work', files: new MemoryFiles(files) });
+
+// the hints of the document type are known after a parse: the document
+// is opened once for them, and the editor opens it again
+if ((await core.open('memo.xml', { declaration: 'xml.dcl' })).status !== 0) throw new Error('memo.xml is not opened');
+const hints = await hints_of(core);
+for (const line of [...hints.errors, ...hints.warnings]) console.warn('hint: ' + line);
+const handles = { ...hints.handles, references: { element: 'see', attribute: 'to' } };
+
+const text = new TextDecoder().decode(files['/work/memo.xml']);
+const editor = new Editor({ core, engine, prolog: prolog_of(text), stylesheet: 'memo.dsl', declaration: 'xml.dcl', ...handles });
+const opened = await editor.open('memo.xml');
+if (opened.status !== 0) throw new Error(`memo.xml is not opened (${opened.status})\n${opened.messages}`);
+// a reference comes and goes as a whole
+await core.protect(ATOMIC, 'see');
+
+const view = new View(editor, document.getElementById('pages'), { label: 'Memo', roles: handles.roles });
+await view.refresh();
+
+// whoever shows what the selection has is told after every command
+const told = [];
+let why = '', resting = 0;
+view.on_change = async () =&#62; {
+  for (const tell of told) await tell();
+  said.textContent = why;
+  why = '';
+  // when the hand rests, the whole document is set
+  clearTimeout(resting);
+  if (editor.loose) resting = setTimeout(() =&#62; { if (editor.loose &#38;&#38; view.waiting === 0) view.run(() =&#62; editor.settle()); }, 700);
+};
+view.on_refused = ({ missed }) =&#62; {
+  why = missed &#38;&#38; missed.how === 'element' ? `not done: no ${missed.name} there` : 'not done';
+};
+view.on_unset = ({ messages }) =&#62; { why = 'not done: the stylesheet does not set that -- ' + messages.split('\n')[0]; };
+view.links = true;
+
+bar(document.getElementById('bar'), editor, view, handles, told);
+path_bar(document.getElementById('path'), editor, view, told);
+await view.on_change();
+
+globalThis.dazy = { core, engine, editor, view };</code></pre>
+<p class="para">The bar now has the buttons <span class="guibutton">undo</span>,
+      <span class="guibutton">redo</span>, <span class="guibutton">bold</span>,
+      <span class="guibutton">italic</span>, <span class="guibutton">code</span>, a list
+      <span class="guilabel">see →</span> of the IDs to refer to,
+      <span class="guibutton">section</span> with its two arrows,
+      <span class="guibutton">bullets</span>, <span class="guibutton">numbers</span> and
+      the two arrows of an item: one for every handle. Under it the path
+      names the elements the caret is in, with
+      <span class="guibutton">insert …</span> for the catalogue. A button is
+      marked as pressed (<code class="literal">aria-pressed</code>, for your style
+      sheet) where the selection has its mark, and gives the keys back to
+      the text.</p>
+<p class="para">Some points of this module come back in the next
+      chapters:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">The hints are known only after a parse, and an editor takes
+          its handles when it is made. So the document is opened in the
+          core once for the hints, and the editor opens it
+          again.</p>
+</li>
+<li class="listitem"><p class="para">The panels are told after every command through one list,
+          <code class="code">told</code>: each pushes a function into it, and the
+          page's <code class="code">on_change</code> calls them.</p>
+</li>
+<li class="listitem"><p class="para">A refusal is said by the view to
+          <code class="code">on_refused</code> <em class="emphasis">before</em>
+          <code class="code">on_change</code> runs, so a page that shows both in one
+          place keeps the reason for that one turn, as here.</p>
+</li>
+<li class="listitem"><p class="para"><code class="code">view.links = true</code> makes a click with the
+          command key on the memo's reference take the caret to the
+          section it names.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="pieces-larger" class="section">
+<h2 class="title"><span class="label">22.7. </span>Two Larger Examples</h2>
+<p class="para">The source has two pages to read after these.</p>
+<p class="para">The sample page, <code class="filename">web/app</code>, is what
+      <b class="command">web/app/build.sh</b> serves: a letter with a small
+      document type of its own, the bar of the handles, the path, the
+      tree, a panel of attributes, the source with the caret's element
+      marked, finding, the menu of a word, and fields that are filled
+      through a line of input. It is some two hundred lines and uses
+      only what a page of your own would use.</p>
+<p class="para"><span id="pieces-larger-indexterm-1" class="indexterm"></span>The application's page, <code class="filename">app/page/local.mjs</code>,
+      is the editor of the first part of this book: the same modules,
+      with the engine in a worker, the fonts of the machine, the files of
+      a directory read and written through its local program, and
+      everything this part marks as added for the application.</p>
+</section>
+<section id="pieces-stable" class="section">
+<h2 class="title"><span class="label">22.8. </span>What You Can Rely On</h2>
+<p class="para"><span id="pieces-stable-indexterm-1" class="indexterm"></span>The modules have no version of their own and no promise of
+      compatibility written down anywhere; they are in the state of the
+      program. What the source does show is how the application's needs
+      were added: as options that are off unless given, as listeners
+      nobody has to set, and as new modules beside the old ones, so that
+      a page written against the plain editor and view kept behaving as
+      it did. <a class="xref" href="host.html#host-stable">Section 25.8</a> lists which is which. In
+      short: the editor's commands, a view with
+      <code class="code">on_change</code>, and the bar made of the handles are the
+      ground; the exact caret, the stops between elements, the bar made
+      of the document type, links, hints and icons are the application's
+      additions.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="part-embedding.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part IV. The Editor in a Page of Your Own</span></a><a rel="next" class="next" href="editor-api.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 23. The Editor Without a Screen</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 23. Organising a Stylesheet – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="typesetting.html" title="Part II. Typesetting">
+<link rel="prev" href="graphics.html" title="Chapter 22. Graphics and Mathematics">
+<link rel="next" href="page-description.html" title="Chapter 24. The Page Description">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="typesetting.html">Part II. Typesetting</a></li><li><span aria-current="page">Chapter 23. Organising a Stylesheet</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="graphics.html" title="Chapter 22. Graphics and Mathematics"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="page-description.html" title="Chapter 24. The Page Description"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="organising" class="chapter">
+<h1 class="title"><span class="label">Chapter 23. </span>Organising a Stylesheet</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="organising.html#organising-form"><span class="label">23.1. </span>The stylesheet as a document</a></li>
+<li class="section"><a href="organising.html#organising-parts"><span class="label">23.2. </span>Parts in files of their own</a></li>
+<li class="section"><a href="organising.html#organising-use"><span class="label">23.3. </span>Specifications that use others</a></li>
+<li class="section"><a href="organising.html#organising-parameters"><span class="label">23.4. </span>Parameters and names</a></li>
+<li class="section"><a href="organising.html#organising-command-line"><span class="label">23.5. </span>From the command line</a></li>
+<li class="section"><a href="organising.html#organising-kinds"><span class="label">23.6. </span>Styles, procedures, modes</a></li>
+<li class="section"><a href="organising.html#organising-large"><span class="label">23.7. </span>Reading and adapting a large stylesheet</a><ol>
+<li class="section"><a href="organising.html#organising-large-reading"><span class="label">23.7.1. </span>Reading</a></li>
+<li class="section"><a href="organising.html#organising-large-adapting"><span class="label">23.7.2. </span>Adapting</a></li>
+</ol>
+</li>
+<li class="section"><a href="organising.html#organising-exercises"><span class="label">23.8. </span>Exercises</a></li>
+<li class="section"><a href="organising.html#organising-solutions"><span class="label">23.9. </span>Solutions</a></li>
+</ol>
+</nav>
+<p class="para">A stylesheet of fifty lines needs no organisation. One that sets
+    a whole document type, is used by several people and is to live for
+    years needs a good deal: a place for everything a user may change,
+    parts of a size that can be read, and a way to change it without
+    touching it. This chapter shows what DSSSL and the engine offer for
+    that, on a stylesheet small enough to be shown whole, and ends with
+    how a large stylesheet that somebody else wrote is read and
+    adapted.</p>
+<section id="organising-form" class="section">
+<h2 class="title"><span class="label">23.1. </span>The stylesheet as a document</h2>
+<p class="para"><span id="organising-form-indexterm-1" class="indexterm"></span>A stylesheet is an SGML document. The one line with which every
+      stylesheet of this book begins is its document type declaration, and
+      the rest of the markup may be left out as long as the stylesheet is
+      one body of rules and definitions.
+      <a class="xref" href="stylesheet.html#stylesheet-layer">Section 12.8</a> wrote the markup out for the
+      first time. In full, a stylesheet is an element
+      <span id="organising-form-indexterm-2" class="indexterm"></span><code class="literal">style-sheet</code> that holds one or more
+      <dfn class="firstterm">specifications</dfn><span id="organising-form-indexterm-3" class="indexterm"></span>, each an element
+      <span id="organising-form-indexterm-4" class="indexterm"></span><code class="literal">style-specification</code> with an ID and a
+      <span id="organising-form-indexterm-5" class="indexterm"></span><code class="literal">style-specification-body</code>, which holds what was
+      the whole file until now.</p>
+<p class="para">The example of this chapter is the house stylesheet of an
+      imagined office for its reports. A report is a small thing:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;!DOCTYPE report [
+  &#60;!ELEMENT report  (title, section+)&#62;
+  &#60;!ELEMENT title   (#PCDATA)&#62;
+  &#60;!ELEMENT section (title, (para | note)+)&#62;
+  &#60;!ELEMENT para    (#PCDATA | em)*&#62;
+  &#60;!ELEMENT note    (para+)&#62;
+  &#60;!ELEMENT em      (#PCDATA)&#62;
+]&#62;
+&#60;report&#62;
+  &#60;title&#62;The Orchard in Winter&#60;/title&#62;
+  &#60;section&#62;
+    &#60;title&#62;Pruning&#60;/title&#62;
+    &#60;para&#62;Prune apple and pear trees while they are
+      &#60;em&#62;dormant&#60;/em&#62;, on a dry day, and take out what is dead,
+      what is crossing and what grows into the middle.&#60;/para&#62;
+    &#60;note&#62;
+      &#60;para&#62;Plums and cherries are &#60;em&#62;not&#60;/em&#62; pruned in
+        winter.&#60;/para&#62;
+    &#60;/note&#62;
+  &#60;/section&#62;
+  &#60;section&#62;
+    &#60;title&#62;Storing&#60;/title&#62;
+    &#60;para&#62;Look through the stored apples once a week and take out
+      every one that has begun to rot.&#60;/para&#62;
+  &#60;/section&#62;
+&#60;/report&#62;</code></pre>
+<p class="para">And this is <code class="filename">report.dsl</code>, all of it:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" [
+  &#60;!ENTITY parameters SYSTEM "parameters.scm"&#62;
+  &#60;!ENTITY blocks     SYSTEM "blocks.scm"&#62;
+  &#60;!ENTITY inlines    SYSTEM "inlines.scm"&#62;
+]&#62;
+&#60;style-sheet&#62;
+
+&#60;style-specification id="print" use="common"&#62;
+&#60;style-specification-body&#62;
+
+;; The house stylesheet for reports: pages.
+
+&#38;parameters;
+&#38;blocks;
+&#38;inlines;
+
+&#60;/style-specification-body&#62;
+&#60;/style-specification&#62;
+
+&#60;style-specification id="outline" use="common"&#62;
+&#60;style-specification-body&#62;
+
+;; The headings of a report as lines of text, for -t sgml.
+
+(declare-flow-object-class formatting-instruction
+  "UNREGISTERED::James Clark//Flow Object Class::formatting-instruction")
+
+(define newline "
+")
+
+(default (empty-sosofo))
+
+(element report
+  (process-matching-children "section"))
+
+(element section
+  (make formatting-instruction
+    data: (string-append (section-label (current-node))
+                         (section-title (current-node))
+                         newline)))
+
+&#60;/style-specification-body&#62;
+&#60;/style-specification&#62;
+
+&#60;style-specification id="common"&#62;
+&#60;style-specification-body&#62;
+
+;; What every specification of this file needs.
+
+(define %number-sections?% #t)
+
+(define (section-label section)
+  (if %number-sections?%
+      (string-append (number-&#62;string (child-number section)) ". ")
+      ""))
+
+(define (section-title section)
+  (data (node-list-first (children section))))
+
+&#60;/style-specification-body&#62;
+&#60;/style-specification&#62;
+
+&#60;/style-sheet&#62;</code></pre>
+<p class="para">It has three specifications. <code class="literal">print</code> sets
+      pages. <code class="literal">outline</code> writes the headings of a report as
+      lines of text, for the transformation backend. Both say
+      <code class="literal">use="common"</code>, and <code class="literal">common</code> holds
+      what both need.</p>
+<p class="para"><span id="organising-form-indexterm-6" class="indexterm"></span>When a file holds several specifications, the engine takes the
+      first, unless the name of the file is followed by
+      <code class="literal">#</code> and the ID of another:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d report.dsl#outline xml.dcl report.xml</kbd>
+1. Pruning
+2. Storing</pre>
+<p class="para">An ID that the file does not have is an error, and the document
+      is then processed with no stylesheet at all, by the built-in rules.
+      The ID is shown in capitals because the names of a stylesheet's
+      markup are not case-sensitive:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d report.dsl#index xml.dcl report.xml</kbd>
+dazzle:E: no style-specification or external-specification with ID "INDEX"</pre>
+<p class="para">Several specifications in one file are the way to keep things
+      together that belong together: the print form of a document type and
+      its form for the screen, or the stylesheet of a book and that of its
+      cover.</p>
+</section>
+<section id="organising-parts" class="section">
+<h2 class="title"><span class="label">23.2. </span>Parts in files of their own</h2>
+<p class="para"><span id="organising-parts-indexterm-1" class="indexterm"></span><span id="organising-parts-indexterm-2" class="indexterm"></span>The body of <code class="literal">print</code> consists of three
+      references to entities, which the declaration at the top of the file
+      declares as files. The parser puts the text of each file in the
+      place of its reference, and the engine never knows that the body
+      came from four files. This is how a specification is divided into
+      parts of a readable size: one for the parameters, one for what is
+      displayed, one for what stands in a line; in a large stylesheet one
+      for lists, one for tables, one for the table of contents, and so
+      on.</p>
+<p class="para">Two things follow from the parts being text of the stylesheet.
+      The traps of <a class="xref" href="expressions.html">Chapter 2, “Expressions”</a> are the same in them:
+      <code class="literal">&#60;</code> and <code class="literal">&#38;</code> before a letter
+      are markup. And a part is no stylesheet by itself; it has no
+      declaration and cannot be given to <code class="option">-d</code>. The files
+      here are therefore named <code class="filename">.scm</code> and not
+      <code class="filename">.dsl</code>.</p>
+<p class="para">Messages name the part and the line in it. The stylesheet
+      <code class="filename">parts.dsl</code> has one part with a mistake:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" [
+  &#60;!ENTITY faulty SYSTEM "faulty.scm"&#62;
+]&#62;
+
+(root (greeting))
+
+&#38;faulty;</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">;; A part with a mistake in its fourth line.
+
+(define (greeting)
+  (literal "Good morning" 5))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d parts.dsl xml.dcl empty.xml</kbd>
+dazzle:faulty.scm:4:2:E: 2nd argument for primitive "literal" of wrong type: "5" not a string</pre>
+<p class="para">The example also shows that the order of the parts does not
+      matter. The rule uses <code class="literal">greeting</code> before the part
+      that defines it is read, as a definition may use what is defined
+      further down (<a class="xref" href="definitions.html">Chapter 3, “Names and Procedures”</a>).</p>
+</section>
+<section id="organising-use" class="section">
+<h2 class="title"><span class="label">23.3. </span>Specifications that use others</h2>
+<p class="para"><span id="organising-use-indexterm-1" class="indexterm"></span><span id="organising-use-indexterm-2" class="indexterm"></span>A specification that says <code class="literal">use="common"</code>
+      consists of its own body and of everything
+      <code class="literal">common</code> has. The attribute may name several
+      specifications, and a used specification may use others in turn. A
+      name in <span id="organising-use-indexterm-3" class="indexterm"></span><code class="literal">use</code> is the ID of a specification in the
+      same file, or of an <span id="organising-use-indexterm-4" class="indexterm"></span><code class="literal">external-specification</code>, which
+      stands for a specification in another file: its attribute
+      <code class="literal">document</code> names an entity declared as that file,
+      and <span id="organising-use-indexterm-5" class="indexterm"></span><code class="literal">specid</code> the ID wanted there; without
+      <code class="literal">specid</code> it is the first.</p>
+<p class="para">What matters is who wins when the same name is defined, or the
+      same element has a rule, in more than one of them. The stylesheet
+      <code class="filename">order.dsl</code> is a test of nothing else:</p>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  1 
+
+
+
+  5 
+
+
+
+
+ 10 
+
+
+
+
+ 15 
+
+
+
+
+ 20 
+
+
+
+
+ 25 
+
+
+
+
+ 30 
+
+
+</pre><pre class="programlisting">
+<code class="language-xml">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" [
+  &#60;!ENTITY shelf SYSTEM "shelf.dsl" CDATA DSSSL&#62;
+]&#62;
+&#60;style-sheet&#62;
+
+&#60;style-specification id="top" use="middle extra"&#62;
+&#60;style-specification-body&#62;
+(define who "top")
+
+(root
+  (let ((shown (debug (list who a b c (asks-who)))))
+    (empty-sosofo)))
+&#60;/style-specification-body&#62;
+&#60;/style-specification&#62;
+
+&#60;style-specification id="middle" use="shelf"&#62;
+&#60;style-specification-body&#62;
+(define who "middle")
+(define a "a from middle")
+&#60;/style-specification-body&#62;
+&#60;/style-specification&#62;
+
+&#60;style-specification id="extra"&#62;
+&#60;style-specification-body&#62;
+(define a "a from extra")
+(define b "b from extra")
+&#60;/style-specification-body&#62;
+&#60;/style-specification&#62;
+
+&#60;external-specification id="shelf" document="shelf"&#62;
+
+&#60;/style-sheet&#62;</code></pre></div>
+<p class="para">The file <code class="filename">shelf.dsl</code>, which it uses from
+      outside:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define debug
+  (external-procedure "UNREGISTERED::James Clark//Procedure::debug"))
+
+(define who "shelf")
+(define a "a from shelf")
+(define b "b from shelf")
+(define c "c from shelf")
+
+(define (asks-who)
+  (string-append "shelf.dsl sees " who))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d order.dsl xml.dcl empty.xml</kbd>
+dazzle:order.dsl:11:15:I: debug "("top" "a from middle" "b from shelf" "c from shelf" "shelf.dsl sees top")"</pre>
+<p class="para">The order is: the specification that was asked for; then the
+      ones it uses, in the order in which it names them, each followed at
+      once by the ones that it uses in turn. Here that is
+      <code class="literal">top</code>, <code class="literal">middle</code>,
+      <code class="literal">shelf</code>, <code class="literal">extra</code>. The first
+      definition in this order is the one that counts:
+      <code class="literal">who</code> comes from <code class="literal">top</code>,
+      <code class="literal">a</code> from <code class="literal">middle</code>, and
+      <code class="literal">b</code> from <code class="literal">shelf</code>, which
+      <code class="literal">middle</code> brought along, before
+      <code class="literal">extra</code> is asked.</p>
+<p class="para">The last value of the list is the important one. The procedure
+      <code class="literal">asks-who</code> is defined in
+      <code class="filename">shelf.dsl</code>, beside a definition of
+      <code class="literal">who</code>, and yet it sees the <code class="literal">who</code>
+      of <code class="literal">top</code>. A name has one definition in the whole
+      stylesheet, the winning one, and everything that uses the name gets
+      it, wherever it stands. That is what makes it possible to change a
+      stylesheet from outside: define a name again in front of it, and all
+      its rules and procedures work with the new value.</p>
+<p class="para"><span id="organising-use-indexterm-6" class="indexterm"></span>Rules are ranked the same way, after their patterns: of two
+      rules with equally specific patterns, the one from the earlier
+      specification is taken, and <code class="literal">next-match</code> in it
+      gives the other (<a class="xref" href="processing.html#processing-next">Section 15.5</a>).</p>
+<p class="para"><span id="organising-use-indexterm-7" class="indexterm"></span>Within one specification, the engine calls it a part, a name
+      can be defined once only. The stylesheet
+      <code class="filename">clash.dsl</code> defines <code class="literal">paper</code>
+      twice:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d clash.dsl xml.dcl empty.xml</kbd>
+dazzle:clash.dsl:7:18:E: identifier "paper" already defined in same part
+dazzle:clash.dsl:6:1: first definition was here
+dazzle:clash.dsl:10:15:I: debug ""A4""</pre>
+<p class="para">The first definition stays. Two rules for the same pattern in
+      one specification are the tie of
+      <a class="xref" href="processing.html#processing-specificity">Section 15.3</a>.</p>
+</section>
+<section id="organising-parameters" class="section">
+<h2 class="title"><span class="label">23.4. </span>Parameters and names</h2>
+<p class="para"><span id="organising-parameters-indexterm-1" class="indexterm"></span>The part <code class="filename">parameters.scm</code> holds what a user
+      of the house stylesheet is meant to change, and nothing else:</p>
+<pre class="programlisting">
+<code class="language-dsssl">;; Parameters: what a user of the stylesheet is meant to change.
+
+(define %page-width%   148mm)
+(define %page-height%  105mm)
+(define %margin%       15mm)
+
+(define %body-size%    10pt)
+(define %line-factor%  1.3)
+(define %title-factor% 1.6)
+
+(define %note-indent%  8mm)
+
+;; Set from the command line: -V draft
+(define draft #f)</code></pre>
+<p class="para"><a class="xref" href="stylesheet.html#stylesheet-parameters">Section 12.2</a> gave the reasons for
+      parameters. In a stylesheet of some size three habits are worth
+      adding.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Mark the parameters by their names. A name in DSSSL may
+          contain signs that other languages keep for themselves, and
+          writing the parameters between percent signs, as this
+          stylesheet does, makes every use of one stand out in the
+          rules: nobody mistakes
+          <code class="literal">%margin%</code> for a procedure or for a
+          characteristic. A parameter that is true or false ends in a
+          question mark inside the signs.</p>
+</li>
+<li class="listitem"><p class="para">Let the rules compute, and the parameters state. The house
+          stylesheet has one size, <code class="literal">%body-size%</code>, and
+          factors; the size of the title, the line spacing and the space
+          around headings follow from them in the rules. A user who sets
+          the size to 12 points gets a page that still fits
+          together.</p>
+</li>
+<li class="listitem"><p class="para">Give every parameter a value that works. A stylesheet whose
+          parameters must be set before it runs is not finished.</p>
+</li>
+</ul>
+</div>
+<p class="para">The same goes for procedures that are meant to be replaced.
+      <code class="filename">blocks.scm</code> writes the names of procedures that
+      give a sosofo between dollar signs,</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define ($heading$ size content)
+  (make paragraph
+    use: heading-style
+    keep-with-next?: #t
+    font-size: size
+    line-spacing: (line-spacing-for size)
+    space-before: size
+    space-after: (/ size 2)
+    content))
+
+(define ($note-label$)
+  (literal "Note: "))</code></pre>
+<p class="para">and the rule for the paragraph of a note calls
+      <code class="literal">($note-label$)</code> where it could have written the
+      literal. That makes the label a thing with a name, which can be
+      defined again; a string buried in a rule can only be changed by
+      replacing the rule.</p>
+</section>
+<section id="organising-command-line" class="section">
+<h2 class="title"><span class="label">23.5. </span>From the command line</h2>
+<p class="para"><span id="organising-command-line-indexterm-1" class="indexterm"></span>The option <span id="organising-command-line-indexterm-2" class="indexterm"></span><code class="option">-V</code> defines a name for one run. It
+      has three forms. The stylesheet <code class="filename">flags.dsl</code>
+      defines four names and shows their values:</p>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  3 
+
+  5 
+
+
+
+
+ 10 
+
+
+
+</pre><pre class="programlisting">
+<code class="language-dsssl">(define debug
+  (external-procedure "UNREGISTERED::James Clark//Procedure::debug"))
+
+(define draft  #f)
+(define paper  "A4")
+(define copies 1)
+(define size   10pt)
+
+(root
+  (let ((shown (debug (list draft paper copies size))))
+    (empty-sosofo)))</code></pre></div>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d flags.dsl xml.dcl empty.xml</kbd>
+dazzle:flags.dsl:12:15:I: debug "(#f "A4" 1 10pt)"
+$ <kbd class="userinput">dazzle -V draft -V paper=A5 -t sgml -d flags.dsl xml.dcl empty.xml</kbd>
+dazzle:flags.dsl:12:15:I: debug "(#t "A5" 1 10pt)"
+$ <kbd class="userinput">dazzle -V copies=3 -V size=12pt -t sgml -d flags.dsl xml.dcl empty.xml</kbd>
+dazzle:flags.dsl:12:15:I: debug "(#f "A4" "3" "12pt")"
+$ <kbd class="userinput">dazzle -V "(define copies 3)" -V "(define size 12pt)" -t sgml -d flags.dsl xml.dcl empty.xml</kbd>
+dazzle:flags.dsl:12:15:I: debug "(#f "A4" 3 12pt)"</pre>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Form</th>
+<th class="entry" scope="col">Defines</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="option">-V</code>
+              <var class="replaceable">name</var></td>
+<td class="entry">the name as <code class="literal">#t</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="option">-V</code>
+              <var class="replaceable">name</var>=<var class="replaceable">text</var></td>
+<td class="entry">the name as the string
+              <var class="replaceable">text</var></td>
+</tr>
+<tr class="row"><td class="entry"><code class="option">-V</code>
+              "(define <var class="replaceable">name</var>
+              <var class="replaceable">expression</var>)"</td>
+<td class="entry">the name as the value of the expression</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A definition from the command line comes before every
+      specification in the order of the last section, so it wins over the
+      stylesheet and over everything the stylesheet uses.</p>
+<p class="para">The second form always gives a string: <code class="literal">3</code>
+      became <code class="literal">"3"</code> and <code class="literal">12pt</code> a string
+      of four characters, which no characteristic accepts as a length. For
+      a number, a length or a symbol, use the third form, in quotes so
+      that the shell passes it as one argument. The first form is made for
+      switches. Define the switch as <code class="literal">#f</code> in the
+      stylesheet, as <code class="filename">parameters.scm</code> does with
+      <code class="literal">draft</code>, and a run with <code class="option">-V draft</code>
+      turns it on:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -V draft -t pdf -o draft.pdf -d report.dsl xml.dcl report.xml</kbd></pre>
+<p class="para">The page of this run has the word <span class="quote">“DRAFT”</span> at the
+      top right, above the title, and is otherwise the page of the run
+      without the option. Switches for the command line are best given
+      plain names: percent signs and question marks mean something to
+      most shells.</p>
+<p class="para">The third form reaches every name, the parameters
+      included:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -V "(define %number-sections?% #f)" -t sgml -d report.dsl#outline xml.dcl report.xml</kbd>
+Pruning
+Storing</pre>
+<p class="para">The engine does not check that a name given to
+      <code class="option">-V</code> is used anywhere. A misspelt
+      <code class="option">-V darft</code> is a run without the switch and without a
+      message.</p>
+<aside class="note" role="note">
+<p class="title">Note</p>
+<p class="para">The option <span id="organising-command-line-indexterm-3" class="indexterm"></span><code class="option">-i</code> is not for the stylesheet. It
+        belongs to the parser and turns on marked sections in the
+        document type of the document that is set; a marked section in a
+        stylesheet is not reached by it.</p>
+</aside>
+</section>
+<section id="organising-kinds" class="section">
+<h2 class="title"><span class="label">23.6. </span>Styles, procedures, modes</h2>
+<p class="para"><span id="organising-kinds-indexterm-1" class="indexterm"></span>DSSSL has three means of saying something once and using it in
+      many rules, and a stylesheet is easier to read when each is used for
+      what it is good at.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">A style</dt>
+<dd class="listitem"><p class="para">names a set of inherited characteristics
+            (<a class="xref" href="characteristics.html#characteristics-style">Section 9.4</a>). Use one for the
+            look that several flow objects share:
+            <code class="literal">heading-style</code> below is what makes a
+            heading look like a heading, whatever its size. A style
+            cannot hold characteristics that are not inherited, and it
+            makes no flow object.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A procedure</dt>
+<dd class="listitem"><p class="para">makes flow objects (<a class="xref" href="sosofos.html#sosofos-procedures">Section 10.2</a>).
+            Use one where several rules make the same construction with
+            different content or different values:
+            <code class="literal">$heading$</code> is a paragraph with its space
+            and its keep, for any size.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A mode</dt>
+<dd class="listitem"><p class="para">is another set of rules for the same elements
+            (<a class="xref" href="modes.html">Chapter 11, “Modes”</a>). Use one where the same part of
+            the document appears a second time in another form: in a
+            table of contents, in a running head, in a
+            reference.</p>
+</dd>
+</div>
+</dl>
+</div>
+<pre class="programlisting">
+<code class="language-dsssl">(define heading-style
+  (style
+    font-weight: 'bold
+    quadding: 'start))
+
+(define ($heading$ size content)
+  (make paragraph
+    use: heading-style
+    keep-with-next?: #t
+    font-size: size
+    line-spacing: (line-spacing-for size)
+    space-before: size
+    space-after: (/ size 2)
+    content))
+
+(element (report title)
+  ($heading$ (* %body-size% %title-factor%)
+             (process-children)))
+
+(element (section title)
+  ($heading$ %body-size%
+             (sosofo-append
+               (literal (section-label (parent (current-node))))
+               (process-children))))</code></pre>
+<p class="para">A fourth means is no part of the language: the second
+      specification. Where the other form of the document is for another
+      backend altogether, as the outline here, a mode would mix rules that
+      never run together.</p>
+</section>
+<section id="organising-large" class="section">
+<h2 class="title"><span class="label">23.7. </span>Reading and adapting a large stylesheet</h2>
+<p class="para"><span id="ix.organising-large.1" class="indexterm"></span>Document types with hundreds of elements, DocBook the best
+      known among them, are set with stylesheets of tens of thousands of
+      lines. Nobody writes such a stylesheet for one book. One takes it,
+      and changes what is to be different. This book documents no such
+      stylesheet; the technique is the same for all of them, and the house
+      stylesheet for reports, with its hundred and fifty lines, has every feature
+      that matters for it.</p>
+<section id="organising-large-reading" class="section">
+<h3 class="title"><span class="label">23.7.1. </span>Reading</h3>
+<p class="para">A large stylesheet is not read from beginning to end. It is
+        asked questions, and these are the ways to an answer.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Start at the file that is given to <code class="option">-d</code>.
+            Its declaration lists the parts, and their names say where
+            things are.</p>
+</li>
+<li class="listitem"><p class="para">Read the parameters first. Most of what anybody ever
+            wants to change is a parameter, and a good stylesheet says
+            beside each what it does.</p>
+</li>
+<li class="listitem"><p class="para">For how an element is set, search the parts for its rule:
+            the text <code class="literal">(element note</code>, and the name alone
+            for rules with a longer pattern, like
+            <code class="literal">(element (note para)</code>.</p>
+</li>
+<li class="listitem"><p class="para">From the rule, follow the names. A name in percent signs
+            is a parameter; a name in dollar signs, or whatever the
+            stylesheet's convention is, a procedure to look up.</p>
+</li>
+<li class="listitem"><p class="para">When the rules do not tell, ask the engine. The flow
+            object tree of <code class="option">-t fot</code>
+            (<a class="xref" href="first-run.html#first-run-fot">Section 1.5</a>) shows what was made for a
+            small test document, with every characteristic, and
+            <code class="literal">debug</code> in a rule of your own shows any
+            value.</p>
+</li>
+</ol>
+</div>
+<p class="para">Here is where that leads for the notes of a report, in
+        <code class="filename">blocks.scm</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define ($note-label$)
+  (literal "Note: "))
+
+(element note
+  (make display-group
+    start-indent: %note-indent%
+    (process-children)))
+
+(element (note para)
+  (make paragraph
+    space-after: (/ %body-size% 2)
+    (if (first-sibling?)
+        ($note-label$)
+        (empty-sosofo))
+    (process-children)))</code></pre>
+<p class="para">The page the stylesheet makes of the report, unchanged:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o report.pdf -d report.dsl xml.dcl report.xml</kbd></pre>
+<p class="para">It has the title in large bold type, the two headings in bold
+        with the numbers 1 and 2, the paragraphs below them with
+        <span class="quote">“dormant”</span> and <span class="quote">“not”</span> in italics, and the
+        note indented, beginning with <span class="quote">“Note:”</span>.</p>
+</section>
+<section id="organising-large-adapting" class="section">
+<h3 class="title"><span class="label">23.7.2. </span>Adapting</h3>
+<p class="para">The one rule is: do not edit the stylesheet. A changed copy
+        is cut off from every later version of the original. The changes
+        go into a stylesheet of one's own that uses the original, a
+        <dfn class="firstterm">customisation layer</dfn><span id="organising-large-adapting-indexterm-1" class="indexterm"></span>, as in
+        <a class="xref" href="stylesheet.html#stylesheet-layer">Section 12.8</a>. The layer
+        <code class="filename">mine.dsl</code> makes one change of each kind there
+        is:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" [
+  &#60;!ENTITY house SYSTEM "report.dsl" CDATA DSSSL&#62;
+]&#62;
+&#60;style-sheet&#62;
+&#60;style-specification use="house"&#62;
+&#60;style-specification-body&#62;
+
+;; Reports as we want them: the house stylesheet, with changes.
+
+;; 1. Parameters
+(define %body-size% 12pt)
+(define %number-sections?% #f)
+
+;; 2. A procedure the base stylesheet calls
+(define ($note-label$)
+  (make sequence
+    font-weight: 'bold
+    (literal "Mind! ")))
+
+;; 3. A rule replaced
+(element em
+  (make score
+    type: 'after
+    (process-children)))
+
+;; 4. A rule with something put around it
+(element note
+  (sosofo-append
+    (make rule
+      orientation: 'horizontal
+      length: 20mm
+      space-after: 3pt)
+    (next-match)))
+
+&#60;/style-specification-body&#62;
+&#60;/style-specification&#62;
+&#60;external-specification id="house" document="house" specid="print"&#62;
+&#60;/style-sheet&#62;</code></pre>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Parameters are defined again. This is the change the
+            stylesheet was built for, and it survives new versions best.
+            The second parameter is not even in the specification
+            <code class="literal">print</code>; it comes from
+            <code class="literal">common</code>, two steps away, and the layer need
+            not know that.</p>
+</li>
+<li class="listitem"><p class="para">A procedure that the stylesheet calls is defined again.
+            The rule that calls it stays as it is.</p>
+</li>
+<li class="listitem"><p class="para">A rule is replaced by one with the same pattern. The
+            layer now owns everything about that element, and will not
+            notice when the original's rule is improved.</p>
+</li>
+<li class="listitem"><p class="para">A rule gets something put around it. The layer's rule
+            makes what it wants to add and calls
+            <span id="organising-large-adapting-indexterm-2" class="indexterm"></span><code class="literal">next-match</code> for the rest, which is the
+            original's rule, whatever that does today or
+            tomorrow.</p>
+</li>
+</ol>
+</div>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o mine.pdf -d mine.dsl xml.dcl report.xml</kbd></pre>
+<p class="para">On this page the type is larger and the lines are fewer words
+        long; the headings have no numbers; the two emphasised words are
+        underlined and upright; and the note has a short line above it and
+        begins with a bold <span class="quote">“Mind!”</span>. Nothing of
+        <code class="filename">report.dsl</code> and its parts was touched.</p>
+<p class="para">The order of preference is from the least to the most
+        intrusive: a parameter if there is one, a procedure if the
+        stylesheet offers one, <code class="literal">next-match</code> around a
+        rule if that is enough, and a replaced rule last. And the command
+        line still has the last word, over the layer as over the
+        original:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -V draft -V "(define %body-size% 8pt)" -t pdf -o small.pdf -d mine.dsl xml.dcl report.xml</kbd></pre>
+<p class="para">This page is the layer's page in small type, with
+        <span class="quote">“DRAFT”</span> at the top right.<span id="organising-large-adapting-indexterm-3" class="indexterm"></span></p>
+</section>
+</section>
+<section id="organising-exercises" class="section">
+<h2 class="title"><span class="label">23.8. </span>Exercises</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Write a layer over the house stylesheet that makes the
+          margins 10 millimetres, sets notes without a label and without
+          an indent, and sets the whole note in italics, by putting
+          something around the original's rule.</p>
+</li>
+<li class="listitem"><p class="para">In a note that is all italics, an emphasised word no longer
+          stands out. Add a rule to the layer that sets such a word
+          upright. Why does it win over the rule for
+          <code class="literal">em</code> of the original?</p>
+</li>
+<li class="listitem"><p class="para">In <code class="filename">order.dsl</code>, what does the list show
+          for <code class="literal">b</code> when the attribute of
+          <code class="literal">top</code> says
+          <code class="literal">use="extra middle"</code>? And for
+          <code class="literal">a</code>?</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="organising-solutions" class="section">
+<h2 class="title"><span class="label">23.9. </span>Solutions</h2>
+<p class="para">1. and 2. The body of
+      <code class="filename">exercises.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define %margin% 10mm)
+(define %note-indent% 0mm)
+
+(define ($note-label$)
+  (empty-sosofo))
+
+(element note
+  (make display-group
+    font-posture: 'italic
+    (next-match)))
+
+(element (note para em)
+  (make sequence
+    font-posture: 'upright
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o exercises.pdf -d exercises.dsl xml.dcl report.xml</kbd></pre>
+<p class="para">The page has the text nearer to the edges, and the note at the
+      margin, in italics, with no label and with its
+      <span class="quote">“not”</span> upright. The display group around
+      <code class="literal">next-match</code> changes an inherited characteristic
+      for everything the original's rule makes. The rule for the
+      emphasised word has a chain of three names, and a longer chain is
+      more specific than the one name of the original's rule
+      (<a class="xref" href="processing.html#processing-specificity">Section 15.3</a>); the question of which
+      specification comes first does not arise.</p>
+<p class="para">3. <code class="literal">"b from extra"</code> and
+      <code class="literal">"a from extra"</code>: <code class="literal">extra</code> is now
+      asked before <code class="literal">middle</code> and what it brings.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="graphics.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 22. Graphics and Mathematics</span></a><a rel="next" class="next" href="page-description.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 24. The Page Description</span></a></nav>
+</footer>
+</body>
+</html>

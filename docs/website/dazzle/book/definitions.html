@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3. Names and Procedures – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="tutorial.html" title="Part I. A Tutorial">
+<link rel="prev" href="expressions.html" title="Chapter 2. Expressions">
+<link rel="next" href="decisions.html" title="Chapter 4. Decisions">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="tutorial.html">Part I. A Tutorial</a></li><li><span aria-current="page">Chapter 3. Names and Procedures</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="expressions.html" title="Chapter 2. Expressions"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="decisions.html" title="Chapter 4. Decisions"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="definitions" class="chapter">
+<h1 class="title"><span class="label">Chapter 3. </span>Names and Procedures</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="definitions.html#definitions-names"><span class="label">3.1. </span>Giving a value a name</a></li>
+<li class="section"><a href="definitions.html#definitions-once"><span class="label">3.2. </span>A name stands for one value</a></li>
+<li class="section"><a href="definitions.html#definitions-procedures"><span class="label">3.3. </span>Procedures of your own</a></li>
+<li class="section"><a href="definitions.html#definitions-lambda"><span class="label">3.4. </span>Procedures are values</a></li>
+<li class="section"><a href="definitions.html#definitions-let"><span class="label">3.5. </span>Local names</a></li>
+<li class="section"><a href="definitions.html#definitions-arguments"><span class="label">3.6. </span>Arguments that may be left out</a></li>
+<li class="section"><a href="definitions.html#definitions-exercises"><span class="label">3.7. </span>Exercises</a></li>
+<li class="section"><a href="definitions.html#definitions-solutions"><span class="label">3.8. </span>Solutions</a></li>
+</ol>
+</nav>
+<p class="para">A stylesheet of any size gives names to things: to the width of the
+    page, to the font of the headings, to a computation it needs in ten
+    places. This chapter shows how a name is given to a value and how a
+    procedure of your own is written, what a local name is, and why a name
+    in DSSSL, once given, never changes what it stands for.</p>
+<section id="definitions-names" class="section">
+<h2 class="title"><span class="label">3.1. </span>Giving a value a name</h2>
+<p class="para"><span id="definitions-names-indexterm-1" class="indexterm"></span>A <dfn class="firstterm">definition</dfn><span id="definitions-names-indexterm-2" class="indexterm"></span> gives a name to the value of
+      an expression:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define <var class="replaceable">name</var> <var class="replaceable">expression</var>)</code></pre>
+<p class="para">The file <code class="filename">names.dsl</code> has four definitions
+      between the workbench and its rule:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define text-width (- page-width (* 2 margin)))
+(define page-width 210)
+(define margin 25)
+(define title "The dazzle Book")</code></pre>
+<p class="para">A name, wherever it stands as an expression, has the value it was
+      defined with:</p>
+<pre class="programlisting">
+<code class="language-dsssl">page-width                     ==&#62; 210
+margin                         ==&#62; 25
+text-width                     ==&#62; 160
+title                          ==&#62; "The dazzle Book"
+(string-length title)          ==&#62; 15
+(string-append title ", second edition")
+  ==&#62; "The dazzle Book, second edition"</code></pre>
+<p class="para"><span id="definitions-names-indexterm-3" class="indexterm"></span>Look at the order of the definitions.
+      <code class="literal">text-width</code> is defined first, and in terms of two
+      names that are defined after it. That is no mistake. The definitions
+      of a stylesheet are not instructions that are carried out one after
+      the other; they are statements of what each name stands for, and the
+      engine works a value out when it is needed. Their order is yours to
+      choose, by what reads best.</p>
+<p class="para">A definition is not an expression. It has no value, and it stands
+      only at the top of a stylesheet, outside every rule and every other
+      definition.</p>
+</section>
+<section id="definitions-once" class="section">
+<h2 class="title"><span class="label">3.2. </span>A name stands for one value</h2>
+<p class="para"><span id="definitions-once-indexterm-1" class="indexterm"></span>If you know other languages, you call
+      <code class="literal">page-width</code> a variable. The standard uses that word
+      too. But a variable in DSSSL does not vary: there is no way to give
+      it another value later. A second definition of the same name is an
+      error. The stylesheet <code class="filename">twice.dsl</code> tries:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define margin 25)
+(define margin 30)
+
+(root
+  (literal (number-&#62;string margin)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d twice.dsl xml.dcl empty.xml</kbd>
+dazzle:twice.dsl:4:17:E: identifier "margin" already defined in same part
+dazzle:twice.dsl:3:1: first definition was here
+25</pre>
+<p class="para"><span id="definitions-once-indexterm-2" class="indexterm"></span>The engine reports the second definition and goes on with the
+      first. Nor is there an assignment. Scheme, the language DSSSL's
+      expressions are taken from, has one, written
+      <span id="definitions-once-indexterm-3" class="indexterm"></span><code class="literal">set!</code>. DSSSL left it out, and the stylesheet
+      <code class="filename">assign.dsl</code>, which tries to count with it, gets
+      this answer:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d assign.dsl xml.dcl empty.xml</kbd>
+dazzle:assign.dsl:6:28:E: reference to undefined variable "set!"</pre>
+<p class="para">This is the restriction <a class="xref" href="expressions.html#expressions-values">Section 2.6</a>
+      spoke of, seen from the side of names. If nothing can change the
+      value of a name, then an expression that uses the name has the same
+      value wherever and whenever it is evaluated. You can read a
+      definition and know what the name means in the whole stylesheet,
+      without following the course of a program to see what was assigned
+      last.</p>
+</section>
+<section id="definitions-procedures" class="section">
+<h2 class="title"><span class="label">3.3. </span>Procedures of your own</h2>
+<p class="para"><span id="definitions-procedures-indexterm-1" class="indexterm"></span><code class="literal">+</code> and <code class="literal">string-append</code> are
+      procedures the language brings along. You define one of your own with
+      a second form of <span id="definitions-procedures-indexterm-2" class="indexterm"></span><code class="literal">define</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (<var class="replaceable">name</var> <var class="replaceable">parameter</var> ...)
+  <var class="replaceable">expression</var>)</code></pre>
+<p class="para">The file <code class="filename">procedures.dsl</code> defines
+      five:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (square x)
+  (* x x))
+
+(define (average a b)
+  (/ (+ a b) 2))
+
+(define (page-label n)
+  (string-append "Page " (number-&#62;string n)))
+
+(define (between? x low high)
+  (and (&#62;= x low) (&#60;= x high)))
+
+(define (sum-of-squares a b)
+  (+ (square a) (square b)))</code></pre>
+<p class="para">Read the first one as: <span class="quote">“the square of
+      <code class="literal">x</code> is <code class="literal">x</code> times
+      <code class="literal">x</code>”</span>. After the word
+      <code class="literal">define</code> stands the picture of a call,
+      <code class="literal">(square x)</code>, and after that the expression that
+      says what such a call is worth. The names in the picture after the
+      name of the procedure are its <dfn class="firstterm">parameters</dfn>.
+      When the procedure is called, each parameter stands for the value of
+      the argument in its place, and the value of the expression is the
+      value of the call.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(square 7)                     ==&#62; 49
+(square (square 2))            ==&#62; 16
+(average 3 8)                  ==&#62; 5.5
+(page-label 12)                ==&#62; "Page 12"
+(between? 15 10 20)            ==&#62; #t
+(sum-of-squares 3 4)           ==&#62; 25</code></pre>
+<p class="para">There is no <code class="literal">return</code>. The body of a procedure
+      is one expression, and its value is what the procedure gives back. A
+      procedure of yours is called exactly as a built-in one is, and may be
+      used in the definition of another, as <code class="literal">square</code> is in
+      <code class="literal">sum-of-squares</code>. A parameter is known only inside
+      its procedure: the <code class="literal">x</code> of
+      <code class="literal">square</code> and the <code class="literal">x</code> of
+      <code class="literal">between?</code> have nothing to do with each
+      other.</p>
+</section>
+<section id="definitions-lambda" class="section">
+<h2 class="title"><span class="label">3.4. </span>Procedures are values</h2>
+<p class="para"><span id="definitions-lambda-indexterm-1" class="indexterm"></span>A number is a value and so is a string. A procedure is a value
+      too, of a kind of its own, and there is an expression whose value is
+      a procedure, as <code class="literal">"hello"</code> is an expression whose
+      value is a string:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(lambda (<var class="replaceable">parameter</var> ...) <var class="replaceable">expression</var>)</code></pre>
+<p class="para">The word <span id="definitions-lambda-indexterm-2" class="indexterm"></span><code class="literal">lambda</code> comes from mathematics, where
+      the Greek letter was used for writing down functions; read it as
+      <span class="quote">“the procedure that, given these parameters, has this
+      value”</span>. The definition of a procedure in the last section is a
+      shorter way of writing the definition of a name whose value is such a
+      procedure. The first two definitions of the file
+      <code class="filename">lambda.dsl</code> are of the same kind, written the two
+      ways:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (square x) (* x x))
+
+(define cube
+  (lambda (x) (* x x x)))
+
+(define (twice f x)
+  (f (f x)))</code></pre>
+<p class="para">The third definition shows what follows from procedures being
+      values: a procedure can be an argument. <code class="literal">twice</code>
+      takes a procedure <code class="literal">f</code> and a value, and applies
+      <code class="literal">f</code> to the value two times.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(cube 3)                       ==&#62; 27
+((lambda (x) (* x x x)) 3)     ==&#62; 27
+(twice square 3)               ==&#62; 81
+(twice cube 2)                 ==&#62; 512
+(twice (lambda (s) (string-append s "!")) "go") ==&#62; "go!!"
+(procedure? square)            ==&#62; #t
+(procedure? +)                 ==&#62; #t
+(procedure? 3)                 ==&#62; #f</code></pre>
+<p class="para">In the second line the procedure is written down and called on
+      the spot. In the fifth a procedure made for the occasion is handed to
+      <code class="literal">twice</code> without ever getting a name. Both are rare
+      in this form, but handing a procedure to another one is not: it is
+      how one says <span class="quote">“do this with every item of the list”</span>
+      (<a class="xref" href="lists.html">Chapter 5, “Lists and Recursion”</a>) and <span class="quote">“keep the nodes for which this is
+      true”</span> (<a class="xref" href="tree.html">Chapter 7, “The Document as a Tree”</a>).</p>
+</section>
+<section id="definitions-let" class="section">
+<h2 class="title"><span class="label">3.5. </span>Local names</h2>
+<p class="para"><span id="definitions-let-indexterm-1" class="indexterm"></span><span id="definitions-let-indexterm-2" class="indexterm"></span>Often a value is needed more than once inside one expression, or
+      an expression becomes readable only when its parts have names.
+      <span id="definitions-let-indexterm-3" class="indexterm"></span><code class="literal">let</code> gives names that hold for the length of one
+      expression:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(let ((<var class="replaceable">name</var> <var class="replaceable">expression</var>)
+      (<var class="replaceable">name</var> <var class="replaceable">expression</var>) ...)
+  <var class="replaceable">body</var>)</code></pre>
+<p class="para">Mind the parentheses: there is one pair around each name with
+      its expression, and one more pair around all of them. The value of
+      the whole is the value of the body, an expression in which the names
+      may be used. The file <code class="filename">let.dsl</code> defines two
+      procedures with local names,</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (hypotenuse a b)
+  (let ((a2 (* a a))
+        (b2 (* b b)))
+    (sqrt (+ a2 b2))))
+
+(define (label number title)
+  (let* ((n (number-&#62;string number))
+         (prefix (string-append n ". ")))
+    (string-append prefix title)))</code></pre>
+<p class="para">and tries these expressions:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(let ((x 2) (y 3)) (* x y))    ==&#62; 6
+(let ((width 100) (margin 15))
+  (- width (* 2 margin)))
+  ==&#62; 70
+(hypotenuse 3 4)               ==&#62; 5
+(let* ((x 2) (y (* x 10))) (+ x y)) ==&#62; 22
+(label 3 "Names and Procedures") ==&#62; "3. Names and Procedures"
+(let ((x 1))
+  (let ((x 2) (y x))
+    (+ (* 10 x) y)))
+  ==&#62; 21</code></pre>
+<p class="para">In a <code class="literal">let</code>, the expressions for the names are
+      all evaluated before any of the names exists. None of them can use a
+      name of the same <code class="literal">let</code>. The last expression of the
+      list shows it: the inner <code class="literal">let</code> defines
+      <code class="literal">y</code> as <code class="literal">x</code>, and that
+      <code class="literal">x</code> is the outer one, 1, not the 2 that the same
+      <code class="literal">let</code> is about to give the name.</p>
+<p class="para">Where each name is to build on the ones before it, use
+      <span id="definitions-let-indexterm-4" class="indexterm"></span><code class="literal">let*</code>. It is written the same way and gives the
+      names one after the other, as <code class="literal">label</code> does:
+      <code class="literal">prefix</code> is made from
+      <code class="literal">n</code>.</p>
+<p class="para">A local name is like a parameter: known inside its
+      <code class="literal">let</code> and nowhere else, and standing for one value as
+      long as it exists.</p>
+<aside class="note" role="note">
+<p class="title">Note</p>
+<p class="para">The standard has a third way to make local names: definitions
+        at the beginning of a procedure's body. dazzle does not accept
+        them, and neither did the engine it continues. Write a
+        <code class="literal">let</code>.</p>
+</aside>
+</section>
+<section id="definitions-arguments" class="section">
+<h2 class="title"><span class="label">3.6. </span>Arguments that may be left out</h2>
+<p class="para"><span id="definitions-arguments-indexterm-1" class="indexterm"></span><span id="definitions-arguments-indexterm-2" class="indexterm"></span>The procedures so far take a fixed number of arguments. DSSSL
+      adds three markers to Scheme's parameter lists for procedures that
+      take more or fewer. The file
+      <code class="filename">arguments.dsl</code> has one of each:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (greet name #!optional (greeting "Hello"))
+  (string-append greeting ", " name "!"))
+
+(define (area #!key (width 10) (height 20))
+  (* width height))
+
+(define (count-them #!rest things)
+  (length things))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(greet "Ada")                  ==&#62; "Hello, Ada!"
+(greet "Ada" "Good morning")   ==&#62; "Good morning, Ada!"
+(area)                         ==&#62; 200
+(area height: 2)               ==&#62; 20
+(area height: 2 width: 3)      ==&#62; 6
+(count-them 1 "two" 3)         ==&#62; 3
+(count-them)                   ==&#62; 0</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="definitions-arguments-indexterm-3" class="indexterm"></span><code class="literal">#!optional</code></dt>
+<dd class="listitem"><p class="para">The parameters after it may be left out of a call, from the
+            right. A parameter written as a pair,
+            <code class="literal">(greeting "Hello")</code>, has that value when it
+            is left out.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="definitions-arguments-indexterm-4" class="indexterm"></span><code class="literal">#!key</code></dt>
+<dd class="listitem"><p class="para">The parameters after it are given by name, in any order:
+            the name with a colon at its end, then the value. You have
+            seen this form in <a class="xref" href="first-run.html">Chapter 1, “A First Run”</a>:
+            <code class="literal">font-size: 18pt</code> in a
+            <code class="literal">make</code> is written the same way.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="definitions-arguments-indexterm-5" class="indexterm"></span><code class="literal">#!rest</code></dt>
+<dd class="listitem"><p class="para">The one parameter after it receives all the remaining
+            arguments together, as a list. The workbench's
+            <code class="literal">try</code> is defined this way, which is why it
+            takes any number of expressions. Lists are the subject of
+            <a class="xref" href="lists.html">Chapter 5, “Lists and Recursion”</a>.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="definitions-exercises" class="section">
+<h2 class="title"><span class="label">3.7. </span>Exercises</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Define a procedure <code class="literal">double</code> that gives twice
+          its argument.</p>
+</li>
+<li class="listitem"><p class="para">Define <code class="literal">fahrenheit</code>, which converts a
+          temperature in degrees Celsius: multiply by 1.8 and add 32. Try
+          it with 100 and with 37.</p>
+</li>
+<li class="listitem"><p class="para">Define <code class="literal">initial</code>, which gives the first
+          letter of a string, as a string.</p>
+</li>
+<li class="listitem"><p class="para">Define <code class="literal">framed</code>, which puts a mark and a
+          space before and after a string:
+          <code class="literal">(framed "Note")</code> is to be
+          <code class="literal">"* Note *"</code>. Let the mark be a second argument
+          that may be left out.</p>
+</li>
+<li class="listitem"><p class="para">Define a procedure <code class="literal">text-width</code> that
+          computes the width of the text from the width of the page and
+          one margin, the same on both sides. Use a
+          <code class="literal">let</code> to name the two margins together.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="definitions-solutions" class="section">
+<h2 class="title"><span class="label">3.8. </span>Solutions</h2>
+<p class="para">The definitions of <code class="filename">exercises.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (double x) (* 2 x))
+
+(define (fahrenheit celsius)
+  (+ 32 (* 1.8 celsius)))
+
+(define (initial s)
+  (substring s 0 1))
+
+(define (framed s #!optional (mark "*"))
+  (string-append mark " " s " " mark))
+
+(define (text-width page-width margin)
+  (let ((both (* 2 margin)))
+    (- page-width both)))</code></pre>
+<p class="para">and what they give:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(double 21)                    ==&#62; 42
+(fahrenheit 100)               ==&#62; 212
+(fahrenheit 37)                ==&#62; 98.6
+(initial "dazzle")             ==&#62; "d"
+(framed "Note")                ==&#62; "* Note *"
+(framed "Note" "#")            ==&#62; "# Note #"
+(text-width 210 25)            ==&#62; 160</code></pre>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="expressions.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 2. Expressions</span></a><a rel="next" class="next" href="decisions.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 4. Decisions</span></a></nav>
+</footer>
+</body>
+</html>

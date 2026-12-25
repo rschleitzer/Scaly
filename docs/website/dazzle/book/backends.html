@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 35. The Backends – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="reference.html" title="Part IV. Reference">
+<link rel="prev" href="specifications.html" title="Chapter 34. Stylesheets as Documents">
+<link rel="next" href="conformance.html" title="Chapter 36. dazzle and the Standard">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="reference.html">Part IV. Reference</a></li><li><span aria-current="page">Chapter 35. The Backends</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="specifications.html" title="Chapter 34. Stylesheets as Documents"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.html" title="Part IV. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="conformance.html" title="Chapter 36. dazzle and the Standard"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="backends" class="chapter">
+<h1 class="title"><span class="label">Chapter 35. </span>The Backends</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="backends.html#backends-choosing"><span class="label">35.1. </span>Choosing a backend</a></li>
+<li class="section"><a href="backends.html#backends-example"><span class="label">35.2. </span>One stylesheet for all of them</a></li>
+<li class="section"><a href="backends.html#backends-fot"><span class="label">35.3. </span>The flow object tree</a></li>
+<li class="section"><a href="backends.html#backends-pdf"><span class="label">35.4. </span>PDF</a><ol>
+<li class="section"><a href="backends.html#backends-pdf-works"><span class="label">35.4.1. </span>How it works</a></li>
+<li class="section"><a href="backends.html#backends-pdf-classes"><span class="label">35.4.2. </span>What it makes of each class</a></li>
+<li class="section"><a href="backends.html#backends-pdf-missing"><span class="label">35.4.3. </span>What it does not yet set</a></li>
+</ol>
+</li>
+<li class="section"><a href="backends.html#backends-canvas"><span class="label">35.5. </span>The page description</a></li>
+<li class="section"><a href="backends.html#backends-rtf"><span class="label">35.6. </span>RTF</a></li>
+<li class="section"><a href="backends.html#backends-tex"><span class="label">35.7. </span>TeX</a></li>
+<li class="section"><a href="backends.html#backends-mif"><span class="label">35.8. </span>MIF</a></li>
+<li class="section"><a href="backends.html#backends-html"><span class="label">35.9. </span>HTML</a></li>
+<li class="section"><a href="backends.html#backends-sgml"><span class="label">35.10. </span>SGML and XML</a></li>
+<li class="section"><a href="backends.html#backends-which"><span class="label">35.11. </span>Which one</a></li>
+</ol>
+</nav>
+<p class="para">A stylesheet describes a result in flow objects, and a backend turns
+    the flow objects into a file. dazzle has nine names for
+    <code class="option">-t</code>, which are seven backends: the flow object tree,
+    RTF, HTML, TeX, MIF, the transformation backend with its two names, and
+    the backend that sets pages, with two names of its own. Six of them it
+    has from OpenJade, unchanged, and writes with them what OpenJade wrote.
+    The seventh, which makes PDF, is dazzle's. This chapter says of each
+    how it is chosen, what it writes and where, and what it makes of the
+    flow objects, with one small stylesheet run through all of them.</p>
+<section id="backends-choosing" class="section">
+<h2 class="title"><span class="label">35.1. </span>Choosing a backend</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col"><span id="backends-choosing-indexterm-1" class="indexterm"></span>Option</th>
+<th class="entry" scope="col">Writes</th>
+<th class="entry" scope="col">Into</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="backends-choosing-indexterm-2" class="indexterm"></span><code class="option">-t fot</code></td>
+<td class="entry">the flow object tree, as XML</td>
+<td class="entry">a file <code class="filename">.fot</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="option">-t rtf</code></td>
+<td class="entry">Rich Text Format, for a word processor</td>
+<td class="entry">a file <code class="filename">.rtf</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="option">-t html</code></td>
+<td class="entry">HTML with a style sheet in CSS</td>
+<td class="entry">a file <code class="filename">.html</code> for each scroll, and
+              one <code class="filename">.css</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="option">-t tex</code></td>
+<td class="entry">calls of TeX macros</td>
+<td class="entry">a file <code class="filename">.tex</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="option">-t mif</code></td>
+<td class="entry">Maker Interchange Format, for FrameMaker</td>
+<td class="entry">a file <code class="filename">.mif</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="option">-t sgml</code>,
+              <code class="option">-t xml</code></td>
+<td class="entry">markup and text</td>
+<td class="entry">the standard output, and the files a stylesheet
+              names</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option">-t pdf</code></td>
+<td class="entry">pages</td>
+<td class="entry">a file <code class="filename">.pdf</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="option">-t canvas</code></td>
+<td class="entry">the same pages, as a description for a program</td>
+<td class="entry">a file <code class="filename">.json</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Without <code class="option">-t</code> the backend is
+      <code class="literal">fot</code>. A name may be shortened to its beginning;
+      where several names begin alike, the one that stands first in the
+      order <code class="literal">fot</code>, <code class="literal">rtf</code>,
+      <code class="literal">html</code>, <code class="literal">tex</code>,
+      <code class="literal">mif</code>, <code class="literal">sgml</code>,
+      <code class="literal">xml</code>, <code class="literal">pdf</code>,
+      <code class="literal">canvas</code> is taken, so <code class="option">-t p</code> is PDF
+      and <code class="option">-t t</code> is TeX. A name that is none of them is
+      reported, and the run goes on with <code class="literal">fot</code>:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t postscript -o notice.ps -d notice.dsl xml.dcl notice.xml; echo "status $?"; head -2 notice.ps</kbd>
+dazzle:E: unknown output type "postscript"
+status 0
+&#60;?xml version="1.0"?&#62;
+&#60;fot&#62;</pre>
+<p class="para">The file with the hopeful name holds a flow object tree, and the
+      status is 0. A script that names the backend should check what it
+      got.</p>
+<p class="para">A backend that writes a file names it after the document: the
+      name of the last file on the command line, with what follows its last
+      dot replaced. The file is written where the document lies, not into
+      the directory the program runs in. <code class="option">-o</code> names another
+      file:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -o tree.xml -d notice.dsl xml.dcl notice.xml &#38;&#38; head -2 tree.xml</kbd>
+&#60;?xml version="1.0"?&#62;
+&#60;fot&#62;</pre>
+<p class="para">A document that comes from the standard input has no name to
+      give, and the file is called <code class="filename">jade-out</code>, with the
+      ending of the backend, as it was called in Jade:</p>
+<pre class="screen">
+$ <kbd class="userinput">cat xml.dcl notice.xml | dazzle -t tex -d notice.dsl &#38;&#38; ls jade-out.*</kbd>
+jade-out.tex</pre>
+<p class="para">Behind a hyphen the name of a backend may carry an option of
+      its own. Three exist. <code class="literal">raw</code> keeps the transformation
+      backend from breaking lines inside tags
+      (<a class="xref" href="transform-backend.html#transform-backend-names">Section 28.1</a>), and
+      <code class="literal">html</code> makes it write what is read as HTML
+      (<a class="xref" href="transform-backend.html#transform-backend-html">Section 28.5.1</a>).
+      <code class="literal">95</code> made Jade's RTF fit for an old word
+      processor, and dazzle refuses it:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t rtf-95 -o old.rtf -d notice.dsl xml.dcl notice.xml; echo "status $?"</kbd>
+dazzle:E: rtf option 95 not ported (dazzle port)
+status 17</pre>
+</section>
+<section id="backends-example" class="section">
+<h2 class="title"><span class="label">35.2. </span>One stylesheet for all of them</h2>
+<p class="para"><span id="backends-example-indexterm-1" class="indexterm"></span>The document of this chapter is a notice,
+      <code class="filename">notice.xml</code>:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;!DOCTYPE notice [
+  &#60;!ELEMENT notice (title, p+, hours)&#62;
+  &#60;!ELEMENT title  (#PCDATA)&#62;
+  &#60;!ELEMENT p      (#PCDATA | em)*&#62;
+  &#60;!ELEMENT em     (#PCDATA)&#62;
+  &#60;!ELEMENT hours  (day+)&#62;
+  &#60;!ELEMENT day    (name, open)&#62;
+  &#60;!ELEMENT name   (#PCDATA)&#62;
+  &#60;!ELEMENT open   (#PCDATA)&#62;
+]&#62;
+&#60;notice&#62;
+  &#60;title&#62;Opening hours&#60;/title&#62;
+  &#60;p&#62;The reading room is open to &#60;em&#62;everyone&#60;/em&#62; who signs the book
+    at the door.&#60;/p&#62;
+  &#60;p&#62;Bags stay in the lockers.&#60;/p&#62;
+  &#60;hours&#62;
+    &#60;day&#62;&#60;name&#62;Monday&#60;/name&#62;&#60;open&#62;9 to 17&#60;/open&#62;&#60;/day&#62;
+    &#60;day&#62;&#60;name&#62;Saturday&#60;/name&#62;&#60;open&#62;9 to 12&#60;/open&#62;&#60;/day&#62;
+  &#60;/hours&#62;
+&#60;/notice&#62;</code></pre>
+<p class="para">Its stylesheet, <code class="filename">notice.dsl</code>, uses what
+      every backend for print understands: a simple page sequence,
+      paragraphs, a sequence for the emphasis, and a table. It has two
+      specifications. The first, <code class="literal">print</code>, is the
+      stylesheet proper; the second is for the one backend that wants
+      something else at the top, and its place is
+      <a class="xref" href="backends.html#backends-html">Section 35.9</a>.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(declare-characteristic heading-level
+  "UNREGISTERED::James Clark//Characteristic::heading-level" 0)
+
+(element notice
+  (make simple-page-sequence
+    page-width: 148mm
+    page-height: 105mm
+    left-margin: 20mm
+    right-margin: 20mm
+    top-margin: 15mm
+    bottom-margin: 15mm
+    font-family-name: "Times New Roman"
+    font-size: 11pt
+    line-spacing: 14pt
+    (process-children)))
+
+(element title
+  (make paragraph
+    font-size: 16pt
+    line-spacing: 20pt
+    font-weight: 'bold
+    heading-level: 1
+    space-after: 7pt
+    (process-children)))
+
+(element p
+  (make paragraph
+    space-after: 7pt
+    quadding: 'justify
+    (process-children)))
+
+(element em
+  (make sequence
+    font-posture: 'italic
+    (process-children)))
+
+(element hours
+  (make table
+    (make table-column column-number: 1 width: 40mm)
+    (make table-column column-number: 2 width: 30mm)
+    (process-children)))
+
+(element day
+  (make table-row
+    (process-children)))
+
+(element name
+  (make table-cell
+    (make paragraph (process-children))))
+
+(element open
+  (make table-cell
+    (make paragraph quadding: 'end (process-children))))</code></pre>
+<p class="para"><code class="literal">heading-level:</code> is a characteristic that one
+      backend added and others took over
+      (<a class="xref" href="extensions.html">Chapter 37, “Extensions”</a>). It is in this stylesheet because it
+      shows well how differently the backends read the same flow
+      objects.</p>
+</section>
+<section id="backends-fot" class="section">
+<h2 class="title"><span class="label">35.3. </span>The flow object tree</h2>
+<p class="para"><span id="backends-fot-indexterm-1" class="indexterm"></span><code class="option">-t fot</code> does no formatting at all. It writes
+      down the flow objects the stylesheet made, as an XML document: an
+      element for each flow object, named after its class, an attribute
+      for each characteristic that was set, and the text in
+      <code class="literal">text</code> elements.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -d notice.dsl xml.dcl notice.xml</kbd></pre>
+<p class="para">The beginning of <code class="filename">notice.fot</code>:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;fot&#62;
+&#60;sequence&#62;
+&#60;simple-page-sequence page-width="419.527pt" page-height="297.637pt" left-margin="56.692pt" right-margin="56.692pt" top-margin="42.519pt" bottom-margin="42.519pt" font-family-name="Times New Roman" font-size="11pt" line-spacing="14pt"&#62;
+&#60;paragraph space-after="7pt" font-size="16pt" line-spacing="20pt" font-weight="bold"&#62;
+&#60;a name="0"/&#62;
+&#60;a name="1"/&#62;
+&#60;text&#62;Opening hours&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph space-after="7pt" quadding="justify"&#62;
+&#60;a name="2"/&#62;
+&#60;text&#62;The reading room is open to &#60;/text&#62;
+&#60;sequence font-posture="italic"&#62;
+&#60;a name="3"/&#62;
+&#60;text&#62;everyone&#60;/text&#62;
+&#60;/sequence&#62;
+&#60;text&#62; who signs the book
+    at the door.&#60;/text&#62;</code></pre>
+<p class="para">Three things are worth knowing when reading such a file.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Lengths are in points, whatever unit the stylesheet used,
+          and an inherited characteristic stands where it was set, not on
+          every flow object it reaches.</p>
+</li>
+<li class="listitem"><p class="para">The empty elements <code class="literal">a</code> mark where the
+          processing of an element of the document began. Their names
+          count the elements of the document from 0; links refer to
+          them.</p>
+</li>
+<li class="listitem"><p class="para">What this backend does not know is not there.
+          <span id="backends-fot-indexterm-2" class="indexterm"></span><code class="literal">heading-level</code> is missing from the title's
+          paragraph: the characteristic belongs to other backends, and
+          under this one its declaration makes a name that is accepted
+          and means nothing.</p>
+</li>
+</ul>
+</div>
+<p class="para">The flow object tree is the backend for finding out what a
+      stylesheet does, apart from what a formatter makes of it. The
+      tutorial used it for that from <a class="xref" href="first-run.html">Chapter 1, “A First Run”</a> on. It
+      is also the form in which the result of a stylesheet can be handed
+      to a formatter of one's own: the file is XML, and its document type
+      comes with the engine.</p>
+</section>
+<section id="backends-pdf" class="section">
+<h2 class="title"><span class="label">35.4. </span>PDF</h2>
+<p class="para"><span id="backends-pdf-indexterm-1" class="indexterm"></span><code class="option">-t pdf</code> sets the pages itself and writes them
+      as a PDF file. Nothing has to follow it and nothing has to be
+      installed beside it: no TeX, no word processor. All of
+      <a class="xref" href="typesetting.html">Part II, “Typesetting”</a> is about this backend, and this
+      section is its summary.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -d notice.dsl xml.dcl notice.xml</kbd></pre>
+<p class="para">The run prints nothing and leaves
+      <code class="filename">notice.pdf</code>, one page of 148 by 105 millimetres.
+      The title stands at the top in bold type of 16 points. The first
+      paragraph is justified and runs to a second line, with the word
+      <span class="quote">“everyone”</span> in italics; the second is one line. Under
+      them the two rows of the table: the days at the left margin, the
+      hours set against the right edge of a second column that ends 70
+      millimetres from the margin. No lines are drawn around the cells,
+      for the stylesheet asked for none. The reader of the file shows one
+      bookmark beside the page, <span class="quote">“Opening hours”</span>: that is
+      what this backend makes of <code class="literal">heading-level:</code>
+      (<a class="xref" href="numbering.html#numbering-outline">Section 21.7</a>).</p>
+<section id="backends-pdf-works" class="section">
+<h3 class="title"><span class="label">35.4.1. </span>How it works</h3>
+<p class="para"><span id="backends-pdf-works-indexterm-1" class="indexterm"></span>The backend does not write while the stylesheet runs. It
+        first builds the whole tree of flow objects, each with the
+        characteristics it inherited. Then it lays the tree out twice:
+        the first time to learn on which page every element begins, the
+        second time with the page numbers that references asked for
+        filled in (<a class="xref" href="numbering.html#numbering-references">Section 21.4</a>). Only then is
+        the file written. A paragraph is broken into lines one line at a
+        time, each as full as it gets, without looking ahead; lines break
+        at spaces, behind hyphens and at soft hyphens, and inside a
+        word where the patterns of its language allow it and the
+        stylesheet asks for it
+        (<a class="xref" href="paragraphs.html">Chapter 17, “Paragraphs and Lines”</a>).</p>
+<p class="para">Fonts are files of the machine: a family is looked for
+        among the font files of the system, or of the directories named
+        in <code class="literal">DAZZLE_FONTS</code>, and embedded with the glyphs
+        the document uses (<a class="xref" href="fonts.html">Chapter 19, “Fonts and Characters”</a>). Where no file is
+        found the text is set in one of the standard fonts of PDF. With
+        <code class="literal">DAZZLE_FONTS</code> set to nothing, only those are
+        used, and a run gives the same result on every machine; the
+        examples of this book that record positions on a page are run
+        that way.</p>
+<p class="para">The status of a run that sets pages is 1 after an error of
+        any kind, also one of the stylesheet. The backends from Jade
+        keep Jade's rule, by which the status speaks of the document
+        alone. The stylesheet <code class="filename">broken.dsl</code> calls a
+        procedure nobody defined:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o broken.fot -d broken.dsl xml.dcl notice.xml; echo "status $?"</kbd>
+dazzle:broken.dsl:9:16:E: reference to undefined variable "heading-size"
+status 0
+$ <kbd class="userinput">dazzle -t pdf -o broken.pdf -d broken.dsl xml.dcl notice.xml; echo "status $?"</kbd>
+dazzle:broken.dsl:9:16:E: reference to undefined variable "heading-size"
+status 1</pre>
+</section>
+<section id="backends-pdf-classes" class="section">
+<h3 class="title"><span class="label">35.4.2. </span>What it makes of each class</h3>
+<p class="para"><span id="ix.backends-pdf-classes.1" class="indexterm"></span>The engine knows forty-six flow object classes of the
+        standard. This table says of each what the PDF backend does with
+        it today, and at its end the same of the two classes of an
+        extension that are made for pages, in four words: <em class="emphasis">set</em>, as the
+        standard describes it or near enough;
+        <em class="emphasis">roughly</em>, set with a limitation the chapter
+        named says more about; <em class="emphasis">content only</em>,
+        accepted without a message, its content set as if the flow
+        object were not there; <em class="emphasis">nothing</em>, accepted,
+        and neither it nor its content appears.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Class</th>
+<th class="entry" scope="col">Today</th>
+<th class="entry" scope="col">Remarks</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">simple-page-sequence</code></td>
+<td class="entry">set</td>
+<td class="entry">margins, headers and footers, page numbers
+                (<a class="xref" href="pages.html#pages-simple">Section 18.1</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">page-sequence</code></td>
+<td class="entry">set</td>
+<td class="entry">page models with regions, ports and decoration
+                areas (<a class="xref" href="pages.html#pages-models">Section 18.3</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">column-set-sequence</code></td>
+<td class="entry">roughly</td>
+<td class="entry">columns of text; none of the standard's zones for
+                floats and footnotes, and no foot of notes for a
+                single column
+                (<a class="xref" href="pages.html#pages-columns">Section 18.4</a>,
+                <a class="xref" href="extensions.html#extensions-footnotes-zone">Section 37.6.7</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">paragraph</code>,
+                <code class="literal">paragraph-break</code></td>
+<td class="entry">set</td>
+<td class="entry">hyphenation only with patterns laid beside the
+                engine (<a class="xref" href="paragraphs.html#paragraphs-hyphenation">Section 17.8</a>);
+                <code class="literal">last-line-quadding:</code> has no
+                effect</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">display-group</code>,
+                <code class="literal">sequence</code></td>
+<td class="entry">set</td>
+<td class="entry"></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">character</code></td>
+<td class="entry">set</td>
+<td class="entry">the character of <code class="literal">char:</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">line-field</code>,
+                <code class="literal">leader</code>,
+                <code class="literal">score</code>,
+                <code class="literal">rule</code></td>
+<td class="entry">set</td>
+<td class="entry">(<a class="xref" href="flow-objects.html#flow-objects-inline">Section 16.3</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">link</code></td>
+<td class="entry">roughly</td>
+<td class="entry">to nodes of the document and to addresses outside
+                it; not every kind of address
+                (<a class="xref" href="numbering.html#numbering-addresses">Section 21.5</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">external-graphic</code></td>
+<td class="entry">set</td>
+<td class="entry">PNG, JPEG, and SVG within limits
+                (<a class="xref" href="graphics.html#graphics-external">Section 22.1</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">included-container-area</code></td>
+<td class="entry">set</td>
+<td class="entry">(<a class="xref" href="pages.html#pages-areas">Section 18.5</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table</code>,
+                <code class="literal">table-part</code>,
+                <code class="literal">table-column</code>,
+                <code class="literal">table-row</code>,
+                <code class="literal">table-cell</code>,
+                <code class="literal">table-border</code></td>
+<td class="entry">roughly</td>
+<td class="entry">a footer is set once, not on every page; a cell
+                under one that spans rows needs its column said
+                (<a class="xref" href="tables.html#tables-parts">Section 20.6</a>,
+                <a class="xref" href="tables.html#tables-spans">Section 20.5</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">math-sequence</code>,
+                <code class="literal">fraction</code>,
+                <code class="literal">unmath</code></td>
+<td class="entry">set</td>
+<td class="entry">(<a class="xref" href="graphics.html#graphics-math">Section 22.4</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">script</code>,
+                <code class="literal">fence</code>,
+                <code class="literal">radical</code>,
+                <code class="literal">math-operator</code>,
+                <code class="literal">mark</code></td>
+<td class="entry">roughly</td>
+<td class="entry">(<a class="xref" href="graphics.html#graphics-math-limits">Section 22.4.4</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">grid</code>,
+                <code class="literal">grid-cell</code>,
+                <span id="backends-pdf-classes-indexterm-2" class="indexterm"></span><code class="literal">superscript</code>,
+                <span id="backends-pdf-classes-indexterm-3" class="indexterm"></span><code class="literal">subscript</code></td>
+<td class="entry">content only</td>
+<td class="entry">cells in a row; nothing raised or lowered</td>
+</tr>
+<tr class="row"><td class="entry"><span id="backends-pdf-classes-indexterm-4" class="indexterm"></span><code class="literal">box</code></td>
+<td class="entry">set where displayed</td>
+<td class="entry">frame and background of a displayed box, also over
+                pages (<a class="xref" href="paragraphs.html#paragraphs-boxes">Section 17.11</a>); of a box
+                in a line the content only</td>
+</tr>
+<tr class="row"><td class="entry"><span id="backends-pdf-classes-indexterm-5" class="indexterm"></span><code class="literal">sideline</code>,
+                <code class="literal">marginalia</code></td>
+<td class="entry">content only</td>
+<td class="entry">no line beside the text; the marginal text stays in
+                its line</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">side-by-side</code>,
+                <code class="literal">side-by-side-item</code>,
+                <code class="literal">aligned-column</code></td>
+<td class="entry">content only</td>
+<td class="entry">the items one under the other</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">glyph-annotation</code>,
+                <code class="literal">emphasizing-mark</code>,
+                <code class="literal">embedded-text</code>,
+                <code class="literal">multi-mode</code></td>
+<td class="entry">content only</td>
+<td class="entry"></td>
+</tr>
+<tr class="row"><td class="entry"><span id="backends-pdf-classes-indexterm-6" class="indexterm"></span><code class="literal">anchor</code>,
+                <code class="literal">alignment-point</code></td>
+<td class="entry">nothing</td>
+<td class="entry">also the content of an
+                <code class="literal">anchor</code> is dropped</td>
+</tr>
+<tr class="row"><td class="entry"><span id="backends-pdf-classes-indexterm-7" class="indexterm"></span><code class="literal">scroll</code></td>
+<td class="entry">content only</td>
+<td class="entry">set on pages, as a display group would be</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">page-footnote</code> (an
+                extension)</td>
+<td class="entry">set</td>
+<td class="entry">at the foot of the page it is called on, under a
+                rule; parted where the page cannot hold it; in place
+                inside another note, in what every page repeats and in
+                areas that are not the body of the page
+                (<a class="xref" href="extensions.html#extensions-footnotes">Section 37.6</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">page-float</code> (an
+                extension)</td>
+<td class="entry">content only</td>
+<td class="entry">nothing floats</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="backends-pdf-classes-indexterm-8" class="indexterm"></span>The rows that say <span class="quote">“content only”</span> are the ones
+        to remember, because nothing announces them. The stylesheet
+        <code class="filename">plain.dsl</code> puts one word into each of
+        several such classes, between two other words:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (line name sosofo)
+  (make paragraph
+    (literal name ": before ")
+    sosofo
+    (literal " after")))
+
+(element notice
+  (make simple-page-sequence
+    page-width: 148mm
+    page-height: 105mm
+    left-margin: 20mm
+    top-margin: 15mm
+    font-size: 10pt
+    line-spacing: 14pt
+    (line "box" (make box (literal "boxed")))
+    (line "sideline" (make sideline (literal "marked")))
+    (line "glyph-annotation" (make glyph-annotation (literal "annotated")))
+    (line "emphasizing-mark" (make emphasizing-mark (literal "emphasized")))
+    (line "embedded-text" (make embedded-text (literal "embedded")))
+    (line "multi-mode" (make multi-mode
+                         multi-modes: '(first second)
+                         (literal "in modes")))
+    (line "marginalia" (make marginalia (literal "in the margin")))
+    (line "anchor" (make anchor (literal "anchored")))
+    (line "alignment-point" (make alignment-point))))</code></pre>
+<p class="para">The script <code class="filename">drawn.sh</code> prints what a page
+        description draws, an operation a line: its kind, its place in
+        points from the left and from the top, and for text the size and
+        the characters.</p>
+<pre class="programlisting">
+<code class="language-sh">#!/bin/sh
+# drawn.sh FILE: what a page description draws, an operation a line --
+# its kind, where it stands in whole points from the left and from the
+# top, and for text the size and the characters.
+sed -E 's/\{"width":/[&#38;/g' "$1" | tr '[' '\n' | sed -E -n \
+  -e 's/.*\{"width":[0-9]+,"height":[0-9]+,"ops":$/page/p' \
+  -e 's/^"text",([0-9]+)[0-9]{3},([0-9]+)[0-9]{3},[0-9]+,([0-9]+)[0-9]{3},"[^"]*","([^"]*)".*/text \1 \2 \3pt \4/p' \
+  -e 's/^"(line|rect|link|image)",([0-9]+)[0-9]{3},([0-9]+)[0-9]{3}.*/\1 \2 \3/p'</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o plain.json -d plain.dsl xml.dcl notice.xml &#38;&#38; sh drawn.sh plain.json</kbd>
+page
+text 56 54 10pt box:
+text 78 54 10pt before
+text 109 54 10pt boxed
+text 139 54 10pt after
+text 56 68 10pt sideline:
+text 96 68 10pt before
+text 127 68 10pt marked
+text 163 68 10pt after
+...
+text 56 138 10pt marginalia:
+text 108 138 10pt before
+text 139 138 10pt in
+text 150 138 10pt the
+text 166 138 10pt margin
+text 200 138 10pt after
+text 56 152 10pt anchor:
+text 92 152 10pt before
+text 123 152 10pt after
+text 56 166 10pt alignment-
+text 103 166 10pt point:
+text 130 166 10pt before
+text 161 166 10pt after</pre>
+<p class="para">Every operation of the page is text. No line was drawn
+        beside the word of the <code class="literal">sideline</code> or around the
+        word of the <code class="literal">box</code>, which stands in a line
+        here, the marginal words stand in
+        their line, and in the last two paragraphs
+        <span class="quote">“before”</span> is followed by <span class="quote">“after”</span>: the
+        content of the <code class="literal">anchor</code> is gone.</p>
+<p class="para">A <code class="literal">scroll</code>, the flow object for a
+        document without pages, is of the same kind. Under this
+        backend it is the display group of what it holds, set on
+        pages like everything else:<span id="backends-pdf-classes-indexterm-9" class="indexterm"></span></p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o online.pdf -d "notice.dsl#online" xml.dcl notice.xml; echo "status $?"</kbd>
+status 0</pre>
+</section>
+<section id="backends-pdf-missing" class="section">
+<h3 class="title"><span class="label">35.4.3. </span>What it does not yet set</h3>
+<p class="para"><span id="backends-pdf-missing-indexterm-1" class="indexterm"></span><span id="backends-pdf-missing-indexterm-2" class="indexterm"></span>The README of the engine calls its PDF backend rudimentary,
+        and means it. The list of what a stylesheet may ask for in vain,
+        gathered from the chapters of
+        <a class="xref" href="typesetting.html">Part II, “Typesetting”</a>:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Hyphenation without patterns.</em> The
+            engine carries the patterns of no language; a word is
+            divided at a soft hyphen, and by patterns only where
+            somebody laid the file for the language of the text
+            (<a class="xref" href="paragraphs.html#paragraphs-hyphenation">Section 17.8</a>). A word is not
+            divided across two elements. A name is broken at the
+            characters a stylesheet says, and not before a capital
+            letter in it (<a class="xref" href="paragraphs.html#paragraphs-names">Section 17.9</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Keeping together what is large.</em>
+            What stays with the next block goes along only while it is
+            itself less than half a page; in columns,
+            <code class="literal">keep: 'page</code> means the next column
+            (<a class="xref" href="paragraphs.html#paragraphs-keeps">Section 17.5</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Frames and lines that belong to text in a
+            line:</em> the border of a <code class="literal">box</code>
+            that is not displayed, and the
+            <code class="literal">sideline</code>. A displayed box has its frame
+            (<a class="xref" href="paragraphs.html#paragraphs-boxes">Section 17.11</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">A row of a table in parts where cells span
+            rows.</em> Such a row is set whole, over the foot of
+            the page where it is higher than a page
+            (<a class="xref" href="tables.html#tables-pages">Section 20.7</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Things beside the text:</em>
+            <span id="backends-pdf-missing-indexterm-3" class="indexterm"></span><code class="literal">marginalia</code>,
+            <span id="backends-pdf-missing-indexterm-4" class="indexterm"></span><code class="literal">side-by-side</code>. A table does the work of
+            the second; for the first there is a page model with a
+            region of its own, with the limit that the region is filled
+            from the start of the page sequence
+            (<a class="xref" href="pages.html#pages-ports">Section 18.3.1</a>).</p>
+</li>
+<li class="listitem"><p class="para"><span id="backends-pdf-missing-indexterm-5" class="indexterm"></span><em class="emphasis">Floats, and the zones of the standard's
+            columns.</em> Footnotes at the foot of the page are
+            set, by the extension class
+            <code class="literal">page-footnote</code>
+            (<a class="xref" href="extensions.html#extensions-footnotes">Section 37.6</a>). What moves to the
+            top of a page is not, and the footnote zone of a column set
+            model is refused with a message; notes called in columns
+            stand across the body of the page.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The page number as a value.</em> A
+            stylesheet can have the number of a page set, and cannot
+            compute with it
+            (<a class="xref" href="extensions.html#extensions-own-once">Section 37.5.5</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The last line of a justified
+            paragraph</em> set otherwise than at the start
+            (<span id="backends-pdf-missing-indexterm-6" class="indexterm"></span><code class="literal">last-line-quadding:</code>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Faces a family does not have.</em>
+            Weight is bold or not, posture italic or not, and neither is
+            imitated where the file is missing
+            (<a class="xref" href="fonts.html#fonts-fallback">Section 19.3</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Matrices, and signs that grow</em> with
+            what they enclose
+            (<a class="xref" href="graphics.html#graphics-math-limits">Section 22.4.4</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Text that does not run from left to
+            right</em> in lines from top to bottom.</p>
+</li>
+</ul>
+</div>
+<p class="para">None of these is reported. What the backend does report is
+        content that is too high for the area it has to go into
+        (<a class="xref" href="pages.html#pages-fit">Section 18.6</a>), and whatever the parser and the
+        expression language report under every backend.</p>
+</section>
+</section>
+<section id="backends-canvas" class="section">
+<h2 class="title"><span class="label">35.5. </span>The page description</h2>
+<p class="para"><code class="option">-t canvas</code> is the PDF backend with another
+      last step. The layout is the same, to the thousandth of a point.
+      What is written is not a PDF but a description of the pages in
+      JSON: for each page its size and a list of operations, each a
+      piece of text, a line, a rectangle, an image or a link with its
+      place. A program reads it to draw the pages itself, on the canvas
+      of a web page (<a class="xref" href="browser.html">Chapter 39, “The Engine in a Web Page”</a>), or to learn where on
+      the page something came to stand, which is what the filter of the
+      last section did. Run on the notice:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -d notice.dsl xml.dcl notice.xml &#38;&#38; sh drawn.sh notice.json</kbd>
+page
+text 56 59 16pt Opening
+text 119 59 16pt hours
+text 56 81 11pt The
+text 78 81 11pt reading
+text 116 81 11pt room
+text 144 81 11pt is
+text 156 81 11pt open
+...</pre>
+<p class="para">Three options belong to this backend:
+      <code class="option">--origins</code>, which adds to every line of text which
+      characters of the document it shows;
+      <code class="option">--apart</code>, which writes the pages one to a line;
+      and <code class="option">--locations</code>.
+      <a class="xref" href="page-description.html">Chapter 24, “The Page Description”</a> describes the format and all
+      three.</p>
+</section>
+<section id="backends-rtf" class="section">
+<h2 class="title"><span class="label">35.6. </span>RTF</h2>
+<p class="para"><span id="backends-rtf-indexterm-1" class="indexterm"></span><code class="option">-t rtf</code> writes Rich Text Format, the exchange
+      format of word processors. The backend is James Clark's and the
+      oldest of Jade. It does not set anything: it describes paragraphs,
+      tables and sections with the commands of RTF, and the word
+      processor that opens the file breaks the lines and the pages. Two
+      people with different programs, or different fonts, see different
+      pages.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t rtf -d notice.dsl xml.dcl notice.xml &#38;&#38; fold -w 64 notice.rtf | tail -9</kbd>
+\s1\sl-400 \b\fs32 Opening hours\hyphpar0\par\pard\sb140\sl-280\
+qj \b0\fs22 The reading room is open to \i everyone\i0  who sign
+s the book     at the door.\hyphpar0\par\pard\sb140\sl-280\qj Ba
+gs stay in the lockers.\sa140\par\trowd\trql \clvertalt\cellx226
+8\clvertalt\cellx3969 \plain \pard\intbl\sl-280 \fs22 Monday\cel
+l \plain \pard\intbl\sl-280\qr \fs22 9 to 17\cell \row \trowd\tr
+ql \clvertalt\cellx2268\clvertalt\cellx3969 \plain \pard\intbl\s
+l-280 \fs22 Saturday\cell \plain \pard\intbl\sl-280\qr \fs22 9 t
+o 12\cell \row \pard\plain\sl-1\hyphpar0\par}</pre>
+<p class="para">The command prints the end of the file, folded, since RTF does
+      not care for lines and the backend writes few. The notice is all
+      there for one who reads RTF: <code class="literal">\s1</code> makes the
+      title a paragraph of the style <span class="quote">“Heading 1”</span>, which is
+      what this backend does with <span id="backends-rtf-indexterm-2" class="indexterm"></span><code class="literal">heading-level:</code>, so
+      that the word processor's outline and table of contents find it;
+      <code class="literal">\b\fs32</code> is bold at 16 points, sizes being
+      counted in half points; <code class="literal">\qj</code> is justified;
+      <code class="literal">\i</code> and <code class="literal">\i0</code> switch the
+      italics on and off; <code class="literal">\trowd</code> begins a row of the
+      table and <code class="literal">\cellx</code> gives the right edge of a
+      cell in twentieths of a point.</p>
+<p class="para">The backend covers the flow objects a book needs: simple page
+      sequences with headers and footers, paragraphs, display groups,
+      sequences, characters, rules, scores, line fields at the start of
+      a paragraph, leaders on its last line (always of dots, always to
+      the end of the line), links within the file, external graphics,
+      boxes, and tables with their borders. It adds characteristics of
+      its own, for the format of page numbers, for columns and for the
+      level of a heading (<a class="xref" href="extensions.html#extensions-backends">Section 37.4</a>). A
+      page number in a file fresh from the backend is a field the word
+      processor has not computed yet; the fields have to be updated
+      there before the numbers are right.</p>
+</section>
+<section id="backends-tex" class="section">
+<h2 class="title"><span class="label">35.7. </span>TeX</h2>
+<p class="para"><span id="backends-tex-indexterm-1" class="indexterm"></span><code class="option">-t tex</code> does not write a TeX document. It
+      writes the flow object tree as calls of TeX macros: a pair
+      <code class="literal">\Par</code> and <code class="literal">\endPar</code> around
+      what a paragraph holds, with the characteristics as definitions in
+      the argument of the first.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t tex -d notice.dsl xml.dcl notice.xml</kbd></pre>
+<p class="para">From <code class="filename">notice.tex</code>, the title:</p>
+<pre class="programlisting">
+<code class="language-tex">{}\Node%
+{\def\Element%
+{1}}\HeadPar%
+{\def\fSize%
+{16\p@}\def\LineSpacing%
+{20\p@}\def\LineSpacingFactor%
+{0}\def\fWeight%
+{bold}\def\HeadingLevel%
+{1}\def\saNom%
+{7\p@}\def\saMin%
+{7\p@}\def\saMax%
+{7\p@}\def\saConditional%
+{1}}Opening hours\def\HeadingText{%
+Opening hours}%
+\endHeadPar{}\endNode{}\Node%</code></pre>
+<p class="para">A paragraph with a heading level is a
+      <code class="literal">\HeadPar</code>, and its text is given a second time,
+      as <code class="literal">\HeadingText</code>, for a table of contents or
+      bookmarks. The <code class="literal">\Node</code> around it carries the
+      number of the element, as the <code class="literal">a</code> elements of
+      the flow object tree do.</p>
+<p class="para"><span id="backends-tex-indexterm-2" class="indexterm"></span>Something has to define these macros, and that is the other
+      half of this backend, which dazzle does not contain: a macro
+      package for LaTeX called JadeTeX, written by Sebastian Rahtz, who
+      also maintained the backend that David Megginson began. The file
+      is run through TeX with that package loaded, more than once, as
+      documents with references are. The first line of the file says
+      which version of the macro calls it holds
+      (<code class="literal">\FOT{3}</code> here), for the package to check.
+      Everything about the pages, from line breaking to footnotes, is
+      then TeX's doing, and this backend's extension classes for floats
+      and footnotes (<a class="xref" href="extensions.html#extensions-backends">Section 37.4</a>) are simply
+      passed on to it.</p>
+<p class="para">The book did not run TeX. The file shown is what the engine
+      writes, and the engine's own tests hold what this backend writes
+      against the files OpenJade wrote, byte for byte; what JadeTeX makes
+      of the notice was not looked at.</p>
+</section>
+<section id="backends-mif" class="section">
+<h2 class="title"><span class="label">35.8. </span>MIF</h2>
+<p class="para"><span id="backends-mif-indexterm-1" class="indexterm"></span><span id="backends-mif-indexterm-2" class="indexterm"></span><code class="option">-t mif</code> writes the Maker Interchange Format,
+      the text form of documents of the program FrameMaker. The backend,
+      by Kathleen Marszalek and Paul Prescod, covers the same flow
+      objects as the RTF backend, and like it leaves the lines and pages
+      to the program that opens the file.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t mif -d notice.dsl xml.dcl notice.xml &#38;&#38; grep -c "" notice.mif</kbd>
+571</pre>
+<p class="para">The file is long for a notice of nine lines, because the
+      format spells everything out: catalogues of paragraph and
+      character formats, the master pages, the text frames on them, and
+      only then the text. The title, from its middle:</p>
+<pre class="programlisting">
+<code>  &#60;Para 
+    &#60;Pgf 
+      &#60;PgfTag `Default Pgf Format'&#62;
+      &#60;PgfFont 
+        &#60;FWeight `Bold'&#62;
+        &#60;FSize 20pt&#62;
+      &#62;
+    &#62;
+    &#60;ParaLine 
+      &#60;TextRectID 4&#62;
+      &#60;Font 
+        &#60;FSize 16pt&#62;
+      &#62;
+      &#60;String `Opening hours'&#62;
+    &#62;
+  &#62;</code></pre>
+<p class="para">Characteristics are turned into the properties of a paragraph
+      format (<code class="literal">Pgf</code>) and of a font, each paragraph
+      naming how it differs from a default. The backend adds one flow
+      object class of its own, <code class="literal">index-entry</code>, which
+      becomes an index marker of the program
+      (<a class="xref" href="extensions.html#extensions-backends">Section 37.4</a>). Its documentation names
+      what it could not do: the height of an external graphic has to be
+      given, a displayed object other than a paragraph needs some space
+      before it, and there is no <code class="literal">box</code>.</p>
+</section>
+<section id="backends-html" class="section">
+<h2 class="title"><span class="label">35.9. </span>HTML</h2>
+<p class="para"><span id="backends-html-indexterm-1" class="indexterm"></span><code class="option">-t html</code> is for reading on a screen, and it
+      expects the flow object made for that: the
+      <span id="backends-html-indexterm-2" class="indexterm"></span><code class="literal">scroll</code>, a document without pages. It writes an
+      HTML file for each scroll and one style sheet in CSS for all of
+      them. Everything a stylesheet makes outside a scroll is thrown
+      away: run with the specification that makes pages, this backend
+      writes the CSS file and no HTML at all, without a word.</p>
+<p class="para">This is what the second specification of
+      <code class="filename">notice.dsl</code> is for. It uses the first and
+      replaces one rule, the one that makes the outermost flow object
+      (<a class="xref" href="organising.html#organising-use">Section 23.3</a>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">(declare-characteristic scroll-title
+  "UNREGISTERED::James Clark//Characteristic::scroll-title" "")
+
+;; The notice as one scroll: this rule takes the place of the one that
+;; makes pages.
+(element notice
+  (make scroll
+    scroll-title: (data (select-elements (children (current-node)) "title"))
+    font-family-name: "Times New Roman"
+    font-size: 11pt
+    line-spacing: 14pt
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t html -d "notice.dsl#online" xml.dcl notice.xml</kbd></pre>
+<p class="para">The file <code class="filename">notice.html</code>:</p>
+<pre class="programlisting">
+<code class="language-html">&#60;HTML&#62;
+&#60;LINK REL=STYLESHEET TYPE="text/css" HREF="notice.css"&#62;
+&#60;TITLE&#62;Opening hours&#60;/TITLE&#62;&#60;BODY&#62;
+&#60;DIV CLASS=title
+&#62;&#60;SPAN CLASS=title&#62;Opening hours&#60;/SPAN&#62;&#60;/DIV&#62;&#60;DIV CLASS=p
+&#62;&#60;SPAN CLASS=p&#62;The reading room is open to &#60;/SPAN&#62;&#60;SPAN CLASS=em&#62;everyone&#60;/SPAN&#62;&#60;SPAN CLASS=p&#62; who signs the book
+    at the door.&#60;/SPAN&#62;&#60;/DIV&#62;&#60;DIV CLASS=p
+&#62;&#60;SPAN CLASS=p&#62;Bags stay in the lockers.&#60;/SPAN&#62;&#60;/DIV&#62;&#60;DIV CLASS=name1
+&#62;&#60;SPAN CLASS=name2&#62;Monday&#60;/SPAN&#62;&#60;/DIV&#62;&#60;DIV CLASS=open
+&#62;&#60;SPAN CLASS=open&#62;9 to 17&#60;/SPAN&#62;&#60;/DIV&#62;&#60;DIV CLASS=name3
+&#62;&#60;SPAN CLASS=name2&#62;Saturday&#60;/SPAN&#62;&#60;/DIV&#62;&#60;DIV CLASS=open
+&#62;&#60;SPAN CLASS=open&#62;9 to 12&#60;/SPAN&#62;&#60;/DIV&#62;&#60;/BODY&#62;
+&#60;/HTML&#62;</code></pre>
+<p class="para">Every paragraph is a <code class="literal">DIV</code>, every run of
+      text with one set of characteristics a <code class="literal">SPAN</code>,
+      and each has a class named after the element of the document it
+      came from. The characteristics are in
+      <code class="filename">notice.css</code>, a rule for each class:</p>
+<pre class="programlisting">
+<code class="language-css">SPAN.open, SPAN.name2, SPAN.p {
+  font-family: Times New Roman;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 11pt;
+  color: #000000;
+}
+SPAN.title {
+  font-family: Times New Roman;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 16pt;
+  color: #000000;
+}
+SPAN.em {
+  font-family: Times New Roman;
+  font-weight: 500;
+  font-style: italic;
+  font-size: 11pt;
+  color: #000000;
+}</code></pre>
+<p class="para">The title of the page is the backend's one characteristic of
+      its own, <span id="backends-html-indexterm-3" class="indexterm"></span><code class="literal">scroll-title:</code>. The table has become
+      four paragraphs, one after the other: this backend does not write
+      tables. It is the least complete of the backends from Jade, where
+      it was an experiment, and it writes the HTML of its time. For a
+      web page from a document, the transformation backend with rules
+      that make the elements wanted
+      (<a class="xref" href="first-transformation.html#first-transformation-html">Section 13.2</a>) is the better
+      tool.</p>
+</section>
+<section id="backends-sgml" class="section">
+<h2 class="title"><span class="label">35.10. </span>SGML and XML</h2>
+<p class="para"><code class="option">-t sgml</code> and <code class="option">-t xml</code> are the
+      transformation backend. It knows eight flow object classes of its
+      own, which make elements, text and files, and treats the classes
+      of the other backends as if they were not there. The stylesheet of
+      this chapter, which makes only such classes, therefore yields the
+      text of the notice and nothing else:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d notice.dsl xml.dcl notice.xml</kbd>
+Opening hoursThe reading room is open to everyone who signs the book
+    at the door.Bags stay in the lockers.Monday9 to 17Saturday9 to 12</pre>
+<p class="para">It writes to the standard output, and <code class="option">-o</code> has
+      no effect on it. <a class="xref" href="transformation.html">Part III, “Transformation and Code Generation”</a> is about this
+      backend, and <a class="xref" href="transform-backend.html">Chapter 28, “The Transformation Backend”</a> is its
+      reference.</p>
+</section>
+<section id="backends-which" class="section">
+<h2 class="title"><span class="label">35.11. </span>Which one</h2>
+<p class="para"><span id="backends-which-indexterm-1" class="indexterm"></span>For pages: PDF, unless the list of
+      <a class="xref" href="backends.html#backends-pdf-missing">Section 35.4.3</a> has something the document
+      cannot do without. Then TeX, for one who has JadeTeX and knows TeX
+      well enough to help it, or RTF, for a document that will be
+      finished by hand in a word processor anyway. For a file that goes
+      on being edited in FrameMaker: MIF. For text, markup and code: the
+      transformation backend. And for understanding what a stylesheet
+      does, before any of them: the flow object tree.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="specifications.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 34. Stylesheets as Documents</span></a><a rel="next" class="next" href="conformance.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 36. dazzle and the Standard</span></a></nav>
+</footer>
+</body>
+</html>

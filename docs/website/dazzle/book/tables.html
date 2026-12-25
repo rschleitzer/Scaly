@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 20. Tables – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="typesetting.html" title="Part II. Typesetting">
+<link rel="prev" href="fonts.html" title="Chapter 19. Fonts and Characters">
+<link rel="next" href="numbering.html" title="Chapter 21. Numbering, Cross-References and Contents">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="typesetting.html">Part II. Typesetting</a></li><li><span aria-current="page">Chapter 20. Tables</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="fonts.html" title="Chapter 19. Fonts and Characters"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="numbering.html" title="Chapter 21. Numbering, Cross-References and Contents"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="tables" class="chapter">
+<h1 class="title"><span class="label">Chapter 20. </span>Tables</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="tables.html#tables-objects"><span class="label">20.1. </span>The flow objects of a table</a></li>
+<li class="section"><a href="tables.html#tables-plain"><span class="label">20.2. </span>Rows and cells</a></li>
+<li class="section"><a href="tables.html#tables-columns"><span class="label">20.3. </span>Columns</a></li>
+<li class="section"><a href="tables.html#tables-cells"><span class="label">20.4. </span>Margins, borders and backgrounds</a></li>
+<li class="section"><a href="tables.html#tables-spans"><span class="label">20.5. </span>Cells that span</a></li>
+<li class="section"><a href="tables.html#tables-parts"><span class="label">20.6. </span>Long tables: headers and footers</a></li>
+<li class="section"><a href="tables.html#tables-pages"><span class="label">20.7. </span>Where a table meets the end of a page</a></li>
+<li class="section"><a href="tables.html#tables-model"><span class="label">20.8. </span>From a table model to flow objects</a></li>
+<li class="section"><a href="tables.html#tables-exercises"><span class="label">20.9. </span>Exercises</a></li>
+<li class="section"><a href="tables.html#tables-solutions"><span class="label">20.10. </span>Solutions</a></li>
+</ol>
+</nav>
+<p class="para"><span id="ix.tables.1" class="indexterm"></span>Tables have the richest set of flow objects in the style language:
+    the table itself, its parts, columns, rows and cells, and the borders
+    between them. This chapter builds a table step by step for a small
+    document type of its own: first rows and cells and nothing else, then
+    columns with widths and alignment, margins, borders and backgrounds,
+    cells that span columns and rows, and at last a table that runs over
+    several pages with its heading repeated on each. Along the way it says
+    what dazzle's PDF backend makes of each piece, and where a stylesheet has
+    to help the engine.</p>
+<section id="tables-objects" class="section">
+<h2 class="title"><span class="label">20.1. </span>The flow objects of a table</h2>
+<p class="para">A table is made of five classes of flow objects, one inside the
+      other, and a sixth that describes a line.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Class</th>
+<th class="entry" scope="col">What it is</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="tables-objects-indexterm-1" class="indexterm"></span><code class="literal">table</code></td>
+<td class="entry">the whole: a displayed flow object, as a paragraph is,
+              with space before and after it</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table-part</code></td>
+<td class="entry">a stretch of rows with a header and a footer of its
+              own; a table that needs neither can do without it</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table-column</code></td>
+<td class="entry">nothing visible: it says how wide a column is, and what
+              the cells of the column inherit</td>
+</tr>
+<tr class="row"><td class="entry"><span id="tables-objects-indexterm-2" class="indexterm"></span><code class="literal">table-row</code></td>
+<td class="entry">one row of cells</td>
+</tr>
+<tr class="row"><td class="entry"><span id="tables-objects-indexterm-3" class="indexterm"></span><code class="literal">table-cell</code></td>
+<td class="entry">one cell; its content is displayed flow objects,
+              usually paragraphs</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table-border</code></td>
+<td class="entry">a line around the table or along an edge of a cell; it
+              is never content, only the value of a characteristic</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Nothing in this is a table of the document. A stylesheet may make
+      a table of anything: of the ingredients of a recipe, of an index, of
+      elements that the document type calls <code class="literal">table</code>,
+      <code class="literal">row</code> and <code class="literal">cell</code>. The last case is
+      the common one and the one of this chapter, because it shows the whole
+      mapping.</p>
+</section>
+<section id="tables-plain" class="section">
+<h2 class="title"><span class="label">20.2. </span>Rows and cells</h2>
+<p class="para">The document of this chapter is a leaflet for a kitchen garden,
+      <code class="filename">garden.xml</code>, with two tables in it. Its document
+      type has a table model of the simplest useful kind: columns that state
+      a width and an alignment, an optional heading and an optional foot,
+      rows, and cells that may reach across columns or down rows.</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;!DOCTYPE leaflet [
+  &#60;!ELEMENT leaflet (title, (para | table)+)&#62;
+  &#60;!ELEMENT title   (#PCDATA)&#62;
+  &#60;!ELEMENT para    (#PCDATA)&#62;
+  &#60;!ELEMENT table   (col+, head?, row+, foot?)&#62;
+  &#60;!ELEMENT col     EMPTY&#62;
+  &#60;!ATTLIST col
+            width   CDATA               #REQUIRED
+            align   (start|center|end)  "start"&#62;
+  &#60;!ELEMENT head    (row+)&#62;
+  &#60;!ELEMENT foot    (row+)&#62;
+  &#60;!ELEMENT row     (cell+)&#62;
+  &#60;!ELEMENT cell    (#PCDATA)&#62;
+  &#60;!ATTLIST cell
+            across  CDATA               "1"
+            down    CDATA               "1"
+            column  CDATA               #IMPLIED&#62;
+]&#62;
+&#60;leaflet&#62;
+  &#60;title&#62;The Kitchen Garden&#60;/title&#62;
+
+  &#60;para&#62;What goes into which bed this year.&#60;/para&#62;
+  &#60;table&#62;
+    &#60;col width="26mm"/&#62;
+    &#60;col width="34mm"/&#62;
+    &#60;col width="34mm"/&#62;
+    &#60;head&#62;
+      &#60;row&#62;&#60;cell&#62;Bed&#60;/cell&#62;&#60;cell&#62;Spring&#60;/cell&#62;&#60;cell&#62;Summer&#60;/cell&#62;&#60;/row&#62;
+    &#60;/head&#62;
+    &#60;row&#62;&#60;cell down="2"&#62;By the wall&#60;/cell&#62;
+         &#60;cell&#62;Peas&#60;/cell&#62;&#60;cell&#62;Lettuce&#60;/cell&#62;&#60;/row&#62;
+    &#60;row&#62;&#60;cell column="2" across="2"&#62;Broad beans, all season&#60;/cell&#62;&#60;/row&#62;
+    &#60;row&#62;&#60;cell&#62;By the gate&#60;/cell&#62;
+         &#60;cell&#62;Radishes&#60;/cell&#62;&#60;cell&#62;Leeks&#60;/cell&#62;&#60;/row&#62;
+  &#60;/table&#62;
+
+  &#60;para&#62;What to sow, and when.&#60;/para&#62;
+  &#60;table&#62;
+    &#60;col width="28mm"/&#62;
+    &#60;col width="18mm" align="center"/&#62;
+    &#60;col width="22mm" align="center"/&#62;
+    &#60;col width="1*"/&#62;
+    &#60;head&#62;
+      &#60;row&#62;&#60;cell&#62;Plant&#60;/cell&#62;&#60;cell&#62;Sow&#60;/cell&#62;&#60;cell&#62;Harvest&#60;/cell&#62;
+           &#60;cell&#62;Remarks&#60;/cell&#62;&#60;/row&#62;
+    &#60;/head&#62;
+    &#60;row&#62;&#60;cell&#62;Broad beans&#60;/cell&#62;&#60;cell&#62;March&#60;/cell&#62;&#60;cell&#62;July&#60;/cell&#62;
+         &#60;cell&#62;Stand the cold; sow as soon as the soil can be
+           worked.&#60;/cell&#62;&#60;/row&#62;
+    ...
+    &#60;row&#62;&#60;cell&#62;Garlic&#60;/cell&#62;&#60;cell&#62;October&#60;/cell&#62;&#60;cell&#62;July&#60;/cell&#62;
+         &#60;cell&#62;Plant the cloves a hand apart.&#60;/cell&#62;&#60;/row&#62;
+    &#60;foot&#62;
+      &#60;row&#62;&#60;cell across="4"&#62;Months are for a mild climate.&#60;/cell&#62;&#60;/row&#62;
+    &#60;/foot&#62;
+  &#60;/table&#62;
+
+  &#60;para&#62;Where winters are hard, wait two weeks with everything.&#60;/para&#62;
+&#60;/leaflet&#62;</code></pre>
+<p class="para">The first stylesheet, <code class="filename">plain.dsl</code>, makes the
+      least of it that is a table. After rules for the page, the title and
+      the paragraphs, of the kind the tutorial wrote many times, it has
+      these four:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element table
+  (make table
+    (process-children)))
+
+(element col
+  (make table-column
+    width: 30mm))
+
+(element row
+  (make table-row
+    (process-children)))
+
+(element cell
+  (make table-cell
+    (make paragraph
+      (process-children))))</code></pre>
+<p class="para">Each element of the model becomes the flow object of the same
+      name; every column is 30 mm wide, whatever the document says; and the
+      content of a cell is one paragraph. The elements
+      <code class="literal">head</code> and <code class="literal">foot</code> have no rule, so
+      their rows are processed like the others
+      (<a class="xref" href="rules.html#rules-none">Section 8.2</a>).</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o plain.fot -d plain.dsl xml.dcl garden.xml</kbd></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;table&#62;
+&#60;table.before-row-border border-present="false"/&#62;
+&#60;table.after-row-border border-present="false"/&#62;
+&#60;table.before-column-border border-present="false"/&#62;
+&#60;table.after-column-border border-present="false"/&#62;
+&#60;table-column column-number="1" width="85.039pt"/&#62;
+&#60;table-column column-number="2" width="85.039pt"/&#62;
+&#60;table-column column-number="3" width="85.039pt"/&#62;
+&#60;table-row&#62;
+&#60;sequence&#62;
+&#60;sequence&#62;
+&#60;table-cell column-number="1"&#62;
+&#60;table-cell.before-row-border border-present="false"/&#62;
+&#60;table-cell.after-row-border border-present="false"/&#62;
+&#60;table-cell.before-column-border border-present="false"/&#62;
+&#60;table-cell.after-column-border border-present="false"/&#62;
+&#60;paragraph&#62;
+&#60;a name="7"/&#62;
+&#60;a name="8"/&#62;
+&#60;a name="9"/&#62;
+&#60;text&#62;Bed&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;/table-cell&#62;
+&#60;/sequence&#62;
+&#60;/sequence&#62;
+...</code></pre>
+<p class="para">The flow object tree of a table is long, and it pays to know
+      what is in it. A <code class="literal">table</code> begins with its four
+      borders, here absent; a cell likewise. The columns follow, numbered by
+      the engine. Each cell says in which column it stands. And around
+      the cells the engine lays <code class="literal">sequence</code> elements of
+      its own: this is where a cell receives what its column and its row
+      have set, as the next sections show.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o plain.pdf -d plain.dsl xml.dcl garden.xml</kbd></pre>
+<p class="para">The page shows two tables without a single line: three and four
+      columns of text, each column beginning 30 mm after the one before.
+      Where a text is longer than its column is wide, as most of the remarks
+      of the second table are, it is broken into lines within the column,
+      and the row is as high as its tallest cell. A cell is a small page of
+      its own: what stands in it is set in the width of the cell.</p>
+<p class="para">The first table is wrong in one place. <span class="quote">“Broad beans, all
+      season”</span> stands in the first column, under <span class="quote">“By the
+      wall”</span>, where the document meant it for the second and third.
+      The stylesheet has not looked at the attributes of the cells yet;
+      <a class="xref" href="tables.html#tables-spans">Section 20.5</a> puts it right.</p>
+</section>
+<section id="tables-columns" class="section">
+<h2 class="title"><span class="label">20.3. </span>Columns</h2>
+<p class="para"><span id="tables-columns-indexterm-1" class="indexterm"></span><span id="tables-columns-indexterm-2" class="indexterm"></span>The width of a column is the characteristic
+      <span id="tables-columns-indexterm-3" class="indexterm"></span><code class="literal">width:</code> of its <span id="tables-columns-indexterm-4" class="indexterm"></span><code class="literal">table-column</code>. It
+      is a length, or a share of what is left when the columns with a
+      length have taken theirs: <span id="tables-columns-indexterm-5" class="indexterm"></span><code class="literal">(table-unit 1)</code> is one
+      share, <code class="literal">(table-unit 2)</code> two. The document writes a
+      width as <code class="literal">28mm</code> or as <code class="literal">1*</code>, and the
+      stylesheet <code class="filename">columns.dsl</code> has a procedure that makes
+      the one or the other of such a string:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (width-of col)
+  (let* ((text (attribute-string "width" col))
+         (end  (string-length text)))
+    (if (equal? (substring text (- end 1) end) "*")
+        (table-unit (string-&#62;number (substring text 0 (- end 1))))
+        (* (string-&#62;number (substring text 0 (- end 2))) 1mm))))
+
+(element col
+  (make table-column
+    width: (width-of (current-node))
+    quadding: (string-&#62;symbol (attribute-string "align"))))</code></pre>
+<p class="para">The string is taken apart with <code class="literal">substring</code>: if
+      its last character is an asterisk, what stands before it is the number
+      of shares; if not, the last two characters are taken to be
+      <code class="literal">mm</code> and the rest is multiplied by a millimetre. (An
+      attribute is always a string, and a length cannot be read from a
+      string in one step; it is made of a number and a unit, as in
+      <a class="xref" href="quantities.html">Chapter 6, “Quantities, Symbols and Keywords”</a>.)</p>
+<p class="para"><span id="tables-columns-indexterm-6" class="indexterm"></span>The rule for <code class="literal">col</code> sets a second characteristic,
+      and this one is not the column's own. <span id="tables-columns-indexterm-7" class="indexterm"></span><code class="literal">quadding:</code> is
+      an inherited characteristic of paragraphs. Set on a
+      <code class="literal">table-column</code>, it is inherited by the cells of that
+      column, although the cells are not inside the column in any tree: the
+      column stands before the rows, and the cells are in the rows. This is
+      the one place where inheritance does not follow the tree of flow
+      objects. The alignments the document type allows are
+      <code class="literal">start</code>, <code class="literal">center</code> and
+      <code class="literal">end</code>, which are the very symbols
+      <code class="literal">quadding:</code> takes, so
+      <code class="literal">string-&#62;symbol</code> is all the translation there
+      is.</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;table-column column-number="1" width="73.701pt" quadding="start"/&#62;
+&#60;table-column column-number="2" width="96.378pt" quadding="start"/&#62;
+&#60;table-column column-number="3" width="96.378pt" quadding="start"/&#62;
+&#60;table-row&#62;
+&#60;sequence quadding="start"&#62;
+&#60;sequence&#62;
+&#60;table-cell column-number="1"&#62;
+...</code></pre>
+<p class="para">The columns have their widths in points now, and the first
+      <code class="literal">sequence</code> around a cell carries the
+      <code class="literal">quadding</code> of its column. On the page the second
+      table fills the width of the text: its fourth column, the one with
+      <code class="literal">1*</code>, takes what the other three leave, and the
+      remarks need two lines only where they are long. The months of the
+      two middle columns stand centred.</p>
+<p class="para">Three more things about widths, in brief. A table whose
+      stylesheet makes no <code class="literal">table-column</code> at all gets
+      columns of equal width, as many as its rows have cells. A table
+      is as wide as the text around it unless it has only columns with
+      lengths, as the first table of the leaflet has; then it is as wide as
+      they are together. And the characteristic
+      <span id="tables-columns-indexterm-8" class="indexterm"></span><code class="literal">table-width:</code> of the <code class="literal">table</code> gives
+      it a width outright; a table that is narrower than the text stands at
+      the start of the line, or in the middle of it with
+      <code class="literal">display-alignment: 'center</code>.</p>
+</section>
+<section id="tables-cells" class="section">
+<h2 class="title"><span class="label">20.4. </span>Margins, borders and backgrounds</h2>
+<p class="para"><span id="tables-cells-indexterm-1" class="indexterm"></span><span id="tables-cells-indexterm-2" class="indexterm"></span><span id="tables-cells-indexterm-3" class="indexterm"></span><span id="tables-cells-indexterm-4" class="indexterm"></span><span id="tables-cells-indexterm-5" class="indexterm"></span><span id="tables-cells-indexterm-6" class="indexterm"></span><span id="tables-cells-indexterm-7" class="indexterm"></span><span id="tables-cells-indexterm-8" class="indexterm"></span>A table without lines is seldom what is wanted, and text that
+      touches the edge of its cell never. The stylesheet
+      <code class="filename">borders.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define shade
+  (color (color-space "ISO/IEC 10179:1996//Color-Space Family::Device RGB")
+         0.85 0.9 0.85))
+
+(element table
+  (make table
+    table-border: (make table-border line-thickness: 1pt)
+    (process-children)))
+
+(element (head row)
+  (make table-row
+    font-weight: 'bold
+    (process-children)))
+
+(element cell
+  (let ((heading? (have-ancestor? "head")))
+    (make table-cell
+      cell-before-row-margin: 2pt
+      cell-after-row-margin: 2pt
+      cell-before-column-margin: 3pt
+      cell-after-column-margin: 3pt
+      cell-after-row-border: (make table-border line-thickness: 0.3pt)
+      cell-after-column-border: (if (last-sibling?)
+                                    #f
+                                    (make table-border line-thickness: 0.3pt))
+      cell-background?: heading?
+      background-color: (if heading? shade #f)
+      (make paragraph
+        (process-children)))))</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="tables-cells-indexterm-9" class="indexterm"></span>Margins</dt>
+<dd class="listitem"><p class="para">The four <code class="literal">cell-...-margin:</code> characteristics
+            keep the content of a cell away from its edges. The names do
+            not say <span class="quote">“top”</span> and <span class="quote">“left”</span>. They say
+            where the edge lies in the order of the table:
+            <code class="literal">before-row</code> is the edge towards the row
+            before, the top; <code class="literal">after-row</code> the bottom;
+            <code class="literal">before-column</code> the edge towards the column
+            before, the left in a text that runs from left to right;
+            <code class="literal">after-column</code> the right.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="tables-cells-indexterm-10" class="indexterm"></span>Borders</dt>
+<dd class="listitem"><p class="para"><span id="tables-cells-indexterm-11" class="indexterm"></span><code class="literal">table-border:</code> is the line around the
+            whole table. A cell has four borders of its own, named like
+            its margins: <span id="tables-cells-indexterm-12" class="indexterm"></span><code class="literal">cell-before-row-border:</code> and
+            its three kin. The value of each is <code class="literal">#f</code> for
+            no line, <code class="literal">#t</code> for a plain line, or a
+            <span id="tables-cells-indexterm-13" class="indexterm"></span><code class="literal">table-border</code> flow object made on the spot,
+            with a <code class="literal">line-thickness:</code> and, if wanted, a
+            <code class="literal">color:</code> of its own. Here every cell draws a
+            thin line below itself and, unless it is the last of its row, at
+            its right; the lines above the first row and at the left of the
+            first column are left to the border of the table.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="tables-cells-indexterm-14" class="indexterm"></span>Backgrounds</dt>
+<dd class="listitem"><p class="para">A cell is filled with its
+            <span id="tables-cells-indexterm-15" class="indexterm"></span><code class="literal">background-color:</code> if
+            <span id="tables-cells-indexterm-16" class="indexterm"></span><code class="literal">cell-background?:</code> is true. Both are set
+            together here, and for a reason:
+            <code class="literal">background-color:</code> is inherited, and a
+            paragraph paints its lines on the background colour it
+            inherits. Were the colour set for every cell and only the
+            switch for the headings, the text of all the other cells would
+            stand on grey stripes.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Rows</dt>
+<dd class="listitem"><p class="para">A <span id="tables-cells-indexterm-17" class="indexterm"></span><code class="literal">table-row</code> has no lines or margins. But
+            what it sets of inherited characteristics, its cells inherit;
+            the rule for a row of the heading makes its cells bold that
+            way.</p>
+</dd>
+</div>
+</dl>
+</div>
+<pre class="programlisting">
+<code class="language-xml">&#60;table-row&#62;
+&#60;sequence quadding="start"&#62;
+&#60;sequence font-weight="bold"&#62;
+&#60;table-cell column-number="1" ...&#62;
+&#60;table-cell.before-row-border border-present="false"/&#62;
+&#60;table-cell.after-row-border line-thickness=".3pt"/&#62;
+&#60;table-cell.before-column-border border-present="false"/&#62;
+&#60;table-cell.after-column-border line-thickness=".3pt"/&#62;
+&#60;paragraph&#62;
+&#60;a name="7"/&#62;
+&#60;a name="8"/&#62;
+&#60;a name="9"/&#62;
+&#60;text&#62;Bed&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;/table-cell&#62;
+...</code></pre>
+<p class="para">The second <code class="literal">sequence</code> around a cell is the
+      row's: it carries the weight of the font. On the page both tables
+      now stand in a frame one point thick, with thin lines between their
+      rows and columns; the cells of the heading rows are bold on pale
+      green; and the text keeps its distance from the lines. The stray cell
+      of the first table is still where it was.</p>
+</section>
+<section id="tables-spans" class="section">
+<h2 class="title"><span class="label">20.5. </span>Cells that span</h2>
+<p class="para"><span id="tables-spans-indexterm-1" class="indexterm"></span>A cell reaches across several columns with
+      <span id="tables-spans-indexterm-2" class="indexterm"></span><code class="literal">n-columns-spanned:</code> and down several rows with
+      <span id="tables-spans-indexterm-3" class="indexterm"></span><code class="literal">n-rows-spanned:</code>. The document has both: the bed by
+      the wall is one cell for two rows, and the broad beans take both
+      seasons.</p>
+<pre class="programlisting">
+<code class="language-xml">    &#60;row&#62;&#60;cell down="2"&#62;By the wall&#60;/cell&#62;
+         &#60;cell&#62;Peas&#60;/cell&#62;&#60;cell&#62;Lettuce&#60;/cell&#62;&#60;/row&#62;
+    &#60;row&#62;&#60;cell column="2" across="2"&#62;Broad beans, all season&#60;/cell&#62;&#60;/row&#62;</code></pre>
+<p class="para">The second of these rows shows the one thing about tables that
+      the engine does not do for you. A cell that says nothing stands in the
+      column after the cell before it, and the first cell of a row in the
+      first column. That a cell of an earlier row reaches down into the row
+      is not taken into account, and the standard is explicit about it:
+      where an earlier row has cells that span more than one row, the cells
+      of the rows below <em class="emphasis">shall</em> say where they stand,
+      with the characteristic <span id="tables-spans-indexterm-4" class="indexterm"></span><code class="literal">column-number:</code>. So the
+      document type lets a cell name its column, and the stylesheet
+      <code class="filename">spans.dsl</code> computes the column of every
+      cell:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (number-of name node)
+  (string-&#62;number (attribute-string name node)))
+
+(define (column-of cell)
+  (let ((named  (attribute-string "column" cell))
+        (before (ipreced cell)))
+    (cond (named (string-&#62;number named))
+          ((node-list-empty? before) 1)
+          (else (+ (column-of before) (number-of "across" before))))))</code></pre>
+<p class="para"><code class="literal">column-of</code> is a recursion along a row, from a
+      cell back to the first. The column of a cell is the one the document
+      names; failing that, if no cell stands before it, the first; and
+      otherwise the column of the cell before it plus the number of
+      columns that cell takes. <code class="literal">ipreced</code> gives the node
+      immediately before a node among its siblings, or the empty node
+      list.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define thin
+  (make table-border line-thickness: 0.3pt))
+
+(element cell
+  (let ((heading? (have-ancestor? "head")))
+    (make table-cell
+      column-number: (column-of (current-node))
+      n-columns-spanned: (number-of "across" (current-node))
+      n-rows-spanned: (number-of "down" (current-node))
+      cell-row-alignment: 'center
+      cell-before-row-margin: 2pt
+      cell-after-row-margin: 2pt
+      cell-before-column-margin: 3pt
+      cell-after-column-margin: 3pt
+      cell-before-row-border: thin
+      cell-after-row-border: thin
+      cell-before-column-border: thin
+      cell-after-column-border: thin
+      cell-background?: heading?
+      background-color: (if heading? shade #f)
+      (make paragraph
+        (process-children)))))</code></pre>
+<p class="para"><span id="tables-spans-indexterm-5" class="indexterm"></span>The rule for a cell now tells the engine the column and the two
+      spans of every cell. (The attributes <code class="literal">across</code> and
+      <code class="literal">down</code> are always there, since the document type
+      gives them the default 1.) It draws all four borders of every cell,
+      because with spans it is no longer true that a cell is the last of
+      its row when it is the last child of its <code class="literal">row</code>; a
+      border is a value, and <code class="literal">thin</code> gives the one that is
+      used four times a name. And it sets
+      <span id="tables-spans-indexterm-6" class="indexterm"></span><code class="literal">cell-row-alignment:</code>, which says where the content
+      of a cell stands when the row is taller than the content:
+      <code class="literal">'start</code>, <code class="literal">'center</code> or
+      <code class="literal">'end</code>.</p>
+<p class="para">The cells of the flow object tree carry so many characteristics
+      by now that their lines are hard to read. Written without
+      <code class="option">-o</code>, the tree goes to <code class="filename">garden.fot</code>,
+      and <b class="command">grep</b> picks out the cells that span:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -d spans.dsl xml.dcl garden.xml; grep -o 'number="." n-[^ ]*' garden.fot</kbd>
+<samp class="computeroutput">number="1" n-rows-spanned="2"
+number="2" n-columns-spanned="2"
+number="1" n-columns-spanned="4"</samp></pre>
+<p class="para">On the page the first table is right at last. <span class="quote">“By the
+      wall”</span> stands in a cell two rows high, in the middle of its
+      height; beside it are <span class="quote">“Peas”</span> and
+      <span class="quote">“Lettuce”</span>, and under those, in one cell as wide as the
+      two, <span class="quote">“Broad beans, all season”</span>. In the second table the
+      foot is one cell across all four columns, and the plants whose
+      remarks take two lines stand at the middle of their rows.</p>
+<p class="para">What happens without the column number, the pages of the earlier
+      stylesheets have shown mildly. With borders and backgrounds on cells
+      that reach down it is worse: the cell is set where the reaching cell
+      already is, one on top of the other. If a table with cells that span rows looks torn, look
+      for a cell that was not told its column.</p>
+</section>
+<section id="tables-parts" class="section">
+<h2 class="title"><span class="label">20.6. </span>Long tables: headers and footers</h2>
+<p class="para"><span id="tables-parts-indexterm-1" class="indexterm"></span><span id="tables-parts-indexterm-2" class="indexterm"></span><span id="tables-parts-indexterm-3" class="indexterm"></span>A table that is longer than what is left of the page goes on on
+      the next. It is divided between two rows; a row is cut in
+      two only where no page would hold it
+      (<a class="xref" href="tables.html#tables-pages">Section 20.7</a>). So that the reader of the second page knows what
+      the columns are, the heading should stand there again, and that is
+      what a <span id="tables-parts-indexterm-4" class="indexterm"></span><code class="literal">table-part</code> is for. The stylesheet
+      <code class="filename">leaflet.dsl</code> is <code class="filename">spans.dsl</code>
+      on pages only 105 mm high, with these rules changed or added:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element table
+  (make table
+    table-border: (make table-border line-thickness: 1pt)
+    space-after: 4pt
+    (make table-part
+      (process-children))))
+
+(element (head row)
+  (make table-row
+    label: 'header
+    font-weight: 'bold
+    (process-children)))
+
+(element (foot row)
+  (make table-row
+    label: 'footer
+    font-posture: 'italic
+    (process-children)))</code></pre>
+<p class="para"><span id="tables-parts-indexterm-5" class="indexterm"></span>A <code class="literal">table-part</code> has three places for rows: its
+      header, its footer, and what the standard calls its principal port,
+      the body. A row goes to the header or the footer by saying so:
+      <code class="literal">label: 'header</code>, <code class="literal">label: 'footer</code>.
+      <span id="tables-parts-indexterm-6" class="indexterm"></span><code class="literal">label:</code> is not a characteristic of rows; any
+      <code class="literal">make</code> takes it, and it sends the flow object to the
+      place of that name in the nearest flow object around it that has
+      one. The rows without a label are the body. In the flow object tree
+      the three places are elements of their own:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;table-part&#62;
+&#60;table-part.principal&#62;
+&#60;table-column column-number="1" width="73.701pt" quadding="start"/&#62;
+&#60;table-column column-number="2" width="96.378pt" quadding="start"/&#62;
+&#60;table-column column-number="3" width="96.378pt" quadding="start"/&#62;
+&#60;table-row&#62;
+...
+&#60;/table-part.principal&#62;
+&#60;table-part.header&#62;
+&#60;table-row&#62;
+...
+&#60;/table-part.header&#62;
+&#60;table-part.footer&#62;
+&#60;/table-part.footer&#62;
+&#60;/table-part&#62;
+&#60;/table&#62;</code></pre>
+<p class="para">Notice that the columns are now made inside the
+      <code class="literal">table-part</code>. Widths reach the cells from columns
+      made directly in the <code class="literal">table</code> too; what a column
+      hands down to its cells, here the alignment, reaches only the cells
+      of the table part the column stands in.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o leaflet.pdf -d leaflet.dsl xml.dcl garden.xml</kbd></pre>
+<p class="para">The leaflet has three pages. The first holds the title, the
+      table of the beds, and of the second table the heading and the first
+      two plants; there the frame of the table is closed under the last
+      row the page holds, and begins again over the heading of the
+      next. The
+      second page begins with the heading again, bold on pale green, and
+      has the plants from the leeks to the spinach. The third has the
+      heading a third time, the garlic, and the foot of the table in
+      italics across all columns, then the closing paragraph.</p>
+<p class="para">The header is repeated on every page the part reaches. The
+      footer is not: dazzle sets it once, after the last row.<sup class="footnote-call"><a id="tables-parts-footnote-1-call" href="tables.html#tables-parts-footnote-1" role="doc-noteref">1</a></sup></p>
+</section>
+<section id="tables-pages" class="section">
+<h2 class="title"><span class="label">20.7. </span>Where a table meets the end of a page</h2>
+<p class="para"><span id="tables-pages-indexterm-1" class="indexterm"></span><span id="ix.tables-pages.1" class="indexterm"></span>Three things happen where a table and the end of a page
+      meet, and a stylesheet has a say in none of them but the
+      first.</p>
+<p class="para"><em class="emphasis">The lines of the table itself.</em> The
+      borders a table has of its own, around all its rows
+      (<a class="xref" href="tables.html#tables-cells">Section 20.4</a>), are drawn for every piece of
+      it: the line after its last row also under the last row of a
+      page it leaves, the line before its first row also over its
+      heading where that is set again. The script
+      <code class="filename">ruled.sh</code>
+      (<a class="xref" href="paragraphs.html#paragraphs-boxes">Section 17.11</a>) prints the lines of a page
+      description; of the leaflet's, those that run across and are
+      1 point thick, which is what its table border asked for:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o leaflet.json -d leaflet.dsl xml.dcl garden.xml &#38;&#38; sh ruled.sh leaflet.json | awk '$1 == "page" || ($3 == $6 &#38;&#38; $8 == 1000)' </kbd>
+page
+line 42 87 to 308 87 of 1000
+line 42 155 to 308 155 of 1000
+line 42 180 to 377 180 of 1000
+line 42 244 to 377 244 of 1000
+page
+line 42 42 to 377 42 of 1000
+line 42 238 to 377 238 of 1000
+page
+line 42 42 to 377 42 of 1000
+line 42 93 to 377 93 of 1000</pre>
+<p class="para">The first page has the first table between 87 and 155 points
+      and the beginning of the second from 180 to 244; the second page
+      has a piece of it from 42 to 238, and the third the rest. Every
+      piece has its line above and its line below.</p>
+<p class="para"><span id="tables-pages-indexterm-3" class="indexterm"></span><em class="emphasis">The heading and the first row.</em> The
+      header of a table part is never the last thing of a page: it
+      stays with the first row of the body, and both go to the next
+      page together. A table that is to stay on one page altogether
+      says <code class="literal">keep: 'page</code>, like any displayed flow
+      object (<a class="xref" href="paragraphs.html#paragraphs-keeps">Section 17.5</a>).</p>
+<p class="para"><em class="emphasis">A row that no page holds.</em> A row goes
+      to the next page whole as long as a page can hold it. One that
+      is higher than a page is set in parts: of every cell as much as
+      the page holds, up to a place where a line or a block of it
+      begins, and the rest under the heading on the next page. The
+      document <code class="filename">stores.xml</code> has such a row:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;stores&#62;
+  &#60;head&#62;&#60;name&#62;Store&#60;/name&#62;&#60;note&#62;&#60;p&#62;What to know of it&#60;/p&#62;&#60;/note&#62;&#60;/head&#62;
+  &#60;item&#62;&#60;name&#62;Lamp oil&#60;/name&#62;
+    &#60;note&#62;&#60;p&#62;Forty gallons, in the cellar of the tower.&#60;/p&#62;&#60;/note&#62;&#60;/item&#62;
+  &#60;item&#62;&#60;name&#62;Wicks&#60;/name&#62;
+    &#60;note&#62;&#60;p&#62;Trim one every evening before the lamp is lit.&#60;/p&#62;
+      &#60;p&#62;Change it when it has burnt down to a finger's breadth.&#60;/p&#62;
+      &#60;p&#62;The spare ones hang dry in the lamp room, never in the
+        cellar.&#60;/p&#62;
+      &#60;p&#62;Order new ones in March, with the oil.&#60;/p&#62;
+      &#60;p&#62;A wick that smokes is cut too long or stands too high.&#60;/p&#62;
+      &#60;p&#62;Keep the scissors with the wicks and use them for nothing
+        else.&#60;/p&#62;&#60;/note&#62;&#60;/item&#62;
+  &#60;item&#62;&#60;name&#62;Glass&#60;/name&#62;
+    &#60;note&#62;&#60;p&#62;Ask for Lighthousekeeperslampglasscylinder at the
+      chandler's.&#60;/p&#62;&#60;/note&#62;&#60;/item&#62;
+&#60;/stores&#62;</code></pre>
+<p class="para">and <code class="filename">parts.dsl</code> sets it on pages that
+      hold ten lines, in a table with a frame of 1.5 points and a
+      heading:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element stores
+  (make simple-page-sequence
+    page-width: 90mm
+    page-height: 55mm
+    left-margin: 10mm
+    right-margin: 10mm
+    top-margin: 8mm
+    bottom-margin: 8mm
+    font-size: 9pt
+    line-spacing: 11pt
+    (make table
+      before-row-border: thick
+      after-row-border: thick
+      before-column-border: thick
+      after-column-border: thick
+      (make table-column column-number: 1 width: 20mm)
+      (make table-column column-number: 2 width: 50mm)
+      (make table-part
+        (process-children)))))
+
+(element head
+  (make table-row
+    label: 'header
+    font-weight: 'bold
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o parts.json -d parts.dsl xml.dcl stores.xml &#38;&#38; sh lines.sh parts.json | grep -v "^line"</kbd>
+page
+  31   31  Store What to know of it
+  31   42  Lamp oil Forty gallons, in the cellar of the
+  88   53  tower.
+  31   64  Wicks Trim one every evening before
+  88   75  the lamp is lit.
+  88   86  Change it when it has burnt down
+  88   97  to a finger's breadth.
+  88  108  The spare ones hang dry in the
+  88  119  lamp room, never in the cellar.
+  88  130  Order new ones in March, with
+page
+  31   31  Store What to know of it
+  88   42  the oil.
+  88   53  A wick that smokes is cut too long
+  88   64  or stands too high.
+  88   75  Keep the scissors with the wicks
+  88   86  and use them for nothing else.
+  31   97  Glass Ask for
+  88  108  Lighthousekeeperslampglasscylin
+  88  119  der at the chandler's.</pre>
+<p class="para">The row of the wicks begins on the fourth line of the first
+      page and would need twelve. Seven lines of its second cell stand on
+      the first page, the last of them the first line of a paragraph;
+      the other five follow on the second page, under the heading,
+      and the name in the first cell is not said again. The frame of
+      the table is closed under the part and opened over the heading
+      like at any other break:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o ruled.json -d parts.dsl xml.dcl stores.xml &#38;&#38; sh ruled.sh ruled.json | awk '$1 == "page" || ($3 == $6 &#38;&#38; $8 == 1500)' </kbd>
+page
+line 28 22 to 226 22 of 1500
+line 28 132 to 226 132 of 1500
+page
+line 28 22 to 226 22 of 1500
+line 28 121 to 226 121 of 1500</pre>
+<p class="para"><span id="tables-pages-indexterm-4" class="indexterm"></span>What stays with the next
+      (<a class="xref" href="paragraphs.html#paragraphs-keeps">Section 17.5</a>) stays with a row as with a
+      paragraph, whatever the row's height, and with a row in parts it
+      stays with the first part. The orders
+      <code class="filename">orders.xml</code> have four paragraphs, a title,
+      and a table of one row with seven duties in its second
+      cell:</p>
+<pre class="programlisting">
+<code class="language-xml">  &#60;p&#62;Nothing in them is changed without the board.&#60;/p&#62;
+  &#60;title&#62;Standing orders&#60;/title&#62;
+  &#60;watch&#62;&#60;name&#62;Night&#60;/name&#62;
+    &#60;duty&#62;&#60;p&#62;Light the lamp at sunset.&#60;/p&#62;
+      &#60;p&#62;Wind the clockwork every four hours.&#60;/p&#62;
+      &#60;p&#62;Note the weather at midnight.&#60;/p&#62;
+      ...</code></pre>
+<p class="para">In <code class="filename">kept.dsl</code> the title says that it stays
+      with what follows, and the number of lines a page holds is a
+      definition, so that the command line can change it
+      (<a class="xref" href="organising.html#organising-command-line">Section 23.5</a>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define page-lines 10)
+
+(element title
+  (make paragraph
+    font-weight: 'bold
+    keep-with-next?: #t
+    (process-children)))</code></pre>
+<p class="para">On pages of ten lines the title would be the sixth line of
+      the first page. The row needs eight lines; four are left, and a
+      page holds eight, so the row goes to the next page whole, and
+      the title goes with it though the row is more than half a
+      page:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o kept.json -d kept.dsl xml.dcl orders.xml &#38;&#38; sh lines.sh kept.json</kbd>
+page
+  28   31  The keeper reads these orders at the turn of the
+  28   42  year.
+  28   53  He signs the book when he has read them.
+  28   64  His assistant reads them after him.
+  28   75  Nothing in them is changed without the board.
+page
+  28   31  Standing orders
+  28   42  Night Light the lamp at sunset.
+  85   53  Wind the clockwork every four
+  85   64  hours.
+  85   75  Note the weather at midnight.
+  85   86  Sound the horn in fog.
+  85   97  Keep the gallery door shut.
+  85  108  Put the lamp out at sunrise.
+  85  119  Enter the hours in the log.</pre>
+<p class="para">On pages of seven lines no page holds the row, and it is set
+      in parts. The title stays where it is, for the page has room for
+      a line of the row under it:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -V '(define page-lines 7)' -o seven.json -d kept.dsl xml.dcl orders.xml &#38;&#38; sh lines.sh seven.json</kbd>
+page
+  28   31  The keeper reads these orders at the turn of the
+  28   42  year.
+  28   53  He signs the book when he has read them.
+  28   64  His assistant reads them after him.
+  28   75  Nothing in them is changed without the board.
+  28   86  Standing orders
+  28   97  Night Light the lamp at sunset.
+page
+  85   31  Wind the clockwork every four
+...</pre>
+<p class="para">And on pages of six, where the title would be the last line
+      and nothing of the row could stand under it, it goes on to the
+      next page with the row's first part:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -V '(define page-lines 6)' -o six.json -d kept.dsl xml.dcl orders.xml &#38;&#38; sh lines.sh six.json</kbd>
+page
+  28   31  The keeper reads these orders at the turn of the
+  28   42  year.
+  28   53  He signs the book when he has read them.
+  28   64  His assistant reads them after him.
+  28   75  Nothing in them is changed without the board.
+page
+  28   31  Standing orders
+  28   42  Night Light the lamp at sunset.
+...</pre>
+<p class="para">The header of a table part does the same before such a
+      row.</p>
+<p class="para">A row is not set in parts if one of its cells spans it
+      together with other rows; such a row is set whole, over the foot
+      of the page where it is higher. And in a row that is set in
+      parts, the alignment of a cell within the row, a height given
+      for the row and the frame of a box in a cell are not what they
+      are in a row that is whole.</p>
+<p class="para"><span id="tables-pages-indexterm-5" class="indexterm"></span>The last row of the stores shows a fourth thing, which has
+      to do with lines and not with pages: a word that is wider than
+      its column. It has no place at which a line could end, and no
+      pattern for hyphenation is asked for here. Such a word is parted
+      where the line ends, without a hyphen, and the rest goes to the
+      next line; it does not run over the edge of its cell into the
+      next. A stylesheet can have a sign set at the end of such a
+      line, and can say where a name in a cell may be broken before
+      it comes to that (<a class="xref" href="paragraphs.html#paragraphs-names">Section 17.9</a>).<span id="tables-pages-indexterm-6" class="indexterm"></span></p>
+</section>
+<section id="tables-model" class="section">
+<h2 class="title"><span class="label">20.8. </span>From a table model to flow objects</h2>
+<p class="para"><span id="tables-model-indexterm-1" class="indexterm"></span>The leaflet's table model is small, and the models of the large
+      document types are not, but the mapping has the same few parts
+      whatever the model:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">The document says</th>
+<th class="entry" scope="col">The stylesheet makes</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">a table</td>
+<td class="entry">a <code class="literal">table</code> with its border, and a
+              <code class="literal">table-part</code> if rows are to be
+              repeated</td>
+</tr>
+<tr class="row"><td class="entry">the widths and alignments of the columns</td>
+<td class="entry">a <code class="literal">table-column</code> for each, with
+              <code class="literal">width:</code> as a length or a
+              <code class="literal">table-unit</code>, and the inherited
+              characteristics the cells of the column are to have</td>
+</tr>
+<tr class="row"><td class="entry">which rows are heading and foot</td>
+<td class="entry"><code class="literal">label: 'header</code> and
+              <code class="literal">label: 'footer</code> on their rows</td>
+</tr>
+<tr class="row"><td class="entry">how far a cell reaches</td>
+<td class="entry"><code class="literal">n-columns-spanned:</code>,
+              <code class="literal">n-rows-spanned:</code>, and the
+              <code class="literal">column-number:</code> of the cells that a
+              reaching cell displaces</td>
+</tr>
+<tr class="row"><td class="entry">where there are lines</td>
+<td class="entry">the border characteristics of the table and of the
+              cells</td>
+</tr>
+<tr class="row"><td class="entry">the content of a cell</td>
+<td class="entry">a paragraph around it, if the cell holds text; its
+              children as they are, if it holds paragraphs and lists of
+              its own</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A model that names its columns, and lets a cell say <span class="quote">“from
+      the column <code class="literal">a</code> to the column
+      <code class="literal">c</code>”</span>, needs a procedure that turns a name
+      into a number, which is a search among the column elements of the
+      table. A model that leaves out the columns under a cell that reaches
+      down needs a larger version of <code class="literal">column-of</code>, one that
+      looks at the rows above. Both are exercises in the node lists of
+      <a class="xref" href="tree.html">Chapter 7, “The Document as a Tree”</a> and nothing new about tables.</p>
+<p class="para">Not every cell of the result has to be a cell of the document. A
+      rule for a row may make cells of its own before or after those of its
+      children, and the second exercise does.</p>
+</section>
+<section id="tables-exercises" class="section">
+<h2 class="title"><span class="label">20.9. </span>Exercises</h2>
+<p class="para">Both start from <code class="filename">borders.dsl</code>, the stylesheet
+      without spans.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Take out the lines between the cells and give every second
+          row of the body a background instead. The number of a row among
+          its siblings is the <code class="literal">child-number</code> of the
+          parent of a cell.</p>
+</li>
+<li class="listitem"><p class="para">Number the rows: put a narrow column before the columns of
+          the document, and let each row of the body begin with a cell that
+          holds its number and a full stop, set flush right. The rows of
+          the heading and of the foot need an empty cell in that
+          place.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="tables-solutions" class="section">
+<h2 class="title"><span class="label">20.10. </span>Solutions</h2>
+<p class="para">The stylesheet <code class="filename">exercises.dsl</code> does both. For
+      the stripes, the rule for a cell decides by the row it is in:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element cell
+  (let ((striped? (and (have-ancestor? "table")
+                       (not (have-ancestor? "head"))
+                       (even? (child-number (parent))))))
+    (make table-cell
+      cell-before-row-margin: 2pt
+      cell-after-row-margin: 2pt
+      cell-before-column-margin: 3pt
+      cell-after-column-margin: 3pt
+      cell-background?: striped?
+      background-color: (if striped? shade #f)
+      (make paragraph
+        (process-children)))))</code></pre>
+<p class="para">For the numbers, the rule for the table makes a column before
+      those of the document, and the rules for rows make the cell that
+      goes into it:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element table
+  (make table
+    table-border: (make table-border line-thickness: 1pt)
+    (make table-column
+      width: 8mm
+      quadding: 'end)
+    (process-children)))
+
+(define (plain-cell content)
+  (make table-cell
+    cell-before-row-margin: 2pt
+    cell-after-row-margin: 2pt
+    cell-before-column-margin: 3pt
+    cell-after-column-margin: 3pt
+    content))
+
+(element row
+  (make table-row
+    (plain-cell
+      (make paragraph
+        (literal (number-&#62;string (child-number)) ".")))
+    (process-children)))
+
+(element (head row)
+  (make table-row
+    font-weight: 'bold
+    (plain-cell (empty-sosofo))
+    (process-children)))
+
+(element (foot row)
+  (make table-row
+    (plain-cell (empty-sosofo))
+    (process-children)))</code></pre>
+<p class="para">The cells of the document move one column to the right without
+      being told: a cell stands after the cell before it, and the cell
+      before the first of them is now the one the row made. The column of
+      the numbers hands its <code class="literal">quadding:</code> to its cells like
+      any other. On the page the plants are numbered from 1 to 12, the
+      numbers flush right in their narrow column, and the rows with even
+      numbers stand on pale green from the name of the plant to the right
+      edge of the table. The stripes do not reach under the numbers, since
+      the cell of a number is made by another rule, which does not ask for
+      a background.<span id="tables-solutions-indexterm-1" class="indexterm"></span></p>
+</section>
+</section>
+<section class="footnotes" role="doc-endnotes" aria-label="Notes">
+<ol>
+<li id="tables-parts-footnote-1" class="footnote" value="1"><p class="para">The standard has the footer at the end of every such piece too, unless a characteristic says otherwise; this is one of the places where the PDF backend does less than the standard describes.</p>
+<a class="footnote-back" href="#tables-parts-footnote-1-call" role="doc-backlink" aria-label="Back to the text">↩</a></li>
+</ol>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="fonts.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 19. Fonts and Characters</span></a><a rel="next" class="next" href="numbering.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 21. Numbering, Cross-References and Contents</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="next" href="tutorial.html" title="Part I. A Tutorial">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page book">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><span aria-current="page">The dazzle Book</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><span class="prev"></span><a rel="next" class="next" href="tutorial.html" title="Part I. A Tutorial"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="dazzle-book" class="book">
+<header class="titlepage">
+<h1 class="title">The dazzle Book</h1>
+<p class="subtitle" role="doc-subtitle">Typesetting and generating code with DSSSL</p>
+</header>
+<div class="titlepage-more">
+<div class="abstract">
+<p class="para">dazzle is an engine for DSSSL, the Document Style Semantics and
+        Specification Language of ISO/IEC 10179: it reads an SGML or XML
+        document and a stylesheet and sets pages, or writes text. This
+        book teaches the language from its first expression, describes
+        typesetting and code generation with the engine as it is, and is
+        the reference of its command line, its backends and what it has
+        beyond the standard. Every command it shows was run, and is run
+        again whenever the book is made.</p>
+</div>
+<div class="legalnotice">
+<p class="para">This book is a part of dazzle and is distributed with it,
+        under the same licence: the short permissive one of its
+        ancestors, which asks that the copyright notice be kept
+        (<a class="xref" href="appendix-heritage.html#appendix-heritage-licence">Section E.4</a>). The file
+        <code class="filename">LICENSE</code> of the repository has the
+        text.</p>
+<p class="para">The book is written in DocBook and was set by dazzle itself,
+        with the dazy stylesheets for DocBook; the stylesheet it is set
+        with lies beside its source.</p>
+</div>
+</div>
+<nav class="toc" aria-label="Table of Contents">
+<p class="toc-title">Table of Contents</p>
+<ol>
+<li class="part"><a href="tutorial.html"><span class="label">Part I. </span>A Tutorial</a><ol>
+<li class="chapter"><a href="first-run.html"><span class="label">Chapter 1. </span>A First Run</a><ol>
+<li class="section"><a href="first-run.html#first-run-what"><span class="label">1.1. </span>What dazzle does</a></li>
+<li class="section"><a href="first-run.html#first-run-setup"><span class="label">1.2. </span>What you need</a></li>
+<li class="section"><a href="first-run.html#first-run-document"><span class="label">1.3. </span>A document</a></li>
+<li class="section"><a href="first-run.html#first-run-stylesheet"><span class="label">1.4. </span>A stylesheet</a></li>
+<li class="section"><a href="first-run.html#first-run-fot"><span class="label">1.5. </span>Running it: the flow object tree</a></li>
+<li class="section"><a href="first-run.html#first-run-pdf"><span class="label">1.6. </span>Running it again: a page</a></li>
+<li class="section"><a href="first-run.html#first-run-errors"><span class="label">1.7. </span>When something is wrong</a><ol>
+<li class="section"><a href="first-run.html#first-run-errors-dcl"><span class="label">1.7.1. </span>The declaration left out</a></li>
+<li class="section"><a href="first-run.html#first-run-errors-dtd"><span class="label">1.7.2. </span>A document without a DTD</a></li>
+<li class="section"><a href="first-run.html#first-run-errors-typo"><span class="label">1.7.3. </span>A mistake in the stylesheet</a></li>
+</ol>
+</li>
+<li class="section"><a href="first-run.html#first-run-exercises"><span class="label">1.8. </span>Exercises</a></li>
+<li class="section"><a href="first-run.html#first-run-solutions"><span class="label">1.9. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="expressions.html"><span class="label">Chapter 2. </span>Expressions</a><ol>
+<li class="section"><a href="expressions.html#expressions-workbench"><span class="label">2.1. </span>A workbench</a></li>
+<li class="section"><a href="expressions.html#expressions-calls"><span class="label">2.2. </span>Calling a procedure</a></li>
+<li class="section"><a href="expressions.html#expressions-numbers"><span class="label">2.3. </span>Numbers</a></li>
+<li class="section"><a href="expressions.html#expressions-strings"><span class="label">2.4. </span>Strings</a></li>
+<li class="section"><a href="expressions.html#expressions-booleans"><span class="label">2.5. </span>True and false</a></li>
+<li class="section"><a href="expressions.html#expressions-values"><span class="label">2.6. </span>Expressions and nothing else</a></li>
+<li class="section"><a href="expressions.html#expressions-markup"><span class="label">2.7. </span>A trap: the stylesheet is a document</a></li>
+<li class="section"><a href="expressions.html#expressions-exercises"><span class="label">2.8. </span>Exercises</a></li>
+<li class="section"><a href="expressions.html#expressions-solutions"><span class="label">2.9. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="definitions.html"><span class="label">Chapter 3. </span>Names and Procedures</a><ol>
+<li class="section"><a href="definitions.html#definitions-names"><span class="label">3.1. </span>Giving a value a name</a></li>
+<li class="section"><a href="definitions.html#definitions-once"><span class="label">3.2. </span>A name stands for one value</a></li>
+<li class="section"><a href="definitions.html#definitions-procedures"><span class="label">3.3. </span>Procedures of your own</a></li>
+<li class="section"><a href="definitions.html#definitions-lambda"><span class="label">3.4. </span>Procedures are values</a></li>
+<li class="section"><a href="definitions.html#definitions-let"><span class="label">3.5. </span>Local names</a></li>
+<li class="section"><a href="definitions.html#definitions-arguments"><span class="label">3.6. </span>Arguments that may be left out</a></li>
+<li class="section"><a href="definitions.html#definitions-exercises"><span class="label">3.7. </span>Exercises</a></li>
+<li class="section"><a href="definitions.html#definitions-solutions"><span class="label">3.8. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="decisions.html"><span class="label">Chapter 4. </span>Decisions</a><ol>
+<li class="section"><a href="decisions.html#decisions-if"><span class="label">4.1. </span><code class="literal">if</code>: one of two values</a></li>
+<li class="section"><a href="decisions.html#decisions-truth"><span class="label">4.2. </span>What counts as true</a></li>
+<li class="section"><a href="decisions.html#decisions-cond"><span class="label">4.3. </span><code class="literal">cond</code> and <code class="literal">case</code>: one of
+      many</a></li>
+<li class="section"><a href="decisions.html#decisions-andor"><span class="label">4.4. </span><code class="literal">and</code> and <code class="literal">or</code></a></li>
+<li class="section"><a href="decisions.html#decisions-exercises"><span class="label">4.5. </span>Exercises</a></li>
+<li class="section"><a href="decisions.html#decisions-solutions"><span class="label">4.6. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="lists.html"><span class="label">Chapter 5. </span>Lists and Recursion</a><ol>
+<li class="section"><a href="lists.html#lists-lists"><span class="label">5.1. </span>Lists</a></li>
+<li class="section"><a href="lists.html#lists-quote"><span class="label">5.2. </span>Writing a list down</a></li>
+<li class="section"><a href="lists.html#lists-parts"><span class="label">5.3. </span>First and rest</a></li>
+<li class="section"><a href="lists.html#lists-recursion"><span class="label">5.4. </span>Repetition without loops</a></li>
+<li class="section"><a href="lists.html#lists-map"><span class="label">5.5. </span>One procedure for every member</a></li>
+<li class="section"><a href="lists.html#lists-loop"><span class="label">5.6. </span>A loop after all: the named <code class="literal">let</code></a></li>
+<li class="section"><a href="lists.html#lists-tables"><span class="label">5.7. </span>Lists as tables</a></li>
+<li class="section"><a href="lists.html#lists-exercises"><span class="label">5.8. </span>Exercises</a></li>
+<li class="section"><a href="lists.html#lists-solutions"><span class="label">5.9. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="quantities.html"><span class="label">Chapter 6. </span>Quantities, Symbols and Keywords</a><ol>
+<li class="section"><a href="quantities.html#quantities-lengths"><span class="label">6.1. </span>Lengths with units</a></li>
+<li class="section"><a href="quantities.html#quantities-arithmetic"><span class="label">6.2. </span>Computing with lengths</a></li>
+<li class="section"><a href="quantities.html#quantities-symbols"><span class="label">6.3. </span>Symbols</a></li>
+<li class="section"><a href="quantities.html#quantities-keywords"><span class="label">6.4. </span>Keywords</a></li>
+<li class="section"><a href="quantities.html#quantities-characters"><span class="label">6.5. </span>Characters</a></li>
+<li class="section"><a href="quantities.html#quantities-kinds"><span class="label">6.6. </span>The kinds of value so far</a></li>
+<li class="section"><a href="quantities.html#quantities-exercises"><span class="label">6.7. </span>Exercises</a></li>
+<li class="section"><a href="quantities.html#quantities-solutions"><span class="label">6.8. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="tree.html"><span class="label">Chapter 7. </span>The Document as a Tree</a><ol>
+<li class="section"><a href="tree.html#tree-cookbook"><span class="label">7.1. </span>A cookbook</a></li>
+<li class="section"><a href="tree.html#tree-nodes"><span class="label">7.2. </span>Nodes and node lists</a></li>
+<li class="section"><a href="tree.html#tree-attributes"><span class="label">7.3. </span>Attributes and text</a></li>
+<li class="section"><a href="tree.html#tree-search"><span class="label">7.4. </span>Finding nodes anywhere</a></li>
+<li class="section"><a href="tree.html#tree-position"><span class="label">7.5. </span>Where a node stands</a></li>
+<li class="section"><a href="tree.html#tree-through"><span class="label">7.6. </span>Going through a node list</a></li>
+<li class="section"><a href="tree.html#tree-current"><span class="label">7.7. </span>The current node goes without saying</a></li>
+<li class="section"><a href="tree.html#tree-exercises"><span class="label">7.8. </span>Exercises</a></li>
+<li class="section"><a href="tree.html#tree-solutions"><span class="label">7.9. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="rules.html"><span class="label">Chapter 8. </span>Construction Rules</a><ol>
+<li class="section"><a href="rules.html#rules-model"><span class="label">8.1. </span>How a document is processed</a></li>
+<li class="section"><a href="rules.html#rules-none"><span class="label">8.2. </span>No rules at all</a></li>
+<li class="section"><a href="rules.html#rules-make"><span class="label">8.3. </span>Making flow objects</a></li>
+<li class="section"><a href="rules.html#rules-which"><span class="label">8.4. </span>Which rule applies</a></li>
+<li class="section"><a href="rules.html#rules-sosofo"><span class="label">8.5. </span>What a rule may give back</a></li>
+<li class="section"><a href="rules.html#rules-children"><span class="label">8.6. </span>Choosing among the children</a></li>
+<li class="section"><a href="rules.html#rules-classes"><span class="label">8.7. </span>The flow objects of a first stylesheet</a></li>
+<li class="section"><a href="rules.html#rules-exercises"><span class="label">8.8. </span>Exercises</a></li>
+<li class="section"><a href="rules.html#rules-solutions"><span class="label">8.9. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="characteristics.html"><span class="label">Chapter 9. </span>Characteristics and Inheritance</a><ol>
+<li class="section"><a href="characteristics.html#characteristics-inherit"><span class="label">9.1. </span>Set once, valid inside</a></li>
+<li class="section"><a href="characteristics.html#characteristics-own"><span class="label">9.2. </span>What is not inherited</a></li>
+<li class="section"><a href="characteristics.html#characteristics-relative"><span class="label">9.3. </span>Asking for what is inherited</a></li>
+<li class="section"><a href="characteristics.html#characteristics-style"><span class="label">9.4. </span>Styles with a name</a></li>
+<li class="section"><a href="characteristics.html#characteristics-initial"><span class="label">9.5. </span>Setting the initial values</a></li>
+<li class="section"><a href="characteristics.html#characteristics-exercises"><span class="label">9.6. </span>Exercises</a></li>
+<li class="section"><a href="characteristics.html#characteristics-solutions"><span class="label">9.7. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="sosofos.html"><span class="label">Chapter 10. </span>Sosofos Are Values</a><ol>
+<li class="section"><a href="sosofos.html#sosofos-names"><span class="label">10.1. </span>A sosofo with a name</a></li>
+<li class="section"><a href="sosofos.html#sosofos-procedures"><span class="label">10.2. </span>Procedures that give sosofos</a></li>
+<li class="section"><a href="sosofos.html#sosofos-choose"><span class="label">10.3. </span>Choosing a sosofo</a></li>
+<li class="section"><a href="sosofos.html#sosofos-many"><span class="label">10.4. </span>Sosofos from recursion</a></li>
+<li class="section"><a href="sosofos.html#sosofos-why"><span class="label">10.5. </span>Why it is made this way</a></li>
+<li class="section"><a href="sosofos.html#sosofos-exercises"><span class="label">10.6. </span>Exercises</a></li>
+<li class="section"><a href="sosofos.html#sosofos-solutions"><span class="label">10.7. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="modes.html"><span class="label">Chapter 11. </span>Modes</a><ol>
+<li class="section"><a href="modes.html#modes-problem"><span class="label">11.1. </span>The same element twice</a></li>
+<li class="section"><a href="modes.html#modes-mode"><span class="label">11.2. </span>A second set of rules</a></li>
+<li class="section"><a href="modes.html#modes-fallback"><span class="label">11.3. </span>A mode says only what is different</a></li>
+<li class="section"><a href="modes.html#modes-pages"><span class="label">11.4. </span>Page numbers and links</a></li>
+<li class="section"><a href="modes.html#modes-exercises"><span class="label">11.5. </span>Exercises</a></li>
+<li class="section"><a href="modes.html#modes-solutions"><span class="label">11.6. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="stylesheet.html"><span class="label">Chapter 12. </span>A Complete Stylesheet</a><ol>
+<li class="section"><a href="stylesheet.html#stylesheet-plan"><span class="label">12.1. </span>The plan</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-parameters"><span class="label">12.2. </span>Parameters and helpers</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-pages"><span class="label">12.3. </span>The pages</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-front"><span class="label">12.4. </span>The title and the contents</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-recipe"><span class="label">12.5. </span>A recipe</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-inline"><span class="label">12.6. </span>In a line</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-run"><span class="label">12.7. </span>The book</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-layer"><span class="label">12.8. </span>A stylesheet on top of another</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-exercises"><span class="label">12.9. </span>Exercises</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-solutions"><span class="label">12.10. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="first-transformation.html"><span class="label">Chapter 13. </span>A First Transformation</a><ol>
+<li class="section"><a href="first-transformation.html#first-transformation-backend"><span class="label">13.1. </span>The transformation backend</a></li>
+<li class="section"><a href="first-transformation.html#first-transformation-html"><span class="label">13.2. </span>Elements: the cookbook as HTML</a></li>
+<li class="section"><a href="first-transformation.html#first-transformation-text"><span class="label">13.3. </span>Text as it is, and files</a></li>
+<li class="section"><a href="first-transformation.html#first-transformation-model"><span class="label">13.4. </span>From a model to code</a></li>
+<li class="section"><a href="first-transformation.html#first-transformation-next"><span class="label">13.5. </span>Where to go from here</a></li>
+<li class="section"><a href="first-transformation.html#first-transformation-exercises"><span class="label">13.6. </span>Exercises</a></li>
+<li class="section"><a href="first-transformation.html#first-transformation-solutions"><span class="label">13.7. </span>Solutions</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="part"><a href="typesetting.html"><span class="label">Part II. </span>Typesetting</a><ol>
+<li class="chapter"><a href="groves.html"><span class="label">Chapter 14. </span>Groves and Node Lists</a><ol>
+<li class="section"><a href="groves.html#groves-classes"><span class="label">14.1. </span>Classes of nodes</a></li>
+<li class="section"><a href="groves.html#groves-properties"><span class="label">14.2. </span>Properties</a></li>
+<li class="section"><a href="groves.html#groves-axes"><span class="label">14.3. </span>Along the tree</a></li>
+<li class="section"><a href="groves.html#groves-sets"><span class="label">14.4. </span>Node lists as sequences and as sets</a></li>
+<li class="section"><a href="groves.html#groves-reduce"><span class="label">14.5. </span>Folding, mapping, asking</a></li>
+<li class="section"><a href="groves.html#groves-named"><span class="label">14.6. </span>Named node lists</a></li>
+<li class="section"><a href="groves.html#groves-entities"><span class="label">14.7. </span>Entities and notations</a></li>
+<li class="section"><a href="groves.html#groves-second"><span class="label">14.8. </span>A second document</a></li>
+<li class="section"><a href="groves.html#groves-cost"><span class="label">14.9. </span>Primitives and the prolog</a></li>
+<li class="section"><a href="groves.html#groves-exercises"><span class="label">14.10. </span>Exercises</a></li>
+<li class="section"><a href="groves.html#groves-solutions"><span class="label">14.11. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="processing.html"><span class="label">Chapter 15. </span>Rules and the Processing Model</a><ol>
+<li class="section"><a href="processing.html#processing-trace"><span class="label">15.1. </span>Watching rules fire</a></li>
+<li class="section"><a href="processing.html#processing-patterns"><span class="label">15.2. </span>Patterns</a><ol>
+<li class="section"><a href="processing.html#processing-patterns-chain"><span class="label">15.2.1. </span>A name, or a chain of names</a></li>
+<li class="section"><a href="processing.html#processing-patterns-attributes"><span class="label">15.2.2. </span>Attributes</a></li>
+<li class="section"><a href="processing.html#processing-patterns-qualifiers"><span class="label">15.2.3. </span>Position, and the rest of the qualifiers</a></li>
+</ol>
+</li>
+<li class="section"><a href="processing.html#processing-specificity"><span class="label">15.3. </span>Which rule wins</a></li>
+<li class="section"><a href="processing.html#processing-modes"><span class="label">15.4. </span>Modes come first</a></li>
+<li class="section"><a href="processing.html#processing-next"><span class="label">15.5. </span>Handing on: <code class="literal">next-match</code></a></li>
+<li class="section"><a href="processing.html#processing-procedures"><span class="label">15.6. </span>Asking for nodes to be processed</a></li>
+<li class="section"><a href="processing.html#processing-builtin"><span class="label">15.7. </span>The built-in rules</a></li>
+<li class="section"><a href="processing.html#processing-order"><span class="label">15.8. </span>The order of things</a></li>
+<li class="section"><a href="processing.html#processing-missing"><span class="label">15.9. </span>What is not there</a></li>
+<li class="section"><a href="processing.html#processing-exercises"><span class="label">15.10. </span>Exercises</a></li>
+<li class="section"><a href="processing.html#processing-solutions"><span class="label">15.11. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="flow-objects.html"><span class="label">Chapter 16. </span>Flow Objects</a><ol>
+<li class="section"><a href="flow-objects.html#flow-objects-kinds"><span class="label">16.1. </span>Classes, characteristics, content</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-specimen"><span class="label">16.2. </span>A specimen</a><ol>
+<li class="section"><a href="flow-objects.html#flow-objects-specimen-pages"><span class="label">16.2.1. </span>The page sequence</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-specimen-displayed"><span class="label">16.2.2. </span>Displayed: paragraph, display group, rule</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-specimen-inlined"><span class="label">16.2.3. </span>Inlined: sequence, score, link</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-specimen-lines"><span class="label">16.2.4. </span>Lines with parts: leader, line field, paragraph break</a></li>
+</ol>
+</li>
+<li class="section"><a href="flow-objects.html#flow-objects-inline"><span class="label">16.3. </span>More in a line</a><ol>
+<li class="section"><a href="flow-objects.html#flow-objects-inline-rules"><span class="label">16.3.1. </span>Rules in a line and across it</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-inline-fields"><span class="label">16.3.2. </span>Fields and scores</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-inline-shift"><span class="label">16.3.3. </span>Raised and lowered text, single characters, leaders</a></li>
+</ol>
+</li>
+<li class="section"><a href="flow-objects.html#flow-objects-elsewhere"><span class="label">16.4. </span>Classes treated elsewhere</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-plain"><span class="label">16.5. </span>Accepted, and set without their decoration</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-misfit"><span class="label">16.6. </span>A flow object in the wrong place</a><ol>
+<li class="section"><a href="flow-objects.html#flow-objects-misfit-nopage"><span class="label">16.6.1. </span>Nothing around it</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-misfit-nested"><span class="label">16.6.2. </span>A displayed object in a line, a page sequence in a page
+        sequence</a></li>
+<li class="section"><a href="flow-objects.html#flow-objects-misfit-errors"><span class="label">16.6.3. </span>What is reported</a></li>
+</ol>
+</li>
+<li class="section"><a href="flow-objects.html#flow-objects-summary"><span class="label">16.7. </span>The classes at a glance</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="paragraphs.html"><span class="label">Chapter 17. </span>Paragraphs and Lines</a><ol>
+<li class="section"><a href="paragraphs.html#paragraphs-quadding"><span class="label">17.1. </span>Alignment</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-indents"><span class="label">17.2. </span>Indents</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-space"><span class="label">17.3. </span>Space between paragraphs</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-heights"><span class="label">17.4. </span>The height of a line</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-keeps"><span class="label">17.5. </span>Keeping lines together</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-whitespace"><span class="label">17.6. </span>White space, line ends, and where a line breaks</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-asis-wrap"><span class="label">17.7. </span>A line kept as it is, and too long</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-hyphenation"><span class="label">17.8. </span>Hyphenation</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-names"><span class="label">17.9. </span>A long name in a line</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-inline"><span class="label">17.10. </span>What stands in a line</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-boxes"><span class="label">17.11. </span>Frames and grounds: the box</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-more"><span class="label">17.12. </span>Characteristics of dazzle's own</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-exercises"><span class="label">17.13. </span>Exercises</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-solutions"><span class="label">17.14. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="pages.html"><span class="label">Chapter 18. </span>Pages</a><ol>
+<li class="section"><a href="pages.html#pages-simple"><span class="label">18.1. </span>The simple page</a></li>
+<li class="section"><a href="pages.html#pages-numbers"><span class="label">18.2. </span>Several sequences, and their numbers</a></li>
+<li class="section"><a href="pages.html#pages-models"><span class="label">18.3. </span>Page models</a><ol>
+<li class="section"><a href="pages.html#pages-ports"><span class="label">18.3.1. </span>What flows where</a></li>
+<li class="section"><a href="pages.html#pages-generated"><span class="label">18.3.2. </span>Headers, footers and decoration</a></li>
+</ol>
+</li>
+<li class="section"><a href="pages.html#pages-columns"><span class="label">18.4. </span>Columns</a></li>
+<li class="section"><a href="pages.html#pages-areas"><span class="label">18.5. </span>Areas of a fixed size</a></li>
+<li class="section"><a href="pages.html#pages-fit"><span class="label">18.6. </span>What does not fit</a></li>
+<li class="section"><a href="pages.html#pages-exercises"><span class="label">18.7. </span>Exercises</a></li>
+<li class="section"><a href="pages.html#pages-solutions"><span class="label">18.8. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="fonts.html"><span class="label">Chapter 19. </span>Fonts and Characters</a><ol>
+<li class="section"><a href="fonts.html#fonts-asking"><span class="label">19.1. </span>Asking for a font</a></li>
+<li class="section"><a href="fonts.html#fonts-finding"><span class="label">19.2. </span>How a family is found</a><ol>
+<li class="section"><a href="fonts.html#fonts-directories"><span class="label">19.2.1. </span>Fonts of one's own</a></li>
+</ol>
+</li>
+<li class="section"><a href="fonts.html#fonts-fallback"><span class="label">19.3. </span>When the family is not there</a></li>
+<li class="section"><a href="fonts.html#fonts-initial"><span class="label">19.4. </span>The font nobody named</a></li>
+<li class="section"><a href="fonts.html#fonts-standard"><span class="label">19.5. </span>The standard fonts</a></li>
+<li class="section"><a href="fonts.html#fonts-characters"><span class="label">19.6. </span>Characters</a><ol>
+<li class="section"><a href="fonts.html#fonts-missing"><span class="label">19.6.1. </span>A character the font does not have</a></li>
+</ol>
+</li>
+<li class="section"><a href="fonts.html#fonts-embedding"><span class="label">19.7. </span>Embedding and kerning</a></li>
+<li class="section"><a href="fonts.html#fonts-exercises"><span class="label">19.8. </span>Exercises</a></li>
+<li class="section"><a href="fonts.html#fonts-solutions"><span class="label">19.9. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="tables.html"><span class="label">Chapter 20. </span>Tables</a><ol>
+<li class="section"><a href="tables.html#tables-objects"><span class="label">20.1. </span>The flow objects of a table</a></li>
+<li class="section"><a href="tables.html#tables-plain"><span class="label">20.2. </span>Rows and cells</a></li>
+<li class="section"><a href="tables.html#tables-columns"><span class="label">20.3. </span>Columns</a></li>
+<li class="section"><a href="tables.html#tables-cells"><span class="label">20.4. </span>Margins, borders and backgrounds</a></li>
+<li class="section"><a href="tables.html#tables-spans"><span class="label">20.5. </span>Cells that span</a></li>
+<li class="section"><a href="tables.html#tables-parts"><span class="label">20.6. </span>Long tables: headers and footers</a></li>
+<li class="section"><a href="tables.html#tables-pages"><span class="label">20.7. </span>Where a table meets the end of a page</a></li>
+<li class="section"><a href="tables.html#tables-model"><span class="label">20.8. </span>From a table model to flow objects</a></li>
+<li class="section"><a href="tables.html#tables-exercises"><span class="label">20.9. </span>Exercises</a></li>
+<li class="section"><a href="tables.html#tables-solutions"><span class="label">20.10. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="numbering.html"><span class="label">Chapter 21. </span>Numbering, Cross-References and Contents</a><ol>
+<li class="section"><a href="numbering.html#numbering-count"><span class="label">21.1. </span>Counting elements</a></li>
+<li class="section"><a href="numbering.html#numbering-format"><span class="label">21.2. </span>Numbers as text</a></li>
+<li class="section"><a href="numbering.html#numbering-sections"><span class="label">21.3. </span>Numbering sections</a></li>
+<li class="section"><a href="numbering.html#numbering-references"><span class="label">21.4. </span>References</a></li>
+<li class="section"><a href="numbering.html#numbering-addresses"><span class="label">21.5. </span>Where a link goes</a></li>
+<li class="section"><a href="numbering.html#numbering-contents"><span class="label">21.6. </span>A table of contents</a></li>
+<li class="section"><a href="numbering.html#numbering-outline"><span class="label">21.7. </span>The outline and named destinations</a></li>
+<li class="section"><a href="numbering.html#numbering-exercises"><span class="label">21.8. </span>Exercises</a></li>
+<li class="section"><a href="numbering.html#numbering-solutions"><span class="label">21.9. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="graphics.html"><span class="label">Chapter 22. </span>Graphics and Mathematics</a><ol>
+<li class="section"><a href="graphics.html#graphics-external"><span class="label">22.1. </span>A picture from a file</a></li>
+<li class="section"><a href="graphics.html#graphics-size"><span class="label">22.2. </span>Size and place</a></li>
+<li class="section"><a href="graphics.html#graphics-svg"><span class="label">22.3. </span>What of SVG is drawn</a></li>
+<li class="section"><a href="graphics.html#graphics-math"><span class="label">22.4. </span>Formulas</a><ol>
+<li class="section"><a href="graphics.html#graphics-math-sequence"><span class="label">22.4.1. </span>The row and its characters</a></li>
+<li class="section"><a href="graphics.html#graphics-math-ports"><span class="label">22.4.2. </span>Fractions, scripts and fences</a></li>
+<li class="section"><a href="graphics.html#graphics-math-page"><span class="label">22.4.3. </span>The page</a></li>
+<li class="section"><a href="graphics.html#graphics-math-limits"><span class="label">22.4.4. </span>What is set, and with which font</a></li>
+</ol>
+</li>
+<li class="section"><a href="graphics.html#graphics-exercises"><span class="label">22.5. </span>Exercises</a></li>
+<li class="section"><a href="graphics.html#graphics-solutions"><span class="label">22.6. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="organising.html"><span class="label">Chapter 23. </span>Organising a Stylesheet</a><ol>
+<li class="section"><a href="organising.html#organising-form"><span class="label">23.1. </span>The stylesheet as a document</a></li>
+<li class="section"><a href="organising.html#organising-parts"><span class="label">23.2. </span>Parts in files of their own</a></li>
+<li class="section"><a href="organising.html#organising-use"><span class="label">23.3. </span>Specifications that use others</a></li>
+<li class="section"><a href="organising.html#organising-parameters"><span class="label">23.4. </span>Parameters and names</a></li>
+<li class="section"><a href="organising.html#organising-command-line"><span class="label">23.5. </span>From the command line</a></li>
+<li class="section"><a href="organising.html#organising-kinds"><span class="label">23.6. </span>Styles, procedures, modes</a></li>
+<li class="section"><a href="organising.html#organising-large"><span class="label">23.7. </span>Reading and adapting a large stylesheet</a><ol>
+<li class="section"><a href="organising.html#organising-large-reading"><span class="label">23.7.1. </span>Reading</a></li>
+<li class="section"><a href="organising.html#organising-large-adapting"><span class="label">23.7.2. </span>Adapting</a></li>
+</ol>
+</li>
+<li class="section"><a href="organising.html#organising-exercises"><span class="label">23.8. </span>Exercises</a></li>
+<li class="section"><a href="organising.html#organising-solutions"><span class="label">23.9. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="page-description.html"><span class="label">Chapter 24. </span>The Page Description</a><ol>
+<li class="section"><a href="page-description.html#page-description-first"><span class="label">24.1. </span>A first description</a></li>
+<li class="section"><a href="page-description.html#page-description-ops"><span class="label">24.2. </span>The operations</a></li>
+<li class="section"><a href="page-description.html#page-description-origins"><span class="label">24.3. </span>Where the text comes from</a><ol>
+<li class="section"><a href="page-description.html#page-description-lines"><span class="label">24.3.1. </span>Lines and runs</a></li>
+<li class="section"><a href="page-description.html#page-description-marks"><span class="label">24.3.2. </span>Marks</a></li>
+<li class="section"><a href="page-description.html#page-description-shown"><span class="label">24.3.3. </span>Text the document does not have, and text shown twice</a></li>
+<li class="section"><a href="page-description.html#page-description-notes"><span class="label">24.3.4. </span>Footnotes</a></li>
+<li class="section"><a href="page-description.html#page-description-rules"><span class="label">24.3.5. </span>Which rule made it</a></li>
+</ol>
+</li>
+<li class="section"><a href="page-description.html#page-description-use"><span class="label">24.4. </span>From a point to a character, and back</a></li>
+<li class="section"><a href="page-description.html#page-description-apart"><span class="label">24.5. </span>The pages one by one</a></li>
+<li class="section"><a href="page-description.html#page-description-locations"><span class="label">24.6. </span>Where the elements with an ID are</a></li>
+<li class="section"><a href="page-description.html#page-description-exercises"><span class="label">24.7. </span>Exercises</a></li>
+<li class="section"><a href="page-description.html#page-description-solutions"><span class="label">24.8. </span>Solutions</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="part"><a href="transformation.html"><span class="label">Part III. </span>Transformation and Code Generation</a><ol>
+<li class="chapter"><a href="prototype.html"><span class="label">Chapter 25. </span>A Prototype, a Model and a Metamodel</a><ol>
+<li class="section"><a href="prototype.html#prototype-task"><span class="label">25.1. </span>The task</a></li>
+<li class="section"><a href="prototype.html#prototype-reference"><span class="label">25.2. </span>The prototype comes first</a></li>
+<li class="section"><a href="prototype.html#prototype-varies"><span class="label">25.3. </span>What varies</a></li>
+<li class="section"><a href="prototype.html#prototype-model"><span class="label">25.4. </span>The model before the metamodel</a></li>
+<li class="section"><a href="prototype.html#prototype-metamodel"><span class="label">25.5. </span>The metamodel, one declaration at a time</a></li>
+<li class="section"><a href="prototype.html#prototype-checked"><span class="label">25.6. </span>What the metamodel is good for</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="template.html"><span class="label">Chapter 26. </span>From a Template to a Generator</a><ol>
+<li class="section"><a href="template.html#template-nothing"><span class="label">26.1. </span>A generator that does nothing</a></li>
+<li class="section"><a href="template.html#template-file"><span class="label">26.2. </span>One empty file</a></li>
+<li class="section"><a href="template.html#template-procedures"><span class="label">26.3. </span>The awkward part gets a name</a></li>
+<li class="section"><a href="template.html#template-modules"><span class="label">26.4. </span>Modules</a></li>
+<li class="section"><a href="template.html#template-paste"><span class="label">26.5. </span>The template: a file as one string</a></li>
+<li class="section"><a href="template.html#template-cut"><span class="label">26.6. </span>Cutting the string open</a></li>
+<li class="section"><a href="template.html#template-repeated"><span class="label">26.7. </span>A part that repeats</a></li>
+<li class="section"><a href="template.html#template-inline"><span class="label">26.8. </span>Back to its place</a></li>
+<li class="section"><a href="template.html#template-names"><span class="label">26.9. </span>Fixed names from the model</a></li>
+<li class="section"><a href="template.html#template-quotes"><span class="label">26.10. </span>Quotation marks and backslashes</a></li>
+<li class="section"><a href="template.html#template-markup"><span class="label">26.11. </span>A template that is markup</a></li>
+<li class="section"><a href="template.html#template-exercise"><span class="label">26.12. </span>An exercise</a></li>
+<li class="section"><a href="template.html#template-switch"><span class="label">26.13. </span>Beside the reference, and then in its place</a></li>
+<li class="section"><a href="template.html#template-directory"><span class="label">26.14. </span>What the engine has for this</a></li>
+<li class="section"><a href="template.html#template-method"><span class="label">26.15. </span>The method, looked back on</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="extending.html"><span class="label">Chapter 27. </span>Extending the Model</a><ol>
+<li class="section"><a href="extending.html#extending-model"><span class="label">27.1. </span>A new record and new types</a></li>
+<li class="section"><a href="extending.html#extending-types"><span class="label">27.2. </span>The metamodel learns the types</a></li>
+<li class="section"><a href="extending.html#extending-breaks"><span class="label">27.3. </span>What was generated breaks</a></li>
+<li class="section"><a href="extending.html#extending-taken"><span class="label">27.4. </span>The generated becomes the reference</a></li>
+<li class="section"><a href="extending.html#extending-hand"><span class="label">27.5. </span>A relationship, first by hand</a></li>
+<li class="section"><a href="extending.html#extending-ids"><span class="label">27.6. </span>The metamodel: something to refer to</a></li>
+<li class="section"><a href="extending.html#extending-loop"><span class="label">27.7. </span>A loop that runs over too much</a></li>
+<li class="section"><a href="extending.html#extending-swallowed"><span class="label">27.8. </span>A filter that swallows</a></li>
+<li class="section"><a href="extending.html#extending-case"><span class="label">27.9. </span>The type of a reference</a></li>
+<li class="section"><a href="extending.html#extending-apply-to"><span class="label">27.10. </span>Before the third copy</a></li>
+<li class="section"><a href="extending.html#extending-lists"><span class="label">27.11. </span>The lists</a></li>
+<li class="section"><a href="extending.html#extending-whole"><span class="label">27.12. </span>The generator as it stands</a></li>
+<li class="section"><a href="extending.html#extending-on"><span class="label">27.13. </span>From here</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="transform-backend.html"><span class="label">Chapter 28. </span>The Transformation Backend</a><ol>
+<li class="section"><a href="transform-backend.html#transform-backend-names"><span class="label">28.1. </span>One backend, five names</a></li>
+<li class="section"><a href="transform-backend.html#transform-backend-classes"><span class="label">28.2. </span>The flow object classes</a></li>
+<li class="section"><a href="transform-backend.html#transform-backend-copy"><span class="label">28.3. </span>Copying a document</a></li>
+<li class="section"><a href="transform-backend.html#transform-backend-escaping"><span class="label">28.4. </span>How text is written</a></li>
+<li class="section"><a href="transform-backend.html#transform-backend-lines"><span class="label">28.5. </span>Line ends</a><ol>
+<li class="section"><a href="transform-backend.html#transform-backend-html"><span class="label">28.5.1. </span>A line end at the edge of an element</a></li>
+</ol>
+</li>
+<li class="section"><a href="transform-backend.html#transform-backend-encoding"><span class="label">28.6. </span>Characters and encodings</a></li>
+<li class="section"><a href="transform-backend.html#transform-backend-limits"><span class="label">28.7. </span>What the backend does not do</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="files.html"><span class="label">Chapter 29. </span>Writing Files</a><ol>
+<li class="section"><a href="files.html#files-model"><span class="label">29.1. </span>The model of this part</a></li>
+<li class="section"><a href="files.html#files-entity"><span class="label">29.2. </span>One file, and what is not in it</a></li>
+<li class="section"><a href="files.html#files-names"><span class="label">29.3. </span>Names from the model</a></li>
+<li class="section"><a href="files.html#files-directory"><span class="label">29.4. </span>Directories</a></li>
+<li class="section"><a href="files.html#files-stale"><span class="label">29.5. </span>Files that are no longer generated</a></li>
+<li class="section"><a href="files.html#files-apart"><span class="label">29.6. </span>Generated code and code written by hand</a></li>
+<li class="section"><a href="files.html#files-bytes"><span class="label">29.7. </span>Line ends and encoding</a></li>
+<li class="section"><a href="files.html#files-exercises"><span class="label">29.8. </span>Exercises</a></li>
+<li class="section"><a href="files.html#files-solutions"><span class="label">29.9. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="models.html"><span class="label">Chapter 30. </span>Models in XML</a><ol>
+<li class="section"><a href="models.html#models-what"><span class="label">30.1. </span>What belongs in a model</a></li>
+<li class="section"><a href="models.html#models-dtd"><span class="label">30.2. </span>The document type does the first checking</a></li>
+<li class="section"><a href="models.html#models-layer"><span class="label">30.3. </span>Reading the model through a layer</a></li>
+<li class="section"><a href="models.html#models-files"><span class="label">30.4. </span>A model in several files</a></li>
+<li class="section"><a href="models.html#models-check"><span class="label">30.5. </span>Checking what the document type cannot say</a></li>
+<li class="section"><a href="models.html#models-exercises"><span class="label">30.6. </span>Exercises</a></li>
+<li class="section"><a href="models.html#models-solutions"><span class="label">30.7. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="generators.html"><span class="label">Chapter 31. </span>Writing a Generator</a><ol>
+<li class="section"><a href="generators.html#generators-lines"><span class="label">31.1. </span>Strings inside a line, sosofos outside</a></li>
+<li class="section"><a href="generators.html#generators-types"><span class="label">31.2. </span>From the model's words to the target's</a></li>
+<li class="section"><a href="generators.html#generators-language"><span class="label">31.3. </span>Capital letters need a language</a></li>
+<li class="section"><a href="generators.html#generators-names"><span class="label">31.4. </span>Names in the convention of the target</a></li>
+<li class="section"><a href="generators.html#generators-reserved"><span class="label">31.5. </span>Reserved words</a></li>
+<li class="section"><a href="generators.html#generators-escaping"><span class="label">31.6. </span>Escaping for the target</a></li>
+<li class="section"><a href="generators.html#generators-separators"><span class="label">31.7. </span>Separators</a></li>
+<li class="section"><a href="generators.html#generators-typescript"><span class="label">31.8. </span>The generator: TypeScript</a></li>
+<li class="section"><a href="generators.html#generators-sql"><span class="label">31.9. </span>The generator: SQL</a></li>
+<li class="section"><a href="generators.html#generators-whole"><span class="label">31.10. </span>The generator: the files</a></li>
+<li class="section"><a href="generators.html#generators-blocks"><span class="label">31.11. </span>Blocks as lists of lines</a></li>
+<li class="section"><a href="generators.html#generators-sorted"><span class="label">31.12. </span>A sorted list</a></li>
+<li class="section"><a href="generators.html#generators-exercises"><span class="label">31.13. </span>Exercises</a></li>
+<li class="section"><a href="generators.html#generators-solutions"><span class="label">31.14. </span>Solutions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="patterns.html"><span class="label">Chapter 32. </span>Patterns and Limits</a><ol>
+<li class="section"><a href="patterns.html#patterns-parts"><span class="label">32.1. </span>The four parts of a generator</a></li>
+<li class="section"><a href="patterns.html#patterns-specifications"><span class="label">32.2. </span>Specifications that use specifications</a></li>
+<li class="section"><a href="patterns.html#patterns-choosing"><span class="label">32.3. </span>Telling a run what to write</a></li>
+<li class="section"><a href="patterns.html#patterns-fixed"><span class="label">32.4. </span>Fixed text from a file</a></li>
+<li class="section"><a href="patterns.html#patterns-once"><span class="label">32.5. </span>Compute once, hand down</a></li>
+<li class="section"><a href="patterns.html#patterns-size"><span class="label">32.6. </span>Large models</a></li>
+<li class="section"><a href="patterns.html#patterns-testing"><span class="label">32.7. </span>Testing a generator</a></li>
+<li class="section"><a href="patterns.html#patterns-build"><span class="label">32.8. </span>A generator in a build</a></li>
+<li class="section"><a href="patterns.html#patterns-document"><span class="label">32.9. </span>The same model as a document</a></li>
+<li class="section"><a href="patterns.html#patterns-wrong"><span class="label">32.10. </span>When DSSSL is the wrong tool</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="part"><a href="reference.html"><span class="label">Part IV. </span>Reference</a><ol>
+<li class="chapter"><a href="command-line.html"><span class="label">Chapter 33. </span>The Command Line</a><ol>
+<li class="section"><a href="command-line.html#command-line-form"><span class="label">33.1. </span>The form of a command</a></li>
+<li class="section"><a href="command-line.html#command-line-options"><span class="label">33.2. </span>The options</a></li>
+<li class="section"><a href="command-line.html#command-line-stylesheet"><span class="label">33.3. </span>The stylesheet</a></li>
+<li class="section"><a href="command-line.html#command-line-type"><span class="label">33.4. </span>The backend and its file</a></li>
+<li class="section"><a href="command-line.html#command-line-variables"><span class="label">33.5. </span>Definitions from the command line</a></li>
+<li class="section"><a href="command-line.html#command-line-finding"><span class="label">33.6. </span>How the parser finds what a document names</a></li>
+<li class="section"><a href="command-line.html#command-line-catalogs"><span class="label">33.7. </span>Catalogs</a><ol>
+<li class="section"><a href="command-line.html#command-line-catalogs-which"><span class="label">33.7.1. </span>Which catalogs are read</a></li>
+<li class="section"><a href="command-line.html#command-line-catalogs-declaration"><span class="label">33.7.2. </span>The SGML declaration from a catalog</a></li>
+</ol>
+</li>
+<li class="section"><a href="command-line.html#command-line-search"><span class="label">33.8. </span>Two options to stay away from</a></li>
+<li class="section"><a href="command-line.html#command-line-include"><span class="label">33.9. </span>Parts of a document type turned on</a></li>
+<li class="section"><a href="command-line.html#command-line-messages"><span class="label">33.10. </span>Messages</a><ol>
+<li class="section"><a href="command-line.html#command-line-warnings"><span class="label">33.10.1. </span>Warnings, and errors turned off</a></li>
+</ol>
+</li>
+<li class="section"><a href="command-line.html#command-line-encoding"><span class="label">33.11. </span>Encodings and line ends</a></li>
+<li class="section"><a href="command-line.html#command-line-environment"><span class="label">33.12. </span>The environment</a></li>
+<li class="section"><a href="command-line.html#command-line-status"><span class="label">33.13. </span>The exit status</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="specifications.html"><span class="label">Chapter 34. </span>Stylesheets as Documents</a><ol>
+<li class="section"><a href="specifications.html#specifications-document"><span class="label">34.1. </span>The document type of stylesheets</a></li>
+<li class="section"><a href="specifications.html#specifications-elements"><span class="label">34.2. </span>The elements and their attributes</a></li>
+<li class="section"><a href="specifications.html#specifications-choice"><span class="label">34.3. </span>Which specification a run takes</a></li>
+<li class="section"><a href="specifications.html#specifications-use"><span class="label">34.4. </span>What a specification gets from those it uses</a></li>
+<li class="section"><a href="specifications.html#specifications-external"><span class="label">34.5. </span>Specifications of other files</a></li>
+<li class="section"><a href="specifications.html#specifications-entities"><span class="label">34.6. </span>Parts of a body in files, and parts left out</a></li>
+<li class="section"><a href="specifications.html#specifications-markup"><span class="label">34.7. </span>What the parser takes for markup</a></li>
+<li class="section"><a href="specifications.html#specifications-own"><span class="label">34.8. </span>A stylesheet in a document type of your own</a></li>
+<li class="section"><a href="specifications.html#specifications-prolog"><span class="label">34.9. </span>The prolog</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="backends.html"><span class="label">Chapter 35. </span>The Backends</a><ol>
+<li class="section"><a href="backends.html#backends-choosing"><span class="label">35.1. </span>Choosing a backend</a></li>
+<li class="section"><a href="backends.html#backends-example"><span class="label">35.2. </span>One stylesheet for all of them</a></li>
+<li class="section"><a href="backends.html#backends-fot"><span class="label">35.3. </span>The flow object tree</a></li>
+<li class="section"><a href="backends.html#backends-pdf"><span class="label">35.4. </span>PDF</a><ol>
+<li class="section"><a href="backends.html#backends-pdf-works"><span class="label">35.4.1. </span>How it works</a></li>
+<li class="section"><a href="backends.html#backends-pdf-classes"><span class="label">35.4.2. </span>What it makes of each class</a></li>
+<li class="section"><a href="backends.html#backends-pdf-missing"><span class="label">35.4.3. </span>What it does not yet set</a></li>
+</ol>
+</li>
+<li class="section"><a href="backends.html#backends-canvas"><span class="label">35.5. </span>The page description</a></li>
+<li class="section"><a href="backends.html#backends-rtf"><span class="label">35.6. </span>RTF</a></li>
+<li class="section"><a href="backends.html#backends-tex"><span class="label">35.7. </span>TeX</a></li>
+<li class="section"><a href="backends.html#backends-mif"><span class="label">35.8. </span>MIF</a></li>
+<li class="section"><a href="backends.html#backends-html"><span class="label">35.9. </span>HTML</a></li>
+<li class="section"><a href="backends.html#backends-sgml"><span class="label">35.10. </span>SGML and XML</a></li>
+<li class="section"><a href="backends.html#backends-which"><span class="label">35.11. </span>Which one</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="conformance.html"><span class="label">Chapter 36. </span>dazzle and the Standard</a><ol>
+<li class="section"><a href="conformance.html#conformance-summary"><span class="label">36.1. </span>The short answer</a></li>
+<li class="section"><a href="conformance.html#conformance-specifications"><span class="label">36.2. </span>Clause 7: specifications</a></li>
+<li class="section"><a href="conformance.html#conformance-expressions"><span class="label">36.3. </span>Clause 8: the expression language</a><ol>
+<li class="section"><a href="conformance.html#conformance-expressions-two"><span class="label">36.3.1. </span>What the option <code class="option">-2</code> adds</a></li>
+<li class="section"><a href="conformance.html#conformance-expressions-asking"><span class="label">36.3.2. </span>Asking the engine</a></li>
+</ol>
+</li>
+<li class="section"><a href="conformance.html#conformance-groves"><span class="label">36.4. </span>Clause 9: groves</a></li>
+<li class="section"><a href="conformance.html#conformance-query"><span class="label">36.5. </span>Clause 10: the query language</a></li>
+<li class="section"><a href="conformance.html#conformance-transformation"><span class="label">36.6. </span>Clause 11: the transformation language</a></li>
+<li class="section"><a href="conformance.html#conformance-style"><span class="label">36.7. </span>Clause 12: the style language</a><ol>
+<li class="section"><a href="conformance.html#conformance-style-rules"><span class="label">36.7.1. </span>Rules</a></li>
+<li class="section"><a href="conformance.html#conformance-style-checks"><span class="label">36.7.2. </span>What is checked</a></li>
+</ol>
+</li>
+<li class="section"><a href="conformance.html#conformance-jade"><span class="label">36.8. </span>Where Jade's way was kept</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="extensions.html"><span class="label">Chapter 37. </span>Extensions</a><ol>
+<li class="section"><a href="extensions.html#extensions-door"><span class="label">37.1. </span>Asking for an extension</a></li>
+<li class="section"><a href="extensions.html#extensions-procedures"><span class="label">37.2. </span>The external procedures</a></li>
+<li class="section"><a href="extensions.html#extensions-transformation"><span class="label">37.3. </span>The classes of the transformation backend</a></li>
+<li class="section"><a href="extensions.html#extensions-backends"><span class="label">37.4. </span>What individual backends add</a></li>
+<li class="section"><a href="extensions.html#extensions-own"><span class="label">37.5. </span>dazzle's own</a><ol>
+<li class="section"><a href="extensions.html#extensions-own-columns"><span class="label">37.5.1. </span>Columns, and the first page</a></li>
+<li class="section"><a href="extensions.html#extensions-own-type"><span class="label">37.5.2. </span>Letter spacing and line heights</a></li>
+<li class="section"><a href="extensions.html#extensions-own-squeeze"><span class="label">37.5.3. </span>Justified lines that give a little</a></li>
+<li class="section"><a href="extensions.html#extensions-own-hyphen"><span class="label">37.5.4. </span>When to break at a soft hyphen</a></li>
+<li class="section"><a href="extensions.html#extensions-own-once"><span class="label">37.5.5. </span>A page number said once</a></li>
+<li class="section"><a href="extensions.html#extensions-own-rows"><span class="label">37.5.6. </span>The height of a row</a></li>
+</ol>
+</li>
+<li class="section"><a href="extensions.html#extensions-footnotes"><span class="label">37.6. </span>Footnotes</a><ol>
+<li class="section"><a href="extensions.html#extensions-footnotes-class"><span class="label">37.6.1. </span>A note at the foot of the page</a></li>
+<li class="section"><a href="extensions.html#extensions-footnotes-parted"><span class="label">37.6.2. </span>A note that is too long for its page</a></li>
+<li class="section"><a href="extensions.html#extensions-footnotes-moved"><span class="label">37.6.3. </span>A line that has no room for its note</a></li>
+<li class="section"><a href="extensions.html#extensions-footnotes-separator"><span class="label">37.6.4. </span>The rule above the notes</a></li>
+<li class="section"><a href="extensions.html#extensions-footnotes-stay"><span class="label">37.6.5. </span>Where a note is not moved</a></li>
+<li class="section"><a href="extensions.html#extensions-footnotes-others"><span class="label">37.6.6. </span>The other backends, floats, and columns</a></li>
+<li class="section"><a href="extensions.html#extensions-footnotes-zone"><span class="label">37.6.7. </span>The footnote zone of the standard</a></li>
+<li class="section"><a href="extensions.html#extensions-footnotes-end"><span class="label">37.6.8. </span>Notes behind the text</a></li>
+</ol>
+</li>
+<li class="section"><a href="extensions.html#extensions-declarations"><span class="label">37.7. </span>Declarations for characters and languages</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="language-server.html"><span class="label">Chapter 38. </span>Writing Stylesheets in an Editor</a><ol>
+<li class="section"><a href="language-server.html#language-server-what"><span class="label">38.1. </span>A program an editor talks to</a></li>
+<li class="section"><a href="language-server.html#language-server-problems"><span class="label">38.2. </span>Problems, as one types</a></li>
+<li class="section"><a href="language-server.html#language-server-traps"><span class="label">38.3. </span>Traps</a><ol>
+<li class="section"><a href="language-server.html#language-server-traps-markup"><span class="label">38.3.1. </span>Markup where none was meant</a></li>
+<li class="section"><a href="language-server.html#language-server-traps-late"><span class="label">38.3.2. </span>Mistakes that show elsewhere</a></li>
+<li class="section"><a href="language-server.html#language-server-traps-beyond"><span class="label">38.3.3. </span>Beyond the standard</a></li>
+</ol>
+</li>
+<li class="section"><a href="language-server.html#language-server-fixes"><span class="label">38.4. </span>Fixes</a></li>
+<li class="section"><a href="language-server.html#language-server-completion"><span class="label">38.5. </span>What can be written here</a></li>
+<li class="section"><a href="language-server.html#language-server-hover"><span class="label">38.6. </span>What a name is</a></li>
+<li class="section"><a href="language-server.html#language-server-navigation"><span class="label">38.7. </span>From a name to its places</a></li>
+<li class="section"><a href="language-server.html#language-server-rename"><span class="label">38.8. </span>Renaming</a></li>
+<li class="section"><a href="language-server.html#language-server-indent"><span class="label">38.9. </span>Indentation</a></li>
+<li class="section"><a href="language-server.html#language-server-document"><span class="label">38.10. </span>Telling the server about the document</a></li>
+<li class="section"><a href="language-server.html#language-server-editors"><span class="label">38.11. </span>Setting up an editor</a></li>
+<li class="section"><a href="language-server.html#language-server-limits"><span class="label">38.12. </span>What it does not do</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="browser.html"><span class="label">Chapter 39. </span>The Engine in a Web Page</a><ol>
+<li class="section"><a href="browser.html#browser-how"><span class="label">39.1. </span>How a program gets into a page</a></li>
+<li class="section"><a href="browser.html#browser-pages"><span class="label">39.2. </span>The two pages</a><ol>
+<li class="section"><a href="browser.html#browser-pages-parser"><span class="label">39.2.1. </span>The parser's page</a></li>
+<li class="section"><a href="browser.html#browser-pages-engine"><span class="label">39.2.2. </span>The engine's page</a></li>
+<li class="section"><a href="browser.html#browser-pages-serving"><span class="label">39.2.3. </span>Building and serving them</a></li>
+</ol>
+</li>
+<li class="section"><a href="browser.html#browser-program"><span class="label">39.3. </span>A program, run once</a></li>
+<li class="section"><a href="browser.html#browser-engine"><span class="label">39.4. </span>A library, run again and again</a></li>
+<li class="section"><a href="browser.html#browser-session"><span class="label">39.5. </span>A session: a document that is edited</a><ol>
+<li class="section"><a href="browser.html#browser-session-pages"><span class="label">39.5.1. </span>The pages one by one</a></li>
+<li class="section"><a href="browser.html#browser-session-key"><span class="label">39.5.2. </span>A key</a></li>
+<li class="section"><a href="browser.html#browser-session-provisional"><span class="label">39.5.3. </span>What is provisional</a></li>
+<li class="section"><a href="browser.html#browser-session-change"><span class="label">39.5.4. </span>More than text</a></li>
+</ol>
+</li>
+<li class="section"><a href="browser.html#browser-drawing"><span class="label">39.6. </span>Drawing the pages</a></li>
+<li class="section"><a href="browser.html#browser-server"><span class="label">39.7. </span>The language server in a page</a></li>
+<li class="section"><a href="browser.html#browser-limits"><span class="label">39.8. </span>What to know before building on it</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="appendix"><a href="appendix-procedures.html"><span class="label">Appendix A. </span>The Procedures of the Expression Language</a><ol>
+<li class="section"><a href="appendix-procedures.html#appendix-procedures-forms"><span class="label">A.1. </span>Forms</a></li>
+<li class="section"><a href="appendix-procedures.html#appendix-procedures-list"><span class="label">A.2. </span>Procedures</a></li>
+<li class="section"><a href="appendix-procedures.html#appendix-procedures-families"><span class="label">A.3. </span>Procedures that come in families</a></li>
+<li class="section"><a href="appendix-procedures.html#appendix-procedures-external"><span class="label">A.4. </span>Procedures by public identifier</a></li>
+<li class="section"><a href="appendix-procedures.html#appendix-procedures-data"><span class="label">A.5. </span>Units and named characters</a></li>
+<li class="section"><a href="appendix-procedures.html#appendix-procedures-made"><span class="label">A.6. </span>How this appendix is made</a></li>
+</ol>
+</li>
+<li class="appendix"><a href="appendix-flow-objects.html"><span class="label">Appendix B. </span>Flow Object Classes and Characteristics</a><ol>
+<li class="section"><a href="appendix-flow-objects.html#appendix-flow-objects-classes"><span class="label">B.1. </span>The classes</a></li>
+<li class="section"><a href="appendix-flow-objects.html#appendix-flow-objects-own"><span class="label">B.2. </span>Characteristics that are not inherited</a></li>
+<li class="section"><a href="appendix-flow-objects.html#appendix-flow-objects-inherited"><span class="label">B.3. </span>Inherited characteristics</a></li>
+<li class="section"><a href="appendix-flow-objects.html#appendix-flow-objects-extensions"><span class="label">B.4. </span>Classes and characteristics beyond the standard</a></li>
+<li class="section"><a href="appendix-flow-objects.html#appendix-flow-objects-symbols"><span class="label">B.5. </span>Symbols</a></li>
+</ol>
+</li>
+<li class="appendix"><a href="appendix-messages.html"><span class="label">Appendix C. </span>Messages</a><ol>
+<li class="section"><a href="appendix-messages.html#appendix-messages-form"><span class="label">C.1. </span>The form of a message</a></li>
+<li class="section"><a href="appendix-messages.html#appendix-messages-document"><span class="label">C.2. </span>The parser, about the document</a></li>
+<li class="section"><a href="appendix-messages.html#appendix-messages-sheet"><span class="label">C.3. </span>The parser, about the stylesheet</a></li>
+<li class="section"><a href="appendix-messages.html#appendix-messages-load"><span class="label">C.4. </span>The engine, reading a stylesheet</a></li>
+<li class="section"><a href="appendix-messages.html#appendix-messages-run"><span class="label">C.5. </span>The engine, processing a document</a></li>
+<li class="section"><a href="appendix-messages.html#appendix-messages-backends"><span class="label">C.6. </span>The backends and the program</a></li>
+</ol>
+</li>
+<li class="appendix"><a href="appendix-building.html"><span class="label">Appendix D. </span>Installing, Building and Testing dazzle</a><ol>
+<li class="section"><a href="appendix-building.html#appendix-building-install"><span class="label">D.1. </span>Installing without a checkout</a><ol>
+<li class="section"><a href="appendix-building.html#appendix-building-install-release"><span class="label">D.1.1. </span>What a release holds</a></li>
+<li class="section"><a href="appendix-building.html#appendix-building-install-script"><span class="label">D.1.2. </span>The two scripts</a></li>
+<li class="section"><a href="appendix-building.html#appendix-building-install-tried"><span class="label">D.1.3. </span>The script, tried without a release</a></li>
+<li class="section"><a href="appendix-building.html#appendix-building-install-checksum"><span class="label">D.1.4. </span>An archive fetched by hand</a></li>
+<li class="section"><a href="appendix-building.html#appendix-building-install-unsigned"><span class="label">D.1.5. </span>Programs that nobody signed</a></li>
+<li class="section"><a href="appendix-building.html#appendix-building-install-scaly"><span class="label">D.1.6. </span>With the Scaly tools</a></li>
+</ol>
+</li>
+<li class="section"><a href="appendix-building.html#appendix-building-need"><span class="label">D.2. </span>What is needed to build</a></li>
+<li class="section"><a href="appendix-building.html#appendix-building-programs"><span class="label">D.3. </span>The three programs</a></li>
+<li class="section"><a href="appendix-building.html#appendix-building-web"><span class="label">D.4. </span>The modules for a web page</a></li>
+<li class="section"><a href="appendix-building.html#appendix-building-editor"><span class="label">D.5. </span>The extension for an editor</a></li>
+<li class="section"><a href="appendix-building.html#appendix-building-release"><span class="label">D.6. </span>How a release is made</a><ol>
+<li class="section"><a href="appendix-building.html#appendix-building-release-proof"><span class="label">D.6.1. </span>The proof</a></li>
+</ol>
+</li>
+<li class="section"><a href="appendix-building.html#appendix-building-tests"><span class="label">D.7. </span>The suites</a></li>
+<li class="section"><a href="appendix-building.html#appendix-building-examples"><span class="label">D.8. </span>The examples of this book</a><ol>
+<li class="section"><a href="appendix-building.html#appendix-building-examples-directory"><span class="label">D.8.1. </span>A directory</a></li>
+<li class="section"><a href="appendix-building.html#appendix-building-examples-chapters"><span class="label">D.8.2. </span>From the examples to the chapters</a></li>
+<li class="section"><a href="appendix-building.html#appendix-building-book"><span class="label">D.8.3. </span>Setting the book</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="appendix"><a href="appendix-heritage.html"><span class="label">Appendix E. </span>From Jade to dazzle</a><ol>
+<li class="section"><a href="appendix-heritage.html#appendix-heritage-line"><span class="label">E.1. </span>The line of descent</a></li>
+<li class="section"><a href="appendix-heritage.html#appendix-heritage-same"><span class="label">E.2. </span>What a user of OpenJade finds the same</a></li>
+<li class="section"><a href="appendix-heritage.html#appendix-heritage-different"><span class="label">E.3. </span>What is different</a></li>
+<li class="section"><a href="appendix-heritage.html#appendix-heritage-licence"><span class="label">E.4. </span>The licence</a></li>
+</ol>
+</li>
+<li class="index"><a href="index-index.html">Index</a></li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><span class="prev"></span><a rel="next" class="next" href="tutorial.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part I. A Tutorial</span></a></nav>
+</footer>
+</body>
+</html>

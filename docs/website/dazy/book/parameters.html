@@ -1,0 +1,2982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 15. The Parameters of the Stylesheets – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-docbook.html" title="Part II. Setting DocBook">
+<link rel="prev" href="pages.html" title="Chapter 14. How a Page Is Made">
+<link rel="next" href="adapting.html" title="Chapter 16. A Stylesheet of Your Own">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-docbook.html">Part II. Setting DocBook</a></li><li><span aria-current="page">Chapter 15. The Parameters of the Stylesheets</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="pages.html" title="Chapter 14. How a Page Is Made"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-docbook.html" title="Part II. Setting DocBook"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="adapting.html" title="Chapter 16. A Stylesheet of Your Own"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="parameters" class="chapter">
+<h1 class="title"><span class="label">Chapter 15. </span>The Parameters of the Stylesheets</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="parameters.html#parameters-guide"><span class="label">15.1. </span>A Guide to Try Them On</a></li>
+<li class="section"><a href="parameters.html#parameters-where"><span class="label">15.2. </span>Where a Parameter Is Set</a><ol>
+<li class="section"><a href="parameters.html#parameters-once"><span class="label">15.2.1. </span>For One Run</a></li>
+</ol>
+</li>
+<li class="section"><a href="parameters.html#parameters-list"><span class="label">15.3. </span>The Parameters</a><ol>
+<li class="section"><a href="parameters.html#param-pages"><span class="label">15.3.1. </span>Pages</a></li>
+<li class="section"><a href="parameters.html#param-type"><span class="label">15.3.2. </span>Type</a></li>
+<li class="section"><a href="parameters.html#param-spacing-and-indents"><span class="label">15.3.3. </span>Spacing and Indents</a></li>
+<li class="section"><a href="parameters.html#param-headings-and-titles"><span class="label">15.3.4. </span>Headings and Titles</a></li>
+<li class="section"><a href="parameters.html#param-labels-and-numbers"><span class="label">15.3.5. </span>Labels and Numbers</a></li>
+<li class="section"><a href="parameters.html#param-title-pages"><span class="label">15.3.6. </span>Title Pages</a></li>
+<li class="section"><a href="parameters.html#param-contents-and-lists-of-titles"><span class="label">15.3.7. </span>Contents and Lists of Titles</a></li>
+<li class="section"><a href="parameters.html#param-formal-objects"><span class="label">15.3.8. </span>Formal Objects</a></li>
+<li class="section"><a href="parameters.html#param-lists"><span class="label">15.3.9. </span>Lists</a></li>
+<li class="section"><a href="parameters.html#param-listings"><span class="label">15.3.10. </span>Listings</a></li>
+<li class="section"><a href="parameters.html#param-synopses-and-reference-pages"><span class="label">15.3.11. </span>Synopses and Reference Pages</a></li>
+<li class="section"><a href="parameters.html#param-bibliographies-and-glossaries"><span class="label">15.3.12. </span>Bibliographies and Glossaries</a></li>
+<li class="section"><a href="parameters.html#param-links"><span class="label">15.3.13. </span>Links</a></li>
+<li class="section"><a href="parameters.html#param-language"><span class="label">15.3.14. </span>Language</a></li>
+<li class="section"><a href="parameters.html#param-pictures"><span class="label">15.3.15. </span>Pictures</a></li>
+<li class="section"><a href="parameters.html#param-what-stays-together"><span class="label">15.3.16. </span>What Stays Together</a></li>
+<li class="section"><a href="parameters.html#param-frames-and-shades"><span class="label">15.3.17. </span>Frames and Shades</a></li>
+<li class="section"><a href="parameters.html#param-tables"><span class="label">15.3.18. </span>Tables</a></li>
+<li class="section"><a href="parameters.html#param-admonitions"><span class="label">15.3.19. </span>Admonitions</a></li>
+<li class="section"><a href="parameters.html#param-what-is-in-a-document-for-whoever-writes-it"><span class="label">15.3.20. </span>What Is in a Document for Whoever Writes It</a></li>
+</ol>
+</li>
+<li class="section"><a href="parameters.html#parameters-shown"><span class="label">15.4. </span>What Is Shown While You Write</a><ol>
+<li class="section"><a href="parameters.html#parameters-hidden"><span class="label">15.4.1. </span>What a Switch Hides Is Still in the Document</a></li>
+</ol>
+</li>
+<li class="section"><a href="parameters.html#parameters-numbers"><span class="label">15.5. </span>How the Pages Are Numbered</a></li>
+<li class="section"><a href="parameters.html#parameters-together"><span class="label">15.6. </span>What Stays on One Page</a><ol>
+<li class="section"><a href="parameters.html#parameters-numbered"><span class="label">15.6.1. </span>A Listing Longer Than a Page</a></li>
+<li class="section"><a href="parameters.html#parameters-wrapped"><span class="label">15.6.2. </span>A Line Longer Than the Text Is Wide</a></li>
+</ol>
+</li>
+<li class="section"><a href="parameters.html#parameters-frames"><span class="label">15.7. </span>A Shade and Frames</a></li>
+<li class="section"><a href="parameters.html#parameters-columns"><span class="label">15.8. </span>Text in Columns</a></li>
+<li class="section"><a href="parameters.html#parameters-index"><span class="label">15.9. </span>An Index</a><ol>
+<li class="section"><a href="parameters.html#parameters-index-columns"><span class="label">15.9.1. </span>Its Columns, and a Page Said Once</a></li>
+</ol>
+</li>
+<li class="section"><a href="parameters.html#parameters-footnotes"><span class="label">15.10. </span>Footnotes</a></li>
+<li class="section"><a href="parameters.html#parameters-hyphenation"><span class="label">15.11. </span>Words Parted at the End of a Line</a></li>
+<li class="section"><a href="parameters.html#parameters-179"><span class="label">15.12. </span>For Those Who Know the DocBook DSSSL Stylesheets</a></li>
+</ol>
+</nav>
+<p class="para"><span id="parameters-indexterm-1" class="indexterm"></span>Most of what a publisher wants to change about the look of a
+    DocBook book is a parameter of the stylesheets: the size of the paper
+    and the margins, the fonts and their sizes, whether sections are
+    numbered, what the table of contents lists. The dazy stylesheets for
+    DocBook keep all of these in one file, <code class="filename">param.dsl</code>,
+    each a name with a value. This chapter shows where a parameter is
+    changed, lists every one of them as that file has it, and then goes
+    through what a book is most often asked for: what is shown while it
+    is written, how its pages are numbered, what stays on one page, shades
+    and frames, text in columns, the index, the footnotes, and words
+    parted at the end of a line.</p>
+<p class="para">The list in this chapter and the lines of output are not typed
+    into the book. The list is taken from <code class="filename">param.dsl</code>
+    when the chapter is made, and every output is what an example gave
+    when it was last run (<code class="filename">book/examples/14-parameters</code>
+    in the repository); the examples are run again with the editor's
+    tests and say so when a default has become another. A line of output
+    that is longer than the page is wide goes on in the next line,
+    further in. A page is named in these outputs by the number it prints
+    at its foot, not by its place in the book.</p>
+<section id="parameters-guide" class="section">
+<h2 class="title"><span class="label">15.1. </span>A Guide to Try Them On</h2>
+<p class="para"><span id="parameters-guide-indexterm-1" class="indexterm"></span>The examples of this chapter and the next set one small book, a
+      harbour guide of one chapter. It has a little of everything a
+      parameter is seen on: a footnote, a remark, an index term, an
+      annotation, a reference, a link, a figure, a section, a listing, a
+      note and two sidebars.</p>
+<pre class="programlisting">
+<code>&#60;?xml version="1.0" encoding="UTF-8"?&#62;
+&#60;!DOCTYPE book PUBLIC "-//dazy//DTD DocBook V5.2.1-Based Variant dazy V1.0//EN"
+  "docbook/dazy.dtd"&#62;
+&#60;book xml:id="guide" xml:lang="en"&#62;
+&#60;title&#62;The Harbour Guide&#60;/title&#62;
+&#60;chapter xml:id="tides"&#62;
+&#60;title&#62;Tides&#60;/title&#62;
+&#60;para xml:id="twice"&#62;The tide&#60;indexterm&#62;&#60;primary&#62;tides&#60;/primary&#62;&#60;/indexterm&#62;
+comes in twice a day&#60;footnote&#62;&#60;para&#62;Nearly: a tidal day has 24 hours and
+50 minutes.&#60;/para&#62;&#60;/footnote&#62; and goes out again &#60;remark&#62;check the
+hours&#60;/remark&#62;. The plan is &#60;xref linkend="plan"/&#62;; the harbour office is
+at &#60;link xlink:href="https://harbour.example/office"&#62;the quay&#60;/link&#62;.&#60;/para&#62;
+&#60;annotation annotates="twice"&#62;&#60;para&#62;Say where the hours are
+from.&#60;/para&#62;&#60;/annotation&#62;
+&#60;figure xml:id="plan"&#62;
+&#60;title&#62;The harbour at low water&#60;/title&#62;
+&#60;mediaobject&#62;&#60;imageobject&#62;&#60;imagedata fileref="plan.svg"/&#62;&#60;/imageobject&#62;
+&#60;/mediaobject&#62;
+&#60;/figure&#62;
+&#60;section xml:id="tables"&#62;
+&#60;title&#62;Tide Tables&#60;/title&#62;
+&#60;para&#62;A table is read with &#60;command&#62;tides&#60;/command&#62;:&#60;/para&#62;
+&#60;programlisting&#62;tides --port west --days 2&#60;/programlisting&#62;
+&#60;note&#62;&#60;para&#62;The west port falls dry at low water.&#60;/para&#62;&#60;/note&#62;
+&#60;sidebar role="log"&#62;&#60;para&#62;12 March: high water at 06:12, low water at
+12:31.&#60;/para&#62;&#60;/sidebar&#62;
+&#60;sidebar&#62;&#60;para&#62;The east port is closed in winter.&#60;/para&#62;&#60;/sidebar&#62;
+&#60;/section&#62;
+&#60;/chapter&#62;
+&#60;/book&#62;</code></pre>
+<p class="para">Its directory holds, beside <code class="filename">guide.xml</code> and
+      the picture, a copy of the outfit for DocBook in
+      <code class="filename">docbook/</code> (<a class="xref" href="outfit.html">Chapter 13</a>): the
+      document type the guide names in its second line, and the
+      stylesheets in <code class="filename">docbook/dsssl/</code>, with
+      <code class="filename">dazy.dsl</code> as the main file. Set by that file
+      as it is, the pages say this of themselves:</p>
+<pre class="screen">
+set by docbook/dsssl/dazy.dsl: status 0, the engine said nothing
+the paper: 210 x 297 mm
+the text begins 25 mm from the left edge and is 160 mm wide; the heading of
+    the chapter 25 mm from the top
+the text: 10.5 pt in Times-Roman, its lines 13.65 pt apart
+the heading of the chapter: "Chapter 1. Tides", 19.35 pt in Helvetica-Bold
+the heading of the section: "1.1. Tide Tables", 15.15 pt
+the title of the figure: "Figure 1.1. The harbour at low water"
+the listing: 9.45 pt in Courier
+the reference to the figure: "Figure 1.1" in #00408c
+the pages: 3, numbered i, ii, 1
+a line of the contents: "Chapter 1. Tides ... 1"
+a line of the contents: "1.1. Tide Tables ... 1"</pre>
+<p class="para"><span id="parameters-guide-indexterm-2" class="indexterm"></span>Those are the defaults in short: A4 with margins of 25
+      millimetres, a text of 10.5 points with its lines 1.3 sizes apart,
+      chapters called <span class="quote">“Chapter”</span> and numbered, sections
+      numbered through their chapter, figures too, references in a dark
+      blue. The pages before the first chapter are numbered i, ii; the
+      chapter begins on the third page of the book, which prints 1 (<a class="xref" href="parameters.html#parameters-numbers">Section 15.5</a>).</p>
+<aside class="note" role="note">
+<p class="title">Note</p>
+<p class="para">The faces named in these outputs, Times-Roman, Helvetica-Bold
+        and Courier, are the standard faces of a PDF, which the examples
+        are set with so that they give the same numbers on every machine.
+        The application sets with the fonts of your machine that the
+        parameters name (<a class="xref" href="files.html#files-fonts">Section 10.5.1</a>).</p>
+</aside>
+</section>
+<section id="parameters-where" class="section">
+<h2 class="title"><span class="label">15.2. </span>Where a Parameter Is Set</h2>
+<p class="para"><span id="parameters-where-indexterm-1" class="indexterm"></span>A parameter is never changed in <code class="filename">param.dsl</code>.
+      That file is the outfit's, and a copy of the outfit that was
+      changed takes no newer one (<a class="xref" href="outfit.html#outfit-changed">Section 13.4</a>). It is changed in a stylesheet of your own
+      that uses the dazy stylesheets and says again what it wants
+      otherwise. Such a stylesheet can be very small. This is
+      <code class="filename">house.dsl</code>, beside the guide:</p>
+<pre class="programlisting">
+<code>&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" [
+&#60;!ENTITY dazy.dsl SYSTEM "docbook/dsssl/dazy.dsl" CDATA DSSSL&#62;
+]&#62;
+&#60;style-sheet&#62;
+&#60;style-specification use="dazy"&#62;
+&#60;style-specification-body&#62;
+
+;; A smaller book: A5, narrower margins, a smaller text.
+(define %paper-type% "A5")
+(define %left-margin% 18mm)
+(define %right-margin% 18mm)
+(define %bf-size% 9.5pt)
+
+;; "1 Tides" for "Chapter 1. Tides"; sections without numbers.
+(define %component-label-with-name% #f)
+(define %label-title-sep% " ")
+(define %section-autolabel% #f)
+
+;; Links in the colour of the text.
+(define %link-color-rgb% #f)
+
+&#60;/style-specification-body&#62;
+&#60;/style-specification&#62;
+&#60;external-specification id="dazy" document="dazy.dsl"&#62;
+&#60;/style-sheet&#62;</code></pre>
+<p class="para">The first six lines and the last four are always the same.
+      They name the main file of the dazy stylesheets, say that this
+      stylesheet uses its specification, and say where that
+      specification is. Between them stands what is yours: here nine
+      parameters, each defined again with
+      <code class="code">(define <var class="replaceable">name</var> <var class="replaceable">value</var>)</code>.
+      A line that begins with a semicolon is a comment.</p>
+<p class="para">The directory is then set with <code class="filename">house.dsl</code>
+      and no longer with <code class="filename">docbook/dsssl/dazy.dsl</code>: it is the
+      stylesheet the directory names in its settings (<a class="xref" href="start.html#start-settings">Section 2.7</a>), or the one you choose when the
+      application asks. The same guide now says:</p>
+<pre class="screen">
+set by house.dsl: status 0, the engine said nothing
+the paper: 148 x 210 mm
+the text begins 18 mm from the left edge and is 112 mm wide; the heading of
+    the chapter 25 mm from the top
+the text: 9.5 pt in Times-Roman, its lines 12.35 pt apart
+the heading of the chapter: "1 Tides", 17.5 pt in Helvetica-Bold
+the heading of the section: "Tide Tables", 13.71 pt
+the title of the figure: "Figure 1.1 The harbour at low water"
+the listing: 8.55 pt in Courier
+the reference to the figure: "Figure 1.1" in #000000
+the pages: 3, numbered i, ii, 1
+a line of the contents: "1 Tides ... 1"
+a line of the contents: "Tide Tables ... 1"</pre>
+<p class="para">Three things are worth seeing in that output.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A parameter that is computed from another follows it.
+          <code class="filename">house.dsl</code> names the paper and two margins;
+          the width of the text, which <code class="filename">param.dsl</code>
+          computes from the paper and the margins, is 112 millimetres
+          without having been mentioned. The same holds for the size of
+          the text: the headings, the listing and the distance of the
+          lines are all given in sizes of the text and became smaller
+          with it.</p>
+</li>
+<li class="listitem"><p class="para">A length is written with its unit and without a space:
+          <code class="code">18mm</code>, <code class="code">9.5pt</code>, <code class="code">2em</code>,
+          <code class="code">8.5in</code>. A name of a font or of a paper is a string
+          between double quotes. <code class="code">#t</code> is yes and
+          <code class="code">#f</code> is no. A word with a quote before it, as
+          <code class="code">'start</code>, is one of a few fixed values.</p>
+</li>
+<li class="listitem"><p class="para"><span id="parameters-where-indexterm-2" class="indexterm"></span>The engine says nothing about a parameter it does not know.
+          A name written wrong, <code class="code">%bf-sise%</code>, is simply a name
+          of your own that nothing uses, and the pages stay as they
+          were. The stylesheet beside its pages says so where it shows
+          the file (<a class="xref" href="adapting.html#adapting-pages">Section 16.4</a>).</p>
+</li>
+</ul>
+</div>
+<section id="parameters-once" class="section">
+<h3 class="title"><span class="label">15.2.1. </span>For One Run</h3>
+<p class="para"><span id="parameters-once-indexterm-1" class="indexterm"></span><span id="parameters-once-indexterm-2" class="indexterm"></span>Where the engine is run from a command line, to write a PDF
+        in a script, a parameter can be given for that one run with
+        <code class="option">-V</code> and the definition. Run on the guide with
+        nothing given, with another paper, for printing on both sides,
+        and with two definitions:</p>
+<pre class="screen">
+(nothing given): 210 x 297 mm, the text 10.5 pt, the number of page 1 104.2 mm
+    from the left edge
+-V (define %paper-type% "A5"): 148 x 210 mm, the text 10.5 pt, the number of
+    page 1 73.2 mm from the left edge
+-V (define %two-side% #t): 210 x 297 mm, the text 10.5 pt, the number of page
+    1 183.3 mm from the left edge
+-V (define %paper-type% "A5") -V (define %bf-size% 9pt): 148 x 210 mm, the
+    text 9 pt, the number of page 1 73.3 mm from the left edge</pre>
+<p class="para">The page number moves to the outer edge of a right-hand page
+        when the book is printed on both sides. The application has one
+        such switch for one sitting, the one that shows the index terms
+        where they stand (<a class="xref" href="indexing.html#indexing-shown">Section 11.3</a>). For
+        everything else its pages are set with the stylesheet of the
+        directory and nothing beside it.</p>
+</section>
+</section>
+<section id="parameters-list" class="section">
+<h2 class="title"><span class="label">15.3. </span>The Parameters</h2>
+<p class="para"><span id="ix.paramlist" class="indexterm"></span><span id="parameters-list-indexterm-2" class="indexterm"></span><span id="parameters-list-indexterm-3" class="indexterm"></span><span id="parameters-list-indexterm-4" class="indexterm"></span><span id="parameters-list-indexterm-5" class="indexterm"></span><span id="parameters-list-indexterm-6" class="indexterm"></span><span id="parameters-list-indexterm-7" class="indexterm"></span><span id="parameters-list-indexterm-8" class="indexterm"></span><span id="parameters-list-indexterm-9" class="indexterm"></span><span id="parameters-list-indexterm-10" class="indexterm"></span><span id="parameters-list-indexterm-11" class="indexterm"></span><span id="parameters-list-indexterm-12" class="indexterm"></span><span id="parameters-list-indexterm-13" class="indexterm"></span><span id="parameters-list-indexterm-14" class="indexterm"></span><span id="parameters-list-indexterm-15" class="indexterm"></span><span id="parameters-list-indexterm-16" class="indexterm"></span><span id="parameters-list-indexterm-17" class="indexterm"></span><span id="parameters-list-indexterm-18" class="indexterm"></span><span id="parameters-list-indexterm-19" class="indexterm"></span><span id="parameters-list-indexterm-20" class="indexterm"></span><span id="parameters-list-indexterm-21" class="indexterm"></span><span id="parameters-list-indexterm-22" class="indexterm"></span><span id="parameters-list-indexterm-23" class="indexterm"></span>What follows is <code class="filename">param.dsl</code> itself, group by
+      group: the name of a parameter, what the file says of it, and the
+      line that defines it, with its default. To change one, copy its
+      line into your own stylesheet and give it another value.</p>
+<p class="para">The list is whole. An example reads
+      <code class="filename">param.dsl</code> where the stylesheets lie and this
+      chapter as it was made, and says how many parameters the file
+      defines and whether each has its entry here:</p>
+<pre class="screen">
+param.dsl defines 185 parameters in 20 groups; the chapter lists 185 in 20
+    sections
+defined and not in the chapter: none
+in the chapter and not defined: none
+in the chapter without an index term of its name: none
+defined twice: none
+definitions the chapter does not print as the file has them: none</pre>
+<section id="param-pages" class="section">
+<h3 class="title"><span class="label">15.3.1. </span>Pages</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%paper-type%</code><span id="param-pages-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The paper, by its name: "A3" "A4" "A5" "A6" "B5"
+            "USletter" "USlegal" "USlandscape" "A4landscape".</p>
+<pre class="programlisting">
+<code>(define %paper-type% "A4")</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%page-width%</code><span id="param-pages-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The width of the paper; it follows from the paper's
+            name.</p>
+<pre class="programlisting">
+<code>(define %page-width%
+  (case %paper-type%
+    (("A3") 297mm) (("A4") 210mm) (("A5") 148mm) (("A6") 105mm)
+    (("B5") 176mm) (("USletter") 8.5in) (("USlegal") 8.5in)
+    (("USlandscape") 11in) (("A4landscape") 297mm)
+    (else 210mm)))</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%page-height%</code><span id="param-pages-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The height of the paper; it follows from the paper's
+            name.</p>
+<pre class="programlisting">
+<code>(define %page-height%
+  (case %paper-type%
+    (("A3") 420mm) (("A4") 297mm) (("A5") 210mm) (("A6") 148mm)
+    (("B5") 250mm) (("USletter") 11in) (("USlegal") 14in)
+    (("USlandscape") 8.5in) (("A4landscape") 210mm)
+    (else 297mm)))</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%left-margin%</code><span id="param-pages-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The margin at the left of a page.</p>
+<pre class="programlisting">
+<code>(define %left-margin% 25mm)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%right-margin%</code><span id="param-pages-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The margin at the right of a page.</p>
+<pre class="programlisting">
+<code>(define %right-margin% 25mm)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%top-margin%</code><span id="param-pages-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The margin over the text.</p>
+<pre class="programlisting">
+<code>(define %top-margin% 25mm)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%bottom-margin%</code><span id="param-pages-indexterm-7" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The margin under the text.</p>
+<pre class="programlisting">
+<code>(define %bottom-margin% 28mm)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%header-margin%</code><span id="param-pages-indexterm-8" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How far the head of a page stands from the paper's
+            upper edge.</p>
+<pre class="programlisting">
+<code>(define %header-margin% 14mm)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%footer-margin%</code><span id="param-pages-indexterm-9" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How far the foot of a page stands from the paper's
+            lower edge.</p>
+<pre class="programlisting">
+<code>(define %footer-margin% 14mm)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%text-width%</code><span id="param-pages-indexterm-10" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How wide the text is: the paper less the two
+            margins.</p>
+<pre class="programlisting">
+<code>(define %text-width% (- %page-width% (+ %left-margin% %right-margin%)))</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%two-side%</code><span id="param-pages-indexterm-11" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is the book printed on both sides of the paper? Then
+            the head and the number of a page stand at its outer
+            edge. (The margins are the same on both sides.)</p>
+<pre class="programlisting">
+<code>(define %two-side% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%component-pages%</code><span id="param-pages-indexterm-12" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Has every chapter, appendix, preface its own pages?
+            <code class="code">#f</code>: the body of a book is one flow, a
+            chapter beginning where the one before it ends, and
+            the head of a page is the book's title.</p>
+<pre class="programlisting">
+<code>(define %component-pages% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%page-numbers-begin-with-text%</code><span id="param-pages-indexterm-13" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Do the pages of the text begin at 1, behind the
+            pages before it that are numbered i, ii, iii, and go
+            on from chapter to chapter? <code class="code">#f</code>: every
+            page has the number of its place in the book (5
+            behind iv) – for an engine that does not go on
+            counting behind a sequence that began anew.</p>
+<pre class="programlisting">
+<code>(define %page-numbers-begin-with-text% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%page-number-restart%</code><span id="param-pages-indexterm-14" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Do the pages of every chapter begin at 1 again? (Of
+            what is numbered 1, 2, 3: a preface goes on behind
+            the pages before it.)</p>
+<pre class="programlisting">
+<code>(define %page-number-restart% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%article-page-number-restart%</code><span id="param-pages-indexterm-15" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Do the pages of every article of a book begin at 1
+            again?</p>
+<pre class="programlisting">
+<code>(define %article-page-number-restart% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%page-n-columns%</code><span id="param-pages-indexterm-16" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How many columns the text of a page has.</p>
+<pre class="programlisting">
+<code>(define %page-n-columns% 1)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%titlepage-n-columns%</code><span id="param-pages-indexterm-17" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How many columns a title page has.</p>
+<pre class="programlisting">
+<code>(define %titlepage-n-columns% 1)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%page-column-sep%</code><span id="param-pages-indexterm-18" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The room between two columns.</p>
+<pre class="programlisting">
+<code>(define %page-column-sep% 0.5in)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%page-balance-columns?%</code><span id="param-pages-indexterm-19" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Are the columns of the last page of a chapter of one
+            height? (An index has its own:
+            <code class="code">%index-balance-columns%</code>.)</p>
+<pre class="programlisting">
+<code>(define %page-balance-columns?% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%chap-app-running-heads%</code><span id="param-pages-indexterm-20" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is the title of the chapter at the head of its
+            pages, from the second on?</p>
+<pre class="programlisting">
+<code>(define %chap-app-running-heads% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%chap-app-running-head-autolabel%</code><span id="param-pages-indexterm-21" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Does that head say the chapter's number before its
+            title ("Chapter 3. Tides")?</p>
+<pre class="programlisting">
+<code>(define %chap-app-running-head-autolabel% #t)</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="param-type" class="section">
+<h3 class="title"><span class="label">15.3.2. </span>Type</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%body-font-family%</code><span id="param-type-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The family of the text.</p>
+<pre class="programlisting">
+<code>(define %body-font-family% "Times New Roman")</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%title-font-family%</code><span id="param-type-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The family of headings and titles.</p>
+<pre class="programlisting">
+<code>(define %title-font-family% "Helvetica")</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%mono-font-family%</code><span id="param-type-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The family of listings and of everything a computer
+            says or is told.</p>
+<pre class="programlisting">
+<code>(define %mono-font-family% "Courier New")</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%admon-font-family%</code><span id="param-type-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The family of the word over an admonition and of its
+            title.</p>
+<pre class="programlisting">
+<code>(define %admon-font-family% %title-font-family%)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%guilabel-font-family%</code><span id="param-type-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The family of what stands on a screen: labels,
+            buttons, menus.</p>
+<pre class="programlisting">
+<code>(define %guilabel-font-family% %title-font-family%)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%refentry-name-font-family%</code><span id="param-type-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The family of the names of a reference page.</p>
+<pre class="programlisting">
+<code>(define %refentry-name-font-family% %mono-font-family%)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%math-font-family%</code><span id="param-type-indexterm-7" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The family of mathematics set from MathML.</p>
+<pre class="programlisting">
+<code>(define %math-font-family% "Latin Modern Math")</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%visual-acuity%</code><span id="param-type-indexterm-8" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How good the reader's eyes are: "tiny" "normal"
+            "presbyopic" "large-type". The size of the text
+            follows from it.</p>
+<pre class="programlisting">
+<code>(define %visual-acuity% "normal")</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%bf-size%</code><span id="param-type-indexterm-9" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The size of the text.</p>
+<pre class="programlisting">
+<code>(define %bf-size%
+  (case %visual-acuity%
+    (("tiny") 8pt)
+    (("normal") 10.5pt)
+    (("presbyopic") 12pt)
+    (("large-type") 24pt)
+    (else 10.5pt)))</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%line-spacing-factor%</code><span id="param-type-indexterm-10" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The distance from line to line, as a factor of the
+            size.</p>
+<pre class="programlisting">
+<code>(define %line-spacing-factor% 1.3)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%min-leading%</code><span id="param-type-indexterm-11" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The least room between two lines; <code class="code">#f</code>
+            for none asked.</p>
+<pre class="programlisting">
+<code>(define %min-leading% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%hsize-bump-factor%</code><span id="param-type-indexterm-12" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Each level of heading is this much larger than the
+            one under it.</p>
+<pre class="programlisting">
+<code>(define %hsize-bump-factor% 1.13)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%smaller-size-factor%</code><span id="param-type-indexterm-13" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The size of what is set smaller – an admonition, a
+            legal notice – as a factor of the text's.</p>
+<pre class="programlisting">
+<code>(define %smaller-size-factor% 0.9)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%footnote-size-factor%</code><span id="param-type-indexterm-14" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The size of a footnote, as a factor of the text's.</p>
+<pre class="programlisting">
+<code>(define %footnote-size-factor% 0.9)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%verbatim-size-factor%</code><span id="param-type-indexterm-15" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The size of a listing and of monospaced text in a
+            line, as a factor of the text around it.
+            <code class="code">#f</code>: a listing is as large as its
+            columns allow
+            (<code class="code">%verbatim-default-width%</code>).</p>
+<pre class="programlisting">
+<code>(define %verbatim-size-factor% 0.9)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%ss-size-factor%</code><span id="param-type-indexterm-16" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The size of a subscript or superscript, as a factor
+            of its line's.</p>
+<pre class="programlisting">
+<code>(define %ss-size-factor% 0.7)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%ss-shift-factor%</code><span id="param-type-indexterm-17" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How far a subscript or superscript is moved from the
+            line, as a factor of its size.</p>
+<pre class="programlisting">
+<code>(define %ss-shift-factor% 0.35)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%default-quadding%</code><span id="param-type-indexterm-18" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How the lines of a paragraph are set:
+            <code class="code">'start</code> (ragged at the right)
+            <code class="code">'justify</code> <code class="code">'center</code>
+            <code class="code">'end</code>.</p>
+<pre class="programlisting">
+<code>(define %default-quadding% 'start)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%hyphenation%</code><span id="param-type-indexterm-19" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Are words divided at the end of a line? By the
+            patterns of the language an element says (xml:lang),
+            which the engine reads from the directories named in
+            DAZZLE_HYPHENATION; a language it finds no patterns
+            for is left whole.</p>
+<pre class="programlisting">
+<code>(define %hyphenation% #f)</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="param-spacing-and-indents" class="section">
+<h3 class="title"><span class="label">15.3.3. </span>Spacing and Indents</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%para-sep%</code><span id="param-spacing-and-indents-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The room between two paragraphs.</p>
+<pre class="programlisting">
+<code>(define %para-sep% (/ %bf-size% 2))</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%block-sep%</code><span id="param-spacing-and-indents-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The room around a block: a list, a table, a figure,
+            a listing.</p>
+<pre class="programlisting">
+<code>(define %block-sep% %bf-size%)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%para-indent%</code><span id="param-spacing-and-indents-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How far the first line of a paragraph is moved in.</p>
+<pre class="programlisting">
+<code>(define %para-indent% 0pt)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%para-indent-firstpara%</code><span id="param-spacing-and-indents-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The same for a paragraph that is the first of what
+            it stands in.</p>
+<pre class="programlisting">
+<code>(define %para-indent-firstpara% 0pt)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%body-start-indent%</code><span id="param-spacing-and-indents-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How far the text stands in from the left margin
+            (headings begin at the margin).</p>
+<pre class="programlisting">
+<code>(define %body-start-indent% 0pt)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%blockquote-start-indent%</code><span id="param-spacing-and-indents-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How far a quotation stands in at the left.</p>
+<pre class="programlisting">
+<code>(define %blockquote-start-indent% 2em)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%blockquote-end-indent%</code><span id="param-spacing-and-indents-indexterm-7" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How far a quotation stands in at the right.</p>
+<pre class="programlisting">
+<code>(define %blockquote-end-indent% 2em)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%epigraph-start-indent%</code><span id="param-spacing-and-indents-indexterm-8" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How far an epigraph stands in at the left.</p>
+<pre class="programlisting">
+<code>(define %epigraph-start-indent% (* %text-width% 0.55))</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%epigraph-end-indent%</code><span id="param-spacing-and-indents-indexterm-9" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How far an epigraph stands in at the right.</p>
+<pre class="programlisting">
+<code>(define %epigraph-end-indent% 0pt)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%list-indent%</code><span id="param-spacing-and-indents-indexterm-10" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How far the text of a list item stands in from its
+            mark.</p>
+<pre class="programlisting">
+<code>(define %list-indent% 1.6em)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%term-indent%</code><span id="param-spacing-and-indents-indexterm-11" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How far what a term means stands in under the term.</p>
+<pre class="programlisting">
+<code>(define %term-indent% 2em)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%admon-indent%</code><span id="param-spacing-and-indents-indexterm-12" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How far an admonition and an annotation stand in.</p>
+<pre class="programlisting">
+<code>(define %admon-indent% 1.6em)</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="param-headings-and-titles" class="section">
+<h3 class="title"><span class="label">15.3.4. </span>Headings and Titles</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%head-before-factor%</code><span id="param-headings-and-titles-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The room over a heading, as a factor of its size.</p>
+<pre class="programlisting">
+<code>(define %head-before-factor% 0.9)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%head-after-factor%</code><span id="param-headings-and-titles-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The room under a heading, as a factor of its size.</p>
+<pre class="programlisting">
+<code>(define %head-after-factor% 0.45)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%division-title-quadding%</code><span id="param-headings-and-titles-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Where the title of a set, a book, a part stands on
+            its title page: <code class="code">'start</code>
+            <code class="code">'center</code> <code class="code">'end</code>.</p>
+<pre class="programlisting">
+<code>(define %division-title-quadding% 'center)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%division-subtitle-quadding%</code><span id="param-headings-and-titles-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Where their subtitle stands.</p>
+<pre class="programlisting">
+<code>(define %division-subtitle-quadding% 'center)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%component-title-quadding%</code><span id="param-headings-and-titles-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Where the title of a chapter, an appendix, a preface
+            stands.</p>
+<pre class="programlisting">
+<code>(define %component-title-quadding% 'start)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%component-subtitle-quadding%</code><span id="param-headings-and-titles-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Where their subtitle stands.</p>
+<pre class="programlisting">
+<code>(define %component-subtitle-quadding% 'start)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%article-title-quadding%</code><span id="param-headings-and-titles-indexterm-7" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Where the title of an article stands.</p>
+<pre class="programlisting">
+<code>(define %article-title-quadding% 'center)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%article-subtitle-quadding%</code><span id="param-headings-and-titles-indexterm-8" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Where its subtitle stands.</p>
+<pre class="programlisting">
+<code>(define %article-subtitle-quadding% 'center)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%section-title-quadding%</code><span id="param-headings-and-titles-indexterm-9" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Where the heading of a section stands.</p>
+<pre class="programlisting">
+<code>(define %section-title-quadding% 'start)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%section-subtitle-quadding%</code><span id="param-headings-and-titles-indexterm-10" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Where its subtitle stands.</p>
+<pre class="programlisting">
+<code>(define %section-subtitle-quadding% 'start)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%formal-object-title-font-weight%</code><span id="param-headings-and-titles-indexterm-11" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The weight of the title of a figure, an example, an
+            equation: <code class="code">'bold</code> <code class="code">'medium</code>.</p>
+<pre class="programlisting">
+<code>(define %formal-object-title-font-weight% 'bold)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%table-title-font-weight%</code><span id="param-headings-and-titles-indexterm-12" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The weight of the title of a table.</p>
+<pre class="programlisting">
+<code>(define %table-title-font-weight% 'bold)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%default-title-end-punct%</code><span id="param-headings-and-titles-indexterm-13" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">What stands behind a title that runs into its
+            paragraph (a formalpara) where the title does not
+            end in a punctuation mark itself.</p>
+<pre class="programlisting">
+<code>(define %default-title-end-punct% ".")</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%content-title-end-punct%</code><span id="param-headings-and-titles-indexterm-14" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The characters such a title may end in so that
+            nothing is put behind it.</p>
+<pre class="programlisting">
+<code>(define %content-title-end-punct% '(#\. #\! #\? #\:))</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="param-labels-and-numbers" class="section">
+<h3 class="title"><span class="label">15.3.5. </span>Labels and Numbers</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%chapter-autolabel%</code><span id="param-labels-and-numbers-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Have chapters and appendices their number ("Chapter
+            3", "Appendix B")?</p>
+<pre class="programlisting">
+<code>(define %chapter-autolabel% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%section-autolabel%</code><span id="param-labels-and-numbers-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Have sections their number ("3.2")?</p>
+<pre class="programlisting">
+<code>(define %section-autolabel% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%label-preface-sections%</code><span id="param-labels-and-numbers-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Are the sections of a preface numbered?</p>
+<pre class="programlisting">
+<code>(define %label-preface-sections% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%component-label-with-name%</code><span id="param-labels-and-numbers-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is the name of the thing in the label of a chapter
+            and an appendix ("Chapter 3")? <code class="code">#f</code>: the
+            number alone ("3").</p>
+<pre class="programlisting">
+<code>(define %component-label-with-name% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%label-title-sep%</code><span id="param-labels-and-numbers-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">What stands between a label and its title.</p>
+<pre class="programlisting">
+<code>(define %label-title-sep% ". ")</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%formal-number-by-component%</code><span id="param-labels-and-numbers-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Are figures, tables, examples and equations numbered
+            in their chapter ("3.2")? <code class="code">#f</code>: through
+            the document ("17").</p>
+<pre class="programlisting">
+<code>(define %formal-number-by-component% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%formal-number-sep%</code><span id="param-labels-and-numbers-indexterm-7" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">What stands between the chapter's number and the
+            figure's.</p>
+<pre class="programlisting">
+<code>(define %formal-number-sep% ".")</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%equation-autolabel%</code><span id="param-labels-and-numbers-indexterm-8" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Has an equation without a title its number at the
+            right?</p>
+<pre class="programlisting">
+<code>(define %equation-autolabel% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%footnote-number-restarts%</code><span id="param-labels-and-numbers-indexterm-9" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Do footnotes begin at 1 in every chapter?</p>
+<pre class="programlisting">
+<code>(define %footnote-number-restarts% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">bop-footnotes</code><span id="param-labels-and-numbers-indexterm-10" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Does a footnote stand at the foot of the page it is
+            called on? <code class="code">#f</code>: behind its chapter,
+            among the notes.</p>
+<pre class="programlisting">
+<code>(define bop-footnotes #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%footnote-ulinks%</code><span id="param-labels-and-numbers-indexterm-11" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is the address of a link said in a footnote, where
+            the link has a text that is not the address? (Only
+            with footnotes at the foot of the page.)</p>
+<pre class="programlisting">
+<code>(define %footnote-ulinks% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%qanda-inherit-numeration%</code><span id="param-labels-and-numbers-indexterm-12" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Has a numbered question the number of its section
+            before its own ("3.2.1")?</p>
+<pre class="programlisting">
+<code>(define %qanda-inherit-numeration% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%default-simplesect-level%</code><span id="param-labels-and-numbers-indexterm-13" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The level of heading a simplesect has where it
+            stands in no section.</p>
+<pre class="programlisting">
+<code>(define %default-simplesect-level% 4)</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="param-title-pages" class="section">
+<h3 class="title"><span class="label">15.3.6. </span>Title Pages</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%generate-set-titlepage%</code><span id="param-title-pages-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Has a set a title page?</p>
+<pre class="programlisting">
+<code>(define %generate-set-titlepage% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%generate-book-titlepage%</code><span id="param-title-pages-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Has a book a title page?</p>
+<pre class="programlisting">
+<code>(define %generate-book-titlepage% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%generate-part-titlepage%</code><span id="param-title-pages-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Has a part a title page?</p>
+<pre class="programlisting">
+<code>(define %generate-part-titlepage% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%generate-reference-titlepage%</code><span id="param-title-pages-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Has a reference a title page?</p>
+<pre class="programlisting">
+<code>(define %generate-reference-titlepage% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%generate-article-titlepage%</code><span id="param-title-pages-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Has an article its title, its authors and its
+            abstract at its head?</p>
+<pre class="programlisting">
+<code>(define %generate-article-titlepage% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%generate-article-titlepage-on-separate-page%</code><span id="param-title-pages-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Are they on a page of their own?</p>
+<pre class="programlisting">
+<code>(define %generate-article-titlepage-on-separate-page% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%generate-partintro-on-titlepage%</code><span id="param-title-pages-indexterm-7" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is the introduction of a part (partintro) on its
+            title page? <code class="code">#f</code>: on the page behind it.</p>
+<pre class="programlisting">
+<code>(define %generate-partintro-on-titlepage% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%titlepage-in-info-order%</code><span id="param-title-pages-indexterm-8" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is a title page set in the order of the document?
+            <code class="code">#f</code>: in the order of the lists of what
+            stands on it (titlepage.dsl).</p>
+<pre class="programlisting">
+<code>(define %titlepage-in-info-order% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%titlepage-shows-rest%</code><span id="param-title-pages-indexterm-9" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is what an info holds and no list of a title page
+            names set on the back of the title page?
+            <code class="code">#f</code>: only what the lists name is on a
+            page.</p>
+<pre class="programlisting">
+<code>(define %titlepage-shows-rest% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%author-othername-in-middle%</code><span id="param-title-pages-indexterm-10" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Has the middle name of a person its place between
+            the first name and the surname? <code class="code">#f</code>:
+            behind the surname.</p>
+<pre class="programlisting">
+<code>(define %author-othername-in-middle% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%honorific-punctuation%</code><span id="param-title-pages-indexterm-11" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">What stands behind an honorific ("Dr") where it has
+            no point itself.</p>
+<pre class="programlisting">
+<code>(define %honorific-punctuation% ".")</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="param-contents-and-lists-of-titles" class="section">
+<h3 class="title"><span class="label">15.3.7. </span>Contents and Lists of Titles</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%generate-set-toc%</code><span id="param-contents-and-lists-of-titles-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Has a set a table of contents?</p>
+<pre class="programlisting">
+<code>(define %generate-set-toc% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%generate-book-toc%</code><span id="param-contents-and-lists-of-titles-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Has a book a table of contents?</p>
+<pre class="programlisting">
+<code>(define %generate-book-toc% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%generate-part-toc%</code><span id="param-contents-and-lists-of-titles-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Has a part a table of contents?</p>
+<pre class="programlisting">
+<code>(define %generate-part-toc% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%generate-part-toc-on-titlepage%</code><span id="param-contents-and-lists-of-titles-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is it on the part's title page? <code class="code">#f</code>: on
+            the page behind it.</p>
+<pre class="programlisting">
+<code>(define %generate-part-toc-on-titlepage% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%generate-reference-toc%</code><span id="param-contents-and-lists-of-titles-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Has a reference a table of contents?</p>
+<pre class="programlisting">
+<code>(define %generate-reference-toc% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%generate-reference-toc-on-titlepage%</code><span id="param-contents-and-lists-of-titles-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is it on the reference's title page?</p>
+<pre class="programlisting">
+<code>(define %generate-reference-toc-on-titlepage% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%generate-article-toc%</code><span id="param-contents-and-lists-of-titles-indexterm-7" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Has an article a table of contents?</p>
+<pre class="programlisting">
+<code>(define %generate-article-toc% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%generate-article-toc-on-titlepage%</code><span id="param-contents-and-lists-of-titles-indexterm-8" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is it under the article's title? <code class="code">#f</code>: on
+            a page of its own.</p>
+<pre class="programlisting">
+<code>(define %generate-article-toc-on-titlepage% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%toc-section-depth%</code><span id="param-contents-and-lists-of-titles-indexterm-9" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How deep the sections go that have a line in the
+            contents.</p>
+<pre class="programlisting">
+<code>(define %toc-section-depth% 2)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%generate-book-lot-list%</code><span id="param-contents-and-lists-of-titles-indexterm-10" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The lists of titles a book has behind its contents:
+            names out of "figure" "table" "example" "equation",
+            in this order.</p>
+<pre class="programlisting">
+<code>(define %generate-book-lot-list% '())</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%generate-heading-level%</code><span id="param-contents-and-lists-of-titles-indexterm-11" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Are headings told to the engine with their level,
+            for the outline of the PDF?</p>
+<pre class="programlisting">
+<code>(define %generate-heading-level% #t)</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="param-formal-objects" class="section">
+<h3 class="title"><span class="label">15.3.8. </span>Formal Objects</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%figure-title-after%</code><span id="param-formal-objects-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Has a figure its title under it? <code class="code">#f</code>:
+            over it, where the document has it.</p>
+<pre class="programlisting">
+<code>(define %figure-title-after% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%table-title-after%</code><span id="param-formal-objects-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Has a table its title under it?</p>
+<pre class="programlisting">
+<code>(define %table-title-after% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%example-title-after%</code><span id="param-formal-objects-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Has an example its title under it?</p>
+<pre class="programlisting">
+<code>(define %example-title-after% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%figure-rules%</code><span id="param-formal-objects-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is there a line over and under a figure?</p>
+<pre class="programlisting">
+<code>(define %figure-rules% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%table-rules%</code><span id="param-formal-objects-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is there a line over and under a table?</p>
+<pre class="programlisting">
+<code>(define %table-rules% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%example-rules%</code><span id="param-formal-objects-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is there a line over and under an example?</p>
+<pre class="programlisting">
+<code>(define %example-rules% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%equation-rules%</code><span id="param-formal-objects-indexterm-7" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is there a line over and under an equation?</p>
+<pre class="programlisting">
+<code>(define %equation-rules% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%informalfigure-rules%</code><span id="param-formal-objects-indexterm-8" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is there a line over and under a figure without a
+            title?</p>
+<pre class="programlisting">
+<code>(define %informalfigure-rules% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%informaltable-rules%</code><span id="param-formal-objects-indexterm-9" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is there a line over and under a table without a
+            title?</p>
+<pre class="programlisting">
+<code>(define %informaltable-rules% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%informalexample-rules%</code><span id="param-formal-objects-indexterm-10" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is there a line over and under an example without a
+            title?</p>
+<pre class="programlisting">
+<code>(define %informalexample-rules% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%informalequation-rules%</code><span id="param-formal-objects-indexterm-11" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is there a line over and under an equation without a
+            title?</p>
+<pre class="programlisting">
+<code>(define %informalequation-rules% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%object-rule-thickness%</code><span id="param-formal-objects-indexterm-12" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How thick those lines are.</p>
+<pre class="programlisting">
+<code>(define %object-rule-thickness% 0.5pt)</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="param-lists" class="section">
+<h3 class="title"><span class="label">15.3.9. </span>Lists</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%simplelist-column-width%</code><span id="param-lists-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How wide the columns of a simple list set as a table
+            are; <code class="code">#f</code>: they share the width of the
+            text.</p>
+<pre class="programlisting">
+<code>(define %simplelist-column-width% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%may-format-variablelist-as-table%</code><span id="param-lists-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">May a list of terms be set as a table, the terms in
+            the first column? Then one that says how long its
+            terms are (termlength) is.</p>
+<pre class="programlisting">
+<code>(define %may-format-variablelist-as-table% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%always-format-variablelist-as-table%</code><span id="param-lists-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is every list of terms set as a table?</p>
+<pre class="programlisting">
+<code>(define %always-format-variablelist-as-table% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%default-variablelist-termlength%</code><span id="param-lists-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How wide the column of the terms is where the list
+            does not say: in characters.</p>
+<pre class="programlisting">
+<code>(define %default-variablelist-termlength% 20)</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="param-listings" class="section">
+<h3 class="title"><span class="label">15.3.10. </span>Listings</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%verbatim-default-width%</code><span id="param-listings-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The number of characters a line of a listing has
+            room for where the listing says its width, or where
+            <code class="code">%verbatim-size-factor%</code> is
+            <code class="code">#f</code>: the size is chosen so that they
+            fit.</p>
+<pre class="programlisting">
+<code>(define %verbatim-default-width% 80)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%verbatim-wrap%</code><span id="param-listings-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is a line of a listing that is longer than the text
+            is wide broken where the text ends, and goes on in
+            the next line? <code class="code">#f</code>: it runs over the
+            margin, and the listing is made to fit by its size
+            (<code class="code">%verbatim-size-factor%</code>) or its width
+            (<code class="code">%verbatim-default-width%</code>).</p>
+<pre class="programlisting">
+<code>(define %verbatim-wrap% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%verbatim-wrap-char%</code><span id="param-listings-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The sign at the end of a line of a listing that was
+            broken there: it says that the next line is the same
+            line going on. A not sign, which every font has and
+            no language of a listing writes; #\\ is what a shell
+            takes for it, #\U-21A9 an arrow that turns back (the
+            engine looks for a font that has it).
+            <code class="code">#f</code>: no sign.</p>
+<pre class="programlisting">
+<code>(define %verbatim-wrap-char% #\U-00AC)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%verbatim-wrap-indent%</code><span id="param-listings-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">What is left of a line that was broken stands in by
+            the width of so many characters of the listing.
+            <code class="code">#f</code>: it begins where the lines begin.</p>
+<pre class="programlisting">
+<code>(define %verbatim-wrap-indent% 2)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%verbatim-keep-lines%</code><span id="param-listings-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">A listing of no more lines than this stands on ONE
+            page – where the rest of a page does not hold it, it
+            begins the next, however a longer one is divided.
+            <code class="code">#f</code>: none is kept for its length;
+            <code class="code">%verbatim-min-lines%</code> says how a listing
+            is divided, and keeps the shortest whole. (The
+            larger the number, the more room is left at the feet
+            of pages.)</p>
+<pre class="programlisting">
+<code>(define %verbatim-keep-lines% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%number-programlisting-lines%</code><span id="param-listings-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Have the lines of every program listing their
+            numbers? (One listing asks for its own with
+            linenumbering="numbered".)</p>
+<pre class="programlisting">
+<code>(define %number-programlisting-lines% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%number-screen-lines%</code><span id="param-listings-indexterm-7" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Have the lines of every screen their numbers?</p>
+<pre class="programlisting">
+<code>(define %number-screen-lines% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%number-synopsis-lines%</code><span id="param-listings-indexterm-8" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Have the lines of every synopsis their numbers?</p>
+<pre class="programlisting">
+<code>(define %number-synopsis-lines% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%number-funcsynopsisinfo-lines%</code><span id="param-listings-indexterm-9" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Have the lines of every funcsynopsisinfo their
+            numbers?</p>
+<pre class="programlisting">
+<code>(define %number-funcsynopsisinfo-lines% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%number-literallayout-lines%</code><span id="param-listings-indexterm-10" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Have the lines of every literallayout their numbers?</p>
+<pre class="programlisting">
+<code>(define %number-literallayout-lines% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%number-address-lines%</code><span id="param-listings-indexterm-11" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Have the lines of every address their numbers?</p>
+<pre class="programlisting">
+<code>(define %number-address-lines% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%linenumber-mod%</code><span id="param-listings-indexterm-12" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Every how many lines a number stands (the first line
+            has one always).</p>
+<pre class="programlisting">
+<code>(define %linenumber-mod% 5)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%linenumber-length%</code><span id="param-listings-indexterm-13" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How many characters wide the numbers are.</p>
+<pre class="programlisting">
+<code>(define %linenumber-length% 3)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%linenumber-padchar%</code><span id="param-listings-indexterm-14" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">What a number is filled up with at its left.</p>
+<pre class="programlisting">
+<code>(define %linenumber-padchar% "\U-00A0;")</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">$linenumber-space$</code><span id="param-listings-indexterm-15" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">What stands between a line's number and the line.</p>
+<pre class="programlisting">
+<code>(define ($linenumber-space$) (literal "\U-00A0;"))</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%verbatim-min-lines%</code><span id="param-listings-indexterm-16" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Where a listing is divided, no fewer lines than this
+            stand at the foot of the page and at the head of the
+            next – so one of fewer than twice as many is not
+            divided at all. <code class="code">#f</code>: it is divided at
+            any line. (Of a listing that is one paragraph: one
+            with numbers or marks beside it is the row of a
+            table, divided where the page ends.)</p>
+<pre class="programlisting">
+<code>(define %verbatim-min-lines% 3)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%linenumber-max-lines%</code><span id="param-listings-indexterm-17" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">A listing of more lines than this is not numbered;
+            <code class="code">#f</code>: every one is. (The numbers are a
+            column beside the listing, a table of one row: a
+            number here is for an engine that does not divide a
+            row no page holds.)</p>
+<pre class="programlisting">
+<code>(define %linenumber-max-lines% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%indent-programlisting-lines%</code><span id="param-listings-indexterm-18" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Are the lines of every program listing moved in?
+            <code class="code">#f</code>, or a string: they are moved in by
+            as many characters as it has.</p>
+<pre class="programlisting">
+<code>(define %indent-programlisting-lines% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%indent-screen-lines%</code><span id="param-listings-indexterm-19" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Are the lines of every screen moved in?
+            <code class="code">#f</code>, or a string.</p>
+<pre class="programlisting">
+<code>(define %indent-screen-lines% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%indent-synopsis-lines%</code><span id="param-listings-indexterm-20" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Are the lines of every synopsis moved in?
+            <code class="code">#f</code>, or a string.</p>
+<pre class="programlisting">
+<code>(define %indent-synopsis-lines% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%indent-funcsynopsisinfo-lines%</code><span id="param-listings-indexterm-21" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Are the lines of every funcsynopsisinfo moved in?
+            <code class="code">#f</code>, or a string.</p>
+<pre class="programlisting">
+<code>(define %indent-funcsynopsisinfo-lines% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%indent-literallayout-lines%</code><span id="param-listings-indexterm-22" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Are the lines of every literallayout moved in?
+            <code class="code">#f</code>, or a string.</p>
+<pre class="programlisting">
+<code>(define %indent-literallayout-lines% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%indent-address-lines%</code><span id="param-listings-indexterm-23" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Are the lines of every address moved in?
+            <code class="code">#f</code>, or a string.</p>
+<pre class="programlisting">
+<code>(define %indent-address-lines% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%callout-fancy-bug%</code><span id="param-listings-indexterm-24" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is the mark of a callout a number in a filled
+            circle? <code class="code">#f</code>: the number in parentheses.
+            (The circles are characters few fonts have. The
+            marks of the areas of a listing stand in a column of
+            their own at its right, each at its line.)</p>
+<pre class="programlisting">
+<code>(define %callout-fancy-bug% #f)</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="param-synopses-and-reference-pages" class="section">
+<h3 class="title"><span class="label">15.3.11. </span>Synopses and Reference Pages</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%funcsynopsis-style%</code><span id="param-synopses-and-reference-pages-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How the synopsis of a function is written:
+            <code class="code">'ansi</code> (the parameters with their types
+            between the parentheses) or <code class="code">'kr</code> (their
+            names there, and their declarations under the line).</p>
+<pre class="programlisting">
+<code>(define %funcsynopsis-style% 'ansi)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%kr-funcsynopsis-indent%</code><span id="param-synopses-and-reference-pages-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How far those declarations are moved in.</p>
+<pre class="programlisting">
+<code>(define %kr-funcsynopsis-indent% 12pt)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%funcsynopsis-decoration%</code><span id="param-synopses-and-reference-pages-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is the name of the function bold and are the names
+            of its parameters italic?</p>
+<pre class="programlisting">
+<code>(define %funcsynopsis-decoration% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%refentry-generate-name%</code><span id="param-synopses-and-reference-pages-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Has the line of a reference page's names the heading
+            "Name" over it?</p>
+<pre class="programlisting">
+<code>(define %refentry-generate-name% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%refentry-new-page%</code><span id="param-synopses-and-reference-pages-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Does a reference page begin a new page where the
+            chapter around it goes on?</p>
+<pre class="programlisting">
+<code>(define %refentry-new-page% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%refentry-keep%</code><span id="param-synopses-and-reference-pages-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Does a reference page stay on one page, where it is
+            no longer than one?</p>
+<pre class="programlisting">
+<code>(define %refentry-keep% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%refentry-xref-italic%</code><span id="param-synopses-and-reference-pages-indexterm-7" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is a cross-reference to a reference page set in
+            italics?</p>
+<pre class="programlisting">
+<code>(define %refentry-xref-italic% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%refentry-xref-manvolnum%</code><span id="param-synopses-and-reference-pages-indexterm-8" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Has a cross-reference to a reference page its
+            section of the manual behind it ("ls(1)")?</p>
+<pre class="programlisting">
+<code>(define %refentry-xref-manvolnum% #t)</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="param-bibliographies-and-glossaries" class="section">
+<h3 class="title"><span class="label">15.3.12. </span>Bibliographies and Glossaries</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%index-columns%</code><span id="param-bibliographies-and-glossaries-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How many columns an index has, under its heading.</p>
+<pre class="programlisting">
+<code>(define %index-columns% 2)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%index-column-sep%</code><span id="param-bibliographies-and-glossaries-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The room between the columns of an index.</p>
+<pre class="programlisting">
+<code>(define %index-column-sep% 18pt)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%index-balance-columns%</code><span id="param-bibliographies-and-glossaries-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Are the columns of an index of one height on its
+            last page?</p>
+<pre class="programlisting">
+<code>(define %index-balance-columns% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%index-repeat-primary%</code><span id="param-bibliographies-and-glossaries-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is the word of an entry of the index said again
+            where its lines go on, on the next page? Only in an
+            index of one column (<code class="code">%index-columns%</code>
+            1): the entry is a table then, and the engine does
+            not take a table from one column to the next.</p>
+<pre class="programlisting">
+<code>(define %index-repeat-primary% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%index-file-by-letters%</code><span id="param-bibliographies-and-glossaries-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is a term of an index made of the index terms filed
+            by its letters and digits, whatever signs stand
+            before them ("-a" under A, "<code class="code">%bf-size%</code>"
+            under B), and under "Symbols" only what has neither?
+            <code class="code">#f</code>: a term that begins with a sign is
+            filed among the signs, before the digits and the
+            letters.</p>
+<pre class="programlisting">
+<code>(define %index-file-by-letters% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">biblio-filter-used</code><span id="param-bibliographies-and-glossaries-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Are only those entries of a bibliography set that
+            the document refers to?</p>
+<pre class="programlisting">
+<code>(define biblio-filter-used #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">biblio-number</code><span id="param-bibliographies-and-glossaries-indexterm-7" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Have the entries of a bibliography numbers ("[3]")?</p>
+<pre class="programlisting">
+<code>(define biblio-number #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">biblio-xref-title</code><span id="param-bibliographies-and-glossaries-indexterm-8" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Does a cross-reference to an entry of a bibliography
+            say its title? <code class="code">#f</code>: its abbreviation,
+            its number, or its ID.</p>
+<pre class="programlisting">
+<code>(define biblio-xref-title #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">firstterm-bold</code><span id="param-bibliographies-and-glossaries-indexterm-9" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is a term that is used for the first time
+            (firstterm) bold? <code class="code">#f</code>: italic.</p>
+<pre class="programlisting">
+<code>(define firstterm-bold #f)</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="param-links" class="section">
+<h3 class="title"><span class="label">15.3.13. </span>Links</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%link-color-rgb%</code><span id="param-links-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The colour of a link, as three numbers from 0 to 1
+            for red, green and blue; <code class="code">#f</code> for the
+            colour of the text.</p>
+<pre class="programlisting">
+<code>(define %link-color-rgb% '(0 0.25 0.55))</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%show-ulinks%</code><span id="param-links-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Does the address of a link stand behind its text
+            ("text (address)") where the two differ?</p>
+<pre class="programlisting">
+<code>(define %show-ulinks% #f)</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="param-language" class="section">
+<h3 class="title"><span class="label">15.3.14. </span>Language</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%default-language%</code><span id="param-language-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The language of the words the stylesheets write
+            where the document says none, and where it says one
+            they have no words for.</p>
+<pre class="programlisting">
+<code>(define %default-language% "en")</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%gentext-language%</code><span id="param-language-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">A language for those words whatever the document
+            says; <code class="code">#f</code>: what the document says.</p>
+<pre class="programlisting">
+<code>(define %gentext-language% #f)</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="param-pictures" class="section">
+<h3 class="title"><span class="label">15.3.15. </span>Pictures</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%graphic-default-extension%</code><span id="param-pictures-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">What is put behind the name of a picture's file that
+            does not end in one of
+            <code class="code">%graphic-extensions%</code>; <code class="code">#f</code>:
+            nothing.</p>
+<pre class="programlisting">
+<code>(define %graphic-default-extension% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%graphic-extensions%</code><span id="param-pictures-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The extensions a file's name is known as a picture's
+            by.</p>
+<pre class="programlisting">
+<code>(define %graphic-extensions%
+  '("eps" "epsf" "gif" "tif" "tiff" "jpg" "jpeg" "png" "pdf" "svg"))</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%graphic-max-height%</code><span id="param-pictures-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">A picture is never higher than this.</p>
+<pre class="programlisting">
+<code>(define %graphic-max-height% 180mm)</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="param-what-stays-together" class="section">
+<h3 class="title"><span class="label">15.3.16. </span>What Stays Together</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%lead-in-colon%</code><span id="param-what-stays-together-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Does a paragraph that ends with a colon stay on the
+            page with the listing, the list, the figure, the
+            table or the example that follows it?</p>
+<pre class="programlisting">
+<code>(define %lead-in-colon% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%lead-in-max-length%</code><span id="param-what-stays-together-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">A paragraph of no more characters than this stays
+            with such a thing behind it too, whatever it ends
+            with; <code class="code">#f</code>: none does.</p>
+<pre class="programlisting">
+<code>(define %lead-in-max-length% #f)</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="param-frames-and-shades" class="section">
+<h3 class="title"><span class="label">15.3.17. </span>Frames and Shades</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%shade-verbatim%</code><span id="param-frames-and-shades-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Has a listing a shade behind it? (1.79 has the name
+            for HTML.)</p>
+<pre class="programlisting">
+<code>(define %shade-verbatim% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%shade-verbatim-color-rgb%</code><span id="param-frames-and-shades-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The colour of that shade, as three numbers from 0 to
+            1 for red, green and blue.</p>
+<pre class="programlisting">
+<code>(define %shade-verbatim-color-rgb% '(0.94 0.94 0.94))</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%sidebar-frame%</code><span id="param-frames-and-shades-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Has a sidebar a frame around it? <code class="code">#f</code>: a
+            fine line over it and one under it.</p>
+<pre class="programlisting">
+<code>(define %sidebar-frame% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%admon-frame%</code><span id="param-frames-and-shades-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Has an admonition – a note, a tip, a warning – a
+            frame around it?</p>
+<pre class="programlisting">
+<code>(define %admon-frame% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%frame-thickness%</code><span id="param-frames-and-shades-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How thick those frames are.</p>
+<pre class="programlisting">
+<code>(define %frame-thickness% 0.5pt)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%frame-margin%</code><span id="param-frames-and-shades-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The room between a frame or the edge of a shade and
+            what is in it.</p>
+<pre class="programlisting">
+<code>(define %frame-margin% 4pt)</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="param-tables" class="section">
+<h3 class="title"><span class="label">15.3.18. </span>Tables</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%table-frame-default%</code><span id="param-tables-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Which sides of a table have a line where the table
+            does not say (frame): "all" "sides" "top" "bottom"
+            "topbot" "none".</p>
+<pre class="programlisting">
+<code>(define %table-frame-default% "all")</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%table-rule-thickness%</code><span id="param-tables-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How thick the lines of a table are.</p>
+<pre class="programlisting">
+<code>(define %table-rule-thickness% 0.5pt)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%table-cell-margin%</code><span id="param-tables-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The room between a cell's edge and what is in it.</p>
+<pre class="programlisting">
+<code>(define %table-cell-margin% 3pt)</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="param-admonitions" class="section">
+<h3 class="title"><span class="label">15.3.19. </span>Admonitions</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%admon-graphics%</code><span id="param-admonitions-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Has an admonition a picture at its head – of a note,
+            a tip, a warning?</p>
+<pre class="programlisting">
+<code>(define %admon-graphics% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%admon-graphics-path%</code><span id="param-admonitions-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Where those pictures are, seen from the document.</p>
+<pre class="programlisting">
+<code>(define %admon-graphics-path% "../images/")</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%admon-graphics-extension%</code><span id="param-admonitions-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">What their files' names end in.</p>
+<pre class="programlisting">
+<code>(define %admon-graphics-extension% ".svg")</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">$admon-graphic$</code><span id="param-admonitions-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The file of the picture for an admonition: the path,
+            its name, the extension.</p>
+<pre class="programlisting">
+<code>(define ($admon-graphic$ #!optional (nd (current-node)))
+  (string-append %admon-graphics-path% (gi nd) %admon-graphics-extension%))</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">$admon-graphic-width$</code><span id="param-admonitions-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">How wide the picture of an admonition is.</p>
+<pre class="programlisting">
+<code>(define ($admon-graphic-width$ #!optional (nd (current-node))) 0.3in)</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="param-what-is-in-a-document-for-whoever-writes-it" class="section">
+<h3 class="title"><span class="label">15.3.20. </span>What Is in a Document for Whoever Writes It</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">%show-comments%</code><span id="param-what-is-in-a-document-for-whoever-writes-it-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is a remark – an editor's comment on the text – set,
+            in italics? <code class="code">#f</code> for a document that goes
+            out.</p>
+<pre class="programlisting">
+<code>(define %show-comments% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%show-annotations%</code><span id="param-what-is-in-a-document-for-whoever-writes-it-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is an annotation – a note on something else in the
+            document – set where it stands, smaller and in
+            italics? What a page does not show cannot be edited
+            on it; <code class="code">#f</code> for a document that goes out.</p>
+<pre class="programlisting">
+<code>(define %show-annotations% #t)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%show-indexterms%</code><span id="param-what-is-in-a-document-for-whoever-writes-it-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Is an index term set where it stands, small and
+            between angle marks? <code class="code">#f</code>: an index term
+            is nothing on the page.</p>
+<pre class="programlisting">
+<code>(define %show-indexterms% #f)</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">%indexterm-color-rgb%</code><span id="param-what-is-in-a-document-for-whoever-writes-it-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The colour of an index term that is shown, as
+            <code class="code">%link-color-rgb%</code>.</p>
+<pre class="programlisting">
+<code>(define %indexterm-color-rgb% '(0.45 0.2 0.6))</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+</section>
+<section id="parameters-shown" class="section">
+<h2 class="title"><span class="label">15.4. </span>What Is Shown While You Write</h2>
+<p class="para"><span id="parameters-shown-indexterm-1" class="indexterm"></span><span id="parameters-shown-indexterm-2" class="indexterm"></span><span id="parameters-shown-indexterm-3" class="indexterm"></span>A document holds things that are for whoever writes it and not
+      for whoever reads the book: a remark to oneself, an annotation of a
+      paragraph, the terms a passage is to be filed under in an index.
+      Each has a switch, and one more decides whether a figure has its
+      title under it or over it. The example sets the guide with every
+      switch as <code class="filename">param.dsl</code> has it and then defined the
+      other way:</p>
+<pre class="screen">
+%figure-title-after% is #t: the title of the figure stands under the picture
+    defined #f: the title of the figure stands over the picture
+%show-comments% is #t: the remark is on the page
+    defined #f: the remark is not on the page
+%show-annotations% is #t: the annotation is on the page
+    defined #f: the annotation is not on the page
+%show-indexterms% is #f: the paragraph begins "The tide comes": the index term
+    is not on the page
+    defined #t: the paragraph begins "The tide‹tides› comes": the index term
+        is on the page
+%show-ulinks% is #f: the link reads "the quay"
+    defined #t: the link reads "the quay (https://harbour.example/office)"</pre>
+<p class="para">A remark and an annotation are on the page as the stylesheets
+      come, in italics; an index term is not, and where it is switched on
+      it stands in its line, small and between angle marks, at the place
+      the index points to (<a class="xref" href="parameters.html#parameters-index">Section 15.9</a>). For
+      the index terms the application has a switch of its own, which
+      changes the pages on the screen and no stylesheet (<a class="xref" href="indexing.html#indexing-shown">Section 11.3</a>). The text
+      of a link is a link in the PDF
+      either way; <code class="code">%show-ulinks%</code> prints the address behind
+      it for a reader of paper.</p>
+<p class="para"><span id="parameters-shown-indexterm-4" class="indexterm"></span>The title of a figure stands under the picture, as a caption
+      does, though the document has it first. For the editor this means
+      one thing to know: the order on the page is not the order of the
+      document there, and the place <em class="emphasis">before</em> the title
+      (<a class="xref" href="structure.html#structure-places">Section 6.1</a>) is found behind the picture.
+      A table and an example have their titles over them.</p>
+<section id="parameters-hidden" class="section">
+<h3 class="title"><span class="label">15.4.1. </span>What a Switch Hides Is Still in the Document</h3>
+<p class="para"><span id="parameters-hidden-indexterm-1" class="indexterm"></span>Switching something off takes it from the page, not from the
+        file. The editor can still put the caret into it, from the tree
+        or with the arrow keys or by a search, and what is typed there is
+        in the document; only nothing shows it:</p>
+<pre class="screen">
+%show-comments% #t: the caret in the remark stands on page 1; a character
+    typed there is in the document, and the caret moves on behind it
+%show-comments% #f: the caret in the remark stands on page 1; a character
+    typed there is in the document, and the caret stays where it was
+%show-annotations% #t: the caret in the annotation stands on page 1; a
+    character typed there is in the document, and the caret moves on behind it
+%show-annotations% #f: the caret in the annotation has no place on a page; a
+    character typed there is in the document, and nothing shows it
+%show-indexterms% #t: the caret in the index term stands on page 1; a
+    character typed there is in the document, and the caret moves on behind it
+%show-indexterms% #f: the caret in the index term stands on page 1; a
+    character typed there is in the document, and the caret stays where it was</pre>
+<p class="para"><span id="parameters-hidden-indexterm-2" class="indexterm"></span><span id="parameters-hidden-indexterm-3" class="indexterm"></span>That is the editor as a page of your own gets it. The
+        application does one thing more for index terms, because they
+        are many and nobody wants to type into one by accident: it asks
+        the pages after every setting, and an index term of which the
+        pages show nothing where it stands comes and goes as a whole.
+        The arrow keys cross it in one step, and whatever sends the
+        caret into it puts the caret behind it: nothing on the page
+        would show that it is selected, and the next key would take it
+        away. Switched on, each of its parts has a place on the page
+        and is text like any other:</p>
+<pre class="screen">
+%show-indexterms% #f, the editor asked: the pages show nothing of the index
+    term where it stands, and it is a whole; two steps from before it end in
+    para; sent into it, the caret is in para, and a character typed there is
+    NOT in it
+%show-indexterms% #t, the editor asked: the pages show the index term where it
+    stands, and it is text like any other; two steps from before it end in
+    para &#62; indexterm &#62; primary; sent into it, the caret is in para &#62; indexterm
+    &#62; primary, and a character typed there is in the index term</pre>
+<p class="para">The handles say which elements are treated so (<a class="xref" href="handles.html#handles-whole">Section 20.5</a>).</p>
+<p class="para">So leave these switches on while the book is written, and
+        set them to <code class="code">#f</code> in the stylesheet a book goes out
+        with. Two stylesheets over the dazy stylesheets, one for writing
+        and one for the press, differ in three lines.</p>
+</section>
+</section>
+<section id="parameters-numbers" class="section">
+<h2 class="title"><span class="label">15.5. </span>How the Pages Are Numbered</h2>
+<p class="para"><span id="parameters-numbers-indexterm-1" class="indexterm"></span>A page has its number at its foot. The pages before the text,
+      which are the title page, the contents and a preface, are numbered
+      i, ii, iii. The first chapter begins at 1, and the pages count on
+      from there through the chapters and the appendices to the end of
+      the book. In a book that has parts, it is the page of the first
+      part that begins at 1. The example gives the guide a preface, makes
+      its chapter longer than a page, and puts a second chapter and an
+      appendix behind it:</p>
+<pre class="screen">
+as the stylesheets are, %page-numbers-begin-with-text% #t and
+    %page-number-restart% #f:
+    7 pages, numbered i, ii, iii, 1, 2, 3, 4
+    the contents name Before You Sail iii, Tides 1, Tide Tables 2, Winds 3,
+        Lights 4
+    the first chapter begins on the fourth page of the book, which prints 1
+%page-numbers-begin-with-text% defined #f:
+    7 pages, numbered i, ii, iii, 4, 5, 6, 7
+    the contents name Before You Sail iii, Tides 4, Tide Tables 5, Winds 6,
+        Lights 7
+    the first chapter begins on the fourth page of the book, which prints 4
+%page-number-restart% defined #t:
+    7 pages, numbered i, ii, iii, 1, 2, 1, 1
+    the contents name Before You Sail iii, Tides 1, Tide Tables 2, Winds 1,
+        Lights 1
+    the first chapter begins on the fourth page of the book, which prints 1</pre>
+<p class="para"><span id="parameters-numbers-indexterm-2" class="indexterm"></span>The contents name a page as it is numbered, so a reader finds
+      it by the number at its foot. With
+      <code class="code">%page-numbers-begin-with-text%</code> defined
+      <code class="code">#f</code>, a page says its place in the book instead, and the
+      first chapter begins at 4 behind iii. That is the numbering for a
+      book whose pages are counted from its first sheet, and it is the
+      one to choose for an engine that does not count on behind a chapter
+      (<a class="xref" href="pages.html#pages-older">Section 14.8</a>).</p>
+<p class="para"><span id="parameters-numbers-indexterm-3" class="indexterm"></span><code class="code">%page-number-restart%</code> begins every chapter at 1
+      again, and every appendix. A preface is not begun again: it goes
+      on behind the pages before it, so no two pages before the text
+      have one number. The contents then name several pages 1,
+      as the last lines of the output show: such numbers find a page only
+      together with the name of its chapter, which stands at the head of
+      a page from the second of a chapter on. The number itself stands in
+      the middle of the foot, and at the outer edge where a book is
+      printed on both sides (<a class="xref" href="parameters.html#parameters-once">Section 15.2.1</a>).</p>
+</section>
+<section id="parameters-together" class="section">
+<h2 class="title"><span class="label">15.6. </span>What Stays on One Page</h2>
+<p class="para"><span id="ix.together" class="indexterm"></span><span id="parameters-together-indexterm-2" class="indexterm"></span><span id="parameters-together-indexterm-3" class="indexterm"></span>The engine ends a page where it is full, and the stylesheets
+      say what must not be parted there. A heading is never the last line
+      of its page: it goes to the next with what follows it, and so does
+      the title over a table or an example. A figure is not divided and
+      has its title on its page. A paragraph that ends with a colon
+      stays with what it announces. And a listing is not divided at any
+      line: no fewer lines than <code class="code">%verbatim-min-lines%</code> says
+      stand at the foot of a page and at the head of the next. The
+      example lays paragraphs of one line before a listing, before a
+      paragraph with a colon, before the section of the guide and before
+      its figure, one more at a time, so that each comes to stand at the
+      foot of the chapter's first page thirty times, a line further down
+      each time:</p>
+<pre class="screen">
+%verbatim-min-lines% is 3, %verbatim-keep-lines% is #f; a listing behind 1 to
+    30 paragraphs of one line:
+  of 5 lines: never divided
+  of 6 lines: divided 2 times, with 3 lines at the foot of a page and 3 at the
+      head of the next
+  of 12 lines: divided 6 times, with 3 to 9 lines at the foot of a page and 3
+      to 9 at the head of the next
+    %verbatim-min-lines% defined #f, of 12 lines: divided 7 times, with 2 to
+        11 lines at the foot of a page and 1 to 10 at the head of the next
+    %verbatim-keep-lines% defined 12, of 12 lines: never divided
+%lead-in-colon% is #t; "The lines are these:" before a listing of five lines,
+    behind 1 to 30 paragraphs:
+  the last of its page with the listing on the next: 0 times; behind 16
+      paragraphs both begin page 2
+    defined #f: 3 times
+  "The things are these:" before a list, the last of its page with the list on
+      the next: 0 times
+    defined #f: once
+%lead-in-max-length% is #f; "Here are the lines." before the listing, the last
+    of its page: 3 times
+    defined 40: 0 times
+the heading of a section behind 1 to 30 paragraphs: on the page of the
+    paragraph under it 30 times of 30
+  behind 16 paragraphs page 1 has 78.48 pt left over the rule of its footnote,
+      and a heading takes 38.79 pt with the room over it: the heading is the
+      first line of the text on page 2, its paragraph under it
+the picture of a figure and its title behind 1 to 30 paragraphs: on one page
+    30 times of 30; behind 21 paragraphs both are on page 2</pre>
+<p class="para"><span id="parameters-together-indexterm-4" class="indexterm"></span>The first lines are about a listing. With three lines at the
+      least on either side, a listing of five lines cannot be divided:
+      where the rest of a page does not hold it, it begins the next. One
+      of six lines is divided in one way only, three and three. A longer
+      one is divided where the page ends, unless that left one or two
+      lines alone. Where it would leave them at the foot, the listing
+      begins the next page, and where it would leave them at the head,
+      a line or two more go over with them. With the parameter defined
+      <code class="code">#f</code> a listing is divided at any line, and the output
+      has a single line at the head of a page.</p>
+<p class="para"><span id="parameters-together-indexterm-5" class="indexterm"></span><code class="code">%verbatim-keep-lines%</code> is the second parameter of
+      a listing, and it is off as the stylesheets come. With a number, a
+      listing of no more lines than that stands on one page whole,
+      however long the rest of its page is. Keeping costs room: the
+      lines a kept listing would have had on the first page stay empty
+      there. The larger the number, the more room is left at the feet of
+      pages, and in a book of many listings a large number costs pages.
+      The lines counted for it are those of the document: a line that is
+      longer than the text is wide and goes on in the next
+      (<a class="xref" href="parameters.html#parameters-wrapped">Section 15.6.2</a>) is counted once.</p>
+<p class="para"><span id="parameters-together-indexterm-6" class="indexterm"></span><span id="parameters-together-indexterm-7" class="indexterm"></span>The lines in the middle are about the paragraph that
+      announces something. One that ends with a colon stays on the page
+      with the listing, the list, the figure, the table or the example
+      behind it (<code class="code">%lead-in-colon%</code>), and a paragraph before a
+      formula does so whatever it ends with. In thirty places the
+      paragraph of the example is never the last line of its page with
+      its listing at the head of the next, and the output names the
+      place to look at: the page had room for the paragraph, and it went
+      to the next page with the listing. With the parameter defined
+      <code class="code">#f</code> it stays behind three times.</p>
+<p class="para"><span id="parameters-together-indexterm-8" class="indexterm"></span>The engine takes all of a kept paragraph along, not its last
+      lines. That is why the rule goes by the colon and not by every
+      paragraph before a listing: a long paragraph taken to the next
+      page leaves as much room at the foot of its own. A paragraph that
+      announces without a colon can be added by its length:
+      <code class="code">%lead-in-max-length%</code>, off as the stylesheets come,
+      is a number of characters, and a paragraph of no more than that
+      stays with what follows it, as the last two lines about paragraphs
+      show. One case is not held. A listing with numbers or marks beside
+      it is the row of a table (<a class="xref" href="parameters.html#parameters-numbered">Section 15.6.1</a>),
+      and where it is longer than the rest of the page, the paragraph
+      before it may stay behind.</p>
+<p class="para">The heading and the figure have no parameter: they are kept
+      always. One more thing has one: a reference page that is shorter
+      than a page stays on one (<code class="code">%refentry-keep%</code>).</p>
+<p class="para">For whoever edits, this means that one key can move more than
+      one line. A line typed above a short listing at the foot of a page
+      takes the whole listing to the next page, and the paragraph that
+      announces it too; a line taken away brings both back<span id="parameters-together-indexterm-9" class="indexterm"></span> (<a class="xref" href="pages.html#pages-breaks">Section 14.6</a>).</p>
+<section id="parameters-numbered" class="section">
+<h3 class="title"><span class="label">15.6.1. </span>A Listing Longer Than a Page</h3>
+<p class="para"><span id="parameters-numbered-indexterm-1" class="indexterm"></span>A listing of more lines than a page holds is divided
+        whatever the parameters say. Where its lines are numbered, by
+        <code class="code">linenumbering="numbered"</code> on the listing or by one
+        of the parameters that number all listings of a kind, the
+        numbers are a column of their own beside the listing, and the
+        engine divides both together. Every page has the numbers of its
+        own lines:</p>
+<pre class="screen">
+a listing of 90 lines that asks for numbers, as the stylesheets are
+    (%linenumber-mod% is 5, %linenumber-max-lines% is #f):
+  page 1: lines 1 to 30, 34 mm from the left edge; the numbers 1, 5, 10 ... 30
+      at 25 mm, each on the baseline of its line
+  page 2: lines 31 to 86, 34 mm from the left edge; the numbers 35, 40, 45 ...
+      85 at 25 mm, each on the baseline of its line
+  page 3: lines 87 to 90, 34 mm from the left edge; the number 90 at 25 mm, on
+      the baseline of its line
+%linenumber-max-lines% defined 45:
+  page 1: lines 1 to 30, 25 mm from the left edge; no numbers
+  page 2: lines 31 to 86, 25 mm from the left edge; no numbers
+  page 3: lines 87 to 90, 25 mm from the left edge; no numbers
+%linenumber-mod% defined 1: 30 numbers beside the 30 lines of page 1, 56
+    numbers beside the 56 lines of page 2, 4 numbers beside the 4 lines of
+    page 3</pre>
+<p class="para"><span id="parameters-numbered-indexterm-2" class="indexterm"></span>The marks of the callouts of a listing stand in a column at
+        its right in the same way and are divided with it.
+        <code class="code">%linenumber-max-lines%</code> is for an engine that does
+        not divide such a listing: one of more lines than the parameter
+        says is set without its numbers and marks, as the middle of the
+        output shows.</p>
+</section>
+<section id="parameters-wrapped" class="section">
+<h3 class="title"><span class="label">15.6.2. </span>A Line Longer Than the Text Is Wide</h3>
+<p class="para"><span id="parameters-wrapped-indexterm-1" class="indexterm"></span><span id="parameters-wrapped-indexterm-2" class="indexterm"></span>A listing keeps its lines, and a line of it can be longer
+        than a line of the page. As the stylesheets come, such a line is
+        broken where the text ends (<code class="code">%verbatim-wrap%</code>), and
+        two things say that it was: a sign at the end of what was broken
+        (<code class="code">%verbatim-wrap-char%</code>), and what is left of the
+        line standing in by two characters
+        (<code class="code">%verbatim-wrap-indent%</code>). A line that ends where
+        the document ends it has neither, so the two are told apart. The
+        example gives the guide a listing of three lines, the second of
+        them much too long, and asks the page what became of it:</p>
+<pre class="screen">
+a line of 195 characters in a listing; %verbatim-wrap% is #t,
+    %verbatim-wrap-char% is #\U-00AC, %verbatim-wrap-indent% is 2:
+    1: "tides --port west -- ... -day 3 --berth 13¬" begins where the lines of
+        the listing begin, ends with the sign ¬
+    2: "--day 4 --berth 14 - ... -day 7 --berth 17¬" begins 2 characters in,
+        ends with the sign ¬
+    3: "--day 8 --berth 18 --day 9 --berth 19 --done" begins 2 characters in,
+        ends as the line of the document ends
+  %verbatim-wrap-char% defined #f:
+    1: "tides --port west -- ... --day 3 --berth 13" begins where the lines of
+        the listing begin, ends with no sign
+    2: "--day 4 --berth 14 - ... --day 7 --berth 17" begins 2 characters in,
+        ends with no sign
+    3: "--day 8 --berth 18 --day 9 --berth 19 --done" begins 2 characters in,
+        ends as the line of the document ends
+  %verbatim-wrap-char% defined #\\ and %verbatim-wrap-indent% defined 6:
+    1: "tides --port west -- ... -day 3 --berth 13\" begins where the lines of
+        the listing begin, ends with the sign \
+    2: "--day 4 --berth 14 - ... 6 --day 7 --berth\" begins 6 characters in,
+        ends with the sign \
+    3: "17 --day 8 --berth 1 ...  --berth 19 --done" begins 6 characters in,
+        ends as the line of the document ends
+  %verbatim-wrap-indent% defined #f:
+    1: "tides --port west -- ... -day 3 --berth 13¬" begins where the lines of
+        the listing begin, ends with the sign ¬
+    2: "--day 4 --berth 14 - ... -day 7 --berth 17¬" begins where the lines of
+        the listing begin, ends with the sign ¬
+    3: "--day 8 --berth 18 --day 9 --berth 19 --done" begins where the lines
+        of the listing begin, ends as the line of the document ends
+  %verbatim-wrap% defined #f:
+    1: "tides --port west -- ...  --berth 19 --done" begins where the lines of
+        the listing begin, ends as the line of the document ends, and runs 230
+        mm over the margin
+  the same listing with linenumbering="numbered":
+    1: "tides --port west -- ...  --berth 19 --done" begins where the lines of
+        the listing begin, ends as the line of the document ends, and runs
+        248.1 mm over the margin</pre>
+<p class="para">The sign is a not sign, ¬. Every font has it, the standard
+        fonts of a PDF too, and no language a listing is written in
+        uses it, so nobody takes it for part of the line. Other signs
+        were weighed. A backslash, which the third case of the example
+        defines, is what a shell takes for a line that goes on, and in
+        anything but a shell it would be read as part of the text. An
+        arrow that turns back (<code class="code">#\U-21A9</code>) is in few
+        typewriter faces, and the engine takes it from whatever other
+        font of the machine has it. <code class="code">#f</code> sets no sign. The
+        indent is counted in characters of the listing, and with
+        <code class="code">#f</code> the rest begins where the lines begin. The sign
+        and the indent are the page's: neither is in the document, and
+        neither is copied with the line.</p>
+<p class="para">A <code class="code">screen</code>, a <code class="code">programlisting</code>, a
+        <code class="code">synopsis</code> and a <code class="code">literallayout</code> are set
+        so. With <code class="code">%verbatim-wrap%</code> defined <code class="code">#f</code> a
+        long line runs over the margin and off the page. And a listing
+        with numbers or the marks of callouts beside it is never broken:
+        those stand at the lines of the document, and a stylesheet does
+        not know which line of the page began one. Its long line runs
+        over the margin too, as the end of the output shows, so a
+        listing that is numbered wants lines that fit. An older engine
+        takes both parameters and does nothing with them: the line is
+        broken, has no sign, and goes on at the margin (<a class="xref" href="pages.html#pages-older">Section 14.8</a>).</p>
+<p class="para">This book is set so. Its first such line is the one that
+        installs the program (<a class="xref" href="start.html#start-program">Section 2.2</a>).</p>
+</section>
+</section>
+<section id="parameters-frames" class="section">
+<h2 class="title"><span class="label">15.7. </span>A Shade and Frames</h2>
+<p class="para"><span id="parameters-frames-indexterm-1" class="indexterm"></span><span id="parameters-frames-indexterm-2" class="indexterm"></span><span id="parameters-frames-indexterm-3" class="indexterm"></span><span id="parameters-frames-indexterm-4" class="indexterm"></span>Three switches draw something behind a block or around it, and
+      all three are off as the stylesheets come.
+      <code class="code">%shade-verbatim%</code> lays a shade behind a listing.
+      <code class="code">%sidebar-frame%</code> puts a frame around a sidebar, which
+      otherwise stands between two fine lines.
+      <code class="code">%admon-frame%</code> puts one around a note, a tip and an
+      important remark; a caution, a warning and a danger, which
+      otherwise stand between two heavier lines, get a frame twice as
+      thick. The example gives the
+      guide a warning behind its note and asks the pages what is drawn
+      around the lines of each:</p>
+<pre class="screen">
+%shade-verbatim% is #f:
+    the listing: nothing is drawn behind it
+%shade-verbatim% defined #t:
+    the listing: on a rectangle filled with #f0f0f0, 160 mm wide and 20.29 pt
+        high, 4 pt from its left edge and 4 pt from its upper one
+    the listing with its lines numbered: on a rectangle filled with #f0f0f0,
+        160 mm wide and 20.29 pt high, 29.52 pt from its left edge and 4 pt
+        from its upper one
+%sidebar-frame% is #f:
+    the sidebar: no frame; a line of 0.5 pt in #999999 over it and one under
+        it
+%sidebar-frame% defined #t:
+    the sidebar: in a frame of four lines 0.5 pt thick, its text 8.4 pt from
+        the left one and 5.25 pt from the upper one
+%admon-frame% is #f:
+    the note: no frame, and no line over or under it
+    the warning: no frame; a line of 1 pt in #000000 over it and one under it
+%admon-frame% defined #t:
+    the note: in a frame of four lines 0.5 pt thick, its text 16.8 pt from the
+        left one and 22.9 pt from the upper one
+    the warning: in a frame of four lines 1 pt thick, its text 16.8 pt from
+        the left one and 22.9 pt from the upper one
+all three switched on, %shade-verbatim-color-rgb% is '(0.94 0.94 0.94);
+    defined '(1 0.96 0.8):
+    the listing: on a rectangle filled with #fff5cc, 160 mm wide and 20.29 pt
+        high, 4 pt from its left edge and 4 pt from its upper one
+all three switched on, %frame-thickness% is 0.5pt; defined 1pt:
+    the sidebar: in a frame of four lines 1 pt thick, its text 8.4 pt from the
+        left one and 5.25 pt from the upper one
+    the warning: in a frame of four lines 2 pt thick, its text 16.8 pt from
+        the left one and 22.9 pt from the upper one
+all three switched on, %frame-margin% is 4pt; defined 8pt:
+    the listing: on a rectangle filled with #f0f0f0, 160 mm wide and 28.29 pt
+        high, 8 pt from its left edge and 8 pt from its upper one
+    the sidebar: in a frame of four lines 0.5 pt thick, its text 8.4 pt from
+        the left one and 8 pt from the upper one</pre>
+<p class="para">The colour of the shade is three numbers from 0 to 1, for red,
+      green and blue, as the colour of a link is.
+      <code class="code">%frame-thickness%</code> is the thickness of the frames, and
+      <code class="code">%frame-margin%</code> the room between a frame, or the edge
+      of a shade, and what is in it. The text in a frame keeps the
+      indents it has without one, which is why the sidebar's text stands
+      further in than the margin says, and the note's has the word
+      <span class="quote">“Note”</span> between itself and the frame. A frame and a
+      shade go on from page to page with what is in them.</p>
+<p class="para">A listing whose lines are numbered, or which has the marks of
+      callouts beside it, has its shade too, as the third line about the
+      listing shows. The shade is as wide as the text of the page, the
+      numbers stand on it, and the lines of the listing begin further
+      in.</p>
+</section>
+<section id="parameters-columns" class="section">
+<h2 class="title"><span class="label">15.8. </span>Text in Columns</h2>
+<p class="para"><span id="parameters-columns-indexterm-1" class="indexterm"></span><span id="parameters-columns-indexterm-2" class="indexterm"></span><code class="code">%page-n-columns%</code> says how many columns the text
+      of a page has, and <code class="code">%page-column-sep%</code> the room between
+      two of them. The engine fills the columns of a page one after the
+      other. The head of the page, its foot and its footnotes go across
+      them, and the contents and the lists of titles stay in one column.
+      The example sets the guide with its chapter made longer than a
+      page:</p>
+<pre class="screen">
+%page-n-columns% is 1: the chapter on pages 1 to 3; on page 1 paragraphs 1 to
+    19 at 25 mm from the left edge
+    defined 2: the chapter on pages 1 and 2; on page 1 paragraphs 1 to 24 at
+        25 mm, paragraphs 25 to 59 at 111.3 mm
+    the lines of the contents: 2 lines at 25 mm; the heading of the chapter 25
+        mm from the left edge, in the first column
+%page-column-sep% is 0.5in; three columns with 5mm between them: the chapter
+    on page 1; paragraphs 1 to 22 at 25 mm, paragraphs 23 to 57 at 80 mm,
+    paragraphs 58 to 70 at 135 mm
+%page-balance-columns?% is #f: the last page of the chapter in two columns has
+    18 lines at 25 mm
+    defined #t: 11 lines at 25 mm, 7 lines at 111.3 mm
+the picture of the figure: 160 mm wide in one column, 73.6 mm in two, which is
+    the width of a column; with width="70mm" on its imagedata 70 mm
+%titlepage-n-columns% 1 (as it is): the title of the book is one line, "The
+    Harbour Guide"
+%titlepage-n-columns% 2: the title of the book is 2 lines, "The Harbour" and
+    "Guide"</pre>
+<p class="para">The last page of a chapter ends where its text ends, in
+      whatever column that is. With
+      <code class="code">%page-balance-columns?%</code> the columns of such a page
+      are of one height. <code class="code">%titlepage-n-columns%</code> is the same
+      number for a title page, where it is rarely wanted: the title of
+      the guide no longer fits its line.</p>
+<p class="para"><span id="parameters-columns-indexterm-3" class="indexterm"></span>A picture is as wide as it says, and no wider than its
+      column. The picture of the guide's figure says no width: across a
+      page it takes the width of the text, and in two columns that of
+      its column, as the line about it shows. One limit: a table that is
+      divided goes on on the next page, not in the next column.</p>
+</section>
+<section id="parameters-index" class="section">
+<h2 class="title"><span class="label">15.9. </span>An Index</h2>
+<p class="para"><span id="parameters-index-indexterm-1" class="indexterm"></span>No parameter makes an index. The document does: where it has
+      an <code class="code">index</code> that holds no entries, the stylesheets fill
+      it from the index terms of the book. Each term is a line under
+      what it is filed under, a letter over each group, with the number
+      of the page the term stands on. The example gives the guide a
+      second index term, with a secondary, and an empty
+      <code class="code">index</code> at its end:</p>
+<pre class="screen">
+opened: 0
+index terms shown where they stand: 0; the index is on the last of 4 pages,
+    numbered 2:
+  Index
+  P
+  ports
+  west, 1   [its number leads into section &#62; note &#62; para &#62; indexterm &#62;
+      primary]
+  T
+  tides, 1   [its number leads into para &#62; indexterm &#62; primary]
+a click on "ports" in the index: the caret is in book &#62; chapter &#62; section &#62;
+    note &#62; para &#62; indexterm &#62; primary</pre>
+<p class="para"><span id="parameters-index-indexterm-2" class="indexterm"></span>The number of a page is a link in the PDF, and in the
+      application a click on it takes the caret to where the term
+      stands, before the word it is for (<a class="xref" href="indexing.html#indexing-printed-click">Section 11.7.1</a>). The words of the
+      index are the document's, shown again: a click on one puts the
+      caret into the index term it comes from, and a term corrected
+      there is corrected in the index. So an index is proofread on its
+      own page, with the index terms switched off in the text. A term
+      with <code class="code">class="startofrange"</code> and the one that ends it
+      give a range of pages, and <code class="code">see</code> and
+      <code class="code">seealso</code> are said as such. An index whose entries are
+      written out in the document is set as it is written. How an index
+      is made, and what the application does for whoever makes one, is
+      the matter of <a class="xref" href="indexing.html">Chapter 11</a>.</p>
+<section id="parameters-index-columns" class="section">
+<h3 class="title"><span class="label">15.9.1. </span>Its Columns, and a Page Said Once</h3>
+<p class="para"><span id="parameters-index-columns-indexterm-1" class="indexterm"></span><span id="parameters-index-columns-indexterm-2" class="indexterm"></span>An index begins a page and stands in two columns under its
+        heading, which goes across the page. Both columns begin at one
+        height under it. The index of the guide above has five lines,
+        three in its first column and two in its second; the next
+        example files a hundred terms more:</p>
+<pre class="screen">
+the index as the stylesheets are: it begins a page, numbered 5, and has 2
+    pages; its heading stands 25 mm from the left edge
+  page 5: 42 lines at 25 mm (A to F), 42 lines at 108.2 mm (G to L)
+  page 6: 29 lines at 25 mm (M to P), 29 lines at 108.2 mm (Q to T)
+  on page 5 the first line of each column begins 40 mm from the upper edge
+"tides" is filed twice in one paragraph, and "low water" is a range that
+    begins and ends in it: the index says "tides, 1" and "low water, 1"
+%index-balance-columns% is #t
+    defined #f: 2 pages; the last: 43 lines at 25 mm, 15 lines at 108.2 mm
+%index-columns% is 2
+    defined 3: 2 pages; the first: 42 lines at 25 mm, 42 lines at 80.4 mm, 41
+        lines at 135.9 mm
+    defined 1: 4 pages; the first: 42 lines at 25 mm
+%index-column-sep% is 18pt
+    defined 10mm: 2 pages; the first: 42 lines at 25 mm, 42 lines at 110 mm
+an entry with sixty lines under it, in two columns: the lines are 30 at 25 mm
+    on page 2, 30 at 108.2 mm on page 2; its word is said once
+an entry with sixty lines under it, %index-columns% 1: the lines are 45 at 25
+    mm on page 2, 15 at 25 mm on page 3; its word is said once
+an entry with sixty lines under it, %index-columns% 1 and
+    %index-repeat-primary% #t: the lines are 45 at 25 mm on page 2, 15 at 25
+    mm on page 3; its word is said 2 times, on page 2 and on page 3</pre>
+<p class="para"><code class="code">%index-columns%</code> is the number of columns and
+        <code class="code">%index-column-sep%</code> the room between two. An index
+        that is written out in the document stands in the same columns
+        as one made of the terms. Where the text of the pages is in
+        columns itself, the index stands in those.</p>
+<p class="para">The number of a page is said once in a line. A term that is
+        filed twice on one page has that page once, and a range that
+        begins and ends on one page is that page, as the line about
+        <span class="quote">“tides”</span> and <span class="quote">“low water”</span> shows. No
+        parameter decides this: the stylesheets
+        write the number of every term, and the engine leaves out the
+        one that says the page before it again.</p>
+<p class="para">On the last page of an index the columns are of one height:
+        what is left of the entries is divided between them
+        (<code class="code">%index-balance-columns%</code>). With <code class="code">#f</code> the
+        first column is filled and the second is as long as what is
+        left. The parameter is the index's own. The one for the columns
+        of a page's text, <code class="code">%page-balance-columns?%</code>, is off
+        as the stylesheets come and does not reach an index.</p>
+<p class="para">The end of the output is about an entry with more lines
+        under it than a column holds. In columns it goes on in the next
+        column or on the next page, and its word is not said again
+        there. In an index of one column
+        <code class="code">%index-repeat-primary%</code> says it again at the head of
+        the next page. It does so only in one column, because the entry
+        is set as a table for it, and a table that is divided goes on on
+        the next page and not in the next column.</p>
+</section>
+</section>
+<section id="parameters-footnotes" class="section">
+<h2 class="title"><span class="label">15.10. </span>Footnotes</h2>
+<p class="para"><span id="parameters-footnotes-indexterm-1" class="indexterm"></span><span id="parameters-footnotes-indexterm-2" class="indexterm"></span>A footnote has its number where it stands in the text, and
+      <code class="code">%footnote-number-restarts%</code> begins the numbers anew
+      with every chapter. Where its text stands is a switch,
+      <code class="code">bop-footnotes</code> (the name is the one it had in the
+      DocBook DSSSL Stylesheets, and has no percent signs). The example
+      makes the chapter of the guide sixty paragraphs longer, so that it
+      runs over several pages with its footnote on the first of them,
+      and asks, with the switch as it is and the other way:</p>
+<pre class="screen">
+bop-footnotes is #t: the chapter on pages 1 to 4, the number of the footnote
+    in the text on page 1, its text ("1. Nearly: a tidal day has 24 hours and
+    50 minutes.") on page 1: at the foot of the page its number is on
+    defined #f: the chapter on pages 1 to 4, the number of the footnote in the
+        text on page 1, its text ("1. Nearly: a tidal day has 24 hours and 50
+        minutes.") on page 4: behind the text of its chapter</pre>
+<p class="para">As the stylesheets come, the text of a footnote stands at the
+      foot of the page it is called on, under a short rule, and there
+      it is edited (<a class="xref" href="blocks.html#blocks-footnotes">Section 7.8</a>). With
+      <code class="code">#f</code> the footnotes of a chapter stand together behind
+      it. That is also the setting for an engine that cannot put a
+      footnote at the foot of a page (<a class="xref" href="pages.html#pages-older">Section 14.8</a>).</p>
+<p class="para">With footnotes at the foot of the page, a third parameter can
+      print the address of every link there, for a reader of paper, in
+      the place of <code class="code">%show-ulinks%</code>, which prints it in the
+      line:</p>
+<pre class="screen">
+%footnote-ulinks% #f (as it is): the footnotes of the guide are "1. Nearly: a
+    tidal day has 24 hours and 50 minutes."
+%footnote-ulinks% #t: the footnotes of the guide are "1. Nearly: a tidal day
+    has 24 hours and 50 minutes.", "2. https://harbour.example/office"</pre>
+</section>
+<section id="parameters-hyphenation" class="section">
+<h2 class="title"><span class="label">15.11. </span>Words Parted at the End of a Line</h2>
+<p class="para"><span id="parameters-hyphenation-indexterm-1" class="indexterm"></span><span id="parameters-hyphenation-indexterm-2" class="indexterm"></span><span id="parameters-hyphenation-indexterm-3" class="indexterm"></span><span id="parameters-hyphenation-indexterm-4" class="indexterm"></span>As the stylesheets come, a word that does not fit its line goes
+      to the next whole. <code class="code">%hyphenation%</code> lets the engine part
+      it, and the engine parts a word only where the patterns of its
+      language allow. The language is the one the document says in
+      <code class="code">xml:lang</code>, and that of every element that says
+      another: a paragraph, a section, a list, a quotation, a note, or a
+      phrase in a line. <code class="code">en</code>, <code class="code">en-US</code> and
+      <code class="code">de_AT</code> are all understood, the first two letters as the
+      language and the two behind the sign as the country.</p>
+<p class="para"><span id="parameters-hyphenation-indexterm-5" class="indexterm"></span><span id="parameters-hyphenation-indexterm-6" class="indexterm"></span>No patterns come with the stylesheets or with the engine: the
+      patterns of a language are somebody's work under a licence of
+      their own. Whoever sets a book lays them into a directory and
+      names it in the environment variable
+      <code class="envar">DAZZLE_HYPHENATION</code>. The engine looks there for
+      <code class="filename">hyph-<var class="replaceable">language</var>-<var class="replaceable">country</var>.pat.txt</code>
+      where the text says a country, else for
+      <code class="filename">hyph-<var class="replaceable">language</var>.pat.txt</code>,
+      the names in small letters: <code class="filename">hyph-en-us.pat.txt</code>,
+      <code class="filename">hyph-de.pat.txt</code>. Those are the names and the
+      form of the text files of TeX's collection hyph-utf8: a pattern a
+      line, letters with a number where a word may be parted. A file
+      <code class="filename">hyph-<var class="replaceable">language</var>.hyp.txt</code>
+      beside it holds words that are parted otherwise, written with
+      their hyphens.</p>
+<p class="para">The example writes two such files itself, of a few patterns
+      each that are made up for it, and gives the guide paragraphs of
+      long words in three languages:</p>
+<pre class="screen">
+patterns/hyph-en.pat.txt: har1bour wa1ter r1line r1mas
+patterns/hyph-de.pat.txt: hafen1meis wasser1stand niedrig1was
+%hyphenation% is #f, the directory of the patterns named; words parted at the
+    end of a line:
+    none: every word is whole
+%hyphenation% defined #t, the directory named:
+    in the paragraph of the book's language, en: har-bourmaster
+    in the paragraph that says xml:lang="de": Niedrig-wasser
+    in the paragraph that says xml:lang="fr": none
+    in the phrase that says xml:lang="de": Niedrig-wasser
+    in the listing: none
+%hyphenation% defined #t, no directory named:
+    none: every word is whole</pre>
+<p class="para">Each paragraph is parted by the patterns of its own language,
+      and the phrase by those of the language it says. The paragraph in
+      a language without a file is set whole, and so is everything where
+      no directory is named. Nothing is said in either case: a book
+      whose words are not parted though the switch is on lacks its
+      pattern file, or the variable. A listing is never parted.</p>
+<p class="para">From a command line the two are given together:</p>
+<pre class="programlisting">
+<code>SP_ENCODING=utf-8 DAZZLE_HYPHENATION=$HOME/hyphenation \
+    dazzle -t pdf -o book.pdf -V '(define %hyphenation% #t)' \
+    -d docbook/dsssl/dazy.dsl docbook/xml.dcl book.xml</code></pre>
+<p class="para"><span id="parameters-hyphenation-indexterm-7" class="indexterm"></span>That is the engine run as a program. The application parts
+      words by the same files where it is told of them. Start it with
+      the directory they lie in:</p>
+<pre class="screen">
+<kbd class="userinput">dazy --hyphenation ~/hyphenation mybook</kbd></pre>
+<p class="para">Or name the directories in your own settings, under
+      <code class="literal">"hyphenation"</code> (<a class="xref" href="program.html#program-files">Section C.4</a>). The program hands the files to the
+      page, the page lays them before its engine, and the pages and the
+      PDF it writes are those the command line above sets with the same
+      directory. The stylesheet still has to switch
+      <code class="code">%hyphenation%</code> on. The example starts the program at
+      a directory with a book, the outfit and a stylesheet of one line
+      that does, with the two pattern files from above:</p>
+<pre class="screen">
+dazy --hyphenation &#60;the directory of the two files&#62; &#60;the directory of the
+    book&#62; book.xml book.dsl:
+  under the bar: set by book.dsl | words parted by the patterns for de, en,
+      where the stylesheet asks for it
+    in the paragraph of the book's language, en: har-bourmaster
+    in the paragraph that says xml:lang="de": Niedrig-wasser
+    in the paragraph that says xml:lang="fr": none
+the same program, the address with ?hyphenation=none:
+  under the bar: set by book.dsl | nothing about words parted
+    in the paragraph of the book's language, en: none
+    in the paragraph that says xml:lang="de": none
+    in the paragraph that says xml:lang="fr": none
+dazy &#60;the directory of the book&#62; book.xml book.dsl, no patterns named:
+  under the bar: set by book.dsl | nothing about words parted
+    in the paragraph of the book's language, en: none
+    in the paragraph that says xml:lang="de": none
+    in the paragraph that says xml:lang="fr": none
+the console of the pages: nothing but the hints no command is made of</pre>
+<p class="para">The line under the bar names the languages there are patterns
+      for. <code class="literal">?hyphenation=none</code> behind the address sets
+      the pages without them, to see what they change. Of very many
+      pattern files the page takes those of the languages the documents
+      of the directory name first, and of the others as many as twelve
+      megabytes hold. Patterns laid into the directory while a page is
+      open are not seen by that page, and the dictionaries of the
+      spelling and the patterns know nothing of each other.</p>
+<p class="para">Without patterns every word is whole whatever the switch
+      says. So a book that is edited on a machine without them and set
+      for the press on one that has them gets other lines there, and now
+      and then other pages: give the editor the patterns the press
+      has.</p>
+</section>
+<section id="parameters-179" class="section">
+<h2 class="title"><span class="label">15.12. </span>For Those Who Know the DocBook DSSSL Stylesheets</h2>
+<p class="para"><span id="parameters-179-indexterm-1" class="indexterm"></span><span id="parameters-179-indexterm-2" class="indexterm"></span>The parameters have the names they had in the DocBook DSSSL
+      Stylesheets 1.79 wherever they mean the same, so that a
+      customization written for those is mostly read as it was. The rest
+      of this section is what the dazy stylesheets say about it in their
+      own <code class="filename">README.md</code>, taken from there as the list
+      above is taken from <code class="filename">param.dsl</code>: which names are
+      here unchanged, which defaults differ, what is new or has another
+      name, and which parameters of 1.79 are not here, with the
+      reason.</p>
+<p class="para"><code class="code">param.dsl</code> holds every parameter with a comment over it
+    that says what it does. The names of the DocBook DSSSL Stylesheets
+    1.79 are kept where the meaning is the same, so a customisation
+    written for those reads mostly as it did.</p>
+<p class="para"><strong class="emphasis strong">Here, with the old name and
+    meaning:</strong></p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">pages:</em> <code class="code">%paper-type%</code>
+        <code class="code">%page-width%</code> <code class="code">%page-height%</code>
+        <code class="code">%left-margin%</code> <code class="code">%right-margin%</code>
+        <code class="code">%top-margin%</code> <code class="code">%bottom-margin%</code>
+        <code class="code">%header-margin%</code> <code class="code">%footer-margin%</code>
+        <code class="code">%two-side%</code> <code class="code">%page-number-restart%</code>
+        <code class="code">%article-page-number-restart%</code>
+        <code class="code">%chap-app-running-heads%</code>
+        <code class="code">%chap-app-running-head-autolabel%</code>
+        <code class="code">%page-n-columns%</code>
+        <code class="code">%titlepage-n-columns%</code>
+        <code class="code">%page-column-sep%</code>
+        <code class="code">%page-balance-columns?%</code></p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">type:</em> <code class="code">%body-font-family%</code>
+        <code class="code">%title-font-family%</code>
+        <code class="code">%mono-font-family%</code>
+        <code class="code">%admon-font-family%</code>
+        <code class="code">%guilabel-font-family%</code>
+        <code class="code">%refentry-name-font-family%</code>
+        <code class="code">%visual-acuity%</code> <code class="code">%bf-size%</code>
+        <code class="code">%line-spacing-factor%</code>
+        <code class="code">%min-leading%</code> <code class="code">%hsize-bump-factor%</code>
+        <code class="code">%smaller-size-factor%</code>
+        <code class="code">%footnote-size-factor%</code>
+        <code class="code">%verbatim-size-factor%</code>
+        <code class="code">%ss-size-factor%</code> <code class="code">%ss-shift-factor%</code>
+        <code class="code">%default-quadding%</code> <code class="code">%hyphenation%</code></p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">spacing and indents:</em>
+        <code class="code">%para-sep%</code> <code class="code">%block-sep%</code>
+        <code class="code">%para-indent%</code>
+        <code class="code">%para-indent-firstpara%</code>
+        <code class="code">%body-start-indent%</code>
+        <code class="code">%blockquote-start-indent%</code>
+        <code class="code">%blockquote-end-indent%</code>
+        <code class="code">%epigraph-start-indent%</code>
+        <code class="code">%epigraph-end-indent%</code></p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">headings and titles:</em>
+        <code class="code">%head-before-factor%</code>
+        <code class="code">%head-after-factor%</code>
+        <code class="code">%division-title-quadding%</code>
+        <code class="code">%division-subtitle-quadding%</code>
+        <code class="code">%component-title-quadding%</code>
+        <code class="code">%component-subtitle-quadding%</code>
+        <code class="code">%article-title-quadding%</code>
+        <code class="code">%article-subtitle-quadding%</code>
+        <code class="code">%section-title-quadding%</code>
+        <code class="code">%section-subtitle-quadding%</code>
+        <code class="code">%formal-object-title-font-weight%</code>
+        <code class="code">%table-title-font-weight%</code>
+        <code class="code">%default-title-end-punct%</code>
+        <code class="code">%content-title-end-punct%</code></p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">labels and numbers:</em>
+        <code class="code">%chapter-autolabel%</code>
+        <code class="code">%section-autolabel%</code>
+        <code class="code">%label-preface-sections%</code>
+        <code class="code">%qanda-inherit-numeration%</code>
+        <code class="code">%default-simplesect-level%</code></p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">title pages:</em>
+        <code class="code">%generate-set-titlepage%</code>
+        <code class="code">%generate-book-titlepage%</code>
+        <code class="code">%generate-part-titlepage%</code>
+        <code class="code">%generate-reference-titlepage%</code>
+        <code class="code">%generate-article-titlepage%</code>
+        <code class="code">%generate-article-titlepage-on-separate-page%</code>
+        <code class="code">%generate-partintro-on-titlepage%</code>
+        <code class="code">%titlepage-in-info-order%</code>
+        <code class="code">%author-othername-in-middle%</code>
+        <code class="code">%honorific-punctuation%</code>, and the lists
+        <code class="code">(set-titlepage-recto-elements)</code>
+        <code class="code">(set-titlepage-verso-elements)</code>
+        <code class="code">(book-titlepage-recto-elements)</code>
+        <code class="code">(book-titlepage-verso-elements)</code>
+        <code class="code">(part-titlepage-recto-elements)</code>
+        <code class="code">(part-titlepage-verso-elements)</code>
+        <code class="code">(reference-titlepage-recto-elements)</code>
+        <code class="code">(reference-titlepage-verso-elements)</code>
+        <code class="code">(article-titlepage-recto-elements)</code>
+        <code class="code">(article-titlepage-verso-elements)</code> in
+        <code class="code">titlepage.dsl</code></p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">contents:</em>
+        <code class="code">%generate-set-toc%</code>
+        <code class="code">%generate-book-toc%</code>
+        <code class="code">%generate-part-toc%</code>
+        <code class="code">%generate-part-toc-on-titlepage%</code>
+        <code class="code">%generate-reference-toc%</code>
+        <code class="code">%generate-reference-toc-on-titlepage%</code>
+        <code class="code">%generate-article-toc%</code>
+        <code class="code">%generate-article-toc-on-titlepage%</code>
+        <code class="code">%generate-heading-level%</code></p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">formal objects:</em>
+        <code class="code">%figure-rules%</code> <code class="code">%table-rules%</code>
+        <code class="code">%example-rules%</code> <code class="code">%equation-rules%</code>
+        <code class="code">%informalfigure-rules%</code>
+        <code class="code">%informaltable-rules%</code>
+        <code class="code">%informalexample-rules%</code>
+        <code class="code">%informalequation-rules%</code>
+        <code class="code">%object-rule-thickness%</code></p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">lists:</em>
+        <code class="code">%simplelist-column-width%</code>
+        <code class="code">%may-format-variablelist-as-table%</code>
+        <code class="code">%always-format-variablelist-as-table%</code>
+        <code class="code">%default-variablelist-termlength%</code></p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">listings:</em>
+        <code class="code">%verbatim-default-width%</code>
+        <code class="code">%number-programlisting-lines%</code>
+        <code class="code">%number-screen-lines%</code>
+        <code class="code">%number-synopsis-lines%</code>
+        <code class="code">%number-funcsynopsisinfo-lines%</code>
+        <code class="code">%number-literallayout-lines%</code>
+        <code class="code">%number-address-lines%</code>
+        <code class="code">%linenumber-mod%</code>
+        <code class="code">%linenumber-length%</code>
+        <code class="code">%linenumber-padchar%</code>
+        <code class="code">($linenumber-space$)</code>
+        <code class="code">%indent-programlisting-lines%</code>
+        <code class="code">%indent-screen-lines%</code>
+        <code class="code">%indent-synopsis-lines%</code>
+        <code class="code">%indent-funcsynopsisinfo-lines%</code>
+        <code class="code">%indent-literallayout-lines%</code>
+        <code class="code">%indent-address-lines%</code> (the lines are moved in
+        by the width of the string; the string itself is not written
+        before each) <code class="code">%callout-fancy-bug%</code></p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">synopses and reference pages:</em>
+        <code class="code">%funcsynopsis-style%</code>
+        <code class="code">%kr-funcsynopsis-indent%</code>
+        <code class="code">%funcsynopsis-decoration%</code>
+        <code class="code">%refentry-generate-name%</code>
+        <code class="code">%refentry-new-page%</code>
+        <code class="code">%refentry-keep%</code>
+        <code class="code">%refentry-xref-italic%</code>
+        <code class="code">%refentry-xref-manvolnum%</code></p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">bibliographies and glossaries:</em>
+        <code class="code">biblio-filter-used</code> <code class="code">biblio-number</code>
+        <code class="code">biblio-xref-title</code> <code class="code">firstterm-bold</code></p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">footnotes, links, language, pictures:</em>
+        <code class="code">bop-footnotes</code> <code class="code">%footnote-ulinks%</code>
+        <code class="code">%show-ulinks%</code> <code class="code">%default-language%</code>
+        <code class="code">%gentext-language%</code>
+        <code class="code">%graphic-default-extension%</code>
+        <code class="code">%graphic-extensions%</code></p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">admonitions:</em>
+        <code class="code">%admon-graphics%</code>
+        <code class="code">%admon-graphics-path%</code>
+        <code class="code">%admon-graphics-extension%</code>
+        <code class="code">($admon-graphic$)</code>
+        <code class="code">($admon-graphic-width$)</code> (no pictures come with
+        the stylesheets: the path names where one's own are, a file
+        for each kind of admonition by its name)</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">what is for whoever writes:</em>
+        <code class="code">%show-comments%</code></p>
+</li>
+</ul>
+</div>
+<p class="para"><strong class="emphasis strong">Other defaults than 1.79:</strong> the
+    paper is A4 (was US letter), the text 10.5pt (10pt), the margins 25
+    mm and 28 mm at the foot, sections are numbered
+    (<code class="code">%section-autolabel%</code> <code class="code">#t</code>), the monospaced
+    face is Courier New, the title of a figure stands under it (1.79 as
+    it was released has every title over its object: the list of
+    <code class="code">($object-titles-after$)</code> is empty there), a footnote
+    stands at the foot of its page (<code class="code">bop-footnotes</code>
+    <code class="code">#t</code>; 1.79 <code class="code">#f</code>, and at the foot only with its
+    backend for TeX), a title page is in the order of the document
+    (<code class="code">%titlepage-in-info-order%</code> <code class="code">#t</code>), no least
+    room between lines is asked (<code class="code">%min-leading%</code>
+    <code class="code">#f</code>; 2pt), the mark of a callout is a number in
+    parentheses (<code class="code">%callout-fancy-bug%</code> <code class="code">#f</code>: few
+    fonts have the circles), an admonition has no picture by default as
+    there, a listing is not divided with fewer than three lines on a
+    page (<code class="code">%verbatim-min-lines%</code>; 1.79 divides anywhere), and
+    a paragraph that ends with a colon stays with what it announces
+    (<code class="code">%lead-in-colon%</code>).</p>
+<p class="para"><strong class="emphasis strong">New, or under another name:</strong></p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">1.79</th>
+<th class="entry" scope="col">here</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="code">($generate-book-lot-list$)</code></td>
+<td class="entry"><code class="code">%generate-book-lot-list%</code>, a list of names</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">(toc-depth nd)</code></td>
+<td class="entry"><code class="code">%toc-section-depth%</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">($object-titles-after$)</code></td>
+<td class="entry"><code class="code">%figure-title-after%</code>, <code class="code">%table-title-after%</code>, <code class="code">%example-title-after%</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">%block-start-indent%</code></td>
+<td class="entry"><code class="code">%admon-indent%</code>, <code class="code">%list-indent%</code>, <code class="code">%term-indent%</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">%body-width%</code></td>
+<td class="entry"><code class="code">%text-width%</code></td>
+</tr>
+<tr class="row"><td class="entry">the templates of the localisation</td>
+<td class="entry"><code class="code">%component-label-with-name%</code> (<code class="code">#f</code> for "3" in place of "Chapter 3"), <code class="code">%label-title-sep%</code>, <code class="code">%formal-number-sep%</code>, <code class="code">%formal-number-by-component%</code></td>
+</tr>
+<tr class="row"><td class="entry">a rule of one's own</td>
+<td class="entry"><code class="code">%link-color-rgb%</code>, <code class="code">%equation-autolabel%</code>, <code class="code">%footnote-number-restarts%</code>, <code class="code">%component-pages%</code> (<code class="code">#f</code> makes the body one flow, a chapter beginning where the one before it ends)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">%show-comments%</code> for <code class="code">remark</code> alone</td>
+<td class="entry"><code class="code">%show-annotations%</code>, <code class="code">%show-indexterms%</code>, <code class="code">%indexterm-color-rgb%</code> beside it</td>
+</tr>
+<tr class="row"><td class="entry">what is in <code class="code">info</code> and on no list of a title page is set nowhere</td>
+<td class="entry"><code class="code">%titlepage-shows-rest%</code> (<code class="code">#t</code>: on the back of the title page)</td>
+</tr>
+<tr class="row"><td class="entry">a long line of a listing runs over the margin</td>
+<td class="entry"><code class="code">%verbatim-wrap%</code> (<code class="code">#t</code>: it is broken), <code class="code">%verbatim-wrap-char%</code>, <code class="code">%verbatim-wrap-indent%</code></td>
+</tr>
+<tr class="row"><td class="entry">no index is made (a script makes one of the HTML)</td>
+<td class="entry"><code class="code">%index-file-by-letters%</code>, for the index made of the index terms</td>
+</tr>
+<tr class="row"><td class="entry">the pages begin anew at the first chapter, always</td>
+<td class="entry"><code class="code">%page-numbers-begin-with-text%</code> (<code class="code">#t</code>: i, ii before the text, then 1, 2, 3 through the chapters)</td>
+</tr>
+<tr class="row"><td class="entry">the index in two columns, always</td>
+<td class="entry"><code class="code">%index-columns%</code>, <code class="code">%index-column-sep%</code>, <code class="code">%index-balance-columns%</code>, <code class="code">%index-repeat-primary%</code></td>
+</tr>
+<tr class="row"><td class="entry">a paragraph kept with the formula behind it</td>
+<td class="entry"><code class="code">%lead-in-colon%</code>, <code class="code">%lead-in-max-length%</code>: with a listing, a list, a figure, a table, an example too</td>
+</tr>
+<tr class="row"><td class="entry">a listing divided wherever the page ends</td>
+<td class="entry"><code class="code">%verbatim-min-lines%</code>, <code class="code">%verbatim-keep-lines%</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">%shade-verbatim%</code> of the HTML stylesheets</td>
+<td class="entry"><code class="code">%shade-verbatim%</code> for pages, with <code class="code">%shade-verbatim-color-rgb%</code></td>
+</tr>
+<tr class="row"><td class="entry">a sidebar and an admonition between lines or bare</td>
+<td class="entry"><code class="code">%sidebar-frame%</code>, <code class="code">%admon-frame%</code>, <code class="code">%frame-thickness%</code>, <code class="code">%frame-margin%</code></td>
+</tr>
+<tr class="row"><td class="entry">–</td>
+<td class="entry"><code class="code">%math-font-family%</code>, <code class="code">%graphic-max-height%</code>, <code class="code">%linenumber-max-lines%</code>, <code class="code">%table-frame-default%</code>, <code class="code">%table-rule-thickness%</code>, <code class="code">%table-cell-margin%</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><strong class="emphasis strong">Not here, and why:</strong></p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">parameter of 1.79</th>
+<th class="entry" scope="col">why not</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="code">tex-backend</code> <code class="code">mif-backend</code> <code class="code">rtf-backend</code> <code class="code">default-backend</code> <code class="code">(print-backend)</code></td>
+<td class="entry">the stylesheets are written for one engine and branch for none</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">%writing-mode%</code></td>
+<td class="entry">the engine sets from left to right</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">formal-object-float</code></td>
+<td class="entry">the engine has no floats</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">%callout-default-col%</code></td>
+<td class="entry">the marks of the areas stand in a column of their own beside the listing, not in its lines</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">($table-element-list$)</code></td>
+<td class="entry">a table is made of what the document has, by the rules for its parts</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">%olink-outline-ext%</code></td>
+<td class="entry">an <code class="code">olink</code> is not resolved: there is no database of other documents</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">biblio-citation-check</code></td>
+<td class="entry">a stylesheet for a page that is edited does not complain of a citation without an entry</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">image-library</code> <code class="code">image-library-filename</code></td>
+<td class="entry">nothing in the print stylesheets of 1.79 uses them either</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">admon-graphic-default-extension</code></td>
+<td class="entry">one name for it: <code class="code">%admon-graphics-extension%</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">%programlisting-size-factor%</code></td>
+<td class="entry">one name for it: <code class="code">%verbatim-size-factor%</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><strong class="emphasis strong">Of HTML alone</strong>
+    (<code class="code">html-param.dsl</code>):</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">pages:</em> <code class="code">%html-one-page%</code>
+        <code class="code">%html-page-elements%</code>
+        <code class="code">%html-section-page-depth%</code>
+        <code class="code">%html-root-name%</code> <code class="code">%html-ext%</code>
+        <code class="code">%html-dir%</code> <code class="code">%html-media-base%</code></p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">around the text:</em>
+        <code class="code">%html-page-toc-depth%</code> <code class="code">%html-trail%</code>
+        <code class="code">%html-foot-steps%</code> <code class="code">%html-foot-text%</code></p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">the look:</em> <code class="code">%html-css-file%</code>
+        <code class="code">%html-css-more%</code> <code class="code">%html-script-more%</code></p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">the index and the search:</em>
+        <code class="code">%html-search%</code> <code class="code">%html-search-titles%</code>
+        <code class="code">%html-search-script%</code>
+        <code class="code">%html-search-data%</code>
+        <code class="code">%html-search-entries%</code>
+        <code class="code">%html-search-titles-shown%</code>
+        <code class="code">%html-index-places%</code></p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">mathematics:</em> <code class="code">%html-mathml%</code></p>
+</li>
+</ul>
+</div>
+<p class="para">HTML reads of <code class="code">param.dsl</code> what means the same there: the
+    numbering and the labels, what a title page has and in which order
+    (<code class="code">%generate-book-titlepage%</code> and the lists), the contents
+    and the lists of titles (<code class="code">%generate-book-toc%</code>,
+    <code class="code">%toc-section-depth%</code>,
+    <code class="code">%generate-book-lot-list%</code>), where a title stands
+    (<code class="code">%figure-title-after%</code> ...), the numbers of lines
+    (<code class="code">%linenumber-mod%</code>, <code class="code">%linenumber-length%</code>),
+    how the index is filed (<code class="code">%index-file-by-letters%</code>), the
+    switches for what is in a document for whoever writes it,
+    <code class="code">%default-language%</code>. A margin, a font, a size, a colour,
+    what stays on one page: those are the pages', and in HTML the style
+    sheet says them.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="pages.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 14. How a Page Is Made</span></a><a rel="next" class="next" href="adapting.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 16. A Stylesheet of Your Own</span></a></nav>
+</footer>
+</body>
+</html>

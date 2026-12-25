@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6. The Structure: Between Elements, and the Tree – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-editing.html" title="Part I. Editing on the Page">
+<link rel="prev" href="elements.html" title="Chapter 5. The Path, the Cards and the Catalogue">
+<link rel="next" href="blocks.html" title="Chapter 7. Paragraphs, Lists, Sections, Terms and Tables">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-editing.html">Part I. Editing on the Page</a></li><li><span aria-current="page">Chapter 6. The Structure: Between Elements, and the Tree</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="elements.html" title="Chapter 5. The Path, the Cards and the Catalogue"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="blocks.html" title="Chapter 7. Paragraphs, Lists, Sections, Terms and Tables"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="structure" class="chapter">
+<h1 class="title"><span class="label">Chapter 6. </span>The Structure: Between Elements, and the Tree</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="structure.html#structure-places"><span class="label">6.1. </span>Places Between Elements</a></li>
+<li class="section"><a href="structure.html#structure-there"><span class="label">6.2. </span>Getting There</a></li>
+<li class="section"><a href="structure.html#structure-shown"><span class="label">6.3. </span>What the Page Shows There</a></li>
+<li class="section"><a href="structure.html#structure-steps"><span class="label">6.4. </span>Moving Between Elements</a></li>
+<li class="section"><a href="structure.html#structure-insert"><span class="label">6.5. </span>Bringing an Element In</a></li>
+<li class="section"><a href="structure.html#structure-erase"><span class="label">6.6. </span>Removing an Element</a></li>
+<li class="section"><a href="structure.html#structure-select"><span class="label">6.7. </span>Selecting Whole Elements</a></li>
+<li class="section"><a href="structure.html#structure-wrap"><span class="label">6.8. </span>Wrapping and Unwrapping</a></li>
+<li class="section"><a href="structure.html#structure-tree"><span class="label">6.9. </span>The Tree</a><ol>
+<li class="section"><a href="structure.html#structure-tree-rows"><span class="label">6.9.1. </span>Rows</a></li>
+<li class="section"><a href="structure.html#structure-tree-gaps"><span class="label">6.9.2. </span>Between the Rows</a></li>
+<li class="section"><a href="structure.html#structure-tree-menu"><span class="label">6.9.3. </span>The Menu of a Row</a></li>
+<li class="section"><a href="structure.html#structure-tree-follows"><span class="label">6.9.4. </span>The Tree Follows the Caret</a></li>
+</ol>
+</li>
+<li class="section"><a href="structure.html#structure-not"><span class="label">6.10. </span>What Is Not There</a></li>
+</ol>
+</nav>
+<p class="para">Text is edited in the lines of the page. Structure is edited in
+    the white between them: at the places where a tag would stand if the
+    page showed tags. This chapter shows how the caret gets to such a
+    place, what can be done there, how whole elements are selected, wrapped
+    and removed, and how the tree beside the pages shows all of it at
+    once.</p>
+<section id="structure-places" class="section">
+<h2 class="title"><span class="label">6.1. </span>Places Between Elements</h2>
+<p class="para">Look at a piece of a document as XML:</p>
+<pre class="programlisting">
+<code>&#60;section&#62;
+  &#60;title&#62;Installing&#60;/title&#62;
+  &#60;para&#62;Unpack the archive.&#60;/para&#62;
+  &#60;itemizedlist&#62;
+    &#60;listitem&#62;
+      &#60;para&#62;An item.&#60;/para&#62;
+    &#60;/listitem&#62;
+  &#60;/itemizedlist&#62;
+&#60;/section&#62;</code></pre>
+<p class="para"><span id="structure-places-indexterm-1" class="indexterm"></span><span id="structure-places-indexterm-2" class="indexterm"></span>A <code class="code">section</code> takes no text of its own. It holds
+      elements: a title, a paragraph, a list. Between those elements are
+      places where nothing can be typed but where another element could
+      stand: between the title and the paragraph, between the paragraph
+      and the list, behind the list. The list has such places too, before
+      its item and behind it, and so has the item.</p>
+<p class="para">No character on the page shows such a place, and in an ordinary
+      editor you could not go there. In dazy the caret can stand there,
+      and that is how you say exactly where something new should come
+      in: a paragraph behind the list but still in the section, or behind
+      the section, are two different places although they lie in the same
+      white on the page.</p>
+</section>
+<section id="structure-there" class="section">
+<h2 class="title"><span class="label">6.2. </span>Getting There</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">By walking</dt>
+<dd class="listitem"><p class="para"><span id="structure-there-indexterm-1" class="indexterm"></span>The arrow keys alone rest between elements on their way
+            out of a paragraph. <kbd class="keycap">Right</kbd> at the end of a
+            paragraph, <kbd class="keycap">Left</kbd> at its beginning,
+            <kbd class="keycap">Down</kbd> in its last line and
+            <kbd class="keycap">Up</kbd> in its first do not go into the
+            neighbouring paragraph at once but to the place behind this
+            one, or before it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">By leaving</dt>
+<dd class="listitem"><p class="para"><kbd class="keycap">Alt</kbd>+<kbd class="keycap">Down</kbd> takes the caret
+            out of what it is in, to the place behind it;
+            <kbd class="keycap">Alt</kbd>+<kbd class="keycap">Up</kbd> to the place before
+            it. From text that is out of the paragraph; pressed again, out
+            of the element around the paragraph, and so on outward. On a
+            Mac the keys are
+            <kbd class="keycap">Option</kbd>+<kbd class="keycap">Command</kbd> with
+            <kbd class="keycap">Down</kbd> or <kbd class="keycap">Up</kbd>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">By the tree</dt>
+<dd class="listitem"><p class="para">Click between two rows of the tree (<a class="xref" href="structure.html#structure-tree">Section 6.9</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A click on the page always puts the caret into text, never
+      between elements.</p>
+</section>
+<section id="structure-shown" class="section">
+<h2 class="title"><span class="label">6.3. </span>What the Page Shows There</h2>
+<p class="para"><span id="structure-shown-indexterm-1" class="indexterm"></span><span id="structure-shown-indexterm-2" class="indexterm"></span><span id="structure-shown-indexterm-3" class="indexterm"></span>Between elements the caret is a red line across the page, in
+      the white between what stands before it and what stands behind it,
+      as wide as the element it is in. Before the line the page writes the
+      two tags the caret stands between. They are the only tags the page
+      ever shows, and they take no room.</p>
+<p class="para">The path under the bar ends with the same two tags, and the
+      tree marks the place between its rows.</p>
+<p class="para">Several places often share one white. Behind the last item of a
+      list that ends a section lie the end of the item's paragraph, the
+      end of the item, the end of the list and the end of the section.
+      The page shows each of them at its own height within that white, in
+      the order of the document, and the width of the line tells you how
+      far out you are: the line of a place in the list item is as wide as
+      the item, the line of a place in the section as wide as the
+      section.</p>
+</section>
+<section id="structure-steps" class="section">
+<h2 class="title"><span class="label">6.4. </span>Moving Between Elements</h2>
+<p class="para"><span id="structure-steps-indexterm-1" class="indexterm"></span>Between elements an arrow key is a step over
+      <em class="emphasis">one tag</em>: into the element that begins there,
+      or out of the element that ends there. In the example above, start
+      at the end of <span class="quote">“Unpack the archive.”</span> and press
+      <kbd class="keycap">Right</kbd> four times. The path ends in turn with:</p>
+<pre class="screen">
+&#60;/para&#62;‸&#60;itemizedlist&#62;      between the paragraph and the list
+&#60;itemizedlist&#62;‸&#60;listitem&#62;   in the list, before its item
+&#60;listitem&#62;‸&#60;para&#62;          in the item, before its paragraph
+para                         in the text, before "An item."</pre>
+<p class="para"><kbd class="keycap">Up</kbd> and <kbd class="keycap">Down</kbd> step over one tag
+      in the same way. When they come into a paragraph, they come into
+      its first line or its last, at the distance from the left edge that
+      a run of such steps keeps.</p>
+<p class="para">The key of the larger step with <kbd class="keycap">Up</kbd> or
+      <kbd class="keycap">Down</kbd> (<kbd class="keycap">Ctrl</kbd>;
+      <kbd class="keycap">Option</kbd> on a Mac) steps over a whole element: from
+      before the list to behind the list, without going in.</p>
+</section>
+<section id="structure-insert" class="section">
+<h2 class="title"><span class="label">6.5. </span>Bringing an Element In</h2>
+<p class="para"><span id="structure-insert-indexterm-1" class="indexterm"></span><span id="structure-insert-indexterm-2" class="indexterm"></span>As long as the caret stands between elements, a card under it
+      shows the catalogue of that place: what the document takes exactly
+      there. It appears by itself and goes when the caret goes. Its
+      heading says where you are, for example <span class="guilabel">between para and
+      itemizedlist</span>, or <span class="guilabel">behind para, in
+      listitem</span>.</p>
+<p class="para">The card does not take the keyboard by appearing. The arrow keys
+      go on moving the caret, and the card follows. There are three ways
+      to choose from it:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Type the name.</em> Text typed between
+          elements never becomes text of the document; it goes into the
+          field of the card and narrows the list. Type
+          <kbd class="userinput">para</kbd> and press <kbd class="keycap">Enter</kbd>:
+          a paragraph comes in and the caret stands in it.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Press <kbd class="keycap">Enter</kbd> first.</em>
+          The keyboard goes into the field of the card. Narrow the list
+          by typing, mark another name with <kbd class="keycap">Down</kbd> and
+          <kbd class="keycap">Up</kbd>, and press <kbd class="keycap">Enter</kbd> again to
+          take the marked one.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Click a name.</em></p>
+</li>
+</ul>
+</div>
+<p class="para"><kbd class="keycap">Escape</kbd> sends the card away until the caret
+      stands somewhere else.</p>
+<p class="para">Everything chosen here comes in whole (<a class="xref" href="elements.html#elements-catalogue-whole">Section 5.4.2</a>), also an element that takes
+      text: between elements there is no text to lay it over.</p>
+</section>
+<section id="structure-erase" class="section">
+<h2 class="title"><span class="label">6.6. </span>Removing an Element</h2>
+<p class="para"><span id="structure-erase-indexterm-1" class="indexterm"></span><span id="structure-erase-indexterm-2" class="indexterm"></span>Between elements, <kbd class="keycap">Backspace</kbd> works on the
+      element before the caret and <kbd class="keycap">Delete</kbd> on the one
+      behind it, in two steps. The first press selects the element, so
+      that you see what is about to go. The second press removes it with
+      everything in it. An element with no character in it has nothing to
+      show as selected and goes at the first press.</p>
+<p class="para">The document type decides here too. An element the document
+      cannot lose stays, and the page says why: the only paragraph of a
+      note, which must hold something, or a section something refers
+      to.</p>
+<p class="para">Removing an element this way is one thing to undo.</p>
+</section>
+<section id="structure-select" class="section">
+<h2 class="title"><span class="label">6.7. </span>Selecting Whole Elements</h2>
+<p class="para"><span id="structure-select-indexterm-1" class="indexterm"></span>Selecting text and selecting elements are different things. A
+      selection from the first to the last character of a paragraph is
+      its text; the paragraph element is not part of it. To select
+      elements as wholes:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">between elements, hold <kbd class="keycap">Shift</kbd> and press
+          <kbd class="keycap">Down</kbd> or <kbd class="keycap">Up</kbd>: each press takes
+          one more element, one after the other;</p>
+</li>
+<li class="listitem"><p class="para">or double-click the row of an element in the tree.</p>
+</li>
+</ul>
+</div>
+<p class="para">Elements selected this way can be removed, and they can be laid
+      into a new element.</p>
+</section>
+<section id="structure-wrap" class="section">
+<h2 class="title"><span class="label">6.8. </span>Wrapping and Unwrapping</h2>
+<p class="para"><span id="structure-wrap-indexterm-1" class="indexterm"></span><span id="structure-wrap-indexterm-2" class="indexterm"></span>To <dfn class="firstterm">wrap</dfn> is to lay a new element around
+      elements that are there: a paragraph into a <code class="code">note</code>, a
+      paragraph and the list behind it into a section.</p>
+<p class="para">Select the elements as wholes. The card under the caret now
+      shows, in place of the catalogue, what can be laid around the
+      selection. Its heading says <span class="guilabel">around para</span>, or
+      <span class="guilabel">around 2 elements, para to itemizedlist</span>. This
+      list comes from the document type as well: it holds every element
+      that the document takes at this place and whose own content takes
+      what you selected. Where the new element must hold something before
+      your elements, the name says so: <span class="guilabel">sect2 +
+      title</span> is a section that comes with a title.</p>
+<p class="para">Choose a name as in any catalogue. The wrapping is one thing to
+      undo. Afterwards the caret stands in the first place for text of
+      what came in with the wrapper (the new title, in the example); if
+      nothing came in with it, the new element is selected.</p>
+<p class="para">To <dfn class="firstterm">unwrap</dfn> is the other way round: the
+      tags of an element go, and what it held stands in its place,
+      selected. The document must take that content at that place. The
+      tags of a <code class="code">note</code> can go and leave its paragraphs; the
+      tags of a section with a title cannot, because the title would
+      stand among paragraphs.</p>
+<p class="para">Both commands are also in the card of an element
+      (<span class="guibutton">wrap in …</span>, <span class="guibutton">unwrap</span>;
+      <a class="xref" href="elements.html#elements-card">Section 5.3</a>) and in the menu of a row of the
+      tree, where they work on that one element.</p>
+<p class="para">Wrapping offers one element at a time. What needs two (a list
+      around paragraphs is the list and an item for each of them) is not
+      in this card; for lists, use the list button of the bar (<a class="xref" href="blocks.html#blocks-lists">Section 7.3</a>).</p>
+</section>
+<section id="structure-tree" class="section">
+<h2 class="title"><span class="label">6.9. </span>The Tree</h2>
+<p class="para"><span id="structure-tree-indexterm-1" class="indexterm"></span><span id="structure-tree-indexterm-2" class="indexterm"></span>The button <span class="guibutton">structure</span> shows and hides a
+      panel at the left of the pages: the document as a tree. (A book
+      with index terms can have its index in that place instead; one of
+      the two is seen: <a class="xref" href="indexing.html#indexing-panel">Section 11.5</a>.)</p>
+<section id="structure-tree-rows" class="section">
+<h3 class="title"><span class="label">6.9.1. </span>Rows</h3>
+<p class="para">A row is an element: its name and, in grey, how it begins.
+        For a section that is its heading, for a list its first item, so
+        the tree of a book reads like its table of contents. The small
+        triangle before a name opens the row and shows the elements it
+        holds, one level at a time. A book of a megabyte is a dozen rows
+        until you open one.</p>
+<p class="para">An element that is a file of its own, such as a chapter kept
+        in its own file, shows the name of the file at the end of its row
+        (<a class="xref" href="files.html#files-modules">Section 10.3</a>).</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Pointer over a row:</em> the frame of the
+            element appears on the pages, as for a name in the
+            path.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Click:</em> the caret goes into the
+            element.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Double click:</em> the element is selected
+            as a whole.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The other button:</em> a menu for the
+            element.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="structure-tree-gaps" class="section">
+<h3 class="title"><span class="label">6.9.2. </span>Between the Rows</h3>
+<p class="para"><span id="structure-tree-gaps-indexterm-1" class="indexterm"></span><span id="structure-tree-gaps-indexterm-2" class="indexterm"></span>Between the rows of an element that takes no text lie the
+        places between elements: before its first element, between two,
+        behind its last. Move the pointer between two rows and a line
+        appears; click, and the caret stands at that place. This is the
+        most direct way to say <span class="quote">“here, between these two”</span>,
+        and the page then shows the place and its catalogue as described
+        above.</p>
+</section>
+<section id="structure-tree-menu" class="section">
+<h3 class="title"><span class="label">6.9.3. </span>The Menu of a Row</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span class="guimenuitem">select</span></dt>
+<dd class="listitem"><p class="para"><span id="structure-tree-menu-indexterm-1" class="indexterm"></span>Selects the element as a whole.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guimenuitem">wrap in …</span></dt>
+<dd class="listitem"><p class="para">Selects the element and shows, under the caret on the
+              page, what can be laid around it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guimenuitem">unwrap</span></dt>
+<dd class="listitem"><p class="para">Takes its tags away; what it holds stays.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guimenuitem">delete</span></dt>
+<dd class="listitem"><p class="para">Takes the element out of the document with all that is
+              in it. One thing to undo. What the document cannot lose
+              stays, and the page says why.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Below these the menu has the commands for files: an element
+        made a file of its own, a file taken back into the file around
+        it, a file renamed, and a file of the directory brought into the
+        document. <a class="xref" href="files.html#files-modules">Section 10.3</a> explains them.</p>
+</section>
+<section id="structure-tree-follows" class="section">
+<h3 class="title"><span class="label">6.9.4. </span>The Tree Follows the Caret</h3>
+<p class="para">Wherever the caret goes, the tree opens the elements it is
+        in and marks the one it stands in, or the place between two rows
+        if it stands between elements. What the tree opened in order to
+        follow the caret it closes again when the caret has left; what
+        you opened yourself stays open.</p>
+<p class="para">The tree takes no keys. The keyboard stays in the text, and
+        you never have to click back into the page after using the
+        tree.</p>
+</section>
+</section>
+<section id="structure-not" class="section">
+<h2 class="title"><span class="label">6.10. </span>What Is Not There</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A click on the page does not put the caret between
+          elements. Use the keys or the tree.</p>
+</li>
+<li class="listitem"><p class="para">The card under the caret lies over what the page shows
+          there (over the lines above the caret where the window has no
+          room below). <kbd class="keycap">Escape</kbd> sends it away.</p>
+</li>
+<li class="listitem"><p class="para">Paragraphs without content take no room on the page, so
+          several of them, and the places between them, show at one
+          height. The path and the tree tell them apart.</p>
+</li>
+<li class="listitem"><p class="para">Elements selected as wholes are copied as their text, and
+          nothing pastes an element with its tags. To move a section,
+          there is no cut and paste of elements yet.</p>
+</li>
+<li class="listitem"><p class="para">The tree does not show what is selected.</p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="elements.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 5. The Path, the Cards and the Catalogue</span></a><a rel="next" class="next" href="blocks.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 7. Paragraphs, Lists, Sections, Terms and Tables</span></a></nav>
+</footer>
+</body>
+</html>

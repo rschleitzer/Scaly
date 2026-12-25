@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 10. Files: Saving, Modules, Changes from Outside, the PDF – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-editing.html" title="Part I. Editing on the Page">
+<link rel="prev" href="find-spell.html" title="Chapter 9. Finding, Replacing and Spelling">
+<link rel="next" href="indexing.html" title="Chapter 11. Indexing a Book">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-editing.html">Part I. Editing on the Page</a></li><li><span aria-current="page">Chapter 10. Files: Saving, Modules, Changes from Outside, the PDF</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="find-spell.html" title="Chapter 9. Finding, Replacing and Spelling"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="indexing.html" title="Chapter 11. Indexing a Book"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="files" class="chapter">
+<h1 class="title"><span class="label">Chapter 10. </span>Files: Saving, Modules, Changes from Outside, the PDF</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="files.html#files-saving"><span class="label">10.1. </span>Saving</a></li>
+<li class="section"><a href="files.html#files-diff"><span class="label">10.2. </span>Files as They Were</a><ol>
+<li class="section"><a href="files.html#files-held"><span class="label">10.2.1. </span>When the Files Cannot Be Kept</a></li>
+</ol>
+</li>
+<li class="section"><a href="files.html#files-modules"><span class="label">10.3. </span>A Book of Many Files</a><ol>
+<li class="section"><a href="files.html#files-split"><span class="label">10.3.1. </span>An Element Becomes a File of Its Own</a></li>
+<li class="section"><a href="files.html#files-join"><span class="label">10.3.2. </span>A File Stops Being One</a></li>
+<li class="section"><a href="files.html#files-rename"><span class="label">10.3.3. </span>A File Gets Another Name</a></li>
+<li class="section"><a href="files.html#files-include"><span class="label">10.3.4. </span>A File of the Directory Comes Into the Document</a></li>
+<li class="section"><a href="files.html#files-modules-more"><span class="label">10.3.5. </span>What Else to Know</a></li>
+</ol>
+</li>
+<li class="section"><a href="files.html#files-outside"><span class="label">10.4. </span>A File Changes Under the Editor</a></li>
+<li class="section"><a href="files.html#files-pdf"><span class="label">10.5. </span>The PDF</a><ol>
+<li class="section"><a href="files.html#files-fonts"><span class="label">10.5.1. </span>Fonts</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para">A document is files in a directory, usually under version
+    control and often touched by more than one tool. This chapter says
+    what saving writes, why a comparison of versions shows only your
+    changes, how a book is divided into files and put together again, what
+    happens when a file changes while you edit, and how the PDF is
+    written.</p>
+<section id="files-saving" class="section">
+<h2 class="title"><span class="label">10.1. </span>Saving</h2>
+<p class="para"><span id="files-saving-indexterm-1" class="indexterm"></span><span class="guibutton">save</span>, or
+      <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">S</kbd>
+      (<kbd class="keycap">Command</kbd>+<kbd class="keycap">S</kbd> on a Mac), writes every
+      file of the document that changed back to where it was read from,
+      and says which:</p>
+<pre class="screen">
+saved chapters/install.xml</pre>
+<p class="para">While there is something to save, the bar says
+      <samp class="computeroutput">changed</samp> and the button can be
+      pressed.</p>
+<p class="para">Saving never writes over what somebody else wrote. If a file was
+      changed on disk since the page read it and that change has not been
+      taken in yet (<a class="xref" href="files.html#files-outside">Section 10.4</a>), the file is left as
+      it lies and the page says so:</p>
+<pre class="screen">
+NOT saved, changed in the directory since it was read: chapters/install.xml</pre>
+</section>
+<section id="files-diff" class="section">
+<h2 class="title"><span class="label">10.2. </span>Files as They Were</h2>
+<p class="para"><span id="files-diff-indexterm-1" class="indexterm"></span><span id="files-diff-indexterm-2" class="indexterm"></span>Most tools that edit XML read a document into a tree and write
+      the tree back out, their own way: other line breaks, other
+      indentation, entity references resolved, attributes reordered.
+      After one small correction every line of the file is different, and
+      version control is of no use.</p>
+<p class="para">dazy keeps the files. It remembers, for every element and every
+      run of text, which bytes of which file it was read from, and writes
+      a document as those files, changed only where it was changed.
+      Correct one word and compare:</p>
+<pre class="screen">
+$ <kbd class="userinput">git diff</kbd>
+--- a/chapters/install.xml
++++ b/chapters/install.xml
+@@ -12,7 +12,7 @@
+     &#60;para&#62;Unpack the archive into a directory of your choice and
+-      run the instaler from there. It asks for nothing and
++      run the installer from there. It asks for nothing and
+       needs no rights of an administrator.&#60;/para&#62;</pre>
+<p class="para">In detail:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A document that was not changed is written byte for byte as
+          it was read, every file of it. This holds for a book in one
+          file of a megabyte as for one in twenty-six files.</p>
+</li>
+<li class="listitem"><p class="para">A character you type is that character, in its line of its
+          file. The lines are not broken anew.</p>
+</li>
+<li class="listitem"><p class="para">What a tree does not have is kept: comments, the document
+          type declaration with its internal subset, characters written
+          as references (<code class="literal">&#38;#8212;</code>) or in a
+          <code class="literal">CDATA</code> section. In a text that changed, the
+          characters it still has are the bytes they were.</p>
+</li>
+<li class="listitem"><p class="para">An attribute you change is changed inside its start tag:
+          the new value between the quotes the old one had, a new
+          attribute behind the others, a removed one gone with the space
+          before it. The rest of the tag, over however many lines it was
+          written, stays.</p>
+</li>
+<li class="listitem"><p class="para">An element that is removed takes the white space before it
+          along; a comment before it stays. An element that comes in
+          begins a line as its neighbours do.</p>
+</li>
+<li class="listitem"><p class="para">An element that moved (a paragraph split in two, text laid
+          into an <code class="code">emphasis</code>, a paragraph that became a list
+          item) is the bytes it was read as, at the place where it stands
+          now. A paragraph that goes into a list and comes out again
+          leaves the file as it was.</p>
+</li>
+<li class="listitem"><p class="para">A new element that holds only elements, such as a list, a
+          section or a table, is written the way the file is written:
+          each thing it holds on a line of its own, one step further in,
+          and how far a step is the editor takes from the file.</p>
+</li>
+</ul>
+</div>
+<p class="para">Two things are not as tidy yet. A new element that holds text is
+      written on one line, however long. And what was read keeps the
+      indentation it had, also where it now stands deeper or less deep
+      than before.</p>
+<section id="files-held" class="section">
+<h3 class="title"><span class="label">10.2.1. </span>When the Files Cannot Be Kept</h3>
+<p class="para"><span id="files-held-indexterm-1" class="indexterm"></span>The editor keeps the files of an XML document in UTF-8 whose
+        entities are either plain text or files. That is every document
+        built like the manual of <a class="xref" href="start.html#start-directory">Section 2.1</a>. It
+        cannot keep a document in which an entity that is declared with
+        its text holds markup, or one that reads the same file
+        twice.</p>
+<p class="para">For such a document the line under the bar says, when it is
+        opened,</p>
+<pre class="screen">
+NOT SAVED IN PLACE: the files are not held -- an entity that is not known or holds markup (chapters/install.xml, byte 1204)</pre>
+<p class="para">with the reason, the file and the place. The document can be
+        read, edited to try something, and written as a PDF, but
+        <span class="guibutton">save</span> stays grey: nothing is written back.
+        Change the files with a text editor so that the reason named no
+        longer holds, and load the page again.</p>
+</section>
+</section>
+<section id="files-modules" class="section">
+<h2 class="title"><span class="label">10.3. </span>A Book of Many Files</h2>
+<p class="para"><span id="files-modules-indexterm-1" class="indexterm"></span><span id="files-modules-indexterm-2" class="indexterm"></span><span id="files-modules-indexterm-3" class="indexterm"></span>A book is usually kept as a master file and a file for each
+      chapter, as in <a class="xref" href="start.html#start-directory">Section 2.1</a>. In the editor
+      it is one book: you scroll from chapter to chapter, references
+      reach across them, and saving writes each change into the file it
+      belongs to.</p>
+<p class="para">A file that is exactly one element, with nothing beside it but
+      white space and comments, is known to the editor as <em class="emphasis">that
+      element's file</em>. The tree shows the file's name at the end
+      of the element's row, and the card of the element shows it too. Such
+      a file goes where its element goes: wrap three chapters into a
+      <code class="code">part</code>, and the part holds the three references; the
+      chapter files are not touched. A chapter brought in behind one of
+      them comes into the master file, behind the reference, not into the
+      neighbour's file.</p>
+<p class="para">The commands for files are in the menu of a row of the tree
+      (the other button of the pointer) and in the card of an
+      element.</p>
+<section id="files-split" class="section">
+<h3 class="title"><span class="label">10.3.1. </span>An Element Becomes a File of Its Own</h3>
+<p class="para"><span id="files-split-indexterm-1" class="indexterm"></span>A chapter has grown inside the master file and should have
+        its own. In the tree, click the chapter's row with the other
+        button and choose <span class="guimenuitem">a file of its own
+        …</span>. The menu asks for the name, a path from where the
+        document lies, and proposes one beside the files of the
+        neighbouring chapters. Change it if you like and press
+        <kbd class="keycap">Enter</kbd>.</p>
+<p class="para">Three things change, and nothing else:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">in the master file, a reference
+            (<code class="literal">&#38;usage;</code>) stands where the chapter
+            stood;</p>
+</li>
+<li class="listitem"><p class="para">the document type declaration of the master file declares
+            the entity, behind the others and indented as they are. A
+            document that had no internal subset gets one;</p>
+</li>
+<li class="listitem"><p class="para">the chapter, with everything in it, is the new file, byte
+            for byte what it was where it stood.</p>
+</li>
+</ul>
+</div>
+<p class="para">The new file is written when you save: first the new file,
+        then the file that refers to it. It is never written over a file
+        that already lies there under that name.</p>
+<p class="para">Any element that stands among elements can become a file: a
+        chapter, a section, an appendix. The document element cannot (it
+        is the master file), and neither can an element that stands in a
+        line of text.</p>
+</section>
+<section id="files-join" class="section">
+<h3 class="title"><span class="label">10.3.2. </span>A File Stops Being One</h3>
+<p class="para"><span id="files-join-indexterm-1" class="indexterm"></span><span class="guimenuitem">no file of its own</span> is the way
+        back. What the file held stands where the reference stood, and the
+        declaration of the entity goes. A chapter made a file and then
+        made no file again leaves the master file exactly as it was
+        read.</p>
+<p class="para">The file itself stays on disk. The editor never deletes a
+        file; remove it yourself when you are sure.</p>
+</section>
+<section id="files-rename" class="section">
+<h3 class="title"><span class="label">10.3.3. </span>A File Gets Another Name</h3>
+<p class="para"><span id="files-rename-indexterm-1" class="indexterm"></span><span class="guimenuitem">name its file anew …</span> asks for the
+        new path. The declaration then names the new path, and the
+        reference stays as it is. The file is moved when the document is
+        saved, and never onto a file that lies there. In the card of an
+        element the same is done by typing over the file's name and
+        pressing <kbd class="keycap">Enter</kbd>.</p>
+</section>
+<section id="files-include" class="section">
+<h3 class="title"><span class="label">10.3.4. </span>A File of the Directory Comes Into the Document</h3>
+<p class="para"><span id="files-include-indexterm-1" class="indexterm"></span>A colleague sends a chapter as a file. Put it into the
+        directory beside the others, click with the other button on the
+        row of the chapter it should follow, and choose
+        <span class="guimenuitem">a file behind it …</span>. The menu asks for
+        the file in a field, as a path from where the document lies. The
+        list of the field offers the XML files of the directory that are
+        not part of the document yet, and where there is only one, it
+        stands in the field already. Press <kbd class="keycap">Enter</kbd>: a
+        reference to the file comes in behind the element, declared in
+        the master file, and the caret goes to the beginning of what came
+        in.</p>
+<p class="para">The file is refused if there is no such file, if it is a part
+        of the document already, or if the document does not take at that
+        place what the file holds; the menu says which, under the
+        field.</p>
+<p class="para">Bringing a file in opens the document anew, and the page says
+        so: what you did before cannot be undone any more.</p>
+</section>
+<section id="files-modules-more" class="section">
+<h3 class="title"><span class="label">10.3.5. </span>What Else to Know</h3>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="files-modules-more-indexterm-1" class="indexterm"></span>These four commands change which file holds what, not the
+            document. The pages stay as they are, and
+            <span class="guibutton">undo</span> does not take them back. Making a
+            file and ending one are each other's way back.</p>
+</li>
+<li class="listitem"><p class="para">If you remove an element that is a file, its reference
+            goes with it. The file is then no part of the document, is not
+            written any more, and lies where it lay. Undo the removal and
+            it is a part again.</p>
+</li>
+<li class="listitem"><p class="para">A file that holds more than one element, or text between
+            elements, belongs to no element. The tree shows its name, with
+            an ellipsis behind it, at the element it begins with. It is
+            written as it was read, and an element of it that moves
+            elsewhere is written into the file around.</p>
+</li>
+<li class="listitem"><p class="para">An element in its new file keeps the indentation it had
+            where it stood.</p>
+</li>
+<li class="listitem"><p class="para">A file that is brought in is declared under the name of
+            its file.</p>
+</li>
+</ul>
+</div>
+<p class="para">When a file command cannot be carried out, the menu or the
+        card says why, for instance <samp class="computeroutput">there is a file of
+        that name</samp>, or <samp class="computeroutput">no name of a file
+        where the document lies: a path below it, without "..", quotes or
+        &#38;</samp>.</p>
+</section>
+</section>
+<section id="files-outside" class="section">
+<h2 class="title"><span class="label">10.4. </span>A File Changes Under the Editor</h2>
+<p class="para"><span id="files-outside-indexterm-1" class="indexterm"></span><span id="files-outside-indexterm-2" class="indexterm"></span>You have the book open and, in a terminal, pull your
+      colleague's changes; or a script regenerates a chapter; or you fix
+      something quickly in a text editor. The application notices. It
+      looks at the sizes and the times of the files of the directory
+      whenever its window gets the keyboard again, and every two seconds
+      while the window is visible, and it takes in what changed.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">A file you did not change in the editor</dt>
+<dd class="listitem"><p class="para">is taken as it now lies on disk. The pages show it a
+            moment later, and the page says <samp class="computeroutput">taken in from
+            the directory</samp> with the names.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A file you changed in the editor too</dt>
+<dd class="listitem"><p class="para">is merged, line by line: what each side made of what both
+            began with. Your typing stays, the other changes come in, the
+            caret stays in its element, and the document counts as
+            changed, to be saved.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The same lines changed on both sides</dt>
+<dd class="listitem"><p class="para">Here somebody has to give way, and it is the editor: those
+            lines are as they lie in the directory, and what you typed
+            <em class="emphasis">in those lines</em> is gone. The rest of your
+            typing stays. The bar names the file, and the message stays
+            until your next key.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The two together are no valid document</dt>
+<dd class="listitem"><p class="para">Then that file is taken whole as it lies on disk, and the
+            page says that what was changed here in it is gone.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">What lies on disk is itself not a document that opens</dt>
+<dd class="listitem"><p class="para">Somebody saved a file half done. It is not taken in, the
+            page says so, and you go on with what you have.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A file of the document is gone from the directory</dt>
+<dd class="listitem"><p class="para">The page says so. The document still has it, and saving
+            writes it again.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A stylesheet or a picture changed</dt>
+<dd class="listitem"><p class="para"><span id="files-outside-indexterm-3" class="indexterm"></span>It is taken as it lies and the pages are set again,
+            without the document being opened anew. A stylesheet can be
+            worked on this way, in a text editor beside the application
+            with the pages following; the application also shows the
+            stylesheet itself beside the pages and lets you change it
+            there (<a class="xref" href="adapting.html#adapting-pages">Section 16.4</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Two things you should know before you rely on this.</p>
+<p class="para">First, where both sides changed the same lines there is no
+      <span class="quote">“mine”</span> to choose afterwards: what you typed into those
+      lines is kept nowhere. If you expect such a collision, save and
+      commit before you pull.</p>
+<p class="para"><span id="files-outside-indexterm-4" class="indexterm"></span>Second, when a file of the document is taken in, the document is
+      opened anew, and what you did before can no longer be undone.</p>
+</section>
+<section id="files-pdf" class="section">
+<h2 class="title"><span class="label">10.5. </span>The PDF</h2>
+<p class="para"><span id="files-pdf-indexterm-1" class="indexterm"></span><span class="guibutton">PDF</span> writes the document as a PDF beside
+      its file and under its name: <code class="filename">manual.pdf</code> for
+      <code class="filename">manual.xml</code>. It writes the document as it
+      stands in the editor, whether saved or not, and says what it
+      did:</p>
+<pre class="screen">
+manual.pdf written: 42 pages, 1.9 MB, in 410 ms -- the document as it stands (it is not saved)</pre>
+<p class="para">The PDF is written by the engine that set the pages you see,
+      from the same text with the same stylesheet. Its pages are those
+      pages. It also carries the links the stylesheet made: the table of
+      contents, the references and the page numbers of an index lead
+      where they say.</p>
+<p class="para">One switch of the application changes the pages on the screen
+      and not the PDF: <span class="guibutton">terms</span>, which shows the
+      index terms where they stand (<a class="xref" href="indexing.html#indexing-shown">Section 11.3</a>).
+      A PDF written while it is on is as the stylesheet says, without
+      them, and the line the page says ends with <samp class="computeroutput">index
+      terms are in it only where the stylesheet shows them, not as on
+      these pages</samp>.</p>
+<section id="files-fonts" class="section">
+<h3 class="title"><span class="label">10.5.1. </span>Fonts</h3>
+<p class="para"><span id="files-fonts-indexterm-1" class="indexterm"></span>The pages are set with the fonts of your machine. The program
+        lists the font files that lie where the system keeps its fonts,
+        and the page takes those of the families the stylesheets of the
+        directory name, together with the faces the engine falls back on
+        where a family is missing or lacks a character. The canvas draws
+        with these files and the PDF embeds them. The line under the bar
+        names the families that were taken.</p>
+<p class="para">If the machine has none of the families, the pages are set
+        with the standard fonts, which have no file, and the line says
+        <samp class="computeroutput">the standard fonts</samp>. The pages
+        are then not the pages of a machine that has the fonts.</p>
+<p class="para">The option <code class="option">--fonts</code> with a directory tells the
+        program to take the font files of that directory in place of the
+        system's; <code class="option">--no-fonts</code> tells it to take
+        none.</p>
+<p class="para">Limits: a family is found by its name written between quotes
+        in a stylesheet and by the name of its file. A name that a
+        stylesheet puts together from parts, or a font file named
+        otherwise than its family, is not found. Font files of more than
+        12 MB are left out. And a font installed while the page is open is
+        noticed only when the page is loaded again.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="find-spell.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 9. Finding, Replacing and Spelling</span></a><a rel="next" class="next" href="indexing.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 11. Indexing a Book</span></a></nav>
+</footer>
+</body>
+</html>

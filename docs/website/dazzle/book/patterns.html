@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 32. Patterns and Limits – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="transformation.html" title="Part III. Transformation and Code Generation">
+<link rel="prev" href="generators.html" title="Chapter 31. Writing a Generator">
+<link rel="next" href="reference.html" title="Part IV. Reference">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="transformation.html">Part III. Transformation and Code Generation</a></li><li><span aria-current="page">Chapter 32. Patterns and Limits</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="generators.html" title="Chapter 31. Writing a Generator"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="reference.html" title="Part IV. Reference"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="patterns" class="chapter">
+<h1 class="title"><span class="label">Chapter 32. </span>Patterns and Limits</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="patterns.html#patterns-parts"><span class="label">32.1. </span>The four parts of a generator</a></li>
+<li class="section"><a href="patterns.html#patterns-specifications"><span class="label">32.2. </span>Specifications that use specifications</a></li>
+<li class="section"><a href="patterns.html#patterns-choosing"><span class="label">32.3. </span>Telling a run what to write</a></li>
+<li class="section"><a href="patterns.html#patterns-fixed"><span class="label">32.4. </span>Fixed text from a file</a></li>
+<li class="section"><a href="patterns.html#patterns-once"><span class="label">32.5. </span>Compute once, hand down</a></li>
+<li class="section"><a href="patterns.html#patterns-size"><span class="label">32.6. </span>Large models</a></li>
+<li class="section"><a href="patterns.html#patterns-testing"><span class="label">32.7. </span>Testing a generator</a></li>
+<li class="section"><a href="patterns.html#patterns-build"><span class="label">32.8. </span>A generator in a build</a></li>
+<li class="section"><a href="patterns.html#patterns-document"><span class="label">32.9. </span>The same model as a document</a></li>
+<li class="section"><a href="patterns.html#patterns-wrong"><span class="label">32.10. </span>When DSSSL is the wrong tool</a></li>
+</ol>
+</nav>
+<p class="para">The generator of the last chapter was one file of some 270 lines,
+    and that is about where one file stops being comfortable. This chapter
+    takes it apart into pieces that can be used again, shows how a run is
+    told which files to write and where, how a generator is tested and put
+    into a build, what it costs on large models, and what else can be made
+    from the same model. It ends with the cases in which all of this is the
+    wrong way to generate code.</p>
+<section id="patterns-parts" class="section">
+<h2 class="title"><span class="label">32.1. </span>The four parts of a generator</h2>
+<p class="para"><span id="patterns-parts-indexterm-1" class="indexterm"></span>Look at the generator of the last chapter once more and ask of
+      each procedure what it would survive: another model, another target,
+      both, or neither. Four groups appear.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Part</th>
+<th class="entry" scope="col">Knows about</th>
+<th class="entry" scope="col">In the example</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">Text</td>
+<td class="entry">neither model nor target: the language, lines, names,
+              escaping</td>
+<td class="entry"><code class="filename">text.dsl</code></td>
+</tr>
+<tr class="row"><td class="entry">Model</td>
+<td class="entry">the document type of the model and nothing else</td>
+<td class="entry"><code class="filename">schema.dsl</code></td>
+</tr>
+<tr class="row"><td class="entry">Target</td>
+<td class="entry">one target language, and the model through the
+              model part</td>
+<td class="entry"><code class="filename">typescript.dsl</code>,
+              <code class="filename">sql.dsl</code></td>
+</tr>
+<tr class="row"><td class="entry">Files</td>
+<td class="entry">which targets, into which directories</td>
+<td class="entry"><code class="filename">generate.dsl</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The first part is the same for every generator you will write.
+      The second is shared by everything that reads the same kind of
+      model: generators, the checking stylesheet, and stylesheets that
+      have nothing to do with code, as this chapter will show. A new
+      target is a new file of the third kind and a line in the fourth.
+      The split is worth making for these reasons and for a plainer one:
+      a part that knows less can be read without the rest.</p>
+</section>
+<section id="patterns-specifications" class="section">
+<h2 class="title"><span class="label">32.2. </span>Specifications that use specifications</h2>
+<p class="para"><span id="patterns-specifications-indexterm-1" class="indexterm"></span>The means for the split is the one
+      <a class="xref" href="organising.html#organising-use">Section 23.3</a> describes for stylesheets that
+      typeset: a stylesheet file holds one or more
+      <dfn class="firstterm">specifications</dfn>, each with an ID, and a
+      specification <em class="emphasis">uses</em> others, in the same file or
+      in another. What it gets from them is everything: definitions,
+      rules, modes, the declarations of flow object classes, the
+      language.</p>
+<p class="para">The file <code class="filename">text.dsl</code> holds two
+      specifications. The first is the declaration of the language from
+      <a class="xref" href="generators.html#generators-language">Section 31.3</a> and nothing else; the second
+      uses the first and adds the procedures for lines, names and
+      escaping. Its frame, with the bodies left out:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;style-sheet&#62;
+&#60;style-specification id="language"&#62;
+&#60;style-specification-body&#62;
+  ...
+&#60;/style-specification-body&#62;
+&#60;/style-specification&#62;
+
+&#60;style-specification id="text" use="language"&#62;
+&#60;style-specification-body&#62;
+  ...
+&#60;/style-specification-body&#62;
+&#60;/style-specification&#62;
+&#60;/style-sheet&#62;</code></pre>
+<p class="para">A file for a target begins by saying which files it needs, and
+      ends by saying which specifications of them. Here are the first and
+      the last lines of <code class="filename">typescript.dsl</code>; between them
+      is the TypeScript half of the last chapter, unchanged:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" [
+  &#60;!ENTITY text.dsl   SYSTEM "text.dsl"   CDATA DSSSL&#62;
+  &#60;!ENTITY schema.dsl SYSTEM "schema.dsl" CDATA DSSSL&#62;
+]&#62;
+
+&#60;!-- A schema as types of TypeScript. --&#62;
+
+&#60;style-sheet&#62;
+&#60;style-specification id="typescript" use="text schema"&#62;
+&#60;style-specification-body&#62;
+  ...
+;; The file of the types. Called where the schema is the current node.
+(define (ts-file)
+  (make entity
+    system-id: (string-append (name-of (current-node)) ".ts")
+    (notice "//" (name-of (current-node)))
+    (with-mode ts (process-children))))
+
+;; The description of the schema is in no file.
+(element doc (empty-sosofo))
+
+&#60;/style-specification-body&#62;
+&#60;/style-specification&#62;
+&#60;external-specification id="text"   document="text.dsl"   specid="text"&#62;
+&#60;external-specification id="schema" document="schema.dsl" specid="schema"&#62;
+&#60;/style-sheet&#62;</code></pre>
+<p class="para">Three things happen in the frame. The two
+      <code class="literal">ENTITY</code> declarations give names to the two files.
+      The two <code class="literal">external-specification</code> elements at the
+      end say that the ID <code class="literal">text</code> stands for the
+      specification <code class="literal">text</code> in the first file and
+      <code class="literal">schema</code> for the one in the second. And
+      <code class="literal">use="text schema"</code> makes this specification
+      consist of both and of its own body.</p>
+<p class="para">One thing is new in the body. The rule that wrote the file in
+      the last chapter has become a procedure,
+      <code class="literal">ts-file</code>. A target does not decide where its file
+      goes or whether it is written at all; it offers the file, as a
+      procedure to be called where the schema is the current node, and
+      leaves the rule for <code class="literal">schema</code> to the part that
+      decides.</p>
+<p class="para">That part is <code class="filename">generate.dsl</code>, whole:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" [
+  &#60;!ENTITY typescript.dsl SYSTEM "typescript.dsl" CDATA DSSSL&#62;
+  &#60;!ENTITY sql.dsl        SYSTEM "sql.dsl"        CDATA DSSSL&#62;
+]&#62;
+
+&#60;!-- The generator of the shop: which files, where. --&#62;
+
+&#60;style-sheet&#62;
+&#60;style-specification id="all" use="typescript sql"&#62;
+&#60;style-specification-body&#62;
+
+;; Where the files go: -V output=DIRECTORY names another place.
+(define output "generated")
+
+(element schema
+  (make directory
+    path: output
+    (ts-file)
+    (sql-file)))
+
+&#60;/style-specification-body&#62;
+&#60;/style-specification&#62;
+&#60;style-specification id="database" use="sql"&#62;
+&#60;style-specification-body&#62;
+
+(element schema
+  (make directory
+    path: "database"
+    (sql-file)))
+
+&#60;/style-specification-body&#62;
+&#60;/style-specification&#62;
+&#60;external-specification id="typescript" document="typescript.dsl"
+                        specid="typescript"&#62;
+&#60;external-specification id="sql" document="sql.dsl" specid="sql"&#62;
+&#60;/style-sheet&#62;</code></pre>
+<p class="para">It has two specifications. The first is the first in the file,
+      and so the one a run takes when it names none:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d generate.dsl xml.dcl shop.xml</kbd></pre>
+<p class="para">The run leaves <code class="filename">generated/shop.ts</code> and
+      <code class="filename">generated/shop.sql</code>, and they are, byte for
+      byte, the files of the last chapter. (A later section proves it.)
+      Taking a program apart without changing what it does is a thing to
+      check, and a generator makes the check trivial: its whole behaviour
+      is its files.</p>
+<p class="para"><span id="patterns-specifications-indexterm-2" class="indexterm"></span>Some rules of the mechanism matter for generators in
+      particular.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A definition in the using specification wins over one of
+          the same name in a used one, and among the used ones the
+          specification named first wins. A target can therefore replace
+          a procedure of the text part by defining it again, and nothing
+          has to be said about it anywhere else.</p>
+</li>
+<li class="listitem"><p class="para">The same holds for rules, and here it bites: two targets
+          that each had a rule for <code class="literal">schema</code> could not be
+          used together, since one rule would win and the other target
+          would write nothing. This is the reason why each target keeps
+          its rules in a mode of its own and offers a procedure.</p>
+</li>
+<li class="listitem"><p class="para">A specification may be reached by several ways.
+          <code class="literal">all</code> uses both targets, and each of them uses
+          <code class="literal">text</code> and <code class="literal">schema</code>. Nothing
+          is defined twice by that.</p>
+</li>
+<li class="listitem"><p class="para">The rule <code class="literal">(element doc (empty-sosofo))</code>
+          stands in both targets, and the same rule from two used
+          specifications is no conflict.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="patterns-choosing" class="section">
+<h2 class="title"><span class="label">32.3. </span>Telling a run what to write</h2>
+<p class="para"><span id="patterns-choosing-indexterm-1" class="indexterm"></span>The second specification of <code class="filename">generate.dsl</code>
+      writes the tables alone, into another directory. A run chooses a
+      specification by its ID, behind the name of the file and a
+      <code class="literal">#</code>:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d "generate.dsl#database" xml.dcl shop.xml &#38;&#38; find database -type f</kbd>
+database/shop.sql</pre>
+<p class="para">A specification for each thing that is ever generated on its
+      own is the right tool where the choice is between different sets of
+      files. The quotation marks keep the shell from reading the
+      <code class="literal">#</code>.</p>
+<p class="para"><span id="patterns-choosing-indexterm-2" class="indexterm"></span>For a value, the tool is a definition that the command line
+      can replace. <code class="literal">output</code> in the first specification
+      is one: <span id="patterns-choosing-indexterm-3" class="indexterm"></span><code class="option">-V</code> with a name, an equals sign and a text
+      defines the name as that string, ahead of the stylesheet's own
+      definition.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -V output=src-gen -d generate.dsl xml.dcl shop.xml &#38;&#38; find src-gen -type f | sort</kbd>
+src-gen/shop.sql
+src-gen/shop.ts</pre>
+<p class="para">Keep such options few. Every option is a fact about the
+      generated code that is not in the model, and so has to be given the
+      same way by everyone who runs the generator. What describes the
+      subject belongs in the model, where it is written once; an option is
+      for what describes the run: where the files go, whether the starting
+      points of <a class="xref" href="files.html#files-apart">Section 29.6</a> are written.</p>
+</section>
+<section id="patterns-fixed" class="section">
+<h2 class="title"><span class="label">32.4. </span>Fixed text from a file</h2>
+<p class="para"><span id="patterns-fixed-indexterm-1" class="indexterm"></span>Some of what a generated file holds does not depend on the
+      model at all: a licence, a few definitions written by hand that the
+      generated ones rely on. Written as strings of the stylesheet, such
+      text has every quotation mark escaped and every line wrapped in a
+      <code class="literal">line</code>, and nobody can edit it with the tools of
+      its language. It is better kept in a file of its own, as it is, and
+      read by the stylesheet. The engine has a procedure for that,
+      <span id="patterns-fixed-indexterm-2" class="indexterm"></span><code class="literal">read-entity</code>, an addition it has from Jade; it has
+      to be asked for by its public identifier, as
+      <code class="literal">debug</code> had to be. It takes the name of a file,
+      relative to the directory the program runs in, and gives the
+      content as a string. The file
+      <code class="filename">prelude.txt</code>:</p>
+<pre class="programlisting">
+<code class="language-typescript">// Written by hand: what the generated types rely on.
+export type Cents = number;</code></pre>
+<p class="para">and the body of the stylesheet
+      <code class="filename">prelude.dsl</code>, which uses the text part and the
+      model part like every stylesheet of this chapter:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define read-entity
+  (external-procedure "UNREGISTERED::James Clark//Procedure::read-entity"))
+
+(element schema
+  (make entity
+    system-id: "money.ts"
+    (notice "//" (name-of (current-node)))
+    (line)
+    (make formatting-instruction
+      data: (read-entity "prelude.txt"))
+    (line)
+    (line "export const currency: string = " (c-string "EUR") ";")))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d prelude.dsl xml.dcl shop.xml</kbd></pre>
+<p class="para">The file <code class="filename">money.ts</code>:</p>
+<pre class="programlisting">
+<code class="language-typescript">// Generated from the schema shop. Do not edit.
+
+// Written by hand: what the generated types rely on.
+export type Cents = number;
+
+export const currency: string = "EUR";</code></pre>
+<p class="para">The string is an ordinary string. A stylesheet could look into
+      it, and with enough patience parse a format of its own out of it;
+      the last section of this chapter says why it should not.</p>
+</section>
+<section id="patterns-once" class="section">
+<h2 class="title"><span class="label">32.5. </span>Compute once, hand down</h2>
+<p class="para"><span id="patterns-once-indexterm-1" class="indexterm"></span>The exercises of <a class="xref" href="models.html">Chapter 30, “Models in XML”</a> had a procedure
+      <code class="literal">referrers</code> that finds, for a record, all fields of
+      the schema that refer to it, by looking at every field of the
+      schema. Called for one record it is fine. Called for every record,
+      as a generator would, it looks at every field once for every
+      record, and the model is walked as many times as it has
+      records.</p>
+<p class="para">The expression language has no variables to keep a result in,
+      and a rule takes no arguments. What it does have is
+      <code class="literal">let</code>, and procedures that take what they need.
+      The pattern for anything that is needed for many nodes and costly
+      to find is: compute it once, in the rule of the common ancestor,
+      and go through the nodes with <code class="literal">map</code>, handing it
+      to a procedure, instead of letting each node find it again in a
+      rule of its own. From the stylesheet
+      <code class="filename">referrers.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (references schema)
+  (let loop ((rest (node-list-&#62;list
+                     (select-elements (descendants schema) "field")))
+             (found '()))
+    (cond ((null? rest) (reverse found))
+          ((attribute-string "of" (car rest))
+           (loop (cdr rest)
+                 (cons (cons (attribute-string "of" (car rest)) (car rest))
+                       found)))
+          (else (loop (cdr rest) found)))))
+
+(define (referring name references)
+  (cond ((null? references) '())
+        ((equal? (car (car references)) name)
+         (cons (cdr (car references))
+               (referring name (cdr references))))
+        (else (referring name (cdr references)))))
+
+(define (full-name field)
+  (string-append (name-of (parent field)) "." (name-of field)))
+
+(element schema
+  (let ((all (references (current-node))))
+    (apply sosofo-append
+           (map (lambda (record)
+                  (let ((fields (referring (name-of record) all)))
+                    (line (name-of record) ": "
+                          (if (null? fields)
+                              "nothing refers to it"
+                              (join (map full-name fields) ", ")))))
+                (records (current-node))))))</code></pre>
+<p class="para"><code class="literal">references</code> walks the schema once and keeps,
+      for each field that refers to something, a pair of the name it
+      refers to and the field. The rule binds that list to
+      <code class="literal">all</code> and then makes a line for each record with
+      a <code class="literal">lambda</code> that can see it.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d referrers.dsl xml.dcl shop.xml</kbd>
+customer: purchase_order.customer
+purchase_order: order_line.purchase_order
+article: order_line.article
+order_line: nothing refers to it</pre>
+<p class="para">What it is worth, the next section measures.</p>
+</section>
+<section id="patterns-size" class="section">
+<h2 class="title"><span class="label">32.6. </span>Large models</h2>
+<p class="para"><span id="patterns-size-indexterm-1" class="indexterm"></span>How large a model can a generator of this kind take? The
+      script <code class="filename">big.sh</code> writes a schema of as many
+      records as it is told, each with twelve fields, one of them a
+      reference to the record before:</p>
+<pre class="programlisting">
+<code class="language-sh">#!/bin/sh
+# big.sh RECORDS: writes a schema of that many records, twelve fields each.
+awk -v n="$1" 'BEGIN {
+  print "&#60;?xml version=\"1.0\"?&#62;"
+  print "&#60;!DOCTYPE schema SYSTEM \"schema.dtd\"&#62;"
+  print "&#60;schema name=\"big\"&#62;"
+  print "  &#60;enum name=\"colour\"&#62;"
+  print "    &#60;value name=\"red\"/&#62;"
+  print "    &#60;value name=\"green\"/&#62;"
+  print "  &#60;/enum&#62;"
+  for (r = 1; r &#60;= n; r++) {
+    print "  &#60;record name=\"thing_" r "\"&#62;"
+    print "    &#60;doc&#62;The thing number " r ".&#60;/doc&#62;"
+    for (f = 1; f &#60;= 10; f++)
+      print "    &#60;field name=\"some_value_" f "\" type=\"integer\" default=\"" f "\"/&#62;"
+    print "    &#60;field name=\"colour\" type=\"enum\" of=\"colour\" required=\"yes\"/&#62;"
+    if (r &#62; 1)
+      print "    &#60;field name=\"previous\" type=\"ref\" of=\"thing_" (r - 1) "\"/&#62;"
+    print "  &#60;/record&#62;"
+  }
+  print "&#60;/schema&#62;"
+}'</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh big.sh 1000 &#62; big.xml &#38;&#38; dazzle -t sgml -V output=big -d generate.dsl xml.dcl big.xml &#38;&#38; wc -l big/big.ts big/big.sql | sed "s/^ *//" &#38;&#38; rm -r big big.xml</kbd>
+30005 big/big.ts
+17000 big/big.sql
+47005 total</pre>
+<p class="para">A thousand records, twelve thousand fields, forty-seven
+      thousand lines of code. On the machine this was written on, an
+      ordinary laptop computer, the generator of this chapter took the
+      following times; they will differ on yours, and their proportions
+      will not.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Records</th>
+<th class="entry" scope="col">Size of the model</th>
+<th class="entry" scope="col">Time</th>
+<th class="entry" scope="col">Memory</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">100</td>
+<td class="entry">80 kB</td>
+<td class="entry">0.03 s</td>
+<td class="entry">11 MB</td>
+</tr>
+<tr class="row"><td class="entry">1000</td>
+<td class="entry">800 kB</td>
+<td class="entry">0.2 s</td>
+<td class="entry">32 MB</td>
+</tr>
+<tr class="row"><td class="entry">5000</td>
+<td class="entry">4 MB</td>
+<td class="entry">1.0 s</td>
+<td class="entry">140 MB</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Time and memory grow with the model and no faster. A generator
+      that does for each node a fixed amount of work is not something to
+      worry about at any size a model written by people will reach.</p>
+<p class="para">The worry is work that grows with the model
+      <em class="emphasis">for each node</em>. The naive
+      <code class="literal">referrers</code> of the last section, called for every
+      record, and the version that computes its list once:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Records</th>
+<th class="entry" scope="col">The schema walked for every record</th>
+<th class="entry" scope="col">Computed once</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">100</td>
+<td class="entry">0.04 s</td>
+<td class="entry">0.01 s</td>
+</tr>
+<tr class="row"><td class="entry">1000</td>
+<td class="entry">4 s</td>
+<td class="entry">0.2 s</td>
+</tr>
+<tr class="row"><td class="entry">5000</td>
+<td class="entry">106 s</td>
+<td class="entry">3.3 s</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The first column grows with the square of the model: ten times
+      the records, a hundred times the time. So does the second, in
+      truth, since each record still goes through the whole list of
+      references; but the list is thirty times cheaper to go through than
+      the tree, and that carries it a long way. Nothing at a hundred
+      records gives a warning. A generator that will meet large models
+      should be run once on a model made by a script like the one above,
+      ten times the size expected.</p>
+<p class="para">The same goes for every question a node asks of the whole
+      document: counting all elements of a kind
+      (<code class="literal">node-list-length</code> of the
+      <code class="literal">descendants</code> of the root, asked by each of 5000
+      records: 16 seconds), numbering across the document, searching by
+      anything but an ID. <span id="patterns-size-indexterm-2" class="indexterm"></span><code class="literal">element-with-id</code> is the
+      exception, and a reason more to make an <code class="literal">ID</code> of
+      whatever is referred to: it does not search.
+      <a class="xref" href="groves.html#groves-cost">Section 14.9</a> has more on what the procedures on
+      node lists cost.</p>
+<p class="para">What does not need care, though it looks as if it might: long
+      lists and long strings. <code class="literal">join</code> over the sixty
+      thousand names of the largest model, a recursion sixty thousand
+      calls deep that builds one string of 800 000 characters, took half
+      a second.</p>
+</section>
+<section id="patterns-testing" class="section">
+<h2 class="title"><span class="label">32.7. </span>Testing a generator</h2>
+<p class="para"><span id="patterns-testing-indexterm-1" class="indexterm"></span>A generator has an advantage over most programs when it comes
+      to testing: what it does is completely visible in files, and the
+      same input gives the same files
+      (<a class="xref" href="files.html#files-apart">Section 29.6</a>). The test that follows from this is
+      old and hard to beat. Keep a model and the files generated from it
+      that somebody has read and found right; run the generator; compare.
+      It is the reference of <a class="xref" href="prototype.html#prototype-reference">Section 25.2</a>, kept
+      after the generator is finished.
+      The directory <code class="filename">approved</code> here holds the two
+      files of the last chapter:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -V output=actual -d generate.dsl xml.dcl shop.xml &#38;&#38; diff -r approved actual &#38;&#38; echo "as approved"</kbd>
+as approved</pre>
+<p class="para">This is the promised proof that taking the generator apart
+      changed nothing. When something does change, the comparison shows
+      what, in the terms that matter, the generated code. The model
+      <code class="filename">shop-phone.xml</code> has one field more than the
+      shop's, a telephone number of the customer:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -V output=actual-phone -d generate.dsl xml.dcl shop-phone.xml &#38;&#38; diff -r approved actual-phone; echo "status $?"</kbd>
+diff -r approved/shop.sql actual-phone/shop.sql
+7a8
+&#62;     phone_number TEXT,
+diff -r approved/shop.ts actual-phone/shop.ts
+15a16
+&#62;   phoneNumber?: string;
+status 1</pre>
+<p class="para">One line more in each file, and nothing else: that is what a
+      new optional text field should do. If the difference is what was
+      meant, the new files become the approved ones. The same comparison
+      catches what was not meant, when a change to a procedure of the
+      text part alters a file nobody was thinking of.</p>
+<p class="para">Three habits make such tests worth their keep.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">A small model for each feature</em>, not
+          one large one for all. A model of two records that exists to
+          show what a reference to a record with a reserved name looks
+          like fails for one reason. The examples of this book are tested
+          this way, each with its files in a directory
+          <code class="filename">expected</code>.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The approved files under version
+          control.</em> A change to the generator then shows, for
+          review, as a change to generated code as well as to the
+          stylesheet, and the first is what reviewers can judge.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The target's own tools on the result.</em>
+          A comparison says that the files are what they were, not that
+          they were ever right. Compile the generated code, load the
+          generated tables into a database, in the same test.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="patterns-build" class="section">
+<h2 class="title"><span class="label">32.8. </span>A generator in a build</h2>
+<p class="para"><span id="patterns-build-indexterm-1" class="indexterm"></span><a class="xref" href="models.html#models-check">Section 30.5</a> ended with a gate of three steps
+      and a warning: the engine's status speaks of the document, and a
+      generator that met an error in a rule still reports success. A
+      build needs one command with a status it can trust. The script
+      <code class="filename">generate.sh</code> is that command for the shop;
+      <code class="filename">check.dsl</code> is the checking stylesheet of
+      <a class="xref" href="models.html#models-check">Section 30.5</a>, now a specification that uses the
+      text part and the model part like the others.</p>
+<pre class="programlisting">
+<code class="language-sh">#!/bin/sh
+# generate.sh MODEL: checks a schema and, if it is sound, generates
+# from it. The status says whether there are generated files to use.
+
+model=$1
+
+# Whatever happens next, the files of the last run are gone.
+rm -rf generated
+
+# 1. The document type: the parser's status.
+dazzle -t sgml -d nothing.dsl xml.dcl "$model" || exit 1
+
+# 2. The rules beyond the document type: a sound model gives no line.
+problems=$(dazzle -t sgml -d check.dsl xml.dcl "$model")
+if [ -n "$problems" ]; then
+    echo "$problems" &#62;&#38;2
+    exit 1
+fi
+
+# 3. The generator. A message of any kind means that its files are
+#    not to be trusted.
+messages=$(dazzle -t sgml -d generate.dsl xml.dcl "$model" 2&#62;&#38;1)
+if [ -n "$messages" ]; then
+    echo "$messages" &#62;&#38;2
+    rm -rf generated
+    exit 1
+fi</code></pre>
+<p class="para">The script removes the generated files first, so that whatever
+      goes wrong, no files of an earlier run are left to be taken for
+      new ones (<a class="xref" href="files.html#files-stale">Section 29.5</a>). The third step treats any
+      message of the generator as a failure, and removes what was written
+      with it. That is strict, and it is the only safe reading of a
+      program that says <span class="quote">“error”</span> and returns success.</p>
+<pre class="screen">
+$ <kbd class="userinput">sh generate.sh shop.xml; echo "status $?"; ls generated</kbd>
+status 0
+shop.sql
+shop.ts</pre>
+<p class="para">With the model of <a class="xref" href="models.html#models-check">Section 30.5</a> that is valid
+      and wrong, the second step stops the run and prints the seven
+      problems:</p>
+<pre class="screen">
+$ <kbd class="userinput">sh generate.sh wrong.xml; echo "status $?"; test -d generated || echo "no generated files"</kbd>
+status 1
+no generated files</pre>
+</section>
+<section id="patterns-document" class="section">
+<h2 class="title"><span class="label">32.9. </span>The same model as a document</h2>
+<p class="para"><span id="patterns-document-indexterm-1" class="indexterm"></span>Other tools can write files from a model. What DSSSL adds is
+      the rest of this book: the same language, the same model and the
+      same procedures that asked the model for the generator can typeset
+      it. People who use the shop's data want to read what the records
+      mean, and the document that tells them should not be written
+      beside the model by hand, to drift away from it. The stylesheet
+      <code class="filename">dictionary.dsl</code> uses the model part and the
+      text part and makes pages:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (described node)
+  (if (doc-of node)
+      (literal " " (normalized (doc-of node)))
+      (empty-sosofo)))
+
+(define (kind field)
+  (case (type-of field)
+    (("ref") (string-append "a reference to "
+                            (name-of (target-of field))))
+    (("enum") (string-append "one of "
+                             (join (map name-of (values-of (target-of field)))
+                                   ", ")))
+    (else (type-of field))))
+
+(element record
+  (make display-group
+    space-before: 13pt
+    (make paragraph
+      font-weight: 'bold
+      keep-with-next?: #t
+      (literal (name-of (current-node))))
+    (make paragraph
+      keep-with-next?: #t
+      (literal (normalized (doc-of (current-node)))))
+    (process-matching-children "field")))
+
+(element field
+  (make paragraph
+    start-indent: 8mm
+    first-line-start-indent: -8mm
+    (make sequence
+      font-family-name: "Courier"
+      (literal (name-of (current-node))))
+    (literal ": " (kind (current-node)))
+    (literal (if (required? (current-node)) ", required" ""))
+    (literal (if (default-of (current-node))
+                 (string-append ", by default " (default-of (current-node)))
+                 ""))
+    (literal ".")
+    (described (current-node))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o dictionary.pdf -d dictionary.dsl xml.dcl shop.xml</kbd></pre>
+<p class="para">The result is one small page. Under the heading <span class="quote">“The
+      schema shop”</span> and the description of the schema, each record
+      has a block: its name in bold, its description, and a line for each
+      field, the name of the field in a typewriter face and then what it
+      holds, in words. The line of the customer's greeting reads
+      <span class="quote">“greeting: text, by default Dear "valued" customer. How a
+      letter to the customer begins.”</span> and is long enough to run
+      on to a second line, which is indented. The line of the order's
+      state reads <span class="quote">“state: one of open, paid, shipped, by default
+      open.”</span></p>
+<p class="para"><code class="literal">kind</code> follows a reference into the model
+      exactly as <code class="literal">sql-constraint</code> did, and
+      <code class="literal">normalized</code> and <code class="literal">join</code> do for
+      the page what they did for the code. The parts of a generator that
+      know nothing of a target are not parts of a generator only.
+      <a class="xref" href="typesetting.html">Part II, “Typesetting”</a> is about everything else the
+      stylesheet uses.</p>
+</section>
+<section id="patterns-wrong" class="section">
+<h2 class="title"><span class="label">32.10. </span>When DSSSL is the wrong tool</h2>
+<p class="para"><span id="patterns-wrong-indexterm-1" class="indexterm"></span><span id="patterns-wrong-indexterm-2" class="indexterm"></span>A book about a tool owes its reader the cases in which to
+      leave the tool alone. For generating code with DSSSL there are
+      several, and none of them is a matter of taste.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The model is not SGML or XML and will not become
+          it</dt>
+<dd class="listitem"><p class="para">The engine reads documents with a parser for SGML and
+            XML and nothing else. A description of an interface in JSON
+            or YAML, the catalogue of a running database, the source code
+            of another program: all of these would have to be converted
+            first, by another tool. If that tool has to understand the
+            model anyway, let it generate. Reading such a format through
+            <code class="literal">read-entity</code>, character by character, is
+            possible and a mistake.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The generator has to look at what is already
+          there</dt>
+<dd class="listitem"><p class="para">A stylesheet writes files and cannot read them back
+            in any useful way, ask whether they exist, or remove them
+            (<a class="xref" href="files.html#files-stale">Section 29.5</a>). Everything that updates code
+            in place is out of reach: keeping hand-written regions
+            inside generated files, adding a method to an existing class,
+            migrating a database from its present state to the model's.
+            The discipline of <a class="xref" href="files.html#files-apart">Section 29.6</a> avoids the
+            need in new projects. In an old one that mixes the two kinds
+            of code in its files, it cannot be had.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The output is mostly fixed text</dt>
+<dd class="listitem"><p class="para">A rule reads like the code it writes as long as most of
+            that code is computed. Thirty lines of boilerplate with two
+            names to fill in are thirty calls of
+            <code class="literal">line</code> with every quotation mark escaped,
+            and a template language, in which the text is the text and
+            only the holes are marked, serves better.
+            <code class="literal">read-entity</code> helps for text without holes
+            (<a class="xref" href="patterns.html#patterns-fixed">Section 32.4</a>) and no further.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The work is on strings, not on structure</dt>
+<dd class="listitem"><p class="para">The expression language has what this part of the book
+            used: lists of characters, <code class="literal">substring</code>,
+            <code class="literal">string-append</code>. It has no regular
+            expressions, no formatting of numbers beyond
+            <code class="literal">number-&#62;string</code> and
+            <code class="literal">format-number</code>, no capitals without a
+            table. Cutting names at underscores is comfortable. Parsing
+            expressions that are written inside attribute values, or
+            wrapping comments at eighty columns with regard to the
+            words, is work one would rather do elsewhere.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The algorithm wants tables that change</dt>
+<dd class="listitem"><p class="para">Nothing in the language can be changed once it is made,
+            and there are no tables looked up by a key other than lists
+            searched from the front. Most generating needs neither. What
+            does, such as ordering records so that each comes after those
+            it depends on, or finding cycles among references, can be
+            written with lists, and is slow on large models for the
+            reasons of <a class="xref" href="patterns.html#patterns-size">Section 32.6</a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The target has a tool that knows it better</dt>
+<dd class="listitem"><p class="para">A generator of this kind writes characters. It does not
+            know whether they are a program. Where a language comes with
+            a library that builds its programs as trees and prints them,
+            a generator written with that library cannot write an
+            unbalanced bracket or forget an escape, and formats its
+            output by the language's own rules. For large amounts of
+            intricate code in one such language, that is worth more than
+            anything in this part.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Failures must stop the build on their own</dt>
+<dd class="listitem"><p class="para">The engine goes on after an error in a rule and returns
+            success (<a class="xref" href="models.html#models-check">Section 30.5</a>). The script of
+            <a class="xref" href="patterns.html#patterns-build">Section 32.8</a> makes up for it; a setting
+            in which no such script can be put around the generator is
+            one in which its errors will be missed.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Nobody else will learn the language</dt>
+<dd class="listitem"><p class="para">A generator is maintained for as long as the code it
+            writes. The language of this book is small and can be learnt
+            from <a class="xref" href="tutorial.html">Part I, “A Tutorial”</a> in days, but it is not one
+            that a new colleague brings along, and searching for an error
+            message will find little. A team that has one person who
+            reads it has a risk, whatever the merits of the tool.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">And the cases for it, to be fair to the tool as well. The
+      model is a document, or is naturally written as one, with a
+      document type that makes wrong models hard to write. The output is
+      many files whose shape follows the shape of the model. The same
+      model feeds several targets, and one of them is a document for
+      people. The generator should be one small program without a
+      runtime to install and without packages to keep up to date, that
+      writes the same bytes today and in ten years. Where these hold,
+      what this part has shown is a short and durable way from a model
+      to its code.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="generators.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 31. Writing a Generator</span></a><a rel="next" class="next" href="reference.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part IV. Reference</span></a></nav>
+</footer>
+</body>
+</html>

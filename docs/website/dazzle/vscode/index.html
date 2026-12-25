@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <title>A language server for DSSSL — dazzle — scaly.io</title>
+    <meta name="description" content="dssslls, a language server for DSSSL stylesheets, with an extension for Visual Studio Code: problems as you type, completion, definitions, renaming, indentation and fixes, from what the engine itself says of its language.">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+    <div class="top-in">
+        <a class="logo" href="../../"><img src="../../scaly-lizard.svg" width="32" height="32" alt=""><span class="logo-text">scaly<span class="logo-tld">.io</span></span></a>
+        <nav aria-label="dazzle">
+            <a class="product" href="../">dazzle</a>
+            <a href="../dsssl/">DSSSL</a>
+            <a href="../vscode/" aria-current="page">In an editor</a>
+            <a href="../web/">In your page</a>
+            <a href="../install/">Install</a>
+            <a href="../book/">Book</a>
+            <span class="sep" aria-hidden="true"></span>
+            <a href="../../dazy/">dazy</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+<div class="container">
+    <h1>Write stylesheets with a language server.</h1>
+    <p class="lead">DSSSL is Scheme inside SGML, and it fails late: a name nothing defines is an error only when the rule that uses it is reached. <code>dssslls</code> says it while you type. <strong>What it knows of the language it asks the engine, which is linked into it.</strong></p>
+
+    <section aria-labelledby="install">
+        <p class="section-label" id="install">Visual Studio Code</p>
+        <p>A release has the extension as a package for each of the six systems, with that system's language server and engine in it. It works without the network and runs nothing it did not come with. Take the file of your system from the <a href="https://github.com/rschleitzer/dazzle/releases/latest">newest release</a> and install it:</p>
+        <div class="install-cmd">
+            <code class="install-text"><span class="prompt">$ </span>code --install-extension dsssl-0.1.0-darwin-arm64.vsix</code>
+            <button class="copy-btn" type="button" aria-label="Copy the command" data-copy="code --install-extension dsssl-0.1.0-darwin-arm64.vsix"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+        </div>
+        <div class="scroll">
+        <table class="plain" style="margin-top:14px">
+            <tr><th>System</th><th>File of the release</th></tr>
+            <tr><td>macOS on Apple silicon</td><td><code>dsssl-0.1.0-darwin-arm64.vsix</code></td></tr>
+            <tr><td>macOS on Intel</td><td><code>dsssl-0.1.0-darwin-x64.vsix</code></td></tr>
+            <tr><td>Linux on x86-64</td><td><code>dsssl-0.1.0-linux-x64.vsix</code></td></tr>
+            <tr><td>Linux on arm64</td><td><code>dsssl-0.1.0-linux-arm64.vsix</code></td></tr>
+            <tr><td>Windows on x64</td><td><code>dsssl-0.1.0-win32-x64.vsix</code></td></tr>
+            <tr><td>Windows on arm64</td><td><code>dsssl-0.1.0-win32-arm64.vsix</code></td></tr>
+        </table>
+        </div>
+        <p class="muted">Each is about 3 MB. The extension is not in the Marketplace. For another editor the server is in the archive of the programs, <code>~/.dazzle/bin/dssslls</code> after the <a href="../install/">installer</a>: any editor that speaks the Language Server Protocol starts it, and it reads and writes its standard input and output.</p>
+    </section>
+
+    <section aria-labelledby="does">
+        <p class="section-label" id="does">What it does</p>
+        <ul class="plain">
+            <li><strong>Problems, as you type.</strong> A parenthesis that is never closed, said at the one that opens. A name nothing defines. Too few or too many arguments, for the engine's procedures and for the stylesheet's own. A flow object class the engine has not, a keyword that is no characteristic of the class, a mode nothing defines, a file that is not there, a rule for an element the document type has not.</li>
+            <li><strong>The traps</strong>, each of which the engine answers late, elsewhere or not at all: a definition with the name of a flow object class, which hides the class; <code>inherited-…</code> asked outside the value of a characteristic; <code>(children (current-node))</code> in the rule of the root, which is the empty node list.</li>
+            <li><strong>What the SGML parser makes of a file before the expressions are read.</strong> A tag or a processing instruction in a string, or behind a semicolon: a comment that happens to end swallows what lies between without a word. Even in the middle of a name, as <code>char&lt;?</code> begins a processing instruction.</li>
+            <li><strong>Completion.</strong> After <code>make</code> the classes; in a <code>make</code> the characteristics of that class and the inherited ones; behind a characteristic its symbols; after <code>with-mode</code> the modes; the stylesheet's own definitions from every file of the specification; the element and attribute names of the document type.</li>
+            <li><strong>Hover and the arguments of a call</strong>: how a definition is written, the comment above it and where it stands; for a name of the engine what it is, its arguments, its initial value.</li>
+            <li><strong>Definitions, references, renaming</strong> across the files of a specification; the rules written for an element; who calls a procedure and whom it calls. A renaming is refused where it would change what a name means.</li>
+            <li><strong>Indentation</strong> as Lisp is indented, <strong>the outline</strong> of a file, folding, names coloured by what they are.</li>
+            <li><strong>Fixes</strong>: define the missing name, remove the definition nothing uses, take away the parenthesis too many, write the character that begins markup in a string by its number.</li>
+            <li><strong>The engine's own verdict.</strong> On saving, or by command, the engine is run on the configured document and its messages stand at their places. Two more commands write the PDF and the flow object tree beside the main file.</li>
+        </ul>
+        <p>A stylesheet is read as the engine reads it: the SGML around the expressions with its entities, marked sections and comments, several specifications in one document, the files an entity takes in, catalogs. But tolerantly: a file that is half typed is still read.</p>
+    </section>
+
+    <section aria-labelledby="numbers">
+        <p class="section-label" id="numbers">Held against the engine</p>
+        <div class="facts">
+            <div class="fact"><b>17 ms</b><span>to read and judge the DocBook print stylesheets, 109 files and 1.6 MB. A key in the largest file is answered with that file's problems in 12 ms.</span></div>
+            <div class="fact"><b>2990</b><span>pairs of a flow object class and a keyword, each asked of the server and of the engine in its tests.</span></div>
+            <div class="fact"><b>363</b><span>stylesheets of the book's examples: no error from the server where the engine has none.</span></div>
+        </div>
+        <p class="facts-note">Measured on an Apple M1 Pro. <code>dssslls --knowledge</code> prints all the server knows of the language as JSON; the reference appendices of the book are made from it by a script.</p>
+    </section>
+
+    <section aria-labelledby="page">
+        <p class="section-label" id="page">In a web page</p>
+        <p>The server runs in a page too, for an editor that is one: a module of 2.8 MB that is given the messages of the Language Server Protocol one by one, as an editor writes them to the program. An instance is made and begun in 11 ms. <a href="../../dazy/docbook/#sheets">dazy</a> shows a stylesheet beside the pages it sets with it.</p>
+        <figure class="shot">
+            <img src="../../dazy/img/app-stylesheet.png" width="1440" height="900" loading="lazy" alt="The dazy application with a DSSSL stylesheet beside the pages it sets: on the right the text of the stylesheet in colours, comments, definitions and a rule for an element; on the left a page of a book.">
+            <figcaption>The language server in a page: the stylesheet of a book in dazy, coloured and judged as it is typed, beside the pages it sets.</figcaption>
+        </figure>
+    </section>
+
+    <section aria-labelledby="not">
+        <p class="section-label" id="not">Not here</p>
+        <ul class="plain not-here">
+            <li>The types of values. That a procedure is given a string where it wants a number, the engine says when it runs.</li>
+            <li>The server does not know which backend a stylesheet is written for. What an extension is under one backend and is not under another, it says in words.</li>
+            <li>The symbols offered behind a characteristic are the usual ones, a suggestion: the engine takes any symbol it knows there and judges it when it sets.</li>
+            <li>A renaming does not look into strings.</li>
+            <li>The server is not published as a Scaly package: it comes with a release, or out of a checkout.</li>
+        </ul>
+        <p class="muted" style="margin-top:14px">In the book: <a href="../book/language-server.html">Writing Stylesheets in an Editor</a>.</p>
+    </section>
+</div>
+</main>
+
+<footer class="footer">
+    <a href="../../">scaly.io</a>
+    <a href="../">dazzle</a>
+    <a href="../../dazy/">dazy</a>
+    <a href="https://github.com/rschleitzer/dazzle">GitHub</a>
+    <span class="grow"></span>
+    <span>Made by Ralf Schleitzer</span>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

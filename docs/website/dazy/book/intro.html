@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1. The Page Is the Document – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-editing.html" title="Part I. Editing on the Page">
+<link rel="prev" href="part-editing.html" title="Part I. Editing on the Page">
+<link rel="next" href="start.html" title="Chapter 2. Starting the Application">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-editing.html">Part I. Editing on the Page</a></li><li><span aria-current="page">Chapter 1. The Page Is the Document</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="start.html" title="Chapter 2. Starting the Application"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="intro" class="chapter">
+<h1 class="title"><span class="label">Chapter 1. </span>The Page Is the Document</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="intro.html#intro-page"><span class="label">1.1. </span>Editing What Prints</a></li>
+<li class="section"><a href="intro.html#intro-structure"><span class="label">1.2. </span>A Structured Document All the Same</a></li>
+<li class="section"><a href="intro.html#intro-forms"><span class="label">1.3. </span>Where dazy Runs</a></li>
+<li class="section"><a href="intro.html#intro-book"><span class="label">1.4. </span>How This Book Is Laid Out</a></li>
+<li class="section"><a href="intro.html#intro-conventions"><span class="label">1.5. </span>Conventions</a></li>
+</ol>
+</nav>
+<p class="para">dazy is an editor for XML documents in which you work on the page
+    as it prints. This chapter says what that means, what the editor does
+    and does not show you, how it is run, and how this book is laid
+    out.</p>
+<section id="intro-page" class="section">
+<h2 class="title"><span class="label">1.1. </span>Editing What Prints</h2>
+<p class="para">A technical text written in DocBook is usually edited as tags
+      and looked at as something else: a preview, a web page, a PDF made
+      overnight. dazy closes that gap from the other side. What you see is
+      the printed page, with its line breaks, its page breaks, its running
+      heads and its table of contents, and what you type goes into that
+      page.</p>
+<p class="para">The pages are not an imitation. They are laid out by a
+      typesetting engine,<sup class="footnote-call"><a id="intro-page-footnote-1-call" href="intro.html#intro-page-footnote-1" role="doc-noteref">1</a></sup> from the document and a stylesheet, and the same
+      engine with the same stylesheet writes the PDF. The page in the
+      editor and the page in the PDF therefore cannot differ: a line that
+      breaks after a certain word on the screen breaks there on
+      paper.</p>
+<p class="para">The name is spoken like <span class="quote">“daisy”</span>.</p>
+</section>
+<section id="intro-structure" class="section">
+<h2 class="title"><span class="label">1.2. </span>A Structured Document All the Same</h2>
+<p class="para">The page shows no tags, but the document under it is the XML it
+      always was, and the editor never forgets it. Three things follow
+      from that, and the rest of this part comes back to each of
+      them.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The document type decides</dt>
+<dd class="listitem"><p class="para"><span id="intro-structure-indexterm-1" class="indexterm"></span><span id="intro-structure-indexterm-2" class="indexterm"></span><span id="intro-structure-indexterm-3" class="indexterm"></span>Every command is held against the document type (the
+            DTD) before it is carried out. A command that would leave a
+            document the DTD does not accept is not carried out, and the
+            editor says why: which element does not take what, and what it
+            would take instead. A document that was valid when you opened
+            it is valid after every key.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Elements are seen without tags</dt>
+<dd class="listitem"><p class="para">You see which elements the caret is in as a row of names
+            under the buttons, you see where an element lies on the page as
+            a frame drawn over it, and you see the whole structure as a
+            tree beside the pages. Elements are chosen from a list of what
+            the document takes at the place in question, never typed as
+            markup.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The files stay your files</dt>
+<dd class="listitem"><p class="para">A document is saved as the files it was read from: the
+            same lines, the same indentation, the same comments and entity
+            references, the same division into chapter files. Only what
+            you changed differs, so a comparison of two versions shows your
+            changes and nothing else.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="intro-forms" class="section">
+<h2 class="title"><span class="label">1.3. </span>Where dazy Runs</h2>
+<p class="para">The editor runs in a web browser. It comes in two forms.</p>
+<p class="para"><span id="intro-forms-indexterm-1" class="indexterm"></span><dfn class="firstterm">The application</dfn> is a small program that
+      you start on your machine. It serves the editor's page to a browser
+      on the same machine and reads and writes the files of the
+      directories you open with it. Nothing is uploaded and nothing is
+      downloaded; the program answers no other machine. This is the form
+      an author uses, and the one the first part of this book
+      describes.</p>
+<p class="para"><span id="intro-forms-indexterm-2" class="indexterm"></span><dfn class="firstterm">The control</dfn> is the same editor built into
+      a page of another program, which gives it a document, decides what it
+      shows around it, and takes the document back. The last part of
+      this book is for whoever builds such a page.</p>
+</section>
+<section id="intro-book" class="section">
+<h2 class="title"><span class="label">1.4. </span>How This Book Is Laid Out</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><a class="xref" href="part-editing.html">Editing on the Page (Part I, page )</a> is for the author. It goes
+          through the application from starting it to writing the PDF, in
+          the order in which you are likely to need things. The examples
+          are DocBook, but nothing in the editor is built for DocBook
+          alone.</p>
+</li>
+<li class="listitem"><p class="para"><a class="xref" href="part-docbook.html">Setting DocBook (Part II, page )</a> explains how the pages of a
+          DocBook document are made: the document type, the stylesheets
+          and their parameters, how to adapt them, and how the same book
+          becomes a site of HTML.</p>
+</li>
+<li class="listitem"><p class="para"><a class="xref" href="part-setup.html">Setting Up a Document Type (Part III, page )</a> is for whoever prepares a
+          document type of their own for the editor: the hints a DTD can
+          give about its elements, the handles that tell the editor what a
+          key means, the stylesheet the application makes from a document
+          type that has none, and what a stylesheet must do so that its
+          pages can be edited.</p>
+</li>
+<li class="listitem"><p class="para"><a class="xref" href="part-embedding.html">The Editor in a Page of Your Own (Part IV, page )</a>
+          describes the editor as a control in another page.</p>
+</li>
+</ul>
+</div>
+<p class="para">The appendices are for looking things up: the keys (<a class="xref" href="keys.html">Appendix A</a>), the vocabulary
+      of the hints (<a class="xref" href="hints-reference.html">Appendix B</a>), the local program and its options (<a class="xref" href="program.html">Appendix C</a>), and a list of
+      what the editor does not do (<a class="xref" href="not-here.html">Appendix D</a>). The index (<a class="xref" href="index-index.html"></a>) names every key,
+      every parameter of the stylesheets, every role and hint, every
+      handle, and every command an embedding page can give, each where
+      it is explained. A name stands there as the text sets it, most of
+      them in the typewriter face; what is not set so is a notion, with
+      the places that explain it. The index was made by the rule this
+      book gives for one (<a class="xref" href="indexing.html#indexing-rule">Section 11.2</a>).</p>
+</section>
+<section id="intro-conventions" class="section">
+<h2 class="title"><span class="label">1.5. </span>Conventions</h2>
+<p class="para"><span id="intro-conventions-indexterm-1" class="indexterm"></span><span id="intro-conventions-indexterm-2" class="indexterm"></span>Keys are named as a PC keyboard has them:
+      <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">S</kbd>. Where a Mac uses another
+      key, the text says so the first time and <a class="xref" href="keys.html">Appendix A</a> lists
+      both. As a rule of thumb, what is <kbd class="keycap">Ctrl</kbd> with a letter
+      is <kbd class="keycap">Command</kbd> with that letter on a Mac; the keys that
+      make an arrow take a larger step differ more and are explained in
+      <a class="xref" href="caret.html#caret-moving">Section 3.2</a>.</p>
+<p class="para"><span id="intro-conventions-indexterm-3" class="indexterm"></span><span class="quote">“The other button”</span> of the pointer is the one that
+      opens a context menu: the right button of most mice.</p>
+<p class="para">Names of elements and attributes are set like this:
+      <code class="code">para</code>, <code class="code">xml:id</code>. What stands on a button or
+      in a list of the editor is set like this:
+      <span class="guibutton">save</span>.</p>
+<p class="para">The editor says a few things in its own words, and this book
+      uses them. A <dfn class="firstterm">mark</dfn> is an element laid over
+      text in a line, as <code class="code">emphasis</code> is. The
+      <dfn class="firstterm">catalogue</dfn> of a place is the list of elements
+      the document takes there. A <dfn class="firstterm">card</dfn> is the small
+      panel that opens for one element and shows its attributes.</p>
+</section>
+</section>
+<section class="footnotes" role="doc-endnotes" aria-label="Notes">
+<ol>
+<li id="intro-page-footnote-1" class="footnote" value="1"><p class="para">The engine is dazzle, an
+      implementation of DSSSL, the Document Style Semantics and
+      Specification Language of ISO/IEC 10179. It has a book of its
+      own.</p>
+<a class="footnote-back" href="#intro-page-footnote-1-call" role="doc-backlink" aria-label="Back to the text">↩</a></li>
+</ol>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="part-editing.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part I. Editing on the Page</span></a><a rel="next" class="next" href="start.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 2. Starting the Application</span></a></nav>
+</footer>
+</body>
+</html>

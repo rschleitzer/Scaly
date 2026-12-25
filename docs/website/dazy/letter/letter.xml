@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE letter SYSTEM "letter.dtd">
+<letter lang="en"><head>A letter you can type into</head>
+<p>Click into this page and type. It is no picture of a document and no preview of one: it is <b>the page as it prints</b>, its lines broken by the engine that writes the PDF, and broken again at every key.</p>
+<p>Beside it stands the XML this letter is kept as. Its document type decides what a key may do: here a heading, paragraphs, lists and a table, <i>italic</i> and <b>bold</b> in a line, and nothing else.</p>
+<ol><li>Select a word and make it bold.</li>
+<li>Press Enter in the middle of a paragraph, and take it back.</li>
+<li>Go on typing until the last line moves to a second page.</li></ol></letter>

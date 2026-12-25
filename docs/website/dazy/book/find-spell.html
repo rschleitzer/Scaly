@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 9. Finding, Replacing and Spelling – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-editing.html" title="Part I. Editing on the Page">
+<link rel="prev" href="links.html" title="Chapter 8. References and Links">
+<link rel="next" href="files.html" title="Chapter 10. Files: Saving, Modules, Changes from Outside, the PDF">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-editing.html">Part I. Editing on the Page</a></li><li><span aria-current="page">Chapter 9. Finding, Replacing and Spelling</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="links.html" title="Chapter 8. References and Links"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="files.html" title="Chapter 10. Files: Saving, Modules, Changes from Outside, the PDF"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="find-spell" class="chapter">
+<h1 class="title"><span class="label">Chapter 9. </span>Finding, Replacing and Spelling</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="find-spell.html#find"><span class="label">9.1. </span>Finding</a><ol>
+<li class="section"><a href="find-spell.html#find-how"><span class="label">9.1.1. </span>What Is Found</a></li>
+</ol>
+</li>
+<li class="section"><a href="find-spell.html#replace"><span class="label">9.2. </span>Replacing</a></li>
+<li class="section"><a href="find-spell.html#spell"><span class="label">9.3. </span>Spelling</a><ol>
+<li class="section"><a href="find-spell.html#spell-dictionaries"><span class="label">9.3.1. </span>Dictionaries</a></li>
+<li class="section"><a href="find-spell.html#spell-marks"><span class="label">9.3.2. </span>What Is Marked</a></li>
+<li class="section"><a href="find-spell.html#spell-languages"><span class="label">9.3.3. </span>Languages</a></li>
+<li class="section"><a href="find-spell.html#spell-menu"><span class="label">9.3.4. </span>The Menu of a Word</a></li>
+<li class="section"><a href="find-spell.html#spell-own"><span class="label">9.3.5. </span>Your Own Words</a></li>
+<li class="section"><a href="find-spell.html#spell-not"><span class="label">9.3.6. </span>What the Check Does Not Do</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para">Two tools work on the words of the whole document: the bar that
+    finds and replaces text, and the spelling check with the dictionaries
+    of your machine. Both know that the text is structured, and this
+    chapter says where that shows.</p>
+<section id="find" class="section">
+<h2 class="title"><span class="label">9.1. </span>Finding</h2>
+<p class="para"><span id="find-indexterm-1" class="indexterm"></span><span id="find-indexterm-2" class="indexterm"></span><span id="find-indexterm-3" class="indexterm"></span><kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">F</kbd>
+      (<kbd class="keycap">Command</kbd>+<kbd class="keycap">F</kbd> on a Mac) opens a bar
+      under the buttons. If a piece of one line is selected, it is already
+      in the field <span class="guilabel">find</span>.</p>
+<p class="para">Type what you look for and press <kbd class="keycap">Enter</kbd>. The
+      next place where the text stands is selected and brought into
+      view. <kbd class="keycap">Enter</kbd> again finds the next one,
+      <kbd class="keycap">Shift</kbd>+<kbd class="keycap">Enter</kbd> the one before; the
+      buttons <span class="guibutton">›</span> and <span class="guibutton">‹</span> do the
+      same. At the end of the document the search goes on from the
+      beginning, and the bar says <samp class="computeroutput">from the other
+      end</samp>. If the text stands nowhere, it says
+      <samp class="computeroutput">not found</samp>.</p>
+<p class="para">Capitals are ignored unless you tick
+      <span class="guilabel">Aa</span>.</p>
+<p class="para"><kbd class="keycap">Escape</kbd> or <span class="guibutton">×</span> closes the
+      bar and gives the keyboard back to the text. What was found stays
+      selected.</p>
+<section id="find-how" class="section">
+<h3 class="title"><span class="label">9.1.1. </span>What Is Found</h3>
+<p class="para"><span id="find-how-indexterm-1" class="indexterm"></span>Text is found as the caret would step through it:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Elements that begin and end within the text do not get in
+            the way. A search for <kbd class="userinput">H2O</kbd> finds
+            H<sub class="subscript">2</sub>O although the 2 is in a
+            <code class="code">subscript</code>, and a search for a phrase finds it
+            even if one of its words is emphasised.</p>
+</li>
+<li class="listitem"><p class="para"><span id="find-how-indexterm-2" class="indexterm"></span>The lines of the file do not get in the way either. A
+            paragraph written in the file over several lines is found
+            as the page shows it: a blank in what you look for stands
+            for any run of white space in the document, the end of a
+            line of the file and the indentation of the next among
+            them. Only in text that keeps its lines is a blank one
+            blank.</p>
+</li>
+<li class="listitem"><p class="para">A match does not reach from one paragraph into the
+            next.</p>
+</li>
+<li class="listitem"><p class="para">Text the stylesheet makes is not searched: the text of a
+            reference, the numbers of sections, the lines of the table of
+            contents. A title is found once, in its heading, however
+            often the page shows it.</p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+<section id="replace" class="section">
+<h2 class="title"><span class="label">9.2. </span>Replacing</h2>
+<p class="para"><span id="replace-indexterm-1" class="indexterm"></span>Type the new text into the field <span class="guilabel">replace
+      with</span>. <span class="guibutton">replace</span>, or
+      <kbd class="keycap">Enter</kbd> in that field, puts it in the place of what
+      is found and goes on to the next place.</p>
+<p class="para">The new text is put into the element in which the first
+      character of the old text stood. What was found in an
+      <code class="code">emphasis</code> is replaced in the
+      <code class="code">emphasis</code>; what was a <code class="code">filename</code> stays
+      one. Where what is replaced ran over the end of a line of the
+      file, that line end goes with it; every other line of the file
+      stays as it was written.</p>
+<p class="para"><span class="guibutton">all</span> replaces every occurrence in the
+      document at once and says how many there were. The whole
+      replacement is one thing to undo: one
+      <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">Z</kbd> brings every place
+      back.</p>
+</section>
+<section id="spell" class="section">
+<h2 class="title"><span class="label">9.3. </span>Spelling</h2>
+<p class="para"><span id="spell-indexterm-1" class="indexterm"></span>The editor checks spelling against dictionaries in the format of
+      the free spelling dictionaries, the one Hunspell reads: two files
+      for a language, one ending in
+      <code class="filename">.aff</code> with the rules and one ending in
+      <code class="filename">.dic</code> with the words.</p>
+<section id="spell-dictionaries" class="section">
+<h3 class="title"><span class="label">9.3.1. </span>Dictionaries</h3>
+<p class="para"><span id="spell-dictionaries-indexterm-1" class="indexterm"></span>No dictionary comes with dazy. The free dictionaries have
+        licences of their own, and you use the ones you have or fetch for
+        your machine. There are two ways to tell the program where they
+        are.</p>
+<p class="para">For one start, name them on the command line, each with its
+        language and its path without the two endings:</p>
+<pre class="screen">
+<kbd class="userinput">dazy --dictionary en=/usr/share/hunspell/en_US --dictionary de=/usr/share/hunspell/de_DE manual</kbd></pre>
+<p class="para"><span id="spell-dictionaries-indexterm-2" class="indexterm"></span><span id="spell-dictionaries-indexterm-3" class="indexterm"></span>For every start, write them into your own settings, the file
+        <code class="filename">settings.json</code> in the directory
+        <code class="filename">~/.config/dazy</code> (or in
+        <code class="filename">dazy</code> under
+        <code class="code">XDG_CONFIG_HOME</code>, where that is set):</p>
+<pre class="programlisting">
+<code>{
+  "dictionaries": {
+    "en": "/usr/share/hunspell/en_US",
+    "de": "/usr/share/hunspell/de_DE"
+  }
+}</code></pre>
+<p class="para">Dictionaries named at the start go before those of the
+        settings. The dictionaries are read from where they lie and never
+        written. They belong to the machine, not to a directory you
+        open.</p>
+<p class="para">The line under the bar says which were read and how many
+        words each has. If a dictionary uses a feature the editor does
+        not understand, the line names it, so that you know; it is not
+        passed over in silence.</p>
+</section>
+<section id="spell-marks" class="section">
+<h3 class="title"><span class="label">9.3.2. </span>What Is Marked</h3>
+<p class="para"><span id="spell-marks-indexterm-1" class="indexterm"></span>A word that the dictionary of its language does not accept is
+        underlined on the page with a red wavy line. The word you are
+        typing at the moment is left alone until you have left it.</p>
+<p class="para">A technical text is full of things that are not words of any
+        language. The editor does not look at:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">the text of elements that hold no prose: for DocBook some
+            fifty of them, among them <code class="code">code</code>,
+            <code class="code">literal</code>, <code class="code">filename</code>,
+            <code class="code">command</code>, <code class="code">option</code>,
+            <code class="code">programlisting</code> and <code class="code">screen</code>. Marking
+            a file name as a <code class="code">filename</code> is also what keeps the
+            spelling check quiet about it;</p>
+</li>
+<li class="listitem"><p class="para">anything with a digit or an underscore in it;</p>
+</li>
+<li class="listitem"><p class="para">an address written out in the text: the word before
+            <code class="literal">://</code> and what follows it up to the next
+            white space;</p>
+</li>
+<li class="listitem"><p class="para">words all in capitals, and words with a capital behind a
+            small letter: DTD, DTDs, DocBook. A word with hyphens is then
+            right if its other parts are, as in LLVM-based.</p>
+</li>
+</ul>
+</div>
+<p class="para">An apostrophe before or behind a word is taken as a quotation
+        mark and not as part of the word, and a possessive is right if
+        the name is.</p>
+</section>
+<section id="spell-languages" class="section">
+<h3 class="title"><span class="label">9.3.3. </span>Languages</h3>
+<p class="para"><span id="spell-languages-indexterm-1" class="indexterm"></span><span id="spell-languages-indexterm-2" class="indexterm"></span>Each dictionary is for one language, and each part of the
+        document is checked against the dictionary of
+        <em class="emphasis">its</em> language. A part says its language with
+        the attribute <code class="code">xml:lang</code>; the nearest one around a word
+        counts:</p>
+<pre class="programlisting">
+<code>&#60;para&#62;The German word &#60;foreignphrase xml:lang="de"&#62;Schriftsatz&#60;/foreignphrase&#62;
+means typesetting.&#60;/para&#62;</code></pre>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="literal">de</code> and <code class="literal">de-DE</code> are
+            the same language as long as no dictionary is named more
+            precisely.</p>
+</li>
+<li class="listitem"><p class="para">A part that says no language is checked against the first
+            dictionary.</p>
+</li>
+<li class="listitem"><p class="para">A part in a language for which there is no dictionary is
+            not checked at all. That is the way to switch the check off
+            for a quotation in another language.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="spell-menu" class="section">
+<h3 class="title"><span class="label">9.3.4. </span>The Menu of a Word</h3>
+<p class="para"><span id="spell-menu-indexterm-1" class="indexterm"></span>Click a marked word with the other button of the pointer. A
+        menu opens with:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">what might be meant: suggestions from the dictionary, or
+            <span class="guimenuitem">no suggestion</span>. Choose one and it
+            takes the place of the word; that is one thing to
+            undo;</p>
+</li>
+<li class="listitem"><p class="para"><span class="guimenuitem">"…" is right</span>, with the word
+            between the quotation marks, to add it to your own
+            words;</p>
+</li>
+<li class="listitem"><p class="para">a line with the name of the element the word is in,
+            which opens the card of that element (<a class="xref" href="elements.html#elements-pointer">Section 5.3.2</a>);</p>
+</li>
+<li class="listitem"><p class="para">where the application shows stylesheets beside the pages,
+            a last line <span class="guimenuitem">rules for …</span> with the
+            name of that element, which shows the stylesheet and the rule
+            that set the element (<a class="xref" href="adapting.html#adapting-pages-rules">Section 16.4.3</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">From the keyboard: with the caret in a marked word, the menu
+        key or <kbd class="keycap">Shift</kbd>+<kbd class="keycap">F10</kbd> opens the
+        menu. The arrow keys go through it, <kbd class="keycap">Enter</kbd> takes a
+        line, <kbd class="keycap">Escape</kbd> closes it. A menu opened with the
+        pointer is used with the pointer; <kbd class="keycap">Escape</kbd> closes
+        that one too, and the keys are the text's again.</p>
+</section>
+<section id="spell-own" class="section">
+<h3 class="title"><span class="label">9.3.5. </span>Your Own Words</h3>
+<p class="para"><span id="spell-own-indexterm-1" class="indexterm"></span>Every field has terms no dictionary knows. A word you call
+        right is right from then on, in every language, for as long as the
+        page is open.</p>
+<p class="para"><span id="spell-own-indexterm-2" class="indexterm"></span>To keep such words, put a file named
+        <code class="filename">dazy.words</code> at the top of the directory you
+        open, also where the documents lie in subdirectories of it: the
+        words are the directory's. An empty file
+        will do. Once it is there, every word you call right is written
+        into it, a word a line, and the file is read with every document
+        of the directory. It is an ordinary text file. You can edit it by
+        hand, and you can keep it under version control with the
+        documents, so that everyone who works on them shares the
+        terms.</p>
+</section>
+<section id="spell-not" class="section">
+<h3 class="title"><span class="label">9.3.6. </span>What the Check Does Not Do</h3>
+<p class="para"><span id="spell-not-indexterm-1" class="indexterm"></span>It checks spelling, not grammar, and it cannot know that a
+        correctly spelled word is the wrong word. It tells the spelling of
+        one country from another's only by the dictionary you gave it. And
+        its suggestions are just that.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="links.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 8. References and Links</span></a><a rel="next" class="next" href="files.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 10. Files: Saving, Modules, Changes from Outside, the PDF</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 14. How a Page Is Made – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-docbook.html" title="Part II. Setting DocBook">
+<link rel="prev" href="outfit.html" title="Chapter 13. The DocBook Outfit">
+<link rel="next" href="parameters.html" title="Chapter 15. The Parameters of the Stylesheets">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-docbook.html">Part II. Setting DocBook</a></li><li><span aria-current="page">Chapter 14. How a Page Is Made</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="outfit.html" title="Chapter 13. The DocBook Outfit"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-docbook.html" title="Part II. Setting DocBook"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="parameters.html" title="Chapter 15. The Parameters of the Stylesheets"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="pages" class="chapter">
+<h1 class="title"><span class="label">Chapter 14. </span>How a Page Is Made</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="pages.html#pages-three"><span class="label">14.1. </span>The Document, the Stylesheet and the Engine</a></li>
+<li class="section"><a href="pages.html#pages-small"><span class="label">14.2. </span>A Small Book on Its Pages</a></li>
+<li class="section"><a href="pages.html#pages-whose"><span class="label">14.3. </span>Yours, the Stylesheet's, and Yours Twice</a></li>
+<li class="section"><a href="pages.html#pages-paragraphs"><span class="label">14.4. </span>What a Paragraph Is</a></li>
+<li class="section"><a href="pages.html#pages-pause"><span class="label">14.5. </span>Why Some Things Follow When You Pause</a></li>
+<li class="section"><a href="pages.html#pages-breaks"><span class="label">14.6. </span>Lines and Pages</a></li>
+<li class="section"><a href="pages.html#pages-refused"><span class="label">14.7. </span>When the Stylesheet Does Not Set a Document</a></li>
+<li class="section"><a href="pages.html#pages-older"><span class="label">14.8. </span>With an Older Engine</a></li>
+<li class="section"><a href="pages.html#pages-others"><span class="label">14.9. </span>Other Stylesheets: The DocBook DSSSL Stylesheets 1.79</a></li>
+</ol>
+</nav>
+<p class="para">The page in the editor is the work of a typesetting engine that
+    reads the document and a stylesheet and lays out lines and pages; the
+    same engine writes the PDF. This chapter follows a small book through
+    that, so that you know why the page looks as it does, what on it is
+    yours and what is the stylesheet's, and why a few things follow only
+    when you stop typing.</p>
+<p class="para"><span id="pages-indexterm-1" class="indexterm"></span>The pages of this chapter, and of this book, are made by the
+    dazy stylesheets for DocBook, the stylesheets that come with the
+    editor and were written for pages that are edited (<a class="xref" href="outfit.html">Chapter 13</a>). They are not the only ones that work: the last section sets the same book with
+    the DocBook DSSSL Stylesheets 1.79.</p>
+<section id="pages-three" class="section">
+<h2 class="title"><span class="label">14.1. </span>The Document, the Stylesheet and the Engine</h2>
+<p class="para"><span id="pages-three-indexterm-1" class="indexterm"></span><span id="pages-three-indexterm-2" class="indexterm"></span><span id="pages-three-indexterm-3" class="indexterm"></span>Your document says what things <em class="emphasis">are</em>: this
+      is a chapter, this its title, this a paragraph, this the name of a
+      file. It says nothing about how any of it looks. The
+      <dfn class="firstterm">stylesheet</dfn> is a set of rules, one for an
+      element, each saying what the element becomes on a page: a title a
+      heading of such a size with space above it, the name of a file a
+      piece of text in a typewriter face. The
+      <dfn class="firstterm">engine</dfn> reads both, makes of your elements
+      what the rules say, breaks the paragraphs into lines and the lines
+      into pages, and writes the result: as a PDF, <span id="pages-three-indexterm-4" class="indexterm"></span>or as a description of
+      the pages that the editor draws.</p>
+<p class="para">It is one engine and one stylesheet for both. The page you
+      edit is therefore not a preview and not an imitation: it is the
+      page of the PDF, with every character where the layout put
+      it. (With another stylesheet the same engine writes a third
+      thing, pages of HTML, which are read and not edited: <a class="xref" href="html.html">Chapter 17</a>.)</p>
+<p class="para"><span id="pages-three-indexterm-5" class="indexterm"></span>The consequence for editing is the one this book began with.
+      You do not choose a size for a heading; you say that a paragraph is
+      the title of a section, and the heading appears as the stylesheet
+      sets such titles. To change how all headings look, the stylesheet
+      is changed (<a class="xref" href="parameters.html">Chapter 15</a>, <a class="xref" href="adapting.html">Chapter 16</a>).</p>
+</section>
+<section id="pages-small" class="section">
+<h2 class="title"><span class="label">14.2. </span>A Small Book on Its Pages</h2>
+<p class="para">Take this book of two chapters:</p>
+<pre class="programlisting">
+<code>&#60;book xml:id="small"&#62;
+&#60;title&#62;A Small Book&#60;/title&#62;
+&#60;chapter xml:id="one"&#62;
+&#60;title&#62;The First Chapter&#60;/title&#62;
+&#60;para&#62;A paragraph, and a reference to &#60;xref linkend="two-more"/&#62;.&#60;/para&#62;
+&#60;orderedlist&#62;
+&#60;listitem&#62;&#60;para&#62;First of two.&#60;/para&#62;&#60;/listitem&#62;
+&#60;listitem&#62;&#60;para&#62;Second of two.&#60;/para&#62;&#60;/listitem&#62;
+&#60;/orderedlist&#62;
+&#60;/chapter&#62;
+&#60;chapter xml:id="two"&#62;
+&#60;title&#62;The Second Chapter&#60;/title&#62;
+&#60;para&#62;Its paragraph.&#60;/para&#62;
+&#60;section xml:id="two-more"&#62;
+&#60;title&#62;More of It&#60;/title&#62;
+&#60;para&#62;A paragraph in a section.&#60;/para&#62;
+&#60;/section&#62;
+&#60;/chapter&#62;
+&#60;/book&#62;</code></pre>
+<p class="para">The stylesheets make four pages of it: a title page, a table
+      of contents, and a page for each chapter, since a chapter begins a
+      page. These are their lines as the engine reports them, the number
+      at the foot of a page first, each line with whose text it is:</p>
+<pre class="screen">
+-- page 1: 0 links
+i   [the stylesheet's, set again]
+A Small Book   [the document's]
+-- page 2: 3 links
+ii   [the stylesheet's, set again]
+Table of Contents   [the stylesheet's]
+Chapter 1. The First Chapter ... 1   [the stylesheet's and the document's]
+Chapter 2. The Second Chapter ... 2   [the stylesheet's and the document's]
+2.1. More of It ... 2   [the stylesheet's and the document's]
+-- page 3: 1 links
+1   [the stylesheet's, set again]
+Chapter 1. The First Chapter   [the stylesheet's and the document's]
+A paragraph, and a reference to Section 2.1.   [the document's and the stylesheet's]
+1. First of two.   [the stylesheet's and the document's]
+2. Second of two.   [the stylesheet's and the document's]
+-- page 4: 0 links
+2   [the stylesheet's, set again]
+Chapter 2. The Second Chapter   [the stylesheet's and the document's]
+Its paragraph.   [the document's]
+2.1. More of It   [the stylesheet's and the document's]
+A paragraph in a section.   [the document's]</pre>
+<p class="para"><span id="pages-small-indexterm-1" class="indexterm"></span>The pages are counted twice. The title page and the contents
+      print i and ii, and the first chapter begins at 1: the pages of
+      the text are numbered by themselves, through the chapters, and the
+      contents name them by those numbers (<a class="xref" href="parameters.html#parameters-numbers">Section 15.5</a>). The page the output calls
+      <span class="quote">“page 3”</span>, the third of the book, prints 1.</p>
+<p class="para">Compare that with the document, and three kinds of text
+      appear.</p>
+</section>
+<section id="pages-whose" class="section">
+<h2 class="title"><span class="label">14.3. </span>Yours, the Stylesheet's, and Yours Twice</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Text of the document, shown once</dt>
+<dd class="listitem"><p class="para"><span class="quote">“Its paragraph.”</span> Every character on the page
+            is a character of your file. The caret stands in it, you
+            select it and type over it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Text the stylesheet makes</dt>
+<dd class="listitem"><p class="para"><span id="pages-whose-indexterm-1" class="indexterm"></span>The word <span class="quote">“Chapter”</span> with the numbers of the
+            chapters, the number of the section, the numbers of the
+            list's items, <span class="quote">“Table of Contents”</span>, the page
+            numbers <span class="quote">“i”</span> and <span class="quote">“ii”</span>,
+            <span class="quote">“1”</span> and <span class="quote">“2”</span>, the dots and page
+            numbers of the contents, and
+            <span class="quote">“Section 2.1”</span>: the document has an
+            <code class="code">xref</code> there, an element without content, and the
+            stylesheet writes what it refers to. None of this is in your
+            file, so the caret never stands in it and it cannot be
+            selected. A click on it goes to the nearest text that is
+            yours. To change it you change what it is made from: the
+            order of the chapters, the target of the reference, or the
+            stylesheet.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Text of the document, shown more than once</dt>
+<dd class="listitem"><p class="para"><span id="pages-whose-indexterm-2" class="indexterm"></span><span class="quote">“The First Chapter”</span> stands in the heading
+            and in the table of contents, and a chapter of more than one
+            page has its title at the head of every page after its first.
+            The text has one place all the same, where the
+            document has it: in the heading. There the caret stands in
+            it. A search finds it once. And what you type there changes
+            every showing at the same moment.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The lines of the table of contents are links the stylesheet
+      made: a click on one takes the caret to the heading (<a class="xref" href="links.html#links-follow">Section 8.4</a>).</p>
+</section>
+<section id="pages-paragraphs" class="section">
+<h2 class="title"><span class="label">14.4. </span>What a Paragraph Is</h2>
+<p class="para"><span id="pages-paragraphs-indexterm-1" class="indexterm"></span>The stylesheet also decides what a paragraph is: an element is
+      one where a rule made a paragraph for it. That is why a title is a
+      paragraph of its own to the <kbd class="keycap">Enter</kbd> key and to a
+      third click, though DocBook calls only <code class="code">para</code> a
+      paragraph, and why the first paragraph of a list item stands behind
+      its number in one line: the stylesheet sets them so.</p>
+<p class="para"><span id="pages-paragraphs-indexterm-2" class="indexterm"></span><span id="pages-paragraphs-indexterm-3" class="indexterm"></span>A plain paragraph that is still empty takes no room on the
+      page. The caret stands in it all the same, where its first line
+      will be, and the page makes room with the first character. A new
+      list item has its number at once, and the caret stands behind the
+      number, where the first character will stand. The cells of a new
+      table each have their place before anything is typed into
+      them. The caret in an empty paragraph is as high as a line of the
+      nearest paragraph like it, though the line beside it may be a
+      heading's:</p>
+<pre class="screen">
+Enter at the end of a paragraph: book &#62; chapter &#62; para | a place on the page
+Enter at the end of a list item: book &#62; chapter &#62; orderedlist &#62; listitem &#62;
+    para | a place on the page
+a character typed: a place on the page | &#60;orderedlist&#62;&#60;listitem&#62;&#60;para&#62;First of
+    two.&#60;/para&#62;&#60;/listitem&#62;&#60;listitem&#62;&#60;para&#62;Typed.&#60;/para&#62;&#60;/listitem&#62;&#60;listitem&#62;&#60;p
+    ara&#62;Second of two.&#60;/para&#62;&#60;/listitem&#62;&#60;/orderedlist&#62;
+a new table of three columns, the caret in each cell of its first row: a place
+    on the page | a place on the page | a place on the page
+a new paragraph before the heading of a section: a line of a paragraph is
+    13.65 pt high, a line of the heading 19.696 pt, the caret in the empty
+    paragraph 13.65 pt</pre>
+</section>
+<section id="pages-pause" class="section">
+<h2 class="title"><span class="label">14.5. </span>Why Some Things Follow When You Pause</h2>
+<p class="para"><span id="pages-pause-indexterm-1" class="indexterm"></span>Setting a whole book takes the engine some tenths of a second
+      for a hundred pages and more, on a recent laptop. That is too long
+      to do between two keys in a long book, so while you type the editor
+      asks for less:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A key that changes text is set from the pages the engine
+          kept: the new text is put wherever the old was shown, the lines
+          are broken again, and the pages that differ are drawn.</p>
+</li>
+<li class="listitem"><p class="para">A change of structure (a paragraph split, an emphasis
+          laid, a section begun) has the stylesheet work on the one
+          paragraph or section around the change and keeps the
+          rest.</p>
+</li>
+<li class="listitem"><p class="para">When your hand has rested for a moment, the whole book is
+          set as the stylesheet sets it.</p>
+</li>
+</ul>
+</div>
+<p class="para">In between, the page can be behind in what the stylesheet makes
+      <em class="emphasis">elsewhere</em> of what you changed. Two examples
+      from the small book.</p>
+<p class="para">Type <span class="quote">“ Still”</span> behind <span class="quote">“More of It”</span>.
+      The heading and the line of the contents both change with every
+      key: both show the title itself.</p>
+<p class="para">Now make <span class="quote">“Its paragraph.”</span> the heading of a new
+      section. On the page it becomes <span class="quote">“2.1. Its paragraph.”</span>
+      at once, while the section behind it goes on calling itself
+      <span class="quote">“2.1. More of It Still”</span> and the table of contents has
+      no line for the new one. A moment later the whole book is set, and
+      the pages read <span class="quote">“2.2. More of It Still”</span>, with both
+      sections in the contents and the reference in the first chapter
+      saying <span class="quote">“Section 2.2”</span>. The example prints the lines
+      that hold a number of a section after each of the three
+      moments, each with the page it is on, counted from the title
+      page (the line of the contents ends in the number that page
+      prints):</p>
+<pre class="screen">
+typed behind "More of It": settings 1 keys 1 changes 0 loose true
+   ["2: 2.1. More of It Still ... 2","4: 2.1. More of It Still"]
+"Its paragraph." the heading of a new section: true settings 2 keys 1 changes
+    1 loose true
+   ["2: 2.1. More of It Still ... 2","3: A paragraph, and a reference to
+       Section 2.1.","4: 2.1. Its paragraph.","4: 2.1. More of It Still"]
+the whole book set: settings 3 keys 1 changes 1 loose false
+   ["2: 2.1. Its paragraph. ... 2","2: 2.2. More of It Still ... 2","3: A
+       paragraph, and a reference to Section 2.2.","4: 2.1. Its
+       paragraph.","4: 2.2. More of It Still"]</pre>
+<p class="para">Nothing is wrong with the document in that moment, and nothing
+      is lost by typing on. Only the numbers, the contents and the texts
+      of references are those of a moment ago. The PDF is always written
+      from the document as it stands.</p>
+</section>
+<section id="pages-breaks" class="section">
+<h2 class="title"><span class="label">14.6. </span>Lines and Pages</h2>
+<p class="para"><span id="pages-breaks-indexterm-1" class="indexterm"></span><span id="pages-breaks-indexterm-2" class="indexterm"></span>Lines are broken by the engine as the stylesheet asks, and
+      pages too: what is kept with the paragraph that follows, where a
+      new page begins. You break neither by hand. A key that makes a
+      paragraph one line longer may push a line onto the next page, and
+      that line may push another: the editor draws again every page that
+      differs, and the caret stays with its text. <span id="pages-breaks-indexterm-3" class="indexterm"></span><span id="pages-breaks-indexterm-4" class="indexterm"></span>In a long chapter this
+      is where a key costs most (<a class="xref" href="not-here.html#not-here-setting">Section D.3</a>).</p>
+<p class="para">A page does not always end where it is full. The stylesheets
+      keep together what belongs together: a heading stays with the
+      paragraph under it and goes to the next page rather than be the
+      last line of one, a figure has its title on its page, a paragraph
+      that ends with a colon stays with the listing, the list or the
+      table it announces, and a listing is divided only with three lines
+      or more on either side, so a short one is not divided at all. So a
+      line typed near the foot of a page can send a paragraph with its
+      listing, or a heading with its first paragraph, to the next page,
+      and leave some room empty where they stood. That is the page as it
+      will be printed. What is kept for a listing and for the paragraph
+      before it are parameters (<a class="xref" href="parameters.html#parameters-together">Section 15.6</a>).</p>
+<p class="para"><span id="pages-breaks-indexterm-5" class="indexterm"></span>A word that does not fit its line goes to the next whole. The
+      stylesheets can have words parted by the patterns of their
+      language. The application parts them on its pages where it was
+      started with those patterns, and nowhere else (<a class="xref" href="parameters.html#parameters-hyphenation">Section 15.11</a>).</p>
+<p class="para">The fonts are those the stylesheet names, taken from your
+      machine (<a class="xref" href="files.html#files-fonts">Section 10.5.1</a>).</p>
+</section>
+<section id="pages-refused" class="section">
+<h2 class="title"><span class="label">14.7. </span>When the Stylesheet Does Not Set a Document</h2>
+<p class="para"><span id="pages-refused-indexterm-1" class="indexterm"></span>A document can be valid and still be one a stylesheet stops
+      at. The dazy stylesheets are written not to: whatever the document
+      type takes they set, a reference to nothing as
+      <span class="quote">“???”</span>. Other stylesheets do stop, and so may a rule
+      of your own (<a class="xref" href="adapting.html#adapting-refuses">Section 16.5</a>). The editor does
+      not leave you with pages of another document then. The command is
+      taken back, and the bar says what the engine said (<a class="xref" href="inline.html#inline-unset">Section 4.7.1</a>).</p>
+</section>
+<section id="pages-older" class="section">
+<h2 class="title"><span class="label">14.8. </span>With an Older Engine</h2>
+<p class="para"><span id="pages-older-indexterm-1" class="indexterm"></span>Much of what this chapter said of a page, the stylesheets ask
+      of the engine: blocks kept on a page, pages counted on through the
+      chapters, footnotes at the foot, and with their parameters frames,
+      shades, columns and parted words (<a class="xref" href="parameters.html">Chapter 15</a>). The application as it is released comes
+      with an engine that does all of it. Whoever runs the engine as a
+      program, or has it in a page of their own, may have an older
+      one. The stylesheets
+      do not ask which engine reads them, and an older engine sets the
+      same documents without a word. What it sets in the place of each
+      thing, the stylesheets say in the <code class="filename">README.md</code>
+      that lies beside them in a copy of the outfit:</p>
+<pre class="screen">
+With an older engine (before 2026-12-24) the same stylesheets set the same
+documents, and nothing is said: a listing is divided where the page ends and
+a heading or a paragraph with a colon may be the last of its page, a frame
+is not drawn and a shade lies behind each paragraph by itself, there is one
+column, the pages behind the first chapter count on from where they are in
+the book only with %page-numbers-begin-with-text% #f (with #t the first
+chapter begins at 1 and the next at its place in the book), a page is said
+as often as terms stand on it, no word is parted, and a listing with numbers
+or marks that is longer than a page runs off it – %linenumber-max-lines% 45
+sets such a one without them. A broken line of a listing has no sign and
+goes on at the margin (such an engine takes asis-wrap-char: and
+asis-wrap-indent: and does nothing with them), and a paragraph is not kept
+with a row that is divided. One before page-footnote wants bop-footnotes #f
+too.</pre>
+<p class="para">None of it loses a character of the document. The pages are
+      then other pages than those of this book, and three parameters
+      are there to make them sound: <code class="code">%page-numbers-begin-with-text%</code>
+      for the numbers, <code class="code">%linenumber-max-lines%</code> for a long
+      listing with numbered lines, and <code class="code">bop-footnotes</code> for
+      the footnotes (<a class="xref" href="parameters.html#parameters-numbers">Section 15.5</a>, <a class="xref" href="parameters.html#parameters-numbered">Section 15.6.1</a>, <a class="xref" href="parameters.html#parameters-footnotes">Section 15.10</a>).</p>
+</section>
+<section id="pages-others" class="section">
+<h2 class="title"><span class="label">14.9. </span>Other Stylesheets: The DocBook DSSSL Stylesheets 1.79</h2>
+<p class="para"><span id="pages-others-indexterm-1" class="indexterm"></span>The editor asks nothing special of a stylesheet (<a class="xref" href="stylesheet.html">Chapter 21</a>), so a DocBook document can be edited on
+      the pages of other DSSSL stylesheets as well. The ones most
+      DocBook books were set with for many years are the DocBook DSSSL
+      Stylesheets, version 1.79, for print. A directory that holds them
+      names their <code class="filename">print/docbook.dsl</code> as its
+      stylesheet, or a customization of its own over it. This is the
+      small book on their pages, each line with its page, then three of
+      the keys of this chapter, and a footnote:</p>
+<pre class="screen">
+opened: 0 | pages: 4
+1: A Small Book
+2: A Small Book
+3: iii
+3: Table of Contents
+3: 1 The First Chapter ... 4
+3: 2 The Second Chapter ... 4
+3: 2.1 More of It ... 4
+4: 4
+4: 1 The First Chapter
+4: A paragraph, and a reference to Section 2.1.
+4: 1. First of two.
+4: 2. Second of two.
+4: 2 The Second Chapter
+4: Its paragraph.
+4: 2.1 More of It
+4: A paragraph in a section.
+Enter at the end of a list item: book &#62; chapter &#62; orderedlist &#62; listitem &#62;
+    para | a place on the page
+a new table of three columns, the caret in each cell of its first row: a place
+    on the page | no place on the page | no place on the page
+"Its paragraph." the heading of a new section: true
+the whole book set: ["3: 2.1 Its paragraph. ... 4","3: 2.2 More of It ...
+    4","4: A paragraph, and a reference to Section 2.2.","4: 2.1 Its
+    paragraph.","4: 2.2 More of It"]
+a footnote behind "section": taken; its number in the line: yes; its text: on
+    no page</pre>
+<p class="para">The pages differ as two designs differ: a second page with
+      the title, both chapters on one page, <span class="quote">“1”</span> where the
+      others write <span class="quote">“Chapter 1.”</span> Everything this chapter
+      said of the editor holds on them too. What differs for whoever
+      edits is where those stylesheets were not written for a page that
+      is edited, and it shows in the one line of the output that is not
+      the same: an empty cell behind the first cell of a row has no
+      place on their page until something is typed into it, so that it
+      is reached with <kbd class="keycap">Tab</kbd> and not with a click. They
+      also know nothing of what DocBook got after version 4: an element
+      that came later is set as its text, in red. And they stop at a
+      few documents the document type takes, a <code class="code">link</code> that
+      leads nowhere among them. <span id="pages-others-indexterm-2" class="indexterm"></span>The last line of the output is a loss
+      rather than a difference: as the engine sets those stylesheets, a
+      footnote has its number in the line and its text on no page. A
+      book with footnotes is a book for the dazy stylesheets (<a class="xref" href="blocks.html#blocks-footnotes">Section 7.8</a>).</p>
+<p class="para">Their parameters have the names the dazy stylesheets kept
+      (<a class="xref" href="parameters.html#parameters-179">Section 15.12</a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="outfit.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 13. The DocBook Outfit</span></a><a rel="next" class="next" href="parameters.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 15. The Parameters of the Stylesheets</span></a></nav>
+</footer>
+</body>
+</html>

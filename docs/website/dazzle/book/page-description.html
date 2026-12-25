@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 24. The Page Description – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="typesetting.html" title="Part II. Typesetting">
+<link rel="prev" href="organising.html" title="Chapter 23. Organising a Stylesheet">
+<link rel="next" href="transformation.html" title="Part III. Transformation and Code Generation">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="typesetting.html">Part II. Typesetting</a></li><li><span aria-current="page">Chapter 24. The Page Description</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="organising.html" title="Chapter 23. Organising a Stylesheet"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="page-description" class="chapter">
+<h1 class="title"><span class="label">Chapter 24. </span>The Page Description</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="page-description.html#page-description-first"><span class="label">24.1. </span>A first description</a></li>
+<li class="section"><a href="page-description.html#page-description-ops"><span class="label">24.2. </span>The operations</a></li>
+<li class="section"><a href="page-description.html#page-description-origins"><span class="label">24.3. </span>Where the text comes from</a><ol>
+<li class="section"><a href="page-description.html#page-description-lines"><span class="label">24.3.1. </span>Lines and runs</a></li>
+<li class="section"><a href="page-description.html#page-description-marks"><span class="label">24.3.2. </span>Marks</a></li>
+<li class="section"><a href="page-description.html#page-description-shown"><span class="label">24.3.3. </span>Text the document does not have, and text shown twice</a></li>
+<li class="section"><a href="page-description.html#page-description-notes"><span class="label">24.3.4. </span>Footnotes</a></li>
+<li class="section"><a href="page-description.html#page-description-rules"><span class="label">24.3.5. </span>Which rule made it</a></li>
+</ol>
+</li>
+<li class="section"><a href="page-description.html#page-description-use"><span class="label">24.4. </span>From a point to a character, and back</a></li>
+<li class="section"><a href="page-description.html#page-description-apart"><span class="label">24.5. </span>The pages one by one</a></li>
+<li class="section"><a href="page-description.html#page-description-locations"><span class="label">24.6. </span>Where the elements with an ID are</a></li>
+<li class="section"><a href="page-description.html#page-description-exercises"><span class="label">24.7. </span>Exercises</a></li>
+<li class="section"><a href="page-description.html#page-description-solutions"><span class="label">24.8. </span>Solutions</a></li>
+</ol>
+</nav>
+<p class="para"><span id="ix.page-description.1" class="indexterm"></span>A PDF is for a reader and a printer. A program that wants to show
+    the pages itself, or to know where on a page a given word of the
+    document has come to stand, needs the same pages in a form it can
+    read. That form is the <dfn class="firstterm">page description</dfn>: with
+    <code class="option">-t canvas</code> the backend that writes PDF writes, from the
+    same layout, what it has put on each page as JSON. This chapter
+    explains the format, then the option <code class="option">--origins</code>, which
+    adds for every piece of text which characters of the document it is,
+    and the two smaller options <code class="option">--apart</code> and
+    <code class="option">--locations</code>.</p>
+<section id="page-description-first" class="section">
+<h2 class="title"><span class="label">24.1. </span>A first description</h2>
+<p class="para">The document is a note of two lines,
+      <code class="filename">note.xml</code>, written without white space between
+      its elements so that every character in it counts:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;!DOCTYPE note [
+  &#60;!ELEMENT note (head, p+)&#62;
+  &#60;!ELEMENT head (#PCDATA)&#62;
+  &#60;!ELEMENT p    (#PCDATA | t)*&#62;
+  &#60;!ELEMENT t    (#PCDATA)&#62;
+]&#62;
+&#60;note&#62;&#60;head&#62;Tides&#60;/head&#62;&#60;p&#62;Low water at &#60;t&#62;six&#60;/t&#62;.&#60;/p&#62;&#60;/note&#62;</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(element note
+  (make simple-page-sequence
+    page-width: 60mm
+    page-height: 30mm
+    left-margin: 5mm
+    right-margin: 5mm
+    top-margin: 5mm
+    bottom-margin: 5mm
+    font-size: 10pt
+    line-spacing: 12pt
+    (process-children)))
+
+(element head
+  (make paragraph
+    font-weight: 'bold
+    (process-children)))
+
+(element p
+  (make paragraph
+    (process-children)))
+
+(element t
+  (make sequence
+    font-posture: 'italic
+    (process-children)))</code></pre>
+<p class="para">A page description is a single line of JSON, which is right for
+      a program and hard on a reader. For this chapter the descriptions
+      are therefore passed through a script of one command,
+      <code class="filename">fold.sh</code>, which begins a new line in some places
+      and changes nothing else:</p>
+<pre class="programlisting">
+<code># fold.sh FILE: a page description for reading -- a new line behind
+# every "]," and "}," and between "[[", and nothing else changed
+awk '{ gsub(/\],/, "],\n"); gsub(/\},/, "},\n"); gsub(/\[\[/, "[\n[")
+       print }' "$1"</code></pre>
+<p class="para">The fonts are those of the machine if nothing is said, and a
+      description then names the files it was set with. The examples here
+      are run without font files, so that they are the same everywhere
+      (<a class="xref" href="fonts.html">Chapter 19, “Fonts and Characters”</a>).</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o note.json -d note.dsl xml.dcl note.xml &#38;&#38; sh fold.sh note.json</kbd>
+{"format":"dazzle-pages","version":1,"fonts":[{"standard":"Helvetica","units":1000},
+{"standard":"Helvetica-Bold","units":1000},
+{"standard":"Helvetica-Oblique","units":1000},
+{"standard":"Helvetica-BoldOblique","units":1000},
+{"standard":"Times-Roman","units":1000},
+{"standard":"Times-Bold","units":1000},
+{"standard":"Times-Italic","units":1000},
+{"standard":"Times-BoldItalic","units":1000},
+{"standard":"Courier","units":1000},
+{"standard":"Courier-Bold","units":1000},
+{"standard":"Courier-Oblique","units":1000},
+{"standard":"Courier-BoldOblique","units":1000}],
+"images":[],
+"pages":[{"width":170078,"height":85039,"ops":[
+["text",14173,24103,1,10000,"#000000","Tides",[611,278,611,556,556]],
+["text",14173,36103,0,10000,"#000000","Low",[556,556,722]],
+["text",35293,36103,0,10000,"#000000","water",[722,556,278,556,333]],
+["text",62523,36103,0,10000,"#000000","at",[556,278]],
+["text",73643,36103,2,10000,"#000000","six",[500,222,500]],
+["text",85863,36103,0,10000,"#000000",".",[278]]]}]}</pre>
+<p class="para">The description is an object with five members.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">format</code>, <code class="literal">version</code></dt>
+<dd class="listitem"><p class="para">say what the file is: always
+            <code class="literal">"dazzle-pages"</code>, and 1 for the form shown
+            here.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">fonts</code></dt>
+<dd class="listitem"><p class="para">the fonts the operations refer to by their place in this
+            list, from 0. The first twelve are always the standard fonts,
+            with their names in <code class="literal">standard</code>. Behind them
+            come the font files the document was set with, each with the
+            path of its <code class="literal">file</code>. <code class="literal">units</code>
+            is the number of units the font divides its size into, 1000
+            for the standard fonts and often 2048 for a file.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">images</code></dt>
+<dd class="listitem"><p class="para">the files of the pictures the pages show, referred to in
+            the same way.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">pages</code></dt>
+<dd class="listitem"><p class="para">the pages in their order, each with its
+            <code class="literal">width</code>, its <code class="literal">height</code> and
+            its <code class="literal">ops</code>, the operations that draw
+            it.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Every length is a whole number of thousandths of a point. A
+      place is measured from the top left corner of the page, x to the
+      right and y downwards. The page of the note is 170078 by 85039, which
+      is 60 by 30 millimetres.</p>
+<p class="para">The six operations of the note are all of the kind
+      <code class="literal">"text"</code>, one for each word. Take the third:</p>
+<pre class="programlisting">
+<code>["text",35293,36103,0,10000,"#000000","water",[722,556,278,556,333]],</code></pre>
+<p class="para">The word <span class="quote">“water”</span> begins 35.293 points from the left
+      edge on a baseline 36.103 points below the top. It is set in font 0,
+      Helvetica, at 10 points, in black. The last member is the
+      <dfn class="firstterm">advance</dfn> of each of its characters in the
+      units of the font: the w is 722 thousandths of the font size wide,
+      7.22 points, and the a therefore begins at 42.513. The word
+      <span class="quote">“six”</span> two operations further on is in font 2, the
+      oblique; the italic of the stylesheet has arrived.</p>
+</section>
+<section id="page-description-ops" class="section">
+<h2 class="title"><span class="label">24.2. </span>The operations</h2>
+<p class="para"><span id="page-description-ops-indexterm-1" class="indexterm"></span>Operations are arrays that begin with their kind. They are in
+      the order in which the PDF draws them, and a later one covers an
+      earlier one.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">["text", x, y, font, size, color, text,
+          advances]</code></dt>
+<dd class="listitem"><p class="para">a piece of text, as a rule one word, at its
+            baseline. A color is a string <code class="literal">"#rrggbb"</code>.
+            Where the text is kerned, an advance includes the correction
+            for the pair it begins. A ninth member, where there is one, is
+            a length added after every character.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">["line", x1, y1, x2, y2, thickness,
+          color]</code></dt>
+<dd class="listitem"><p class="para">a straight line: a rule, a score, the border of a table
+            cell. A dashed line has two members more, the lengths of its
+            dashes and gaps and where in that pattern it begins.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">["rect", x, y, width, height,
+          color]</code></dt>
+<dd class="listitem"><p class="para">a filled rectangle: the background of a paragraph or of a
+            cell.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">["image", x, y, width, height,
+          image]</code></dt>
+<dd class="listitem"><p class="para">a picture from the list <code class="literal">images</code>, drawn
+            into that rectangle.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">["link", x, y, width, height,
+          to]</code></dt>
+<dd class="listitem"><p class="para">draws nothing: the rectangle is one a reader may click.
+            <code class="literal">to</code> is an address, or for a place in the
+            document itself <code class="literal">"#"</code> and the ID of an
+            element, or <code class="literal">"#e:"</code> and the number of an
+            element that has no ID.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">["clip", x, y, width, height]</code>,
+          <code class="literal">["transform", x, y, turn, scale-x, scale-y]</code>,
+          <code class="literal">["restore"]</code></dt>
+<dd class="listitem"><p class="para">change how the operations after them are drawn, up to the
+            <code class="literal">"restore"</code> that belongs to them. After a
+            clip, nothing is drawn outside the rectangle. After a
+            transform, everything is scaled about the point, by
+            thousandths, and turned about it anticlockwise by a number of
+            degrees. They are what an area of a fixed size is made of
+            when it cuts, turns or scales its content
+            (<a class="xref" href="pages.html#pages-areas">Section 18.5</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">["circle", ...]</code>,
+          <code class="literal">["path", ...]</code></dt>
+<dd class="listitem"><p class="para">the shapes of a drawing: a circle by its centre and
+            radius, a path by its straight lines and curves, each with the
+            color it is filled with, the color of its outline and the
+            thickness of that. They occur where a document has graphics
+            (<a class="xref" href="graphics.html">Chapter 22, “Graphics and Mathematics”</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">To draw a page, a program goes through its operations in order.
+      Text is the one that needs care. Each character is drawn by itself,
+      at the place the advances before it give, and in the same font file
+      the description names; a program that hands a whole word to its own
+      text machinery gets that machinery's spacing, and the page is no
+      longer the page of the PDF. The standard fonts are the exception
+      that cannot be helped: there is no file, and the program draws them
+      with what it has under their names, at the right places in slightly
+      different shapes.</p>
+<p class="para">dazzle comes with a module that draws a description into a
+      browser's canvas in this way, and with the engine itself built for
+      the browser, so that a web page can set a document and show its
+      pages without a server; <a class="xref" href="browser.html">Chapter 39, “The Engine in a Web Page”</a> is about
+      both.</p>
+</section>
+<section id="page-description-origins" class="section">
+<h2 class="title"><span class="label">24.3. </span>Where the text comes from</h2>
+<p class="para"><span id="page-description-origins-indexterm-1" class="indexterm"></span>The description so far says what is on the page. With
+      <span id="page-description-origins-indexterm-2" class="indexterm"></span><code class="option">--origins</code> it also says where each piece came from,
+      which is what a program needs that lets its user point at the page
+      and mean the document: a proof reader's tool that opens the source at
+      the word that was clicked, or an editor that works on the page as it
+      is set. The operations stay as they are, and each page gets two
+      members more, <code class="literal">lines</code> and
+      <code class="literal">marks</code> (two further ones where it has
+      footnotes, <a class="xref" href="page-description.html#page-description-notes">Section 24.3.4</a>, and three
+      that name the rules of the stylesheet,
+      <a class="xref" href="page-description.html#page-description-rules">Section 24.3.5</a>):</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o note-origins.json -d note.dsl xml.dcl note.xml &#38;&#38; sh fold.sh note-origins.json</kbd></pre>
+<pre class="programlisting">
+<code>"lines":[
+[14173,14173,26120,12000,24103,[
+[14173,26120,0,0,5,1,0]],
+1],
+[14173,26173,74470,12000,36103,[
+[14173,18340,1,0,3,2,0],
+[32513,2780,-1,0,1,2,3],
+[35293,24450,2,0,5,2,4],
+[59743,2780,-1,0,1,2,9],
+[62523,8340,3,0,2,2,10],
+[70863,2780,-1,0,1,2,12],
+[73643,12220,4,0,3,3,0],
+[85863,2780,5,0,1,2,13]],
+2]],
+"marks":[
+[0,14173,14173,0,0,0],
+[1,14173,14173,1,0,0],
+[2,14173,26173,1,1,0],
+[3,73643,26173,0,1,1,10000,36103,1]],</code></pre>
+<section id="page-description-lines" class="section">
+<h3 class="title"><span class="label">24.3.1. </span>Lines and runs</h3>
+<p class="para"><span id="page-description-lines-indexterm-1" class="indexterm"></span>An entry of <code class="literal">lines</code> is one line of text as
+        the layout made it:</p>
+<pre class="programlisting">
+<code>[x, top, width, height, baseline, [run, ...], element]</code></pre>
+<p class="para">The second line of the note begins at x 14173, its area has
+        its top at 26173 and is 12000 high, its content is 74470 wide,
+        and its baseline is at 36103. The last number, 2, is the element
+        the paragraph of this line was made for. Elements are known by
+        their place in the document, counted from 0 in the order in which
+        they begin: <code class="literal">note</code> is 0, <code class="literal">head</code>
+        1, <code class="literal">p</code> 2 and <code class="literal">t</code> 3.</p>
+<p class="para">Between the two stand the <dfn class="firstterm">runs</dfn> of the
+        line. A run is a stretch of the line whose characters stand one
+        after the other in the document as well:</p>
+<pre class="programlisting">
+<code>[x, width, op, first, count, element, offset]</code></pre>
+<p class="para">The first run of that line is
+        <code class="literal">[14173,18340,1,0,3,2,0]</code>. It begins at x 14173
+        and is 18340 wide. It is drawn by operation 1 of
+        <code class="literal">ops</code>, the word <span class="quote">“Low”</span>, from the
+        first character of that operation on (0), and stands for 3
+        characters of the document: those of element 2 from offset 0. An
+        offset counts the characters of an element's own text, that is,
+        its character data without what its child elements hold.</p>
+<p class="para">The second run, <code class="literal">[32513,2780,-1,0,1,2,3]</code>,
+        has -1 for its operation: it is the space between two words,
+        which nothing draws. It is one character of the document, at
+        offset 3.</p>
+<p class="para">The seventh run is the word <span class="quote">“six”</span>, and its
+        characters belong to element 3 from offset 0. The run after it,
+        the full stop, is back in element 2 at offset 13: the text of
+        <code class="literal">p</code> itself is <span class="quote">“Low water at ”</span> and
+        <span class="quote">“.”</span>, thirteen characters and one, and the word in
+        between is not counted among them.</p>
+</section>
+<section id="page-description-marks" class="section">
+<h3 class="title"><span class="label">24.3.2. </span>Marks</h3>
+<p class="para"><span id="page-description-marks-indexterm-1" class="indexterm"></span>Runs say where characters are. An element that has no
+        character, or whose first character is far from where it begins,
+        would have no place. So every element that begins on a page has
+        an entry in <code class="literal">marks</code>:</p>
+<pre class="programlisting">
+<code>[element, x, y, paragraph, line, within]</code></pre>
+<p class="para"><code class="literal">paragraph</code> is 1 if the stylesheet made a
+        paragraph for the element. <code class="literal">line</code> and
+        <code class="literal">within</code> say where the element begins in the
+        order of reading: in that line of <code class="literal">lines</code> if
+        <code class="literal">within</code> is 1, before it if 0. In the note,
+        elements 0 and 1 begin before line 0 and element 2 before line 1.
+        Element 3, the <code class="literal">t</code>, begins within line 1 at x
+        73643, and its mark has three numbers more, which a mark in a
+        line always has: the size of the text the element sets, 10000,
+        the baseline of that text, and 1 for slanted, 2 for bold, or 3
+        for both. A program that puts a caret into an empty element knows
+        from them what the caret should look like.</p>
+<p class="para">One other mark says as much: that of a paragraph which set
+        nothing, because its element has no content. Such a paragraph
+        has no line and takes no room, and an editor has to show a
+        caret in it all the same. The document
+        <code class="filename">draft.xml</code> has a title that is not written
+        yet and a second paragraph that is not begun:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;draft&#62;
+  &#60;title&#62;&#60;/title&#62;
+  &#60;p&#62;The first paragraph is written.&#60;/p&#62;
+  &#60;p&#62;&#60;/p&#62;
+&#60;/draft&#62;</code></pre>
+<p class="para"><code class="filename">draft.dsl</code> makes a paragraph of each, the
+        title in 16 points bold on lines of 20, the others in 10 on
+        12, with 4 points after each:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o draft.json -d draft.dsl xml.dcl draft.xml &#38;&#38; sh fold.sh draft.json | sed -n '/"lines"/,/"by"/p' </kbd>
+"lines":[
+[28346,28346,129490,12000,38276,[
+[28346,17230,0,0,3,2,0],
+[45576,2780,-1,0,1,2,3],
+[48356,16110,1,0,5,2,4],
+[64466,2780,-1,0,1,2,9],
+[67246,45580,2,0,9,2,10],
+[112826,2780,-1,0,1,2,19],
+[115606,7220,3,0,2,2,20],
+[122826,2780,-1,0,1,2,22],
+[125606,32230,4,0,8,2,23]],
+2]],
+"marks":[
+[0,28346,28346,0,0,0],
+[1,28346,28346,1,0,0,16000,44954,2,20000],
+[2,28346,28346,1,0,0],
+[3,28346,44346,1,1,0,10000,54276,0,12000]],
+"by":[</pre>
+<p class="para">The page has one line, at the top of the text, 28346. The
+        marks of the two empty paragraphs, elements 1 and 3, have four
+        numbers behind the usual six: the three of a mark in a line,
+        and the height the line would have. So the title would be set
+        in 16 points bold, on a line 20 points high with its baseline
+        at 44954; and the mark's <code class="literal">y</code> is where that
+        line would begin, which is where the first paragraph begins
+        now. The last paragraph would have a line of 12 points at
+        44346, the foot of the line above and the 4 points after it,
+        with its baseline at 54276. That is to the thousandth of a
+        point where a line of text typed into it will be set.</p>
+<p class="para">The <code class="literal">y</code> of such a mark is on the page the
+        line would be on. Where it would be the first of the next page,
+        the mark is on that page and not under the last line of this
+        one. Only what sets nothing at the very end of a page sequence
+        is marked on the last page the sequence has, since there is no
+        further page of it.</p>
+</section>
+<section id="page-description-shown" class="section">
+<h3 class="title"><span class="label">24.3.3. </span>Text the document does not have, and text shown twice</h3>
+<p class="para"><span id="page-description-shown-indexterm-1" class="indexterm"></span>Not everything on a page is the document's. The next example,
+        <code class="filename">log.xml</code>, has two entries, and its stylesheet
+        adds a header, a label before each entry and the words of a
+        cross-reference:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;log&#62;
+  &#60;entry id="monday"&#62;Two   boats
+    out.&#60;/entry&#62;
+  &#60;entry id="tuesday"&#62;None out, as on &#60;see entry="monday"/&#62;.&#60;/entry&#62;
+&#60;/log&#62;</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(element log
+  (make simple-page-sequence
+    page-width: 60mm
+    page-height: 25mm
+    left-margin: 5mm
+    right-margin: 5mm
+    top-margin: 8mm
+    bottom-margin: 4mm
+    header-margin: 3mm
+    font-size: 10pt
+    line-spacing: 12pt
+    left-header: (literal "Log")
+    (process-children)))
+
+(element entry
+  (make paragraph
+    background-color: (if (first-sibling?) pale #f)
+    break-before: (if (first-sibling?) #f 'page)
+    (literal (attribute-string "id") ": ")
+    (process-children)))
+
+(element see
+  (make link
+    destination: (node-list-address
+                   (element-with-id (attribute-string "entry")))
+    (make score
+      type: 'after
+      (literal "the day before"))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins --apart -o log.json -d log.dsl xml.dcl log.xml &#38;&#38; sh fold.sh log.json</kbd></pre>
+<p class="para">(The option <code class="option">--apart</code> in this command is the
+        subject of <a class="xref" href="page-description.html#page-description-apart">Section 24.5</a>.) The lines of
+        the first page:</p>
+<pre class="programlisting">
+<code>"lines":[
+[14173,8503,16680,12000,18433,[
+[14173,16680,0,0,3,-1,0]],
+-1,1],
+[14173,22677,106720,12000,32607,[
+[14173,38350,2,0,7,-1,0],
+[52523,2780,-1,0,1,-1,0],
+[55303,18890,3,0,3,1,0],
+[74193,2780,-1,0,3,1,3],
+[76973,24460,4,0,5,1,6],
+[101433,2780,-1,0,6,1,11],
+[104213,16680,5,0,4,1,17]],
+1]],</code></pre>
+<p class="para">Four things are new here.</p>
+<p class="para">The first line is the header. Its paragraph belongs to no
+        element, which is said by -1, and the number behind that, 1, says
+        that the line is <em class="emphasis">set again</em>: it is on this
+        page because it is on every page. Headers, footers, what a page
+        model generates, and the head of a table repeated on a later page
+        are marked so.</p>
+<p class="para">The run of the header, and the first two runs of the second
+        line, have -1 for their element. This is text the document does
+        not have: a literal of the stylesheet, as here, or a page number,
+        or the hyphen set where a word was broken.</p>
+<p class="para">The run <code class="literal">[74193,2780,-1,0,3,1,3]</code> is a space
+        on the page and stands for <em class="emphasis">three</em> characters
+        of the document, the three spaces between <span class="quote">“Two”</span> and
+        <span class="quote">“boats”</span>, which the paragraph set as one.</p>
+<p class="para">And the run after <span class="quote">“boats”</span> stands for six
+        characters although the source has a line end and four spaces
+        there. Offsets count characters as the parser delivers them, and
+        the parser delivers the end of a line of the source as two. A
+        program that goes from an offset to a place in a file has to
+        count the same way.</p>
+<p class="para">A character of the document may also have no run at all: the
+        white space at which a line was broken is not on the page, and
+        neither is a soft hyphen in a word that was not broken
+        there.</p>
+<p class="para">The opposite case is text that is on the pages more than
+        once, a title that stands above its chapter, in the table of
+        contents and in the header. Each showing has its runs, with the
+        same element and the same offsets. Which of them is the place of
+        the text in the document is for the program to decide, and the
+        description gives it what it needs: a showing in a line that is
+        set again is not it if there is another; and the element's mark
+        says between which lines the element begins. Where a stylesheet
+        sets an element's text by processing it in a mode
+        (<a class="xref" href="modes.html">Chapter 11, “Modes”</a>), the run has an eighth number, 1, and a
+        line whose whole paragraph was made that way has -1 for its
+        element and two numbers more: whether it is set again, and the
+        element.</p>
+<p class="para">The second page of the log shows what a mark is for. Its
+        marks are:</p>
+<pre class="programlisting">
+<code>"marks":[
+[2,14173,22677,1,1,0],
+[3,128133,22677,0,1,1,10000,32607,0]],</code></pre>
+<p class="para">Element 3 is the reference <code class="literal">see</code>, which is
+        empty. No run can name it. Its mark says that it begins within
+        line 1 at x 128133, where the words the stylesheet made for it
+        begin, and that text typed into it would be upright and of
+        ordinary weight.</p>
+</section>
+<section id="page-description-notes" class="section">
+<h3 class="title"><span class="label">24.3.4. </span>Footnotes</h3>
+<p class="para"><span id="page-description-notes-indexterm-1" class="indexterm"></span>A footnote breaks the rule that the lines of a page are in
+        the order of the document. Its text stands in the document
+        where it is called, in the middle of a paragraph, and on the
+        page at the foot, behind everything else
+        (<a class="xref" href="extensions.html#extensions-footnotes">Section 37.6</a>). A page with footnotes
+        therefore has two members more. <code class="literal">notes</code> says
+        which of its lines and marks are a footnote's, and
+        <code class="literal">calls</code> where the footnotes are called:</p>
+<pre class="programlisting">
+<code>notes  [element, x, top, width, height, line, lines, mark, marks]
+calls  [element, line, x]</code></pre>
+<p class="para">The example is the story of
+        <a class="xref" href="extensions.html#extensions-footnotes-parted">Section 37.6.2</a>, with three notes
+        of which the second is too long for its page, and a script,
+        <code class="filename">notes.py</code>, that prints the two members of
+        each page with the text of the lines they speak of:</p>
+<pre class="programlisting">
+<code class="language-python">for number, page in enumerate(description["pages"], 1):
+    lines = page["lines"]
+    print("page %d, %d lines" % (number, len(lines)))
+    for note in page.get("notes", []):
+        print("  note", note)
+        for line in lines[note[5]:note[6]]:
+            print("        " + text_of(page, line))
+    for call in page.get("calls", []):
+        print("  call", call)
+        print("        " + text_of(page, lines[call[1]]))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o voyage.json -d voyage.dsl xml.dcl voyage.xml &#38;&#38; python3 notes.py voyage.json</kbd>
+page 1, 12 lines
+  note [2, 28346, 127417, 240945, 9000, 6, 7, 6, 7]
+        1 As told by the mate.
+  note [6, 28346, 136417, 240945, 45000, 7, 12, 7, 12]
+        2 Longer against the tide.
+        In the winter of the great frost it took a day.
+        The record the other way is forty minutes.
+        That was with a following wind.
+        Nobody has tried since.
+  call [2, 0, 87698]
+        The crossing1
+  call [6, 4, 199253]
+        The crossing takes an hour in fair weather2 and the captain
+page 2, 10 lines
+  note [6, 28346, 127417, 240945, 45000, 4, 9, 3, 8]
+        The engine was not the same afterwards.
+        It was replaced in the spring.
+        The new one is slower.
+        The captain prefers it.
+        The mate does not.
+  note [18, 28346, 172417, 240945, 9000, 9, 10, 8, 9]
+        3 Which nobody hurries.
+  call [18, 1, 133724]
+        driver has finished his tea3 and not before.</pre>
+<p class="para">An entry of <code class="literal">notes</code> is one part of a
+        footnote that stands at the foot of the page, the parts in their
+        order from top to bottom. Its first number is the element the
+        footnote was made under: 2 and 6 and 18 are the three
+        <code class="literal">note</code> elements of the story (-1 would be a
+        footnote made under no element). Then come the place and the
+        size of the part, and two ranges: the lines of
+        <code class="literal">lines</code> that are its own, from
+        <code class="literal">line</code> up to but not including
+        <code class="literal">lines</code>, and its marks, from
+        <code class="literal">mark</code> up to <code class="literal">marks</code>. On the
+        first page lines 0 to 5 are the text, line 6 is note 1, and
+        lines 7 to 11 are the five paragraphs of note 2 the page could
+        hold.</p>
+<p class="para">A footnote that is parted has an entry on each page it
+        stands on. The second page begins its list with element 6
+        again, lines 4 to 8, the rest of note 2; only then comes the
+        note called on that page. A program that wants the whole text
+        of a note in the order of the document reads the parts with the
+        same element one after the other, page by page.</p>
+<p class="para">An entry of <code class="literal">calls</code> is one footnote called
+        on the page: the element again, the line of
+        <code class="literal">lines</code> it is called in, and the x in that line
+        where the footnote stands in the text, behind the raised number
+        here. In the document, the text of the note comes at that place,
+        before what follows in the line. An editor that walks from
+        character to character goes from the call down into the note
+        and back; one that draws a caret in a note knows from
+        <code class="literal">notes</code> that the line is not part of the
+        paragraph above it.</p>
+<p class="para">The lines and marks of a page are otherwise what they
+        would be: a line of a note names its element and has its runs,
+        and the text of the page comes first in
+        <code class="literal">lines</code>, the notes behind it. A page without
+        footnotes has neither member.</p>
+</section>
+<section id="page-description-rules" class="section">
+<h3 class="title"><span class="label">24.3.5. </span>Which rule made it</h3>
+<p class="para"><span id="page-description-rules-indexterm-1" class="indexterm"></span>Lines and marks say which element a piece of the page came
+        from. Three more members say which construction rule of the
+        stylesheet made it, and by way of which other rules that rule
+        was come to: <code class="literal">by</code>, <code class="literal">rules</code> and
+        <code class="literal">taken</code>. A program that shows a stylesheet
+        beside its pages goes with them from a place on the page to the
+        rule to change.</p>
+<p class="para">The example is a report of one section,
+        <code class="filename">tides.xml</code>:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;!DOCTYPE report [
+  &#60;!ELEMENT report  (section+)&#62;
+  &#60;!ELEMENT section (title, (p | aside)+)&#62;
+  &#60;!ELEMENT title   (#PCDATA | t)*&#62;
+  &#60;!ELEMENT p       (#PCDATA | t)*&#62;
+  &#60;!ELEMENT aside   (p+)&#62;
+  &#60;!ELEMENT t       (#PCDATA)&#62;
+]&#62;
+&#60;report&#62;
+  &#60;section&#62;
+    &#60;title&#62;Tides at &#60;t&#62;noon&#60;/t&#62;&#60;/title&#62;
+    &#60;p&#62;High water at &#60;t&#62;six&#60;/t&#62;.&#60;/p&#62;
+    &#60;aside&#62;
+      &#60;p&#62;Check the gauge.&#60;/p&#62;
+    &#60;/aside&#62;
+  &#60;/section&#62;
+&#60;/report&#62;</code></pre>
+<p class="para">Its stylesheet, <code class="filename">rules.dsl</code>, has the
+        three things worth seeing. A section sets its title itself, in a
+        mode, and the rule for the title outside that mode makes
+        nothing. The mode has no rule for <code class="literal">t</code>. And
+        nothing has a rule for <code class="literal">aside</code>, nor for the
+        root:</p>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  1 
+
+
+
+  5 
+
+
+
+
+ 10 
+
+
+
+
+ 15 
+
+
+
+
+ 20 
+
+
+
+
+ 25 
+
+
+
+
+ 30 
+
+
+
+
+ 35 
+
+
+
+
+</pre><pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN"&#62;
+
+(element report
+  (make simple-page-sequence
+    page-width: 70mm
+    page-height: 40mm
+    left-margin: 5mm
+    right-margin: 5mm
+    top-margin: 5mm
+    bottom-margin: 5mm
+    font-size: 10pt
+    line-spacing: 12pt
+    (process-children)))
+
+;; A section sets its title itself, as a heading, and then the rest.
+(element section
+  (sosofo-append
+    (make paragraph
+      font-weight: 'bold
+      space-after: 4pt
+      (with-mode heading
+        (process-first-descendant "title")))
+    (process-children)))
+
+(mode heading
+  (element title
+    (process-children)))
+
+(element title
+  (empty-sosofo))
+
+(element p
+  (make paragraph
+    (process-children)))
+
+(element t
+  (make sequence
+    font-posture: 'italic
+    (process-children)))</code></pre></div>
+<p class="para">The script <code class="filename">rules.py</code> prints every line
+        of the page with the rule that made it and the rules that led
+        there, and the runs of the line that another rule set:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o tides.json -d rules.dsl xml.dcl tides.xml &#38;&#38; python3 rules.py tides.json</kbd>
+page 1, line 0: Tides at noon
+    rules.dsl:26 element of mode heading
+    from rules.dsl:16 element
+    from rules.dsl:3 element
+    from none
+  run 4: noon
+    rules.dsl:36 element, asked in mode heading
+page 1, line 1: High water at six.
+    rules.dsl:32 element
+    from rules.dsl:16 element
+    from rules.dsl:3 element
+    from none
+  run 6: six
+    rules.dsl:36 element
+page 1, line 2: Check the gauge.
+    rules.dsl:32 element
+    from none
+    from rules.dsl:16 element
+    from rules.dsl:3 element
+    from none</pre>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">The heading was made by the rule in line 26, the rule
+            for <code class="literal">title</code> of the mode
+            <code class="literal">heading</code>. The paragraph around it is the
+            section's; the page names the rule taken for the element
+            that fills it, and the section's rule, line 16, as the one
+            it was come to from. Above that stand the rule of the
+            report and, last, <span class="quote">“none”</span>: no rule matched the
+            root of the document, and the engine processed its
+            children (<a class="xref" href="processing.html#processing-builtin">Section 15.7</a>).</p>
+</li>
+<li class="listitem"><p class="para">The word <span class="quote">“noon”</span> in the heading was set by
+            the rule for <code class="literal">t</code>, line 36. That is a rule
+            of the initial mode. The node was processed in the mode
+            <code class="literal">heading</code>, which has no rule for it, and a
+            mode without a rule goes on with those of the initial one
+            (<a class="xref" href="modes.html#modes-fallback">Section 11.3</a>); the page says both.</p>
+</li>
+<li class="listitem"><p class="para">The last line was made by the rule for
+            <code class="literal">p</code>, as the second was, but it was come to
+            another way: from <span class="quote">“none”</span>, the
+            <code class="literal">aside</code> that no rule matched, and that
+            from the section.</p>
+</li>
+</ul>
+</div>
+<p class="para">The three members themselves, as the page has them:</p>
+<pre class="screen">
+$ <kbd class="userinput">sh fold.sh tides.json | sed -n "/^\"by\"/,\$p"</kbd></pre>
+<pre class="programlisting">
+<code>"by":[
+[3,6,9],
+[1,2,5,6,7,8,9],
+[
+[0,4,4],
+[1,6,7]]],
+"rules":[
+["",0,0,"","none"],
+["rules.dsl",2,9,"","element"],
+["rules.dsl",15,9,"","element"],
+["rules.dsl",25,11,"heading","element"],
+["rules.dsl",35,9,"","element","heading"],
+["rules.dsl",28,9,"","element"],
+["rules.dsl",31,9,"","element"],
+["rules.dsl",35,9,"","element"]],
+"taken":[
+[0,-1],
+[1,0],
+[2,1],
+[3,2],
+[4,3],
+[5,2],
+[6,2],
+[7,6],
+[0,2],
+[6,8]]}]}</code></pre>
+<p class="para"><code class="literal">rules</code> lists the rules the page names:</p>
+<pre class="programlisting">
+<code>[file, line, character, mode, kind]</code></pre>
+<p class="para">The file is the one the rule is written in, as the parser
+        resolved it. Line and character are the place the engine's
+        messages name for the rule, the pattern of an element rule,
+        each counted from 0 as the Language Server Protocol counts
+        them: line 25 is the twenty-sixth. The mode is the one the rule
+        belongs to, the empty string for the initial mode. The kind is
+        <code class="literal">element</code>, <code class="literal">default</code>,
+        <code class="literal">id</code> or <code class="literal">root</code>, or
+        <code class="literal">none</code>, without a file, for a node no rule
+        matched. A sixth member is there where the node was processed
+        in a mode that has no rule for it: that mode. So the rule for
+        <code class="literal">t</code> is named twice, once as taken in the mode
+        <code class="literal">heading</code> and once plainly.</p>
+<p class="para"><code class="literal">taken</code> lists the ways a rule was come
+        to, each as two numbers: an entry of <code class="literal">rules</code>,
+        and the entry of <code class="literal">taken</code> itself that was being
+        evaluated when this one was taken, or -1. The second number is
+        always that of an earlier entry, so following it leads up to
+        the root. Entry 9, <code class="literal">[6,8]</code>, is the rule for
+        <code class="literal">p</code> come to from entry 8,
+        <code class="literal">[0,2]</code>, which is <span class="quote">“none”</span> come to
+        from entry 2, the section. What a rule is come to from is the
+        rule of the element around it, or the rule that asked for the
+        node with <code class="literal">process-node-list</code>,
+        <code class="literal">with-mode</code> or one of their kin, or the rule
+        that handed on with <code class="literal">next-match</code>.</p>
+<p class="para"><code class="literal">by</code> ties the page to that: a number for
+        every line of <code class="literal">lines</code>, a number for every mark
+        of <code class="literal">marks</code>, and a triple for every run that
+        another rule set than its line's, the line, the run among the
+        runs of that line, and the number. Each number is an entry of
+        <code class="literal">taken</code>, or -1 for what was made under no
+        node. A line names the rule that made its paragraph, or the
+        rule taken for the element the paragraph was filled with in a
+        mode, as the heading here. A mark names the rule taken for its
+        element in the initial mode: the mark of the
+        <code class="literal">title</code>, the third, names entry 5, the rule in
+        line 29 that makes nothing.</p>
+<p class="para">The numbers are the page's own. Every page lists the rules
+        it names from 0, so that a page set again by itself
+        (<a class="xref" href="page-description.html#page-description-apart">Section 24.5</a>) is the same text
+        whatever the other pages name. The pages are the same with and
+        without these members, and a description without
+        <code class="option">--origins</code> has none of them.</p>
+</section>
+</section>
+<section id="page-description-use" class="section">
+<h2 class="title"><span class="label">24.4. </span>From a point to a character, and back</h2>
+<p class="para"><span id="page-description-use-indexterm-1" class="indexterm"></span>The two questions a program asks of the origins are these: which
+      character of the document is at this point of the page, and where on
+      the pages is this character. The script
+      <code class="filename">origins.py</code> answers both, and is short enough to
+      read as the definition of the format's use:</p>
+<pre class="programlisting">
+<code class="language-python"># origins.py FILE at X Y            the character at a point of page 1
+# origins.py FILE of ELEMENT OFFSET the place of a character
+# Lengths in points. FILE is a page description with origins.
+import json
+import sys
+
+description = json.load(open(sys.argv[1]))
+
+
+def edges(page, run):
+    """The left edges of the characters of a run, and its right edge."""
+    x, width, op, first, count = run[:5]
+    if op &#60; 0:
+        return [x, x + width]
+    text = page["ops"][op]
+    size, advances = text[4], text[7]
+    units = description["fonts"][text[3]]["units"]
+    spacing = text[8] if len(text) &#62; 8 else 0
+    at = text[1] + sum(advances[:first]) * size / units + first * spacing
+    found = []
+    for i in range(first, first + count):
+        found.append(at)
+        at += advances[i] * size / units + spacing
+    return found + [at]
+
+
+def at(x, y):
+    page = description["pages"][0]
+    for line in page["lines"]:
+        top, height = line[1], line[3]
+        if not top &#60;= y &#60; top + height:
+            continue
+        for run in line[5]:
+            if run[5] &#60; 0 or not run[0] &#60;= x &#60; run[0] + run[1]:
+                continue
+            xs = edges(page, run)
+            index = max(i for i in range(len(xs) - 1) if xs[i] &#60;= x)
+            return "element %d, offset %d" % (run[5], run[6] + index)
+    return "no character of the document"
+
+
+def of(element, offset):
+    for number, page in enumerate(description["pages"], 1):
+        for line in page["lines"]:
+            if len(line) &#62; 7 and line[7] == 1:
+                continue
+            for run in line[5]:
+                if run[5] != element or not 0 &#60;= offset - run[6] &#60; run[4]:
+                    continue
+                xs = edges(page, run)
+                x = xs[min(offset - run[6], len(xs) - 2)]
+                return "page %d, x %.3f, baseline %.3f" % (
+                    number, x / 1000, line[4] / 1000)
+    return "not on a page"
+
+
+if sys.argv[2] == "at":
+    print(at(float(sys.argv[3]) * 1000, float(sys.argv[4]) * 1000))
+else:
+    print(of(int(sys.argv[3]), int(sys.argv[4])))</code></pre>
+<p class="para"><code class="literal">edges</code> is the part both directions share. A
+      run gives the left edge and the width of a stretch of text; the
+      places of the single characters in it follow from the advances of
+      the operation that draws it, exactly as they do for drawing. A run
+      of white space has no operation and is taken as one place.</p>
+<p class="para">The point 75 points from the left and 30 from the top of the
+      note's page lies in the second line, in the word in italics:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 origins.py note-origins.json at 75 30</kbd>
+element 3, offset 0
+$ <kbd class="userinput">python3 origins.py note-origins.json at 33 30</kbd>
+element 2, offset 3</pre>
+<p class="para">The second point is in the space after <span class="quote">“Low”</span>. In
+      the other direction, the full stop, which is character 13 of
+      element 2:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 origins.py note-origins.json of 2 13</kbd>
+page 1, x 85.863, baseline 36.103</pre>
+<p class="para">A real program does more than this sketch. It decides what a
+      point beside or between the lines means, it chooses among several
+      showings of the same text, and it keeps an index instead of
+      searching every run. But it reads nothing that the sketch does not
+      read.</p>
+</section>
+<section id="page-description-apart" class="section">
+<h2 class="title"><span class="label">24.5. </span>The pages one by one</h2>
+<p class="para"><span id="page-description-apart-indexterm-1" class="indexterm"></span>A long document makes a long description, and a program that
+      shows a document again after a small change does not want to read
+      and compare all of it. With <span id="page-description-apart-indexterm-2" class="indexterm"></span><code class="option">--apart</code> the
+      description is written as several lines of JSON: one for what the
+      pages share, and then one for each page. The command of the log
+      above had the option, and this is where the first line of its file
+      ends and the next two begin:</p>
+<pre class="programlisting">
+<code>{"standard":"Courier-BoldOblique","units":1000}],
+"images":[],
+"pages":2}
+{"page":0,"width":170078,"height":70866,"ops":[</code></pre>
+<pre class="programlisting">
+<code>{"page":1,"width":170078,"height":70866,"ops":[</code></pre>
+<p class="para">The <code class="literal">version</code> of such a file is 2. Its first
+      line has the fonts and the images and, in place of the pages,
+      their number in <code class="literal">pages</code>. Each further line is a
+      page as before, with its number, from 0, in a member
+      <code class="literal">page</code> at its beginning. A program keeps the lines
+      it has read, and after the next run a page whose line is the same
+      text as before is the same page and need not be parsed, compared or
+      drawn again.</p>
+</section>
+<section id="page-description-locations" class="section">
+<h2 class="title"><span class="label">24.6. </span>Where the elements with an ID are</h2>
+<p class="para"><span id="page-description-locations-indexterm-1" class="indexterm"></span>One question about places is common enough to have an option of
+      its own, and it does not need a page description at all: on which
+      page a given element begins. <span id="page-description-locations-indexterm-2" class="indexterm"></span><code class="option">--locations</code> takes the
+      name of a file and writes into it, for every element of the document
+      that has an ID and is on a page, the page and the point where it
+      begins. It works with <code class="option">-t pdf</code> as well as with
+      <code class="option">-t canvas</code>:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t pdf --locations places.json -o log.pdf -d log.dsl xml.dcl log.xml &#38;&#38; cat places.json</kbd>
+{"monday":[1,14.173,22.677],"tuesday":[2,14.173,22.677]}</pre>
+<p class="para">Here the page is counted from 1, as a reader counts, and the
+      point is given in points, from the top left corner. A program that
+      makes an index of its own, or opens the PDF at the place of a record
+      it knows by its ID, needs no more than this file.</p>
+</section>
+<section id="page-description-exercises" class="section">
+<h2 class="title"><span class="label">24.7. </span>Exercises</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">In the description of the note, the run of the word
+          <span class="quote">“water”</span> is
+          <code class="literal">[35293,24450,2,0,5,2,4]</code>. Compute its width
+          from the operation it names, and say where the fourth character
+          of the word begins.</p>
+</li>
+<li class="listitem"><p class="para">Write a script that prints every line of a description with
+          origins: the number of its page, its baseline in points, and
+          its text, with the text the document does not have in brackets
+          and a remark behind a line that is set again.</p>
+</li>
+<li class="listitem"><p class="para">A program has a description with origins and wants to show
+          a caret at the beginning of the element <code class="literal">see</code>
+          of the log, which has no characters. Where does it get the
+          place and the height of the caret from?</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="page-description-solutions" class="section">
+<h2 class="title"><span class="label">24.8. </span>Solutions</h2>
+<p class="para">1. The operation is <code class="literal">["text",35293,36103,0,10000,
+      "#000000","water",[722,556,278,556,333]]</code>. The advances
+      add up to 2445 units of a font with 1000 units, at a size of 10000:
+      2445 × 10000 / 1000 = 24450, the width of the run. The fourth
+      character begins after the first three advances, at 35293 + 1556
+      × 10 = 50853.</p>
+<p class="para">2. <code class="filename">lines.py</code>:</p>
+<pre class="programlisting">
+<code class="language-python"># lines.py FILE: every line of a page description with origins -- its
+# page, its baseline in points, and its text, with what the document
+# does not have in brackets
+import json
+import sys
+
+description = json.load(open(sys.argv[1]))
+for number, page in enumerate(description["pages"], 1):
+    for line in page["lines"]:
+        text = ""
+        for x, width, op, first, count, element, offset in line[5]:
+            if op &#60; 0:
+                piece = " "
+            else:
+                piece = page["ops"][op][6][first:first + count]
+            text += piece if element &#62;= 0 else "[" + piece + "]"
+        again = "  (set again)" if line[7:8] == [1] else ""
+        print("%d %8.3f  %s%s" % (number, line[4] / 1000, text, again))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o log-whole.json -d log.dsl xml.dcl log.xml &#38;&#38; python3 lines.py log-whole.json</kbd>
+1   18.433  [Log]  (set again)
+1   32.607  [monday:][ ]Two boats out.
+2   18.433  [Log]  (set again)
+2   32.607  [tuesday:][ ]None out, as on [the]
+2   44.607  [day][ ][before].</pre>
+<p class="para">The characters of a run are those of its operation from
+      <code class="literal">first</code> on, one for one, so the text is cut out of
+      the operation. A run without an operation is white space and is
+      printed as one space, however many characters of the document it
+      stands for.</p>
+<p class="para">3. From the mark of the element on the page where it begins,
+      <code class="literal">[3,128133,22677,0,1,1,10000,32607,0]</code>: the caret
+      stands at x 128133 on the baseline 32607, and is as high as text of
+      the size 10000 is. No run could have said so, since the words that
+      stand there are the stylesheet's.<span id="page-description-solutions-indexterm-1" class="indexterm"></span></p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="organising.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 23. Organising a Stylesheet</span></a><a rel="next" class="next" href="transformation.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part III. Transformation and Code Generation</span></a></nav>
+</footer>
+</body>
+</html>

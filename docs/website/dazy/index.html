@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../favicon.ico" sizes="16x16 32x32">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <title>dazy — edit the page as it prints — scaly.io</title>
+    <meta name="description" content="dazy is an editor for XML documents in which you type into the printed page, laid out by the engine that writes the PDF. DocBook books out of the box, any document type with a few hints, on macOS, Linux and Windows, and as a control in a page of your own.">
+    <link rel="stylesheet" href="../fonts/fonts.css">
+    <link rel="stylesheet" href="site.css">
+    <style>
+        /* the letter at the head of the page: a picture, then the editor */
+        .live { margin-top: 28px; border: 1px solid var(--border); border-radius: 12px; background: var(--card-bg); box-shadow: var(--shadow); overflow: hidden; }
+        .live-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; padding: 10px 14px; border-bottom: 1px solid var(--border); min-height: 53px; }
+        .live-start { font: inherit; font-weight: 500; color: #fff; background: var(--accent-strong); border: none; border-radius: 8px; padding: 7px 16px; cursor: pointer; }
+        .live-start:hover { background: var(--accent); }
+        .live-start:disabled { opacity: 0.6; cursor: progress; }
+        @media (prefers-color-scheme: dark) { .live-start { color: #052e1f; } }
+        .live-note { font-size: 0.8125rem; color: var(--text-muted); }
+        .live .if-can, .live.can .if-still { display: none; }
+        .live.can .if-can { display: inline; }
+        .live.is-on .live-note, .live.is-loading .live-note { display: none; }
+        .live-bar { display: flex; flex-wrap: wrap; gap: 4px; }
+        .live-bar button, .live-bar select {
+            font: inherit; font-size: 0.8125rem; color: var(--text); background: var(--bg);
+            border: 1px solid var(--border-strong); border-radius: 6px; padding: 3px 10px; cursor: pointer;
+        }
+        .live-bar button:hover { border-color: var(--accent); }
+        .live-bar button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-strong); }
+        .live-body { display: grid; grid-template-columns: minmax(0, 720px) minmax(0, 1fr); }
+        .live-desk { background: var(--desk); padding: 16px; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+        .live-poster { display: block; width: 100%; max-width: 688px; height: auto; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); border: 0; padding: 0; }
+        .live.can .live-poster { cursor: text; }
+        .live-pages { display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 100%; }
+        .live-side { border-left: 1px solid var(--border); min-width: 0; display: flex; flex-direction: column; }
+        .live-side h2 { font-family: var(--mono); font-size: 0.7rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); padding: 12px 14px 0; margin: 0; }
+        .live-source { flex: 1; margin: 0; padding: 8px 14px 14px; font-size: 0.71875rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 520px; overflow-y: auto; }
+        .live-source mark { background: var(--accent-soft); color: inherit; border-radius: 2px; }
+        .live-foot { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; padding: 8px 14px; border-top: 1px solid var(--border); font-size: 0.8125rem; color: var(--text-muted); }
+        .live-said { font-family: var(--mono); font-size: 0.75rem; }
+        .live-said.wrong { color: #b91c1c; }
+        @media (prefers-color-scheme: dark) { .live-said.wrong { color: #f87171; } }
+        @media (max-width: 1040px) {
+            .live-body { grid-template-columns: minmax(0, 1fr); }
+            .live-side { border-left: 0; border-top: 1px solid var(--border); }
+            .live-source { max-height: 220px; }
+        }
+        @media (max-width: 560px) { .live-desk { padding: 10px; } }
+        /* what the view makes (see The dazy Book, "The Pieces") */
+        .dazy-page { position: relative; background: #fff; cursor: text; line-height: 0; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); }
+        .dazy-caret { position: absolute; width: 1.5px; margin-left: -0.75px; background: #000; pointer-events: none; visibility: hidden; scroll-margin: 96px; }
+        .dazy-focused .dazy-caret { visibility: visible; animation: dazy-blink 1.06s steps(1) infinite; }
+        .dazy-gap { position: absolute; height: 0; pointer-events: none; scroll-margin: 96px; }
+        .dazy-gap-line { position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: #c8321e; }
+        .dazy-gap-tags { position: absolute; right: 100%; top: 0; transform: translateY(-50%); margin-right: 4px; padding: 0 3px; white-space: nowrap; font: 10px/14px ui-monospace, monospace; color: #8a2414; background: #fff; border: 1px solid #e2b5ad; border-radius: 3px; }
+        .dazy-gap-tags.dazy-gap-behind { right: auto; left: 100%; margin: 0 0 0 4px; }
+        .dazy-selection { position: absolute; background: rgba(50, 110, 240, .28); pointer-events: none; }
+        .dazy-input { position: absolute; width: 1px; padding: 0; border: 0; margin: 0; opacity: 0; resize: none; overflow: hidden; pointer-events: none; }
+        @keyframes dazy-blink { 50% { opacity: 0; } }
+
+        .points { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; }
+        .points h2 { font-size: 1.0625rem; letter-spacing: 0; margin: 0 0 6px; }
+        .points p { color: var(--text-muted); font-size: 0.9375rem; }
+        @media (max-width: 760px) { .points { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+    <div class="top-in">
+        <a class="logo" href="../"><img src="../scaly-lizard.svg" width="32" height="32" alt=""><span class="logo-text">scaly<span class="logo-tld">.io</span></span></a>
+        <nav aria-label="dazy">
+            <a class="product" href="./" aria-current="page">dazy</a>
+            <a href="docbook/">DocBook</a>
+            <a href="types/">Your document type</a>
+            <a href="embed/">In your page</a>
+            <a href="install/">Install</a>
+            <a href="book/">Book</a>
+            <span class="sep" aria-hidden="true"></span>
+            <a href="../dazzle/">dazzle</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+<div class="wide hero">
+    <div class="intro">
+        <h1>Edit the page as it prints.</h1>
+        <p class="lead">dazy is an editor for XML documents. What you type into is the printed page, laid out by the engine that writes the PDF, so the page on the screen and the page on paper cannot differ. <strong>Under it the document stays what it was: valid XML, in your files.</strong></p>
+    </div>
+
+    <!-- The letter: a picture until the reader asks (live.mjs). Without the
+         script, or where the pieces are not on this server, it stays a
+         picture and the line under it leads to pages of its own. -->
+    <div class="live" id="live" data-pieces="../play/dazy/letter/" data-document="letter/">
+        <div class="live-head">
+            <button type="button" class="live-start" hidden>Type into this letter</button>
+            <span class="live-note if-can">A picture of a page until you ask. The editor and its typesetting engine are fetched then: 6.2 MB of files, 1.4 MB as they travel.</span>
+            <span class="live-note if-still">A picture of the page, as the editor sets it. The editor itself is on pages of its own: <a href="https://rschleitzer.github.io/dazy/">a letter and a small book to type into</a>.</span>
+            <div class="live-bar" role="toolbar" aria-label="The letter"></div>
+        </div>
+        <div class="live-body">
+            <div class="live-desk">
+                <img class="live-poster" src="img/letter.png" width="688" height="487" alt="A page of a letter, set in a serif face under a bold heading: “A letter you can type into”. Two justified paragraphs and a numbered list of three things to try.">
+            </div>
+            <div class="live-side">
+                <h2 id="live-source-label">The document, as it is written</h2>
+                <pre class="live-source" aria-labelledby="live-source-label" tabindex="0"><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE letter SYSTEM "letter.dtd"&gt;
+&lt;letter lang="en"&gt;&lt;head&gt;A letter you can type into&lt;/head&gt;
+&lt;p&gt;Click into this page and type. It is no picture of a document and no preview of one: it is &lt;b&gt;the page as it prints&lt;/b&gt;, its lines broken by the engine that writes the PDF, and broken again at every key.&lt;/p&gt;
+&lt;p&gt;Beside it stands the XML this letter is kept as. Its document type decides what a key may do: here a heading, paragraphs, lists and a table, &lt;i&gt;italic&lt;/i&gt; and &lt;b&gt;bold&lt;/b&gt; in a line, and nothing else.&lt;/p&gt;
+&lt;ol&gt;&lt;li&gt;Select a word and make it bold.&lt;/li&gt;
+&lt;li&gt;Press Enter in the middle of a paragraph, and take it back.&lt;/li&gt;
+&lt;li&gt;Go on typing until the last line moves to a second page.&lt;/li&gt;&lt;/ol&gt;&lt;/letter&gt;</code></pre>
+            </div>
+        </div>
+        <div class="live-foot">
+            <span class="live-said" role="status" aria-live="polite">letter.xml, set by letter.dsl</span>
+            <span>Nothing is saved and nothing leaves this page. More to try: <a href="https://rschleitzer.github.io/dazy/book/" data-prefer="../play/dazy/book/">a small book in DocBook</a>, on a page of its own.</span>
+        </div>
+    </div>
+</div>
+
+<div class="container after-hero">
+
+    <section aria-labelledby="what">
+        <p class="section-label" id="what">What you are looking at</p>
+        <div class="points">
+            <div>
+                <h2>The page is the real one</h2>
+                <p>The lines, the page breaks, the running heads and the table of contents are laid out by <a href="../dazzle/">dazzle</a>, a typesetting engine, from the document and a stylesheet. The same engine with the same stylesheet writes the PDF. A line that breaks after a certain word on the screen breaks there on paper.</p>
+            </div>
+            <div>
+                <h2>The document type decides</h2>
+                <p>Every command is held against the DTD before it is carried out. One that would leave a document the DTD does not accept is not carried out, and the editor says why. A document that was valid when you opened it is valid after every key.</p>
+            </div>
+            <div>
+                <h2>Elements without tags</h2>
+                <p>A row of names says which elements the caret is in, a frame shows where one lies on the page, a tree beside the pages shows the structure. An element is chosen from a list of what the document takes at that place. It is never typed as markup.</p>
+            </div>
+            <div>
+                <h2>The files stay your files</h2>
+                <p>A document is saved as the files it was read from: the same lines, the same indentation, the same comments and entity references, the same chapter files. Only what you changed differs, so a comparison of two versions shows your changes and nothing else.</p>
+            </div>
+        </div>
+    </section>
+
+    <section aria-labelledby="uses">
+        <p class="section-label" id="uses">What it is for</p>
+        <div class="ways">
+            <a class="way" href="docbook/">
+                <div class="way-name">Write a book in DocBook <span class="arrow" aria-hidden="true">→</span></div>
+                <p>Install it, start it in an empty directory, and the page offers to begin a book there: document type, stylesheets and a first chapter, set and ready to be typed into.</p>
+                <div class="path">install → dazy mybook → begin a book here</div>
+            </a>
+            <a class="way" href="types/">
+                <div class="way-name">Edit documents of your own type <span class="arrow" aria-hidden="true">→</span></div>
+                <p>A DTD and a document in a directory are enough. dazy makes a stylesheet from the document type, and a few hints in the DTD tell it what is bold, a list or a heading.</p>
+                <div class="path">memo.dtd + memo.xml → dazy . → a page to edit</div>
+            </a>
+            <a class="way" href="embed/">
+                <div class="way-name">Put the editor into a page of your own <span class="arrow" aria-hidden="true">→</span></div>
+                <p>The letter above is that: two WebAssembly libraries and JavaScript modules without dependencies, put together by one short module. A release has them built.</p>
+                <div class="path">web.zip → Editor, View → your page</div>
+            </a>
+            <a class="way" href="docbook/#web">
+                <div class="way-name">Print and web from one source <span class="arrow" aria-hidden="true">→</span></div>
+                <p>The stylesheets that set the pages of a DocBook book also write it as HTML: a page a chapter, and a box on every page that searches the book's index as you type.</p>
+                <div class="path">book.xml → book.pdf, and a directory of pages</div>
+            </a>
+        </div>
+    </section>
+
+    <section aria-labelledby="install">
+        <p class="section-label" id="install">Install it</p>
+        <div class="install">
+            <div data-os="posix">
+                <p class="install-label">Install on <span data-os-name>macOS and Linux</span></p>
+                <div class="install-cmd">
+                    <code class="install-text"><span class="prompt">$ </span>curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazy/main/install.sh | sh</code>
+                    <button class="copy-btn" type="button" aria-label="Copy the install command" data-copy="curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazy/main/install.sh | sh"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+                </div>
+                <p class="install-label">Then, a book of your own</p>
+                <div class="install-cmd">
+                    <code class="install-text"><span class="prompt">$ </span>mkdir mybook &amp;&amp; ~/.dazy/bin/dazy mybook</code>
+                    <button class="copy-btn" type="button" aria-label="Copy the command that starts dazy" data-copy="mkdir mybook &amp;&amp; ~/.dazy/bin/dazy mybook"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+                </div>
+            </div>
+            <div data-os="windows">
+                <p class="install-label">Install on Windows, in PowerShell</p>
+                <div class="install-cmd">
+                    <code class="install-text"><span class="prompt">&gt; </span>irm https://raw.githubusercontent.com/rschleitzer/dazy/main/install.ps1 | iex</code>
+                    <button class="copy-btn" type="button" aria-label="Copy the install command for Windows" data-copy="irm https://raw.githubusercontent.com/rschleitzer/dazy/main/install.ps1 | iex"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+                </div>
+                <p class="install-label">Then, a book of your own</p>
+                <div class="install-cmd">
+                    <code class="install-text"><span class="prompt">&gt; </span>mkdir mybook; &amp; "$env:USERPROFILE\.dazy\bin\dazy.cmd" mybook</code>
+                    <button class="copy-btn" type="button" aria-label="Copy the command that starts dazy on Windows" data-copy="mkdir mybook; &amp; &quot;$env:USERPROFILE\.dazy\bin\dazy.cmd&quot; mybook"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+                </div>
+            </div>
+            <p class="foot"><code>dazy</code> says an address of your machine. Open it in a browser. Nothing is built, no administrator rights are asked for, everything lies under <code>.dazy</code> in your home directory, and the archive is held against its checksum before anything is put in place. The programs are not signed. <button type="button" class="linklike other-systems">The other systems</button> · <a href="install/">What the installer does, and what it does not</a></p>
+        </div>
+    </section>
+
+    <section aria-labelledby="app">
+        <p class="section-label" id="app">The application</p>
+        <p>The installed program edits the texts of a directory of your machine. It serves the editor to a browser on that machine and to no other, reads and writes the files of the directories you open, sets the pages with the fonts of the machine and writes the PDF beside the document.</p>
+        <figure class="shot">
+            <img src="img/app-book.png" width="1440" height="900" loading="lazy" alt="The application with a DocBook book open. At the top a bar of buttons made from the document type; under it the row of the elements the caret is in: book, chapter, section, para. On the left the structure of the book as a tree, in the middle a page of a chapter with a heading, paragraphs and a footnote at its foot.">
+            <figcaption>The dazy Book, open in dazy. The bar is made from the document type, the row under it says the elements the caret is in, the tree on the left is the structure. The page is the page of the PDF.</figcaption>
+        </figure>
+    </section>
+
+    <section aria-labelledby="numbers">
+        <p class="section-label" id="numbers">In numbers</p>
+        <div class="facts">
+            <div class="fact"><b>51 ms</b><span>from a key to the screen in a DocBook book of 314 pages: 37 ms the engine, 14 ms the page.</span></div>
+            <div class="fact"><b>0.2 s</b><span>for the Enter key in that book, where setting the whole book anew takes 0.9 s.</span></div>
+            <div class="fact"><b>1.8 s</b><span>for its PDF: 314 pages, 15 MB with the fonts in it, byte for byte what the engine writes from the saved files.</span></div>
+            <div class="fact"><b>412</b><span>elements has DocBook 5.2.1 as dazy reads it. Each has a rule of its own in the stylesheets.</span></div>
+            <div class="fact"><b>6</b><span>systems have an archive: macOS, Linux and Windows, each on arm64 and on x64.</span></div>
+            <div class="fact"><b>3.2 MB</b><span>is about what the archive for one system weighs: the program, the editor, the engine, the outfit for DocBook.</span></div>
+        </div>
+        <p class="facts-note">The times are those the <a href="https://github.com/rschleitzer/dazy#readme">README</a> states, with the tests that hold them. The sizes are those of the release of 2026-12-24.</p>
+    </section>
+
+    <section aria-labelledby="book">
+        <p class="section-label" id="book">The book</p>
+        <h2>The dazy Book</h2>
+        <p>Some 230 pages, a first draft, in four parts: the editor for an author, from starting it to writing the PDF; setting DocBook, with every parameter of the stylesheets; a document type of your own, with hints and handles; and the editor as a control in another page, command by command. The appendices list the keys, the vocabulary of the hints, the program's options, and what is not there. The examples were run as they are printed.</p>
+        <p>The book is a DocBook document, written in dazy and set by the outfit it describes. Its pages on this site are the same document, written as HTML by the same stylesheets.</p>
+        <p><a class="tag" href="book/">Read it here</a><a class="tag" href="book/dazy-book.pdf">The book as PDF</a><a class="tag" href="book/index-index.html">Its index</a></p>
+    </section>
+
+    <section aria-labelledby="not">
+        <p class="section-label" id="not">Not here</p>
+        <p>dazy is young. Its record says for every capability what is missing, and the book collects those statements in an appendix. The ones you would meet first:</p>
+        <ul class="plain not-here" style="margin-top:14px">
+            <li>Tables have no cells that span rows or columns, and no command sets the width of a column.</li>
+            <li>No command places a figure or an equation. A formula in MathML is set, and comes and goes as a whole.</li>
+            <li>Elements selected as wholes are copied as their text. Nothing puts an element with its tags in again.</li>
+            <li>The pages have no floats and no margins that change sides: the engine does not set them yet.</li>
+            <li>Spelling is checked against dictionaries in hunspell's format that you name. None comes with dazy, and there is no grammar check.</li>
+            <li>The programs are not signed. On Windows and Linux the program is new: it is built, installed and run there by the release's tests, and has not been lived with as on macOS.</li>
+            <li>The modules for a page of your own have no version and no written promise of compatibility.</li>
+            <li>No screen reader has yet read what the editor says beside its pages.</li>
+        </ul>
+        <p class="muted" style="margin-top:14px">The whole list: <a href="book/not-here.html">What Is Not Here</a> in the book, and the <a href="https://github.com/rschleitzer/dazy#readme">README</a>, capability by capability.</p>
+    </section>
+
+    <section aria-labelledby="source">
+        <p class="section-label" id="source">Where it comes from</p>
+        <p>dazy is written in <a href="../scaly/">Scaly</a>, built for WebAssembly and drawn on a canvas. The pages are set by <a href="../dazzle/">dazzle</a>, the DSSSL engine. It is free software under the MIT License. The name is spoken like “daisy”.</p>
+        <p><a class="tag" href="https://github.com/rschleitzer/dazy">Source on GitHub</a><a class="tag" href="https://github.com/rschleitzer/dazy/releases/latest">The newest release</a></p>
+    </section>
+</div>
+</main>
+
+<footer class="footer">
+    <a href="../">scaly.io</a>
+    <a href="../dazzle/">dazzle</a>
+    <a href="https://github.com/rschleitzer/dazy">GitHub</a>
+    <span class="grow"></span>
+    <span>Made by Ralf Schleitzer</span>
+</footer>
+
+<script src="site.js"></script>
+<script type="module" src="live.mjs"></script>
+</body>
+</html>

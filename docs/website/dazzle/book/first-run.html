@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1. A First Run – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="tutorial.html" title="Part I. A Tutorial">
+<link rel="prev" href="tutorial.html" title="Part I. A Tutorial">
+<link rel="next" href="expressions.html" title="Chapter 2. Expressions">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="tutorial.html">Part I. A Tutorial</a></li><li><span aria-current="page">Chapter 1. A First Run</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="expressions.html" title="Chapter 2. Expressions"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="first-run" class="chapter">
+<h1 class="title"><span class="label">Chapter 1. </span>A First Run</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="first-run.html#first-run-what"><span class="label">1.1. </span>What dazzle does</a></li>
+<li class="section"><a href="first-run.html#first-run-setup"><span class="label">1.2. </span>What you need</a></li>
+<li class="section"><a href="first-run.html#first-run-document"><span class="label">1.3. </span>A document</a></li>
+<li class="section"><a href="first-run.html#first-run-stylesheet"><span class="label">1.4. </span>A stylesheet</a></li>
+<li class="section"><a href="first-run.html#first-run-fot"><span class="label">1.5. </span>Running it: the flow object tree</a></li>
+<li class="section"><a href="first-run.html#first-run-pdf"><span class="label">1.6. </span>Running it again: a page</a></li>
+<li class="section"><a href="first-run.html#first-run-errors"><span class="label">1.7. </span>When something is wrong</a><ol>
+<li class="section"><a href="first-run.html#first-run-errors-dcl"><span class="label">1.7.1. </span>The declaration left out</a></li>
+<li class="section"><a href="first-run.html#first-run-errors-dtd"><span class="label">1.7.2. </span>A document without a DTD</a></li>
+<li class="section"><a href="first-run.html#first-run-errors-typo"><span class="label">1.7.3. </span>A mistake in the stylesheet</a></li>
+</ol>
+</li>
+<li class="section"><a href="first-run.html#first-run-exercises"><span class="label">1.8. </span>Exercises</a></li>
+<li class="section"><a href="first-run.html#first-run-solutions"><span class="label">1.9. </span>Solutions</a></li>
+</ol>
+</nav>
+<p class="para"><span id="first-run-indexterm-1" class="indexterm"></span><span id="first-run-indexterm-2" class="indexterm"></span><span id="first-run-indexterm-3" class="indexterm"></span><span id="first-run-indexterm-4" class="indexterm"></span><span id="first-run-indexterm-5" class="indexterm"></span><span id="first-run-indexterm-6" class="indexterm"></span><span id="first-run-indexterm-7" class="indexterm"></span><span id="first-run-indexterm-8" class="indexterm"></span><span id="first-run-indexterm-9" class="indexterm"></span><span id="first-run-indexterm-10" class="indexterm"></span><span id="first-run-indexterm-11" class="indexterm"></span><span id="first-run-indexterm-12" class="indexterm"></span><span id="first-run-indexterm-13" class="indexterm"></span><span id="first-run-indexterm-14" class="indexterm"></span><span id="first-run-indexterm-15" class="indexterm"></span><span id="first-run-indexterm-16" class="indexterm"></span><span id="first-run-indexterm-17" class="indexterm"></span><span id="first-run-indexterm-18" class="indexterm"></span><span id="first-run-indexterm-19" class="indexterm"></span><span id="first-run-indexterm-20" class="indexterm"></span><span id="first-run-indexterm-21" class="indexterm"></span><span id="first-run-indexterm-22" class="indexterm"></span><span id="first-run-indexterm-23" class="indexterm"></span><span id="first-run-indexterm-24" class="indexterm"></span><span id="first-run-indexterm-25" class="indexterm"></span><span id="first-run-indexterm-26" class="indexterm"></span><span id="first-run-indexterm-27" class="indexterm"></span><span id="first-run-indexterm-28" class="indexterm"></span><span id="first-run-indexterm-29" class="indexterm"></span><span id="first-run-indexterm-30" class="indexterm"></span><span id="first-run-indexterm-31" class="indexterm"></span><span id="first-run-indexterm-32" class="indexterm"></span><span id="first-run-indexterm-33" class="indexterm"></span><span id="first-run-indexterm-34" class="indexterm"></span><span id="first-run-indexterm-35" class="indexterm"></span><span id="first-run-indexterm-36" class="indexterm"></span><span id="first-run-indexterm-37" class="indexterm"></span><span id="first-run-indexterm-38" class="indexterm"></span><span id="first-run-indexterm-39" class="indexterm"></span><span id="first-run-indexterm-40" class="indexterm"></span><span id="first-run-indexterm-41" class="indexterm"></span><span id="first-run-indexterm-42" class="indexterm"></span><span id="first-run-indexterm-43" class="indexterm"></span><span id="first-run-indexterm-44" class="indexterm"></span><span id="first-run-indexterm-45" class="indexterm"></span><span id="first-run-indexterm-46" class="indexterm"></span><span id="first-run-indexterm-47" class="indexterm"></span><span id="first-run-indexterm-48" class="indexterm"></span><span id="first-run-indexterm-49" class="indexterm"></span><span id="first-run-indexterm-50" class="indexterm"></span><span id="first-run-indexterm-51" class="indexterm"></span><span id="first-run-indexterm-52" class="indexterm"></span>This chapter runs dazzle once, on the smallest document worth
+    setting, and looks at everything that took part: the document, the
+    stylesheet, the command, and what came out. Nothing in it needs to be
+    understood in depth yet. The chapters that follow take the pieces up one
+    at a time; here the aim is to have seen the whole of it work.</p>
+<section id="first-run-what" class="section">
+<h2 class="title"><span class="label">1.1. </span>What dazzle does</h2>
+<p class="para">dazzle reads a document written in XML or SGML and a
+      <dfn class="firstterm">stylesheet</dfn><span id="first-run-what-indexterm-1" class="indexterm"></span>, and writes a result. The document
+      says what there is: a title, two paragraphs, a word that is emphasized.
+      The stylesheet says what is to be made of each of these things. The
+      language stylesheets are written in is DSSSL, the Document Style
+      Semantics and Specification Language, an international standard
+      (ISO/IEC 10179).</p>
+<p class="para">There are two kinds of result, and so two kinds of
+      stylesheet.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A stylesheet may <em class="emphasis">typeset</em> the document. It
+          then says, for every element, which paragraphs, pages, tables and
+          rules to make of it and in which fonts and sizes, and dazzle lays
+          out the pages and writes them as a PDF file. This is the subject of
+          <a class="xref" href="typesetting.html">Part II, “Typesetting”</a>.</p>
+</li>
+<li class="listitem"><p class="para">A stylesheet may <em class="emphasis">transform</em> the document
+          into other text: another XML document, an HTML page, or the source
+          code of a program. This is the subject of
+          <a class="xref" href="transformation.html">Part III, “Transformation and Code Generation”</a>.</p>
+</li>
+</ul>
+</div>
+<p class="para">Both kinds are written in the same language and read the document
+      in the same way. What differs is only what the rules of the stylesheet
+      make.</p>
+</section>
+<section id="first-run-setup" class="section">
+<h2 class="title"><span class="label">1.2. </span>What you need</h2>
+<p class="para"><span id="first-run-setup-indexterm-1" class="indexterm"></span><span id="first-run-setup-indexterm-2" class="indexterm"></span><span id="first-run-setup-indexterm-3" class="indexterm"></span>You need the program <b class="command">dazzle</b> where your shell
+      finds it, and one file to name on its command line. Neither has to
+      be built. dazzle's repository hands out
+      <dfn class="firstterm">releases</dfn>: the engine, its parser and its
+      language server as programs ready to run, for macOS, for Linux and
+      for Windows, each for the two kinds of processor those systems
+      run on, x86-64 and arm64. One line
+      fetches the newest release for the machine it is typed on and lays
+      it under one directory of your own, <code class="filename">.dazzle</code> in
+      your home directory. It asks for no password and no administrator
+      rights, and it writes nowhere else.</p>
+<p class="para">On macOS and on Linux the line is typed in a terminal, and a
+      second one tells the shell where the programs are:</p>
+<pre class="screen">
+$ <kbd class="userinput">curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.sh | sh</kbd>
+$ <kbd class="userinput">export PATH="$HOME/.dazzle/bin:$PATH"</kbd></pre>
+<p class="para"><span id="first-run-setup-indexterm-4" class="indexterm"></span>The first of the two is longer than this page is wide, and
+      it is the first of many in this book. Where a line of a listing
+      or of a command had to be broken, the sign ¬ stands at the
+      end of every part but the last, and the parts behind the first
+      are set two characters in. The sign is not typed, and nothing is typed in its
+      place: the parts are one line. A line that has no such sign at
+      its end ends there in the file too.</p>
+<p class="para">The script ends by saying that second line itself, with the
+      name of the file of your shell it belongs in if the next terminal
+      is to know it too. It changes no file of yours on its own.</p>
+<p class="para"><span id="first-run-setup-indexterm-5" class="indexterm"></span>On Windows the line is typed in PowerShell:</p>
+<pre class="screen">
+PS&#62; <kbd class="userinput">irm https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.ps1 | iex</kbd></pre>
+<p class="para">There the script puts the directory of the programs on your
+      own search path itself, for the terminal it ran in and for every
+      one opened afterwards.</p>
+<p class="para">Both scripts say what they installed and which version it is.
+      Whether the shell finds the program is seen by asking it for its
+      options, as the scripts suggest in their last lines:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle --help</kbd>
+Usage: dazzle [OPTION] SYSID...
+Short options need the same arguments as their long forms.
+...</pre>
+<p class="para">(The option <span id="first-run-setup-indexterm-6" class="indexterm"></span><code class="option">-v</code>, which other programs answer
+      with their version and nothing else, is no such question here:
+      dazzle writes its version and goes on to read a document, from the
+      keyboard if none is named. It belongs in front of a run.)</p>
+<p class="para"><span id="first-run-setup-indexterm-7" class="indexterm"></span><span id="first-run-setup-indexterm-8" class="indexterm"></span>You also need one file that is not yours to write:
+      <code class="filename">xml.dcl</code>. dazzle's parser is an SGML parser. XML is
+      a restricted form of SGML, and the parser has to be told that these
+      restrictions apply: that names are case-sensitive, that an empty
+      element is written <code class="literal">&#60;br/&#62;</code>, that end tags are
+      never left out. The file that tells it is called an <dfn class="firstterm">SGML
+      declaration</dfn><span id="first-run-setup-indexterm-9" class="indexterm"></span>, and the one for XML came with the release:
+      it lies beside the directory of the programs. Make a directory to
+      work in and copy it there,</p>
+<pre class="screen">
+$ <kbd class="userinput">cp ~/.dazzle/xml.dcl .</kbd></pre>
+<p class="para">or, in PowerShell,</p>
+<pre class="screen">
+PS&#62; <kbd class="userinput">Copy-Item $env:USERPROFILE\.dazzle\xml.dcl .</kbd></pre>
+<p class="para">Every command of this tutorial names it just before the
+      document.</p>
+<p class="para">That is all: three or four lines from a machine that has
+      nothing of dazzle to the first run of this chapter. A few things
+      are worth knowing beside them.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The systems</dt>
+<dd class="listitem"><p class="para">There are six, and
+            <a class="xref" href="appendix-building.html#appendix-building-install-release">Section D.1.1</a> names
+            them exactly, down to the oldest version of each. Where no
+            release fits, or where you would rather build what you run,
+            there are two more ways to the same program. With the tools
+            of Scaly installed, the language dazzle is written in,
+            <b class="command">scaly install github.com/rschleitzer/dazzle dazzle
+            <var class="replaceable">version</var></b> fetches the
+            sources, builds the program and installs it; and it is built
+            in a few minutes from a checkout of the repository. Either
+            way <code class="filename">xml.dcl</code> is taken from the
+            repository, where it is
+            <code class="filename">upstream/pubtext/xml.dcl</code>.
+            <a class="xref" href="appendix-building.html">Appendix D, “Installing, Building and Testing dazzle”</a> describes all three
+            ways, with what the installation scripts can be asked for:
+            another directory, an older release, an archive fetched by
+            hand, and taking everything away again.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Nobody has signed the programs</dt>
+<dd class="listitem"><p class="para">No certificate that Apple or Microsoft knows vouches for
+            them, only the repository they come from. Installed by the
+            lines above they start without a question. An archive
+            fetched with a browser is marked by the system as come from
+            the network, and macOS then refuses the programs unpacked
+            from it and Windows asks before it starts one;
+            <a class="xref" href="appendix-building.html#appendix-building-install-unsigned">Section D.1.5</a> says
+            what to do then.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="first-run-setup-indexterm-10" class="indexterm"></span>The examples are written for a shell</dt>
+<dd class="listitem"><p class="para">as macOS and Linux have it. The commands of this chapter
+            are a program and its arguments and nothing more: in
+            PowerShell they are typed as they stand, and before a
+            release is handed out they are run on both kinds of Windows
+            and what they write is held against what this chapter
+            shows. Two things differ there: the engine ends the lines it
+            writes with two characters, a carriage return before the
+            line feed, and may name itself
+            <code class="literal">dazzle.exe</code> in front of a message. Later
+            chapters join programs by pipes to
+            <b class="command">sed</b> and <b class="command">grep</b>, set a
+            variable in front of a command, and run small scripts for
+            the shell. For those a reader on Windows has three ways. The
+            Windows Subsystem for Linux is a Linux: the two lines for
+            Linux install there, and everything is as printed. The shell that comes with Git for Windows finds the
+            programs PowerShell installed, and has
+            <b class="command">sed</b> and its like. Or a line is carried
+            over: <code class="literal">SP_ENCODING=utf-8 dazzle ...</code> is
+            <code class="literal">$env:SP_ENCODING = 'utf-8'; dazzle ...</code> in
+            PowerShell. None of the three was tried for this book, whose
+            examples were recorded on macOS.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><a class="xref" href="command-line.html">Chapter 33, “The Command Line”</a> describes the command line in
+      full.</p>
+</section>
+<section id="first-run-document" class="section">
+<h2 class="title"><span class="label">1.3. </span>A document</h2>
+<p class="para">Make a directory, and in it the file
+      <code class="filename">hello.xml</code>:</p>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  1 
+
+
+
+  5 
+
+
+
+
+ 10 
+
+
+</pre><pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;!DOCTYPE note [
+  &#60;!ELEMENT note  (title, para+)&#62;
+  &#60;!ELEMENT title (#PCDATA)&#62;
+  &#60;!ELEMENT para  (#PCDATA | em)*&#62;
+  &#60;!ELEMENT em    (#PCDATA)&#62;
+]&#62;
+&#60;note&#62;
+  &#60;title&#62;Hello&#60;/title&#62;
+  &#60;para&#62;This is the &#60;em&#62;first&#60;/em&#62; document.&#60;/para&#62;
+  &#60;para&#62;It has two paragraphs.&#60;/para&#62;
+&#60;/note&#62;</code></pre></div>
+<p class="para">The lines between <code class="literal">&#60;!DOCTYPE note [</code> and
+      <code class="literal">]&#62;</code> are the <dfn class="firstterm">document type
+      definition</dfn><span id="first-run-document-indexterm-1" class="indexterm"></span>, the DTD: they say which elements the document
+      may have and what each may contain. A <code class="literal">note</code> has a
+      <code class="literal">title</code> and then one or more
+      <code class="literal">para</code>; a <code class="literal">para</code> has text and
+      <code class="literal">em</code> elements in any order. dazzle needs a DTD. It
+      does not have to stand inside the document as it does here (a large
+      document type lives in a file of its own), but there has to be one,
+      and <a class="xref" href="first-run.html#first-run-errors">Section 1.7</a> shows what happens without
+      it.</p>
+</section>
+<section id="first-run-stylesheet" class="section">
+<h2 class="title"><span class="label">1.4. </span>A stylesheet</h2>
+<p class="para"><span id="first-run-stylesheet-indexterm-1" class="indexterm"></span>Beside the document, make the file
+      <code class="filename">hello.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN"&#62;
+
+(element note  (make simple-page-sequence (process-children)))
+(element title (make paragraph font-size: 18pt (process-children)))
+(element para  (make paragraph (process-children)))
+(element em    (make sequence font-posture: 'italic (process-children)))</code></pre>
+<p class="para">The first line you will copy into every stylesheet you write. A
+      stylesheet is itself an SGML document, and this line says of which
+      type it is. (<a class="xref" href="specifications.html">Chapter 34, “Stylesheets as Documents”</a> has the whole story; one
+      consequence of it surfaces in
+      <a class="xref" href="expressions.html#expressions-markup">Section 2.7</a>.)</p>
+<p class="para">The four lines after it are the stylesheet proper. Each is a
+      <dfn class="firstterm">construction rule</dfn>. Read the first one
+      aloud:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element note (make simple-page-sequence (process-children)))</code></pre>
+<p class="para"><span class="quote">“For an element <code class="literal">note</code>: make a sequence of
+      pages, and put into it whatever the children of the element
+      make.”</span> The other three say the same kind of thing. For a
+      <code class="literal">title</code>, make a paragraph in 18 point type and put the
+      title's content into it. For a <code class="literal">para</code>, make a
+      paragraph. For an <code class="literal">em</code>, make a
+      <code class="literal">sequence</code> (a stretch of text within a line) whose
+      font is italic.</p>
+<p class="para">The things a rule makes (the page sequence, the paragraph, the
+      sequence) are called <dfn class="firstterm">flow objects</dfn>. What a
+      stylesheet does, all of what it does, is to say which flow objects are
+      made for which parts of the document.</p>
+<p class="para">Do not worry about the parentheses yet. For now it is enough to
+      see that every opening parenthesis is followed by a word that says
+      what the parenthesis is about (<code class="literal">element</code>,
+      <code class="literal">make</code>, <code class="literal">process-children</code>) and
+      that the things after that word belong to it.
+      <a class="xref" href="expressions.html">Chapter 2, “Expressions”</a> starts from the beginning.</p>
+</section>
+<section id="first-run-fot" class="section">
+<h2 class="title"><span class="label">1.5. </span>Running it: the flow object tree</h2>
+<p class="para">Now run dazzle. The first run does not make pages. It asks for the
+      <dfn class="firstterm">flow object tree</dfn><span id="first-run-fot-indexterm-1" class="indexterm"></span>: the flow objects the
+      stylesheet made, written down as XML.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o hello.fot -d hello.dsl xml.dcl hello.xml</kbd></pre>
+<p class="para"><span id="first-run-fot-indexterm-2" class="indexterm"></span>The command has four parts, and every dazzle command in this book
+      has the same four:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="first-run-fot-indexterm-3" class="indexterm"></span><code class="option">-t fot</code></dt>
+<dd class="listitem"><p class="para">The kind of output, here the flow object tree. The part of
+            dazzle that writes one kind of output is called a
+            <dfn class="firstterm">backend</dfn><span id="first-run-fot-indexterm-4" class="indexterm"></span>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="first-run-fot-indexterm-5" class="indexterm"></span><code class="option">-o hello.fot</code></dt>
+<dd class="listitem"><p class="para">The file to write. Without it the file is named after the
+            document, so here it would have been
+            <code class="filename">hello.fot</code> anyway.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="first-run-fot-indexterm-6" class="indexterm"></span><code class="option">-d hello.dsl</code></dt>
+<dd class="listitem"><p class="para">The stylesheet.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">xml.dcl hello.xml</code></dt>
+<dd class="listitem"><p class="para">The SGML declaration for XML, and the document it applies
+            to.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The command prints nothing, which means that nothing was wrong.
+      Look at <code class="filename">hello.fot</code>:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;fot&#62;
+&#60;simple-page-sequence&#62;
+&#60;paragraph font-size="18pt"&#62;
+&#60;a name="0"/&#62;
+&#60;a name="1"/&#62;
+&#60;text&#62;Hello&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph&#62;
+&#60;a name="2"/&#62;
+&#60;text&#62;This is the &#60;/text&#62;
+&#60;sequence font-posture="italic"&#62;
+&#60;a name="3"/&#62;
+&#60;text&#62;first&#60;/text&#62;
+&#60;/sequence&#62;
+&#60;text&#62; document.&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph&#62;
+&#60;a name="4"/&#62;
+&#60;text&#62;It has two paragraphs.&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;/simple-page-sequence&#62;
+&#60;/fot&#62;</code></pre>
+<p class="para">Compare it with the document. Where the document had
+      <code class="literal">note</code>, there is a
+      <code class="literal">simple-page-sequence</code>. Where it had
+      <code class="literal">title</code>, there is a <code class="literal">paragraph</code>
+      with <code class="literal">font-size="18pt"</code>. The <code class="literal">em</code>
+      became a <code class="literal">sequence</code> with
+      <code class="literal">font-posture="italic"</code>, inside the paragraph of the
+      <code class="literal">para</code> it stands in. The text of the document is in
+      <code class="literal">text</code> elements. The tree has the shape of the
+      document because each rule put the result of its children
+      (<code class="literal">(process-children)</code>) inside the flow object it
+      made.</p>
+<p class="para">The <code class="literal">a</code> elements are not flow objects. They mark
+      where each element of the document begins in the output, by its number
+      in the order of the document: 0 is the <code class="literal">note</code>, 1 the
+      <code class="literal">title</code>, and so on. A link to an element finds its
+      place by them.</p>
+<p class="para">The flow object tree is what you will look at most in this
+      tutorial. It shows exactly what a stylesheet made, before any question
+      of fonts and line breaks, and it is text: you can read it, search it,
+      and compare two of them.</p>
+</section>
+<section id="first-run-pdf" class="section">
+<h2 class="title"><span class="label">1.6. </span>Running it again: a page</h2>
+<p class="para">The same stylesheet, with another backend:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o hello.pdf -d hello.dsl xml.dcl hello.xml</kbd></pre>
+<p class="para">Open <code class="filename">hello.pdf</code>. It has one page, of the size
+      A4. At the top left, inside margins of about an inch, stands
+      <span class="quote">“Hello”</span> in large type; under it, in smaller type, the two
+      paragraphs, each on its own line, with the word
+      <span class="quote">“first”</span> in italics. Nobody said which font to use, so
+      the text is set in a sans-serif face of your system; nobody asked for
+      space between the paragraphs, so there is none.</p>
+<p class="para"><span id="first-run-pdf-indexterm-1" class="indexterm"></span>dazzle laid out this page itself. There is no TeX and no other
+      typesetting program behind it: the flow object tree you saw is
+      broken into lines and pages by the PDF backend, the fonts are found
+      among those of the system and embedded, and the file is
+      written.</p>
+</section>
+<section id="first-run-errors" class="section">
+<h2 class="title"><span class="label">1.7. </span>When something is wrong</h2>
+<p class="para"><span id="first-run-errors-indexterm-1" class="indexterm"></span>dazzle reports what it does not like on the standard error
+      output, one message to a line. A message begins with the name of the
+      program, the file, the line and the column, and a letter:
+      <code class="literal">E</code> for an error, <code class="literal">W</code> for a warning,
+      <code class="literal">I</code> for information. Three mistakes are common enough
+      at the beginning to meet them on purpose.</p>
+<section id="first-run-errors-dcl" class="section">
+<h3 class="title"><span class="label">1.7.1. </span>The declaration left out</h3>
+<p class="para"><span id="first-run-errors-dcl-indexterm-1" class="indexterm"></span>Leave out <code class="filename">xml.dcl</code>:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o forgot.fot -d hello.dsl hello.xml</kbd>
+dazzle:hello.xml:3:32:E: omitted tag minimization parameter can be omitted only if OMITTAG NO is specified
+dazzle:hello.xml:4:27:E: omitted tag minimization parameter can be omitted only if OMITTAG NO is specified
+dazzle:hello.xml:5:33:E: omitted tag minimization parameter can be omitted only if OMITTAG NO is specified
+dazzle:hello.xml:6:27:E: omitted tag minimization parameter can be omitted only if OMITTAG NO is specified</pre>
+<p class="para">Without the declaration the parser reads the file by the rules
+        of full SGML, where an element declaration has a part that XML does
+        not have, and it complains about every one of them. If you see this
+        message, you forgot <code class="filename">xml.dcl</code>.</p>
+</section>
+<section id="first-run-errors-dtd" class="section">
+<h3 class="title"><span class="label">1.7.2. </span>A document without a DTD</h3>
+<p class="para"><span id="first-run-errors-dtd-indexterm-1" class="indexterm"></span>The file <code class="filename">plain.xml</code> is well-formed XML and
+        has no document type declaration:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;note&#62;
+  &#60;title&#62;Hello&#60;/title&#62;
+  &#60;para&#62;This document says nothing about its type.&#60;/para&#62;
+&#60;/note&#62;</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o plain.fot -d hello.dsl xml.dcl plain.xml</kbd>
+dazzle:plain.xml:2:0:E: prolog can't be omitted unless CONCUR NO and LINK EXPLICIT NO and either IMPLYDEF ELEMENT YES or IMPLYDEF DOCTYPE YES
+dazzle:plain.xml:2:0:E: no document type declaration; will parse without validation</pre>
+<p class="para">The second message is the one to read. dazzle goes on and
+        processes the document as well as it can, but not as you would want
+        it: without a DTD the parser cannot know that the line breaks and
+        the indentation between the elements are not text, and so they turn
+        up in the result as text. Give your documents a DTD.</p>
+</section>
+<section id="first-run-errors-typo" class="section">
+<h3 class="title"><span class="label">1.7.3. </span>A mistake in the stylesheet</h3>
+<p class="para"><span id="first-run-errors-typo-indexterm-1" class="indexterm"></span>The stylesheet <code class="filename">typo.dsl</code> is
+        <code class="filename">hello.dsl</code> with three mistakes: a flow object
+        that does not exist, a misspelled <code class="literal">font-size:</code>, and
+        a closing parenthesis missing at the very end.</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN"&#62;
+
+(element note  (make simple-page-sequence (process-children)))
+(element title (make paragraf font-size: 18pt (process-children)))
+(element para  (make paragraph font-sise: 12pt (process-children)))
+(element em    (make sequence font-posture: 'italic (process-children))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o typo.fot -d typo.dsl xml.dcl hello.xml</kbd>
+dazzle:typo.dsl:6:71:E: missing closing parenthesis
+dazzle:typo.dsl:5:16:E: "font-sise:" is not a valid keyword in a make expression for flow object class "paragraph"
+dazzle:typo.dsl:4:16:E: "paragraf" is not the name of any flow object class</pre>
+<p class="para">Each message gives the line and the column in the stylesheet.
+        (Here they happen to come last line first; go by the line numbers,
+        not by the order.) The missing
+        parenthesis is noticed where the file ends, which is all the engine
+        can know; the place where it should have been is for you to find. An
+        editor that shows matching parentheses is worth having.</p>
+</section>
+</section>
+<section id="first-run-exercises" class="section">
+<h2 class="title"><span class="label">1.8. </span>Exercises</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Make the title larger, 24 point, and bold. The name for the
+          weight of a font is <code class="literal">font-weight:</code>, and the value
+          you want is written <code class="literal">'bold</code>, with the apostrophe
+          in front as in <code class="literal">'italic</code>. Look at the flow
+          object tree.</p>
+</li>
+<li class="listitem"><p class="para">Take the rule for <code class="literal">em</code> out of the stylesheet.
+          Before you run it: what do you expect? Is the word
+          <span class="quote">“first”</span> lost?</p>
+</li>
+<li class="listitem"><p class="para">Paragraphs can be set apart with
+          <code class="literal">space-before:</code>, which takes a length such as
+          <code class="literal">6pt</code>. Give the paragraphs of the note some air,
+          make the PDF, and look at it.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="first-run-solutions" class="section">
+<h2 class="title"><span class="label">1.9. </span>Solutions</h2>
+<p class="para">1. Two characteristics on the paragraph of the title. A rule may
+      be broken over lines as you like; the engine does not care about
+      line ends and indentation.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element title (make paragraph
+                 font-size: 24pt
+                 font-weight: 'bold
+                 (process-children)))</code></pre>
+<p class="para">The paragraph of the title in the flow object tree is now
+      <code class="literal">&#60;paragraph font-size="24pt"
+      font-weight="bold"&#62;</code>.</p>
+<p class="para">2. The word is not lost. An element without a rule is not
+      skipped: its children are processed as if the rule had been
+      <code class="literal">(process-children)</code> alone. The text of the
+      <code class="literal">em</code> therefore arrives in the paragraph, only without
+      a sequence around it and so without the italics:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;fot&#62;
+&#60;simple-page-sequence&#62;
+&#60;paragraph font-size="18pt"&#62;
+&#60;a name="0"/&#62;
+&#60;a name="1"/&#62;
+&#60;text&#62;Hello&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph&#62;
+&#60;a name="2"/&#62;
+&#60;text&#62;This is the &#60;/text&#62;
+&#60;a name="3"/&#62;
+&#60;text&#62;first&#60;/text&#62;
+&#60;text&#62; document.&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph&#62;
+&#60;a name="4"/&#62;
+&#60;text&#62;It has two paragraphs.&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;/simple-page-sequence&#62;
+&#60;/fot&#62;</code></pre>
+<p class="para">3. One more characteristic on the paragraphs:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element para  (make paragraph
+                 space-before: 6pt
+                 (process-children)))</code></pre>
+<p class="para">On the page the two paragraphs now stand a little apart from the
+      title and from each other.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="tutorial.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part I. A Tutorial</span></a><a rel="next" class="next" href="expressions.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 2. Expressions</span></a></nav>
+</footer>
+</body>
+</html>

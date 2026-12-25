@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 20. Handles – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-setup.html" title="Part III. Setting Up a Document Type">
+<link rel="prev" href="hints.html" title="Chapter 19. Hints: Tips, Roles and Icons">
+<link rel="next" href="stylesheet.html" title="Chapter 21. What a Stylesheet Must Do">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-setup.html">Part III. Setting Up a Document Type</a></li><li><span aria-current="page">Chapter 20. Handles</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="hints.html" title="Chapter 19. Hints: Tips, Roles and Icons"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-setup.html" title="Part III. Setting Up a Document Type"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="stylesheet.html" title="Chapter 21. What a Stylesheet Must Do"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="handles" class="chapter">
+<h1 class="title"><span class="label">Chapter 20. </span>Handles</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="handles.html#handles-file"><span class="label">20.1. </span>The File</a></li>
+<li class="section"><a href="handles.html#handles-paragraphs"><span class="label">20.2. </span>Paragraphs and the Enter Key</a></li>
+<li class="section"><a href="handles.html#handles-marks"><span class="label">20.3. </span>Marks</a></li>
+<li class="section"><a href="handles.html#handles-structure"><span class="label">20.4. </span>Lists, Sections, Terms, Tables</a></li>
+<li class="section"><a href="handles.html#handles-whole"><span class="label">20.5. </span>References, and What Comes and Goes as a Whole</a></li>
+<li class="section"><a href="handles.html#handles-spelling"><span class="label">20.6. </span>Spelling</a></li>
+<li class="section"><a href="handles.html#handles-screen"><span class="label">20.7. </span>For Who Reads the Screen</a></li>
+<li class="section"><a href="handles.html#handles-bar"><span class="label">20.8. </span>The Bar, and Two More Entries</a></li>
+<li class="section"><a href="handles.html#handles-host"><span class="label">20.9. </span>Entries for a Page of Your Own</a></li>
+</ol>
+</nav>
+<p class="para"><span id="handles-indexterm-1" class="indexterm"></span>The handles tell the editor which answers of the document type a
+    key or a command means: which element <kbd class="keycap">Enter</kbd> makes,
+    what a list and its item are, how sections are named, which elements
+    come and go as a whole. Most of them follow from the roles of the
+    hints. This chapter is about the rest: the file that says them by
+    hand, and every entry such a file can have.</p>
+<section id="handles-file" class="section">
+<h2 class="title"><span class="label">20.1. </span>The File</h2>
+<p class="para"><span id="handles-file-indexterm-1" class="indexterm"></span><span id="handles-file-indexterm-2" class="indexterm"></span>Handles are written as a JSON object. For the application the
+      object is a file named <code class="filename">dazy.json</code> in the
+      directory of the document; a page that embeds the editor passes the
+      same entries as options when it makes its editor (<a class="xref" href="editor-api.html#editor-api-make">Section 23.2</a>).</p>
+<p class="para">The memo of the last two chapters has hints, so its
+      <code class="filename">dazy.json</code> needs only what its hints do not
+      say:</p>
+<pre class="programlisting">
+<code>{
+  "bar": "elements",
+  "enter": { "subject": "p" },
+  "references": { "element": "see", "attribute": "to" },
+  "atomic": ["see"],
+  "locked": ["subject"],
+  "spelling": { "language": ["xml:lang"], "skip": ["code", "pre"], "ignore": ["capitals"] }
+}</code></pre>
+<p class="para"><span id="handles-file-indexterm-3" class="indexterm"></span>The application lays the handles made of the hints
+      <em class="emphasis">under</em> this file. Five entries are combined name
+      by name, an entry of the file winning over one of the hints:
+      <code class="literal">marks</code>, <code class="literal">lists</code>,
+      <code class="literal">roles</code>, <code class="literal">asked</code> and
+      <code class="literal">enter</code>. So the memo's <code class="literal">enter</code> is
+      now <code class="literal">{ "title": "p", "subject": "p" }</code>: the first
+      half from the hints, the second from the file. Every other entry of
+      the file replaces the hints' entry of that name whole.</p>
+<p class="para">With this file:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><kbd class="keycap">Enter</kbd> in the subject begins the first
+          paragraph: behind <span class="quote">“Moving the”</span> it makes
+          <code class="literal">&#60;subject&#62;Moving the&#60;/subject&#62;&#60;p&#62; archive&#60;/p&#62;</code>.</p>
+</li>
+<li class="listitem"><p class="para">The bar has a list of the IDs of the document,
+          <samp class="computeroutput">before (section)</samp> and
+          <samp class="computeroutput">after (section)</samp>. Choosing the
+          second behind <span class="quote">“once.”</span> brings in
+          <code class="literal">&#60;see to="after"/&#62;</code>.</p>
+</li>
+<li class="listitem"><p class="para">Typing into the subject is refused: <span class="quote">“this is not to
+          be changed”</span>.</p>
+</li>
+<li class="listitem"><p class="para">With a dictionary loaded, the word <code class="code">sync</code> in the
+          memo's <code class="code">code</code> element is not marked, whatever the
+          dictionary knows.</p>
+</li>
+</ul>
+</div>
+<p class="para">Two entries of this file could be hints as well. A line with
+      the role <code class="literal">reference</code> for the <code class="code">see</code>
+      makes <code class="literal">references</code> and names the element in
+      <code class="literal">atomic</code>, as the handbook's hints do (<a class="xref" href="hints.html#hints-handbook-line">Section 19.7.1</a>). The others no hint can
+      say.</p>
+<p class="para">A document type without hints can have all its handles in the
+      file; the editor asks for no hints. And a file can say the opposite
+      of a hint for the documents of one directory.</p>
+</section>
+<section id="handles-paragraphs" class="section">
+<h2 class="title"><span class="label">20.2. </span>Paragraphs and the Enter Key</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"paragraph": "p"</code><span id="handles-paragraphs-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The plain paragraph. Without it there are no list, table
+            or term commands, and <kbd class="keycap">Enter</kbd> between elements
+            brings in nothing.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"enter": { "title": "p" }</code><span id="handles-paragraphs-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">What <kbd class="keycap">Enter</kbd> makes in an element of which
+            the document takes no second: what stands behind the caret
+            becomes an element of the other name behind it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"verbatim": ["pre"]</code><span id="handles-paragraphs-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Elements whose text keeps its lines.
+            <kbd class="keycap">Enter</kbd> in one ends a line, and white space in
+            them is not treated as the one space a page makes of it. In
+            the memo, <kbd class="keycap">Enter</kbd> and
+            <kbd class="userinput">$ </kbd> typed behind
+            <span class="quote">“ready”</span> leave
+            <code class="literal">&#60;pre&#62;$ archive open</code>,
+            <code class="literal">ready</code>, <code class="literal">$ &#60;/pre&#62;</code>
+            on three lines.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"line_break": "br"</code><span id="handles-paragraphs-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The element that breaks a line within a paragraph, for
+            <kbd class="keycap">Shift</kbd>+<kbd class="keycap">Enter</kbd>. A stylesheet
+            does not say which element that is, so the editor must be
+            told, here or by a hint with the role
+            <code class="literal">break</code>, or has no such key.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"blocks": ["title", "term", "entry"]</code><span id="handles-paragraphs-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Elements that are paragraphs whatever the pages say. What
+            is a paragraph the editor normally learns from the engine,
+            which names for every line the element its paragraph was made
+            for. Where a stylesheet makes the paragraph of an element in
+            the rule of another one (a term set by the rule of its entry,
+            a cell by the rule of its row) this entry says it outright.
+            The example is from the handles for DocBook. A hint with
+            the role <code class="literal">caption</code> or
+            <code class="literal">term</code> names its element here.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="handles-marks" class="section">
+<h2 class="title"><span class="label">20.3. </span>Marks</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"marks": { "bold": "b", "italic": "i" }</code><span id="handles-marks-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para"><span id="handles-marks-indexterm-2" class="indexterm"></span>What an author calls a mark, and the element that is it.
+            The names are yours, with three that have keys:
+            <code class="literal">bold</code>
+            (<kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">B</kbd>),
+            <code class="literal">italic</code>
+            (<kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">I</kbd>) and
+            <code class="literal">underline</code>
+            (<kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">U</kbd>); these three are
+            also what the clipboard carries in and out.</p>
+<p class="para"><span id="handles-marks-indexterm-3" class="indexterm"></span>A mark may be told by a value of an attribute:</p>
+<pre class="programlisting">
+<code>"marks": {
+  "italic": "em",
+  "bold": { "element": "em", "attribute": "kind", "values": ["strong"] }
+}</code></pre>
+<p class="para">The first value is the one written; all of them are
+            recognised. The mark that is the element alone is then the
+            element <em class="emphasis">without</em> that attribute, and a
+            text can have both, one element in the other with the plain
+            one outside, each switched by itself. If the document type
+            does not take the element in itself, a text has one of the
+            two, and laying one takes the place of the other.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"inline": { "filename": "filename", "command": "command" }</code><span id="handles-marks-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">More marks of the same kind, for the many elements of a
+            line that deserve no button. To the editor they are marks
+            like the others; the bar made of the handles shows them as
+            one list to choose from (<a class="xref" href="handles.html#handles-bar">Section 20.8</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"values"</code><span id="handles-marks-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Marks that say more than that they are there: a size, a
+            colour. Each is an element and the attributes that are its
+            value.</p>
+<pre class="programlisting">
+<code>"values": {
+  "size": { "element": "span", "attributes": ["size"] },
+  "colour": { "element": "span", "attributes": ["red", "green", "blue"] }
+}</code></pre>
+<p class="para">The size 14 over the word <span class="quote">“two”</span> of
+            <code class="literal">&#60;p&#62;one two three&#60;/p&#62;</code> makes
+            <code class="literal">&#60;span size="14"&#62;two&#60;/span&#62;</code>; the
+            colour 1, 0, 0 over the same word adds its three attributes
+            to the same element; the size taken away leaves the element
+            with the colour, and the colour taken away too, the element
+            goes. Marks of one element are attributes of the same
+            elements.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"attributes"</code><span id="handles-marks-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para"><span id="handles-marks-indexterm-7" class="indexterm"></span>Attributes of a paragraph an author sets, each under the
+            name he calls it. With <code class="literal">values</code> the bar has a
+            button for every value; with <code class="literal">steps</code> it has
+            two, further in and further out.</p>
+<pre class="programlisting">
+<code>"attributes": {
+  "align": { "attribute": "align", "values": ["left", "center", "right"] },
+  "indent": { "attribute": "indent", "steps": ["1", "2", "3"] }
+}</code></pre>
+<p class="para">The attribute is set on every paragraph the selection
+            touches. A step back from the first value takes the attribute
+            away. What it does to the page is the stylesheet's affair;
+            what it may be is the DTD's, and a value the declaration does
+            not have is refused.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="handles-structure" class="section">
+<h2 class="title"><span class="label">20.4. </span>Lists, Sections, Terms, Tables</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"lists"</code><span id="handles-structure-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The lists, each the element that is the list and the
+            element that is its item, under the names
+            <code class="literal">bullets</code> and <code class="literal">numbers</code>
+            (the names the clipboard knows) or any other.</p>
+<pre class="programlisting">
+<code>"lists": {
+  "bullets": { "list": "ul", "item": "li" },
+  "numbers": { "list": "ol", "item": "li" }
+}</code></pre>
+<p class="para">Here an item <em class="emphasis">is</em> a paragraph with
+            another name: the paragraph <code class="literal">&#60;p&#62;…&#60;/p&#62;</code>
+            becomes <code class="literal">&#60;ul&#62;&#60;li&#62;…&#60;/li&#62;&#60;/ul&#62;</code>.
+            Where an item <em class="emphasis">holds</em> paragraphs, say
+            so:</p>
+<pre class="programlisting">
+<code>"lists": {
+  "bullets": { "list": "ul", "item": "item", "holds": true },
+  "numbers": { "list": "ol", "item": "item", "holds": true }
+}</code></pre>
+<p class="para">Then the paragraph keeps its name and the item comes
+            around it, and <kbd class="keycap">Tab</kbd> and
+            <kbd class="keycap">Shift</kbd>+<kbd class="keycap">Tab</kbd> move an item
+            deeper and out.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"sections"</code><span id="handles-structure-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The element that is the heading of a section, and the
+            names of the sections from the outermost in; one name for
+            sections that stand in sections of their own name; both
+            kinds as two lists.</p>
+<pre class="programlisting">
+<code>"sections": { "title": "title", "levels": ["section"] }
+"sections": { "title": "title", "levels": [["sect1", "sect2", "sect3", "sect4", "sect5"], ["section"]] }</code></pre>
+<p class="para">The section command makes the paragraph of the caret the
+            heading of a new section on the level of the section the caret
+            is in: that one ends before the paragraph, and what followed
+            the paragraph is the new section's. Where the section the
+            caret is in would be left with its heading alone, or the caret
+            is in none, the new section is made in it. The editor looks
+            at that itself and does not leave it to the document type: the
+            memo's sections may hold a title alone, and still the first
+            paragraph of the section <span class="quote">“Before the move”</span>
+            becomes a section in that section. A paragraph that holds what a
+            heading does not take cannot become one: the paragraph with
+            the <code class="code">see</code> in the memo is refused, since a
+            <code class="code">title</code> takes <code class="code">em</code>, <code class="code">code</code>
+            and text.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"entries"</code><span id="handles-structure-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">A list of terms: the list, its entry, the term, and the
+            element that holds what is said of the term.</p>
+<pre class="programlisting">
+<code>"entries": { "list": "variablelist", "entry": "varlistentry", "term": "term", "item": "listitem" }</code></pre>
+<p class="para">The roles <code class="literal">list-terms</code>,
+            <code class="literal">term</code> and <code class="literal">definition</code>
+            make this entry; the editor finds the element around a term
+            and its definition itself (<a class="xref" href="hints.html#hints-handbook-terms">Section 19.7.3</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"table"</code><span id="handles-structure-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The elements that are the table, its row and its cell,
+            and optionally the attribute that switches its
+            borders:</p>
+<pre class="programlisting">
+<code>"table": { "table": "table", "row": "row", "cell": "cell",
+           "border": { "attribute": "border", "on": "yes" } }</code></pre>
+<p class="para">A table as CALS has it is the same with more around
+            it:</p>
+<pre class="programlisting">
+<code>"table": {
+  "table": "tgroup", "row": "row", "cell": "entry",
+  "around": "informaltable", "body": "tbody",
+  "columns": "cols", "column": "colspec", "column_name": "colname",
+  "paragraphs": true
+}</code></pre>
+<p class="para"><code class="literal">around</code> is the element the table stands
+            in, <code class="literal">body</code> the element its rows stand in,
+            <code class="literal">columns</code> the attribute that counts the
+            columns, <code class="literal">column</code> the element that describes
+            one and <code class="literal">column_name</code> the attribute of that
+            which names it. <code class="literal">paragraphs</code> says that a
+            cell may hold paragraphs, which <kbd class="keycap">Enter</kbd> then
+            makes. A new table of two rows and three columns comes in
+            as (on one line in the file)</p>
+<pre class="programlisting">
+<code>&#60;informaltable&#62;&#60;tgroup cols="3"&#62;&#60;tbody&#62;
+&#60;row&#62;&#60;entry/&#62;&#60;entry/&#62;&#60;entry/&#62;&#60;/row&#62;
+&#60;row&#62;&#60;entry/&#62;&#60;entry/&#62;&#60;entry/&#62;&#60;/row&#62;
+&#60;/tbody&#62;&#60;/tgroup&#62;&#60;/informaltable&#62;</code></pre>
+<p class="para">and a column added counts <code class="literal">cols</code> up to
+            4. All of it can be said by hints: the roles of a table and
+            its parts, with <code class="code">columns</code> and <code class="code">around</code>
+            for the table and <code class="code">name</code> for a column (<a class="xref" href="hints.html#hints-handbook-table">Section 19.7.5</a>). Only
+            <code class="literal">border</code> has no hint.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="handles-whole" class="section">
+<h2 class="title"><span class="label">20.5. </span>References, and What Comes and Goes as a Whole</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"references": { "element": "see", "attribute": "to" }</code><span id="handles-whole-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The element that refers to another by its ID, and the
+            attribute that holds the ID. The bar gets its list of the
+            document's IDs, and a reference chosen there comes in with
+            that attribute. A hint with the role
+            <code class="literal">reference</code> makes this entry, taking the
+            attribute from the declaration, and names the element in
+            <code class="literal">atomic</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"asked": { "link": ["linkend"] }</code><span id="handles-whole-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Attributes an element is asked for before it comes in,
+            although its declaration does not demand them. For an element
+            that the stylesheet refuses to set without them (<a class="xref" href="stylesheet.html#stylesheet-refuses">Section 21.13</a>). The application asks for
+            them in a small card and lays the element with them in one
+            step. A hint with the role <code class="literal">link</code> fills this
+            entry with the attributes the declaration requires.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"atomic": ["see", "equation"]</code><span id="handles-whole-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para"><span id="handles-whole-indexterm-4" class="indexterm"></span><span id="handles-whole-indexterm-5" class="indexterm"></span>Elements that come and go as a whole. The user cannot
+            change what is in such an element, nor its attributes; a step
+            of the caret crosses it, a click on its text selects it,
+            <kbd class="keycap">Backspace</kbd> behind it takes it. Meant for what
+            is no text to type into: a reference, an equation, a
+            picture, a field a program fills.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"locked": ["subject"]</code><span id="handles-whole-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para"><span id="handles-whole-indexterm-7" class="indexterm"></span>Elements in which the user changes nothing. A command
+            that would is refused as protected.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"unless_shown": ["indexterm"]</code><span id="handles-whole-indexterm-8" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para"><span id="handles-whole-indexterm-9" class="indexterm"></span>Names among <code class="literal">atomic</code> that are a whole
+            only while the pages show nothing of them where they stand.
+            A stylesheet may leave an element out there, as an index
+            term is left out of the text and set in the index, and may
+            show it with a switch. The application asks the pages after
+            every setting: shown, every part of the element has its
+            place and is typed into; not shown, the element comes and
+            goes as a whole (<a class="xref" href="parameters.html#parameters-hidden">Section 15.4.1</a>). Text
+            set only in a mode, as an index sets its terms, does not
+            count as shown where the element stands. A page of your own
+            asks the same with <code class="code">whole_unless_shown(names)</code> of
+            the editor; one that does not ask has the rules it was
+            given. A hint with the role <code class="literal">meta</code> for an
+            element that can stand in a line of text names it here and
+            in <code class="literal">atomic</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">These two entries are rules of the document that the page
+      applies when it opens it, by the names of elements. A page of your
+      own can make such rules by the value of an attribute as well, and
+      it can still change what the user cannot (<a class="xref" href="host.html#host-rules">Section 25.2</a>).</p>
+</section>
+<section id="handles-spelling" class="section">
+<h2 class="title"><span class="label">20.6. </span>Spelling</h2>
+<pre class="programlisting">
+<code>"spelling": {
+  "language": ["xml:lang"],
+  "skip": ["code", "pre"],
+  "ignore": ["capitals", "mixed"]
+}</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">language</code></dt>
+<dd class="listitem"><p class="para"><span id="handles-spelling-indexterm-1" class="indexterm"></span>The attributes that say what language a part of the
+            document is in. The nearest one around a word counts.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">skip</code></dt>
+<dd class="listitem"><p class="para">Elements whose text is in no language of people and is
+            not looked at: code, the name of a file, a listing.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">ignore</code></dt>
+<dd class="listitem"><p class="para">What is no word by the way it is written:
+            <code class="literal">capitals</code> for words all in capitals,
+            <code class="literal">mixed</code> for words with a capital behind a
+            small letter.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">rest</code></dt>
+<dd class="listitem"><p class="para">The language of what says none. Without it that is the
+            language of the first dictionary.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="handles-screen" class="section">
+<h2 class="title"><span class="label">20.7. </span>For Who Reads the Screen</h2>
+<pre class="programlisting">
+<code>"roles": { "subject": { "heading": 1 }, "title": { "heading": 2 } }</code></pre>
+<p class="para"><span id="handles-screen-indexterm-1" class="indexterm"></span>What elements are that the pages do not say of themselves. The
+      editor writes the text of every page beside its picture for
+      programs that read the screen to their user, as paragraphs, lists
+      and tables; this entry tells it which elements are headings and of
+      what level. The items of the lists and the cells of the table named
+      in the handles are known without it. Two more values exist for
+      elements that are items or cells without being in
+      <code class="literal">lists</code> or <code class="literal">table</code>:
+      <code class="literal">"item"</code> and <code class="literal">"cell"</code>.</p>
+</section>
+<section id="handles-bar" class="section">
+<h2 class="title"><span class="label">20.8. </span>The Bar, and Two More Entries</h2>
+<p class="para"><span id="handles-bar-indexterm-1" class="indexterm"></span>The application has two bars and shows one of them.</p>
+<p class="para">The bar made of the <em class="emphasis">document type</em> is the
+      one the first part of this book describes: elements by their
+      names, icons for the roles. A document has it unless something says
+      otherwise.</p>
+<p class="para">The bar made of the <em class="emphasis">handles</em> names nothing
+      of the document type. Its buttons carry the names of the handles:
+      a button for every mark, a list <span class="guilabel">mark …</span> for
+      those of <code class="literal">inline</code>, the list of references,
+      <span class="guibutton">section</span> with its two arrows,
+      <span class="guibutton">term</span>, a button for every list, a button for
+      every value of an attribute of paragraphs and two for one that goes
+      in steps, and <span class="guibutton">table 2×3</span> with the tools of a
+      table. It is the bar for authors who should not have to know the
+      document type, and the one a page that embeds the editor
+      has.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"bar": "handles"</code> or <code class="literal">"bar": "elements"</code><span id="handles-bar-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Which bar the application shows. Without the entry, a
+            document with a <code class="filename">dazy.json</code> beside it gets
+            the bar of the handles and every other document the bar of
+            the document type. The memo's file says
+            <code class="literal">"elements"</code> to keep the latter.
+            <code class="literal">?bar=</code> in the address of the page goes
+            before both.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"stops": false</code>, <code class="literal">"exact": false</code><span id="handles-bar-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para"><span id="handles-bar-indexterm-4" class="indexterm"></span>The application makes its editor with both switched on:
+            the arrow keys rest between elements on their way out of a
+            paragraph, and every place in a line is its own (<a class="xref" href="caret.html#caret-places">Section 3.3</a>). A handles file can switch either
+            off for its documents, which gives the caret of an ordinary
+            word processor: it types as the character before it is, and
+            steps from paragraph to paragraph.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="handles-host" class="section">
+<h2 class="title"><span class="label">20.9. </span>Entries for a Page of Your Own</h2>
+<p class="para">Two entries are options of the editor that the application's
+      handles for DocBook do not use. They are explained with the page
+      they are meant for, in <a class="xref" href="host.html">Chapter 25</a>.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"islands": ["list", "head"]</code><span id="handles-host-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Elements that are written as texts of their own. With the
+            caret in one, the beginning and the end of the document and
+            <span class="quote">“select everything”</span> are those of the
+            island.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">"dissolving": ["field"]</code><span id="handles-host-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Elements that come and go as a whole and that
+            <kbd class="keycap">Backspace</kbd> behind them does not remove but
+            dissolves: their text stays as text.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="hints.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 19. Hints: Tips, Roles and Icons</span></a><a rel="next" class="next" href="stylesheet.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 21. What a Stylesheet Must Do</span></a></nav>
+</footer>
+</body>
+</html>

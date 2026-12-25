@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <title>DSSSL: from a document to a PDF, and to anything else — dazzle — scaly.io</title>
+    <meta name="description" content="What a DSSSL stylesheet is and what dazzle makes of it: a document typeset to PDF by three files and a command, a model transformed into SQL, a code generator measured against the C++ original, DocBook with nothing else installed.">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+    <div class="top-in">
+        <a class="logo" href="../../"><img src="../../scaly-lizard.svg" width="32" height="32" alt=""><span class="logo-text">scaly<span class="logo-tld">.io</span></span></a>
+        <nav aria-label="dazzle">
+            <a class="product" href="../">dazzle</a>
+            <a href="../dsssl/" aria-current="page">DSSSL</a>
+            <a href="../vscode/">In an editor</a>
+            <a href="../web/">In your page</a>
+            <a href="../install/">Install</a>
+            <a href="../book/">Book</a>
+            <span class="sep" aria-hidden="true"></span>
+            <a href="../../dazy/">dazy</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+<div class="container">
+    <h1>From a document to a PDF, and to anything else.</h1>
+    <p class="lead">A DSSSL stylesheet is a set of rules, one for each kind of element, written in Scheme. The engine walks the document, finds the rule for each element, and hands what the rules make to a backend. <strong>One backend sets pages. Another writes text, files and directories.</strong></p>
+
+    <section aria-labelledby="pdf">
+        <p class="section-label" id="pdf">Typesetting</p>
+        <h2>Three files and a command</h2>
+        <p>The document and the stylesheet at the head of <a href="../">the first page</a> are two files: <a href="../sample/notice.xml">notice.xml</a> and <a href="../sample/notice.dsl">notice.dsl</a>. The third says how XML is written, for a parser that reads SGML: <code>xml.dcl</code>, which the installer lays into <code>~/.dazzle</code>.</p>
+        <div class="install-cmd">
+            <code class="install-text"><span class="prompt">$ </span>dazzle -t pdf -o notice.pdf -d notice.dsl ~/.dazzle/xml.dcl notice.xml</code>
+            <button class="copy-btn" type="button" aria-label="Copy the command" data-copy="dazzle -t pdf -o notice.pdf -d notice.dsl ~/.dazzle/xml.dcl notice.xml"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+        </div>
+        <p style="margin-top:14px">A rule names an element and makes a flow object of it. What it says of the text, its characteristics, is inherited by everything the rule processes inside:</p>
+        <pre class="code"><code>(element title
+  (make paragraph
+    font-family-name: "Helvetica" font-weight: 'bold
+    font-size: 19pt line-spacing: 23pt space-after: 8pt
+    (process-children)))</code></pre>
+        <p>The PDF backend sets the pages itself and writes them with the <a href="https://github.com/rschleitzer/pdf">pdf</a> package. No TeX, no second program.</p>
+        <ul class="plain">
+            <li><strong>Pages</strong>: page sequences with headers and footers, page models with several regions, columns, page numbers that go on through a book, i, ii, iii before the text.</li>
+            <li><strong>Text</strong>: paragraphs, line fields, leaders, rules, boxes with borders and backgrounds that go on from page to page, lines kept as they are and broken with a sign where they are too long, words parted by the patterns of their language, where you lay them beside the engine.</li>
+            <li><strong>What stays together</strong>: a heading with what follows, a caption with its figure, the head of a table with its first row, orphans and widows.</li>
+            <li><strong>Tables</strong> that go on over pages with their head set again, and a row that no page holds set in parts.</li>
+            <li><strong>Footnotes</strong> at the foot of the page they are called on, parted where one page cannot hold them.</li>
+            <li><strong>Graphics</strong>: JPEG, PNG, and SVG drawn as paths of the page.</li>
+            <li><strong>Fonts</strong>: the TrueType files of your system, found by family and style, embedded with the glyphs the document uses. The text may be any Unicode the font has.</li>
+            <li><strong>In the file</strong>: links to where an element begins, named after its ID so that a link from outside can say <code>book.pdf#id</code>, and an outline of the headings.</li>
+        </ul>
+        <p class="muted">The exit code of a run that sets pages is 1 after any error: one of the document, one of the stylesheet, one of what the backend cannot set.</p>
+    </section>
+
+    <section aria-labelledby="generate">
+        <p class="section-label" id="generate">Transformation</p>
+        <h2>A model in, source code out</h2>
+        <p>The same language writes text. A model of records, in XML with a document type that says what a model may hold:</p>
+        <pre class="code"><code>&lt;model name="library"&gt;
+  &lt;record name="author"&gt;
+    &lt;doc&gt;Someone who wrote a book.&lt;/doc&gt;
+    &lt;field name="name" required="yes"/&gt;
+    &lt;field name="born" type="date"/&gt;
+  &lt;/record&gt;
+  &lt;record name="book"&gt;
+    &lt;doc&gt;One title of the library.&lt;/doc&gt;
+    &lt;field name="title" required="yes"/&gt;
+    &lt;field name="author" type="ref" to="author" required="yes"/&gt;
+    &lt;field name="pages" type="integer"/&gt;
+    &lt;field name="bought" type="date"&gt;
+      &lt;doc&gt;The day it came into the library.&lt;/doc&gt;
+    &lt;/field&gt;
+  &lt;/record&gt;
+&lt;/model&gt;</code></pre>
+        <p>The rules of a stylesheet, with the procedure that makes a column. A <code>line</code> is a few words defined at the head of the same file; <code>entity</code> is the flow object that writes a file.</p>
+        <pre class="code"><code>(define (column field)
+  (string-append
+    "  " (attribute-string "name" field) " " (sql-type field)
+    (if (required? field) " NOT NULL" "")
+    (if (attribute-string "to" field)
+        (string-append " REFERENCES " (attribute-string "to" field) "(id)")
+        "")))
+
+(element model
+  (make entity
+    system-id: (string-append (attribute-string "name") ".sql")
+    (line "-- Generated from the model \"" (attribute-string "name")
+          "\". Do not edit.")
+    (process-children)))
+
+(element record
+  (sosofo-append
+    (line)
+    (process-matching-children "doc")
+    (line "CREATE TABLE " (attribute-string "name") " (")
+    (line (join (cons "  id INTEGER PRIMARY KEY"
+                      (map column (fields (current-node))))
+                (string-append "," newline)))
+    (line ");")))</code></pre>
+        <div class="install-cmd">
+            <code class="install-text"><span class="prompt">$ </span>dazzle -t sgml -d sql.dsl xml.dcl model.xml</code>
+            <button class="copy-btn" type="button" aria-label="Copy the command" data-copy="dazzle -t sgml -d sql.dsl xml.dcl model.xml"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+        </div>
+        <p style="margin-top:14px">It writes <code>library.sql</code>:</p>
+        <pre class="code"><code>-- Generated from the model "library". Do not edit.
+
+-- Someone who wrote a book.
+CREATE TABLE author (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  born DATE
+);
+
+-- One title of the library.
+CREATE TABLE book (
+  id INTEGER PRIMARY KEY,
+  title TEXT NOT NULL,
+  author INTEGER NOT NULL REFERENCES author(id),
+  pages INTEGER,
+  bought DATE
+);</code></pre>
+        <p>This is chapter 13 of the book, <a href="../book/first-transformation.html">A First Transformation</a>, which goes on to write a C header from the same model. Part III then builds a generator in steps that are each run: what is to be generated written by hand first, as the reference; the model read off it; the files of the reference pasted in as templates and cut open where something varies, generated and compared after every cut.</p>
+
+        <h3>A tree of files</h3>
+        <p>One flow object class is dazzle's own addition to DSSSL: <code>directory</code> creates a directory and makes the files inside it relative to it, so a stylesheet lays out a whole tree of generated files.</p>
+        <pre class="code"><code>(declare-flow-object-class directory
+  "UNREGISTERED::Dazzle//Flow Object Class::directory")
+
+(make directory path: "output"
+  (make entity system-id: "file.txt"
+    (make formatting-instruction data: "content")))</code></pre>
+
+        <h3>At the size of a real generator</h3>
+        <p><a href="https://github.com/rschleitzer/fire">fire</a> is a FHIR server generated from HL7's definitions, with all 146 resource types. Two stylesheets read the same 4.7 MB model. One writes a server in Scaly, 309 files; the other a server in C#, 1459 files and 260 000 lines. Both engines write the same files, byte for byte.</p>
+        <div class="scroll">
+        <table class="plain">
+            <tr><th>Stylesheet</th><th>Engine</th><th>Wall</th><th>CPU</th><th>Memory</th></tr>
+            <tr><td>Scaly server</td><td>the C++ original</td><td class="num">6.17 s</td><td class="num">6.04 s</td><td class="num">158 MB</td></tr>
+            <tr><td></td><td>dazzle</td><td class="num">4.61 s</td><td class="num">4.12 s</td><td class="num">228 MB</td></tr>
+            <tr><td>C# server</td><td>the C++ original</td><td class="num">39.96 s</td><td class="num">39.54 s</td><td class="num">147 MB</td></tr>
+            <tr><td></td><td>dazzle</td><td class="num">4.82 s</td><td class="num">3.88 s</td><td class="num">267 MB</td></tr>
+        </table>
+        </div>
+        <p class="muted">Apple M4, the median of three runs, as the <a href="https://github.com/rschleitzer/dazzle#performance">README</a> states it. The C# stylesheet filters node lists often, which is quadratic in the original; the port flattens such a list once. Memory goes the other way: the original collects garbage, the port keeps what a run allocates until the run ends.</p>
+    </section>
+
+    <section aria-labelledby="docbook">
+        <p class="section-label" id="docbook">DocBook</p>
+        <h2>A book, with nothing else installed</h2>
+        <p>The outfit for DocBook is a directory of files that print with dazzle alone: a document type for DocBook 5.2.1, the SGML declaration for XML, and DSSSL stylesheets written for this engine, 6,800 lines where the DocBook DSSSL Stylesheets 1.79 have 21,600. It is <a href="../../dazy/docbook/#outfit">dazy's</a>, and a book keeps a copy of it beside its text.</p>
+        <pre class="code"><code>git clone https://github.com/rschleitzer/dazy.git\npython3 dazy/docbook/outfit.py mybook/docbook    <span class="c"># lays the outfit, and says how a document names it</span>\ncd mybook                                        <span class="c"># beside a book.xml of yours</span>\nSP_ENCODING=utf-8 dazzle -t pdf -o book.pdf -d docbook/dsssl/dazy.dsl docbook/xml.dcl book.xml</code></pre>
+        <p>Title pages, contents with their pages, numbered chapters and sections, cross references, footnotes at the foot of the page, tables, listings with numbered lines, MathML, a glossary, a bibliography, an index in two columns, links and an outline in the PDF. The dazzle Book and The dazy Book are set this way. The print stylesheets of 1.79 set as well: the engine is the one they were written for.</p>
+        <p class="muted">Whoever would rather type into the page than into XML: <a href="../../dazy/docbook/">a book in dazy</a> is the same files.</p>
+    </section>
+
+    <section aria-labelledby="backends">
+        <p class="section-label" id="backends">The backends</p>
+        <div class="scroll">
+        <table class="plain">
+            <tr><th>Option</th><th>What is written</th></tr>
+            <tr><td><code>-t pdf</code></td><td>pages as PDF. In this engine only; the original has no such backend.</td></tr>
+            <tr><td><code>-t sgml</code>, <code>-t sgml-raw</code></td><td>the transformation: SGML, XML, or any text, in the files the stylesheet names</td></tr>
+            <tr><td><code>-t rtf</code>, <code>-t tex</code>, <code>-t mif</code>, <code>-t html</code></td><td>the formats of the original's other backends</td></tr>
+            <tr><td><code>-t fot</code></td><td>the flow object tree: what the rules made, before any backend sets it</td></tr>
+            <tr><td><code>-t canvas</code></td><td>the pages the PDF backend sets, as a description <a href="../web/">a web page draws</a></td></tr>
+        </table>
+        </div>
+        <p class="muted">Every backend but PDF is held, in every run of the tests, against files the C++ original produced. On Windows the programs take file names as that system writes them: a batch file written for <code>openjade</code> runs <code>dazzle</code> with the same lines.</p>
+    </section>
+
+    <section aria-labelledby="learn">
+        <p class="section-label" id="learn">Learning it</p>
+        <p>The first part of <a href="../book/">The dazzle Book</a> is a tutorial that assumes no Scheme. Each chapter has exercises with their solutions, and every command it shows lies in the repository with what the engine gave.</p>
+        <p><a class="tag" href="../book/first-run.html">1 A First Run</a><a class="tag" href="../book/expressions.html">2 Expressions</a><a class="tag" href="../book/tree.html">7 The Document as a Tree</a><a class="tag" href="../book/rules.html">8 Construction Rules</a><a class="tag" href="../book/stylesheet.html">12 A Complete Stylesheet</a><a class="tag" href="../book/first-transformation.html">13 A First Transformation</a></p>
+    </section>
+</div>
+</main>
+
+<footer class="footer">
+    <a href="../../">scaly.io</a>
+    <a href="../">dazzle</a>
+    <a href="../../dazy/">dazy</a>
+    <a href="https://github.com/rschleitzer/dazzle">GitHub</a>
+    <span class="grow"></span>
+    <span>Made by Ralf Schleitzer</span>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

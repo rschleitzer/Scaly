@@ -1,0 +1,20 @@
+<!ELEMENT letter (head, p, (p|ul|ol|table)*, list?)>
+<!ATTLIST letter lang (de|en) "de" id ID #IMPLIED>
+<!ELEMENT head (#PCDATA)>
+<!ELEMENT p (#PCDATA|b|i|br)*>
+<!ATTLIST p id ID #IMPLIED role CDATA #IMPLIED align (left|center|right|justify) #IMPLIED indent (1|2|3) #IMPLIED>
+<!ELEMENT b (#PCDATA|i)*>
+<!ELEMENT i (#PCDATA|b)*>
+<!ELEMENT br EMPTY>
+<!ELEMENT ul (li+)>
+<!ELEMENT ol (li+)>
+<!ELEMENT li (#PCDATA|b|i|br)*>
+<!ATTLIST ol role CDATA #IMPLIED>
+<!ATTLIST li role CDATA #IMPLIED>
+<!ELEMENT table (row+)>
+<!ATTLIST table border (yes|no) #IMPLIED>
+<!ELEMENT row (cell+)>
+<!ELEMENT cell (#PCDATA|b|i|br)*>
+<!ELEMENT list (item+)>
+<!ELEMENT item (#PCDATA|b|i)*>
+<!ATTLIST item mark CDATA #REQUIRED>

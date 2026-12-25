@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 16. A Stylesheet of Your Own – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-docbook.html" title="Part II. Setting DocBook">
+<link rel="prev" href="parameters.html" title="Chapter 15. The Parameters of the Stylesheets">
+<link rel="next" href="html.html" title="Chapter 17. The Same Book in HTML">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-docbook.html">Part II. Setting DocBook</a></li><li><span aria-current="page">Chapter 16. A Stylesheet of Your Own</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="parameters.html" title="Chapter 15. The Parameters of the Stylesheets"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-docbook.html" title="Part II. Setting DocBook"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="html.html" title="Chapter 17. The Same Book in HTML"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="adapting" class="chapter">
+<h1 class="title"><span class="label">Chapter 16. </span>A Stylesheet of Your Own</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="adapting.html#adapting-own"><span class="label">16.1. </span>Three Things a Stylesheet Says Again</a></li>
+<li class="section"><a href="adapting.html#adapting-language"><span class="label">16.2. </span>Just Enough of the Language</a></li>
+<li class="section"><a href="adapting.html#adapting-keep"><span class="label">16.3. </span>What a Rule of Yours Must Keep</a><ol>
+<li class="section"><a href="adapting.html#adapting-keep-match"><span class="label">16.3.1. </span>Go On to the Rule Under Yours</a></li>
+<li class="section"><a href="adapting.html#adapting-keep-mode"><span class="label">16.3.2. </span>Write Your Own Lines in a Mode</a></li>
+<li class="section"><a href="adapting.html#adapting-keep-place"><span class="label">16.3.3. </span>Let Every Element Make Its Own Text</a></li>
+</ol>
+</li>
+<li class="section"><a href="adapting.html#adapting-pages"><span class="label">16.4. </span>Writing It Beside the Pages</a><ol>
+<li class="section"><a href="adapting.html#adapting-pages-panel"><span class="label">16.4.1. </span>The Panel</a></li>
+<li class="section"><a href="adapting.html#adapting-pages-follow"><span class="label">16.4.2. </span>The Pages Follow</a></li>
+<li class="section"><a href="adapting.html#adapting-pages-rules"><span class="label">16.4.3. </span>From the Page to the Rule, and Back</a></li>
+<li class="section"><a href="adapting.html#adapting-pages-save"><span class="label">16.4.4. </span>Saving</a></li>
+</ol>
+</li>
+<li class="section"><a href="adapting.html#adapting-refuses"><span class="label">16.5. </span>When a Stylesheet Does Not Set a Document</a></li>
+<li class="section"><a href="adapting.html#adapting-book"><span class="label">16.6. </span>A Small Example: The Stylesheet of This Book</a></li>
+<li class="section"><a href="adapting.html#adapting-others"><span class="label">16.7. </span>Two Larger Examples</a></li>
+<li class="section"><a href="adapting.html#adapting-not"><span class="label">16.8. </span>What Is Not There</a></li>
+</ol>
+</nav>
+<p class="para"><span id="adapting-indexterm-1" class="indexterm"></span>Where a parameter does not reach, the stylesheets are adapted: a
+    small stylesheet of your own is laid over the dazy stylesheets for
+    DocBook and says again what it wants otherwise. It can say three
+    kinds of things again: a parameter, a procedure of the stylesheets,
+    and the rule of an element. This chapter shows each on the harbour
+    guide of the chapter before, with as much of the stylesheet language
+    as the examples need, says what a rule of yours must keep so that its
+    pages can still be edited, and then shows where such a stylesheet is
+    best written: in the application, beside the pages it makes. All of
+    it is about the printed pages. A stylesheet over the HTML side of
+    the outfit is written the same way and has a section of its own
+    (<a class="xref" href="html.html#html-own">Section 17.7</a>).</p>
+<p class="para">The outputs printed here are what the examples under
+    <code class="filename">book/examples/15-adapting</code> gave when they were
+    last run, a line that is longer than the page is wide continued in
+    the next, further in.</p>
+<section id="adapting-own" class="section">
+<h2 class="title"><span class="label">16.1. </span>Three Things a Stylesheet Says Again</h2>
+<p class="para"><span id="adapting-own-indexterm-1" class="indexterm"></span><span id="adapting-own-indexterm-2" class="indexterm"></span>This is <code class="filename">own.dsl</code>. It lies beside
+      <code class="filename">guide.xml</code> and is the stylesheet of the
+      directory (<a class="xref" href="parameters.html#parameters-where">Section 15.2</a>):</p>
+<pre class="programlisting">
+<code>&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" [
+&#60;!ENTITY dazy.dsl SYSTEM "docbook/dsssl/dazy.dsl" CDATA DSSSL&#62;
+]&#62;
+&#60;style-sheet&#62;
+&#60;style-specification use="dazy"&#62;
+&#60;style-specification-body&#62;
+
+;; ---- parameters
+
+(define %paper-type% "A5")
+(define %bf-size% 10pt)
+
+;; ---- a procedure of the stylesheets, defined again
+
+;; The word over a note: with a colon behind it.
+(define (admonition-word nd)
+  (make paragraph
+    font-family-name: %admon-font-family%
+    font-weight: 'bold
+    font-size: (* %bf-size% %smaller-size-factor%)
+    keep-with-next?: #t
+    (literal (element-word nd) ":")))
+
+;; ---- rules
+
+;; A command in the typewriter face, bold.
+(element command (mono-bold))
+
+;; A sidebar that is an entry of the harbour's log (role="log"): stood
+;; in, under a line that says so. Any other sidebar is set by the rule
+;; under this one.
+(element sidebar
+  (if (equal? (attr "role") "log")
+      (make display-group
+        space-before: %block-sep%
+        space-after: %block-sep%
+        start-indent: (+ (inherited-start-indent) 2em)
+        (with-mode log-line (process-node-list (current-node)))
+        (process-children))
+      (next-match)))
+
+;; The line is one the stylesheet writes: made in a mode, so that the
+;; sidebar, which holds paragraphs, is not a paragraph itself.
+(mode log-line
+  (default
+    (make paragraph
+      font-family-name: %title-font-family%
+      font-size: (* %bf-size% 0.8)
+      keep-with-next?: #t
+      (literal "FROM THE LOG"))))
+
+&#60;/style-specification-body&#62;
+&#60;/style-specification&#62;
+&#60;external-specification id="dazy" document="dazy.dsl"&#62;
+&#60;/style-sheet&#62;</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Parameters</dt>
+<dd class="listitem"><p class="para">The paper and the size of the text, defined again as in
+            the chapter before.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A procedure of the stylesheets</dt>
+<dd class="listitem"><p class="para">The dazy stylesheets are written as many small
+            procedures, each making one thing, and their files say of
+            each what it makes. <code class="code">admonition-word</code> makes the
+            line over a note that has no title: the word
+            <span class="quote">“Note”</span>. A stylesheet that defines a procedure of
+            that name has it called in the place of the original, by the
+            rules that are already there. Here the line gets a colon. The
+            definition is written after the one in
+            <code class="filename">docbook/dsssl/blocks.dsl</code>, shortened, with the
+            colon added.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Rules</dt>
+<dd class="listitem"><p class="para"><code class="code">(element command (mono-bold))</code> is a whole
+            rule: the element, and what is made of it. What is made is
+            again a procedure of the stylesheets. For text in a line they
+            have <code class="code">plain</code>, <code class="code">italic</code>,
+            <code class="code">bold</code>, <code class="code">mono</code>,
+            <code class="code">mono-italic</code>, <code class="code">mono-bold</code> and
+            <code class="code">gui</code>, and a rule that uses one of them has
+            everything a rule for such an element needs, the link around
+            it included where the element refers to something.</p>
+<p class="para"><span id="adapting-own-indexterm-3" class="indexterm"></span><span id="adapting-own-indexterm-4" class="indexterm"></span>The rule for <code class="code">sidebar</code> is written out. It
+            looks at an attribute: a sidebar with
+            <code class="code">role="log"</code> is stood in under a line of its own,
+            and for any other one <code class="code">(next-match)</code> hands the
+            element on to the rule under this one, which is the
+            stylesheets' own. A rule that is meant for some of the
+            elements of a name should always end that way.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Set with it, the guide's section reads as follows; each line
+      with its faces and sizes, how far it stands from the left edge,
+      and whether its text is the document's or was written by the
+      stylesheet:</p>
+<pre class="screen">
+set by own.dsl: status 0, 3 pages
+the paper: 148 x 210 mm
+"A table is read with tides:" -- Times-Roman 10 pt, Courier-Bold 9 pt, 25 mm
+    from the left edge, the document's
+"Note:" -- Helvetica-Bold 9 pt, 30.6 mm from the left edge, the stylesheet's
+"The west port falls dry at low water." -- Times-Roman 10 pt, 30.6 mm from the
+    left edge, the document's
+"FROM THE LOG" -- Helvetica 8 pt, 32.1 mm from the left edge, the stylesheet's
+"12 March: high water at 06:12, low water at 12:31." -- Times-Roman 10 pt,
+    32.1 mm from the left edge, the document's
+"The east port is closed in winter." -- Times-Roman 9 pt, 27.8 mm from the
+    left edge, the document's</pre>
+<p class="para">The command is in the typewriter face now, the note has its
+      colon, the entry of the log stands in under its line, and the
+      second sidebar is as it was, smaller and less far in.</p>
+</section>
+<section id="adapting-language" class="section">
+<h2 class="title"><span class="label">16.2. </span>Just Enough of the Language</h2>
+<p class="para"><span id="adapting-language-indexterm-1" class="indexterm"></span>The stylesheets are written in DSSSL, whose expressions are
+      those of the programming language Scheme: everything is a pair of
+      parentheses with what is done first and what it is done to behind
+      it. The book that comes with the engine, The dazzle Book, teaches
+      the language from the beginning. To read and change a rule, this
+      much is enough:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Written</th>
+<th class="entry" scope="col">Means</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="code">(define %name% 12pt)</code></td>
+<td class="entry">a name for a value; the percent signs are a habit for
+              parameters and nothing more</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">(define (name nd) …)</code></td>
+<td class="entry">a procedure, here with one argument</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">(element name …)</code></td>
+<td class="entry">the rule for the elements of that name</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">(element (note para) …)</code></td>
+<td class="entry">the rule for a <code class="code">para</code> directly in a
+              <code class="code">note</code>; it goes before a rule for any
+              <code class="code">para</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">(make paragraph … )</code></td>
+<td class="entry">a paragraph on the page; <code class="code">sequence</code> is a
+              piece of a line, <code class="code">display-group</code> a group of
+              paragraphs</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">font-size: 9pt</code></td>
+<td class="entry">inside a <code class="code">make</code>: how what is made looks.
+              The name ends in a colon, the value follows</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">(process-children)</code></td>
+<td class="entry">at this place, what the element holds, each by its
+              own rule</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">(literal "Note")</code></td>
+<td class="entry">a text the stylesheet writes</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">(attr "role")</code></td>
+<td class="entry">the value of an attribute of the element, or
+              <code class="code">#f</code> where it has none (a procedure of the dazy
+              stylesheets)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">(if a b c)</code></td>
+<td class="entry"><code class="code">b</code> where <code class="code">a</code> holds, else
+              <code class="code">c</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">(next-match)</code></td>
+<td class="entry">what the next rule for this element makes: the one
+              this rule stands over</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">(mode name …)</code>,
+              <code class="code">(with-mode name …)</code></td>
+<td class="entry">rules that hold only where they are asked for, and
+              the asking</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="adapting-language-indexterm-2" class="indexterm"></span>The file itself is read as SGML, and that has three
+      consequences for what you type between the parentheses, tried here
+      on the small book of <a class="xref" href="pages.html">Chapter 14</a>:</p>
+<pre class="screen">
+a string that holds "&#60;/b&#62;": not set -- over.dsl:8:31:E: end tag for element
+    "B" which is not open
+a string that holds "&#38;b;": not set -- over.dsl:8:29:W: cannot generate system
+    identifier for general entity "b"
+the less-than sign and the ampersand by their numbers: "&#60;/b&#62; &#38;b; Its
+    paragraph."</pre>
+<p class="para">A less-than sign before a letter, a slash, an exclamation mark
+      or a question mark is the beginning of markup, in a string too,
+      and so is an ampersand before a letter. Write the two by their
+      numbers, <code class="code">\U-003C;</code> and <code class="code">\U-0026;</code>, as the
+      last line does. Any other character can be written by its number
+      in the same way, and the dazy stylesheets keep their own files to
+      ASCII by doing so.</p>
+</section>
+<section id="adapting-keep" class="section">
+<h2 class="title"><span class="label">16.3. </span>What a Rule of Yours Must Keep</h2>
+<p class="para"><span id="ix.keep" class="indexterm"></span>The dazy stylesheets are written for a page that is edited, and
+      a stylesheet over them can lose that for the elements it sets
+      itself. <a class="xref" href="stylesheet.html">Chapter 21</a> says in full what the editor
+      reads from a page; for a rule laid over these stylesheets it comes
+      down to three habits.</p>
+<section id="adapting-keep-match" class="section">
+<h3 class="title"><span class="label">16.3.1. </span>Go On to the Rule Under Yours</h3>
+<p class="para"><span id="adapting-keep-match-indexterm-1" class="indexterm"></span>The rules of the stylesheets do more than is seen at first.
+        The number of a list item is made by the rule of the item's first
+        paragraph, so that the paragraph has its place behind the number
+        while it is still empty. A rule of your own for every
+        <code class="code">para</code> that only makes a paragraph takes the numbers
+        away:</p>
+<pre class="screen">
+the stylesheets as they are: "1. First of two.", "2. Second of two."
+a rule of one's own for every paragraph: "First of two.", "Second of two."
+the same for one role, any other paragraph left to the rule under it: "1.
+    First of two.", "2. Second of two."</pre>
+<p class="para">The third line is the rule written as the sidebar's above:
+        it sets the paragraphs it is meant for and ends in
+        <code class="code">(next-match)</code>.</p>
+</section>
+<section id="adapting-keep-mode" class="section">
+<h3 class="title"><span class="label">16.3.2. </span>Write Your Own Lines in a Mode</h3>
+<p class="para"><span id="adapting-keep-mode-indexterm-1" class="indexterm"></span>An element is a paragraph to the editor where a rule made a
+        paragraph for it (<a class="xref" href="stylesheet.html#stylesheet-paragraphs">Section 21.7</a>). The
+        sidebar holds paragraphs and must not become one itself. So
+        the line <span class="quote">“FROM THE LOG”</span> is not made by
+        <code class="code">(make paragraph …)</code> in the rule of the sidebar. The
+        rule processes the sidebar once more in a mode,
+        <code class="code">log-line</code>, and the one rule of that mode makes the
+        line. The pages tell the difference. These are the elements of
+        the guide's last section that the pages name as paragraphs, first
+        with <code class="filename">own.dsl</code> as it is and then with the line
+        made in the sidebar's own rule:</p>
+<pre class="screen">
+the paragraphs of the section, as the pages name them: title para
+    programlisting para para para para
+with the line made in the rule of the sidebar itself: title para
+    programlisting para sidebar para para para</pre>
+<p class="para">The stylesheets do this for every line they write
+        themselves, with a mode for each kind of line, and
+        <code class="filename">scaly.dsl</code> and
+        <code class="filename">standard.dsl</code> beside them do it for
+        theirs.</p>
+</section>
+<section id="adapting-keep-place" class="section">
+<h3 class="title"><span class="label">16.3.3. </span>Let Every Element Make Its Own Text</h3>
+<p class="para">The rule for the sidebar makes a group and leaves the
+        paragraphs in it to their own rule,
+        <code class="code">(process-children)</code>. That is why the entry of the
+        log is edited as any paragraph is. A click on the line the
+        stylesheet wrote goes to the nearest text of the document; the
+        <kbd class="keycap">Enter</kbd> key behind the entry makes a second
+        paragraph in the sidebar, which has its place on the page before
+        anything is typed into it:</p>
+<pre class="screen">
+a click on "FROM THE LOG": the caret is in book &#62; chapter &#62; section &#62; note &#62;
+    para
+Enter behind the entry: book &#62; chapter &#62; section &#62; sidebar &#62; para | a place on
+    the page
+typed: &#60;sidebar role="log"&#62;&#60;para&#62;12 March: high water at 06:12, low water at
+    12:31.&#60;/para&#62;&#60;para&#62;13 March: fog.&#60;/para&#62;&#60;/sidebar&#62;
+valid: true</pre>
+<p class="para">A rule that takes the text of its element itself and writes
+        it out as one string shows the same page, and the text on it is
+        then the stylesheet's, not the document's:<span id="adapting-keep-place-indexterm-1" class="indexterm"></span></p>
+<pre class="screen">
+a paragraph written out as one string: "Its paragraph." is the stylesheet's; a
+    click on it puts the caret into book &#62; chapter &#62; title</pre>
+</section>
+</section>
+<section id="adapting-pages" class="section">
+<h2 class="title"><span class="label">16.4. </span>Writing It Beside the Pages</h2>
+<p class="para"><span id="adapting-pages-indexterm-1" class="indexterm"></span>A stylesheet can be written in any text editor: the application
+      notices a file that changed in the directory and sets the document
+      again (<a class="xref" href="files.html#files-outside">Section 10.4</a>). It is written better in
+      the application itself. The button <span class="guibutton">stylesheet</span>
+      in the first row of the window shows the stylesheet that sets the
+      open document beside its pages, the pages made smaller to fit, and
+      it is edited there with what an editor for programs offers and one
+      thing none of them has: the document. What you type into a rule is
+      what the pages are set with a moment later.</p>
+<p class="para"><span id="adapting-pages-indexterm-2" class="indexterm"></span>The button is there when the application was built with the
+      engine's language server for DSSSL (<a class="xref" href="program.html#program-build">Section C.2</a>).</p>
+<section id="adapting-pages-panel" class="section">
+<h3 class="title"><span class="label">16.4.1. </span>The Panel</h3>
+<p class="para"><span id="adapting-pages-panel-indexterm-1" class="indexterm"></span>Over the text stands a row with a list of files, an arrow
+        back, an outline, <span class="guibutton">save</span> and
+        <span class="guibutton">on the pages</span>; under the row a line in
+        which the panel says what it did; under the text, when there is
+        something to list, the problems of the stylesheet and the rules
+        for an element.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The files</dt>
+<dd class="listitem"><p class="para">The list holds every file the stylesheet is made of:
+              the main file first, then the files it takes in and the
+              stylesheets it uses. For <code class="filename">own.dsl</code> that
+              is itself and the files of the dazy stylesheets, so a rule
+              of theirs is one choice away. A file with changes that are
+              not saved has a dot before its name.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The text</dt>
+<dd class="listitem"><p class="para">Each kind of thing has its colour: comments, strings
+              and numbers, the forms of the language, the classes of
+              what is made, the names of characteristics, the names of
+              elements, what the stylesheet defines and what the engine
+              has. A name is heavier where it is defined. Typing,
+              selecting, the clipboard and the keys of your system work
+              as in any text field. <kbd class="keycap">Enter</kbd> begins a
+              line where the language would have it begin, and
+              <kbd class="keycap">Tab</kbd> sets the lines selected to their
+              depth. Undo and redo are the stylesheet's own, for each
+              file by itself, and separate from those of the
+              document.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">What can stand here</dt>
+<dd class="listitem"><p class="para">While a name is typed, and with
+              <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">Space</kbd>, a list
+              offers what can stand at the caret: behind
+              <code class="code">(element </code> the elements of the document type
+              of the open document, behind <code class="code">(make </code> the
+              classes, behind a class its characteristics, anywhere the
+              names the stylesheet and the engine define. The arrows
+              choose, <kbd class="keycap">Enter</kbd> or <kbd class="keycap">Tab</kbd>
+              takes. A line over the text shows the call the caret is
+              in, with the argument being written in bold.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Where a name comes from</dt>
+<dd class="listitem"><p class="para"><kbd class="keycap">F12</kbd>, or a click with the command key,
+              goes to where the name at the caret is defined, in
+              whatever file, and <kbd class="keycap">Alt</kbd>+<kbd class="keycap">←</kbd>
+              or the arrow button goes back.
+              <kbd class="keycap">Shift</kbd>+<kbd class="keycap">F12</kbd> lists every
+              place the name stands at. The pointer resting on a name
+              says what it is. <kbd class="keycap">F2</kbd> gives the name
+              another name in every file of the stylesheet, and refuses
+              with the reason where that would change what a name
+              means. The outline lists what the file defines and its
+              rules, the rules of a mode under their mode.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Finding</dt>
+<dd class="listitem"><p class="para"><span id="adapting-pages-panel-indexterm-2" class="indexterm"></span>The command key with <kbd class="keycap">F</kbd>, the keys in
+              the stylesheet, opens the panel's own bar and finds a text
+              in the file shown: every place is marked and counted,
+              <kbd class="keycap">Enter</kbd> goes to the next, with
+              <kbd class="keycap">Shift</kbd> to the one before. The bar replaces
+              too, a place at a time or all of the file as one step to
+              take back; it takes a pattern where that is switched on;
+              and <span class="guibutton">in all files</span> lists the places in
+              every file of the stylesheet, to go from and to replace
+              in.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Putting right</dt>
+<dd class="listitem"><p class="para">Where the language server has a fix for a problem, the
+              line of the problem says <span class="guilabel">fix</span> behind
+              its end, and so does its row in the list under the text. A
+              click there, or the command key with a full stop and
+              <kbd class="keycap">Enter</kbd>, puts it right. A fix is one step
+              to take back.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Folding</dt>
+<dd class="listitem"><p class="para">A mark before the first line of a rule, a definition,
+              a mode or a block of comment lines folds what follows that
+              line away and brings it back; the line says how many lines
+              are away. <span class="guibutton">fold rules</span> folds every
+              rule of the file to its first line. A jump into what is
+              folded brings it back.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="adapting-pages-panel-indexterm-3" class="indexterm"></span>The buttons <span class="guibutton">undo</span> and
+        <span class="guibutton">redo</span> of the window are of whoever has the
+        keys, the document or the stylesheet, and say whose they
+        are.</p>
+<p class="para">What the panel knows of the guide's stylesheet, asked
+        without a screen:</p>
+<pre class="screen">
+the files of the specification: the first own.dsl, docbook/dsssl/dazy.dsl,
+    docbook/dsssl/param.dsl; more than twenty (true), all but the first under
+    docbook/dsssl/ (true)
+errors and warnings in them: 0
+behind "(element ": the elements of the document type, among them sidebar,
+    command
+behind "(define %show-": %show-annotations% %show-comments% %show-indexterms%
+    %show-ulinks%
+"%bf-sise%" defined: 0 errors; the server says "nothing in this specification
+    uses this definition"
+the pointer on mono-bold: "(define (mono-bold) ...)"
+mono-bold is defined in docbook/dsssl/inlines.dsl
+element-word is defined in docbook/dsssl/text.dsl</pre>
+<p class="para">The fifth line is the answer to a parameter written wrong
+        (<a class="xref" href="parameters.html#parameters-where">Section 15.2</a>): no error, since defining a
+        name of one's own is allowed, but a hint under the name that
+        nothing uses it.</p>
+</section>
+<section id="adapting-pages-follow" class="section">
+<h3 class="title"><span class="label">16.4.2. </span>The Pages Follow</h3>
+<p class="para"><span id="adapting-pages-follow-indexterm-1" class="indexterm"></span>When your hand has rested for a little less than a second,
+        the document is set again with the stylesheet as it stands, and
+        the line under the buttons says so with the time it took. Change
+        <code class="code">(mono-bold)</code> to <code class="code">(mono)</code> in
+        <code class="filename">own.dsl</code>:</p>
+<pre class="screen">
+the command on the page: Courier-Bold 9 pt; settings so far: 1
+"(mono-bold)" typed over with "(mono)": the document is set again (own.dsl);
+    the command on the page: Courier 9 pt; settings: 2</pre>
+<p class="para">Nothing was saved for that. The pages show the stylesheet as
+        it is typed; the file in the directory changes when you save
+        it.</p>
+<p class="para"><span id="adapting-pages-follow-indexterm-2" class="indexterm"></span>A mistake is caught at one of two places. Most are found by
+        the language server while you type: a name nothing defines, a
+        parenthesis too few. The place is marked in the text, the
+        problem stands in the list under the text with its file and
+        line, the line under the buttons names it, and the engine is
+        not asked at all:</p>
+<pre class="screen">
+"(mono-bolt)": 1 error -- own.dsl:27 "\"mono-bolt\" is not defined: no file of
+    this specification defines it, and the engine has no procedure of this
+    name" at "mono-bolt"
+the engine is not asked; the command on the page: Courier 9 pt; settings: 2</pre>
+<p class="para">A few only the engine can judge, a value of the wrong kind
+        for a characteristic among them. Then the engine does not set
+        the document with the stylesheet, and the pages stay as they
+        are. Its message stands at its place in the text and first in
+        the list, and the line says that the pages are those of the
+        stylesheet the engine last took. The document is edited
+        meanwhile as before:</p>
+<pre class="screen">
+font-size: "small": the server finds 0 errors
+the engine does not set the document with it: own.dsl:48 "invalid value for
+    \"font-size\" characteristic"
+the pages are as they were
+typed into the note meanwhile: The west port falls dry quite at low water.
+put right: set again; "FROM THE LOG" in 7 pt; errors: 0</pre>
+</section>
+<section id="adapting-pages-rules" class="section">
+<h3 class="title"><span class="label">16.4.3. </span>From the Page to the Rule, and Back</h3>
+<p class="para"><span id="adapting-pages-rules-indexterm-1" class="indexterm"></span>Two buttons connect the two halves of the window, and both
+        say what the engine did, not what a reader of the stylesheet
+        would expect it to do.</p>
+<p class="para"><span class="guibutton">its rules</span>, in the first row of the
+        window, says which rule set the element the caret is in where
+        it stands on its page, and shows that rule in the text: the
+        file, at the line. Under it stand, line by line, the rules it
+        was come to from, the rule of what the element is in and so on
+        up to the root, and where a rule asked for a mode, the mode.
+        Behind those the list has the rules that
+        <em class="emphasis">can</em> be for the element, the ones whose
+        pattern it meets where it stands. The same list is an entry in
+        the menu of a misspelled word (<a class="xref" href="find-spell.html#spell-menu">Section 9.3.4</a>).
+        Asked without a screen, for the command of the guide:</p>
+<pre class="screen">
+the command -- what set this command on its page, and from which rule that was
+    come to -- then the 2 rules that can be for it here:
+  its text set by: own.dsl:27: the rule of command
+    &#60;- from docbook/dsssl/blocks.dsl: the rule of para
+      &#60;- from docbook/dsssl/sections.dsl: the rule of section
+        &#60;- from docbook/dsssl/book.dsl: the rule of chapter
+          &#60;- from docbook/dsssl/book.dsl: the rule of book
+            &#60;- from docbook/dsssl/pages.dsl: the rule of root
+  can be: own.dsl:27: (element command (mono-bold))
+  can be: docbook/dsssl/inlines.dsl: (element command (bold))</pre>
+<p class="para">The text of the command was set by the rule of
+        <code class="filename">own.dsl</code>, come to from the rule of the
+        paragraph it stands in. For an element that makes a paragraph
+        the first line says <span class="quote">“set by”</span>. Here are the two
+        paragraphs in the sidebars of the guide:</p>
+<pre class="screen">
+the entry of the log -- what set this para on its page, and from which rule
+    that was come to -- then the rule that can be for it here:
+  set by: docbook/dsssl/blocks.dsl: the rule of para
+    &#60;- from own.dsl:32: the rule of sidebar
+      &#60;- from docbook/dsssl/sections.dsl: the rule of section
+        &#60;- from docbook/dsssl/book.dsl: the rule of chapter
+          &#60;- from docbook/dsssl/book.dsl: the rule of book
+            &#60;- from docbook/dsssl/pages.dsl: the rule of root
+  can be: docbook/dsssl/blocks.dsl: (element para (text-paragraph))
+the paragraph of the other sidebar -- what set this para on its page, and from
+    which rule that was come to -- then the rule that can be for it here:
+  set by: docbook/dsssl/blocks.dsl: the rule of para
+    &#60;- from docbook/dsssl/blocks.dsl: the rule of sidebar
+      &#60;- from own.dsl:32: the rule of sidebar
+        &#60;- from docbook/dsssl/sections.dsl: the rule of section
+          &#60;- from docbook/dsssl/book.dsl: the rule of chapter
+            &#60;- from docbook/dsssl/book.dsl: the rule of book
+              &#60;- from docbook/dsssl/pages.dsl: the rule of root
+  can be: docbook/dsssl/blocks.dsl: (element para (text-paragraph))</pre>
+<p class="para">Both are set by the stylesheets' rule for
+        <code class="code">para</code>. What differs is the way there, and it shows
+        what <code class="code">(next-match)</code> does: the entry of the log was
+        come to from the rule of <code class="filename">own.dsl</code> alone,
+        which sets a sidebar with <code class="code">role="log"</code> itself; for
+        the other sidebar that rule handed on to the stylesheets' own,
+        and both are in the chain. When a page is not what you meant,
+        this list is where to look first: it names the rule to change,
+        and it shows a rule of yours that was never come to.</p>
+<p class="para">The list does not guess. A title in a section is set by a
+        rule of a mode, the cell of a table that has no rule of its own
+        by the rule of its row, and the list says so; where no rule
+        matched and what the element holds was processed, it says
+        <span class="quote">“no rule”</span>.</p>
+<p class="para"><span class="guibutton">on the pages</span>, in the panel, goes the
+        other way. It marks on the pages what the rule at the caret
+        really set: the lines of the paragraphs it made, and where it
+        set text in a line of another rule's paragraph, that text. The
+        first is brought into sight, the line of the panel says how
+        many parts of how many pages are marked, and the button again
+        takes the marks away. Asked of the two rules of
+        <code class="filename">own.dsl</code>:</p>
+<pre class="screen">
+what the rule of command in own.dsl set: 1 part of the pages, of 1 element;
+    taken for 1
+what the rule of sidebar in own.dsl set: 0 parts of the pages, of 0 elements;
+    taken for 2</pre>
+<p class="para">The rule of <code class="code">command</code> set one piece of a line.
+        The rule of <code class="code">sidebar</code> set no line itself: it makes a
+        group, and what stands in it was set by the rules of the
+        paragraphs. The panel then says that the rule <span class="quote">“set no line
+        of the pages itself: it was taken for 2 elements”</span>. A rule
+        that can match and was never used set nothing, and is said so.
+        The marks follow the pages after a key, a change of the
+        document, or the stylesheet set again.</p>
+<p class="para">An engine that does not say which rule set what, one built
+        before this was in it, leaves both buttons with less:
+        <span class="guibutton">its rules</span> lists the rules that can be
+        for the element, and <span class="guibutton">on the pages</span> marks
+        every element the rule can be for.</p>
+</section>
+<section id="adapting-pages-save" class="section">
+<h3 class="title"><span class="label">16.4.4. </span>Saving</h3>
+<p class="para"><span id="adapting-pages-save-indexterm-1" class="indexterm"></span><span id="adapting-pages-save-indexterm-2" class="indexterm"></span>The stylesheet is saved by the <span class="guibutton">save</span>
+        button of the panel, which counts the changed files, and by the
+        command key with <kbd class="keycap">S</kbd> while the keys are in the
+        stylesheet. Every changed file is written as the text it is,
+        with the line ends it had:</p>
+<pre class="screen">
+changed and not saved: own.dsl
+saved: own.dsl; the file in the directory says "(element command (mono))":
+    true; changed and not saved: 0</pre>
+<p class="para">A file that another hand wrote since it was read is not
+        written over. The panel says so, the text stays as it is here,
+        and two buttons decide: <span class="guibutton">take what lies
+        there</span> or <span class="guibutton">write over it</span>. A
+        file another hand wrote that is not changed here is taken in,
+        and the pages are set with it. A file that is not UTF-8, or
+        whose lines end in more than one way, is shown and cannot be
+        changed. Leaving the page with a changed stylesheet asks first,
+        as with a changed document.</p>
+<p class="para">The PDF is written with the stylesheet the pages were last
+        set with, saved or not.</p>
+</section>
+</section>
+<section id="adapting-refuses" class="section">
+<h2 class="title"><span class="label">16.5. </span>When a Stylesheet Does Not Set a Document</h2>
+<p class="para"><span id="adapting-refuses-indexterm-1" class="indexterm"></span>That is another matter than a mistake in the stylesheet. A
+      stylesheet without any mistake can stop at a document the document
+      type takes, and the editor then takes the command back that led
+      there (<a class="xref" href="pages.html#pages-refused">Section 14.7</a>). The dazy stylesheets are
+      written and tested not to do that: a reference to nothing is set
+      as <span class="quote">“???”</span>, a picture without a file as nothing, and an
+      element without a rule of its own goes to a rule for all the rest.
+      A rule of yours keeps this up when it does not insist on what a
+      document may lack: ask for an attribute with
+      <code class="code">(attr "role")</code> and compare, as the sidebar's rule
+      does, and never assume that a child, a title or a target is
+      there.</p>
+</section>
+<section id="adapting-book" class="section">
+<h2 class="title"><span class="label">16.6. </span>A Small Example: The Stylesheet of This Book</h2>
+<p class="para"><span id="adapting-book-indexterm-1" class="indexterm"></span>This book is set with a stylesheet of its own,
+      <code class="filename">style/dazy-book.dsl</code> in its directory. It is
+      all three things in a few lines: two parameters, two procedures
+      of the stylesheets said again, and a rule.</p>
+<pre class="programlisting">
+<code>&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" [
+&#60;!ENTITY dazy.dsl SYSTEM "../docbook/dsssl/dazy.dsl" CDATA DSSSL&#62;
+]&#62;
+&#60;!--
+    dazy-book.dsl: the stylesheet The dazy Book is set with, a stylesheet
+    over the dazy stylesheets for DocBook. It says again the few things
+    this book wants otherwise, and nothing else.
+--&#62;
+&#60;style-sheet&#62;
+&#60;style-specification use="dazy"&#62;
+&#60;style-specification-body&#62;
+
+;; The contents name chapters and their sections, not what is in those:
+;; the book has some three hundred sections.
+(define %toc-section-depth% 1)
+
+;; The front of the title page says what kind of book this is, the back
+;; what it is about; both lists in the order they are written here.
+(define %titlepage-in-info-order% #f)
+(define (book-titlepage-recto-elements)
+  '("title" "subtitle" "releaseinfo"))
+(define (book-titlepage-verso-elements)
+  '("title" "abstract"))
+
+;; A key is set as keys are lettered: upright, heavy, in the face of the
+;; headings, a little smaller than the text around it. The rule makes a
+;; sequence of its own and processes its children, so the caret in a
+;; keycap has its shape and its place like in any other element.
+(element keycap
+  (make sequence
+    font-family-name: %title-font-family%
+    font-weight: 'bold
+    font-posture: 'upright
+    font-size: (* (inherited-font-size) %smaller-size-factor%)
+    (process-children)))
+
+&#60;/style-specification-body&#62;
+&#60;/style-specification&#62;
+&#60;external-specification id="dazy" document="dazy.dsl"&#62;
+&#60;/style-sheet&#62;</code></pre>
+<p class="para"><span id="adapting-book-indexterm-2" class="indexterm"></span>The two lists are how a title page is put together: what an
+      <code class="code">info</code> holds is set on the front or on the back as the
+      lists name it, and with <code class="code">%titlepage-in-info-order%</code>
+      off, in their order. The keys you read in this book, <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">B</kbd>,
+      are set by the last rule.</p>
+<p class="para">A stylesheet of your own lies beside the document, as the
+      script that lays the outfit says. This one lies in a directory of
+      its own and names the main file by the path from there, because
+      of a trap worth knowing:</p>
+<pre class="screen">
+a stylesheet beside a catalog that names the declaration for XML: not set --
+    unknown declaration type "element"
+the same stylesheet in a directory of its own, style/: set, 4 pages
+a stylesheet beside a catalog that names no declaration: set</pre>
+<p class="para"><span id="adapting-book-indexterm-3" class="indexterm"></span><span id="adapting-book-indexterm-4" class="indexterm"></span>The engine reads every file with the catalogue it finds
+      beside that file, the file named <code class="filename">catalog</code> in
+      the same directory. A catalogue that names an SGML declaration
+      (<code class="literal">SGMLDECL</code>) makes it the declaration of
+      whatever is read beside it, of a stylesheet too, and a stylesheet
+      read as XML fails at its first line. The outfit's own catalogue
+      names the document type and no declaration for that reason; the
+      declaration is given to the engine as a file, before the
+      document. So the rule is: no <code class="literal">SGMLDECL</code> in a
+      catalogue that lies beside a stylesheet. A book that has a
+      catalogue of its own for other things leaves the declaration out
+      of it, or keeps its stylesheets one directory away.</p>
+<p class="para">This book does the second. Its directory is also where the
+      DocBook DSSSL Stylesheets 1.79 are laid for the two examples that
+      are held against them (<a class="xref" href="pages.html#pages-others">Section 14.9</a>), and they
+      come with a catalogue at the top of the directory that names the
+      declaration they are read with.</p>
+</section>
+<section id="adapting-others" class="section">
+<h2 class="title"><span class="label">16.7. </span>Two Larger Examples</h2>
+<p class="para"><span id="adapting-others-indexterm-1" class="indexterm"></span>Two stylesheets over the main one come with the dazy
+      stylesheets, in <code class="filename">docbook/dsssl/</code> of every copy,
+      and are meant to be read:
+      <code class="filename">scaly.dsl</code>, the look of a book about a
+      programming language, and <code class="filename">standard.dsl</code>,
+      the look of an international standard. Both make the body of a
+      book one flow, call a chapter by its number alone and write lines
+      of their own in modes; the second shows a rule for a paragraph in
+      a note that puts <span class="quote">“NOTE 1”</span> into the paragraph's first
+      line. The guide set with the main file and with each:</p>
+<pre class="screen">
+docbook/dsssl/dazy.dsl: status 0, the engine said nothing; "Chapter 1. Tides"
+    and "1.1. Tide Tables" on page 3; the note: "Note" over "The west port
+    falls dry at low water."
+docbook/dsssl/scaly.dsl: status 0, the engine said nothing; "1 Tides" and "1.1
+    Tide Tables" on page 3; the note: "NOTE 1" over "The west port falls dry
+    at low water."
+docbook/dsssl/standard.dsl: status 0, the engine said nothing; "1 Tides" and
+    "1.1 Tide Tables" on page 3; the note: "NOTE 1 The west port falls dry at
+    low water."</pre>
+</section>
+<section id="adapting-not" class="section">
+<h2 class="title"><span class="label">16.8. </span>What Is Not There</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Which rule set what a stylesheet writes beside the
+          document's text, a number before a heading, a bullet, a
+          running head: the marks of a rule show the lines and the text
+          it set, and a line that no element of the document has a
+          place in is found from its rule, not by a click on it. Which
+          expression in a rule made a part, and the procedures a rule
+          calls on its way: the rule is named, at its first line (<a class="xref" href="adapting.html#adapting-pages-rules">Section 16.4.3</a>).</p>
+</li>
+<li class="listitem"><p class="para">In the panel: who calls a procedure, several carets, and
+          a new file. A
+          file of a stylesheet is begun in another editor and opened
+          here; for a document type without a stylesheet the application
+          makes the first one (<a class="xref" href="stylesheet.html#stylesheet-kept">Section 21.1</a>).</p>
+</li>
+<li class="listitem"><p class="para">A file of the stylesheet that lies outside the directory
+          is not shown.</p>
+</li>
+<li class="listitem"><p class="para">A renaming is taken back file by file, and what is typed
+          into a stylesheet is not taken back by the document's
+          undo.</p>
+</li>
+<li class="listitem"><p class="para">A parameter for one sitting: the application sets with
+          the stylesheet of the directory (<a class="xref" href="parameters.html#parameters-once">Section 15.2.1</a>).</p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="parameters.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 15. The Parameters of the Stylesheets</span></a><a rel="next" class="next" href="html.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 17. The Same Book in HTML</span></a></nav>
+</footer>
+</body>
+</html>

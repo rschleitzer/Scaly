@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 25. A Prototype, a Model and a Metamodel – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="transformation.html" title="Part III. Transformation and Code Generation">
+<link rel="prev" href="transformation.html" title="Part III. Transformation and Code Generation">
+<link rel="next" href="template.html" title="Chapter 26. From a Template to a Generator">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="transformation.html">Part III. Transformation and Code Generation</a></li><li><span aria-current="page">Chapter 25. A Prototype, a Model and a Metamodel</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="template.html" title="Chapter 26. From a Template to a Generator"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="prototype" class="chapter">
+<h1 class="title"><span class="label">Chapter 25. </span>A Prototype, a Model and a Metamodel</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="prototype.html#prototype-task"><span class="label">25.1. </span>The task</a></li>
+<li class="section"><a href="prototype.html#prototype-reference"><span class="label">25.2. </span>The prototype comes first</a></li>
+<li class="section"><a href="prototype.html#prototype-varies"><span class="label">25.3. </span>What varies</a></li>
+<li class="section"><a href="prototype.html#prototype-model"><span class="label">25.4. </span>The model before the metamodel</a></li>
+<li class="section"><a href="prototype.html#prototype-metamodel"><span class="label">25.5. </span>The metamodel, one declaration at a time</a></li>
+<li class="section"><a href="prototype.html#prototype-checked"><span class="label">25.6. </span>What the metamodel is good for</a></li>
+</ol>
+</nav>
+<p class="para"><a class="xref" href="first-transformation.html">Chapter 13, “A First Transformation”</a> ended with a small code
+    generator, shown finished. This chapter and the two after it show
+    how one comes to be: a generator is built from nothing to its first
+    extension, on one example, in steps so small that each of them can be
+    run and checked. The three chapters are a tutorial of their own and
+    are meant to be read in order, with a terminal open in which
+    <b class="command">dazzle</b> is found and a directory that has
+    <code class="filename">xml.dcl</code>, as <a class="xref" href="first-run.html#first-run-setup">Section 1.2</a>
+    sets them up. What they need
+    of the expression language was taught in the first part of the book;
+    every form and procedure is said again in two sentences where the
+    generator first needs it, with the place where it was taught.</p>
+<p class="para"><span id="prototype-indexterm-1" class="indexterm"></span>The method is older than this engine and does not depend on
+    it. What is to be generated is first written by hand. From what was
+    written one reads off what varies, and writes that down by itself:
+    the model. Then one describes what a model may say: the metamodel.
+    Only then does the generator begin, and it begins as a copy of the
+    files written by hand, which is cut open at one place after the
+    other until nothing of the example is left in it. After every cut
+    one generates and compares. This chapter gets as far as the
+    metamodel; no line of a stylesheet is written in it but one that
+    makes nothing.</p>
+<section id="prototype-task" class="section">
+<h2 class="title"><span class="label">25.1. </span>The task</h2>
+<p class="para"><span id="prototype-task-indexterm-1" class="indexterm"></span>A small shop has a program that keeps its customers and its
+      articles. For each kind of thing it keeps, the program needs a
+      class to hold one of them; a place that knows all the classes, to
+      try them out; and a page that tells the people who work with the
+      program which records there are. More kinds of things will come:
+      orders, suppliers. Each new one means the same lines again, in
+      three files, with other names in them. That is the work a
+      generator takes over.</p>
+<p class="para">The classes of the example are written in Python, the page
+      in HTML, and later a script for the shell is added. They are
+      chosen because every reader can check them without setting
+      anything up: what is generated is compared with
+      <b class="command">diff</b>, and where running it proves something,
+      it is run. Nothing of the method depends on the three.</p>
+</section>
+<section id="prototype-reference" class="section">
+<h2 class="title"><span class="label">25.2. </span>The prototype comes first</h2>
+<p class="para">Before anything is generated, what is to be generated is
+      written by hand: a <dfn class="firstterm">prototype</dfn><span id="prototype-reference-indexterm-1" class="indexterm"></span>. It is small,
+      and it is complete, in the sense that it runs. The directory
+      <code class="filename">shop</code> has two records, each a file of its
+      own. <code class="filename">Customer.py</code>:</p>
+<pre class="programlisting">
+<code># A record of shop. Do not edit.
+from dataclasses import dataclass
+
+
+@dataclass
+class Customer:
+    full_name: str = None
+    email: str = None</code></pre>
+<p class="para">and <code class="filename">Article.py</code>:</p>
+<pre class="programlisting">
+<code># A record of shop. Do not edit.
+from dataclasses import dataclass
+
+
+@dataclass
+class Article:
+    title: str = None
+    price_cents: int = None</code></pre>
+<p class="para">The file <code class="filename">check.py</code> makes one of each and
+      shows it:</p>
+<pre class="programlisting">
+<code># Makes one of every record of shop and shows it.
+from Customer import Customer
+from Article import Article
+
+print("The records of shop:\n")
+print(Customer())
+print(Article())</code></pre>
+<p class="para">and <code class="filename">index.html</code> is the page:</p>
+<pre class="programlisting">
+<code>&#60;!DOCTYPE html&#62;
+&#60;html lang="en"&#62;
+&#60;head&#62;
+&#60;title&#62;shop&#60;/title&#62;
+&#60;/head&#62;
+&#60;body&#62;
+&#60;h1&#62;The records of shop&#60;/h1&#62;
+&#60;ul&#62;
+&#60;li&#62;Customer&#60;/li&#62;
+&#60;li&#62;Article&#60;/li&#62;
+&#60;/ul&#62;
+&#60;/body&#62;
+&#60;/html&#62;</code></pre>
+<p class="para">The prototype is tried out like any program written by
+      hand:</p>
+<pre class="screen">
+$ <kbd class="userinput">cd shop &#38;&#38; python3 -B check.py</kbd>
+The records of shop:
+
+Customer(full_name=None, email=None)
+Article(title=None, price_cents=None)</pre>
+<p class="para">Two things about it matter more than what it does.</p>
+<p class="para">It has <em class="emphasis">two</em> records, and they differ: one
+      has two fields of text, the other a text and a number. One record
+      would have been less to write, and it would not have shown what
+      varies. From a single example nobody can tell whether
+      <code class="literal">str</code> is a part of every field or a property of
+      this one; the second example answers that. Two instances that
+      differ in everything that can differ are the least a prototype
+      needs.</p>
+<p class="para">And it is the <dfn class="firstterm">reference</dfn><span id="prototype-reference-indexterm-2" class="indexterm"></span>. From here
+      on, these four files are what the generator has to write. When it
+      writes them, character for character, from a description of the
+      two records, the generator is finished. That test exists now,
+      before the first line of the generator does, and a program can
+      apply it: <b class="command">diff</b>. Nothing about the generator
+      will have to be judged by looking at it.</p>
+</section>
+<section id="prototype-varies" class="section">
+<h2 class="title"><span class="label">25.3. </span>What varies</h2>
+<p class="para">The next step is to read the prototype with one question:
+      what in these files is the shop's, and what would be the same for
+      any other set of records? Going through the four files:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">The name <code class="literal">shop</code> stands in the first line
+          of every record, in the comment and the text of
+          <code class="filename">check.py</code>, in the title and the heading
+          of the page, and it is the name of the directory. Another
+          program would have another name there.</p>
+</li>
+<li class="listitem"><p class="para">There are several records, each with a name. The name is
+          the name of a class, the name of its file, and it stands
+          three times in <code class="filename">check.py</code> and once on the
+          page.</p>
+</li>
+<li class="listitem"><p class="para">A record has several fields. A field has a name and a
+          type.</p>
+</li>
+</ul>
+</div>
+<p class="para">That is all. Everything else in the four files, the
+      <code class="literal">@dataclass</code>, the <code class="literal">import</code>, the
+      tags of the page, is the same whatever the records are. It is the
+      fixed text of the generator to come; the three items of the list
+      are what the generator will be told.</p>
+</section>
+<section id="prototype-model" class="section">
+<h2 class="title"><span class="label">25.4. </span>The model before the metamodel</h2>
+<p class="para"><span id="prototype-model-indexterm-1" class="indexterm"></span>What the generator is told is written down by itself, in a
+      document made for the purpose: the model.
+      It holds what varies and nothing else, as the list of addresses
+      of a mail merge holds the names and streets and not the letter.
+      The file <code class="filename">model.xml</code> says of the prototype
+      what the last section found:</p>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  1 
+
+
+
+  5 
+
+
+
+
+ 10 
+
+</pre><pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;schema name="shop"&#62;
+  &#60;record name="Customer"&#62;
+    &#60;field name="full_name" type="str"/&#62;
+    &#60;field name="email" type="str"/&#62;
+  &#60;/record&#62;
+  &#60;record name="Article"&#62;
+    &#60;field name="title" type="str"/&#62;
+    &#60;field name="price_cents" type="int"/&#62;
+  &#60;/record&#62;
+&#60;/schema&#62;</code></pre></div>
+<p class="para">The element at the top has the name of the whole as an
+      attribute, because another program may be generated with the same
+      generator one day, or this one renamed. In it is one element for
+      each record, with its name, and in a record an empty element for
+      each field, with its name and its type. The names of the elements
+      and attributes are invented here; nothing prescribes them. They
+      should be the words one uses when talking about the
+      records.</p>
+<p class="para">This file was written before anybody said what such a file
+      may contain, and that order is deliberate. A description of all
+      possible models, written with no model at hand, is hard to get
+      right and easy to make too general. A model of the two records
+      one has just written by hand is easy: it is copied from them. The
+      general description is then read off the example, exactly as the
+      model was read off the prototype.</p>
+<p class="para">The parser can already read the file, and it says what is
+      missing. The stylesheet <code class="filename">nothing.dsl</code> makes
+      nothing, so that a run with it only parses:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN"&#62;
+
+;; Makes nothing: a run with it only parses the document.
+(root (empty-sosofo))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d nothing.dsl xml.dcl model.xml</kbd>
+dazzle:model.xml:2:0:E: prolog can't be omitted unless CONCUR NO and LINK EXPLICIT NO and either IMPLYDEF ELEMENT YES or IMPLYDEF DOCTYPE YES
+dazzle:model.xml:2:0:E: no document type declaration; will parse without validation</pre>
+<p class="para">The second message is the one to read: without a document
+      type declaration the parser has nothing to hold the model
+      against.</p>
+</section>
+<section id="prototype-metamodel" class="section">
+<h2 class="title"><span class="label">25.5. </span>The metamodel, one declaration at a time</h2>
+<p class="para">The description of what a model may say is its
+      <dfn class="firstterm">metamodel</dfn><span id="prototype-metamodel-indexterm-1" class="indexterm"></span>. For a model in XML it is a
+      document type definition, and for the time being it is written
+      into the model file itself, between the brackets of the document
+      type declaration<sup class="footnote-call"><a id="prototype-metamodel-footnote-1-call" href="prototype.html#prototype-metamodel-footnote-1" role="doc-noteref">1</a></sup>. It
+      is developed in four steps, one declaration each, and the parser
+      is run after every step: what it still complains of is the list
+      of what is still to be declared.</p>
+<p class="para">The first step declares the document type and its top
+      element. A <code class="literal">schema</code> consists of records, at
+      least one: a model of nothing is more likely a mistake than a
+      wish.</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;!DOCTYPE schema [
+  &#60;!ELEMENT schema (record+)&#62;
+]&#62;
+&#60;schema name="shop"&#62;</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d nothing.dsl xml.dcl step1.xml</kbd>
+dazzle:step1.xml:5:13:E: there is no attribute "name"
+dazzle:step1.xml:6:15:E: there is no attribute "name"
+dazzle:step1.xml:6:25:E: element "record" undefined
+dazzle:step1.xml:7:16:E: there is no attribute "name"
+dazzle:step1.xml:7:33:E: there is no attribute "type"
+dazzle:step1.xml:7:39:E: element "field" undefined
+dazzle:step1.xml:8:35:E: element "field" undefined
+dazzle:step1.xml:10:24:E: element "record" undefined
+dazzle:step1.xml:11:35:E: element "field" undefined
+dazzle:step1.xml:12:41:E: element "field" undefined</pre>
+<p class="para">The two messages of the last run are gone, and the parser
+      now knows enough to miss things: the attribute of the top element
+      in the first line, then the element <code class="literal">record</code>,
+      then everything in it. The second step declares the attribute.
+      <code class="literal">CDATA</code> says its value is any text;
+      <code class="literal">#REQUIRED</code> says a schema without a name is an
+      error.</p>
+<pre class="programlisting">
+<code class="language-xml">  &#60;!ATTLIST schema
+            name CDATA #REQUIRED&#62;</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d nothing.dsl xml.dcl step2.xml</kbd>
+dazzle:step2.xml:8:15:E: there is no attribute "name"
+dazzle:step2.xml:8:25:E: element "record" undefined
+dazzle:step2.xml:9:16:E: there is no attribute "name"
+...</pre>
+<p class="para">The list begins a line later. The third step declares the
+      record: it has fields, at least one, and a name.</p>
+<pre class="programlisting">
+<code class="language-xml">  &#60;!ELEMENT record (field+)&#62;
+  &#60;!ATTLIST record
+            name CDATA #REQUIRED&#62;</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d nothing.dsl xml.dcl step3.xml</kbd>
+dazzle:step3.xml:12:16:E: there is no attribute "name"
+dazzle:step3.xml:12:33:E: there is no attribute "type"
+dazzle:step3.xml:12:39:E: element "field" undefined
+dazzle:step3.xml:13:35:E: element "field" undefined
+dazzle:step3.xml:16:35:E: element "field" undefined
+dazzle:step3.xml:17:41:E: element "field" undefined</pre>
+<p class="para">What is left is the field. It has no content, which the
+      declaration says with <code class="literal">EMPTY</code>, and two
+      attributes, both required:</p>
+<pre class="programlisting">
+<code class="language-xml">  &#60;!ELEMENT field  EMPTY&#62;
+  &#60;!ATTLIST field
+            name CDATA #REQUIRED
+            type CDATA #REQUIRED&#62;</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d nothing.dsl xml.dcl shop.xml; echo "status $?"</kbd>
+status 0</pre>
+<p class="para">The run is silent. The model, now called
+      <code class="filename">shop.xml</code>, is a valid document of a type that
+      did not exist an hour ago:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;!DOCTYPE schema [
+  &#60;!ELEMENT schema (record+)&#62;
+  &#60;!ATTLIST schema
+            name CDATA #REQUIRED&#62;
+  &#60;!ELEMENT record (field+)&#62;
+  &#60;!ATTLIST record
+            name CDATA #REQUIRED&#62;
+  &#60;!ELEMENT field  EMPTY&#62;
+  &#60;!ATTLIST field
+            name CDATA #REQUIRED
+            type CDATA #REQUIRED&#62;
+]&#62;
+&#60;schema name="shop"&#62;
+  &#60;record name="Customer"&#62;
+    &#60;field name="full_name" type="str"/&#62;
+    &#60;field name="email" type="str"/&#62;
+  &#60;/record&#62;
+  &#60;record name="Article"&#62;
+    &#60;field name="title" type="str"/&#62;
+    &#60;field name="price_cents" type="int"/&#62;
+  &#60;/record&#62;
+&#60;/schema&#62;</code></pre>
+<p class="para">The type of a field is declared as any text for now. That is
+      less than could be said, and it is left so on purpose: the
+      metamodel says what the two records needed, and it grows when a
+      model needs more
+      (<a class="xref" href="extending.html">Chapter 27, “Extending the Model”</a>).</p>
+</section>
+<section id="prototype-checked" class="section">
+<h2 class="title"><span class="label">25.6. </span>What the metamodel is good for</h2>
+<p class="para"><span id="prototype-checked-indexterm-1" class="indexterm"></span>From now on every model is checked before a generator sees
+      it, by the parser the engine reads its documents with. The file
+      <code class="filename">slips.xml</code> is the model with two slips of the
+      kind that happen when a third record is added in a hurry: a
+      misspelled element, and a record that is announced and has no
+      fields yet.</p>
+<pre class="programlisting">
+<code class="language-xml">  &#60;record name="Article"&#62;
+    &#60;field name="title" type="str"/&#62;
+    &#60;feild name="price_cents"/&#62;
+  &#60;/record&#62;
+  &#60;record name="Supplier"/&#62;
+&#60;/schema&#62;</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d nothing.dsl xml.dcl slips.xml; echo "status $?"</kbd>
+dazzle:slips.xml:21:16:E: there is no attribute "name"
+dazzle:slips.xml:21:30:E: element "feild" undefined
+dazzle:slips.xml:23:27:E: end tag for "record" which is not finished
+status 1</pre>
+<p class="para">Each message has the line and the column of the slip, and the
+      status of the run says that something was wrong. No generator had
+      to be written for this, and none will have to defend itself
+      against such a model: a generator may take for granted what the
+      metamodel promises. <a class="xref" href="models.html#models-dtd">Section 30.2</a> has more on
+      how much a document type can promise.</p>
+<p class="para">The same declarations serve whoever writes the model. An
+      editor that reads the document type offers, at every place of the
+      model, the elements and attributes that may stand there, and
+      shows a slip while it is made; any validating XML editor does,
+      and so does dazy, the editor that is built on this engine.</p>
+<p class="para">Three things stand now: the reference, written by hand and
+      tried out; the model, which says of it what varies; and the
+      metamodel, which says what a model is. None of them is a
+      generator, and the generator is the smaller half of the work that
+      is left. The next chapter writes it.</p>
+</section>
+</section>
+<section class="footnotes" role="doc-endnotes" aria-label="Notes">
+<ol>
+<li id="prototype-metamodel-footnote-1" class="footnote" value="1"><p class="para">This part of a document type
+      declaration is called its internal subset.
+      <a class="xref" href="models.html#models-dtd">Section 30.2</a> moves the declarations to a file of
+      their own, where several models share them.</p>
+<a class="footnote-back" href="#prototype-metamodel-footnote-1-call" role="doc-backlink" aria-label="Back to the text">↩</a></li>
+</ol>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="transformation.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part III. Transformation and Code Generation</span></a><a rel="next" class="next" href="template.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 26. From a Template to a Generator</span></a></nav>
+</footer>
+</body>
+</html>

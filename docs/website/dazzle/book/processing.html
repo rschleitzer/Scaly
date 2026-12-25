@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 15. Rules and the Processing Model – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="typesetting.html" title="Part II. Typesetting">
+<link rel="prev" href="groves.html" title="Chapter 14. Groves and Node Lists">
+<link rel="next" href="flow-objects.html" title="Chapter 16. Flow Objects">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="typesetting.html">Part II. Typesetting</a></li><li><span aria-current="page">Chapter 15. Rules and the Processing Model</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="groves.html" title="Chapter 14. Groves and Node Lists"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="flow-objects.html" title="Chapter 16. Flow Objects"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="processing" class="chapter">
+<h1 class="title"><span class="label">Chapter 15. </span>Rules and the Processing Model</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="processing.html#processing-trace"><span class="label">15.1. </span>Watching rules fire</a></li>
+<li class="section"><a href="processing.html#processing-patterns"><span class="label">15.2. </span>Patterns</a><ol>
+<li class="section"><a href="processing.html#processing-patterns-chain"><span class="label">15.2.1. </span>A name, or a chain of names</a></li>
+<li class="section"><a href="processing.html#processing-patterns-attributes"><span class="label">15.2.2. </span>Attributes</a></li>
+<li class="section"><a href="processing.html#processing-patterns-qualifiers"><span class="label">15.2.3. </span>Position, and the rest of the qualifiers</a></li>
+</ol>
+</li>
+<li class="section"><a href="processing.html#processing-specificity"><span class="label">15.3. </span>Which rule wins</a></li>
+<li class="section"><a href="processing.html#processing-modes"><span class="label">15.4. </span>Modes come first</a></li>
+<li class="section"><a href="processing.html#processing-next"><span class="label">15.5. </span>Handing on: <code class="literal">next-match</code></a></li>
+<li class="section"><a href="processing.html#processing-procedures"><span class="label">15.6. </span>Asking for nodes to be processed</a></li>
+<li class="section"><a href="processing.html#processing-builtin"><span class="label">15.7. </span>The built-in rules</a></li>
+<li class="section"><a href="processing.html#processing-order"><span class="label">15.8. </span>The order of things</a></li>
+<li class="section"><a href="processing.html#processing-missing"><span class="label">15.9. </span>What is not there</a></li>
+<li class="section"><a href="processing.html#processing-exercises"><span class="label">15.10. </span>Exercises</a></li>
+<li class="section"><a href="processing.html#processing-solutions"><span class="label">15.11. </span>Solutions</a></li>
+</ol>
+</nav>
+<p class="para"><a class="xref" href="rules.html">Chapter 8, “Construction Rules”</a> gave the processing model in four
+    sentences and the patterns of rules in two forms. This chapter is the
+    exact account: every form of pattern the engine accepts, the order in
+    which competing rules are ranked, how modes enter into it, how a rule
+    hands on to the rule it displaced, and all the procedures by which a
+    rule asks for other nodes to be processed. It ends with what follows
+    from the model for the order in which things happen, and with what the
+    engine leaves out.</p>
+<section id="processing-trace" class="section">
+<h2 class="title"><span class="label">15.1. </span>Watching rules fire</h2>
+<p class="para"><span id="processing-trace-indexterm-1" class="indexterm"></span>To see which rule a node gets, the stylesheets of this chapter
+      make no pages. Each rule writes one line of text that says which rule
+      it is, with the transformation backend. All of them begin with the
+      same few definitions,
+      <code class="literal">line</code> as in
+      <a class="xref" href="first-transformation.html#first-transformation-text">Section 13.3</a> and a shorthand for the
+      text of the current node:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(declare-flow-object-class formatting-instruction
+  "UNREGISTERED::James Clark//Flow Object Class::formatting-instruction")
+
+(define newline "
+")
+
+(define (line #!rest strings)
+  (make formatting-instruction
+    data: (string-append (apply string-append strings) newline)))
+
+(define (text)
+  (data (current-node)))</code></pre>
+<p class="para">The document is the cookbook of
+      <a class="xref" href="tree.html#tree-cookbook">Section 7.1</a>. Most of the stylesheets begin with
+      <code class="literal">(default (empty-sosofo))</code>, so that nothing is
+      written but what a rule says, and they let through, with rules that
+      only say <code class="literal">(process-children)</code>, the elements that are
+      on the way to the ones under study.</p>
+</section>
+<section id="processing-patterns" class="section">
+<h2 class="title"><span class="label">15.2. </span>Patterns</h2>
+<p class="para">The part of an <span id="processing-patterns-indexterm-1" class="indexterm"></span><code class="literal">element</code> rule between the word
+      and the expression is its <dfn class="firstterm">pattern</dfn><span id="processing-patterns-indexterm-2" class="indexterm"></span>. It says
+      which elements the rule is for.</p>
+<section id="processing-patterns-chain" class="section">
+<h3 class="title"><span class="label">15.2.1. </span>A name, or a chain of names</h3>
+<p class="para"><span id="processing-patterns-chain-indexterm-1" class="indexterm"></span>A pattern is a name, or a list of names of which the last is
+        the element itself, the one before it its parent, the one before
+        that the parent's parent. A name may be written as it is or as a
+        string. The stylesheet <code class="filename">chain.dsl</code> has three
+        rules that fit an emphasis in a step:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element title
+  (line "a title: " (text)))
+
+(element (recipe title)
+  (line "the title of a recipe: " (text)))
+
+(element em
+  (line "an emphasis: " (text)))
+
+(element (step em)
+  (line "an emphasis in a step: " (text)))
+
+(element (steps step em)
+  (line "an emphasis in a step among steps: " (text)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d chain.dsl xml.dcl cookbook.xml</kbd>
+a title: Three Things to Cook
+the title of a recipe: Tomato Soup
+an emphasis: ripe
+an emphasis in a step among steps: twenty
+the title of a recipe: Flat Bread
+an emphasis in a step among steps: very
+the title of a recipe: Poached Pears</pre>
+<p class="para">The emphasis in the introduction of the soup fits only the
+        plain rule. The two in steps fit all three, and the longest chain
+        is taken. The chain has to be unbroken:
+        <code class="literal">(steps em)</code> would fit nothing in the cookbook,
+        because no <code class="literal">em</code> has a <code class="literal">steps</code>
+        as its parent.</p>
+</section>
+<section id="processing-patterns-attributes" class="section">
+<h3 class="title"><span class="label">15.2.2. </span>Attributes</h3>
+<p class="para"><span id="processing-patterns-attributes-indexterm-1" class="indexterm"></span><span id="processing-patterns-attributes-indexterm-2" class="indexterm"></span>Any name in a pattern may be replaced by a list that begins
+        with the name and goes on with attributes the element must have,
+        each as a list of the attribute's name and its value. The
+        stylesheet <code class="filename">attributes.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element recipe
+  (line "a recipe: " (id)))
+
+(element (recipe (course "dessert"))
+  (line "a dessert: " (id)))
+
+(element (recipe (course "starter") (serves "4"))
+  (line "a starter for four: " (id)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d attributes.dsl xml.dcl cookbook.xml</kbd>
+a starter for four: soup
+a recipe: bread
+a dessert: pears</pre>
+<p class="para">The value is compared with the value the element has in the
+        grove, so a default of the document type counts like a value that
+        was written. With this form, the difference between kinds of an
+        element that a document type expresses by an attribute, which is
+        most of them, is dealt with where it belongs: in the pattern, and
+        not in a <code class="literal">case</code> inside one large rule.</p>
+</section>
+<section id="processing-patterns-qualifiers" class="section">
+<h3 class="title"><span class="label">15.2.3. </span>Position, and the rest of the qualifiers</h3>
+<p class="para"><span id="processing-patterns-qualifiers-indexterm-1" class="indexterm"></span>The standard gives patterns more qualifiers, written as
+        keywords after the name. dazzle accepts them only when it is
+        called with the option <span id="processing-patterns-qualifiers-indexterm-2" class="indexterm"></span><code class="option">-2</code>, which turns on the
+        parts of the language that go beyond what the first DSSSL engines
+        implemented. The stylesheet <code class="filename">position.dsl</code> uses
+        three of them:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (place)
+  (string-append (id (ancestor "recipe")) " "
+                 (number-&#62;string (child-number))))
+
+(element step
+  (line "a step in the middle: " (place)))
+
+(element (step position: first-of-type)
+  (line "a first step: " (place)))
+
+(element (step position: last-of-type)
+  (line "a last step: " (place)))
+
+(element note
+  (line "one of several notes: " (place)))
+
+(element (note only: of-type)
+  (line "an only note: " (place)))
+
+(element (#t title)
+  (line "a title in whatever: " (text)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -2 -t sgml -d position.dsl xml.dcl cookbook.xml</kbd>
+a title in whatever: Three Things to Cook
+a title in whatever: Tomato Soup
+a first step: soup 1
+a step in the middle: soup 2
+a last step: soup 3
+an only note: soup 1
+a title in whatever: Flat Bread
+a first step: bread 1
+a last step: bread 2
+a title in whatever: Poached Pears
+a first step: pears 1
+a last step: pears 2
+one of several notes: pears 1
+one of several notes: pears 2</pre>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Qualifier</th>
+<th class="entry" scope="col">The element must</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">position: first-of-type</code>,
+                <code class="literal">position: last-of-type</code></td>
+<td class="entry">be the first, or the last, of its name among its
+                siblings</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">position: first-of-any</code>,
+                <code class="literal">position: last-of-any</code></td>
+<td class="entry">be the first, or the last, child of its parent</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">only: of-type</code>,
+                <code class="literal">only: of-any</code></td>
+<td class="entry">be the only one of its name among its siblings, or
+                the only child</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">id: "<var class="replaceable">name</var>"</code></td>
+<td class="entry">have this ID</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">priority: <var class="replaceable">number</var></code>,
+                <code class="literal">importance: <var class="replaceable">number</var></code></td>
+<td class="entry">nothing; they only raise the rule in the ranking of
+                the next section</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">In the place of a name, <code class="literal">#t</code> stands for any
+        element: <code class="literal">(#t title)</code> is a title in whatever. A
+        step that is the first and the last of its kind at once would fit
+        both rules for steps equally, and the engine would complain; the
+        cookbook has no recipe with one step.</p>
+<p class="para">Without the option, the same stylesheet is a stylesheet with
+        four broken rules:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d position.dsl xml.dcl cookbook.xml</kbd>
+dazzle:position.dsl:31:9:E: "position:" cannot occur in a pattern
+dazzle:position.dsl:34:9:E: "position:" cannot occur in a pattern
+dazzle:position.dsl:40:9:E: "only:" cannot occur in a pattern
+dazzle:position.dsl:43:9:E: "#t" cannot be used as a generic identifier in a pattern</pre>
+<p class="para">A rule whose pattern the engine does not accept is reported
+        and dropped, and the rest of the stylesheet is used: in the output
+        of this run, which is not shown here, every step is <span class="quote">“a step
+        in the middle”</span> and every note <span class="quote">“one of
+        several”</span>. What the qualifiers of position do
+        can also be done inside a rule, with
+        <code class="literal">first-sibling?</code>,
+        <code class="literal">last-sibling?</code> and
+        <code class="literal">child-number</code>
+        (<a class="xref" href="tree.html#tree-position">Section 7.5</a>), and a stylesheet that is to run
+        without an option does it that way.</p>
+</section>
+</section>
+<section id="processing-specificity" class="section">
+<h2 class="title"><span class="label">15.3. </span>Which rule wins</h2>
+<p class="para"><span id="processing-specificity-indexterm-1" class="indexterm"></span>When several rules fit a node, the most specific one is taken.
+      The stylesheet <code class="filename">specificity.dsl</code> has four rules
+      for recipes, each specific in another way:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element recipe
+  (line "by its name: " (id)))
+
+(element (recipe (course "dessert"))
+  (line "by an attribute: " (id)))
+
+(element (cookbook recipe)
+  (line "by its parent: " (id)))
+
+(id bread
+  (line "by its ID: " (id)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d specificity.dsl xml.dcl cookbook.xml</kbd>
+by its parent: soup
+by its ID: bread
+by its parent: pears</pre>
+<p class="para">The pears are a dessert, and yet the rule that names the parent
+      won over the rule that names the attribute. Patterns are not ranked
+      by a count of how much they say. They are compared in a fixed order
+      of respects, and the first respect in which two patterns differ
+      decides:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">a higher <code class="literal">importance:</code>;</p>
+</li>
+<li class="listitem"><p class="para">an ID: an <code class="literal">id</code> rule, or the qualifier
+          <code class="literal">id:</code>;</p>
+</li>
+<li class="listitem"><p class="para">the names: a longer chain before a shorter;</p>
+</li>
+<li class="listitem"><p class="para">a higher <code class="literal">priority:</code>;</p>
+</li>
+<li class="listitem"><p class="para">a qualifier <code class="literal">only:</code>, then a qualifier
+          <code class="literal">position:</code>;</p>
+</li>
+<li class="listitem"><p class="para">attributes: more of them before fewer.</p>
+</li>
+</ol>
+</div>
+<p class="para">So an ID beats everything a stylesheet can write without
+      <code class="option">-2</code>, a chain beats attributes, and attributes beat
+      the bare name. A <code class="literal">default</code> rule is behind every
+      <code class="literal">element</code> rule, and the built-in rules are behind
+      that.</p>
+<p class="para">Two rules that are alike in all respects and both fit a node
+      are a tie. The stylesheet <code class="filename">tie.dsl</code> has a rule for
+      desserts and a rule for recipes that serve two, and the pears are
+      both:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element (recipe (course "dessert"))
+  (line "a dessert: " (id)))
+
+(element (recipe (serves "2"))
+  (line "for two: " (id)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d tie.dsl xml.dcl cookbook.xml</kbd>
+dazzle:cookbook.xml:61:2:E: node matches more than one pattern with the same specificity
+a recipe: soup
+a recipe: bread
+a dessert: pears</pre>
+<p class="para">The message names the place in the document, not in the
+      stylesheet: two such rules are no error until a node comes along
+      that fits both. The engine then takes the one that stands first. A
+      tie is resolved by saying what is meant: a third rule with both
+      attributes, which is more specific than either.</p>
+</section>
+<section id="processing-modes" class="section">
+<h2 class="title"><span class="label">15.4. </span>Modes come first</h2>
+<p class="para"><span id="processing-modes-indexterm-1" class="indexterm"></span><a class="xref" href="modes.html#modes-fallback">Section 11.3</a> said that a node processed in a
+      mode gets a rule of that mode if there is one, and otherwise a rule
+      from outside the modes. The precise statement is that the mode is
+      asked before specificity is. The stylesheet
+      <code class="filename">modes.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element cookbook
+  (sosofo-append
+    (line "In the mode short:")
+    (with-mode short (process-children))
+    (line "In no mode:")
+    (process-children)))
+
+(element title
+  (line "  a title: " (text)))
+
+(element (recipe title)
+  (line "  the title of a recipe: " (text)))
+
+(mode short
+  (element title
+    (line "  short, a title: " (text)))
+
+  (default
+    (line "  short, something else: " (gi))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d modes.dsl xml.dcl cookbook.xml</kbd>
+In the mode short:
+  short, a title: Three Things to Cook
+  short, something else: recipe
+  short, something else: recipe
+  short, something else: recipe
+In no mode:
+  a title: Three Things to Cook
+  the title of a recipe: Tomato Soup
+  a note
+  the title of a recipe: Flat Bread
+  the title of a recipe: Poached Pears
+  a note
+  a note</pre>
+<p class="para">In the mode, the plain rule for <code class="literal">title</code> wins
+      over the more specific <code class="literal">(recipe title)</code> outside it.
+      And the <span id="processing-modes-indexterm-2" class="indexterm"></span><code class="literal">default</code> rule of the mode wins over every
+      <code class="literal">element</code> rule outside it: the recipes, which have
+      a rule of their own, get the mode's default. A
+      <code class="literal">default</code> rule in a mode therefore cuts the mode off
+      from the rest of the stylesheet. That is what one wants in a mode
+      for a table of contents, where anything not provided for should make
+      nothing, and a trap in a mode that was meant to change one thing
+      only.</p>
+</section>
+<section id="processing-next" class="section">
+<h2 class="title"><span class="label">15.5. </span>Handing on: <code class="literal">next-match</code></h2>
+<p class="para"><span id="processing-next-indexterm-1" class="indexterm"></span>A specific rule often wants to do what the general rule does,
+      and something more. It need not repeat the general rule.
+      <span id="processing-next-indexterm-2" class="indexterm"></span><code class="literal">(next-match)</code> gives the sosofo that the next rule
+      in the ranking would have given for the current node, in the current
+      mode. The stylesheet <code class="filename">next.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element recipe
+  (sosofo-append
+    (line "recipe " (id))
+    (process-matching-children "title")))
+
+(element (recipe (course "dessert"))
+  (sosofo-append
+    (line "A dessert comes last:")
+    (next-match)))
+
+(id soup
+  (sosofo-append
+    (line "The soup is special:")
+    (next-match)))
+
+(element title
+  (line "  [" (text) "]"))
+
+(element (recipe title)
+  (sosofo-append
+    (line "  its title:")
+    (next-match)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d next.dsl xml.dcl cookbook.xml</kbd>
+  [Three Things to Cook]
+The soup is special:
+recipe soup
+  its title:
+  [Tomato Soup]
+recipe bread
+  its title:
+  [Flat Bread]
+A dessert comes last:
+recipe pears
+  its title:
+  [Poached Pears]</pre>
+<p class="para">The soup gets its <code class="literal">id</code> rule, which writes a
+      line and hands on to the rule for recipes. The pears get the rule
+      for desserts, which does the same. Every title of a recipe gets the
+      specific rule and, through it, the plain one. When no rule of the
+      stylesheet is left, <code class="literal">next-match</code> arrives at the
+      <code class="literal">default</code> rule and then at the built-in one.</p>
+<p class="para"><code class="literal">next-match</code> is what makes a stylesheet on top
+      of another (<a class="xref" href="stylesheet.html#stylesheet-layer">Section 12.8</a>) more than a
+      replacement of rules: a rule of the upper stylesheet for a special
+      case can put something around what the lower stylesheet makes,
+      without knowing how it makes it.</p>
+</section>
+<section id="processing-procedures" class="section">
+<h2 class="title"><span class="label">15.6. </span>Asking for nodes to be processed</h2>
+<p class="para"><span id="processing-procedures-indexterm-1" class="indexterm"></span><span id="processing-procedures-indexterm-2" class="indexterm"></span><span id="processing-procedures-indexterm-3" class="indexterm"></span>A rule gets other nodes processed by a small set of procedures.
+      Each gives the sosofo those nodes make, in the mode that is in
+      force.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Procedure</th>
+<th class="entry" scope="col">Processes</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">(process-children)</code></td>
+<td class="entry">the children of the current node</td>
+</tr>
+<tr class="row"><td class="entry"><span id="processing-procedures-indexterm-4" class="indexterm"></span><code class="literal">(process-children-trim)</code></td>
+<td class="entry">the same, without white space at the beginning and at
+              the end of the content</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">(process-matching-children
+              <var class="replaceable">pattern</var> ...)</code></td>
+<td class="entry">the children that match one of the patterns, in the
+              order of the document</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">(process-first-descendant
+              <var class="replaceable">pattern</var> ...)</code></td>
+<td class="entry">the first descendant, in the order of the document,
+              that matches one of the patterns</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">(process-node-list
+              <var class="replaceable">nodes</var>)</code></td>
+<td class="entry">the nodes of a node list, in its order</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">(process-element-with-id
+              <var class="replaceable">id</var>)</code></td>
+<td class="entry">the element with this ID</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">(next-match)</code></td>
+<td class="entry">the current node again, by the next rule</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">(with-mode <var class="replaceable">mode</var>
+              <var class="replaceable">expression</var>)</code></td>
+<td class="entry">what the expression processes, in the mode</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The patterns here are those of
+      <code class="literal">select-elements</code>: a name, or a list in the form of
+      a rule's pattern. The stylesheet <code class="filename">fetch.dsl</code> uses
+      the two procedures that reach away from the current node:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element cookbook
+  (sosofo-append
+    (line "The pears:")
+    (process-element-with-id "pears")
+    (line "The first step of the book:")
+    (process-first-descendant "step")
+    (line "The first introduction or note:")
+    (process-first-descendant "note" "intro")))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d fetch.dsl xml.dcl cookbook.xml</kbd>
+The pears:
+  recipe pears
+The first step of the book:
+  step 1 of soup
+The first introduction or note:
+  the introduction of soup</pre>
+<p class="para"><span id="processing-procedures-indexterm-5" class="indexterm"></span><code class="literal">process-first-descendant</code> with two names does
+      not look for the first note and then for the first introduction. It
+      takes the first element of the document that is either, and that is
+      the introduction of the soup.</p>
+<p class="para"><span id="processing-procedures-indexterm-6" class="indexterm"></span><code class="literal">process-children-trim</code> is for elements whose
+      text is written on lines of its own in the document. The document
+      <code class="filename">memo.xml</code> is one such element:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;!DOCTYPE memo [
+  &#60;!ELEMENT memo (#PCDATA | b)*&#62;
+  &#60;!ELEMENT b (#PCDATA)&#62;
+]&#62;
+&#60;memo&#62;
+   Bring &#60;b&#62;two&#60;/b&#62; lemons.
+&#60;/memo&#62;</code></pre>
+<p class="para">The stylesheet <code class="filename">trim.dsl</code> processes its
+      children both ways, with brackets around each result:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (sosofo-append
+    (bracketed (process-children))
+    (bracketed (process-children-trim))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d trim.dsl xml.dcl memo.xml</kbd>
+[
+   Bring two lemons.
+][Bring two lemons.]</pre>
+<p class="para">The line ends and the indentation around the sentence are
+      content of the element, and the first form brings them along. The
+      second leaves them out, and touches nothing inside.</p>
+</section>
+<section id="processing-builtin" class="section">
+<h2 class="title"><span class="label">15.7. </span>The built-in rules</h2>
+<p class="para"><span id="processing-builtin-indexterm-1" class="indexterm"></span>Behind all rules of the stylesheet stand those of the engine,
+      one for each class of node.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">For</th>
+<th class="entry" scope="col">The engine makes</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">the root</td>
+<td class="entry">what its document element makes</td>
+</tr>
+<tr class="row"><td class="entry">an element</td>
+<td class="entry">what its children make</td>
+</tr>
+<tr class="row"><td class="entry">a character</td>
+<td class="entry">a <code class="literal">character</code> flow object: the
+              character as text, with the characteristics it
+              inherits</td>
+</tr>
+<tr class="row"><td class="entry">anything else</td>
+<td class="entry">nothing</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A stylesheet replaces the first two with a
+      <code class="literal">root</code> rule and a <code class="literal">default</code> rule.
+      Attributes are never processed on their own; a rule reads them. The
+      rule for characters cannot be replaced by a pattern, and need not
+      be: text is changed by a rule for the element it is in, which reads
+      it with <code class="literal">data</code> and makes what it wants with
+      <code class="literal">literal</code>.</p>
+</section>
+<section id="processing-order" class="section">
+<h2 class="title"><span class="label">15.8. </span>The order of things</h2>
+<p class="para"><span id="processing-order-indexterm-1" class="indexterm"></span>The model says what is made for each node and where it goes. It
+      does not say when. A stylesheet has no means to find out in which
+      order the engine evaluates its rules, and nothing in a stylesheet may
+      depend on it:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A rule is evaluated as often as its node is processed. The
+          titles of the recipes in <code class="filename">modes.dsl</code> were
+          processed twice, in two modes; a title that also stands in a
+          running head and in a reference is processed four times. Each
+          time the rule sees the same node and the same grove.</p>
+</li>
+<li class="listitem"><p class="para">A sosofo is a description and not an action. The header of
+          a page sequence is given as one sosofo and appears on every
+          page; whether the engine works it out once or once for each
+          page is its own affair.</p>
+</li>
+<li class="listitem"><p class="para">Some values do not exist while the rules run. The number of
+          a page is one; <a class="xref" href="modes.html#modes-pages">Section 11.4</a> showed that a rule
+          gets a sosofo that will be the number, never the number.</p>
+</li>
+</ul>
+</div>
+<p class="para">The one procedure that seems to reveal an order is
+      <code class="literal">debug</code>, whose messages appear as the engine gets
+      to them. They are a tool for finding out what a value is, and their
+      order is that of this engine in this version. The language keeps a
+      stylesheet from relying on it in the only way that is safe: an
+      expression can do nothing but have a value
+      (<a class="xref" href="sosofos.html#sosofos-why">Section 10.5</a>).</p>
+</section>
+<section id="processing-missing" class="section">
+<h2 class="title"><span class="label">15.9. </span>What is not there</h2>
+<p class="para"><span id="processing-missing-indexterm-1" class="indexterm"></span>The standard has a fourth kind of rule, the
+      <code class="literal">query</code> rule, whose pattern is an expression that
+      gives a node list. dazzle does not have it, with or without
+      <code class="option">-2</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(query (select-elements (descendants (current-root)) "note")
+  (line "a note"))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d query.dsl xml.dcl cookbook.xml</kbd>
+dazzle:query.dsl:18:1:E: unknown top level form "query"</pre>
+<p class="para">What a query rule would select is selected the other way round:
+      by a rule for the element, which looks at its node and decides, or
+      by processing a computed node list in a mode
+      (<a class="xref" href="modes.html">Chapter 11, “Modes”</a>).</p>
+<p class="para">The standard also lets a sosofo carry a label, by which a flow
+      object with several ports sorts its content into them. Ports matter
+      where pages have several regions, a subject of
+      <a class="xref" href="pages.html">Chapter 18, “Pages”</a>; this chapter leaves labels out.</p>
+</section>
+<section id="processing-exercises" class="section">
+<h2 class="title"><span class="label">15.10. </span>Exercises</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Write rules that say of every ingredient of the cookbook
+          whether it is weighed (its unit is <code class="literal">g</code> or
+          <code class="literal">kg</code>), measured
+          (<code class="literal">ml</code>), or has no unit, without an
+          <code class="literal">if</code> or a <code class="literal">case</code>.</p>
+</li>
+<li class="listitem"><p class="para">Add one rule that puts the line <span class="quote">“For the
+          dessert:”</span> before each of these lines for the ingredients
+          of a dessert, and leaves the lines themselves as they are.</p>
+</li>
+<li class="listitem"><p class="para">In <code class="filename">specificity.dsl</code>, which rule do the
+          pears get if the rule that names the parent is taken out? And
+          the bread, if its <code class="literal">id</code> rule is taken out as
+          well?</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="processing-solutions" class="section">
+<h2 class="title"><span class="label">15.11. </span>Solutions</h2>
+<p class="para">1. and 2. The rules of
+      <code class="filename">exercises.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element item
+  (line "something without an amount: " (text)))
+
+(element (item (unit "g"))
+  (line "weighed: " (text)))
+
+(element (item (unit "kg"))
+  (line "weighed: " (text)))
+
+(element (item (unit "ml"))
+  (line "measured: " (text)))
+
+(element (recipe (course "dessert") ingredients item)
+  (sosofo-append
+    (line "For the dessert:")
+    (next-match)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d exercises.dsl xml.dcl cookbook.xml</kbd>
+weighed: tomatoes
+something without an amount: onions
+measured: vegetable stock
+something without an amount: salt
+weighed: flour
+measured: water
+weighed: salt
+For the dessert:
+something without an amount: pears
+For the dessert:
+weighed: sugar
+For the dessert:
+measured: water</pre>
+<p class="para">The last rule has a qualifier on an ancestor, three levels up,
+      and a chain of four names; it is more specific than the rules with
+      an attribute, and <code class="literal">next-match</code> brings those in
+      again.</p>
+<p class="para">3. The pears get the rule for desserts, by their attribute. The
+      bread has no attribute that a rule asks for and gets the plain rule
+      for recipes.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="groves.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 14. Groves and Node Lists</span></a><a rel="next" class="next" href="flow-objects.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 16. Flow Objects</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appendix B. The Hints: A Reference – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="index.html" title="The dazy Book">
+<link rel="prev" href="keys.html" title="Appendix A. Keys">
+<link rel="next" href="program.html" title="Appendix C. The Local Program">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page appendix">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><span aria-current="page">Appendix B. The Hints: A Reference</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="keys.html" title="Appendix A. Keys"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The dazy Book"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="program.html" title="Appendix C. The Local Program"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="hints-reference" class="appendix">
+<h1 class="title"><span class="label">Appendix B. </span>The Hints: A Reference</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="hints-reference.html#hr-form"><span class="label">B.1. </span>The Form of a Hint</a><ol>
+<li class="section"><a href="hints-reference.html#hr-where"><span class="label">B.1.1. </span>Where Hints Are Written</a></li>
+<li class="section"><a href="hints-reference.html#hr-version"><span class="label">B.1.2. </span>The Version</a></li>
+</ol>
+</li>
+<li class="section"><a href="hints-reference.html#hr-about"><span class="label">B.2. </span>What a Hint Is About</a></li>
+<li class="section"><a href="hints-reference.html#hr-names"><span class="label">B.3. </span>The Pseudo-Attributes</a></li>
+<li class="section"><a href="hints-reference.html#hr-tips"><span class="label">B.4. </span>Tips</a></li>
+<li class="section"><a href="hints-reference.html#hr-roles"><span class="label">B.5. </span>Roles</a><ol>
+<li class="section"><a href="hints-reference.html#hr-roles-inline"><span class="label">B.5.1. </span>Roles in a Line</a></li>
+<li class="section"><a href="hints-reference.html#hr-roles-block"><span class="label">B.5.2. </span>Roles of Paragraphs and Around Them</a></li>
+<li class="section"><a href="hints-reference.html#hr-preferred"><span class="label">B.5.3. </span>More Than One Element for a Role</a></li>
+<li class="section"><a href="hints-reference.html#hr-roles-page"><span class="label">B.5.4. </span>What a Stylesheet Made From the Document Type Sets</a></li>
+<li class="section"><a href="hints-reference.html#hr-icons"><span class="label">B.5.5. </span>Icons</a></li>
+</ol>
+</li>
+<li class="section"><a href="hints-reference.html#hr-checks"><span class="label">B.6. </span>Checks</a><ol>
+<li class="section"><a href="hints-reference.html#hr-errors"><span class="label">B.6.1. </span>Errors</a></li>
+<li class="section"><a href="hints-reference.html#hr-warnings"><span class="label">B.6.2. </span>Warnings</a></li>
+<li class="section"><a href="hints-reference.html#hr-left"><span class="label">B.6.3. </span>What Is Left</a></li>
+<li class="section"><a href="hints-reference.html#hr-reported"><span class="label">B.6.4. </span>Where the Application Reports</a></li>
+</ol>
+</li>
+<li class="section"><a href="hints-reference.html#hr-under"><span class="label">B.7. </span>Hints Laid Under a Document Type</a></li>
+<li class="section"><a href="hints-reference.html#hr-handles"><span class="label">B.8. </span>Hints and Handles Together</a></li>
+<li class="section"><a href="hints-reference.html#hr-example"><span class="label">B.9. </span>A Complete Example</a></li>
+<li class="section"><a href="hints-reference.html#hr-not"><span class="label">B.10. </span>What the Hints Do Not Have</a></li>
+</ol>
+</nav>
+<p class="para">This appendix is the complete vocabulary of the hints, version 1:
+    how a hint is written, every pseudo-attribute, every role and what the
+    editor makes of it, every check, and every message. <a class="xref" href="hints.html">Chapter 19</a> is the place to learn writing them.</p>
+<section id="hr-form" class="section">
+<h2 class="title"><span class="label">B.1. </span>The Form of a Hint</h2>
+<p class="para"><span id="hr-form-indexterm-1" class="indexterm"></span>A hint is a processing instruction with the target
+      <code class="literal">ed</code>:</p>
+<pre class="programlisting">
+<code>&#60;?ed element="note" tip="A remark, set apart from the text"?&#62;</code></pre>
+<p class="para">What follows the target are pseudo-attributes, written as the
+      XML declaration writes its own: a name, an equals sign, and a value
+      between two double quotes or two single quotes. White space may
+      stand around the equals sign, and a hint may run over several
+      lines. A value is taken exactly as it is written: no entity or
+      character reference is resolved in a processing instruction. A
+      value between single quotes may hold double quotes, and the other
+      way round.</p>
+<pre class="programlisting">
+<code>&#60;?ed attlist="p" attr="align"
+     value="justify" tip="Both edges straight"?&#62;
+&#60;?ed element='i' tip='Slanted: a title, a word of another language -- "so"'?&#62;</code></pre>
+<section id="hr-where" class="section">
+<h3 class="title"><span class="label">B.1.1. </span>Where Hints Are Written</h3>
+<p class="para"><span id="hr-where-indexterm-1" class="indexterm"></span>Hints are written among the declarations of the document
+        type. The parser reads them with the document type, wherever its
+        declarations are: in the DTD itself or in a file the DTD takes
+        in. A file may hold hints and nothing else and be taken in as a
+        parameter entity:</p>
+<pre class="programlisting">
+<code>&#60;!ENTITY % ed SYSTEM "docbook.ed"&#62; %ed;</code></pre>
+<p class="para">A hint never depends on where it stands. What it is about is
+        always named in it, so the hints of a document type can be kept
+        together, sorted as their author likes, or spread among the
+        declarations they belong to.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A processing instruction <code class="literal">ed</code> written in
+            a <em class="emphasis">document</em>, among its text, is not a
+            hint and is not read as one.</p>
+</li>
+<li class="listitem"><p class="para">A hint inside a comment is not read. Comments are handed
+            on by no parser, which is the reason hints are processing
+            instructions.</p>
+</li>
+<li class="listitem"><p class="para">Processing instructions with other targets
+            (<code class="literal">&#60;?xml-stylesheet …?&#62;</code>, say) are none
+            of the hints' business and are passed over. A target that
+            begins with <code class="literal">ed-</code> and is not
+            <code class="literal">ed-version</code> is reported as an error.</p>
+</li>
+</ul>
+</div>
+<p class="para">The internal subset of a document's own document type
+        declaration is part of its document type: a hint written there is
+        read like the others, and holds for that document.</p>
+</section>
+<section id="hr-version" class="section">
+<h3 class="title"><span class="label">B.1.2. </span>The Version</h3>
+<pre class="programlisting">
+<code>&#60;?ed-version 1?&#62;</code></pre>
+<p class="para"><span id="hr-version-indexterm-1" class="indexterm"></span>says which version of this vocabulary the hints are written
+        in. The version described here, and the only one the editor
+        reads, is 1. Another number is reported as an error; the hints
+        are then read all the same, as far as they can be.</p>
+</section>
+</section>
+<section id="hr-about" class="section">
+<h2 class="title"><span class="label">B.2. </span>What a Hint Is About</h2>
+<p class="para">A hint is about an element or about an attribute, never about
+      both, and it says which with one of two pseudo-attributes:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Written</th>
+<th class="entry" scope="col">The hint is about</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="code">element="E"</code></td>
+<td class="entry">the element E, wherever it stands</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">element="E" context="P"</code></td>
+<td class="entry">the element E where it stands directly in the element P</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">element="E" attr="A" value="V"</code></td>
+<td class="entry">the element E where its attribute A has the value V (for a role only)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">attlist="E" attr="A"</code></td>
+<td class="entry">the attribute A of the element E</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">attlist="E" attr="A" value="V"</code></td>
+<td class="entry">the value V of that attribute</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Several hints may speak of the same element or attribute. They
+      are laid together.</p>
+</section>
+<section id="hr-names" class="section">
+<h2 class="title"><span class="label">B.3. </span>The Pseudo-Attributes</h2>
+<p class="para">These are the names of the vocabulary. Any other name makes
+      the hint an error, and so does a name written twice in one
+      hint.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">element</code><span id="hr-names-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The name of the element the hint is about. It must be
+            declared.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">attlist</code><span id="hr-names-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The name of the element whose attribute the hint is
+            about. It must be declared, and <code class="code">attr</code> must
+            follow. A hint has <code class="code">element</code> or
+            <code class="code">attlist</code>, not both and not neither.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">attr</code><span id="hr-names-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The name of an attribute. With <code class="code">attlist</code>: the
+            attribute the hint is about. With <code class="code">element</code> and
+            <code class="code">role</code>: the attribute by whose value the role is
+            told. The element must be declared to have it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">value</code><span id="hr-names-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">A value of the attribute <code class="code">attr</code> names. Where
+            the attribute is declared to take one of a group of names,
+            the value must be one of them; a value of any other kind of
+            attribute is taken as it is written and not checked.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">context</code><span id="hr-names-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The name of an element in which the element of the hint
+            stands directly: its parent. It must be declared, and its
+            content model must take the element. Only with
+            <code class="code">element</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">tip</code><span id="hr-names-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">One line for whoever chooses among elements, attributes
+            or values (<a class="xref" href="hints-reference.html#hr-tips">Section B.4</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">role</code><span id="hr-names-indexterm-7" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">What an author calls the element: one of the roles of
+            <a class="xref" href="hints-reference.html#hr-roles">Section B.5</a>. Only with
+            <code class="code">element</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">level</code><span id="hr-names-indexterm-8" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The level of a heading: a number from 1 on, or the word
+            <code class="literal">depth</code> for the heading of an element that
+            is nested in itself, where the level is as deep as the
+            nesting. Only with <code class="code">role="heading"</code>;
+            <code class="literal">depth</code> needs a
+            <code class="code">context</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">src</code><span id="hr-names-indexterm-9" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The attribute of an image that names its file. Only with
+            <code class="code">role="image"</code>; the element must be declared to
+            have that attribute.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">columns</code><span id="hr-names-indexterm-10" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The attribute of a table that counts its columns. Only
+            with <code class="code">role="table"</code>; the element must be declared
+            to have that attribute.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">around</code><span id="hr-names-indexterm-11" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The element a table comes in with, where it stands in
+            one. Only with <code class="code">role="table"</code>; the element must
+            be declared, and its content model must take the
+            table.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">width</code><span id="hr-names-indexterm-12" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The attribute of a column that says how wide it is.
+            Only with <code class="code">role="column"</code>; the element must be
+            declared to have that attribute.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">name</code><span id="hr-names-indexterm-13" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The attribute of a column that names it. Only with
+            <code class="code">role="column"</code>; the element must be declared to
+            have that attribute.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">align</code><span id="hr-names-indexterm-14" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The attribute of a column or of a cell that says where
+            the text stands: <code class="literal">left</code>,
+            <code class="literal">center</code>, <code class="literal">right</code> or
+            <code class="literal">justify</code>. Only with
+            <code class="code">role="column"</code> or <code class="code">role="cell"</code>; the
+            element must be declared to have that attribute.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">icon</code><span id="hr-names-indexterm-15" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">An icon other than the role's own: the name of another
+            role, whose icon is shown instead. Only with
+            <code class="code">role</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">preferred</code><span id="hr-names-indexterm-16" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para"><code class="literal">yes</code> or <code class="literal">no</code>. Where
+            more than one element is a role in the same context,
+            <code class="code">preferred="yes"</code> says which of them the editor
+            takes for the role. Only with <code class="code">role</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A hint must say something: a hint about an attribute needs a
+      <code class="code">tip</code>, a hint about an element a <code class="code">tip</code> or a
+      <code class="code">role</code>.</p>
+</section>
+<section id="hr-tips" class="section">
+<h2 class="title"><span class="label">B.4. </span>Tips</h2>
+<p class="para"><span id="hr-tips-indexterm-1" class="indexterm"></span>A tip is one line. A good one does not describe the element; it
+      says <em class="emphasis">when</em> to take it and not the one beside
+      it.</p>
+<pre class="programlisting">
+<code>&#60;?ed element="note" tip="Something beside the matter that the reader may pass over; what he must not miss is important, what may do harm warning"?&#62;
+&#60;?ed element="title" tip="The heading of what it is the first element of"?&#62;
+&#60;?ed element="title" context="figure" tip="The caption of the figure"?&#62;
+&#60;?ed attlist="orderedlist" attr="numeration" tip="What the items are counted with"?&#62;
+&#60;?ed attlist="orderedlist" attr="numeration" value="loweralpha" tip="a, b, c"?&#62;</code></pre>
+<p class="para">There are four kinds:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">the tip of an element;</p>
+</li>
+<li class="listitem"><p class="para">the tip of an element in a context. Where an element is
+          shown in that parent, this tip goes before the general
+          one;</p>
+</li>
+<li class="listitem"><p class="para">the tip of an attribute;</p>
+</li>
+<li class="listitem"><p class="para">the tip of one value of an attribute.</p>
+</li>
+</ul>
+</div>
+<p class="para">A hint that gives a role may give a tip in the same line. If the
+      role is told by the element alone, that tip is the element's tip (in
+      its context, if the hint has one), unless the element already has
+      one. If the role is told by a value of an attribute, the tip belongs
+      to the role and is shown on its icon.</p>
+<p class="para">A second tip for the same thing is a warning; the first one
+      stays.</p>
+<p class="para">The application shows tips on the buttons of its bar and the
+      names of the path when the pointer rests on them, under the names of
+      a catalogue for the name that is marked or pointed at, beside the
+      names in the list of the field for other elements, under the name in
+      the card of an element, and beside an attribute and each value it is
+      declared to take.</p>
+</section>
+<section id="hr-roles" class="section">
+<h2 class="title"><span class="label">B.5. </span>Roles</h2>
+<p class="para">A role is what an author calls an element, in words every
+      editor shares. The vocabulary has roles for elements in a line of
+      text and roles for paragraphs and what is around them. Out of the
+      roles the editor makes its <dfn class="firstterm">handles</dfn> (<a class="xref" href="handles.html">Chapter 20</a>): what a key means for documents of this
+      type. And a stylesheet made from the document type sets an
+      element by its role (<a class="xref" href="hints-reference.html#hr-roles-page">Section B.5.4</a>); some roles
+      are said for that alone.</p>
+<p class="para">A role is told in one of two ways:</p>
+<pre class="programlisting">
+<code>&#60;?ed element="b" role="bold"?&#62;
+&#60;?ed element="em" attr="kind" value="strong" role="bold"?&#62;</code></pre>
+<p class="para">by the element alone, or by a value of one of its attributes.
+      Several values may tell the same role; each gets a hint of its own,
+      and the first is the value the editor writes when it makes such an
+      element:</p>
+<pre class="programlisting">
+<code>&#60;?ed element="emphasis" role="italic"?&#62;
+&#60;?ed element="emphasis" attr="role" value="strong" role="bold"?&#62;
+&#60;?ed element="emphasis" attr="role" value="bold" role="bold"?&#62;</code></pre>
+<p class="para">Here an <code class="code">emphasis</code> is italic, and bold where its
+      <code class="code">role</code> is <code class="literal">strong</code> or
+      <code class="literal">bold</code>; new bold text is written with
+      <code class="literal">strong</code>.</p>
+<section id="hr-roles-inline" class="section">
+<h3 class="title"><span class="label">B.5.1. </span>Roles in a Line</h3>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Role</th>
+<th class="entry" scope="col">Its icon</th>
+<th class="entry" scope="col">What the editor makes of it</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">bold</code><span id="hr-roles-inline-indexterm-1" class="indexterm"></span></td>
+<td class="entry"><span id="hr-roles-inline-indexterm-2" class="indexterm"></span>a heavy B</td>
+<td class="entry">the mark <span class="quote">“bold”</span>: <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">B</kbd>, and what is pasted as bold</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">italic</code><span id="hr-roles-inline-indexterm-3" class="indexterm"></span></td>
+<td class="entry">a slanted I</td>
+<td class="entry">the mark <span class="quote">“italic”</span>: <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">I</kbd>, and what is pasted as italic</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">underline</code><span id="hr-roles-inline-indexterm-4" class="indexterm"></span></td>
+<td class="entry">a U with a line under it</td>
+<td class="entry">the mark <span class="quote">“underline”</span>: <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">U</kbd>, and what is pasted as underlined</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">strike</code><span id="hr-roles-inline-indexterm-5" class="indexterm"></span></td>
+<td class="entry">an S with a line through it</td>
+<td class="entry">the mark <span class="quote">“strike”</span></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">sub</code><span id="hr-roles-inline-indexterm-6" class="indexterm"></span></td>
+<td class="entry">an x with a small 2 below</td>
+<td class="entry">the mark <span class="quote">“sub”</span></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">sup</code><span id="hr-roles-inline-indexterm-7" class="indexterm"></span></td>
+<td class="entry">an x with a small 2 above</td>
+<td class="entry">the mark <span class="quote">“sup”</span></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">code</code><span id="hr-roles-inline-indexterm-8" class="indexterm"></span></td>
+<td class="entry">two angle brackets with a slash between</td>
+<td class="entry">the mark <span class="quote">“code”</span></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">link</code><span id="hr-roles-inline-indexterm-9" class="indexterm"></span></td>
+<td class="entry">two links of a chain</td>
+<td class="entry">the mark <span class="quote">“link”</span>; the attributes the element must have are asked for before it comes in</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">break</code><span id="hr-roles-inline-indexterm-10" class="indexterm"></span></td>
+<td class="entry">an arrow down and back to the left</td>
+<td class="entry">no mark: the element that ends a line in a paragraph, made by <kbd class="keycap">Shift</kbd>+<kbd class="keycap">Enter</kbd></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">footnote</code><span id="hr-roles-inline-indexterm-11" class="indexterm"></span></td>
+<td class="entry">two lines with a small 1 beside them, over a short line</td>
+<td class="entry">no mark and no handle: a footnote is taken from the catalogue, with what it must hold</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">reference</code><span id="hr-roles-inline-indexterm-12" class="indexterm"></span></td>
+<td class="entry">an arrow up to the right, over a line</td>
+<td class="entry">no mark: the element that refers to another, with the attribute that holds the ID; it comes and goes as a whole</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A <code class="literal">break</code> is an element that holds nothing,
+        told by its name alone:</p>
+<pre class="programlisting">
+<code>&#60;?ed element="br" role="break"?&#62;</code></pre>
+<p class="para">Out of it comes the handle <code class="literal">line_break</code>
+        (<a class="xref" href="handles.html#handles-paragraphs">Section 20.2</a>), and a stylesheet made from
+        the document type ends the line there (<a class="xref" href="hints.html#hints-plain">Section 19.6</a>).</p>
+<p class="para">A <code class="literal">footnote</code> is an element that holds
+        text or elements, told by its name alone. No handle comes out
+        of it.</p>
+<pre class="programlisting">
+<code>&#60;?ed element="fn" role="footnote"?&#62;</code></pre>
+<p class="para">A <code class="literal">reference</code> is an element that holds
+        nothing, told by its name alone, with an attribute that its
+        declaration says refers to another element
+        (<code class="literal">IDREF</code>). The hint does not name the
+        attribute:</p>
+<pre class="programlisting">
+<code>&#60;?ed element="see" role="reference"?&#62;</code></pre>
+<p class="para">Out of it comes the handle <code class="literal">references</code>,
+        with the element and that attribute, and every element with
+        this role is named in <code class="literal">atomic</code> (<a class="xref" href="handles.html#handles-whole">Section 20.5</a>).</p>
+<p class="para">Each of the roles from <code class="literal">bold</code> to
+        <code class="literal">link</code> becomes a mark of the editor under the
+        name of the role. In the application's bar a mark that is a role
+        has a button with the role's icon, before the buttons of the
+        elements by their names; an element that is such a mark by its
+        name alone gets no second button. With nothing selected, the
+        button lays the element empty at the caret, and the caret has its
+        shape at once.</p>
+</section>
+<section id="hr-roles-block" class="section">
+<h3 class="title"><span class="label">B.5.2. </span>Roles of Paragraphs and Around Them</h3>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Role</th>
+<th class="entry" scope="col">Its icon</th>
+<th class="entry" scope="col">What the editor makes of it</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">paragraph</code><span id="hr-roles-block-indexterm-1" class="indexterm"></span></td>
+<td class="entry"><span id="hr-roles-block-indexterm-2" class="indexterm"></span>a pilcrow</td>
+<td class="entry">the plain paragraph of these documents: what <kbd class="keycap">Enter</kbd> makes, what a list item becomes when it leaves its list, what the catalogue takes where a content model leaves a choice</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">heading</code><span id="hr-roles-block-indexterm-3" class="indexterm"></span></td>
+<td class="entry">an H</td>
+<td class="entry">with a <code class="code">context</code>: the heading of a section, and so the sections with their levels. In any case: a heading for a program that reads the screen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">caption</code><span id="hr-roles-block-indexterm-4" class="indexterm"></span></td>
+<td class="entry">a frame with a heavy line under it</td>
+<td class="entry">the title of what is no section: a paragraph whatever the pages say, and <kbd class="keycap">Enter</kbd> in it makes a paragraph behind it</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">list-unordered</code><span id="hr-roles-block-indexterm-5" class="indexterm"></span></td>
+<td class="entry">three dots before three lines</td>
+<td class="entry">the list <span class="quote">“bullets”</span>, with its item</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">list-ordered</code><span id="hr-roles-block-indexterm-6" class="indexterm"></span></td>
+<td class="entry">1 2 3 before three lines</td>
+<td class="entry">the list <span class="quote">“numbers”</span>, with its item</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">list-item</code><span id="hr-roles-block-indexterm-7" class="indexterm"></span></td>
+<td class="entry">a dot before a line</td>
+<td class="entry">the item of a list</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">list-terms</code><span id="hr-roles-block-indexterm-8" class="indexterm"></span></td>
+<td class="entry">two short lines, each with a longer one set in under it</td>
+<td class="entry">the list of terms, with the entry around a term and what is said of it</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">term</code><span id="hr-roles-block-indexterm-9" class="indexterm"></span></td>
+<td class="entry">a short heavy line over a longer one set in</td>
+<td class="entry">the term of such a list: a paragraph whatever the pages say</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">definition</code><span id="hr-roles-block-indexterm-10" class="indexterm"></span></td>
+<td class="entry">a short line over a longer heavy one set in</td>
+<td class="entry">what is said of a term</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">quote</code><span id="hr-roles-block-indexterm-11" class="indexterm"></span></td>
+<td class="entry">quotation marks</td>
+<td class="entry">nothing yet</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">note</code><span id="hr-roles-block-indexterm-12" class="indexterm"></span></td>
+<td class="entry">a frame with an i in it</td>
+<td class="entry">no handle: a remark set apart from the text</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">codeblock</code><span id="hr-roles-block-indexterm-13" class="indexterm"></span></td>
+<td class="entry">angle brackets in a frame</td>
+<td class="entry">text that keeps its lines: <kbd class="keycap">Enter</kbd> ends a line there</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table</code><span id="hr-roles-block-indexterm-14" class="indexterm"></span></td>
+<td class="entry">a grid</td>
+<td class="entry">the table, with its row and its cell, the element its rows stand in, the element around it and the attribute that counts its columns</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table-head</code><span id="hr-roles-block-indexterm-15" class="indexterm"></span></td>
+<td class="entry">a grid with a heavy line in its first row</td>
+<td class="entry">what holds the rows of the head of a table: not its body</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table-foot</code><span id="hr-roles-block-indexterm-16" class="indexterm"></span></td>
+<td class="entry">a grid with a heavy line in its last row</td>
+<td class="entry">what holds the rows of the foot of a table: not its body</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">row</code><span id="hr-roles-block-indexterm-17" class="indexterm"></span></td>
+<td class="entry">one row of a grid</td>
+<td class="entry">the row of a table</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">cell</code><span id="hr-roles-block-indexterm-18" class="indexterm"></span></td>
+<td class="entry">one cell</td>
+<td class="entry">the cell of a row</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">column</code><span id="hr-roles-block-indexterm-19" class="indexterm"></span></td>
+<td class="entry">one column of a grid</td>
+<td class="entry">the element that describes a column of the table, and the attribute that names it</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">image</code><span id="hr-roles-block-indexterm-20" class="indexterm"></span></td>
+<td class="entry">a framed picture</td>
+<td class="entry">nothing yet; <code class="code">src</code> is kept</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">figure</code><span id="hr-roles-block-indexterm-21" class="indexterm"></span></td>
+<td class="entry">a picture with a line under it</td>
+<td class="entry">nothing yet</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">meta</code><span id="hr-roles-block-indexterm-22" class="indexterm"></span></td>
+<td class="entry">a tag</td>
+<td class="entry">said about the document, no part of its text. Where the element can stand in a line: it comes and goes as a whole while the pages show nothing of it</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">title-page</code><span id="hr-roles-block-indexterm-23" class="indexterm"></span></td>
+<td class="entry">a sheet with a heavy line and a short one on it</td>
+<td class="entry">no handle: what stands on a page of its own before the text</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The details, role by role:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Paragraph</dt>
+<dd class="listitem"><p class="para">One element is the paragraph. It must be told by the
+              element alone; a paragraph told by a value of an attribute
+              is read and left.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Lists and items</dt>
+<dd class="listitem"><p class="para">A list needs an item: an element with the role
+              <code class="literal">list-item</code> that the list's content model
+              takes. An item hinted with the list as its
+              <code class="code">context</code> goes before an item hinted without a
+              context. Whether an item <em class="emphasis">is</em> a
+              paragraph or <em class="emphasis">holds</em> paragraphs is not
+              written in a hint: the editor reads it from the declaration
+              of the item. An item whose content is elements only holds
+              paragraphs, and <kbd class="keycap">Enter</kbd>,
+              <kbd class="keycap">Tab</kbd> and the list commands work
+              accordingly.</p>
+<pre class="programlisting">
+<code>&#60;?ed element="itemizedlist" role="list-unordered"?&#62;
+&#60;?ed element="orderedlist" role="list-ordered"?&#62;
+&#60;?ed element="listitem" role="list-item"?&#62;</code></pre>
+<p class="para">A list told by the value of an attribute (one element
+              for both kinds, with a <code class="code">type</code>) is read, checked
+              and left: the editor has no command for it yet.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Headings and sections</dt>
+<dd class="listitem"><p class="para">A heading with a <code class="code">context</code> is the heading of
+              that element, which makes the element a section. The levels
+              are given in one of two ways. Sections that say their depth
+              in their name get a number each:</p>
+<pre class="programlisting">
+<code>&#60;?ed element="title" context="sect1" role="heading" level="1"?&#62;
+&#60;?ed element="title" context="sect2" role="heading" level="2"?&#62;</code></pre>
+<p class="para">A section that stands in sections of its own name gets
+              <code class="literal">depth</code>:</p>
+<pre class="programlisting">
+<code>&#60;?ed element="title" context="section" role="heading" level="depth"?&#62;</code></pre>
+<p class="para">A document type may have both, as DocBook has; the
+              editor then works with whichever the caret is in. All
+              sections share one heading element: the element of the first
+              such hint. A heading of sections under another element name
+              is read and left.</p>
+<p class="para">With a paragraph role present, the editor also learns
+              what <kbd class="keycap">Enter</kbd> makes in a heading: the
+              paragraph under it.</p>
+<p class="para">A heading without a context is a heading by itself, the
+              headline of a letter for example. Nothing is made of it for
+              the keys, but like every heading it is said as a heading,
+              with its level, to a program that reads the screen: the
+              level of the hint, or 1 without a context and 2 with one
+              where the hint gives no number. An element that is a heading
+              on several levels is said with the lowest of
+              them.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Text that keeps its lines</dt>
+<dd class="listitem"><p class="para">Every element with the role
+              <code class="literal">codeblock</code> keeps its lines. There may be
+              several.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Captions</dt>
+<dd class="listitem"><p class="para">A <code class="literal">caption</code> is an element that holds
+              text: the title of a figure, a table, a list, a remark.
+              There may be several, and the same element may be a
+              caption in one context and the heading of a section in
+              another:</p>
+<pre class="programlisting">
+<code>&#60;?ed element="title" context="section" role="heading" level="depth"?&#62;
+&#60;?ed element="title" context="figure" role="caption"?&#62;</code></pre>
+<p class="para">Every caption told by its element is named in the
+              handle <code class="literal">blocks</code>, and with a paragraph
+              role present <code class="literal">enter</code> says that
+              <kbd class="keycap">Enter</kbd> in it makes the paragraph.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Lists of terms</dt>
+<dd class="listitem"><p class="para">A list of terms needs a term: an element with the role
+              <code class="literal">term</code> that holds text and stands in the
+              list or in an element of it. The handle
+              <code class="literal">entries</code> is made where one element of
+              the list holds elements alone and takes both a term and an
+              element with the role <code class="literal">definition</code>: that
+              element is the entry. A list whose terms are its own
+              children is read, checked and left. A term is named in
+              <code class="literal">blocks</code>. A definition may hold
+              paragraphs or text.</p>
+<pre class="programlisting">
+<code>&#60;?ed element="variablelist" role="list-terms"?&#62;
+&#60;?ed element="term" role="term"?&#62;
+&#60;?ed element="listitem" context="varlistentry" role="definition"?&#62;</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Remarks</dt>
+<dd class="listitem"><p class="para">Every element with the role <code class="literal">note</code> is
+              a remark set apart; it holds text or elements. There may
+              be several.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Tables</dt>
+<dd class="listitem"><p class="para">A table needs a row and a row needs a cell. The rows
+              are the children of the table, or the children of an
+              element of it that holds elements alone, its
+              <em class="emphasis">body</em>. Where several elements of the
+              table hold rows, the roles <code class="literal">table-head</code>
+              and <code class="literal">table-foot</code> say which are not the
+              body, and of those that are left the last is taken. A head
+              and a foot are told by their names and must take a
+              row.</p>
+<pre class="programlisting">
+<code>&#60;?ed element="tgroup" role="table" columns="cols" around="informaltable"?&#62;
+&#60;?ed element="thead" role="table-head"?&#62;
+&#60;?ed element="tfoot" role="table-foot"?&#62;
+&#60;?ed element="row" role="row"?&#62;
+&#60;?ed element="entry" role="cell" align="align"?&#62;
+&#60;?ed element="colspec" role="column" width="colwidth" name="colname" align="align"?&#62;</code></pre>
+<p class="para"><code class="code">columns</code> and <code class="code">around</code> are said
+              of the table: the attribute that counts its columns, and
+              the element a new table comes in with. A
+              <code class="literal">column</code> is an element that holds
+              nothing, told by its name and taken by the table; its
+              <code class="code">name</code> goes into the handle, so that a column
+              that comes in gets an element like its neighbour's without
+              the name. <code class="code">width</code> and <code class="code">align</code> of a
+              column and <code class="code">align</code> of a cell are for a
+              stylesheet made from the document type. Where a cell takes
+              the paragraph of the document type, the handle says so,
+              and <kbd class="keycap">Enter</kbd> in a cell makes paragraphs. All
+              of this is the handle <code class="literal">table</code> (<a class="xref" href="handles.html#handles-structure">Section 20.4</a>).</p>
+<p class="para">A table whose rows stand deeper than in an element of
+              it, or of which a part is told by the value of an
+              attribute, is read, checked and left.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">What is said about the document</dt>
+<dd class="listitem"><p class="para">An element with the role <code class="literal">meta</code> is no
+              part of the text. Where it is told by its name alone,
+              without a context, and the document type lets it stand in
+              an element that holds text, it is named in the handles
+              <code class="literal">atomic</code> and
+              <code class="literal">unless_shown</code> (<a class="xref" href="handles.html#handles-whole">Section 20.5</a>). Where a stylesheet shows its
+              text in the line, it is text like any other.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The title page</dt>
+<dd class="listitem"><p class="para">An element with the role
+              <code class="literal">title-page</code> holds something and is told
+              by its name, anywhere or in a context:</p>
+<pre class="programlisting">
+<code>&#60;?ed element="info" context="book" role="title-page"?&#62;</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Links</dt>
+<dd class="listitem"><p class="para">For the element with the role <code class="literal">link</code>
+              the editor notes every attribute its declaration requires,
+              other than the one the role is told by, and the application
+              asks for them before the element comes in.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Quote, image, figure</dt>
+<dd class="listitem"><p class="para">The editor has no command for these three yet. They
+              are read, checked and kept, an image with its
+              <code class="code">src</code>, and reported as left; a stylesheet made
+              from the document type sets them.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="hr-preferred" class="section">
+<h3 class="title"><span class="label">B.5.3. </span>More Than One Element for a Role</h3>
+<p class="para"><span id="hr-preferred-indexterm-1" class="indexterm"></span>If two elements are the same role in the same context, the
+        editor takes the one marked <code class="code">preferred="yes"</code>. If none
+        is marked, it takes the first and gives a warning:</p>
+<pre class="programlisting">
+<code>&#60;?ed element="literal" role="code"?&#62;
+&#60;?ed element="code" role="code" preferred="yes"?&#62;</code></pre>
+<p class="para">The preferred element is the role everywhere; a role cannot
+        depend on where the caret stands. No warning is given for roles
+        of which a document type naturally has several:
+        <code class="literal">heading</code>, <code class="literal">caption</code>,
+        <code class="literal">list-item</code>, <code class="literal">term</code>,
+        <code class="literal">definition</code>, <code class="literal">quote</code>,
+        <code class="literal">note</code>, <code class="literal">codeblock</code>,
+        <code class="literal">table-head</code>, <code class="literal">table-foot</code>,
+        <code class="literal">row</code>, <code class="literal">cell</code>,
+        <code class="literal">column</code>, <code class="literal">image</code>,
+        <code class="literal">figure</code>, <code class="literal">meta</code> and
+        <code class="literal">title-page</code>.</p>
+</section>
+<section id="hr-roles-page" class="section">
+<h3 class="title"><span class="label">B.5.4. </span>What a Stylesheet Made From the Document Type Sets</h3>
+<p class="para"><span id="hr-roles-page-indexterm-1" class="indexterm"></span>Where a directory has no stylesheet, the application makes
+        one from the document type (<a class="xref" href="stylesheet.html#stylesheet-kept">Section 21.1</a>),
+        and a role is what an element is set by there. An element
+        without a role is set by what it holds.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Role</th>
+<th class="entry" scope="col">What is set</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">bold</code>, <code class="literal">italic</code>, <code class="literal">underline</code>, <code class="literal">strike</code>, <code class="literal">sub</code>, <code class="literal">sup</code>, <code class="literal">code</code>, <code class="literal">link</code></td>
+<td class="entry">the text heavy, slanted, with a line under it or through it, small and low, small and high, in the typewriter face, in the colour of a link</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">break</code></td>
+<td class="entry">the line ends</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">footnote</code></td>
+<td class="entry">its number where it stands, small and high; what it holds at the foot of the page, the number before it</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">reference</code></td>
+<td class="entry">what its target is called, as a link: its heading or title, with its number where it has one; the text of the target where it holds text; else its ID</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">paragraph</code></td>
+<td class="entry">a paragraph</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">heading</code></td>
+<td class="entry">a heading by its level, in steps; the heading of a section with the number of the section</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">caption</code></td>
+<td class="entry">the title of what it is in, heavy and a little smaller than the text</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">list-ordered</code>, <code class="literal">list-unordered</code>, <code class="literal">list-item</code></td>
+<td class="entry">the items set in, each with its number or a bullet hanging before its first line; a dash in a list in a list</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">list-terms</code>, <code class="literal">term</code>, <code class="literal">definition</code></td>
+<td class="entry">a term heavy on a line of its own, what is said of it set in under it</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">quote</code></td>
+<td class="entry">set in from both sides; in a line, between quotation marks</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">note</code></td>
+<td class="entry">set in from both sides between two lines; over one that begins with no title, the name of its element with a capital</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">codeblock</code></td>
+<td class="entry">the typewriter face, its lines and its blanks kept</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table</code>, <code class="literal">row</code>, <code class="literal">cell</code></td>
+<td class="entry">a table with lines around its cells; what the table holds beside its rows before and behind it; the text of a cell where the cell says. An element that is a table and holds another that is one is what it holds</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table-head</code>, <code class="literal">table-foot</code></td>
+<td class="entry">their rows heavy; the head again where the table goes on on the next page, the foot at its end</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">column</code></td>
+<td class="entry">nothing itself: the columns of its table are as wide as its <code class="code">width</code> says (a share of what is left as <code class="literal">2*</code> or <code class="literal">30%</code>, a length as <code class="literal">3cm</code>), and the text of their cells stands where its <code class="code">align</code> says</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">image</code></td>
+<td class="entry">the picture its <code class="code">src</code> names, as large as it is and as wide as the text at most; in a line, as high as the line</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">figure</code></td>
+<td class="entry">what it holds, with room before and behind</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">meta</code></td>
+<td class="entry">nothing, unless the stylesheet's <code class="code">%show-meta%</code> is switched on</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">title-page</code></td>
+<td class="entry">of an element that holds elements alone: its lines in the middle, the title of the document large; what follows it begins on a new page</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A heading with a <code class="code">context</code> does more there: it
+        says what the sections of the document are, and from that follow
+        the numbers, the table of contents, the titles at the head of
+        the pages and the chapters (<a class="xref" href="stylesheet.html#stylesheet-whole">Section 21.2</a>).</p>
+</section>
+<section id="hr-icons" class="section">
+<h3 class="title"><span class="label">B.5.5. </span>Icons</h3>
+<p class="para"><span id="hr-icons-indexterm-1" class="indexterm"></span>Every role has an icon of sixteen by sixteen points, drawn in
+        the colour of the text around it. A hint may ask for the icon of
+        another role:</p>
+<pre class="programlisting">
+<code>&#60;?ed element="b" role="bold" icon="heading"?&#62;</code></pre>
+<p class="para">A name that is no role's is not reported; the role's own icon
+        is shown then.</p>
+<p class="para">In the application's bar the icons appear on the marks that
+        are roles, and on the button of a list. A role that is neither a
+        mark nor a list (the heading, the table) has no icon in the bar
+        yet.</p>
+</section>
+</section>
+<section id="hr-checks" class="section">
+<h2 class="title"><span class="label">B.6. </span>Checks</h2>
+<p class="para"><span id="ix.hintchecks" class="indexterm"></span>Every hint is held against the document type it was read with.
+      A hint that fails a check is left out, as if it had not been
+      written, and reported with the reason. The other hints are not
+      affected.</p>
+<section id="hr-errors" class="section">
+<h3 class="title"><span class="label">B.6.1. </span>Errors</h3>
+<p class="para">An error is reported as the hint, a colon, and the reason. In
+        the following list, E, A, V, C, R and N stand for the names in the
+        hint.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Message</th>
+<th class="entry" scope="col">Cause</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><samp class="computeroutput">a version is a number</samp></td>
+<td class="entry"><code class="literal">ed-version</code> is followed by something else</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">version N of the hints is not read here (1 is)</samp></td>
+<td class="entry">another version of the vocabulary</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">"ed-N" is no target of the hints</samp></td>
+<td class="entry">a target that begins with <code class="literal">ed-</code> and is not <code class="literal">ed-version</code></td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">not read from "…": name="value" is expected</samp></td>
+<td class="entry">the hint is not written as pseudo-attributes, for example a value without quotes</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">"N" is no name this vocabulary has</samp></td>
+<td class="entry">a pseudo-attribute the vocabulary does not have</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">"N" is said twice</samp></td>
+<td class="entry">a pseudo-attribute given twice in one hint</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">a hint is about an element OR about an attribute of one (element=, or attlist= with attr=)</samp></td>
+<td class="entry">both <code class="code">element</code> and <code class="code">attlist</code>, or neither</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">no element "E" is declared</samp></td>
+<td class="entry">the element, the context, or the element <code class="code">around</code> names is not in the document type</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">"E" has no attribute "A"</samp></td>
+<td class="entry">the attribute that <code class="code">attr</code>, <code class="code">src</code>, <code class="code">columns</code>, <code class="code">width</code>, <code class="code">name</code> or <code class="code">align</code> names is not declared for the element</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">a value is a value of an attribute (attr=)</samp></td>
+<td class="entry"><code class="code">value</code> without <code class="code">attr</code></td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">"V" is no value "A" of "E" is declared to take</samp></td>
+<td class="entry">the attribute takes one of a group of names, and V is none of them</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">attlist= names the element; attr= says which attribute</samp></td>
+<td class="entry"><code class="code">attlist</code> without <code class="code">attr</code></td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">"N" is said of an element, not of an attribute</samp></td>
+<td class="entry"><code class="code">context</code>, <code class="code">role</code>, <code class="code">level</code>, <code class="code">src</code>, <code class="code">columns</code>, <code class="code">around</code>, <code class="code">width</code>, <code class="code">name</code>, <code class="code">align</code>, <code class="code">icon</code> or <code class="code">preferred</code> in a hint with <code class="code">attlist</code></td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">it says nothing (tip=)</samp>, <samp class="computeroutput">it says nothing (tip= or role=)</samp></td>
+<td class="entry">a hint about an attribute without a tip; a hint about an element with neither a tip nor a role</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">"C" does not take "E"</samp></td>
+<td class="entry">the content model of the context, or of the element <code class="code">around</code> names, does not take the element</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">"N" is said of a role (role=)</samp></td>
+<td class="entry"><code class="code">attr</code>, <code class="code">level</code>, <code class="code">src</code>, <code class="code">columns</code>, <code class="code">around</code>, <code class="code">width</code>, <code class="code">name</code>, <code class="code">align</code>, <code class="code">icon</code> or <code class="code">preferred</code> in a hint about an element that gives no role</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">"R" is no role (…)</samp></td>
+<td class="entry">a role the vocabulary does not have; the message lists those it has</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">a break is an element that holds nothing (EMPTY), told by its name</samp></td>
+<td class="entry">the role <code class="literal">break</code> for an element that is not declared <code class="literal">EMPTY</code>, or told by an attribute</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">a role told by an attribute is told by a value of it (value=)</samp></td>
+<td class="entry"><code class="code">role</code> and <code class="code">attr</code> without <code class="code">value</code></td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">a level is a heading's</samp></td>
+<td class="entry"><code class="code">level</code> with a role other than <code class="literal">heading</code></td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">a level is a number, or "depth"</samp></td>
+<td class="entry">any other value of <code class="code">level</code></td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">"depth" is how deep the context is nested (context=)</samp></td>
+<td class="entry"><code class="code">level="depth"</code> without a <code class="code">context</code></td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">src= is an image's</samp></td>
+<td class="entry"><code class="code">src</code> with a role other than <code class="literal">image</code></td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">preferred= is "yes" or "no"</samp></td>
+<td class="entry">any other value of <code class="code">preferred</code></td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">columns= is said of a table</samp>, <samp class="computeroutput">around= is said of a table</samp>, <samp class="computeroutput">width= is said of a column</samp>, <samp class="computeroutput">name= is said of a column</samp>, <samp class="computeroutput">align= is said of a column or a cell</samp></td>
+<td class="entry">one of the five with another role</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">a column is an element that holds nothing (EMPTY), told by its name: what it says is in its attributes</samp></td>
+<td class="entry">the role <code class="literal">column</code> for an element that is not declared <code class="literal">EMPTY</code>, or told by an attribute</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">a reference is an element that holds nothing (EMPTY) and has an attribute that refers to another element (IDREF), told by its name</samp></td>
+<td class="entry">the role <code class="literal">reference</code> for an element that is not declared <code class="literal">EMPTY</code>, that has no attribute declared as <code class="literal">IDREF</code>, or told by an attribute</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">a caption is an element that holds text</samp>, <samp class="computeroutput">a term is an element that holds text</samp></td>
+<td class="entry">the role for an element whose content is elements alone, or nothing</td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">"E" holds nothing (EMPTY), and a R holds text or elements</samp></td>
+<td class="entry">the role <code class="literal">footnote</code>, <code class="literal">note</code>, <code class="literal">definition</code> or <code class="literal">title-page</code> for an element declared <code class="literal">EMPTY</code></td>
+</tr>
+<tr class="row"><td class="entry"><samp class="computeroutput">a R is told by its name</samp></td>
+<td class="entry">the role <code class="literal">footnote</code>, <code class="literal">list-terms</code>, <code class="literal">title-page</code>, <code class="literal">table-head</code> or <code class="literal">table-foot</code> told by a value of an attribute</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">More errors concern what the roles need of each other. They
+        name no single hint:</p>
+<pre class="screen">
+the list "L" takes no element that is a list-item
+the table "T" takes no element that is a row
+the row "R" takes no element that is a cell
+the table-head "H" takes no element that is a row
+the table-foot "F" takes no element that is a row
+the list of terms "L" takes no element that is a term, nor one that holds one</pre>
+<p class="para">A list in such a state makes no list commands, a table no
+        table commands. For a table the row is looked for in the table
+        and in every element of it that holds elements alone, however
+        deep; for a list of terms the term likewise.</p>
+</section>
+<section id="hr-warnings" class="section">
+<h3 class="title"><span class="label">B.6.2. </span>Warnings</h3>
+<p class="para">A warning reports a hint that was read but changed nothing,
+        or a choice the editor had to make:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><samp class="computeroutput">a second tip for …; the first
+            stays</samp>: for an element, an element in a
+            context, an attribute, or a value;</p>
+</li>
+<li class="listitem"><p class="para"><samp class="computeroutput">said before</samp>: the same
+            role for the same element, attribute, value and context a
+            second time;</p>
+</li>
+<li class="listitem"><p class="para"><samp class="computeroutput">"literal" and "code" are both "code":
+            preferred="yes" says which; the first is
+            taken</samp>.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="hr-left" class="section">
+<h3 class="title"><span class="label">B.6.3. </span>What Is Left</h3>
+<p class="para">A role that is right but of which the editor can make nothing
+        yet is neither an error nor a warning. It is reported as left,
+        with the reason: a paragraph or a list told by an attribute; a
+        table whose rows are neither its children nor those of an
+        element of it, or of which a part is told by an attribute; a
+        list of terms of which no element holds a term and its
+        definition; a second heading element for sections; and every
+        <code class="literal">quote</code>, <code class="literal">image</code> and
+        <code class="literal">figure</code>.</p>
+<pre class="screen">
+list-terms: "L" -- no element of it holds a term and its definition (the editor's list of terms has an entry around the two)
+table: "T" -- its rows are neither its children nor those of an element of it, or a part of it is told by an attribute</pre>
+</section>
+<section id="hr-reported" class="section">
+<h3 class="title"><span class="label">B.6.4. </span>Where the Application Reports</h3>
+<p class="para"><span id="hr-reported-indexterm-1" class="indexterm"></span>The application writes errors, warnings and what is left to
+        the console of the browser, a line each, beginning with
+        <samp class="computeroutput">hint:</samp>. The line under its bar
+        says whose hints it reads and, if there are errors or warnings,
+        how many:</p>
+<pre class="screen">
+… ; the document type's hints (3 of them to look at: the console)</pre>
+</section>
+</section>
+<section id="hr-under" class="section">
+<h2 class="title"><span class="label">B.7. </span>Hints Laid Under a Document Type</h2>
+<p class="para"><span id="hr-under-indexterm-1" class="indexterm"></span><span id="hr-under-indexterm-2" class="indexterm"></span><span id="hr-under-indexterm-3" class="indexterm"></span>A document type that says nothing itself may have hints laid
+      under it from a file. The application does this for DocBook: every
+      DocBook document whose document type has no hints of its own gets
+      those the application brings along, a file of processing
+      instructions and nothing else, with no declaration of DocBook in it
+      and none changed.</p>
+<p class="para">Hints laid under are held against the document type like any
+      others, with one difference: they are read
+      <em class="emphasis">leniently</em>. A hint about an element, an
+      attribute or a context that this document type does not have is
+      passed over in silence, since the file was not written for this
+      version of the document type alone. So is what a role names with
+      <code class="code">columns</code>, <code class="code">around</code>, <code class="code">width</code>,
+      <code class="code">name</code> or <code class="code">align</code> and this document type has
+      not: the role stays, without it. Every other mistake is
+      reported.</p>
+<p class="para">DocBook's hints give tips for some hundred of its elements and
+      for the attributes an author sets, and the roles: italic and bold
+      (<code class="code">emphasis</code>, bold with its <code class="code">role</code>), low,
+      high and code; the paragraph, the lists and their item, the
+      procedure and its steps; the headings of <code class="code">sect1</code> to
+      <code class="code">sect5</code> and of <code class="code">section</code>, and
+      <code class="code">bridgehead</code>; the elements that keep their lines; the
+      list of terms; the table in both of its forms, with head, foot and
+      columns; the picture and the figure; the titles of a figure, a
+      table and an example, and <code class="code">caption</code>; the footnote; the
+      reference <code class="code">xref</code>; the admonitions and
+      <code class="code">sidebar</code> as remarks; <code class="code">blockquote</code>;
+      <code class="code">info</code> as the title page of a book, an article and a
+      set; and <code class="code">indexterm</code>, <code class="code">titleabbrev</code>,
+      <code class="code">keywordset</code> and <code class="code">subjectset</code> as said about
+      the document.</p>
+<p class="para">A document type that has even one hint of its own gets none
+      laid under it.</p>
+</section>
+<section id="hr-handles" class="section">
+<h2 class="title"><span class="label">B.8. </span>Hints and Handles Together</h2>
+<p class="para"><span id="hr-handles-indexterm-1" class="indexterm"></span>In the application, the handles that the roles make lie
+      <em class="emphasis">under</em> the handles written by hand (a file
+      <code class="filename">dazy.json</code> beside the document, or the
+      application's own for DocBook), name by name. For the marks, the
+      lists, the headings for the screen, the attributes asked for and
+      what <kbd class="keycap">Enter</kbd> makes, the two are combined entry by
+      entry, and an entry written by hand wins. For everything else (the
+      paragraph, the sections, the table, the list of terms, the text
+      that keeps its lines, the reference, what comes and goes as a
+      whole) a handle written by hand replaces the one the hints made.
+      Where no handles are written by hand at all, the application adds
+      to what comes and goes as a whole every element the document type
+      declares <code class="literal">EMPTY</code>, but for the one the hints call
+      a break.</p>
+</section>
+<section id="hr-example" class="section">
+<h2 class="title"><span class="label">B.9. </span>A Complete Example</h2>
+<p class="para">These are the hints of a small document type for letters, with
+      a headline, paragraphs, bold and italic, two kinds of list and a
+      plain table:</p>
+<pre class="programlisting">
+<code>&#60;?ed-version 1?&#62;
+&#60;?ed element="head" role="heading" level="1" tip="What the letter is about"?&#62;
+&#60;?ed element="p" role="paragraph" tip="A paragraph of the letter"?&#62;
+&#60;?ed element="b" role="bold" tip="Heavy: what must not be missed"?&#62;
+&#60;?ed element="i" role="italic"?&#62;
+&#60;?ed element='i' tip='Slanted: a title, a word of another language -- "so"'?&#62;
+&#60;?ed element="ul" role="list-unordered" tip="A list whose items have no order"?&#62;
+&#60;?ed element="ol" role="list-ordered"?&#62;
+&#60;?ed element="li" role="list-item" tip="An item of a list"?&#62;
+&#60;?ed element="li" context="ol" tip="An item with its number"?&#62;
+&#60;?ed element="table" role="table"?&#62;
+&#60;?ed element="row" role="row"?&#62;
+&#60;?ed element="cell" role="cell"?&#62;
+&#60;?ed element="p" attr="role" value="motto" role="quote"?&#62;
+&#60;?ed attlist="p" attr="align" tip="Where the lines of the paragraph stand"?&#62;
+&#60;?ed attlist="p" attr="align"
+     value="justify" tip="Both edges straight"?&#62;</code></pre>
+<p class="para">From these sixteen lines the editor makes, without a handles
+      file: the marks bold (<code class="code">b</code>) and italic (<code class="code">i</code>)
+      with their keys; the paragraph <code class="code">p</code>; the lists
+      <span class="quote">“bullets”</span> (<code class="code">ul</code>) and <span class="quote">“numbers”</span>
+      (<code class="code">ol</code>), each with the item <code class="code">li</code>; the table of
+      <code class="code">table</code>, <code class="code">row</code> and <code class="code">cell</code>; and the
+      heading <code class="code">head</code> of level 1 for a program that reads the
+      screen. The quotation is reported as left. An item shows
+      <span class="quote">“An item with its number”</span> in an <code class="code">ol</code> and
+      <span class="quote">“An item of a list”</span> elsewhere.</p>
+</section>
+<section id="hr-not" class="section">
+<h2 class="title"><span class="label">B.10. </span>What the Hints Do Not Have</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A role that depends on where the caret is. Of several
+          candidates the preferred one is the role everywhere.</p>
+</li>
+<li class="listitem"><p class="para">Commands for a list told by the value of an attribute, for a
+          table whose rows stand deeper than in an element of it, for a
+          list of terms whose terms are its own children, and for the
+          roles <code class="literal">quote</code>, <code class="literal">image</code> and
+          <code class="literal">figure</code>.</p>
+</li>
+<li class="listitem"><p class="para">A word for a cell that spans rows or columns, for a
+          label, or for whatever else a stylesheet made from the
+          document type does not do (<a class="xref" href="stylesheet.html#stylesheet-made-not">Section 21.4</a>).</p>
+</li>
+<li class="listitem"><p class="para">A check of a value against an attribute that is not declared
+          as a group of names.</p>
+</li>
+<li class="listitem"><p class="para">A longer help than one line.</p>
+</li>
+<li class="listitem"><p class="para">An icon in the bar for a role that is neither a mark nor a
+          list.</p>
+</li>
+</ul>
+</div>
+<p class="para">Hints written in the processing-instruction syntax of SGML are
+      read as well, but this has been tried on no document type
+      yet.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="keys.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Appendix A. Keys</span></a><a rel="next" class="next" href="program.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Appendix C. The Local Program</span></a></nav>
+</footer>
+</body>
+</html>

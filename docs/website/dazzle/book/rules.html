@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 8. Construction Rules – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="tutorial.html" title="Part I. A Tutorial">
+<link rel="prev" href="tree.html" title="Chapter 7. The Document as a Tree">
+<link rel="next" href="characteristics.html" title="Chapter 9. Characteristics and Inheritance">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="tutorial.html">Part I. A Tutorial</a></li><li><span aria-current="page">Chapter 8. Construction Rules</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="tree.html" title="Chapter 7. The Document as a Tree"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="characteristics.html" title="Chapter 9. Characteristics and Inheritance"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="rules" class="chapter">
+<h1 class="title"><span class="label">Chapter 8. </span>Construction Rules</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="rules.html#rules-model"><span class="label">8.1. </span>How a document is processed</a></li>
+<li class="section"><a href="rules.html#rules-none"><span class="label">8.2. </span>No rules at all</a></li>
+<li class="section"><a href="rules.html#rules-make"><span class="label">8.3. </span>Making flow objects</a></li>
+<li class="section"><a href="rules.html#rules-which"><span class="label">8.4. </span>Which rule applies</a></li>
+<li class="section"><a href="rules.html#rules-sosofo"><span class="label">8.5. </span>What a rule may give back</a></li>
+<li class="section"><a href="rules.html#rules-children"><span class="label">8.6. </span>Choosing among the children</a></li>
+<li class="section"><a href="rules.html#rules-classes"><span class="label">8.7. </span>The flow objects of a first stylesheet</a></li>
+<li class="section"><a href="rules.html#rules-exercises"><span class="label">8.8. </span>Exercises</a></li>
+<li class="section"><a href="rules.html#rules-solutions"><span class="label">8.9. </span>Solutions</a></li>
+</ol>
+</nav>
+<p class="para">The expression language is in place, and so is the tree. This
+    chapter joins them: it explains how the engine walks through a
+    document, how it picks a rule for each node, and what a rule has to
+    give back. At the end of it the four lines of
+    <a class="xref" href="first-run.html#first-run-stylesheet">Section 1.4</a> are plain reading, and you can
+    write the rules for a document type of your own.</p>
+<section id="rules-model" class="section">
+<h2 class="title"><span class="label">8.1. </span>How a document is processed</h2>
+<p class="para">The whole of it fits into four sentences.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">The engine <dfn class="firstterm">processes</dfn><span id="rules-model-indexterm-1" class="indexterm"></span> a node by finding
+          the construction rule of the stylesheet that fits the node best,
+          and evaluating the expression of that rule with the node as the
+          current node.</p>
+</li>
+<li class="listitem"><p class="para">The value of that expression says what is made for the node.
+          Such a value is called a <dfn class="firstterm">sosofo</dfn><span id="rules-model-indexterm-2" class="indexterm"></span>.</p>
+</li>
+<li class="listitem"><p class="para">Where the expression says
+          <span id="rules-model-indexterm-3" class="indexterm"></span><code class="literal">(process-children)</code>, the engine processes each
+          child of the node in turn, in the same way, and puts what they
+          make in that place.</p>
+</li>
+<li class="listitem"><p class="para">The engine begins by processing the root of the
+          document.</p>
+</li>
+</ol>
+</div>
+<p class="para"><span class="quote">“Sosofo”</span> is short for <span class="quote">“specification of a
+      sequence of flow objects”</span>. The word is the standard's, and it
+      is exact: the value of a rule is not a paragraph on a page but the
+      statement that a paragraph is to be made, with this font and this
+      content. For now, read it as <span class="quote">“a piece of the result”</span>.
+      <a class="xref" href="sosofos.html">Chapter 10, “Sosofos Are Values”</a> looks at it more closely.</p>
+<p class="para">The engine does the walking. A stylesheet has no main program
+      that goes through the document and calls things. It is a set of
+      rules, each of which answers one question (what is made of a node
+      like this?), and the order in which the rules are written does not
+      matter.</p>
+</section>
+<section id="rules-none" class="section">
+<h2 class="title"><span class="label">8.2. </span>No rules at all</h2>
+<p class="para">To have results that fit on a page, the examples of this chapter
+      and the next two use a shorter document,
+      <code class="filename">soup.xml</code>: the cookbook with the first recipe
+      only. Its document type is the same; after the declarations it
+      reads:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;cookbook&#62;
+  &#60;title&#62;One Thing to Cook&#60;/title&#62;
+
+  &#60;recipe id="soup" serves="4" course="starter"&#62;
+    &#60;title&#62;Tomato Soup&#60;/title&#62;
+    &#60;intro&#62;A soup for the end of summer, when tomatoes are
+      &#60;em&#62;ripe&#60;/em&#62; and cheap.&#60;/intro&#62;
+    &#60;ingredients&#62;
+      &#60;item amount="1" unit="kg"&#62;tomatoes&#60;/item&#62;
+      &#60;item amount="2"&#62;onions&#60;/item&#62;
+      &#60;item amount="500" unit="ml"&#62;vegetable stock&#60;/item&#62;
+      &#60;item&#62;salt&#60;/item&#62;
+    &#60;/ingredients&#62;
+    &#60;steps&#62;
+      &#60;step&#62;Chop the onions and fry them until they are soft.&#60;/step&#62;
+      &#60;step&#62;Add the tomatoes and the stock, and simmer for
+        &#60;em&#62;twenty&#60;/em&#62; minutes.&#60;/step&#62;
+      &#60;step&#62;Blend, and season with salt.&#60;/step&#62;
+    &#60;/steps&#62;
+    &#60;note&#62;Good with &#60;em&#62;fresh&#60;/em&#62; bread.&#60;/note&#62;
+  &#60;/recipe&#62;
+&#60;/cookbook&#62;</code></pre>
+<p class="para">What does the engine make of it when the stylesheet has no rule?
+      The stylesheet <code class="filename">none.dsl</code> has a definition, so
+      that it is not empty, and nothing else:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN"&#62;
+
+(define %body-size% 10pt)</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o none.fot -d none.dsl xml.dcl soup.xml</kbd></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;fot&#62;
+&#60;a name="0"/&#62;
+&#60;a name="1"/&#62;
+&#60;text&#62;One Thing to Cook&#60;/text&#62;
+&#60;a name="soup"/&#62;
+&#60;a name="3"/&#62;
+&#60;text&#62;Tomato Soup&#60;/text&#62;
+&#60;a name="4"/&#62;
+&#60;text&#62;A soup for the end of summer, when tomatoes are
+      &#60;/text&#62;
+&#60;a name="5"/&#62;
+&#60;text&#62;ripe&#60;/text&#62;
+&#60;text&#62; and cheap.&#60;/text&#62;
+...
+&#60;a name="17"/&#62;
+&#60;text&#62;fresh&#60;/text&#62;
+&#60;text&#62; bread.&#60;/text&#62;
+&#60;/fot&#62;</code></pre>
+<p class="para"><span id="rules-none-indexterm-1" class="indexterm"></span>All the text of the document is there, and nothing else. Two
+      rules are built into the engine, for the nodes the stylesheet says
+      nothing about:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">For an element without a rule, its children are processed,
+          as if the rule were
+          <code class="literal">(process-children)</code>.</p>
+</li>
+<li class="listitem"><p class="para">For a character, the character is made: it becomes text of
+          the result.</p>
+</li>
+</ul>
+</div>
+<p class="para">So a document is never lost for want of rules. Its text arrives;
+      what is missing is everything that would make a page of it.</p>
+<p class="para"><span id="rules-none-indexterm-2" class="indexterm"></span>The text in the flow object tree is as the document has it,
+      with the line end and the indentation between
+      <span class="quote">“are”</span> and <span class="quote">“ripe”</span>. When pages are made, a
+      run of white space within a paragraph is set as one space.</p>
+</section>
+<section id="rules-make" class="section">
+<h2 class="title"><span class="label">8.3. </span>Making flow objects</h2>
+<p class="para"><span id="rules-make-indexterm-1" class="indexterm"></span>The stylesheet <code class="filename">pages.dsl</code> has three
+      rules:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element cookbook
+  (make simple-page-sequence
+    (process-children)))
+
+(element title
+  (make paragraph
+    font-size: 16pt
+    (process-children)))
+
+(element step
+  (make paragraph
+    (process-children)))</code></pre>
+<p class="para"><span id="rules-make-indexterm-2" class="indexterm"></span>A rule for elements has the form</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element <var class="replaceable">name</var> <var class="replaceable">expression</var>)</code></pre>
+<p class="para">and the expression is, most of the time, a
+      <span id="rules-make-indexterm-3" class="indexterm"></span><code class="literal">make</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(make <var class="replaceable">class</var>
+  <var class="replaceable">keyword:</var> <var class="replaceable">value</var> ...
+  <var class="replaceable">content</var> ...)</code></pre>
+<p class="para"><code class="literal">make</code> gives a sosofo that stands for one flow
+      object. After the word comes the <dfn class="firstterm">class</dfn> of the
+      flow object: a <code class="literal">paragraph</code>, a
+      <code class="literal">simple-page-sequence</code>. Then come its
+      <dfn class="firstterm">characteristics</dfn><span id="rules-make-indexterm-4" class="indexterm"></span>, each a keyword and a value:
+      the size of the font, the space above. Last comes its content: any
+      number of expressions whose values are sosofos, and what they stand
+      for is put inside the flow object, one after the other.</p>
+<p class="para">The value of each characteristic is an expression. Everything of
+      the chapters before this one may stand there: a name you defined, a
+      computation with lengths, an <code class="literal">if</code> that asks the
+      current node something.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o pages.fot -d pages.dsl xml.dcl soup.xml</kbd></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;fot&#62;
+&#60;simple-page-sequence&#62;
+&#60;paragraph font-size="16pt"&#62;
+&#60;a name="0"/&#62;
+&#60;a name="1"/&#62;
+&#60;text&#62;One Thing to Cook&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph font-size="16pt"&#62;
+&#60;a name="soup"/&#62;
+&#60;a name="3"/&#62;
+&#60;text&#62;Tomato Soup&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;a name="4"/&#62;
+&#60;text&#62;A soup for the end of summer, when tomatoes are
+      &#60;/text&#62;
+&#60;a name="5"/&#62;
+&#60;text&#62;ripe&#60;/text&#62;
+&#60;text&#62; and cheap.&#60;/text&#62;
+&#60;a name="6"/&#62;
+&#60;a name="7"/&#62;
+&#60;text&#62;tomatoes&#60;/text&#62;
+&#60;a name="8"/&#62;
+&#60;text&#62;onions&#60;/text&#62;
+&#60;a name="9"/&#62;
+&#60;text&#62;vegetable stock&#60;/text&#62;
+...</code></pre>
+<p class="para">Follow the engine. It processes the
+      <code class="literal">cookbook</code>; the rule makes a page sequence and asks
+      for the children inside it. The first child is the
+      <code class="literal">title</code>; the rule makes a paragraph and asks for
+      <em class="emphasis">its</em> children, which are characters, and they
+      become the text in the paragraph. The second child is the
+      <code class="literal">recipe</code>. It has no rule, so its children are
+      processed: its <code class="literal">title</code>, for which the same rule
+      makes another paragraph; then the <code class="literal">intro</code> and the
+      <code class="literal">ingredients</code>, which have no rule, nor have the
+      elements in them, so that only their text arrives, loose in the page
+      sequence. The steps, further down, are paragraphs again.</p>
+</section>
+<section id="rules-which" class="section">
+<h2 class="title"><span class="label">8.4. </span>Which rule applies</h2>
+<p class="para"><span id="rules-which-indexterm-1" class="indexterm"></span><span id="rules-which-indexterm-2" class="indexterm"></span><span id="rules-which-indexterm-3" class="indexterm"></span><span id="rules-which-indexterm-4" class="indexterm"></span>The title of the book and the title of a recipe are both
+      <code class="literal">title</code> elements, and one would not set them alike.
+      A rule can say more about the element it is for than its name. With
+      a list of names in the place of the name, it is for an element in a
+      context:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element title
+  (make paragraph
+    font-size: 24pt
+    (process-children)))
+
+(element (recipe title)
+  (make paragraph
+    font-size: 16pt
+    (process-children)))</code></pre>
+<p class="para"><span id="rules-which-indexterm-5" class="indexterm"></span><code class="literal">(recipe title)</code> means a
+      <code class="literal">title</code> whose parent is a
+      <code class="literal">recipe</code>; the list may be longer and name the
+      grandparent and so on, the element itself always last. When several
+      rules fit a node, the one that says the most about it wins. The
+      title of the recipe fits both rules above and gets the second; the
+      title of the book fits only the first. The stylesheet
+      <code class="filename">specific.dsl</code> has these two and plain paragraphs
+      for the rest:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element intro       (make paragraph (process-children)))
+(element item        (make paragraph (process-children)))
+(element step        (make paragraph (process-children)))
+(element note        (make paragraph (process-children)))
+
+(element em
+  (make sequence
+    font-posture: 'italic
+    (process-children)))</code></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;fot&#62;
+&#60;simple-page-sequence&#62;
+&#60;paragraph font-size="24pt"&#62;
+&#60;a name="0"/&#62;
+&#60;a name="1"/&#62;
+&#60;text&#62;One Thing to Cook&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph font-size="16pt"&#62;
+&#60;a name="soup"/&#62;
+&#60;a name="3"/&#62;
+&#60;text&#62;Tomato Soup&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph&#62;
+&#60;a name="4"/&#62;
+&#60;text&#62;A soup for the end of summer, when tomatoes are
+      &#60;/text&#62;
+&#60;sequence font-posture="italic"&#62;
+&#60;a name="5"/&#62;
+&#60;text&#62;ripe&#60;/text&#62;
+&#60;/sequence&#62;
+&#60;text&#62; and cheap.&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph&#62;
+&#60;a name="6"/&#62;
+&#60;a name="7"/&#62;
+&#60;text&#62;tomatoes&#60;/text&#62;
+&#60;/paragraph&#62;
+...</code></pre>
+<p class="para">The rule for <code class="literal">em</code> makes a
+      <span id="rules-which-indexterm-6" class="indexterm"></span><code class="literal">sequence</code>, which is the flow object for
+      <span class="quote">“this stretch, with these characteristics”</span>: it makes
+      no line or box of its own and exists to carry what it is given, here
+      the posture of the font, to what is inside it.</p>
+<p class="para">Two rules that say equally much about a node are a
+      contradiction. The stylesheet <code class="filename">conflict.dsl</code> has
+      two rules for <code class="literal">step</code>:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o conflict.fot -d conflict.dsl xml.dcl soup.xml</kbd>
+dazzle:soup.xml:38:6:E: node matches more than one pattern with the same specificity
+dazzle:soup.xml:39:6:E: node matches more than one pattern with the same specificity
+dazzle:soup.xml:41:6:E: node matches more than one pattern with the same specificity</pre>
+<p class="para">The message names the place in the
+      <em class="emphasis">document</em> where the engine met a node it had two
+      rules for, once for each of the three steps.</p>
+<p class="para">Besides <span id="rules-which-indexterm-7" class="indexterm"></span><code class="literal">element</code> there are three other kinds
+      of rule.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">(default
+          <var class="replaceable">expression</var>)</code></dt>
+<dd class="listitem"><p class="para">is for every element that no other rule fits. It takes the
+            place of the built-in rule for elements.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">(root
+          <var class="replaceable">expression</var>)</code></dt>
+<dd class="listitem"><p class="para">is for the root of the tree, the node above the outermost
+            element, where processing begins. The workbench of the first
+            chapters used it, because it needed a rule and had no element
+            worth naming. Its current node is not an element: it has no
+            name, and <code class="literal">children</code> of it gives nothing. A
+            rule for the outermost element is nearly always the better
+            place to begin.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">(id <var class="replaceable">name</var>
+          <var class="replaceable">expression</var>)</code></dt>
+<dd class="listitem"><p class="para">is for the one element with this ID, and wins over every
+            rule that goes by the name of the element. It is there for the
+            exception: the one table of a book that has to be set
+            differently.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="rules-sosofo" class="section">
+<h2 class="title"><span class="label">8.5. </span>What a rule may give back</h2>
+<p class="para"><span id="rules-sosofo-indexterm-1" class="indexterm"></span><span id="rules-sosofo-indexterm-2" class="indexterm"></span>The value of a rule must be a sosofo. A rule cannot give back a
+      string, however much a string looks like something to put on a page.
+      The stylesheet <code class="filename">not-a-sosofo.dsl</code>
+      tries:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element title
+  (string-append "Recipe: " (data (current-node))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o not-a-sosofo.fot -d not-a-sosofo.dsl xml.dcl soup.xml</kbd>
+dazzle:not-a-sosofo.dsl:7:9:E: this context requires a sosofo
+dazzle:not-a-sosofo.dsl:7:9:E: this context requires a sosofo</pre>
+<p class="para">The message comes twice, for the two titles.<sup class="footnote-call"><a id="rules-sosofo-footnote-1-call" href="rules.html#rules-sosofo-footnote-1" role="doc-noteref">1</a></sup> Sosofos are made by a small number of
+      expressions, and you have seen most of them:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Expression</th>
+<th class="entry" scope="col">The sosofo it gives</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">(make <var class="replaceable">class</var>
+              ...)</code></td>
+<td class="entry">one flow object, with what is inside it</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">(process-children)</code></td>
+<td class="entry">what the children of the current node make</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">(literal
+              <var class="replaceable">string</var> ...)</code></td>
+<td class="entry">the text of the strings</td>
+</tr>
+<tr class="row"><td class="entry"><span id="rules-sosofo-indexterm-3" class="indexterm"></span><code class="literal">(empty-sosofo)</code></td>
+<td class="entry">nothing</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">(sosofo-append
+              <var class="replaceable">sosofo</var> ...)</code></td>
+<td class="entry">its arguments, one after the other</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="rules-sosofo-indexterm-4" class="indexterm"></span><span id="rules-sosofo-indexterm-5" class="indexterm"></span><span id="rules-sosofo-indexterm-6" class="indexterm"></span><code class="literal">literal</code> is the way from a string to the
+      page: text that is not in the document, or that is computed from
+      it. <code class="literal">(empty-sosofo)</code> is the <span class="quote">“nothing”</span>
+      of sosofos, as <code class="literal">""</code> is of strings; a rule whose
+      value it is makes nothing for its element and, since it does not ask
+      for the children, nothing for anything inside it either. (It is what
+      the workbench's <code class="literal">try</code> gives back when it has
+      reported its values, and why the workbench makes nothing.) The
+      stylesheet <code class="filename">literal.dsl</code> uses both:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element intro (empty-sosofo))
+(element note  (empty-sosofo))
+
+(element item
+  (make paragraph
+    (literal (or (attribute-string "amount") "some"))
+    (literal " ")
+    (literal (or (attribute-string "unit") ""))
+    (literal " ")
+    (process-children)))
+
+(element step
+  (make paragraph
+    (literal (number-&#62;string (child-number)) ". ")
+    (process-children)))</code></pre>
+<p class="para">The introduction and the note are left out. An ingredient
+      begins with its amount and its unit, read from the attributes of the
+      current node, with <code class="literal">or</code> for the case that there is
+      none. A step begins with its number.
+      <code class="literal">literal</code> wants strings, so the number goes through
+      <code class="literal">number-&#62;string</code>.</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;paragraph&#62;
+&#60;a name="6"/&#62;
+&#60;a name="7"/&#62;
+&#60;text&#62;1&#60;/text&#62;
+&#60;text&#62; &#60;/text&#62;
+&#60;text&#62;kg&#60;/text&#62;
+&#60;text&#62; &#60;/text&#62;
+&#60;text&#62;tomatoes&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph&#62;
+&#60;a name="8"/&#62;
+&#60;text&#62;2&#60;/text&#62;
+&#60;text&#62; &#60;/text&#62;
+&#60;text&#62; &#60;/text&#62;
+&#60;text&#62;onions&#60;/text&#62;
+&#60;/paragraph&#62;
+...
+&#60;paragraph&#62;
+&#60;a name="11"/&#62;
+&#60;a name="12"/&#62;
+&#60;text&#62;1. &#60;/text&#62;
+&#60;text&#62;Chop the onions and fry them until they are soft.&#60;/text&#62;
+&#60;/paragraph&#62;
+...</code></pre>
+</section>
+<section id="rules-children" class="section">
+<h2 class="title"><span class="label">8.6. </span>Choosing among the children</h2>
+<p class="para"><span id="rules-children-indexterm-1" class="indexterm"></span><span id="rules-children-indexterm-2" class="indexterm"></span><span id="rules-children-indexterm-3" class="indexterm"></span><code class="literal">(process-children)</code> takes all children, in
+      their order. A rule can be more particular.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">(process-matching-children
+          <var class="replaceable">name</var> ...)</code></dt>
+<dd class="listitem"><p class="para">processes those children of the current node that have one
+            of the names, in the order of the document.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">(process-node-list
+          <var class="replaceable">nodes</var>)</code></dt>
+<dd class="listitem"><p class="para">processes the nodes of any node list, wherever in the
+            document they are. With it and the procedures of
+            <a class="xref" href="tree.html">Chapter 7, “The Document as a Tree”</a> a rule can bring in any part of the
+            document.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The stylesheet <code class="filename">order.dsl</code> has a rule for the
+      recipe that arranges its parts: the title, then a paragraph that the
+      rule makes itself and into which it puts the ingredients, then the
+      steps and the note. The introduction is not asked for and so does
+      not appear.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element recipe
+  (sosofo-append
+    (process-matching-children "title")
+    (make paragraph
+      (literal "For " (attribute-string "serves") " people. ")
+      (literal "You need: ")
+      (process-matching-children "ingredients"))
+    (process-matching-children "steps" "note")))
+
+(element item  (sosofo-append (process-children) (literal "; ")))</code></pre>
+<p class="para"><span id="rules-children-indexterm-4" class="indexterm"></span>The rule for the recipe makes three things in a row and no flow
+      object around them; that is what <span id="rules-children-indexterm-5" class="indexterm"></span><code class="literal">sosofo-append</code>
+      is for. Inside a <code class="literal">make</code> it is not needed, since the
+      content of a <code class="literal">make</code> is a row of sosofos anyway. The
+      rule for <code class="literal">item</code> uses it to put a semicolon after
+      the text of each ingredient.</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;paragraph font-size="16pt"&#62;
+&#60;a name="soup"/&#62;
+&#60;a name="3"/&#62;
+&#60;text&#62;Tomato Soup&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph&#62;
+&#60;text&#62;For 4 people. &#60;/text&#62;
+&#60;text&#62;You need: &#60;/text&#62;
+&#60;a name="6"/&#62;
+&#60;a name="7"/&#62;
+&#60;text&#62;tomatoes&#60;/text&#62;
+&#60;text&#62;; &#60;/text&#62;
+&#60;a name="8"/&#62;
+&#60;text&#62;onions&#60;/text&#62;
+&#60;text&#62;; &#60;/text&#62;
+&#60;a name="9"/&#62;
+&#60;text&#62;vegetable stock&#60;/text&#62;
+&#60;text&#62;; &#60;/text&#62;
+&#60;a name="10"/&#62;
+&#60;text&#62;salt&#60;/text&#62;
+...</code></pre>
+<p class="para">The stylesheet <code class="filename">titles.dsl</code> turns the
+      built-in rule around with a <code class="literal">default</code> rule: what is
+      not named is left out.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element cookbook
+  (make simple-page-sequence
+    (process-children)))
+
+(element recipe
+  (process-children))
+
+(element title
+  (make paragraph
+    (process-children)))
+
+(default
+  (empty-sosofo))</code></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;fot&#62;
+&#60;simple-page-sequence&#62;
+&#60;paragraph&#62;
+&#60;a name="0"/&#62;
+&#60;a name="1"/&#62;
+&#60;text&#62;One Thing to Cook&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph&#62;
+&#60;a name="soup"/&#62;
+&#60;a name="3"/&#62;
+&#60;text&#62;Tomato Soup&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;/simple-page-sequence&#62;
+&#60;/fot&#62;</code></pre>
+<p class="para">The rule for <code class="literal">recipe</code> is needed here. Without
+      it the recipe itself would fall under the
+      <code class="literal">default</code> rule and be left out, with its title in
+      it.</p>
+</section>
+<section id="rules-classes" class="section">
+<h2 class="title"><span class="label">8.7. </span>The flow objects of a first stylesheet</h2>
+<p class="para"><span id="rules-classes-indexterm-1" class="indexterm"></span>The standard defines close to fifty classes of flow objects.
+      <a class="xref" href="flow-objects.html">Chapter 16, “Flow Objects”</a> goes through them. A handful is
+      enough to set a document like the cookbook, and you have met most of
+      them:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Class</th>
+<th class="entry" scope="col">What it makes</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="rules-classes-indexterm-2" class="indexterm"></span><code class="literal">simple-page-sequence</code></td>
+<td class="entry">pages of one size, with margins, a header and a footer,
+              filled with its content; the outermost flow object of a
+              simple document</td>
+</tr>
+<tr class="row"><td class="entry"><span id="rules-classes-indexterm-3" class="indexterm"></span><code class="literal">paragraph</code></td>
+<td class="entry">text broken into lines</td>
+</tr>
+<tr class="row"><td class="entry"><span id="rules-classes-indexterm-4" class="indexterm"></span><code class="literal">display-group</code></td>
+<td class="entry">nothing visible: a group of paragraphs and the like,
+              to give them space above and below or common
+              characteristics</td>
+</tr>
+<tr class="row"><td class="entry"><span id="rules-classes-indexterm-5" class="indexterm"></span><code class="literal">sequence</code></td>
+<td class="entry">nothing visible: a stretch of content, to give it
+              characteristics</td>
+</tr>
+<tr class="row"><td class="entry"><span id="rules-classes-indexterm-6" class="indexterm"></span><code class="literal">line-field</code></td>
+<td class="entry">a box of a fixed width within a line, for the number
+              or the bullet of a list item</td>
+</tr>
+<tr class="row"><td class="entry"><span id="rules-classes-indexterm-7" class="indexterm"></span><code class="literal">leader</code></td>
+<td class="entry">a row of dots, or of whatever its content is, that
+              fills the space left in a line</td>
+</tr>
+<tr class="row"><td class="entry"><span id="rules-classes-indexterm-8" class="indexterm"></span><code class="literal">rule</code></td>
+<td class="entry">a straight line</td>
+</tr>
+<tr class="row"><td class="entry"><span id="rules-classes-indexterm-9" class="indexterm"></span><code class="literal">link</code></td>
+<td class="entry">content that leads somewhere when it is clicked</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Flow objects are of two sorts. Some are
+      <dfn class="firstterm">displayed</dfn><span id="rules-classes-indexterm-10" class="indexterm"></span>: they stand on their own, one below
+      the other, as paragraphs and display groups do. Others are
+      <dfn class="firstterm">inlined</dfn>: they stand in a line, one after the
+      other, as the characters of a text and a line field do. A
+      <code class="literal">sequence</code> is whatever its content is. This is why
+      a <code class="literal">paragraph</code> is made for a step and a
+      <code class="literal">sequence</code> for an emphasized word.</p>
+</section>
+<section id="rules-exercises" class="section">
+<h2 class="title"><span class="label">8.8. </span>Exercises</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Write a stylesheet for <code class="filename">soup.xml</code> that
+          makes a paragraph of every title, of the introduction, of every
+          ingredient, step and note. Let an ingredient begin with a hyphen
+          and a space, a step with its number, a note with
+          <span class="quote">“Note: ”</span>. Set emphasized words in italics.</p>
+</li>
+<li class="listitem"><p class="para">Write a stylesheet that leaves out the notes and puts the
+          introduction of a recipe after its steps.</p>
+</li>
+<li class="listitem"><p class="para">A stylesheet has, besides the rule for the page sequence,
+          these two rules. Predict the flow object tree before you run
+          it.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element recipe
+  (process-matching-children "steps"))
+
+(element step
+  (literal "step "))</code></pre>
+</li>
+</ol>
+</div>
+</section>
+<section id="rules-solutions" class="section">
+<h2 class="title"><span class="label">8.9. </span>Solutions</h2>
+<p class="para">1. One rule for each element that is to make something:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element cookbook
+  (make simple-page-sequence
+    (process-children)))
+
+(element title
+  (make paragraph
+    font-size: 16pt
+    (process-children)))
+
+(element intro
+  (make paragraph
+    (process-children)))
+
+(element item
+  (make paragraph
+    (literal "- ")
+    (process-children)))
+
+(element step
+  (make paragraph
+    (literal (number-&#62;string (child-number)) ". ")
+    (process-children)))
+
+(element note
+  (make paragraph
+    (literal "Note: ")
+    (process-children)))
+
+(element em
+  (make sequence
+    font-posture: 'italic
+    (process-children)))</code></pre>
+<p class="para">2. The rule for the recipe asks for its children in two
+      portions. The notes are not asked for.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element recipe
+  (sosofo-append
+    (process-matching-children "title" "ingredients" "steps")
+    (process-matching-children "intro")))</code></pre>
+<p class="para">The names of one <code class="literal">process-matching-children</code>
+      say which children are meant, not in which order: the children come
+      as the document has them. To change the order, ask more than
+      once.</p>
+<p class="para">3. The recipe gives only its steps, so its title, introduction,
+      ingredients and note are gone; the title of the book is still
+      processed, by the built-in rule. A step gives the word
+      <span class="quote">“step”</span> and does not ask for its children, so its own
+      text is gone too. No paragraph is made anywhere:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;fot&#62;
+&#60;simple-page-sequence&#62;
+&#60;a name="0"/&#62;
+&#60;a name="1"/&#62;
+&#60;text&#62;One Thing to Cook&#60;/text&#62;
+&#60;a name="soup"/&#62;
+&#60;a name="11"/&#62;
+&#60;a name="12"/&#62;
+&#60;text&#62;step &#60;/text&#62;
+&#60;a name="13"/&#62;
+&#60;text&#62;step &#60;/text&#62;
+&#60;a name="15"/&#62;
+&#60;text&#62;step &#60;/text&#62;
+&#60;/simple-page-sequence&#62;
+&#60;/fot&#62;</code></pre>
+</section>
+</section>
+<section class="footnotes" role="doc-endnotes" aria-label="Notes">
+<ol>
+<li id="rules-sosofo-footnote-1" class="footnote" value="1"><p class="para">For a node whose rule fails the engine falls back on the built-in rule, so the text of the titles still arrives.</p>
+<a class="footnote-back" href="#rules-sosofo-footnote-1-call" role="doc-backlink" aria-label="Back to the text">↩</a></li>
+</ol>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="tree.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 7. The Document as a Tree</span></a><a rel="next" class="next" href="characteristics.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 9. Characteristics and Inheritance</span></a></nav>
+</footer>
+</body>
+</html>

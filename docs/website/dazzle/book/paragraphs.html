@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 17. Paragraphs and Lines – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="typesetting.html" title="Part II. Typesetting">
+<link rel="prev" href="flow-objects.html" title="Chapter 16. Flow Objects">
+<link rel="next" href="pages.html" title="Chapter 18. Pages">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="typesetting.html">Part II. Typesetting</a></li><li><span aria-current="page">Chapter 17. Paragraphs and Lines</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="flow-objects.html" title="Chapter 16. Flow Objects"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="pages.html" title="Chapter 18. Pages"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="paragraphs" class="chapter">
+<h1 class="title"><span class="label">Chapter 17. </span>Paragraphs and Lines</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="paragraphs.html#paragraphs-quadding"><span class="label">17.1. </span>Alignment</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-indents"><span class="label">17.2. </span>Indents</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-space"><span class="label">17.3. </span>Space between paragraphs</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-heights"><span class="label">17.4. </span>The height of a line</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-keeps"><span class="label">17.5. </span>Keeping lines together</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-whitespace"><span class="label">17.6. </span>White space, line ends, and where a line breaks</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-asis-wrap"><span class="label">17.7. </span>A line kept as it is, and too long</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-hyphenation"><span class="label">17.8. </span>Hyphenation</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-names"><span class="label">17.9. </span>A long name in a line</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-inline"><span class="label">17.10. </span>What stands in a line</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-boxes"><span class="label">17.11. </span>Frames and grounds: the box</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-more"><span class="label">17.12. </span>Characteristics of dazzle's own</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-exercises"><span class="label">17.13. </span>Exercises</a></li>
+<li class="section"><a href="paragraphs.html#paragraphs-solutions"><span class="label">17.14. </span>Solutions</a></li>
+</ol>
+</nav>
+<p class="para"><span id="paragraphs-indexterm-1" class="indexterm"></span>How text becomes lines. The tutorial made paragraphs and gave them
+    a font; this chapter is about everything else a paragraph has: how its
+    lines are aligned and indented, the space around it and how spaces
+    between neighbours combine, how high a line is, which lines must stay
+    together on a page, and what becomes of the white space and the line
+    ends of the document. The second half treats what stands within a
+    line besides text. Throughout, the chapter describes what dazzle's PDF
+    backend sets, and says where that is less than the standard
+    defines.</p>
+<section id="paragraphs-quadding" class="section">
+<h2 class="title"><span class="label">17.1. </span>Alignment</h2>
+<p class="para"><span id="paragraphs-quadding-indexterm-1" class="indexterm"></span>The examples of the first sections set four short paragraphs
+      about a harbour, <code class="filename">harbour.xml</code>:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;!DOCTYPE notes [
+  &#60;!ELEMENT notes (p+)&#62;
+  &#60;!ELEMENT p     (#PCDATA)&#62;
+]&#62;
+&#60;notes&#62;
+  &#60;p&#62;The harbour lies on the north side of the town, behind a mole
+    of grey stone that was built when the fishing boats were still
+    under sail.&#60;/p&#62;
+  &#60;p&#62;In the morning the boats come in with the tide, one after the
+    other, and the catch is sold from the quay before the sun is
+    over the roofs.&#60;/p&#62;
+  &#60;p&#62;By noon the nets hang on the rails to dry, and nobody is about
+    but the gulls and a man who mends a rudder.&#60;/p&#62;
+  &#60;p&#62;In the evening the lamps are lit along the mole, and their
+    light lies on the water like a row of coins.&#60;/p&#62;
+&#60;/notes&#62;</code></pre>
+<p class="para">How the lines of a paragraph are aligned is its
+      <span id="paragraphs-quadding-indexterm-2" class="indexterm"></span><code class="literal">quadding:</code>, a printer's word. The stylesheet
+      <code class="filename">quadding.dsl</code> gives each of the four paragraphs
+      another one, by its number:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element notes
+  (make simple-page-sequence
+    page-width: 105mm
+    page-height: 148mm
+    left-margin: 15mm
+    right-margin: 15mm
+    top-margin: 15mm
+    bottom-margin: 15mm
+    font-size: 10pt
+    line-spacing: 13pt
+    (process-children)))
+
+(element p
+  (make paragraph
+    quadding: (list-ref '(start end center justify)
+                        (- (child-number) 1))
+    space-after: 8pt
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o quadding.pdf -d quadding.dsl xml.dcl harbour.xml</kbd></pre>
+<p class="para"><span id="paragraphs-quadding-indexterm-3" class="indexterm"></span>On the page the first paragraph is set flush left with a ragged
+      right edge (<code class="literal">'start</code>, the initial value), the second
+      flush right with a ragged left edge (<code class="literal">'end</code>), the
+      third with every line centred (<code class="literal">'center</code>). The
+      fourth is justified: the spaces between its words are widened until
+      each line fills the measure, except the last line, which stands at
+      the left.</p>
+<p class="para">The values are named <code class="literal">'start</code> and
+      <code class="literal">'end</code>, not left and right, because the standard
+      speaks of the direction of writing and not of the sides of the
+      paper. In this backend lines run from left to right and follow each
+      other downwards.</p>
+<p class="para">A line is broken where a word no longer fits; the engine takes
+      the lines one by one and does not go back to improve an earlier
+      break for the sake of a later one. Where it may break is the subject
+      of <a class="xref" href="paragraphs.html#paragraphs-whitespace">Section 17.6</a>.</p>
+</section>
+<section id="paragraphs-indents" class="section">
+<h2 class="title"><span class="label">17.2. </span>Indents</h2>
+<p class="para"><span id="paragraphs-indents-indexterm-1" class="indexterm"></span>Three characteristics move the edges of a paragraph. All three
+      are inherited, so they are as often set on a group around paragraphs
+      as on a paragraph.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-indents-indexterm-2" class="indexterm"></span><code class="literal">start-indent:</code></dt>
+<dd class="listitem"><p class="para">the distance of every line from the start edge of the
+            area the paragraph stands in;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-indents-indexterm-3" class="indexterm"></span><code class="literal">end-indent:</code></dt>
+<dd class="listitem"><p class="para">the same at the end edge;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-indents-indexterm-4" class="indexterm"></span><code class="literal">first-line-start-indent:</code></dt>
+<dd class="listitem"><p class="para">a length added to the start indent for the first line
+            alone. It may be negative.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The stylesheet <code class="filename">indents.dsl</code> has the same
+      pages as the one before, with <code class="literal">quadding: 'justify</code>
+      on the page sequence, and this rule:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element p
+  (case (child-number)
+    ((1) (make paragraph
+           first-line-start-indent: 5mm
+           (process-children)))
+    ((2) (make paragraph
+           start-indent: 10mm
+           end-indent: 10mm
+           space-before: 8pt
+           space-after: 8pt
+           (process-children)))
+    ((3) (make paragraph
+           start-indent: 8mm
+           first-line-start-indent: -8mm
+           (process-children)))
+    (else (make paragraph
+            space-before: 8pt
+            (process-children)))))</code></pre>
+<p class="para">The first paragraph on the page begins 5 mm in and has its other
+      lines at the margin: the indent of a book's paragraphs. The second
+      is narrower than the others by a centimetre on each side, a block
+      set off from the text. The third is the reverse of the first: its
+      first line begins at the margin and the others are moved in by
+      8 mm, a <dfn class="firstterm">hanging indent</dfn><span id="paragraphs-indents-indexterm-5" class="indexterm"></span>. The numbered steps of
+      <a class="xref" href="stylesheet.html">Chapter 12, “A Complete Stylesheet”</a> were made this way, with a line field
+      for the number.</p>
+<p class="para"><span id="paragraphs-indents-indexterm-6" class="indexterm"></span>An indent is a distance from the edge of the area, not from the
+      indent of the flow object around. A paragraph that is to stand
+      5 mm further in than its surroundings, whatever they are, says
+      <code class="literal">(+ (inherited-start-indent) 5mm)</code>
+      (<a class="xref" href="characteristics.html#characteristics-relative">Section 9.3</a>).</p>
+<p class="para">The standard has more characteristics for the last line of a
+      paragraph, <span id="paragraphs-indents-indexterm-7" class="indexterm"></span><code class="literal">last-line-quadding:</code> among them. The
+      engine accepts them, and the PDF backend does not act on them: the
+      last line of a justified paragraph is set at the start.</p>
+</section>
+<section id="paragraphs-space" class="section">
+<h2 class="title"><span class="label">17.3. </span>Space between paragraphs</h2>
+<p class="para"><span id="paragraphs-space-indexterm-1" class="indexterm"></span><span id="paragraphs-space-indexterm-2" class="indexterm"></span><span id="paragraphs-space-indexterm-3" class="indexterm"></span><code class="literal">space-before:</code> and
+      <span id="paragraphs-space-indexterm-4" class="indexterm"></span><code class="literal">space-after:</code> belong to every displayed flow
+      object: paragraphs, display groups, rules, tables. They are not
+      inherited. What happens where the space after one flow object meets
+      the space before the next is a rule of its own, and the stylesheet
+      <code class="filename">space.dsl</code> is made to show it. The
+      document:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;notes&#62;
+  &#60;head&#62;Morning&#60;/head&#62;
+  &#60;p&#62;The boats come in.&#60;/p&#62;
+  &#60;p&#62;The catch is sold.&#60;/p&#62;
+  &#60;head&#62;Noon&#60;/head&#62;
+  &#60;group&#62;
+    &#60;p&#62;The nets dry.&#60;/p&#62;
+    &#60;p&#62;A man mends a rudder.&#60;/p&#62;
+  &#60;/group&#62;
+  &#60;p&#62;Nobody else is about.&#60;/p&#62;
+&#60;/notes&#62;
+</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(element head
+  (make paragraph
+    font-weight: 'bold
+    space-before: 24pt
+    space-after: 6pt
+    (process-children)))
+
+(element p
+  (make paragraph
+    space-before: 3pt
+    space-after: 3pt
+    (process-children)))
+
+(element group
+  (make display-group
+    space-before: 10pt
+    space-after: 10pt
+    start-indent: 5mm
+    (process-children)))</code></pre>
+<p class="para">To see what the engine made of it, this time the pages are not
+      written as PDF but as a page description, which says where every
+      line stands (<a class="xref" href="page-description.html">Chapter 24, “The Page Description”</a> explains the
+      format):</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o space.json -d space.dsl xml.dcl space.xml</kbd></pre>
+<p class="para">Read from <code class="filename">space.json</code>, the space the engine
+      left above each of the seven lines, each 12 points high, was:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Line</th>
+<th class="entry" scope="col">Spaces that meet above it</th>
+<th class="entry" scope="col">Space set</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">Morning</td>
+<td class="entry">24 pt before, at the top of the page</td>
+<td class="entry">none</td>
+</tr>
+<tr class="row"><td class="entry">The boats come in.</td>
+<td class="entry">6 pt after the heading, 3 pt before</td>
+<td class="entry">6 pt</td>
+</tr>
+<tr class="row"><td class="entry">The catch is sold.</td>
+<td class="entry">3 pt after, 3 pt before</td>
+<td class="entry">3 pt</td>
+</tr>
+<tr class="row"><td class="entry">Noon</td>
+<td class="entry">3 pt after, 24 pt before</td>
+<td class="entry">24 pt</td>
+</tr>
+<tr class="row"><td class="entry">The nets dry.</td>
+<td class="entry">6 pt after the heading, 10 pt before the group, 3 pt
+              before the paragraph</td>
+<td class="entry">10 pt</td>
+</tr>
+<tr class="row"><td class="entry">A man mends a rudder.</td>
+<td class="entry">3 pt after, 3 pt before</td>
+<td class="entry">3 pt</td>
+</tr>
+<tr class="row"><td class="entry">Nobody else is about.</td>
+<td class="entry">3 pt after the paragraph, 10 pt after the group, 3 pt
+              before</td>
+<td class="entry">10 pt</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Two rules explain every row.</p>
+<p class="para"><span id="paragraphs-space-indexterm-5" class="indexterm"></span>Spaces that meet are not added. The largest of them is set.
+      This holds across the edge of a group as well: the space before a
+      group and the space before the first paragraph in it meet the space
+      after whatever stood before, and one of the three wins. The rule is
+      what lets a stylesheet give every kind of element the space it
+      wants around it without thinking about its neighbours; a heading
+      that asks for 24 points gets 24 points, not 27 after a paragraph and
+      30 after a list.</p>
+<p class="para">At the top of a page, space is dropped. The 24 points before
+      <span class="quote">“Morning”</span> are not there, and the heading stands at the
+      top margin. A space that must be kept even there is made with the
+      procedure <span id="paragraphs-space-indexterm-6" class="indexterm"></span><code class="literal">display-space</code>, which builds a space
+      with more to it than a length. The stylesheet
+      <code class="filename">space-kept.dsl</code> differs in one line:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element head
+  (make paragraph
+    font-weight: 'bold
+    space-before: (display-space 24pt conditional?: #f)
+    space-after: 6pt
+    (process-children)))</code></pre>
+<p class="para">In its description the first line stands 24 points below the top
+      margin. A space is <dfn class="firstterm">conditional</dfn><span id="paragraphs-space-indexterm-7" class="indexterm"></span> unless it
+      says otherwise, and a conditional space is one that vanishes at the
+      beginning of a page.</p>
+</section>
+<section id="paragraphs-heights" class="section">
+<h2 class="title"><span class="label">17.4. </span>The height of a line</h2>
+<p class="para"><span id="paragraphs-heights-indexterm-1" class="indexterm"></span><span id="paragraphs-heights-indexterm-2" class="indexterm"></span><span id="paragraphs-heights-indexterm-3" class="indexterm"></span><code class="literal">line-spacing:</code> is the distance from one
+      baseline to the next, and by itself it is exact: every line of the
+      paragraph is that high, whatever stands in it. Three further
+      characteristics change the rule. The document
+      <code class="filename">tides.xml</code> has the same paragraph four times,
+      with one word, in the third line as it happens, in an element
+      <code class="literal">loud</code>; the stylesheet
+      <code class="filename">heights.dsl</code> sets that word in 20 points within
+      text of 10 on 12:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element p
+  (case (child-number)
+    ((1) (make paragraph
+           space-after: 10pt
+           (process-children)))
+    ((2) (make paragraph
+           space-after: 10pt
+           min-leading: 0pt
+           (process-children)))
+    ((3) (make paragraph
+           space-after: 10pt
+           min-leading: 2pt
+           (process-children)))
+    (else (make paragraph
+            min-post-line-spacing: 5pt
+            (process-children)))))
+
+(element loud
+  (make sequence
+    font-size: 20pt
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o heights.json -d heights.dsl xml.dcl tides.xml</kbd></pre>
+<p class="para">The heights of the four lines of each paragraph, from the
+      description:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Paragraph</th>
+<th class="entry" scope="col">Lines of plain text</th>
+<th class="entry" scope="col">The line with the large word</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">nothing set</td>
+<td class="entry">12 pt</td>
+<td class="entry">12 pt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">min-leading: 0pt</code></td>
+<td class="entry">12 pt</td>
+<td class="entry">23 pt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">min-leading: 2pt</code></td>
+<td class="entry">13.5 pt</td>
+<td class="entry">25 pt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">min-post-line-spacing: 5pt</code></td>
+<td class="entry">12 pt</td>
+<td class="entry">12 pt</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">In the first paragraph the line with the large word is as high
+      as the others, and the word reaches up into the line above it.
+      That is what exact line spacing means: the paragraph is as high as
+      its number of lines says, whatever they hold.</p>
+<p class="para">With <span id="paragraphs-heights-indexterm-4" class="indexterm"></span><code class="literal">min-leading:</code> the line spacing becomes a
+      minimum. A line is then at least as high as its largest font needs
+      plus the leading: 20 point type in the standard font needs 23
+      points, and the line gets them. The plain lines of the second
+      paragraph need 11.5 points, less than the 12 of the line spacing,
+      and stay at 12; in the third paragraph, with 2 points of leading
+      asked for, they need 13.5 and get that. This is right for text
+      with formulas, large initials or pictures in its lines, where no
+      spacing fixed beforehand is enough for every line.</p>
+<p class="para">The last two characteristics say where in the line the baseline
+      lies. Without them the text stands as low in its line as its font
+      allows: the baseline is the font's descent above the foot of the
+      line. <span id="paragraphs-heights-indexterm-5" class="indexterm"></span><code class="literal">min-post-line-spacing:</code> asks for at least
+      that much below the baseline, here 5 points, and the text of the
+      fourth paragraph stands some 3 points higher in its lines than that
+      of the first. <span id="paragraphs-heights-indexterm-6" class="indexterm"></span><code class="literal">min-pre-line-spacing:</code> asks for space
+      above the baseline, and what the line has more goes below.</p>
+</section>
+<section id="paragraphs-keeps" class="section">
+<h2 class="title"><span class="label">17.5. </span>Keeping lines together</h2>
+<p class="para"><span id="ix.paragraphs-keeps.1" class="indexterm"></span>Where a page ends is the engine's decision, and a stylesheet
+      steers it in five ways.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-keeps-indexterm-2" class="indexterm"></span><code class="literal">break-before:</code>,
+          <span id="paragraphs-keeps-indexterm-3" class="indexterm"></span><code class="literal">break-after:</code></dt>
+<dd class="listitem"><p class="para"><span id="paragraphs-keeps-indexterm-4" class="indexterm"></span>with the value <code class="literal">'page</code>, begin a new page
+            before or after a displayed flow object. Not inherited.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-keeps-indexterm-5" class="indexterm"></span><code class="literal">keep-with-next?:</code></dt>
+<dd class="listitem"><p class="para">with the value <code class="literal">#t</code>, keeps a displayed
+            flow object on the page of the one that follows it. It is
+            what a heading needs. Not inherited.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-keeps-indexterm-6" class="indexterm"></span><code class="literal">keep-with-previous?:</code></dt>
+<dd class="listitem"><p class="para">with the value <code class="literal">#t</code>, keeps a displayed
+            flow object on the page of the one before it. It is what
+            the caption under a figure needs. Not inherited.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-keeps-indexterm-7" class="indexterm"></span><code class="literal">keep:</code></dt>
+<dd class="listitem"><p class="para">with the value <code class="literal">'page</code> or
+            <code class="literal">#t</code>, keeps everything a displayed flow
+            object holds on one page. It is what a listing or a small
+            table needs. Not inherited.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-keeps-indexterm-8" class="indexterm"></span><code class="literal">orphan-count:</code>,
+          <span id="paragraphs-keeps-indexterm-9" class="indexterm"></span><code class="literal">widow-count:</code></dt>
+<dd class="listitem"><p class="para"><span id="paragraphs-keeps-indexterm-10" class="indexterm"></span>the number of lines of a paragraph that must stay together
+            at the foot of a page, and at the top of the next. Both are
+            inherited, and both are 2 where nothing is said: a paragraph
+            is never broken after its first line or before its
+            last.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The document <code class="filename">log.xml</code> is a harbour log of
+      three days, and the stylesheet <code class="filename">keeps.dsl</code> sets
+      it on pages so small that each holds five lines, to bring the cases
+      about:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;log&#62;
+  &#60;day&#62;
+    &#60;p&#62;Wind from the west.&#60;/p&#62;
+    &#60;p&#62;Two boats out.&#60;/p&#62;
+    &#60;p&#62;Rain at nine.&#60;/p&#62;
+    &#60;p&#62;Both back by ten.&#60;/p&#62;
+    &#60;head&#62;The catch&#60;/head&#62;
+    &#60;p&#62;Herring for the most part, and more of it than the quay could
+      sell before noon, so that half of it went to the smokehouse.&#60;/p&#62;
+  &#60;/day&#62;
+  &#60;day&#62;
+    &#60;p&#62;Wind from the north.&#60;/p&#62;
+    &#60;p&#62;No boat out.&#60;/p&#62;
+    &#60;p&#62;Nets mended.&#60;/p&#62;
+    &#60;p&#62;Mole inspected.&#60;/p&#62;
+    &#60;p&#62;Three stones of the outer course have moved since the autumn
+      and will have to be set again before the winter storms.&#60;/p&#62;
+  &#60;/day&#62;
+  &#60;day&#62;
+    &#60;p&#62;Calm.&#60;/p&#62;
+    &#60;p&#62;All boats out.&#60;/p&#62;
+    &#60;p&#62;The buyer from the town came with his cart at seven and
+      waited on the quay until the first boat was in, which was not
+      before ten.&#60;/p&#62;</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(element log
+  (make simple-page-sequence
+    page-width: 80mm
+    page-height: 110pt
+    left-margin: 10mm
+    right-margin: 10mm
+    top-margin: 25pt
+    bottom-margin: 25pt
+    font-size: 10pt
+    line-spacing: 12pt
+    (process-children)))
+
+(element day
+  (make display-group
+    break-before: 'page
+    (process-children)))
+
+(element head
+  (make paragraph
+    font-weight: 'bold
+    keep-with-next?: #t
+    (process-children)))
+
+(element p
+  (make paragraph
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o keeps.json -d keeps.dsl xml.dcl log.xml</kbd></pre>
+<p class="para">The description has six pages, two for each day.</p>
+<p class="para"><span id="paragraphs-keeps-indexterm-11" class="indexterm"></span>On the first day four short paragraphs fill four lines, and the
+      heading <span class="quote">“The catch”</span> would fit as the fifth. It is on
+      the second page all the same, above the paragraph it belongs to:
+      <code class="literal">keep-with-next?:</code>.</p>
+<p class="para"><span id="paragraphs-keeps-indexterm-12" class="indexterm"></span>On the second day the fifth line of the page would be the first
+      line of a paragraph of four. The page ends after four lines, and the
+      paragraph begins the next: the first line alone would have been an
+      orphan.</p>
+<p class="para">On the third day a paragraph of four lines begins on the third
+      line of the page. Three of its lines would fit. The engine puts two
+      there and takes two to the next page, since the last line alone
+      would have been a widow.</p>
+<p class="para">The stylesheet <code class="filename">keeps-loose.dsl</code> is the same
+      without the keep on the heading, and with</p>
+<pre class="programlisting">
+<code class="language-dsssl">    widow-count: 1
+    orphan-count: 1</code></pre>
+<p class="para">on the page sequence. In its description every first page has
+      five lines: the heading at the foot of a page with its paragraph
+      overleaf, one line of the second day's paragraph before the break,
+      one line of the third day's after it. These are the three faults a
+      reader notices, and the defaults of the language avoid two of
+      them unasked.</p>
+<p class="para">The other two characteristics are about whole blocks. The
+      document <code class="filename">watch.xml</code> is the book of a
+      lighthouse keeper for three nights, with the signals he showed
+      as lines that are to stay as they were typed:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;watch&#62;
+  &#60;night&#62;
+    &#60;p&#62;Monday. Wind from the west.&#60;/p&#62;
+    &#60;p&#62;The light was lit at five.&#60;/p&#62;
+    &#60;p&#62;Two boats were out.&#60;/p&#62;
+    &#60;p&#62;Signals shown:&#60;/p&#62;
+    &#60;signals&#62;17:10  one ball   boats out
+19:40  two balls  gale warning
+21:05  cone up    wind veering
+23:30  none       all in&#60;/signals&#62;
+  &#60;/night&#62;
+  &#60;night&#62;
+    &#60;p&#62;Tuesday. Calm.&#60;/p&#62;
+    &#60;p&#62;The light was lit at five.&#60;/p&#62;
+    &#60;p&#62;All boats were out.&#60;/p&#62;
+    &#60;p&#62;No signals were shown.&#60;/p&#62;
+    &#60;p&#62;The depths at the bar:&#60;/p&#62;
+    &#60;chart&#62;( the chart of the bar )&#60;/chart&#62;
+    &#60;caption&#62;Depths at low water, in feet.&#60;/caption&#62;
+  &#60;/night&#62;
+  &#60;night&#62;</code></pre>
+<p class="para">The stylesheet <code class="filename">whole.dsl</code> sets a night on
+      pages that hold six lines. The table of signals is a paragraph
+      that is to stay whole, and a caption stays with what it is the
+      caption of:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define loose #f)
+
+(element signals
+  (make paragraph
+    keep: (if loose #f 'page)
+    lines: 'asis
+    font-family-name: "Courier"
+    font-size: 8pt
+    (process-children)))
+
+(element caption
+  (make paragraph
+    keep-with-previous?: (not loose)
+    font-posture: 'italic
+    (process-children)))</code></pre>
+<p class="para">The script <code class="filename">lines.sh</code>, which lies with
+      the examples, prints the lines of a page description
+      (<a class="xref" href="page-description.html">Chapter 24, “The Page Description”</a>): for each page the
+      word <code class="literal">page</code>, then every line with the place
+      where it begins, in points from the left and from the top.</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o whole.json -d whole.dsl xml.dcl watch.xml &#38;&#38; sh lines.sh whole.json</kbd>
+page
+  28   34  Monday. Wind from the west.
+  28   46  The light was lit at five.
+  28   58  Two boats were out.
+  28   70  Signals shown:
+page
+  28   35  17:10 one ball boats out
+  28   47  19:40 two balls gale warning
+  28   59  21:05 cone up wind veering
+  28   71  23:30 none all in
+page
+  28   34  Tuesday. Calm.
+  28   46  The light was lit at five.
+  28   58  All boats were out.
+  28   70  No signals were shown.
+  28   82  The depths at the bar:
+page
+  79   34  ( the chart of the bar )
+  28   46  Depths at low water, in feet.
+page
+  28   34  Wednesday. Gale from the north.
+  28   46  Signals shown:
+  28   59  06:00 two balls gale warning
+  28   71  07:30 two balls gale warning
+  28   83  09:00 two balls gale warning
+  28   95  10:30 two balls gale warning
+page
+  28   35  12:00 two balls gale warning
+  28   47  13:30 cone down wind backing
+  28   59  15:00 one ball boats out
+  28   71  16:30 none all in</pre>
+<p class="para"><span id="paragraphs-keeps-indexterm-13" class="indexterm"></span>The first night has four lines of text and four of signals.
+      Two of the signals would fit under the text. The page ends after
+      the text instead, and the four lines stand together on the next
+      page: <code class="literal">keep: 'page</code>. On the second night the
+      chart would be the sixth line of its page and its caption the
+      first of the next. The chart has gone over with the caption:
+      <code class="literal">keep-with-previous?:</code>. The third night has
+      eight lines of signals, more than any page holds. Such a block
+      is not moved; it begins where it stands and is broken as if it
+      had asked for nothing.</p>
+<p class="para">The same stylesheet with the variable
+      <code class="literal">loose</code> defined on the command line
+      (<a class="xref" href="organising.html#organising-command-line">Section 23.5</a>) asks for
+      neither:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -V loose -o loose.json -d whole.dsl xml.dcl watch.xml &#38;&#38; sh lines.sh loose.json</kbd>
+page
+  28   34  Monday. Wind from the west.
+  28   46  The light was lit at five.
+  28   58  Two boats were out.
+  28   70  Signals shown:
+  28   83  17:10 one ball boats out
+  28   95  19:40 two balls gale warning
+page
+  28   35  21:05 cone up wind veering
+  28   47  23:30 none all in
+page
+  28   34  Tuesday. Calm.
+  28   46  The light was lit at five.
+  28   58  All boats were out.
+  28   70  No signals were shown.
+  28   82  The depths at the bar:
+  79   94  ( the chart of the bar )
+page
+  28   34  Depths at low water, in feet.
+...</pre>
+<p class="para">Now the signals of the first night are divided two and two,
+      and the caption of the second begins a page by itself.</p>
+<p class="para"><code class="literal">keep:</code> is taken on a paragraph, a display
+      group, a table and a displayed box, and so are the other two;
+      on a display group, <code class="literal">keep-with-next?:</code> speaks
+      of its last block and
+      <code class="literal">keep-with-previous?:</code> of its first. Three
+      limits are worth knowing:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">What stays with the next block goes along to the next
+          page only while it is less than half a page. A heading
+          does; a chain of blocks that each hold on to the next is
+          broken where it grows beyond that. What it stays with may
+          be of any height. It is enough of the next block that it
+          stays with: the first lines of a paragraph, as many as
+          <code class="literal">orphan-count:</code> keeps together, and of a
+          row of a table that is set in parts the first part
+          (<a class="xref" href="tables.html#tables-pages">Section 20.7</a>).</p>
+</li>
+<li class="listitem"><p class="para">Where the text runs in columns
+          (<a class="xref" href="pages.html#pages-columns">Section 18.4</a>), a block that stays whole
+          goes to the next column, for <code class="literal">'page</code> as
+          for <code class="literal">'column</code>.</p>
+</li>
+<li class="listitem"><p class="para">What stands in one cell of a table is divided between
+          pages only where the row is higher than a page
+          (<a class="xref" href="tables.html#tables-pages">Section 20.7</a>).<span id="paragraphs-keeps-indexterm-14" class="indexterm"></span></p>
+</li>
+</ul>
+</div>
+</section>
+<section id="paragraphs-whitespace" class="section">
+<h2 class="title"><span class="label">17.6. </span>White space, line ends, and where a line breaks</h2>
+<p class="para"><span id="paragraphs-whitespace-indexterm-1" class="indexterm"></span>The text of a document comes with the white space of its source:
+      several spaces in a row, the line ends and the indentation of the
+      file. The document <code class="filename">signals.xml</code> has all of
+      it:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;notes&#62;
+  &#60;p&#62;The   harbour   master   keeps
+     the  signals  in  a  table.&#60;/p&#62;
+  &#60;code&#62;flag    meaning
+----    -------
+red     stay in
+green   come in
+  both  wait outside&#60;/code&#62;
+  &#60;p&#62;A boat that sees both flags lies outside the mole until the
+    harbour&#38;#173;master has cleared the en&#38;#173;trance; this is
+    seldom longer than a quarter-hour.&#60;/p&#62;
+&#60;/notes&#62;
+</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(element p
+  (make paragraph
+    space-after: 6pt
+    (process-children)))
+
+(element code
+  (make paragraph
+    font-family-name: "Courier"
+    lines: 'asis
+    space-after: 6pt
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o verbatim.pdf -d verbatim.dsl xml.dcl signals.xml</kbd></pre>
+<p class="para"><span id="paragraphs-whitespace-indexterm-2" class="indexterm"></span>The first paragraph on the page reads <span class="quote">“The harbour master
+      keeps the signals in a table.”</span>, with one space between the
+      words and its lines broken where the measure ends. In a paragraph,
+      the PDF backend sets any run of spaces and line ends as a single
+      space at which the line may break. That is the right thing for
+      running text, and nothing has to be said to get it.</p>
+<p class="para"><span id="paragraphs-whitespace-indexterm-3" class="indexterm"></span><span id="paragraphs-whitespace-indexterm-4" class="indexterm"></span>The table of signals is set in a typewriter face, line for line
+      as it stands in the document, the columns under each other and the
+      word <span class="quote">“both”</span> two characters in. This is the work of
+      <code class="literal">lines: 'asis</code>: every line end of the text ends a
+      line, and spaces are kept as they are. A line that is too long for
+      the measure runs out over the margin; with
+      <code class="literal">lines: 'asis-wrap</code> it is broken there as
+      well, and <a class="xref" href="paragraphs.html#paragraphs-asis-wrap">Section 17.7</a> shows how a
+      reader is told that it was.</p>
+<p class="para">The characteristic that the standard has for the white space
+      itself is <span id="paragraphs-whitespace-indexterm-5" class="indexterm"></span><code class="literal">input-whitespace-treatment:</code>, with the
+      values <code class="literal">'preserve</code>, <code class="literal">'collapse</code>
+      and <code class="literal">'ignore</code>. This backend parts from the
+      standard here, and it is as well to know exactly how:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Where a stylesheet says nothing, white space is collapsed,
+          although the initial value of the characteristic is
+          <code class="literal">'preserve</code>.</p>
+</li>
+<li class="listitem"><p class="para">Where it says <code class="literal">'preserve</code>, spaces are kept
+          and a line end ends the line, also in a paragraph whose
+          <span id="paragraphs-whitespace-indexterm-6" class="indexterm"></span><code class="literal">lines:</code> is the usual
+          <code class="literal">'wrap</code>.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">'ignore</code> is taken as
+          <code class="literal">'collapse</code>.</p>
+</li>
+<li class="listitem"><p class="para">With <code class="literal">lines: 'asis</code> or
+          <code class="literal">'asis-wrap</code> white space is kept whatever the
+          treatment says.</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="paragraphs-whitespace-indexterm-7" class="indexterm"></span>The third paragraph of the page shows where a line may break
+      besides white space. Its source has the character 173, the
+      <dfn class="firstterm">soft hyphen</dfn><span id="paragraphs-whitespace-indexterm-8" class="indexterm"></span>, in two words. The second line
+      ends with <span class="quote">“harbour-”</span> and the third begins with
+      <span class="quote">“master”</span>: the engine broke at the soft hyphen and set
+      a hyphen there. In <span class="quote">“entrance”</span>, which fits in its line,
+      the soft hyphen shows nothing. A line may also break after a hyphen
+      that stands between letters, as in <span class="quote">“quarter-hour”</span>, and
+      at a zero-width space, the character 8203.</p>
+<p class="para">A word that has none of these is divided only where the
+      stylesheet asks for hyphenation and the engine has patterns for
+      the language of the text; the next section is about that. One
+      case is left: a word that is wider than its line and has nothing
+      before it at which the line could end. It is parted where the
+      line ends, without a hyphen, and does not run over the edge of
+      its column. Most often such a word is a name, a path or an
+      identifier, and <a class="xref" href="paragraphs.html#paragraphs-names">Section 17.9</a> is about the
+      places at which a name may be broken before it comes to that,
+      and about a sign that says a word was parted.</p>
+</section>
+<section id="paragraphs-asis-wrap" class="section">
+<h2 class="title"><span class="label">17.7. </span>A line kept as it is, and too long</h2>
+<p class="para"><span id="paragraphs-asis-wrap-indexterm-1" class="indexterm"></span><span id="paragraphs-asis-wrap-indexterm-2" class="indexterm"></span><span id="paragraphs-asis-wrap-indexterm-3" class="indexterm"></span>A listing whose lines are broken where the measure ends has
+      a fault that running text has not: nobody can tell a line of the
+      document from the second half of one. The standard has two
+      characteristics for that, and the PDF backend acts on both.
+      <span id="paragraphs-asis-wrap-indexterm-4" class="indexterm"></span><code class="literal">asis-wrap-indent:</code> is a length: a line that goes
+      on begins that far in from the start indent.
+      <span id="paragraphs-asis-wrap-indexterm-5" class="indexterm"></span><code class="literal">asis-wrap-char:</code> is a character, or
+      <code class="literal">#f</code> for none: it is set at the end of a line
+      that was broken, and the line is broken early enough to leave room
+      for it. A line that ends where the document ends it has neither.
+      The notes <code class="filename">commands.xml</code> have three commands,
+      two of them longer than the page is wide:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;notes&#62;
+&#60;p&#62;The tide tables are fetched once a year:&#60;/p&#62;
+&#60;listing&#62;fetch --quiet --year 1997 --port Westhaven --output tides.txt https://tides.example/tables
+sort tides.txt
+print --columns 2 --title Westhaven --paper A5 tides.txt&#60;/listing&#62;
+&#60;/notes&#62;</code></pre>
+<p class="para">and <code class="filename">wraps.dsl</code> sets them so:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define plain #f)
+
+(element listing
+  (make paragraph
+    font-family-name: "Courier"
+    lines: 'asis-wrap
+    asis-wrap-indent: (if plain 0pt 12pt)
+    asis-wrap-char: (if plain #f #\+)
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o wraps.json -d wraps.dsl xml.dcl commands.xml &#38;&#38; sh lines.sh wraps.json</kbd>
+page
+  28   37  The tide tables are fetched once a year:
+  28   54  fetch --quiet --year 1997 --port +
+  40   65  Westhaven --output tides.txt +
+  40   76  https://tides.example/tables
+  28   87  sort tides.txt
+  28   98  print --columns 2 --title Westhaven +
+  40  109  --paper A5 tides.txt</pre>
+<p class="para">The first command takes three lines. The first two end in the
+      plus sign, and the second and third begin 12 points in, at 40.
+      The second command is a line of the document and of the page,
+      and has nothing at its end; the third is two lines again. With
+      <code class="option">-V plain</code> the stylesheet asks for no indent and
+      no character, and the same six lines tell nothing of where a
+      command begins:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -V plain -o plain.json -d wraps.dsl xml.dcl commands.xml &#38;&#38; sh lines.sh plain.json</kbd>
+page
+  28   37  The tide tables are fetched once a year:
+  28   54  fetch --quiet --year 1997 --port
+  28   65  Westhaven --output tides.txt
+  28   76  https://tides.example/tables
+  28   87  sort tides.txt
+  28   98  print --columns 2 --title Westhaven
+  28  109  --paper A5 tides.txt</pre>
+<p class="para">Here the lines end at the same words in both runs; a line
+      that needs the room for its sign may end a word earlier than it
+      would without one. The sign is not part of the document. In a
+      page description with <code class="option">--origins</code> it is a run that
+      names no element, like any text a stylesheet writes
+      (<a class="xref" href="page-description.html#page-description-lines">Section 24.3.1</a>). A reader of such a
+      listing has to be told what the sign means; this book uses one,
+      and says so where it first appears
+      (<a class="xref" href="first-run.html#first-run-setup">Section 1.2</a>).</p>
+<p class="para">The third value of the kind,
+      <code class="literal">lines: 'asis-truncate</code>, which the standard has
+      for a line that is cut off where the measure ends, is set as
+      <code class="literal">'asis</code>: the line runs over the margin, and
+      <span id="paragraphs-asis-wrap-indexterm-6" class="indexterm"></span><code class="literal">asis-truncate-char:</code> is not drawn.</p>
+</section>
+<section id="paragraphs-hyphenation" class="section">
+<h2 class="title"><span class="label">17.8. </span>Hyphenation</h2>
+<p class="para"><span id="ix.paragraphs-hyphenation.1" class="indexterm"></span>A justified paragraph in a narrow measure needs words that
+      can be divided, or its lines are full of holes. Three inherited
+      characteristics of a paragraph ask for it:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-hyphenation-indexterm-2" class="indexterm"></span><code class="literal">hyphenate?:</code></dt>
+<dd class="listitem"><p class="para">with <code class="literal">#t</code>, words may be divided at the
+            end of a line.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-hyphenation-indexterm-3" class="indexterm"></span><code class="literal">language:</code>,
+          <span id="paragraphs-hyphenation-indexterm-4" class="indexterm"></span><code class="literal">country:</code></dt>
+<dd class="listitem"><p class="para"><span id="paragraphs-hyphenation-indexterm-5" class="indexterm"></span>the language of the text and, if it matters, the
+            country, as symbols in capital letters:
+            <code class="literal">'EN</code>, <code class="literal">'US</code>. They say
+            whose patterns are used.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-hyphenation-indexterm-6" class="indexterm"></span><code class="literal">hyphenation-remain-char-count:</code>,
+          <span id="paragraphs-hyphenation-indexterm-7" class="indexterm"></span><code class="literal">hyphenation-push-char-count:</code></dt>
+<dd class="listitem"><p class="para">the fewest letters that stay before the hyphen, and the
+            fewest that go to the next line; 2 each where nothing is
+            said.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Where a word of a language may be divided is knowledge
+      about that language, and the engine carries none of it. It reads
+      <dfn class="firstterm">hyphenation patterns</dfn><span id="paragraphs-hyphenation-indexterm-8" class="indexterm"></span> from files, in the
+      directories that the environment variable
+      <span id="paragraphs-hyphenation-indexterm-9" class="indexterm"></span><code class="literal">DAZZLE_HYPHENATION</code> names, several separated by
+      colons. For the language <code class="literal">'EN</code> and the country
+      <code class="literal">'US</code> it looks for
+      <code class="filename">hyph-en-us.pat.txt</code> and, if there is no such
+      file, for <code class="filename">hyph-en.pat.txt</code>; the names are in
+      lower case. A file has a pattern a line, in UTF-8, in the form
+      in which TeX has its patterns and in which the text files of its
+      <code class="literal">hyph-utf8</code> collection are written: letters,
+      with a digit between two of them where that place is rated (an
+      odd digit allows a division, an even one forbids it, the higher
+      digit wins), and a dot for the beginning or the end of a word. A
+      file <code class="filename">.hyp.txt</code> of the same name may stand
+      beside it, with whole words written with their hyphens; these
+      are divided as written and nowhere else.</p>
+<p class="para">The patterns of a real language are somebody's work, each
+      under a licence of its own, and none is distributed with dazzle:
+      whoever sets a text lays the file for its language into such a
+      directory. The example therefore invents a language. The
+      directory <code class="filename">patterns</code> has a handful of
+      patterns, for the words of one sentence, under the name
+      <code class="literal">zz</code>, and one word that is an exception:</p>
+<pre class="programlisting">
+<code>% A handful of patterns for the words of narrow.xml. They are the
+% patterns of no language; that is why the language is called zz.
+1bour
+1house
+1wa
+1ter
+1mas
+1side</code></pre>
+<pre class="programlisting">
+<code>% Words parted otherwise than the patterns part them.
+break-water</code></pre>
+<p class="para">The stylesheet <code class="filename">parted.dsl</code> sets the
+      sentence of <code class="filename">narrow.xml</code> four times in a
+      measure of 40 mm, each time under a heading that says how:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (column heading language least)
+  (make display-group
+    space-after: 8pt
+    (make paragraph
+      font-weight: 'bold
+      keep-with-next?: #t
+      (literal heading))
+    (make paragraph
+      quadding: 'justify
+      hyphenate?: (if language #t #f)
+      language: language
+      hyphenation-remain-char-count: least
+      hyphenation-push-char-count: least
+      (process-children))))
+
+(element p
+  (sosofo-append
+    (column "Whole words" #f 2)
+    (column "The patterns of ZZ" 'ZZ 2)
+    (column "Five letters at least" 'ZZ 5)
+    (column "A language without patterns" 'YY 2)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_HYPHENATION=patterns DAZZLE_FONTS= dazzle -t canvas -o parted.json -d parted.dsl xml.dcl narrow.xml &#38;&#38; sh lines.sh parted.json</kbd>
+page
+  28   37  Whole words
+  28   48  The harbourmaster keeps
+  28   59  the lighthouse and the
+  28   70  breakwater, and the
+  28   81  harbourmaster knows every
+  28   92  lighthouse on the waterside.
+  28  111  The patterns of ZZ
+  28  122  The har bour mas ter keeps
+  28  133  the light house and the
+  28  144  break water, and the har -
+  28  155  bour mas ter knows every
+  28  166  light house on the wa ter side.
+  28  185  Five letters at least
+  28  196  The harbour master keeps
+  28  207  the light house and the
+  28  218  break water, and the
+  28  229  harbour master knows every
+  28  240  light house on the waterside.
+  28  259  A language without
+  28  270  patterns
+  28  281  The harbourmaster keeps
+  28  292  the lighthouse and the
+  28  303  breakwater, and the
+  28  314  harbourmaster knows every
+  28  325  lighthouse on the waterside.</pre>
+<p class="para">A page description gives a word as the pieces between the
+      places where it may be divided, so the second setting shows what
+      the patterns found: <span class="quote">“har”</span>, <span class="quote">“bour”</span>,
+      <span class="quote">“mas”</span>, <span class="quote">“ter”</span>. One of these places was
+      used. The third line of that setting ends with
+      <span class="quote">“har”</span> and a hyphen, which the engine set there, and
+      the fourth begins with the rest of the word; the three syllables
+      filled a line that had been short of them, and the spaces of the
+      justified line are the narrower for it.
+      <span class="quote">“breakwater”</span> has one place and not the two the
+      patterns would give it: it is the exception. In the third
+      setting the places that leave fewer than five letters on one
+      side are gone, so that <span class="quote">“harbourmaster”</span> has one
+      place and <span class="quote">“waterside”</span> none. The fourth names a
+      language no file is there for, and is the first setting
+      again.</p>
+<p class="para">Nothing is said where patterns are missing. The same command
+      without the variable sets the second paragraph like the
+      first:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o nowhere.json -d parted.dsl xml.dcl narrow.xml; echo "status $?"; sh lines.sh nowhere.json | sed -n "8,13p"</kbd>
+status 0
+  28  111  The patterns of ZZ
+  28  122  The harbourmaster keeps
+  28  133  the lighthouse and the
+  28  144  breakwater, and the
+  28  155  harbourmaster knows every
+  28  166  lighthouse on the waterside.</pre>
+<p class="para">So a stylesheet may ask for hyphenation without knowing
+      whether the machine it runs on can give it; a text that came out
+      with all words whole has a language without a file. Whether a
+      line ends at a place the patterns allow is decided as for a soft
+      hyphen, and the characteristics that refine that decision apply
+      to both (<a class="xref" href="extensions.html#extensions-own-hyphen">Section 37.5.4</a>). What is not
+      done: a word is not divided across two elements (in a word with
+      an emphasis inside, each part is divided by itself), and no
+      language is known in which a word is spelled otherwise where it
+      is divided.<span id="paragraphs-hyphenation-indexterm-10" class="indexterm"></span></p>
+</section>
+<section id="paragraphs-names" class="section">
+<h2 class="title"><span class="label">17.9. </span>A long name in a line</h2>
+<p class="para"><span id="ix.paragraphs-names.1" class="indexterm"></span>A text about programs is full of words that no pattern of
+      a language knows and that are as long as a short line: a path,
+      an option, an identifier, the name of a parameter. Nothing
+      said, such a name goes to the next line whole, and one that is
+      wider than its line is parted where the line ends. A hyphen
+      would not mend that, since a hyphen put into a name is read as
+      one of its characters. What a reader takes for a break is a
+      line that ends at one of the name's own signs, behind a slash
+      or an underscore, with nothing put in. The PDF backend has
+      three characteristics for that. They are dazzle's own and not
+      the standard's, so a stylesheet declares each before it uses
+      it, with the value it has where nothing is said:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(declare-characteristic break-after-chars
+  "UNREGISTERED::Dazzle//Characteristic::break-after-chars" "")
+
+(declare-characteristic break-before-chars
+  "UNREGISTERED::Dazzle//Characteristic::break-before-chars" "")
+
+(declare-characteristic word-wrap-char
+  "UNREGISTERED::Dazzle//Characteristic::word-wrap-char" #f)</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-names-indexterm-2" class="indexterm"></span><code class="literal">break-after-chars:</code></dt>
+<dd class="listitem"><p class="para">a string: the characters behind which a line may end
+            inside a word. The character stays on the upper line, and
+            nothing is put in.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-names-indexterm-3" class="indexterm"></span><code class="literal">break-before-chars:</code></dt>
+<dd class="listitem"><p class="para">a string: the characters before which a line may
+            end. They are those that would be read as something else
+            at the end of a line, above all the point, which there
+            looks like the end of a sentence.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-names-indexterm-4" class="indexterm"></span><code class="literal">word-wrap-char:</code></dt>
+<dd class="listitem"><p class="para">a character, or <code class="literal">#f</code> for none: it is
+            set at the end of a line that ends inside a word, at no
+            space, no hyphen and no place of the other two, so that
+            the word is seen to go on.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">All three are inherited. The two strings are meant for a
+      stretch of text, the names that a stylesheet sets in its
+      typewriter face, and not for the sentences of a paragraph,
+      which have a point in <span class="quote">“e.g.”</span> and a colon in a time
+      of day. The notice <code class="filename">names.xml</code> is one
+      paragraph with six names in it:</p>
+<pre class="programlisting">
+<code class="language-xml">  &#60;p&#62;The tables lie in
+    &#60;name&#62;/var/harbour/westhaven-tides-1997.txt&#60;/name&#62; and are printed
+    by &#60;name&#62;tide_table_printer&#60;/name&#62;, version &#60;name&#62;0.2.38&#60;/name&#62;,
+    with &#60;name&#62;--high-water-only&#60;/name&#62; or &#60;name&#62;-q&#60;/name&#62;; the
+    keeper's own program is
+    &#60;name&#62;lighthousekeepersalmanack&#60;/name&#62;.&#60;/p&#62;</code></pre>
+<p class="para">The stylesheet <code class="filename">names.dsl</code> sets the
+      paragraph three times in a measure of 40 mm, and a mode decides
+      each time what is said of a name:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (typewriter behind before sign)
+  (make sequence
+    font-family-name: "Courier"
+    break-after-chars: behind
+    break-before-chars: before
+    word-wrap-char: sign
+    (process-children)))
+
+(element p
+  (sosofo-append
+    (setting "Nothing said"
+             (process-children))
+    (setting "The places of a name"
+             (with-mode places (process-children)))
+    (setting "The places, and a sign"
+             (with-mode signed (process-children)))))
+
+(element name
+  (typewriter "" "" #f))
+
+(mode places
+  (element name
+    (typewriter "-_/:" "." #f)))
+
+(mode signed
+  (element name
+    (typewriter "-_/:" "." #\+)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o names.json -d names.dsl xml.dcl names.xml &#38;&#38; sh lines.sh names.json</kbd>
+page
+  28   37  Nothing said
+  28   48  The tables lie in
+  28   59  /var/harbour/westhav
+  28   70  en- tides-1997.txt and
+  28   81  are printed by
+  28   92  tide_table_printer ,
+  28  103  version 0.2.38 , with
+  28  114  --high- water- only or
+  28  125  -q ; the keeper's own
+  28  136  program is
+  28  147  lighthousekeepersalm
+  28  158  anack .
+  28  177  The places of a name
+  28  188  The tables lie in /var/
+  28  199  harbour/ westhaven-
+  28  210  tides- 1997 .txt and are
+  28  221  printed by tide_ table_
+  28  232  printer , version 0.2.38 ,
+  28  243  with --high- water- only
+  28  254  or -q ; the keeper's own
+  28  265  program is
+  28  276  lighthousekeepersalm
+  28  287  anack .
+  28  306  The places, and a sign
+  28  317  The tables lie in /var/
+  28  328  harbour/ westhaven-
+  28  339  tides- 1997 .txt and are
+  28  350  printed by tide_ table_
+  28  361  printer , version 0.2.38 ,
+  28  372  with --high- water- only
+  28  383  or -q ; the keeper's own
+  28  394  program is
+  28  405  lighthousekeepersal +
+  28  416  manack .</pre>
+<p class="para">In the first setting the path has no room behind
+      <span class="quote">“lie in”</span>. It goes to the next line, and since that
+      line does not hold it either, it is parted after twenty
+      characters, in the middle of a word; the name of the program
+      goes down whole and leaves the line before it half empty. (The
+      filter prints the pieces of a line with spaces between them,
+      and a piece ends where the face changes or where the line
+      could have ended. The hyphens of
+      <code class="literal">westhaven-tides</code> and of the option are such
+      places with nothing said: a line may end behind a hyphen that
+      stands between two letters,
+      <a class="xref" href="paragraphs.html#paragraphs-whitespace">Section 17.6</a>.)</p>
+<p class="para"><span id="paragraphs-names-indexterm-5" class="indexterm"></span>In the second setting the first line takes as much of the
+      path as it has room for, up to a slash; the second ends behind
+      a hyphen of it, and the fourth behind an underscore of the
+      program's name. The
+      pieces show every place there is, and with them the rules by
+      which a place is found:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">The characters are taken run by run, and a run has one
+          place. It is behind the run:
+          <code class="literal">std::vector</code> may be divided behind the
+          two colons and never between them. Where the last
+          character of a run is another than the one before it, it
+          begins what follows, and the place is before it: with the
+          point among the characters,
+          <code class="literal">/usr/local/.config</code> is divided behind
+          the slash, and the point goes down with
+          <code class="literal">config</code>. Characters of both strings make
+          one run, with its place before the first of those a line
+          ends before; the place before <code class="literal">.txt</code> is
+          of that kind.</p>
+</li>
+<li class="listitem"><p class="para">A run has its place only between a letter or digit
+          before it and one behind it. So
+          <code class="literal">--high-water-only</code> is not left as its two
+          hyphens at the end of a line, and <code class="literal">-q</code> is
+          whole.</p>
+</li>
+<li class="listitem"><p class="para">As many letters or digits of the word stand before a
+          place as <code class="literal">hyphenation-remain-char-count:</code>
+          says, and as many behind it as
+          <code class="literal">hyphenation-push-char-count:</code>
+          (<a class="xref" href="paragraphs.html#paragraphs-hyphenation">Section 17.8</a>): two each where
+          nothing is said, which keeps <span class="quote">“e.g.”</span>
+          whole.</p>
+</li>
+<li class="listitem"><p class="para">A place is not between two digits. The version
+          <code class="literal">0.2.38</code> is one piece, and so would a
+          time of day be.</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="paragraphs-names-indexterm-6" class="indexterm"></span>To the line such a place is what the hyphen in a compound
+      word is, a space that takes no room. The line ends at the last
+      place it holds, also where a space stands earlier in it, and a
+      justified line is not widened at one. Where a part of a name
+      is set otherwise than the rest, in italics perhaps, there is a
+      place where the two meet if the rules allow one there. And a
+      text that has either string is not divided by the patterns of
+      a language. Without them a name in a paragraph that asks for
+      hyphenation is divided like any other word, and gets a hyphen
+      that is not part of it.</p>
+<p class="para"><span id="paragraphs-names-indexterm-7" class="indexterm"></span>Only where no such place serves is a word parted where the
+      line ends. The keeper's program has no place at all, and in
+      the third setting its line says what happened: it ends with
+      the plus sign, which the stylesheet gave as
+      <code class="literal">word-wrap-char:</code>, and holds one letter less
+      than before, because room is left for the sign. The sign is
+      set in the face of the word it ends. It is the text's
+      characteristic and may be said for the names alone, as here,
+      or for a whole paragraph. Like the sign of a broken listing
+      (<a class="xref" href="paragraphs.html#paragraphs-asis-wrap">Section 17.7</a>) it is no character of
+      the document, and a page description with
+      <code class="option">--origins</code> has it as a run that names no
+      element. A sign for names should be one that no name
+      contains; the plus sign of this example is easy to read in a
+      listing of lines and would be a poor choice for a book about
+      programs.</p>
+<p class="para">The standard has a way of its own to say where a line may
+      end, the characteristics
+      <code class="literal">break-before-priority:</code> and
+      <code class="literal">break-after-priority:</code>. They are said of one
+      inlined flow object at a time, of a single
+      <code class="literal">character</code> for instance, and are not
+      inherited, so that a stylesheet would have to make every
+      character of a name itself, from a string, and the text on the
+      page would no longer be the document's. The PDF backend takes
+      them and breaks no line by them.</p>
+<p class="para">What is not done: a line kept as it is knows none of these
+      places. A listing set with
+      <code class="literal">lines: 'asis-wrap</code> is broken at its spaces
+      and where the line ends, and where it has an
+      <code class="literal">asis-wrap-char:</code> that sign stands at the end
+      of every line that was broken, wherever the break fell. There
+      is no place between two letters, so an identifier written
+      <code class="literal">likeThisOne</code> is not divided before its
+      capitals. A place is taken as a space is: a name is broken at
+      its first place even where the line before it would have been
+      full enough without it. And the other backends take the three
+      characteristics and make nothing of them.<span id="paragraphs-names-indexterm-8" class="indexterm"></span></p>
+</section>
+<section id="paragraphs-inline" class="section">
+<h2 class="title"><span class="label">17.10. </span>What stands in a line</h2>
+<p class="para"><span id="paragraphs-inline-indexterm-1" class="indexterm"></span>A line holds characters, and it holds other inlined flow
+      objects among them. The document
+      <code class="filename">price-list.xml</code> is a fishmonger's list:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;list&#62;
+  &#60;title&#62;From the Boats Today&#60;/title&#62;
+  &#60;entry&#62;&#60;name&#62;Herring&#60;/name&#62;&#60;price&#62;4.00&#60;/price&#62;&#60;/entry&#62;
+  &#60;entry state="new"&#62;&#60;name&#62;Mackerel&#60;/name&#62;&#60;price&#62;6.50&#60;/price&#62;&#60;/entry&#62;
+  &#60;entry state="gone"&#62;&#60;name&#62;Plaice&#60;/name&#62;&#60;price&#62;9.00&#60;/price&#62;&#60;/entry&#62;
+  &#60;entry&#62;&#60;name&#62;Cod&#60;/name&#62;&#60;price&#62;11.00&#60;/price&#62;&#60;/entry&#62;
+  &#60;remark&#62;Prices for a kilogram&#60;sup&#62;1&#60;/sup&#62;, kept on clean
+    H&#60;sub&#62;2&#60;/sub&#62;O ice.&#60;/remark&#62;
+&#60;/list&#62;</code></pre>
+<p class="para">The stylesheet <code class="filename">inline.dsl</code> sets it with
+      most of what there is. First a displayed flow object that is no
+      text at all, a <code class="literal">rule</code> under the title:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element title
+  (sosofo-append
+    (make paragraph
+      font-size: 14pt
+      line-spacing: 18pt
+      font-weight: 'bold
+      (process-children))
+    (make rule
+      orientation: 'horizontal
+      line-thickness: 1pt
+      space-before: 2pt
+      space-after: 6pt)))</code></pre>
+<p class="para">A rule with <code class="literal">orientation: 'horizontal</code> is a line
+      across the measure, or of a <code class="literal">length:</code> if it has
+      one, with a <code class="literal">line-thickness:</code> and space before and
+      after like a paragraph. (The same class with
+      <code class="literal">orientation: 'escapement</code> and a length is a line
+      within a line of text, along the baseline.)</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element entry
+  (make paragraph
+    (make line-field
+      field-width: 8mm
+      field-align: 'end
+      (literal (number-&#62;string (child-number)) ". "))
+    (process-children)))
+
+(element name
+  (case (attribute-string "state" (parent))
+    (("new")  (make score type: 'after (process-children)))
+    (("gone") (make score type: 'through (process-children)))
+    (else     (process-children))))
+
+(element price
+  (sosofo-append
+    (make leader (literal " ."))
+    (make line-field
+      field-width: 14mm
+      field-align: 'end
+      (process-children))))</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-inline-indexterm-2" class="indexterm"></span><code class="literal">line-field</code></dt>
+<dd class="listitem"><p class="para">is a stretch of a line with a width of its own,
+            <code class="literal">field-width:</code>, in which its content is set
+            at the start, at the end or in the middle
+            (<code class="literal">field-align:</code>). Fields of the same width in
+            successive lines make columns. Content that is wider than its
+            field is not cut off; the field grows.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-inline-indexterm-3" class="indexterm"></span><code class="literal">leader</code></dt>
+<dd class="listitem"><p class="para">repeats its content as often as it takes to fill what is
+            left of the line. Several leaders in one line share
+            it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-inline-indexterm-4" class="indexterm"></span><code class="literal">score</code></dt>
+<dd class="listitem"><p class="para">draws a line along its content: below it with
+            <code class="literal">type: 'after</code>, through it with
+            <code class="literal">'through</code>, above it with
+            <code class="literal">'before</code>, or, with a length in place of the
+            symbol, that far below the baseline.
+            <code class="literal">score-spaces?: #f</code> leaves the spaces
+            between the words out.</p>
+</dd>
+</div>
+</dl>
+</div>
+<pre class="programlisting">
+<code class="language-dsssl">(define pale
+  (color (color-space
+           "ISO/IEC 10179:1996//Color-Space Family::Device RGB")
+         0.9 0.9 0.8))
+
+(element remark
+  (make paragraph
+    space-before: 10pt
+    background-color: pale
+    (process-children)))
+
+(element sup
+  (make sequence
+    font-size: (* 0.7 (inherited-font-size))
+    position-point-shift: 3pt
+    (process-children)))
+
+(element sub
+  (make sequence
+    font-size: (* 0.7 (inherited-font-size))
+    position-point-shift: -2pt
+    (process-children)))</code></pre>
+<p class="para"><span id="paragraphs-inline-indexterm-5" class="indexterm"></span><code class="literal">position-point-shift:</code> moves text up from the
+      baseline by a length, or down by a negative one; with a smaller font
+      it makes superscripts and subscripts.
+      <span id="paragraphs-inline-indexterm-6" class="indexterm"></span><code class="literal">background-color:</code> on a paragraph lays a colour
+      behind its lines.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o inline.pdf -d inline.dsl xml.dcl price-list.xml</kbd></pre>
+<p class="para">The page shows the title in bold with a rule of the full measure
+      under it. Below it stand four lines: the numbers 1 to 4 with their
+      full stops under each other, the names, rows of dots that end at the
+      same place in every line, and the prices with their last digits at
+      the right margin. <span class="quote">“Mackerel”</span> is underlined and
+      <span class="quote">“Plaice”</span> struck through. The remark at the foot stands
+      on a pale band, with a small 1 raised after
+      <span class="quote">“kilogram”</span> and a small 2 lowered in the
+      formula.</p>
+</section>
+<section id="paragraphs-boxes" class="section">
+<h2 class="title"><span class="label">17.11. </span>Frames and grounds: the box</h2>
+<p class="para"><span id="paragraphs-boxes-indexterm-1" class="indexterm"></span><span id="ix.paragraphs-boxes.1" class="indexterm"></span>A <span id="paragraphs-boxes-indexterm-3" class="indexterm"></span><code class="literal">box</code> draws a frame around what it holds,
+      or lays a colour behind it. With
+      <code class="literal">display?: #t</code> it is a displayed flow object
+      that holds paragraphs, and takes the space, the breaks and the
+      keeps of one.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-boxes-indexterm-4" class="indexterm"></span><code class="literal">box-type:</code></dt>
+<dd class="listitem"><p class="para"><span id="paragraphs-boxes-indexterm-5" class="indexterm"></span><span id="paragraphs-boxes-indexterm-6" class="indexterm"></span><code class="literal">'border</code> for a frame,
+            <code class="literal">'background</code> for a ground,
+            <code class="literal">'both</code> for both. The frame is drawn in
+            the <code class="literal">line-thickness:</code> and the
+            <code class="literal">color:</code> of the box, the ground in its
+            <code class="literal">background-color:</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">start-indent:</code>,
+          <code class="literal">end-indent:</code></dt>
+<dd class="listitem"><p class="para">where the frame stands: it runs from the start indent
+            of the box to its end indent.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="paragraphs-boxes-indexterm-7" class="indexterm"></span><code class="literal">box-open-end?:</code></dt>
+<dd class="listitem"><p class="para">with <code class="literal">#t</code>, a frame that is cut by the
+            end of a page is left open there and at the top of the
+            next page.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A box has no margin inside. What stands in it stands in from
+      the frame by its own indents, and off the frame's top and bottom
+      by its own space before and after. The stylesheet
+      <code class="filename">boxes.dsl</code> sets the price list with every
+      piece in a box, the title in a frame, the entries on a ground,
+      the remark with both:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (framed type sosofo)
+  (make box
+    display?: #t
+    box-type: type
+    line-thickness: 1pt
+    background-color: (if (equal? type 'border) #f pale)
+    space-after: 6pt
+    sosofo))
+
+(define (inside)
+  (make paragraph
+    start-indent: (+ (inherited-start-indent) 4pt)
+    end-indent: (+ (inherited-end-indent) 4pt)
+    space-before: 3pt
+    space-after: 3pt
+    (process-children)))
+
+(element title (framed 'border (inside)))
+
+(element entry (framed 'background (inside)))
+
+(element remark (framed 'both (inside)))</code></pre>
+<p class="para">The script <code class="filename">ruled.sh</code>, another of the
+      examples, prints what a page description draws that is not
+      text: a line from where to where, in points from the left and
+      from the top, and of which thickness, that in thousandths of a
+      point; a rectangle with its place and its size.</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o boxes.json -d boxes.dsl xml.dcl price-list.xml &#38;&#38; sh ruled.sh boxes.json</kbd>
+page
+line 27 28 to 269 28 of 1000
+line 27 46 to 269 46 of 1000
+line 28 28 to 28 46 of 1000
+line 269 28 to 269 46 of 1000
+rect 28 52 size 240 18
+rect 28 76 size 240 18
+rect 28 100 size 240 18
+page
+rect 28 28 size 240 15
+rect 28 49 size 240 18
+line 27 49 to 269 49 of 1000
+line 27 67 to 269 67 of 1000
+line 28 49 to 28 67 of 1000
+line 269 49 to 269 67 of 1000</pre>
+<p class="para">The pages are small, and the list takes two. The title has
+      four lines around it, from 28 to 269 points across and 18 points
+      high: the line of text with the 3 points the paragraph asked for
+      above and below it. The three entries of the first page, and
+      the fourth at the head of the second, are rectangles of the same
+      width, and the remark under it has a rectangle and four
+      lines.</p>
+<p class="para">A box may be longer than what is left of the page. The
+      stylesheet <code class="filename">frames.dsl</code> sets the first day of
+      the harbour log (<a class="xref" href="paragraphs.html#paragraphs-keeps">Section 17.5</a>) in one box,
+      on the pages of five lines:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define open #f)
+
+(element day
+  (make box
+    display?: #t
+    box-type: 'border
+    box-open-end?: open
+    line-thickness: 1pt
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o frames.json -d frames.dsl xml.dcl log.xml &#38;&#38; sh ruled.sh frames.json</kbd>
+page
+line 27 25 to 198 25 of 1000
+line 27 73 to 198 73 of 1000
+line 28 25 to 28 73 of 1000
+line 198 25 to 198 73 of 1000
+page
+line 27 25 to 198 25 of 1000
+line 27 85 to 198 85 of 1000
+line 28 25 to 28 85 of 1000
+line 198 25 to 198 85 of 1000
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -V open -o open.json -d frames.dsl xml.dcl log.xml &#38;&#38; sh ruled.sh open.json</kbd>
+page
+line 27 25 to 198 25 of 1000
+line 28 25 to 28 73 of 1000
+line 198 25 to 198 73 of 1000
+page
+line 27 85 to 198 85 of 1000
+line 28 25 to 28 85 of 1000
+line 198 25 to 198 85 of 1000</pre>
+<p class="para">In the first run each page has a whole frame: the box is
+      closed where the page ends and begun again on the next. In the
+      second the first page has no line at the foot of its frame and
+      the second none at its head, so that the two pieces read as one
+      box that goes on.</p>
+<p class="para">A box that is not displayed stands in a line, and of that
+      one the PDF backend still sets the content alone, without a
+      frame. For a few words in a line, a ground is to be had from
+      <code class="literal">background-color:</code> and a line under them from
+      a score.<span id="paragraphs-boxes-indexterm-8" class="indexterm"></span></p>
+</section>
+<section id="paragraphs-more" class="section">
+<h2 class="title"><span class="label">17.12. </span>Characteristics of dazzle's own</h2>
+<p class="para">For documents that are to match pages a word processor set, the
+      PDF backend has some characteristics that the standard does not
+      have: a space after every character
+      (<code class="literal">letter-spacing</code>), justified lines that may be
+      squeezed as well as stretched (<code class="literal">justify-squeeze</code>
+      and its relatives), conditions under which a line may end at a soft
+      hyphen (<code class="literal">hyphenation-zone</code> and others), and line
+      heights computed from the text of each line
+      (<code class="literal">line-height-factor</code>,
+      <code class="literal">text-line-height</code>). A stylesheet has to declare
+      each before it uses it. <a class="xref" href="extensions.html">Chapter 37, “Extensions”</a> lists them with
+      their declarations. The three for the names in a text are of
+      the same kind (<a class="xref" href="paragraphs.html#paragraphs-names">Section 17.9</a>).</p>
+</section>
+<section id="paragraphs-exercises" class="section">
+<h2 class="title"><span class="label">17.13. </span>Exercises</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Set <code class="filename">harbour.xml</code> as a novel sets its
+          paragraphs: justified, no space between them, the first line of
+          each indented by the size of the font, but not the first line
+          of the first paragraph.</p>
+</li>
+<li class="listitem"><p class="para">Set the second paragraph of <code class="filename">harbour.xml</code>
+          off from the others: 8 mm in on both sides, in 9 points on
+          lines of 11, with a thin rule above and below it that is as wide
+          as the paragraph and stands 3 points from its text.</p>
+</li>
+<li class="listitem"><p class="para">In <code class="filename">space.dsl</code>, a heading has 24 points
+          before it and a paragraph 3 points after it. How much space is
+          there between the last paragraph of one section and the heading
+          of the next, and how much would there be if the paragraph asked
+          for 30 points after it?</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="paragraphs-solutions" class="section">
+<h2 class="title"><span class="label">17.14. </span>Solutions</h2>
+<p class="para">1. From <code class="filename">exercise-1.dsl</code>, with
+      <code class="literal">quadding: 'justify</code> on the page sequence:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element p
+  (make paragraph
+    first-line-start-indent: (if (first-sibling?)
+                                 0pt
+                                 (inherited-font-size))
+    (process-children)))</code></pre>
+<p class="para">The language has no unit that follows the font, but the size of
+      the font can be asked for where a characteristic is given its
+      value. In the description the first line of the second paragraph
+      begins 10 points right of the margin, and the first line of the
+      first paragraph at the margin.</p>
+<p class="para">2. From <code class="filename">exercise-2.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (thin-rule)
+  (make rule
+    orientation: 'horizontal
+    line-thickness: 0.5pt))
+
+(element p
+  (if (= (child-number) 2)
+      (make display-group
+        start-indent: 8mm
+        end-indent: 8mm
+        font-size: 9pt
+        line-spacing: 11pt
+        space-before: 8pt
+        space-after: 8pt
+        (thin-rule)
+        (make paragraph
+          space-before: 3pt
+          space-after: 3pt
+          (process-children))
+        (thin-rule))
+      (make paragraph
+        (process-children))))</code></pre>
+<p class="para">The indents and the font are set on a group and inherited by the
+      paragraph and by the rules, which is why the rules are as wide as
+      the paragraph without being told. The rules have no space of their
+      own; the 3 points come from the paragraph between them.</p>
+<p class="para">3. 24 points, the larger of 3 and 24; and 30 points, the larger
+      of 30 and 24. Never 27 or 54.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="flow-objects.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 16. Flow Objects</span></a><a rel="next" class="next" href="pages.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 18. Pages</span></a></nav>
+</footer>
+</body>
+</html>

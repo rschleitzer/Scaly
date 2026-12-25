@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../favicon.ico" sizes="16x16 32x32">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <title>dazzle — a stylesheet sets the page — scaly.io</title>
+    <meta name="description" content="dazzle is a DSSSL engine written in Scaly: it reads an SGML or XML document, applies a stylesheet written in Scheme, and writes typeset PDF, or any text: HTML, SQL, source code. Programs for six systems, the engine for the browser, a language server for stylesheets, and a book.">
+    <link rel="stylesheet" href="../fonts/fonts.css">
+    <link rel="stylesheet" href="site.css">
+    <style>
+        /* the stylesheet at the head of the page, and the page it sets */
+        .live { margin-top: 28px; border: 1px solid var(--border); border-radius: 12px; background: var(--card-bg); box-shadow: var(--shadow); overflow: hidden; }
+        .live-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; padding: 10px 14px; border-bottom: 1px solid var(--border); min-height: 53px; }
+        .live-tabs { display: flex; gap: 4px; }
+        .live-tabs button { font-family: var(--mono); font-size: 0.8125rem; color: var(--text-muted); background: none; border: 1px solid transparent; border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+        .live-tabs button:hover { color: var(--accent-strong); background: var(--accent-faint); }
+        .live-tabs button[aria-selected="true"] { color: var(--accent-strong); background: var(--accent-soft); }
+        .live-tabs small { font-family: var(--sans); font-size: 0.75rem; opacity: 0.85; margin-left: 4px; }
+        .live-head .grow { flex: 1; }
+        .live-start, .live-pdf { font: inherit; border-radius: 8px; padding: 6px 14px; cursor: pointer; }
+        .live-start { font-weight: 500; color: #fff; background: var(--accent-strong); border: none; }
+        .live-start:hover { background: var(--accent); }
+        .live-start:disabled { opacity: 0.6; cursor: progress; }
+        @media (prefers-color-scheme: dark) { .live-start { color: #052e1f; } }
+        .live-pdf { font-size: 0.8125rem; color: var(--text); background: var(--bg); border: 1px solid var(--border-strong); padding: 4px 12px; display: none; }
+        .live-pdf:hover { border-color: var(--accent); }
+        .live.is-on .live-pdf { display: inline-block; }
+        .live-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+        .live-texts { min-width: 0; display: flex; flex-direction: column; border-right: 1px solid var(--border); }
+        .live-texts textarea {
+            flex: 1; width: 100%; min-height: 430px; resize: vertical; border: 0; outline-offset: -2px; padding: 14px;
+            font-family: var(--mono); font-size: 0.75rem; line-height: 1.6; tab-size: 2; white-space: pre; overflow: auto;
+            color: var(--code-text); background: var(--code-bg);
+        }
+        .live-messages { margin: 0; padding: 10px 14px; max-height: 140px; overflow: auto; font-size: 0.75rem; line-height: 1.5; white-space: pre-wrap; color: #b91c1c; background: var(--card-bg); border-top: 1px solid var(--border); }
+        @media (prefers-color-scheme: dark) { .live-messages { color: #f87171; } }
+        .live-desk { background: var(--desk); padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0; }
+        .live-desk canvas, .live-poster { display: block; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); max-width: 100%; }
+        .live-poster { width: 100%; max-width: 559px; height: auto; }
+        .live-foot { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; padding: 8px 14px; border-top: 1px solid var(--border); font-size: 0.8125rem; color: var(--text-muted); }
+        .live-said { font-family: var(--mono); font-size: 0.75rem; }
+        .live .if-can, .live.can .if-still { display: none; }
+        .live.can .if-can { display: inline; }
+        .live-said.wrong { color: #b91c1c; }
+        @media (prefers-color-scheme: dark) { .live-said.wrong { color: #f87171; } }
+        @media (max-width: 860px) {
+            .live-body { grid-template-columns: minmax(0, 1fr); }
+            .live-texts { border-right: 0; border-bottom: 1px solid var(--border); }
+            .live-texts textarea { min-height: 260px; }
+            .live-desk { order: -1; border-bottom: 1px solid var(--border); }
+        }
+        .points { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px 32px; }
+        .points h2 { font-size: 1.0625rem; letter-spacing: 0; margin: 0 0 6px; }
+        .points p { color: var(--text-muted); font-size: 0.9375rem; }
+        @media (max-width: 760px) { .points { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+    <div class="top-in">
+        <a class="logo" href="../"><img src="../scaly-lizard.svg" width="32" height="32" alt=""><span class="logo-text">scaly<span class="logo-tld">.io</span></span></a>
+        <nav aria-label="dazzle">
+            <a class="product" href="./" aria-current="page">dazzle</a>
+            <a href="dsssl/">DSSSL</a>
+            <a href="vscode/">In an editor</a>
+            <a href="web/">In your page</a>
+            <a href="install/">Install</a>
+            <a href="book/">Book</a>
+            <span class="sep" aria-hidden="true"></span>
+            <a href="../dazy/">dazy</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+<div class="wide hero">
+    <div class="intro">
+        <h1>A stylesheet sets the page.</h1>
+        <p class="lead">dazzle is a DSSSL engine. It reads an SGML or XML document, applies a stylesheet written in a dialect of Scheme, and writes what the stylesheet makes of it: typeset pages as PDF, or text of any kind, HTML, SQL, source code. <strong>A DocBook book goes from its XML to a PDF with one program and no TeX in between.</strong></p>
+    </div>
+
+    <!-- The stylesheet and its page: a picture of the page until the reader
+         asks (live.mjs). The two texts are those of sample/notice.dsl and
+         sample/notice.xml. Without the script, or where the engine is not
+         on this server, the picture stays. -->
+    <div class="live" id="live" data-pieces="../play/dazy/letter/" data-sample="sample/">
+        <div class="live-head">
+            <div class="live-tabs" role="tablist" aria-label="The two files">
+                <button type="button" role="tab" id="tab-dsl" aria-controls="live-dsl" aria-selected="true">notice.dsl<small>the stylesheet</small></button>
+                <button type="button" role="tab" id="tab-xml" aria-controls="live-xml" aria-selected="false" tabindex="-1">notice.xml<small>the document</small></button>
+            </div>
+            <span class="grow"></span>
+            <button type="button" class="live-pdf" title="These pages as a PDF: written here by the same engine, and handed to the browser">PDF</button>
+            <button type="button" class="live-start" hidden>Set the page here</button>
+        </div>
+        <div class="live-body">
+            <div class="live-texts">
+                <textarea id="live-dsl" role="tabpanel" aria-labelledby="tab-dsl" spellcheck="false" autocapitalize="off" autocomplete="off" readonly>&lt;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN"&gt;
+&lt;style-sheet&gt;
+&lt;style-specification&gt;
+&lt;style-specification-body&gt;
+;; A value with a name: Scheme, as all of a stylesheet is.
+(define green
+  (color (color-space "ISO/IEC 10179:1996//Color-Space Family::Device RGB")
+         0.02 0.47 0.34))
+
+;; The document's element makes the pages. What it says of the text
+;; -- a font, a size -- is inherited by everything in it.
+(element notice
+  (make simple-page-sequence
+    page-width: 148mm  page-height: 105mm
+    left-margin: 16mm  right-margin: 16mm
+    top-margin: 14mm   bottom-margin: 12mm
+    font-family-name: "Times" font-size: 11pt line-spacing: 14.5pt
+    (process-children)))
+
+(element title
+  (make paragraph
+    font-family-name: "Helvetica" font-weight: 'bold
+    font-size: 19pt line-spacing: 23pt space-after: 8pt color: green
+    (process-children)))
+
+(element p
+  (make paragraph quadding: 'justify space-after: 7pt
+    (process-children)))
+
+(element em
+  (make sequence font-posture: 'italic
+    (process-children)))
+
+;; A step has its number before it: the engine counts, not the author.
+(element step
+  (make paragraph start-indent: 7mm first-line-start-indent: -7mm space-after: 3pt
+    (make line-field field-width: 7mm
+      (literal (number-&gt;string (child-number)) "."))
+    (process-children)))
+
+(element remark
+  (make box display?: #t box-type: 'border
+    color: green line-thickness: 0.6pt space-before: 9pt
+    (make paragraph font-family-name: "Helvetica" font-size: 9pt line-spacing: 12pt
+      start-indent: 3mm end-indent: 3mm space-before: 2.5mm space-after: 2.5mm
+      (process-children))))
+&lt;/style-specification-body&gt;
+&lt;/style-specification&gt;
+&lt;/style-sheet&gt;</textarea>
+                <textarea id="live-xml" role="tabpanel" aria-labelledby="tab-xml" spellcheck="false" autocapitalize="off" autocomplete="off" readonly hidden>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE notice [
+&lt;!ELEMENT notice (title, p+, steps, remark)&gt;
+&lt;!ELEMENT title (#PCDATA)&gt;
+&lt;!ELEMENT p (#PCDATA|em)*&gt;
+&lt;!ELEMENT em (#PCDATA)&gt;
+&lt;!ELEMENT steps (step+)&gt;
+&lt;!ELEMENT step (#PCDATA|em)*&gt;
+&lt;!ELEMENT remark (#PCDATA|em)*&gt;
+]&gt;
+&lt;notice&gt;
+&lt;title&gt;From a document to a page&lt;/title&gt;
+&lt;p&gt;This page was set by &lt;em&gt;dazzle&lt;/em&gt;. The document says what the text is: a title, a paragraph, three steps, a remark. The stylesheet says how each of them looks, and nothing else does.&lt;/p&gt;
+&lt;steps&gt;
+&lt;step&gt;The parser reads the document and holds it against its document type.&lt;/step&gt;
+&lt;step&gt;The engine finds the rule for each element. A rule makes &lt;em&gt;flow objects&lt;/em&gt;: a paragraph, a sequence, a box.&lt;/step&gt;
+&lt;step&gt;The backend breaks them into lines and pages, and writes the PDF.&lt;/step&gt;
+&lt;/steps&gt;
+&lt;remark&gt;Change a size, a font or a colour in the stylesheet, or a word in the document. The page is set again.&lt;/remark&gt;
+&lt;/notice&gt;</textarea>
+                <pre class="live-messages" role="status" aria-label="What the engine said" hidden></pre>
+            </div>
+            <div class="live-desk">
+                <img class="live-poster" src="img/notice.png" width="559" height="397" alt="The page the stylesheet sets of the document: a green heading “From a document to a page”, a justified paragraph, three numbered steps and a remark in a green frame.">
+            </div>
+        </div>
+        <div class="live-foot">
+            <span class="live-said" role="status" aria-live="polite">dazzle -t pdf -d notice.dsl xml.dcl notice.xml</span>
+            <span><span class="if-can">Change the stylesheet or the document and the page is set again, in this tab: the engine is 3.9 MB of WebAssembly, under 0.9 MB as it travels, fetched when you ask.</span>
+                <span class="if-still">The page the engine sets of these two files, by the command this line begins with.</span>
+                <a href="../play/dazzle/" data-if-there hidden>A page with files, fonts and options of your own.</a></span>
+        </div>
+    </div>
+</div>
+
+<div class="container after-hero">
+
+    <section aria-labelledby="what">
+        <p class="section-label" id="what">What you are looking at</p>
+        <div class="points">
+            <div>
+                <h2>A document says what</h2>
+                <p>The document on the second tab has a title, paragraphs, steps and a remark, and not a word about fonts. Its document type says which elements there are and where each may stand.</p>
+            </div>
+            <div>
+                <h2>A stylesheet says how</h2>
+                <p>A rule for each element makes flow objects: a paragraph, a sequence, a box, a table, a page sequence. What a rule says of its text, a font or a size, is inherited by everything inside.</p>
+            </div>
+            <div>
+                <h2>It is a program</h2>
+                <p>DSSSL (ISO/IEC 10179) is the style and transformation language of SGML, and its expression language is Scheme. A stylesheet counts, compares, defines procedures and walks the document as a tree.</p>
+            </div>
+        </div>
+        <p class="muted" style="margin-top:20px">The engine is James Clark's Jade as the OpenJade Project continued it, with its parser OpenSP, ported from C++ to <a href="../scaly/">Scaly</a> name by name and algorithm by algorithm. The original still builds in the repository and remains the reference: where the two disagree, the port is wrong. One backend is new, the one that writes PDF.</p>
+    </section>
+
+    <section aria-labelledby="uses">
+        <p class="section-label" id="uses">What it is for</p>
+        <div class="ways">
+            <a class="way" href="dsssl/">
+                <div class="way-name">Set a document to PDF <span class="arrow" aria-hidden="true">→</span></div>
+                <p>Pages with headers and footers, footnotes at the foot, tables that go on over pages, columns, an outline and links in the file. Fonts are those of your system, embedded.</p>
+                <div class="path">dazzle -t pdf -o doc.pdf -d doc.dsl doc.xml</div>
+            </a>
+            <a class="way" href="dsssl/#generate">
+                <div class="way-name">Transform, and generate code <span class="arrow" aria-hidden="true">→</span></div>
+                <p>A model in XML, a stylesheet, and a tree of generated files: SQL, TypeScript, a whole server. The book builds a generator in steps that are each run.</p>
+                <div class="path">dazzle -t sgml -d generator.dsl model.xml</div>
+            </a>
+            <a class="way" href="vscode/">
+                <div class="way-name">Write stylesheets with a language server <span class="arrow" aria-hidden="true">→</span></div>
+                <p>Problems as you type, completion of classes and characteristics, definitions, renaming, indentation. An extension for Visual Studio Code brings the server and the engine along.</p>
+                <div class="path">code --install-extension dsssl-0.1.0-&lt;system&gt;.vsix</div>
+            </a>
+            <a class="way" href="dsssl/#docbook">
+                <div class="way-name">DocBook, with nothing else <span class="arrow" aria-hidden="true">→</span></div>
+                <p>A document type for DocBook 5.2.1 and stylesheets written for this engine: a book with contents, numbered chapters, footnotes and an index, from one command.</p>
+                <div class="path">dazzle -t pdf -o book.pdf -d docbook/dsssl/dazy.dsl docbook/xml.dcl book.xml</div>
+            </a>
+            <a class="way" href="web/">
+                <div class="way-name">In a page of your own <span class="arrow" aria-hidden="true">→</span></div>
+                <p>The engine and the parser as WebAssembly, with the modules that keep them in a page: a document is set again at every change, and the canvas shows the page of the PDF.</p>
+                <div class="path">import { Engine } from './engine.mjs'</div>
+            </a>
+            <a class="way" href="../dazy/">
+                <div class="way-name">Edit on the page it sets <span class="arrow" aria-hidden="true">→</span></div>
+                <p>dazy is the editor built on this engine: what is typed into is the page as it prints, and a character typed into a book of 314 pages is on the screen 51 ms later.</p>
+                <div class="path">scaly.io/dazy</div>
+            </a>
+        </div>
+    </section>
+
+    <section aria-labelledby="install">
+        <p class="section-label" id="install">Install it</p>
+        <div class="install">
+            <div data-os="posix">
+                <p class="install-label">Install on <span data-os-name>macOS and Linux</span></p>
+                <div class="install-cmd">
+                    <code class="install-text"><span class="prompt">$ </span>curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.sh | sh</code>
+                    <button class="copy-btn" type="button" aria-label="Copy the install command" data-copy="curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.sh | sh"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+                </div>
+                <p class="install-label">Then</p>
+                <div class="install-cmd">
+                    <code class="install-text"><span class="prompt">$ </span>~/.dazzle/bin/dazzle --help</code>
+                    <button class="copy-btn" type="button" aria-label="Copy the command that starts dazzle" data-copy="~/.dazzle/bin/dazzle --help"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+                </div>
+            </div>
+            <div data-os="windows">
+                <p class="install-label">Install on Windows, in PowerShell</p>
+                <div class="install-cmd">
+                    <code class="install-text"><span class="prompt">&gt; </span>irm https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.ps1 | iex</code>
+                    <button class="copy-btn" type="button" aria-label="Copy the install command for Windows" data-copy="irm https://raw.githubusercontent.com/rschleitzer/dazzle/main/install.ps1 | iex"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+                </div>
+                <p class="install-label">Then, in a new terminal</p>
+                <div class="install-cmd">
+                    <code class="install-text"><span class="prompt">&gt; </span>dazzle --help</code>
+                    <button class="copy-btn" type="button" aria-label="Copy the command that starts dazzle" data-copy="dazzle --help"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+                </div>
+            </div>
+            <p class="foot">Three programs, built and ready to run: <code>dazzle</code>, the parser <code>onsgmls</code> and the language server <code>dssslls</code>. Nothing is built, no password is asked for, everything lies under <code>.dazzle</code> in your home directory, and the archive is held against its SHA-256 before it is unpacked. The programs are not signed. <button type="button" class="linklike other-systems">The other systems</button> · <a href="install/">What the installer does, and what it does not</a></p>
+        </div>
+    </section>
+
+    <section aria-labelledby="pages">
+        <p class="section-label" id="pages">What it sets</p>
+        <figure class="shot">
+            <img src="img/book-pages.png" width="1800" height="851" loading="lazy" alt="Three pages of The dazzle Book side by side: the opening of chapter 1 with numbered section headings and commands in a typewriter face, a page of chapter 8 with listings under a running head, and the first page of the index, set in two columns.">
+            <figcaption>Three pages of The dazzle Book, set by the engine from DocBook: the opening of a chapter, a page of listings under its running head, the index in two columns. The whole book, 545 pages, is one run of <code>dazzle -t pdf</code>.</figcaption>
+        </figure>
+    </section>
+
+    <section aria-labelledby="numbers">
+        <p class="section-label" id="numbers">In numbers</p>
+        <div class="facts">
+            <div class="fact"><b>4.8 s</b><span>to generate a server in C#, 1459 files and 260 000 lines, from a 4.7 MB model. The C++ original takes 40 s for the same files, byte for byte.</span></div>
+            <div class="fact"><b>0.96 s</b><span>to set a DocBook book of 314 pages, as WebAssembly. A key in it, set from what a session kept: 42 ms.</span></div>
+            <div class="fact"><b>7 ms</b><span>for a document of nine pages in a page that keeps the engine: 3 ms for one of one to three.</span></div>
+            <div class="fact"><b>483</b><span>SGML documents are parsed and compared with what the C++ reference says of them, in every run of the tests.</span></div>
+            <div class="fact"><b>17 ms</b><span>for the language server to read and judge the DocBook print stylesheets: 109 files, 1.6 MB.</span></div>
+            <div class="fact"><b>141 000</b><span>lines of Scaly are the parser and the engine. They build in 17 s on one core; the 136 000 lines of C++ take 22 s on ten, 61 s on one.</span></div>
+        </div>
+        <p class="facts-note">All of them are stated in the <a href="https://github.com/rschleitzer/dazzle#readme">README</a>, with the machine and how each was measured: an Apple M4, but the language server's on an M1 Pro.</p>
+    </section>
+
+    <section aria-labelledby="book">
+        <p class="section-label" id="book">The book</p>
+        <h2>The dazzle Book</h2>
+        <p>545 pages, a first draft, in four parts. A tutorial that assumes no Scheme, from a first run through expressions, lists, the document as a tree, construction rules and modes to a complete stylesheet, each chapter with exercises and their solutions. Typesetting with the engine as it is. Transformation and code generation, with a generator built in steps that are each run. And the reference: the command line, the backends, the engine against the standard clause by clause, the language server.</p>
+        <p>Every command the book shows lies in the repository with what the engine gave, and a script runs them all again and compares: 363 stylesheets. The book is itself a DocBook document, set by the engine.</p>
+        <p><a class="tag" href="book/">Read it here</a><a class="tag" href="book/dazzle-book.pdf">The book as PDF</a><a class="tag" href="book/index-index.html">Its index</a></p>
+    </section>
+
+    <section aria-labelledby="not">
+        <p class="section-label" id="not">Not here</p>
+        <ul class="plain not-here">
+            <li>The PDF backend is, in its README's word, rudimentary: enough to set a book with the DocBook print stylesheets, with page models and containers beyond that, and not more. No floats, and no foot for each column of a column set.</li>
+            <li>The engine carries no hyphenation patterns. It reads those you lay beside it, in the form of TeX's <code>hyph-utf8</code>; without one for a language its words stay whole.</li>
+            <li>A stylesheet that makes much garbage costs more memory than in the original: the port keeps what a run allocates until the run ends.</li>
+            <li>The language server does not know the types of values, and the extension is not in the Marketplace: it is a file of the release.</li>
+            <li>The programs are not signed. Nobody but the repository vouches for them.</li>
+            <li>The book is a first draft.</li>
+        </ul>
+        <p class="muted" style="margin-top:14px">The <a href="https://github.com/rschleitzer/dazzle#readme">README</a> says it backend by backend, each with its own “Not here”.</p>
+    </section>
+
+    <section aria-labelledby="source">
+        <p class="section-label" id="source">Where it comes from</p>
+        <p>SP and Jade are James Clark's, OpenSP and OpenJade their continuation by the OpenJade Project. dazzle is their port to Scaly and keeps the license of the original. The PDF is written with the <a href="https://github.com/rschleitzer/pdf">pdf</a> package.</p>
+        <p><a class="tag" href="https://github.com/rschleitzer/dazzle">Source on GitHub</a><a class="tag" href="https://github.com/rschleitzer/dazzle/releases/latest">The newest release</a></p>
+    </section>
+</div>
+</main>
+
+<footer class="footer">
+    <a href="../">scaly.io</a>
+    <a href="../dazy/">dazy</a>
+    <a href="https://github.com/rschleitzer/dazzle">GitHub</a>
+    <span class="grow"></span>
+    <span>Made by Ralf Schleitzer</span>
+</footer>
+
+<script src="site.js"></script>
+<script type="module" src="live.mjs"></script>
+</body>
+</html>

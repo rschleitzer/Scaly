@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 10. Sosofos Are Values – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="tutorial.html" title="Part I. A Tutorial">
+<link rel="prev" href="characteristics.html" title="Chapter 9. Characteristics and Inheritance">
+<link rel="next" href="modes.html" title="Chapter 11. Modes">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="tutorial.html">Part I. A Tutorial</a></li><li><span aria-current="page">Chapter 10. Sosofos Are Values</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="characteristics.html" title="Chapter 9. Characteristics and Inheritance"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="modes.html" title="Chapter 11. Modes"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="sosofos" class="chapter">
+<h1 class="title"><span class="label">Chapter 10. </span>Sosofos Are Values</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="sosofos.html#sosofos-names"><span class="label">10.1. </span>A sosofo with a name</a></li>
+<li class="section"><a href="sosofos.html#sosofos-procedures"><span class="label">10.2. </span>Procedures that give sosofos</a></li>
+<li class="section"><a href="sosofos.html#sosofos-choose"><span class="label">10.3. </span>Choosing a sosofo</a></li>
+<li class="section"><a href="sosofos.html#sosofos-many"><span class="label">10.4. </span>Sosofos from recursion</a></li>
+<li class="section"><a href="sosofos.html#sosofos-why"><span class="label">10.5. </span>Why it is made this way</a></li>
+<li class="section"><a href="sosofos.html#sosofos-exercises"><span class="label">10.6. </span>Exercises</a></li>
+<li class="section"><a href="sosofos.html#sosofos-solutions"><span class="label">10.7. </span>Solutions</a></li>
+</ol>
+</nav>
+<p class="para">A rule gives back a sosofo, the specification of a piece of the
+    result. So far sosofos appeared where they were made and were consumed
+    on the spot, inside a <code class="literal">make</code>. But a sosofo is a value
+    like a number or a string. It can have a name, be given to a procedure
+    and come back from one, be chosen by an <code class="literal">if</code> and built
+    up by a recursion. This chapter shows what follows from that, and it is
+    the place to say at last why the language has the shape it has.</p>
+<section id="sosofos-names" class="section">
+<h2 class="title"><span class="label">10.1. </span>A sosofo with a name</h2>
+<p class="para"><span id="sosofos-names-indexterm-1" class="indexterm"></span>The stylesheet <code class="filename">names.dsl</code> gives names to
+      sosofos with <code class="literal">let</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element recipe
+  (let ((heading (process-matching-children "title"))
+        (line    (make rule orientation: 'horizontal)))
+    (sosofo-append
+      line
+      heading
+      line
+      (process-matching-children "steps"))))
+
+(element step
+  (let ((number (literal (number-&#62;string (child-number)) ". "))
+        (text   (process-children)))
+    (make paragraph number text)))</code></pre>
+<p class="para">In the rule for <code class="literal">step</code>,
+      <code class="literal">number</code> is the text of the number and
+      <code class="literal">text</code> is what the children of the step make; the
+      paragraph is made of the two. The rule says the same as the one in
+      <a class="xref" href="rules.html#rules-sosofo">Section 8.5</a>, with its parts named.</p>
+<p class="para">The rule for <code class="literal">recipe</code> does something the
+      earlier one could not. <code class="literal">line</code> is a horizontal rule
+      across the page, and it is used twice:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;a name="soup"/&#62;
+&#60;rule orientation="horizontal"/&#62;
+&#60;paragraph font-weight="bold"&#62;
+&#60;a name="3"/&#62;
+&#60;text&#62;Tomato Soup&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;rule orientation="horizontal"/&#62;
+...</code></pre>
+<p class="para">One value, two lines in the result. That is possible because the
+      value is not a line. It is the specification of one, and a
+      specification can be used as often as it is wanted, as the number 14
+      can.</p>
+</section>
+<section id="sosofos-procedures" class="section">
+<h2 class="title"><span class="label">10.2. </span>Procedures that give sosofos</h2>
+<p class="para"><span id="sosofos-procedures-indexterm-1" class="indexterm"></span>What can have a name can be a parameter and the value of a
+      procedure. This is how a stylesheet keeps from repeating itself. The
+      stylesheet <code class="filename">procedures.dsl</code> defines two
+      procedures, each of which takes a sosofo as its last argument and
+      gives a larger one that contains it:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (labelled label content)
+  (make paragraph
+    (make sequence
+      font-weight: 'bold
+      (literal label))
+    content))
+
+(define (heading size content)
+  (make paragraph
+    font-size: size
+    line-spacing: (* 1.2 size)
+    font-weight: 'bold
+    space-before: (* 0.5 size)
+    content))</code></pre>
+<p class="para">With them the rules become one-liners that say what an element
+      is, and leave how such a thing looks to one place:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element title          (heading 20pt (process-children)))
+(element (recipe title) (heading 14pt (process-children)))
+
+(element intro (labelled "About: " (process-children)))
+(element note  (labelled "Note: "  (process-children)))</code></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;paragraph space-before="10pt" font-size="20pt" line-spacing="24pt" font-weight="bold"&#62;
+&#60;a name="0"/&#62;
+&#60;a name="1"/&#62;
+&#60;text&#62;One Thing to Cook&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph space-before="7pt" font-size="14pt" line-spacing="16.8pt" font-weight="bold"&#62;
+&#60;a name="soup"/&#62;
+&#60;a name="3"/&#62;
+&#60;text&#62;Tomato Soup&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph&#62;
+&#60;sequence font-weight="bold"&#62;
+&#60;a name="4"/&#62;
+&#60;text&#62;About: &#60;/text&#62;
+&#60;/sequence&#62;
+&#60;text&#62;A soup for the end of summer, when tomatoes are
+      &#60;/text&#62;
+&#60;a name="5"/&#62;
+&#60;text&#62;ripe&#60;/text&#62;
+&#60;text&#62; and cheap.&#60;/text&#62;
+&#60;/paragraph&#62;
+...</code></pre>
+<p class="para">Notice where <code class="literal">(process-children)</code> stands: in
+      the rule, as an argument. It is evaluated there, with the element of
+      the rule as the current node, and the procedure receives the finished
+      sosofo. A procedure may also call
+      <code class="literal">(process-children)</code> or
+      <code class="literal">(current-node)</code> itself; the current node is then
+      still the node of the rule that called it.</p>
+<p class="para"><span id="sosofos-procedures-indexterm-2" class="indexterm"></span>Compare <code class="literal">heading</code> with the style of
+      <a class="xref" href="characteristics.html#characteristics-style">Section 9.4</a>. A style can only hold
+      inherited characteristics. A procedure can set anything, here
+      <code class="literal">space-before:</code>, and can compute what it sets from
+      its arguments. Most stylesheets use both: styles for the look that is
+      shared, procedures for the constructions that recur.</p>
+</section>
+<section id="sosofos-choose" class="section">
+<h2 class="title"><span class="label">10.3. </span>Choosing a sosofo</h2>
+<p class="para">An <code class="literal">if</code> has one of two values
+      (<a class="xref" href="decisions.html#decisions-if">Section 4.1</a>), and the values may be sosofos. The
+      part for <span class="quote">“nothing”</span> is
+      <span id="sosofos-choose-indexterm-1" class="indexterm"></span><code class="literal">(empty-sosofo)</code>. The stylesheet
+      <code class="filename">choose.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (serves-line recipe)
+  (let ((serves (attribute-string "serves" recipe)))
+    (if serves
+        (make paragraph
+          font-posture: 'italic
+          (literal "Serves " serves "."))
+        (empty-sosofo))))
+
+(define (course-line recipe)
+  (case (attribute-string "course" recipe)
+    (("starter") (make paragraph (literal "To begin with.")))
+    (("dessert") (make paragraph (literal "To finish.")))
+    (else        (empty-sosofo))))
+
+(element recipe
+  (sosofo-append
+    (process-matching-children "title")
+    (serves-line (current-node))
+    (course-line (current-node))
+    (process-matching-children "steps")))</code></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;paragraph font-weight="bold"&#62;
+&#60;a name="soup"/&#62;
+&#60;a name="3"/&#62;
+&#60;text&#62;Tomato Soup&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph font-posture="italic"&#62;
+&#60;text&#62;Serves 4.&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph&#62;
+&#60;text&#62;To begin with.&#60;/text&#62;
+&#60;/paragraph&#62;
+...</code></pre>
+<p class="para">A recipe that does not say how many it serves gets no line about
+      it; a main course gets no line about its course. The rule for the
+      recipe does not need to know: it puts in what the procedures give,
+      and what they give may be nothing.</p>
+</section>
+<section id="sosofos-many" class="section">
+<h2 class="title"><span class="label">10.4. </span>Sosofos from recursion</h2>
+<p class="para"><span id="sosofos-many-indexterm-1" class="indexterm"></span><span id="sosofos-many-indexterm-2" class="indexterm"></span>The ingredients are to be set as one sentence:
+      <span class="quote">“You need: tomatoes, onions, vegetable stock, salt.”</span>
+      Between two ingredients stands a comma, after the last a full stop.
+      This is <code class="literal">join</code> from
+      <a class="xref" href="lists.html#lists-recursion">Section 5.4</a> again, over a node list and with
+      sosofos in the place of strings. The stylesheet
+      <code class="filename">many.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (with-commas nodes)
+  (cond ((node-list-empty? nodes)
+         (empty-sosofo))
+        ((node-list-empty? (node-list-rest nodes))
+         (sosofo-append
+           (process-node-list (node-list-first nodes))
+           (literal ".")))
+        (else
+         (sosofo-append
+           (process-node-list (node-list-first nodes))
+           (literal ", ")
+           (with-commas (node-list-rest nodes))))))</code></pre>
+<p class="para">The shape is the familiar one. What is made for no nodes?
+      Nothing. For one node? What that node makes, and a full stop. For
+      more? What the first makes, a comma, and what is made for the
+      rest. Where <code class="literal">join</code> has
+      <code class="literal">string-append</code>, this has
+      <code class="literal">sosofo-append</code>; where it has the string itself,
+      this has <code class="literal">process-node-list</code>, which hands the node
+      to the rules, so that an ingredient with an emphasized word in it
+      would come out right.</p>
+<p class="para">The second procedure of the file counts down and makes one
+      star for each number, to say after the title how many a recipe
+      serves:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (stars n)
+  (if (= n 0)
+      (empty-sosofo)
+      (sosofo-append (literal "*") (stars (- n 1)))))
+
+(element recipe
+  (sosofo-append
+    (process-matching-children "title")
+    (make paragraph
+      (literal "You need: ")
+      (with-commas
+        (select-elements (descendants (current-node)) "item")))
+    (process-matching-children "steps")))
+
+(element title
+  (make paragraph
+    font-weight: 'bold
+    (process-children)
+    (literal " ")
+    (stars (string-&#62;number
+             (or (attribute-string "serves" (parent)) "0")))))</code></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;paragraph font-weight="bold"&#62;
+&#60;a name="soup"/&#62;
+&#60;a name="3"/&#62;
+&#60;text&#62;Tomato Soup&#60;/text&#62;
+&#60;text&#62; &#60;/text&#62;
+&#60;text&#62;*&#60;/text&#62;
+&#60;text&#62;*&#60;/text&#62;
+&#60;text&#62;*&#60;/text&#62;
+&#60;text&#62;*&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph&#62;
+&#60;text&#62;You need: &#60;/text&#62;
+&#60;a name="7"/&#62;
+&#60;text&#62;tomatoes&#60;/text&#62;
+&#60;text&#62;, &#60;/text&#62;
+&#60;a name="8"/&#62;
+&#60;text&#62;onions&#60;/text&#62;
+&#60;text&#62;, &#60;/text&#62;
+&#60;a name="9"/&#62;
+&#60;text&#62;vegetable stock&#60;/text&#62;
+&#60;text&#62;, &#60;/text&#62;
+&#60;a name="10"/&#62;
+&#60;text&#62;salt&#60;/text&#62;
+&#60;text&#62;.&#60;/text&#62;
+&#60;/paragraph&#62;
+...</code></pre>
+<p class="para">The rule for <code class="literal">title</code> asks its parent for the
+      attribute. The title of the book has a parent without one, so the
+      <code class="literal">or</code> gives <code class="literal">"0"</code> and
+      <code class="literal">stars</code> gives nothing.</p>
+</section>
+<section id="sosofos-why" class="section">
+<h2 class="title"><span class="label">10.5. </span>Why it is made this way</h2>
+<p class="para">The pieces are all on the table now, and the question that the
+      first chapters put off can be answered: why a language without
+      assignment, without statements, without loops, for something as
+      practical as setting a cookbook?</p>
+<p class="para">Think of how a program in an ordinary language would do it. It
+      would walk through the document and, as it went, call something like
+      <code class="literal">startParagraph</code>, <code class="literal">write</code>,
+      <code class="literal">endParagraph</code>. Each call would
+      <em class="emphasis">do</em> something to an output that grows behind the
+      program's back. The meaning of such a program lies in the order of
+      its calls. To know what stands on the page, one has to run it in
+      one's head, from the top.</p>
+<p class="para">A rule in DSSSL does nothing. It answers a question: what is
+      made of a node like this one? The answer is a value, a sosofo, and it
+      depends on two things only, the node and what is inherited at the
+      place where the answer is put. It does not depend on what was
+      processed before, on a counter somebody incremented, on a flag
+      somebody set, since there are no counters to increment and no flags
+      to set. That is what the missing assignment buys:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A rule can be read alone. Whatever a rule for
+          <code class="literal">step</code> makes, you can see it in that rule and
+          in the procedures it calls. No other rule can have changed
+          something it relies on.</p>
+</li>
+<li class="listitem"><p class="para"><span id="sosofos-why-indexterm-1" class="indexterm"></span>The order of the rules and definitions in the stylesheet
+          means nothing, and neither does the order in which the engine
+          evaluates them. You never have to ask whether something has
+          <span class="quote">“already happened”</span>.</p>
+</li>
+<li class="listitem"><p class="para">The engine is free in how it gets to the result. It may
+          process a node once and use what it made in two places; it may
+          process a node again when a rule asks for it in another context
+          (the next chapter does this on purpose); given a document in
+          which one paragraph has changed, it may process that paragraph
+          alone, because nothing else can depend on its having run.</p>
+</li>
+<li class="listitem"><p class="para">Numbers and positions are not counted; they are asked for.
+          The number of a step is <code class="literal">(child-number)</code>, a
+          fact about the node in the tree. It is right however often and
+          in whatever order the steps are processed.</p>
+</li>
+</ul>
+</div>
+<p class="para">A stylesheet in this language is therefore a description:
+      <span class="quote">“a step is a paragraph that begins with its number”</span>.
+      The price is the one this tutorial has asked you to pay over the
+      last chapters, the habit of saying what a thing
+      <em class="emphasis">is</em> where you are used to saying what is to be
+      <em class="emphasis">done</em>. For documents, which are trees of things
+      that are all set by the same few principles, it is a good
+      bargain.</p>
+</section>
+<section id="sosofos-exercises" class="section">
+<h2 class="title"><span class="label">10.6. </span>Exercises</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Define a procedure <code class="literal">bulleted</code> that takes a
+          sosofo and gives a paragraph which begins with a hyphen and a
+          space and is moved in by 5 mm. Use it for the
+          ingredients.</p>
+</li>
+<li class="listitem"><p class="para">Write a rule for <code class="literal">ingredients</code> that puts a
+          paragraph before the ingredients which says how many there are:
+          <span class="quote">“4 ingredients”</span>.</p>
+</li>
+<li class="listitem"><p class="para">Write a rule for <code class="literal">note</code> that makes a
+          paragraph beginning with <span class="quote">“Note: ”</span> for the only
+          note of a recipe, but with <span class="quote">“Note 1: ”</span>,
+          <span class="quote">“Note 2: ”</span> where a recipe has several. A note is
+          the only one if it is the first and the last of its
+          siblings.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="sosofos-solutions" class="section">
+<h2 class="title"><span class="label">10.7. </span>Solutions</h2>
+<p class="para">From the stylesheet
+      <code class="filename">exercises.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (bulleted content)
+  (make paragraph
+    start-indent: 5mm
+    (literal "- ")
+    content))
+
+(element item
+  (bulleted (process-children)))
+
+(element ingredients
+  (sosofo-append
+    (make paragraph
+      (literal
+        (number-&#62;string (node-list-length (children (current-node))))
+        " ingredients"))
+    (process-children)))
+
+(element note
+  (make paragraph
+    (literal
+      (if (and (first-sibling?) (last-sibling?))
+          "Note: "
+          (string-append "Note " (number-&#62;string (child-number)) ": ")))
+    (process-children)))</code></pre>
+<p class="para">For the soup, which has one note, the flow object tree has
+      these paragraphs among the others:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;paragraph&#62;
+&#60;a name="6"/&#62;
+&#60;text&#62;4 ingredients&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph start-indent="14.173pt"&#62;
+&#60;a name="7"/&#62;
+&#60;text&#62;- &#60;/text&#62;
+&#60;text&#62;tomatoes&#60;/text&#62;
+&#60;/paragraph&#62;
+...
+&#60;paragraph&#62;
+&#60;a name="16"/&#62;
+&#60;text&#62;Note: &#60;/text&#62;
+&#60;text&#62;Good with &#60;/text&#62;
+&#60;a name="17"/&#62;
+&#60;text&#62;fresh&#60;/text&#62;
+&#60;text&#62; bread.&#60;/text&#62;
+&#60;/paragraph&#62;</code></pre>
+<p class="para">The rule for <code class="literal">note</code> chooses between two
+      strings, not between two paragraphs: the
+      <code class="literal">if</code> stands where the difference is, and the
+      rest is said once.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="characteristics.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 9. Characteristics and Inheritance</span></a><a rel="next" class="next" href="modes.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 11. Modes</span></a></nav>
+</footer>
+</body>
+</html>

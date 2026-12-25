@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="next" href="part-editing.html" title="Part I. Editing on the Page">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page book">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><span aria-current="page">The dazy Book</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><span class="prev"></span><a rel="next" class="next" href="part-editing.html" title="Part I. Editing on the Page"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="index-" class="book" lang="en">
+<header class="titlepage">
+<h1 class="title">The dazy Book</h1>
+<p class="subtitle" role="doc-subtitle">Editing XML documents on the page they are printed as</p>
+</header>
+<div class="titlepage-more">
+<div class="abstract">
+<p class="para">dazy is an editor for XML documents in which the page you
+        edit is the page that is printed: the same engine lays out both,
+        with the same stylesheet. This book is its manual. It is for
+        authors who write on such pages, for whoever sets DocBook with
+        the stylesheets dazy brings, for whoever prepares a document
+        type of their own for the editor, and for whoever puts the
+        editor into a page of their own.</p>
+<p class="para">The book is a DocBook document. It was written with dazy and
+        is set with the outfit for DocBook it describes.</p>
+</div>
+<p class="releaseinfo">A first draft</p>
+</div>
+<nav class="toc" aria-label="Table of Contents">
+<p class="toc-title">Table of Contents</p>
+<ol>
+<li class="part"><a href="part-editing.html"><span class="label">Part I. </span>Editing on the Page</a><ol>
+<li class="chapter"><a href="intro.html"><span class="label">Chapter 1. </span>The Page Is the Document</a><ol>
+<li class="section"><a href="intro.html#intro-page"><span class="label">1.1. </span>Editing What Prints</a></li>
+<li class="section"><a href="intro.html#intro-structure"><span class="label">1.2. </span>A Structured Document All the Same</a></li>
+<li class="section"><a href="intro.html#intro-forms"><span class="label">1.3. </span>Where dazy Runs</a></li>
+<li class="section"><a href="intro.html#intro-book"><span class="label">1.4. </span>How This Book Is Laid Out</a></li>
+<li class="section"><a href="intro.html#intro-conventions"><span class="label">1.5. </span>Conventions</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="start.html"><span class="label">Chapter 2. </span>Starting the Application</a><ol>
+<li class="section"><a href="start.html#start-directory"><span class="label">2.1. </span>A Directory to Work In</a></li>
+<li class="section"><a href="start.html#start-program"><span class="label">2.2. </span>Starting the Program</a></li>
+<li class="section"><a href="start.html#start-opening"><span class="label">2.3. </span>What Happens When the Page Opens</a></li>
+<li class="section"><a href="start.html#start-window"><span class="label">2.4. </span>What the Window Shows</a></li>
+<li class="section"><a href="start.html#start-documents"><span class="label">2.5. </span>Several Documents in One Directory</a></li>
+<li class="section"><a href="start.html#start-switch"><span class="label">2.6. </span>Opening Another Directory</a><ol>
+<li class="section"><a href="start.html#start-switch-unsaved"><span class="label">2.6.1. </span>Changes That Are Not Saved</a></li>
+<li class="section"><a href="start.html#start-switch-none"><span class="label">2.6.2. </span>Starting Without a Directory</a></li>
+</ol>
+</li>
+<li class="section"><a href="start.html#start-settings"><span class="label">2.7. </span>What a Directory Says of Itself</a></li>
+<li class="section"><a href="start.html#start-leaving"><span class="label">2.8. </span>Leaving</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="caret.html"><span class="label">Chapter 3. </span>The Caret, Typing and Selecting</a><ol>
+<li class="section"><a href="caret.html#caret-click"><span class="label">3.1. </span>Putting the Caret Somewhere</a></li>
+<li class="section"><a href="caret.html#caret-moving"><span class="label">3.2. </span>Moving the Caret</a></li>
+<li class="section"><a href="caret.html#caret-places"><span class="label">3.3. </span>One Point, Several Places</a></li>
+<li class="section"><a href="caret.html#caret-typing"><span class="label">3.4. </span>Typing</a><ol>
+<li class="section"><a href="caret.html#caret-white"><span class="label">3.4.1. </span>White Space</a></li>
+</ol>
+</li>
+<li class="section"><a href="caret.html#caret-erasing"><span class="label">3.5. </span>Erasing</a></li>
+<li class="section"><a href="caret.html#caret-selecting"><span class="label">3.6. </span>Selecting</a></li>
+<li class="section"><a href="caret.html#caret-undo"><span class="label">3.7. </span>Undo and Redo</a></li>
+<li class="section"><a href="caret.html#caret-clipboard"><span class="label">3.8. </span>Copy, Cut and Paste</a></li>
+<li class="section"><a href="caret.html#caret-refused"><span class="label">3.9. </span>When a Command Is Not Carried Out</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="inline.html"><span class="label">Chapter 4. </span>Marks and Elements in a Line</a><ol>
+<li class="section"><a href="inline.html#inline-row"><span class="label">4.1. </span>The First Row of the Bar</a></li>
+<li class="section"><a href="inline.html#inline-selection"><span class="label">4.2. </span>With a Selection</a></li>
+<li class="section"><a href="inline.html#inline-empty"><span class="label">4.3. </span>Without a Selection: The Element That Waits</a></li>
+<li class="section"><a href="inline.html#inline-part"><span class="label">4.4. </span>Switching Off in the Middle</a></li>
+<li class="section"><a href="inline.html#inline-keys"><span class="label">4.5. </span>Bold and Italic by Key</a></li>
+<li class="section"><a href="inline.html#inline-field"><span class="label">4.6. </span>Any Other Element</a></li>
+<li class="section"><a href="inline.html#inline-attributes"><span class="label">4.7. </span>Elements That Need an Attribute</a><ol>
+<li class="section"><a href="inline.html#inline-unset"><span class="label">4.7.1. </span>When the Stylesheet Objects</a></li>
+</ol>
+</li>
+<li class="section"><a href="inline.html#inline-not"><span class="label">4.8. </span>What the First Row Does Not Do</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="elements.html"><span class="label">Chapter 5. </span>The Path, the Cards and the Catalogue</a><ol>
+<li class="section"><a href="elements.html#elements-path"><span class="label">5.1. </span>The Path</a></li>
+<li class="section"><a href="elements.html#elements-frames"><span class="label">5.2. </span>Frames</a></li>
+<li class="section"><a href="elements.html#elements-card"><span class="label">5.3. </span>The Card of an Element</a><ol>
+<li class="section"><a href="elements.html#elements-attributes"><span class="label">5.3.1. </span>Attributes</a></li>
+<li class="section"><a href="elements.html#elements-pointer"><span class="label">5.3.2. </span>The Card Where the Pointer Is</a></li>
+</ol>
+</li>
+<li class="section"><a href="elements.html#elements-catalogue"><span class="label">5.4. </span>The Catalogue</a><ol>
+<li class="section"><a href="elements.html#elements-catalogue-choose"><span class="label">5.4.1. </span>Choosing</a></li>
+<li class="section"><a href="elements.html#elements-catalogue-whole"><span class="label">5.4.2. </span>What Comes In</a></li>
+<li class="section"><a href="elements.html#elements-tips"><span class="label">5.4.3. </span>Tips</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="chapter"><a href="structure.html"><span class="label">Chapter 6. </span>The Structure: Between Elements, and the Tree</a><ol>
+<li class="section"><a href="structure.html#structure-places"><span class="label">6.1. </span>Places Between Elements</a></li>
+<li class="section"><a href="structure.html#structure-there"><span class="label">6.2. </span>Getting There</a></li>
+<li class="section"><a href="structure.html#structure-shown"><span class="label">6.3. </span>What the Page Shows There</a></li>
+<li class="section"><a href="structure.html#structure-steps"><span class="label">6.4. </span>Moving Between Elements</a></li>
+<li class="section"><a href="structure.html#structure-insert"><span class="label">6.5. </span>Bringing an Element In</a></li>
+<li class="section"><a href="structure.html#structure-erase"><span class="label">6.6. </span>Removing an Element</a></li>
+<li class="section"><a href="structure.html#structure-select"><span class="label">6.7. </span>Selecting Whole Elements</a></li>
+<li class="section"><a href="structure.html#structure-wrap"><span class="label">6.8. </span>Wrapping and Unwrapping</a></li>
+<li class="section"><a href="structure.html#structure-tree"><span class="label">6.9. </span>The Tree</a><ol>
+<li class="section"><a href="structure.html#structure-tree-rows"><span class="label">6.9.1. </span>Rows</a></li>
+<li class="section"><a href="structure.html#structure-tree-gaps"><span class="label">6.9.2. </span>Between the Rows</a></li>
+<li class="section"><a href="structure.html#structure-tree-menu"><span class="label">6.9.3. </span>The Menu of a Row</a></li>
+<li class="section"><a href="structure.html#structure-tree-follows"><span class="label">6.9.4. </span>The Tree Follows the Caret</a></li>
+</ol>
+</li>
+<li class="section"><a href="structure.html#structure-not"><span class="label">6.10. </span>What Is Not There</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="blocks.html"><span class="label">Chapter 7. </span>Paragraphs, Lists, Sections, Terms and Tables</a><ol>
+<li class="section"><a href="blocks.html#blocks-row"><span class="label">7.1. </span>The Second Row of the Bar</a></li>
+<li class="section"><a href="blocks.html#blocks-para"><span class="label">7.2. </span>Paragraphs and the Enter Key</a></li>
+<li class="section"><a href="blocks.html#blocks-lists"><span class="label">7.3. </span>Lists</a><ol>
+<li class="section"><a href="blocks.html#blocks-lists-keys"><span class="label">7.3.1. </span>The Keys in a List</a></li>
+<li class="section"><a href="blocks.html#blocks-lists-more"><span class="label">7.3.2. </span>More Than One Paragraph in an Item</a></li>
+</ol>
+</li>
+<li class="section"><a href="blocks.html#blocks-sections"><span class="label">7.4. </span>Sections</a><ol>
+<li class="section"><a href="blocks.html#blocks-sections-levels"><span class="label">7.4.1. </span>Deeper and Less Deep</a></li>
+<li class="section"><a href="blocks.html#blocks-sections-undo"><span class="label">7.4.2. </span>A Heading Becomes a Paragraph Again</a></li>
+<li class="section"><a href="blocks.html#blocks-sections-names"><span class="label">7.4.3. </span><code class="code">section</code> or <code class="code">sect1</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="blocks.html#blocks-terms"><span class="label">7.5. </span>Terms and Their Explanations</a></li>
+<li class="section"><a href="blocks.html#blocks-tables"><span class="label">7.6. </span>Tables</a><ol>
+<li class="section"><a href="blocks.html#blocks-tables-keys"><span class="label">7.6.1. </span>Moving and Typing in a Table</a></li>
+<li class="section"><a href="blocks.html#blocks-tables-shape"><span class="label">7.6.2. </span>Rows and Columns</a></li>
+<li class="section"><a href="blocks.html#blocks-tables-not"><span class="label">7.6.3. </span>What Tables Do Not Have Yet</a></li>
+</ol>
+</li>
+<li class="section"><a href="blocks.html#blocks-verbatim"><span class="label">7.7. </span>Text That Keeps Its Lines</a></li>
+<li class="section"><a href="blocks.html#blocks-footnotes"><span class="label">7.8. </span>Footnotes</a></li>
+<li class="section"><a href="blocks.html#blocks-other"><span class="label">7.9. </span>Everything Else</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="links.html"><span class="label">Chapter 8. </span>References and Links</a><ol>
+<li class="section"><a href="links.html#links-ids"><span class="label">8.1. </span>Giving an Element an ID</a></li>
+<li class="section"><a href="links.html#links-xref"><span class="label">8.2. </span>A Reference</a><ol>
+<li class="section"><a href="links.html#links-xref-whole"><span class="label">8.2.1. </span>A Reference Is One Thing</a></li>
+<li class="section"><a href="links.html#links-xref-kept"><span class="label">8.2.2. </span>References Are Kept Intact</a></li>
+</ol>
+</li>
+<li class="section"><a href="links.html#links-link"><span class="label">8.3. </span>Links With a Text of Your Own</a><ol>
+<li class="section"><a href="links.html#links-address"><span class="label">8.3.1. </span>Addresses</a></li>
+</ol>
+</li>
+<li class="section"><a href="links.html#links-follow"><span class="label">8.4. </span>Following Links</a><ol>
+<li class="section"><a href="links.html#links-follow-page"><span class="label">8.4.1. </span>What the Stylesheet Made a Link</a></li>
+<li class="section"><a href="links.html#links-follow-document"><span class="label">8.4.2. </span>Where the Document Says a Text Leads</a></li>
+</ol>
+</li>
+<li class="section"><a href="links.html#links-not"><span class="label">8.5. </span>What Is Not There</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="find-spell.html"><span class="label">Chapter 9. </span>Finding, Replacing and Spelling</a><ol>
+<li class="section"><a href="find-spell.html#find"><span class="label">9.1. </span>Finding</a><ol>
+<li class="section"><a href="find-spell.html#find-how"><span class="label">9.1.1. </span>What Is Found</a></li>
+</ol>
+</li>
+<li class="section"><a href="find-spell.html#replace"><span class="label">9.2. </span>Replacing</a></li>
+<li class="section"><a href="find-spell.html#spell"><span class="label">9.3. </span>Spelling</a><ol>
+<li class="section"><a href="find-spell.html#spell-dictionaries"><span class="label">9.3.1. </span>Dictionaries</a></li>
+<li class="section"><a href="find-spell.html#spell-marks"><span class="label">9.3.2. </span>What Is Marked</a></li>
+<li class="section"><a href="find-spell.html#spell-languages"><span class="label">9.3.3. </span>Languages</a></li>
+<li class="section"><a href="find-spell.html#spell-menu"><span class="label">9.3.4. </span>The Menu of a Word</a></li>
+<li class="section"><a href="find-spell.html#spell-own"><span class="label">9.3.5. </span>Your Own Words</a></li>
+<li class="section"><a href="find-spell.html#spell-not"><span class="label">9.3.6. </span>What the Check Does Not Do</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="chapter"><a href="files.html"><span class="label">Chapter 10. </span>Files: Saving, Modules, Changes from Outside, the PDF</a><ol>
+<li class="section"><a href="files.html#files-saving"><span class="label">10.1. </span>Saving</a></li>
+<li class="section"><a href="files.html#files-diff"><span class="label">10.2. </span>Files as They Were</a><ol>
+<li class="section"><a href="files.html#files-held"><span class="label">10.2.1. </span>When the Files Cannot Be Kept</a></li>
+</ol>
+</li>
+<li class="section"><a href="files.html#files-modules"><span class="label">10.3. </span>A Book of Many Files</a><ol>
+<li class="section"><a href="files.html#files-split"><span class="label">10.3.1. </span>An Element Becomes a File of Its Own</a></li>
+<li class="section"><a href="files.html#files-join"><span class="label">10.3.2. </span>A File Stops Being One</a></li>
+<li class="section"><a href="files.html#files-rename"><span class="label">10.3.3. </span>A File Gets Another Name</a></li>
+<li class="section"><a href="files.html#files-include"><span class="label">10.3.4. </span>A File of the Directory Comes Into the Document</a></li>
+<li class="section"><a href="files.html#files-modules-more"><span class="label">10.3.5. </span>What Else to Know</a></li>
+</ol>
+</li>
+<li class="section"><a href="files.html#files-outside"><span class="label">10.4. </span>A File Changes Under the Editor</a></li>
+<li class="section"><a href="files.html#files-pdf"><span class="label">10.5. </span>The PDF</a><ol>
+<li class="section"><a href="files.html#files-fonts"><span class="label">10.5.1. </span>Fonts</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="chapter"><a href="indexing.html"><span class="label">Chapter 11. </span>Indexing a Book</a><ol>
+<li class="section"><a href="indexing.html#indexing-book"><span class="label">11.1. </span>A Book to Index</a></li>
+<li class="section"><a href="indexing.html#indexing-rule"><span class="label">11.2. </span>The Rule an Index Is Made By</a><ol>
+<li class="section"><a href="indexing.html#indexing-rule-what"><span class="label">11.2.1. </span>What Gets an Entry</a></li>
+<li class="section"><a href="indexing.html#indexing-rule-shape"><span class="label">11.2.2. </span>How an Entry Is Shaped</a></li>
+<li class="section"><a href="indexing.html#indexing-rule-much"><span class="label">11.2.3. </span>How Much, and How It Is Done</a></li>
+</ol>
+</li>
+<li class="section"><a href="indexing.html#indexing-shown"><span class="label">11.3. </span>Seeing the Terms</a></li>
+<li class="section"><a href="indexing.html#indexing-this"><span class="label">11.4. </span>Index This</a><ol>
+<li class="section"><a href="indexing.html#indexing-this-offers"><span class="label">11.4.1. </span>The Entries the Book Already Has</a></li>
+<li class="section"><a href="indexing.html#indexing-this-range"><span class="label">11.4.2. </span>A Range</a></li>
+<li class="section"><a href="indexing.html#indexing-this-name"><span class="label">11.4.3. </span>A Name Taken Along from the Text</a></li>
+<li class="section"><a href="indexing.html#indexing-this-there"><span class="label">11.4.4. </span>A Term That Is There</a></li>
+</ol>
+</li>
+<li class="section"><a href="indexing.html#indexing-panel"><span class="label">11.5. </span>The Index Beside the Pages</a><ol>
+<li class="section"><a href="indexing.html#indexing-panel-box"><span class="label">11.5.1. </span>The Box, and Going to a Place</a></li>
+<li class="section"><a href="indexing.html#indexing-panel-commands"><span class="label">11.5.2. </span>What Is Done with a Line</a></li>
+<li class="section"><a href="indexing.html#indexing-panel-look"><span class="label">11.5.3. </span>What Is to Look At</a></li>
+</ol>
+</li>
+<li class="section"><a href="indexing.html#indexing-terminal"><span class="label">11.6. </span>The Same Measures in a Terminal</a></li>
+<li class="section"><a href="indexing.html#indexing-printed"><span class="label">11.7. </span>The Printed Index</a><ol>
+<li class="section"><a href="indexing.html#indexing-printed-click"><span class="label">11.7.1. </span>From a Page Number to Its Place</a></li>
+</ol>
+</li>
+<li class="section"><a href="indexing.html#indexing-html"><span class="label">11.8. </span>The Index in HTML</a></li>
+<li class="section"><a href="indexing.html#indexing-not"><span class="label">11.9. </span>What Is Not There</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="limits.html"><span class="label">Chapter 12. </span>What Is Not There</a><ol>
+<li class="section"><a href="limits.html#limits-design"><span class="label">12.1. </span>Absent Because of What the Editor Is</a></li>
+<li class="section"><a href="limits.html#limits-yet"><span class="label">12.2. </span>Not Built Yet</a><ol>
+<li class="section"><a href="limits.html#limits-yet-elements"><span class="label">12.2.1. </span>Elements</a></li>
+<li class="section"><a href="limits.html#limits-yet-caret"><span class="label">12.2.2. </span>Caret, Selection and Clipboard</a></li>
+<li class="section"><a href="limits.html#limits-yet-files"><span class="label">12.2.3. </span>Files</a></li>
+<li class="section"><a href="limits.html#limits-yet-words"><span class="label">12.2.4. </span>Words</a></li>
+<li class="section"><a href="limits.html#limits-yet-reader"><span class="label">12.2.5. </span>Reading the Screen</a></li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="part"><a href="part-docbook.html"><span class="label">Part II. </span>Setting DocBook</a><ol>
+<li class="chapter"><a href="outfit.html"><span class="label">Chapter 13. </span>The DocBook Outfit</a><ol>
+<li class="section"><a href="outfit.html#outfit-what"><span class="label">13.1. </span>What Is in It</a></li>
+<li class="section"><a href="outfit.html#outfit-copy"><span class="label">13.2. </span>How a Directory Gets Its Copy</a><ol>
+<li class="section"><a href="outfit.html#outfit-copy-script"><span class="label">13.2.1. </span>With the Script</a></li>
+<li class="section"><a href="outfit.html#outfit-copy-application"><span class="label">13.2.2. </span>In the Application</a></li>
+<li class="section"><a href="outfit.html#outfit-copy-used"><span class="label">13.2.3. </span>How the Copy Is Found and Used</a></li>
+</ol>
+</li>
+<li class="section"><a href="outfit.html#outfit-stamp"><span class="label">13.3. </span>The Stamp</a></li>
+<li class="section"><a href="outfit.html#outfit-changed"><span class="label">13.4. </span>A Copy Is Not Changed</a></li>
+<li class="section"><a href="outfit.html#outfit-newer"><span class="label">13.5. </span>Taking a Newer Outfit</a><ol>
+<li class="section"><a href="outfit.html#outfit-newer-script"><span class="label">13.5.1. </span>With the Script</a></li>
+<li class="section"><a href="outfit.html#outfit-newer-application"><span class="label">13.5.2. </span>In the Application</a></li>
+</ol>
+</li>
+<li class="section"><a href="outfit.html#outfit-book"><span class="label">13.6. </span>This Book as an Example</a></li>
+<li class="section"><a href="outfit.html#outfit-not"><span class="label">13.7. </span>What Is Not There</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="pages.html"><span class="label">Chapter 14. </span>How a Page Is Made</a><ol>
+<li class="section"><a href="pages.html#pages-three"><span class="label">14.1. </span>The Document, the Stylesheet and the Engine</a></li>
+<li class="section"><a href="pages.html#pages-small"><span class="label">14.2. </span>A Small Book on Its Pages</a></li>
+<li class="section"><a href="pages.html#pages-whose"><span class="label">14.3. </span>Yours, the Stylesheet's, and Yours Twice</a></li>
+<li class="section"><a href="pages.html#pages-paragraphs"><span class="label">14.4. </span>What a Paragraph Is</a></li>
+<li class="section"><a href="pages.html#pages-pause"><span class="label">14.5. </span>Why Some Things Follow When You Pause</a></li>
+<li class="section"><a href="pages.html#pages-breaks"><span class="label">14.6. </span>Lines and Pages</a></li>
+<li class="section"><a href="pages.html#pages-refused"><span class="label">14.7. </span>When the Stylesheet Does Not Set a Document</a></li>
+<li class="section"><a href="pages.html#pages-older"><span class="label">14.8. </span>With an Older Engine</a></li>
+<li class="section"><a href="pages.html#pages-others"><span class="label">14.9. </span>Other Stylesheets: The DocBook DSSSL Stylesheets 1.79</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="parameters.html"><span class="label">Chapter 15. </span>The Parameters of the Stylesheets</a><ol>
+<li class="section"><a href="parameters.html#parameters-guide"><span class="label">15.1. </span>A Guide to Try Them On</a></li>
+<li class="section"><a href="parameters.html#parameters-where"><span class="label">15.2. </span>Where a Parameter Is Set</a><ol>
+<li class="section"><a href="parameters.html#parameters-once"><span class="label">15.2.1. </span>For One Run</a></li>
+</ol>
+</li>
+<li class="section"><a href="parameters.html#parameters-list"><span class="label">15.3. </span>The Parameters</a><ol>
+<li class="section"><a href="parameters.html#param-pages"><span class="label">15.3.1. </span>Pages</a></li>
+<li class="section"><a href="parameters.html#param-type"><span class="label">15.3.2. </span>Type</a></li>
+<li class="section"><a href="parameters.html#param-spacing-and-indents"><span class="label">15.3.3. </span>Spacing and Indents</a></li>
+<li class="section"><a href="parameters.html#param-headings-and-titles"><span class="label">15.3.4. </span>Headings and Titles</a></li>
+<li class="section"><a href="parameters.html#param-labels-and-numbers"><span class="label">15.3.5. </span>Labels and Numbers</a></li>
+<li class="section"><a href="parameters.html#param-title-pages"><span class="label">15.3.6. </span>Title Pages</a></li>
+<li class="section"><a href="parameters.html#param-contents-and-lists-of-titles"><span class="label">15.3.7. </span>Contents and Lists of Titles</a></li>
+<li class="section"><a href="parameters.html#param-formal-objects"><span class="label">15.3.8. </span>Formal Objects</a></li>
+<li class="section"><a href="parameters.html#param-lists"><span class="label">15.3.9. </span>Lists</a></li>
+<li class="section"><a href="parameters.html#param-listings"><span class="label">15.3.10. </span>Listings</a></li>
+<li class="section"><a href="parameters.html#param-synopses-and-reference-pages"><span class="label">15.3.11. </span>Synopses and Reference Pages</a></li>
+<li class="section"><a href="parameters.html#param-bibliographies-and-glossaries"><span class="label">15.3.12. </span>Bibliographies and Glossaries</a></li>
+<li class="section"><a href="parameters.html#param-links"><span class="label">15.3.13. </span>Links</a></li>
+<li class="section"><a href="parameters.html#param-language"><span class="label">15.3.14. </span>Language</a></li>
+<li class="section"><a href="parameters.html#param-pictures"><span class="label">15.3.15. </span>Pictures</a></li>
+<li class="section"><a href="parameters.html#param-what-stays-together"><span class="label">15.3.16. </span>What Stays Together</a></li>
+<li class="section"><a href="parameters.html#param-frames-and-shades"><span class="label">15.3.17. </span>Frames and Shades</a></li>
+<li class="section"><a href="parameters.html#param-tables"><span class="label">15.3.18. </span>Tables</a></li>
+<li class="section"><a href="parameters.html#param-admonitions"><span class="label">15.3.19. </span>Admonitions</a></li>
+<li class="section"><a href="parameters.html#param-what-is-in-a-document-for-whoever-writes-it"><span class="label">15.3.20. </span>What Is in a Document for Whoever Writes It</a></li>
+</ol>
+</li>
+<li class="section"><a href="parameters.html#parameters-shown"><span class="label">15.4. </span>What Is Shown While You Write</a><ol>
+<li class="section"><a href="parameters.html#parameters-hidden"><span class="label">15.4.1. </span>What a Switch Hides Is Still in the Document</a></li>
+</ol>
+</li>
+<li class="section"><a href="parameters.html#parameters-numbers"><span class="label">15.5. </span>How the Pages Are Numbered</a></li>
+<li class="section"><a href="parameters.html#parameters-together"><span class="label">15.6. </span>What Stays on One Page</a><ol>
+<li class="section"><a href="parameters.html#parameters-numbered"><span class="label">15.6.1. </span>A Listing Longer Than a Page</a></li>
+<li class="section"><a href="parameters.html#parameters-wrapped"><span class="label">15.6.2. </span>A Line Longer Than the Text Is Wide</a></li>
+</ol>
+</li>
+<li class="section"><a href="parameters.html#parameters-frames"><span class="label">15.7. </span>A Shade and Frames</a></li>
+<li class="section"><a href="parameters.html#parameters-columns"><span class="label">15.8. </span>Text in Columns</a></li>
+<li class="section"><a href="parameters.html#parameters-index"><span class="label">15.9. </span>An Index</a><ol>
+<li class="section"><a href="parameters.html#parameters-index-columns"><span class="label">15.9.1. </span>Its Columns, and a Page Said Once</a></li>
+</ol>
+</li>
+<li class="section"><a href="parameters.html#parameters-footnotes"><span class="label">15.10. </span>Footnotes</a></li>
+<li class="section"><a href="parameters.html#parameters-hyphenation"><span class="label">15.11. </span>Words Parted at the End of a Line</a></li>
+<li class="section"><a href="parameters.html#parameters-179"><span class="label">15.12. </span>For Those Who Know the DocBook DSSSL Stylesheets</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="adapting.html"><span class="label">Chapter 16. </span>A Stylesheet of Your Own</a><ol>
+<li class="section"><a href="adapting.html#adapting-own"><span class="label">16.1. </span>Three Things a Stylesheet Says Again</a></li>
+<li class="section"><a href="adapting.html#adapting-language"><span class="label">16.2. </span>Just Enough of the Language</a></li>
+<li class="section"><a href="adapting.html#adapting-keep"><span class="label">16.3. </span>What a Rule of Yours Must Keep</a><ol>
+<li class="section"><a href="adapting.html#adapting-keep-match"><span class="label">16.3.1. </span>Go On to the Rule Under Yours</a></li>
+<li class="section"><a href="adapting.html#adapting-keep-mode"><span class="label">16.3.2. </span>Write Your Own Lines in a Mode</a></li>
+<li class="section"><a href="adapting.html#adapting-keep-place"><span class="label">16.3.3. </span>Let Every Element Make Its Own Text</a></li>
+</ol>
+</li>
+<li class="section"><a href="adapting.html#adapting-pages"><span class="label">16.4. </span>Writing It Beside the Pages</a><ol>
+<li class="section"><a href="adapting.html#adapting-pages-panel"><span class="label">16.4.1. </span>The Panel</a></li>
+<li class="section"><a href="adapting.html#adapting-pages-follow"><span class="label">16.4.2. </span>The Pages Follow</a></li>
+<li class="section"><a href="adapting.html#adapting-pages-rules"><span class="label">16.4.3. </span>From the Page to the Rule, and Back</a></li>
+<li class="section"><a href="adapting.html#adapting-pages-save"><span class="label">16.4.4. </span>Saving</a></li>
+</ol>
+</li>
+<li class="section"><a href="adapting.html#adapting-refuses"><span class="label">16.5. </span>When a Stylesheet Does Not Set a Document</a></li>
+<li class="section"><a href="adapting.html#adapting-book"><span class="label">16.6. </span>A Small Example: The Stylesheet of This Book</a></li>
+<li class="section"><a href="adapting.html#adapting-others"><span class="label">16.7. </span>Two Larger Examples</a></li>
+<li class="section"><a href="adapting.html#adapting-not"><span class="label">16.8. </span>What Is Not There</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="html.html"><span class="label">Chapter 17. </span>The Same Book in HTML</a><ol>
+<li class="section"><a href="html.html#html-command"><span class="label">17.1. </span>One Command</a></li>
+<li class="section"><a href="html.html#html-pages"><span class="label">17.2. </span>What Is a Page</a><ol>
+<li class="section"><a href="html.html#html-where"><span class="label">17.2.1. </span>Where the Pages Go, and Where the Pictures Are</a></li>
+<li class="section"><a href="html.html#html-names"><span class="label">17.2.2. </span>How the Pages Are Named</a></li>
+</ol>
+</li>
+<li class="section"><a href="html.html#html-around"><span class="label">17.3. </span>What Stands Around the Text</a></li>
+<li class="section"><a href="html.html#html-elements"><span class="label">17.4. </span>What an Element Becomes</a></li>
+<li class="section"><a href="html.html#html-look"><span class="label">17.5. </span>The Look, Light and Dark</a></li>
+<li class="section"><a href="html.html#html-index"><span class="label">17.6. </span>The Index, and the Search</a><ol>
+<li class="section"><a href="html.html#html-search"><span class="label">17.6.1. </span>The Box on Every Page</a></li>
+</ol>
+</li>
+<li class="section"><a href="html.html#html-own"><span class="label">17.7. </span>A Stylesheet of Your Own, and a Style Sheet</a></li>
+<li class="section"><a href="html.html#html-param"><span class="label">17.8. </span>The Parameters of HTML</a><ol>
+<li class="section"><a href="html.html#html-param-pages"><span class="label">17.8.1. </span>Pages</a></li>
+<li class="section"><a href="html.html#html-param-what-a-page-has-around-its-text"><span class="label">17.8.2. </span>What a Page Has Around Its Text</a></li>
+<li class="section"><a href="html.html#html-param-the-look"><span class="label">17.8.3. </span>The Look</a></li>
+<li class="section"><a href="html.html#html-param-the-index-and-the-search"><span class="label">17.8.4. </span>The Index and the Search</a></li>
+<li class="section"><a href="html.html#html-param-mathematics"><span class="label">17.8.5. </span>Mathematics</a></li>
+<li class="section"><a href="html.html#html-read"><span class="label">17.8.6. </span>What HTML Reads of the Other Parameters</a></li>
+</ol>
+</li>
+<li class="section"><a href="html.html#html-not"><span class="label">17.9. </span>What Is Not There</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="part"><a href="part-setup.html"><span class="label">Part III. </span>Setting Up a Document Type</a><ol>
+<li class="chapter"><a href="setup.html"><span class="label">Chapter 18. </span>What the Editor Needs to Know</a><ol>
+<li class="section"><a href="setup.html#setup-example"><span class="label">18.1. </span>A Document Type to Work With</a></li>
+<li class="section"><a href="setup.html#setup-plain"><span class="label">18.2. </span>No Stylesheet to Begin With</a></li>
+<li class="section"><a href="setup.html#setup-alone"><span class="label">18.3. </span>How Far the Document Type Alone Carries</a></li>
+<li class="section"><a href="setup.html#setup-sources"><span class="label">18.4. </span>Four Sources</a></li>
+<li class="section"><a href="setup.html#setup-application"><span class="label">18.5. </span>Where the Application Looks</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="hints.html"><span class="label">Chapter 19. </span>Hints: Tips, Roles and Icons</a><ol>
+<li class="section"><a href="hints.html#hints-first"><span class="label">19.1. </span>A First Hint</a></li>
+<li class="section"><a href="hints.html#hints-tips"><span class="label">19.2. </span>Tips</a></li>
+<li class="section"><a href="hints.html#hints-roles-inline"><span class="label">19.3. </span>What an Author Calls It: Roles in a Line</a></li>
+<li class="section"><a href="hints.html#hints-roles-block"><span class="label">19.4. </span>Paragraphs, Lists, Headings</a></li>
+<li class="section"><a href="hints.html#hints-made"><span class="label">19.5. </span>What the Editor Made of Them</a></li>
+<li class="section"><a href="hints.html#hints-plain"><span class="label">19.6. </span>What the Hints Do for the Page</a></li>
+<li class="section"><a href="hints.html#hints-handbook"><span class="label">19.7. </span>The Roles of a Longer Document</a><ol>
+<li class="section"><a href="hints.html#hints-handbook-line"><span class="label">19.7.1. </span>In a Line: A Footnote and a Reference</a></li>
+<li class="section"><a href="hints.html#hints-handbook-caption"><span class="label">19.7.2. </span>The Title of What Is No Section</a></li>
+<li class="section"><a href="hints.html#hints-handbook-terms"><span class="label">19.7.3. </span>Terms</a></li>
+<li class="section"><a href="hints.html#hints-handbook-notes"><span class="label">19.7.4. </span>Remarks</a></li>
+<li class="section"><a href="hints.html#hints-handbook-table"><span class="label">19.7.5. </span>A Table and Its Parts</a></li>
+<li class="section"><a href="hints.html#hints-handbook-about"><span class="label">19.7.6. </span>About the Document, and Its Title Page</a></li>
+<li class="section"><a href="hints.html#hints-handbook-made"><span class="label">19.7.7. </span>What the Editor Made of Them</a></li>
+<li class="section"><a href="hints.html#hints-handbook-page"><span class="label">19.7.8. </span>What the Page Shows</a></li>
+</ol>
+</li>
+<li class="section"><a href="hints.html#hints-mistakes"><span class="label">19.8. </span>Mistakes</a></li>
+<li class="section"><a href="hints.html#hints-file"><span class="label">19.9. </span>A File of Hints</a></li>
+<li class="section"><a href="hints.html#hints-icons"><span class="label">19.10. </span>Icons</a></li>
+<li class="section"><a href="hints.html#hints-beyond"><span class="label">19.11. </span>What Hints Do Not Say</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="handles.html"><span class="label">Chapter 20. </span>Handles</a><ol>
+<li class="section"><a href="handles.html#handles-file"><span class="label">20.1. </span>The File</a></li>
+<li class="section"><a href="handles.html#handles-paragraphs"><span class="label">20.2. </span>Paragraphs and the Enter Key</a></li>
+<li class="section"><a href="handles.html#handles-marks"><span class="label">20.3. </span>Marks</a></li>
+<li class="section"><a href="handles.html#handles-structure"><span class="label">20.4. </span>Lists, Sections, Terms, Tables</a></li>
+<li class="section"><a href="handles.html#handles-whole"><span class="label">20.5. </span>References, and What Comes and Goes as a Whole</a></li>
+<li class="section"><a href="handles.html#handles-spelling"><span class="label">20.6. </span>Spelling</a></li>
+<li class="section"><a href="handles.html#handles-screen"><span class="label">20.7. </span>For Who Reads the Screen</a></li>
+<li class="section"><a href="handles.html#handles-bar"><span class="label">20.8. </span>The Bar, and Two More Entries</a></li>
+<li class="section"><a href="handles.html#handles-host"><span class="label">20.9. </span>Entries for a Page of Your Own</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="stylesheet.html"><span class="label">Chapter 21. </span>What a Stylesheet Must Do</a><ol>
+<li class="section"><a href="stylesheet.html#stylesheet-kept"><span class="label">21.1. </span>Begin with the One That Was Made</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-whole"><span class="label">21.2. </span>What It Makes of a Whole Document</a><ol>
+<li class="section"><a href="stylesheet.html#stylesheet-divisions"><span class="label">21.2.1. </span>Sections, Chapters, and the Rule <code class="code">(division)</code></a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-whole-pages"><span class="label">21.2.2. </span>The Pages</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-parameters"><span class="label">21.2.3. </span>The Parameters</a></li>
+</ol>
+</li>
+<li class="section"><a href="stylesheet.html#stylesheet-type"><span class="label">21.3. </span>When the Document Type Goes On</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-made-not"><span class="label">21.4. </span>What the Made Stylesheet Does Not Do</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-memo"><span class="label">21.5. </span>A Stylesheet for Memos</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-report"><span class="label">21.6. </span>What the Engine Reports With a Page</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-paragraphs"><span class="label">21.7. </span>Paragraphs</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-empty"><span class="label">21.8. </span>Elements Without Content</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-made"><span class="label">21.9. </span>Text the Stylesheet Makes</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-twice"><span class="label">21.10. </span>Text Shown More Than Once</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-links"><span class="label">21.11. </span>Links</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-lines"><span class="label">21.12. </span>Text That Keeps Its Lines</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-refuses"><span class="label">21.13. </span>A Stylesheet That Refuses</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-keys"><span class="label">21.14. </span>What the Page Shows Between Two Keys</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-change"><span class="label">21.15. </span>Changing the Stylesheet</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-not"><span class="label">21.16. </span>What the Editor Does Not Do for a Stylesheet</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="part"><a href="part-embedding.html"><span class="label">Part IV. </span>The Editor in a Page of Your Own</a><ol>
+<li class="chapter"><a href="pieces.html"><span class="label">Chapter 22. </span>The Pieces</a><ol>
+<li class="section"><a href="pieces.html#pieces-overview"><span class="label">22.1. </span>Two Libraries and Some Modules</a></li>
+<li class="section"><a href="pieces.html#pieces-build"><span class="label">22.2. </span>Getting the Pieces</a></li>
+<li class="section"><a href="pieces.html#pieces-files"><span class="label">22.3. </span>The Files of a Document</a></li>
+<li class="section"><a href="pieces.html#pieces-page"><span class="label">22.4. </span>The Smallest Page</a></li>
+<li class="section"><a href="pieces.html#pieces-engines"><span class="label">22.5. </span>An Engine That Keeps Its Pages</a></li>
+<li class="section"><a href="pieces.html#pieces-second"><span class="label">22.6. </span>A Second Page: Hints, a Bar, the Path</a></li>
+<li class="section"><a href="pieces.html#pieces-larger"><span class="label">22.7. </span>Two Larger Examples</a></li>
+<li class="section"><a href="pieces.html#pieces-stable"><span class="label">22.8. </span>What You Can Rely On</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="editor-api.html"><span class="label">Chapter 23. </span>The Editor Without a Screen</a><ol>
+<li class="section"><a href="editor-api.html#editor-api-node"><span class="label">23.1. </span>An Editor Under Node</a></li>
+<li class="section"><a href="editor-api.html#editor-api-make"><span class="label">23.2. </span>Making an Editor</a><ol>
+<li class="section"><a href="editor-api.html#editor-api-modes"><span class="label">23.2.1. </span>Three Switches: <code class="code">stops</code>, <code class="code">exact</code> and <code class="code">written</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="editor-api.html#editor-api-set"><span class="label">23.3. </span>Opening and Setting</a></li>
+<li class="section"><a href="editor-api.html#editor-api-caret"><span class="label">23.4. </span>The Caret and the Selection</a></li>
+<li class="section"><a href="editor-api.html#editor-api-text"><span class="label">23.5. </span>Typing, Erasing, the Enter Key</a></li>
+<li class="section"><a href="editor-api.html#editor-api-marks"><span class="label">23.6. </span>Marks and Attributes of Paragraphs</a></li>
+<li class="section"><a href="editor-api.html#editor-api-blocks"><span class="label">23.7. </span>Lists, Sections, Terms, Tables</a></li>
+<li class="section"><a href="editor-api.html#editor-api-structure"><span class="label">23.8. </span>The Structure</a></li>
+<li class="section"><a href="editor-api.html#editor-api-links"><span class="label">23.9. </span>References and Links</a></li>
+<li class="section"><a href="editor-api.html#editor-api-find"><span class="label">23.10. </span>Finding and Spelling</a></li>
+<li class="section"><a href="editor-api.html#editor-api-refusals"><span class="label">23.11. </span>Refusals</a></li>
+<li class="section"><a href="editor-api.html#editor-api-order"><span class="label">23.12. </span>One Command After the Other</a></li>
+<li class="section"><a href="editor-api.html#editor-api-files"><span class="label">23.13. </span>Files</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="view-api.html"><span class="label">Chapter 24. </span>The View and Its Panels</a><ol>
+<li class="section"><a href="view-api.html#view-make"><span class="label">24.1. </span>Making a View</a></li>
+<li class="section"><a href="view-api.html#view-listen"><span class="label">24.2. </span>What a Page Listens To</a><ol>
+<li class="section"><a href="view-api.html#view-links"><span class="label">24.2.1. </span>Following Links</a></li>
+</ol>
+</li>
+<li class="section"><a href="view-api.html#view-keys"><span class="label">24.3. </span>The Keys the View Takes</a></li>
+<li class="section"><a href="view-api.html#view-bars"><span class="label">24.4. </span>Two Bars</a></li>
+<li class="section"><a href="view-api.html#view-path"><span class="label">24.5. </span>The Path</a></li>
+<li class="section"><a href="view-api.html#view-tree"><span class="label">24.6. </span>The Tree, the Menu of a Word, the Find Bar</a></li>
+<li class="section"><a href="view-api.html#view-hints"><span class="label">24.7. </span>Hints, Tips and Icons</a></li>
+<li class="section"><a href="view-api.html#view-reader"><span class="label">24.8. </span>For Programs That Read the Screen</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="host.html"><span class="label">Chapter 25. </span>Documents, Rules and Files of a Host</a><ol>
+<li class="section"><a href="host.html#host-example"><span class="label">25.1. </span>A Notice With Fields</a></li>
+<li class="section"><a href="host.html#host-rules"><span class="label">25.2. </span>Rules: Locked and Whole</a></li>
+<li class="section"><a href="host.html#host-fields"><span class="label">25.3. </span>Fields</a></li>
+<li class="section"><a href="host.html#host-islands"><span class="label">25.4. </span>Islands</a></li>
+<li class="section"><a href="host.html#host-prolog"><span class="label">25.5. </span>What Stands Before the Document Element</a></li>
+<li class="section"><a href="host.html#host-files"><span class="label">25.6. </span>The Files</a><ol>
+<li class="section"><a href="host.html#host-files-not"><span class="label">25.6.1. </span>Files That Cannot Be Kept</a></li>
+<li class="section"><a href="host.html#host-files-parts"><span class="label">25.6.2. </span>Parts as Files of Their Own</a></li>
+<li class="section"><a href="host.html#host-files-changed"><span class="label">25.6.3. </span>A File That Changed Outside</a></li>
+</ol>
+</li>
+<li class="section"><a href="host.html#host-long"><span class="label">25.7. </span>Long Sessions</a></li>
+<li class="section"><a href="host.html#host-stable"><span class="label">25.8. </span>What a Host Can Rely On</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="appendix"><a href="keys.html"><span class="label">Appendix A. </span>Keys</a><ol>
+<li class="section"><a href="keys.html#keys-moving"><span class="label">A.1. </span>Moving the Caret</a></li>
+<li class="section"><a href="keys.html#keys-selecting"><span class="label">A.2. </span>Selecting</a></li>
+<li class="section"><a href="keys.html#keys-changing"><span class="label">A.3. </span>Changing the Text</a></li>
+<li class="section"><a href="keys.html#keys-commands"><span class="label">A.4. </span>Commands</a></li>
+<li class="section"><a href="keys.html#keys-lists"><span class="label">A.5. </span>In a Catalogue, a Card, the Find Bar</a></li>
+<li class="section"><a href="keys.html#keys-pointer"><span class="label">A.6. </span>The Pointer</a></li>
+<li class="section"><a href="keys.html#keys-index"><span class="label">A.7. </span>For the Index</a></li>
+<li class="section"><a href="keys.html#keys-stylesheet"><span class="label">A.8. </span>In the Stylesheet Beside the Pages</a></li>
+</ol>
+</li>
+<li class="appendix"><a href="hints-reference.html"><span class="label">Appendix B. </span>The Hints: A Reference</a><ol>
+<li class="section"><a href="hints-reference.html#hr-form"><span class="label">B.1. </span>The Form of a Hint</a><ol>
+<li class="section"><a href="hints-reference.html#hr-where"><span class="label">B.1.1. </span>Where Hints Are Written</a></li>
+<li class="section"><a href="hints-reference.html#hr-version"><span class="label">B.1.2. </span>The Version</a></li>
+</ol>
+</li>
+<li class="section"><a href="hints-reference.html#hr-about"><span class="label">B.2. </span>What a Hint Is About</a></li>
+<li class="section"><a href="hints-reference.html#hr-names"><span class="label">B.3. </span>The Pseudo-Attributes</a></li>
+<li class="section"><a href="hints-reference.html#hr-tips"><span class="label">B.4. </span>Tips</a></li>
+<li class="section"><a href="hints-reference.html#hr-roles"><span class="label">B.5. </span>Roles</a><ol>
+<li class="section"><a href="hints-reference.html#hr-roles-inline"><span class="label">B.5.1. </span>Roles in a Line</a></li>
+<li class="section"><a href="hints-reference.html#hr-roles-block"><span class="label">B.5.2. </span>Roles of Paragraphs and Around Them</a></li>
+<li class="section"><a href="hints-reference.html#hr-preferred"><span class="label">B.5.3. </span>More Than One Element for a Role</a></li>
+<li class="section"><a href="hints-reference.html#hr-roles-page"><span class="label">B.5.4. </span>What a Stylesheet Made From the Document Type Sets</a></li>
+<li class="section"><a href="hints-reference.html#hr-icons"><span class="label">B.5.5. </span>Icons</a></li>
+</ol>
+</li>
+<li class="section"><a href="hints-reference.html#hr-checks"><span class="label">B.6. </span>Checks</a><ol>
+<li class="section"><a href="hints-reference.html#hr-errors"><span class="label">B.6.1. </span>Errors</a></li>
+<li class="section"><a href="hints-reference.html#hr-warnings"><span class="label">B.6.2. </span>Warnings</a></li>
+<li class="section"><a href="hints-reference.html#hr-left"><span class="label">B.6.3. </span>What Is Left</a></li>
+<li class="section"><a href="hints-reference.html#hr-reported"><span class="label">B.6.4. </span>Where the Application Reports</a></li>
+</ol>
+</li>
+<li class="section"><a href="hints-reference.html#hr-under"><span class="label">B.7. </span>Hints Laid Under a Document Type</a></li>
+<li class="section"><a href="hints-reference.html#hr-handles"><span class="label">B.8. </span>Hints and Handles Together</a></li>
+<li class="section"><a href="hints-reference.html#hr-example"><span class="label">B.9. </span>A Complete Example</a></li>
+<li class="section"><a href="hints-reference.html#hr-not"><span class="label">B.10. </span>What the Hints Do Not Have</a></li>
+</ol>
+</li>
+<li class="appendix"><a href="program.html"><span class="label">Appendix C. </span>The Local Program</a><ol>
+<li class="section"><a href="program.html#program-install"><span class="label">C.1. </span>Installing It</a><ol>
+<li class="section"><a href="program.html#program-install-systems"><span class="label">C.1.1. </span>The Systems There Is an Archive For</a></li>
+<li class="section"><a href="program.html#program-install-does"><span class="label">C.1.2. </span>What the Script Does</a></li>
+<li class="section"><a href="program.html#program-install-newer"><span class="label">C.1.3. </span>A Newer Release, an Older One, and None</a></li>
+<li class="section"><a href="program.html#program-install-lacking"><span class="label">C.1.4. </span>A Release Without an Archive for Your System</a></li>
+<li class="section"><a href="program.html#program-install-hand"><span class="label">C.1.5. </span>By Hand, and Not Signed</a></li>
+<li class="section"><a href="program.html#program-install-run"><span class="label">C.1.6. </span>What Was Run for This Book, and What Was Not</a></li>
+</ol>
+</li>
+<li class="section"><a href="program.html#program-build"><span class="label">C.2. </span>Building It</a><ol>
+<li class="section"><a href="program.html#program-release"><span class="label">C.2.1. </span>What a Release Is Made Of, and Where</a></li>
+</ol>
+</li>
+<li class="section"><a href="program.html#program-arguments"><span class="label">C.3. </span>Arguments and Options</a><ol>
+<li class="section"><a href="program.html#program-running"><span class="label">C.3.1. </span>When a Program Already Runs</a></li>
+</ol>
+</li>
+<li class="section"><a href="program.html#program-files"><span class="label">C.4. </span>The Files It Reads and Keeps</a></li>
+<li class="section"><a href="program.html#program-address"><span class="label">C.5. </span>The Address of the Page</a></li>
+<li class="section"><a href="program.html#program-safety"><span class="label">C.6. </span>What It Answers and What It Reaches</a></li>
+</ol>
+</li>
+<li class="appendix"><a href="not-here.html"><span class="label">Appendix D. </span>What Is Not Here</a><ol>
+<li class="section"><a href="not-here.html#not-here-editing"><span class="label">D.1. </span>Editing</a></li>
+<li class="section"><a href="not-here.html#not-here-docbook"><span class="label">D.2. </span>DocBook</a></li>
+<li class="section"><a href="not-here.html#not-here-setting"><span class="label">D.3. </span>Setting and Speed</a></li>
+<li class="section"><a href="not-here.html#not-here-files"><span class="label">D.4. </span>Files, Fonts and the Program</a></li>
+<li class="section"><a href="not-here.html#not-here-type"><span class="label">D.5. </span>Hints, Handles and Stylesheets</a></li>
+<li class="section"><a href="not-here.html#not-here-sheets"><span class="label">D.6. </span>The dazy Stylesheets for DocBook</a></li>
+<li class="section"><a href="not-here.html#not-here-embedding"><span class="label">D.7. </span>The Editor in Another Page</a></li>
+<li class="section"><a href="not-here.html#not-here-untested"><span class="label">D.8. </span>What Has Not Been Tested</a></li>
+</ol>
+</li>
+<li class="index"><a href="index-index.html">Index</a></li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><span class="prev"></span><a rel="next" class="next" href="part-editing.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part I. Editing on the Page</span></a></nav>
+</footer>
+</body>
+</html>

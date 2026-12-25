@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3. The Caret, Typing and Selecting – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-editing.html" title="Part I. Editing on the Page">
+<link rel="prev" href="start.html" title="Chapter 2. Starting the Application">
+<link rel="next" href="inline.html" title="Chapter 4. Marks and Elements in a Line">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-editing.html">Part I. Editing on the Page</a></li><li><span aria-current="page">Chapter 3. The Caret, Typing and Selecting</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="start.html" title="Chapter 2. Starting the Application"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="inline.html" title="Chapter 4. Marks and Elements in a Line"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="caret" class="chapter">
+<h1 class="title"><span class="label">Chapter 3. </span>The Caret, Typing and Selecting</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="caret.html#caret-click"><span class="label">3.1. </span>Putting the Caret Somewhere</a></li>
+<li class="section"><a href="caret.html#caret-moving"><span class="label">3.2. </span>Moving the Caret</a></li>
+<li class="section"><a href="caret.html#caret-places"><span class="label">3.3. </span>One Point, Several Places</a></li>
+<li class="section"><a href="caret.html#caret-typing"><span class="label">3.4. </span>Typing</a><ol>
+<li class="section"><a href="caret.html#caret-white"><span class="label">3.4.1. </span>White Space</a></li>
+</ol>
+</li>
+<li class="section"><a href="caret.html#caret-erasing"><span class="label">3.5. </span>Erasing</a></li>
+<li class="section"><a href="caret.html#caret-selecting"><span class="label">3.6. </span>Selecting</a></li>
+<li class="section"><a href="caret.html#caret-undo"><span class="label">3.7. </span>Undo and Redo</a></li>
+<li class="section"><a href="caret.html#caret-clipboard"><span class="label">3.8. </span>Copy, Cut and Paste</a></li>
+<li class="section"><a href="caret.html#caret-refused"><span class="label">3.9. </span>When a Command Is Not Carried Out</a></li>
+</ol>
+</nav>
+<p class="para">Most of what you do in the editor is what you do in any text
+    editor: click, type, select, erase, undo. This chapter goes through
+    those basics and stops at the two things that are different here: a
+    point of the page can be more than one place of the document, and the
+    document type has a say in every key.</p>
+<section id="caret-click" class="section">
+<h2 class="title"><span class="label">3.1. </span>Putting the Caret Somewhere</h2>
+<p class="para"><span id="caret-click-indexterm-1" class="indexterm"></span>Click into the text of a page, and the caret stands there. The
+      path under the bar names the elements it is now in, and the tree at
+      the left marks where that is in the document.</p>
+<p class="para"><span id="caret-click-indexterm-2" class="indexterm"></span>A stylesheet for books shows some text more than once. The title
+      of a chapter stands in its heading, in the table of contents, at the
+      head of the pages and in every reference to the chapter. In the
+      document that title is one text, and it has one place on the pages
+      where the caret can stand in it: the heading itself. <span id="caret-click-indexterm-3" class="indexterm"></span>Running heads,
+      footers, and the lines of a table of contents are not places to type
+      (a click on a line of the table of contents goes to the chapter
+      instead, see <a class="xref" href="links.html#links-follow">Section 8.4</a>).</p>
+</section>
+<section id="caret-moving" class="section">
+<h2 class="title"><span class="label">3.2. </span>Moving the Caret</h2>
+<p class="para"><span id="caret-moving-indexterm-1" class="indexterm"></span><span id="caret-moving-indexterm-2" class="indexterm"></span>The arrow keys move the caret by a character or a line. A second
+      key held with an arrow makes the step larger. That key differs
+      between keyboards:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">The caret moves</th>
+<th class="entry" scope="col">PC keyboard</th>
+<th class="entry" scope="col">Mac</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">a character left or right</td>
+<td class="entry"><kbd class="keycap">Left</kbd>, <kbd class="keycap">Right</kbd></td>
+<td class="entry">the same</td>
+</tr>
+<tr class="row"><td class="entry">a word left or right</td>
+<td class="entry"><kbd class="keycap">Ctrl</kbd> with <kbd class="keycap">Left</kbd>, <kbd class="keycap">Right</kbd></td>
+<td class="entry"><kbd class="keycap">Option</kbd> with <kbd class="keycap">Left</kbd>, <kbd class="keycap">Right</kbd></td>
+</tr>
+<tr class="row"><td class="entry">a line up or down</td>
+<td class="entry"><kbd class="keycap">Up</kbd>, <kbd class="keycap">Down</kbd></td>
+<td class="entry">the same</td>
+</tr>
+<tr class="row"><td class="entry">a paragraph up or down</td>
+<td class="entry"><kbd class="keycap">Ctrl</kbd> with <kbd class="keycap">Up</kbd>, <kbd class="keycap">Down</kbd></td>
+<td class="entry"><kbd class="keycap">Option</kbd> with <kbd class="keycap">Up</kbd>, <kbd class="keycap">Down</kbd></td>
+</tr>
+<tr class="row"><td class="entry">to the beginning or the end of the line</td>
+<td class="entry"><kbd class="keycap">Home</kbd>, <kbd class="keycap">End</kbd></td>
+<td class="entry"><kbd class="keycap">Command</kbd> with <kbd class="keycap">Left</kbd>, <kbd class="keycap">Right</kbd></td>
+</tr>
+<tr class="row"><td class="entry">to the beginning or the end of the document</td>
+<td class="entry"><kbd class="keycap">Ctrl</kbd> with <kbd class="keycap">Home</kbd>, <kbd class="keycap">End</kbd></td>
+<td class="entry"><kbd class="keycap">Command</kbd> with <kbd class="keycap">Up</kbd>, <kbd class="keycap">Down</kbd></td>
+</tr>
+<tr class="row"><td class="entry">a page up or down</td>
+<td class="entry"><kbd class="keycap">Page Up</kbd>, <kbd class="keycap">Page Down</kbd></td>
+<td class="entry">the same</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A step up or down keeps the caret at the same distance from the
+      left edge as far as the lines allow, also through a run of several
+      such steps. A page up or down goes as many lines as the fullest
+      page of the document has, less one; in a book whose pages differ
+      much in their lines that is not always the page the window goes.
+      The end of the document is the end of its text, also where a
+      footnote stands under it on the last page.</p>
+<p class="para">One thing will surprise you the first time. When the caret leaves
+      a paragraph by an arrow key alone, it does not jump into the next
+      paragraph at once. It first rests <em class="emphasis">between</em> the
+      two: the caret becomes a red line across the page, with two tags
+      written before it. That is a place between elements, where a new
+      element could come in. Press the arrow again and the caret goes on
+      into the next paragraph. <a class="xref" href="structure.html">Chapter 6</a> is about these
+      places; until then, just step on. A step over a word, a step that
+      extends the selection, and the keys that erase never rest
+      there.</p>
+</section>
+<section id="caret-places" class="section">
+<h2 class="title"><span class="label">3.3. </span>One Point, Several Places</h2>
+<p class="para">Take the sentence</p>
+<pre class="programlisting">
+<code>&#60;para&#62;Water is H&#60;subscript&#62;2&#60;/subscript&#62;O.&#60;/para&#62;</code></pre>
+<p class="para"><span id="caret-places-indexterm-1" class="indexterm"></span><span id="caret-places-indexterm-2" class="indexterm"></span>On the page there is one point between the H and the small 2.
+      In the document there are two places at that point: behind the H,
+      in the paragraph, and before the 2, in the
+      <code class="code">subscript</code>. A letter typed at the first is an ordinary
+      letter, a letter typed at the second is a subscript. The same holds
+      between the 2 and the O.</p>
+<p class="para">A word processor hides this and guesses. dazy does not: in the
+      application every place is its own, and you can reach each of
+      them.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The arrow keys rest at every tag</dt>
+<dd class="listitem"><p class="para">Going right from before the H, the caret steps behind the
+            H, <em class="emphasis">into</em> the subscript, over the 2,
+            <em class="emphasis">out of</em> the subscript, and over the O. The
+            two steps into and out of the subscript do not move the caret
+            sideways; they change where it is.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The caret shows where it is</dt>
+<dd class="listitem"><p class="para"><span id="caret-places-indexterm-3" class="indexterm"></span>The caret is as tall as the text of the element it is in
+            and stands where that text stands: small and low in a
+            subscript, small and high in a superscript, large in a
+            heading. It is slanted where the text is slanted and heavier
+            where the text is bold. Stepping into the subscript, you see
+            the caret shrink and drop.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The path says it in words</dt>
+<dd class="listitem"><p class="para">The row under the bar ends in
+            <samp class="computeroutput">para</samp> at one place and in
+            <samp class="computeroutput">para › subscript</samp> at the
+            other, and the buttons of the bar show as pressed what the
+            caret is in.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A click chooses by the half of the character</dt>
+<dd class="listitem"><p class="para">A click puts the caret into the element of the character
+            whose half it hits. Click on the right half of the H and the
+            caret is behind the H in the paragraph; click on the left half
+            of the 2 and it is before the 2 in the subscript.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">What you type always stands exactly where the caret is.</p>
+<p class="para">Two places whose text is set alike show the same caret. A
+      <code class="code">phrase</code> in a paragraph, for instance, looks like the
+      paragraph around it, and only the path tells you whether the caret
+      is inside it.</p>
+</section>
+<section id="caret-typing" class="section">
+<h2 class="title"><span class="label">3.4. </span>Typing</h2>
+<p class="para">Type, and the text appears on the page at the caret, the line
+      breaks anew, and whatever follows moves. Accents made with dead keys
+      and the input methods of your system work as they do everywhere
+      else.</p>
+<p class="para"><span id="caret-typing-indexterm-1" class="indexterm"></span>In a long document the editor does not set the whole book for
+      every key. What you type is in the document at once; the page you are
+      on is brought up to date for the last key of a quick run, and things
+      that depend on the whole document (the number of a list item behind
+      one that just came in, the table of contents, the text of a reference
+      to a heading you are changing) follow when you pause for a moment.
+      You do not have to wait for any of it.</p>
+<section id="caret-white" class="section">
+<h3 class="title"><span class="label">3.4.1. </span>White Space</h3>
+<p class="para"><span id="caret-white-indexterm-1" class="indexterm"></span>In an XML file a paragraph runs over several indented lines.
+        On the page, the end of a line of the file and the indentation of
+        the next are what the stylesheet makes of them: one space. The
+        editor treats such a run of white space as the one space you see.
+        The caret crosses it in one step, <kbd class="keycap">Backspace</kbd> takes
+        it as one, and a click never leaves the caret inside it. In text
+        that keeps its lines, such as a <code class="code">programlisting</code>, every
+        space and every line end counts (<a class="xref" href="blocks.html#blocks-verbatim">Section 7.7</a>).</p>
+</section>
+</section>
+<section id="caret-erasing" class="section">
+<h2 class="title"><span class="label">3.5. </span>Erasing</h2>
+<p class="para"><span id="caret-erasing-indexterm-1" class="indexterm"></span><kbd class="keycap">Backspace</kbd> erases the character before the
+      caret, <kbd class="keycap">Delete</kbd> the one behind it. With the key of the
+      larger step (<kbd class="keycap">Ctrl</kbd>; <kbd class="keycap">Option</kbd> on a
+      Mac) each erases a word.</p>
+<p class="para"><kbd class="keycap">Backspace</kbd> at the beginning of a paragraph, or
+      <kbd class="keycap">Delete</kbd> at its end, joins it with its neighbour: two
+      paragraphs become one. Here the document type speaks for the first
+      time. Two paragraphs are joined only if the result is valid; a
+      paragraph is not joined to a heading that cannot hold what the
+      paragraph holds. Where the heading can, it is: <kbd class="keycap">Backspace</kbd>
+      at the beginning of the first paragraph under a heading makes the
+      paragraph the end of that heading, and one undo makes it a
+      paragraph again. At the beginning of a list item, of a heading, or
+      of a term, <kbd class="keycap">Backspace</kbd> does something more specific,
+      which <a class="xref" href="blocks.html">Chapter 7</a> describes.</p>
+</section>
+<section id="caret-selecting" class="section">
+<h2 class="title"><span class="label">3.6. </span>Selecting</h2>
+<p class="para"><span id="caret-selecting-indexterm-1" class="indexterm"></span>The rule for the keyboard is short: <kbd class="keycap">Shift</kbd> with
+      any movement extends the selection by that movement. Everything in
+      the table above has its selecting form.</p>
+<p class="para"><span id="caret-selecting-indexterm-2" class="indexterm"></span>With the pointer:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">drag over text to select it, also from one page onto the
+          next;</p>
+</li>
+<li class="listitem"><p class="para">click a second time to select the word (its letters and
+          digits; the comma behind it is not part of it);</p>
+</li>
+<li class="listitem"><p class="para">click a third time to select the paragraph;</p>
+</li>
+<li class="listitem"><p class="para">hold <kbd class="keycap">Shift</kbd> and click to extend the selection
+          to the pointer.</p>
+</li>
+</ul>
+</div>
+<p class="para"><kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">A</kbd>
+      (<kbd class="keycap">Command</kbd>+<kbd class="keycap">A</kbd>) selects everything.</p>
+<p class="para">What you type replaces what is selected.
+      <kbd class="keycap">Backspace</kbd> and <kbd class="keycap">Delete</kbd> remove it.
+      A selection that reaches from one paragraph into another leaves one
+      paragraph when it goes; one that reaches into an element, an
+      <code class="code">emphasis</code> say, takes only the part it covers.</p>
+<p class="para"><span id="caret-selecting-indexterm-3" class="indexterm"></span>Table cells are an exception. A cell stays where it is: a
+      selection that reaches from one cell into another, or from outside a
+      table into a cell, is neither removed nor typed over.</p>
+<p class="para">Selecting whole elements, as opposed to the text in them, is
+      done between elements or in the tree (<a class="xref" href="structure.html#structure-select">Section 6.7</a>).</p>
+</section>
+<section id="caret-undo" class="section">
+<h2 class="title"><span class="label">3.7. </span>Undo and Redo</h2>
+<p class="para"><span id="caret-undo-indexterm-1" class="indexterm"></span><span id="caret-undo-indexterm-2" class="indexterm"></span><kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">Z</kbd> or the button
+      <span class="guibutton">undo</span> takes back the last thing you did.
+      <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">Y</kbd>, or
+      <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">Shift</kbd>+<kbd class="keycap">Z</kbd>, or
+      <span class="guibutton">redo</span> does it again. (On a Mac, use
+      <kbd class="keycap">Command</kbd> in place of <kbd class="keycap">Ctrl</kbd>.)</p>
+<p class="para">One thing to take back is one thing you did: a run of typing up
+      to the next movement or command, or one command however much it
+      changed, such as replacing every occurrence of a word. The caret
+      comes back with the text. What a command was laid over, the words
+      made italic for instance, is selected again; what was typed over
+      comes back as text, not selected.</p>
+<p class="para">Undo is exact. When everything has been taken back, the
+      document is, character for character, the one you opened.</p>
+</section>
+<section id="caret-clipboard" class="section">
+<h2 class="title"><span class="label">3.8. </span>Copy, Cut and Paste</h2>
+<p class="para">The keys are the usual ones:
+      <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">C</kbd>,
+      <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">X</kbd> and
+      <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">V</kbd>
+      (<kbd class="keycap">Command</kbd> on a Mac).</p>
+<p class="para"><span id="caret-clipboard-indexterm-1" class="indexterm"></span><span id="caret-clipboard-indexterm-2" class="indexterm"></span>The editor puts what you copy on the clipboard twice, as plain
+      text and as formatted text, and reads both when you paste.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">As plain text</dt>
+<dd class="listitem"><p class="para"><span id="caret-clipboard-indexterm-3" class="indexterm"></span>What is copied has a line for every paragraph, and it
+            is the text as the page sets it: the end of a line of the
+            file and the indentation of the next are one space, no space
+            stands at the ends of a paragraph, text that keeps its lines
+            keeps them, and a reference is the words the page shows for
+            it. When text
+            is pasted, its first line goes on in the paragraph of the
+            caret and every further line becomes a paragraph of its own;
+            where the document takes no second paragraph (in a heading,
+            for instance) the lines follow each other behind a
+            space.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">As formatted text</dt>
+<dd class="listitem"><p class="para"><span id="caret-clipboard-indexterm-4" class="indexterm"></span>Bold, italic, code, text set low or high, bulleted and
+            numbered lists and paragraphs are carried along, in both
+            directions. What you
+            copy from a word processor or a web page and paste into a
+            DocBook document arrives as <code class="code">emphasis</code>,
+            <code class="code">code</code>, <code class="code">subscript</code>,
+            <code class="code">superscript</code>,
+            <code class="code">itemizedlist</code> and <code class="code">orderedlist</code> as far
+            as the document takes them at that place. <span id="caret-clipboard-indexterm-5" class="indexterm"></span>The text of a link
+            arrives as a <code class="code">link</code> with its address, where the
+            document type has such an element and takes it there, and as
+            text where not: one element over exactly the text of the
+            link, with what is bold or italic in it. A link that is
+            copied goes out with its address (<a class="xref" href="links.html#links-address">Section 8.3.1</a>). Everything else of
+            the formatting is left out; the text itself always
+            arrives.</p>
+<p class="para">Here a sentence from a web page is put into a paragraph
+            of the application, and the paragraph copied again (the
+            example <code class="filename">book/examples/03-caret</code> of the
+            repository, run again with the others):</p>
+<pre class="screen">
+put in behind "Ask first." and a blank, as HTML:
+    &#60;p&#62;The &#60;a href="https://harbour.example/office"&#62;harbour &#60;b&#62;office&#60;/b&#62;&#60;/a&#62; knows &#60;code&#62;tides --port west&#60;/code&#62;.&#60;/p&#62;
+the paragraph:
+    &#60;para&#62;Ask first. The &#60;link xlink:href="https://harbour.example/office"&#62;harbour &#60;emphasis role="strong"&#62;office&#60;/emphasis&#62;&#60;/link&#62; knows &#60;code&#62;tides --port west&#60;/code&#62;.&#60;/para&#62;
+the paragraph copied, as text:
+    Ask first. The harbour office knows tides --port west.
+and as HTML:
+    &#60;p&#62;Ask first. The &#60;a href="https://harbour.example/office"&#62;harbour &#60;b&#62;office&#60;/b&#62;&#60;/a&#62; knows &#60;code&#62;tides --port west&#60;/code&#62;.&#60;/p&#62;</pre>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">Shift</kbd>+<kbd class="keycap">V</kbd>
+      pastes the plain text even when formatted text is on the
+      clipboard.</p>
+<p class="para"><span id="caret-clipboard-indexterm-6" class="indexterm"></span>The clipboard carries text and that formatting, not XML.
+      Elements selected as a whole are copied as their text, and there is
+      no way yet to paste an element with its tags.</p>
+</section>
+<section id="caret-refused" class="section">
+<h2 class="title"><span class="label">3.9. </span>When a Command Is Not Carried Out</h2>
+<p class="para"><span id="caret-refused-indexterm-1" class="indexterm"></span><span id="caret-refused-indexterm-2" class="indexterm"></span>The document type decides after every step. A command that
+      would leave an invalid document changes nothing, and the page says
+      why, in a line beside the buttons that stays until your next key.
+      The line names the element that objects and what it would take at
+      that place. This is the Enter key in the title of a book that has
+      no chapter yet, which would make a paragraph where a book has
+      none:</p>
+<pre class="screen">
+not done: book does not take para there -- it takes glossary, bibliography, index, toc, dedication, acknowledgements, preface, chapter and 9 more</pre>
+<p class="para">In a book that has a chapter the same key asks for nothing:
+      it goes on to the heading of the chapter, the next place for text,
+      and makes nothing.</p>
+<p class="para">What the element takes is said with the likeliest first: text,
+      then what the document has already, then what makes a paragraph or
+      a section, then what holds paragraphs. Eight names are said, with
+      the number of those left out; rest the pointer on the line and it
+      shows them all. A command that takes something a level deeper or
+      less deep says why it does not, in words of its own:</p>
+<pre class="screen">
+not done: an item goes deeper into the item before it, and this is the first of its list</pre>
+<p class="para">Other reasons you may read there:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><samp class="computeroutput">something refers to what would
+          go</samp>: the element you are removing has an ID
+          that a reference elsewhere points to. Remove the reference
+          first.</p>
+</li>
+<li class="listitem"><p class="para"><samp class="computeroutput">two elements cannot have one
+          ID</samp>, or <samp class="computeroutput">an attribute that must
+          be there would be missing</samp>: the same care,
+          applied to attributes.</p>
+</li>
+<li class="listitem"><p class="para"><samp class="computeroutput">this is not to be
+          changed</samp>: the part is closed to editing.</p>
+</li>
+</ul>
+</div>
+<p class="para">Nothing is lost when this happens. The document is as it was
+      before the key.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="start.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 2. Starting the Application</span></a><a rel="next" class="next" href="inline.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 4. Marks and Elements in a Line</span></a></nav>
+</footer>
+</body>
+</html>

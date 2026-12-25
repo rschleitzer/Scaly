@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7. Paragraphs, Lists, Sections, Terms and Tables – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-editing.html" title="Part I. Editing on the Page">
+<link rel="prev" href="structure.html" title="Chapter 6. The Structure: Between Elements, and the Tree">
+<link rel="next" href="links.html" title="Chapter 8. References and Links">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-editing.html">Part I. Editing on the Page</a></li><li><span aria-current="page">Chapter 7. Paragraphs, Lists, Sections, Terms and Tables</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="structure.html" title="Chapter 6. The Structure: Between Elements, and the Tree"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="links.html" title="Chapter 8. References and Links"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="blocks" class="chapter">
+<h1 class="title"><span class="label">Chapter 7. </span>Paragraphs, Lists, Sections, Terms and Tables</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="blocks.html#blocks-row"><span class="label">7.1. </span>The Second Row of the Bar</a></li>
+<li class="section"><a href="blocks.html#blocks-para"><span class="label">7.2. </span>Paragraphs and the Enter Key</a></li>
+<li class="section"><a href="blocks.html#blocks-lists"><span class="label">7.3. </span>Lists</a><ol>
+<li class="section"><a href="blocks.html#blocks-lists-keys"><span class="label">7.3.1. </span>The Keys in a List</a></li>
+<li class="section"><a href="blocks.html#blocks-lists-more"><span class="label">7.3.2. </span>More Than One Paragraph in an Item</a></li>
+</ol>
+</li>
+<li class="section"><a href="blocks.html#blocks-sections"><span class="label">7.4. </span>Sections</a><ol>
+<li class="section"><a href="blocks.html#blocks-sections-levels"><span class="label">7.4.1. </span>Deeper and Less Deep</a></li>
+<li class="section"><a href="blocks.html#blocks-sections-undo"><span class="label">7.4.2. </span>A Heading Becomes a Paragraph Again</a></li>
+<li class="section"><a href="blocks.html#blocks-sections-names"><span class="label">7.4.3. </span><code class="code">section</code> or <code class="code">sect1</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="blocks.html#blocks-terms"><span class="label">7.5. </span>Terms and Their Explanations</a></li>
+<li class="section"><a href="blocks.html#blocks-tables"><span class="label">7.6. </span>Tables</a><ol>
+<li class="section"><a href="blocks.html#blocks-tables-keys"><span class="label">7.6.1. </span>Moving and Typing in a Table</a></li>
+<li class="section"><a href="blocks.html#blocks-tables-shape"><span class="label">7.6.2. </span>Rows and Columns</a></li>
+<li class="section"><a href="blocks.html#blocks-tables-not"><span class="label">7.6.3. </span>What Tables Do Not Have Yet</a></li>
+</ol>
+</li>
+<li class="section"><a href="blocks.html#blocks-verbatim"><span class="label">7.7. </span>Text That Keeps Its Lines</a></li>
+<li class="section"><a href="blocks.html#blocks-footnotes"><span class="label">7.8. </span>Footnotes</a></li>
+<li class="section"><a href="blocks.html#blocks-other"><span class="label">7.9. </span>Everything Else</a></li>
+</ol>
+</nav>
+<p class="para">Some things an author does all day are more than one element at a
+    time: turning paragraphs into a list, beginning a section, adding a
+    row to a table. The catalogue could do them piece by piece; the second
+    row of the bar and a few keys do them in one step. This chapter goes
+    through them, and ends with text that keeps its lines.</p>
+<section id="blocks-row" class="section">
+<h2 class="title"><span class="label">7.1. </span>The Second Row of the Bar</h2>
+<p class="para"><span id="blocks-row-indexterm-1" class="indexterm"></span>The second row holds the commands for paragraphs and what is
+      around them. Each button carries the name of the element that
+      comes, so for DocBook you read, from left to right:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Button</th>
+<th class="entry" scope="col">What it does</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span class="guibutton">section</span> or <span class="guibutton">sect1 …</span></td>
+<td class="entry">begins a section at the paragraph of the caret</td>
+</tr>
+<tr class="row"><td class="entry"><span class="guibutton">→</span>, <span class="guibutton">←</span></td>
+<td class="entry">the section of the caret one level deeper, one level less deep (shown in a section)</td>
+</tr>
+<tr class="row"><td class="entry"><span class="guibutton">varlistentry</span></td>
+<td class="entry">makes the paragraph a term with its explanation</td>
+</tr>
+<tr class="row"><td class="entry"><span class="guibutton">×</span></td>
+<td class="entry">makes the entry of the caret a paragraph again (shown in an entry)</td>
+</tr>
+<tr class="row"><td class="entry">the two list icons</td>
+<td class="entry"><code class="code">itemizedlist</code> and <code class="code">orderedlist</code>: the paragraphs selected become items, or paragraphs again</td>
+</tr>
+<tr class="row"><td class="entry"><span class="guibutton">listitem →</span>, <span class="guibutton">listitem ←</span></td>
+<td class="entry">the item of the caret into a list of its own in the item before it, and out again (shown in an item)</td>
+</tr>
+<tr class="row"><td class="entry"><span class="guibutton">informaltable 2×3</span></td>
+<td class="entry">a table of two rows and three columns</td>
+</tr>
+<tr class="row"><td class="entry"><span class="guibutton">row ↑</span>, <span class="guibutton">row ↓</span>, <span class="guibutton">column ←</span>, <span class="guibutton">column →</span>, <span class="guibutton">row ×</span>, <span class="guibutton">column ×</span></td>
+<td class="entry">rows and columns added and removed (shown in a table)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The buttons that only make sense at certain places appear only
+      there. The list icons and <span class="guibutton">varlistentry</span> are shown
+      pressed where the caret is in what they make.</p>
+<p class="para">Which elements stand behind these commands the editor does not
+      know by itself. It is told, for a document type, what its paragraph
+      is, what its lists and their items are, how its sections are named;
+      for DocBook the application brings this along. The document type
+      still decides over every result.</p>
+</section>
+<section id="blocks-para" class="section">
+<h2 class="title"><span class="label">7.2. </span>Paragraphs and the Enter Key</h2>
+<p class="para"><span id="blocks-para-indexterm-1" class="indexterm"></span><span id="blocks-para-indexterm-2" class="indexterm"></span><kbd class="keycap">Enter</kbd> in a paragraph makes two paragraphs of
+      it at the caret. The caret is then at the beginning of the second.
+      <kbd class="keycap">Backspace</kbd> there joins them again.</p>
+<p class="para">What <kbd class="keycap">Enter</kbd> does elsewhere follows from what the
+      document can take:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">The caret is in</th>
+<th class="entry" scope="col"><kbd class="keycap">Enter</kbd></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">a paragraph</td>
+<td class="entry">makes two paragraphs of it</td>
+</tr>
+<tr class="row"><td class="entry">a heading (<code class="code">title</code>)</td>
+<td class="entry">makes what stands behind the caret the first paragraph under the heading; a section has no second title</td>
+</tr>
+<tr class="row"><td class="entry">a list item</td>
+<td class="entry">makes two items of it; in an item that is empty, ends the list</td>
+</tr>
+<tr class="row"><td class="entry">a term of a <code class="code">variablelist</code></td>
+<td class="entry">goes on to what is said of the term</td>
+</tr>
+<tr class="row"><td class="entry">a table cell</td>
+<td class="entry">makes two paragraphs in the cell; the cell stays one cell</td>
+</tr>
+<tr class="row"><td class="entry">a <code class="code">programlisting</code> or other text that keeps its lines</td>
+<td class="entry">ends the line</td>
+</tr>
+<tr class="row"><td class="entry">between elements</td>
+<td class="entry">puts the keyboard into the catalogue of the place (<a class="xref" href="structure.html#structure-insert">Section 6.5</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="blocks-para-indexterm-3" class="indexterm"></span>A paragraph that has no content yet takes no room of its own
+      on a page set by the DocBook stylesheets. The caret stands in it all
+      the same, and the path shows it.</p>
+<p class="para"><span id="blocks-para-indexterm-4" class="indexterm"></span>DocBook has no element that breaks a line within a paragraph,
+      so <kbd class="keycap">Shift</kbd>+<kbd class="keycap">Enter</kbd>, which makes such
+      a break in document types that have one, does nothing in a DocBook
+      document.</p>
+</section>
+<section id="blocks-lists" class="section">
+<h2 class="title"><span class="label">7.3. </span>Lists</h2>
+<p class="para"><span id="blocks-lists-indexterm-1" class="indexterm"></span>Put the caret into a paragraph, or select several paragraphs,
+      and press the icon with the three dots and lines. Every paragraph
+      the selection touches becomes an item of an
+      <code class="code">itemizedlist</code>:</p>
+<pre class="programlisting">
+<code>&#60;para&#62;Unpack the archive.&#60;/para&#62;
+&#60;para&#62;Run the installer.&#60;/para&#62;</code></pre>
+<p class="para">becomes</p>
+<pre class="programlisting">
+<code>&#60;itemizedlist&#62;
+  &#60;listitem&#62;
+    &#60;para&#62;Unpack the archive.&#60;/para&#62;
+  &#60;/listitem&#62;
+  &#60;listitem&#62;
+    &#60;para&#62;Run the installer.&#60;/para&#62;
+  &#60;/listitem&#62;
+&#60;/itemizedlist&#62;</code></pre>
+<p class="para">The paragraphs keep their name; an item comes around each and
+      the list around all of them. They become <em class="emphasis">one</em>
+      list, also together with a list of the same kind that stands
+      directly before or behind them. The icon with 1 2 3 does the same
+      for an <code class="code">orderedlist</code>. Pressed in a list of the other
+      kind, a list icon turns the items into items of its kind.</p>
+<p class="para">Press the icon again and the items become plain paragraphs. If
+      they were in the middle of a list, the list is parted around them:
+      one list before, the paragraphs, one list behind.</p>
+<section id="blocks-lists-keys" class="section">
+<h3 class="title"><span class="label">7.3.1. </span>The Keys in a List</h3>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><kbd class="keycap">Enter</kbd></dt>
+<dd class="listitem"><p class="para"><span id="blocks-lists-keys-indexterm-1" class="indexterm"></span>Makes a new item: the paragraph becomes two, and the
+              item two with them. In an item whose one paragraph is
+              empty, <kbd class="keycap">Enter</kbd> ends the list: the empty item
+              becomes a plain paragraph. So you type a list as
+              everywhere else: item, <kbd class="keycap">Enter</kbd>, item,
+              <kbd class="keycap">Enter</kbd>, <kbd class="keycap">Enter</kbd>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><kbd class="keycap">Backspace</kbd> at the beginning of an
+            item</dt>
+<dd class="listitem"><p class="para">Makes the item a plain paragraph again, in the place of
+              its list.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><kbd class="keycap">Tab</kbd></dt>
+<dd class="listitem"><p class="para">Moves the item one level in: it becomes the item of a
+              list inside the item before it. If that item already ends
+              with a list, it joins that list. The button
+              <span class="guibutton">listitem →</span> does the same.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><kbd class="keycap">Shift</kbd>+<kbd class="keycap">Tab</kbd></dt>
+<dd class="listitem"><p class="para">Moves the item one level out: it becomes an item of the
+              list around, behind the item its list stood in. What stood
+              behind it in the inner list (the items after it, and
+              whatever followed that list in the outer item) goes with it
+              as its own content, so that nothing changes its place in
+              the text. The button <span class="guibutton">listitem ←</span> does
+              the same.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="blocks-lists-more" class="section">
+<h3 class="title"><span class="label">7.3.2. </span>More Than One Paragraph in an Item</h3>
+<p class="para"><span id="blocks-lists-more-indexterm-1" class="indexterm"></span>Since <kbd class="keycap">Enter</kbd> in an item makes a new item, a
+        second paragraph within one item is brought in by its place.
+        Leave the paragraph with
+        <kbd class="keycap">Alt</kbd>+<kbd class="keycap">Down</kbd>; the caret stands
+        behind the paragraph, still in the item. Type
+        <kbd class="userinput">para</kbd> and press <kbd class="keycap">Enter</kbd>. A
+        <code class="code">programlisting</code> or a <code class="code">note</code> in an item
+        comes in the same way.</p>
+</section>
+</section>
+<section id="blocks-sections" class="section">
+<h2 class="title"><span class="label">7.4. </span>Sections</h2>
+<p class="para"><span id="blocks-sections-indexterm-1" class="indexterm"></span>A section is a title and what follows it. You make one out of
+      the paragraph that is to be its heading.</p>
+<p class="para">Type the heading as a paragraph of its own, leave the caret in
+      it, and press the section button. Three things happen as one
+      command:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">the section the caret was in ends before that
+          paragraph;</p>
+</li>
+<li class="listitem"><p class="para">the paragraph becomes the <code class="code">title</code> of a new
+          section on the same level;</p>
+</li>
+<li class="listitem"><p class="para">everything that followed the paragraph in the old section
+          now belongs to the new one. If nothing followed, the new
+          section gets an empty paragraph under its heading.</p>
+</li>
+</ul>
+</div>
+<p class="para">There is one exception. If the section the caret is in would be
+      left with nothing but its heading, the new section is made
+      <em class="emphasis">inside</em> it, one level deeper. The same happens
+      where the caret is in no section at all, for example in the
+      paragraphs at the beginning of a chapter.</p>
+<section id="blocks-sections-levels" class="section">
+<h3 class="title"><span class="label">7.4.1. </span>Deeper and Less Deep</h3>
+<p class="para"><span id="blocks-sections-levels-indexterm-1" class="indexterm"></span>In a section the bar shows two arrows beside the section
+        button.</p>
+<p class="para"><span class="guibutton">→</span> moves the section of the caret one
+        level deeper: it becomes the last section inside the section
+        before it, and the sections it holds go deeper with it.</p>
+<p class="para"><span class="guibutton">←</span> moves it one level out: it comes to
+        stand behind the section it was in, and the sections that stood
+        behind it there become its own. As with list items, no text
+        changes its place on the page by this; only the levels of the
+        headings change.</p>
+<p class="para">A section keeps its attributes, its <code class="code">xml:id</code>
+        above all, through all of this.</p>
+</section>
+<section id="blocks-sections-undo" class="section">
+<h3 class="title"><span class="label">7.4.2. </span>A Heading Becomes a Paragraph Again</h3>
+<p class="para"><span id="blocks-sections-undo-indexterm-1" class="indexterm"></span><kbd class="keycap">Backspace</kbd> at the beginning of a heading turns
+        the heading into a paragraph and dissolves its section: what the
+        section held now follows what stood before it. If something
+        refers to the section, it is not dissolved, and the page says
+        that something refers to what would go.</p>
+</section>
+<section id="blocks-sections-names" class="section">
+<h3 class="title"><span class="label">7.4.3. </span><code class="code">section</code> or <code class="code">sect1</code></h3>
+<p class="para"><span id="blocks-sections-names-indexterm-1" class="indexterm"></span>DocBook has two families of sections: <code class="code">section</code>,
+        which nests in itself to any depth, and <code class="code">sect1</code> to
+        <code class="code">sect5</code>, which say their level in their name. The
+        editor works with whichever the caret is in, and the button shows
+        it: <span class="guibutton">section</span> in the first case,
+        <span class="guibutton">sect1 …</span> in the second. In a chapter that
+        has no section yet it takes the family the document uses
+        elsewhere. With the numbered family, moving a section deeper
+        renames it and those in it, <code class="code">sect2</code> to
+        <code class="code">sect3</code> and so on.</p>
+</section>
+</section>
+<section id="blocks-terms" class="section">
+<h2 class="title"><span class="label">7.5. </span>Terms and Their Explanations</h2>
+<p class="para"><span id="blocks-terms-indexterm-1" class="indexterm"></span>A <code class="code">variablelist</code> is a list of terms, each with what
+      is said of it. This book uses many of them.</p>
+<p class="para">Type the term as a paragraph and press
+      <span class="guibutton">varlistentry</span>. The paragraph becomes the
+      <code class="code">term</code> of an entry, and an empty paragraph comes in
+      under it for the explanation:</p>
+<pre class="programlisting">
+<code>&#60;variablelist&#62;
+  &#60;varlistentry&#62;
+    &#60;term&#62;port&#60;/term&#62;
+    &#60;listitem&#62;
+      &#60;para&#62;&#60;/para&#62;
+    &#60;/listitem&#62;
+  &#60;/varlistentry&#62;
+&#60;/variablelist&#62;</code></pre>
+<p class="para">Press <kbd class="keycap">Enter</kbd> in the term to go on to the
+      explanation, and type it. For the next term press
+      <span class="guibutton">varlistentry</span> again: with the caret in an
+      entry, the button makes a new entry behind it and puts the caret
+      into its term.</p>
+<p class="para"><kbd class="keycap">Backspace</kbd> at the beginning of a term, or the
+      button <span class="guibutton">×</span>, makes the term a paragraph again;
+      what was said of it follows as paragraphs.</p>
+</section>
+<section id="blocks-tables" class="section">
+<h2 class="title"><span class="label">7.6. </span>Tables</h2>
+<p class="para"><span id="blocks-tables-indexterm-1" class="indexterm"></span><span class="guibutton">informaltable 2×3</span> brings in a table of
+      two rows and three columns behind the paragraph of the caret, with
+      empty cells and the caret in the first. It is a CALS
+      table,<sup class="footnote-call"><a id="blocks-tables-footnote-1-call" href="blocks.html#blocks-tables-footnote-1" role="doc-noteref">1</a></sup> as DocBook has them, with everything such a table needs:</p>
+<pre class="programlisting">
+<code>&#60;informaltable&#62;
+  &#60;tgroup cols="3"&#62;
+    &#60;tbody&#62;
+      &#60;row&#62;&#60;entry/&#62;&#60;entry/&#62;&#60;entry/&#62;&#60;/row&#62;
+      &#60;row&#62;&#60;entry/&#62;&#60;entry/&#62;&#60;entry/&#62;&#60;/row&#62;
+    &#60;/tbody&#62;
+  &#60;/tgroup&#62;
+&#60;/informaltable&#62;</code></pre>
+<p class="para">If the document takes no table where the paragraph stands (the
+      paragraph is in a place that holds paragraphs only), the table
+      comes in behind what holds the paragraph. If nothing follows the
+      table, a plain paragraph is added behind it so that you can go on
+      writing.</p>
+<section id="blocks-tables-keys" class="section">
+<h3 class="title"><span class="label">7.6.1. </span>Moving and Typing in a Table</h3>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="blocks-tables-keys-indexterm-1" class="indexterm"></span><kbd class="keycap">Tab</kbd> goes to the next cell and selects
+            what is in it, so that typing replaces it.
+            <kbd class="keycap">Shift</kbd>+<kbd class="keycap">Tab</kbd> goes back. Behind
+            the last cell of the table <kbd class="keycap">Tab</kbd> makes a new
+            row and goes into it. To fill a table, type and press
+            <kbd class="keycap">Tab</kbd>.</p>
+</li>
+<li class="listitem"><p class="para">A click is in the cell whose column it is in, and
+            <kbd class="keycap">Up</kbd> and <kbd class="keycap">Down</kbd> stay in the
+            column.</p>
+</li>
+<li class="listitem"><p class="para"><kbd class="keycap">Enter</kbd> in a cell makes a second paragraph
+            in that cell.</p>
+</li>
+<li class="listitem"><p class="para"><span id="blocks-tables-keys-indexterm-2" class="indexterm"></span>A selection does not reach across cells for erasing: what
+            is selected from one cell into another is neither removed nor
+            typed over.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="blocks-tables-shape" class="section">
+<h3 class="title"><span class="label">7.6.2. </span>Rows and Columns</h3>
+<p class="para"><span id="blocks-tables-shape-indexterm-1" class="indexterm"></span>With the caret in a table the bar shows six more
+        buttons. <span class="guibutton">row ↑</span> and <span class="guibutton">row
+        ↓</span> add a row over or under the row of the caret.
+        <span class="guibutton">column ←</span> and <span class="guibutton">column
+        →</span> add a column left or right of its column, in every
+        row, in the head of the table as in its body.
+        <span class="guibutton">row ×</span> and <span class="guibutton">column ×</span>
+        remove the row or the column of the caret; with the last one the
+        table goes.</p>
+<p class="para">The editor keeps the bookkeeping of a CALS table right while
+        it does this: the <code class="code">cols</code> count follows the columns, and
+        where the table describes its columns with <code class="code">colspec</code>
+        elements, one comes and goes with each column. The only row of a
+        table's head goes together with the head.</p>
+</section>
+<section id="blocks-tables-not" class="section">
+<h3 class="title"><span class="label">7.6.3. </span>What Tables Do Not Have Yet</h3>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="blocks-tables-not-indexterm-1" class="indexterm"></span>cells that span rows or columns;</p>
+</li>
+<li class="listitem"><p class="para">column widths;</p>
+</li>
+<li class="listitem"><p class="para">a command for a table with a title, or for a head
+            row;</p>
+</li>
+<li class="listitem"><p class="para">a selection across cells that is removed from each of
+            them.</p>
+</li>
+</ul>
+</div>
+<p class="para">One more thing to know, where a book is set with the DocBook
+        DSSSL Stylesheets 1.79 and not with the dazy stylesheets: there
+        an empty cell behind the first cell of a row has no place on the
+        page until something is typed into it. You cannot click into it,
+        but <kbd class="keycap">Tab</kbd> goes there all the same (<a class="xref" href="pages.html#pages-others">Section 14.9</a>).</p>
+<p class="para">A head row has no command, but the catalogue has it. Take the
+        caret out of the cell until it stands before the
+        <code class="code">tbody</code> (three times
+        <kbd class="keycap">Alt</kbd>+<kbd class="keycap">Up</kbd>, or a click on that
+        place in the tree) and choose <code class="code">thead</code>. It comes in as
+        the document type demands it at the least, one row with one
+        cell, the caret in that cell; the catalogue of the place behind
+        the cell brings the further cells of the row.</p>
+</section>
+</section>
+<section id="blocks-verbatim" class="section">
+<h2 class="title"><span class="label">7.7. </span>Text That Keeps Its Lines</h2>
+<p class="para"><span id="blocks-verbatim-indexterm-1" class="indexterm"></span><span id="blocks-verbatim-indexterm-2" class="indexterm"></span>In a <code class="code">programlisting</code>, a <code class="code">screen</code>, a
+      <code class="code">literallayout</code> and a <code class="code">synopsis</code> the lines
+      are the author's, not the stylesheet's. There
+      <kbd class="keycap">Enter</kbd> ends a line, as it does in a file, and does
+      not begin a new element. Every space counts and is a step of the
+      caret.</p>
+<p class="para">Such an element is brought in through the catalogue. With the
+      caret in a paragraph, click <span class="guibutton">insert …</span>, type
+      <kbd class="userinput">prog</kbd>, and take
+      <code class="code">programlisting</code> under <span class="guilabel">behind
+      para</span>; or go to the place between two elements and type
+      the name there. The caret then stands in the empty listing.</p>
+<p class="para">To leave a listing, step out with
+      <kbd class="keycap">Alt</kbd>+<kbd class="keycap">Down</kbd>, and bring in the next
+      paragraph by typing <kbd class="userinput">para</kbd> and
+      <kbd class="keycap">Enter</kbd>.</p>
+<p class="para">The words of a <code class="code">programlisting</code>, a
+      <code class="code">screen</code> and a <code class="code">synopsis</code> are not checked for
+      spelling.</p>
+</section>
+<section id="blocks-footnotes" class="section">
+<h2 class="title"><span class="label">7.8. </span>Footnotes</h2>
+<p class="para"><span id="blocks-footnotes-indexterm-1" class="indexterm"></span>A footnote is an odd thing in a document: an element in the
+      middle of a line that holds whole paragraphs. On the page it is
+      two things in two places, a small number in the line, its
+      <dfn class="firstterm">call</dfn>, and its text at the foot of the same
+      page, under a short rule.<sup class="footnote-call"><a id="blocks-footnotes-footnote-1-call" href="blocks.html#blocks-footnotes-footnote-1" role="doc-noteref">2</a></sup> You edit
+      it where you read it.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Typing in a footnote</dt>
+<dd class="listitem"><p class="para">Click into the text at the foot of the page. The caret
+            is in the paragraph of the footnote, the path ends in
+            <samp class="computeroutput">footnote › para</samp>, and
+            everything works as in any paragraph:
+            <kbd class="keycap">Enter</kbd> makes a second paragraph in the
+            footnote, marks and elements in a line are laid as
+            elsewhere.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The arrow keys</dt>
+<dd class="listitem"><p class="para">go by the document, not by the page.
+            <kbd class="keycap">Right</kbd> at the call leaves the line, goes
+            down into the footnote, through its text, and from its end
+            back up into the line behind the call.
+            <kbd class="keycap">Left</kbd> does the same the other way. So the
+            caret jumps on the page while it moves one step in the
+            text. On the way it rests once before the paragraph of the
+            footnote and once behind it, as it does between any two
+            elements. <kbd class="keycap">Up</kbd> and <kbd class="keycap">Down</kbd> do
+            not go from the text into the footnotes under it: a line
+            down from the last line of the text of a page is the first
+            line of the text of the next page. Out of a footnote they go
+            as the document goes on: up from its first line to the line
+            that calls it, down from its last line to the line under
+            that one.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Behind the call</dt>
+<dd class="listitem"><p class="para">What you type right behind the small number is text of
+            the line, not of the footnote. To add to a footnote, go into
+            it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A new footnote</dt>
+<dd class="listitem"><p class="para">Put the caret where the call is to stand, click
+            <span class="guibutton">insert …</span>, and take
+            <code class="code">footnote</code>. It comes in with its paragraph, the
+            number appears in the line, and the caret stands at the foot
+            of the page, ready for the text. The numbers of the
+            footnotes behind it follow when your hand rests (<a class="xref" href="pages.html#pages-pause">Section 14.5</a>). Taken back and then taken again,
+            the footnote is there again with its text, and the caret is
+            left in the line that calls it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Selecting, copying, removing</dt>
+<dd class="listitem"><p class="para">A selection that runs over a call takes the footnote
+            with it, and the footnote is then shown selected at the foot
+            of its page; copied or cut, it goes along. To remove a
+            footnote alone, select it as an element and press
+            <kbd class="keycap">Backspace</kbd>: in the tree, open the row of
+            the paragraph that calls it and double-click the row of the
+            footnote, or take <span class="guimenuitem">delete</span> from the
+            menu of that row.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A footnote that is too long for the foot of its page goes on at
+      the foot of the next, and its frame is drawn on both. A line that
+      moves to the next page takes its footnote along.</p>
+<p class="para">All of this holds where the stylesheet puts footnotes at the
+      foot of the page, as the dazy stylesheets for DocBook do. A
+      stylesheet may set them elsewhere, behind the chapter for one
+      (<a class="xref" href="parameters.html#parameters-footnotes">Section 15.10</a>); then they are edited
+      where they stand. Where a stylesheet sets no text for a footnote
+      at all, the text is in the document and not on the page; the
+      tree shows it, and the arrow keys go through it unseen (<a class="xref" href="pages.html#pages-others">Section 14.9</a>).</p>
+</section>
+<section id="blocks-other" class="section">
+<h2 class="title"><span class="label">7.9. </span>Everything Else</h2>
+<p class="para"><span id="blocks-other-indexterm-1" class="indexterm"></span><span id="blocks-other-indexterm-2" class="indexterm"></span>Notes and warnings, examples, block quotations, procedures:
+      DocBook has many more elements that stand among paragraphs, and the
+      bar has no button for them. They come in through the catalogue
+      (<a class="xref" href="elements.html#elements-catalogue">Section 5.4</a> and <a class="xref" href="structure.html#structure-insert">Section 6.5</a>), or they are laid around paragraphs
+      that are already there (<a class="xref" href="structure.html#structure-wrap">Section 6.8</a>). A
+      paragraph you have written and now want to be a
+      <code class="code">note</code>: select it as an element, and take
+      <code class="code">note</code> from the card under the caret.</p>
+</section>
+</section>
+<section class="footnotes" role="doc-endnotes" aria-label="Notes">
+<ol>
+<li id="blocks-tables-footnote-1" class="footnote" value="1"><p class="para">The table model DocBook took over from the
+      CALS initiative of the 1980s: a table holds a
+      <code class="code">tgroup</code>, which says how many columns it has and holds
+      the rows.</p>
+<a class="footnote-back" href="#blocks-tables-footnote-1-call" role="doc-backlink" aria-label="Back to the text">↩</a></li>
+<li id="blocks-footnotes-footnote-1" class="footnote" value="2"><p class="para">Like this one. Click into
+      it and it is edited where it stands.</p>
+<a class="footnote-back" href="#blocks-footnotes-footnote-1-call" role="doc-backlink" aria-label="Back to the text">↩</a></li>
+</ol>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="structure.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 6. The Structure: Between Elements, and the Tree</span></a><a rel="next" class="next" href="links.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 8. References and Links</span></a></nav>
+</footer>
+</body>
+</html>

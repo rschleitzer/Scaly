@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../../favicon.ico" sizes="16x16 32x32">
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+    <title>Edit documents of your own type — dazy — scaly.io</title>
+    <meta name="description" content="A DTD and a document in a directory are enough for dazy: it makes a DSSSL stylesheet from the document type. Hints in the DTD say what is bold, a list or a heading; handles say what a key means.">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+    <div class="top-in">
+        <a class="logo" href="../../"><img src="../../scaly-lizard.svg" width="32" height="32" alt=""><span class="logo-text">scaly<span class="logo-tld">.io</span></span></a>
+        <nav aria-label="dazy">
+            <a class="product" href="../">dazy</a>
+            <a href="../docbook/">DocBook</a>
+            <a href="../types/" aria-current="page">Your document type</a>
+            <a href="../embed/">In your page</a>
+            <a href="../install/">Install</a>
+            <a href="../book/">Book</a>
+            <span class="sep" aria-hidden="true"></span>
+            <a href="../../dazzle/">dazzle</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+<div class="container">
+    <h1>Edit documents of your own type.</h1>
+    <p class="lead">The editor is built for no document type in particular. It reads the DTD and lets it decide over every step. <strong>It needs to be told only what a DTD cannot say: what an element is for, what an author calls it, and what a key means.</strong></p>
+
+    <section aria-labelledby="alone">
+        <p class="section-label" id="alone">A document type alone</p>
+        <h2>Two files in a directory are enough</h2>
+        <p>A document type for memos, as the book uses it throughout: a subject, paragraphs, two kinds of list, text that keeps its lines, notes, sections in sections, and in a line emphasis, code and a reference.</p>
+        <pre class="code"><code>&lt;!ELEMENT memo (subject, (p|ul|ol|pre|note|section)*)&gt;
+&lt;!ELEMENT section (title, (p|ul|ol|pre|note|section)*)&gt;
+&lt;!ATTLIST section id ID #IMPLIED&gt;
+&lt;!ELEMENT subject (#PCDATA)&gt;
+&lt;!ELEMENT title (#PCDATA|em|code)*&gt;
+&lt;!ELEMENT p (#PCDATA|em|code|see)*&gt;
+&lt;!ELEMENT em (#PCDATA|em|code)*&gt;
+&lt;!ATTLIST em kind (strong) #IMPLIED&gt;
+&lt;!ELEMENT code (#PCDATA)&gt;
+&lt;!ELEMENT see EMPTY&gt;
+&lt;!ATTLIST see to IDREF #REQUIRED&gt;
+&lt;!ELEMENT ul (item+)&gt;
+&lt;!ELEMENT ol (item+)&gt;
+&lt;!ELEMENT item (p|ul|ol|pre)+&gt;
+&lt;!ELEMENT pre (#PCDATA)&gt;
+&lt;!ELEMENT note (p+)&gt;
+&lt;!ATTLIST note type (remark|warning) "remark"&gt;</code></pre>
+        <p>Put <code>memo.dtd</code> and a memo into a directory and start dazy there:</p>
+        <div class="install-cmd">
+            <code class="install-text"><span class="prompt">$ </span>dazy .</code>
+            <button class="copy-btn" type="button" aria-label="Copy the command" data-copy="dazy ."><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+        </div>
+        <p style="margin-top:14px">The editor edits the page a stylesheet makes, and this directory has none. So the application makes one: it reads the document type and writes a DSSSL stylesheet with a rule for every element, by what the document type lets the element hold.</p>
+        <ul class="plain">
+            <li>An element that holds <strong>text</strong> is a paragraph where it stands among paragraphs, and a piece of the line where it stands in one.</li>
+            <li>An element that holds <strong>elements</strong> is what they are, one under the other.</li>
+            <li>An element that holds <strong>nothing</strong> shows its name, small and grey, as a thing to click on. Where one of its attributes refers to another element, it shows what that element is called, as a link to it.</li>
+        </ul>
+        <p>For the memo, with its document type and nothing else, these are the rules:</p>
+        <pre class="code"><code>(element subject (text-paragraph))
+(element p (text-paragraph))
+(element pre (text-paragraph))
+(element title (text-paragraph))
+(element em (text-piece))
+(element code (text-piece))
+(element memo (process-children))
+(element ul (process-children))
+(element ol (process-children))
+(element note (process-children))
+(element section (process-children))
+(element item (process-children))
+(element see (reference "to"))</code></pre>
+        <p>That is a page to type into. Every key is held against the DTD: a memo cannot lose its subject, and a list cannot stand in a title.</p>
+    </section>
+
+    <section aria-labelledby="hints">
+        <p class="section-label" id="hints">Hints</p>
+        <h2>Say what an element is for, in the DTD itself</h2>
+        <p>A document type says what its elements are for in processing instructions of the target <code>ed</code>, anywhere among its declarations. A parser hands processing instructions on and drops comments: that is why a hint is one.</p>
+        <pre class="code"><code>&lt;?ed-version 1?&gt;
+&lt;?ed element="em" role="italic" tip="Stress in a sentence"?&gt;
+&lt;?ed element="em" attr="kind" value="strong" role="bold" tip="Set heavy: what must not be missed"?&gt;
+&lt;?ed element="code" role="code" tip="A command, a name of a file"?&gt;
+&lt;?ed element="item" role="list-item" tip="An item of a list; it holds paragraphs, not text"?&gt;
+&lt;?ed element="item" context="ol" tip="A step: the order matters"?&gt;
+&lt;?ed element="note" tip="Something beside the matter; with type warning: what must not be missed"?&gt;
+&lt;?ed attlist="note" attr="type" value="warning" tip="Must not be missed"?&gt;</code></pre>
+        <p>A <strong>tip</strong> is one line, shown wherever the editor offers the name: in the list of what can be inserted, on a button, in the path. A <strong>role</strong> lets the editor act. With the lines above and nothing else:</p>
+        <ul class="plain">
+            <li><kbd>Ctrl</kbd>+<kbd>I</kbd> and <kbd>Ctrl</kbd>+<kbd>B</kbd> work. Where both are one element told apart by an attribute, as here, they nest, and each is switched off by itself.</li>
+            <li>The bar shows an icon for each, with its tip.</li>
+            <li>Text pasted from a word processor as bold or italic arrives as these elements.</li>
+            <li>The made stylesheet sets a role as what it is: an item gets its bullet or its number, a heading its size by its level.</li>
+        </ul>
+        <div class="scroll">
+        <table class="plain">
+            <tr><th>Roles</th><th></th></tr>
+            <tr><td>in a line</td><td><code>bold</code> <code>italic</code> <code>underline</code> <code>strike</code> <code>sub</code> <code>sup</code> <code>code</code> <code>link</code> <code>break</code> <code>footnote</code> <code>reference</code></td></tr>
+            <tr><td>of blocks</td><td><code>paragraph</code> <code>heading</code> <code>caption</code> <code>list-ordered</code> <code>list-unordered</code> <code>list-item</code> <code>list-terms</code> <code>term</code> <code>definition</code> <code>quote</code> <code>note</code> <code>codeblock</code> <code>table</code> <code>table-head</code> <code>table-foot</code> <code>row</code> <code>cell</code> <code>column</code> <code>image</code> <code>figure</code> <code>meta</code> <code>title-page</code></td></tr>
+        </table>
+        </div>
+        <p class="muted">Every hint is held against the document type, and one that does not fit it is named. The book has the <a href="../book/hints.html">chapter</a> and the <a href="../book/hints-reference.html">whole vocabulary</a>, with every check and every message.</p>
+    </section>
+
+    <section aria-labelledby="sheet">
+        <p class="section-label" id="sheet">The stylesheet</p>
+        <h2>Made to begin with, yours when you keep it</h2>
+        <p>With roles the made stylesheet sets a whole document: a title page, chapters and sections counted, the contents, footnotes at the foot of their page, references that say what they refer to, tables with the columns the document describes. It is one file of plain DSSSL, and it has parameters.</p>
+        <p>It is no file until you keep it. Open it beside the pages, write on it there, and save it: from then on it is the stylesheet of the directory, and the application no longer makes one. When the document type goes on, it says which elements a kept stylesheet has no rule for.</p>
+        <p>A stylesheet written by hand works as well, if it does what an editor needs. Every element that takes text has a place on the page, also while it is empty. A text that is shown twice, a title in its heading and in the contents, has one place where it is edited. The book says it rule by rule in <a href="../book/stylesheet.html">What a Stylesheet Must Do</a>.</p>
+    </section>
+
+    <section aria-labelledby="handles">
+        <p class="section-label" id="handles">Handles</p>
+        <h2>What a key means, where hints are not enough</h2>
+        <p>A file <code>dazy.json</code> beside a document says in JSON what a hand calls the elements: the paragraph the Enter key makes, the marks, the lists, the attributes that are buttons, the parts of a table. The hints make most of it; what is written by hand lies over what they make.</p>
+        <pre class="code"><code>{
+  "paragraph": "p",
+  "line_break": "br",
+  "marks": { "bold": "b", "italic": "i" },
+  "lists": {
+    "bullets": { "list": "ul", "item": "li" },
+    "numbers": { "list": "ol", "item": "li" }
+  },
+  "attributes": {
+    "align": { "attribute": "align", "values": ["left", "center", "right", "justify"] }
+  },
+  "table": { "table": "table", "row": "row", "cell": "cell" }
+}</code></pre>
+        <p class="muted">The names are those of the letter at the head of <a href="../">this site</a>. The chapter: <a href="../book/handles.html">Handles</a>.</p>
+    </section>
+
+    <section aria-labelledby="not">
+        <p class="section-label" id="not">Not here</p>
+        <ul class="plain not-here">
+            <li>In a made stylesheet: a label before a number (“Chapter 1”), numbers of figures and tables, pages that differ left and right, cells that span, a link to an address.</li>
+            <li>Roles that are read and checked and of which the editor makes nothing yet: <code>quote</code>, <code>image</code> and <code>figure</code> have no command.</li>
+            <li>No role depends on where the caret is, and no help is longer than a line.</li>
+            <li>The bar and the handles follow a document type that changed under an open document only when the page is loaded again.</li>
+            <li>The application keeps the files of XML documents in UTF-8. A page of your own writes any other document as the tree alone.</li>
+        </ul>
+        <p class="muted" style="margin-top:14px">The part of the book: <a href="../book/part-setup.html">Setting Up a Document Type</a>.</p>
+    </section>
+</div>
+</main>
+
+<footer class="footer">
+    <a href="../../">scaly.io</a>
+    <a href="../">dazy</a>
+    <a href="../../dazzle/">dazzle</a>
+    <a href="https://github.com/rschleitzer/dazy">GitHub</a>
+    <span class="grow"></span>
+    <span>Made by Ralf Schleitzer</span>
+</footer>
+
+<script src="../site.js"></script>
+</body>
+</html>

@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appendix C. Messages – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="index.html" title="The dazzle Book">
+<link rel="prev" href="appendix-flow-objects.html" title="Appendix B. Flow Object Classes and Characteristics">
+<link rel="next" href="appendix-building.html" title="Appendix D. Installing, Building and Testing dazzle">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page appendix">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><span aria-current="page">Appendix C. Messages</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="appendix-flow-objects.html" title="Appendix B. Flow Object Classes and Characteristics"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The dazzle Book"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="appendix-building.html" title="Appendix D. Installing, Building and Testing dazzle"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="appendix-messages" class="appendix">
+<h1 class="title"><span class="label">Appendix C. </span>Messages</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="appendix-messages.html#appendix-messages-form"><span class="label">C.1. </span>The form of a message</a></li>
+<li class="section"><a href="appendix-messages.html#appendix-messages-document"><span class="label">C.2. </span>The parser, about the document</a></li>
+<li class="section"><a href="appendix-messages.html#appendix-messages-sheet"><span class="label">C.3. </span>The parser, about the stylesheet</a></li>
+<li class="section"><a href="appendix-messages.html#appendix-messages-load"><span class="label">C.4. </span>The engine, reading a stylesheet</a></li>
+<li class="section"><a href="appendix-messages.html#appendix-messages-run"><span class="label">C.5. </span>The engine, processing a document</a></li>
+<li class="section"><a href="appendix-messages.html#appendix-messages-backends"><span class="label">C.6. </span>The backends and the program</a></li>
+</ol>
+</nav>
+<p class="para">This appendix lists the messages a writer of stylesheets meets
+    most often, with what each means and what usually causes it. They are
+    grouped by who speaks and when: the parser about the document, the
+    parser about the stylesheet, the engine while it reads a stylesheet,
+    the engine while it processes a document, and the backends and the
+    program itself. Every message was provoked for this appendix, and what
+    is printed under an entry is what the engine wrote.</p>
+<section id="appendix-messages-form" class="section">
+<h2 class="title"><span class="label">C.1. </span>The form of a message</h2>
+<p class="para"><span id="appendix-messages-form-indexterm-1" class="indexterm"></span>A message is a line on the standard error output:</p>
+<pre class="programlisting">
+<code><var class="replaceable">program</var>:<var class="replaceable">file</var>:<var class="replaceable">line</var>:<var class="replaceable">column</var>:<var class="replaceable">kind</var>: <var class="replaceable">text</var></code></pre>
+<p class="para">The line and the column are those of the place the message is
+      about, in the file named, which may be the document, its document
+      type, the stylesheet, or a file taken into one of them. Lines count
+      from 1 and columns from 0. The kind is one letter:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Letter</th>
+<th class="entry" scope="col">Kind</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">E</code></td>
+<td class="entry">An error.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">W</code></td>
+<td class="entry">A warning. Most kinds have to be asked for with
+              <code class="option">-w</code>; none changes the exit status.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">X</code></td>
+<td class="entry">An error in a reference from one place to another, found
+              when the document has been read.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">I</code></td>
+<td class="entry">Information: the version, the output of
+              <code class="literal">debug</code>, the calls that led to an error
+              under <code class="option">-G</code>.</td>
+</tr>
+<tr class="row"><td class="entry">none</td>
+<td class="entry">A line that belongs to the message before it and gives a
+              second place: where the first definition was, where the start
+              tag was.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A message without file, line and column is about the run as a
+      whole, or comes from a place the engine has no position for.</p>
+<p class="para">Four habits make lists of messages shorter than they look.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Read from the top. One mistake often gives a handful of
+          messages, and only the first is about the mistake.</p>
+</li>
+<li class="listitem"><p class="para">Look at the file name first. A message about the stylesheet
+          in the words of documents, of elements and entities, is the
+          parser's, and its cause is markup
+          (<a class="xref" href="appendix-messages.html#appendix-messages-sheet">Section C.3</a>). A message that
+          names the document and speaks of patterns or of processing is
+          the engine's, about a rule.</p>
+</li>
+<li class="listitem"><p class="para">The engine's messages about a stylesheet do not always come
+          in the order of the file; several of the examples below have the
+          later line first.</p>
+</li>
+<li class="listitem"><p class="para">After an error in a rule, the element is processed as if
+          there were no rule for it. Text of the document where your
+          output should be is the sign of a rule that failed.</p>
+</li>
+</ul>
+</div>
+<p class="para">The options that change what messages say, where they go and
+      how many there are (<code class="option">-e</code>, <code class="option">-g</code>,
+      <code class="option">-n</code>, <code class="option">-x</code>, <code class="option">-f</code>,
+      <code class="option">-E</code>, <code class="option">-w</code>, and <code class="option">-G</code>
+      for the stylesheet) are in
+      <a class="xref" href="command-line.html#command-line-messages">Section 33.10</a>; what the exit status says
+      after an error is in <a class="xref" href="command-line.html#command-line-status">Section 33.13</a>.</p>
+</section>
+<section id="appendix-messages-document" class="section">
+<h2 class="title"><span class="label">C.2. </span>The parser, about the document</h2>
+<p class="para"><span id="ix.appendix-messages-document.1" class="indexterm"></span>The examples of this section and the next three work on one
+      small memo, <code class="filename">memo.xml</code>, of which each entry shows
+      what it changed, and on a stylesheet of one rule:</p>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  1 
+
+
+
+  5 
+
+
+
+
+ 10 
+
+
+
+
+ 15 
+
+
+</pre><pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;!DOCTYPE memo [
+  &#60;!ELEMENT memo (to, p+)&#62;
+  &#60;!ATTLIST memo
+            date  CDATA           #REQUIRED
+            kind  (plain|urgent)  "plain"&#62;
+  &#60;!ELEMENT to   (#PCDATA)&#62;
+  &#60;!ELEMENT p    (#PCDATA)&#62;
+  &#60;!ATTLIST p
+            id    ID              #IMPLIED
+            see   IDREF           #IMPLIED&#62;
+]&#62;
+&#60;memo date="2026-03-01"&#62;
+  &#60;to&#62;Ada&#60;/to&#62;
+  &#60;p id="first"&#62;The parcel has arrived.&#60;/p&#62;
+  &#60;p see="first"&#62;It is in the hall.&#60;/p&#62;
+&#60;/memo&#62;</code></pre></div>
+<p class="para">Each output is that of the command</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d plain.dsl xml.dcl <var class="replaceable">file</var>.xml</kbd></pre>
+<p class="para">with the changed memo, or, from the next section on, of</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d <var class="replaceable">file</var>.dsl xml.dcl memo.xml</kbd></pre>
+<p class="para">with the stylesheet shown. <a class="xref" href="models.html#models-dtd">Section 30.2</a> shows
+      more of what a document type catches.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">omitted tag minimization parameter can be omitted only if OMITTAG NO is specified</samp></dt>
+<dd class="listitem"><p class="para"><span id="appendix-messages-document-indexterm-2" class="indexterm"></span>An XML document was read without the SGML declaration for
+            XML: <code class="filename">xml.dcl</code> is missing before the document
+            on the command line. The parser then reads the document type as
+            SGML, where every element declaration says whether its tags may
+            be left out, and complains about each declaration that does not.
+            The tutorial did this on purpose in <a class="xref" href="first-run.html#first-run-errors-dcl">Section 1.7.1</a>. A document type that is a file
+            of its own is named in the message instead of the
+            document.</p>
+<pre class="screen">
+dazzle:memo.xml:3:25:E: omitted tag minimization parameter can be omitted only if OMITTAG NO is specified</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">no document type declaration; will parse without validation</samp></dt>
+<dd class="listitem"><p class="para">The document does not begin with a <code class="literal">&#60;!DOCTYPE
+            ...&#62;</code>. The parser goes on, but the engine needs the
+            document type for IDs and for the defaults of attributes (<a class="xref" href="first-run.html#first-run-errors-dtd">Section 1.7.2</a>). The message before it says
+            the same in the terms of the SGML declaration. To process a
+            document that has no document type, say
+            <code class="option">-wno-valid</code> (<a class="xref" href="command-line.html#command-line-warnings">Section 33.10.1</a>).</p>
+<pre class="screen">
+dazzle:d-nodoctype.xml:2:0:E: prolog can't be omitted unless CONCUR NO and LINK EXPLICIT NO and either IMPLYDEF ELEMENT YES or IMPLYDEF DOCTYPE YES
+dazzle:d-nodoctype.xml:2:0:E: no document type declaration; will parse without validation</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">cannot open "<var class="replaceable">file</var>" (No such file or directory)</samp></dt>
+<dd class="listitem"><p class="para">A file the document names is not where the name says: here
+            the document type, declared as <code class="literal">SYSTEM
+            "memo.dtd"</code>. Everything below the first line is a
+            consequence of it. <a class="xref" href="command-line.html#command-line-finding">Section 33.6</a>
+            explains how names become files and how a catalog sends them
+            elsewhere.</p>
+<pre class="screen">
+dazzle:d-nodtd.xml:2:32:E: cannot open "memo.dtd" (No such file or directory)
+dazzle:d-nodtd.xml:2:32:E: DTD did not contain element declaration for document type name
+dazzle:d-nodtd.xml:3:11:E: there is no attribute "date"
+dazzle:d-nodtd.xml:3:23:E: element "memo" undefined
+dazzle:d-nodtd.xml:4:5:E: element "to" undefined
+dazzle:d-nodtd.xml:5:4:E: element "p" undefined</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">element "<var class="replaceable">name</var>" undefined</samp></dt>
+<dd class="listitem"><p class="para">The document type declares no element of that name. The
+            element is kept in the tree all the same, and a rule for it
+            would apply.</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;memo date="2026-03-01"&#62;
+  &#60;to&#62;Ada&#60;/to&#62;
+  &#60;p&#62;The parcel has &#60;b&#62;arrived&#60;/b&#62;.&#60;/p&#62;
+  &#60;note&#62;It is in the hall.&#60;/note&#62;
+&#60;/memo&#62;</code></pre>
+<pre class="screen">
+dazzle:d-undefined.xml:15:22:E: element "b" undefined
+dazzle:d-undefined.xml:16:7:E: element "note" undefined</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">document type does not allow element "<var class="replaceable">name</var>" here</samp></dt>
+<dd class="listitem"><p class="para">The element is declared, but not for this place: the content
+            model of <code class="literal">memo</code> wants <code class="literal">to</code>
+            first. The second message, <samp class="computeroutput">end tag for "memo"
+            which is not finished</samp>, comes whenever an
+            element ends before its content model is satisfied; alone, it
+            means that something required is missing at the end.</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;memo date="2026-03-01"&#62;
+  &#60;p&#62;The parcel has arrived.&#60;/p&#62;
+  &#60;to&#62;Ada&#60;/to&#62;
+&#60;/memo&#62;</code></pre>
+<pre class="screen">
+dazzle:d-order.xml:14:4:E: document type does not allow element "p" here
+dazzle:d-order.xml:16:6:E: end tag for "memo" which is not finished</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">there is no attribute "<var class="replaceable">name</var>"</samp></dt>
+<dd class="listitem"><p class="para">Three messages about the attributes of one start tag: a
+            value that is not among those declared, an attribute that is not
+            declared, and a required attribute that is not there.</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;memo kind="loud" colour="red"&#62;
+  &#60;to&#62;Ada&#60;/to&#62;
+  &#60;p&#62;The parcel has arrived.&#60;/p&#62;
+&#60;/memo&#62;</code></pre>
+<pre class="screen">
+dazzle:d-attribute.xml:13:16:E: value of attribute "kind" cannot be "loud"; must be one of "plain", "urgent"
+dazzle:d-attribute.xml:13:25:E: there is no attribute "colour"
+dazzle:d-attribute.xml:13:30:E: required attribute "date" not specified</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">reference to non-existent ID "<var class="replaceable">id</var>"</samp></dt>
+<dd class="listitem"><p class="para">An attribute of the type <code class="literal">IDREF</code> names an
+            ID no element has. This is the one common message of the kind
+            <code class="literal">X</code>; it is reported when the document has been
+            read to its end, and counts as an error for the exit status. The
+            message before it reports the other mistake with IDs: two
+            elements with the same one. <code class="literal">element-with-id</code>
+            then finds the first.</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;memo date="2026-03-01"&#62;
+  &#60;to&#62;Ada&#60;/to&#62;
+  &#60;p id="first"&#62;The parcel has arrived.&#60;/p&#62;
+  &#60;p id="first" see="second"&#62;It is in the hall.&#60;/p&#62;
+&#60;/memo&#62;</code></pre>
+<pre class="screen">
+dazzle:d-id.xml:16:9:E: ID "first" already defined
+dazzle:d-id.xml:15:9: ID "first" first defined here
+dazzle:d-id.xml:16:21:X: reference to non-existent ID "second"</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">general entity "<var class="replaceable">name</var>" not defined and no default entity</samp></dt>
+<dd class="listitem"><p class="para">A reference to an entity the document type does not declare;
+            four lines for one mistake. XML's own five entities are declared
+            by <code class="filename">xml.dcl</code>, which is why
+            <code class="literal">&#38;amp;</code> in the same line is accepted.
+            Others, the names of HTML among them, have to be declared in the
+            document type.</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;memo date="2026-03-01"&#62;
+  &#60;to&#62;Ada&#60;/to&#62;
+  &#60;p&#62;Ada&#38;nbsp;Smith &#38;amp; Co.&#60;/p&#62;
+&#60;/memo&#62;</code></pre>
+<pre class="screen">
+dazzle:d-entity.xml:15:9:W: cannot generate system identifier for general entity "nbsp"
+dazzle:d-entity.xml:15:9:E: general entity "nbsp" not defined and no default entity
+dazzle:d-entity.xml:15:13:E: reference to entity "nbsp" for which no system identifier could be generated
+dazzle:d-entity.xml:15:8: entity was defined here</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">end tag for "<var class="replaceable">name</var>" omitted, but OMITTAG NO was specified</samp></dt>
+<dd class="listitem"><p class="para">An element was not closed where another one ended.
+            <code class="literal">OMITTAG NO</code> is what the declaration for XML
+            says: every element has its end tag. The line
+            <samp class="computeroutput">start tag was here</samp> points at
+            the element meant. An end tag for an element that is not open,
+            the first message here, usually has the same cause seen from the
+            other side.</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;memo date="2026-03-01"&#62;
+  &#60;to&#62;Ada&#60;/p&#62;
+  &#60;p&#62;The parcel has arrived.
+&#60;/memo&#62;</code></pre>
+<pre class="screen">
+dazzle:d-endtag.xml:14:12:E: end tag for element "p" which is not open
+dazzle:d-endtag.xml:15:4:E: document type does not allow element "p" here
+dazzle:d-endtag.xml:16:6:E: end tag for "p" omitted, but OMITTAG NO was specified
+dazzle:d-endtag.xml:15:2: start tag was here
+dazzle:d-endtag.xml:16:6:E: end tag for "to" omitted, but OMITTAG NO was specified
+dazzle:d-endtag.xml:14:2: start tag was here
+dazzle:d-endtag.xml:16:6:E: end tag for "memo" which is not finished</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">character data is not allowed here</samp></dt>
+<dd class="listitem"><p class="para">Text in an element whose content model has only elements.
+            White space there is not text; anything else is.</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;memo date="2026-03-01"&#62;
+  To Ada
+  &#60;to&#62;Ada&#60;/to&#62;
+  &#60;p&#62;The parcel has arrived.&#60;/p&#62;
+&#60;/memo&#62;</code></pre>
+<pre class="screen">
+dazzle:d-text.xml:14:2:E: character data is not allowed here</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">an attribute value specification must be an attribute value literal unless SHORTTAG YES is specified</samp></dt>
+<dd class="listitem"><p class="para">An attribute value without quotation marks, which SGML
+            allows and XML does not.</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;memo date=2026-03-01&#62;
+  &#60;to&#62;Ada&#60;/to&#62;
+  &#60;p&#62;The parcel has arrived.&#60;/p&#62;
+&#60;/memo&#62;</code></pre>
+<pre class="screen">
+dazzle:d-quote.xml:13:11:E: an attribute value specification must be an attribute value literal unless SHORTTAG YES is specified</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">non SGML character number <var class="replaceable">number</var></samp></dt>
+<dd class="listitem"><p class="para">A byte that is no character of the document's character set.
+            The usual cause is a document in UTF-8 read as single bytes,
+            some of which fall into a range SGML keeps free: set
+            <code class="literal">SP_ENCODING</code> (<a class="xref" href="transform-backend.html#transform-backend-encoding">Section 28.6</a>). The document here has a
+            euro sign; the letter with a diaeresis in the line before it is
+            two bytes that both pass, and is silently read as two
+            characters.<span id="appendix-messages-document-indexterm-3" class="indexterm"></span></p>
+<pre class="screen">
+dazzle:d-chars.xml:15:16:E: non SGML character number 130</pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="appendix-messages-sheet" class="section">
+<h2 class="title"><span class="label">C.3. </span>The parser, about the stylesheet</h2>
+<p class="para"><span id="appendix-messages-sheet-indexterm-1" class="indexterm"></span><span id="ix.appendix-messages-sheet.1" class="indexterm"></span>A stylesheet is an SGML document, and the parser that reads it
+      knows nothing of expressions. Its messages about a stylesheet use
+      the vocabulary of the last section, and nearly all of them mean one
+      of two things: the first line is wrong, or a piece of an expression
+      was taken for markup.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">cannot generate system identifier for public text "<var class="replaceable">public identifier</var>"</samp></dt>
+<dd class="listitem"><p class="para">The first line of the stylesheet is misspelt: the public
+            identifier is not one of the two the engine's catalog knows
+            (<a class="xref" href="specifications.html#specifications-document">Section 34.1</a>). Here a hyphen is
+            missing in <span class="quote">“Style Sheet”</span>. The lines that follow are
+            consequences, and the last of them is the engine's.</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Stylesheet//EN"&#62;</code></pre>
+<pre class="screen">
+dazzle:s-doctype.dsl:1:71:W: cannot generate system identifier for public text "-//James Clark//DTD DSSSL Stylesheet//EN"
+dazzle:s-doctype.dsl:1:71:E: reference to entity "STYLE-SHEET" for which no system identifier could be generated
+dazzle:s-doctype.dsl:1:0: entity was defined here
+dazzle:s-doctype.dsl:1:71:E: DTD did not contain element declaration for document type name
+dazzle:s-doctype.dsl:3:0:E: element "STYLE-SHEET" undefined
+dazzle:E: specification document does not have the DSSSL architecture as a base architecture</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">no document element</samp></dt>
+<dd class="listitem"><p class="para">The stylesheet has nothing behind its first line. A
+            stylesheet needs at least one definition or rule.</p>
+<pre class="screen">
+dazzle:s-empty.dsl:1:74:E: no document element
+dazzle:s-empty.dsl:1:74:E: document did not contain any style-specifications or external-specifications</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">element "<var class="replaceable">NAME</var>" undefined</samp></dt>
+<dd class="listitem"><p class="para">In a message about a stylesheet: a <code class="literal">&#60;</code>
+            before a letter, which the parser took for a tag (<a class="xref" href="expressions.html#expressions-markup">Section 2.7</a>). The name is in capitals because
+            a stylesheet's markup is not case-sensitive. <a class="xref" href="specifications.html#specifications-markup">Section 34.7</a> has the list of what is taken
+            for markup and the four ways to write it.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (literal "&#60;b&#62;urgent&#60;/b&#62;"))</code></pre>
+<pre class="screen">
+dazzle:s-tag.dsl:4:14:E: element "B" undefined</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">general entity "<var class="replaceable">name</var>" not defined and no default entity</samp></dt>
+<dd class="listitem"><p class="para">In a message about a stylesheet: an <code class="literal">&#38;</code>
+            before a letter, taken for a reference to an entity.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (literal "Smith&#38;Co"))</code></pre>
+<pre class="screen">
+dazzle:s-entity.dsl:4:18:W: cannot generate system identifier for general entity "Co"
+dazzle:s-entity.dsl:4:18:E: general entity "Co" not defined and no default entity
+dazzle:s-entity.dsl:4:20:E: reference to entity "Co" for which no system identifier could be generated
+dazzle:s-entity.dsl:4:17: entity was defined here</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">entity end not allowed in processing instruction</samp></dt>
+<dd class="listitem"><p class="para">The characters <code class="literal">&#60;?</code>, almost always in
+            <code class="literal">char&#60;?</code> or <code class="literal">string&#60;?</code>,
+            began a processing instruction that never ended. The place given
+            is the end of the file, not the place of the two characters; the
+            second message, from the engine, is closer.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (literal (if (char&#60;? #\a #\b) "yes" "no")))</code></pre>
+<pre class="screen">
+dazzle:s-pi.dsl:4:46:E: entity end not allowed in processing instruction
+dazzle:s-pi.dsl:4:20:E: unexpected end of file</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">marked section end not in marked section declaration</samp></dt>
+<dd class="listitem"><p class="para">The characters <code class="literal">]]&#62;</code> outside a marked
+            section.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (literal "the end ]]&#62;"))</code></pre>
+<pre class="screen">
+dazzle:s-msend.dsl:4:20:E: marked section end not in marked section declaration</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">"<var class="replaceable">name</var>" is not a data or subdocument entity</samp></dt>
+<dd class="listitem"><p class="para">The entity that an <code class="literal">external-specification</code>
+            names in <code class="literal">document</code> was declared as text: the
+            words <code class="literal">CDATA DSSSL</code> are missing behind its file
+            name (<a class="xref" href="specifications.html#specifications-external">Section 34.5</a>).</p>
+<pre class="screen">
+dazzle:text-entity.dsl:13:45:E: "lib" is not a data or subdocument entity</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">reference to non-existent ID "<var class="replaceable">ID</var>"</samp></dt>
+<dd class="listitem"><p class="para">In a message about a stylesheet: <code class="literal">use</code>
+            names a specification the file does not have (<a class="xref" href="specifications.html#specifications-use">Section 34.4</a>).</p>
+<pre class="screen">
+dazzle:unknown.dsl:3:36:X: reference to non-existent ID "HELPERS"
+dazzle:unknown.dsl:3:36:X: reference in architecture to non-existent ID "HELPERS"
+dazzle:unknown.dsl:3:36:E: no style-specification or external-specification with ID "HELPERS"</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">there is no attribute "<var class="replaceable">NAME</var>"</samp></dt>
+<dd class="listitem"><p class="para">In a message about a stylesheet: an attribute the document
+            type of stylesheets does not declare, <code class="literal">desc</code> or
+            <code class="literal">partial</code> for instance (<a class="xref" href="specifications.html#specifications-elements">Section 34.2</a>).</p>
+<pre class="screen">
+dazzle:attributes.dsl:3:36:E: there is no attribute "DESC"
+dazzle:attributes.dsl:3:57:E: there is no attribute "PARTIAL"</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">unknown declaration type "element"</samp></dt>
+<dd class="listitem"><p class="para"><span id="appendix-messages-sheet-indexterm-3" class="indexterm"></span>Reported of <code class="filename">style-sheet.dtd</code>, a file of
+            the engine, a dozen times over: the document type of stylesheets
+            was read by the SGML declaration for XML. A catalog given with
+            <code class="option">-c</code>, or lying beside the stylesheet, has an
+            entry <code class="literal">SGMLDECL</code> (<a class="xref" href="command-line.html#command-line-catalogs-declaration">Section 33.7.2</a>).</p>
+<pre class="screen">
+dazzle:.../style-sheet.dtd:11:2:E: unknown declaration type "element"
+dazzle:.../style-sheet.dtd:13:2:E: unknown declaration type "element"
+dazzle:.../style-sheet.dtd:14:2:E: unknown declaration type "attlist"</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">no system identifier could be generated for meta-DTD for architecture "DSSSL"</samp></dt>
+<dd class="listitem"><p class="para">Also reported of <code class="filename">style-sheet.dtd</code>: the
+            option <code class="option">-D</code> or the variable
+            <code class="literal">SGML_SEARCH_PATH</code> is in use (<a class="xref" href="command-line.html#command-line-search">Section 33.8</a>).<span id="appendix-messages-sheet-indexterm-4" class="indexterm"></span></p>
+<pre class="screen">
+dazzle:.../style-sheet.dtd:74:0:E: no system identifier could be generated for meta-DTD for architecture "DSSSL"</pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="appendix-messages-load" class="section">
+<h2 class="title"><span class="label">C.4. </span>The engine, reading a stylesheet</h2>
+<p class="para"><span id="ix.appendix-messages-load.1" class="indexterm"></span>These are reported before the first node is processed, whatever
+      the document.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">no DSSSL specification: use -d to specify</samp></dt>
+<dd class="listitem"><p class="para">The command has no <code class="option">-d</code> (<a class="xref" href="command-line.html#command-line-stylesheet">Section 33.3</a>). A stylesheet that is named
+            and does not exist gives no message at all.</p>
+<pre class="screen">
+dazzle:E: no DSSSL specification: use -d to specify</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">no style-specification or external-specification with ID "<var class="replaceable">ID</var>"</samp></dt>
+<dd class="listitem"><p class="para">The ID behind the <code class="literal">#</code> of
+            <code class="option">-d</code>, or a <code class="literal">specid</code>, or a name
+            in <code class="literal">use</code>, is not in the file (<a class="xref" href="specifications.html#specifications-choice">Section 34.3</a>).</p>
+<pre class="screen">
+dazzle:E: no style-specification or external-specification with ID "WHISPERED"</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">specification document does not have the DSSSL architecture as a base architecture</samp></dt>
+<dd class="listitem"><p class="para">The file given as a stylesheet is not one: its document type
+            could not be read, as in the first entry of the last section, or
+            it is another kind of document altogether, or it is the file of
+            an external specification that could not be opened (<a class="xref" href="specifications.html#specifications-own">Section 34.8</a>).</p>
+<pre class="screen">
+dazzle:E: specification document does not have the DSSSL architecture as a base architecture</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">missing closing parenthesis</samp></dt>
+<dd class="listitem"><p class="para">A parenthesis is not closed. The place is where the engine
+            noticed, which is the end of the body or, as here, a later
+            top-level form that it found inside the unfinished one: look
+            upwards from there. The rule for <code class="literal">memo</code> lacks
+            its last parenthesis.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (literal "a memo")
+
+(element p
+  (literal "a paragraph"))</code></pre>
+<pre class="screen">
+dazzle:l-open.dsl:6:0:E: missing closing parenthesis</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">unexpected token "<var class="replaceable">token</var>"</samp></dt>
+<dd class="listitem"><p class="para">Something stands where the form does not allow it. With
+            <code class="literal">")"</code> it is a parenthesis too many; with other
+            tokens, a special form written wrongly, such as a
+            <code class="literal">let</code> whose bindings are not a list of
+            lists.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (literal "a memo")))
+
+(element p
+  (literal "a paragraph"))</code></pre>
+<pre class="screen">
+dazzle:l-close.dsl:4:21:E: unexpected token ")"</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">string with no closing quote</samp></dt>
+<dd class="listitem"><p class="para">A string is not closed. The place is that of the last
+            quotation mark in the file, since every string after the mistake
+            begins where one was meant to end.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (literal "a memo))
+
+(element p
+  (literal "a paragraph"))</code></pre>
+<pre class="screen">
+dazzle:l-string.dsl:7:23:E: string with no closing quote</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">unknown character name "<var class="replaceable">name</var>"</samp></dt>
+<dd class="listitem"><p class="para">Behind <code class="literal">#\</code>, and behind a backslash in a
+            string, the engine expects a character or the name of one, and
+            knows neither <code class="literal">newline</code> nor the
+            <code class="literal">\n</code> of other languages. A line end is written
+            as a line end in a string (<a class="xref" href="first-transformation.html#first-transformation-text">Section 13.3</a>).</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (literal (string #\newline) "a memo\n"))</code></pre>
+<pre class="screen">
+dazzle:l-char.dsl:4:21:E: unknown character name "newline"
+dazzle:l-char.dsl:4:30:E: unknown character name "n"</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">unknown top level form "<var class="replaceable">name</var>"</samp></dt>
+<dd class="listitem"><p class="para">At the top of a body stand definitions, rules and
+            declarations, nothing else. An expression there has no node to
+            work on and nowhere to put its result.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(literal "a memo")</code></pre>
+<pre class="screen">
+dazzle:l-top.dsl:3:1:E: unknown top level form "literal"</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">reference to undefined variable "define"</samp></dt>
+<dd class="listitem"><p class="para">A definition inside the body of a procedure, which this
+            engine does not accept (<a class="xref" href="definitions.html#definitions-let">Section 3.5</a>): use
+            <code class="literal">let</code>. The four messages are all from the one
+            inner <code class="literal">define</code>.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (label node)
+  (define prefix "memo ")
+  (string-append prefix (gi node)))
+
+(element memo
+  (literal (label (current-node))))</code></pre>
+<pre class="screen">
+dazzle:l-inner.dsl:5:2:E: missing closing parenthesis
+dazzle:l-inner.dsl:5:3:E: unknown top level form "string-append"
+dazzle:l-inner.dsl:4:3:E: reference to undefined variable "define"
+dazzle:l-inner.dsl:4:10:E: reference to undefined variable "prefix"</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">identifier "<var class="replaceable">name</var>" already defined in same part</samp></dt>
+<dd class="listitem"><p class="para">A name defined twice in one specification (<a class="xref" href="definitions.html#definitions-once">Section 3.2</a>). The first definition stays.
+            Defined in two specifications of which one uses the other, the
+            same name is no error (<a class="xref" href="specifications.html#specifications-use">Section 34.4</a>).</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define margin 2cm)
+(define margin 3cm)
+
+(element memo
+  (literal "a memo"))</code></pre>
+<pre class="screen">
+dazzle:l-twice.dsl:4:18:E: identifier "margin" already defined in same part
+dazzle:l-twice.dsl:3:1: first definition was here</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">"<var class="replaceable">name</var>" is not the name of any flow object class</samp></dt>
+<dd class="listitem"><p class="para">The word behind <code class="literal">make</code> is not a class: a
+            slip of the pen (<a class="xref" href="first-run.html#first-run-errors-typo">Section 1.7.3</a>), or a
+            class of the transformation backend that the stylesheet has not
+            declared (<a class="xref" href="transform-backend.html#transform-backend-classes">Section 28.2</a>).</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (make paragraf
+    (literal "a memo")))</code></pre>
+<pre class="screen">
+dazzle:l-class.dsl:4:3:E: "paragraf" is not the name of any flow object class</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">"<var class="replaceable">keyword</var>" is not a valid keyword in a make expression for flow object class "<var class="replaceable">class</var>"</samp></dt>
+<dd class="listitem"><p class="para">The class has no such characteristic and there is no
+            inherited characteristic of that name. The same message with
+            <span class="quote">“in a style expression”</span> means that a characteristic
+            that is not inherited was given to <code class="literal">style</code>
+            (<a class="xref" href="characteristics.html#characteristics-style">Section 9.4</a>).</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (make paragraph
+    font-sise: 12pt
+    (literal "a memo")))</code></pre>
+<pre class="screen">
+dazzle:l-keyword.dsl:4:3:E: "font-sise:" is not a valid keyword in a make expression for flow object class "paragraph"</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">content expression cannot be specified in make expression for atomic flow object class "<var class="replaceable">class</var>"</samp></dt>
+<dd class="listitem"><p class="para">The class takes no content: a rule, an external graphic, a
+            character, an empty element of the transformation
+            backend.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (make paragraph
+    (make rule
+      (literal "a memo"))))</code></pre>
+<pre class="screen">
+dazzle:l-atomic.dsl:5:5:E: content expression cannot be specified in make expression for atomic flow object class "rule"</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">quantity "<var class="replaceable">unit</var>" undefined</samp></dt>
+<dd class="listitem"><p class="para">A number with a unit the engine does not know. The units are
+            <code class="literal">m</code>, <code class="literal">cm</code>,
+            <code class="literal">mm</code>, <code class="literal">in</code>,
+            <code class="literal">pt</code> and <code class="literal">pica</code>, and those a
+            stylesheet defines with <code class="literal">define-unit</code> (<a class="xref" href="quantities.html">Chapter 6</a>).</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (make paragraph
+    font-size: 12px
+    (literal "a memo")))</code></pre>
+<pre class="screen">
+dazzle:l-unit.dsl:5:15:E: quantity "px" undefined
+dazzle:l-unit.dsl:5:15:E: invalid value for "font-size" characteristic</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">"<var class="replaceable">qualifier</var>" cannot occur in a pattern</samp></dt>
+<dd class="listitem"><p class="para">A qualifier of a pattern that the engine reads only with the
+            option <code class="option">-2</code> (<a class="xref" href="processing.html#processing-patterns-qualifiers">Section 15.2.3</a>). The rule is
+            dropped.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element (p id: "first")
+  (literal "the first paragraph"))</code></pre>
+<pre class="screen">
+dazzle:l-pattern.dsl:3:9:E: "id:" cannot occur in a pattern</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">mode "<var class="replaceable">name</var>" not defined</samp></dt>
+<dd class="listitem"><p class="para"><code class="literal">with-mode</code> names a mode for which the
+            stylesheet has no <code class="literal">mode</code> form.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (with-mode summary
+    (process-children)))</code></pre>
+<pre class="screen">
+dazzle:l-mode.dsl:4:3:E: mode "summary" not defined</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">circular use of specification parts</samp></dt>
+<dd class="listitem"><p class="para">Two specifications use each other, directly or through
+            others.<span id="appendix-messages-load-indexterm-2" class="indexterm"></span></p>
+<pre class="screen">
+dazzle:E: circular use of specification parts</pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="appendix-messages-run" class="section">
+<h2 class="title"><span class="label">C.5. </span>The engine, processing a document</h2>
+<p class="para"><span id="ix.appendix-messages-run.1" class="indexterm"></span>These are reported when the expression concerned is evaluated,
+      as often as it is evaluated: a mistake in the rule for a paragraph
+      is reported for every paragraph. An expression that is never
+      evaluated is never reported.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">reference to undefined variable "<var class="replaceable">name</var>"</samp></dt>
+<dd class="listitem"><p class="para">A name that nothing defines: a misspelt procedure, a
+            procedure of another Scheme that this language has not (<a class="xref" href="conformance.html">Chapter 36</a>), or, as in the first of the two
+            messages here, a symbol without its quotation mark (<a class="xref" href="quantities.html#quantities-symbols">Section 6.3</a>). The message comes when the
+            expression is evaluated, not when the stylesheet is read; a rule
+            that is never used keeps its mistake to itself.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (make paragraph
+    font-weight: bold
+    (literal (heading "a memo"))))</code></pre>
+<pre class="screen">
+dazzle:r-undefined.dsl:5:17:E: reference to undefined variable "bold"
+dazzle:r-undefined.dsl:6:14:E: reference to undefined variable "heading"</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">call of non-function object "<var class="replaceable">value</var>"</samp></dt>
+<dd class="listitem"><p class="para">The first thing in a pair of parentheses is not a procedure.
+            Usually a name that is defined as a value was called, as here,
+            or parentheses stand around something that is not a call.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define heading "A memo")
+
+(element memo
+  (literal (heading)))</code></pre>
+<pre class="screen">
+dazzle:r-notfunction.dsl:6:11:E: call of non-function object ""A memo""</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput"><var class="replaceable">n</var>th argument for primitive "<var class="replaceable">name</var>" of wrong type: "<var class="replaceable">value</var>" not a <var class="replaceable">type</var></samp></dt>
+<dd class="listitem"><p class="para">A procedure of the engine got a value of the wrong kind. The
+            message shows the value, which is usually enough to see what is
+            missing: here a number where <code class="literal">number-&#62;string</code>
+            was forgotten (<a class="xref" href="expressions.html#expressions-strings">Section 2.4</a>).</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (literal (string-append "paragraphs: "
+                          (node-list-length (children (current-node))))))</code></pre>
+<pre class="screen">
+dazzle:r-type.dsl:4:11:E: 2nd argument for primitive "string-append" of wrong type: "3" not a string</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">1st argument for primitive "literal" of wrong type: "#f" not a string</samp></dt>
+<dd class="listitem"><p class="para">The commonest form of the message before it, and worth
+            knowing by sight. Something that gives <code class="literal">#f</code>
+            when it finds nothing was used as if it always found something:
+            <code class="literal">attribute-string</code> for an attribute the element
+            does not have, <code class="literal">id</code>,
+            <code class="literal">inherited-attribute-string</code> (<a class="xref" href="tree.html#tree-attributes">Section 7.3</a>).</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (literal (attribute-string "author")))</code></pre>
+<pre class="screen">
+dazzle:r-attr.dsl:4:2:E: 1st argument for primitive "literal" of wrong type: "#f" not a string</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">missing argument for function call</samp></dt>
+<dd class="listitem"><p class="para">Too few arguments, or too many: one call of each kind is
+            here, and the later one is reported first. The place is that of
+            the call.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (shout text)
+  (string-append text "!"))
+
+(element memo
+  (literal (substring "a memo" 2)
+           (shout "a" "memo")))</code></pre>
+<pre class="screen">
+dazzle:r-few.dsl:8:11:E: too many arguments for function
+dazzle:r-few.dsl:7:11:E: missing argument for function call</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">procedure does not have "<var class="replaceable">name</var>" keyword argument</samp></dt>
+<dd class="listitem"><p class="para">A procedure of the stylesheet was called with a keyword it
+            does not declare (<a class="xref" href="definitions.html#definitions-arguments">Section 3.6</a>). The
+            place is that of the procedure, not of the call.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (heading #!key (size 12pt))
+  (literal "a memo"))
+
+(element memo
+  (heading colour: "red"))</code></pre>
+<pre class="screen">
+dazzle:r-keyword.dsl:3:1:E: procedure does not have "colour" keyword argument</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">no clause in cond expression matched</samp></dt>
+<dd class="listitem"><p class="para">A <code class="literal">cond</code> or a <code class="literal">case</code>
+            without an <code class="literal">else</code> met a value none of its
+            clauses takes (<a class="xref" href="decisions.html#decisions-cond">Section 4.3</a>). For a
+            <code class="literal">case</code> the message shows the value.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (literal (cond ((equal? (attribute-string "kind") "urgent") "now"))
+           (case (attribute-string "kind")
+             (("urgent") "now"))))</code></pre>
+<pre class="screen">
+dazzle:r-cond.dsl:4:12:E: no clause in cond expression matched
+dazzle:r-case.dsl:4:12:E: no clause in case expression matched ""plain""</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">this context requires a sosofo</samp></dt>
+<dd class="listitem"><p class="para">A rule, or an expression in the content of a
+            <code class="literal">make</code>, gave something that is not a sosofo: a
+            string that should have gone through <span id="appendix-messages-run-indexterm-2" class="indexterm"></span><code class="literal">literal</code>
+            (<a class="xref" href="rules.html#rules-sosofo">Section 8.5</a>).</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  "a memo")</code></pre>
+<pre class="screen">
+dazzle:r-sosofo.dsl:3:9:E: this context requires a sosofo</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">node matches more than one pattern with the same specificity</samp></dt>
+<dd class="listitem"><p class="para">Two rules of the same pattern, in the same mode, in the same
+            specification (<a class="xref" href="rules.html#rules-which">Section 8.4</a>). The place is that
+            of the node in the <em class="emphasis">document</em>, once for every
+            node concerned, and the first rule is used. To find the rules,
+            look for the name of the element at that place.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element p
+  (literal "one rule"))
+
+(element p
+  (literal "another rule"))</code></pre>
+<pre class="screen">
+dazzle:memo.xml:15:2:E: node matches more than one pattern with the same specificity
+dazzle:memo.xml:16:2:E: node matches more than one pattern with the same specificity</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">node processing loop detected</samp></dt>
+<dd class="listitem"><p class="para"><span id="appendix-messages-run-indexterm-3" class="indexterm"></span>The rule for a node processed that same node again in the
+            same mode, directly as here or through other rules: a reference
+            whose text is made by processing an element that contains the
+            reference. The place is that of the node in the document.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (process-node-list (current-node)))</code></pre>
+<pre class="screen">
+dazzle:memo.xml:13:0:E: node processing loop detected</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">no value for node property "<var class="replaceable">name</var>"</samp></dt>
+<dd class="listitem"><p class="para">The node has no such property, or has it without a value
+            (<a class="xref" href="groves.html#groves-properties">Section 14.2</a>).
+            <code class="literal">node-property</code> takes
+            <code class="literal">default:</code> and a value to give instead.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (literal (node-property 'system-id (current-node))))</code></pre>
+<pre class="screen">
+dazzle:r-property.dsl:4:11:E: no value for node property "system-id"</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">invalid value for "<var class="replaceable">name</var>" characteristic</samp></dt>
+<dd class="listitem"><p class="para">A characteristic got a value of the wrong kind: a string for
+            a length here, a length for a symbol elsewhere, or the string
+            that <code class="option">-V name=value</code> always makes (<a class="xref" href="command-line.html#command-line-variables">Section 33.5</a>). The flow object is made
+            without the characteristic. The second message,
+            <samp class="computeroutput">incompatible dimensions</samp>, is
+            arithmetic's: a length and a bare number were added (<a class="xref" href="quantities.html#quantities-arithmetic">Section 6.2</a>).</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (make paragraph
+    font-size: "large"
+    line-spacing: (+ 10pt 2)
+    (literal "a memo")))</code></pre>
+<pre class="screen">
+dazzle:r-value.dsl:5:15:E: invalid value for "font-size" characteristic
+dazzle:r-value.dsl:6:18:E: incompatible dimensions</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">procedure can only be used in evaluation of characteristic value</samp></dt>
+<dd class="listitem"><p class="para">A procedure whose name begins with
+            <code class="literal">inherited-</code> or <code class="literal">actual-</code> was
+            called where no characteristic is being worked out (<a class="xref" href="characteristics.html#characteristics-relative">Section 9.3</a>).</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define size
+  (inherited-font-size))
+
+(element memo
+  (make paragraph
+    (literal (number-&#62;string size))))</code></pre>
+<pre class="screen">
+dazzle:r-outside.dsl:4:2:E: procedure can only be used in evaluation of characteristic value</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">no current language</samp></dt>
+<dd class="listitem"><p class="para">A case conversion or a comparison that orders was used, and
+            the stylesheet has declared no language (<a class="xref" href="generators.html#generators-language">Section 31.3</a>). The message has no
+            place.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (literal (string (char-upcase #\a))))</code></pre>
+<pre class="screen">
+dazzle:E: no current language</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">argument out of range</samp></dt>
+<dd class="listitem"><p class="para">An index beyond the end of a string or a list. Two relatives
+            are shown with it: a division by zero, and
+            <code class="literal">car</code> of the empty list, which is reported as a
+            wrong type because the empty list is not a pair.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (literal (substring "memo" 2 9)
+           (number-&#62;string (/ 1 0))
+           (car '())))</code></pre>
+<pre class="screen">
+dazzle:r-range.dsl:4:11:E: argument out of range
+dazzle:r-zero.dsl:4:27:E: division by zero
+dazzle:r-car.dsl:4:11:E: 1st argument for primitive "car" of wrong type: "()" not a pair</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">no port for label "<var class="replaceable">name</var>"</samp></dt>
+<dd class="listitem"><p class="para">A sosofo was labelled for a port that no flow object around
+            it has (<a class="xref" href="pages.html#pages-ports">Section 18.3.1</a>). The content is set where
+            it stands.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (make paragraph
+    (make sequence
+      label: 'margin
+      (literal "a memo"))))</code></pre>
+<pre class="screen">
+dazzle:r-label.dsl:6:14:E: no port for label "margin"</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">"<var class="replaceable">text</var>"</samp></dt>
+<dd class="listitem"><p class="para">A message that is nothing but a text in quotation marks is
+            the stylesheet's own, from the procedure
+            <code class="literal">error</code> (<a class="xref" href="models.html#models-check">Section 30.5</a>). The
+            line of the kind <code class="literal">I</code> before it is what
+            <code class="literal">debug</code> writes (<a class="xref" href="expressions.html#expressions-workbench">Section 2.1</a>): no error, and no effect on
+            anything.<span id="appendix-messages-run-indexterm-4" class="indexterm"></span></p>
+<pre class="programlisting">
+<code class="language-dsssl">(define debug
+  (external-procedure "UNREGISTERED::James Clark//Procedure::debug"))
+
+(element memo
+  (if (attribute-string "author")
+      (literal "a memo")
+      (error (debug "a memo without an author"))))</code></pre>
+<pre class="screen">
+dazzle:r-error.dsl:9:13:I: debug ""a memo without an author""
+dazzle:r-error.dsl:9:6:E: "a memo without an author"</pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="appendix-messages-backends" class="section">
+<h2 class="title"><span class="label">C.6. </span>The backends and the program</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">unknown output type "<var class="replaceable">name</var>"</samp></dt>
+<dd class="listitem"><p class="para"><span id="appendix-messages-backends-indexterm-1" class="indexterm"></span>The name behind <code class="option">-t</code> is the beginning of no
+            backend's name. The run goes on and writes a flow object tree
+            (<a class="xref" href="command-line.html#command-line-type">Section 33.4</a>).</p>
+<pre class="screen">
+dazzle:E: unknown output type "postscript"</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">cannot open output file "<var class="replaceable">file</var>" (<var class="replaceable">reason</var>)</samp></dt>
+<dd class="listitem"><p class="para">A file could not be created: for an
+            <code class="literal">entity</code> of the transformation backend, usually
+            because its directory does not exist (<a class="xref" href="files.html#files-directory">Section 29.4</a>), and its content is then written to
+            the standard output. The same message for the file of
+            <code class="option">-o</code> ends the run before anything is
+            processed.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(declare-flow-object-class entity
+  "UNREGISTERED::James Clark//Flow Object Class::entity")
+
+(element memo
+  (make entity
+    system-id: "out/memo.txt"
+    (literal "a memo")))</code></pre>
+<pre class="screen">
+dazzle:E: cannot open output file "out/memo.txt" (No such file or directory)</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">page <var class="replaceable">n</var> of a page-sequence has no page model</samp></dt>
+<dd class="listitem"><p class="para">From the PDF backend: a <code class="literal">page-sequence</code> was
+            made without page models (<a class="xref" href="pages.html#pages-models">Section 18.3</a>). Where
+            a <code class="literal">simple-page-sequence</code> was meant, the word
+            <span class="quote">“simple”</span> is missing.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (make page-sequence
+    (make paragraph
+      (literal "a memo"))))</code></pre>
+<pre class="screen">
+dazzle:E: page 1 of a page-sequence has no page model: initial-page-models has 0 and repeat-page-models none</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">the content of an included-container-area is higher than the area</samp></dt>
+<dd class="listitem"><p class="para">From the PDF backend, with the page and the place of the
+            area: content that does not fit where the stylesheet put it.
+            <a class="xref" href="pages.html#pages-fit">Section 18.6</a> has this message and its
+            relatives.</p>
+<pre class="screen">
+dazzle:E: page 1: the content of an included-container-area is higher than the area: 36.0 pt in 20.0 pt, the area 85.0 pt wide, its top left corner 72.0 pt from the left and 72.0 pt from the top of the page</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><samp class="computeroutput">invalid option "<var class="replaceable">letter</var>"</samp></dt>
+<dd class="listitem"><p class="para">An option the program does not have. Nothing is read, and
+            the status is 1.</p>
+<pre class="screen">
+dazzle:E: invalid option "q"
+dazzle:I: Try the "--help" option for more information.</pre>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="appendix-flow-objects.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Appendix B. Flow Object Classes and Characteristics</span></a><a rel="next" class="next" href="appendix-building.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Appendix D. Installing, Building and Testing dazzle</span></a></nav>
+</footer>
+</body>
+</html>

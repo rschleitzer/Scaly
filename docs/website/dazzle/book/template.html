@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 26. From a Template to a Generator – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="transformation.html" title="Part III. Transformation and Code Generation">
+<link rel="prev" href="prototype.html" title="Chapter 25. A Prototype, a Model and a Metamodel">
+<link rel="next" href="extending.html" title="Chapter 27. Extending the Model">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="transformation.html">Part III. Transformation and Code Generation</a></li><li><span aria-current="page">Chapter 26. From a Template to a Generator</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="prototype.html" title="Chapter 25. A Prototype, a Model and a Metamodel"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="extending.html" title="Chapter 27. Extending the Model"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="template" class="chapter">
+<h1 class="title"><span class="label">Chapter 26. </span>From a Template to a Generator</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="template.html#template-nothing"><span class="label">26.1. </span>A generator that does nothing</a></li>
+<li class="section"><a href="template.html#template-file"><span class="label">26.2. </span>One empty file</a></li>
+<li class="section"><a href="template.html#template-procedures"><span class="label">26.3. </span>The awkward part gets a name</a></li>
+<li class="section"><a href="template.html#template-modules"><span class="label">26.4. </span>Modules</a></li>
+<li class="section"><a href="template.html#template-paste"><span class="label">26.5. </span>The template: a file as one string</a></li>
+<li class="section"><a href="template.html#template-cut"><span class="label">26.6. </span>Cutting the string open</a></li>
+<li class="section"><a href="template.html#template-repeated"><span class="label">26.7. </span>A part that repeats</a></li>
+<li class="section"><a href="template.html#template-inline"><span class="label">26.8. </span>Back to its place</a></li>
+<li class="section"><a href="template.html#template-names"><span class="label">26.9. </span>Fixed names from the model</a></li>
+<li class="section"><a href="template.html#template-quotes"><span class="label">26.10. </span>Quotation marks and backslashes</a></li>
+<li class="section"><a href="template.html#template-markup"><span class="label">26.11. </span>A template that is markup</a></li>
+<li class="section"><a href="template.html#template-exercise"><span class="label">26.12. </span>An exercise</a></li>
+<li class="section"><a href="template.html#template-switch"><span class="label">26.13. </span>Beside the reference, and then in its place</a></li>
+<li class="section"><a href="template.html#template-directory"><span class="label">26.14. </span>What the engine has for this</a></li>
+<li class="section"><a href="template.html#template-method"><span class="label">26.15. </span>The method, looked back on</a></li>
+</ol>
+</nav>
+<p class="para">The last chapter left three things: a directory
+    <code class="filename">shop</code> of four files written by hand, the
+    reference; a model <code class="filename">shop.xml</code> that says what
+    varies in them; and in the model its metamodel. This chapter writes
+    the generator. It does so in some twenty steps, and after each of
+    them the generator is run and what it wrote is compared with the
+    reference. A step that changes nothing in the comparison was a step
+    that only tidied; a step after which a file leaves the list of
+    differences was progress; and a step after which a file
+    <em class="emphasis">enters</em> it was a mistake, found a minute after
+    it was made. Generate and compare is the beat of the whole
+    chapter.</p>
+<p class="para">The states of the generator are in the directories
+    <code class="filename">s01</code> to <code class="filename">s21</code> of the
+    examples, so that any of them can be run and looked at. At your own
+    desk there is one generator, which you change.</p>
+<section id="template-nothing" class="section">
+<h2 class="title"><span class="label">26.1. </span>A generator that does nothing</h2>
+<p class="para">The first generator is a stylesheet with one rule, and the
+      rule makes nothing. It is <code class="filename">generate.dsl</code> in
+      the directory <code class="filename">s01</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN"&#62;
+
+(element schema
+  (empty-sosofo))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d s01/generate.dsl xml.dcl shop.xml; echo "status $?"</kbd>
+status 0</pre>
+<p class="para">The first line is the same in every stylesheet
+      (<a class="xref" href="specifications.html">Chapter 34, “Stylesheets as Documents”</a> says what it means). The rule
+      says that for the element <code class="literal">schema</code>, the top of
+      the model, the result is <code class="literal">(empty-sosofo)</code>:
+      nothing (<a class="xref" href="rules.html#rules-sosofo">Section 8.5</a>). Because a rule that
+      does not say otherwise does not go on to the children of its
+      element, the whole model is dealt with.</p>
+<p class="para">A run without output looks like no step at all. It is the
+      one after which the surroundings are known to be in order: the
+      engine is found, the declaration for XML is beside the files, the
+      model is read and is valid, the stylesheet is read and has no
+      mistake. Whatever goes wrong from here on is the last thing that
+      was changed.</p>
+</section>
+<section id="template-file" class="section">
+<h2 class="title"><span class="label">26.2. </span>One empty file</h2>
+<p class="para">The second generator writes a file, the smallest thing a
+      generator can do. So that it can be compared with the reference,
+      what is generated goes into a directory of its own beside it,
+      <code class="filename">shop.generated</code>.
+      <code class="filename">s02/generate.dsl</code> after its first
+      line:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(declare-flow-object-class entity
+  "UNREGISTERED::James Clark//Flow Object Class::entity")
+(declare-flow-object-class formatting-instruction
+  "UNREGISTERED::James Clark//Flow Object Class::formatting-instruction")
+
+(element schema
+  (make entity
+    system-id: "shop.generated/check.py"
+    (make formatting-instruction
+      data: "")))</code></pre>
+<p class="para">The backend that writes text has flow object classes of its
+      own, which the standard does not know and a stylesheet therefore
+      declares before it uses them
+      (<a class="xref" href="transform-backend.html#transform-backend-classes">Section 28.2</a>). An
+      <code class="literal">entity</code> is a file of the output, named by its
+      <code class="literal">system-id:</code>; what the entity contains is what
+      is written to the file. A
+      <code class="literal">formatting-instruction</code> is text written exactly
+      as it stands in <code class="literal">data:</code>, here no text at all.
+      The rule is applied once, since a model has one
+      <code class="literal">schema</code>, and so one file is written:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d s02/generate.dsl xml.dcl shop.xml; echo "status $?"</kbd>
+dazzle:E: cannot open output file "shop.generated/check.py" (No such file or directory)
+status 0</pre>
+<p class="para">It is not. An <code class="literal">entity</code> writes a file and
+      does not make the directory the file is to lie in. Note the
+      status: the engine says what it could not do and ends with 0 all
+      the same, because with this backend the status speaks of the
+      document alone (<a class="xref" href="command-line.html#command-line-status">Section 33.13</a>). A
+      generator is watched by its messages. With the directory made by
+      hand the run is silent:</p>
+<pre class="screen">
+$ <kbd class="userinput">mkdir shop.generated &#38;&#38; dazzle -t sgml -d s02/generate.dsl xml.dcl shop.xml</kbd>
+$ <kbd class="userinput">diff -r -q shop shop.generated</kbd>
+Only in shop: Article.py
+Only in shop: Customer.py
+Files shop/check.py and shop.generated/check.py differ
+Only in shop: index.html</pre>
+<p class="para"><span id="template-file-indexterm-1" class="indexterm"></span>The second command is the comparison with the reference,
+      for the first time. The option <code class="option">-r</code> of
+      <b class="command">diff</b> compares two directories with all that
+      is in them, and <code class="option">-q</code> names the files that differ
+      instead of showing their differences. The four lines are the
+      work that is left, and from now on they are the measure of every
+      step: three files are not written at all, and one is there and
+      empty.</p>
+<p class="para">The name of the file was taken from where the command was
+      given, not from where the stylesheet or the model lie
+      (<a class="xref" href="files.html#files-entity">Section 29.2</a>). The commands of this chapter
+      are all given in the directory that holds
+      <code class="filename">shop</code> and the model.</p>
+</section>
+<section id="template-procedures" class="section">
+<h2 class="title"><span class="label">26.3. </span>The awkward part gets a name</h2>
+<p class="para">Two flow objects in each other and two characteristics are
+      a lot to write for <span class="quote">“a file with this name and this
+      content”</span>, and the generator will say it for every file it
+      writes. The pair is put into a procedure
+      (<a class="xref" href="definitions.html#definitions-procedures">Section 3.3</a>): the definition names
+      the procedure and its parameters, and its last expression is the
+      value of a call.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (create-file filename content)
+  (make entity
+    system-id: filename
+    (make formatting-instruction
+      data: content)))</code></pre>
+<p class="para">A procedure that returns a sosofo is used wherever a sosofo
+      may stand, so the rule could now call
+      <code class="literal">create-file</code> with a name and an empty string.
+      It goes one step further and gives each file of the output a
+      procedure of its own, which knows the file's name and will know
+      its content:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (check-file)
+  (create-file
+    "shop.generated/check.py"
+    ""))
+
+(element schema
+  (check-file))</code></pre>
+<p class="para">The rule now reads as a list of the files a schema is
+      written to, and it will keep that shape. Running the generator
+      and comparing is two commands with a directory to be emptied
+      between two runs; the script <code class="filename">try.sh</code> does
+      all of it, for the generator in the directory it is given:</p>
+<pre class="programlisting">
+<code># try.sh GENERATOR [MODEL]: generate with the generator in that directory,
+# and say which files are not what the reference has
+rm -rf shop.generated
+mkdir shop.generated
+dazzle -t sgml -d $1/generate.dsl xml.dcl ${2:-shop.xml}
+diff -r -q shop shop.generated &#38;&#38; echo "No difference."</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s03</kbd>
+Only in shop: Article.py
+Only in shop: Customer.py
+Files shop/check.py and shop.generated/check.py differ
+Only in shop: index.html</pre>
+<p class="para">The same four lines. The step changed how the generator is
+      written and nothing of what it writes, and the comparison says
+      so.</p>
+</section>
+<section id="template-modules" class="section">
+<h2 class="title"><span class="label">26.4. </span>Modules</h2>
+<p class="para"><span id="template-modules-indexterm-1" class="indexterm"></span>The file could now grow with every step. It is divided
+      before it does, while there is almost nothing to move: a main
+      file that is given to the engine and holds the rules, a file of
+      helpers, and one file for each kind of file that is generated.
+      The parts are entities of the stylesheet, declared in its first
+      lines and referred to where their text is to stand
+      (<a class="xref" href="organising.html#organising-parts">Section 23.2</a>).
+      <code class="filename">s04/generate.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" [
+&#60;!ENTITY utilities SYSTEM "utilities.dsl"&#62;
+&#60;!ENTITY check     SYSTEM "check.dsl"&#62;
+&#60;!ENTITY record    SYSTEM "record.dsl"&#62;
+]&#62;
+
+&#38;utilities;
+&#38;check;
+&#38;record;
+
+(element schema
+  (sosofo-append
+    (check-file)
+    (process-children)))
+
+(element record
+  (record-file))</code></pre>
+<p class="para"><code class="filename">utilities.dsl</code> has what was at the top
+      of the one file, the two declarations and
+      <code class="literal">create-file</code>;
+      <code class="filename">check.dsl</code> has
+      <code class="literal">check-file</code>. Such a part has no first line of
+      its own: the parser reads it in the place of the reference to
+      it, as if its text stood there.</p>
+<p class="para">The rule for the schema has grown.
+      <code class="literal">(process-children)</code> goes on to the children of
+      the current element, here the records, and applies to each the
+      rule for it (<a class="xref" href="rules.html#rules-model">Section 8.1</a>). A rule has one
+      result, and <code class="literal">sosofo-append</code> makes one of
+      several by putting them in a row
+      (<a class="xref" href="rules.html#rules-sosofo">Section 8.5</a>). So the schema writes its own
+      file and then lets each record write one, by the second rule and
+      the procedure in <code class="filename">record.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (record-file)
+  (create-file
+    (string-append
+      "shop.generated/"
+      (attribute-string "name" (current-node))
+      ".py")
+    ""))</code></pre>
+<p class="para">The name of the file is no longer a fixed string. Three
+      procedures of the language make it, and all three will be used
+      on every page from here on.
+      <code class="literal">(current-node)</code> is the element the rule is
+      being applied to, here one record after the other
+      (<a class="xref" href="tree.html#tree-current">Section 7.7</a>).
+      <code class="literal">attribute-string</code> gives the value of an
+      attribute of a node, as a string
+      (<a class="xref" href="tree.html#tree-attributes">Section 7.3</a>).
+      <code class="literal">string-append</code> joins strings end to end
+      (<a class="xref" href="expressions.html#expressions-strings">Section 2.4</a>).</p>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s04</kbd>
+Files shop/Article.py and shop.generated/Article.py differ
+Files shop/Customer.py and shop.generated/Customer.py differ
+Files shop/check.py and shop.generated/check.py differ
+Only in shop: index.html</pre>
+<p class="para">Two lines changed from <span class="quote">“only in
+      <code class="filename">shop</code>”</span> to
+      <span class="quote">“differ”</span>: the files of the two records are written,
+      with their names from the model, and are empty. The generator
+      has its whole structure now. What is missing is everything it
+      generates.</p>
+</section>
+<section id="template-paste" class="section">
+<h2 class="title"><span class="label">26.5. </span>The template: a file as one string</h2>
+<p class="para">The content of a record's file comes into the generator the
+      shortest way there is. Open
+      <code class="filename">shop/Customer.py</code>, copy all of it, and paste
+      it between the two quotation marks of the empty string in
+      <code class="filename">record.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (record-file)
+  (create-file
+    (string-append
+      "shop.generated/"
+      (attribute-string "name" (current-node))
+      ".py")
+    "# A record of shop. Do not edit.
+from dataclasses import dataclass
+
+
+@dataclass
+class Customer:
+    full_name: str = None
+    email: str = None
+"))</code></pre>
+<p class="para">A string of the expression language may run over as many
+      lines as it likes, and the ends of its lines are characters of
+      it like any others. That is what makes this possible: the text
+      of a file stands in the generator as it stands in the file,
+      line for line, and can be read there. Text of this kind, a piece
+      of what is to be generated with holes still to be made in it, is
+      a <dfn class="firstterm">template</dfn><span id="template-paste-indexterm-1" class="indexterm"></span>.</p>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s05; diff shop/Article.py shop.generated/Article.py</kbd>
+Files shop/Article.py and shop.generated/Article.py differ
+Files shop/check.py and shop.generated/check.py differ
+Only in shop: index.html
+6,8c6,8
+&#60; class Article:
+&#60;     title: str = None
+&#60;     price_cents: int = None
+---
+&#62; class Customer:
+&#62;     full_name: str = None
+&#62;     email: str = None</pre>
+<p class="para"><code class="filename">Customer.py</code> has left the list: it is
+      generated and is, to the character, what was written by hand.
+      <code class="filename">Article.py</code> is still on it, and the
+      differences that the second command shows are exactly those
+      between a customer and an article. Both files were written from
+      the same string. One instance is right and the other has the
+      first one's content: this is the state from which a template
+      becomes a generator, and what is left to do is on the screen, in
+      the lines that begin with <code class="literal">&#60;</code> and
+      <code class="literal">&#62;</code>.</p>
+</section>
+<section id="template-cut" class="section">
+<h2 class="title"><span class="label">26.6. </span>Cutting the string open</h2>
+<p class="para"><span id="template-cut-indexterm-1" class="indexterm"></span>Two changes make the first hole. The string is put into a
+      call of <code class="literal">string-append</code>, as its only argument,
+      which changes nothing. And the word
+      <code class="literal">Customer</code> behind <code class="literal">class</code> is
+      replaced by this:</p>
+<pre class="programlisting">
+<code class="language-dsssl">"(attribute-string "name" (current-node))"</code></pre>
+<p class="para">with its two quotation marks.
+      <code class="filename">s06/record.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (record-file)
+  (create-file
+    (string-append
+      "shop.generated/"
+      (attribute-string "name" (current-node))
+      ".py")
+    (string-append
+"# A record of shop. Do not edit.
+from dataclasses import dataclass
+
+
+@dataclass
+class "(attribute-string "name" (current-node))":
+    full_name: str = None
+    email: str = None
+")))</code></pre>
+<p class="para">Read what the two quotation marks did. The first one ends
+      the string that began in the line with the comment. The second
+      one begins a new string, which runs to the end of the template.
+      Between them, outside of any string, stands an expression. The
+      one argument of <code class="literal">string-append</code> has become
+      three: the text before the name, the name computed from the
+      model, the text after it. What was pasted in looks like a
+      string turned inside out: quotation marks around the expression
+      instead of around the text. It is the motion of this whole
+      chapter. Wherever the template says something that varies, a
+      pair of quotation marks cuts it open, and what varies goes into
+      the cut as an expression.</p>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s06; diff shop/Article.py shop.generated/Article.py</kbd>
+Files shop/Article.py and shop.generated/Article.py differ
+Files shop/check.py and shop.generated/check.py differ
+Only in shop: index.html
+7,8c7,8
+&#60;     title: str = None
+&#60;     price_cents: int = None
+---
+&#62;     full_name: str = None
+&#62;     email: str = None</pre>
+<p class="para">The class of the article has its name. The fields are still
+      the customer's.</p>
+</section>
+<section id="template-repeated" class="section">
+<h2 class="title"><span class="label">26.7. </span>A part that repeats</h2>
+<p class="para"><span id="template-repeated-indexterm-1" class="indexterm"></span>A record has as many fields as its model gives it, and the
+      template has two because the customer has two. A part that is to
+      be generated once for each of several things is handled in four
+      moves, each of them run.</p>
+<p class="para"><em class="emphasis">Leave one.</em> Of the two lines for the
+      fields, the second is deleted. <em class="emphasis">Cut it out.</em>
+      A pair of quotation marks goes before the line that is left and
+      another pair behind it, and a line end is put into each pair, so
+      that the piece stands apart from the text around it.
+      <code class="filename">s06b/record.dsl</code> from its eighth line
+      on:</p>
+<pre class="programlisting">
+<code class="language-dsssl">"# A record of shop. Do not edit.
+from dataclasses import dataclass
+
+
+@dataclass
+class "(attribute-string "name" (current-node))":
+"
+"    full_name: str = None
+"
+"")))</code></pre>
+<p class="para">The template is now four strings and an expression. The
+      third string is the line for one field, with the end of its
+      line; the fourth is what follows the fields in the file, which
+      is nothing, an empty string that
+      <code class="literal">string-append</code> does not mind.</p>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s06b; diff shop/Customer.py shop.generated/Customer.py</kbd>
+Files shop/Article.py and shop.generated/Article.py differ
+Files shop/Customer.py and shop.generated/Customer.py differ
+Files shop/check.py and shop.generated/check.py differ
+Only in shop: index.html
+8d7
+&#60;     email: str = None</pre>
+<p class="para">The customer is back on the list, a field short. A step
+      that makes the comparison worse is in order when it was meant
+      to, and here the screen shows the line that was taken
+      out.</p>
+<p class="para"><em class="emphasis">Give it a name.</em> The piece that stands
+      apart moves into a procedure of its own, at the end of the file,
+      and a call of the procedure fills the gap it leaves.
+      <code class="filename">s07/record.dsl</code> from the same line
+      on:</p>
+<pre class="programlisting">
+<code class="language-dsssl">"# A record of shop. Do not edit.
+from dataclasses import dataclass
+
+
+@dataclass
+class "(attribute-string "name" (current-node))":
+"
+      (field-line)
+"")))
+
+(define (field-line)
+  (string-append
+"    full_name: str = None
+"))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s07</kbd>
+Files shop/Article.py and shop.generated/Article.py differ
+Files shop/Customer.py and shop.generated/Customer.py differ
+Files shop/check.py and shop.generated/check.py differ
+Only in shop: index.html</pre>
+<p class="para">Nothing changed, as it should be.
+      <em class="emphasis">Call it for each.</em> The procedure is to be
+      called once for every field of the record, and each call has to
+      know which field it is for. So it gets a parameter, the node of
+      the field, and asks that node for what varies. Two small helpers
+      in <code class="filename">utilities.dsl</code> ask it:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (name-of node)
+  (attribute-string "name" node))
+
+(define (type-of node)
+  (attribute-string "type" node))</code></pre>
+<p class="para">and the procedure cuts its line open with them, twice:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (field-line node)
+  (string-append
+"    "(name-of node)": "(type-of node)" = None
+"))</code></pre>
+<p class="para">In the template the call
+      <code class="literal">(field-line)</code> is replaced by an expression that
+      calls the procedure for each field and joins what the calls
+      return:</p>
+<pre class="programlisting">
+<code class="language-dsssl">      (apply
+        string-append
+        (map
+          field-line
+          (node-list-&#62;list
+            (children (current-node)))))</code></pre>
+<p class="para">An expression with this many parentheses is read from the
+      inside out, and then it says what it does in five plain
+      steps.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><code class="literal">(current-node)</code> is the record whose
+          file is being written.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">children</code> gives its children: the
+          fields. They come as a node list, the kind of value in which
+          the engine hands out nodes of a document
+          (<a class="xref" href="tree.html#tree-nodes">Section 7.2</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">node-list-&#62;list</code> makes an ordinary
+          list of the node list, with one node as each of its items.
+          The procedures that work on lists do not take node
+          lists.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">map</code> calls a procedure for every item
+          of a list and gives the list of what the calls returned
+          (<a class="xref" href="lists.html#lists-map">Section 5.5</a>). The procedure is
+          <code class="literal">field-line</code>, given by its name, without
+          parentheses: with parentheses it would be called here, once
+          and with no field. The result is a list of strings, one line
+          of Python for each field.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">apply</code> calls a procedure with the
+          items of a list as its arguments. The procedure is
+          <code class="literal">string-append</code>, and so the lines become
+          one string.</p>
+</li>
+</ol>
+</div>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s08</kbd>
+Files shop/check.py and shop.generated/check.py differ
+Only in shop: index.html</pre>
+<p class="para">Both records have left the list. Nothing in
+      <code class="filename">record.dsl</code> speaks of a customer any more,
+      or of two fields.</p>
+</section>
+<section id="template-inline" class="section">
+<h2 class="title"><span class="label">26.8. </span>Back to its place</h2>
+<p class="para"><span id="template-inline-indexterm-1" class="indexterm"></span>The generator is right and has lost something on the way.
+      The template of a record was a picture of the file: whoever
+      wanted to change the generated code found the place by looking
+      for what the code looks like. Now the line for a field stands at
+      the end of the file under a name, and where it used to stand
+      there are six lines about lists. A generator stays easy to
+      change as long as a piece of generated text stands in it where
+      one would look for it, going by the text that is generated. So
+      the line goes back, in two steps.</p>
+<p class="para">The first step takes away the six lines. They say
+      <span class="quote">“do this for every field, and join the results”</span>,
+      they will be needed wherever something repeats, and they have
+      nothing to do with records. They become a helper in
+      <code class="filename">utilities.dsl</code> that takes the procedure to
+      call as its argument:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (apply-to-fields proc)
+  (apply
+    string-append
+    (map
+      proc
+      (node-list-&#62;list
+        (children (current-node))))))</code></pre>
+<p class="para">The second half of <code class="filename">s09/record.dsl</code> then
+      reads:</p>
+<pre class="programlisting">
+<code class="language-dsssl">class "(attribute-string "name" (current-node))":
+"
+      (apply-to-fields field-line))))
+
+(define field-line
+  (lambda (node)
+    (string-append
+"    "(name-of node)": "(type-of node)" = None
+")))</code></pre>
+<p class="para">The empty string at the end is gone with the rest of the
+      tidying. The definition of <code class="literal">field-line</code> is
+      written in another form than before, and it says the same. A
+      definition with the name and the parameters in parentheses is
+      the short way of writing what stands here: a
+      <code class="literal">lambda</code> expression, whose value is a procedure
+      without a name, and a definition that gives this value a name
+      (<a class="xref" href="definitions.html#definitions-lambda">Section 3.4</a>).</p>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s09</kbd>
+Files shop/check.py and shop.generated/check.py differ
+Only in shop: index.html</pre>
+<p class="para">The long form shows what the second step can do. A
+      <code class="literal">lambda</code> expression may stand wherever a
+      procedure is expected, and the name
+      <code class="literal">field-line</code> is used at one place only, as the
+      argument of <code class="literal">apply-to-fields</code>. So the
+      expression is cut out of the definition and pasted over the name
+      there, parentheses counted, and the definition, now empty, is
+      deleted. <code class="filename">s10/record.dsl</code> is the whole
+      generator of a record's file:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (record-file)
+  (create-file
+    (string-append
+      "shop.generated/"
+      (name-of (current-node))
+      ".py")
+    (string-append
+"# A record of shop. Do not edit.
+from dataclasses import dataclass
+
+
+@dataclass
+class "(name-of (current-node))":
+"     (apply-to-fields (lambda (node) (string-append
+"    "(name-of node)": "(type-of node)" = None
+"     )))
+)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s10</kbd>
+Files shop/check.py and shop.generated/check.py differ
+Only in shop: index.html</pre>
+<p class="para">The line for a field is back where the fields are in the
+      file. Around it stands something like a loop: the line before it
+      says <span class="quote">“for every field, called
+      <code class="literal">node</code>”</span>, the line behind it closes what
+      the line before opened. Read past these two lines and the
+      template is the file again, from its first line to its last. (At
+      two places the step also wrote <code class="literal">name-of</code> for
+      the longer expression it stands for.)</p>
+<p class="para">This is the form a template keeps: the text of the
+      generated file, in the order of the file, with an expression
+      where something varies and a loop around what repeats.</p>
+</section>
+<section id="template-names" class="section">
+<h2 class="title"><span class="label">26.9. </span>Fixed names from the model</h2>
+<p class="para">One thing in the template is still the shop's: its name, in
+      the comment of the first line and in the name of the directory.
+      The model has it as an attribute of the top element, and seen
+      from a record that element is the parent. So each
+      <code class="literal">shop</code> is replaced by</p>
+<pre class="programlisting">
+<code class="language-dsssl">"(name-of (parent (current-node)))"</code></pre>
+<p class="para">with the quotation marks where it stands in a string, and
+      without them in the name of the file, which is a call of
+      <code class="literal">string-append</code> already.
+      <code class="literal">parent</code> gives the node a node is a child of
+      (<a class="xref" href="tree.html#tree-nodes">Section 7.2</a>).
+      <code class="filename">s11/record.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (record-file)
+  (create-file
+    (string-append
+      (name-of (parent (current-node)))
+      ".generated/"
+      (name-of (current-node))
+      ".py")
+    (string-append
+"# A record of "(name-of (parent (current-node)))". Do not edit.
+from dataclasses import dataclass
+
+
+@dataclass
+class "(name-of (current-node))":
+"     (apply-to-fields (lambda (node) (string-append
+"    "(name-of node)": "(type-of node)" = None
+"     )))
+)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s11</kbd>
+Files shop/check.py and shop.generated/check.py differ
+Only in shop: index.html</pre>
+</section>
+<section id="template-quotes" class="section">
+<h2 class="title"><span class="label">26.10. </span>Quotation marks and backslashes</h2>
+<p class="para"><span id="template-quotes-indexterm-1" class="indexterm"></span>The next file is <code class="filename">check.py</code>, and its
+      procedure is waiting in <code class="filename">check.dsl</code> with an
+      empty string. The reference is pasted in as before
+      (<code class="filename">s12/check.dsl</code>):</p>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  1 
+
+
+
+  5 
+
+
+
+
+ 10 
+
+</pre><pre class="programlisting">
+<code class="language-dsssl">(define (check-file)
+  (create-file
+    "shop.generated/check.py"
+    "# Makes one of every record of shop and shows it.
+from Customer import Customer
+from Article import Article
+
+print("The records of shop:\n")
+print(Customer())
+print(Article())
+"))</code></pre></div>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s12</kbd>
+dazzle:s12/check.dsl:8:22:E: "shop:\n" is not a valid identifier
+dazzle:s12/check.dsl:2:2:E: too many arguments for function
+Files shop/check.py and shop.generated/check.py differ
+Only in shop: index.html</pre>
+<p class="para">This file has quotation marks of its own, in its eighth
+      line, and the first of them ended the string. What followed was
+      read as expressions: <code class="literal">The</code>,
+      <code class="literal">records</code> and <code class="literal">of</code> as names,
+      then something that is not even that. In a string a quotation
+      mark is written <code class="literal">\"</code>
+      (<code class="filename">s13</code>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">print(\"The records of shop:\n\")</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s13; diff shop/check.py shop.generated/check.py</kbd>
+dazzle:s13/check.dsl:4:4:E: unknown character name "n"
+Files shop/check.py and shop.generated/check.py differ
+Only in shop: index.html
+5c5
+&#60; print("The records of shop:\n")
+---
+&#62; print("The records of shop:")</pre>
+<p class="para">The file is written and is not right. The line has a
+      backslash of its own too, in the <code class="literal">\n</code> that
+      Python reads as the end of a line, and in a string of the
+      expression language a backslash begins something: before a
+      quotation mark the quotation mark itself, before a letter the
+      name of a character, and there is no character called
+      <code class="literal">n</code>. The engine says so, naming the line in
+      which the string begins, and leaves the two characters out,
+      which is what <b class="command">diff</b> shows. A backslash that
+      is meant as one is written twice
+      (<code class="filename">s14</code>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">print(\"The records of shop:\\n\")</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s14</kbd>
+Only in shop: index.html</pre>
+<p class="para"><span id="template-quotes-indexterm-2" class="indexterm"></span>So a template is pasted in three moves, in this order:
+      paste; write every backslash twice; write a backslash before
+      every quotation mark. An editor does both replacements over the
+      pasted lines in a moment. Doing the second before the first
+      doubles the backslashes just written.</p>
+<p class="para">The file has left the list, and nothing of it comes from
+      the model yet. The cuts are the ones of the last sections: the
+      name of the schema, at two places of the template and in the
+      name of the file, and a loop around each of the two parts that
+      repeat, of which one instance is left
+      (<code class="filename">s15/check.dsl</code>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (check-file)
+  (create-file
+    (string-append
+      (name-of (current-node))
+      ".generated/check.py")
+    (string-append
+"# Makes one of every record of "(name-of (current-node))" and shows it.
+"     (apply-to-fields (lambda (node) (string-append
+"from "(name-of node)" import "(name-of node)"
+"     )))
+"
+print(\"The records of "(name-of (current-node))":\\n\")
+"     (apply-to-fields (lambda (node) (string-append
+"print("(name-of node)"())
+"     )))
+)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s15</kbd>
+Only in shop: index.html</pre>
+<p class="para">This procedure is called by the rule for the schema, so
+      here the current node is the schema itself, and its children are
+      the records. The helper does what is wanted and has the wrong
+      name for it: <code class="literal">apply-to-fields</code> goes through the
+      children of the current node, whatever they are. Leave it for
+      now, and remember it; the next chapter meets it again.</p>
+<p class="para">An editor that asks dazzle's language server
+      (<a class="xref" href="language-server.html">Chapter 38, “Writing Stylesheets in an Editor”</a>) shows the first of these
+      troubles while the template is pasted, before anything is run.
+      Of the file with the quotation marks it says, among other
+      things:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py problems quotes/check.dsl | head -n 3</kbd>
+quotes/check.dsl:2:4: warning: "create-file" takes 2 arguments, here are 7
+quotes/check.dsl:8:8: warning: "The" is not defined: no file of this specification defines it, and the engine has no procedure of this name
+quotes/check.dsl:8:12: warning: "records" is not defined: no file of this specification defines it, and the engine has no procedure of this name</pre>
+<p class="para">A procedure of two parameters called with seven arguments:
+      that is the template, fallen into pieces.</p>
+</section>
+<section id="template-markup" class="section">
+<h2 class="title"><span class="label">26.11. </span>A template that is markup</h2>
+<p class="para"><span id="template-markup-indexterm-1" class="indexterm"></span>The page is the last of the four files. It gets a module
+      <code class="filename">page.dsl</code>, an entity for it in the main
+      file, and a call <code class="literal">(page-file)</code> in the rule for
+      the schema; and it is pasted in the three moves, the backslash
+      before the quotation marks of its second line included
+      (<code class="filename">s16/page.dsl</code>):</p>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  1 
+
+
+
+  5 
+
+
+
+
+ 10 
+
+
+
+
+ 15 
+
+
+
+
+</pre><pre class="programlisting">
+<code class="language-dsssl">(define (page-file)
+  (create-file
+    (string-append
+      (name-of (current-node))
+      ".generated/index.html")
+    "&#60;!DOCTYPE html&#62;
+&#60;html lang=\"en\"&#62;
+&#60;head&#62;
+&#60;title&#62;shop&#60;/title&#62;
+&#60;/head&#62;
+&#60;body&#62;
+&#60;h1&#62;The records of shop&#60;/h1&#62;
+&#60;ul&#62;
+&#60;li&#62;Customer&#60;/li&#62;
+&#60;li&#62;Article&#60;/li&#62;
+&#60;/ul&#62;
+&#60;/body&#62;
+&#60;/html&#62;
+"))</code></pre></div>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s16 2&#62;&#38;1 | head -n 4</kbd>
+dazzle:s16/page.dsl:6:7:E: "DOCTYPE" declaration not allowed in instance
+dazzle:s16/page.dsl:7:11:E: there is no attribute "LANG"
+dazzle:s16/page.dsl:7:11:E: an attribute value must be a literal unless it contains only name characters
+dazzle:s16/page.dsl:7:17:E: element "HTML" undefined</pre>
+<p class="para"><span id="template-markup-indexterm-2" class="indexterm"></span>and so on, for every tag of the page. A stylesheet is an
+      SGML document and is read by the parser before the expression
+      language sees a character of it; to the parser a
+      <code class="literal">&#60;</code> before a letter is the beginning of a
+      tag, in a string as anywhere else
+      (<a class="xref" href="expressions.html#expressions-markup">Section 2.7</a>). The language server
+      says the same of every such place while it is typed, and offers
+      a remedy:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py problems markup/page.dsl | head -n 2</kbd>
+markup/page.dsl:6:6: error: the file is read as SGML before it is read as expressions: this is the beginning of a declaration though it stands in a string -- write the character by its number, \U-003C;
+markup/page.dsl:7:1: error: the file is read as SGML before it is read as expressions: this is the beginning of a tag though it stands in a string -- write the character by its number, \U-003C;
+$ <kbd class="userinput">python3 ask.py fixes markup/page.dsl | head -n 2</kbd>
+markup/page.dsl:6:6: Write the character by its number: \U-003C;
+markup/page.dsl:7:1: Write the character by its number: \U-003C;</pre>
+<p class="para"><span id="template-markup-indexterm-3" class="indexterm"></span>Writing the character by its number is the remedy for one
+      character in one string. A template that is markup from its
+      first line to its last would no longer be the picture of the
+      file. For it there is the other remedy: a CDATA section, which
+      begins with <code class="literal">&#60;![CDATA[</code> and ends with
+      <code class="literal">]]&#62;</code>, and in which the parser takes nothing
+      for markup. It is put around the whole template, and the
+      template into a call of <code class="literal">string-append</code>, as
+      every template so far
+      (<code class="filename">s16b/page.dsl</code>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">    (string-append
+&#60;![CDATA[
+"&#60;!DOCTYPE html&#62;
+&#60;html lang=\"en\"&#62;
+&#60;head&#62;
+...
+&#60;/body&#62;
+&#60;/html&#62;
+"
+]]&#62;
+)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s16b</kbd>
+No difference.</pre>
+<p class="para">The section is the parser's business and the string is the
+      expression language's: inside the section a quotation mark and a
+      backslash are still written as the last section said. The one
+      thing a template in a CDATA section cannot contain is the three
+      characters that end it.</p>
+<p class="para"><span id="template-markup-indexterm-4" class="indexterm"></span><span class="quote">“No difference”</span> is on the screen for the first
+      time, and the generator is not finished. The page it writes is
+      the reference because it <em class="emphasis">is</em> the reference:
+      a text with nothing of the model in it. The comparison proves a
+      generator right for the models it has a reference for, and a
+      fixed text passes it as well as the right expressions do. What
+      tells the two apart is a look at the template, in which no word
+      of the example may be left, and a run with another model, which
+      a later section makes. The cuts
+      (<code class="filename">s17/page.dsl</code>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (page-file)
+  (create-file
+    (string-append
+      (name-of (current-node))
+      ".generated/index.html")
+    (string-append
+&#60;![CDATA[
+"&#60;!DOCTYPE html&#62;
+&#60;html lang=\"en\"&#62;
+&#60;head&#62;
+&#60;title&#62;"(name-of (current-node))"&#60;/title&#62;
+&#60;/head&#62;
+&#60;body&#62;
+&#60;h1&#62;The records of "(name-of (current-node))"&#60;/h1&#62;
+&#60;ul&#62;
+"     (apply-to-fields (lambda (node) (string-append
+"&#60;li&#62;"(name-of node)"&#60;/li&#62;
+"     )))
+"&#60;/ul&#62;
+&#60;/body&#62;
+&#60;/html&#62;
+"
+]]&#62;
+)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s17</kbd>
+No difference.</pre>
+<p class="para">and the server has nothing to say of the file:</p>
+<pre class="screen">
+$ <kbd class="userinput">python3 ask.py problems cdata/page.dsl; echo "status $?"</kbd>
+status 0</pre>
+</section>
+<section id="template-exercise" class="section">
+<h2 class="title"><span class="label">26.12. </span>An exercise</h2>
+<p class="para">Every step of the method has now been shown, and one file
+      is left for you. The people who work with the shop's program
+      want to try the generated code with one command, and so the
+      reference gets a fifth file by hand,
+      <code class="filename">shop/show.sh</code>:</p>
+<pre class="programlisting">
+<code>#!/bin/sh
+# Shows one of every record of shop.
+echo "The generated code of shop runs."
+python3 -B check.py</code></pre>
+<p class="para">Generate it: a module <code class="filename">script.dsl</code> with a
+      procedure <code class="literal">script-file</code>, declared and referred
+      to in the main file and called in the rule for the schema; the
+      template pasted in its three moves; the name of the shop cut
+      out. You are done when <code class="filename">try.sh</code> says there is
+      no difference and no <code class="literal">shop</code> is left in your
+      template. The solution is the rest of this section.</p>
+<p class="para"><code class="filename">s18/script.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (script-file)
+  (create-file
+    (string-append
+      (name-of (current-node))
+      ".generated/show.sh")
+    (string-append
+"#!/bin/sh
+# Shows one of every record of "(name-of (current-node))".
+echo \"The generated code of "(name-of (current-node))" runs.\"
+python3 -B check.py
+")))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">cp exercise/show.sh shop/ &#38;&#38; sh try.sh s18</kbd>
+No difference.</pre>
+<p class="para">The first part of the command lays the new file into the
+      reference. The text has no markup and no backslash, so it needs
+      no CDATA section and only the second of the two replacements. A
+      script that is to be started by its name would also need its
+      permission set, which no backend does; this one is given to the
+      shell as a file.</p>
+</section>
+<section id="template-switch" class="section">
+<h2 class="title"><span class="label">26.13. </span>Beside the reference, and then in its place</h2>
+<p class="para"><span id="template-switch-indexterm-1" class="indexterm"></span>All this time the generator wrote into
+      <code class="filename">shop.generated</code>, beside the reference. That
+      is where a generator is developed: what it writes can be
+      compared, and a mistake in it costs nothing. In the end it is
+      to write the real files, in <code class="filename">shop</code>. The part
+      of the name that makes the difference stands in four modules,
+      and it is replaced by a name in all of them, so that it can be
+      changed at one place. In a string that is once more a pair of
+      quotation marks with something between them, this time not a
+      call but a name:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (script-file)
+  (create-file
+    (string-append
+      (name-of (current-node))
+      generated-extension
+      "/show.sh")
+    (string-append
+"#!/bin/sh
+# Shows one of every record of "(name-of (current-node))".
+echo \"The generated code of "(name-of (current-node))" runs.\"
+python3 -B check.py
+")))</code></pre>
+<p class="para">The name is defined in a module of its own,
+      <code class="filename">switches.dsl</code>, the first one the main file
+      refers to:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define generated-extension
+  ".generated"
+)</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s19</kbd>
+No difference.</pre>
+<p class="para">Before the generator is let loose on the real directory, it
+      is given the run the section on the page promised: a model it
+      has no reference for. <code class="filename">more.xml</code> is the model
+      with a third record, a supplier with three fields.</p>
+<pre class="screen">
+$ <kbd class="userinput">sh try.sh s19 more.xml; cd shop.generated &#38;&#38; sh show.sh</kbd>
+Only in shop.generated: Supplier.py
+Files shop/check.py and shop.generated/check.py differ
+Files shop/index.html and shop.generated/index.html differ
+The generated code of shop runs.
+The records of shop:
+
+Customer(full_name=None, email=None)
+Article(title=None, price_cents=None)
+Supplier(company=None, city=None, days_to_deliver=None)</pre>
+<p class="para">The differences are the ones a third record must make: a
+      file more, and the two files that list the records. And what was
+      generated runs, with the supplier in it. That is a proof of
+      another kind than the comparison. The comparison says that the
+      generator writes what was written by hand; the run says that
+      what it writes for a model nobody wrote by hand is a
+      program.</p>
+<p class="para">Now the switch. In <code class="filename">s20/switches.dsl</code> a
+      semicolon has been moved:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define generated-extension
+;  ".generated"
+  ""
+)</code></pre>
+<p class="para">A semicolon makes the rest of its line a comment. The
+      definition keeps both values, one of them commented out, and
+      moving the semicolon changes between <span class="quote">“beside”</span> and
+      <span class="quote">“in place”</span>.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d s20/generate.dsl xml.dcl shop.xml &#38;&#38; sh try.sh s19</kbd>
+No difference.
+$ <kbd class="userinput">cd shop &#38;&#38; sh show.sh</kbd>
+The generated code of shop runs.
+The records of shop:
+
+Customer(full_name=None, email=None)
+Article(title=None, price_cents=None)</pre>
+<p class="para">The first command generated into <code class="filename">shop</code>
+      itself, with the switch turned, and then compared the directory
+      with what the generator writes beside it. No difference: the
+      files written by hand have been replaced by generated ones, and
+      nothing in them changed. From this moment
+      <code class="filename">shop</code> is generated code. Who wants another
+      field changes the model and generates.</p>
+<p class="para">And the switch is turned back at once. A generator left
+      pointing at the real files overwrites them with the next
+      experiment.</p>
+</section>
+<section id="template-directory" class="section">
+<h2 class="title"><span class="label">26.14. </span>What the engine has for this</h2>
+<p class="para">Two things of the last sections were done by hand and need
+      not be with this engine. Both are worth the step, and both are
+      taken the same way as every other: change, generate,
+      compare.</p>
+<p class="para">The directory had to be there before the generator ran, and
+      its name stands in every module. dazzle's addition to the
+      backend, the flow object class <code class="literal">directory</code>,
+      makes a directory if it is not there, and every file written
+      inside it is written there (<a class="xref" href="files.html#files-directory">Section 29.4</a>).
+      With it the directory is named once, in the rule for the schema
+      (<code class="filename">s21/generate.dsl</code>, after the declaration
+      of the class has joined the two others in
+      <code class="filename">utilities.dsl</code>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element schema
+  (make directory
+    path: (string-append (name-of (current-node)) generated-extension)
+    (check-file)
+    (page-file)
+    (script-file)
+    (process-children)))</code></pre>
+<p class="para">and the modules name their files and nothing else:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (record-file)
+  (create-file
+    (string-append
+      (name-of (current-node))
+      ".py")</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">rm -r shop.generated &#38;&#38; dazzle -t sgml -d s21/generate.dsl xml.dcl shop.xml</kbd>
+$ <kbd class="userinput">diff -r shop shop.generated &#38;&#38; echo "No difference."</kbd>
+No difference.</pre>
+<p class="para">The first command removed the directory and the generator
+      made it again.</p>
+<p class="para">The switch needed a hand to turn it and a head to turn it
+      back. The option <code class="option">-V</code> gives a run a definition
+      from the command line, which wins over the one in the stylesheet
+      (<a class="xref" href="organising.html#organising-command-line">Section 23.5</a>). So the module
+      keeps the safe value for good, and the run that is to write
+      somewhere else says so itself:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -V '(define generated-extension ".x")' -d s21/generate.dsl xml.dcl shop.xml</kbd>
+$ <kbd class="userinput">diff -r shop shop.x &#38;&#38; echo "No difference."</kbd>
+No difference.</pre>
+<p class="para">With an empty string in the place of
+      <code class="literal">".x"</code> the run writes into
+      <code class="filename">shop</code>. Nothing has to be turned back,
+      because nothing was turned.</p>
+</section>
+<section id="template-method" class="section">
+<h2 class="title"><span class="label">26.15. </span>The method, looked back on</h2>
+<p class="para"><span id="template-method-indexterm-1" class="indexterm"></span>The generator is four templates, a rule that lists them,
+      and some thirty lines of helpers. Nobody designed it. It was
+      copied from files that existed and worked, and each of its
+      expressions was put where the comparison showed a word of the
+      example. What made that safe is worth saying once more as
+      rules:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">The reference comes first, with two instances that
+          differ. The generator is finished when it writes the
+          reference.</p>
+</li>
+<li class="listitem"><p class="para">The generator writes beside the reference until it is
+          finished.</p>
+</li>
+<li class="listitem"><p class="para">A template enters the generator whole, as text. Then it
+          is cut: an expression where something varies; for what
+          repeats, one instance left, cut out, named, called for each,
+          and brought back to its place.</p>
+</li>
+<li class="listitem"><p class="para">After every cut: generate and compare. A step is as
+          large as what one is sure to find again if the comparison
+          goes wrong.</p>
+</li>
+<li class="listitem"><p class="para">No difference is necessary and not enough. The template
+          is read for words of the example, and the generator is run
+          with a model it has no reference for.</p>
+</li>
+</ul>
+</div>
+<p class="para">A generator written this way holds each file it writes as
+      one string, built from the strings of its loops. For files of
+      the size people read that is no burden, and the likeness of
+      template and file is worth much. Where a file is long, where
+      its parts are made by rules and modes, or where text has to be
+      escaped for the language it is written in, the generators of
+      <a class="xref" href="generators.html">Chapter 31, “Writing a Generator”</a> build their files line by line
+      instead; <a class="xref" href="generators.html#generators-lines">Section 31.1</a> says where the
+      border is. The method of this chapter is the same for
+      both.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="prototype.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 25. A Prototype, a Model and a Metamodel</span></a><a rel="next" class="next" href="extending.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 27. Extending the Model</span></a></nav>
+</footer>
+</body>
+</html>

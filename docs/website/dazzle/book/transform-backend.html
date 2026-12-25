@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 28. The Transformation Backend – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="transformation.html" title="Part III. Transformation and Code Generation">
+<link rel="prev" href="extending.html" title="Chapter 27. Extending the Model">
+<link rel="next" href="files.html" title="Chapter 29. Writing Files">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="transformation.html">Part III. Transformation and Code Generation</a></li><li><span aria-current="page">Chapter 28. The Transformation Backend</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="extending.html" title="Chapter 27. Extending the Model"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="files.html" title="Chapter 29. Writing Files"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="transform-backend" class="chapter">
+<h1 class="title"><span class="label">Chapter 28. </span>The Transformation Backend</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="transform-backend.html#transform-backend-names"><span class="label">28.1. </span>One backend, five names</a></li>
+<li class="section"><a href="transform-backend.html#transform-backend-classes"><span class="label">28.2. </span>The flow object classes</a></li>
+<li class="section"><a href="transform-backend.html#transform-backend-copy"><span class="label">28.3. </span>Copying a document</a></li>
+<li class="section"><a href="transform-backend.html#transform-backend-escaping"><span class="label">28.4. </span>How text is written</a></li>
+<li class="section"><a href="transform-backend.html#transform-backend-lines"><span class="label">28.5. </span>Line ends</a><ol>
+<li class="section"><a href="transform-backend.html#transform-backend-html"><span class="label">28.5.1. </span>A line end at the edge of an element</a></li>
+</ol>
+</li>
+<li class="section"><a href="transform-backend.html#transform-backend-encoding"><span class="label">28.6. </span>Characters and encodings</a></li>
+<li class="section"><a href="transform-backend.html#transform-backend-limits"><span class="label">28.7. </span>What the backend does not do</a></li>
+</ol>
+</nav>
+<p class="para"><span id="ix.transform-backend.1" class="indexterm"></span><a class="xref" href="first-transformation.html">Chapter 13, “A First Transformation”</a> made HTML, a text file and
+    two files of source code with the backend that writes text, and the
+    last three chapters built a generator on three of its flow object
+    classes without looking at them closely. This chapter
+    is the reference for that backend: its names on the command line, every
+    flow object class it understands with the characteristics of each, and
+    the exact rules by which it writes text, attribute values and line ends,
+    in which encoding. It ends the way a reference should, with the places
+    where the backend does not do what one would wish.</p>
+<section id="transform-backend-names" class="section">
+<h2 class="title"><span class="label">28.1. </span>One backend, five names</h2>
+<p class="para">The backend is chosen with <span id="transform-backend-names-indexterm-1" class="indexterm"></span><code class="option">-t</code> and one of five
+      names:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Option</th>
+<th class="entry" scope="col">Empty elements and processing instructions</th>
+<th class="entry" scope="col">Line ends inside tags</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="option">-t sgml</code></td>
+<td class="entry"><code class="literal">&#60;br&#62;</code>,
+              <code class="literal">&#60;?x&#62;</code>; references by number</td>
+<td class="entry">yes</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option">-t sgml-raw</code></td>
+<td class="entry">the same</td>
+<td class="entry">no</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option">-t sgml-html</code></td>
+<td class="entry">the same</td>
+<td class="entry">no; and a line end at the edge of an element's
+              content is written as a line end
+              (<a class="xref" href="transform-backend.html#transform-backend-html">Section 28.5.1</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option">-t xml</code></td>
+<td class="entry"><code class="literal">&#60;br/&#62;</code>,
+              <code class="literal">&#60;?x?&#62;</code>; references by name</td>
+<td class="entry">yes</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option">-t xml-raw</code></td>
+<td class="entry">the same</td>
+<td class="entry">no</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The first four are Jade's. The fifth is dazzle's, for a
+      result that is read as HTML. All five write to the standard
+      output. The option
+      <span id="transform-backend-names-indexterm-2" class="indexterm"></span><code class="option">-o</code> has no effect on them; a result goes into a file
+      by the shell's <code class="literal">&#62;</code>, or by the flow object
+      <code class="literal">entity</code>, which <a class="xref" href="files.html">Chapter 29, “Writing Files”</a> is about.
+      Messages go to the standard error output as always.</p>
+<p class="para">The examples of this chapter work on a small memo,
+      <code class="filename">memo.xml</code>:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;!DOCTYPE memo [
+  &#60;!ELEMENT memo  (subject, p+)&#62;
+  &#60;!ATTLIST memo
+            date    CDATA           #REQUIRED
+            status  (draft|final)   "draft"&#62;
+  &#60;!ELEMENT subject (#PCDATA)&#62;
+  &#60;!ELEMENT p     (#PCDATA | b | br)*&#62;
+  &#60;!ATTLIST p
+            id      ID              #IMPLIED
+            remark  CDATA           #IMPLIED&#62;
+  &#60;!ELEMENT b     (#PCDATA)&#62;
+  &#60;!ELEMENT br    EMPTY&#62;
+]&#62;
+&#60;memo date="2026-03-01"&#62;
+  &#60;subject&#62;Fish &#38;amp; chips&#60;/subject&#62;
+  &#60;p id="first" remark='he said "no"'&#62;Friday is fish &#38;amp; chips day.&#60;br/&#62;Come
+    &#60;b&#62;early&#60;/b&#62;: fewer than 5 &#38;lt; tables are free.&#60;/p&#62;
+  &#60;p&#62;That is all.&#60;/p&#62;
+&#60;/memo&#62;</code></pre>
+</section>
+<section id="transform-backend-classes" class="section">
+<h2 class="title"><span class="label">28.2. </span>The flow object classes</h2>
+<p class="para">The backend has eight classes of its own. None of them is in the
+      standard, so each has to be declared with its public identifier
+      before it is used. These are all eight declarations; a stylesheet
+      needs those of the classes it uses.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(declare-flow-object-class element
+  "UNREGISTERED::James Clark//Flow Object Class::element")
+
+(declare-flow-object-class empty-element
+  "UNREGISTERED::James Clark//Flow Object Class::empty-element")
+
+(declare-flow-object-class document-type
+  "UNREGISTERED::James Clark//Flow Object Class::document-type")
+
+(declare-flow-object-class processing-instruction
+  "UNREGISTERED::James Clark//Flow Object Class::processing-instruction")
+
+(declare-flow-object-class entity-ref
+  "UNREGISTERED::James Clark//Flow Object Class::entity-ref")
+
+(declare-flow-object-class formatting-instruction
+  "UNREGISTERED::James Clark//Flow Object Class::formatting-instruction")
+
+(declare-flow-object-class entity
+  "UNREGISTERED::James Clark//Flow Object Class::entity")
+
+(declare-flow-object-class directory
+  "UNREGISTERED::Dazzle//Flow Object Class::directory")</code></pre>
+<p class="para">Seven carry the name of James Clark, who added them to his engine
+      Jade. The eighth, <span id="transform-backend-classes-indexterm-1" class="indexterm"></span><code class="literal">directory</code>, is dazzle's.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="transform-backend-classes-indexterm-2" class="indexterm"></span><code class="literal">element</code></dt>
+<dd class="listitem"><p class="para">A start tag, the content, an end tag.
+            <span id="transform-backend-classes-indexterm-3" class="indexterm"></span><code class="literal">gi:</code> is the name, a string; without it the
+            name is that of the current node.
+            <span id="transform-backend-classes-indexterm-4" class="indexterm"></span><code class="literal">attributes:</code> is a list of lists of two
+            strings, a name and a value; without it there are none.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="transform-backend-classes-indexterm-5" class="indexterm"></span><code class="literal">empty-element</code></dt>
+<dd class="listitem"><p class="para">A tag without content and without an end tag, with the same
+            two characteristics. It takes no content.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="transform-backend-classes-indexterm-6" class="indexterm"></span><code class="literal">processing-instruction</code></dt>
+<dd class="listitem"><p class="para">A processing instruction. <span id="transform-backend-classes-indexterm-7" class="indexterm"></span><code class="literal">data:</code> is the
+            string between <code class="literal">&#60;?</code> and the end.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="transform-backend-classes-indexterm-8" class="indexterm"></span><code class="literal">document-type</code></dt>
+<dd class="listitem"><p class="para">A document type declaration, followed by a line end.
+            <span id="transform-backend-classes-indexterm-9" class="indexterm"></span><code class="literal">name:</code> is the name of the
+            document element; the engine does not insist on it, and
+            writes a declaration nothing can read if it is missing.
+            <span id="transform-backend-classes-indexterm-10" class="indexterm"></span><code class="literal">public-id:</code> and
+            <span id="transform-backend-classes-indexterm-11" class="indexterm"></span><code class="literal">system-id:</code> are written if they are
+            given.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="transform-backend-classes-indexterm-12" class="indexterm"></span><code class="literal">entity-ref</code></dt>
+<dd class="listitem"><p class="para">A reference to the entity
+            <code class="literal">name:</code>. Nothing declares the entity; that is
+            the business of the document type the result is meant
+            for.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="transform-backend-classes-indexterm-13" class="indexterm"></span><code class="literal">formatting-instruction</code></dt>
+<dd class="listitem"><p class="para">The string <code class="literal">data:</code>, written without any
+            change.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="transform-backend-classes-indexterm-14" class="indexterm"></span><code class="literal">entity</code></dt>
+<dd class="listitem"><p class="para">Its content is written to the file
+            <code class="literal">system-id:</code> and not to where the flow
+            object stands.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">directory</code></dt>
+<dd class="listitem"><p class="para">The directory <span id="transform-backend-classes-indexterm-15" class="indexterm"></span><code class="literal">path:</code> is made if it is not
+            there, and the files of the <code class="literal">entity</code> flow
+            objects in its content are written into it.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The stylesheet <code class="filename">classes.dsl</code> uses the first
+      five in one rule:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (sosofo-append
+    (make processing-instruction
+      data: "xml-stylesheet href=\"note.css\"")
+    (make document-type
+      name: "note"
+      system-id: "note.dtd")
+    (make element
+      gi: "note"
+      attributes: (list (list "on" (attribute-string "date")))
+      (process-matching-children "subject")
+      (make empty-element
+        gi: "mark"
+        attributes: '(("kind" "end")))
+      (make entity-ref name: "signature"))))
+
+(element subject
+  (make element gi: "title" (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d classes.dsl xml.dcl memo.xml</kbd>
+&#60;?xml-stylesheet href="note.css"&#62;&#60;!DOCTYPE note SYSTEM "note.dtd"&#62;
+&#60;note
+on="2026-03-01"
+&#62;&#60;title
+&#62;Fish &#38;#38; chips&#60;/title
+&#62;&#60;mark
+kind="end"&#62;&#38;signature;&#60;/note
+&#62;</pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t xml -d classes.dsl xml.dcl memo.xml</kbd>
+&#60;?xml-stylesheet href="note.css"?&#62;&#60;!DOCTYPE note SYSTEM "note.dtd"&#62;
+&#60;note
+on="2026-03-01"
+&#62;&#60;title
+&#62;Fish &#38;amp; chips&#60;/title
+&#62;&#60;mark
+kind="end"/&#62;&#38;signature;&#60;/note
+&#62;</pre>
+<p class="para"><span id="transform-backend-classes-indexterm-16" class="indexterm"></span>The two results differ in three places: how the processing
+      instruction ends, how the ampersand of the title is written, and how
+      the empty element ends. Everything else about the two names of the
+      backend is the same.</p>
+<p class="para">Besides its own classes the backend knows text: what
+      <code class="literal">literal</code> makes, and the characters of the document
+      that arrive through <code class="literal">(process-children)</code>. The
+      classes of the typesetting backends mean nothing to it. A stylesheet
+      that makes paragraphs and page sequences is not refused; the flow
+      objects are passed over and their content is written as if they were
+      not there. The stylesheet <code class="filename">pages.dsl</code> makes a page
+      sequence and a bold paragraph:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (make simple-page-sequence
+    font-size: 12pt
+    (process-children)))
+
+(element subject
+  (make paragraph
+    font-weight: 'bold
+    (literal "[")
+    (process-children)
+    (literal "]")))
+
+(element p (empty-sosofo))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d pages.dsl xml.dcl memo.xml</kbd>
+[Fish &#38;#38; chips]</pre>
+<p class="para">This is why the workbench of the tutorial could run under this
+      backend, and why a typesetting stylesheet run with
+      <code class="option">-t sgml</code> by mistake prints the text of the document
+      and no error.</p>
+</section>
+<section id="transform-backend-copy" class="section">
+<h2 class="title"><span class="label">28.3. </span>Copying a document</h2>
+<p class="para"><span id="transform-backend-copy-indexterm-1" class="indexterm"></span><span id="transform-backend-copy-indexterm-2" class="indexterm"></span>The transformation that changes nothing is the best way to see
+      what the backend needs to be told, and it is the base of every
+      transformation that changes a little. The stylesheet
+      <code class="filename">copy.dsl</code> is one rule and two
+      procedures:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (attributes-of node)
+  (let loop ((names (named-node-list-names (attributes node))))
+    (cond ((null? names) '())
+          ((attribute-string (car names) node)
+           (cons (list (car names) (attribute-string (car names) node))
+                 (loop (cdr names))))
+          (else (loop (cdr names))))))
+
+(define (empty? node)
+  (node-property 'must-omit-end-tag? node))
+
+(default
+  (if (empty? (current-node))
+      (make empty-element
+        attributes: (attributes-of (current-node)))
+      (make element
+        attributes: (attributes-of (current-node))
+        (process-children))))</code></pre>
+<p class="para">The <code class="literal">default</code> rule makes, for every element, an
+      element of the same name (no <code class="literal">gi:</code>) with the same
+      attributes and whatever its children make.</p>
+<p class="para"><span id="transform-backend-copy-indexterm-3" class="indexterm"></span><code class="literal">attributes-of</code> builds the list that
+      <code class="literal">attributes:</code> wants. The attributes of a node are
+      a node list, <code class="literal">(attributes node)</code>, of a kind that
+      can be asked for the names of its members:
+      <span id="transform-backend-copy-indexterm-4" class="indexterm"></span><code class="literal">named-node-list-names</code> gives them as a list of
+      strings. The procedure goes through the names and keeps, with its
+      value, each attribute for which
+      <code class="literal">attribute-string</code> gives one; an attribute the
+      document type declares as optional and the document does not set has
+      none, and is left out.</p>
+<p class="para"><span id="transform-backend-copy-indexterm-5" class="indexterm"></span><code class="literal">empty?</code> asks the node whether its document
+      type declares it as empty. Nothing else can tell the stylesheet that
+      a <code class="literal">br</code> must be written as an empty element: an
+      element that merely has no content at the moment is another
+      thing.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t xml -d copy.dsl xml.dcl memo.xml</kbd>
+&#60;memo
+date="2026-03-01"
+status="draft"
+&#62;&#60;subject
+&#62;Fish &#38;amp; chips&#60;/subject
+&#62;&#60;p
+id="first"
+remark='he said "no"'
+&#62;Friday is fish &#38;amp; chips day.&#60;br/&#62;Come
+    &#60;b
+&#62;early&#60;/b
+&#62;: fewer than 5 &#38;lt; tables are free.&#60;/p
+&#62;&#60;p
+&#62;That is all.&#60;/p
+&#62;&#60;/memo
+&#62;</pre>
+<p class="para">The copy is not the source byte for byte. The document type
+      declaration is gone, because no rule made one. The attribute
+      <code class="literal">status</code>, which the memo leaves to its default,
+      is written out: in the tree a default is a value like any other
+      (<a class="xref" href="tree.html#tree-attributes">Section 7.3</a>). The white space between the
+      elements of the memo, which the parser knows not to be text, is
+      gone. What is text is all there, to the character.</p>
+<p class="para">With <code class="option">-t xml-raw</code> the same result has its tags on
+      one line each:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t xml-raw -d copy.dsl xml.dcl memo.xml</kbd>
+&#60;memo date="2026-03-01" status="draft"&#62;&#60;subject&#62;Fish &#38;amp; chips&#60;/subject&#62;&#60;p id="first" remark='he said "no"'&#62;Friday is fish &#38;amp; chips day.&#60;br/&#62;Come
+    &#60;b&#62;early&#60;/b&#62;: fewer than 5 &#38;lt; tables are free.&#60;/p&#62;&#60;p&#62;That is all.&#60;/p&#62;&#60;/memo&#62;</pre>
+<p class="para">A transformation that changes some things is the copy with
+      exceptions: the <code class="literal">default</code> rule copies, and a rule
+      for each element that is to come out differently says how. The
+      stylesheet <code class="filename">rename.dsl</code> turns the memo into
+      another vocabulary:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (without name attributes)
+  (cond ((null? attributes) '())
+        ((equal? (car (car attributes)) name)
+         (without name (cdr attributes)))
+        (else (cons (car attributes)
+                    (without name (cdr attributes))))))
+
+(default
+  (make element
+    attributes: (attributes-of (current-node))
+    (process-children)))
+
+(element memo
+  (make element gi: "article"
+    attributes: (cons '("version" "2")
+                      (attributes-of (current-node)))
+    (process-children)))
+
+(element subject
+  (make element gi: "title" (process-children)))
+
+(element p
+  (make element gi: "para"
+    attributes: (without "remark" (attributes-of (current-node)))
+    (process-children)))
+
+(element b
+  (make element gi: "emphasis"
+    attributes: '(("role" "strong"))
+    (process-children)))
+
+(element br
+  (make empty-element gi: "break"))
+
+(element br
+  (make empty-element gi: "break"))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t xml-raw -d rename.dsl xml.dcl memo.xml</kbd>
+&#60;article version="2" date="2026-03-01" status="draft"&#62;&#60;title&#62;Fish &#38;amp; chips&#60;/title&#62;&#60;para id="first"&#62;Friday is fish &#38;amp; chips day.&#60;break/&#62;Come
+    &#60;emphasis role="strong"&#62;early&#60;/emphasis&#62;: fewer than 5 &#38;lt; tables are free.&#60;/para&#62;&#60;para&#62;That is all.&#60;/para&#62;&#60;/article&#62;</pre>
+<p class="para">Since the attributes are an ordinary list, they are changed with
+      the list procedures of <a class="xref" href="lists.html">Chapter 5, “Lists and Recursion”</a>: one is added with
+      <code class="literal">cons</code>, one is taken out by the small recursion
+      <code class="literal">without</code>.</p>
+</section>
+<section id="transform-backend-escaping" class="section">
+<h2 class="title"><span class="label">28.4. </span>How text is written</h2>
+<p class="para"><span id="transform-backend-escaping-indexterm-1" class="indexterm"></span>Text that goes through <code class="literal">literal</code> or comes from
+      the document is data, and the backend writes it so that a parser
+      reading the result gets the same data back. The stylesheet
+      <code class="filename">escape.dsl</code> writes seven strings, each once as
+      an attribute value and once as content, and a
+      <span id="transform-backend-escaping-indexterm-2" class="indexterm"></span><code class="literal">formatting-instruction</code> at the end:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (probe name string)
+  (sosofo-append
+    (make element gi: name
+      attributes: (list (list "value" string))
+      (literal string))
+    (make formatting-instruction data: newline)))
+
+(element memo
+  (sosofo-append
+    (probe "plain"       "tea and cake")
+    (probe "ampersand"   "tea &#38;#38; cake")
+    (probe "angles"      "1 &#38;#60; 2 &#62; 0")
+    (probe "double"      "say \"yes\"")
+    (probe "single"      "it's")
+    (probe "both"        "it's \"yes\"")
+    (probe "everything"  "&#38;#60;a href=\"x\"&#62;it's R&#38;#38;D&#38;#60;/a&#62;")
+    (make formatting-instruction
+      data: "&#38;#60;!-- written as it is: &#38;#60; &#38;#38; &#62; --&#62;")))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml-raw -d escape.dsl xml.dcl memo.xml</kbd>
+&#60;plain value="tea and cake"&#62;tea and cake&#60;/plain&#62;
+&#60;ampersand value="tea &#38;#38; cake"&#62;tea &#38;#38; cake&#60;/ampersand&#62;
+&#60;angles value="1 &#60; 2 &#62; 0"&#62;1 &#38;#60; 2 &#38;#62; 0&#60;/angles&#62;
+&#60;double value='say "yes"'&#62;say "yes"&#60;/double&#62;
+&#60;single value="it's"&#62;it's&#60;/single&#62;
+&#60;both value="it's &#38;#34;yes&#38;#34;"&#62;it's "yes"&#60;/both&#62;
+&#60;everything value="&#60;a href=&#38;#34;x&#38;#34;&#62;it's R&#38;#38;D&#60;/a&#62;"&#62;&#38;#60;a href="x"&#38;#62;it's R&#38;#38;D&#38;#60;/a&#38;#62;&#60;/everything&#62;
+&#60;!-- written as it is: &#60; &#38; &#62; --&#62;</pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t xml-raw -d escape.dsl xml.dcl memo.xml</kbd>
+&#60;plain value="tea and cake"&#62;tea and cake&#60;/plain&#62;
+&#60;ampersand value="tea &#38;amp; cake"&#62;tea &#38;amp; cake&#60;/ampersand&#62;
+&#60;angles value="1 &#60; 2 &#62; 0"&#62;1 &#38;lt; 2 &#38;gt; 0&#60;/angles&#62;
+&#60;double value='say "yes"'&#62;say "yes"&#60;/double&#62;
+&#60;single value="it's"&#62;it's&#60;/single&#62;
+&#60;both value="it's &#38;quot;yes&#38;quot;"&#62;it's "yes"&#60;/both&#62;
+&#60;everything value="&#60;a href=&#38;quot;x&#38;quot;&#62;it's R&#38;amp;D&#60;/a&#62;"&#62;&#38;lt;a href="x"&#38;gt;it's R&#38;amp;D&#38;lt;/a&#38;gt;&#60;/everything&#62;
+&#60;!-- written as it is: &#60; &#38; &#62; --&#62;</pre>
+<p class="para">The rules, read off these lines:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">In content, <code class="literal">&#38;</code>,
+          <code class="literal">&#60;</code> and <code class="literal">&#62;</code> are written
+          as references: by number under <code class="option">-t sgml</code>, by
+          name under <code class="option">-t xml</code>. Quotation marks are left
+          alone.</p>
+</li>
+<li class="listitem"><p class="para">An attribute value is put between double quotation marks.
+          If it contains a double quotation mark and neither a single one
+          nor an ampersand, it is put between single ones instead.
+          Otherwise the double quotation marks and the ampersands in it
+          are written as references.</p>
+</li>
+<li class="listitem"><p class="para">In an attribute value, <code class="literal">&#60;</code> and
+          <code class="literal">&#62;</code> are written as they are.</p>
+</li>
+<li class="listitem"><p class="para">The data of a <code class="literal">formatting-instruction</code> is
+          not looked at.</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="transform-backend-escaping-indexterm-3" class="indexterm"></span>The third rule is right for SGML and wrong for XML, which does
+      not allow a <code class="literal">&#60;</code> in an attribute value. The
+      lines <code class="literal">angles</code> and <code class="literal">everything</code> of
+      the second result are not well-formed XML. The backend has always
+      done this; it is a thing to know. If the attribute values of your
+      result can contain a <code class="literal">&#60;</code>, the tag has to be
+      written by a <code class="literal">formatting-instruction</code>, with a
+      procedure of your own that replaces the character
+      (<a class="xref" href="generators.html">Chapter 31, “Writing a Generator”</a> has such procedures).</p>
+</section>
+<section id="transform-backend-lines" class="section">
+<h2 class="title"><span class="label">28.5. </span>Line ends</h2>
+<p class="para"><span id="transform-backend-lines-indexterm-1" class="indexterm"></span>The backend never adds a line end to content. Without
+      <code class="literal">-raw</code> it breaks its lines inside tags: after the
+      name of an element, after each attribute, and before the
+      <code class="literal">&#62;</code> of an end tag. With
+      <code class="literal">-raw</code>, and with <code class="literal">-html</code>, it
+      writes no line end of its own at all, save
+      the one after a document type declaration. In both cases the line
+      ends that are in the text of the document stay where they are, as
+      the one after <span class="quote">“Come”</span> does in the results above.</p>
+<p class="para">A result that is to be read by people needs line ends between
+      its elements, and the stylesheet has to make them, with a
+      <code class="literal">formatting-instruction</code> whose data is a line end.
+      The stylesheet <code class="filename">exercises.dsl</code> turns the memo
+      into HTML this way; <code class="literal">break</code> is the line end:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define newline "
+")
+
+(define (break)
+  (make formatting-instruction data: newline))
+
+(element memo
+  (sosofo-append
+    (make document-type
+      name: "html"
+      public-id: "-//W3C//DTD HTML 4.01//EN")
+    (make element gi: "html"
+      (break)
+      (make element gi: "body"
+        attributes: (list (list "class" (attribute-string "status")))
+        (break)
+        (process-children))
+      (break))
+    (break)))
+
+(element subject
+  (sosofo-append
+    (make element gi: "h1" (process-children))
+    (break)))
+
+(element p
+  (sosofo-append
+    (make element gi: "p"
+      attributes: (if (id)
+                      (list (list "id" (id)))
+                      '())
+      (process-children))
+    (break)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml-raw -d exercises.dsl xml.dcl memo.xml</kbd>
+&#60;!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN"&#62;
+&#60;html&#62;
+&#60;body class="draft"&#62;
+&#60;h1&#62;Fish &#38;#38; chips&#60;/h1&#62;
+&#60;p id="first"&#62;Friday is fish &#38;#38; chips day.&#60;br&#62;Come
+    &#60;strong&#62;early&#60;/strong&#62;: fewer than 5 &#38;#60; tables are free.&#60;/p&#62;
+&#60;p&#62;That is all.&#60;/p&#62;
+&#60;/body&#62;
+&#60;/html&#62;</pre>
+<p class="para">Whether a line end between two elements is harmless depends on
+      the document type of the result. Between the paragraphs of an HTML
+      page it is; inside a paragraph it would be a space. The stylesheet
+      knows which is which, and the backend cannot; that is the reason it
+      adds none.</p>
+<p class="para">The rule for <code class="literal">p</code> shows a small idiom: the list
+      of attributes is computed, and it is the empty list for a paragraph
+      without an ID.</p>
+<section id="transform-backend-html" class="section">
+<h3 class="title"><span class="label">28.5.1. </span>A line end at the edge of an element</h3>
+<p class="para"><span id="transform-backend-html-indexterm-1" class="indexterm"></span><span id="transform-backend-html-indexterm-2" class="indexterm"></span>One line end of the content is not written as it is. The
+        memo has its paragraphs on the lines of their start tags. Many
+        documents are written otherwise, like the harbour log
+        <code class="filename">log.xml</code>, whose first entry and whose
+        signals begin on a line of their own:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;log&#62;
+  &#60;title&#62;Harbour log&#60;/title&#62;
+  &#60;entry&#62;
+    The &#60;ship&#62;Mary Ann&#60;/ship&#62; came in at high water.
+  &#60;/entry&#62;
+  &#60;signals&#62;
+red    over white
+white  over red
+&#60;/signals&#62;
+  &#60;entry&#62;Fog until noon.&#60;/entry&#62;
+&#60;/log&#62;</code></pre>
+<p class="para">In an XML document the line end behind
+        <code class="literal">&#60;entry&#62;</code> is text of the entry like the
+        four spaces after it. The stylesheet
+        <code class="filename">web.dsl</code> makes a page of the log with a
+        rule for each element and the line ends of the last
+        example:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (block name)
+  (sosofo-append
+    (make element gi: name (process-children))
+    (break)))
+
+(element log
+  (sosofo-append
+    (make element gi: "body"
+      (break)
+      (process-children))
+    (break)))
+
+(element entry (block "p"))
+
+(element signals (block "pre"))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml-raw -d web.dsl xml.dcl log.xml</kbd>
+&#60;body&#62;
+&#60;h1&#62;Harbour log&#60;/h1&#62;
+&#60;p&#62;&#38;#13;    The &#60;i&#62;Mary Ann&#60;/i&#62; came in at high water.
+  &#60;/p&#62;
+&#60;pre&#62;&#38;#13;red    over white
+white  over red
+&#60;/pre&#62;
+&#60;p&#62;Fog until noon.&#60;/p&#62;
+&#60;/body&#62;</pre>
+<p class="para">The line end right behind a start tag has become
+        <code class="literal">&#38;#13;</code>, the reference to the character
+        that SGML calls the record end. The backend does the same with
+        a line end right before an end tag, which a string of the
+        stylesheet can put there. It is what an SGML parser needs: a
+        record end in one of these two places is no data to it, and a
+        line end written as it is would be lost to whoever parses the
+        result. A browser is no SGML parser. It keeps a line end in
+        both places and takes the reference for what it says, a
+        carriage return in the text of the page: one at the head of
+        every paragraph that the document began on a line of its
+        own. Nothing of it shows where white space collapses. It is
+        there all the same, in a <code class="literal">pre</code> and for a
+        program that reads the text of the page, searches it or
+        copies from it.</p>
+<p class="para"><code class="option">-t sgml-html</code> is for such a result. It is
+        <code class="option">-t sgml-raw</code> with this one difference, that a
+        line end in these two places is written as the line end it
+        is:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml-html -d web.dsl xml.dcl log.xml</kbd>
+&#60;body&#62;
+&#60;h1&#62;Harbour log&#60;/h1&#62;
+&#60;p&#62;
+    The &#60;i&#62;Mary Ann&#60;/i&#62; came in at high water.
+  &#60;/p&#62;
+&#60;pre&#62;
+red    over white
+white  over red
+&#60;/pre&#62;
+&#60;p&#62;Fog until noon.&#60;/p&#62;
+&#60;/body&#62;</pre>
+<p class="para">The paragraph begins with white space that HTML collapses,
+        and the <code class="literal">pre</code> with a line end that HTML drops
+        after that start tag, so that the signals begin with their
+        first line. Nothing else differs between the two results, and
+        what <code class="option">-t sgml</code> and
+        <code class="option">-t sgml-raw</code> write is what Jade wrote: a
+        stylesheet written for them writes the same bytes as ever. The
+        option is taken behind <code class="literal">xml</code> as well,
+        <code class="option">-t xml-html</code>, for a page written as XML. An
+        engine older than the option does not know it and says
+        nothing; it writes as <code class="option">-t sgml</code> does, and the
+        line ends inside the tags tell.</p>
+</section>
+</section>
+<section id="transform-backend-encoding" class="section">
+<h2 class="title"><span class="label">28.6. </span>Characters and encodings</h2>
+<p class="para"><span id="transform-backend-encoding-indexterm-1" class="indexterm"></span>Two encodings are in play: the one the document is read in and
+      the one the result is written in. Unless told otherwise, dazzle
+      takes a file as a sequence of single bytes. A document in UTF-8
+      that has only ASCII characters is read correctly that way, and that
+      is why nothing in this book has needed more. A document with
+      characters beyond ASCII is not. The file
+      <code class="filename">unicode.xml</code> holds a word of two characters, a
+      Chinese one and the euro sign, in UTF-8, where they take three bytes
+      each; the stylesheet <code class="filename">unicode.dsl</code> copies the
+      word and counts its characters:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element word
+  (make element
+    attributes: (list (list "characters"
+                            (number-&#62;string
+                              (string-length (data (current-node))))))
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t xml-raw -d unicode.dsl xml.dcl unicode.xml</kbd>
+dazzle:unicode.xml:5:10:E: non SGML character number 130
+&#60;word characters="6"&#62;中€&#60;/word&#62;</pre>
+<p class="para">Six characters, and a complaint about one of the bytes. The
+      bytes are written out as they came in, so the result may even look
+      right; but the engine has not seen the characters the document
+      has, and everything that counts, compares or converts them is
+      wrong.</p>
+<p class="para">The environment variable <span id="transform-backend-encoding-indexterm-2" class="indexterm"></span><code class="literal">SP_ENCODING</code> names
+      the encoding of the files the parser reads:</p>
+<pre class="screen">
+$ <kbd class="userinput">SP_ENCODING=utf-8 dazzle -t xml-raw -d unicode.dsl xml.dcl unicode.xml</kbd>
+&#60;word characters="2"&#62;中€&#60;/word&#62;</pre>
+<p class="para">Two characters. With the value <code class="literal">XML</code> in place
+      of <code class="literal">utf-8</code> the parser reads each file in the
+      encoding its XML declaration states, which is the right setting for
+      documents from several sources.</p>
+<p class="para"><span id="transform-backend-encoding-indexterm-3" class="indexterm"></span>The result is written in the encoding of
+      <code class="literal">SP_ENCODING</code> too, unless the option
+      <span id="transform-backend-encoding-indexterm-4" class="indexterm"></span><code class="option">-b</code> names another. A character the encoding of the
+      output does not have is written as a numeric reference:</p>
+<pre class="screen">
+$ <kbd class="userinput">SP_ENCODING=utf-8 dazzle -b iso-8859-1 -t xml-raw -d unicode.dsl xml.dcl unicode.xml</kbd>
+&#60;word characters="2"&#62;&#38;#20013;&#38;#8364;&#60;/word&#62;</pre>
+<p class="para">That is right for a document, and wrong for anything written
+      with <code class="literal">formatting-instruction</code> for a reader that
+      knows no such references. For generated program code, set
+      <code class="literal">SP_ENCODING=utf-8</code>, keep the model in UTF-8, and
+      leave <code class="option">-b</code> alone. The same goes for the stylesheet
+      itself: it is read in the same encoding as the document.</p>
+<p class="para"><span id="transform-backend-encoding-indexterm-5" class="indexterm"></span>The backend writes no XML declaration. Where the result needs
+      one, a <code class="literal">formatting-instruction</code> writes it, with a
+      line end behind it; a
+      <code class="literal">processing-instruction</code> would not do, since it is
+      not followed by one. From the stylesheet
+      <code class="filename">declaration.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element memo
+  (sosofo-append
+    (make formatting-instruction
+      data: (string-append
+              "&#38;#60;?xml version=\"1.0\" encoding=\"UTF-8\"?&#62;" newline))
+    (make element gi: "note"
+      (process-matching-children "subject"))
+    (make formatting-instruction data: newline)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">SP_ENCODING=utf-8 dazzle -t xml-raw -d declaration.dsl xml.dcl memo.xml</kbd>
+&#60;?xml version="1.0" encoding="UTF-8"?&#62;
+&#60;note&#62;Fish &#38;amp; chips&#60;/note&#62;</pre>
+<p class="para">The encoding the declaration names is your promise, and the
+      command has to keep it.</p>
+</section>
+<section id="transform-backend-limits" class="section">
+<h2 class="title"><span class="label">28.7. </span>What the backend does not do</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="transform-backend-limits-indexterm-1" class="indexterm"></span>It does not check the result. Nothing compares what is
+          written with a document type; an element that is not allowed
+          where it stands, an attribute given twice, a name that is no
+          name are written as the stylesheet made them. Validate a
+          result that matters by parsing it.</p>
+</li>
+<li class="listitem"><p class="para">It does not write well-formed XML from every attribute
+          value (<a class="xref" href="transform-backend.html#transform-backend-escaping">Section 28.4</a>).</p>
+</li>
+<li class="listitem"><p class="para">It writes no XML declaration and no line ends of yours
+          (<a class="xref" href="transform-backend.html#transform-backend-encoding">Section 28.6</a>,
+          <a class="xref" href="transform-backend.html#transform-backend-lines">Section 28.5</a>).</p>
+</li>
+<li class="listitem"><p class="para">It knows nothing of HTML beyond the line ends of
+          <code class="option">-t sgml-html</code>. The text of a
+          <code class="literal">script</code> or a <code class="literal">style</code> is
+          written with references like any other text; what must
+          arrive there as it is, is written by a
+          <code class="literal">formatting-instruction</code>.</p>
+</li>
+<li class="listitem"><p class="para"><span id="transform-backend-limits-indexterm-2" class="indexterm"></span>It does not declare namespaces. A prefixed name is a name
+          like any other to it, and the attribute that declares the
+          prefix is an attribute you write.</p>
+</li>
+<li class="listitem"><p class="para">An error in a rule does not stop it and does not change the
+          exit status of the program; the element concerned is processed
+          by the built-in rule and the run goes on.
+          <a class="xref" href="models.html">Chapter 30, “Models in XML”</a> takes this up where it matters, in
+          generators.<span id="transform-backend-limits-indexterm-3" class="indexterm"></span></p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="extending.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 27. Extending the Model</span></a><a rel="next" class="next" href="files.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 29. Writing Files</span></a></nav>
+</footer>
+</body>
+</html>

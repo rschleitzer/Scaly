@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 37. Extensions – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="reference.html" title="Part IV. Reference">
+<link rel="prev" href="conformance.html" title="Chapter 36. dazzle and the Standard">
+<link rel="next" href="language-server.html" title="Chapter 38. Writing Stylesheets in an Editor">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="reference.html">Part IV. Reference</a></li><li><span aria-current="page">Chapter 37. Extensions</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="conformance.html" title="Chapter 36. dazzle and the Standard"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.html" title="Part IV. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="language-server.html" title="Chapter 38. Writing Stylesheets in an Editor"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="extensions" class="chapter">
+<h1 class="title"><span class="label">Chapter 37. </span>Extensions</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="extensions.html#extensions-door"><span class="label">37.1. </span>Asking for an extension</a></li>
+<li class="section"><a href="extensions.html#extensions-procedures"><span class="label">37.2. </span>The external procedures</a></li>
+<li class="section"><a href="extensions.html#extensions-transformation"><span class="label">37.3. </span>The classes of the transformation backend</a></li>
+<li class="section"><a href="extensions.html#extensions-backends"><span class="label">37.4. </span>What individual backends add</a></li>
+<li class="section"><a href="extensions.html#extensions-own"><span class="label">37.5. </span>dazzle's own</a><ol>
+<li class="section"><a href="extensions.html#extensions-own-columns"><span class="label">37.5.1. </span>Columns, and the first page</a></li>
+<li class="section"><a href="extensions.html#extensions-own-type"><span class="label">37.5.2. </span>Letter spacing and line heights</a></li>
+<li class="section"><a href="extensions.html#extensions-own-squeeze"><span class="label">37.5.3. </span>Justified lines that give a little</a></li>
+<li class="section"><a href="extensions.html#extensions-own-hyphen"><span class="label">37.5.4. </span>When to break at a soft hyphen</a></li>
+<li class="section"><a href="extensions.html#extensions-own-once"><span class="label">37.5.5. </span>A page number said once</a></li>
+<li class="section"><a href="extensions.html#extensions-own-rows"><span class="label">37.5.6. </span>The height of a row</a></li>
+</ol>
+</li>
+<li class="section"><a href="extensions.html#extensions-footnotes"><span class="label">37.6. </span>Footnotes</a><ol>
+<li class="section"><a href="extensions.html#extensions-footnotes-class"><span class="label">37.6.1. </span>A note at the foot of the page</a></li>
+<li class="section"><a href="extensions.html#extensions-footnotes-parted"><span class="label">37.6.2. </span>A note that is too long for its page</a></li>
+<li class="section"><a href="extensions.html#extensions-footnotes-moved"><span class="label">37.6.3. </span>A line that has no room for its note</a></li>
+<li class="section"><a href="extensions.html#extensions-footnotes-separator"><span class="label">37.6.4. </span>The rule above the notes</a></li>
+<li class="section"><a href="extensions.html#extensions-footnotes-stay"><span class="label">37.6.5. </span>Where a note is not moved</a></li>
+<li class="section"><a href="extensions.html#extensions-footnotes-others"><span class="label">37.6.6. </span>The other backends, floats, and columns</a></li>
+<li class="section"><a href="extensions.html#extensions-footnotes-zone"><span class="label">37.6.7. </span>The footnote zone of the standard</a></li>
+<li class="section"><a href="extensions.html#extensions-footnotes-end"><span class="label">37.6.8. </span>Notes behind the text</a></li>
+</ol>
+</li>
+<li class="section"><a href="extensions.html#extensions-declarations"><span class="label">37.7. </span>Declarations for characters and languages</a></li>
+</ol>
+</nav>
+<p class="para"><span id="extensions-indexterm-1" class="indexterm"></span>The standard foresaw that an engine would have things of its own,
+    and gave them a door: a procedure, a flow object class or a
+    characteristic that is not the standard's has a public identifier, and
+    a stylesheet asks for it by that identifier. A stylesheet that does so
+    says in its first lines what it needs beyond the standard, and an
+    engine that does not have it can tell. This chapter lists what dazzle
+    has behind that door: what it took over from Jade and OpenJade, what
+    the individual backends add, and what is dazzle's own. It also says
+    what happens to an extension under a backend that lacks it, which is
+    where stylesheets written for several backends go wrong, and it has a
+    section on footnotes, which the standard leaves to an extension and
+    two backends set, each in its way.</p>
+<p class="para">The examples work on a leaflet of six paragraphs,
+    <code class="filename">quay.xml</code>:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;!DOCTYPE leaflet [
+  &#60;!ELEMENT leaflet (p+)&#62;
+  &#60;!ELEMENT p       (#PCDATA)&#62;
+]&#62;
+&#60;leaflet&#62;
+  &#60;p&#62;The harbour master keeps a list of every boat that lies at the quay overnight and of the hour it came in.&#60;/p&#62;
+  &#60;p&#62;A boat that leaves before six pays nothing for the night.&#60;/p&#62;
+  &#60;p&#62;The crane is worked by the yard and by nobody else.&#60;/p&#62;
+  &#60;p&#62;Water is taken at the green pump, fuel at the far end of the mole.&#60;/p&#62;
+  &#60;p&#62;Dogs are welcome on the quay and stay off the pontoons.&#60;/p&#62;
+  &#60;p&#62;The office is open from eight to noon on every day but Sunday.&#60;/p&#62;
+&#60;/leaflet&#62;</code></pre>
+<section id="extensions-door" class="section">
+<h2 class="title"><span class="label">37.1. </span>Asking for an extension</h2>
+<p class="para"><span id="extensions-door-indexterm-1" class="indexterm"></span><span id="extensions-door-indexterm-2" class="indexterm"></span><span id="extensions-door-indexterm-3" class="indexterm"></span><span id="extensions-door-indexterm-4" class="indexterm"></span><span id="extensions-door-indexterm-5" class="indexterm"></span>There are three forms, one for each kind of thing.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">(external-procedure
+          <var class="replaceable">public-identifier</var>)</code></dt>
+<dd class="listitem"><p class="para">gives the procedure of that identifier, to be bound to a
+            name with <code class="literal">define</code>; the name is the
+            stylesheet's to choose. For an identifier the engine does not
+            know it gives <code class="literal">#f</code>, without a message, so
+            that a stylesheet can ask and do without.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">(declare-flow-object-class
+          <var class="replaceable">name</var>
+          <var class="replaceable">public-identifier</var>)</code></dt>
+<dd class="listitem"><p class="para">makes <var class="replaceable">name</var> a class that
+            <code class="literal">make</code> takes.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">(declare-characteristic
+          <var class="replaceable">name</var>
+          <var class="replaceable">public-identifier</var>
+          <var class="replaceable">initial-value</var>)</code></dt>
+<dd class="listitem"><p class="para">makes <var class="replaceable">name</var> an inherited
+            characteristic, with the value it has where nothing sets
+            it.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="extensions-door-indexterm-6" class="indexterm"></span>The public identifiers of what the engine has begin with one of
+      five owners: <code class="literal">UNREGISTERED::James Clark</code> for what
+      Jade had, <code class="literal">UNREGISTERED::OpenJade</code> for what the
+      OpenJade Project added,
+      <code class="literal">UNREGISTERED::Sebastian Rahtz</code> and
+      <code class="literal">UNREGISTERED::ISOGEN</code> for the classes of the TeX
+      and of the MIF backend, and
+      <code class="literal">UNREGISTERED::Dazzle</code>. The procedures of the
+      standard have identifiers as well, beginning
+      <code class="literal">ISO/IEC 10179:1996//Procedure::</code>, and can be
+      fetched the same way, which is of use when a stylesheet has given
+      one of their names to something else.</p>
+<p class="para"><span id="extensions-door-indexterm-7" class="indexterm"></span>The two declarations never fail. A class or a characteristic
+      the engine has not, or has not under the backend of the run, is
+      declared all the same, and then means as little as it can: the
+      characteristic is accepted wherever it is written and does
+      nothing; the class takes any characteristic and makes nothing of
+      itself, only of its content. The stylesheet
+      <code class="filename">lacking.dsl</code> declares a class and a
+      characteristic nobody has, and the footnote that the TeX and the
+      PDF backend set, and is run under a backend that knows none of
+      the three:</p>
+<pre class="programlisting">
+<code class="language-dsssl">;; A class and a characteristic the engine has never heard of, and the
+;; footnote of the TeX backend.
+
+(declare-flow-object-class gadget
+  "UNREGISTERED::Nobody//Flow Object Class::gadget")
+
+(declare-flow-object-class page-footnote
+  "UNREGISTERED::Sebastian Rahtz//Flow Object Class::page-footnote")
+
+(declare-characteristic sparkle
+  "UNREGISTERED::Nobody//Characteristic::sparkle" 0)
+
+(element leaflet
+  (make simple-page-sequence
+    (process-matching-children "p")))
+
+(element p
+  (case (child-number)
+    ((1) (make paragraph
+           sparkle: 7
+           (make gadget
+             colour: 'red
+             (literal "[in a gadget] "))
+           (process-children)))
+    ((2) (make paragraph
+           (make page-footnote
+             (literal "[in a footnote] "))
+           (process-children)))
+    ((3) (make paragraph
+           (make gadget)))
+    (else (empty-sosofo))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -d lacking.dsl xml.dcl quay.xml</kbd></pre>
+<p class="para">No message. The flow object tree,
+      <code class="filename">quay.fot</code>:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;simple-page-sequence&#62;
+&#60;paragraph&#62;
+&#60;a name="0"/&#62;
+&#60;a name="1"/&#62;
+&#60;text&#62;[in a gadget] &#60;/text&#62;
+&#60;text&#62;The harbour master keeps a list of every boat that lies at the quay overnight and of the hour it came in.&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph&#62;
+&#60;a name="2"/&#62;
+&#60;text&#62;[in a footnote] &#60;/text&#62;
+&#60;text&#62;A boat that leaves before six pays nothing for the night.&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;paragraph&#62;
+&#60;a name="3"/&#62;
+&#60;text&#62;The crane is worked by the yard and by nobody else.&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;/simple-page-sequence&#62;</code></pre>
+<p class="para">The first two paragraphs show the rule: the words in the
+      gadget and in the footnote stand in their paragraphs as plain
+      text, and of <code class="literal">sparkle:</code> and
+      <code class="literal">colour:</code> there is no trace. The third paragraph
+      shows a trap. Its rule makes a gadget without content and never
+      processes the children of the paragraph, and yet the text of the
+      paragraph is there. By the standard, a <code class="literal">make</code>
+      without a content expression is one whose content is
+      <code class="literal">(process-children)</code>, and a class the backend
+      lacks is a class that takes content, whatever it was meant to
+      be. So a
+      class that takes none where it exists, such as the index entry of
+      the MIF backend, brings the text of the element in a second time
+      under every other backend, unless it is given an empty content:
+      <code class="literal">(make index-entry ... (empty-sosofo))</code>.</p>
+<p class="para"><span id="extensions-door-indexterm-8" class="indexterm"></span>For a stylesheet that serves several backends the consequence
+      is that it cannot rely on the engine to refuse anything. It has to
+      know which backend it runs under. Nothing in the language says so;
+      the custom is a variable for each backend that the command line
+      sets with <code class="option">-V</code>
+      (<a class="xref" href="organising.html#organising-command-line">Section 23.5</a>).</p>
+</section>
+<section id="extensions-procedures" class="section">
+<h2 class="title"><span class="label">37.2. </span>The external procedures</h2>
+<p class="para"><span id="extensions-procedures-indexterm-1" class="indexterm"></span>Eight procedures are had by a public identifier alone, with
+      <code class="literal">external-procedure</code>: five of James Clark's,
+      <span id="extensions-procedures-indexterm-2" class="indexterm"></span><code class="literal">debug</code>, <code class="literal">read-entity</code>,
+      <code class="literal">all-element-number</code>,
+      <code class="literal">if-first-page</code> and
+      <code class="literal">if-front-page</code>, and three of OpenJade's,
+      <code class="literal">sgml-parse</code>, <span id="extensions-procedures-indexterm-3" class="indexterm"></span><code class="literal">language</code> and
+      <span id="extensions-procedures-indexterm-4" class="indexterm"></span><code class="literal">expt</code>.
+      <a class="xref" href="appendix-procedures.html#appendix-procedures-external">Section A.4</a> has the table, with
+      the arguments of each and the section that uses it.</p>
+<p class="para">The identifier of each is the owner, written
+      <code class="literal">UNREGISTERED::James Clark</code> or
+      <code class="literal">UNREGISTERED::OpenJade</code>, then
+      <code class="literal">//Procedure::</code> and the name. The stylesheet
+      <code class="filename">procedures.dsl</code> fetches some of them, and two
+      things beside:</p>
+<div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
+  3 
+
+  5 
+
+
+
+
+ 10 
+
+
+
+
+ 15 
+
+
+
+
+ 20 
+
+
+
+
+ 25 
+
+
+
+
+ 30 
+
+
+
+
+</pre><pre class="programlisting">
+<code class="language-dsssl">(define debug
+  (external-procedure "UNREGISTERED::James Clark//Procedure::debug"))
+
+(define read-entity
+  (external-procedure "UNREGISTERED::James Clark//Procedure::read-entity"))
+
+(define all-element-number
+  (external-procedure
+    "UNREGISTERED::James Clark//Procedure::all-element-number"))
+
+(define language
+  (external-procedure "UNREGISTERED::OpenJade//Procedure::language"))
+
+;; A procedure of the standard, asked for by its public identifier.
+(define pair
+  (external-procedure "ISO/IEC 10179:1996//Procedure::cons"))
+
+;; A public identifier the engine does not know.
+(define missing
+  (external-procedure "UNREGISTERED::Nobody//Procedure::missing"))
+
+(define (show #!rest values)
+  (empty-sosofo))
+
+(element leaflet
+  (show (debug (read-entity "greeting.txt"))
+        (debug (all-element-number (current-node)))
+        (debug (map all-element-number
+                    (node-list-&#62;list (children (current-node)))))
+        (debug (pair 1 2))
+        (debug missing)
+        (debug (language 'en 'us))))</code></pre></div>
+<p class="para"><code class="literal">show</code> is a device for the page: a procedure
+      that takes any number of values and makes nothing, so that the
+      values can stand in a row and each be reported by
+      <code class="literal">debug</code> on its way in.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d procedures.dsl xml.dcl quay.xml</kbd>
+dazzle:procedures.dsl:28:8:I: debug ""Kept in a file of its own.
+""
+dazzle:procedures.dsl:29:8:I: debug "1"
+dazzle:procedures.dsl:30:8:I: debug "(2 3 4 5 6 7)"
+dazzle:procedures.dsl:32:8:I: debug "(1 . 2)"
+dazzle:procedures.dsl:33:8:I: debug "#f"
+dazzle:procedures.dsl:34:8:I: debug "#f"</pre>
+<p class="para">The file was read with its line end. The leaflet is element 1
+      of its document and its paragraphs are elements 2 to 7. The
+      standard's <code class="literal">cons</code>, fetched under another name,
+      works as ever. The identifier nobody knows gave
+      <code class="literal">#f</code>. And so did
+      <code class="literal">language</code>: the procedure is there, but it
+      answers with a language only where the engine can take one from
+      the system it runs on, and the engine this book was written with
+      took none. A stylesheet that needs capitals or an order of strings
+      defines its language itself
+      (<a class="xref" href="generators.html#generators-language">Section 31.3</a>).</p>
+<p class="para"><code class="literal">expt</code> needs a warning. The name is bound, in
+      every stylesheet and without any declaration, to the procedure of
+      the standard, which raises a number to a power. The external
+      procedure of the same name is another one, added so that a
+      <em class="emphasis">quantity</em> can be raised to a whole power and
+      keep its dimension. The stylesheet <code class="filename">expt.dsl</code>
+      fetches it under a name of its own and calls both:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define other-expt
+  (external-procedure "UNREGISTERED::OpenJade//Procedure::expt"))
+
+(element leaflet
+  (show (debug (expt 2 10))
+        (debug (expt 3 2))
+        (debug (other-expt 2pt 3))
+        (debug (other-expt 3 2))
+        (debug (other-expt 2 10))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d expt.dsl xml.dcl quay.xml</kbd>
+dazzle:expt.dsl:14:8:I: debug "1024"
+dazzle:expt.dsl:15:8:I: debug "9"
+dazzle:expt.dsl:16:8:I: debug "8pt3"
+dazzle:expt.dsl:17:8:I: debug "27"
+dazzle:expt.dsl:18:8:I: debug "4"</pre>
+<p class="para">The first three are right: 1024, 9, and a volume of eight
+      cubic points. The last two are not. Given two plain numbers, the
+      external procedure raises the first to its own power and does not
+      look at the second: 3 to the power of 3, 2 to the power of 2. It
+      did so in OpenJade, and dazzle, which follows the original also
+      where the original is wrong, does the same. Use the external
+      procedure for quantities, where it is right, and the standard's
+      for numbers.</p>
+</section>
+<section id="extensions-transformation" class="section">
+<h2 class="title"><span class="label">37.3. </span>The classes of the transformation backend</h2>
+<p class="para">Seven flow object classes make the transformation backend
+      what it is: <code class="literal">element</code>,
+      <code class="literal">empty-element</code>,
+      <code class="literal">processing-instruction</code>,
+      <code class="literal">document-type</code>, <code class="literal">entity</code>,
+      <code class="literal">entity-ref</code> and
+      <code class="literal">formatting-instruction</code>, all with identifiers
+      that begin
+      <code class="literal">UNREGISTERED::James Clark//Flow Object Class::</code>.
+      An eighth, <code class="literal">directory</code>, is dazzle's, with the
+      identifier
+      <code class="literal">UNREGISTERED::Dazzle//Flow Object Class::directory</code>;
+      it is the one addition that dazzle also made to the C++ engine it
+      was ported from. <a class="xref" href="transform-backend.html#transform-backend-classes">Section 28.2</a>
+      describes all eight and <a class="xref" href="files.html#files-directory">Section 29.4</a> the
+      last.</p>
+<p class="para">Under the other backends the seven are classes the backend
+      lacks, with what the first section said of those. One of them
+      deserves a word, <code class="literal">formatting-instruction</code>, whose
+      data is written into the output as it is. In Jade the TeX and the
+      HTML backend wrote it too, raw TeX and raw HTML in the middle of
+      what they made, and stylesheets for those backends use it. With
+      the engine this book was written with, only the transformation
+      backend writes it; under <code class="option">-t tex</code> and
+      <code class="option">-t html</code> it is accepted and nothing appears.</p>
+</section>
+<section id="extensions-backends" class="section">
+<h2 class="title"><span class="label">37.4. </span>What individual backends add</h2>
+<p class="para"><span id="extensions-backends-indexterm-1" class="indexterm"></span><span id="extensions-backends-indexterm-2" class="indexterm"></span><span id="extensions-backends-indexterm-3" class="indexterm"></span>The backends for print grew characteristics for what their
+      target could do and the standard's simple page sequence could not
+      say: sixteen of them, from <span id="extensions-backends-indexterm-4" class="indexterm"></span><code class="literal">heading-level:</code> and
+      the format of page numbers to columns, two-sided pages and the
+      lengths of formulas. They are inherited characteristics like any
+      other once they are declared.
+      <a class="xref" href="appendix-flow-objects.html#appendix-flow-objects-extensions">Section B.4</a> lists them with
+      the backends that know them; under any other backend they are
+      accepted and do nothing. All have identifiers beginning
+      <code class="literal">UNREGISTERED::James Clark//Characteristic::</code>,
+      but for the two for two-sided pages, which begin
+      <code class="literal">UNREGISTERED::OpenJade//Characteristic::</code>.</p>
+<p class="para">Three flow object classes belong to single backends:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="extensions-backends-indexterm-5" class="indexterm"></span><code class="literal">page-float</code>,
+          <code class="literal">page-footnote</code> (TeX; the second also
+          PDF)</dt>
+<dd class="listitem"><p class="para"><code class="literal">UNREGISTERED::Sebastian Rahtz//Flow Object
+            Class::page-float</code> and
+            <code class="literal">...::page-footnote</code>. Under the TeX
+            backend their content is handed to TeX as a float and as a
+            footnote, for TeX to place. The PDF backend sets the
+            footnote itself, at the foot of the page
+            (<a class="xref" href="extensions.html#extensions-footnotes">Section 37.6</a>), and lacks the
+            float.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="extensions-backends-indexterm-6" class="indexterm"></span><code class="literal">index-entry</code> (MIF)</dt>
+<dd class="listitem"><p class="para"><code class="literal">UNREGISTERED::ISOGEN//Flow Object
+            Class::index-entry</code>. It takes no content; its
+            characteristic <span id="extensions-backends-indexterm-7" class="indexterm"></span><code class="literal">components:</code> is a list of
+            strings, the entry and its subentries, and it becomes an
+            index marker.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The stylesheet <code class="filename">backend.dsl</code> declares most
+      of this and uses it:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element leaflet
+  (make simple-page-sequence
+    page-width: 120mm
+    page-height: 60mm
+    left-margin: 10mm
+    right-margin: 10mm
+    top-margin: 10mm
+    bottom-margin: 10mm
+    font-size: 9pt
+    line-spacing: 11pt
+    page-n-columns: 2
+    page-column-sep: 5mm
+    page-balance-columns?: #t
+    page-two-side?: #t
+    two-side-start-on-right?: #t
+    (make paragraph
+      heading-level: 1
+      font-weight: 'bold
+      (literal "At the quay"))
+    (process-children)))
+
+(element p
+  (case (child-number)
+    ((2) (make paragraph
+           (make index-entry
+             components: (list "boats" "leaving")
+             (empty-sosofo))
+           (process-children)))
+    ((3) (make page-float
+           (make paragraph
+             (process-children))))
+    (else (make paragraph
+            (process-children)))))</code></pre>
+<p class="para">Each backend that has a part of it shows it in its own
+      words. RTF has the number of columns and their distance, in
+      twentieths of a point, and the heading as a paragraph of the style
+      1:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t rtf -o backend.rtf -d backend.dsl xml.dcl quay.xml &#38;&#38; grep -o 'cols[x0-9]*' backend.rtf &#38;&#38; grep -o 's1.\{0,24\}At the quay' backend.rtf</kbd>
+cols2
+colsx283
+s1\sl-220 \b\fs18 At the quay</pre>
+<p class="para">TeX gets everything as definitions and the float as a pair of
+      macros. (The command takes the line ends out of the file, which
+      the backend puts in the oddest places, and picks the definitions
+      from the page sequence on.)</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t tex -o backend.tex -d backend.dsl xml.dcl quay.xml &#38;&#38; tr -d '%\n' &#60; backend.tex | grep -o '\\def\\[A-Za-z]*{[0-9a-z.\\@]*}\|\\PageFloat\|\\endPageFloat' | sed -n '/PageNColumns{2}/,$p' | grep 'Page\|TwoSide\|Heading'</kbd>
+\def\PageNColumns{2}
+\def\PageColumnSep{14.173\p@}
+\def\PageBalanceColumns{1}
+\def\PageTwoSide{1}
+\def\TwoSideStartOnRight{1}
+\def\HeadingLevel{1}
+\PageFloat
+\endPageFloat</pre>
+<p class="para">MIF has the index marker, its components joined by a colon,
+      and the columns as a property of the text frame:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t mif -o backend.mif -d backend.dsl xml.dcl quay.xml &#38;&#38; grep -A 3 '&#60;Marker' backend.mif &#38;&#38; grep -m 3 'TRNumColumns\|TRColumnGap\|TRColumnBalance' backend.mif</kbd>
+      &#60;Marker 
+        &#60;MType 2&#62;
+        &#60;MText `boats:leaving'&#62;
+      &#62;
+    &#60;TRNumColumns 2&#62;
+    &#60;TRColumnGap 14.173pt&#62;
+    &#60;TRColumnBalance Yes&#62;</pre>
+<p class="para">The PDF backend has the columns too, and the numbering of
+      pages (<a class="xref" href="pages.html#pages-numbers">Section 18.2</a>,
+      <a class="xref" href="pages.html#pages-columns">Section 18.4</a>). The script
+      <code class="filename">lines.sh</code> prints the text of
+      a page description line by line, each with the place where it
+      begins, in points from the left and from the top:</p>
+<pre class="programlisting">
+<code class="language-sh">#!/bin/sh
+# lines.sh FILE: the text of a page description line by line -- where a
+# line begins, in whole points from the left and from the top of the page,
+# and its words. Whatever else is drawn is named with its place.
+sed -E 's/\{"width":/[&#38;/g' "$1" | tr '[' '\n' | sed -E -n \
+  -e 's/.*\{"width":[0-9]+,"height":[0-9]+,"ops":$/page/p' \
+  -e 's/^"text",([0-9]+)[0-9]{3},([0-9]+)[0-9]{3},[0-9]+,[0-9]+,"[^"]*","([^"]*)".*/text \1 \2 \3/p' \
+  -e 's/^"(line|rect|link|image)",([0-9]+)[0-9]{3},([0-9]+)[0-9]{3}.*/\1 \2 \3/p' |
+awk '
+  function flush() { if (line != "") print line; line = ""; y = "" }
+  $1 != "text" { flush(); print; next }
+  $3 != y      { flush(); y = $3; line = sprintf("%4d %4d  %s", $2, $3, $4); next }
+               { line = line " " $4 }
+  END          { flush() }'</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o backend.json -d backend.dsl xml.dcl quay.xml &#38;&#38; sh lines.sh backend.json</kbd>
+page
+  28   37  At the quay
+  28   48  The harbour master keeps a list
+  28   59  of every boat that lies at the quay
+  28   70  overnight and of the hour it came
+  28   81  in.
+  28   92  A boat that leaves before six
+  28  103  pays nothing for the night.
+  28  114  The crane is worked by the yard
+  28  125  and by nobody else.
+ 177   37  Water is taken at the green
+ 177   48  pump, fuel at the far end of the
+ 177   59  mole.
+ 177   70  Dogs are welcome on the quay
+ 177   81  and stay off the pontoons.
+ 177   92  The office is open from eight to
+ 177  103  noon on every day but Sunday.</pre>
+<p class="para">The lines begin at 28 points and at 177: two columns with
+      the 5 millimetres between them that were asked for, and since the
+      sequence asks for balance too, the one page it has is divided so
+      that both end near each other. The heading is in the first
+      column. The floated paragraph stands where it was made, third,
+      and the index entry left no trace. The two characteristics for
+      two-sided pages are taken and change nothing; the level of the
+      heading shows nowhere on the page and makes an entry in the
+      outline of a PDF file (<a class="xref" href="numbering.html#numbering-outline">Section 21.7</a>).</p>
+</section>
+<section id="extensions-own" class="section">
+<h2 class="title"><span class="label">37.5. </span>dazzle's own</h2>
+<p class="para"><span id="extensions-own-indexterm-1" class="indexterm"></span><span id="extensions-own-indexterm-2" class="indexterm"></span><span id="ix.extensions-own.1" class="indexterm"></span>What dazzle adds to OpenJade is, first of all, a backend:
+      <code class="option">-t pdf</code> and <code class="option">-t canvas</code>
+      (<a class="xref" href="backends.html#backends-pdf">Section 35.4</a>), with the options
+      <code class="option">--origins</code>, <code class="option">--apart</code> and
+      <code class="option">--locations</code>
+      (<a class="xref" href="page-description.html">Chapter 24, “The Page Description”</a>), an option of the transformation
+      backend for what is read as HTML, <code class="option">-t sgml-html</code>
+      (<a class="xref" href="transform-backend.html#transform-backend-html">Section 28.5.1</a>), and the environment variables
+      <code class="literal">DAZZLE_FONTS</code>
+      (<a class="xref" href="fonts.html#fonts-directories">Section 19.2.1</a>) and
+      <code class="literal">DAZZLE_HYPHENATION</code>
+      (<a class="xref" href="paragraphs.html#paragraphs-hyphenation">Section 17.8</a>). Besides the flow object
+      class <code class="literal">directory</code> it adds
+      26 characteristics, all
+      of the PDF backend, all with identifiers beginning
+      <code class="literal">UNREGISTERED::Dazzle//Characteristic::</code>: for
+      columns and the margins of a first page, for the spacing of
+      letters and the height of lines, for justified lines and soft
+      hyphens, for the height of a table row, for the rule above
+      footnotes, for a page number that is said once, and for the
+      places at which a long name is broken
+      (<a class="xref" href="paragraphs.html#paragraphs-names">Section 17.9</a>). Several of them make the backend break and space lines
+      the way word processors do, for documents that have to come out
+      as they did there.
+      <a class="xref" href="appendix-flow-objects.html#appendix-flow-objects-extensions">Section B.4</a> lists them
+      all; the rest of this section shows the commoner ones at work,
+      each by the places of the lines on the page.</p>
+<section id="extensions-own-columns" class="section">
+<h3 class="title"><span class="label">37.5.1. </span>Columns, and the first page</h3>
+<p class="para"><span id="extensions-own-columns-indexterm-1" class="indexterm"></span>The standard's way to columns is a
+        <code class="literal">column-set-sequence</code> with a model
+        (<a class="xref" href="pages.html#pages-columns">Section 18.4</a>).
+        <span id="extensions-own-columns-indexterm-2" class="indexterm"></span><code class="literal">column-set:</code> is a shorter way for the common
+        case. It is put on a display group, and its value is a string of
+        numbers: the start of the first column, from the left edge of
+        the text, and its width; then for each further column the gap
+        before it and its width, all in points. From the stylesheet
+        <code class="filename">columns.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element leaflet
+  (make simple-page-sequence
+    page-width: 120mm
+    page-height: 60mm
+    left-margin: 10mm
+    right-margin: 10mm
+    top-margin: 10mm
+    bottom-margin: 10mm
+    first-page-top-margin: 25mm
+    font-size: 9pt
+    line-spacing: 11pt
+    (make paragraph
+      font-weight: 'bold
+      space-after: 4pt
+      (literal "At the quay"))
+    (make display-group
+      column-set: "0 135 13.46 135"
+      balance-columns?: #t
+      (process-children))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o columns.json -d columns.dsl xml.dcl quay.xml &#38;&#38; sh lines.sh columns.json</kbd>
+page
+  28   80  At the quay
+  28   95  The harbour master keeps a list
+  28  106  of every boat that lies at the quay
+  28  117  overnight and of the hour it came
+  28  128  in.
+ 176   95  A boat that leaves before six
+ 176  106  pays nothing for the night.
+ 176  121  The crane is worked by the yard
+ 176  132  and by nobody else.
+page
+  28   37  Water is taken at the green
+  28   48  pump, fuel at the far end of the
+  28   59  mole.
+ 176   37  Dogs are welcome on the quay
+ 176   48  and stay off the pontoons.
+ 176   63  The office is open from eight to
+ 176   74  noon on every day but Sunday.</pre>
+<p class="para"><span id="extensions-own-columns-indexterm-3" class="indexterm"></span>The heading stands 80 points from the top of the first page,
+        under a margin of 25 millimetres, where the second page begins
+        at 37, under one of 10:
+        <span id="extensions-own-columns-indexterm-4" class="indexterm"></span><code class="literal">first-page-top-margin:</code>. Below the heading the
+        paragraphs run in two columns of 135 points, the second
+        beginning 176 points from the left. The first page is filled
+        column by column; on the second, the last of the group, the
+        three paragraphs that are left are divided so that the columns
+        end near each other, three lines and four, which is the doing
+        of <span id="extensions-own-columns-indexterm-5" class="indexterm"></span><code class="literal">balance-columns?:</code>. As with the columns
+        of a page sequence, the balance does not part what stays
+        together: a heading in such a group that stays with the next
+        block is in one column with the beginning of it.</p>
+<p class="para">Where everything a page sequence holds is to run in columns
+        of one width, the three characteristics of the last section do
+        it with less (<a class="xref" href="pages.html#pages-columns">Section 18.4</a>). A
+        <code class="literal">column-set:</code> is for what they cannot say:
+        columns under a heading that goes across them, columns of
+        different widths, columns for a part of a page.</p>
+</section>
+<section id="extensions-own-type" class="section">
+<h3 class="title"><span class="label">37.5.2. </span>Letter spacing and line heights</h3>
+<p class="para"><span id="extensions-own-type-indexterm-1" class="indexterm"></span><span id="extensions-own-type-indexterm-2" class="indexterm"></span><span id="extensions-own-type-indexterm-3" class="indexterm"></span><span id="extensions-own-type-indexterm-4" class="indexterm"></span>From the stylesheet <code class="filename">type.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (three-lines text)
+  (sosofo-append
+    (literal text " one")
+    (make paragraph-break)
+    (literal text " two")
+    (make paragraph-break)
+    (literal text " three")))
+
+(element leaflet
+  (make simple-page-sequence
+    page-width: 120mm
+    page-height: 120mm
+    left-margin: 10mm
+    right-margin: 10mm
+    top-margin: 10mm
+    font-size: 9pt
+    line-spacing: 11pt
+    (make paragraph
+      space-after: 6pt
+      quadding: 'end
+      (literal "harbour wall")
+      (make paragraph-break)
+      (make sequence
+        letter-spacing: 1pt
+        (literal "harbour wall"))
+      (make paragraph-break)
+      (make sequence
+        letter-spacing: -0.3pt
+        (literal "harbour wall")))
+    (make paragraph
+      space-after: 6pt
+      (three-lines "plain"))
+    (make paragraph
+      space-after: 6pt
+      line-height-factor: 1500
+      (three-lines "by factor"))
+    (make paragraph
+      line-height-factor: 1000
+      (literal "a line")
+      (make paragraph-break)
+      (literal "a line with a ")
+      (make sequence
+        text-line-height: 24pt
+        text-descent: 8pt
+        (literal "tall run"))
+      (make paragraph-break)
+      (literal "a line"))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o type.json -d type.dsl xml.dcl quay.xml &#38;&#38; sh lines.sh type.json</kbd>
+page
+ 262   37  harbour wall
+ 250   48  harbour wall
+ 266   59  harbour wall
+  28   76  plain one
+  28   87  plain two
+  28   98  plain three
+  28  114  by factor one
+  28  130  by factor two
+  28  145  by factor three
+  28  167  a line
+  28  185  a line with a tall run
+  28  201  a line</pre>
+<p class="para"><span id="extensions-own-type-indexterm-5" class="indexterm"></span>The first paragraph is set against the right margin, so
+        that the widths of its lines can be read from where they begin:
+        the same two words are twelve points wider with a point of
+        letter spacing, twelve characters at a point each, and nearly
+        four points narrower with three tenths of a point taken off
+        each.</p>
+<p class="para"><span id="extensions-own-type-indexterm-6" class="indexterm"></span>The second paragraph has the line spacing of the page
+        sequence, 11 points from line to line. The third has
+        <code class="literal">line-height-factor: 1500</code>, and its lines are
+        about 15 and a half points apart: one and a half times the
+        height the font itself asks for at this size, which is a little
+        over 10 points. A word processor spaces lines in this way, by
+        the font and a factor, and <span id="extensions-own-type-indexterm-7" class="indexterm"></span><code class="literal">line-spacing:</code>
+        does not then decide. In the last paragraph a run asks for more
+        height than its font, 24 points with 8 of them below the
+        baseline, and its line takes the room: 18 points down to it and
+        16 on to the next.</p>
+</section>
+<section id="extensions-own-squeeze" class="section">
+<h3 class="title"><span class="label">37.5.3. </span>Justified lines that give a little</h3>
+<p class="para"><span id="extensions-own-squeeze-indexterm-1" class="indexterm"></span>A justified line is made as wide as the measure by widening
+        its spaces. <span id="extensions-own-squeeze-indexterm-2" class="indexterm"></span><code class="literal">justify-squeeze:</code> lets the engine
+        also take a word in that does not quite fit, and narrow the
+        spaces instead, by at most so many thousandths of a space each.
+        The stylesheet <code class="filename">squeeze.dsl</code> takes the amount
+        from the command line:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define squeeze 0)
+
+(element p
+  (make paragraph
+    quadding: 'justify
+    justify-squeeze: squeeze
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o loose.json -d squeeze.dsl xml.dcl quay.xml &#38;&#38; sh lines.sh loose.json</kbd>
+page
+  28   37  The harbour master keeps a list of every boat that lies at the
+  28   48  quay overnight and of the hour it came in.
+  28   59  A boat that leaves before six pays nothing for the night.
+  28   70  The crane is worked by the yard and by nobody else.
+  28   81  Water is taken at the green pump, fuel at the far end of the
+  28   92  mole.
+  28  103  Dogs are welcome on the quay and stay off the pontoons.
+  28  114  The office is open from eight to noon on every day but
+  28  125  Sunday.
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -V "(define squeeze 300)" -o tight.json -d squeeze.dsl xml.dcl quay.xml &#38;&#38; sh lines.sh tight.json</kbd>
+page
+  28   37  The harbour master keeps a list of every boat that lies at the
+  28   48  quay overnight and of the hour it came in.
+  28   59  A boat that leaves before six pays nothing for the night.
+  28   70  The crane is worked by the yard and by nobody else.
+  28   81  Water is taken at the green pump, fuel at the far end of the mole.
+  28   92  Dogs are welcome on the quay and stay off the pontoons.
+  28  103  The office is open from eight to noon on every day but Sunday.</pre>
+<p class="para">Without it, two paragraphs end in a line of one word,
+        <span class="quote">“mole.”</span> and <span class="quote">“Sunday.”</span>. Allowed to
+        narrow its spaces by three tenths, the engine takes both words
+        up into the line before, and the leaflet is two lines
+        shorter.</p>
+</section>
+<section id="extensions-own-hyphen" class="section">
+<h3 class="title"><span class="label">37.5.4. </span>When to break at a soft hyphen</h3>
+<p class="para"><span id="extensions-own-hyphen-indexterm-1" class="indexterm"></span>A line may end inside a word at a soft hyphen, or at a
+        place the patterns of its language allow
+        (<a class="xref" href="paragraphs.html#paragraphs-hyphenation">Section 17.8</a>), and by
+        default it does wherever that helps to fill the line.
+        <span id="extensions-own-hyphen-indexterm-2" class="indexterm"></span><code class="literal">hyphenation-zone:</code> makes it choosier: the
+        word is divided only if, undivided, it would leave more than
+        this much of the line empty. From the stylesheet
+        <code class="filename">hyphen.dsl</code>, which sets the same sentence
+        twice:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (text)
+  (literal "The harbour&#38;#173;master keeps a list of every boat that lies "
+           "at the quay over&#38;#173;night and of the hour it came in."))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o hyphen.json -d hyphen.dsl xml.dcl quay.xml &#38;&#38; sh lines.sh hyphen.json</kbd>
+page
+  28   37  The harbour master keeps a list of
+  28   48  every boat that lies at the quay over -
+  28   59  night and of the hour it came in.
+  28   76  The harbour master keeps a list of
+  28   87  every boat that lies at the quay
+  28   98  over night and of the hour it came in.</pre>
+<p class="para">(The filter shows the two halves of a word with a soft
+        hyphen as two words, also where the word is not divided, and the
+        hyphen of a division as a word of its own.) In the first
+        paragraph <span class="quote">“overnight”</span> is divided at the end of the
+        second line. In the second, with a zone of 40 points, it goes to
+        the third line whole: the room it leaves behind
+        <span class="quote">“quay”</span> is less than the zone.</p>
+</section>
+<section id="extensions-own-once" class="section">
+<h3 class="title"><span class="label">37.5.5. </span>A page number said once</h3>
+<p class="para"><span id="extensions-own-once-indexterm-1" class="indexterm"></span>The entry of an index names the pages of its term, and two
+        places of the term may lie on one page. A stylesheet cannot
+        leave the second number out, since it never learns what number
+        a page has: <code class="literal">current-node-page-number-sosofo</code>
+        is a sosofo, filled in when the pages are made
+        (<a class="xref" href="numbering.html#numbering-references">Section 21.4</a>).
+        <span id="extensions-own-once-indexterm-2" class="indexterm"></span><code class="literal">page-number-once?:</code> gives the task to the
+        engine. In a paragraph that has it, a page number that says
+        what the page number before it in that paragraph said is left
+        out, with everything that stands between the two.</p>
+<p class="para">The document <code class="filename">pilot.xml</code> is two pages
+        of sailing directions with marked places, and an index that
+        refers to them, to single ones and to a stretch from one to
+        another:</p>
+<pre class="programlisting">
+<code class="language-xml">  &#60;index&#62;
+    &#60;entry&#62;bell&#60;at to="bell.1"/&#62;&#60;at to="bell.2"/&#62;&#60;/entry&#62;
+    &#60;entry&#62;lights&#60;at to="light.1"/&#62;&#60;at to="light.2"/&#62;&#60;/entry&#62;
+    &#60;entry&#62;mole&#60;at to="mole.1"/&#62;&#60;at to="mole.2"/&#62;&#60;at to="mole.3"/&#62;&#60;/entry&#62;
+    &#60;entry&#62;rocks&#60;span from="rocks.1" to="rocks.2"/&#62;&#60;/entry&#62;
+  &#60;/index&#62;</code></pre>
+<p class="para">From <code class="filename">once.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(declare-characteristic page-number-once?
+  "UNREGISTERED::Dazzle//Characteristic::page-number-once?" #f)
+
+(element entry
+  (make paragraph
+    page-number-once?: (not every)
+    (process-children)))
+
+(define (page-of id)
+  (with-mode page
+    (process-node-list (element-with-id id))))
+
+(element at
+  (make sequence
+    (literal ", ")
+    (page-of (attribute-string "to"))))
+
+(element span
+  (make sequence
+    (literal ", ")
+    (page-of (attribute-string "from"))
+    (literal "-")
+    (page-of (attribute-string "to"))))
+
+(mode page
+  (element t (current-node-page-number-sosofo)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o once.json -d once.dsl xml.dcl pilot.xml &#38;&#38; sh lines.sh once.json | tail -n 6</kbd>
+page
+ 125  154  3
+  28   37  bell , 1 , 2
+  28   48  lights , 1 , 2
+  28   59  mole , 1 , 2
+  28   70  rocks , 1</pre>
+<p class="para">The index is the third page. (The filter prints the pieces
+        of a line with spaces between them.) The mole is marked twice
+        on the first page and once on the second, and its entry says 1
+        and 2; the rocks are marked from a place to another on the
+        same page, and the stretch is that page. With the variable
+        <code class="literal">every</code> defined the paragraphs do not ask
+        for it:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -V every -o every.json -d once.dsl xml.dcl pilot.xml &#38;&#38; sh lines.sh every.json | tail -n 4</kbd>
+  28   37  bell , 1 , 2
+  28   48  lights , 1 , 2
+  28   59  mole , 1 , 1 , 2
+  28   70  rocks , 1 - 1</pre>
+<p class="para">What is left out is the number and what the stylesheet set
+        between it and the number before: here the comma, or the dash
+        of the stretch. The characteristic does not
+        make a page number a value the stylesheet could compute with;
+        that remains out of reach
+        (<a class="xref" href="conformance.html#conformance-style">Section 36.7</a>).</p>
+</section>
+<section id="extensions-own-rows" class="section">
+<h3 class="title"><span class="label">37.5.6. </span>The height of a row</h3>
+<p class="para"><span id="extensions-own-rows-indexterm-1" class="indexterm"></span><span id="extensions-own-rows-indexterm-2" class="indexterm"></span><span id="extensions-own-rows-indexterm-3" class="indexterm"></span>A row of a table is as high as its highest cell. Two
+        characteristics on the row say otherwise. From
+        <code class="filename">rows.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element leaflet
+  (make simple-page-sequence
+    page-width: 120mm
+    page-height: 80mm
+    left-margin: 10mm
+    top-margin: 10mm
+    font-size: 9pt
+    line-spacing: 11pt
+    (make table
+      (make table-column width: 30mm)
+      (make table-column width: 30mm)
+      (make table-row
+        (cell "as high as") (cell "its text"))
+      (make table-row
+        min-row-height: 20pt
+        (cell "at least") (cell "20pt"))
+      (make table-row
+        row-height: 30pt
+        (cell "exactly") (cell "30pt"))
+      (make table-row
+        (cell "as high as") (cell "its text")))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o rows.json -d rows.dsl xml.dcl quay.xml &#38;&#38; sh lines.sh rows.json</kbd>
+page
+  28   37  as high as its text
+  28   48  at least 20pt
+  28   68  exactly 30pt
+  28   98  as high as its text</pre>
+<p class="para">The first row takes 11 points, the line spacing of its
+        text; the second 20, the third 30.</p>
+<p class="para">The remaining characteristics of the table are described
+        after the engine's sources and have no example here:
+        <code class="literal">first-page-bottom-margin:</code>, the two bounds of
+        the squeeze, the refinements of the hyphenation zone and
+        <code class="literal">grows-line?:</code>.<span id="extensions-own-rows-indexterm-4" class="indexterm"></span></p>
+</section>
+</section>
+<section id="extensions-footnotes" class="section">
+<h2 class="title"><span class="label">37.6. </span>Footnotes</h2>
+<p class="para"><span id="ix.extensions-footnotes.1" class="indexterm"></span>A footnote is a piece of text that is made in the middle of a
+      paragraph and set at the foot of the page the paragraph is on. The
+      standard has no flow object for it. The PDF backend sets footnotes
+      by an extension class it shares with the TeX backend,
+      <code class="literal">page-footnote</code>, and this section shows what it
+      does with one: where the notes stand, what becomes of a note that
+      is too long for its page and of a line that has no room for its
+      note, how the rule above the notes is set, and where a note stays
+      in the text after all.</p>
+<section id="extensions-footnotes-class" class="section">
+<h3 class="title"><span class="label">37.6.1. </span>A note at the foot of the page</h3>
+<p class="para">The document is a story of three paragraphs, two of them
+        with a note in the middle, <code class="filename">story.xml</code>:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;!DOCTYPE story [
+  &#60;!ELEMENT story (p+)&#62;
+  &#60;!ELEMENT p     (#PCDATA | note)*&#62;
+  &#60;!ELEMENT note  (#PCDATA)&#62;
+]&#62;
+&#60;story&#62;
+  &#60;p&#62;The ferry leaves at seven&#60;note&#62;At eight on Sundays.&#60;/note&#62; from the old pier.&#60;/p&#62;
+  &#60;p&#62;Tickets are sold on board.&#60;/p&#62;
+  &#60;p&#62;The crossing takes an hour&#60;note&#62;Longer against the tide.&#60;/note&#62; in fair weather.&#60;/p&#62;
+&#60;/story&#62;</code></pre>
+<p class="para">The stylesheet <code class="filename">footnote.dsl</code> makes a mark
+        where a note stands, and the note itself as a
+        <span id="extensions-footnotes-class-indexterm-1" class="indexterm"></span><code class="literal">page-footnote</code>. The class is declared by the
+        public identifier it has had since it was added to Jade's TeX
+        backend:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(declare-flow-object-class page-footnote
+  "UNREGISTERED::Sebastian Rahtz//Flow Object Class::page-footnote")
+
+(element note
+  (sosofo-append
+    (literal "*")
+    (make page-footnote
+      (make paragraph
+        font-size: 7pt
+        line-spacing: 9pt
+        (literal "* ")
+        (process-children)))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o footnote.json -d footnote.dsl xml.dcl story.xml &#38;&#38; sh lines.sh footnote.json</kbd>
+page
+  28   37  The ferry leaves at seven * from the old pier.
+  28   54  Tickets are sold on board.
+  28   71  The crossing takes an hour * in fair weather.
+line 28 158
+  28  170  * At eight on Sundays.
+  28  179  * Longer against the tide.</pre>
+<p class="para">The page is 74 millimetres high, some 210 points, with
+        margins of ten millimetres. The three paragraphs stand at its
+        top, each on one line, with an asterisk where a note was made
+        and the sentence going on behind it. At the foot of the page a
+        thin rule is drawn from the left margin, two inches long, and
+        under it stand the two notes in their small type, in the order
+        in which they are called, the last line of the second on the
+        last line the page has.</p>
+<p class="para">The foot is as wide as the body of the page. What the note
+        holds is styled, as content always is, by what it inherits from
+        the place it is made at: a note called in a paragraph that is
+        indented is indented by as much, and takes that paragraph's
+        font, unless its own paragraphs say otherwise. A rule for the
+        paragraphs of a note sets its size, its line spacing and its
+        indents itself.</p>
+<p class="para">The class makes the place for the note and nothing else. The
+        mark in the text and the mark before the note are the
+        stylesheet's: here an asterisk, written twice. A stylesheet that
+        numbers its notes computes the number in both places, as the
+        next example does.</p>
+<p class="para">A page without a note has no foot, and its text runs to
+        the bottom margin.</p>
+<p class="para"><span id="extensions-footnotes-class-indexterm-2" class="indexterm"></span>Stylesheets written for Jade's TeX backend make this class
+        already, and under this backend their footnotes now land where
+        TeX would have put them. The DocBook print stylesheets are of
+        that kind. As they come, they number a note where it is made
+        and collect the notes behind the text
+        (<a class="xref" href="extensions.html#extensions-footnotes-end">Section 37.6.8</a>); told with
+        <code class="option">-V tex-backend -V bop-footnotes</code> that the
+        backend is TeX's and that notes go to the bottom of the page,
+        they make a <code class="literal">page-footnote</code> for each, and the
+        PDF backend sets it at the foot.</p>
+</section>
+<section id="extensions-footnotes-parted" class="section">
+<h3 class="title"><span class="label">37.6.2. </span>A note that is too long for its page</h3>
+<p class="para"><span id="extensions-footnotes-parted-indexterm-1" class="indexterm"></span>The second document, <code class="filename">voyage.xml</code>, has a
+        title with a note, and a note of ten short paragraphs:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;voyage&#62;
+  &#60;title&#62;The crossing&#60;note&#62;&#60;np&#62;As told by the mate.&#60;/np&#62;&#60;/note&#62;&#60;/title&#62;
+  &#60;p&#62;The ferry leaves at seven from the old pier. Tickets are sold on
+    board, and nobody has ever been turned away for want of one.&#60;/p&#62;
+  &#60;p&#62;The crossing takes an hour in fair weather&#60;note&#62;
+      &#60;np&#62;Longer against the tide.&#60;/np&#62;
+      &#60;np&#62;In the winter of the great frost it took a day.&#60;/np&#62;
+      &#60;np&#62;The record the other way is forty minutes.&#60;/np&#62;
+      &#60;np&#62;That was with a following wind.&#60;/np&#62;
+      &#60;np&#62;Nobody has tried since.&#60;/np&#62;
+      &#60;np&#62;The engine was not the same afterwards.&#60;/np&#62;
+      &#60;np&#62;It was replaced in the spring.&#60;/np&#62;
+      &#60;np&#62;The new one is slower.&#60;/np&#62;
+      &#60;np&#62;The captain prefers it.&#60;/np&#62;
+      &#60;np&#62;The mate does not.&#60;/np&#62;
+    &#60;/note&#62; and the captain will say so to anyone who asks.&#60;/p&#62;
+  &#60;p&#62;On the far side a bus waits at the quay. It leaves when the driver
+    has finished his tea&#60;note&#62;&#60;np&#62;Which nobody hurries.&#60;/np&#62;&#60;/note&#62; and
+    not before.&#60;/p&#62;
+  &#60;p&#62;The last boat back is at six. Whoever misses it sleeps at the inn,
+    which has four rooms and a view of the water.&#60;/p&#62;
+&#60;/voyage&#62;</code></pre>
+<p class="para"><span id="extensions-footnotes-parted-indexterm-2" class="indexterm"></span>Its stylesheet, <code class="filename">voyage.dsl</code>, numbers
+        the notes through the document: the number raised where the
+        note is called, and again before the first paragraph of the
+        note. The rule for the paragraphs of a note says their weight
+        and their indent itself; the first note is called in a title
+        set in bold, and would be bold without it.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (number-of note)
+  (number-&#62;string (element-number note)))
+
+(element note
+  (sosofo-append
+    (make sequence
+      font-size: 6pt
+      position-point-shift: 3pt
+      (literal (number-of (current-node))))
+    (make page-footnote
+      (process-children))))
+
+(element np
+  (make paragraph
+    font-size: 7pt
+    line-spacing: 9pt
+    font-weight: 'medium
+    start-indent: 0pt
+    (if (= (child-number) 1)
+        (literal (number-of (parent)) " ")
+        (empty-sosofo))
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o voyage.json -d voyage.dsl xml.dcl voyage.xml &#38;&#38; sh lines.sh voyage.json</kbd>
+page
+  28   37  The crossing
+  84   34  1
+  28   54  The ferry leaves at seven from the old pier. Tickets are sold
+  28   65  on board, and nobody has ever been turned away for want
+  28   76  of one.
+  28   93  The crossing takes an hour in fair weather
+ 195   90  2
+ 201   93  and the captain
+  28  104  will say so to anyone who asks.
+line 28 122
+  28  134  1 As told by the mate.
+  28  143  2 Longer against the tide.
+  28  152  In the winter of the great frost it took a day.
+  28  161  The record the other way is forty minutes.
+  28  170  That was with a following wind.
+  28  179  Nobody has tried since.
+page
+  28   37  On the far side a bus waits at the quay. It leaves when the
+  28   48  driver has finished his tea
+ 130   45  3
+ 136   48  and not before.
+  28   65  The last boat back is at six. Whoever misses it sleeps at the
+  28   76  inn, which has four rooms and a view of the water.
+line 28 122
+  28  134  The engine was not the same afterwards.
+  28  143  It was replaced in the spring.
+  28  152  The new one is slower.
+  28  161  The captain prefers it.
+  28  170  The mate does not.
+  28  179  3 Which nobody hurries.</pre>
+<p class="para">The first page takes the text as far as the
+        second paragraph.<sup class="footnote-call"><a id="extensions-footnotes-parted-footnote-1-call" href="extensions.html#extensions-footnotes-parted-footnote-1" role="doc-noteref">1</a></sup> Below the rule stand note 1 and the first five
+        paragraphs of note 2, down to the last line of the page; more
+        would not fit under the text that calls them. The note is
+        parted where one of its paragraphs begins. Its other five
+        paragraphs stand at the foot of the second page, under a rule
+        again and before note 3, which is called on that page. A note
+        goes on in this way over as many pages as it takes.</p>
+<p class="para">The text of the second page ends well above its notes. The
+        engine takes the room for the notes from the page they stand
+        on, and fills what is left with text from the top.</p>
+</section>
+<section id="extensions-footnotes-moved" class="section">
+<h3 class="title"><span class="label">37.6.3. </span>A line that has no room for its note</h3>
+<p class="para"><span id="extensions-footnotes-moved-indexterm-1" class="indexterm"></span>A note begins on the page of the line that calls it. Where
+        that cannot be, because the line is the last the page can hold
+        and nothing is left below it, the line goes to the next page
+        and takes its note along. The document
+        <code class="filename">tight.xml</code> has a note in the paragraph that
+        would be the last on its first page. The last lines of the
+        result:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o tight.json -d voyage.dsl xml.dcl tight.xml &#38;&#38; sh lines.sh tight.json | tail -n 9</kbd>
+  28  143  at the buoy.
+  28  160  On the far side a bus waits at the quay.
+page
+  28   37  It leaves late
+  78   34  1
+  84   37  and comes back early.
+  28   54  The last boat back is at six.
+line 28 167
+  28  179  1 When the driver has finished his tea.</pre>
+<p class="para">The first page ends with <span class="quote">“On the far side a bus waits
+        at the quay.”</span> at 160 points, though it has room down to
+        181. The line with the note opens the second page, and the note
+        stands at that page's foot. The same document without the note
+        shows that the line was moved for the note's sake:</p>
+<pre class="screen">
+$ <kbd class="userinput">sed 's/&#60;note&#62;.*&#60;\/note&#62;//' tight.xml &#62; loose.xml &#38;&#38; DAZZLE_FONTS= dazzle -t canvas -o loose.json -d voyage.dsl xml.dcl loose.xml &#38;&#38; sh lines.sh loose.json | tail -n 4</kbd>
+  28  160  On the far side a bus waits at the quay.
+  28  177  It leaves late and comes back early.
+page
+  28   37  The last boat back is at six.</pre>
+<p class="para">A page of such a document can therefore end short, as a
+        page does before a heading that is kept with its paragraph.</p>
+</section>
+<section id="extensions-footnotes-separator" class="section">
+<h3 class="title"><span class="label">37.6.4. </span>The rule above the notes</h3>
+<p class="para"><span id="extensions-footnotes-separator-indexterm-1" class="indexterm"></span><span id="extensions-footnotes-separator-indexterm-2" class="indexterm"></span><span id="extensions-footnotes-separator-indexterm-3" class="indexterm"></span><span id="extensions-footnotes-separator-indexterm-4" class="indexterm"></span>Where nothing is said, the notes of a page are set off by a
+        rule two inches long and half a point thick, in the middle of
+        ten points of space. Three characteristics of this backend's own
+        say otherwise. They are declared like every characteristic of an
+        extension (<a class="xref" href="extensions.html#extensions-door">Section 37.1</a>), and since they
+        are inherited they can be set once, on the page sequence. From
+        the stylesheet <code class="filename">separator.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(declare-characteristic footnote-separator-length
+  "UNREGISTERED::Dazzle//Characteristic::footnote-separator-length" 144pt)
+
+(declare-characteristic footnote-separator-thickness
+  "UNREGISTERED::Dazzle//Characteristic::footnote-separator-thickness" 0.5pt)
+
+(declare-characteristic footnote-separator-space
+  "UNREGISTERED::Dazzle//Characteristic::footnote-separator-space" 10pt)
+
+(define rule-length 30mm)
+
+(element voyage
+  (make simple-page-sequence
+    footnote-separator-length: rule-length
+    footnote-separator-thickness: 2pt
+    footnote-separator-space: 20pt
+    ...</code></pre>
+<p class="para">The rule is an operation of the page description
+        (<a class="xref" href="page-description.html#page-description-ops">Section 24.2</a>), with its two ends and
+        its thickness in thousandths of a point:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o separator.json -d separator.dsl xml.dcl voyage.xml &#38;&#38; grep -o '\["line",[^]]*\]' separator.json</kbd>
+["line",28346,126417,113385,126417,2000,"#000000"]
+["line",28346,108417,113385,108417,2000,"#000000"]</pre>
+<p class="para">One rule on each page, from 28.3 points to 113.4, which is
+        thirty millimetres, and two points thick. With a length of
+        zero no rule is drawn, and the space alone sets the notes off.
+        Here the length is replaced from the command line
+        (<a class="xref" href="organising.html#organising-command-line">Section 23.5</a>), and the lines
+        around the place of the rule are shown:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -V '(define rule-length 0pt)' -o none.json -d separator.dsl xml.dcl voyage.xml &#38;&#38; sh lines.sh none.json | sed -n '9,13p'</kbd>
+ 201   93  and the captain
+  28  104  will say so to anyone who asks.
+  28  143  1 As told by the mate.
+  28  152  2 Longer against the tide.
+  28  161  In the winter of the great frost it took a day.</pre>
+<p class="para">What holds for a page is what the first note of that page
+        says. Notes in different parts of a document can so have
+        different rules, where the stylesheet sets the characteristics
+        on a group around each part.</p>
+</section>
+<section id="extensions-footnotes-stay" class="section">
+<h3 class="title"><span class="label">37.6.5. </span>Where a note is not moved</h3>
+<p class="para"><span id="extensions-footnotes-stay-indexterm-1" class="indexterm"></span>Three cases are worth knowing, since each could be taken
+        for a mistake.</p>
+<p class="para"><em class="emphasis">What every page repeats.</em> A title with a
+        note in it is often shown again at the head of the pages. The
+        stylesheet <code class="filename">head.dsl</code> does that, with the
+        title processed in a mode for the header:</p>
+<pre class="programlisting">
+<code class="language-dsssl">    header-margin: 4mm
+    left-header: (with-mode head
+                   (process-node-list
+                     (select-elements (children (current-node)) "title")))
+    (process-children)))
+
+;; The title again at the head of every page, small, with its note.
+(mode head
+  (element title
+    (make sequence
+      font-size: 7pt
+      (process-children))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o head.json -d head.dsl xml.dcl voyage.xml &#38;&#38; sh lines.sh head.json | grep -e page -e "The crossing$" -e "As told"</kbd>
+page
+  28   20  The crossing
+  28   37  The crossing
+  28  134  1 As told by the mate.
+page
+  28   20  The crossing</pre>
+<p class="para">The title stands at the head of both pages, small, at 20
+        points, and once in the text. Its note is at the foot of the
+        first page and nowhere else. A note made in a header, in a
+        footer, or in the head of a table that is set again on the
+        page the table goes on to is not called a second time: the
+        number is shown there, the note is not.</p>
+<p class="para"><em class="emphasis">A note in a note.</em> The document
+        <code class="filename">nested.xml</code> has a note inside a note:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;voyage&#62;
+  &#60;title&#62;The crossing&#60;/title&#62;
+  &#60;p&#62;The crossing takes an hour&#60;note&#62;&#60;np&#62;Longer against the
+    tide&#60;note&#62;&#60;np&#62;Which turns twice a day.&#60;/np&#62;&#60;/note&#62;, and longer still
+    in fog.&#60;/np&#62;&#60;/note&#62; in fair weather.&#60;/p&#62;
+&#60;/voyage&#62;</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o nested.json -d voyage.dsl xml.dcl nested.xml &#38;&#38; sh lines.sh nested.json</kbd>
+page
+  28   37  The crossing
+  28   54  The crossing takes an hour
+ 136   51  1
+ 142   54  in fair weather.
+line 28 149
+  28  161  1 Longer against the tide
+ 105  158  2
+  28  170  2 Which turns twice a day.
+  28  179  , and longer still in fog.</pre>
+<p class="para">Note 1 is at the foot of the page. Note 2, called inside
+        it, stands where it is called: as a paragraph in the middle of
+        note 1, whose sentence goes on below it. A stylesheet for
+        documents that nest notes should give the inner note another
+        form, in a mode.</p>
+<p class="para"><em class="emphasis">Areas that are not the body of the page.</em>
+        The foot belongs to the area the text of the page flows
+        through. A note called in content that goes into another region
+        of a page model (<a class="xref" href="pages.html#pages-ports">Section 18.3.1</a>) is set where it
+        is called. The stylesheet <code class="filename">port.dsl</code> sends
+        the title into a region of its own above the text:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define-page-model two-regions
+  (width 105mm)
+  (height 74mm)
+  (region
+    (x-origin 10mm) (y-origin 46mm)
+    (width 85mm) (height 18mm)
+    (flow heading))
+  (region
+    (x-origin 10mm) (y-origin 10mm)
+    (width 85mm) (height 32mm)))
+
+(element title
+  (make paragraph
+    label: 'heading
+    font-weight: 'bold
+    space-after: 6pt
+    (process-children)))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o port.json -d port.dsl xml.dcl voyage.xml &#38;&#38; sh lines.sh port.json | sed -n "1,13p"</kbd>
+page
+  28   37  The crossing
+  84   34  1
+  28   46  1 As told by the mate.
+  28   99  The ferry leaves at seven from the old pier. Tickets are sold
+  28  110  on board, and nobody has ever been turned away for want
+  28  121  of one.
+  28  138  The crossing takes an hour in fair weather
+ 195  135  2
+ 201  138  and the captain
+  28  149  will say so to anyone who asks.
+line 28 167
+  28  179  2 Longer against the tide.</pre>
+<p class="para">Note 1 stands directly under the title that calls it, in
+        the title's region and without a rule. Note 2, called in the
+        text, begins at the foot of the page.</p>
+<p class="para">The same holds inside an
+        <code class="literal">included-container-area</code>
+        (<a class="xref" href="pages.html#pages-areas">Section 18.5</a>). In
+        <code class="filename">area.dsl</code> every paragraph of the text is
+        set in such an area, 80 millimetres wide and 14 high:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element p
+  (make included-container-area
+    display?: #t
+    width: 80mm
+    height: 14mm
+    (make paragraph
+      space-after: 6pt
+      (process-children))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o area.json -d area.dsl xml.dcl voyage.xml &#38;&#38; sh lines.sh area.json | sed -n "1,13p"</kbd>
+page
+  28   37  The crossing
+  84   34  1
+  28   54  The ferry leaves at seven from the old pier. Tickets are
+  28   65  sold on board, and nobody has ever been turned away
+  28   76  for want of one.
+  28   94  The crossing takes an hour in fair weather
+ 195   91  2
+  28  103  2 Longer against the tide.
+  28  112  In the winter of the great frost it took a day.
+  28  121  The record the other way is forty minutes.
+line 28 167
+  28  179  1 As told by the mate.</pre>
+<p class="para">Note 2 follows its line inside the area, as a part of the
+        area's content. Note 1, called in the title outside the areas,
+        is alone at the foot of the page.</p>
+<p class="para">A note called in a list or in the cell of a table is not
+        such a case: its line is in the body of the page, and the note
+        goes to the foot of the page that line is on. In
+        <code class="filename">cell.dsl</code> every paragraph is the second
+        cell of a table row:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o cell.json -d cell.dsl xml.dcl voyage.xml &#38;&#38; sh lines.sh cell.json | sed -n "1,18p"</kbd>
+page
+  28   37  The crossing
+  84   34  1
+  28   54  1 The ferry leaves at seven from the old
+ 113   65  pier. Tickets are sold on board, and
+ 113   76  nobody has ever been turned away for
+ 113   87  want of one.
+  28   98  2 The crossing takes an hour in fair
+ 113  109  weather
+ 145  106  2
+ 151  109  and the captain will say so to
+ 113  120  anyone who asks.
+line 28 131
+  28  143  1 As told by the mate.
+  28  152  2 Longer against the tide.
+  28  161  In the winter of the great frost it took a day.
+  28  170  The record the other way is forty minutes.
+  28  179  That was with a following wind.</pre>
+</section>
+<section id="extensions-footnotes-others" class="section">
+<h3 class="title"><span class="label">37.6.6. </span>The other backends, floats, and columns</h3>
+<p class="para"><span id="extensions-footnotes-others-indexterm-1" class="indexterm"></span>Under the TeX backend a <span id="extensions-footnotes-others-indexterm-2" class="indexterm"></span><code class="literal">page-footnote</code> is
+        handed over, for TeX to put at the foot of the page:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t tex -o footnote.tex -d footnote.dsl xml.dcl story.xml &#38;&#38; tr -d '%\n' &#60; footnote.tex | grep -o 'seven.\{0,150\}'</kbd>
+seven\Node{\def\Element{2}}*\PageFootnote{}{\Par{\def\fSize{7\p@}\def\LineSpacing{9\p@}\def\LineSpacingFactor{0}}* At eight on Sundays.\endPar{}}\endNode{}</pre>
+<p class="para">Under every other backend but these two the class is one
+        the backend lacks, and by the rule of
+        <a class="xref" href="extensions.html#extensions-door">Section 37.1</a> its content is set where the
+        flow object stands. The flow object tree shows it, a paragraph
+        in the middle of a paragraph:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o footnote.fot -d footnote.dsl xml.dcl story.xml</kbd></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;paragraph space-after="6pt"&#62;
+&#60;a name="0"/&#62;
+&#60;a name="1"/&#62;
+&#60;text&#62;The ferry leaves at seven&#60;/text&#62;
+&#60;a name="2"/&#62;
+&#60;text&#62;*&#60;/text&#62;
+&#60;paragraph font-size="7pt" line-spacing="9pt"&#62;
+&#60;text&#62;* &#60;/text&#62;
+&#60;text&#62;At eight on Sundays.&#60;/text&#62;
+&#60;/paragraph&#62;
+&#60;text&#62; from the old pier.&#60;/text&#62;
+&#60;/paragraph&#62;</code></pre>
+<p class="para"><span id="extensions-footnotes-others-indexterm-3" class="indexterm"></span>The sister class of the TeX backend,
+        <span id="extensions-footnotes-others-indexterm-4" class="indexterm"></span><code class="literal">page-float</code>, for a figure that may move to
+        the top of a page, is not set by the PDF backend. It is a class
+        the backend lacks, and its content stays in place. The stylesheet
+        <code class="filename">float.dsl</code> is
+        <code class="filename">voyage.dsl</code> with the one class in place of
+        the other:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o float.json -d float.dsl xml.dcl nested.xml &#38;&#38; sh lines.sh float.json</kbd>
+page
+  28   37  The crossing
+  28   54  The crossing takes an hour
+ 136   51  1
+  28   63  1 Longer against the tide
+ 105   60  2
+  28   72  2 Which turns twice a day.
+  28   81  , and longer still in fog.
+  28   92  in fair weather.</pre>
+<p class="para">Nor has a column of a column set a foot of its own. Notes
+        called in columns stand across the body of the page, under
+        columns that end above them. The stylesheet
+        <code class="filename">in-columns.dsl</code> sets the paragraphs of the
+        story in two columns
+        (<a class="xref" href="pages.html#pages-columns">Section 18.4</a>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define-column-set-model two
+  (column-subset
+    (column (x-origin 0mm) (width 39mm))
+    (column (x-origin 46mm) (width 39mm))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o in-columns.json -d in-columns.dsl xml.dcl voyage.xml &#38;&#38; sh lines.sh in-columns.json | sed -n "1,21p"</kbd>
+page
+  28   37  The crossing
+  84   34  1
+  28   54  The ferry leaves at seven
+  28   65  from the old pier. Tickets
+  28   76  are sold on board, and
+  28   87  nobody has ever been
+  28   98  turned away for want of
+  28  109  one.
+  28  126  The crossing takes an hour
+  28  137  in fair weather
+  84  134  2
+  90  137  and the
+ 158   54  captain will say so to
+ 158   65  anyone who asks.
+ 158   82  On the far side a bus waits
+ 158   93  at the quay. It leaves when
+line 28 149
+  28  161  1 As told by the mate.
+  28  170  2 Longer against the tide.
+  28  179  In the winter of the great frost it took a day.</pre>
+<p class="para">The first column runs from 54 to 137 points and calls note
+        2 in its last line; the second begins at 158 points from the
+        left and ends at 93. The rule and the notes begin at the left
+        margin and are as wide as both columns together. The same is
+        true of columns made with <code class="literal">column-set:</code>
+        (<a class="xref" href="extensions.html#extensions-own-columns">Section 37.5.1</a>).</p>
+</section>
+<section id="extensions-footnotes-zone" class="section">
+<h3 class="title"><span class="label">37.6.7. </span>The footnote zone of the standard</h3>
+<p class="para"><span id="extensions-footnotes-zone-indexterm-1" class="indexterm"></span><span id="extensions-footnotes-zone-indexterm-2" class="indexterm"></span>The standard's own way to footnotes is another one. It has
+        columns with four zones, one of them for footnotes, and a
+        column set model says which labelled content flows into which
+        zone. The engine does not set it. The stylesheet
+        <code class="filename">zone.dsl</code> asks for it:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define-column-set-model with-notes
+  (column-subset
+    (flow ((#f body-text) (note footnote)))
+    (column (x-origin 0mm) (width 85mm))))
+
+(element note
+  (sosofo-append
+    (literal "*")
+    (make paragraph
+      label: 'note
+      font-size: 7pt
+      line-spacing: 9pt
+      (literal "* ")
+      (process-children))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o zone.json -d zone.dsl xml.dcl story.xml; echo "status $?"</kbd>
+dazzle:zone.dsl:8:5:E: not supported in the page model: "(flow ((#f body-text) (note footnote))) in column-subset, only (flow ((#f body-text)))"
+dazzle:zone.dsl:22:24:E: reference to undefined variable "with-notes"
+dazzle:zone.dsl:34:14:E: no port for label "note"
+dazzle:zone.dsl:34:14:E: no port for label "note"
+dazzle:E: a column-set-sequence without a column-set-model
+status 1</pre>
+<p class="para">The first message is the answer: of the flow map of a column
+        set the engine takes the one entry that sends everything into
+        the body of the columns. The others follow from it, since the
+        model was not defined. This way fails aloud, and
+        <code class="literal">page-footnote</code> is the way that works.</p>
+</section>
+<section id="extensions-footnotes-end" class="section">
+<h3 class="title"><span class="label">37.6.8. </span>Notes behind the text</h3>
+<p class="para"><span id="extensions-footnotes-end-indexterm-1" class="indexterm"></span>Notes need not go to the foot of the page. They can be
+        collected: numbered where they are made, and set once more, all
+        of them, behind the text they belong to. No extension is needed
+        for it, only a mode (<a class="xref" href="modes.html">Chapter 11, “Modes”</a>), and it works
+        under every backend. From the stylesheet
+        <code class="filename">endnotes.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (number-of note)
+  (number-&#62;string (element-number note)))
+
+(element note
+  (make sequence
+    font-size: 6pt
+    position-point-shift: 3pt
+    (literal (number-of (current-node)))))
+
+(mode notes
+  (element note
+    (make paragraph
+      font-size: 7pt
+      line-spacing: 9pt
+      (literal (number-of (current-node)) " ")
+      (process-children))))</code></pre>
+<p class="para">The rule for the story processes its children, makes a
+        short rule, and then processes all notes below it in the mode
+        <code class="literal">notes</code>.</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o endnotes.json -d endnotes.dsl xml.dcl story.xml &#38;&#38; sh lines.sh endnotes.json</kbd>
+page
+  28   37  The ferry leaves at seven
+ 129   34  1
+ 135   37  from the old pier.
+  28   54  Tickets are sold on board.
+  28   71  The crossing takes an hour
+ 136   68  2
+ 142   71  in fair weather.
+line 28 79
+  28   91  1 At eight on Sundays.
+  28  100  2 Longer against the tide.</pre>
+<p class="para">The numbers stand raised in their lines, three points above
+        the baseline, the sentences are not interrupted, and under a
+        short rule the two notes follow with their numbers. For a book
+        the same is done chapter by chapter. It is what a reader of
+        scholarly books knows as endnotes: a note is on the page where
+        the text ends, not on the page of its mark.<span id="extensions-footnotes-end-indexterm-2" class="indexterm"></span></p>
+</section>
+</section>
+<section id="extensions-declarations" class="section">
+<h2 class="title"><span class="label">37.7. </span>Declarations for characters and languages</h2>
+<p class="para"><span id="extensions-declarations-indexterm-1" class="indexterm"></span>Two families of declarations are the standard's own and are
+      named here because few engines have them, and because the
+      tutorial met their absence: without a declared language the
+      procedures for capitals and for the order of strings refuse to
+      work.</p>
+<p class="para"><code class="literal">define-language</code> and
+      <code class="literal">declare-default-language</code> make a language and
+      make it the one that is used;
+      <a class="xref" href="generators.html#generators-language">Section 31.3</a> and
+      <a class="xref" href="generators.html#generators-sorted">Section 31.12</a> show both clauses of a
+      language at work.</p>
+<p class="para"><span id="extensions-declarations-indexterm-2" class="indexterm"></span><span id="extensions-declarations-indexterm-3" class="indexterm"></span><code class="literal">declare-char-property</code> gives every character
+      a property of the stylesheet's own with a value for all, and
+      <span id="extensions-declarations-indexterm-4" class="indexterm"></span><code class="literal">add-char-properties</code> gives some characters
+      another value. <span id="extensions-declarations-indexterm-5" class="indexterm"></span><code class="literal">char-property</code> asks. The
+      stylesheet <code class="filename">properties.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(declare-char-property vowel? #f)
+
+(add-char-properties vowel?: #t
+  #\a #\e #\i #\o #\u)
+
+(element leaflet
+  (show (debug (char-property 'vowel? #\a))
+        (debug (char-property 'vowel? #\q))
+        (debug (map (lambda (c) (char-property 'vowel? c))
+                    (string-&#62;list "quay")))
+        (debug (char-property 'space? #\space))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d properties.dsl xml.dcl quay.xml</kbd>
+dazzle:properties.dsl:17:8:I: debug "#t"
+dazzle:properties.dsl:18:8:I: debug "#f"
+dazzle:properties.dsl:19:8:I: debug "(#f #t #t #f)"
+dazzle:properties.dsl:21:8:I: debug "#t"</pre>
+<p class="para">The last line asks for a property the engine defines itself,
+      <code class="literal">space?</code>. A property nobody declared is an error,
+      <span class="quote">“unknown character property”</span>.</p>
+<p class="para">One more set of additions is not asked for by a public
+      identifier but by an option of the command line:
+      <code class="option">-2</code> switches on what OpenJade called its
+      experimental extensions, among them assignment,
+      <code class="literal">begin</code>, further qualifiers in the patterns of
+      rules, and macros for flow objects.
+      <a class="xref" href="conformance.html">Chapter 36, “dazzle and the Standard”</a> says which forms need the
+      option.</p>
+</section>
+</section>
+<section class="footnotes" role="doc-endnotes" aria-label="Notes">
+<ol>
+<li id="extensions-footnotes-parted-footnote-1" class="footnote" value="1"><p class="para">The raised numbers have a baseline of their own, and the filter shows them, and what follows them in the line, as lines of their own.</p>
+<a class="footnote-back" href="#extensions-footnotes-parted-footnote-1-call" role="doc-backlink" aria-label="Back to the text">↩</a></li>
+</ol>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="conformance.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 36. dazzle and the Standard</span></a><a rel="next" class="next" href="language-server.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 38. Writing Stylesheets in an Editor</span></a></nav>
+</footer>
+</body>
+</html>

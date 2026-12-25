@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4. Marks and Elements in a Line – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-editing.html" title="Part I. Editing on the Page">
+<link rel="prev" href="caret.html" title="Chapter 3. The Caret, Typing and Selecting">
+<link rel="next" href="elements.html" title="Chapter 5. The Path, the Cards and the Catalogue">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-editing.html">Part I. Editing on the Page</a></li><li><span aria-current="page">Chapter 4. Marks and Elements in a Line</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="caret.html" title="Chapter 3. The Caret, Typing and Selecting"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="elements.html" title="Chapter 5. The Path, the Cards and the Catalogue"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="inline" class="chapter">
+<h1 class="title"><span class="label">Chapter 4. </span>Marks and Elements in a Line</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="inline.html#inline-row"><span class="label">4.1. </span>The First Row of the Bar</a></li>
+<li class="section"><a href="inline.html#inline-selection"><span class="label">4.2. </span>With a Selection</a></li>
+<li class="section"><a href="inline.html#inline-empty"><span class="label">4.3. </span>Without a Selection: The Element That Waits</a></li>
+<li class="section"><a href="inline.html#inline-part"><span class="label">4.4. </span>Switching Off in the Middle</a></li>
+<li class="section"><a href="inline.html#inline-keys"><span class="label">4.5. </span>Bold and Italic by Key</a></li>
+<li class="section"><a href="inline.html#inline-field"><span class="label">4.6. </span>Any Other Element</a></li>
+<li class="section"><a href="inline.html#inline-attributes"><span class="label">4.7. </span>Elements That Need an Attribute</a><ol>
+<li class="section"><a href="inline.html#inline-unset"><span class="label">4.7.1. </span>When the Stylesheet Objects</a></li>
+</ol>
+</li>
+<li class="section"><a href="inline.html#inline-not"><span class="label">4.8. </span>What the First Row Does Not Do</a></li>
+</ol>
+</nav>
+<p class="para">Technical writing lives on the small elements in a line of text:
+    a file name, a command, a term where it is introduced, a stressed
+    word. This chapter is about the first row of the bar, which lays
+    such elements over text and takes them away again, with and without
+    a selection.</p>
+<section id="inline-row" class="section">
+<h2 class="title"><span class="label">4.1. </span>The First Row of the Bar</h2>
+<p class="para"><span id="inline-row-indexterm-1" class="indexterm"></span><span id="inline-row-indexterm-2" class="indexterm"></span>From left to right the row holds four kinds of things.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Icons</dt>
+<dd class="listitem"><p class="para"><span id="inline-row-indexterm-3" class="indexterm"></span>A heavy B, a slanted I, an x with a small 2 below it, an x
+            with a small 2 above it, and two angle brackets: bold, italic,
+            subscript, superscript and code. These are the elements for
+            which everybody knows a picture. Which element each of them
+            stands for is said by the document type; for DocBook they are
+            <code class="code">emphasis</code> with the role <code class="code">strong</code>,
+            <code class="code">emphasis</code>, <code class="code">subscript</code>,
+            <code class="code">superscript</code> and <code class="code">code</code>. Rest the
+            pointer on an icon to read its name, its element, and a line
+            on when to use it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A button for every element the document uses in text</dt>
+<dd class="listitem"><p class="para">DocBook allows about eighty elements with text inside a
+            paragraph. No bar can show them all, and no author uses them
+            all. So the buttons are the elements <em class="emphasis">this
+            document</em> already uses in its text, each by the name
+            its declaration gives it (<span class="guibutton">literal</span>,
+            <span class="guibutton">filename</span>,
+            <span class="guibutton">command</span>), the one used most often
+            first. A large reference manual may come to twenty of them,
+            many a book to fewer than ten.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The field <span class="guilabel">element …</span></dt>
+<dd class="listitem"><p class="para">Any other element, by its name (<a class="xref" href="inline.html#inline-field">Section 4.6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The list <span class="guilabel">xref →</span></dt>
+<dd class="listitem"><p class="para">A reference to another part of the document (<a class="xref" href="links.html#links-xref">Section 8.2</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The buttons follow the caret. After every command the editor
+      asks the document type what the document takes where the caret now
+      stands, and shows it:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">a button is shown <em class="emphasis">pressed</em> where the
+          caret, or the whole selection, is in its element;</p>
+</li>
+<li class="listitem"><p class="para">a button is <em class="emphasis">greyed</em> and cannot be
+          pressed where the document does not take its element. Between
+          two paragraphs all of them are grey, because no text stands
+          there.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="inline-selection" class="section">
+<h2 class="title"><span class="label">4.2. </span>With a Selection</h2>
+<p class="para"><span id="inline-selection-indexterm-1" class="indexterm"></span>Select a word and press <span class="guibutton">filename</span>. The
+      word is now a <code class="code">filename</code>, the page shows it as the
+      stylesheet sets file names, and the button is pressed. Press it
+      again and the element is gone; the word stays.</p>
+<p class="para">A selection may be larger than one word, and the editor does
+      what is needed to keep the document well formed and valid:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A selection that runs through several elements is covered
+          in as many pieces as those elements make. Select from the middle
+          of one paragraph to the middle of the next and press the italic
+          icon: each paragraph gets an <code class="code">emphasis</code> of its
+          own.</p>
+</li>
+<li class="listitem"><p class="para">Taking an element away from a part of its text splits it.
+          Select the middle word of a three-word <code class="code">emphasis</code>,
+          press the italic icon, and two emphases remain, one before the
+          word and one behind it.</p>
+</li>
+<li class="listitem"><p class="para">An element is laid inside another where the document type
+          allows that: a <code class="code">replaceable</code> in a
+          <code class="code">userinput</code>, a <code class="code">code</code> in an
+          <code class="code">emphasis</code>.</p>
+</li>
+</ul>
+</div>
+<p class="para">A button that carries the name of an element means that element
+      whatever its attributes. An element that has an icon, as
+      <code class="code">emphasis</code> has, gets no second button by its
+      name.</p>
+</section>
+<section id="inline-empty" class="section">
+<h2 class="title"><span class="label">4.3. </span>Without a Selection: The Element That Waits</h2>
+<p class="para"><span id="inline-empty-indexterm-1" class="indexterm"></span><span id="inline-empty-indexterm-2" class="indexterm"></span>You are typing a sentence and the next word is a command. Press
+      <span class="guibutton">command</span> with nothing selected. Three things
+      happen at once:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">An empty <code class="code">command</code> element comes into the
+          document at the caret, and the caret stands in it. The path
+          shows <samp class="computeroutput">… › para ›
+          command</samp>.</p>
+</li>
+<li class="listitem"><p class="para"><span id="inline-empty-indexterm-3" class="indexterm"></span>The caret takes the shape of the text that element will
+          have, before a single character is typed: its height and its
+          place on the line, slanted for an emphasis, small and low for a
+          subscript.</p>
+</li>
+<li class="listitem"><p class="para">The button is pressed.</p>
+</li>
+</ol>
+</div>
+<p class="para">Now type the command. When you are done, press
+      <kbd class="keycap">Right</kbd> once. The caret steps over the end of the
+      element, back into the paragraph, and you go on with the
+      sentence.</p>
+<p class="para">The whole of it, the element and what you typed into it, is one
+      thing to undo.</p>
+<p class="para">An empty element that was not used does not stay. If you press
+      the button and then change your mind, the element goes away again as
+      if it had never come, with nothing left to undo: when you press the
+      button a second time, when you move the caret elsewhere, when you do
+      anything else to the document, and before the document is saved. You
+      cannot litter a document with empty elements this way.</p>
+<p class="para">Pressed right behind text that already is in such an element,
+      or right before it, the button lays no second element beside the
+      first: the caret goes into the one that is there, and what you type
+      continues it.</p>
+</section>
+<section id="inline-part" class="section">
+<h2 class="title"><span class="label">4.4. </span>Switching Off in the Middle</h2>
+<p class="para"><span id="inline-part-indexterm-1" class="indexterm"></span>The button works the other way too. Put the caret into the
+      middle of a text that is a <code class="code">command</code>, with nothing
+      selected, and press <span class="guibutton">command</span>. The element is
+      <em class="emphasis">parted</em> at the caret: it becomes two, one before
+      the caret and one behind it, and the caret stands between them, in
+      the paragraph. Caret, button and path show at once how what you type
+      next will be set, because the place it will stand in is there:</p>
+<pre class="programlisting">
+<code>&#60;emphasis role="strong"&#62;refer&#60;/emphasis&#62;X&#60;emphasis role="strong"&#62;ence&#60;/emphasis&#62;</code></pre>
+<p class="para">Here the bold icon was switched off in the middle of a bold
+      word and an X typed. The X and the parting are one thing to
+      undo.</p>
+<p class="para">A parting that is not used does not stay either. Move the caret
+      away without typing, press the button again, or undo, and the two
+      halves are one element again, with nothing left to undo. Several
+      buttons pressed one after the other make one place: a mark switched
+      on and off again leaves the document as it was.</p>
+<p class="para">At the <em class="emphasis">end</em> of an element's text nothing is
+      parted. Switching the mark off there simply takes the caret out of
+      the element, behind it.</p>
+</section>
+<section id="inline-keys" class="section">
+<h2 class="title"><span class="label">4.5. </span>Bold and Italic by Key</h2>
+<p class="para"><span id="inline-keys-indexterm-1" class="indexterm"></span><span id="inline-keys-indexterm-2" class="indexterm"></span><kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">B</kbd> and
+      <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">I</kbd>
+      (<kbd class="keycap">Command</kbd> on a Mac) do what the bold and the italic
+      icon do, with a selection and without one. With nothing selected the
+      caret becomes heavier or slanted at once, and what you type is bold
+      or italic.</p>
+<p class="para">What <span class="quote">“bold”</span> means is the document type's affair.
+      DocBook has no element for it; it has</p>
+<pre class="programlisting">
+<code>&#60;emphasis role="strong"&#62;must not&#60;/emphasis&#62;</code></pre>
+<p class="para">and that is what the bold icon and
+      <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">B</kbd> write. A text that is
+      already marked <code class="code">role="bold"</code> counts as bold too.</p>
+<p class="para">Bold and italic are the same element in DocBook, told apart by
+      one attribute, and a text can be both: then one
+      <code class="code">emphasis</code> lies in the other, the one without the role
+      outside, whichever you pressed first.</p>
+<pre class="programlisting">
+<code>&#60;emphasis&#62;&#60;emphasis role="strong"&#62;reference&#60;/emphasis&#62;&#60;/emphasis&#62;</code></pre>
+<p class="para">Each of the two is switched on and off by itself, with its key
+      or its icon, with a selection and without one. In text that is both
+      the caret is slanted and heavy; switch bold off in the middle of
+      such a word and the caret stays slanted, in the italic emphasis
+      around the two bold halves. Text copied from here to another
+      program goes out as bold and italic, and comes in as both.</p>
+</section>
+<section id="inline-field" class="section">
+<h2 class="title"><span class="label">4.6. </span>Any Other Element</h2>
+<p class="para"><span id="inline-field-indexterm-1" class="indexterm"></span>The first time you need an element the document has not used
+      yet, there is no button for it. Click into the field
+      <span class="guilabel">element …</span> and begin to type its name. A list
+      under the field shows the elements that the document takes with
+      text at the caret and that have no button, narrowed as you type;
+      where the document type has a line of advice for an element, the
+      list shows it beside the name.</p>
+<p class="para">Press <kbd class="keycap">Enter</kbd> to take the element whose name you
+      typed, or the first one that begins with what you typed; or click a
+      name in the list. The element is laid over the selection, or comes
+      in empty at the caret, exactly as if you had pressed a button. From
+      then on it is an element the document uses, and it has its button.
+      <kbd class="keycap">Escape</kbd> leaves the field without taking
+      anything. If the field turns red, no element of that name can stand
+      at the caret.</p>
+<p class="para">The field cannot be used where no element with text can stand,
+      for example between two paragraphs.</p>
+</section>
+<section id="inline-attributes" class="section">
+<h2 class="title"><span class="label">4.7. </span>Elements That Need an Attribute</h2>
+<p class="para">What an element is besides its name are its attributes. They
+      are set in the card of the element (<a class="xref" href="elements.html#elements-card">Section 5.3</a>), not in the bar: no button stands for an
+      element with a certain value, with the one exception of the bold
+      icon.</p>
+<p class="para"><span id="inline-attributes-indexterm-1" class="indexterm"></span>Some elements, however, are nothing without an attribute. A
+      DocBook <code class="code">link</code> must say where it leads. When you choose
+      such an element, a small card opens under the button first and asks
+      for what is needed: for a <code class="code">link</code> its
+      <code class="code">linkend</code>, offered as a list of the IDs the document has;
+      for an <code class="code">olink</code> its <code class="code">targetdoc</code>,
+      <code class="code">targetptr</code> and <code class="code">localinfo</code>. Fill it in and
+      press <span class="guibutton">insert</span>. The element is laid over the
+      selection together with the attribute, in one step; with nothing
+      selected it comes in at the caret.</p>
+<section id="inline-unset" class="section">
+<h3 class="title"><span class="label">4.7.1. </span>When the Stylesheet Objects</h3>
+<p class="para"><span id="inline-unset-indexterm-1" class="indexterm"></span>The document type is not the only judge. A stylesheet may be
+        unable to set a document that the DTD accepts; the DocBook DSSSL
+        Stylesheets 1.79, for example, stop at a <code class="code">link</code> that
+        leads nowhere (the dazy stylesheets for DocBook set whatever the
+        document type takes). If a command leaves such a document, the editor takes the
+        command back as if it had not been given and tells you what the
+        engine said:</p>
+<pre class="screen">
+not done: the stylesheet does not set the document so -- ...</pre>
+<p class="para">Your selection is what it was before, and there is nothing to
+        undo or redo.</p>
+</section>
+</section>
+<section id="inline-not" class="section">
+<h2 class="title"><span class="label">4.8. </span>What the First Row Does Not Do</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">An element that stands in a line but takes no text itself,
+          such as a reference or an equation, has no button. It comes in
+          through the catalogue of the caret (<a class="xref" href="elements.html#elements-catalogue">Section 5.4</a>), a reference through its list.</p>
+</li>
+<li class="listitem"><p class="para">The field offers what the document takes at the caret. With
+          a long selection that reaches through other elements, an element
+          offered there may still be refused for a part of the
+          selection.</p>
+</li>
+<li class="listitem"><p class="para">Where the selection reaches into other elements and the
+          element is laid in several pieces, the pieces come without the
+          attributes that were asked for.</p>
+</li>
+<li class="listitem"><p class="para">The first step of the caret out of a place that was made
+          for what you type next, an empty element or a parting, takes
+          the place away and leaves the caret where it stood before the
+          button was pressed. It takes a second step to move on.</p>
+</li>
+<li class="listitem"><p class="para">In a paragraph all of whose text is in elements, a
+          paragraph that is one single emphasis for example, the caret
+          between the halves of a parted mark has the shape of the
+          character it stands at, not that of the plain paragraph, which
+          shows no text of its own to take a shape from.</p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="caret.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 3. The Caret, Typing and Selecting</span></a><a rel="next" class="next" href="elements.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 5. The Path, the Cards and the Catalogue</span></a></nav>
+</footer>
+</body>
+</html>

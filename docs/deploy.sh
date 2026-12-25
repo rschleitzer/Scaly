@@ -12,6 +12,12 @@
 # differ from what is published -- a change to the tour in the tutorial
 # reaches the interactive tour with the next docs deploy.
 cd "$(dirname "$0")" || exit 1
+# The two books' PDFs are set by docs/books.sh and are not in the repository
+# (22 MB that would come again with every change to a book): without them
+# this sync would take them off the site.
+for pdf in website/dazy/book/dazy-book.pdf website/dazzle/book/dazzle-book.pdf; do
+  [ -s "$pdf" ] || { echo "deploy.sh: $pdf is not there -- run docs/books.sh first" >&2; exit 1; }
+done
 aws s3 sync website s3://scaly.io/ --delete --exclude 'downloads/*' --exclude 'play/*' --exclude 'install.sh' --exclude 'install.ps1'
 
 DAZZLE="${DAZZLE:-../scalyc/build/dazzle}"

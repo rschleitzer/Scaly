@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 8. References and Links – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-editing.html" title="Part I. Editing on the Page">
+<link rel="prev" href="blocks.html" title="Chapter 7. Paragraphs, Lists, Sections, Terms and Tables">
+<link rel="next" href="find-spell.html" title="Chapter 9. Finding, Replacing and Spelling">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-editing.html">Part I. Editing on the Page</a></li><li><span aria-current="page">Chapter 8. References and Links</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="blocks.html" title="Chapter 7. Paragraphs, Lists, Sections, Terms and Tables"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="find-spell.html" title="Chapter 9. Finding, Replacing and Spelling"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="links" class="chapter">
+<h1 class="title"><span class="label">Chapter 8. </span>References and Links</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="links.html#links-ids"><span class="label">8.1. </span>Giving an Element an ID</a></li>
+<li class="section"><a href="links.html#links-xref"><span class="label">8.2. </span>A Reference</a><ol>
+<li class="section"><a href="links.html#links-xref-whole"><span class="label">8.2.1. </span>A Reference Is One Thing</a></li>
+<li class="section"><a href="links.html#links-xref-kept"><span class="label">8.2.2. </span>References Are Kept Intact</a></li>
+</ol>
+</li>
+<li class="section"><a href="links.html#links-link"><span class="label">8.3. </span>Links With a Text of Your Own</a><ol>
+<li class="section"><a href="links.html#links-address"><span class="label">8.3.1. </span>Addresses</a></li>
+</ol>
+</li>
+<li class="section"><a href="links.html#links-follow"><span class="label">8.4. </span>Following Links</a><ol>
+<li class="section"><a href="links.html#links-follow-page"><span class="label">8.4.1. </span>What the Stylesheet Made a Link</a></li>
+<li class="section"><a href="links.html#links-follow-document"><span class="label">8.4.2. </span>Where the Document Says a Text Leads</a></li>
+</ol>
+</li>
+<li class="section"><a href="links.html#links-not"><span class="label">8.5. </span>What Is Not There</a></li>
+</ol>
+</nav>
+<p class="para">A technical text points at itself all the time: see the section
+    on installing, see the table below. This chapter shows how a
+    reference is made and kept intact, how links to addresses are
+    written, and how you follow both on the page.</p>
+<section id="links-ids" class="section">
+<h2 class="title"><span class="label">8.1. </span>Giving an Element an ID</h2>
+<p class="para"><span id="links-ids-indexterm-1" class="indexterm"></span>A reference points at an element by its ID, so the target needs
+      one first. Put the caret into the section, click its name in the
+      path to open its card, choose <code class="code">xml:id</code> in the list
+      <span class="guilabel">an attribute …</span>, and type the ID:</p>
+<pre class="programlisting">
+<code>&#60;section xml:id="install"&#62;
+  &#60;title&#62;Installing&#60;/title&#62;</code></pre>
+<p class="para">The document type keeps IDs apart. A second element with the
+      same ID is refused, and the card says so.</p>
+</section>
+<section id="links-xref" class="section">
+<h2 class="title"><span class="label">8.2. </span>A Reference</h2>
+<p class="para"><span id="links-xref-indexterm-1" class="indexterm"></span><span id="links-xref-indexterm-2" class="indexterm"></span>Put the caret where the reference is to stand and open the list
+      <span class="guilabel">xref →</span> in the first row of the bar. It shows
+      every ID the document has, in the order of the document, each with
+      the name of its element:</p>
+<pre class="screen">
+intro (chapter)
+install (section)
+install-unpack (section)</pre>
+<p class="para">Choose one. An <code class="code">xref</code> with that
+      <code class="code">linkend</code> comes in at the caret, and the page shows what
+      the stylesheet writes for it, the number and the title of the
+      section for example. If something was selected, the reference takes
+      its place.</p>
+<pre class="programlisting">
+<code>&#60;para&#62;Unpack the archive as &#60;xref linkend="install-unpack"/&#62; describes.&#60;/para&#62;</code></pre>
+<section id="links-xref-whole" class="section">
+<h3 class="title"><span class="label">8.2.1. </span>A Reference Is One Thing</h3>
+<p class="para"><span id="links-xref-whole-indexterm-1" class="indexterm"></span><span id="links-xref-whole-indexterm-2" class="indexterm"></span>The text of a reference is not in the document; the stylesheet
+        makes it. So the caret cannot go into it. A reference comes and
+        goes as a whole:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">a step of the caret crosses it;</p>
+</li>
+<li class="listitem"><p class="para">a click on it selects it;</p>
+</li>
+<li class="listitem"><p class="para"><kbd class="keycap">Backspace</kbd> behind it removes it;</p>
+</li>
+<li class="listitem"><p class="para">copied, it is the text the page shows for it, as plain
+            text and as formatted text: a sentence put into another
+            program reads as it does on the page. That text is the stylesheet's and not in the
+            document, so put into the document again it is text and no
+            reference.</p>
+</li>
+</ul>
+</div>
+<p class="para">To point a reference somewhere else, click it. It is selected,
+        the path names it, and its card has the <code class="code">linkend</code> as a
+        list of the document's IDs. Or click it with the other button to
+        open the card right there.</p>
+<p class="para">When you change the heading a reference names, the text of the
+        reference follows a moment after you stop typing.</p>
+</section>
+<section id="links-xref-kept" class="section">
+<h3 class="title"><span class="label">8.2.2. </span>References Are Kept Intact</h3>
+<p class="para"><span id="links-xref-kept-indexterm-1" class="indexterm"></span>A reference always refers to an element that exists. The
+        document type sees to that: an element that a reference points to
+        cannot be removed while the reference stays. You cannot dissolve a
+        section whose ID is referred to, or select a chapter and type over
+        it, without first removing the references to it. The page says
+        <samp class="computeroutput">something refers to what would
+        go</samp>.</p>
+</section>
+</section>
+<section id="links-link" class="section">
+<h2 class="title"><span class="label">8.3. </span>Links With a Text of Your Own</h2>
+<p class="para"><span id="links-link-indexterm-1" class="indexterm"></span>Where the text of the link should be yours, DocBook has
+      <code class="code">link</code>. Select the words and take <code class="code">link</code> from
+      the field <span class="guilabel">element …</span>. Because a
+      <code class="code">link</code> that leads nowhere is of no use, and the
+      stylesheets do not even set one, a small card first asks for its
+      <code class="code">linkend</code>, again as a list of IDs. Choose one and press
+      <span class="guibutton">insert</span>.</p>
+<pre class="programlisting">
+<code>&#60;para&#62;First &#60;link linkend="install"&#62;install the program&#60;/link&#62;.&#60;/para&#62;</code></pre>
+<p class="para"><span id="links-link-indexterm-2" class="indexterm"></span>An <code class="code">olink</code>, a reference into another document, is
+      asked for <code class="code">targetdoc</code>, <code class="code">targetptr</code> and
+      <code class="code">localinfo</code> in the same way.</p>
+<section id="links-address" class="section">
+<h3 class="title"><span class="label">8.3.1. </span>Addresses</h3>
+<p class="para"><span id="links-address-indexterm-1" class="indexterm"></span>For an address of the web DocBook uses the attribute
+        <code class="code">xlink:href</code>, most often on a <code class="code">uri</code> or a
+        <code class="code">link</code>:</p>
+<pre class="programlisting">
+<code>&#60;uri xlink:href="https://example.org/manual"&#62;the manual&#60;/uri&#62;</code></pre>
+<p class="para">Lay the element over the words, click it with the other
+        button, and set <code class="code">xlink:href</code> in its card.</p>
+<p class="para">A link of a web page put in from the clipboard arrives as a
+        <code class="code">link</code> with its address, and a link that is copied
+        goes out with it (<a class="xref" href="caret.html#caret-clipboard">Section 3.8</a>).</p>
+</section>
+</section>
+<section id="links-follow" class="section">
+<h2 class="title"><span class="label">8.4. </span>Following Links</h2>
+<p class="para"><span id="links-follow-indexterm-1" class="indexterm"></span>Links on the page can be followed, in two ways.</p>
+<section id="links-follow-page" class="section">
+<h3 class="title"><span class="label">8.4.1. </span>What the Stylesheet Made a Link</h3>
+<p class="para"><span id="links-follow-page-indexterm-1" class="indexterm"></span><span id="links-follow-page-indexterm-2" class="indexterm"></span><span id="links-follow-page-indexterm-3" class="indexterm"></span>Some things on a page are links because the stylesheet made
+        them so; they are links in the PDF as well. The line of a chapter
+        in the table of contents is one. Click it, and the caret goes to
+        the beginning of that chapter's heading; the tree at the left
+        opens there. The pointer turns into a hand over such a line.</p>
+<p class="para">The number of a page in an index is one as well. A plain
+        click on it takes the caret to that page, before the word the
+        index term is for (<a class="xref" href="indexing.html#indexing-printed-click">Section 11.7.1</a>).</p>
+<p class="para">A reference in a paragraph is such a link too, but a plain
+        click on it has to stay a click, the one that selects it. So
+        there you hold the command key (<kbd class="keycap">Ctrl</kbd>;
+        <kbd class="keycap">Command</kbd> on a Mac) and click, as in an editor for
+        programs.</p>
+</section>
+<section id="links-follow-document" class="section">
+<h3 class="title"><span class="label">8.4.2. </span>Where the Document Says a Text Leads</h3>
+<p class="para">With the command key held, a click also follows what the
+        <em class="emphasis">document</em> says, whether or not the stylesheet
+        made a link of it. Three things count, and none of them is
+        special to DocBook:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">an attribute that the document type declares as a
+            reference to an ID, such as <code class="code">linkend</code>, leads to
+            the element with that ID;</p>
+</li>
+<li class="listitem"><p class="para">an <code class="code">xlink:href</code> leads to its address, or, if
+            it begins with <code class="literal">#</code>, to the element with that
+            ID;</p>
+</li>
+<li class="listitem"><p class="para">an address written out in the text itself, beginning with
+            <code class="literal">http:</code>, <code class="literal">https:</code> or
+            <code class="literal">mailto:</code>, leads there.</p>
+</li>
+</ul>
+</div>
+<p class="para">The editor looks at the character under the pointer, at the
+        element it is in, and at the elements around that one, the
+        innermost first.</p>
+<p class="para">While you hold the key, the pointer is a hand wherever a click
+        would lead somewhere, and a small line beside it says where: the
+        address, or an arrow and the name of the element.</p>
+<p class="para">When a link leads into the document, the caret is put at the
+        first place for text in the target: at the beginning of the
+        heading, for a section. When it leads to an address of the web or
+        of mail, the application has the browser open the address beside
+        itself and says so in the bar. Any
+        other address is only named, not opened.</p>
+</section>
+</section>
+<section id="links-not" class="section">
+<h2 class="title"><span class="label">8.5. </span>What Is Not There</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="links-not-indexterm-1" class="indexterm"></span>An <code class="code">olink</code> is not followed. Where it leads is
+          known only from a table of documents kept outside the
+          document.</p>
+</li>
+<li class="listitem"><p class="para">A <code class="code">uri</code> whose text is an address without its
+          scheme (<code class="literal">example.org</code>) is not recognised as
+          one.</p>
+</li>
+<li class="listitem"><p class="para">An element that refers but shows no text of its own under
+          the pointer is followed only where the stylesheet made a link of
+          it.</p>
+</li>
+<li class="listitem"><p class="para">There is no way back to where the caret came from.</p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="blocks.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 7. Paragraphs, Lists, Sections, Terms and Tables</span></a><a rel="next" class="next" href="find-spell.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 9. Finding, Replacing and Spelling</span></a></nav>
+</footer>
+</body>
+</html>

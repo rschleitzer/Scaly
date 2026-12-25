@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 12. A Complete Stylesheet – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="tutorial.html" title="Part I. A Tutorial">
+<link rel="prev" href="modes.html" title="Chapter 11. Modes">
+<link rel="next" href="first-transformation.html" title="Chapter 13. A First Transformation">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="tutorial.html">Part I. A Tutorial</a></li><li><span aria-current="page">Chapter 12. A Complete Stylesheet</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="modes.html" title="Chapter 11. Modes"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="first-transformation.html" title="Chapter 13. A First Transformation"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="stylesheet" class="chapter">
+<h1 class="title"><span class="label">Chapter 12. </span>A Complete Stylesheet</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="stylesheet.html#stylesheet-plan"><span class="label">12.1. </span>The plan</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-parameters"><span class="label">12.2. </span>Parameters and helpers</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-pages"><span class="label">12.3. </span>The pages</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-front"><span class="label">12.4. </span>The title and the contents</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-recipe"><span class="label">12.5. </span>A recipe</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-inline"><span class="label">12.6. </span>In a line</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-run"><span class="label">12.7. </span>The book</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-layer"><span class="label">12.8. </span>A stylesheet on top of another</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-exercises"><span class="label">12.9. </span>Exercises</a></li>
+<li class="section"><a href="stylesheet.html#stylesheet-solutions"><span class="label">12.10. </span>Solutions</a></li>
+</ol>
+</nav>
+<p class="para"><span id="ix.stylesheet.1" class="indexterm"></span>Everything needed to set the cookbook as a small book has been
+    introduced. This chapter puts it together: pages of a chosen size with a
+    running head and page numbers, a title, a table of contents, recipes
+    with numbered steps and notes, cross-references that give the page. It
+    goes through the stylesheet part by part, runs it, and ends with the
+    way to change a stylesheet without touching it.</p>
+<section id="stylesheet-plan" class="section">
+<h2 class="title"><span class="label">12.1. </span>The plan</h2>
+<p class="para">The book is to be of the size A5, 148 by 210 millimetres. Every
+      page has the title of the book at the top right, in italics, and its
+      number centred at the bottom. The first page carries the title, large
+      and centred, and the contents. Each recipe begins a new page: its
+      title with the number of people it serves, the introduction in
+      italics, the ingredients moved in, the steps numbered with the
+      numbers standing out to the left, the notes in smaller type.</p>
+<p class="para">The stylesheet is the file <code class="filename">cookbook.dsl</code> in
+      the examples of this chapter, some 170 lines. A stylesheet of this
+      size wants an order, and this one has the order most have: first
+      what a user may want to change, then the helpers, then the rules,
+      from the outside in.</p>
+</section>
+<section id="stylesheet-parameters" class="section">
+<h2 class="title"><span class="label">12.2. </span>Parameters and helpers</h2>
+<pre class="programlisting">
+<code class="language-dsssl">(define %page-width%   148mm)
+(define %page-height%  210mm)
+(define %margin%       20mm)
+(define %body-font%    "Times New Roman")
+(define %title-font%   "Helvetica")
+(define %body-size%    11pt)
+(define %indent%       8mm)</code></pre>
+<p class="para"><span id="stylesheet-parameters-indexterm-1" class="indexterm"></span>These seven definitions are the parameters. Everything else in
+      the stylesheet that is a measure or a font is computed from them, so
+      that a change of the size of the body or of the page is a change in
+      one place.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define title-style
+  (style
+    font-family-name: %title-font%
+    font-weight: 'bold))
+
+(define (title-of node)
+  (node-list-first (select-elements (children node) "title")))
+
+(define (plain-title node)
+  (with-mode plain
+    (process-node-list (title-of node))))
+
+(mode plain
+  (element title (process-children)))</code></pre>
+<p class="para">The helpers are old acquaintances. <code class="literal">title-style</code>
+      is what all headings share
+      (<a class="xref" href="characteristics.html#characteristics-style">Section 9.4</a>).
+      <code class="literal">title-of</code> finds the title of a node
+      (<a class="xref" href="tree.html#tree-attributes">Section 7.3</a>).
+      <code class="literal">plain-title</code> gives the text of that title as a
+      sosofo, by processing it in a mode in which a title makes only its
+      text (<a class="xref" href="modes.html#modes-pages">Section 11.4</a>); it is needed in the running
+      head, in the contents and in the cross-references.</p>
+</section>
+<section id="stylesheet-pages" class="section">
+<h2 class="title"><span class="label">12.3. </span>The pages</h2>
+<pre class="programlisting">
+<code class="language-dsssl">(element cookbook
+  (make simple-page-sequence
+    page-width:    %page-width%
+    page-height:   %page-height%
+    left-margin:   %margin%
+    right-margin:  %margin%
+    top-margin:    (+ %margin% 2mm)
+    bottom-margin: (+ %margin% 2mm)
+    header-margin: (/ %margin% 2)
+    footer-margin: (/ %margin% 2)
+    font-family-name: %body-font%
+    font-size:        %body-size%
+    line-spacing:     (* 1.3 %body-size%)
+    right-header: (make sequence
+                    font-posture: 'italic
+                    (plain-title (current-node)))
+    center-footer: (page-number-sosofo)
+    (process-matching-children "title")
+    (make paragraph
+      use: title-style
+      space-before: 10mm
+      space-after: 3mm
+      (literal "Contents"))
+    (with-mode contents
+      (process-matching-children "recipe"))
+    (process-matching-children "recipe")))</code></pre>
+<p class="para"><span id="stylesheet-pages-indexterm-1" class="indexterm"></span><span id="stylesheet-pages-indexterm-2" class="indexterm"></span>The rule for the outermost element makes the page sequence and
+      is the longest of the stylesheet. Its characteristics are of three
+      groups.</p>
+<p class="para"><span id="stylesheet-pages-indexterm-3" class="indexterm"></span>The first group is the geometry of the page:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Characteristic</th>
+<th class="entry" scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><span id="stylesheet-pages-indexterm-4" class="indexterm"></span><code class="literal">page-width:</code>,
+              <span id="stylesheet-pages-indexterm-5" class="indexterm"></span><code class="literal">page-height:</code></td>
+<td class="entry">the size of the paper</td>
+</tr>
+<tr class="row"><td class="entry"><span id="stylesheet-pages-indexterm-6" class="indexterm"></span><code class="literal">left-margin:</code>,
+              <span id="stylesheet-pages-indexterm-7" class="indexterm"></span><code class="literal">right-margin:</code></td>
+<td class="entry">from the edges of the paper to the text</td>
+</tr>
+<tr class="row"><td class="entry"><span id="stylesheet-pages-indexterm-8" class="indexterm"></span><code class="literal">top-margin:</code>,
+              <span id="stylesheet-pages-indexterm-9" class="indexterm"></span><code class="literal">bottom-margin:</code></td>
+<td class="entry">from the top and the bottom of the paper to the
+              text</td>
+</tr>
+<tr class="row"><td class="entry"><span id="stylesheet-pages-indexterm-10" class="indexterm"></span><code class="literal">header-margin:</code>,
+              <span id="stylesheet-pages-indexterm-11" class="indexterm"></span><code class="literal">footer-margin:</code></td>
+<td class="entry">from the top of the paper to the header, and from the
+              bottom to the footer; they lie within the top and bottom
+              margins</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The second group is the font of the body, which everything
+      inside inherits (<a class="xref" href="characteristics.html#characteristics-inherit">Section 9.1</a>).</p>
+<p class="para"><span id="stylesheet-pages-indexterm-12" class="indexterm"></span>The third group is new. A simple page sequence has a header and
+      a footer, each with a left, a centre and a right part:
+      <span id="stylesheet-pages-indexterm-13" class="indexterm"></span><code class="literal">left-header:</code>,
+      <span id="stylesheet-pages-indexterm-14" class="indexterm"></span><code class="literal">center-header:</code>,
+      <span id="stylesheet-pages-indexterm-15" class="indexterm"></span><code class="literal">right-header:</code>,
+      <span id="stylesheet-pages-indexterm-16" class="indexterm"></span><code class="literal">left-footer:</code>,
+      <span id="stylesheet-pages-indexterm-17" class="indexterm"></span><code class="literal">center-footer:</code>,
+      <span id="stylesheet-pages-indexterm-18" class="indexterm"></span><code class="literal">right-footer:</code>. These are characteristics whose
+      value is a sosofo: what stands in that place on every page. Here the
+      right header is the title of the book in italics, and the centre of
+      the footer is <code class="literal">(page-number-sosofo)</code>, the number of
+      the page it stands on. In the flow object tree they appear as
+      elements of their own at the beginning of the page sequence:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;simple-page-sequence.center-footer&#62;
+&#60;page-number/&#62;
+&#60;/simple-page-sequence.center-footer&#62;
+&#60;simple-page-sequence.right-header&#62;
+&#60;sequence font-posture="italic"&#62;
+&#60;text&#62;Three Things to Cook&#60;/text&#62;
+&#60;/sequence&#62;
+&#60;/simple-page-sequence.right-header&#62;</code></pre>
+<p class="para">After the characteristics comes the content, and it reads like a
+      table of what the book consists of: the title, a heading
+      <span class="quote">“Contents”</span>, the recipes in the mode
+      <code class="literal">contents</code>, the recipes.</p>
+</section>
+<section id="stylesheet-front" class="section">
+<h2 class="title"><span class="label">12.4. </span>The title and the contents</h2>
+<pre class="programlisting">
+<code class="language-dsssl">(element (cookbook title)
+  (make paragraph
+    use: title-style
+    font-size: 24pt
+    line-spacing: 28pt
+    quadding: 'center
+    space-before: 30mm
+    (process-children)))
+
+(mode contents
+  (element recipe
+    (make paragraph
+      (make link
+        destination: (node-list-address (current-node))
+        (plain-title (current-node)))
+      (make leader (literal "."))
+      (current-node-page-number-sosofo))))</code></pre>
+<p class="para"><span id="stylesheet-front-indexterm-1" class="indexterm"></span>The title of the book is a centred paragraph with 30 mm of space
+      above it. The line of the contents is the one of
+      <a class="xref" href="modes.html#modes-pages">Section 11.4</a>, with <code class="literal">plain-title</code>
+      doing the title.</p>
+</section>
+<section id="stylesheet-recipe" class="section">
+<h2 class="title"><span class="label">12.5. </span>A recipe</h2>
+<pre class="programlisting">
+<code class="language-dsssl">(element recipe
+  (make display-group
+    break-before: 'page
+    (process-children)))
+
+(element (recipe title)
+  (make paragraph
+    use: title-style
+    font-size: 16pt
+    line-spacing: 20pt
+    space-after: 2mm
+    keep-with-next?: #t
+    (process-children)
+    (let ((serves (attribute-string "serves" (parent))))
+      (if serves
+          (make sequence
+            font-size: 10pt
+            font-weight: 'medium
+            (literal " (serves " serves ")"))
+          (empty-sosofo)))))</code></pre>
+<p class="para">A recipe is a display group that begins a page. Its title is a
+      paragraph that must not be the last thing on a page
+      (<code class="literal">keep-with-next?:</code>). After the text of the title
+      it adds, if the recipe says how many it serves, a
+      <code class="literal">sequence</code> in smaller and lighter type; the
+      attribute is asked of the parent, since the current node is the
+      title. The <code class="literal">if</code> with
+      <code class="literal">(empty-sosofo)</code> is the pattern of
+      <a class="xref" href="sosofos.html#sosofos-choose">Section 10.3</a>.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element intro
+  (make paragraph
+    font-posture: 'italic
+    space-after: 3mm
+    (process-children)))
+
+(element ingredients
+  (make display-group
+    start-indent: %indent%
+    space-after: 3mm
+    (process-children)))
+
+(define (amount-of item)
+  (let ((amount (attribute-string "amount" item))
+        (unit   (attribute-string "unit" item)))
+    (cond ((and amount unit) (literal amount " " unit " "))
+          (amount            (literal amount " "))
+          (else              (empty-sosofo)))))
+
+(element item
+  (make paragraph
+    (amount-of (current-node))
+    (process-children)))</code></pre>
+<p class="para">The ingredients are a group moved in by the indent; the
+      paragraphs in it inherit that. <code class="literal">amount-of</code> gives the
+      amount and the unit of an ingredient as text, or the amount alone, or
+      nothing, in a <code class="literal">cond</code> whose clauses are
+      sosofos.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element steps
+  (make display-group
+    start-indent: %indent%
+    (process-children)))
+
+(element steps
+  (make display-group
+    start-indent: %indent%
+    (process-children)))
+
+(element step
+  (make paragraph
+    first-line-start-indent: (- %indent%)
+    space-after: 1mm
+    (make line-field
+      field-width: %indent%
+      (literal (number-&#62;string (child-number)) "."))
+    (process-children)))</code></pre>
+<p class="para"><span id="stylesheet-recipe-indexterm-1" class="indexterm"></span><span id="stylesheet-recipe-indexterm-2" class="indexterm"></span>The steps show how a numbered list is made. There is no flow
+      object for lists; a list item is a paragraph with a number in front
+      that stands out to the left. Three things work together:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">The group of the steps is moved in by the indent
+          (<code class="literal">start-indent:</code>), and so is every line of every
+          step.</p>
+</li>
+<li class="listitem"><p class="para">The first line of a step is moved back by the same amount:
+          <span id="stylesheet-recipe-indexterm-3" class="indexterm"></span><code class="literal">first-line-start-indent:</code> is added to the
+          indent for the first line only, and here it is negative.</p>
+</li>
+<li class="listitem"><p class="para">The first thing in that line is a
+          <span id="stylesheet-recipe-indexterm-4" class="indexterm"></span><code class="literal">line-field</code>: a box of exactly the width of the
+          indent with the number in it. After it the text begins where the
+          other lines begin.</p>
+</li>
+</ol>
+</div>
+<pre class="programlisting">
+<code class="language-xml">&#60;display-group start-indent="22.677pt"&#62;
+&#60;paragraph space-after="2.835pt" first-line-start-indent="-22.677pt"&#62;
+&#60;a name="11"/&#62;
+&#60;a name="12"/&#62;
+&#60;line-field field-width="22.677pt"&#62;
+&#60;text&#62;1.&#60;/text&#62;
+&#60;/line-field&#62;
+&#60;text&#62;Chop the onions and fry them until they are soft.&#60;/text&#62;
+&#60;/paragraph&#62;</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(element note
+  (make paragraph
+    font-size: (* 0.8 (inherited-font-size))
+    line-spacing: (* 1.3 (actual-font-size))
+    space-before: 3mm
+    (make sequence
+      font-weight: 'bold
+      (literal "Note. "))
+    (process-children)))</code></pre>
+<p class="para">A note is set in eight tenths of the size it inherits, on lines
+      1.3 times its own size
+      (<a class="xref" href="characteristics.html#characteristics-relative">Section 9.3</a>), and begins with a bold
+      label.</p>
+</section>
+<section id="stylesheet-inline" class="section">
+<h2 class="title"><span class="label">12.6. </span>In a line</h2>
+<pre class="programlisting">
+<code class="language-dsssl">(element em
+  (make sequence
+    font-posture: (if (equal? (inherited-font-posture) 'italic)
+                      'upright
+                      'italic)
+    (process-children)))
+
+(element see
+  (let ((target (element-with-id (attribute-string "ref"))))
+    (make link
+      destination: (node-list-address target)
+      (plain-title target)
+      (literal " (page ")
+      (with-mode page (process-node-list target))
+      (literal ")"))))
+
+(mode page
+  (element recipe (current-node-page-number-sosofo)))</code></pre>
+<p class="para">Both were developed in the last two chapters: emphasis that is
+      upright where the text around it is italic, and a reference that is
+      a link with the title and the page of what it refers to.</p>
+</section>
+<section id="stylesheet-run" class="section">
+<h2 class="title"><span class="label">12.7. </span>The book</h2>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o cookbook.pdf -d cookbook.dsl xml.dcl cookbook.xml</kbd></pre>
+<p class="para">The command prints nothing, and
+      <code class="filename">cookbook.pdf</code> has four pages of the size
+      A5.</p>
+<p class="para">The first page has <span class="quote">“Three Things to Cook”</span> at the
+      top right in small italics, as every page has, and the number 1
+      centred at the bottom. In the upper third stands the title in large
+      bold sans-serif type, centred; below it the heading
+      <span class="quote">“Contents”</span> and the three recipes with dots running to
+      the numbers 2, 3 and 4 at the right margin.</p>
+<p class="para">The second page begins with <span class="quote">“Tomato Soup”</span> in bold
+      and after it, smaller and lighter, <span class="quote">“(serves 4)”</span>. The
+      introduction is in italics with the word <span class="quote">“ripe”</span>
+      upright. The four ingredients are moved in: <span class="quote">“1 kg
+      tomatoes”</span>, <span class="quote">“2 onions”</span>, <span class="quote">“500 ml vegetable
+      stock”</span>, <span class="quote">“salt”</span>. The three steps have their
+      numbers at the left margin and their text in line with the
+      ingredients, <span class="quote">“twenty”</span> in italics. Below, in small type:
+      <span class="quote">“<strong class="emphasis strong">Note.</strong> Good with Flat Bread
+      (page 3).”</span></p>
+<p class="para">The third and fourth pages are the bread and the pears. On the
+      fourth the second step is longer than the line, and its second line
+      begins under the first word of the step, not under the number: the
+      hanging indent at work. The last note there reads <span class="quote">“Serve after
+      Tomato Soup (page 2) and Flat Bread (page 3).”</span></p>
+<p class="para">From a document of some eighty lines and a stylesheet of 170, a
+      finished small book, by one program.</p>
+</section>
+<section id="stylesheet-layer" class="section">
+<h2 class="title"><span class="label">12.8. </span>A stylesheet on top of another</h2>
+<p class="para">Somebody wants the cookbook in large print on A4. The parameters
+      at the top of <code class="filename">cookbook.dsl</code> were made for that.
+      But changing them means either changing the file, and then there is
+      no small book any more, or copying it, and then every later
+      improvement has to be made twice.</p>
+<p class="para">DSSSL has a third way. A stylesheet can
+      <dfn class="firstterm">use</dfn><span id="stylesheet-layer-indexterm-1" class="indexterm"></span> another: it then consists of everything
+      the other one has, and of what it says itself, and what it says
+      itself wins. The stylesheet <code class="filename">large.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" [
+  &#60;!ENTITY cookbook SYSTEM "cookbook.dsl" CDATA DSSSL&#62;
+]&#62;
+&#60;style-sheet&#62;
+&#60;style-specification use="cookbook"&#62;
+&#60;style-specification-body&#62;
+
+;; The cookbook in large print, on A4, with bullets.
+
+(define %page-width%   210mm)
+(define %page-height%  297mm)
+(define %margin%       30mm)
+(define %body-size%    14pt)
+
+(element item
+  (make paragraph
+    first-line-start-indent: (- %indent%)
+    (make line-field
+      field-width: %indent%
+      (literal "-"))
+    (amount-of (current-node))
+    (process-children)))
+
+&#60;/style-specification-body&#62;
+&#60;/style-specification&#62;
+&#60;external-specification id="cookbook" document="cookbook"&#62;
+&#60;/style-sheet&#62;</code></pre>
+<p class="para"><span id="stylesheet-layer-indexterm-2" class="indexterm"></span>For this the stylesheet has to show more of its form as an SGML
+      document than the one line the others have. The body, which until
+      now was all there was, stands in a
+      <code class="literal">style-specification-body</code>, inside a
+      <code class="literal">style-specification</code> that says
+      <code class="literal">use="cookbook"</code>. What
+      <code class="literal">cookbook</code> is, the
+      <code class="literal">external-specification</code> at the end says: the
+      document named by the entity <code class="literal">cookbook</code>, and the
+      entity is declared at the top as the file
+      <code class="filename">cookbook.dsl</code>. Copy this frame as it is, and
+      change the name of the file.</p>
+<p class="para">Inside there are four definitions and a rule. Each of them is
+      for something <code class="filename">cookbook.dsl</code> defines too. Within
+      one stylesheet that is the error of
+      <a class="xref" href="definitions.html#definitions-once">Section 3.2</a>; between a stylesheet and the one
+      it uses it is the point: the definition of the using stylesheet
+      holds, everywhere, also inside the rules of the used one. The page
+      sequence of <code class="filename">cookbook.dsl</code> is made with the
+      <code class="literal">%page-width%</code> of
+      <code class="filename">large.dsl</code>. The rule for
+      <code class="literal">item</code> replaces the other one, sets a hyphen in a
+      line field before each ingredient, and calls
+      <code class="literal">amount-of</code>, which it finds in the stylesheet it
+      uses.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o large.fot -d large.dsl xml.dcl cookbook.xml</kbd></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;paragraph first-line-start-indent="-22.677pt"&#62;
+&#60;a name="6"/&#62;
+&#60;a name="7"/&#62;
+&#60;line-field field-width="22.677pt"&#62;
+&#60;text&#62;-&#60;/text&#62;
+&#60;/line-field&#62;
+&#60;text&#62;1 kg &#60;/text&#62;
+&#60;text&#62;tomatoes&#60;/text&#62;
+&#60;/paragraph&#62;</code></pre>
+<p class="para">Set as a PDF, the book again has four pages, now of the size A4
+      and in larger type, and the ingredients of the soup read
+      <span class="quote">“- 1 kg tomatoes”</span>, <span class="quote">“- 2 onions”</span> and so on,
+      with the hyphens standing where the numbers of the steps
+      stand.</p>
+<p class="para">This is how large stylesheets are meant to be used. The
+      DSSSL stylesheets for DocBook are tens of thousands of lines that
+      nobody edits; one writes a page of definitions and rules on top of
+      them.
+      <a class="xref" href="organising.html">Chapter 23, “Organising a Stylesheet”</a> returns to it.</p>
+</section>
+<section id="stylesheet-exercises" class="section">
+<h2 class="title"><span class="label">12.9. </span>Exercises</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Write a stylesheet on top of
+          <code class="filename">cookbook.dsl</code> for a pocket edition: pages of
+          105 by 148 mm, margins of 12 mm, a body of 9 points, an indent
+          of 6 mm.</p>
+</li>
+<li class="listitem"><p class="para">In the same stylesheet, set the notes differently: in
+          italics, in the size of the body, without the label.</p>
+</li>
+<li class="listitem"><p class="para">In <code class="filename">cookbook.dsl</code>, the line spacing of
+          the body is 1.3 times <code class="literal">%body-size%</code>. Why does
+          the pocket edition get the right line spacing although it does
+          not mention it?</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="stylesheet-solutions" class="section">
+<h2 class="title"><span class="label">12.10. </span>Solutions</h2>
+<p class="para">1. and 2. The stylesheet <code class="filename">pocket.dsl</code> has
+      the frame of <code class="filename">large.dsl</code> and this body:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define %page-width%   105mm)
+(define %page-height%  148mm)
+(define %margin%       12mm)
+(define %body-size%    9pt)
+(define %indent%       6mm)
+
+(element note
+  (make paragraph
+    font-posture: 'italic
+    space-before: 2mm
+    (process-children)))</code></pre>
+<p class="para">The pocket edition has four pages too; the recipes are short
+      enough for the small page.</p>
+<p class="para">3. Because the line spacing is not a number written into
+      <code class="filename">cookbook.dsl</code> but an expression in terms of
+      <code class="literal">%body-size%</code>, and that name now stands for 9
+      points. Whatever is computed from a parameter follows it; whatever is
+      written out as a number has to be found and changed by hand. This is
+      the reason for the first rule of writing stylesheets: state a
+      measure once, and derive the others.<span id="stylesheet-solutions-indexterm-1" class="indexterm"></span></p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="modes.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 11. Modes</span></a><a rel="next" class="next" href="first-transformation.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 13. A First Transformation</span></a></nav>
+</footer>
+</body>
+</html>

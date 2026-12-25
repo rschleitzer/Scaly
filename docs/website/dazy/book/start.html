@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2. Starting the Application – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-editing.html" title="Part I. Editing on the Page">
+<link rel="prev" href="intro.html" title="Chapter 1. The Page Is the Document">
+<link rel="next" href="caret.html" title="Chapter 3. The Caret, Typing and Selecting">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-editing.html">Part I. Editing on the Page</a></li><li><span aria-current="page">Chapter 2. Starting the Application</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="intro.html" title="Chapter 1. The Page Is the Document"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="caret.html" title="Chapter 3. The Caret, Typing and Selecting"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="start" class="chapter">
+<h1 class="title"><span class="label">Chapter 2. </span>Starting the Application</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="start.html#start-directory"><span class="label">2.1. </span>A Directory to Work In</a></li>
+<li class="section"><a href="start.html#start-program"><span class="label">2.2. </span>Starting the Program</a></li>
+<li class="section"><a href="start.html#start-opening"><span class="label">2.3. </span>What Happens When the Page Opens</a></li>
+<li class="section"><a href="start.html#start-window"><span class="label">2.4. </span>What the Window Shows</a></li>
+<li class="section"><a href="start.html#start-documents"><span class="label">2.5. </span>Several Documents in One Directory</a></li>
+<li class="section"><a href="start.html#start-switch"><span class="label">2.6. </span>Opening Another Directory</a><ol>
+<li class="section"><a href="start.html#start-switch-unsaved"><span class="label">2.6.1. </span>Changes That Are Not Saved</a></li>
+<li class="section"><a href="start.html#start-switch-none"><span class="label">2.6.2. </span>Starting Without a Directory</a></li>
+</ol>
+</li>
+<li class="section"><a href="start.html#start-settings"><span class="label">2.7. </span>What a Directory Says of Itself</a></li>
+<li class="section"><a href="start.html#start-leaving"><span class="label">2.8. </span>Leaving</a></li>
+</ol>
+</nav>
+<p class="para">The application opens a directory, as an editor for programs
+    does, and edits the documents that lie in it. This chapter prepares
+    such a directory, starts the program, goes once through everything the
+    window shows so that the following chapters can name its parts, and
+    then says how you go on to another directory.</p>
+<section id="start-directory" class="section">
+<h2 class="title"><span class="label">2.1. </span>A Directory to Work In</h2>
+<p class="para"><span id="start-directory-indexterm-1" class="indexterm"></span>The application works on the files of the directory it has open
+      and reaches nothing outside of it. Everything a document needs in
+      order to be read and set must therefore lie in that directory or
+      below it:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">the document, in one file or in many;</p>
+</li>
+<li class="listitem"><p class="para">its document type, the DTD the document names in its
+          <code class="code">DOCTYPE</code> declaration;</p>
+</li>
+<li class="listitem"><p class="para">the stylesheet that makes its pages, with every file that
+          stylesheet includes (a directory that has none is set with a
+          stylesheet the application makes from the document type,
+          <a class="xref" href="setup.html#setup-plain">Section 18.2</a>);</p>
+</li>
+<li class="listitem"><p class="para">the pictures the document shows.</p>
+</li>
+</ul>
+</div>
+<p class="para">A directory for a small manual might look like this:</p>
+<pre class="screen">
+manual/
+  manual.xml
+  chapters/
+    install.xml
+    usage.xml
+  docbook/
+    dazy.dtd
+    xml.dcl
+    dsssl/
+      dazy.dsl
+      ...
+  figures/
+    window.png</pre>
+<p class="para">with a <code class="filename">manual.xml</code> that begins</p>
+<pre class="programlisting">
+<code>&#60;?xml version="1.0" encoding="UTF-8"?&#62;
+&#60;!DOCTYPE book PUBLIC "-//dazy//DTD DocBook V5.2.1-Based Variant dazy V1.0//EN"
+  "docbook/dazy.dtd" [
+  &#60;!ENTITY install SYSTEM "chapters/install.xml"&#62;
+  &#60;!ENTITY usage SYSTEM "chapters/usage.xml"&#62;
+]&#62;
+&#60;book xmlns="http://docbook.org/ns/docbook" version="5.2"&#62;
+  &#60;title&#62;The Manual&#60;/title&#62;
+  &#38;install;
+  &#38;usage;
+&#60;/book&#62;</code></pre>
+<p class="para">The directory <code class="filename">docbook/</code> is the book's copy
+      of the outfit for DocBook: the document type, the stylesheets and
+      what else a DocBook document is read and set with. <a class="xref" href="outfit.html">Chapter 13</a> says what is in it and how a directory gets
+      one; the application lays it into an empty directory with a book
+      to begin with, if you ask it to.</p>
+<p class="para">The program hands out no file or directory whose name begins
+      with a dot, so a <code class="filename">.git</code> directory beside the
+      document is left alone.</p>
+</section>
+<section id="start-program" class="section">
+<h2 class="title"><span class="label">2.2. </span>Starting the Program</h2>
+<p class="para"><span id="start-program-indexterm-1" class="indexterm"></span>The program is called <b class="command">dazy</b>. It is installed
+      with one line, with nothing built and without the rights of an
+      administrator. On macOS and Linux, in a terminal:</p>
+<pre class="screen">
+$ <kbd class="userinput">curl -fsSL https://raw.githubusercontent.com/rschleitzer/dazy/main/install.sh | sh</kbd></pre>
+<p class="para"><span id="start-program-indexterm-2" class="indexterm"></span><span id="start-program-indexterm-3" class="indexterm"></span>That is one line. Where a line of a listing is longer than a
+      page of this book is wide, it is broken: the sign ¬ stands at the
+      end of what was broken, and the rest follows in the next line,
+      further in. The sign is not typed, and no line end is typed
+      there. What you type is <kbd class="userinput">curl -fsSL</kbd>, a
+      blank, and the address with what follows it (<a class="xref" href="parameters.html#parameters-wrapped">Section 15.6.2</a>).</p>
+<p class="para">On Windows, in PowerShell:</p>
+<pre class="screen">
+&#62; <kbd class="userinput">irm https://raw.githubusercontent.com/rschleitzer/dazy/main/install.ps1 | iex</kbd></pre>
+<p class="para">The script takes the newest release for your system, holds it
+      against the checksum published beside it, starts the program once
+      to see that it runs, and puts everything into one directory of
+      yours: <code class="filename">.dazy</code> in your home directory, with the
+      command at <code class="filename">~/.dazy/bin/dazy</code> (on Windows
+      <code class="filename">%USERPROFILE%\.dazy\bin\dazy.cmd</code>). It changes
+      nothing outside that directory. The line that puts
+      <b class="command">dazy</b> on your <code class="code">PATH</code> it says and does
+      not write; this book writes <b class="command">dazy</b> as if you had
+      added it. <kbd class="userinput">dazy --version</kbd> says which release
+      is installed, and the line that installed it, run again, takes a
+      newer one. <a class="xref" href="program.html#program-install">Section C.1</a> has the rest: the
+      systems there is an archive for, how the program is removed again,
+      and what it means that it is not signed. A release may be out
+      for a while before the archive of one system is: the script then
+      says that the release has no archive for your system and installs
+      nothing (<a class="xref" href="program.html#program-install-lacking">Section C.1.4</a>). Where there
+      is no archive for a system at all, or you would rather not run a
+      program built elsewhere, it is built from its sources (<a class="xref" href="program.html#program-build">Section C.2</a>).</p>
+<p class="para"><span id="start-program-indexterm-4" class="indexterm"></span>From there to the first sentence of a book of your own it is
+      two more lines:</p>
+<pre class="screen">
+$ <kbd class="userinput">mkdir mybook</kbd>
+$ <kbd class="userinput">dazy mybook</kbd></pre>
+<p class="para">The page finds the directory empty and offers to begin a book
+      in it (<a class="xref" href="outfit.html#outfit-copy-application">Section 13.2.2</a>).</p>
+<p class="para">To look at the editor before installing anything, open
+      <code class="uri">https://rschleitzer.github.io/dazy/</code> in a browser: a
+      letter and a small book in DocBook, each edited on its pages. Those
+      pages read no file of your machine and save nothing; the
+      application does both.</p>
+<p class="para"><span id="start-program-indexterm-5" class="indexterm"></span><a class="xref" href="program.html">Appendix C</a> lists all the options of the
+      program. Start it with the directory you want to work in:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazy manual</kbd>
+<samp class="computeroutput">dazy: http://127.0.0.1:52117/</samp></pre>
+<p class="para">The program prints an address of this machine and keeps running.
+      Open the address in a browser. The number behind the colon is a free
+      port the system chose.</p>
+<p class="para"><span id="start-program-indexterm-6" class="indexterm"></span>A directory with a copy of the outfit and no stylesheet of its
+      own is set with the copy's, and the document opens at once. A
+      directory that has stylesheets of its own does not yet say, when it
+      is opened for the first time, which of them sets its documents. The
+      page then lists the stylesheets it finds in the directory, under
+      the line</p>
+<pre class="screen">
+The stylesheet this directory is set with -- chosen once, and kept in its .dazy/settings.json:</pre>
+<p class="para">Click the one you want. Under the stylesheets the list has
+      <span class="guilabel">none of them: a stylesheet made from the document
+      type</span>, and, where the directory has no copy of the
+      outfit for DocBook, a last line that lays one into it
+      (<a class="xref" href="outfit.html#outfit-copy-application">Section 13.2.2</a>). The choice is written
+      into the directory
+      (<a class="xref" href="start.html#start-settings">Section 2.7</a>), and you are not asked again.
+      Then the document is opened: the one document the directory has, or,
+      if it has several, the one you had open there last in this browser;
+      if there is nothing to go by, the page lists them and you click
+      one.</p>
+<p class="para">You may also name the document and the stylesheet when you start
+      the program, as paths from the directory. What is named there goes
+      before what the directory says of itself:</p>
+<pre class="screen">
+<kbd class="userinput">dazy <var class="replaceable">directory</var> <var class="replaceable">document</var> <var class="replaceable">stylesheet</var></kbd></pre>
+<p class="para"><span id="start-program-indexterm-7" class="indexterm"></span>A fourth argument names an SGML declaration, a file the parser
+      reads before the document. An XML document needs none named: a
+      file <code class="filename">xml.dcl</code> beside the document or at the
+      top of the directory is taken, and without one the application's
+      own.</p>
+<p class="para">A directory with a copy of the outfit for DocBook needs
+      neither the third nor the fourth: where nothing else is named, its
+      documents are set with the copy's stylesheet and read with the
+      copy's declaration (<a class="xref" href="outfit.html#outfit-copy-used">Section 13.2.3</a>).</p>
+<p class="para">The program stays in the terminal until you stop it there, and
+      the page works only as long as it runs: it is the page's hands on
+      your directories.</p>
+<aside class="note" role="note">
+<p class="title">Note</p>
+<p class="para"><span id="start-program-indexterm-8" class="indexterm"></span>The program listens on the address 127.0.0.1 alone, which is
+        reachable only from your own machine, and it answers only requests
+        that name it by that address. It writes files only for its own
+        page. Nothing is uploaded and nothing is downloaded.</p>
+</aside>
+</section>
+<section id="start-opening" class="section">
+<h2 class="title"><span class="label">2.3. </span>What Happens When the Page Opens</h2>
+<p class="para">The page first reads the directory. It takes every file a
+      document may need (the XML files, the DTD, the stylesheets, the
+      pictures) and leaves out what is very large or is plainly no text of
+      a document, such as PDFs and archives. Then it reads the fonts the
+      stylesheet names from your machine, opens the document, and has the
+      engine set it. While this goes on, a line says what is being read.
+      <span id="start-opening-indexterm-1" class="indexterm"></span>Setting a book of three hundred pages takes less than a
+      second.</p>
+<p class="para">If the document cannot be opened (it is not valid, or a file it
+      names is missing) the page shows the parser's messages and no
+      pages. Correct the files and load the page again.</p>
+</section>
+<section id="start-window" class="section">
+<h2 class="title"><span class="label">2.4. </span>What the Window Shows</h2>
+<p class="para"><span id="ix.window" class="indexterm"></span>From top to bottom and from left to right:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The name of the directory</dt>
+<dd class="listitem"><p class="para">A button at the top left, with a small triangle. It opens
+            the list of directories to go to (<a class="xref" href="start.html#start-switch">Section 2.6</a>). Rest the pointer on it to read the
+            whole path.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The name of the document</dt>
+<dd class="listitem"><p class="para">Beside it. If the directory holds more than one
+            document, the name is a list of them (<a class="xref" href="start.html#start-documents">Section 2.5</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guibutton">save</span>, <span class="guibutton">undo</span>,
+          <span class="guibutton">redo</span>, <span class="guibutton">PDF</span>,
+          <span class="guibutton">structure</span></dt>
+<dd class="listitem"><p class="para">The buttons for the document as a whole.
+            <span class="guibutton">save</span> can be pressed only while there is
+            something to save. <span class="guibutton">structure</span> shows and
+            hides the tree at the left (<a class="xref" href="structure.html#structure-tree">Section 6.9</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guibutton">stylesheet</span>, <span class="guibutton">its
+          rules</span></dt>
+<dd class="listitem"><p class="para">For whoever looks after the look of the book.
+            <span class="guibutton">stylesheet</span> shows and hides, at the
+            right, the stylesheet that sets these pages, to be read and
+            changed beside them; <span class="guibutton">its rules</span> says
+            which rule of that stylesheet set the element the caret is
+            in
+            (<a class="xref" href="adapting.html#adapting-pages">Section 16.4</a>). <span class="guibutton">its
+            rules</span> is in the row once the stylesheet has been
+            shown. An author needs neither. An application built without
+            the language server for stylesheets has neither.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guibutton">index</span>, <span class="guibutton">index
+          this</span>, <span class="guibutton">terms</span></dt>
+<dd class="listitem"><p class="para">For the index of a book, where the document type has
+            index terms as DocBook has them.
+            <span class="guibutton">index</span> shows and hides the index
+            beside the pages, in the place of the structure;
+            <span class="guibutton">index this</span> makes an index term at
+            the word the caret is in; <span class="guibutton">terms</span>
+            shows the index terms where they stand in the text (<a class="xref" href="indexing.html">Chapter 11</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The bar</dt>
+<dd class="listitem"><p class="para"><span id="start-window-indexterm-2" class="indexterm"></span>Two rows of buttons that are made from the document type
+            and from the document itself. The first row holds what stands
+            <em class="emphasis">in a line of text</em>: a few icons (bold,
+            italic and the like), a button for every element the document
+            already uses in its text, a field for any other element, and a
+            list for references. The second row holds what is done
+            <em class="emphasis">to paragraphs and around them</em>: sections,
+            lists, terms, tables. <a class="xref" href="inline.html">Chapter 4</a> and <a class="xref" href="blocks.html">Chapter 7</a> explain them.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A word about the state</dt>
+<dd class="listitem"><p class="para">Beside the buttons the page says in a word or a line what
+            just happened: <samp class="computeroutput">changed</samp>,
+            <samp class="computeroutput">saved manual.xml</samp>, or the
+            reason why a command was not carried out. What it says stays
+            until your next key or click.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The path</dt>
+<dd class="listitem"><p class="para">A row of element names, from the document element down to
+            the element the caret is in: <samp class="computeroutput">book › chapter ›
+            section › para › emphasis</samp>. At its end stands
+            the button <span class="guibutton">insert …</span>. <a class="xref" href="elements.html">Chapter 5</a> is about this row.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The line under the bar</dt>
+<dd class="listitem"><p class="para">One or two lines that say how the document was opened: its
+            name and stylesheet, the number of pages, how long reading and
+            setting took, the fonts the pages are set with, into how many
+            files it is saved, which copy of the outfit the directory
+            has, and which dictionaries were read. For example:</p>
+<pre class="screen">
+manual.xml, set by docbook/dsssl/dazy.dsl: 42 pages; the directory
+read in 120 ms, the document opened and set in 610 ms; the fonts of
+this machine (Times New Roman, Arial, Courier New); saved into its 3
+files; handles: DocBook's; hints: the outfit's; the outfit for DocBook:
+version N of DATE in docbook/
+spelling: en (49568 words, 22 ms); 14 words of your own (dazy.words)</pre>
+<p class="para">If this line says <samp class="computeroutput">NOT SAVED IN
+            PLACE</samp>, read <a class="xref" href="files.html#files-held">Section 10.2.1</a>
+            before you type anything you want to keep.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The structure</dt>
+<dd class="listitem"><p class="para">A panel at the left with the document as a tree. It is
+            shown from the start in a wide window and hidden in a narrow
+            one; the page remembers which you chose.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The pages</dt>
+<dd class="listitem"><p class="para">The document, page under page, exactly as it prints. This
+            is where you click, select and type. Only the pages near the
+            part you are looking at are drawn at any time, so a long book
+            scrolls like a short one. In a window narrower than a page
+            the pages are scaled to fit, down to seven tenths of their
+            size.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The text has the keyboard from the moment a document is
+      shown: a page just loaded, and a book just begun, show the caret
+      at their first place and take what you type there. A click on a
+      button does not take the keyboard away from the text, nor does a
+      click on a button that is grey or on the bar beside its buttons.
+      What you type afterwards still goes to the caret.<span id="start-window-indexterm-3" class="indexterm"></span></p>
+</section>
+<section id="start-documents" class="section">
+<h2 class="title"><span class="label">2.5. </span>Several Documents in One Directory</h2>
+<p class="para"><span id="start-documents-indexterm-1" class="indexterm"></span>Where the directory holds more than one document (an XML file
+      that begins with a document type declaration counts as one) the name
+      at the top is a list. Choose another name, and that document is
+      opened in the place of the current one, with the same stylesheet. If
+      the current document has changes that are not saved, the browser
+      asks before it lets you leave.</p>
+<p class="para">The chapter files of a book do not appear in this list: they
+      have no document type declaration of their own and are parts of the
+      book.</p>
+</section>
+<section id="start-switch" class="section">
+<h2 class="title"><span class="label">2.6. </span>Opening Another Directory</h2>
+<p class="para"><span id="start-switch-indexterm-1" class="indexterm"></span>When the work in one directory is done you go on to the next
+      without stopping the program. There are three ways, and in all of
+      them it is you who chooses the directory, never the page: a web page
+      cannot hand the program a path.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The button with the directory's name</dt>
+<dd class="listitem"><p class="para"><span id="start-switch-indexterm-2" class="indexterm"></span>Click it. A panel opens with the button <span class="guibutton">open a
+            directory …</span> and, under the heading
+            <span class="guilabel">opened last</span>, the directories you have
+            worked in, each with its name and its path, the last one
+            first. Click one to go there. The program keeps the last
+            twenty; a directory that no longer exists is not
+            shown.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span class="guibutton">open a directory …</span></dt>
+<dd class="listitem"><p class="para">The program shows the system's own dialog for choosing
+            a directory: on a Mac and on Windows always, on Linux through
+            <b class="command">zenity</b> or <b class="command">kdialog</b>
+            where one of them is installed and there is a screen to show
+            it on. Choose a directory, and the page goes there. Where
+            there is no dialog the page says so and asks you to use the
+            terminal.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The terminal</dt>
+<dd class="listitem"><p class="para">Type <kbd class="userinput">dazy
+            <var class="replaceable">directory</var></kbd> <span id="start-switch-indexterm-3" class="indexterm"></span>in another
+            terminal while the program runs. No second program is started:
+            the new one hands the directory to the one that is running,
+            prints the address of that directory, and ends.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazy ~/texts/handbook</kbd>
+<samp class="computeroutput">dazy: http://127.0.0.1:52117/?d=...</samp></pre>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="start-switch-indexterm-4" class="indexterm"></span>A directory opened in one of these ways has an address of its
+      own; the part behind <code class="literal">?d=</code> is a key the program
+      gave the directory. The
+      rule is <em class="emphasis">one directory a window</em>. Going to another
+      directory turns the window you are in into that directory's. If you
+      want both at once, open the entry of the list as your browser opens
+      any link in a new tab or window (with
+      <kbd class="keycap">Ctrl</kbd> or <kbd class="keycap">Command</kbd> held, for
+      instance): the two windows then work side by side, each saving into
+      its own directory.</p>
+<p class="para">Not there yet: taking a directory off the list of those opened
+      last, and a dialog of the program's own for a Linux that has
+      neither <b class="command">zenity</b> nor
+      <b class="command">kdialog</b>.</p>
+<section id="start-switch-unsaved" class="section">
+<h3 class="title"><span class="label">2.6.1. </span>Changes That Are Not Saved</h3>
+<p class="para"><span id="start-switch-unsaved-indexterm-1" class="indexterm"></span>If the document has changes that are not saved when you ask
+        for another directory, nothing is thrown away. A line appears in
+        the bar:</p>
+<pre class="screen">
+what was changed here is not saved:  [save, then go]  [go without saving]  [stay]</pre>
+<p class="para"><span class="guibutton">save, then go</span> saves and leaves; if the
+        saving fails, you stay. <span class="guibutton">go without saving</span>
+        leaves the files as they are on disk.
+        <span class="guibutton">stay</span> takes the line away.</p>
+</section>
+<section id="start-switch-none" class="section">
+<h3 class="title"><span class="label">2.6.2. </span>Starting Without a Directory</h3>
+<p class="para"><b class="command">dazy</b> started without a directory shows the
+        same choice as a page of its own: <span class="guibutton">open a directory
+        …</span> and the directories opened last. This is the way to
+        start the program once and leave it running.</p>
+</section>
+</section>
+<section id="start-settings" class="section">
+<h2 class="title"><span class="label">2.7. </span>What a Directory Says of Itself</h2>
+<p class="para"><span id="start-settings-indexterm-1" class="indexterm"></span><span id="start-settings-indexterm-2" class="indexterm"></span>A directory keeps what it needs to be opened in a small file of
+      its own, <code class="filename">.dazy/settings.json</code>. It names up to
+      three things, each a path from the directory:</p>
+<pre class="programlisting">
+<code>{
+  "document": "manual.xml",
+  "stylesheet": "house.dsl",
+  "declaration": "xml.dcl"
+}</code></pre>
+<p class="para">The program reads it every time the directory is opened and
+      writes it when you choose a stylesheet on the page, or keep the one
+      the application made (<a class="xref" href="stylesheet.html#stylesheet-kept">Section 21.1</a>). Since it lies in
+      the directory, it travels with it: a colleague who opens a copy of
+      the directory is not asked for the stylesheet.</p>
+<p class="para">The document and the stylesheet cannot be changed from within a
+      document yet. To choose others, edit the file by hand, or name them
+      when you start the program.</p>
+<p class="para">Which of several documents was open last is not written there.
+      That is your browser's memory.</p>
+</section>
+<section id="start-leaving" class="section">
+<h2 class="title"><span class="label">2.8. </span>Leaving</h2>
+<p class="para"><span id="start-leaving-indexterm-1" class="indexterm"></span>Save with <span class="guibutton">save</span> or
+      <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">S</kbd>
+      (<kbd class="keycap">Command</kbd>+<kbd class="keycap">S</kbd> on a Mac) and close the
+      browser tab. If something is not saved, the browser asks whether you
+      really want to leave. Stop the program in its terminal when you need
+      it no more.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="intro.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 1. The Page Is the Document</span></a><a rel="next" class="next" href="caret.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 3. The Caret, Typing and Selecting</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6. Quantities, Symbols and Keywords – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="tutorial.html" title="Part I. A Tutorial">
+<link rel="prev" href="lists.html" title="Chapter 5. Lists and Recursion">
+<link rel="next" href="tree.html" title="Chapter 7. The Document as a Tree">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="tutorial.html">Part I. A Tutorial</a></li><li><span aria-current="page">Chapter 6. Quantities, Symbols and Keywords</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="lists.html" title="Chapter 5. Lists and Recursion"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="tree.html" title="Chapter 7. The Document as a Tree"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="quantities" class="chapter">
+<h1 class="title"><span class="label">Chapter 6. </span>Quantities, Symbols and Keywords</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="quantities.html#quantities-lengths"><span class="label">6.1. </span>Lengths with units</a></li>
+<li class="section"><a href="quantities.html#quantities-arithmetic"><span class="label">6.2. </span>Computing with lengths</a></li>
+<li class="section"><a href="quantities.html#quantities-symbols"><span class="label">6.3. </span>Symbols</a></li>
+<li class="section"><a href="quantities.html#quantities-keywords"><span class="label">6.4. </span>Keywords</a></li>
+<li class="section"><a href="quantities.html#quantities-characters"><span class="label">6.5. </span>Characters</a></li>
+<li class="section"><a href="quantities.html#quantities-kinds"><span class="label">6.6. </span>The kinds of value so far</a></li>
+<li class="section"><a href="quantities.html#quantities-exercises"><span class="label">6.7. </span>Exercises</a></li>
+<li class="section"><a href="quantities.html#quantities-solutions"><span class="label">6.8. </span>Solutions</a></li>
+</ol>
+</nav>
+<p class="para">Numbers, strings, truth values, lists and procedures are what DSSSL
+    took from Scheme. This chapter adds the kinds of value it has because
+    it is a language for typesetting: lengths that carry their unit and
+    compute with it, symbols that name a choice, and keywords that name an
+    argument. Characters come along at the end. With them the expression
+    language is complete enough to turn to documents.</p>
+<section id="quantities-lengths" class="section">
+<h2 class="title"><span class="label">6.1. </span>Lengths with units</h2>
+<p class="para">A page is 210 millimetres wide, a font 11 points high, a margin
+      an inch. A stylesheet is full of lengths, and they come in different
+      units. In most languages a length is a bare number, and it is the
+      programmer's business to remember what it is a number of. In DSSSL a
+      length is a value of its own kind, a
+      <dfn class="firstterm">quantity</dfn><span id="quantities-lengths-indexterm-1" class="indexterm"></span>, and is written as a number with the
+      unit directly behind it. The file
+      <code class="filename">lengths.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">12pt                           ==&#62; 12pt
+0.5pt                          ==&#62; 0.5pt
+1in                            ==&#62; 72pt
+1pica                          ==&#62; 12pt
+1cm                            ==&#62; 28.3465pt1
+10mm                           ==&#62; 28.3465pt1
+2.54cm                         ==&#62; 72pt1</code></pre>
+<p class="para"><span id="quantities-lengths-indexterm-2" class="indexterm"></span>The units the language knows are these:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Unit</th>
+<th class="entry" scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">m</code></td>
+<td class="entry">metre</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">cm</code></td>
+<td class="entry">centimetre</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">mm</code></td>
+<td class="entry">millimetre</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">in</code></td>
+<td class="entry">inch, 2.54 cm</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">pt</code></td>
+<td class="entry">point, the 72nd part of an inch</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">pica</code></td>
+<td class="entry">pica, 12 points</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">There is no space between the number and the unit:
+      <code class="literal">12pt</code> is a length, <code class="literal">12 pt</code> is the
+      number 12 followed by a name.</p>
+<p class="para">The engine shows every length in points, whatever unit it was
+      written in: an inch is <code class="literal">72pt</code>. Lengths that are not
+      a round number of points come out with one more digit after the
+      unit, as in <code class="literal">28.3465pt1</code> for a centimetre. That is
+      how the engine writes a quantity it holds as a number with a
+      fraction; the digit is the power of the length, 1 for a plain length.
+      Read <code class="literal">28.3465pt1</code> as 28.3465 points. The notation is
+      the engine's way of showing values and nothing you write
+      yourself.</p>
+</section>
+<section id="quantities-arithmetic" class="section">
+<h2 class="title"><span class="label">6.2. </span>Computing with lengths</h2>
+<p class="para"><span id="quantities-arithmetic-indexterm-1" class="indexterm"></span>The arithmetic of <a class="xref" href="expressions.html">Chapter 2, “Expressions”</a> works on lengths,
+      and it keeps track of the units. The file
+      <code class="filename">arithmetic.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(+ 1in 12pt)                   ==&#62; 84pt
+(- 1in 12pt)                   ==&#62; 60pt
+(* 2 12pt)                     ==&#62; 24pt
+(/ 1in 2)                      ==&#62; 36pt
+(* 1.5 10pt)                   ==&#62; 15pt1
+(- 210mm 50mm)                 ==&#62; 453.543pt1
+(max 10pt 1pica)               ==&#62; 12pt
+(&#60; 1cm 1in)                    ==&#62; #t
+(= 1in 72pt)                   ==&#62; #t
+(/ 1in 1pt)                    ==&#62; 72
+(/ 210mm 1in)                  ==&#62; 8.26772
+(/ (- 210mm 50mm) 1mm)         ==&#62; 160
+(* 2cm 3cm)                    ==&#62; 4821.13pt2</code></pre>
+<p class="para">The rules are those of physics.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Lengths can be added, subtracted and compared, in any mix of
+          units: an inch and twelve points are 84 points.</p>
+</li>
+<li class="listitem"><p class="para">A length times or divided by a number is a length. This is
+          the usual way to derive one measure from another: a line spacing
+          of 1.2 times the font size, half the width of the page.</p>
+</li>
+<li class="listitem"><p class="para">A length divided by a length is a plain number: how often
+          the one fits into the other. Dividing by a unit therefore turns
+          a length into a number of that unit:
+          <code class="literal">(/ <var class="replaceable">length</var> 1mm)</code> is
+          the length in millimetres.</p>
+</li>
+<li class="listitem"><p class="para">A length times a length is an area, shown with
+          <code class="literal">pt2</code>. You will rarely want one.</p>
+</li>
+</ul>
+</div>
+<p class="para">What the rules forbid is the classic mistake. The stylesheet
+      <code class="filename">mixed.dsl</code> adds a length and a number:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(root
+  (literal (number-&#62;string (debug (+ 12pt 2)))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d mixed.dsl xml.dcl empty.xml</kbd>
+dazzle:mixed.dsl:7:34:E: incompatible dimensions</pre>
+<p class="para">Twelve points plus two is not a length and not a number, and the
+      engine says so. (The <span id="quantities-arithmetic-indexterm-2" class="indexterm"></span><code class="literal">debug</code> in this file is the
+      procedure the workbench is built on: it reports the value of its
+      argument and gives it back. Here it never gets one.)</p>
+<p class="para">A length is not a number, even where a number of points is
+      meant. The file <code class="filename">own.dsl</code> shows the predicates and
+      a few definitions of the kind every stylesheet begins with:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define-unit px (/ 1in 96))
+
+(define %page-width%  210mm)
+(define %margin%      25mm)
+(define %text-width%  (- %page-width% (* 2 %margin%)))
+
+(define (in-mm length)
+  (string-append (number-&#62;string (/ length 1mm)) " mm"))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">96px                           ==&#62; 72pt
+10px                           ==&#62; 7.5pt
+%text-width%                   ==&#62; 453.543pt1
+(/ %text-width% 1mm)           ==&#62; 160
+(in-mm %text-width%)           ==&#62; "160 mm"
+(in-mm 1in)                    ==&#62; "25.4 mm"
+(quantity? 12pt)               ==&#62; #t
+(number? 12pt)                 ==&#62; #f
+(quantity? 12)                 ==&#62; #t
+(number? 12)                   ==&#62; #t</code></pre>
+<p class="para"><span id="quantities-arithmetic-indexterm-3" class="indexterm"></span><code class="literal">define-unit</code> declares a unit of your own in
+      terms of a quantity; here a pixel is the 96th part of an inch, as web
+      browsers have it. Like a definition it stands at the top of the
+      stylesheet.</p>
+<p class="para"><span id="quantities-arithmetic-indexterm-4" class="indexterm"></span>The names between percent signs are ordinary names. The percent
+      signs are a custom of stylesheet writers for the values that are
+      meant to be changed by whoever adapts the stylesheet: the measures of
+      the page, the fonts, the switches.</p>
+<p class="para"><span id="quantities-arithmetic-indexterm-5" class="indexterm"></span><code class="literal">in-mm</code> makes a string of a length, by turning it
+      into a number first. <span id="quantities-arithmetic-indexterm-6" class="indexterm"></span><code class="literal">number-&#62;string</code> takes numbers
+      only; a length has to be divided by a unit before it can be
+      shown.</p>
+<p class="para">The last four lines say how the kinds relate: every number is a
+      quantity, one without a unit, but a length is not a number.</p>
+</section>
+<section id="quantities-symbols" class="section">
+<h2 class="title"><span class="label">6.3. </span>Symbols</h2>
+<p class="para"><span id="quantities-symbols-indexterm-1" class="indexterm"></span>A font is upright or italic. A paragraph is set flush left,
+      flush right, centred or justified. For choices like these, from a
+      small fixed set, other languages have enumerations or use strings.
+      DSSSL has <dfn class="firstterm">symbols</dfn><span id="quantities-symbols-indexterm-2" class="indexterm"></span>. A symbol is a name used as
+      a value: it stands for nothing but itself. It is written with a quote
+      in front, as you have written <code class="literal">'italic</code> since
+      <a class="xref" href="first-run.html">Chapter 1, “A First Run”</a>. The file
+      <code class="filename">symbols.dsl</code> defines</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (opposite side)
+  (case side
+    ((left)  'right)
+    ((right) 'left)
+    (else    side)))</code></pre>
+<p class="para">and tries:</p>
+<pre class="programlisting">
+<code class="language-dsssl">'italic                        ==&#62; italic
+(symbol? 'italic)              ==&#62; #t
+(symbol? "italic")             ==&#62; #f
+(equal? 'bold 'bold)           ==&#62; #t
+(equal? 'bold 'Bold)           ==&#62; #f
+(symbol-&#62;string 'bold)         ==&#62; "bold"
+(string-&#62;symbol "bold")        ==&#62; bold
+'(start center end)            ==&#62; (start center end)
+(opposite 'left)               ==&#62; right
+(opposite 'top)                ==&#62; top
+(if (even? 7) 'left 'right)    ==&#62; right</code></pre>
+<p class="para">The quote is the one of <a class="xref" href="lists.html#lists-quote">Section 5.2</a>, and it
+      does here what it does there: it keeps the engine from evaluating
+      what follows. A name without a quote is looked up, as
+      <code class="literal">page-width</code> was in
+      <a class="xref" href="definitions.html">Chapter 3, “Names and Procedures”</a>; a name with a quote is taken as a
+      value. Forgetting it is the most common slip of all. The stylesheet
+      <code class="filename">unquoted.dsl</code> asks for
+      <code class="literal">font-posture: italic</code>:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o unquoted.fot -d unquoted.dsl xml.dcl empty.xml</kbd>
+dazzle:unquoted.dsl:5:18:E: reference to undefined variable "italic"</pre>
+<p class="para">Whenever the engine says that a variable is undefined and the
+      name is one you meant as a value, a quote is missing.</p>
+<p class="para">A symbol is not a string. It has no characters to take apart,
+      only an identity: two symbols are equal if they are spelled the same,
+      capital and small letters counted as different. Inside a quoted list
+      the members need no quote of their own, as
+      <code class="literal">'(start center end)</code> shows, and for the same reason
+      the constants of a <span id="quantities-symbols-indexterm-3" class="indexterm"></span><code class="literal">case</code> are written without one:
+      the <code class="literal">(left)</code> in <code class="literal">opposite</code> is a
+      list of constants, not an expression.</p>
+<p class="para">Which symbols mean something depends on where they are used. The
+      engine knows <code class="literal">'italic</code> as a posture of a font and
+      <code class="literal">'center</code> as a way to set a paragraph;
+      <code class="literal">'left</code> and <code class="literal">'top</code> above are ours.
+      <a class="xref" href="characteristics.html">Chapter 9, “Characteristics and Inheritance”</a> lists the ones a first stylesheet
+      needs.</p>
+</section>
+<section id="quantities-keywords" class="section">
+<h2 class="title"><span class="label">6.4. </span>Keywords</h2>
+<p class="para">The third kind of name has a colon at its end:
+      <code class="literal">font-size:</code>. It is a
+      <dfn class="firstterm">keyword</dfn><span id="quantities-keywords-indexterm-1" class="indexterm"></span>, and its one purpose is to say which
+      argument the value after it is. The file
+      <code class="filename">keywords.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">font-size:                     ==&#62; font-size:
+(keyword? font-size:)          ==&#62; #t
+(keyword? 'font-size)          ==&#62; #f
+(keyword-&#62;string font-size:)   ==&#62; "font-size"
+(string-&#62;keyword "space-before") ==&#62; space-before:</code></pre>
+<p class="para">A keyword needs no quote; like a number it is its own value.
+      You have seen keywords in two places. A procedure defined with
+      <code class="literal">#!key</code> is called with them
+      (<a class="xref" href="definitions.html#definitions-arguments">Section 3.6</a>). And every
+      <code class="literal">make</code> uses them to say which property of a flow
+      object a value is for:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(make paragraph
+  font-size: 18pt
+  font-posture: 'italic
+  (process-children))</code></pre>
+<p class="para">This one expression has the three kinds of name side by side. It
+      pays to be able to tell them apart at a glance:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Written</th>
+<th class="entry" scope="col">Is a</th>
+<th class="entry" scope="col">And means</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">paragraph</code>,
+              <code class="literal">process-children</code>,
+              <code class="literal">page-width</code></td>
+<td class="entry">name</td>
+<td class="entry">whatever it was defined as: here a class of flow
+              objects, a procedure, a length</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">'italic</code></td>
+<td class="entry">symbol</td>
+<td class="entry">itself: one of a set of choices</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">font-size:</code></td>
+<td class="entry">keyword</td>
+<td class="entry">that the next value is the argument of this
+              name</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="quantities-characters" class="section">
+<h2 class="title"><span class="label">6.5. </span>Characters</h2>
+<p class="para"><span id="quantities-characters-indexterm-1" class="indexterm"></span>A string is made of characters, and a single character is a
+      value too. It is written with <code class="literal">#\</code> before it. The
+      file <code class="filename">characters.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">#\a                            ==&#62; #\a
+#\A                            ==&#62; #\A
+#\space                        ==&#62; #\ 
+(char? #\a)                    ==&#62; #t
+(string-ref "hello" 1)         ==&#62; #\e
+(string #\o #\k)               ==&#62; "ok"
+(string-&#62;list "abc")           ==&#62; (#\a #\b #\c)
+(list-&#62;string (list #\x #\y))  ==&#62; "xy"
+(char=? #\a #\a)               ==&#62; #t</code></pre>
+<p class="para">Characters that cannot be seen have names, such as
+      <code class="literal">#\space</code> (which the engine shows as it is, so the
+      third line of the list ends in a space).
+      <span id="quantities-characters-indexterm-2" class="indexterm"></span><code class="literal">string-&#62;list</code> takes a string apart into its
+      characters, and with that a string can be gone through like any list;
+      <span id="quantities-characters-indexterm-3" class="indexterm"></span><code class="literal">list-&#62;string</code> and <span id="quantities-characters-indexterm-4" class="indexterm"></span><code class="literal">string</code> put
+      characters together again. Stylesheets that typeset seldom look at
+      single characters. Those that generate program code do it all the
+      time, to turn <code class="literal">page-width</code> into
+      <code class="literal">PageWidth</code>, and
+      <a class="xref" href="generators.html">Chapter 31, “Writing a Generator”</a> returns to it.</p>
+</section>
+<section id="quantities-kinds" class="section">
+<h2 class="title"><span class="label">6.6. </span>The kinds of value so far</h2>
+<p class="para"><span id="quantities-kinds-indexterm-1" class="indexterm"></span><span id="quantities-kinds-indexterm-2" class="indexterm"></span>Every value is of exactly one kind, and each kind has a predicate
+      that recognizes it:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Kind</th>
+<th class="entry" scope="col">Written</th>
+<th class="entry" scope="col">Predicate</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">number</td>
+<td class="entry"><code class="literal">42</code>, <code class="literal">3.5</code></td>
+<td class="entry"><span id="quantities-kinds-indexterm-3" class="indexterm"></span><code class="literal">number?</code></td>
+</tr>
+<tr class="row"><td class="entry">quantity</td>
+<td class="entry"><code class="literal">12pt</code>, <code class="literal">25mm</code></td>
+<td class="entry"><span id="quantities-kinds-indexterm-4" class="indexterm"></span><code class="literal">quantity?</code> (true of numbers
+              too)</td>
+</tr>
+<tr class="row"><td class="entry">string</td>
+<td class="entry"><code class="literal">"soup"</code></td>
+<td class="entry"><span id="quantities-kinds-indexterm-5" class="indexterm"></span><code class="literal">string?</code></td>
+</tr>
+<tr class="row"><td class="entry">boolean</td>
+<td class="entry"><code class="literal">#t</code>, <code class="literal">#f</code></td>
+<td class="entry"><span id="quantities-kinds-indexterm-6" class="indexterm"></span><code class="literal">boolean?</code></td>
+</tr>
+<tr class="row"><td class="entry">symbol</td>
+<td class="entry"><code class="literal">'italic</code></td>
+<td class="entry"><span id="quantities-kinds-indexterm-7" class="indexterm"></span><code class="literal">symbol?</code></td>
+</tr>
+<tr class="row"><td class="entry">keyword</td>
+<td class="entry"><code class="literal">font-size:</code></td>
+<td class="entry"><span id="quantities-kinds-indexterm-8" class="indexterm"></span><code class="literal">keyword?</code></td>
+</tr>
+<tr class="row"><td class="entry">character</td>
+<td class="entry"><code class="literal">#\a</code></td>
+<td class="entry"><span id="quantities-kinds-indexterm-9" class="indexterm"></span><code class="literal">char?</code></td>
+</tr>
+<tr class="row"><td class="entry">list</td>
+<td class="entry"><code class="literal">'(1 2 3)</code>,
+              <code class="literal">'()</code></td>
+<td class="entry"><span id="quantities-kinds-indexterm-10" class="indexterm"></span><code class="literal">list?</code>, <code class="literal">null?</code>,
+              <span id="quantities-kinds-indexterm-11" class="indexterm"></span><code class="literal">pair?</code></td>
+</tr>
+<tr class="row"><td class="entry">procedure</td>
+<td class="entry"><code class="literal">(lambda (x) x)</code></td>
+<td class="entry"><span id="quantities-kinds-indexterm-12" class="indexterm"></span><code class="literal">procedure?</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Two kinds are still to come, and they are the ones a stylesheet
+      exists for: the node list, which is a piece of the document
+      (<a class="xref" href="tree.html">Chapter 7, “The Document as a Tree”</a>), and the sosofo, which is a piece of the
+      result (<a class="xref" href="rules.html">Chapter 8, “Construction Rules”</a>).</p>
+</section>
+<section id="quantities-exercises" class="section">
+<h2 class="title"><span class="label">6.7. </span>Exercises</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Define <code class="literal">text-width</code> as in the exercises of
+          <a class="xref" href="definitions.html">Chapter 3, “Names and Procedures”</a>, and call it with lengths this
+          time: a page of 210 mm with margins of 25 mm. How many
+          millimetres wide is the text?</p>
+</li>
+<li class="listitem"><p class="para">A common line spacing is 1.2 times the font size. Define
+          <code class="literal">leading</code> (the printer's word for it), and try
+          it with 10 and 11 points.</p>
+</li>
+<li class="listitem"><p class="para">Define <code class="literal">in-points</code>, which gives a string
+          such as <code class="literal">"72pt"</code> for a length.</p>
+</li>
+<li class="listitem"><p class="para">A document says how a paragraph is to be set with one of the
+          words <code class="literal">"left"</code>, <code class="literal">"right"</code> and
+          <code class="literal">"centre"</code>. The engine wants one of the symbols
+          <code class="literal">'start</code>, <code class="literal">'end</code>,
+          <code class="literal">'center</code> and <code class="literal">'justify</code>.
+          Define <code class="literal">quadding-of</code>, which translates, with
+          <code class="literal">'justify</code> for any other word.</p>
+</li>
+<li class="listitem"><p class="para">Define <code class="literal">spell</code>, which gives the list of
+          the letters of a word, each as a string of its own.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="quantities-solutions" class="section">
+<h2 class="title"><span class="label">6.8. </span>Solutions</h2>
+<pre class="programlisting">
+<code class="language-dsssl">(define (text-width page-width margin)
+  (- page-width (* 2 margin)))
+
+(define (leading font-size)
+  (* 1.2 font-size))
+
+(define (in-points length)
+  (string-append (number-&#62;string (/ length 1pt)) "pt"))
+
+(define (quadding-of word)
+  (case word
+    (("left")   'start)
+    (("right")  'end)
+    (("centre") 'center)
+    (else       'justify)))
+
+(define (spell word)
+  (map string (string-&#62;list word)))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(text-width 210mm 25mm)        ==&#62; 453.543pt1
+(/ (text-width 210mm 25mm) 1mm) ==&#62; 160
+(leading 10pt)                 ==&#62; 12pt1
+(leading 11pt)                 ==&#62; 13.2pt1
+(in-points 1in)                ==&#62; "72pt"
+(in-points 1pica)              ==&#62; "12pt"
+(quadding-of "centre")         ==&#62; center
+(quadding-of "anything")       ==&#62; justify
+(spell "pan")                  ==&#62; ("p" "a" "n")</code></pre>
+<p class="para">In <code class="literal">quadding-of</code> the constants of the
+      <code class="literal">case</code> are strings and its values are symbols; the
+      values are expressions and need their quotes. In
+      <code class="literal">spell</code>, <code class="literal">string</code> is handed to
+      <code class="literal">map</code> as the procedure that makes a string of one
+      character.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="lists.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 5. Lists and Recursion</span></a><a rel="next" class="next" href="tree.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 7. The Document as a Tree</span></a></nav>
+</footer>
+</body>
+</html>

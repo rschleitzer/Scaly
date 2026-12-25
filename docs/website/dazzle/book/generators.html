@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 31. Writing a Generator – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="transformation.html" title="Part III. Transformation and Code Generation">
+<link rel="prev" href="models.html" title="Chapter 30. Models in XML">
+<link rel="next" href="patterns.html" title="Chapter 32. Patterns and Limits">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="transformation.html">Part III. Transformation and Code Generation</a></li><li><span aria-current="page">Chapter 31. Writing a Generator</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="models.html" title="Chapter 30. Models in XML"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="patterns.html" title="Chapter 32. Patterns and Limits"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="generators" class="chapter">
+<h1 class="title"><span class="label">Chapter 31. </span>Writing a Generator</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="generators.html#generators-lines"><span class="label">31.1. </span>Strings inside a line, sosofos outside</a></li>
+<li class="section"><a href="generators.html#generators-types"><span class="label">31.2. </span>From the model's words to the target's</a></li>
+<li class="section"><a href="generators.html#generators-language"><span class="label">31.3. </span>Capital letters need a language</a></li>
+<li class="section"><a href="generators.html#generators-names"><span class="label">31.4. </span>Names in the convention of the target</a></li>
+<li class="section"><a href="generators.html#generators-reserved"><span class="label">31.5. </span>Reserved words</a></li>
+<li class="section"><a href="generators.html#generators-escaping"><span class="label">31.6. </span>Escaping for the target</a></li>
+<li class="section"><a href="generators.html#generators-separators"><span class="label">31.7. </span>Separators</a></li>
+<li class="section"><a href="generators.html#generators-typescript"><span class="label">31.8. </span>The generator: TypeScript</a></li>
+<li class="section"><a href="generators.html#generators-sql"><span class="label">31.9. </span>The generator: SQL</a></li>
+<li class="section"><a href="generators.html#generators-whole"><span class="label">31.10. </span>The generator: the files</a></li>
+<li class="section"><a href="generators.html#generators-blocks"><span class="label">31.11. </span>Blocks as lists of lines</a></li>
+<li class="section"><a href="generators.html#generators-sorted"><span class="label">31.12. </span>A sorted list</a></li>
+<li class="section"><a href="generators.html#generators-exercises"><span class="label">31.13. </span>Exercises</a></li>
+<li class="section"><a href="generators.html#generators-solutions"><span class="label">31.14. </span>Solutions</a></li>
+</ol>
+</nav>
+<p class="para">This chapter builds a generator of the kind that is used in
+    earnest: from the model of the shop it writes the types of a program in
+    TypeScript and the tables of a database in SQL, with the names of each
+    language in the convention of that language, values escaped as each
+    wants them, and comments taken from the model. The pieces come first,
+    each with the reason for its shape: lines, types, names, reserved words,
+    escaping, separators. Then the generator is put together, and two more
+    techniques follow that it did not need.</p>
+<p class="para">The model has grown since the last chapter. The shop now has
+    articles, with a field whose name will be trouble, and a line of an
+    order refers to one:</p>
+<pre class="programlisting">
+<code class="language-xml">  &#60;record name="article"&#62;
+    &#60;doc&#62;Something the shop sells.&#60;/doc&#62;
+    &#60;field name="title" required="yes"/&#62;
+    &#60;field name="group"&#62;
+      &#60;doc&#62;The group of the catalogue
+        the article is listed in.&#60;/doc&#62;
+    &#60;/field&#62;
+    &#60;field name="price_cents" type="integer" required="yes"/&#62;
+  &#60;/record&#62;
+
+  &#60;record name="order_line"&#62;
+    &#60;doc&#62;One article of an order.&#60;/doc&#62;
+    &#60;field name="purchase_order" type="ref" of="purchase_order"
+           required="yes"/&#62;
+    &#60;field name="article" type="ref" of="article" required="yes"/&#62;
+    &#60;field name="quantity" type="integer" default="1"/&#62;
+    &#60;field name="unit_price_cents" type="integer" required="yes"/&#62;
+  &#60;/record&#62;</code></pre>
+<p class="para">The generator begins with the declarations of the three flow object
+    classes and with the layer of procedures over the model from
+    <a class="xref" href="models.html#models-layer">Section 30.3</a>; neither is repeated here.</p>
+<section id="generators-lines" class="section">
+<h2 class="title"><span class="label">31.1. </span>Strings inside a line, sosofos outside</h2>
+<p class="para"><span id="generators-lines-indexterm-1" class="indexterm"></span>A generator handles two kinds of values that both stand for
+      text, and most trouble with generators written in DSSSL comes from
+      mixing them up.</p>
+<p class="para">A <em class="emphasis">string</em> can be looked into. It can be
+      joined with others, cut, measured, compared, converted character by
+      character, passed to any procedure and returned from it. A
+      <em class="emphasis">sosofo</em> can only be put behind another sosofo
+      and, in the end, written. Nothing can ask a sosofo what text it
+      holds or whether it is empty.</p>
+<p class="para">So text should stay a string for as long as anything has to be
+      computed from it, and become a sosofo at the last moment. For
+      program code there is a natural border: the line. Within a line
+      there are names to convert, lists to separate with commas, values to
+      escape; that is work for strings. A file is lines one after the
+      other, some made by rules, some left out by a condition; that is
+      work for sosofos. The whole generator knows one procedure that turns
+      strings into a sosofo, <code class="literal">line</code>, and one that makes
+      the space at the beginning of a line:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define newline "
+")
+
+(define (line #!rest strings)
+  (make formatting-instruction
+    data: (string-append (apply string-append strings) newline)))
+
+(define (indent depth)
+  (if (= depth 0)
+      ""
+      (string-append "  " (indent (- depth 1)))))</code></pre>
+<p class="para"><code class="literal">(line)</code> without arguments is an empty line.
+      <code class="literal">(indent 2)</code> is four spaces. A procedure that
+      writes lines at a depth that depends on where it is called takes the
+      depth as an argument and passes
+      <code class="literal">(indent depth)</code> to <code class="literal">line</code>; the
+      generator's procedure for comments will.</p>
+<p class="para">The convention that follows, and that the rest of the chapter
+      keeps: a procedure whose result is part of a line gives a string. A
+      procedure whose result is one or more whole lines gives a sosofo.
+      Rules give sosofos, as they must.</p>
+</section>
+<section id="generators-types" class="section">
+<h2 class="title"><span class="label">31.2. </span>From the model's words to the target's</h2>
+<p class="para"><span id="generators-types-indexterm-1" class="indexterm"></span>The model says <code class="literal">integer</code>; TypeScript says
+      <code class="literal">number</code> and SQL says <code class="literal">INTEGER</code>.
+      Each target has a procedure that translates, and
+      <code class="literal">case</code> is the form for it, since it compares one
+      value with lists of constants:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (ts-type-name node)
+  (pascal-case (name-of node)))
+
+(define (ts-type field)
+  (case (type-of field)
+    (("text" "date") "string")
+    (("integer" "ref") "number")
+    (("enum") (ts-type-name (target-of field)))
+    (else (error (string-append "no TypeScript type for "
+                                (type-of field))))))
+
+(define (sql-type field)
+  (case (type-of field)
+    (("text" "enum") "TEXT")
+    (("integer" "ref") "INTEGER")
+    (("date") "DATE")
+    (else (error (string-append "no SQL type for " (type-of field))))))</code></pre>
+<p class="para">The two procedures are where the decisions about a target are
+      written down: that a date travels as a string in TypeScript, that an
+      enumeration is a type of its own there and a text with a constraint
+      in SQL, that a reference is the number of the record referred
+      to.</p>
+<p class="para">The <code class="literal">else</code> of each calls
+      <span id="generators-types-indexterm-2" class="indexterm"></span><code class="literal">error</code>. With the document type of
+      <a class="xref" href="models.html#models-dtd">Section 30.2</a> it cannot be reached: the parser admits
+      five types and five are handled. It is there for the day a sixth
+      type is added to the document type and one of the targets is
+      forgotten. Without the <code class="literal">else</code> the engine would
+      report on that day that no clause of a <code class="literal">case</code>
+      matched; with it, the message says in the generator's own words
+      what is missing. This is the use of <code class="literal">error</code> that
+      <a class="xref" href="models.html#models-check">Section 30.5</a> left standing.</p>
+</section>
+<section id="generators-language" class="section">
+<h2 class="title"><span class="label">31.3. </span>Capital letters need a language</h2>
+<p class="para">The model writes <code class="literal">purchase_order</code>. TypeScript
+      wants the type <code class="literal">PurchaseOrder</code> and the property
+      <code class="literal">purchaseOrder</code>; a constant would be
+      <code class="literal">PURCHASE_ORDER</code>. Every such conversion needs the
+      capital of a letter, and here the expression language holds a
+      surprise. The stylesheet <code class="filename">nolanguage.dsl</code> asks
+      for the capital of <span class="quote">“a”</span>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(root
+  (literal (string (char-upcase #\a))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d nolanguage.dsl xml.dcl shop.xml</kbd>
+dazzle:E: no current language</pre>
+<p class="para">The procedure exists, and it refuses to work. The reason is
+      sound, if unexpected. Which character is the capital of which is not
+      a fact about characters. It depends on the language of the text:
+      the capital of <span class="quote">“i”</span> is one letter in English and
+      another in Turkish. The standard therefore gives the case
+      conversions and the comparisons that order strings no meaning of
+      their own. They take it from a <dfn class="firstterm">language</dfn><span id="generators-language-indexterm-1" class="indexterm"></span>,
+      an object a stylesheet defines, and until one is declared as the
+      default they fail. The message names no line; it is the same
+      wherever in the stylesheet the call stands.</p>
+<p class="para">A language is defined with <span id="generators-language-indexterm-2" class="indexterm"></span><code class="literal">define-language</code>
+      and made the default with
+      <span id="generators-language-indexterm-3" class="indexterm"></span><code class="literal">declare-default-language</code>. For names in a model,
+      the twenty-six letters are all it has to know:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define-language latin
+  (toupper (#\a #\A) (#\b #\B) (#\c #\C) (#\d #\D) (#\e #\E) (#\f #\F)
+           (#\g #\G) (#\h #\H) (#\i #\I) (#\j #\J) (#\k #\K) (#\l #\L)
+           (#\m #\M) (#\n #\N) (#\o #\O) (#\p #\P) (#\q #\Q) (#\r #\R)
+           (#\s #\S) (#\t #\T) (#\u #\U) (#\v #\V) (#\w #\W) (#\x #\X)
+           (#\y #\Y) (#\z #\Z))
+  (tolower (#\A #\a) (#\B #\b) (#\C #\c) (#\D #\d) (#\E #\e) (#\F #\f)
+           (#\G #\g) (#\H #\h) (#\I #\i) (#\J #\j) (#\K #\k) (#\L #\l)
+           (#\M #\m) (#\N #\n) (#\O #\o) (#\P #\p) (#\Q #\q) (#\R #\r)
+           (#\S #\s) (#\T #\t) (#\U #\u) (#\V #\v) (#\W #\w) (#\X #\x)
+           (#\Y #\y) (#\Z #\z)))
+
+(declare-default-language latin)</code></pre>
+<p class="para">The clause <code class="literal">toupper</code> lists pairs of a
+      character and its capital; <code class="literal">tolower</code> lists the
+      pairs for the other direction, and neither is derived from the
+      other. <span id="generators-language-indexterm-4" class="indexterm"></span><code class="literal">char-upcase</code> looks its argument up in the
+      first list, <span id="generators-language-indexterm-5" class="indexterm"></span><code class="literal">char-downcase</code> in the second. A
+      character that is not listed is its own capital: digits and the
+      underscore pass through, and so does every letter you did not think
+      of. If the names of your models have letters beyond these, the lists
+      are where they are added.</p>
+<p class="para">The declaration is long and never changes. It is the first
+      thing to move into a file of its own when a generator is split
+      (<a class="xref" href="patterns.html">Chapter 32, “Patterns and Limits”</a>).</p>
+<p class="para">The same language decides how strings are
+      <em class="emphasis">ordered</em>, which
+      <a class="xref" href="generators.html#generators-sorted">Section 31.12</a> comes to. The comparisons for
+      equality, <code class="literal">equal?</code>, <code class="literal">string=?</code>
+      and <code class="literal">char=?</code>, need no language.</p>
+</section>
+<section id="generators-names" class="section">
+<h2 class="title"><span class="label">31.4. </span>Names in the convention of the target</h2>
+<p class="para"><span id="generators-names-indexterm-1" class="indexterm"></span>With capitals available, a name is converted in two steps: cut
+      it into its words, and put the words together as the target
+      likes.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (join strings separator)
+  (cond ((null? strings) "")
+        ((null? (cdr strings)) (car strings))
+        (else (string-append (car strings)
+                             separator
+                             (join (cdr strings) separator)))))
+
+(define (words name)
+  (let loop ((rest (string-&#62;list name)) (word '()) (done '()))
+    (let ((closed (if (null? word)
+                      done
+                      (cons (list-&#62;string (reverse word)) done))))
+      (cond ((null? rest) (reverse closed))
+            ((equal? (car rest) #\_) (loop (cdr rest) '() closed))
+            (else (loop (cdr rest) (cons (car rest) word) done))))))
+
+(define (upper string)
+  (list-&#62;string (map char-upcase (string-&#62;list string))))
+
+(define (upper-snake name)
+  (upper name))
+
+(define (capitalized word)
+  (string-append (upper (substring word 0 1))
+                 (substring word 1 (string-length word))))
+
+(define (pascal-case name)
+  (apply string-append (map capitalized (words name))))
+
+(define (camel-case name)
+  (let ((all (words name)))
+    (apply string-append
+           (cons (car all) (map capitalized (cdr all))))))
+
+(define (upper-snake name)
+  (upper name))
+
+(define (kebab-case name)
+  (join (words name) "-"))</code></pre>
+<p class="para"><code class="literal">words</code> is the one procedure here that takes
+      some reading. It is a loop (<a class="xref" href="lists.html#lists-loop">Section 5.6</a>) over the
+      characters of the name that carries two results: the characters of
+      the word it is in, in reverse, and the words it has finished, in
+      reverse. At an underscore and at the end the word is closed, if
+      there is one, so that a doubled underscore makes no empty word. All
+      the others are one line of <code class="literal">map</code>,
+      <code class="literal">apply</code> and <code class="literal">string-append</code> each.
+      On the workbench:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(words "unit_price_cents")     ==&#62; ("unit" "price" "cents")
+(words "email")                ==&#62; ("email")
+(upper "order_state")          ==&#62; "ORDER_STATE"
+(capitalized "order")          ==&#62; "Order"
+(pascal-case "purchase_order") ==&#62; "PurchaseOrder"
+(camel-case "purchase_order")  ==&#62; "purchaseOrder"
+(camel-case "email")           ==&#62; "email"
+(upper-snake "order_state")    ==&#62; "ORDER_STATE"
+(kebab-case "unit_price_cents") ==&#62; "unit-price-cents"
+(string-append (upper-snake "order_state") "_" (upper "shipped"))
+  ==&#62; "ORDER_STATE_SHIPPED"
+(safe "default" '("class" "default" "function")) ==&#62; "default_"
+(safe "email" '("class" "default" "function")) ==&#62; "email"</code></pre>
+<p class="para">The conversions go one way, from the convention of the model to
+      those of the targets. That is why the model's convention was chosen
+      as it was (<a class="xref" href="models.html#models-what">Section 30.1</a>): words separated by a
+      character are trivial to cut, while cutting
+      <code class="literal">unitPriceCents</code> or, worse,
+      <code class="literal">HTTPServer</code> back into words needs rules of thumb.
+      And it is why the checking stylesheet of
+      <a class="xref" href="models.html#models-check">Section 30.5</a> insists on the convention: a name
+      with a capital letter in the model would come out of
+      <code class="literal">camel-case</code> unharmed and wrong.</p>
+<p class="para">The generator wraps the conversions once more, in procedures
+      that say what a name is <em class="emphasis">for</em>:
+      <code class="literal">ts-type-name</code> above, and for the property of a
+      field</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (ts-property field)
+  (if (equal? (type-of field) "ref")
+      (string-append (camel-case (name-of field)) "Id")
+      (camel-case (name-of field))))</code></pre>
+<p class="para">so that the decision <span class="quote">“a reference is called after its
+      record, with <code class="literal">Id</code> behind”</span> is made in one
+      place and every rule that needs the name of the property gets the
+      same.</p>
+</section>
+<section id="generators-reserved" class="section">
+<h2 class="title"><span class="label">31.5. </span>Reserved words</h2>
+<p class="para"><span id="generators-reserved-indexterm-1" class="indexterm"></span>The new record has a field <code class="literal">group</code>. It is a
+      good name for what it holds, and it is a word of SQL: a table with a
+      column of that name cannot be created as it stands. Sooner or later
+      every model has such a name for some target, and it is the generator
+      that has to cope, not the model that has to avoid the words of
+      every language it may ever be generated for.</p>
+<p class="para">What to do with such a name depends on the target. SQL has a
+      way to write any name: between quotation marks.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define sql-reserved
+  '("check" "default" "group" "order" "select" "table" "user" "where"))
+
+(define (sql-name name)
+  (if (member name sql-reserved)
+      (string-append "\"" name "\"")
+      name))
+
+(define (sql-column-name field)
+  (sql-name (if (equal? (type-of field) "ref")
+                (string-append (name-of field) "_id")
+                (name-of field))))</code></pre>
+<p class="para">The list here is short for the page; a real one has the words
+      of the dialect in question, a few hundred, and is the second thing
+      that moves into a file of its own. A language without such a way
+      out gets the name changed, by a rule that cannot collide with a
+      name of the model: the underscore behind it that many generators
+      use is safe because the checking stylesheet could forbid names that
+      end in one.</p>
+<p class="para">Whatever the rule, it lives in the procedure that makes the
+      name, and so every place that writes the name writes it the same
+      way.</p>
+</section>
+<section id="generators-escaping" class="section">
+<h2 class="title"><span class="label">31.6. </span>Escaping for the target</h2>
+<p class="para"><span id="generators-escaping-indexterm-1" class="indexterm"></span>The default greeting of a customer is
+      <code class="literal">Dear "valued" customer</code>. As a string of
+      TypeScript it needs a backslash before each quotation mark; in SQL
+      it needs nothing, but an apostrophe would have to be doubled. A
+      value from the model that is written into code as it is works until
+      the day somebody types the one character that matters, and then
+      the generated file does not compile, or it compiles into something
+      else. Every value that crosses from the model into a literal of the
+      target goes through a procedure that knows the target's
+      rules.</p>
+<p class="para">One general procedure does the work for all of them: it
+      replaces characters according to a table.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (replaced text table)
+  (apply string-append
+         (map (lambda (c)
+                (let ((entry (assoc c table)))
+                  (if entry (cdr entry) (string c))))
+              (string-&#62;list text))))
+
+(define (c-string text)
+  (string-append
+    "\""
+    (replaced text (list (cons #\\ "\\\\")
+                         (cons #\" "\\\"")))
+    "\""))
+
+(define (sql-string text)
+  (string-append
+    "'"
+    (replaced text (list (cons #\' "''")))
+    "'"))
+
+(define (xml-value text)
+  (replaced text (list (cons #\&#38;#38; "&#38;#38;amp;")
+                       (cons #\&#38;#60; "&#38;#38;lt;")
+                       (cons #\" "&#38;#38;quot;"))))</code></pre>
+<p class="para">The table is a list of pairs
+      (<a class="xref" href="lists.html#lists-tables">Section 5.7</a>), and
+      <code class="literal">assoc</code> finds the pair of a character or gives
+      <code class="literal">#f</code>. Reading these definitions takes care,
+      because two languages escape at once. In
+      <code class="literal">c-string</code>, <code class="literal">#\\</code> is the
+      character backslash and <code class="literal">#\"</code> the quotation mark;
+      <code class="literal">"\\\\"</code> is a string of two backslashes and
+      <code class="literal">"\\\""</code> a backslash and a quotation mark, each
+      written with the backslashes the expression language itself wants.
+      In <code class="literal">xml-value</code> a third language joins in, the
+      markup of the stylesheet
+      (<a class="xref" href="expressions.html#expressions-markup">Section 2.7</a>): the three characters are an
+      ampersand, a less-than sign and a quotation mark.
+      <code class="literal">xml-value</code> is the procedure that
+      <a class="xref" href="transform-backend.html#transform-backend-escaping">Section 28.4</a> asked for.</p>
+<p class="para">Descriptions need another treatment. The text of a
+      <code class="literal">doc</code> element comes with the line ends and the
+      indentation it has in the model, and should become one line of a
+      comment:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (blank? c)
+  (member c (list #\space #\U-0009 #\U-000D #\U-000A)))
+
+(define (normalized text)
+  (let loop ((rest (string-&#62;list text)) (out '()) (gap #f))
+    (cond ((null? rest) (list-&#62;string (reverse out)))
+          ((blank? (car rest)) (loop (cdr rest) out (not (null? out))))
+          (else (loop (cdr rest)
+                      (cons (car rest) (if gap (cons #\space out) out))
+                      #f)))))</code></pre>
+<p class="para"><code class="literal">normalized</code> makes one space of every run of
+      spaces, tabs and line ends and drops those at the two ends. A line
+      end in the text of a document is two characters to the engine
+      (<a class="xref" href="files.html#files-bytes">Section 29.7</a>); <code class="literal">blank?</code> knows
+      both. The stylesheet <code class="filename">escape.dsl</code> writes a few
+      values through these procedures, the last one between
+      brackets:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element schema
+  (sosofo-append
+    (line (c-string "open"))
+    (line (c-string "Dear \"valued\" customer"))
+    (line (c-string "C:\\shop"))
+    (line (sql-string "open"))
+    (line (sql-string "it's paid"))
+    (line (xml-value "a &#38;#60; b &#38;#38; \"c\""))
+    (line "[" (normalized "   Handed   to
+        the carrier.  ") "]")))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d escape.dsl xml.dcl shop.xml</kbd>
+"open"
+"Dear \"valued\" customer"
+"C:\\shop"
+'open'
+'it''s paid'
+a &#38;lt; b &#38;amp; &#38;quot;c&#38;quot;
+[Handed to the carrier.]</pre>
+<p class="para">One thing no table of characters catches: a text that contains
+      the end of the construct it is put into, as a description with
+      <code class="literal">*/</code> in it would end the comment it becomes. Such
+      texts are best forbidden, by a check on the model.</p>
+</section>
+<section id="generators-separators" class="section">
+<h2 class="title"><span class="label">31.7. </span>Separators</h2>
+<p class="para"><span id="generators-separators-indexterm-1" class="indexterm"></span>The members of a list in code are separated by commas, and the
+      last has none. There are two ways to get that, and the stylesheet
+      <code class="filename">separators.dsl</code> writes the same four lines
+      twice to show both.</p>
+<p class="para">The first way stays with strings. The names are a list, and
+      <code class="literal">join</code> puts a separator between each two:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (field-names record)
+  (map name-of
+       (node-list-&#62;list (select-elements (children record) "field"))))
+
+(element record
+  (line (name-of (current-node))
+        "(" (join (field-names (current-node)) ", ") ")"))</code></pre>
+<p class="para">The second way lets every field write itself in a rule, and
+      the field asks whether it is the last of its kind:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (text string)
+  (make formatting-instruction data: string))
+
+(mode ruled
+  (element record
+    (sosofo-append
+      (text (name-of (current-node)))
+      (text "(")
+      (process-matching-children "field")
+      (line ")")))
+
+  (element field
+    (sosofo-append
+      (text (name-of (current-node)))
+      (if (last-sibling?)
+          (empty-sosofo)
+          (text ", ")))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d separators.dsl xml.dcl shop.xml</kbd>
+customer(full_name, email, greeting)
+purchase_order(customer, state, placed_on)
+article(title, group, price_cents)
+order_line(purchase_order, article, quantity, unit_price_cents)
+customer(full_name, email, greeting)
+purchase_order(customer, state, placed_on)
+article(title, group, price_cents)
+order_line(purchase_order, article, quantity, unit_price_cents)</pre>
+<p class="para"><span id="generators-separators-indexterm-2" class="indexterm"></span><code class="literal">(last-sibling?)</code> is true for a node that has
+      no later sibling of the same name;
+      <code class="literal">(first-sibling?)</code> is its counterpart. The second
+      way needs a procedure that makes text without ending the line, here
+      <code class="literal">text</code>.</p>
+<p class="para">Prefer the first way. It keeps the whole line in one
+      expression, it works for any list and not only for siblings of one
+      name, and it goes on working when a condition leaves some members
+      out, where <span class="quote">“the last sibling”</span> may be one that writes
+      nothing. The second way is for members that are large, several
+      lines each, where building all of it as one string would be
+      clumsy.</p>
+</section>
+<section id="generators-typescript" class="section">
+<h2 class="title"><span class="label">31.8. </span>The generator: TypeScript</h2>
+<p class="para"><span id="generators-typescript-indexterm-1" class="indexterm"></span>The pieces are there. The TypeScript half of the stylesheet
+      <code class="filename">shop.dsl</code> has two more procedures that give
+      strings, for the default of a field, and two that give lines, for
+      the comment of a node and for the defaults of a record:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (ts-value field)
+  (case (type-of field)
+    (("integer") (default-of field))
+    (("enum") (string-append (ts-type-name (target-of field))
+                             "."
+                             (pascal-case (default-of field))))
+    (else (c-string (default-of field)))))
+
+(define (ts-comment node depth)
+  (if (doc-of node)
+      (line (indent depth) "/** " (normalized (doc-of node)) " */")
+      (empty-sosofo)))
+
+(define (has-default? field)
+  (if (default-of field) #t #f))
+
+(define (some? good? items)
+  (and (not (null? items))
+       (or (good? (car items))
+           (some? good? (cdr items)))))
+
+(define (ts-defaults record)
+  (if (some? has-default? (fields record))
+      (sosofo-append
+        (line)
+        (line "export const " (camel-case (name-of record))
+              "Defaults: Partial&#60;" (ts-type-name record) "&#62; = {")
+        (apply sosofo-append
+               (map (lambda (field)
+                      (if (has-default? field)
+                          (line (indent 1) (ts-property field) ": "
+                                (ts-value field) ",")
+                          (empty-sosofo)))
+                    (fields record)))
+        (line "};"))
+      (empty-sosofo)))</code></pre>
+<p class="para">Both procedures that give lines give the empty sosofo when
+      there is nothing to say: a node without a description gets no
+      comment, a record without defaults no object of defaults. Because
+      they answer for themselves, the rules that call them need no
+      conditions. The rules are one mode:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(mode ts
+  (element enum
+    (sosofo-append
+      (line)
+      (ts-comment (current-node) 0)
+      (line "export enum " (ts-type-name (current-node)) " {")
+      (process-matching-children "value")
+      (line "}")))
+
+  (element value
+    (sosofo-append
+      (ts-comment (current-node) 1)
+      (line (indent 1) (pascal-case (name-of (current-node)))
+            " = " (c-string (name-of (current-node))) ",")))
+
+  (element record
+    (sosofo-append
+      (line)
+      (ts-comment (current-node) 0)
+      (line "export interface " (ts-type-name (current-node)) " {")
+      (line (indent 1) "id: number;")
+      (process-matching-children "field")
+      (line "}")
+      (ts-defaults (current-node))))
+
+  (element field
+    (sosofo-append
+      (ts-comment (current-node) 1)
+      (line (indent 1)
+            (ts-property (current-node))
+            (if (required? (current-node)) "" "?")
+            ": "
+            (ts-type (current-node))
+            ";"))))</code></pre>
+<p class="para">Each rule reads like the piece of code it writes, top to
+      bottom, with the children's part where the children go. That
+      likeness is the chief merit of writing a generator this way, and it
+      is worth some effort to keep: when the generated code has to
+      change, the place to change is found by looking for what the code
+      looks like.</p>
+</section>
+<section id="generators-sql" class="section">
+<h2 class="title"><span class="label">31.9. </span>The generator: SQL</h2>
+<p class="para">The SQL half is built the other way round, for a reason. The
+      columns of a table are separated by commas, so they are strings, one
+      for each field, put together by <code class="literal">join</code>
+      (<a class="xref" href="generators.html#generators-separators">Section 31.7</a>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (sql-default field)
+  (cond ((not (default-of field)) "")
+        ((equal? (type-of field) "integer")
+         (string-append " DEFAULT " (default-of field)))
+        (else
+         (string-append " DEFAULT " (sql-string (default-of field))))))
+
+(define (sql-constraint field)
+  (case (type-of field)
+    (("ref")
+     (string-append " REFERENCES "
+                    (sql-name (name-of (target-of field))) " (id)"))
+    (("enum")
+     (string-append " CHECK (" (sql-column-name field) " IN ("
+                    (join (map sql-string
+                               (map name-of (values-of (target-of field))))
+                          ", ")
+                    "))"))
+    (else "")))
+
+(define (sql-column field)
+  (string-append (indent 2)
+                 (sql-column-name field)
+                 " "
+                 (sql-type field)
+                 (if (required? field) " NOT NULL" "")
+                 (sql-default field)
+                 (sql-constraint field)))
+
+(mode sql
+  (element record
+    (sosofo-append
+      (line)
+      (if (doc-of (current-node))
+          (line "-- " (normalized (doc-of (current-node))))
+          (empty-sosofo))
+      (line "CREATE TABLE " (sql-name (name-of (current-node))) " (")
+      (line (join (cons (string-append (indent 2) "id INTEGER PRIMARY KEY")
+                        (map sql-column (fields (current-node))))
+                  (string-append "," newline)))
+      (line ");"))))</code></pre>
+<p class="para">A column is a string put together of five parts, each from a
+      procedure that gives the empty string when it has nothing to add.
+      It is the same idea as the empty sosofo of the last section, one
+      level down. <code class="literal">sql-constraint</code> follows the reference
+      of a field into the model, to the name of the table referred to or
+      to the values of the enumeration, which it quotes and joins. The
+      separator of the columns is a comma and a line end, so the one
+      <code class="literal">line</code> of the rule writes as many lines as the
+      table has columns.</p>
+</section>
+<section id="generators-whole" class="section">
+<h2 class="title"><span class="label">31.10. </span>The generator: the files</h2>
+<p class="para"><span id="generators-whole-indexterm-1" class="indexterm"></span>What remains is the rule that says which file gets what
+      (<a class="xref" href="files.html#files-directory">Section 29.4</a>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (notice comment schema)
+  (line comment " Generated from the schema " (name-of schema)
+        ". Do not edit."))
+
+(element schema
+  (make directory
+    path: "generated"
+    (make entity
+      system-id: (string-append (name-of (current-node)) ".ts")
+      (notice "//" (current-node))
+      (with-mode ts (process-children)))
+    (make entity
+      system-id: (string-append (name-of (current-node)) ".sql")
+      (notice "--" (current-node))
+      (with-mode sql (process-matching-children "record")))))
+
+(element doc (empty-sosofo))</code></pre>
+<p class="para"><span id="generators-whole-indexterm-2" class="indexterm"></span>The last rule is easy to forget. In the mode
+      <code class="literal">ts</code> all children of the schema are processed,
+      and its first child is its description. The mode has no rule for
+      <code class="literal">doc</code>; a mode without a rule falls back to the
+      rules outside all modes (<a class="xref" href="modes.html#modes-fallback">Section 11.3</a>), and
+      without this one the built-in rule would write the description
+      into the file as it stands.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d shop.dsl xml.dcl shop.xml</kbd></pre>
+<p class="para">The run prints nothing. The file
+      <code class="filename">generated/shop.ts</code>:</p>
+<pre class="programlisting">
+<code class="language-typescript">// Generated from the schema shop. Do not edit.
+
+/** How far an order has come. */
+export enum OrderState {
+  Open = "open",
+  Paid = "paid",
+  /** Handed to the carrier. */
+  Shipped = "shipped",
+}
+
+/** Someone who buys. */
+export interface Customer {
+  id: number;
+  fullName: string;
+  email: string;
+  /** How a letter to the customer begins. */
+  greeting?: string;
+}
+
+export const customerDefaults: Partial&#60;Customer&#62; = {
+  greeting: "Dear \"valued\" customer",
+};
+
+/** What a customer ordered on one day. */
+export interface PurchaseOrder {
+  id: number;
+  customerId: number;
+  state?: OrderState;
+  placedOn: string;
+}
+
+export const purchaseOrderDefaults: Partial&#60;PurchaseOrder&#62; = {
+  state: OrderState.Open,
+};
+
+/** Something the shop sells. */
+export interface Article {
+  id: number;
+  title: string;
+  /** The group of the catalogue the article is listed in. */
+  group?: string;
+  priceCents: number;
+}
+
+/** One article of an order. */
+export interface OrderLine {
+  id: number;
+  purchaseOrderId: number;
+  articleId: number;
+  quantity?: number;
+  unitPriceCents: number;
+}
+
+export const orderLineDefaults: Partial&#60;OrderLine&#62; = {
+  quantity: 1,
+};</code></pre>
+<p class="para">and <code class="filename">generated/shop.sql</code>:</p>
+<pre class="programlisting">
+<code class="language-sql">-- Generated from the schema shop. Do not edit.
+
+-- Someone who buys.
+CREATE TABLE customer (
+    id INTEGER PRIMARY KEY,
+    full_name TEXT NOT NULL,
+    email TEXT NOT NULL,
+    greeting TEXT DEFAULT 'Dear "valued" customer'
+);
+
+-- What a customer ordered on one day.
+CREATE TABLE purchase_order (
+    id INTEGER PRIMARY KEY,
+    customer_id INTEGER NOT NULL REFERENCES customer (id),
+    state TEXT DEFAULT 'open' CHECK (state IN ('open', 'paid', 'shipped')),
+    placed_on DATE NOT NULL
+);
+
+-- Something the shop sells.
+CREATE TABLE article (
+    id INTEGER PRIMARY KEY,
+    title TEXT NOT NULL,
+    "group" TEXT,
+    price_cents INTEGER NOT NULL
+);
+
+-- One article of an order.
+CREATE TABLE order_line (
+    id INTEGER PRIMARY KEY,
+    purchase_order_id INTEGER NOT NULL REFERENCES purchase_order (id),
+    article_id INTEGER NOT NULL REFERENCES article (id),
+    quantity INTEGER DEFAULT 1,
+    unit_price_cents INTEGER NOT NULL
+);</code></pre>
+<p class="para">Everything this chapter was about is in these two files, and
+      worth finding: the three conventions of names; the comment of the
+      article's group, which is two indented lines in the model and one
+      here; the greeting with its quotation marks escaped for TypeScript
+      and left alone for SQL; the column <code class="literal">"group"</code>; the
+      commas of the columns; the constraint that lists the values of the
+      enumeration, which the model states once and both files agree
+      on.</p>
+<p class="para">A database takes the second file as it is, and keeps the
+      promises it makes: an order gets the state
+      <code class="literal">open</code> when none is given, and one with a state
+      that is not among the three is refused.</p>
+</section>
+<section id="generators-blocks" class="section">
+<h2 class="title"><span class="label">31.11. </span>Blocks as lists of lines</h2>
+<p class="para"><span id="generators-blocks-indexterm-1" class="indexterm"></span>The generator passed its depth of indentation by hand, and it
+      had two fixed depths. That stops working when the structure written
+      is as deep as the model makes it, or when the same piece of code
+      has to appear at several depths. And JSON, for one, allows no comma
+      behind the last member, at any level. For such targets there is a
+      technique that takes the idea of this chapter one step further:
+      keep not just the line but the whole block as data, as a
+      <em class="emphasis">list of strings</em>, one for each line, and turn
+      the list into lines at the very end.</p>
+<p class="para">A list of lines can be worked on in ways a sosofo cannot. The
+      stylesheet <code class="filename">json.dsl</code> has four procedures for
+      it:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (indented block)
+  (map (lambda (text) (string-append "  " text)) block))
+
+(define (with-comma block)
+  (if (null? (cdr block))
+      (list (string-append (car block) ","))
+      (cons (car block) (with-comma (cdr block)))))
+
+(define (separated blocks)
+  (cond ((null? blocks) '())
+        ((null? (cdr blocks)) (car blocks))
+        (else (append (with-comma (car blocks))
+                      (separated (cdr blocks))))))
+
+(define (bracketed open blocks close)
+  (append (list open)
+          (indented (separated blocks))
+          (list close)))</code></pre>
+<p class="para"><code class="literal">indented</code> moves a block to the right,
+      whatever is in it. <code class="literal">with-comma</code> puts a comma behind
+      its last line. <code class="literal">separated</code> makes one block of
+      several, with a comma behind each but the last.
+      <code class="literal">bracketed</code> puts blocks between an opening and a
+      closing line, indented and separated. No procedure knows at which
+      depth it is called: a block is made flush left and is moved when it
+      is put into another.</p>
+<p class="para"><span id="generators-blocks-indexterm-2" class="indexterm"></span>The schema as JSON is then a description of its
+      structure:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (member-line name value)
+  (list (string-append (quoted name) ": " value)))
+
+(define (json-record record)
+  (bracketed
+    "{"
+    (list (member-line "name" (quoted (name-of record)))
+          (bracketed
+            "\"fields\": {"
+            (map (lambda (field)
+                   (member-line (name-of field) (quoted (type-of field))))
+                 (parts "field" record))
+            "}"))
+    "}"))
+
+(define (json-schema schema)
+  (bracketed
+    "{"
+    (list (member-line "schema" (quoted (name-of schema)))
+          (bracketed
+            "\"records\": ["
+            (map json-record (parts "record" schema))
+            "]"))
+    "}"))
+
+(element schema
+  (make entity
+    system-id: (string-append (name-of (current-node)) ".json")
+    (apply sosofo-append
+           (map line (json-schema (current-node))))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d json.dsl xml.dcl shop.xml</kbd></pre>
+<p class="para">The file <code class="filename">shop.json</code> begins:</p>
+<pre class="programlisting">
+<code class="language-json">{
+  "schema": "shop",
+  "records": [
+    {
+      "name": "customer",
+      "fields": {
+        "full_name": "text",
+        "email": "text",
+        "greeting": "text"
+      }
+    },
+    {
+      "name": "purchase_order",
+      "fields": {
+        "customer": "ref",
+        "state": "enum",
+        "placed_on": "date"
+      }
+    },
+    {</code></pre>
+<p class="para">The record sits four levels deep and
+      <code class="literal">json-record</code> has no number in it. The price of
+      the technique is that the whole file exists as a list in memory
+      before the first line is written; for the sizes of generated source
+      files that is no concern.</p>
+</section>
+<section id="generators-sorted" class="section">
+<h2 class="title"><span class="label">31.12. </span>A sorted list</h2>
+<p class="para"><span id="generators-sorted-indexterm-1" class="indexterm"></span><span id="generators-sorted-indexterm-2" class="indexterm"></span><span id="generators-sorted-indexterm-3" class="indexterm"></span><span id="generators-sorted-indexterm-4" class="indexterm"></span>A generator writes things in the order of the model, and
+      usually that is right: the order is the author's, it is stable, and
+      a change to the model moves nothing it did not touch. Now and then a
+      target wants an order of its own, an index or a list of imports
+      sorted by name. The expression language has no procedure that
+      sorts, and its comparison <code class="literal">string&#60;?</code> needs a
+      language, as the capitals did. This time the language has to say
+      the order of its characters, in a clause
+      <code class="literal">collate</code>. From the stylesheet
+      <code class="filename">sorted.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define-language sorting
+  (collate
+    (order ((forward))
+           #\_ #\a #\b #\c #\d #\e #\f #\g #\h #\i #\j #\k #\l #\m
+           #\n #\o #\p #\q #\r #\s #\t #\u #\v #\w #\x #\y #\z)))
+
+(declare-default-language sorting)
+
+(define (inserted item sorted)
+  (cond ((null? sorted) (list item))
+        ((string&#60;? item (car sorted)) (cons item sorted))
+        (else (cons (car sorted) (inserted item (cdr sorted))))))
+
+(define (sorted strings)
+  (if (null? strings)
+      '()
+      (inserted (car strings) (sorted (cdr strings)))))
+
+(define (unique sorted)
+  (cond ((null? sorted) '())
+        ((null? (cdr sorted)) sorted)
+        ((equal? (car sorted) (car (cdr sorted))) (unique (cdr sorted)))
+        (else (cons (car sorted) (unique (cdr sorted))))))
+
+(element schema
+  (apply sosofo-append
+         (map line
+              (unique
+                (sorted
+                  (map name-of
+                       (node-list-&#62;list
+                         (select-elements (descendants (current-node))
+                                          "field"))))))))</code></pre>
+<p class="para"><span id="generators-sorted-indexterm-5" class="indexterm"></span>The order of the characters is the order in which they are
+      listed: the underscore first here, then the letters. Sorting is by
+      insertion, the simplest way there is: a list is sorted by sorting
+      its rest and putting its first member where it belongs. For some
+      hundreds of names it is fast enough.</p>
+<p class="para">The name <code class="literal">string&#60;?</code> cannot be written in a
+      stylesheet as it stands, since <code class="literal">&#60;?</code> begins a
+      piece of markup (<a class="xref" href="expressions.html#expressions-markup">Section 2.7</a>). The body of
+      this stylesheet is therefore one marked section: it begins with
+      <code class="literal">&#60;![CDATA[</code> and ends with
+      <code class="literal">]]&#62;</code>, and between them nothing is
+      markup.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d sorted.dsl xml.dcl shop.xml</kbd>
+article
+customer
+email
+full_name
+greeting
+group
+placed_on
+price_cents
+purchase_order
+quantity
+state
+title
+unit_price_cents</pre>
+<p class="para">The names of all fields, each once, in the order of the
+      alphabet. A stylesheet has one default language; a generator that
+      needs both capitals and order puts the three clauses into one
+      definition. A character the <code class="literal">collate</code> clause does
+      not list comes before all that are listed, and two such characters
+      count as the same one; so list every character that can occur in
+      what you sort.</p>
+</section>
+<section id="generators-exercises" class="section">
+<h2 class="title"><span class="label">31.13. </span>Exercises</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Write <code class="literal">title-case</code>, which makes
+          <code class="literal">Purchase Order</code> of
+          <code class="literal">purchase_order</code>, for the headings of
+          generated documentation.</p>
+</li>
+<li class="listitem"><p class="para">Write <code class="literal">sql-insert</code>, which gives for a
+          record the statement that inserts a row, with a question mark
+          in place of each value:
+          <code class="literal">INSERT INTO customer (full_name, email, greeting)
+          VALUES (?, ?, ?);</code></p>
+</li>
+<li class="listitem"><p class="para">Write <code class="literal">ts-values</code>, which gives for an
+          enumeration a line of TypeScript that declares its values as a
+          constant list:
+          <code class="literal">export const ORDER_STATE_VALUES = ["open", "paid",
+          "shipped"] as const;</code></p>
+</li>
+<li class="listitem"><p class="para">The statements of the second exercise are wrong for three
+          of the four records, for two different reasons. Which, and
+          what would put them right?</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="generators-solutions" class="section">
+<h2 class="title"><span class="label">31.14. </span>Solutions</h2>
+<pre class="programlisting">
+<code class="language-dsssl">(define (title-case name)
+  (join (map capitalized (words name)) " "))
+
+(define (sql-insert record)
+  (let ((names (map name-of (parts "field" record))))
+    (string-append "INSERT INTO " (name-of record)
+                   " (" (join names ", ") ")"
+                   " VALUES ("
+                   (join (map (lambda (name) "?") names) ", ")
+                   ");")))
+
+(define (quoted text)
+  (string-append "\"" text "\""))
+
+(define (ts-values enum)
+  (string-append "export const " (upper-snake (name-of enum)) "_VALUES = ["
+                 (join (map quoted (map name-of (parts "value" enum))) ", ")
+                 "] as const;"))</code></pre>
+<p class="para">Written out for every record and the enumeration by the
+      stylesheet <code class="filename">exercises.dsl</code>:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d exercises.dsl xml.dcl shop.xml</kbd>
+Customer
+INSERT INTO customer (full_name, email, greeting) VALUES (?, ?, ?);
+Purchase Order
+INSERT INTO purchase_order (customer, state, placed_on) VALUES (?, ?, ?);
+Article
+INSERT INTO article (title, group, price_cents) VALUES (?, ?, ?);
+Order Line
+INSERT INTO order_line (purchase_order, article, quantity, unit_price_cents) VALUES (?, ?, ?, ?);
+export const ORDER_STATE_VALUES = ["open", "paid", "shipped"] as const;</pre>
+<p class="para">In <code class="literal">sql-insert</code>, the question marks are made
+      by mapping every name to the same string, a small trick for
+      <span class="quote">“as many of these as of those”</span>.</p>
+<p class="para">For the fourth exercise, look at the statements for the
+      article, the order and the line of an order. The column of the article is called
+      <code class="literal">"group"</code> in the table, with its quotation marks,
+      and the columns of the references are called
+      <code class="literal">customer_id</code>, <code class="literal">purchase_order_id</code>
+      and <code class="literal">article_id</code>. The solution made the names of
+      the columns itself, from <code class="literal">name-of</code>, instead of
+      asking <code class="literal">sql-column-name</code>, the procedure that
+      knows. That is the mistake
+      <a class="xref" href="generators.html#generators-reserved">Section 31.5</a> warned of, and it is the
+      commonest one in generators: a name made in two places, in two
+      ways.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="models.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 30. Models in XML</span></a><a rel="next" class="next" href="patterns.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 32. Patterns and Limits</span></a></nav>
+</footer>
+</body>
+</html>

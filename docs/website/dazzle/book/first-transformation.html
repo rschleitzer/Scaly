@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 13. A First Transformation – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="tutorial.html" title="Part I. A Tutorial">
+<link rel="prev" href="stylesheet.html" title="Chapter 12. A Complete Stylesheet">
+<link rel="next" href="typesetting.html" title="Part II. Typesetting">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="tutorial.html">Part I. A Tutorial</a></li><li><span aria-current="page">Chapter 13. A First Transformation</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="stylesheet.html" title="Chapter 12. A Complete Stylesheet"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="typesetting.html" title="Part II. Typesetting"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="first-transformation" class="chapter">
+<h1 class="title"><span class="label">Chapter 13. </span>A First Transformation</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="first-transformation.html#first-transformation-backend"><span class="label">13.1. </span>The transformation backend</a></li>
+<li class="section"><a href="first-transformation.html#first-transformation-html"><span class="label">13.2. </span>Elements: the cookbook as HTML</a></li>
+<li class="section"><a href="first-transformation.html#first-transformation-text"><span class="label">13.3. </span>Text as it is, and files</a></li>
+<li class="section"><a href="first-transformation.html#first-transformation-model"><span class="label">13.4. </span>From a model to code</a></li>
+<li class="section"><a href="first-transformation.html#first-transformation-next"><span class="label">13.5. </span>Where to go from here</a></li>
+<li class="section"><a href="first-transformation.html#first-transformation-exercises"><span class="label">13.6. </span>Exercises</a></li>
+<li class="section"><a href="first-transformation.html#first-transformation-solutions"><span class="label">13.7. </span>Solutions</a></li>
+</ol>
+</nav>
+<p class="para">The same engine that sets pages also turns a document into other
+    text: an HTML page, a file of plain text, the source code of a program.
+    This last chapter of the tutorial uses the backend for it. Nothing
+    about the language changes. The rules, the tree and the sosofos are the
+    ones you know; what the rules make is different. The chapter converts
+    the cookbook to HTML, writes a shopping list, and ends with a small
+    code generator that makes a database schema and a C header from a
+    model in XML.</p>
+<section id="first-transformation-backend" class="section">
+<h2 class="title"><span class="label">13.1. </span>The transformation backend</h2>
+<p class="para"><span id="first-transformation-backend-indexterm-1" class="indexterm"></span>The backend is chosen with <code class="option">-t sgml</code>, and you
+      have used it since <a class="xref" href="expressions.html">Chapter 2, “Expressions”</a>, where the workbench
+      needed a backend that needs nothing. It differs from the typesetting
+      backends in two ways. It writes to the standard output, not to a file
+      named with <code class="option">-o</code>. And it knows no paragraphs and no
+      pages: the flow objects it understands are text, and a handful of
+      classes of its own that stand for the markup of the result.</p>
+<p class="para">The smallest transformation makes text only. The stylesheet
+      <code class="filename">titles.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element cookbook
+  (process-matching-children "recipe"))
+
+(element recipe
+  (sosofo-append
+    (literal (number-&#62;string (child-number)) " ")
+    (process-matching-children "title")
+    (literal "; ")))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d titles.dsl xml.dcl cookbook.xml</kbd>
+1 Tomato Soup; 2 Flat Bread; 3 Poached Pears; </pre>
+<p class="para">What the rules make with <code class="literal">literal</code> and from the
+      characters of the document is written out as it comes. There is no
+      line end in the output because no rule made one.</p>
+<aside class="note" role="note">
+<p class="title">Note</p>
+<p class="para"><span id="first-transformation-backend-indexterm-2" class="indexterm"></span>The standard defines a transformation language of its own,
+        apart from the style language. dazzle does not implement it, and
+        neither did its predecessors. Transformations are written in the
+        style language, with the flow object classes described here, which
+        James Clark added for the purpose. In practice nothing is lost by
+        it: one language is learned, and it serves for both.</p>
+</aside>
+</section>
+<section id="first-transformation-html" class="section">
+<h2 class="title"><span class="label">13.2. </span>Elements: the cookbook as HTML</h2>
+<p class="para"><span id="first-transformation-html-indexterm-1" class="indexterm"></span><span id="first-transformation-html-indexterm-2" class="indexterm"></span>The classes of the backend are not part of the standard, and a
+      stylesheet that uses them has to declare them first, each with the
+      public name it was given by its inventor. For the conversion to HTML
+      three are needed:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(declare-flow-object-class element
+  "UNREGISTERED::James Clark//Flow Object Class::element")
+
+(declare-flow-object-class empty-element
+  "UNREGISTERED::James Clark//Flow Object Class::empty-element")
+
+(declare-flow-object-class document-type
+  "UNREGISTERED::James Clark//Flow Object Class::document-type")</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="first-transformation-html-indexterm-3" class="indexterm"></span><code class="literal">element</code></dt>
+<dd class="listitem"><p class="para">makes an element of the result: a start tag, the content,
+            an end tag. Its characteristic <span id="first-transformation-html-indexterm-4" class="indexterm"></span><code class="literal">gi:</code> is the
+            name of the element, and <span id="first-transformation-html-indexterm-5" class="indexterm"></span><code class="literal">attributes:</code> is a
+            list of attributes, each a list of two strings, the name and
+            the value.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="first-transformation-html-indexterm-6" class="indexterm"></span><code class="literal">empty-element</code></dt>
+<dd class="listitem"><p class="para">makes an element that has no content and no end tag, with
+            the same two characteristics.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="first-transformation-html-indexterm-7" class="indexterm"></span><code class="literal">document-type</code></dt>
+<dd class="listitem"><p class="para">makes a document type declaration, from a
+            <span id="first-transformation-html-indexterm-8" class="indexterm"></span><code class="literal">name:</code> and a
+            <span id="first-transformation-html-indexterm-9" class="indexterm"></span><code class="literal">public-id:</code> or a
+            <code class="literal">system-id:</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="first-transformation-html-indexterm-10" class="indexterm"></span>After the declarations the stylesheet
+      <code class="filename">html.dsl</code> has the two helpers for titles from
+      <a class="xref" href="stylesheet.html">Chapter 12, “A Complete Stylesheet”</a> and one rule for each element of the
+      cookbook. Some of them:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element cookbook
+  (sosofo-append
+    (make document-type
+      name: "html"
+      public-id: "-//W3C//DTD HTML 4.01//EN")
+    (make element gi: "html"
+      (make element gi: "head"
+        (make element gi: "title"
+          (with-mode plain (process-matching-children "title"))))
+      (make element gi: "body"
+        (process-children)))))
+
+(element recipe
+  (make element gi: "div"
+    attributes: (list (list "id" (id))
+                      (list "class" (attribute-string "course")))
+    (process-children)))
+
+(element (recipe title)
+  (make element gi: "h2" (process-children)))
+
+(element note
+  (sosofo-append
+    (make empty-element gi: "hr")
+    (make element gi: "p"
+      attributes: '(("class" "note"))
+      (process-children))))
+
+(element em
+  (make element (process-children)))
+
+(element see
+  (let ((target (element-with-id (attribute-string "ref"))))
+    (make element gi: "a"
+      attributes: (list (list "href" (string-append "#" (id target))))
+      (with-mode plain (process-node-list (title-of target))))))</code></pre>
+<p class="para"><span id="first-transformation-html-indexterm-11" class="indexterm"></span>The rules have the shape of the typesetting rules. Where those
+      said <code class="literal">(make paragraph ...)</code>, these say
+      <code class="literal">(make element gi: "p" ...)</code>, and
+      <code class="literal">(process-children)</code> stands where the content
+      goes. The <code class="literal">div</code> of a recipe gets its ID and its
+      course as attributes, built with <code class="literal">list</code> because the
+      values are computed; the note has a constant attribute and writes
+      its list down with a quote. The rule for <code class="literal">em</code> gives
+      no <code class="literal">gi:</code>: the name then is that of the current
+      node, which suits an element that is called the same in both
+      document types. A <code class="literal">see</code> becomes a link to the
+      <code class="literal">div</code> of the recipe, with the title of the recipe
+      as its text.</p>
+<p class="para">The output goes into a file by way of the shell:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d html.dsl xml.dcl cookbook.xml &#62; cookbook.html</kbd></pre>
+<pre class="programlisting">
+<code class="language-xml">&#60;!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN"&#62;
+&#60;html
+&#62;&#60;head
+&#62;&#60;title
+&#62;Three Things to Cook&#60;/title
+&#62;&#60;/head
+&#62;&#60;body
+&#62;&#60;h1
+&#62;Three Things to Cook&#60;/h1
+&#62;&#60;div
+id="soup"
+class="starter"
+&#62;&#60;h2
+&#62;Tomato Soup&#60;/h2
+&#62;&#60;p
+&#62;A soup for the end of summer, when tomatoes are
+      &#60;em
+&#62;ripe&#60;/em
+&#62; and cheap.&#60;/p
+&#62;&#60;ul
+&#62;&#60;li
+&#62;tomatoes&#60;/li
+...
+&#62;&#60;hr&#62;&#60;p
+class="note"
+&#62;Good with &#60;a
+href="#bread"
+&#62;Flat Bread&#60;/a
+&#62;.&#60;/p
+&#62;&#60;/div
+...</code></pre>
+<p class="para">This is correct HTML, and it looks strange: the line ends are
+      inside the tags, before the closing angle bracket. The backend does
+      this on purpose. A line end between two tags could count as text in
+      the result; a line end inside a tag never does. So the backend can
+      keep its lines short without adding a single character to the
+      content. A browser shows the page as you expect it. (The backend
+      has a name under which it writes every tag in one piece and
+      which is made for a page,
+      <code class="option">-t sgml-html</code>;
+      <a class="xref" href="transform-backend.html#transform-backend-html">Section 28.5.1</a> says what else it
+      does.)</p>
+<p class="para"><span id="first-transformation-html-indexterm-12" class="indexterm"></span>For XML output there is a second name for the backend,
+      <code class="option">-t xml</code>. It writes empty elements the XML
+      way:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t xml -d html.dsl xml.dcl cookbook.xml &#62; cookbook.xhtml</kbd></pre>
+<p class="para">In <code class="filename">cookbook.xhtml</code> the rule before a note
+      is <code class="literal">&#60;hr/&#62;</code> where
+      <code class="filename">cookbook.html</code> has
+      <code class="literal">&#60;hr&#62;</code>, and that is the only
+      difference between the two files.</p>
+</section>
+<section id="first-transformation-text" class="section">
+<h2 class="title"><span class="label">13.3. </span>Text as it is, and files</h2>
+<p class="para"><span id="first-transformation-text-indexterm-1" class="indexterm"></span>Text that goes into an element of the result must not be taken
+      for markup there, and the backend sees to it. The stylesheet
+      <code class="filename">escape.dsl</code> makes the same text twice, once
+      with <code class="literal">literal</code> and once with the fourth class of
+      the backend, <span id="first-transformation-text-indexterm-2" class="indexterm"></span><code class="literal">formatting-instruction</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define ampersand "&#38;#38;")
+(define less-than "&#38;#60;")
+
+(element cookbook
+  (make element gi: "p"
+    (literal "Salt " ampersand " pepper, " less-than " 5 g. ")
+    (make formatting-instruction
+      data: (string-append "Salt " ampersand " pepper, "
+                           less-than " 5 g."))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d escape.dsl xml.dcl cookbook.xml</kbd>
+&#60;p
+&#62;Salt &#38;#38; pepper, &#38;#60; 5 g. Salt &#38; pepper, &#60; 5 g.&#60;/p
+&#62;</pre>
+<p class="para">The ampersand and the angle bracket of the
+      <code class="literal">literal</code> arrive as character references, as they
+      must in a document. Those of the
+      <code class="literal">formatting-instruction</code> arrive as they are: its
+      characteristic <span id="first-transformation-text-indexterm-3" class="indexterm"></span><code class="literal">data:</code> is a string that is written
+      to the output without any change. (The two definitions at the top
+      are the trap of <a class="xref" href="expressions.html#expressions-markup">Section 2.7</a> once more: in
+      the stylesheet itself the two characters have to be written as
+      numeric references.)</p>
+<p class="para"><span id="first-transformation-text-indexterm-4" class="indexterm"></span>When the result is not a document at all, but plain text or
+      program code, everything is written with
+      <code class="literal">formatting-instruction</code>. And such a result
+      usually belongs in a file with a name of its own. The fifth class,
+      <span id="first-transformation-text-indexterm-5" class="indexterm"></span><code class="literal">entity</code>, writes its content to the file its
+      characteristic <span id="first-transformation-text-indexterm-6" class="indexterm"></span><code class="literal">system-id:</code> names. The stylesheet
+      <code class="filename">shopping.dsl</code> makes a shopping list of the
+      cookbook:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define newline "
+")
+
+(define (line #!rest strings)
+  (make formatting-instruction
+    data: (string-append (apply string-append strings) newline)))
+
+(element cookbook
+  (make entity
+    system-id: "shopping.txt"
+    (line "Shopping for: " (data (title-of (current-node))))
+    (process-matching-children "recipe")))
+
+(element recipe
+  (sosofo-append
+    (line)
+    (line (data (title-of (current-node)))
+          " (" (or (attribute-string "serves") "?") ")")
+    (process-matching-children "ingredients")))
+
+(element item
+  (line "  [ ] " (ingredient (current-node))))</code></pre>
+<p class="para"><span id="first-transformation-text-indexterm-7" class="indexterm"></span>Two definitions carry every stylesheet of this kind.
+      <code class="literal">newline</code> is a string that holds a line end; it is
+      written as what it is, a string that begins on one line and ends on
+      the next. <code class="literal">line</code> takes any number of strings
+      (<code class="literal">#!rest</code>,
+      <a class="xref" href="definitions.html#definitions-arguments">Section 3.6</a>), appends them and a line
+      end, and makes of them a sosofo that writes exactly that. With no
+      strings it makes an empty line.</p>
+<p class="para">The rules use <code class="literal">title-of</code> and the procedure
+      <code class="literal">ingredient</code>, which made one string of an
+      ingredient in <a class="xref" href="tree.html#tree-through">Section 7.6</a> and is copied from
+      there. They ask the tree for strings with <code class="literal">data</code>
+      and <code class="literal">attribute-string</code>, where a typesetting rule
+      would have processed the children: text that is put together from
+      strings is easier to control than text that arrives from rules.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d shopping.dsl xml.dcl cookbook.xml</kbd></pre>
+<p class="para">The command prints nothing: everything went into
+      <code class="filename">shopping.txt</code>.</p>
+<pre class="programlisting">
+<code>Shopping for: Three Things to Cook
+
+Tomato Soup (4)
+  [ ] 1 kg tomatoes
+  [ ] 2 onions
+  [ ] 500 ml vegetable stock
+  [ ] salt
+
+Flat Bread (8)
+  [ ] 500 g flour
+  [ ] 300 ml water
+  [ ] 10 g salt
+
+Poached Pears (2)
+  [ ] 2 pears
+  [ ] 100 g sugar
+  [ ] 500 ml water</code></pre>
+</section>
+<section id="first-transformation-model" class="section">
+<h2 class="title"><span class="label">13.4. </span>From a model to code</h2>
+<p class="para">A program that deals with authors and books needs the two in
+      several places: as tables of a database, as structures in its
+      source, in the code that reads and writes them, in its
+      documentation. Written by hand, these drift apart. The remedy is to
+      describe the records once, in a document made for the purpose, and
+      to generate the rest. Such a document is a
+      <dfn class="firstterm">model</dfn>, and a stylesheet that makes source
+      code from it is a <dfn class="firstterm">code generator</dfn><span id="first-transformation-model-indexterm-1" class="indexterm"></span>. This is the
+      other great use of dazzle, and <a class="xref" href="transformation.html">Part III, “Transformation and Code Generation”</a> is
+      about it; here is a small one from beginning to end. It is shown
+      finished. How a generator is arrived at, from files written by hand
+      to the stylesheet that writes them, is the subject of the three
+      chapters that part begins with
+      (<a class="xref" href="prototype.html">Chapter 25, “A Prototype, a Model and a Metamodel”</a>).</p>
+<p class="para">The model, <code class="filename">model.xml</code>:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;!DOCTYPE model [
+  &#60;!ELEMENT model (record+)&#62;
+  &#60;!ATTLIST model name CDATA #REQUIRED&#62;
+  &#60;!ELEMENT record (doc?, field+)&#62;
+  &#60;!ATTLIST record name ID #REQUIRED&#62;
+  &#60;!ELEMENT field (doc?)&#62;
+  &#60;!ATTLIST field
+            name     CDATA                    #REQUIRED
+            type     (text|integer|date|ref)  "text"
+            to       IDREF                    #IMPLIED
+            required (yes|no)                 "no"&#62;
+  &#60;!ELEMENT doc (#PCDATA)&#62;
+]&#62;
+&#60;model name="library"&#62;
+  &#60;record name="author"&#62;
+    &#60;doc&#62;Someone who wrote a book.&#60;/doc&#62;
+    &#60;field name="name" required="yes"/&#62;
+    &#60;field name="born" type="date"/&#62;
+  &#60;/record&#62;
+  &#60;record name="book"&#62;
+    &#60;doc&#62;One title of the library.&#60;/doc&#62;
+    &#60;field name="title" required="yes"/&#62;
+    &#60;field name="author" type="ref" to="author" required="yes"/&#62;
+    &#60;field name="pages" type="integer"/&#62;
+    &#60;field name="bought" type="date"&#62;
+      &#60;doc&#62;The day it came into the library.&#60;/doc&#62;
+    &#60;/field&#62;
+  &#60;/record&#62;
+&#60;/model&#62;</code></pre>
+<p class="para"><span id="first-transformation-model-indexterm-2" class="indexterm"></span>The document type is the design of the generator's input, and
+      it does work. A field with a type the generator does not know, or a
+      reference (<code class="literal">to</code>, an <code class="literal">IDREF</code>) to a
+      record that does not exist, is reported by the parser with its line
+      and column, and the command ends with a status that says it failed.
+      The engine goes on and writes what it can from such a model all the
+      same; a generator's output is to be trusted only when the run was
+      silent.</p>
+<p class="para">The generator, <code class="filename">generate.dsl</code>, writes two
+      files into a directory. It begins with the declarations of the
+      classes it uses. The third is dazzle's own addition to the
+      backend: <span id="first-transformation-model-indexterm-3" class="indexterm"></span><code class="literal">directory</code> makes a directory, and the
+      files written inside it are written there.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(declare-flow-object-class formatting-instruction
+  "UNREGISTERED::James Clark//Flow Object Class::formatting-instruction")
+
+(declare-flow-object-class entity
+  "UNREGISTERED::James Clark//Flow Object Class::entity")
+
+(declare-flow-object-class directory
+  "UNREGISTERED::Dazzle//Flow Object Class::directory")</code></pre>
+<p class="para">Then come <code class="literal">newline</code> and
+      <code class="literal">line</code> as above, the procedure
+      <code class="literal">join</code> from <a class="xref" href="lists.html#lists-recursion">Section 5.4</a>, and
+      four procedures that ask the model:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (name-of node)
+  (attribute-string "name" node))
+
+(define (fields record)
+  (node-list-&#62;list (select-elements (children record) "field")))
+
+(define (required? field)
+  (equal? (attribute-string "required" field) "yes"))
+
+(define (file extension)
+  (string-append (name-of (current-node)) extension))</code></pre>
+<p class="para">The rule for the outermost element says which files there are.
+      Each file is the model processed in a mode of its own
+      (<a class="xref" href="modes.html">Chapter 11, “Modes”</a>): two targets, two sets of rules over the
+      same tree.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element model
+  (make directory
+    path: "generated"
+    (make entity
+      system-id: (file ".sql")
+      (line "-- Generated from the model \"" (name-of (current-node))
+            "\". Do not edit.")
+      (with-mode sql (process-children)))
+    (make entity
+      system-id: (file ".h")
+      (line "/* Generated from the model \"" (name-of (current-node))
+            "\". Do not edit. */")
+      (with-mode c (process-children)))))</code></pre>
+<p class="para">The part for SQL computes the text of a column as a string and
+      makes a table of each record:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (sql-type field)
+  (case (attribute-string "type" field)
+    (("text")    "TEXT")
+    (("integer") "INTEGER")
+    (("date")    "DATE")
+    (("ref")     "INTEGER")))
+
+(define (column field)
+  (string-append
+    "  " (name-of field) " " (sql-type field)
+    (if (required? field) " NOT NULL" "")
+    (if (attribute-string "to" field)
+        (string-append " REFERENCES " (attribute-string "to" field) "(id)")
+        "")))
+
+(mode sql
+  (element record
+    (sosofo-append
+      (line)
+      (process-matching-children "doc")
+      (line "CREATE TABLE " (name-of (current-node)) " (")
+      (line (join (cons "  id INTEGER PRIMARY KEY"
+                        (map column (fields (current-node))))
+                  (string-append "," newline)))
+      (line ");")))
+
+  (element doc
+    (line "-- " (data (current-node)))))</code></pre>
+<p class="para">The columns of a table are separated by commas, with none after
+      the last. That is the job of <code class="literal">join</code>:
+      <code class="literal">map</code> makes the list of the column texts, the
+      column for the key is put in front with <code class="literal">cons</code>, and
+      the list is joined with a comma and a line end. A separator that
+      belongs between things and not after them is the everyday problem of
+      code generation, and this is its everyday solution.</p>
+<p class="para">The part for C makes a structure of each record, and here each
+      field ends with its own semicolon, so a rule for
+      <code class="literal">field</code> does it:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (c-declaration field)
+  (case (attribute-string "type" field)
+    (("text" "date") (string-append "const char *" (name-of field)))
+    (("integer")     (string-append "long " (name-of field)))
+    (("ref")         (string-append "struct " (attribute-string "to" field)
+                                    " *" (name-of field)))))
+
+(mode c
+  (element record
+    (sosofo-append
+      (line)
+      (process-matching-children "doc")
+      (line "struct " (name-of (current-node)) " {")
+      (line "    long id;")
+      (process-matching-children "field")
+      (line "};")))
+
+  (element field
+    (line "    " (c-declaration (current-node)) ";"
+          (if (required? (current-node)) "" "  /* optional */")))
+
+  (element doc
+    (line "/* " (data (current-node)) " */")))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d generate.dsl xml.dcl model.xml</kbd></pre>
+<p class="para">Again nothing is printed. There is now a directory
+      <code class="filename">generated</code> with two files.
+      <code class="filename">generated/library.sql</code>:</p>
+<pre class="programlisting">
+<code class="language-sql">-- Generated from the model "library". Do not edit.
+
+-- Someone who wrote a book.
+CREATE TABLE author (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  born DATE
+);
+
+-- One title of the library.
+CREATE TABLE book (
+  id INTEGER PRIMARY KEY,
+  title TEXT NOT NULL,
+  author INTEGER NOT NULL REFERENCES author(id),
+  pages INTEGER,
+  bought DATE
+);</code></pre>
+<p class="para"><code class="filename">generated/library.h</code>:</p>
+<pre class="programlisting">
+<code class="language-c">/* Generated from the model "library". Do not edit. */
+
+/* Someone who wrote a book. */
+struct author {
+    long id;
+    const char *name;
+    const char *born;  /* optional */
+};
+
+/* One title of the library. */
+struct book {
+    long id;
+    const char *title;
+    struct author *author;
+    long pages;  /* optional */
+    const char *bought;  /* optional */
+};</code></pre>
+<p class="para">Add a field to the model, run the command, and both files have
+      it. Add a third mode, and there is a third file that can never
+      disagree with the other two.</p>
+</section>
+<section id="first-transformation-next" class="section">
+<h2 class="title"><span class="label">13.5. </span>Where to go from here</h2>
+<p class="para">This is the end of the tutorial. You have the expression
+      language: values of a dozen kinds, definitions, decisions, recursion
+      over lists. You can ask a document anything about its structure. You
+      know what a rule is and what it gives back, how characteristics are
+      inherited, how modes give an element more than one appearance; you
+      have set a small book and generated code from a model.</p>
+<p class="para">The rest of this book is for looking things up and for going
+      deeper. <a class="xref" href="typesetting.html">Part II, “Typesetting”</a> takes the typesetting side in
+      order: every flow object, pages with several regions, fonts, tables,
+      numbering. <a class="xref" href="transformation.html">Part III, “Transformation and Code Generation”</a> begins with a second
+      tutorial, which builds a code generator step by step and uses what
+      this one taught, and then does the same for transformations and for
+      generators of a size where organisation matters. <a class="xref" href="reference.html">Part IV, “Reference”</a> has the command line, the
+      backends, and the account of what dazzle implements of the standard
+      and what it adds.</p>
+</section>
+<section id="first-transformation-exercises" class="section">
+<h2 class="title"><span class="label">13.6. </span>Exercises</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Write a stylesheet that makes a file
+          <code class="filename">titles.txt</code> of the cookbook, with one line
+          for each recipe: its number, a full stop, a space and its
+          title.</p>
+</li>
+<li class="listitem"><p class="para">Let the same stylesheet write a second file,
+          <code class="filename">ingredients.csv</code>: a first line
+          <code class="literal">recipe,amount,unit,ingredient</code>, and then a
+          line for every ingredient of the book with the ID of its recipe,
+          its amount, its unit and its text, separated by commas. A
+          missing amount or unit is an empty field.</p>
+</li>
+<li class="listitem"><p class="para">Write a stylesheet for the model that prints, on the
+          standard output, a line for each field in the form
+          <code class="literal">book.title: text, required</code>.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="first-transformation-solutions" class="section">
+<h2 class="title"><span class="label">13.7. </span>Solutions</h2>
+<p class="para">1. and 2. The rules of <code class="filename">exercises.dsl</code>, after
+      the declarations and the definitions of
+      <code class="literal">newline</code>, <code class="literal">line</code> and
+      <code class="literal">title-of</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element cookbook
+  (sosofo-append
+    (make entity
+      system-id: "titles.txt"
+      (with-mode titles (process-matching-children "recipe")))
+    (make entity
+      system-id: "ingredients.csv"
+      (line "recipe,amount,unit,ingredient")
+      (with-mode csv
+        (process-node-list
+          (select-elements (descendants (current-node)) "item"))))))
+
+(mode titles
+  (element recipe
+    (line (number-&#62;string (child-number)) ". "
+          (data (title-of (current-node))))))
+
+(mode csv
+  (element item
+    (line (id (ancestor "recipe")) ","
+          (or (attribute-string "amount") "") ","
+          (or (attribute-string "unit") "") ","
+          (data (current-node)))))</code></pre>
+<p class="para"><code class="filename">titles.txt</code>:</p>
+<pre class="programlisting">
+<code>1. Tomato Soup
+2. Flat Bread
+3. Poached Pears</code></pre>
+<p class="para"><code class="filename">ingredients.csv</code>:</p>
+<pre class="programlisting">
+<code>recipe,amount,unit,ingredient
+soup,1,kg,tomatoes
+soup,2,,onions
+soup,500,ml,vegetable stock
+soup,,,salt
+bread,500,g,flour
+bread,300,ml,water
+bread,10,g,salt
+pears,2,,pears
+pears,100,g,sugar
+pears,500,ml,water</code></pre>
+<p class="para">3. The stylesheet <code class="filename">fields.dsl</code> needs a rule
+      for <code class="literal">field</code> and nothing for
+      <code class="literal">model</code> and <code class="literal">record</code>: the built-in
+      rule takes the engine down to the fields. The rule for
+      <code class="literal">doc</code> keeps the text of the descriptions out of
+      the output.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element field
+  (line (attribute-string "name" (parent)) "."
+        (attribute-string "name") ": "
+        (attribute-string "type")
+        (if (equal? (attribute-string "required") "yes")
+            ", required"
+            "")))
+
+(element doc (empty-sosofo))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d fields.dsl xml.dcl model.xml</kbd>
+author.name: text, required
+author.born: date
+book.title: text, required
+book.author: ref, required
+book.pages: integer
+book.bought: date</pre>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="stylesheet.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 12. A Complete Stylesheet</span></a><a rel="next" class="next" href="typesetting.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part II. Typesetting</span></a></nav>
+</footer>
+</body>
+</html>

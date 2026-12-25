@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 23. The Editor Without a Screen – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-embedding.html" title="Part IV. The Editor in a Page of Your Own">
+<link rel="prev" href="pieces.html" title="Chapter 22. The Pieces">
+<link rel="next" href="view-api.html" title="Chapter 24. The View and Its Panels">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-embedding.html">Part IV. The Editor in a Page of Your Own</a></li><li><span aria-current="page">Chapter 23. The Editor Without a Screen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="pieces.html" title="Chapter 22. The Pieces"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-embedding.html" title="Part IV. The Editor in a Page of Your Own"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="view-api.html" title="Chapter 24. The View and Its Panels"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="editor-api" class="chapter">
+<h1 class="title"><span class="label">Chapter 23. </span>The Editor Without a Screen</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="editor-api.html#editor-api-node"><span class="label">23.1. </span>An Editor Under Node</a></li>
+<li class="section"><a href="editor-api.html#editor-api-make"><span class="label">23.2. </span>Making an Editor</a><ol>
+<li class="section"><a href="editor-api.html#editor-api-modes"><span class="label">23.2.1. </span>Three Switches: <code class="code">stops</code>, <code class="code">exact</code> and <code class="code">written</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="editor-api.html#editor-api-set"><span class="label">23.3. </span>Opening and Setting</a></li>
+<li class="section"><a href="editor-api.html#editor-api-caret"><span class="label">23.4. </span>The Caret and the Selection</a></li>
+<li class="section"><a href="editor-api.html#editor-api-text"><span class="label">23.5. </span>Typing, Erasing, the Enter Key</a></li>
+<li class="section"><a href="editor-api.html#editor-api-marks"><span class="label">23.6. </span>Marks and Attributes of Paragraphs</a></li>
+<li class="section"><a href="editor-api.html#editor-api-blocks"><span class="label">23.7. </span>Lists, Sections, Terms, Tables</a></li>
+<li class="section"><a href="editor-api.html#editor-api-structure"><span class="label">23.8. </span>The Structure</a></li>
+<li class="section"><a href="editor-api.html#editor-api-links"><span class="label">23.9. </span>References and Links</a></li>
+<li class="section"><a href="editor-api.html#editor-api-find"><span class="label">23.10. </span>Finding and Spelling</a></li>
+<li class="section"><a href="editor-api.html#editor-api-refusals"><span class="label">23.11. </span>Refusals</a></li>
+<li class="section"><a href="editor-api.html#editor-api-order"><span class="label">23.12. </span>One Command After the Other</a></li>
+<li class="section"><a href="editor-api.html#editor-api-files"><span class="label">23.13. </span>Files</a></li>
+</ol>
+</nav>
+<p class="para"><span id="editor-api-indexterm-1" class="indexterm"></span>Everything an author does to a text is a command of the
+    <code class="code">Editor</code> by name, and every command can be given from a
+    program as well as from a key. The editor needs no browser: it runs
+    under node, which is how it is tested and how the examples of this
+    book were checked. This chapter begins with such a program and then
+    lists the editor's options, what it holds, and its commands, grouped
+    as the first part of this book groups what they do.</p>
+<section id="editor-api-node" class="section">
+<h2 class="title"><span class="label">23.1. </span>An Editor Under Node</h2>
+<p class="para"><span id="editor-api-node-indexterm-1" class="indexterm"></span>The memo of <a class="xref" href="setup.html#setup-example">Section 18.1</a> again, in a
+      directory <code class="filename">memo</code> beside the built pieces:</p>
+<pre class="programlisting">
+<code>import { readFileSync, writeFileSync } from 'node:fs';
+import { MemoryFiles } from './wasi.mjs';
+import { Core, REFUSED } from './core.mjs';
+import { Engine } from './engine.mjs';
+import { Editor, prolog_of } from './editor.mjs';
+
+const read = name =&#62; readFileSync(new URL(name, import.meta.url));
+const files = {};
+for (const name of ['xml.dcl', 'memo.dtd', 'memo.xml', 'memo.dsl']) files['/work/' + name] = read('memo/' + name);
+
+const core = new Core(await WebAssembly.compile(read('core.wasm')),
+  { cwd: '/work', files: new MemoryFiles(files) });
+const engine = new Engine(await WebAssembly.compile(read('engine.wasm')),
+  { env: { DAZZLE_FONTS: '', SP_CHARSET_FIXED: 'YES', SP_ENCODING: 'XML' }, cwd: '/work', files: new MemoryFiles(files) });
+const editor = new Editor({
+  core, engine, prolog: prolog_of(read('memo/memo.xml').toString()), stylesheet: 'memo.dsl', declaration: 'xml.dcl',
+  paragraph: 'p',
+  marks: { italic: 'em', bold: { element: 'em', attribute: 'kind', values: ['strong'] } },
+});
+
+const { status, messages } = await editor.open('memo.xml');
+if (status !== 0) throw new Error(messages);
+console.log('pages:', editor.description.pages.length);
+
+// a click on the subject: the second line of the first page (the first is the page number)
+const [x, top, , height] = editor.description.pages[0].lines[1];
+await editor.click(0, x, top + height / 2);
+console.log('the caret is in:', (await editor.path()).map(step =&#62; step.name).join(' &#62; '));
+
+// typing, a step with the Shift key, a mark
+await editor.insert('Re: ');
+await editor.step(1, { word: true, extend: true });
+console.log('selected:', JSON.stringify(await editor.copy()));
+console.log('italic:', await editor.toggle('italic'));
+
+// the document type decides: a subject takes no emphasis
+const { reason, missed } = await core.refusal();
+console.log('refused:', reason === REFUSED.INVALID, JSON.stringify(missed));
+console.log((await core.xml()).slice(0, 44));
+
+// taken back, and the page as a PDF
+await editor.undo();
+console.log((await core.xml()).slice(0, 40));
+writeFileSync(new URL('memo.pdf', import.meta.url), await editor.pdf());</code></pre>
+<p class="para">Run with node 22, it prints</p>
+<pre class="screen">
+pages: 1
+the caret is in: memo &#62; subject
+selected: "Moving "
+italic: false
+refused: true {"how":"element","name":"em","takes":["text"]}
+&#60;memo&#62;&#60;subject&#62;Re: Moving the archive&#60;/subje
+&#60;memo&#62;&#60;subject&#62;Moving the archive&#60;/subje</pre>
+<p class="para">and writes the page as a PDF. Three things in it are worth a
+      second look. The lengths given to <code class="code">click</code> are those of
+      the page description: thousandths of a point from the top left
+      corner of a page. A command answers <code class="literal">true</code> when
+      it was done and <code class="literal">false</code> when it was not, and
+      then the core says why. And one undo took back all of
+      <span class="quote">“Re: ”</span>: a run of typing is one thing to take
+      back.</p>
+</section>
+<section id="editor-api-make" class="section">
+<h2 class="title"><span class="label">23.2. </span>Making an Editor</h2>
+<pre class="programlisting">
+<code>new Editor({ core, engine, prolog, stylesheet, declaration, work, arguments, …handles })</code></pre>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Option</th>
+<th class="entry" scope="col">What it is</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="code">core</code>, <code class="code">engine</code></td>
+<td class="entry">The two libraries, each made with its files (<a class="xref" href="pieces.html#pieces-files">Section 22.3</a>).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">prolog</code><span id="editor-api-make-indexterm-1" class="indexterm"></span></td>
+<td class="entry">What stands before the document element, given to the engine with every setting; <code class="code">prolog_of(text)</code> cuts it from a file's text. A property too: set it anew when the file was read again.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">stylesheet</code></td>
+<td class="entry">The stylesheet's path among the engine's files.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">declaration</code></td>
+<td class="entry">The SGML declaration read before the document, <code class="filename">xml.dcl</code> for XML; empty for none.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">work</code></td>
+<td class="entry">The engine's directory the editor writes the document into; <code class="filename">/work</code> unless said.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">arguments</code></td>
+<td class="entry">More arguments for every run of the engine, as the program dazzle takes them.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="editor-api-make-indexterm-2" class="indexterm"></span>Every other option is a handle, with the name and the form it
+      has in a handles file (<a class="xref" href="handles.html">Chapter 20</a>):
+      <code class="code">paragraph</code>, <code class="code">enter</code>, <code class="code">verbatim</code>,
+      <code class="code">line_break</code>, <code class="code">blocks</code>, <code class="code">marks</code>,
+      <code class="code">inline</code>, <code class="code">values</code>, <code class="code">attributes</code>,
+      <code class="code">lists</code>, <code class="code">sections</code>, <code class="code">entries</code>,
+      <code class="code">table</code>, <code class="code">references</code>,
+      <code class="code">spelling</code>, <code class="code">islands</code>,
+      <code class="code">dissolving</code>, and the three switches <code class="code">stops</code>,
+      <code class="code">exact</code> and <code class="code">written</code>. An editor made without
+      any of them is the
+      one of <a class="xref" href="setup.html#setup-alone">Section 18.3</a>.</p>
+<p class="para">The entries <code class="literal">locked</code>, <code class="literal">atomic</code>,
+      <code class="literal">roles</code>, <code class="literal">asked</code> and
+      <code class="literal">bar</code> of a handles file are <em class="emphasis">not</em>
+      options of the editor. The first two are rules a page gives the core
+      (<a class="xref" href="host.html#host-rules">Section 25.2</a>), <code class="literal">roles</code> is an
+      option of the view, <code class="literal">asked</code> of the path, and
+      <code class="literal">bar</code> is the application's own.</p>
+<section id="editor-api-modes" class="section">
+<h3 class="title"><span class="label">23.2.1. </span>Three Switches: <code class="code">stops</code>, <code class="code">exact</code> and <code class="code">written</code></h3>
+<p class="para"><span id="editor-api-modes-indexterm-1" class="indexterm"></span>All three are off unless given, and all were added for the
+        application, which switches them on. The first two change what a
+        step of the caret is, so decide early.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">stops</code><span id="editor-api-modes-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Off, a step out of a paragraph goes into the next one,
+              as in a word processor. On, it rests at the place between
+              the elements first and goes on from there over one tag at a
+              time. A step that extends the selection, a step over a
+              word and the keys that erase never rest there.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">exact</code><span id="editor-api-modes-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Where an element in a line begins or ends, one point of
+              the page is several places of the document. Off, the caret
+              is at one of them, whichever a step comes to, and what is
+              typed is typed as the character before the caret is. On,
+              every place is its own: a step rests at every tag, what is
+              typed stands where the caret is, a mark switched with
+              nothing selected is made in the document as a place for
+              what is typed next, and <code class="code">caret()</code> says the shape
+              of the text there in <code class="code">ink</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">written</code><span id="editor-api-modes-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">An element that comes and goes as a whole and has no
+              character of its own, a reference for example, shows text
+              the stylesheet wrote. Off, a click on that text is a place
+              beside the element, and <code class="code">atom_at</code> finds nothing
+              there. On, the click selects the element, as a click on the
+              text of an element that has text does, and
+              <code class="code">atom_at</code> answers it.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+</section>
+<section id="editor-api-set" class="section">
+<h2 class="title"><span class="label">23.3. </span>Opening and Setting</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">open(path)</code><span id="editor-api-set-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Opens the document, sets it, and puts the caret before
+            its first character. Answers
+            <code class="literal">{ status, messages }</code>: 0 open, 1 the parser
+            had something to say (in <code class="literal">messages</code>), 2 no
+            DTD, 3 no document element, 4 not valid. Only status 0 is a
+            document to edit. Opening again closes the document that was
+            open.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">description</code>, <code class="code">geometry</code></dt>
+<dd class="listitem"><p class="para">The pages as the engine described them last
+            (<code class="literal">description.pages</code>, what
+            <code class="filename">pages.mjs</code> draws and <a class="xref" href="stylesheet.html#stylesheet-report">Section 21.6</a> explains), and the object that
+            answers questions about places on them. Both are made anew
+            or renewed by a setting; do not keep a geometry over
+            one.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">set({ whole })</code><span id="editor-api-set-indexterm-2" class="indexterm"></span>, <code class="code">fresh()</code><span id="editor-api-set-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Every command that changed the document sets it; a page
+            rarely calls <code class="code">set</code> itself. <code class="code">fresh()</code>
+            sets the page now if a command left it for later (see
+            <code class="code">hurry</code> below).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">settle()</code><span id="editor-api-set-indexterm-4" class="indexterm"></span>, <code class="code">loose</code></dt>
+<dd class="listitem"><p class="para">With an engine that keeps its pages:
+            <code class="code">loose</code> is true while the pages are those of keys
+            set from what the engine kept, and <code class="code">settle()</code>
+            sets the whole document then (<a class="xref" href="pieces.html#pieces-engines">Section 22.5</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">restyle()</code><span id="editor-api-set-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The stylesheet was written anew among the engine's
+            files: it is read again and the document set with it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">pdf()</code><span id="editor-api-set-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The document as it stands as the bytes of a PDF, written
+            by the same engine with the same stylesheet.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">rest()</code><span id="editor-api-set-indexterm-7" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Takes away a place that was made in the document for
+            what is typed next and not typed into (an element laid
+            empty, a mark parted). Call it before you write the document
+            anywhere; it answers whether something went.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">on_set</code>, <code class="code">hurry</code>, <code class="code">stale</code>, <code class="code">changed</code></dt>
+<dd class="listitem"><p class="para">What a view hangs on the editor; a
+            <code class="code">View</code> sets the first two itself.
+            <code class="code">on_set(editor)</code> is called after every setting.
+            <code class="code">hurry()</code>, where set, answers whether another
+            command is waiting already; a command that changed the
+            document then leaves the page as it is and says so in
+            <code class="code">stale</code>. <code class="code">changed</code> is the set of the
+            numbers of the pages that differ since it was last emptied,
+            or null for all.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">settings</code>, <code class="code">keys</code>, <code class="code">changes</code></dt>
+<dd class="listitem"><p class="para">Counters: how often the whole document was set, a key
+            from the pages kept, and a change with what the engine
+            kept.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="editor-api-set-indexterm-8" class="indexterm"></span>A setting the engine refuses throws an error whose message
+      begins <span class="quote">“the engine did not set”</span> and goes on with the
+      engine's own messages (<a class="xref" href="stylesheet.html#stylesheet-refuses">Section 21.13</a>). The
+      document has changed then and the pages have not.
+      <code class="code">revoke(was, bound)</code> takes such a command back as if it
+      had not been given: nothing of it is left to take again, and the
+      selection is put back to <code class="code">was</code>, what
+      <code class="code">selection()</code> said before the command. A view does this
+      for a page that listens to <code class="code">on_unset</code>.</p>
+</section>
+<section id="editor-api-caret" class="section">
+<h2 class="title"><span class="label">23.4. </span>The Caret and the Selection</h2>
+<p class="para"><span id="editor-api-caret-indexterm-1" class="indexterm"></span>The selection is two places, the anchor and the caret. A place
+      is <code class="literal">{ holder, at }</code>: a node of the core and an
+      offset in the units of its content, a character of its own text
+      counting one and a child element one. Every movement takes
+      <code class="code">extend</code>: without it the anchor goes where the caret
+      goes, with it (the <kbd class="keycap">Shift</kbd> key) the anchor
+      stays.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Command</th>
+<th class="entry" scope="col">What it does</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="code">click(page, x, y, extend)</code><span id="editor-api-caret-indexterm-2" class="indexterm"></span></td>
+<td class="entry">The caret to the nearest edge of a character at a point of a page. On an element that comes and goes as a whole: that element selected.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">select_word(page, x, y)</code><span id="editor-api-caret-indexterm-3" class="indexterm"></span>, <code class="code">select_paragraph(page, x, y)</code><span id="editor-api-caret-indexterm-4" class="indexterm"></span></td>
+<td class="entry">The word, the paragraph at a point: the second and the third click.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">step(direction, { word, extend })</code><span id="editor-api-caret-indexterm-5" class="indexterm"></span></td>
+<td class="entry">A character forward (1) or back (−1), or to the beginning of the next word or of the one before. On a selection, without <code class="code">extend</code>, the caret goes to the end of the selection that lies in the direction.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">line(direction, { extend, lines })</code><span id="editor-api-caret-indexterm-6" class="indexterm"></span></td>
+<td class="entry">A line up (−1) or down (1), keeping to the x where the run of such steps began; <code class="code">lines</code> at once for a page.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">paragraph(direction, { extend })</code><span id="editor-api-caret-indexterm-7" class="indexterm"></span></td>
+<td class="entry">To the beginning of the paragraph, from there of the one before; or of the next. Between elements: over a whole element.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">line_edge(end, { extend })</code><span id="editor-api-caret-indexterm-8" class="indexterm"></span>, <code class="code">document_edge(end, { extend })</code><span id="editor-api-caret-indexterm-9" class="indexterm"></span></td>
+<td class="entry">To the beginning (false) or the end (true) of the line; of the document, or in an island of the island.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">select_all()</code><span id="editor-api-caret-indexterm-10" class="indexterm"></span></td>
+<td class="entry">Everything; in an island, everything of the island.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">go_to(node)</code><span id="editor-api-caret-indexterm-11" class="indexterm"></span>, <code class="code">go_into(node)</code><span id="editor-api-caret-indexterm-12" class="indexterm"></span></td>
+<td class="entry">The caret to the beginning of an element; to the first place in it that takes text. An element that comes and goes as a whole is selected.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">What the editor says of where it stands:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">caret()</code><span id="editor-api-caret-indexterm-13" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Where to draw the caret:
+            <code class="literal">{ page, x, top, height }</code>, with
+            <code class="literal">ink: { top, height, slant, bold }</code> where
+            the editor is exact; null where the page shows no place for
+            it. Between elements it is a line across the page,
+            <code class="literal">{ page, x, top, width, height: 0, between: { within, before, behind } }</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">selection()</code><span id="editor-api-caret-indexterm-14" class="indexterm"></span>, <code class="code">selected()</code><span id="editor-api-caret-indexterm-15" class="indexterm"></span>, <code class="code">selection_boxes()</code><span id="editor-api-caret-indexterm-16" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The two places; whether they differ; and a box
+            <code class="literal">{ page, x, top, width, height }</code> for every
+            line the selection has a part in.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">path()</code><span id="editor-api-caret-indexterm-17" class="indexterm"></span>, <code class="code">element_selected()</code><span id="editor-api-caret-indexterm-18" class="indexterm"></span>, <code class="code">block_here()</code><span id="editor-api-caret-indexterm-19" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The elements the caret is in, from the document element
+            down, <code class="literal">[{ node, name }]</code>; the one element
+            that is all that is selected, or null; the node of the
+            caret's paragraph, −1 for none.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">reading()</code><span id="editor-api-caret-indexterm-20" class="indexterm"></span>, <code class="code">standing()</code><span id="editor-api-caret-indexterm-21" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The caret's paragraph as plain text with the selection
+            as offsets in it, and what only the looks of the page say of
+            where the caret stands (locked, at an element that goes as a
+            whole, in a misspelled word, the page). A view gives both to
+            programs that read the screen; <code class="code">select(start, end)</code>
+            and <code class="code">retype(before, after, text)</code> are the way
+            back from a text area that showed <code class="code">reading</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="editor-api-text" class="section">
+<h2 class="title"><span class="label">23.5. </span>Typing, Erasing, the Enter Key</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Command</th>
+<th class="entry" scope="col">What it does</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="code">insert(text)</code><span id="editor-api-text-indexterm-1" class="indexterm"></span></td>
+<td class="entry">Text typed at the caret, in the place of what is selected. Between elements it is refused.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">erase(direction, { word })</code><span id="editor-api-text-indexterm-2" class="indexterm"></span></td>
+<td class="entry">What is selected goes; with nothing selected, what one step back (−1) or forward (1) crosses: a character, a word, a line break, the boundary of two paragraphs.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">enter()</code><span id="editor-api-text-indexterm-3" class="indexterm"></span></td>
+<td class="entry">The <kbd class="keycap">Enter</kbd> key: the paragraph becomes two at the caret, or whatever the handles say for the element the caret is in.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">break_line()</code><span id="editor-api-text-indexterm-4" class="indexterm"></span></td>
+<td class="entry">A line break within the paragraph, where the editor was given an element for it.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">copy()</code><span id="editor-api-text-indexterm-5" class="indexterm"></span>, <code class="code">copy_html()</code><span id="editor-api-text-indexterm-6" class="indexterm"></span>, <code class="code">copy_rich()</code><span id="editor-api-text-indexterm-7" class="indexterm"></span></td>
+<td class="entry">What is selected: as text with a line for every paragraph, as HTML, and as paragraphs of runs with their marks.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">cut()</code><span id="editor-api-text-indexterm-8" class="indexterm"></span></td>
+<td class="entry">What is selected goes and is the answer; null where it may not go.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">paste(text)</code><span id="editor-api-text-indexterm-9" class="indexterm"></span>, <code class="code">paste_html(html)</code><span id="editor-api-text-indexterm-10" class="indexterm"></span>, <code class="code">paste_rich(paragraphs)</code><span id="editor-api-text-indexterm-11" class="indexterm"></span></td>
+<td class="entry">Text put in at the caret, every line of it a paragraph; HTML, of which what the editor has elements for comes in.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">undo()</code><span id="editor-api-text-indexterm-12" class="indexterm"></span>, <code class="code">redo()</code><span id="editor-api-text-indexterm-13" class="indexterm"></span></td>
+<td class="entry">The last command taken back, or taken again; false where there is none.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Copied as HTML, the memo's <span class="quote">“nothing can be saved”</span>
+      is <code class="literal">&#60;p&#62;&#60;b&#62;nothing can be saved&#60;/b&#62;&#60;/p&#62;</code>:
+      the clipboard carries what the handles call bold, italic and
+      underline, bullets and numbers, and knows nothing of the document
+      type.</p>
+<p class="para"><span id="editor-api-text-indexterm-14" class="indexterm"></span>Two switches of the editor change what the clipboard holds,
+      and the application sets both. With <code class="code">flowed</code><span id="editor-api-text-indexterm-15" class="indexterm"></span>
+      what is copied as text is as the page sets it: a run of white
+      space of the file is one space, none stands at the ends of a
+      paragraph, and an element that comes and goes as a whole and holds
+      no text, a reference, is the text the page shows for it. With
+      <code class="code">carries</code><span id="editor-api-text-indexterm-16" class="indexterm"></span>
+      code, text set low and text set high come in and go out as the
+      marks <code class="literal">code</code>, <code class="literal">sub</code> and
+      <code class="literal">sup</code> of the handles, and the text of a link
+      comes in as the element named in <code class="code">address: { element,
+      attribute }</code>, with the address in that attribute, and goes
+      out as a link again. A link comes in as an element only in an
+      editor that is also <code class="code">exact</code>; in any other its text is
+      text. Without the two switches a copy is as the file has it, and
+      all of that is text.</p>
+</section>
+<section id="editor-api-marks" class="section">
+<h2 class="title"><span class="label">23.6. </span>Marks and Attributes of Paragraphs</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Command</th>
+<th class="entry" scope="col">What it does</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="code">toggle(handle)</code><span id="editor-api-marks-indexterm-1" class="indexterm"></span></td>
+<td class="entry">A mark of <code class="code">marks</code> or <code class="code">inline</code> switched: laid over what is selected, or taken from it where all of it has it; with nothing selected, what is typed next has it the other way.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">marks_now()</code><span id="editor-api-marks-indexterm-2" class="indexterm"></span></td>
+<td class="entry">Which marks the selection has, or what is typed next will have: <code class="literal">{ bold: true, italic: false }</code>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">mark_named(name)</code><span id="editor-api-marks-indexterm-3" class="indexterm"></span></td>
+<td class="entry">The same by the name of an element the handles do not name; it goes by the handles where they tell two marks of one element apart.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">mark_element(name, attributes)</code><span id="editor-api-marks-indexterm-4" class="indexterm"></span>, <code class="code">marks_named(names)</code><span id="editor-api-marks-indexterm-5" class="indexterm"></span></td>
+<td class="entry">An element by its name alone, whatever attributes it has, laid with attributes in one step; and which of some names all that is selected is in. Added for the bar made of the document type.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">set_value(handle, values)</code><span id="editor-api-marks-indexterm-6" class="indexterm"></span>, <code class="code">value_now(handle)</code><span id="editor-api-marks-indexterm-7" class="indexterm"></span></td>
+<td class="entry">A mark of <code class="code">values</code> laid with a value for each of its attributes, or taken with null; and the value over what is selected: null without the mark, undefined where it is not the same all over.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">set_attribute(handle, value)</code><span id="editor-api-marks-indexterm-8" class="indexterm"></span>, <code class="code">step_attribute(handle, direction)</code><span id="editor-api-marks-indexterm-9" class="indexterm"></span>, <code class="code">attribute_now(handle)</code><span id="editor-api-marks-indexterm-10" class="indexterm"></span></td>
+<td class="entry">An attribute of <code class="code">attributes</code> on every paragraph the selection touches: set, taken with null, a step on or back; and the value the caret's paragraph has.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="editor-api-blocks" class="section">
+<h2 class="title"><span class="label">23.7. </span>Lists, Sections, Terms, Tables</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Command</th>
+<th class="entry" scope="col">What it does</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="code">toggle_list(handle)</code><span id="editor-api-blocks-indexterm-1" class="indexterm"></span>, <code class="code">lists_now()</code><span id="editor-api-blocks-indexterm-2" class="indexterm"></span></td>
+<td class="entry">Every paragraph the selection touches becomes an item of that list, or a plain paragraph again; which list they are items of.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">item_level(direction)</code><span id="editor-api-blocks-indexterm-3" class="indexterm"></span>, <code class="code">in_item()</code><span id="editor-api-blocks-indexterm-4" class="indexterm"></span></td>
+<td class="entry">The caret's item one deeper (1) or less deep (−1), for items that hold paragraphs; whether the caret is in such an item.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">section()</code><span id="editor-api-blocks-indexterm-5" class="indexterm"></span>, <code class="code">section_level(direction)</code><span id="editor-api-blocks-indexterm-6" class="indexterm"></span>, <code class="code">in_section()</code><span id="editor-api-blocks-indexterm-7" class="indexterm"></span>, <code class="code">section_names()</code><span id="editor-api-blocks-indexterm-8" class="indexterm"></span></td>
+<td class="entry">The caret's paragraph becomes the heading of a new section; the section one deeper or less deep; whether the caret is in one; the names a section made here could have.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">entry()</code><span id="editor-api-blocks-indexterm-9" class="indexterm"></span>, <code class="code">leave_entry()</code><span id="editor-api-blocks-indexterm-10" class="indexterm"></span>, <code class="code">in_entry()</code><span id="editor-api-blocks-indexterm-11" class="indexterm"></span></td>
+<td class="entry">The caret's paragraph becomes a term with an empty paragraph under it, or in an entry a new entry follows; the entry dissolved into paragraphs.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">insert_table(rows, columns)</code><span id="editor-api-blocks-indexterm-12" class="indexterm"></span></td>
+<td class="entry">A table of empty cells behind the caret's paragraph, the caret in its first cell.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">insert_row(direction)</code><span id="editor-api-blocks-indexterm-13" class="indexterm"></span>, <code class="code">insert_column(direction)</code><span id="editor-api-blocks-indexterm-14" class="indexterm"></span>, <code class="code">delete_row()</code><span id="editor-api-blocks-indexterm-15" class="indexterm"></span>, <code class="code">delete_column()</code><span id="editor-api-blocks-indexterm-16" class="indexterm"></span></td>
+<td class="entry">A row under (1) or over (−1), a column right or left; the caret's row or column gone, the last one with the table.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">tab(direction)</code><span id="editor-api-blocks-indexterm-17" class="indexterm"></span>, <code class="code">in_table()</code><span id="editor-api-blocks-indexterm-18" class="indexterm"></span></td>
+<td class="entry">To the next cell or the one before, its content selected; behind the last cell a row comes in.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">toggle_border()</code><span id="editor-api-blocks-indexterm-19" class="indexterm"></span>, <code class="code">border_now()</code><span id="editor-api-blocks-indexterm-20" class="indexterm"></span></td>
+<td class="entry">The borders of the caret's table switched; whether it has them.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Each of these answers false, and changes nothing, where the
+      editor was not given the handle, where the caret is in no such
+      thing, and where the document does not take the result.</p>
+</section>
+<section id="editor-api-structure" class="section">
+<h2 class="title"><span class="label">23.8. </span>The Structure</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">outline()</code><span id="editor-api-structure-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The elements of the document in its order,
+            <code class="literal">[{ node, name, depth }]</code>. For a long
+            document ask the core level by level instead
+            (<code class="code">core.children(node)</code>), as the tree panel
+            does.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">extent(node)</code><span id="editor-api-structure-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The boxes an element takes on the pages, to show where it
+            begins and ends without putting anything into the
+            text.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">between()</code><span id="editor-api-structure-indexterm-3" class="indexterm"></span>, <code class="code">leave(direction, { extend })</code><span id="editor-api-structure-indexterm-4" class="indexterm"></span>, <code class="code">go_between(node, at)</code><span id="editor-api-structure-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The caret's place where it is between elements,
+            <code class="literal">{ holder, at, within, before, behind }</code>,
+            null in text; the caret out of what it is in, behind it (1)
+            or before it (−1); and the caret put before the unit
+            <code class="code">at</code> of an element that takes no text. In the
+            memo, <code class="code">leave(1)</code> from the paragraph of the first
+            item answers</p>
+<pre class="programlisting">
+<code>{ holder: 21, at: 1, within: "item", before: "p", behind: "" }</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">catalogue(where)</code><span id="editor-api-structure-indexterm-6" class="indexterm"></span>, <code class="code">make(name, { where, attributes })</code><span id="editor-api-structure-indexterm-7" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">What the document takes at a place, in the order of the
+            content model:
+            <code class="literal">[{ name, text, made, required }]</code>.
+            <code class="code">text</code> says the element takes text (at the caret
+            in a line it is then a mark); <code class="code">made</code> that
+            <code class="code">make</code> can make it there with the least it must
+            hold; <code class="code">required</code> the attributes it must be made
+            with. <code class="code">where</code> is <code class="literal">'caret'</code> or
+            <code class="literal">{ node, side }</code> with the side
+            <code class="literal">'before'</code> or <code class="literal">'behind'</code> of
+            an element.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">select_element(node)</code><span id="editor-api-structure-indexterm-8" class="indexterm"></span>, <code class="code">elements_selected()</code><span id="editor-api-structure-indexterm-9" class="indexterm"></span>, <code class="code">erase_element(node)</code><span id="editor-api-structure-indexterm-10" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">An element selected as a whole; the elements selected so,
+            <code class="literal">{ holder, from, to, first, last }</code>; an
+            element taken out with all that is in it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">wrappers(around)</code><span id="editor-api-structure-indexterm-11" class="indexterm"></span>, <code class="code">wrap_in(name, { around, attributes })</code><span id="editor-api-structure-indexterm-12" class="indexterm"></span>, <code class="code">unwrap_element(node)</code><span id="editor-api-structure-indexterm-13" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">What can be laid around the elements selected, each with
+            what must come in with it; that done; and the tags of an
+            element gone, what it holds left in its place. Around the
+            memo's paragraph <span class="quote">“Close what …”</span> the first
+            answers a <code class="code">note</code>, and a <code class="code">section</code> that
+            brings a <code class="code">title</code> before it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">attributes_of(node)</code><span id="editor-api-structure-indexterm-14" class="indexterm"></span>, <code class="code">set_attribute_of(node, name, value)</code><span id="editor-api-structure-indexterm-15" class="indexterm"></span>, <code class="code">declared_named(name)</code><span id="editor-api-structure-indexterm-16" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The attributes an element is declared to have, each with
+            its value or null,
+            <code class="literal">[{ name, value, required, fixed, id, refers, tokens }]</code>;
+            one of them set, or taken with null; and the declaration
+            alone, by the name of an element.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">used()</code><span id="editor-api-structure-indexterm-17" class="indexterm"></span>, <code class="code">values_used(element, attribute)</code><span id="editor-api-structure-indexterm-18" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The elements the document uses in text, with how often;
+            the values an attribute has in the document. Added for the
+            application's bar and cards.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">source()</code><span id="editor-api-structure-indexterm-19" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The document as it is written and where in it the
+            caret's element is:
+            <code class="literal">{ xml, from, to }</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="editor-api-links" class="section">
+<h2 class="title"><span class="label">23.9. </span>References and Links</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">targets()</code><span id="editor-api-links-indexterm-1" class="indexterm"></span>, <code class="code">refer(id)</code><span id="editor-api-links-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The elements that have an ID,
+            <code class="literal">[{ id, element }]</code>, and a reference to one
+            of them brought in at the caret, where the editor was given
+            <code class="code">references</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">link_at(page, x, y)</code><span id="editor-api-links-indexterm-3" class="indexterm"></span>, <code class="code">follow(page, x, y)</code><span id="editor-api-links-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The link the stylesheet made at a point,
+            <code class="literal">{ node, name, plain }</code> or
+            <code class="literal">{ address, plain }</code>, and the caret sent
+            where it goes. <code class="code">plain</code> says that the point is in
+            no line with text of the document.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">leads_at(page, x, y)</code><span id="editor-api-links-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Where a point leads by the page <em class="emphasis">or</em>
+            by the document: an attribute declared to refer to an ID, an
+            <code class="literal">href</code> of XLink's namespace, an address
+            written in the text. <code class="code">by</code> of the answer says
+            which.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="editor-api-find" class="section">
+<h2 class="title"><span class="label">23.10. </span>Finding and Spelling</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">find(text, { backward, exact })</code><span id="editor-api-find-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The next place the text stands at, selected: 1 found, 2
+            found after going round the end of the document, 0 not
+            found. With <code class="code">exact</code> a capital letter is no small
+            one.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">replace(text, replacement, { exact })</code><span id="editor-api-find-indexterm-2" class="indexterm"></span>, <code class="code">replace_all(text, replacement, { exact })</code><span id="editor-api-find-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The place that is selected replaced and the next found,
+            <code class="literal">{ replaced, found }</code>; every place replaced
+            but where the user may not change the document, how many, all
+            of it one thing to take back.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">dictionary(rules, words, language)</code><span id="editor-api-find-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">A dictionary read from two of the
+            <em class="emphasis">core's</em> files, as the free spelling
+            dictionaries are written (<code class="filename">.aff</code>,
+            <code class="filename">.dic</code>); 0 when it is read. There may be
+            several, each for a language.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">misspellings()</code><span id="editor-api-find-indexterm-5" class="indexterm"></span>, <code class="code">misspelled_at(page, x, y)</code><span id="editor-api-find-indexterm-6" class="indexterm"></span>, <code class="code">correct(word)</code><span id="editor-api-find-indexterm-7" class="indexterm"></span>, <code class="code">learn(word)</code><span id="editor-api-find-indexterm-8" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The words not spelled as the dictionary has them, with
+            the boxes that show them; the one at a point, selected, with
+            suggestions; what is selected made another word; a word
+            called right for as long as the dictionaries are loaded. A
+            page that wants to keep the user's words keeps them itself
+            and gives them again.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="editor-api-refusals" class="section">
+<h2 class="title"><span class="label">23.11. </span>Refusals</h2>
+<p class="para"><span id="editor-api-refusals-indexterm-1" class="indexterm"></span>A command that the document does not take answers false and
+      changes nothing. The reason is the core's:</p>
+<pre class="programlisting">
+<code>const before = await core.refusals();
+if (!await editor.enter() &#38;&#38; await core.refusals() !== before) {
+  const { reason, detail, node, missed } = await core.refusal();
+  …
+}</code></pre>
+<p class="para"><span id="editor-api-refusals-indexterm-2" class="indexterm"></span><code class="code">refusals()</code> counts, so that asked before and after
+      a command it says whether <code class="code">refusal()</code> is of that
+      command: false is also the answer of a command that had nothing to
+      do. <code class="code">reason</code> is one of <code class="code">REFUSED</code>; the two
+      that matter to a user are <code class="literal">PROTECTED</code> (a rule of
+      the page closes this to the user) and <code class="literal">INVALID</code>.
+      For the latter <code class="code">detail</code> is one of <code class="code">INVALID</code>
+      (<code class="literal">CONTENT</code>, <code class="literal">ATTRIBUTE</code>,
+      <code class="literal">VALUE</code>, <code class="literal">REQUIRED</code>,
+      <code class="literal">ID</code>, <code class="literal">IDREF</code> …), and for
+      content <code class="code">missed</code> says what the declaration wanted:
+      <code class="code">how</code> is <code class="literal">'element'</code> (the element
+      <code class="code">name</code> is not taken there), <code class="literal">'text'</code>,
+      <code class="literal">'more'</code> (something must follow) or
+      <code class="literal">'nothing'</code>, and <code class="code">takes</code> lists what is
+      taken at that place. The memo's refused section in a note
+      reads</p>
+<pre class="programlisting">
+<code>{ how: "element", name: "section", takes: ["p"] }</code></pre>
+<p class="para">A view does the counting for a page that listens to
+      <code class="code">on_refused</code>.</p>
+</section>
+<section id="editor-api-order" class="section">
+<h2 class="title"><span class="label">23.12. </span>One Command After the Other</h2>
+<p class="para"><span id="editor-api-order-indexterm-1" class="indexterm"></span><span id="editor-api-order-indexterm-2" class="indexterm"></span>Every method that asks the libraries is asynchronous, and a
+      command is several questions. Two commands running into each other
+      find the caret where the first has not put it yet. Under node a
+      program that awaits every call never sees this. In a page keys,
+      clicks, buttons and timers all want the editor, so give every
+      command to the view:</p>
+<pre class="programlisting">
+<code>view.run(() =&#62; editor.toggle('bold'));
+
+let path = [];
+await view.run(async () =&#62; { path = await editor.path(); });</code></pre>
+<p class="para"><code class="code">view.run</code> runs them one after the other, brings the
+      screen up to date after the last, and tells
+      <code class="code">on_change</code>. What it gives back is a promise for the end
+      of that turn, not the command's answer; a question is asked into a
+      variable, as in the second line. The one exception is what
+      <code class="code">on_change</code> itself calls: it runs inside the view's
+      turn, asks the editor directly, and must not wait for
+      <code class="code">view.run</code>, which would wait for the turn it is
+      in.</p>
+</section>
+<section id="editor-api-files" class="section">
+<h2 class="title"><span class="label">23.13. </span>Files</h2>
+<p class="para"><span id="editor-api-files-indexterm-1" class="indexterm"></span><code class="code">file_split(node, name)</code>,
+      <code class="code">file_join(node)</code>, <code class="code">file_rename(node, name)</code>
+      and <code class="code">file_proposed(node)</code> make an element a file of its
+      own, undo that, rename the file, and propose a name. They answer 0
+      or a number that <code class="code">FILE_WHY</code> of
+      <code class="filename">editor.mjs</code> puts into words, and tell
+      <code class="code">on_files</code>, where a page set it, that the files of the
+      document are others now. The files themselves are the subject of
+      <a class="xref" href="host.html#host-files">Section 25.6</a>.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="pieces.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 22. The Pieces</span></a><a rel="next" class="next" href="view-api.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 24. The View and Its Panels</span></a></nav>
+</footer>
+</body>
+</html>

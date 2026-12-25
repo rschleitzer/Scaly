@@ -53,3 +53,7 @@ docs/scaly-spec.rtf
 /web/cluster/site/
 /web/field/site/
 /web/model/site/
+
+# The books of dazy and dazzle as PDF beside their pages: set by docs/books.sh
+docs/website/dazy/book/*.pdf
+docs/website/dazzle/book/*.pdf

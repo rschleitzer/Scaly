@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 19. Fonts and Characters – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="typesetting.html" title="Part II. Typesetting">
+<link rel="prev" href="pages.html" title="Chapter 18. Pages">
+<link rel="next" href="tables.html" title="Chapter 20. Tables">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="typesetting.html">Part II. Typesetting</a></li><li><span aria-current="page">Chapter 19. Fonts and Characters</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="pages.html" title="Chapter 18. Pages"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="tables.html" title="Chapter 20. Tables"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="fonts" class="chapter">
+<h1 class="title"><span class="label">Chapter 19. </span>Fonts and Characters</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="fonts.html#fonts-asking"><span class="label">19.1. </span>Asking for a font</a></li>
+<li class="section"><a href="fonts.html#fonts-finding"><span class="label">19.2. </span>How a family is found</a><ol>
+<li class="section"><a href="fonts.html#fonts-directories"><span class="label">19.2.1. </span>Fonts of one's own</a></li>
+</ol>
+</li>
+<li class="section"><a href="fonts.html#fonts-fallback"><span class="label">19.3. </span>When the family is not there</a></li>
+<li class="section"><a href="fonts.html#fonts-initial"><span class="label">19.4. </span>The font nobody named</a></li>
+<li class="section"><a href="fonts.html#fonts-standard"><span class="label">19.5. </span>The standard fonts</a></li>
+<li class="section"><a href="fonts.html#fonts-characters"><span class="label">19.6. </span>Characters</a><ol>
+<li class="section"><a href="fonts.html#fonts-missing"><span class="label">19.6.1. </span>A character the font does not have</a></li>
+</ol>
+</li>
+<li class="section"><a href="fonts.html#fonts-embedding"><span class="label">19.7. </span>Embedding and kerning</a></li>
+<li class="section"><a href="fonts.html#fonts-exercises"><span class="label">19.8. </span>Exercises</a></li>
+<li class="section"><a href="fonts.html#fonts-solutions"><span class="label">19.9. </span>Solutions</a></li>
+</ol>
+</nav>
+<p class="para"><span id="ix.fonts.1" class="indexterm"></span>A stylesheet names a font by its family, and the engine has to find
+    a file for the name on the machine it runs on. This chapter says how it
+    looks, what it takes when the family is not there, what becomes of a
+    character the font does not have, and how a document must be read so
+    that its characters arrive as the characters they are. All of it
+    concerns the backends that set pages; the others pass the names of the
+    fonts through and never open a font.</p>
+<section id="fonts-asking" class="section">
+<h2 class="title"><span class="label">19.1. </span>Asking for a font</h2>
+<p class="para"><span id="fonts-asking-indexterm-1" class="indexterm"></span>Four inherited characteristics choose the font of a piece of
+      text.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="fonts-asking-indexterm-2" class="indexterm"></span><code class="literal">font-family-name:</code></dt>
+<dd class="listitem"><p class="para">a string, the name of the family as the font itself gives
+            it: <code class="literal">"Times New Roman"</code>,
+            <code class="literal">"Noto Sans"</code>. Capital and small letters are
+            not told apart.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="fonts-asking-indexterm-3" class="indexterm"></span><code class="literal">font-weight:</code></dt>
+<dd class="listitem"><p class="para">a symbol. The standard has nine weights from
+            <code class="literal">'ultra-light</code> to
+            <code class="literal">'ultra-bold</code>; a family on disk has two.
+            <code class="literal">'semi-bold</code> and everything heavier takes the
+            bold font, everything else the regular one.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="fonts-asking-indexterm-4" class="indexterm"></span><code class="literal">font-posture:</code></dt>
+<dd class="listitem"><p class="para">a symbol. <code class="literal">'italic</code> and
+            <code class="literal">'oblique</code> take the italic font,
+            <code class="literal">'upright</code> and every other value the upright
+            one.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">font-size:</code></dt>
+<dd class="listitem"><p class="para">a length.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A family is thus four fonts: regular, bold, italic and bold
+      italic. The examples of this chapter that are to give the same result
+      on every machine are run without any font files, which is what an
+      empty <code class="literal">DAZZLE_FONTS</code> does
+      (<a class="xref" href="fonts.html#fonts-standard">Section 19.5</a>), and written as a page description,
+      in which every word names its font by a number
+      (<a class="xref" href="page-description.html">Chapter 24, “The Page Description”</a>). A script of one line,
+      <code class="filename">used.sh</code>, cuts that description apart at its
+      brackets and prints the number and the word:</p>
+<pre class="programlisting">
+<code># used.sh FILE: the number of the font and the text of every text
+# operation of a page description
+tr '[' '\n' &#60; "$1" | grep '^"text"' | cut -d, -f4,7</code></pre>
+<p class="para">The numbers 0 to 3 are Helvetica, 4 to 7 Times and 8 to 11
+      Courier, each in the order regular, bold, italic, bold italic.
+      The stylesheet <code class="filename">styles.dsl</code> sets eight words in
+      eight combinations of weight and posture:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (sample weight posture word)
+  (make paragraph
+    font-family-name: "Times"
+    font-weight: weight
+    font-posture: posture
+    (literal word)))
+
+(root
+  (make simple-page-sequence
+    (sample 'light 'upright "light")
+    (sample 'medium 'upright "medium")
+    (sample 'semi-bold 'upright "semibold")
+    (sample 'bold 'upright "bold")
+    (sample 'ultra-bold 'upright "ultrabold")
+    (sample 'medium 'oblique "oblique")
+    (sample 'medium 'italic "italic")
+    (sample 'bold 'italic "bolditalic")))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o styles.json -d styles.dsl xml.dcl families.xml &#38;&#38; sh used.sh styles.json</kbd>
+4,"light"
+4,"medium"
+5,"semibold"
+5,"bold"
+5,"ultrabold"
+6,"oblique"
+6,"italic"
+7,"bolditalic"</pre>
+</section>
+<section id="fonts-finding" class="section">
+<h2 class="title"><span class="label">19.2. </span>How a family is found</h2>
+<p class="para"><span id="fonts-finding-indexterm-1" class="indexterm"></span>The first time a document asks for a font, the engine reads which
+      font files the machine has. It looks into the directories where the
+      systems keep their fonts, and into the directories that a system
+      sorts them into below those:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="filename">/System/Library/Fonts</code>,
+          <code class="filename">/Library/Fonts</code> and
+          <code class="filename">Library/Fonts</code> in the home directory;</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">/usr/share/fonts</code>,
+          <code class="filename">/usr/local/share/fonts</code>, and
+          <code class="filename">.fonts</code> and
+          <code class="filename">.local/share/fonts</code> in the home
+          directory;</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">Fonts</code> in the directory the environment
+          variable <code class="literal">WINDIR</code> names.</p>
+</li>
+</ul>
+</div>
+<p class="para">It takes the files whose names end in <code class="filename">.ttf</code>
+      or <code class="filename">.otf</code>. The name of a file means nothing to it.
+      From each file it reads the family name and the style that the font
+      states of itself, a few hundred bytes, and a request for a family in
+      a style is answered by the file that states both. A font is read in
+      full only when a document uses it.</p>
+<p class="para">Two consequences are worth knowing. A font whose family goes
+      beyond the four styles, a light or a condensed cut, is a family of
+      its own under the name it gives itself, such as <code class="literal">"Arial
+      Narrow"</code>. And font collections, files that hold several
+      fonts and end in <code class="filename">.ttc</code>, are not read: a family
+      that a system has only in a collection is not there for
+      dazzle.</p>
+<section id="fonts-directories" class="section">
+<h3 class="title"><span class="label">19.2.1. </span>Fonts of one's own</h3>
+<p class="para"><span id="fonts-directories-indexterm-1" class="indexterm"></span>The environment variable <span id="fonts-directories-indexterm-2" class="indexterm"></span><code class="literal">DAZZLE_FONTS</code>
+        replaces the directories of the system by a list of others,
+        separated by colons, as in
+        <code class="literal">DAZZLE_FONTS=/srv/fonts:fonts</code>. With it the
+        engine sees the fonts in these directories and below them and no
+        others, which is how a build is made to depend on the fonts of a
+        project and not on those of the machine it happens to run
+        on.</p>
+</section>
+</section>
+<section id="fonts-fallback" class="section">
+<h2 class="title"><span class="label">19.3. </span>When the family is not there</h2>
+<p class="para"><span id="fonts-fallback-indexterm-1" class="indexterm"></span>A stylesheet is written on one machine and run on another, and
+      the family it names may be missing there. The engine does not stop
+      and does not report it. It sets the text in a font of the same kind,
+      and it decides the kind by the name alone:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">The name contains</th>
+<th class="entry" scope="col">Kind</th>
+<th class="entry" scope="col">Families tried, in this order</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">courier</code>, <code class="literal">mono</code>,
+              <code class="literal">typewriter</code></td>
+<td class="entry">typewriter</td>
+<td class="entry">Courier New, Liberation Mono, DejaVu Sans Mono</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">sans</code>, <code class="literal">helvetica</code>,
+              <code class="literal">arial</code></td>
+<td class="entry">sans serif</td>
+<td class="entry">Arial, Liberation Sans, DejaVu Sans</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">times</code>, <code class="literal">serif</code>,
+              <code class="literal">roman</code>, <code class="literal">palatino</code>,
+              <code class="literal">georgia</code>, <code class="literal">schoolbook</code>,
+              <code class="literal">bookman</code>,
+              <code class="literal">garamond</code></td>
+<td class="entry">serif</td>
+<td class="entry">Times New Roman, Liberation Serif, DejaVu Serif</td>
+</tr>
+<tr class="row"><td class="entry">none of these</td>
+<td class="entry">sans serif</td>
+<td class="entry">as above</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The rows are tried from the top, so that a name with
+      <code class="literal">sans</code> and <code class="literal">mono</code> in it is a
+      typewriter face. A sans serif family whose name ends in
+      <code class="literal">Narrow</code> tries Arial Narrow and Liberation Sans
+      Narrow before the others. If none of the families of its kind is
+      there either, the text is set in one of the
+      <dfn class="firstterm">standard fonts</dfn>: Courier, Helvetica or
+      Times.</p>
+<p class="para">The same happens for a single style. If a family has a regular
+      and a bold file and no italic one, italic text of that family is set
+      in the italic of the fallback. The engine never slants or thickens a
+      font by itself.</p>
+<p class="para">The document <code class="filename">families.xml</code> is a list of
+      family names, and the stylesheet <code class="filename">families.dsl</code>
+      sets each name in the family it names:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element family
+  (make paragraph
+    font-family-name: (data (current-node))
+    (process-children)))</code></pre>
+<p class="para">Without font files, every one of them ends at a standard font,
+      and the numbers show the kind the engine took it for:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o families.json -d families.dsl xml.dcl families.xml &#38;&#38; sh used.sh families.json</kbd>
+4,"Palatino"
+4,"Garamond"
+0,"Bodoni"
+0,"Verdana"
+0,"Futura"
+8,"Courier"
+0,"Consolas"
+8,"Typewriter"
+8,"Monospace"</pre>
+<p class="para">Palatino and Garamond are known as serif faces. Bodoni is one
+      too, but its name does not say so and is not in the list, and it is
+      set in Helvetica; Consolas is a typewriter face and fares the same.
+      A stylesheet that is to travel does well to name families whose
+      names the rule understands, or families that are known to be
+      there.</p>
+</section>
+<section id="fonts-initial" class="section">
+<h2 class="title"><span class="label">19.4. </span>The font nobody named</h2>
+<p class="para"><span id="fonts-initial-indexterm-1" class="indexterm"></span>The initial value of <span id="fonts-initial-indexterm-2" class="indexterm"></span><code class="literal">font-family-name:</code> is
+      <code class="literal">"iso-serif"</code>
+      (<a class="xref" href="characteristics.html#characteristics-initial">Section 9.5</a>), a name of the standard
+      for <span class="quote">“some serif face”</span>. One would expect a document
+      whose stylesheet names no family to be set in Times. It is not, and
+      the reason is an inconsistency in the engine that is better known
+      than discovered:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(root
+  (make simple-page-sequence
+    (make paragraph
+      (literal "unnamed"))
+    (make paragraph
+      font-family-name: (inherited-font-family-name)
+      (literal "inherited"))
+    (make paragraph
+      font-family-name: "iso-serif"
+      (literal "named"))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o initial.json -d initial.dsl xml.dcl families.xml &#38;&#38; sh used.sh initial.json</kbd>
+0,"unnamed"
+4,"inherited"
+4,"named"</pre>
+<p class="para">The first paragraph says nothing of its family and is set in
+      font 0, Helvetica. The second sets the family to the value it has
+      inherited, which changes nothing in the language, and is set in
+      font 4, Times, as is the third, which writes the name out. The
+      expression language knows the initial value; the PDF backend sets
+      text for which no flow object has named a family in Helvetica. On a
+      machine with fonts that means Arial or one of its stand-ins, by the
+      table above.</p>
+<p class="para">The practical rule is short: name the family on the page
+      sequence. A stylesheet that does so never meets the question.</p>
+</section>
+<section id="fonts-standard" class="section">
+<h2 class="title"><span class="label">19.5. </span>The standard fonts</h2>
+<p class="para"><span id="fonts-standard-indexterm-1" class="indexterm"></span>Every program that shows a PDF brings twelve fonts along:
+      Helvetica, Times and Courier, each regular, bold, italic and bold
+      italic. A PDF may use them without holding them, and dazzle knows
+      their widths without a file. They are what is left when nothing else
+      is found, and they have two properties that the fonts of a system do
+      not have.</p>
+<p class="para">They make small files that are the same on every machine. The
+      PDF of a few lines in a standard font is under two thousand bytes;
+      nothing is embedded. With <span id="fonts-standard-indexterm-2" class="indexterm"></span><code class="literal">DAZZLE_FONTS</code> set to
+      nothing the engine sees no font files at all and sets everything in
+      them. The tests of the engine are run that way, and so are the
+      examples of this book wherever the output is kept.</p>
+<p class="para"><span id="fonts-standard-indexterm-3" class="indexterm"></span>And they have only the characters of Windows code page 1252:
+      the Latin alphabet with the accented letters of the western European
+      languages, the typographic quotation marks and dashes, the euro
+      sign. Any other character is set as a question mark. A reader also
+      draws them with whatever it has under their names, so the shapes of
+      the letters are not quite the same everywhere, although their
+      places are.</p>
+</section>
+<section id="fonts-characters" class="section">
+<h2 class="title"><span class="label">19.6. </span>Characters</h2>
+<p class="para">Before a character can be set it must be read. The document
+      <code class="filename">signs.xml</code> is written in UTF-8 and has an
+      accented letter, a euro sign, a dash, typographic quotation marks,
+      a word in Greek and one in Cyrillic, and two characters given by
+      their numbers:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;signs&#62;
+  &#60;sign&#62;Café, 5 € — “all day”&#60;/sign&#62;
+  &#60;sign&#62;Καφενείο&#60;/sign&#62;
+  &#60;sign&#62;Кафе&#60;/sign&#62;
+  &#60;sign&#62;By number: &#38;#8364; &#38;#x3A9;&#60;/sign&#62;
+&#60;/signs&#62;</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(element signs
+  (make simple-page-sequence
+    page-width: 105mm
+    page-height: 60mm
+    left-margin: 10mm
+    right-margin: 10mm
+    top-margin: 10mm
+    bottom-margin: 10mm
+    font-family-name: "Times New Roman"
+    font-size: 12pt
+    line-spacing: 16pt
+    (process-children)
+    (make paragraph
+      (literal "From the stylesheet: "
+               (string #\U-20AC)
+               " &#38;#8364; "
+               (string #\U-03A9)))))
+
+(element sign
+  (make paragraph
+    (process-children)))</code></pre>
+<p class="para"><span id="fonts-characters-indexterm-1" class="indexterm"></span>The stylesheet adds a line of its own. In a stylesheet a
+      character that the keyboard does not have is written by its number
+      in Unicode, as <code class="literal">#\U-20AC</code> in an expression or, the
+      stylesheet being an SGML document, as the reference
+      <code class="literal">&#38;#8364;</code> anywhere.</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t pdf -o signs-bytes.pdf -d signs.dsl xml.dcl signs.xml; echo "status $?"</kbd>
+dazzle:signs.xml:7:18:E: non SGML character number 130
+dazzle:signs.xml:7:22:E: non SGML character number 128
+dazzle:signs.xml:7:23:E: non SGML character number 148
+dazzle:signs.xml:7:26:E: non SGML character number 128
+dazzle:signs.xml:7:27:E: non SGML character number 156
+dazzle:signs.xml:7:36:E: non SGML character number 128
+dazzle:signs.xml:7:37:E: non SGML character number 157
+dazzle:signs.xml:8:9:E: non SGML character number 154
+dazzle:signs.xml:8:13:E: non SGML character number 134
+dazzle:signs.xml:9:9:E: non SGML character number 154
+dazzle:signs.xml:9:13:E: non SGML character number 132
+status 1</pre>
+<p class="para"><span id="fonts-characters-indexterm-2" class="indexterm"></span>Unless it is told otherwise, the parser takes a file as a
+      sequence of single bytes. Each character beyond ASCII is two or
+      three bytes in UTF-8; some of those bytes are no characters at all
+      for the parser, which it says, and the others are set as the wrong
+      characters. The environment variable
+      <span id="fonts-characters-indexterm-3" class="indexterm"></span><code class="literal">SP_ENCODING</code> names the encoding of the files; with
+      the value <code class="literal">XML</code> each file is read in the encoding
+      its XML declaration states
+      (<a class="xref" href="transform-backend.html#transform-backend-encoding">Section 28.6</a> has more on
+      this).</p>
+<p class="para">With the encoding named:</p>
+<pre class="screen">
+$ <kbd class="userinput">SP_ENCODING=utf-8 DAZZLE_FONTS= dazzle -t pdf -o signs-standard.pdf -d signs.dsl xml.dcl signs.xml; echo "status $?"</kbd>
+status 0</pre>
+<p class="para">Now the characters are right, and what the page shows depends
+      on the fonts. This run was without font files. Its PDF has the
+      first line complete, for all its characters are in code page 1252;
+      the Greek word is eight question marks and the Cyrillic one four,
+      and the capital omega is a question mark in both lines where it
+      occurs. The same with the fonts of a machine:</p>
+<pre class="screen">
+$ <kbd class="userinput">SP_ENCODING=utf-8 dazzle -t pdf -o signs.pdf -d signs.dsl xml.dcl signs.xml</kbd></pre>
+<p class="para">On a machine that has Times New Roman, every line is there as it
+      was written, Greek and Cyrillic included, since that font has those
+      alphabets.</p>
+<section id="fonts-missing" class="section">
+<h3 class="title"><span class="label">19.6.1. </span>A character the font does not have</h3>
+<p class="para"><span id="fonts-missing-indexterm-1" class="indexterm"></span>No font has every character. Where the font of a text lacks
+        one, the engine sets that one character in another font and goes
+        on in the first. It tries these families in this order and takes
+        the first that has the character: Times New Roman, Arial, Courier
+        New, Liberation Serif, DejaVu Sans, DejaVu Sans Mono, Noto Sans,
+        Noto Sans Symbols, Apple Symbols, Arial Unicode MS. A Chinese
+        character or an anchor in a line of Times New Roman thus comes
+        out of whichever of the last ones the machine has, in a shape that
+        need not match its neighbours. If none has it, the character is
+        set in the font that was asked for, which shows its sign for a
+        missing character, as a rule an empty box.</p>
+<p class="para">Nothing of this is reported. Text in a script beyond Latin,
+        Greek and Cyrillic should name a family that is made for it, and
+        a stylesheet for many languages should be tried with text in each
+        of them.</p>
+</section>
+</section>
+<section id="fonts-embedding" class="section">
+<h2 class="title"><span class="label">19.7. </span>Embedding and kerning</h2>
+<p class="para"><span id="fonts-embedding-indexterm-1" class="indexterm"></span>A font that comes from a file is embedded in the PDF, so that
+      the document looks the same wherever it is opened. Of a TrueType
+      font the engine embeds the glyphs the document uses and not the
+      others: on the machine this was written on, the PDF of the five
+      lines above is a fourteenth of the size of the font file it was set
+      with. The text of the PDF can be
+      searched and copied all the same.</p>
+<p class="para">Many fonts say for certain pairs of letters that they should
+      stand closer together than their widths say, a capital A after a
+      capital V, a small o after a capital T. This is
+      <dfn class="firstterm">kerning</dfn><span id="fonts-embedding-indexterm-2" class="indexterm"></span>, and the characteristic
+      <span id="fonts-embedding-indexterm-3" class="indexterm"></span><code class="literal">kern?:</code> turns it on. It is inherited, and its
+      initial value is <code class="literal">#f</code>. From
+      <code class="filename">kern.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(root
+  (make simple-page-sequence
+    font-family-name: "Arial"
+    font-size: 20pt
+    line-spacing: 24pt
+    (make paragraph
+      (literal "AVATAR To Ty"))
+    (make paragraph
+      kern?: #t
+      (literal "AVATAR To Ty"))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t pdf -o kern.pdf -d kern.dsl xml.dcl families.xml</kbd></pre>
+<p class="para">On the page the second line is visibly shorter than the first,
+      and the gaps in <span class="quote">“AVATAR”</span> have closed: with the Arial
+      of the machine this was written on, 127 points against 137. Kerned
+      text needs fewer lines now and then, so a document should decide for
+      one or the other and stay with it. The standard fonts have no
+      kerning here; with them both lines are the same.</p>
+</section>
+<section id="fonts-exercises" class="section">
+<h2 class="title"><span class="label">19.8. </span>Exercises</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">On a machine without any font files, in which standard font
+          is text of these families set: Gill Sans, Century Schoolbook,
+          Lucida Console, DejaVu Sans Mono, Book Antiqua, Monaco?</p>
+</li>
+<li class="listitem"><p class="para">A stylesheet is to break its lines at the same places on a
+          Mac, under Windows and under Linux. Which families should it
+          name for its text, its headings and its program
+          listings?</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="fonts-solutions" class="section">
+<h2 class="title"><span class="label">19.9. </span>Solutions</h2>
+<p class="para">1. The document <code class="filename">guess.xml</code> has the six names,
+      and <code class="filename">families.dsl</code> sets them; a name of several
+      words is several lines of the output:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o guess.json -d families.dsl xml.dcl guess.xml &#38;&#38; sh used.sh guess.json</kbd>
+0,"Gill"
+0,"Sans"
+4,"Century"
+4,"Schoolbook"
+0,"Lucida"
+0,"Console"
+8,"DejaVu"
+8,"Sans"
+8,"Mono"
+0,"Book"
+0,"Antiqua"
+0,"Monaco"</pre>
+<p class="para">Gill Sans is Helvetica by its name, Century Schoolbook Times.
+      DejaVu Sans Mono is Courier, because the typewriter names are asked
+      first. Lucida Console and Monaco are typewriter faces, and Book
+      Antiqua is a serif face, but none of the three names says so, and
+      all are set in Helvetica.</p>
+<p class="para"><span id="fonts-solutions-indexterm-1" class="indexterm"></span>2. Times New Roman, Arial and Courier New. A Mac and Windows
+      have them. A Linux system usually has not, and the engine then takes
+      Liberation Serif, Liberation Sans and Liberation Mono, which were
+      drawn with the same widths, letter for letter, so that every line
+      holds the same words. The DejaVu fonts, the third choice, are wider,
+      and with them the lines break elsewhere. Where even that is too
+      uncertain, the fonts go into the project and
+      <code class="literal">DAZZLE_FONTS</code> names their directory.<span id="fonts-solutions-indexterm-2" class="indexterm"></span></p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="pages.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 18. Pages</span></a><a rel="next" class="next" href="tables.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 20. Tables</span></a></nav>
+</footer>
+</body>
+</html>

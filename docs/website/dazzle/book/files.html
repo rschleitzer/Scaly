@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 29. Writing Files – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="transformation.html" title="Part III. Transformation and Code Generation">
+<link rel="prev" href="transform-backend.html" title="Chapter 28. The Transformation Backend">
+<link rel="next" href="models.html" title="Chapter 30. Models in XML">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="transformation.html">Part III. Transformation and Code Generation</a></li><li><span aria-current="page">Chapter 29. Writing Files</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="transform-backend.html" title="Chapter 28. The Transformation Backend"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="models.html" title="Chapter 30. Models in XML"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="files" class="chapter">
+<h1 class="title"><span class="label">Chapter 29. </span>Writing Files</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="files.html#files-model"><span class="label">29.1. </span>The model of this part</a></li>
+<li class="section"><a href="files.html#files-entity"><span class="label">29.2. </span>One file, and what is not in it</a></li>
+<li class="section"><a href="files.html#files-names"><span class="label">29.3. </span>Names from the model</a></li>
+<li class="section"><a href="files.html#files-directory"><span class="label">29.4. </span>Directories</a></li>
+<li class="section"><a href="files.html#files-stale"><span class="label">29.5. </span>Files that are no longer generated</a></li>
+<li class="section"><a href="files.html#files-apart"><span class="label">29.6. </span>Generated code and code written by hand</a></li>
+<li class="section"><a href="files.html#files-bytes"><span class="label">29.7. </span>Line ends and encoding</a></li>
+<li class="section"><a href="files.html#files-exercises"><span class="label">29.8. </span>Exercises</a></li>
+<li class="section"><a href="files.html#files-solutions"><span class="label">29.9. </span>Solutions</a></li>
+</ol>
+</nav>
+<p class="para">A generator is judged by the files it leaves behind: which ones,
+    where, and whether they can be told from the files people wrote. This
+    chapter is about the two flow objects that write files and make
+    directories, about laying out a whole tree of generated files in one
+    rule, and about the questions that come up as soon as a generator runs
+    for the second time: what happens to the files of the run before, and
+    how generated code and code written by hand keep out of each other's
+    way.</p>
+<section id="files-model" class="section">
+<h2 class="title"><span class="label">29.1. </span>The model of this part</h2>
+<p class="para"><span id="files-model-indexterm-1" class="indexterm"></span>From here to the end of this part the examples work on one
+      model, <code class="filename">shop.xml</code>: the records a small shop keeps,
+      with their fields, and one enumeration. It is the shop of the
+      tutorial this part began with, written anew for more than one target: the
+      names and the types are the model's own words, not Python's
+      (<a class="xref" href="extending.html#extending-on">Section 27.13</a>).
+      <a class="xref" href="models.html">Chapter 30, “Models in XML”</a> discusses how such a model is designed.
+      For this chapter only its shape matters: a
+      <code class="literal">schema</code> with a name, in it
+      <code class="literal">enum</code> and <code class="literal">record</code> elements with
+      names, in a record its <code class="literal">field</code>s.</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;!DOCTYPE schema [
+  &#60;!ELEMENT schema (doc?, (enum | record)+)&#62;
+  &#60;!ATTLIST schema
+            name     NMTOKEN                        #REQUIRED&#62;
+  &#60;!ELEMENT doc    (#PCDATA)&#62;
+  &#60;!ELEMENT enum   (doc?, value+)&#62;
+  &#60;!ATTLIST enum
+            name     ID                             #REQUIRED&#62;
+  &#60;!ELEMENT value  (doc?)&#62;
+  &#60;!ATTLIST value
+            name     NMTOKEN                        #REQUIRED&#62;
+  &#60;!ELEMENT record (doc?, field+)&#62;
+  &#60;!ATTLIST record
+            name     ID                             #REQUIRED&#62;
+  &#60;!ELEMENT field  (doc?)&#62;
+  &#60;!ATTLIST field
+            name     NMTOKEN                        #REQUIRED
+            type     (text|integer|date|enum|ref)   "text"
+            of       IDREF                          #IMPLIED
+            required (yes|no)                       "no"
+            default  CDATA                          #IMPLIED&#62;
+]&#62;
+&#60;schema name="shop"&#62;
+  &#60;doc&#62;The records of a small shop.&#60;/doc&#62;
+
+  &#60;enum name="order_state"&#62;
+    &#60;doc&#62;How far an order has come.&#60;/doc&#62;
+    &#60;value name="open"/&#62;
+    &#60;value name="paid"/&#62;
+    &#60;value name="shipped"&#62;
+      &#60;doc&#62;Handed to the carrier.&#60;/doc&#62;
+    &#60;/value&#62;
+  &#60;/enum&#62;
+
+  &#60;record name="customer"&#62;
+    &#60;doc&#62;Someone who buys.&#60;/doc&#62;
+    &#60;field name="full_name" required="yes"/&#62;
+    &#60;field name="email" required="yes"/&#62;
+    &#60;field name="greeting" default='Dear "valued" customer'&#62;
+      &#60;doc&#62;How a letter to the customer begins.&#60;/doc&#62;
+    &#60;/field&#62;
+  &#60;/record&#62;
+
+  &#60;record name="purchase_order"&#62;
+    &#60;doc&#62;What a customer ordered on one day.&#60;/doc&#62;
+    &#60;field name="customer" type="ref" of="customer" required="yes"/&#62;
+    &#60;field name="state" type="enum" of="order_state" default="open"/&#62;
+    &#60;field name="placed_on" type="date" required="yes"/&#62;
+  &#60;/record&#62;
+
+  &#60;record name="order_line"&#62;
+    &#60;doc&#62;One article of an order.&#60;/doc&#62;
+    &#60;field name="purchase_order" type="ref" of="purchase_order"
+           required="yes"/&#62;
+    &#60;field name="article" required="yes"/&#62;
+    &#60;field name="quantity" type="integer" default="1"/&#62;
+    &#60;field name="unit_price_cents" type="integer" required="yes"/&#62;
+  &#60;/record&#62;
+&#60;/schema&#62;</code></pre>
+<p class="para">Every stylesheet of this chapter begins with the same lines:
+      the declarations of the three flow object classes it needs
+      (<a class="xref" href="transform-backend.html#transform-backend-classes">Section 28.2</a>), the two procedures
+      for text from <a class="xref" href="first-transformation.html#first-transformation-text">Section 13.3</a>, and two
+      small procedures that ask the model.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(declare-flow-object-class formatting-instruction
+  "UNREGISTERED::James Clark//Flow Object Class::formatting-instruction")
+
+(declare-flow-object-class entity
+  "UNREGISTERED::James Clark//Flow Object Class::entity")
+
+(declare-flow-object-class directory
+  "UNREGISTERED::Dazzle//Flow Object Class::directory")
+
+(define newline "
+")
+
+(define (line #!rest strings)
+  (make formatting-instruction
+    data: (string-append (apply string-append strings) newline)))
+
+(define (name-of node)
+  (attribute-string "name" node))
+
+(define (records)
+  (select-elements (children (current-node)) "record"))</code></pre>
+</section>
+<section id="files-entity" class="section">
+<h2 class="title"><span class="label">29.2. </span>One file, and what is not in it</h2>
+<p class="para"><span id="files-entity-indexterm-1" class="indexterm"></span>The flow object <span id="files-entity-indexterm-2" class="indexterm"></span><code class="literal">entity</code> writes its content to
+      a file. Its one characteristic, <code class="literal">system-id:</code>, is
+      the name of the file, a string.<sup class="footnote-call"><a id="files-entity-footnote-1-call" href="files.html#files-entity-footnote-1" role="doc-noteref">1</a></sup> The stylesheet
+      <code class="filename">one.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element schema
+  (sosofo-append
+    (line "Reading the schema " (name-of (current-node)) ".")
+    (make entity
+      system-id: "records.txt"
+      (line "The records of " (name-of (current-node)) ":")
+      (process-matching-children "record"))
+    (line "Wrote records.txt.")))
+
+(element record
+  (line "  " (name-of (current-node))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d one.dsl xml.dcl shop.xml</kbd>
+Reading the schema shop.
+Wrote records.txt.</pre>
+<p class="para">and the file <code class="filename">records.txt</code>:</p>
+<pre class="programlisting">
+<code>The records of shop:
+  customer
+  purchase_order
+  order_line</code></pre>
+<p class="para">The rule makes three things in a row. The first and the third
+      are outside the <code class="literal">entity</code>, and what is outside every
+      entity goes where the backend's output always goes, to the standard
+      output. A generator can use that to say what it does. What is inside
+      goes to the file, including what the rules for the records make: an
+      <code class="literal">entity</code> catches everything its content makes, at
+      whatever depth.</p>
+<p class="para">The file is written when the flow object ends. If a file of
+      that name exists, it is replaced without a question. The name is
+      taken relative to the directory the program runs in, not to that of
+      the model or of the stylesheet.</p>
+</section>
+<section id="files-names" class="section">
+<h2 class="title"><span class="label">29.3. </span>Names from the model</h2>
+<p class="para"><span id="files-names-indexterm-1" class="indexterm"></span>The name of a file is an expression like any other value of a
+      characteristic, and so it can come from the model. The stylesheet
+      <code class="filename">each.dsl</code> writes one file for each
+      record:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element schema
+  (process-matching-children "record"))
+
+(element record
+  (make entity
+    system-id: (string-append (name-of (current-node)) ".txt")
+    (line "Record " (name-of (current-node)))
+    (process-matching-children "field")))
+
+(element field
+  (line "  " (name-of (current-node)) ": " (attribute-string "type")))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d each.dsl xml.dcl shop.xml</kbd></pre>
+<p class="para">The run prints nothing and leaves three files,
+      <code class="filename">customer.txt</code>,
+      <code class="filename">purchase_order.txt</code> and
+      <code class="filename">order_line.txt</code>. The second:</p>
+<pre class="programlisting">
+<code>Record purchase_order
+  customer: ref
+  state: enum
+  placed_on: date</code></pre>
+<p class="para">One model, as many files as it has records. Nothing in the
+      stylesheet says how many that is.</p>
+</section>
+<section id="files-directory" class="section">
+<h2 class="title"><span class="label">29.4. </span>Directories</h2>
+<p class="para"><span id="files-directory-indexterm-1" class="indexterm"></span>The flow object <span id="files-directory-indexterm-2" class="indexterm"></span><code class="literal">directory</code> is dazzle's
+      addition to the backend. Its characteristic
+      <code class="literal">path:</code> names a directory. The directory is made if
+      it does not exist, and every file written by an
+      <code class="literal">entity</code> in its content is written into it. A
+      <code class="literal">directory</code> in the content of another makes a
+      directory in that one. With the two flow objects, one rule lays out a
+      whole tree. The stylesheet <code class="filename">tree.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (header-file record)
+  (string-append (name-of record) ".h"))
+
+(element schema
+  (make directory
+    path: "generated"
+    (make entity
+      system-id: "README.txt"
+      (line "Generated from the schema " (name-of (current-node)) ".")
+      (line "Do not edit anything in this directory."))
+    (make directory
+      path: "sql"
+      (make entity
+        system-id: (string-append (name-of (current-node)) ".sql")
+        (with-mode sql (process-node-list (records)))))
+    (make directory
+      path: "include"
+      (with-mode c (process-node-list (records))))))
+
+(mode sql
+  (element record
+    (line "-- table " (name-of (current-node)))))
+
+(mode c
+  (element record
+    (make entity
+      system-id: (header-file (current-node))
+      (line "/* struct " (name-of (current-node)) " */"))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d tree.dsl xml.dcl shop.xml &#38;&#38; find generated -type f | sort</kbd>
+generated/README.txt
+generated/include/customer.h
+generated/include/order_line.h
+generated/include/purchase_order.h
+generated/sql/shop.sql</pre>
+<p class="para">The rule for <code class="literal">schema</code> reads like the listing
+      of the directory it makes. The files of the two subdirectories come
+      from the records processed in two modes
+      (<a class="xref" href="modes.html">Chapter 11, “Modes”</a>); in the mode <code class="literal">c</code> each
+      record makes a file of its own, and it lands in
+      <code class="filename">generated/include</code> because that is the
+      <code class="literal">directory</code> the processing was asked for
+      in.</p>
+<p class="para">Two limits are worth knowing before they are met. A
+      <code class="literal">directory</code> makes one directory: a path of two
+      steps whose first does not exist yet is not made. And an
+      <code class="literal">entity</code> does not make directories at all. The
+      stylesheet <code class="filename">missing.dsl</code> runs into both:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element schema
+  (sosofo-append
+    (make entity
+      system-id: "reports/summary.txt"
+      (line "A summary of " (name-of (current-node)) "."))
+    (make directory
+      path: "build/reports"
+      (make entity
+        system-id: "summary.txt"
+        (line "A summary of " (name-of (current-node)) ".")))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d missing.dsl xml.dcl shop.xml</kbd>
+dazzle:E: cannot open output file "reports/summary.txt" (No such file or directory)
+dazzle:E: cannot open output file "build/reports/summary.txt" (No such file or directory)
+A summary of shop.
+A summary of shop.</pre>
+<p class="para">Both files could not be opened, and the engine did what it does
+      with content that is in no file: it wrote it to the standard output.
+      That is the thing to remember from this example. Text of a generator
+      that turns up on the screen is text whose file could not be written;
+      look for the message above it. The cure is to nest: one
+      <code class="literal">directory</code> for each step of the path.</p>
+<p class="para">A name with a directory in it is fine once the directory
+      exists, as the next section shows. So are two
+      <code class="literal">directory</code> flow objects for the same path: the
+      second finds the directory made. Two
+      <code class="literal">entity</code> flow objects for the same name are not
+      fine, though the engine does not complain. The file is written
+      twice, and what stays is what was written last.</p>
+</section>
+<section id="files-stale" class="section">
+<h2 class="title"><span class="label">29.5. </span>Files that are no longer generated</h2>
+<p class="para"><span id="files-stale-indexterm-1" class="indexterm"></span>A record is taken out of the model. The next run writes no
+      header for it. But the header of the last run is still lying in
+      <code class="filename">generated/include</code>, and the compiler will go on
+      finding it. A generator only ever writes; it cannot remove what an
+      earlier run wrote, and it cannot even ask whether a file
+      exists.</p>
+<p class="para">There are two ways to deal with it. The simple one is to give
+      the generator a directory that is all its own, and to empty that
+      directory before every run. It is the right way whenever it is
+      possible.</p>
+<p class="para">Where it is not, because the generated files have to lie among
+      others, let the generator write down what it wrote. The stylesheet
+      <code class="filename">manifest.dsl</code> has the names of its files in one
+      place, as procedures, and uses them twice: for the files, and for a
+      list of them.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (sql-file schema)
+  (string-append "sql/" (name-of schema) ".sql"))
+
+(define (header-file record)
+  (string-append "include/" (name-of record) ".h"))
+
+(define (all-files schema)
+  (append
+    (list "MANIFEST" (sql-file schema))
+    (map header-file
+         (node-list-&#62;list (select-elements (children schema) "record")))))
+
+(element schema
+  (make directory
+    path: "out"
+    (make entity
+      system-id: "MANIFEST"
+      (apply sosofo-append (map line (all-files (current-node)))))
+    (make directory path: "sql" (empty-sosofo))
+    (make directory path: "include" (empty-sosofo))
+    (make entity
+      system-id: (sql-file (current-node))
+      (with-mode sql (process-node-list (records))))
+    (with-mode c (process-node-list (records)))))</code></pre>
+<p class="para"><code class="literal">all-files</code> gives the list of the names;
+      <code class="literal">(map line ...)</code> makes a line of each, and
+      <code class="literal">(apply sosofo-append ...)</code> puts the lines one
+      after the other, the pattern of <a class="xref" href="lists.html#lists-map">Section 5.5</a> with
+      sosofos. The two directories are made empty, and the files then name
+      them in their <code class="literal">system-id:</code>.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d manifest.dsl xml.dcl shop.xml &#38;&#38; cat out/MANIFEST</kbd>
+MANIFEST
+sql/shop.sql
+include/customer.h
+include/purchase_order.h
+include/order_line.h</pre>
+<p class="para">With the list, a line of shell finds what is in the directory
+      and not in the list. Here the run is made in a directory where a
+      header <code class="filename">voucher.h</code> is left from a time when the
+      shop had vouchers:</p>
+<pre class="screen">
+$ <kbd class="userinput">mkdir -p old/out/include &#38;&#38; echo "/* struct voucher */" &#62; old/out/include/voucher.h &#38;&#38; cd old &#38;&#38; dazzle -t sgml -d ../manifest.dsl ../xml.dcl ../shop.xml &#38;&#38; cd out &#38;&#38; find . -type f | sed 's|^\./||' | grep -v -x -F -f MANIFEST</kbd>
+include/voucher.h</pre>
+<p class="para">Whether the files so found are deleted, or the build fails
+      because of them, is for the script around the generator to decide.
+      The point is that the list comes from the model by the same
+      procedures as the files, and cannot disagree with them.</p>
+</section>
+<section id="files-apart" class="section">
+<h2 class="title"><span class="label">29.6. </span>Generated code and code written by hand</h2>
+<p class="para"><span id="files-apart-indexterm-1" class="indexterm"></span><span id="files-apart-indexterm-2" class="indexterm"></span>Generated files have one property that every rule about them
+      follows from: the next run replaces them. Whatever a person changes
+      in one of them is lost, without a warning. So the two kinds of
+      files have to be kept apart, and it has to be obvious which is
+      which.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">A place of their own.</em> Generated files
+          go into directories that hold nothing else. Then the directory
+          can be emptied before a run, left out of searches and reviews,
+          and nobody opens a file in it by accident.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">A first line that says so.</em> Each
+          generated file begins with a comment in its own language:
+          generated, from which model, do not edit. The generators of this
+          book all write one.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The same bytes for the same model.</em> No
+          date, no user name, no counter of runs in a generated file. A run
+          on an unchanged model then changes nothing, a comparison of two
+          runs shows exactly what a change of the model did, and the files
+          can be kept under version control without noise. The engine
+          helps: it has no access to the clock or the machine unless a
+          stylesheet asks for it.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Hand-written code uses generated code, never the
+          other way round by editing.</em> What has to be written by
+          hand for a record goes into a file of its own that includes,
+          imports or extends the generated one. Where the generated code
+          has to call code written by hand, it calls a name that the
+          hand-written file is expected to define; the compiler then says
+          what is missing.</p>
+</li>
+</ul>
+</div>
+<p class="para">The last point leaves one wish open: the first version of such
+      a hand-written file is tedious to type and could be generated too,
+      once. A generator cannot write a file <span class="quote">“only if it is not
+      there”</span>, since it cannot look. What it can do is to write the
+      starting points only when it is told to. The stylesheet
+      <code class="filename">stubs.dsl</code> has a switch:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define stubs #f)
+
+(element schema
+  (make directory
+    path: "project"
+    (make directory
+      path: "generated"
+      (with-mode base (process-node-list (records))))
+    (if stubs
+        (make directory
+          path: "src"
+          (with-mode stub (process-node-list (records))))
+        (empty-sosofo))))
+
+(mode stub
+  (element record
+    (make entity
+      system-id: (string-append (name-of (current-node)) ".txt")
+      (line "Made once for " (name-of (current-node))
+            ". Yours to edit from here on."))))</code></pre>
+<p class="para">The switch is an ordinary definition with the value
+      <code class="literal">#f</code>. The option <code class="option">-V</code> of the command
+      line defines a name as true for one run, and that definition comes
+      before the stylesheet's. An ordinary run writes the generated
+      files:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d stubs.dsl xml.dcl shop.xml &#38;&#38; find project -type f | sort</kbd>
+project/generated/customer_base.txt
+project/generated/order_line_base.txt
+project/generated/purchase_order_base.txt</pre>
+<p class="para">A run with the switch, made once when a project begins or a
+      record is added, writes the starting points as well:</p>
+<pre class="screen">
+$ <kbd class="userinput">mkdir first &#38;&#38; cd first &#38;&#38; dazzle -t sgml -V stubs -d ../stubs.dsl ../xml.dcl ../shop.xml &#38;&#38; find project -type f | sort</kbd>
+project/generated/customer_base.txt
+project/generated/order_line_base.txt
+project/generated/purchase_order_base.txt
+project/src/customer.txt
+project/src/order_line.txt
+project/src/purchase_order.txt</pre>
+<p class="para">The switch is a blunt tool: a second run with it replaces
+      files that have been edited since. Keep such a run out of the
+      ordinary build, and under version control a mistake with it is a
+      difference to throw away.</p>
+</section>
+<section id="files-bytes" class="section">
+<h2 class="title"><span class="label">29.7. </span>Line ends and encoding</h2>
+<p class="para"><span id="files-bytes-indexterm-1" class="indexterm"></span>A file gets exactly the characters its content makes. Three
+      facts about them are specific to the engine.</p>
+<p class="para"><span id="files-bytes-indexterm-2" class="indexterm"></span>A line end in a string of the stylesheet is one character, the
+      one the definition of <code class="literal">newline</code> holds. Written to a
+      file it is a line feed. The
+      character can also be written
+      <code class="literal">#\U-000D</code>; a tab is
+      <code class="literal">#\U-0009</code>, and
+      <code class="literal">(string #\U-0009)</code> is the string to indent with
+      where a target language wants tabs. A stylesheet cannot ask for
+      another line end, such as the carriage return and line feed some
+      tools insist on; the run can, for everything it writes, with the
+      environment variable <code class="literal">SP_LINE_TERM</code>
+      (<a class="xref" href="command-line.html#command-line-encoding">Section 33.11</a>).</p>
+<p class="para">A line end in the <em class="emphasis">text of an XML document</em>
+      is two characters to the engine, the end of one line and the
+      beginning of the next, of which the second is dropped on output.
+      It matters as soon as a stylesheet counts the characters of a text
+      or cuts it into pieces, and <a class="xref" href="generators.html">Chapter 31, “Writing a Generator”</a> has a
+      procedure that deals with it.</p>
+<p class="para">The encoding of the files is that of the backend's output
+      (<a class="xref" href="transform-backend.html#transform-backend-encoding">Section 28.6</a>): set
+      <code class="literal">SP_ENCODING=utf-8</code> for models and generated code
+      that go beyond ASCII.</p>
+</section>
+<section id="files-exercises" class="section">
+<h2 class="title"><span class="label">29.8. </span>Exercises</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Write a stylesheet that makes a directory
+          <code class="filename">lists</code> and in it a directory
+          <code class="filename">enums</code> with one file for each enumeration
+          of the model, named after it, that has the names of its values,
+          one to a line.</p>
+</li>
+<li class="listitem"><p class="para">Let the same stylesheet write
+          <code class="filename">lists/index.txt</code>, with one line for each
+          enumeration: the path of its file from
+          <code class="filename">lists</code>, a colon, and the number of its
+          values.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="files-solutions" class="section">
+<h2 class="title"><span class="label">29.9. </span>Solutions</h2>
+<p class="para">The stylesheet <code class="filename">exercises.dsl</code>, after the
+      common beginning:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (enums)
+  (select-elements (children (current-node)) "enum"))
+
+(define (file-of node)
+  (string-append (name-of node) ".txt"))
+
+(element schema
+  (make directory
+    path: "lists"
+    (make directory
+      path: "enums"
+      (process-node-list (enums)))
+    (make entity
+      system-id: "index.txt"
+      (with-mode index (process-node-list (enums))))))
+
+(element enum
+  (make entity
+    system-id: (file-of (current-node))
+    (process-matching-children "value")))
+
+(element value
+  (line (name-of (current-node))))
+
+(mode index
+  (element enum
+    (line "enums/" (file-of (current-node)) ": "
+          (number-&#62;string
+            (node-list-length
+              (select-elements (children (current-node)) "value")))
+          " values")))</code></pre>
+<p class="para">The model has one enumeration, so
+      <code class="filename">lists/enums/order_state.txt</code> is the only file
+      in its directory,</p>
+<pre class="programlisting">
+<code>open
+paid
+shipped</code></pre>
+<p class="para">and <code class="filename">lists/index.txt</code> has one line:</p>
+<pre class="programlisting">
+<code>enums/order_state.txt: 3 values</code></pre>
+<p class="para">The name of the file is computed in one procedure and used by
+      both rules, for the file and for the line about it: the habit of
+      <a class="xref" href="files.html#files-stale">Section 29.5</a>.</p>
+</section>
+</section>
+<section class="footnotes" role="doc-endnotes" aria-label="Notes">
+<ol>
+<li id="files-entity-footnote-1" class="footnote" value="1"><p class="para">The word is SGML's for a storage unit of a document; read it as <span class="quote">“file”</span>.</p>
+<a class="footnote-back" href="#files-entity-footnote-1-call" role="doc-backlink" aria-label="Back to the text">↩</a></li>
+</ol>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="transform-backend.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 28. The Transformation Backend</span></a><a rel="next" class="next" href="models.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 30. Models in XML</span></a></nav>
+</footer>
+</body>
+</html>

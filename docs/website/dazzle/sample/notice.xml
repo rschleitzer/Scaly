@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE notice [
+<!ELEMENT notice (title, p+, steps, remark)>
+<!ELEMENT title (#PCDATA)>
+<!ELEMENT p (#PCDATA|em)*>
+<!ELEMENT em (#PCDATA)>
+<!ELEMENT steps (step+)>
+<!ELEMENT step (#PCDATA|em)*>
+<!ELEMENT remark (#PCDATA|em)*>
+]>
+<notice>
+<title>From a document to a page</title>
+<p>This page was set by <em>dazzle</em>. The document says what the text is: a title, a paragraph, three steps, a remark. The stylesheet says how each of them looks, and nothing else does.</p>
+<steps>
+<step>The parser reads the document and holds it against its document type.</step>
+<step>The engine finds the rule for each element. A rule makes <em>flow objects</em>: a paragraph, a sequence, a box.</step>
+<step>The backend breaks them into lines and pages, and writes the PDF.</step>
+</steps>
+<remark>Change a size, a font or a colour in the stylesheet, or a word in the document. The page is set again.</remark>
+</notice>

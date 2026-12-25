@@ -1,0 +1,15 @@
+{
+  "line_break": "br",
+  "marks": { "bold": "b", "italic": "i" },
+  "attributes": {
+    "align": { "attribute": "align", "values": ["left", "center", "right", "justify"] },
+    "indent": { "attribute": "indent", "steps": ["1", "2", "3"] }
+  },
+  "paragraph": "p",
+  "roles": { "head": { "heading": 1 }, "item": "item" },
+  "lists": {
+    "bullets": { "list": "ul", "item": "li" },
+    "numbers": { "list": "ol", "item": "li" }
+  },
+  "table": { "table": "table", "row": "row", "cell": "cell", "border": { "attribute": "border", "on": "yes" } }
+}

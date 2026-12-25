@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7. The Document as a Tree – The dazzle Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazzle Book">
+<link rel="up" href="tutorial.html" title="Part I. A Tutorial">
+<link rel="prev" href="quantities.html" title="Chapter 6. Quantities, Symbols and Keywords">
+<link rel="next" href="rules.html" title="Chapter 8. Construction Rules">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="tutorial.html">Part I. A Tutorial</a></li><li><span aria-current="page">Chapter 7. The Document as a Tree</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="quantities.html" title="Chapter 6. Quantities, Symbols and Keywords"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="rules.html" title="Chapter 8. Construction Rules"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="tree" class="chapter">
+<h1 class="title"><span class="label">Chapter 7. </span>The Document as a Tree</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="tree.html#tree-cookbook"><span class="label">7.1. </span>A cookbook</a></li>
+<li class="section"><a href="tree.html#tree-nodes"><span class="label">7.2. </span>Nodes and node lists</a></li>
+<li class="section"><a href="tree.html#tree-attributes"><span class="label">7.3. </span>Attributes and text</a></li>
+<li class="section"><a href="tree.html#tree-search"><span class="label">7.4. </span>Finding nodes anywhere</a></li>
+<li class="section"><a href="tree.html#tree-position"><span class="label">7.5. </span>Where a node stands</a></li>
+<li class="section"><a href="tree.html#tree-through"><span class="label">7.6. </span>Going through a node list</a></li>
+<li class="section"><a href="tree.html#tree-current"><span class="label">7.7. </span>The current node goes without saying</a></li>
+<li class="section"><a href="tree.html#tree-exercises"><span class="label">7.8. </span>Exercises</a></li>
+<li class="section"><a href="tree.html#tree-solutions"><span class="label">7.9. </span>Solutions</a></li>
+</ol>
+</nav>
+<p class="para">A stylesheet does not see the document as text with tags in it. It
+    sees a tree: elements that contain elements, attributes that belong to
+    them, characters at the leaves. This chapter introduces the document
+    that the rest of the tutorial works on, and the procedures with which a
+    stylesheet finds its way around in it: from an element to its children,
+    its parent, its attributes and its text, and to any other part of the
+    document by name, by position or by ID.</p>
+<section id="tree-cookbook" class="section">
+<h2 class="title"><span class="label">7.1. </span>A cookbook</h2>
+<p class="para"><span id="tree-cookbook-indexterm-1" class="indexterm"></span>The note of <a class="xref" href="first-run.html">Chapter 1, “A First Run”</a> has done its service. The
+      document from here on is a small cookbook,
+      <code class="filename">cookbook.xml</code>: three recipes, each with a title,
+      perhaps an introduction, ingredients, steps and perhaps notes.</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;?xml version="1.0"?&#62;
+&#60;!DOCTYPE cookbook [
+  &#60;!ELEMENT cookbook    (title, recipe+)&#62;
+  &#60;!ELEMENT title       (#PCDATA)&#62;
+  &#60;!ELEMENT recipe      (title, intro?, ingredients, steps, note*)&#62;
+  &#60;!ATTLIST recipe
+            id      ID                        #REQUIRED
+            serves  CDATA                     #IMPLIED
+            course  (starter|main|dessert)    "main"&#62;
+  &#60;!ELEMENT intro       (#PCDATA | em | see)*&#62;
+  &#60;!ELEMENT ingredients (item+)&#62;
+  &#60;!ELEMENT item        (#PCDATA)&#62;
+  &#60;!ATTLIST item
+            amount  CDATA                     #IMPLIED
+            unit    CDATA                     #IMPLIED&#62;
+  &#60;!ELEMENT steps       (step+)&#62;
+  &#60;!ELEMENT step        (#PCDATA | em | see)*&#62;
+  &#60;!ELEMENT note        (#PCDATA | em | see)*&#62;
+  &#60;!ELEMENT em          (#PCDATA)&#62;
+  &#60;!ELEMENT see         EMPTY&#62;
+  &#60;!ATTLIST see
+            ref     IDREF                     #REQUIRED&#62;
+]&#62;
+&#60;cookbook&#62;
+  &#60;title&#62;Three Things to Cook&#60;/title&#62;
+
+  &#60;recipe id="soup" serves="4" course="starter"&#62;
+    &#60;title&#62;Tomato Soup&#60;/title&#62;
+    &#60;intro&#62;A soup for the end of summer, when tomatoes are
+      &#60;em&#62;ripe&#60;/em&#62; and cheap.&#60;/intro&#62;
+    &#60;ingredients&#62;
+      &#60;item amount="1" unit="kg"&#62;tomatoes&#60;/item&#62;
+      &#60;item amount="2"&#62;onions&#60;/item&#62;
+      &#60;item amount="500" unit="ml"&#62;vegetable stock&#60;/item&#62;
+      &#60;item&#62;salt&#60;/item&#62;
+    &#60;/ingredients&#62;
+    &#60;steps&#62;
+      &#60;step&#62;Chop the onions and fry them until they are soft.&#60;/step&#62;
+      &#60;step&#62;Add the tomatoes and the stock, and simmer for
+        &#60;em&#62;twenty&#60;/em&#62; minutes.&#60;/step&#62;
+      &#60;step&#62;Blend, and season with salt.&#60;/step&#62;
+    &#60;/steps&#62;
+    &#60;note&#62;Good with &#60;see ref="bread"/&#62;.&#60;/note&#62;
+  &#60;/recipe&#62;
+
+  &#60;recipe id="bread" serves="8"&#62;
+    &#60;title&#62;Flat Bread&#60;/title&#62;
+    &#60;ingredients&#62;
+      &#60;item amount="500" unit="g"&#62;flour&#60;/item&#62;
+      &#60;item amount="300" unit="ml"&#62;water&#60;/item&#62;
+      &#60;item amount="10" unit="g"&#62;salt&#60;/item&#62;
+    &#60;/ingredients&#62;
+    &#60;steps&#62;
+      &#60;step&#62;Mix everything to a dough and let it rest for an
+        hour.&#60;/step&#62;
+      &#60;step&#62;Roll it out thin and bake it in a &#60;em&#62;very&#60;/em&#62; hot
+        pan.&#60;/step&#62;
+    &#60;/steps&#62;
+  &#60;/recipe&#62;
+
+  &#60;recipe id="pears" serves="2" course="dessert"&#62;
+    &#60;title&#62;Poached Pears&#60;/title&#62;
+    &#60;intro&#62;What to do with pears that are still hard.&#60;/intro&#62;
+    &#60;ingredients&#62;
+      &#60;item amount="2"&#62;pears&#60;/item&#62;
+      &#60;item amount="100" unit="g"&#62;sugar&#60;/item&#62;
+      &#60;item amount="500" unit="ml"&#62;water&#60;/item&#62;
+    &#60;/ingredients&#62;
+    &#60;steps&#62;
+      &#60;step&#62;Dissolve the sugar in the water and bring it to the
+        boil.&#60;/step&#62;
+      &#60;step&#62;Peel the pears, put them in, and simmer until a knife
+        goes in easily.&#60;/step&#62;
+    &#60;/steps&#62;
+    &#60;note&#62;The syrup keeps for a week.&#60;/note&#62;
+    &#60;note&#62;Serve after &#60;see ref="soup"/&#62; and &#60;see ref="bread"/&#62;.&#60;/note&#62;
+  &#60;/recipe&#62;
+&#60;/cookbook&#62;</code></pre>
+<p class="para">Some things in the document type are there to be found later.
+      Every recipe has an <code class="literal">id</code>, of the type
+      <code class="literal">ID</code>: a name that is unique in the document. A
+      <code class="literal">see</code> points to a recipe by such a name. The
+      <code class="literal">course</code> of a recipe is one of three words, and
+      <code class="literal">main</code> if the document does not say. An ingredient
+      may have an amount and a unit, or only an amount, or neither.</p>
+</section>
+<section id="tree-nodes" class="section">
+<h2 class="title"><span class="label">7.2. </span>Nodes and node lists</h2>
+<p class="para"><span id="tree-nodes-indexterm-1" class="indexterm"></span>The parser reads the document and builds a tree of it, which the
+      standard calls a <dfn class="firstterm">grove</dfn><span id="tree-nodes-indexterm-2" class="indexterm"></span>. Each thing in the tree
+      is a <dfn class="firstterm">node</dfn><span id="tree-nodes-indexterm-3" class="indexterm"></span>. The <code class="literal">cookbook</code>
+      element is a node. It has four children, which are nodes: a
+      <code class="literal">title</code> and three <code class="literal">recipe</code>
+      elements. Each of those has children of its own, and so on down to
+      the text, where every single character is a node.</p>
+<p class="para">The engine goes through this tree and, at each node, looks for a
+      rule of the stylesheet. While a rule is evaluated, the node it is
+      evaluated for is the <dfn class="firstterm">current node</dfn><span id="tree-nodes-indexterm-4" class="indexterm"></span>, and the
+      procedure <span id="tree-nodes-indexterm-5" class="indexterm"></span><code class="literal">current-node</code> gives it. So that our
+      workbench has an interesting current node, its rule from now on is
+      one for the element <code class="literal">cookbook</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element cookbook
+  (try
+    (gi (current-node))
+    (node-list-length (children (current-node)))
+    (gi (node-list-first (children (current-node))))
+    (data (node-list-first (children (current-node))))))</code></pre>
+<p class="para">and the document on the command line is the cookbook:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d first.dsl xml.dcl cookbook.xml</kbd></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(gi (current-node))            ==&#62; "cookbook"
+(node-list-length (children (current-node))) ==&#62; 4
+(gi (node-list-first (children (current-node)))) ==&#62; "title"
+(data (node-list-first (children (current-node))))
+  ==&#62; "Three Things to Cook"</code></pre>
+<p class="para">Four procedures, and they are the core of it:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="tree-nodes-indexterm-6" class="indexterm"></span><code class="literal">gi</code></dt>
+<dd class="listitem"><p class="para">gives the name of an element as a string. The letters stand
+            for <span class="quote">“generic identifier”</span>, the standard's word for
+            the name in a tag.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="tree-nodes-indexterm-7" class="indexterm"></span><code class="literal">children</code></dt>
+<dd class="listitem"><p class="para">gives the children of a node, in the order of the
+            document.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="tree-nodes-indexterm-8" class="indexterm"></span><code class="literal">node-list-length</code>,
+          <span id="tree-nodes-indexterm-9" class="indexterm"></span><code class="literal">node-list-first</code></dt>
+<dd class="listitem"><p class="para">count the nodes that <code class="literal">children</code> gave, and
+            take the first of them.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="tree-nodes-indexterm-10" class="indexterm"></span><code class="literal">data</code></dt>
+<dd class="listitem"><p class="para">gives the text of a node as a string: all the characters
+            in it, at whatever depth.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">What <code class="literal">children</code> gives is a
+      <dfn class="firstterm">node list</dfn><span id="tree-nodes-indexterm-11" class="indexterm"></span>. A node list is a sequence of nodes,
+      and it is <em class="emphasis">not</em> a list in the sense of
+      <a class="xref" href="lists.html">Chapter 5, “Lists and Recursion”</a>: <code class="literal">car</code>,
+      <code class="literal">cdr</code> and <code class="literal">length</code> do not work on
+      it. It has procedures of its own, whose names begin with
+      <code class="literal">node-list-</code>:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">For a list</th>
+<th class="entry" scope="col">For a node list</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">null?</code></td>
+<td class="entry"><span id="tree-nodes-indexterm-12" class="indexterm"></span><code class="literal">node-list-empty?</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">car</code></td>
+<td class="entry"><code class="literal">node-list-first</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">cdr</code></td>
+<td class="entry"><span id="tree-nodes-indexterm-13" class="indexterm"></span><code class="literal">node-list-rest</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">length</code></td>
+<td class="entry"><code class="literal">node-list-length</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">list-ref</code></td>
+<td class="entry"><span id="tree-nodes-indexterm-14" class="indexterm"></span><code class="literal">node-list-ref</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">'()</code></td>
+<td class="entry"><span id="tree-nodes-indexterm-15" class="indexterm"></span><code class="literal">(empty-node-list)</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">There is no separate kind of value for a single node. A node is
+      a node list with one member. <code class="literal">current-node</code> gives
+      such a list, and so does <code class="literal">node-list-first</code>; this is
+      why its result could be handed straight to <code class="literal">gi</code>
+      and <code class="literal">data</code> above.</p>
+<p class="para">A node list cannot be shown by the workbench; it has no written
+      form, and the engine reports it as an unknown object. To look at
+      one, ask it something that has a number or a string for an answer.
+      The most useful question is for the names of its members, and it
+      takes one more procedure, <span id="tree-nodes-indexterm-16" class="indexterm"></span><code class="literal">node-list-&#62;list</code>, which
+      makes an ordinary list of the nodes, so that
+      <code class="literal">map</code> can go over them. The file
+      <code class="filename">around.dsl</code> defines</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (names nodes)
+  (map gi (node-list-&#62;list nodes)))
+
+(define (recipes)
+  (select-elements (children (current-node)) "recipe"))
+
+(define (soup)
+  (node-list-first (recipes)))</code></pre>
+<p class="para">and looks around:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(names (children (current-node)))
+  ==&#62; ("title" "recipe" "recipe" "recipe")
+(names (recipes))              ==&#62; ("recipe" "recipe" "recipe")
+(node-list-length (recipes))   ==&#62; 3
+(names (children (soup)))
+  ==&#62; ("title" "intro" "ingredients" "steps" "note")
+(gi (parent (soup)))           ==&#62; "cookbook"
+(names (node-list-rest (children (soup))))
+  ==&#62; ("intro" "ingredients" "steps" "note")
+(gi (node-list-ref (children (soup)) 2)) ==&#62; "ingredients"
+(node-list-empty? (children (soup))) ==&#62; #f
+(node-list-empty? (parent (current-node))) ==&#62; #t</code></pre>
+<p class="para"><span id="tree-nodes-indexterm-17" class="indexterm"></span><code class="literal">select-elements</code> keeps, of a node list, the
+      elements with a given name. <span id="tree-nodes-indexterm-18" class="indexterm"></span><code class="literal">parent</code> goes the other
+      way from <code class="literal">children</code>. The last line asks for the
+      parent of the <code class="literal">cookbook</code> element, which has none
+      among the elements, and gets the empty node list. That is the answer
+      of every procedure of this chapter that finds nothing: not
+      <code class="literal">#f</code>, not an error, but a node list without
+      nodes.</p>
+<aside class="note" role="note">
+<p class="title">Note</p>
+<p class="para"><code class="literal">recipes</code> and <code class="literal">soup</code> are
+        defined as procedures without parameters, and called with
+        parentheses: <code class="literal">(recipes)</code>. They could not be
+        plain names. They depend on the current node, and a definition at
+        the top of a stylesheet has none; only while a rule is evaluated is
+        there a node to be current.</p>
+</aside>
+</section>
+<section id="tree-attributes" class="section">
+<h2 class="title"><span class="label">7.3. </span>Attributes and text</h2>
+<p class="para">The file <code class="filename">attributes.dsl</code> defines the
+      first two recipes and a procedure that will be with us to the end of
+      the tutorial, <code class="literal">title-of</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (recipes)
+  (select-elements (children (current-node)) "recipe"))
+
+(define (soup)  (node-list-first (recipes)))
+(define (bread) (node-list-ref (recipes) 1))
+
+(define (title-of node)
+  (node-list-first (select-elements (children node) "title")))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(attribute-string "id" (soup)) ==&#62; "soup"
+(attribute-string "serves" (soup)) ==&#62; "4"
+(attribute-string "course" (soup)) ==&#62; "starter"
+(attribute-string "course" (bread)) ==&#62; "main"
+(attribute-string "colour" (soup)) ==&#62; #f
+(id (soup))                    ==&#62; "soup"
+(data (title-of (soup)))       ==&#62; "Tomato Soup"
+(data (title-of (bread)))      ==&#62; "Flat Bread"
+(node-list-length (children (title-of (soup)))) ==&#62; 11
+(gi (node-list-first (children (title-of (soup))))) ==&#62; #f
+(data (node-list-first (children (title-of (soup))))) ==&#62; "T"</code></pre>
+<p class="para"><span id="tree-attributes-indexterm-1" class="indexterm"></span><span id="tree-attributes-indexterm-2" class="indexterm"></span><code class="literal">attribute-string</code> gives the value of an
+      attribute as a string. The fourth line asks for the
+      <code class="literal">course</code> of the bread, which the document does not
+      give, and gets <code class="literal">"main"</code>: what the document type
+      declares as the default is in the tree like a value that was written
+      out. The fifth asks for an attribute the element does not have, and
+      gets <code class="literal">#f</code>. This is the answer the
+      <code class="literal">or</code> idiom of <a class="xref" href="decisions.html#decisions-andor">Section 4.4</a> was
+      made for:
+      <code class="literal">(or (attribute-string "serves" node) "?")</code>.</p>
+<p class="para">The value is always a string, also where it looks like a number:
+      <code class="literal">serves</code> is <code class="literal">"4"</code>, and has to go
+      through <code class="literal">string-&#62;number</code> before it can be computed
+      with. <span id="tree-attributes-indexterm-3" class="indexterm"></span><code class="literal">id</code> gives the ID of an element without your
+      having to know what its ID attribute is called.</p>
+<p class="para"><span id="tree-attributes-indexterm-4" class="indexterm"></span>The last three lines look inside the title of the soup. It has
+      eleven children, the eleven characters of <span class="quote">“Tomato Soup”</span>.
+      The first of them has no name, since it is not an element, and
+      <code class="literal">gi</code> answers <code class="literal">#f</code>; its text is the
+      letter T. You will seldom go down to single characters. It is enough
+      to know that they are nodes, because it explains how
+      <code class="literal">data</code> works (it collects them) and what a rule
+      makes of text (<a class="xref" href="rules.html">Chapter 8, “Construction Rules”</a>).</p>
+</section>
+<section id="tree-search" class="section">
+<h2 class="title"><span class="label">7.4. </span>Finding nodes anywhere</h2>
+<p class="para"><code class="literal">children</code> goes one level down.
+      <span id="tree-search-indexterm-1" class="indexterm"></span><code class="literal">descendants</code> gives everything below a node: its
+      children, their children, and so on, in the order of the document.
+      Together with <span id="tree-search-indexterm-2" class="indexterm"></span><code class="literal">select-elements</code> it finds all
+      elements of a name wherever they are. The file
+      <code class="filename">search.dsl</code> wraps the two up:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (names nodes)
+  (map gi (node-list-&#62;list nodes)))
+
+(define (all name)
+  (select-elements (descendants (current-node)) name))
+
+(define (first-step)
+  (node-list-first (all "step")))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(node-list-length (all "item")) ==&#62; 10
+(node-list-length (all "title")) ==&#62; 4
+(node-list-length (all '("recipe" "title"))) ==&#62; 3
+(map data (node-list-&#62;list (all '("recipe" "title"))))
+  ==&#62; ("Tomato Soup" "Flat Bread" "Poached Pears")
+(gi (element-with-id "bread")) ==&#62; "recipe"
+(attribute-string "serves" (element-with-id "bread")) ==&#62; "8"
+(node-list-empty? (element-with-id "cake")) ==&#62; #t
+(gi (parent (first-step)))     ==&#62; "steps"
+(gi (ancestor "recipe" (first-step))) ==&#62; "recipe"
+(id (ancestor "recipe" (first-step))) ==&#62; "soup"
+(node-list-empty? (ancestor "note" (first-step))) ==&#62; #t
+(have-ancestor? "recipe" (first-step)) ==&#62; #t
+(inherited-attribute-string "serves" (first-step)) ==&#62; "4"</code></pre>
+<p class="para">The cookbook has four <code class="literal">title</code> elements, its own
+      and those of the recipes. To tell them apart,
+      <code class="literal">select-elements</code> takes a list of names in place of
+      a name: <code class="literal">'("recipe" "title")</code> means a
+      <code class="literal">title</code> whose parent is a
+      <code class="literal">recipe</code>.</p>
+<p class="para"><span id="tree-search-indexterm-3" class="indexterm"></span><span id="tree-search-indexterm-4" class="indexterm"></span><code class="literal">element-with-id</code> finds the element with a given
+      ID, from anywhere, without a search of yours. It is what turns the
+      <code class="literal">ref</code> of a <code class="literal">see</code> into the recipe
+      that is meant.</p>
+<p class="para">The other lines look upward from the first step of the soup.
+      <span id="tree-search-indexterm-5" class="indexterm"></span><code class="literal">ancestor</code> gives the nearest element of a name
+      around a node, here the recipe the step belongs to, or the empty node
+      list. <span id="tree-search-indexterm-6" class="indexterm"></span><code class="literal">have-ancestor?</code> only asks whether there is
+      one. <span id="tree-search-indexterm-7" class="indexterm"></span><code class="literal">inherited-attribute-string</code> looks for an
+      attribute on the node and then on the elements around it, from the
+      inside out: the step has no <code class="literal">serves</code>, nor has the
+      <code class="literal">steps</code> element, but the recipe has.</p>
+<p class="para">Names are compared exactly. In an XML document
+      <code class="literal">"Recipe"</code> finds nothing if the element is called
+      <code class="literal">recipe</code>.</p>
+</section>
+<section id="tree-position" class="section">
+<h2 class="title"><span class="label">7.5. </span>Where a node stands</h2>
+<p class="para"><span id="tree-position-indexterm-1" class="indexterm"></span>To number things, a stylesheet has to ask a node for its
+      position. The file <code class="filename">position.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (all name)
+  (select-elements (descendants (current-node)) name))
+
+(define (pears) (element-with-id "pears"))
+(define (last-item) (node-list-last (all "item")))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(child-number (pears))         ==&#62; 3
+(child-number (last-item))     ==&#62; 3
+(element-number (last-item))   ==&#62; 10
+(first-sibling? (pears))       ==&#62; #f
+(last-sibling? (pears))        ==&#62; #t
+(map child-number (node-list-&#62;list (all "step"))) ==&#62; (1 2 3 1 2 1 2)</code></pre>
+<p class="para"><span id="tree-position-indexterm-2" class="indexterm"></span><span id="tree-position-indexterm-3" class="indexterm"></span><code class="literal">child-number</code> counts among the brothers and
+      sisters of the same name: the pears are the third
+      <code class="literal">recipe</code> of the cookbook, though its fourth child,
+      and the last ingredient of the book is the third
+      <code class="literal">item</code> of its list.
+      <span id="tree-position-indexterm-4" class="indexterm"></span><code class="literal">element-number</code> counts all elements of that name
+      from the beginning of the document: the same ingredient is the tenth
+      <code class="literal">item</code> of the book.
+      <span id="tree-position-indexterm-5" class="indexterm"></span><code class="literal">first-sibling?</code> and
+      <span id="tree-position-indexterm-6" class="indexterm"></span><code class="literal">last-sibling?</code> ask whether a node is the first or
+      the last of its name among its siblings.</p>
+<p class="para">The last line numbers every step of the book the way a reader
+      expects it: from 1 again in each recipe.</p>
+</section>
+<section id="tree-through" class="section">
+<h2 class="title"><span class="label">7.6. </span>Going through a node list</h2>
+<p class="para"><span id="tree-through-indexterm-1" class="indexterm"></span>A node list is gone through as a list is, with the two questions
+      of <a class="xref" href="lists.html#lists-recursion">Section 5.4</a> and the procedures of the table
+      above in the places of <code class="literal">null?</code>,
+      <code class="literal">car</code> and <code class="literal">cdr</code>. The first
+      procedure of the file <code class="filename">through.dsl</code> counts the
+      ingredients that have a unit:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (count-with-unit items)
+  (cond ((node-list-empty? items) 0)
+        ((attribute-string "unit" (node-list-first items))
+         (+ 1 (count-with-unit (node-list-rest items))))
+        (else (count-with-unit (node-list-rest items)))))</code></pre>
+<p class="para">As with lists, the pattern seldom has to be written out. There
+      is <span id="tree-through-indexterm-2" class="indexterm"></span><code class="literal">node-list-filter</code>, which takes a predicate and a
+      node list and keeps the nodes for which the predicate is true (it
+      is the <code class="literal">keep</code> of the exercises of
+      <a class="xref" href="lists.html">Chapter 5, “Lists and Recursion”</a>, for nodes), and there is
+      <code class="literal">map</code> over the result of
+      <code class="literal">node-list-&#62;list</code>. The other definitions of the
+      file use them:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(define (ingredient item)
+  (let ((amount (attribute-string "amount" item))
+        (unit   (attribute-string "unit" item)))
+    (string-append (if amount (string-append amount " ") "")
+                   (if unit (string-append unit " ") "")
+                   (data item))))
+
+(define (has-unit? item)
+  (attribute-string "unit" item))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(count-with-unit (all "item")) ==&#62; 7
+(node-list-length (node-list-filter has-unit? (all "item"))) ==&#62; 7
+(map ingredient
+     (node-list-&#62;list (children (node-list-first (all "ingredients")))))
+  ==&#62; ("1 kg tomatoes" "2 onions" "500 ml vegetable stock" "salt")
+(map (lambda (item) (attribute-string "amount" item))
+     (node-list-&#62;list (all "item")))
+  ==&#62; ("1" "2" "500" #f "500" "300" "10" "2" "100" "500")</code></pre>
+<p class="para"><code class="literal">ingredient</code> makes one string of an
+      <code class="literal">item</code>: the amount if there is one, the unit if
+      there is one, and the text. It is the first procedure of this
+      tutorial that does something a stylesheet for the cookbook really
+      needs.</p>
+<p class="para"><code class="literal">has-unit?</code> does not answer
+      <code class="literal">#t</code> or <code class="literal">#f</code>. It answers the unit,
+      or <code class="literal">#f</code>, and by the rule about truth
+      (<a class="xref" href="decisions.html#decisions-truth">Section 4.2</a>) that is as good.</p>
+</section>
+<section id="tree-current" class="section">
+<h2 class="title"><span class="label">7.7. </span>The current node goes without saying</h2>
+<p class="para"><span id="tree-current-indexterm-1" class="indexterm"></span>Most questions a rule asks are about its own node, and so the
+      procedures that ask about a node take the current node when none is
+      given: <code class="literal">(gi)</code> is the name of the current node,
+      <code class="literal">(parent)</code> its parent,
+      <code class="literal">(attribute-string "id")</code> its ID attribute,
+      <code class="literal">(child-number)</code> its position.
+      (<span id="tree-current-indexterm-2" class="indexterm"></span><code class="literal">children</code> and <span id="tree-current-indexterm-3" class="indexterm"></span><code class="literal">data</code> are not
+      among them; they want their node spelled out.)</p>
+<p class="para">The workbench of <code class="filename">current.dsl</code> has its rule
+      not for the cookbook but for the element
+      <code class="literal">steps</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(element steps
+  (try
+    (gi)
+    (id (parent))
+    (node-list-length (children (current-node)))
+    (data (title-of (parent)))))</code></pre>
+<p class="para">Its report is given here as the engine wrote it. (The command
+      also writes the text of the titles, introductions, ingredients and
+      notes to the standard output, since no rule of this stylesheet says
+      otherwise; <a class="xref" href="rules.html#rules-none">Section 8.2</a> explains why. That text is
+      left out here.)</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -d current.dsl xml.dcl cookbook.xml</kbd>
+dazzle:current.dsl:10:21:I: debug ""steps""
+dazzle:current.dsl:10:21:I: debug ""soup""
+dazzle:current.dsl:10:21:I: debug "3"
+dazzle:current.dsl:10:21:I: debug ""Tomato Soup""
+dazzle:current.dsl:10:21:I: debug ""steps""
+dazzle:current.dsl:10:21:I: debug ""bread""
+dazzle:current.dsl:10:21:I: debug "2"
+dazzle:current.dsl:10:21:I: debug ""Flat Bread""
+dazzle:current.dsl:10:21:I: debug ""steps""
+dazzle:current.dsl:10:21:I: debug ""pears""
+dazzle:current.dsl:10:21:I: debug "2"
+dazzle:current.dsl:10:21:I: debug ""Poached Pears""</pre>
+<p class="para">Four expressions, twelve values. The document has three
+      <code class="literal">steps</code> elements, the rule was evaluated once for
+      each, and each time another node was the current one: its parent has
+      another ID and another title, and it has three children or two. This
+      is the processing model in small, and the next chapter is about
+      it.</p>
+</section>
+<section id="tree-exercises" class="section">
+<h2 class="title"><span class="label">7.8. </span>Exercises</h2>
+<p class="para">Use a workbench with a rule for <code class="literal">cookbook</code>, and
+      define what helps.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Make the list of the titles of the recipes, as
+          strings.</p>
+</li>
+<li class="listitem"><p class="para">Make the list of the numbers of steps the recipes
+          have.</p>
+</li>
+<li class="listitem"><p class="para">Which recipes have a note? Make the list of their
+          IDs.</p>
+</li>
+<li class="listitem"><p class="para">The first <code class="literal">see</code> of the book points to a
+          recipe. Find its title.</p>
+</li>
+<li class="listitem"><p class="para">Make the list of the titles of the desserts.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="tree-solutions" class="section">
+<h2 class="title"><span class="label">7.9. </span>Solutions</h2>
+<pre class="programlisting">
+<code class="language-dsssl">(define (recipes)
+  (select-elements (children (current-node)) "recipe"))
+
+(define (title-of node)
+  (node-list-first (select-elements (children node) "title")))
+
+(define (title-string node)
+  (data (title-of node)))
+
+(define (steps-of recipe)
+  (select-elements (descendants recipe) "step"))
+
+(define (has-note? recipe)
+  (not (node-list-empty? (select-elements (children recipe) "note"))))
+
+(define (dessert? recipe)
+  (equal? (attribute-string "course" recipe) "dessert"))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(map title-string (node-list-&#62;list (recipes)))
+  ==&#62; ("Tomato Soup" "Flat Bread" "Poached Pears")
+(map (lambda (recipe) (node-list-length (steps-of recipe)))
+     (node-list-&#62;list (recipes)))
+  ==&#62; (3 2 2)
+(map id (node-list-&#62;list (node-list-filter has-note? (recipes))))
+  ==&#62; ("soup" "pears")
+(title-string
+  (element-with-id
+    (attribute-string "ref"
+      (node-list-first
+        (select-elements (descendants (current-node)) "see")))))
+  ==&#62; "Flat Bread"
+(map title-string
+     (node-list-&#62;list (node-list-filter dessert? (recipes))))
+  ==&#62; ("Poached Pears")</code></pre>
+<p class="para">The fourth is read from the inside out, like every nested
+      expression: all descendants of the cookbook; of those, the
+      <code class="literal">see</code> elements; the first of them; its
+      <code class="literal">ref</code>; the element with that ID; its title as a
+      string.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="quantities.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 6. Quantities, Symbols and Keywords</span></a><a rel="next" class="next" href="rules.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 8. Construction Rules</span></a></nav>
+</footer>
+</body>
+</html>

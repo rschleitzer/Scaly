@@ -72,8 +72,9 @@
   (if (equal? (book-lang) "de")
       (let ((p (assoc en %words-de%))) (if p (cdr p) en))
       (if (equal? en "other-language") "Deutsch" en)))
-(define %fonts%
-  "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&#38;family=JetBrains+Mono:wght@400;500&#38;display=swap")
+;; the two faces of the site, which the site serves itself (website/fonts):
+;; the pages lie one directory down, in lang/ and ml/
+(define %fonts% "../fonts/fonts.css")
 
 ;; ---------------------------------------------------------------- helpers
 
@@ -196,9 +197,6 @@
           attributes: '(("name" "viewport") ("content" "width=device-width, initial-scale=1")))
     (make element gi: "title" (literal title))
     (make empty-element gi: "meta" attributes: '(("name" "color-scheme") ("content" "light dark")))
-    (make empty-element gi: "link" attributes: '(("rel" "preconnect") ("href" "https://fonts.googleapis.com")))
-    (make empty-element gi: "link"
-          attributes: '(("rel" "preconnect") ("href" "https://fonts.gstatic.com") ("crossorigin" "")))
     (make empty-element gi: "link" attributes: (list (list "rel" "stylesheet") (list "href" %fonts%)))
     (make empty-element gi: "link" attributes: '(("rel" "stylesheet") ("href" "book.css")))
     (make empty-element gi: "link" attributes: '(("rel" "icon") ("href" "../favicon.svg") ("type" "image/svg+xml")))

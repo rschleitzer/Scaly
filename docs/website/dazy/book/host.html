@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 25. Documents, Rules and Files of a Host – The dazy Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../book-look.css">
+<link rel="home" href="index.html" title="The dazy Book">
+<link rel="up" href="part-embedding.html" title="Part IV. The Editor in a Page of Your Own">
+<link rel="prev" href="view-api.html" title="Chapter 24. The View and Its Panels">
+<link rel="next" href="keys.html" title="Appendix A. Keys">
+<link rel="index" href="index-index.html" title="Index">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-embedding.html">Part IV. The Editor in a Page of Your Own</a></li><li><span aria-current="page">Chapter 25. Documents, Rules and Files of a Host</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="view-api.html" title="Chapter 24. The View and Its Panels"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-embedding.html" title="Part IV. The Editor in a Page of Your Own"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="keys.html" title="Appendix A. Keys"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+</header>
+<main id="text">
+<section id="host" class="chapter">
+<h1 class="title"><span class="label">Chapter 25. </span>Documents, Rules and Files of a Host</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="host.html#host-example"><span class="label">25.1. </span>A Notice With Fields</a></li>
+<li class="section"><a href="host.html#host-rules"><span class="label">25.2. </span>Rules: Locked and Whole</a></li>
+<li class="section"><a href="host.html#host-fields"><span class="label">25.3. </span>Fields</a></li>
+<li class="section"><a href="host.html#host-islands"><span class="label">25.4. </span>Islands</a></li>
+<li class="section"><a href="host.html#host-prolog"><span class="label">25.5. </span>What Stands Before the Document Element</a></li>
+<li class="section"><a href="host.html#host-files"><span class="label">25.6. </span>The Files</a><ol>
+<li class="section"><a href="host.html#host-files-not"><span class="label">25.6.1. </span>Files That Cannot Be Kept</a></li>
+<li class="section"><a href="host.html#host-files-parts"><span class="label">25.6.2. </span>Parts as Files of Their Own</a></li>
+<li class="section"><a href="host.html#host-files-changed"><span class="label">25.6.3. </span>A File That Changed Outside</a></li>
+</ol>
+</li>
+<li class="section"><a href="host.html#host-long"><span class="label">25.7. </span>Long Sessions</a></li>
+<li class="section"><a href="host.html#host-stable"><span class="label">25.8. </span>What a Host Can Rely On</a></li>
+</ol>
+</nav>
+<p class="para"><span id="host-indexterm-1" class="indexterm"></span><span id="host-indexterm-2" class="indexterm"></span>A <dfn class="firstterm">host</dfn>, in this book, is whatever page
+    embeds the editor. Such a page usually owns the document: it decides
+    which parts the user may change, fills fields with values of its own,
+    and stores the result where it sees fit. This chapter describes what
+    the editor offers a host for that, with a small notice as the example,
+    and ends with what a host can rely on.</p>
+<section id="host-example" class="section">
+<h2 class="title"><span class="label">25.1. </span>A Notice With Fields</h2>
+<p class="para">The document type of the example:</p>
+<pre class="programlisting">
+<code>&#60;!ELEMENT notice (head, body, foot)&#62;
+&#60;!ELEMENT head (#PCDATA|field)*&#62;
+&#60;!ELEMENT body (p+)&#62;
+&#60;!ELEMENT foot (#PCDATA|field)*&#62;
+&#60;!ELEMENT p (#PCDATA|field|br)*&#62;
+&#60;!ATTLIST p fixed (yes) #IMPLIED&#62;
+&#60;!ELEMENT field (#PCDATA|br)*&#62;
+&#60;!ATTLIST field name CDATA #REQUIRED
+                state (open|filled) #IMPLIED&#62;
+&#60;!ELEMENT br EMPTY&#62;</code></pre>
+<p class="para">and a notice, in two files:</p>
+<pre class="programlisting">
+<code>&#60;?xml version="1.0" encoding="UTF-8"?&#62;
+&#60;!-- written by the tenancy desk --&#62;
+&#60;!DOCTYPE notice SYSTEM "notice.dtd" [
+  &#60;!ENTITY terms SYSTEM "terms.xml"&#62;
+]&#62;
+&#60;notice&#62;
+  &#60;head&#62;Notice to &#60;field name="tenant"&#62;the tenant&#60;/field&#62;&#60;/head&#62;
+  &#60;body&#62;
+    &#38;terms;
+    &#60;p&#62;The heating is off on &#60;field name="day"&#62;a day to be named&#60;/field&#62;. We are sorry.&#60;/p&#62;
+  &#60;/body&#62;
+  &#60;foot&#62;Sent by &#60;field name="sender"&#62;the office&#60;/field&#62;&#60;/foot&#62;
+&#60;/notice&#62;</code></pre>
+<p class="para">where <code class="filename">terms.xml</code> holds the one
+      paragraph</p>
+<pre class="programlisting">
+<code>&#60;p fixed="yes"&#62;This notice is given under section 4 of the agreement.&#60;/p&#62;</code></pre>
+<p class="para"><span id="host-example-indexterm-1" class="indexterm"></span>The host wants this: head and foot are not the user's to
+      change, nor is a paragraph marked <code class="literal">fixed</code>; a
+      <code class="code">field</code> is one thing, never edited letter by letter; the
+      host fills fields, also in the head; and the user writes the body
+      as a text of its own. Its editor is made with</p>
+<pre class="programlisting">
+<code>new Editor({ core, engine, prolog, stylesheet: 'notice.dsl', declaration: 'xml.dcl',
+  paragraph: 'p', line_break: 'br', islands: ['body'], dissolving: ['field'] })</code></pre>
+</section>
+<section id="host-rules" class="section">
+<h2 class="title"><span class="label">25.2. </span>Rules: Locked and Whole</h2>
+<p class="para"><span id="host-rules-indexterm-1" class="indexterm"></span><span id="host-rules-indexterm-2" class="indexterm"></span>Rules are given to the core after the document is opened, and
+      again whenever it is opened anew:</p>
+<pre class="programlisting">
+<code>import { LOCKED, ATOMIC } from './core.mjs';
+
+await core.protect(LOCKED, 'head');
+await core.protect(LOCKED, 'foot');
+await core.protect(LOCKED, 'p', 'fixed', 'yes');
+await core.protect(ATOMIC, 'field');</code></pre>
+<p class="para"><span id="host-rules-indexterm-3" class="indexterm"></span><code class="code">protect(kind, name, attribute, value)</code> makes a rule
+      for the elements of a name, or with an empty name for any element,
+      that have an attribute of a value, or with no attribute named for
+      all of them.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="code">LOCKED</code></dt>
+<dd class="listitem"><p class="para"><span id="host-rules-indexterm-4" class="indexterm"></span>Nothing in such an element changes by a command of the
+            user. Typing into the head of the notice answers false, and
+            the reason is <code class="literal">REFUSED.PROTECTED</code>. The
+            caret goes there, text is selected and copied there; it is
+            there to be read.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">ATOMIC</code></dt>
+<dd class="listitem"><p class="para"><span id="host-rules-indexterm-5" class="indexterm"></span>Such an element comes and goes as a whole. A step of the
+            caret crosses it, a click on its text selects it, it is a
+            word of its own to a double click, what is typed over it
+            takes its place, <kbd class="keycap">Backspace</kbd> behind it takes
+            it, and what is copied over it has its text. Neither its
+            content nor its attributes are the user's to change.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><code class="code">core.locked(node)</code> and <code class="code">core.atom(node)</code>
+      answer for a node whether it is in what is locked, and which
+      element around it goes as a whole (−1 for none). The handles file
+      of the application has two entries that do nothing else than make
+      such rules by name (<a class="xref" href="handles.html#handles-whole">Section 20.5</a>).</p>
+<p class="para"><span id="host-rules-indexterm-6" class="indexterm"></span>A rule may depend on the pages. An element a stylesheet leaves
+      out where it stands, an index term, is best a whole; the same
+      element shown there by a switch of the stylesheet is text to type
+      into. <code class="code">editor.shows(name)</code><span id="host-rules-indexterm-7" class="indexterm"></span>
+      answers whether the pages show an element of that name where it
+      stands, and
+      <code class="code">editor.whole_unless_shown(names)</code><span id="host-rules-indexterm-8" class="indexterm"></span>
+      makes each of the names a whole or takes that rule away, by what
+      the pages say now, and answers the names that are a whole. Ask it
+      after a setting; the application does (<a class="xref" href="parameters.html#parameters-hidden">Section 15.4.1</a>).</p>
+<p class="para">Rules bind the user, not the host. Every step of the core takes
+      a last argument that says who asks, and the editor has commands
+      that ask as the host:</p>
+<pre class="programlisting">
+<code>await core.replace_text(head, 0, 6, 'Word');         // false: the user may not
+await core.replace_text(head, 0, 6, 'Word', true);   // true: the host may
+await editor.set();                                  // a step given to the core directly is set by hand</code></pre>
+<p class="para">The document type binds both. A step of the host that would
+      leave the document invalid is refused like any other.</p>
+</section>
+<section id="host-fields" class="section">
+<h2 class="title"><span class="label">25.3. </span>Fields</h2>
+<p class="para"><span id="host-fields-indexterm-1" class="indexterm"></span>A field is an element that comes and goes as a whole and whose
+      content the host decides.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">A click on one</dt>
+<dd class="listitem"><p class="para"><span id="host-fields-indexterm-2" class="indexterm"></span>The view tells a page that listens:
+            <code class="code">on_atom({ node, x, y, keyboard })</code>, for a plain
+            click on the field and for <kbd class="keycap">F2</kbd> or
+            <kbd class="keycap">Alt</kbd>+<kbd class="keycap">Enter</kbd> with the caret at
+            it. The field is selected then, and <code class="code">editor.copy()</code>
+            says its text. This is where a host opens what belongs to the
+            field: a line to type in, a date picker, a list to
+            choose from. <code class="code">editor.atom_at(page, x, y)</code> asks the
+            same for a point, and <code class="code">editor.standing()</code> has the
+            field at the caret with its attributes:</p>
+<pre class="programlisting">
+<code>{ node: 11, name: "field", text: "a day to be named", attributes: { name: "day" }, selected: true }</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">editor.fill(node, text, attributes)</code><span id="host-fields-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">The content of an element becomes a text, with a line
+            break where the text has a line feed, and attributes are set
+            (a value) or taken (null) with it. One thing to take back,
+            and a step of the host: it is taken where the user may change
+            nothing. In the notice</p>
+<pre class="programlisting">
+<code>await editor.fill(day, 'Monday,\n3 March', { state: 'filled' });
+await editor.fill(tenant, 'Ada Lovelace');           // in the locked head</code></pre>
+<p class="para">leave
+            <code class="literal">&#60;field name="day" state="filled"&#62;Monday,&#60;br/&#62;3 March&#60;/field&#62;</code>
+            and <code class="literal">&#60;field name="tenant"&#62;Ada Lovelace&#60;/field&#62;</code>.
+            It answers false where the document does not take the text or
+            an attribute, and where nothing would change; filled with
+            the empty text, the field stays, without content. Since it
+            asks as the host, the host decides what may be filled.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">editor.place(name, text, attributes)</code><span id="host-fields-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">An element by its name comes in at the caret, in the
+            place of what is selected, saying a text and having
+            attributes; the caret is behind it. A command of the
+            <em class="emphasis">user</em>: false where the document takes no
+            such element, as in a part that is locked.</p>
+<pre class="programlisting">
+<code>await editor.place('field', 'the office', { name: 'contact' });</code></pre>
+<p class="para">The element comes in empty and gets its attributes then,
+            so one that is not valid without an attribute is not placed
+            this way.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="code">editor.dissolve(node)</code><span id="host-fields-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">A field gives way to what it says: its text takes its
+            place, with its line breaks, and the caret is behind it. A
+            command of the user too: false in a part that is locked.
+            With the field's name in the option
+            <code class="code">dissolving</code>, <kbd class="keycap">Backspace</kbd> behind
+            such a field does this instead of removing it, and once more
+            takes a character.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The sample page shows the whole circle in thirty lines: a
+      listener of <code class="code">on_atom</code> that opens a line of input at the
+      point, and <code class="code">editor.fill</code> on <kbd class="keycap">Enter</kbd>.</p>
+</section>
+<section id="host-islands" class="section">
+<h2 class="title"><span class="label">25.4. </span>Islands</h2>
+<p class="para"><span id="host-islands-indexterm-1" class="indexterm"></span>An island is a part of the document that is written as a text
+      of its own. With the caret in one, <span class="quote">“the beginning of the
+      document”</span>, <span class="quote">“the end”</span> and <span class="quote">“select
+      everything”</span> mean the island. The option
+      <code class="code">islands</code> names the elements. In the notice the body is
+      one: select all with the caret in it, and what is copied is its
+      two paragraphs without head and foot. Outside of an island the
+      three mean the document.</p>
+</section>
+<section id="host-prolog" class="section">
+<h2 class="title"><span class="label">25.5. </span>What Stands Before the Document Element</h2>
+<p class="para"><span id="host-prolog-indexterm-1" class="indexterm"></span>The core holds the document element and what is in it. The XML
+      declaration, the document type declaration with its internal
+      subset, and comments before the document element are kept in two
+      ways. For setting, the editor is given them as text
+      (<code class="code">prolog</code>) and hands them to the engine with every
+      setting. For writing, they are part of the first file as it was
+      read, and are written back with it untouched (next section). A
+      host that makes documents from parts of its own, and so has no
+      file to keep, writes its prolog itself before
+      <code class="code">core.xml()</code>.</p>
+</section>
+<section id="host-files" class="section">
+<h2 class="title"><span class="label">25.6. </span>The Files</h2>
+<p class="para"><span id="host-files-indexterm-1" class="indexterm"></span><span id="host-files-indexterm-2" class="indexterm"></span>A document is written as the files it was read from. The core
+      keeps for every node what stood in its file, so that a document
+      which was not changed is written byte for byte as it was read,
+      every file of it, and one that was changed differs where it was
+      changed: lines, indentation, comments, entity references and the
+      document type declaration stay. Writing is the host's; the core
+      says what to write.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Method of the core</th>
+<th class="entry" scope="col">What it answers</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="code">source()</code><span id="host-files-indexterm-3" class="indexterm"></span></td>
+<td class="entry"><code class="literal">{ held: true, why: 0 }</code> if the files are held; else <code class="literal">{ held: false, why, file, at }</code>: why not, and where a file and the document parted.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">file_count()</code><span id="host-files-indexterm-4" class="indexterm"></span></td>
+<td class="entry">How many files the document was read from: its own, file 0, and those of its external entities. 0 if they are not held.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">file_path(file)</code><span id="host-files-indexterm-5" class="indexterm"></span>, <code class="code">file_name(file)</code><span id="host-files-indexterm-6" class="indexterm"></span></td>
+<td class="entry">The path a file was read from, as the parser resolved it; and its name from where the document lies. Compare names, not paths.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">file_changed(file)</code><span id="host-files-indexterm-7" class="indexterm"></span></td>
+<td class="entry">Whether a file is to be written: it differs from what was read.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">file_bytes(file)</code><span id="host-files-indexterm-8" class="indexterm"></span>, <code class="code">file(file)</code><span id="host-files-indexterm-9" class="indexterm"></span></td>
+<td class="entry">A file as it is to be written for the document as it stands: as bytes, and as text. Write the bytes; a text made of them has lost a byte order mark.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">file_live(file)</code><span id="host-files-indexterm-10" class="indexterm"></span></td>
+<td class="entry">Whether a file is still of the document: a file whose element was taken out with the reference to it is not, and is not to be written.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="host-files-indexterm-11" class="indexterm"></span>Saving is then</p>
+<pre class="programlisting">
+<code>await editor.rest();
+if ((await core.source()).held) {
+  for (let file = 0, count = await core.file_count(); file &#60; count; file++)
+    if (await core.file_live(file) &#38;&#38; await core.file_changed(file))
+      await store(await core.file_name(file), await core.file_bytes(file));
+} else await store(name, prolog + await core.xml() + '\n');</code></pre>
+<p class="para">with <code class="code">store</code> whatever the host stores with. After
+      the changes of the last sections the notice has two files, of
+      which only the first changed, and it is written as</p>
+<pre class="programlisting">
+<code>&#60;?xml version="1.0" encoding="UTF-8"?&#62;
+&#60;!-- written by the tenancy desk --&#62;
+&#60;!DOCTYPE notice SYSTEM "notice.dtd" [
+  &#60;!ENTITY terms SYSTEM "terms.xml"&#62;
+]&#62;
+&#60;notice&#62;
+  &#60;head&#62;Word to &#60;field name="tenant"&#62;Ada Lovelace&#60;/field&#62;&#60;/head&#62;
+  &#60;body&#62;
+    &#38;terms;
+    &#60;p&#62;The heating is off on Monday,&#60;br/&#62;3 March. We are sorrythe office.&#60;/p&#62;
+  &#60;/body&#62;
+  &#60;foot&#62;Sent by &#60;field name="sender"&#62;the office&#60;/field&#62;&#60;/foot&#62;
+&#60;/notice&#62;</code></pre>
+<p class="para">the comment, the subset, the reference to the other file and
+      the indentation as they were.</p>
+<section id="host-files-not" class="section">
+<h3 class="title"><span class="label">25.6.1. </span>Files That Cannot Be Kept</h3>
+<p class="para"><span id="host-files-not-indexterm-1" class="indexterm"></span>The files are held for XML in UTF-8 whose entities hold no
+        markup (an entity that is text, or a file, is held), and where no
+        file is read twice. Of any other document
+        <code class="code">source()</code> says why and where, and the document is
+        written as the tree alone: <code class="code">core.xml()</code>, one line,
+        behind the prolog the host kept. The reasons, as the application
+        words them: 1 a file is not read, 2 markup does not end, 3 a tag
+        where the document has no such element, 4 characters the
+        document has not, 5 an entity that is not known or holds markup,
+        6 the files end and the document does not, 7 a file is read
+        twice.</p>
+</section>
+<section id="host-files-parts" class="section">
+<h3 class="title"><span class="label">25.6.2. </span>Parts as Files of Their Own</h3>
+<p class="para"><span id="host-files-parts-indexterm-1" class="indexterm"></span><span id="host-files-parts-indexterm-2" class="indexterm"></span><span id="host-files-parts-indexterm-3" class="indexterm"></span><span id="host-files-parts-indexterm-4" class="indexterm"></span><code class="code">editor.file_split(node, name)</code> makes an element a
+        file of its own, named from where the document lies;
+        <code class="code">editor.file_join(node)</code> ends that;
+        <code class="code">editor.file_rename(node, name)</code> names the file anew;
+        <code class="code">editor.file_proposed(node)</code> proposes a name. Each
+        answers 0 or a reason that <code class="code">FILE_WHY</code> puts into
+        words. None of them is a step of the document: undo does not
+        take them back, only the opposite command does. After each the
+        files are counted anew, and <code class="code">editor.on_files</code> is
+        called if the host set it; whatever the host keeps by the number
+        of a file it counts anew there. What lies under an old name is
+        the host's to move or remove.</p>
+<p class="para"><span id="host-files-parts-indexterm-5" class="indexterm"></span><code class="code">core.file_include(holder, at, name)</code> prepares the
+        opposite of a split, a file that lies there made a part of the
+        document. The core has not read that file, so it only says the
+        files as they would be,
+        <code class="literal">{ why: 0, files }</code>, for the host to lay before
+        the libraries and open the document anew; the parser then says
+        whether the document takes what the file holds.</p>
+</section>
+<section id="host-files-changed" class="section">
+<h3 class="title"><span class="label">25.6.3. </span>A File That Changed Outside</h3>
+<p class="para"><span id="host-files-changed-indexterm-1" class="indexterm"></span>The editor does not watch anything. A host that learns that
+        a file changed writes the new bytes into the files of both
+        libraries (<code class="code">core.files.write(path, bytes)</code>,
+        <code class="code">engine.files.write(path, bytes)</code>) and then either
+        calls <code class="code">editor.restyle()</code>, if it was a file of the
+        stylesheet, or sets <code class="code">editor.prolog</code> anew and opens the
+        document again with <code class="code">editor.open(name)</code>, after which
+        it gives its rules again. Opening again forgets the history and
+        the caret. What to do when the user has changes of his own in a
+        file that changed outside is the host's decision; the
+        application merges the two texts line by line with a module of
+        its own and takes in what does not collide.</p>
+</section>
+</section>
+<section id="host-long" class="section">
+<h2 class="title"><span class="label">25.7. </span>Long Sessions</h2>
+<p class="para"><span id="host-long-indexterm-1" class="indexterm"></span><span id="host-long-indexterm-2" class="indexterm"></span>The core keeps every step for undo, and what a step replaced
+      stays in its memory. <code class="code">core.compact(keep)</code> moves the
+      document onto fresh memory with the last <code class="code">keep</code> groups
+      that can be taken back (100 unless said) and drops the rest;
+      <code class="code">core.memory_bytes()</code> says what the library holds. A
+      host whose users keep a document open for a day calls it now and
+      then, at a moment when nothing is asked of the editor.</p>
+<p class="para">A call that ends a library, a trap in the WebAssembly, throws.
+      The instance is gone then, and the core's document with it; the
+      engine makes a new instance for its next run. A host that cannot
+      afford to lose what was typed stores the files often.</p>
+</section>
+<section id="host-stable" class="section">
+<h2 class="title"><span class="label">25.8. </span>What a Host Can Rely On</h2>
+<p class="para"><span id="host-stable-indexterm-1" class="indexterm"></span>Nothing in the source promises compatibility, and this section
+      cannot either. It says what the source and its tests show today
+      about which parts a page that embeds the editor can build on, and
+      which were made for the application and may still move with
+      it.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">What a change is not to break</dt>
+<dd class="listitem"><p class="para">The sample page is the reference for a page that embeds:
+            <code class="code">Core</code> with its steps, rules and files, the plain
+            <code class="code">Engine</code>, <code class="code">Editor</code> with the handles of
+            a small document type, <code class="code">View</code> with
+            <code class="code">on_change</code> and <code class="code">on_atom</code>,
+            <code class="code">bar</code>, <code class="code">path_bar</code> with
+            <code class="code">asked</code>, <code class="code">tree_panel</code>,
+            <code class="code">finder</code> and <code class="code">words</code>. The tests drive
+            core, editor and view under node, with and without the
+            application's switches, and the public record says of the
+            bar of the handles that nothing of it changed when the
+            application got another. The panels themselves are not under
+            test without a browser.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Off unless you ask</dt>
+<dd class="listitem"><p class="para">What was added for the application is an option that is
+            off unless given, a listener that nobody has to set, a new
+            method, or a new module: the editor's <code class="code">stops</code>,
+            <code class="code">exact</code> and <code class="code">written</code>; the view's <code class="code">links</code>,
+            <code class="code">on_unset</code>, <code class="code">on_context</code> and
+            <code class="code">on_address</code>; the path's <code class="code">used</code>,
+            <code class="code">selected</code>, <code class="code">over</code> and
+            <code class="code">tips</code>; <code class="code">mark_element</code>,
+            <code class="code">marks_named</code>, <code class="code">used</code>,
+            <code class="code">values_used</code>, <code class="code">revoke</code>;
+            <code class="filename">elements.mjs</code>,
+            <code class="filename">hints.mjs</code>,
+            <code class="filename">icons.mjs</code>. A page that takes none of
+            them has a caret that types as the character before it is
+            and steps from paragraph to paragraph, and clicks that are
+            clicks.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Younger, and still moving</dt>
+<dd class="listitem"><p class="para">The same list read the other way. The exact caret with
+            the places it makes for what is typed next, the cards of the
+            path, the hints vocabulary (version 1) and the icons were
+            still being changed when this was written. Take them if you
+            want what the application has, and expect to follow
+            it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Not an interface at all</dt>
+<dd class="listitem"><p class="para">Anything a page reaches by going around the methods: the
+            fields of an editor that are not named in <a class="xref" href="editor-api.html">Chapter 23</a>, the objects of a
+            <code class="code">Geometry</code>, the elements the view makes inside a
+            page's frame beyond their class names, the numbers of nodes
+            from one opening of a document to the next. They are plain
+            properties in JavaScript and can be read; nothing holds them
+            where they are.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="host-stable-indexterm-2" class="indexterm"></span>Two rules of use belong here because breaking them looks like
+      a bug of the editor. Give every command through
+      <code class="code">view.run</code> (<a class="xref" href="editor-api.html#editor-api-order">Section 23.12</a>). And
+      before you write the document anywhere, call
+      <code class="code">editor.rest()</code>, so that a place made for what is typed
+      next is not written.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="view-api.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 24. The View and Its Panels</span></a><a rel="next" class="next" href="keys.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Appendix A. Keys</span></a></nav>
+</footer>
+</body>
+</html>
