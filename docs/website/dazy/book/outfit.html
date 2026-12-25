@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-docbook.html">Part II. Setting DocBook</a></li><li><span aria-current="page">Chapter 13. The DocBook Outfit</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="part-docbook.html" title="Part II. Setting DocBook"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-docbook.html" title="Part II. Setting DocBook"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="pages.html" title="Chapter 14. How a Page Is Made"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="part-docbook.html" title="Part II. Setting DocBook"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-docbook.html" title="Part II. Setting DocBook"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="pages.html" title="Chapter 14. How a Page Is Made"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="outfit" class="chapter">
@@ -60,7 +60,7 @@
 <p class="para">This chapter says what the outfit holds, how a directory gets its
     copy, how a copy is known and kept, and how a newer outfit is taken.
     What its script says is printed as the examples under
-    <code class="filename">book/examples/12-outfit</code> gave it, with three
+    <code class="filename">book<span class="nb">/e</span>xamples/<wbr>12-<wbr>outfit</code> gave it, with three
     things taken out that another outfit has otherwise: its version is
     written <code class="literal">N</code>, the day <code class="literal">DATE</code>, and
     the number of its files <code class="literal">F</code>. A line that is longer
@@ -109,7 +109,7 @@ at its top: LICENSE catalog dazy.dtd dazy.outfit docbook.ed dsssl/ xml.dcl</pre>
             of, many of them read by both; the style sheet and the
             script that <code class="filename">html.dsl</code> writes beside its
             pages, <code class="filename">dazy.css</code> and
-            <code class="filename">dazy-search.js</code>; two stylesheets over
+            <code class="filename">dazy<span class="nb">-s</span>earch.js</code>; two stylesheets over
             <code class="filename">dazy.dsl</code> that serve as examples; and
             their <code class="filename">README.md</code>. <a class="xref" href="pages.html">Chapter 14</a>, <a class="xref" href="parameters.html">Chapter 15</a> and <a class="xref" href="adapting.html">Chapter 16</a> are about the printed pages, <a class="xref" href="html.html">Chapter 17</a> about those of HTML.</p>
 </dd>
@@ -145,7 +145,7 @@ at its top: LICENSE catalog dazy.dtd dazy.outfit docbook.ed dsssl/ xml.dcl</pre>
 <section id="outfit-copy-script" class="section">
 <h3 class="title"><span class="label">13.2.1. </span>With the Script</h3>
 <p class="para"><span id="outfit-copy-script-indexterm-1" class="indexterm"></span>The repository of dazy has a script that needs python3 and
-        nothing else, <code class="filename">docbook/outfit.py</code>. Give it
+        nothing else, <code class="filename">docbook/<wbr>outfit.py</code>. Give it
         the directory the copy is to lie in. Run in the directory of the
         harbour guide (<a class="xref" href="parameters.html#parameters-guide">Section 15.1</a>), with the
         path of the script shortened here:</p>
@@ -249,18 +249,18 @@ the key of saving: saved book.xml</pre>
 <p class="para">And the file the last key wrote (a line longer than this
         page is wide goes on in the next, further in):</p>
 <pre class="programlisting">
-<code>&#60;?xml version="1.0" encoding="UTF-8"?&#62;
-&#60;!DOCTYPE book PUBLIC "-//dazy//DTD DocBook V5.2.1-Based Variant dazy
-    V1.0//EN" "docbook/dazy.dtd"&#62;
-&#60;book xmlns="http://docbook.org/ns/docbook" version="5.2"&#62;
-  &#60;title&#62;Tide Tables&#60;/title&#62;
-  &#60;chapter&#62;
-    &#60;title&#62;Reading a Table&#60;/title&#62;
-    &#60;para&#62;A table is read from the left.&#60;/para&#62;
-    &#60;para&#62;High water comes &#60;emphasis role="strong"&#62;twice&#60;/emphasis&#62; a
-        day.&#60;/para&#62;
-  &#60;/chapter&#62;
-&#60;/book&#62;</code></pre>
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span> <span class="a">encoding</span>=<span class="s">"UTF-8"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> book PUBLIC <span class="s">"-//dazy//DTD DocBook V5.2.1-Based Variant dazy
+    V1.0//EN"</span> <span class="s">"docbook/dazy.dtd"</span>&#62;
+&#60;<span class="t">book</span> <span class="a">xmlns</span>=<span class="s">"http://docbook.org/ns/docbook"</span> <span class="a">version</span>=<span class="s">"5.2"</span>&#62;
+  &#60;<span class="t">title</span>&#62;Tide Tables&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">chapter</span>&#62;
+    &#60;<span class="t">title</span>&#62;Reading a Table&#60;/<span class="t">title</span>&#62;
+    &#60;<span class="t">para</span>&#62;A table is read from the left.&#60;/<span class="t">para</span>&#62;
+    &#60;<span class="t">para</span>&#62;High water comes &#60;<span class="t">emphasis</span> <span class="a">role</span>=<span class="s">"strong"</span>&#62;twice&#60;/<span class="t">emphasis</span>&#62; a
+        day.&#60;/<span class="t">para</span>&#62;
+  &#60;/<span class="t">chapter</span>&#62;
+&#60;/<span class="t">book</span>&#62;</code></pre>
 <p class="para">Neither button writes where a file of such a name lies
         already.</p>
 </section>
@@ -269,7 +269,7 @@ the key of saving: saved book.xml</pre>
 <p class="para"><span id="outfit-copy-used-indexterm-1" class="indexterm"></span>The application needs no setting for a book with a copy
         (<a class="xref" href="start.html#start-settings">Section 2.7</a>). Where no stylesheet is named
         and the directory has none outside the copy, the copy's
-        <code class="filename">dsssl/dazy.dsl</code> sets the document; where no
+        <code class="filename">dsssl/<wbr>dazy.dsl</code> sets the document; where no
         declaration is named, the copy's <code class="filename">xml.dcl</code> is
         read before the document; and the copy's hints are laid under a
         DocBook document. The copy that counts is found by where it
@@ -461,9 +461,9 @@ book/
 <p class="para">The master file names its document type as every document of
       a directory with a copy does:</p>
 <pre class="programlisting">
-<code>&#60;!DOCTYPE book PUBLIC "-//dazy//DTD DocBook V5.2.1-Based Variant dazy V1.0//EN"
-  "docbook/dazy.dtd" [</code></pre>
-<p class="para">and <code class="filename">style/dazy-book.dsl</code> is a stylesheet
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> book PUBLIC <span class="s">"-//dazy//DTD DocBook V5.2.1-Based Variant dazy V1.0//EN"</span>
+  <span class="s">"docbook/dazy.dtd"</span> [</code></pre>
+<p class="para">and <code class="filename">style/<wbr>dazy-<wbr>book.dsl</code> is a stylesheet
       of the book's own over the copy's; why it lies in a directory of
       its own and not beside the master file, as the script advises, is
       said where it is shown (<a class="xref" href="adapting.html#adapting-book">Section 16.6</a>). One
@@ -471,7 +471,7 @@ book/
       of yours: the copy is not kept with the book. The book lives in
       the same repository as the outfit, and a second set of the same
       files there would only wait to differ from the first. So
-      <code class="filename">book/docbook/</code> is left out of the repository,
+      <code class="filename">book<span class="nb">/d</span>ocbook/</code> is left out of the repository,
       and whoever wants to read, set or edit the book lays it
       first:</p>
 <pre class="screen">
@@ -481,7 +481,7 @@ $ <kbd class="userinput">python3 docbook/outfit.py book/docbook</kbd></pre>
       the end of the book, its title page and the footnotes at the foot
       of some of its pages are the outfit's work; how the index was
       made is told in <a class="xref" href="indexing.html#indexing-rule">Section 11.2</a>. The same
-      directory makes the book a site, with the command of <a class="xref" href="html.html#html-command">Section 17.1</a> and <code class="filename">dazy-book.xml</code>
+      directory makes the book a site, with the command of <a class="xref" href="html.html#html-command">Section 17.1</a> and <code class="filename">dazy<span class="nb">-b</span>ook.xml</code>
       in the place of the document.</p>
 </section>
 <section id="outfit-not" class="section">
@@ -533,7 +533,7 @@ $ <kbd class="userinput">python3 docbook/outfit.py book/docbook</kbd></pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="part-docbook.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part II. Setting DocBook</span></a><a rel="next" class="next" href="pages.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 14. How a Page Is Made</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="part-docbook.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part II. Setting DocBook</span></a><a rel="next" class="next" href="pages.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 14. How a Page Is Made</span></a></nav>
 </footer>
 </body>
 </html>

@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="typesetting.html">Part II. Typesetting</a></li><li><span aria-current="page">Chapter 14. Groves and Node Lists</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="processing.html" title="Chapter 15. Rules and the Processing Model"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="processing.html" title="Chapter 15. Rules and the Processing Model"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="groves" class="chapter">
@@ -66,36 +66,36 @@
       the element <code class="literal">cookbook</code>. The file
       <code class="filename">classes.dsl</code> defines</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (class node)
+<code class="language-dsssl">(<span class="k">define</span> (class node)
   (node-property 'class-name node))
 
-(define (soup) (element-with-id "soup"))
+(<span class="k">define</span> (soup) (element-with-id <span class="s">"soup"</span>))
 
-(define (soup-title)
+(<span class="k">define</span> (soup-title)
   (node-list-first (children (soup))))</code></pre>
 <p class="para">and asks:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(class (current-node))         ==&#62; element
-(class (soup))                 ==&#62; element
+<code class="language-dsssl">(class (current-node))         ==&#62; <span class="k">element</span>
+(class (soup))                 ==&#62; <span class="k">element</span>
 (class (node-list-first (children (soup-title)))) ==&#62; data-char
 (class (node-list-first (attributes (soup)))) ==&#62; attribute-assignment
 (class (current-root))         ==&#62; sgml-document
-(node-list-empty? (parent (current-node))) ==&#62; #t
+(node-list-empty? (parent (current-node))) ==&#62; <span class="n">#t</span>
 (class (node-property 'origin (current-node))) ==&#62; sgml-document
-(gi (node-property 'document-element (current-root))) ==&#62; "cookbook"
-(node-list-length (children (current-root))) ==&#62; 0
-(gi (current-root))            ==&#62; #f</code></pre>
+(gi (node-property 'document-element (current-root))) ==&#62; <span class="s">"cookbook"</span>
+(node-list-length (children (current-root))) ==&#62; <span class="n">0</span>
+(gi (current-root))            ==&#62; <span class="n">#f</span></code></pre>
 <p class="para">Four classes are all a stylesheet for a document like the
       cookbook ever meets. An <code class="literal">element</code> is an element. A
-      <code class="literal">data-char</code> is one character of text. An
-      <code class="literal">attribute-assignment</code> is one attribute of an
+      <code class="literal">data<span class="nb">-c</span>har</code> is one character of text. An
+      <code class="literal">attribute-<wbr>assignment</code> is one attribute of an
       element with its value. And there is exactly one node of the class
-      <code class="literal">sgml-document</code>: the root of the grove, which stands
-      for the document as a whole and which <span id="groves-classes-indexterm-4" class="indexterm"></span><code class="literal">current-root</code>
+      <code class="literal">sgml<span class="nb">-d</span>ocument</code>: the root of the grove, which stands
+      for the document as a whole and which <span id="groves-classes-indexterm-4" class="indexterm"></span><code class="literal">current<span class="nb">-r</span>oot</code>
       gives from anywhere.</p>
 <p class="para">The root is not the outermost element. The outermost element,
       the <dfn class="firstterm">document element</dfn><span id="groves-classes-indexterm-5" class="indexterm"></span>, hangs below the root as
-      the value of its property <code class="literal">document-element</code>. The
+      the value of its property <code class="literal">document-<wbr>element</code>. The
       last five lines of the list show how the two relate in this engine,
       and they hold a surprise or two:</p>
 <div class="itemizedlist">
@@ -107,7 +107,7 @@
 </li>
 <li class="listitem"><p class="para"><span id="groves-classes-indexterm-8" class="indexterm"></span><code class="literal">children</code> of the root is empty too. To go
           down from the root, ask for its
-          <code class="literal">document-element</code>.</p>
+          <code class="literal">document-<wbr>element</code>.</p>
 </li>
 <li class="listitem"><p class="para">The root has no name: <code class="literal">gi</code> answers
           <code class="literal">#f</code>, as it does for every node that is not an
@@ -126,38 +126,38 @@
       them lies one procedure that reads any property of any node:</p>
 <pre class="programlisting">
 <code class="language-dsssl">(node-property <var class="replaceable">name</var> <var class="replaceable">node</var>)
-(node-property <var class="replaceable">name</var> <var class="replaceable">node</var> default: <var class="replaceable">value</var>)</code></pre>
+(node-property <var class="replaceable">name</var> <var class="replaceable">node</var> <span class="a">default:</span> <var class="replaceable">value</var>)</code></pre>
 <p class="para">The name of the property is a symbol. The file
       <code class="filename">properties.dsl</code> defines a few nodes and two
       procedures over the attributes of an element,</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (soup) (element-with-id "soup"))
-(define (bread) (element-with-id "bread"))
+<code class="language-dsssl">(<span class="k">define</span> (soup) (element-with-id <span class="s">"soup"</span>))
+(<span class="k">define</span> (bread) (element-with-id <span class="s">"bread"</span>))
 
-(define (first-letter)
+(<span class="k">define</span> (first-letter)
   (node-list-first (children (node-list-first (children (soup))))))
 
-(define (attribute-names element)
-  (map (lambda (a) (node-property 'name a))
-       (node-list-&#62;list (attributes element))))
+(<span class="k">define</span> (attribute-names <span class="k">element</span>)
+  (map (<span class="k">lambda</span> (a) (node-property 'name a))
+       (node-list-&#62;list (attributes <span class="k">element</span>))))
 
-(define (attribute-values element)
-  (map data (node-list-&#62;list (attributes element))))</code></pre>
+(<span class="k">define</span> (attribute-values <span class="k">element</span>)
+  (map data (node-list-&#62;list (attributes <span class="k">element</span>))))</code></pre>
 <p class="para">and reads properties:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(node-property 'gi (soup))     ==&#62; "recipe"
-(node-property 'id (soup))     ==&#62; "soup"
-(gi (node-property 'parent (soup))) ==&#62; "cookbook"
-(node-list-length (node-property 'content (soup))) ==&#62; 5
-(node-list-length (node-property 'attributes (soup))) ==&#62; 3
-(node-property 'char (first-letter)) ==&#62; #\T
-(node-property 'gi (first-letter) default: #f) ==&#62; #f
-(node-property 'colour (soup) default: "no such property")
-  ==&#62; "no such property"
-(attribute-names (bread))      ==&#62; ("id" "serves" "course")
-(attribute-values (bread))     ==&#62; ("bread" "8" "main")
-(node-property 'implied? (node-list-first (attributes (bread)))) ==&#62; #f
-(data (attribute "serves" (bread))) ==&#62; "8"</code></pre>
+<code class="language-dsssl">(node-property 'gi (soup))     ==&#62; <span class="s">"recipe"</span>
+(node-property '<span class="k">id</span> (soup))     ==&#62; <span class="s">"soup"</span>
+(gi (node-property 'parent (soup))) ==&#62; <span class="s">"cookbook"</span>
+(node-list-length (node-property 'content (soup))) ==&#62; <span class="n">5</span>
+(node-list-length (node-property 'attributes (soup))) ==&#62; <span class="n">3</span>
+(node-property 'char (first-letter)) ==&#62; <span class="n">#\T</span>
+(node-property 'gi (first-letter) <span class="a">default:</span> <span class="n">#f</span>) ==&#62; <span class="n">#f</span>
+(node-property 'colour (soup) <span class="a">default:</span> <span class="s">"no such property"</span>)
+  ==&#62; <span class="s">"no such property"</span>
+(attribute-names (bread))      ==&#62; (<span class="s">"id"</span> <span class="s">"serves"</span> <span class="s">"course"</span>)
+(attribute-values (bread))     ==&#62; (<span class="s">"bread"</span> <span class="s">"8"</span> <span class="s">"main"</span>)
+(node-property 'implied? (node-list-first (attributes (bread)))) ==&#62; <span class="n">#f</span>
+(data (attribute <span class="s">"serves"</span> (bread))) ==&#62; <span class="s">"8"</span></code></pre>
 <p class="para">The first five lines are things the tutorial did with
       <code class="literal">gi</code>, <code class="literal">id</code>,
       <code class="literal">parent</code>, <code class="literal">children</code> and
@@ -171,7 +171,7 @@
       stylesheet <code class="filename">missing.dsl</code> asks the root for its
       name:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(root
+<code class="language-dsssl">(<span class="k">root</span>
   (literal (node-property 'gi (current-node))))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d missing.dsl xml.dcl empty.xml</kbd>
@@ -182,7 +182,7 @@ dazzle:missing.dsl:4:11:E: no value for node property "gi"</pre>
       has never heard of: <code class="literal">'colour</code> gets the default as
       well.</p>
 <p class="para"><span id="groves-properties-indexterm-4" class="indexterm"></span>Attributes are nodes, of the class
-      <code class="literal">attribute-assignment</code>, and
+      <code class="literal">attribute-<wbr>assignment</code>, and
       <code class="literal">attributes</code> gives those of an element in the order
       of their declaration. An attribute node has a
       <code class="literal">name</code>; <code class="literal">data</code> gives its value as
@@ -190,9 +190,9 @@ dazzle:missing.dsl:4:11:E: no value for node property "gi"</pre>
       document writes only two: <code class="literal">course</code> is there with the
       value the document type declares as its default, as
       <a class="xref" href="tree.html#tree-attributes">Section 7.3</a> found with
-      <code class="literal">attribute-string</code>. The procedure
+      <code class="literal">attribute-<wbr>string</code>. The procedure
       <span id="groves-properties-indexterm-5" class="indexterm"></span><code class="literal">attribute</code> gives one attribute node by its name.
-      Mostly <code class="literal">attribute-string</code> is all one needs; the
+      Mostly <code class="literal">attribute-<wbr>string</code> is all one needs; the
       nodes are for stylesheets that go through all attributes of an
       element without knowing their names, such as one that copies a
       document.</p>
@@ -203,8 +203,8 @@ dazzle:missing.dsl:4:11:E: no value for node property "gi"</pre>
         number that changes from run to run. The same is true of the value
         of a property that is a node. Ask such a value for a string, a
         number or a symbol, with <code class="literal">gi</code>,
-        <code class="literal">data</code>, <code class="literal">node-list-length</code> or the
-        property <code class="literal">class-name</code>, as the examples here
+        <code class="literal">data</code>, <code class="literal">node<span class="nb">-l</span>ist-<wbr>length</code> or the
+        property <code class="literal">class<span class="nb">-n</span>ame</code>, as the examples here
         do.</p>
 </aside>
 </section>
@@ -216,33 +216,33 @@ dazzle:missing.dsl:4:11:E: no value for node property "gi"</pre>
       The file <code class="filename">axes.dsl</code> has the other directions. Its
       definitions:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (names nodes)
+<code class="language-dsssl">(<span class="k">define</span> (names nodes)
   (map gi (node-list-&#62;list nodes)))
 
-(define (ids nodes)
-  (map id (node-list-&#62;list nodes)))
+(<span class="k">define</span> (ids nodes)
+  (map <span class="k">id</span> (node-list-&#62;list nodes)))
 
-(define (bread) (element-with-id "bread"))
+(<span class="k">define</span> (bread) (element-with-id <span class="s">"bread"</span>))
 
-(define (first-em)
-  (node-list-first (select-elements (descendants (current-node)) "em")))
+(<span class="k">define</span> (first-em)
+  (node-list-first (select-elements (descendants (current-node)) <span class="s">"em"</span>)))
 
-(define (first-intro)
-  (node-list-first (select-elements (descendants (current-node)) "intro")))</code></pre>
+(<span class="k">define</span> (first-intro)
+  (node-list-first (select-elements (descendants (current-node)) <span class="s">"intro"</span>)))</code></pre>
 <pre class="programlisting">
-<code class="language-dsssl">(names (ancestors (first-em))) ==&#62; ("cookbook" "recipe" "intro")
-(gi (ancestor "recipe" (first-em))) ==&#62; "recipe"
-(names (preced (bread)))       ==&#62; ("title" "recipe")
-(names (follow (bread)))       ==&#62; ("recipe")
-(ids (ipreced (bread)))        ==&#62; ("soup")
-(ids (ifollow (bread)))        ==&#62; ("pears")
-(names (rsiblings (bread)))    ==&#62; ("title" "recipe" "recipe" "recipe")
-(node-list-length (children (first-intro))) ==&#62; 67
-(names (select-by-class (children (first-intro)) 'element)) ==&#62; ("em")
+<code class="language-dsssl">(names (ancestors (first-em))) ==&#62; (<span class="s">"cookbook"</span> <span class="s">"recipe"</span> <span class="s">"intro"</span>)
+(gi (ancestor <span class="s">"recipe"</span> (first-em))) ==&#62; <span class="s">"recipe"</span>
+(names (preced (bread)))       ==&#62; (<span class="s">"title"</span> <span class="s">"recipe"</span>)
+(names (follow (bread)))       ==&#62; (<span class="s">"recipe"</span>)
+(ids (ipreced (bread)))        ==&#62; (<span class="s">"soup"</span>)
+(ids (ifollow (bread)))        ==&#62; (<span class="s">"pears"</span>)
+(names (rsiblings (bread)))    ==&#62; (<span class="s">"title"</span> <span class="s">"recipe"</span> <span class="s">"recipe"</span> <span class="s">"recipe"</span>)
+(node-list-length (children (first-intro))) ==&#62; <span class="n">67</span>
+(names (select-by-class (children (first-intro)) '<span class="k">element</span>)) ==&#62; (<span class="s">"em"</span>)
 (node-list-length (select-by-class (children (first-intro)) 'data-char))
-  ==&#62; 66
-(node-list-length (descendants (bread))) ==&#62; 152
-(node-list-length (subtree (bread))) ==&#62; 153</code></pre>
+  ==&#62; <span class="n">66</span>
+(node-list-length (descendants (bread))) ==&#62; <span class="n">152</span>
+(node-list-length (subtree (bread))) ==&#62; <span class="n">153</span></code></pre>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
@@ -278,7 +278,7 @@ dazzle:missing.dsl:4:11:E: no value for node property "gi"</pre>
 </div>
 <p class="para">The children of an element with text are mostly characters: the
       introduction of the soup has 67, of which one is an element.
-      <span id="groves-axes-indexterm-9" class="indexterm"></span><code class="literal">select-by-class</code> keeps the nodes of one class, and
+      <span id="groves-axes-indexterm-9" class="indexterm"></span><code class="literal">select-<wbr>by-<wbr>class</code> keeps the nodes of one class, and
       is the quick way to the elements among the children of a node, or to
       its characters.</p>
 </section>
@@ -290,109 +290,109 @@ dazzle:missing.dsl:4:11:E: no value for node property "gi"</pre>
       together by hand, neither is certain. The file
       <code class="filename">sets.dsl</code> defines</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (ids nodes)
-  (map id (node-list-&#62;list nodes)))
+<code class="language-dsssl">(<span class="k">define</span> (ids nodes)
+  (map <span class="k">id</span> (node-list-&#62;list nodes)))
 
-(define (recipes)
-  (select-elements (children (current-node)) "recipe"))
+(<span class="k">define</span> (recipes)
+  (select-elements (children (current-node)) <span class="s">"recipe"</span>))
 
-(define (soup)  (element-with-id "soup"))
-(define (bread) (element-with-id "bread"))
-(define (pears) (element-with-id "pears"))</code></pre>
+(<span class="k">define</span> (soup)  (element-with-id <span class="s">"soup"</span>))
+(<span class="k">define</span> (bread) (element-with-id <span class="s">"bread"</span>))
+(<span class="k">define</span> (pears) (element-with-id <span class="s">"pears"</span>))</code></pre>
 <pre class="programlisting">
-<code class="language-dsssl">(ids (recipes))                ==&#62; ("soup" "bread" "pears")
-(ids (node-list (pears) (soup))) ==&#62; ("pears" "soup")
-(ids (node-list (pears) (soup) (pears))) ==&#62; ("pears" "soup" "pears")
-(ids (node-list-reverse (recipes))) ==&#62; ("pears" "bread" "soup")
-(ids (node-list-head (recipes) 2)) ==&#62; ("soup" "bread")
-(ids (node-list-tail (recipes) 2)) ==&#62; ("pears")
-(ids (node-list-sublist (recipes) 1 2)) ==&#62; ("bread")
-(id (node-list-last (recipes))) ==&#62; "pears"
+<code class="language-dsssl">(ids (recipes))                ==&#62; (<span class="s">"soup"</span> <span class="s">"bread"</span> <span class="s">"pears"</span>)
+(ids (node-list (pears) (soup))) ==&#62; (<span class="s">"pears"</span> <span class="s">"soup"</span>)
+(ids (node-list (pears) (soup) (pears))) ==&#62; (<span class="s">"pears"</span> <span class="s">"soup"</span> <span class="s">"pears"</span>)
+(ids (node-list-reverse (recipes))) ==&#62; (<span class="s">"pears"</span> <span class="s">"bread"</span> <span class="s">"soup"</span>)
+(ids (node-list-head (recipes) <span class="n">2</span>)) ==&#62; (<span class="s">"soup"</span> <span class="s">"bread"</span>)
+(ids (node-list-tail (recipes) <span class="n">2</span>)) ==&#62; (<span class="s">"pears"</span>)
+(ids (node-list-sublist (recipes) <span class="n">1</span> <span class="n">2</span>)) ==&#62; (<span class="s">"bread"</span>)
+(<span class="k">id</span> (node-list-last (recipes))) ==&#62; <span class="s">"pears"</span>
 (ids (node-list-remove-duplicates (node-list (pears) (soup) (pears))))
-  ==&#62; ("pears" "soup")
-(ids (node-list-union (pears) (soup) (pears))) ==&#62; ("pears" "soup")
+  ==&#62; (<span class="s">"pears"</span> <span class="s">"soup"</span>)
+(ids (node-list-union (pears) (soup) (pears))) ==&#62; (<span class="s">"pears"</span> <span class="s">"soup"</span>)
 (ids (node-list-intersection (recipes) (node-list (pears) (soup))))
-  ==&#62; ("soup" "pears")
-(ids (node-list-difference (recipes) (bread))) ==&#62; ("soup" "pears")
+  ==&#62; (<span class="s">"soup"</span> <span class="s">"pears"</span>)
+(ids (node-list-difference (recipes) (bread))) ==&#62; (<span class="s">"soup"</span> <span class="s">"pears"</span>)
 (ids (sort-in-tree-order (node-list (pears) (soup))))
-  ==&#62; ("soup" "pears")
-(node-list-contains? (recipes) (soup)) ==&#62; #t
-(node-list=? (soup) (node-list-first (recipes))) ==&#62; #t
-(tree-before? (soup) (pears))  ==&#62; #t</code></pre>
-<p class="para"><span id="groves-sets-indexterm-2" class="indexterm"></span><code class="literal">node-list</code> strings node lists together as they
+  ==&#62; (<span class="s">"soup"</span> <span class="s">"pears"</span>)
+(node-list-contains? (recipes) (soup)) ==&#62; <span class="n">#t</span>
+(node-list=? (soup) (node-list-first (recipes))) ==&#62; <span class="n">#t</span>
+(tree-before? (soup) (pears))  ==&#62; <span class="n">#t</span></code></pre>
+<p class="para"><span id="groves-sets-indexterm-2" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist</code> strings node lists together as they
       come: the pears before the soup, and the pears twice if they are
-      given twice. <span id="groves-sets-indexterm-3" class="indexterm"></span><code class="literal">node-list-reverse</code>,
-      <span id="groves-sets-indexterm-4" class="indexterm"></span><code class="literal">node-list-head</code>, <span id="groves-sets-indexterm-5" class="indexterm"></span><code class="literal">node-list-tail</code>,
-      <span id="groves-sets-indexterm-6" class="indexterm"></span><code class="literal">node-list-sublist</code> and
-      <span id="groves-sets-indexterm-7" class="indexterm"></span><code class="literal">node-list-last</code> treat a node list as a sequence;
+      given twice. <span id="groves-sets-indexterm-3" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist-<wbr>reverse</code>,
+      <span id="groves-sets-indexterm-4" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist<span class="nb">-h</span>ead</code>, <span id="groves-sets-indexterm-5" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist<span class="nb">-t</span>ail</code>,
+      <span id="groves-sets-indexterm-6" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist-<wbr>sublist</code> and
+      <span id="groves-sets-indexterm-7" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist<span class="nb">-l</span>ast</code> treat a node list as a sequence;
       positions count from 0, and the second number of
-      <code class="literal">node-list-sublist</code> is the position before which it
+      <code class="literal">node<span class="nb">-l</span>ist-<wbr>sublist</code> is the position before which it
       stops, as with <code class="literal">substring</code>.</p>
 <p class="para">The next group treats node lists as sets.
-      <span id="groves-sets-indexterm-8" class="indexterm"></span><code class="literal">node-list-remove-duplicates</code> keeps the first of
-      each node. <span id="groves-sets-indexterm-9" class="indexterm"></span><code class="literal">node-list-union</code> is
-      <code class="literal">node-list</code> without the duplicates;
-      <span id="groves-sets-indexterm-10" class="indexterm"></span><code class="literal">node-list-intersection</code> keeps what is in both, and
-      <span id="groves-sets-indexterm-11" class="indexterm"></span><code class="literal">node-list-difference</code> what is in the first and not
+      <span id="groves-sets-indexterm-8" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist-<wbr>remove-<wbr>duplicates</code> keeps the first of
+      each node. <span id="groves-sets-indexterm-9" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist-<wbr>union</code> is
+      <code class="literal">node<span class="nb">-l</span>ist</code> without the duplicates;
+      <span id="groves-sets-indexterm-10" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist-<wbr>intersection</code> keeps what is in both, and
+      <span id="groves-sets-indexterm-11" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist-<wbr>difference</code> what is in the first and not
       in the second. None of them sorts: the result is in the order in
       which the nodes were met. Where the order of the document is wanted
-      after such an operation, <span id="groves-sets-indexterm-12" class="indexterm"></span><code class="literal">sort-in-tree-order</code>
+      after such an operation, <span id="groves-sets-indexterm-12" class="indexterm"></span><code class="literal">sort<span class="nb">-i</span>n-<wbr>tree-<wbr>order</code>
       restores it.</p>
-<p class="para">Nodes have identity. <span id="groves-sets-indexterm-13" class="indexterm"></span><code class="literal">node-list=?</code> is true of
+<p class="para">Nodes have identity. <span id="groves-sets-indexterm-13" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist=?</code> is true of
       two node lists that hold the same nodes in the same order, and so it
       is the way to ask whether two expressions arrived at the same node.
-      <span id="groves-sets-indexterm-14" class="indexterm"></span><code class="literal">node-list-contains?</code> asks whether a node is in a
-      list, and <span id="groves-sets-indexterm-15" class="indexterm"></span><code class="literal">tree-before?</code> whether one node comes
+      <span id="groves-sets-indexterm-14" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist-<wbr>contains?</code> asks whether a node is in a
+      list, and <span id="groves-sets-indexterm-15" class="indexterm"></span><code class="literal">tree<span class="nb">-b</span>efore?</code> whether one node comes
       before another in the document.</p>
 </section>
 <section id="groves-reduce" class="section">
 <h2 class="title"><span class="label">14.5. </span>Folding, mapping, asking</h2>
 <p class="para"><span id="groves-reduce-indexterm-1" class="indexterm"></span><a class="xref" href="tree.html#tree-through">Section 7.6</a> went through a node list with a
-      recursion written out, and with <code class="literal">node-list-filter</code>.
+      recursion written out, and with <code class="literal">node<span class="nb">-l</span>ist-<wbr>filter</code>.
       There is a family of such procedures, each of which takes a
       procedure and applies it to the nodes of a list. The file
       <code class="filename">reduce.dsl</code> defines</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (names nodes)
+<code class="language-dsssl">(<span class="k">define</span> (names nodes)
   (map gi (node-list-&#62;list nodes)))
 
-(define (ids nodes)
-  (map id (node-list-&#62;list nodes)))
+(<span class="k">define</span> (ids nodes)
+  (map <span class="k">id</span> (node-list-&#62;list nodes)))
 
-(define (all name)
+(<span class="k">define</span> (all name)
   (select-elements (descendants (current-node)) name))
 
-(define (amount item)
-  (or (string-&#62;number (or (attribute-string "amount" item) "")) 0))
+(<span class="k">define</span> (amount item)
+  (<span class="k">or</span> (string-&#62;number (<span class="k">or</span> (attribute-string <span class="s">"amount"</span> item) <span class="s">""</span>)) <span class="n">0</span>))
 
-(define (dessert? recipe)
-  (equal? (attribute-string "course" recipe) "dessert"))
+(<span class="k">define</span> (dessert? recipe)
+  (equal? (attribute-string <span class="s">"course"</span> recipe) <span class="s">"dessert"</span>))
 
-(define (recipe-of node)
-  (ancestor "recipe" node))</code></pre>
+(<span class="k">define</span> (recipe-of node)
+  (ancestor <span class="s">"recipe"</span> node))</code></pre>
 <pre class="programlisting">
-<code class="language-dsssl">(node-list-reduce (all "item")
-                  (lambda (sum item) (+ sum (amount item)))
-                  0)
-  ==&#62; 1915
-(node-list-reduce (all "recipe")
-                  (lambda (longest recipe)
+<code class="language-dsssl">(node-list-reduce (all <span class="s">"item"</span>)
+                  (<span class="k">lambda</span> (sum item) (+ sum (amount item)))
+                  <span class="n">0</span>)
+  ==&#62; <span class="n">1915</span>
+(node-list-reduce (all <span class="s">"recipe"</span>)
+                  (<span class="k">lambda</span> (longest recipe)
                     (max longest (node-list-length (children recipe))))
-                  0)
-  ==&#62; 6
-(node-list-some? dessert? (all "recipe")) ==&#62; #t
-(node-list-every? dessert? (all "recipe")) ==&#62; #f
-(ids (node-list-filter dessert? (all "recipe"))) ==&#62; ("pears")
-(node-list-count (all "see"))  ==&#62; 3
-(ids (node-list-map recipe-of (all "see"))) ==&#62; ("soup" "pears" "pears")
-(ids (node-list-union-map recipe-of (all "see"))) ==&#62; ("pears" "soup")
-(names (node-list-map (lambda (recipe) (node-list-first (children recipe)))
-                      (all "recipe")))
-  ==&#62; ("title" "title" "title")
-(match-element? "recipe" (element-with-id "soup")) ==&#62; #t
-(match-element? '("cookbook" "recipe") (element-with-id "soup")) ==&#62; #t
-(match-element? '("recipe" "title") (element-with-id "soup")) ==&#62; #f</code></pre>
-<p class="para"><span id="groves-reduce-indexterm-2" class="indexterm"></span><code class="literal">node-list-reduce</code> is the general one: the
+                  <span class="n">0</span>)
+  ==&#62; <span class="n">6</span>
+(node-list-some? dessert? (all <span class="s">"recipe"</span>)) ==&#62; <span class="n">#t</span>
+(node-list-every? dessert? (all <span class="s">"recipe"</span>)) ==&#62; <span class="n">#f</span>
+(ids (node-list-filter dessert? (all <span class="s">"recipe"</span>))) ==&#62; (<span class="s">"pears"</span>)
+(node-list-count (all <span class="s">"see"</span>))  ==&#62; <span class="n">3</span>
+(ids (node-list-map recipe-of (all <span class="s">"see"</span>))) ==&#62; (<span class="s">"soup"</span> <span class="s">"pears"</span> <span class="s">"pears"</span>)
+(ids (node-list-union-map recipe-of (all <span class="s">"see"</span>))) ==&#62; (<span class="s">"pears"</span> <span class="s">"soup"</span>)
+(names (node-list-map (<span class="k">lambda</span> (recipe) (node-list-first (children recipe)))
+                      (all <span class="s">"recipe"</span>)))
+  ==&#62; (<span class="s">"title"</span> <span class="s">"title"</span> <span class="s">"title"</span>)
+(match-element? <span class="s">"recipe"</span> (element-with-id <span class="s">"soup"</span>)) ==&#62; <span class="n">#t</span>
+(match-element? '(<span class="s">"cookbook"</span> <span class="s">"recipe"</span>) (element-with-id <span class="s">"soup"</span>)) ==&#62; <span class="n">#t</span>
+(match-element? '(<span class="s">"recipe"</span> <span class="s">"title"</span>) (element-with-id <span class="s">"soup"</span>)) ==&#62; <span class="n">#f</span></code></pre>
+<p class="para"><span id="groves-reduce-indexterm-2" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist-<wbr>reduce</code> is the general one: the
       recursion of <a class="xref" href="lists.html#lists-recursion">Section 5.4</a> as a procedure. It
       takes a node list, a procedure of two arguments and a start value.
       The procedure is called for each node in turn, with the result so far
@@ -403,24 +403,24 @@ dazzle:missing.dsl:4:11:E: no value for node property "gi"</pre>
       children a recipe has. Whenever you are about to write a recursion
       over a node list that boils it down to one value, this is it
       already.</p>
-<p class="para"><span id="groves-reduce-indexterm-3" class="indexterm"></span><code class="literal">node-list-some?</code> and
-      <span id="groves-reduce-indexterm-4" class="indexterm"></span><code class="literal">node-list-every?</code> ask whether a predicate holds
+<p class="para"><span id="groves-reduce-indexterm-3" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist<span class="nb">-s</span>ome?</code> and
+      <span id="groves-reduce-indexterm-4" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist-<wbr>every?</code> ask whether a predicate holds
       for at least one node and for all of them.
-      <code class="literal">node-list-filter</code> keeps the nodes for which it
-      holds, and <span id="groves-reduce-indexterm-5" class="indexterm"></span><code class="literal">node-list-count</code> counts the nodes of a
+      <code class="literal">node<span class="nb">-l</span>ist-<wbr>filter</code> keeps the nodes for which it
+      holds, and <span id="groves-reduce-indexterm-5" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist-<wbr>count</code> counts the nodes of a
       list, each once.</p>
-<p class="para"><span id="groves-reduce-indexterm-6" class="indexterm"></span><code class="literal">node-list-map</code> is not
+<p class="para"><span id="groves-reduce-indexterm-6" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist<span class="nb">-m</span>ap</code> is not
       <code class="literal">map</code>. Its procedure must give a node list for each
       node, and the result is one node list of all of them, strung
       together. It answers questions of the form <span class="quote">“the recipes of all
       references”</span>: three references, three recipes, the pears
-      twice. <span id="groves-reduce-indexterm-7" class="indexterm"></span><code class="literal">node-list-union-map</code> does the same and
+      twice. <span id="groves-reduce-indexterm-7" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist-<wbr>union<span class="nb">-m</span>ap</code> does the same and
       removes the duplicates. To get a list of strings or numbers out of a
       node list, it is still <code class="literal">map</code> over
-      <code class="literal">node-list-&#62;list</code>.</p>
-<p class="para"><span id="groves-reduce-indexterm-8" class="indexterm"></span><code class="literal">match-element?</code> asks whether a node would be
+      <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-&#62;</span>list</code>.</p>
+<p class="para"><span id="groves-reduce-indexterm-8" class="indexterm"></span><code class="literal">match-<wbr>element?</code> asks whether a node would be
       matched by a pattern of the kind
-      <code class="literal">select-elements</code> takes: a name, or a list of names
+      <code class="literal">select-<wbr>elements</code> takes: a name, or a list of names
       with the element itself last
       (<a class="xref" href="tree.html#tree-search">Section 7.4</a>).</p>
 </section>
@@ -432,29 +432,29 @@ dazzle:missing.dsl:4:11:E: no value for node property "gi"</pre>
       declarations of the document type are others. The file
       <code class="filename">named.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (with-ids)
+<code class="language-dsssl">(<span class="k">define</span> (with-ids)
   (node-property 'elements (current-root)))
 
-(define (doctype)
+(<span class="k">define</span> (doctype)
   (node-property 'governing-doctype (current-root)))</code></pre>
 <pre class="programlisting">
-<code class="language-dsssl">(named-node-list? (with-ids))  ==&#62; #t
-(named-node-list? (children (current-node))) ==&#62; #f
-(node-list-length (with-ids))  ==&#62; 3
-(named-node-list-names (with-ids)) ==&#62; ("soup" "bread" "pears")
-(gi (named-node "bread" (with-ids))) ==&#62; "recipe"
-(node-list-empty? (named-node "cake" (with-ids))) ==&#62; #t
-(node-property 'name (doctype)) ==&#62; "cookbook"
+<code class="language-dsssl">(named-node-list? (with-ids))  ==&#62; <span class="n">#t</span>
+(named-node-list? (children (current-node))) ==&#62; <span class="n">#f</span>
+(node-list-length (with-ids))  ==&#62; <span class="n">3</span>
+(named-node-list-names (with-ids)) ==&#62; (<span class="s">"soup"</span> <span class="s">"bread"</span> <span class="s">"pears"</span>)
+(gi (named-node <span class="s">"bread"</span> (with-ids))) ==&#62; <span class="s">"recipe"</span>
+(node-list-empty? (named-node <span class="s">"cake"</span> (with-ids))) ==&#62; <span class="n">#t</span>
+(node-property 'name (doctype)) ==&#62; <span class="s">"cookbook"</span>
 (named-node-list-names (node-property 'element-types (doctype)))
-  ==&#62; ("title" "intro" "item" "steps" "em" "note" "cookbook" "recipe" "step" "ingredients" "see")</code></pre>
-<p class="para"><span id="groves-named-indexterm-2" class="indexterm"></span><span id="groves-named-indexterm-3" class="indexterm"></span><code class="literal">named-node-list-names</code> gives the names, and
-      <span id="groves-named-indexterm-4" class="indexterm"></span><code class="literal">named-node</code> the node of a name, or the empty node
+  ==&#62; (<span class="s">"title"</span> <span class="s">"intro"</span> <span class="s">"item"</span> <span class="s">"steps"</span> <span class="s">"em"</span> <span class="s">"note"</span> <span class="s">"cookbook"</span> <span class="s">"recipe"</span> <span class="s">"step"</span> <span class="s">"ingredients"</span> <span class="s">"see"</span>)</code></pre>
+<p class="para"><span id="groves-named-indexterm-2" class="indexterm"></span><span id="groves-named-indexterm-3" class="indexterm"></span><code class="literal">named-<wbr>node-<wbr>list-<wbr>names</code> gives the names, and
+      <span id="groves-named-indexterm-4" class="indexterm"></span><code class="literal">named<span class="nb">-n</span>ode</code> the node of a name, or the empty node
       list. The first is how a stylesheet gets all IDs of a document
       without a search; the second is what
-      <code class="literal">element-with-id</code> does.</p>
+      <code class="literal">element-<wbr>with<span class="nb">-i</span>d</code> does.</p>
 <p class="para">The document type is a node as well. The property
-      <code class="literal">governing-doctype</code> of the root gives it, and its
-      property <code class="literal">element-types</code> is the named node list of
+      <code class="literal">governing-<wbr>doctype</code> of the root gives it, and its
+      property <code class="literal">element-<wbr>types</code> is the named node list of
       the declared elements. Their order is the engine's, not that of the
       declarations.</p>
 </section>
@@ -466,25 +466,25 @@ dazzle:missing.dsl:4:11:E: no value for node property "gi"</pre>
       <code class="filename">album.xml</code> does that, and has an entity for a
       piece of text besides:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;!DOCTYPE album [
-  &#60;!ELEMENT album   (title, picture+)&#62;
-  &#60;!ELEMENT title   (#PCDATA)&#62;
-  &#60;!ELEMENT picture (#PCDATA)&#62;
-  &#60;!ATTLIST picture
-            file    ENTITY  #REQUIRED&#62;
-  &#60;!NOTATION png PUBLIC "-//Example//NOTATION Portable Network Graphics//EN"
-                 "image/png"&#62;
-  &#60;!NOTATION jpeg SYSTEM "image/jpeg"&#62;
-  &#60;!ENTITY soup  SYSTEM "pictures/soup.png" NDATA png&#62;
-  &#60;!ENTITY bread SYSTEM "pictures/bread.jpg" NDATA jpeg&#62;
-  &#60;!ENTITY maker "The Kitchen Press"&#62;
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> album [
+  <span class="d">&#60;!ELEMENT</span> album   (title, picture+)&#62;
+  <span class="d">&#60;!ELEMENT</span> title   (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> picture (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ATTLIST</span> picture
+            file    ENTITY  <span class="k">#REQUIRED</span>&#62;
+  <span class="d">&#60;!NOTATION</span> png PUBLIC <span class="s">"-//Example//NOTATION Portable Network Graphics//EN"</span>
+                 <span class="s">"image/png"</span>&#62;
+  <span class="d">&#60;!NOTATION</span> jpeg SYSTEM <span class="s">"image/jpeg"</span>&#62;
+  <span class="d">&#60;!ENTITY</span> soup  SYSTEM <span class="s">"pictures/soup.png"</span> NDATA png&#62;
+  <span class="d">&#60;!ENTITY</span> bread SYSTEM <span class="s">"pictures/bread.jpg"</span> NDATA jpeg&#62;
+  <span class="d">&#60;!ENTITY</span> maker <span class="s">"The Kitchen Press"</span>&#62;
 ]&#62;
-&#60;album&#62;
-  &#60;title&#62;Pictures by &#38;maker;&#60;/title&#62;
-  &#60;picture file="soup"&#62;The soup, served.&#60;/picture&#62;
-  &#60;picture file="bread"&#62;The bread in the pan.&#60;/picture&#62;
-&#60;/album&#62;</code></pre>
+&#60;<span class="t">album</span>&#62;
+  &#60;<span class="t">title</span>&#62;Pictures by <span class="e">&#38;maker;</span>&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">picture</span> <span class="a">file</span>=<span class="s">"soup"</span>&#62;The soup, served.&#60;/<span class="t">picture</span>&#62;
+  &#60;<span class="t">picture</span> <span class="a">file</span>=<span class="s">"bread"</span>&#62;The bread in the pan.&#60;/<span class="t">picture</span>&#62;
+&#60;/<span class="t">album</span>&#62;</code></pre>
 <p class="para">The attribute <code class="literal">file</code> is of the type
       <code class="literal">ENTITY</code>: its value is the name of an entity. A
       stylesheet gets from that name to the file with a group of
@@ -492,48 +492,48 @@ dazzle:missing.dsl:4:11:E: no value for node property "gi"</pre>
       workbench of <code class="filename">entities.dsl</code> has a rule for
       <code class="literal">album</code> and these definitions:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (picture n)
+<code class="language-dsssl">(<span class="k">define</span> (picture n)
   (node-list-ref (children (current-node)) n))
 
-(define (doctype)
+(<span class="k">define</span> (doctype)
   (node-property 'governing-doctype (current-root)))</code></pre>
 <pre class="programlisting">
 <code class="language-dsssl">(data (node-list-first (children (current-node))))
-  ==&#62; "Pictures by The Kitchen Press"
-(attribute-string "file" (picture 1)) ==&#62; "soup"
-(entity-system-id (attribute-string "file" (picture 1)))
-  ==&#62; "pictures/soup.png"
-(entity-notation (attribute-string "file" (picture 1))) ==&#62; "png"
-(entity-type "soup")           ==&#62; ndata
-(entity-public-id "soup")      ==&#62; #f
-(entity-type "maker")          ==&#62; text
-(entity-text "maker")          ==&#62; "The Kitchen Press"
-(entity-system-id "cake")      ==&#62; #f
-(notation-system-id "png")     ==&#62; "image/png"
-(notation-public-id "png")
-  ==&#62; "-//Example//NOTATION Portable Network Graphics//EN"
-(notation-public-id "jpeg")    ==&#62; #f
+  ==&#62; <span class="s">"Pictures by The Kitchen Press"</span>
+(attribute-string <span class="s">"file"</span> (picture <span class="n">1</span>)) ==&#62; <span class="s">"soup"</span>
+(entity-system-id (attribute-string <span class="s">"file"</span> (picture <span class="n">1</span>)))
+  ==&#62; <span class="s">"pictures/soup.png"</span>
+(entity-notation (attribute-string <span class="s">"file"</span> (picture <span class="n">1</span>))) ==&#62; <span class="s">"png"</span>
+(entity-type <span class="s">"soup"</span>)           ==&#62; ndata
+(entity-public-id <span class="s">"soup"</span>)      ==&#62; <span class="n">#f</span>
+(entity-type <span class="s">"maker"</span>)          ==&#62; text
+(entity-text <span class="s">"maker"</span>)          ==&#62; <span class="s">"The Kitchen Press"</span>
+(entity-system-id <span class="s">"cake"</span>)      ==&#62; <span class="n">#f</span>
+(notation-system-id <span class="s">"png"</span>)     ==&#62; <span class="s">"image/png"</span>
+(notation-public-id <span class="s">"png"</span>)
+  ==&#62; <span class="s">"-//Example//NOTATION Portable Network Graphics//EN"</span>
+(notation-public-id <span class="s">"jpeg"</span>)    ==&#62; <span class="n">#f</span>
 (named-node-list-names (node-property 'notations (doctype)))
-  ==&#62; ("png" "jpeg")
+  ==&#62; (<span class="s">"png"</span> <span class="s">"jpeg"</span>)
 (named-node-list-names (node-property 'general-entities (doctype)))
-  ==&#62; ("lt" "apos" "soup" "quot" "gt" "bread" "amp" "maker")</code></pre>
+  ==&#62; (<span class="s">"lt"</span> <span class="s">"apos"</span> <span class="s">"soup"</span> <span class="s">"quot"</span> <span class="s">"gt"</span> <span class="s">"bread"</span> <span class="s">"amp"</span> <span class="s">"maker"</span>)</code></pre>
 <p class="para">The first line shows what became of the text entity: nothing is
       left of it in the tree. The parser replaced the reference
       <code class="literal">&#38;maker;</code> by its text, and the title has the
       characters. The entity is still known by its name:
-      <span id="groves-entities-indexterm-2" class="indexterm"></span><code class="literal">entity-type</code> says <code class="literal">text</code>, and
-      <span id="groves-entities-indexterm-3" class="indexterm"></span><code class="literal">entity-text</code> gives the replacement.</p>
-<p class="para"><span id="groves-entities-indexterm-4" class="indexterm"></span>For the pictures, <span id="groves-entities-indexterm-5" class="indexterm"></span><code class="literal">entity-system-id</code> gives the
+      <span id="groves-entities-indexterm-2" class="indexterm"></span><code class="literal">entity<span class="nb">-t</span>ype</code> says <code class="literal">text</code>, and
+      <span id="groves-entities-indexterm-3" class="indexterm"></span><code class="literal">entity<span class="nb">-t</span>ext</code> gives the replacement.</p>
+<p class="para"><span id="groves-entities-indexterm-4" class="indexterm"></span>For the pictures, <span id="groves-entities-indexterm-5" class="indexterm"></span><code class="literal">entity-<wbr>system<span class="nb">-i</span>d</code> gives the
       file as the declaration wrote it and
-      <span id="groves-entities-indexterm-6" class="indexterm"></span><code class="literal">entity-notation</code> the name of the notation; the type
+      <span id="groves-entities-indexterm-6" class="indexterm"></span><code class="literal">entity-<wbr>notation</code> the name of the notation; the type
       is <code class="literal">ndata</code>, data that is not SGML.
-      <span id="groves-entities-indexterm-7" class="indexterm"></span><code class="literal">notation-system-id</code> and
-      <span id="groves-entities-indexterm-8" class="indexterm"></span><code class="literal">notation-public-id</code> give what the notation's
+      <span id="groves-entities-indexterm-7" class="indexterm"></span><code class="literal">notation-<wbr>system<span class="nb">-i</span>d</code> and
+      <span id="groves-entities-indexterm-8" class="indexterm"></span><code class="literal">notation-<wbr>public<span class="nb">-i</span>d</code> give what the notation's
       declaration says. All of them answer <code class="literal">#f</code> where
       there is nothing: an entity that is not declared, an identifier that
       was not given. With the system identifier of the entity, a rule for
       <code class="literal">picture</code> can make an
-      <code class="literal">external-graphic</code> flow object
+      <code class="literal">external-<wbr>graphic</code> flow object
       (<a class="xref" href="graphics.html">Chapter 22, “Graphics and Mathematics”</a>), and with the notation it can decide
       whether the engine can set a file of that kind at all.</p>
 <p class="para">The last two lines read the same declarations as named node
@@ -544,34 +544,34 @@ dazzle:missing.dsl:4:11:E: no value for node property "gi"</pre>
 <section id="groves-second" class="section">
 <h2 class="title"><span class="label">14.8. </span>A second document</h2>
 <p class="para"><span id="groves-second-indexterm-1" class="indexterm"></span>A stylesheet is not confined to the document it was started on.
-      <span id="groves-second-indexterm-2" class="indexterm"></span><code class="literal">sgml-parse</code> takes the name of a file, parses it,
+      <span id="groves-second-indexterm-2" class="indexterm"></span><code class="literal">sgml<span class="nb">-p</span>arse</code> takes the name of a file, parses it,
       and gives the root of its grove:</p>
 <pre class="programlisting">
 <code class="language-dsssl">(sgml-parse <var class="replaceable">file</var>)</code></pre>
 <p class="para">Everything of this chapter and of <a class="xref" href="tree.html">Chapter 7, “The Document as a Tree”</a> then
       works on that grove as on the first. The examples have a second
-      document, <code class="filename">stock/pantry.xml</code>, which says what is
+      document, <code class="filename">stock/<wbr>pantry.xml</code>, which says what is
       in the house:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;!DOCTYPE pantry [
-  &#60;!ELEMENT pantry (have+)&#62;
-  &#60;!ELEMENT have   (#PCDATA)&#62;
-  &#60;!ATTLIST have
-            amount  CDATA  #IMPLIED
-            unit    CDATA  #IMPLIED&#62;
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> pantry [
+  <span class="d">&#60;!ELEMENT</span> pantry (have+)&#62;
+  <span class="d">&#60;!ELEMENT</span> have   (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ATTLIST</span> have
+            amount  CDATA  <span class="k">#IMPLIED</span>
+            unit    CDATA  <span class="k">#IMPLIED</span>&#62;
 ]&#62;
-&#60;pantry&#62;
-  &#60;have amount="2" unit="kg"&#62;flour&#60;/have&#62;
-  &#60;have&#62;salt&#60;/have&#62;
-  &#60;have amount="1" unit="kg"&#62;sugar&#60;/have&#62;
-  &#60;have amount="3"&#62;onions&#60;/have&#62;
-&#60;/pantry&#62;</code></pre>
+&#60;<span class="t">pantry</span>&#62;
+  &#60;<span class="t">have</span> <span class="a">amount</span>=<span class="s">"2"</span> <span class="a">unit</span>=<span class="s">"kg"</span>&#62;flour&#60;/<span class="t">have</span>&#62;
+  &#60;<span class="t">have</span>&#62;salt&#60;/<span class="t">have</span>&#62;
+  &#60;<span class="t">have</span> <span class="a">amount</span>=<span class="s">"1"</span> <span class="a">unit</span>=<span class="s">"kg"</span>&#62;sugar&#60;/<span class="t">have</span>&#62;
+  &#60;<span class="t">have</span> <span class="a">amount</span>=<span class="s">"3"</span>&#62;onions&#60;/<span class="t">have</span>&#62;
+&#60;/<span class="t">pantry</span>&#62;</code></pre>
 <p class="para"><span id="groves-second-indexterm-3" class="indexterm"></span>There is one difficulty, and it is the one of
       <a class="xref" href="first-run.html#first-run-setup">Section 1.2</a>: the parser has to be told that the
       file is XML. On the command line that is done by naming
       <code class="filename">xml.dcl</code> before the document.
-      <code class="literal">sgml-parse</code> takes the name of one file and has no
+      <code class="literal">sgml<span class="nb">-p</span>arse</code> takes the name of one file and has no
       place for a declaration. The parser, however, looks for a file named
       <code class="filename">catalog</code> in the directory of every document it
       opens, and a catalog can name the SGML declaration for the documents
@@ -585,39 +585,39 @@ dazzle:missing.dsl:4:11:E: no value for node property "gi"</pre>
       <code class="filename">second.dsl</code>, with its rule for
       <code class="literal">cookbook</code> again, defines</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (names nodes)
+<code class="language-dsssl">(<span class="k">define</span> (names nodes)
   (map gi (node-list-&#62;list nodes)))
 
-(define (pantry)
-  (node-property 'document-element (sgml-parse "stock/pantry.xml")))
+(<span class="k">define</span> (pantry)
+  (node-property 'document-element (sgml-parse <span class="s">"stock/pantry.xml"</span>)))
 
-(define (stocked)
+(<span class="k">define</span> (stocked)
   (map data (node-list-&#62;list (children (pantry)))))
 
-(define (items)
-  (select-elements (descendants (current-node)) "item"))
+(<span class="k">define</span> (items)
+  (select-elements (descendants (current-node)) <span class="s">"item"</span>))
 
-(define (to-buy)
+(<span class="k">define</span> (to-buy)
   (node-list-filter
-    (lambda (item) (not (member (data item) (stocked))))
+    (<span class="k">lambda</span> (item) (not (member (data item) (stocked))))
     (items)))</code></pre>
 <pre class="programlisting">
-<code class="language-dsssl">(gi (pantry))                  ==&#62; "pantry"
-(names (children (pantry)))    ==&#62; ("have" "have" "have" "have")
-(stocked)                      ==&#62; ("flour" "salt" "sugar" "onions")
-(attribute-string "amount" (node-list-first (children (pantry))))
-  ==&#62; "2"
-(node-list=? (pantry) (pantry)) ==&#62; #t
-(node-list=? (node-property 'grove-root (pantry)) (current-root)) ==&#62; #f
-(node-list-length (items))     ==&#62; 10
+<code class="language-dsssl">(gi (pantry))                  ==&#62; <span class="s">"pantry"</span>
+(names (children (pantry)))    ==&#62; (<span class="s">"have"</span> <span class="s">"have"</span> <span class="s">"have"</span> <span class="s">"have"</span>)
+(stocked)                      ==&#62; (<span class="s">"flour"</span> <span class="s">"salt"</span> <span class="s">"sugar"</span> <span class="s">"onions"</span>)
+(attribute-string <span class="s">"amount"</span> (node-list-first (children (pantry))))
+  ==&#62; <span class="s">"2"</span>
+(node-list=? (pantry) (pantry)) ==&#62; <span class="n">#t</span>
+(node-list=? (node-property 'grove-root (pantry)) (current-root)) ==&#62; <span class="n">#f</span>
+(node-list-length (items))     ==&#62; <span class="n">10</span>
 (map data (node-list-&#62;list (to-buy)))
-  ==&#62; ("tomatoes" "vegetable stock" "water" "pears" "water")</code></pre>
+  ==&#62; (<span class="s">"tomatoes"</span> <span class="s">"vegetable stock"</span> <span class="s">"water"</span> <span class="s">"pears"</span> <span class="s">"water"</span>)</code></pre>
 <p class="para"><code class="literal">pantry</code> goes from the root of the second grove
       to its document element. The second document is parsed once, however
-      often <code class="literal">sgml-parse</code> is called with its name: the two
+      often <code class="literal">sgml<span class="nb">-p</span>arse</code> is called with its name: the two
       calls in the fifth line give the same node. The sixth line shows that
       there really are two groves, each with a root of its own.
-      <code class="literal">current-root</code>, <code class="literal">element-with-id</code>
+      <code class="literal">current<span class="nb">-r</span>oot</code>, <code class="literal">element-<wbr>with<span class="nb">-i</span>d</code>
       without a node and the other procedures that speak of <span class="quote">“the
       document”</span> mean the grove of the current node.</p>
 <p class="para">The last line uses both groves: of the ten ingredients of the
@@ -626,22 +626,22 @@ dazzle:missing.dsl:4:11:E: no value for node property "gi"</pre>
       with the transformation backend
       (<a class="xref" href="first-transformation.html#first-transformation-text">Section 13.3</a>):</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (pantry)
-  (node-property 'document-element (sgml-parse "stock/pantry.xml")))
+<code class="language-dsssl">(<span class="k">define</span> (pantry)
+  (node-property 'document-element (sgml-parse <span class="s">"stock/pantry.xml"</span>)))
 
-(define (stocked? name)
-  (node-list-some? (lambda (have) (equal? (data have) name))
+(<span class="k">define</span> (stocked? name)
+  (node-list-some? (<span class="k">lambda</span> (have) (equal? (data have) name))
                    (children (pantry))))
 
-(element cookbook
+(<span class="k">element</span> cookbook
   (process-node-list
-    (select-elements (descendants (current-node)) "item")))
+    (select-elements (descendants (current-node)) <span class="s">"item"</span>)))
 
-(element item
-  (if (stocked? (data (current-node)))
+(<span class="k">element</span> item
+  (<span class="k">if</span> (stocked? (data (current-node)))
       (empty-sosofo)
       (line (data (current-node))
-            " (for " (id (ancestor "recipe")) ")")))</code></pre>
+            <span class="s">" (for "</span> (<span class="k">id</span> (ancestor <span class="s">"recipe"</span>)) <span class="s">")"</span>)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d shopping.dsl xml.dcl cookbook.xml</kbd>
 tomatoes (for soup)
@@ -650,7 +650,7 @@ water (for bread)
 pears (for pears)
 water (for pears)</pre>
 <p class="para">A file that cannot be opened is reported, and
-      <code class="literal">sgml-parse</code> then gives a root without a document
+      <code class="literal">sgml<span class="nb">-p</span>arse</code> then gives a root without a document
       element. Messages about the second document carry its file name, like
       those about the first.</p>
 </section>
@@ -669,54 +669,54 @@ water (for pears)</pre>
 </tr>
 </thead>
 <tbody class="tbody">
-<tr class="row"><td class="entry"><code class="literal">node-property</code>,
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-p</span>roperty</code>,
               <code class="literal">children</code>, <code class="literal">parent</code>,
               <code class="literal">ancestor</code>, <code class="literal">descendants</code>,
               <code class="literal">attributes</code>, <code class="literal">preced</code>,
               <code class="literal">follow</code></td>
-<td class="entry"><code class="literal">current-root</code>,
+<td class="entry"><code class="literal">current<span class="nb">-r</span>oot</code>,
               <code class="literal">ancestors</code>, <code class="literal">subtree</code>,
               <code class="literal">ipreced</code>, <code class="literal">ifollow</code>,
               <code class="literal">rsiblings</code>,
               <code class="literal">attribute</code></td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list</code>,
-              <code class="literal">node-list-first</code>,
-              <code class="literal">node-list-rest</code>,
-              <code class="literal">node-list-ref</code>,
-              <code class="literal">node-list-length</code>,
-              <code class="literal">node-list-empty?</code>,
-              <code class="literal">node-list-reverse</code>,
-              <code class="literal">node-list=?</code></td>
-<td class="entry"><code class="literal">node-list-&#62;list</code>,
-              <code class="literal">node-list-last</code>,
-              <code class="literal">node-list-head</code>,
-              <code class="literal">node-list-tail</code>,
-              <code class="literal">node-list-sublist</code>,
-              <span id="groves-cost-indexterm-3" class="indexterm"></span><code class="literal">node-list-count</code>,
-              <code class="literal">node-list-contains?</code></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist</code>,
+              <code class="literal">node<span class="nb">-l</span>ist-<wbr>first</code>,
+              <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-r</span>est</code>,
+              <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-r</span>ef</code>,
+              <code class="literal">node<span class="nb">-l</span>ist-<wbr>length</code>,
+              <code class="literal">node<span class="nb">-l</span>ist-<wbr>empty?</code>,
+              <code class="literal">node<span class="nb">-l</span>ist-<wbr>reverse</code>,
+              <code class="literal">node<span class="nb">-l</span>ist=?</code></td>
+<td class="entry"><code class="literal">node<span class="nb">-l</span>ist<span class="nb">-&#62;</span>list</code>,
+              <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-l</span>ast</code>,
+              <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-h</span>ead</code>,
+              <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-t</span>ail</code>,
+              <code class="literal">node<span class="nb">-l</span>ist-<wbr>sublist</code>,
+              <span id="groves-cost-indexterm-3" class="indexterm"></span><code class="literal">node<span class="nb">-l</span>ist-<wbr>count</code>,
+              <code class="literal">node<span class="nb">-l</span>ist-<wbr>contains?</code></td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-map</code>,
-              <code class="literal">select-elements</code>,
-              <code class="literal">select-by-class</code>,
-              <code class="literal">match-element?</code></td>
-<td class="entry"><code class="literal">node-list-reduce</code>,
-              <code class="literal">node-list-filter</code>,
-              <code class="literal">node-list-some?</code>,
-              <code class="literal">node-list-every?</code>,
-              <code class="literal">node-list-union-map</code></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist<span class="nb">-m</span>ap</code>,
+              <code class="literal">select-<wbr>elements</code>,
+              <code class="literal">select-<wbr>by-<wbr>class</code>,
+              <code class="literal">match-<wbr>element?</code></td>
+<td class="entry"><code class="literal">node<span class="nb">-l</span>ist-<wbr>reduce</code>,
+              <code class="literal">node<span class="nb">-l</span>ist-<wbr>filter</code>,
+              <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-s</span>ome?</code>,
+              <code class="literal">node<span class="nb">-l</span>ist-<wbr>every?</code>,
+              <code class="literal">node<span class="nb">-l</span>ist-<wbr>union<span class="nb">-m</span>ap</code></td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">element-with-id</code>,
-              <code class="literal">named-node</code>,
-              <code class="literal">named-node-list-names</code>,
-              <code class="literal">sgml-parse</code>, the procedures for entities
+<tr class="row"><td class="entry"><code class="literal">element-<wbr>with<span class="nb">-i</span>d</code>,
+              <code class="literal">named<span class="nb">-n</span>ode</code>,
+              <code class="literal">named-<wbr>node-<wbr>list-<wbr>names</code>,
+              <code class="literal">sgml<span class="nb">-p</span>arse</code>, the procedures for entities
               and notations</td>
-<td class="entry"><code class="literal">node-list-remove-duplicates</code>,
-              <code class="literal">node-list-union</code>,
-              <code class="literal">node-list-intersection</code>,
-              <code class="literal">node-list-difference</code>,
-              <code class="literal">sort-in-tree-order</code>,
-              <code class="literal">tree-before?</code></td>
+<td class="entry"><code class="literal">node<span class="nb">-l</span>ist-<wbr>remove-<wbr>duplicates</code>,
+              <code class="literal">node<span class="nb">-l</span>ist-<wbr>union</code>,
+              <code class="literal">node<span class="nb">-l</span>ist-<wbr>intersection</code>,
+              <code class="literal">node<span class="nb">-l</span>ist-<wbr>difference</code>,
+              <code class="literal">sort<span class="nb">-i</span>n-<wbr>tree-<wbr>order</code>,
+              <code class="literal">tree<span class="nb">-b</span>efore?</code></td>
 </tr>
 </tbody>
 </table>
@@ -725,19 +725,19 @@ water (for pears)</pre>
 <p class="para"><span id="groves-cost-indexterm-4" class="indexterm"></span>For a document of the size of the cookbook the difference does
       not matter. For a document with thousands of elements it can. The
       procedures that go through a list once
-      (<code class="literal">node-list-reduce</code>,
-      <code class="literal">node-list-filter</code>,
-      <code class="literal">node-list-&#62;list</code>) cost about what a primitive
+      (<code class="literal">node<span class="nb">-l</span>ist-<wbr>reduce</code>,
+      <code class="literal">node<span class="nb">-l</span>ist-<wbr>filter</code>,
+      <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-&#62;</span>list</code>) cost about what a primitive
       costs. Those that compare every node with every other do not. On a
       list of 3000 elements, on the machine this was written on,
-      <code class="literal">node-list-length</code> and
-      <code class="literal">node-list-filter</code> took no time that could be
-      measured; <code class="literal">node-list-count</code> and
-      <code class="literal">node-list-remove-duplicates</code> took half a second,
-      and <code class="literal">node-list-union</code> of the list with itself more
+      <code class="literal">node<span class="nb">-l</span>ist-<wbr>length</code> and
+      <code class="literal">node<span class="nb">-l</span>ist-<wbr>filter</code> took no time that could be
+      measured; <code class="literal">node<span class="nb">-l</span>ist-<wbr>count</code> and
+      <code class="literal">node<span class="nb">-l</span>ist-<wbr>remove-<wbr>duplicates</code> took half a second,
+      and <code class="literal">node<span class="nb">-l</span>ist-<wbr>union</code> of the list with itself more
       than a second. Twice the nodes is four times that.</p>
 <p class="para">The practical rules are few. Count with
-      <code class="literal">node-list-length</code> where the list cannot have
+      <code class="literal">node<span class="nb">-l</span>ist-<wbr>length</code> where the list cannot have
       duplicates, which is true of everything that comes straight from the
       tree. Use the set operations on short lists, or once, not inside a
       procedure that is called for every element. And where a stylesheet
@@ -756,7 +756,7 @@ water (for pears)</pre>
 <div class="orderedlist">
 <ol type="1">
 <li class="listitem"><p class="para">Count the steps of the whole book with
-          <code class="literal">node-list-reduce</code>, adding up the number of
+          <code class="literal">node<span class="nb">-l</span>ist-<wbr>reduce</code>, adding up the number of
           steps of each recipe.</p>
 </li>
 <li class="listitem"><p class="para">Which recipes are referred to by a
@@ -777,36 +777,36 @@ water (for pears)</pre>
 <section id="groves-solutions" class="section">
 <h2 class="title"><span class="label">14.11. </span>Solutions</h2>
 <pre class="programlisting">
-<code class="language-dsssl">(define (ids nodes)
-  (map id (node-list-&#62;list nodes)))
+<code class="language-dsssl">(<span class="k">define</span> (ids nodes)
+  (map <span class="k">id</span> (node-list-&#62;list nodes)))
 
-(define (all name)
+(<span class="k">define</span> (all name)
   (select-elements (descendants (current-node)) name))
 
-(define (recipes) (all "recipe"))
+(<span class="k">define</span> (recipes) (all <span class="s">"recipe"</span>))
 
-(define (steps-in recipe)
-  (node-list-length (select-elements (descendants recipe) "step")))
+(<span class="k">define</span> (steps-in recipe)
+  (node-list-length (select-elements (descendants recipe) <span class="s">"step"</span>)))
 
-(define (refers-to see)
-  (element-with-id (attribute-string "ref" see)))
+(<span class="k">define</span> (refers-to see)
+  (element-with-id (attribute-string <span class="s">"ref"</span> see)))
 
-(define (referred)
-  (node-list-union-map refers-to (all "see")))</code></pre>
+(<span class="k">define</span> (referred)
+  (node-list-union-map refers-to (all <span class="s">"see"</span>)))</code></pre>
 <pre class="programlisting">
 <code class="language-dsssl">(node-list-reduce (recipes)
-                  (lambda (sum recipe) (+ sum (steps-in recipe)))
-                  0)
-  ==&#62; 7
-(ids (referred))               ==&#62; ("bread" "soup")
-(ids (node-list-difference (recipes) (referred))) ==&#62; ("pears")
-(map (lambda (a) (list (node-property 'name a) (data a)))
-     (node-list-&#62;list (attributes (element-with-id "pears"))))
-  ==&#62; (("id" "pears") ("serves" "2") ("course" "dessert"))
-(node-list-every? (lambda (see)
+                  (<span class="k">lambda</span> (sum recipe) (+ sum (steps-in recipe)))
+                  <span class="n">0</span>)
+  ==&#62; <span class="n">7</span>
+(ids (referred))               ==&#62; (<span class="s">"bread"</span> <span class="s">"soup"</span>)
+(ids (node-list-difference (recipes) (referred))) ==&#62; (<span class="s">"pears"</span>)
+(map (<span class="k">lambda</span> (a) (list (node-property 'name a) (data a)))
+     (node-list-&#62;list (attributes (element-with-id <span class="s">"pears"</span>))))
+  ==&#62; ((<span class="s">"id"</span> <span class="s">"pears"</span>) (<span class="s">"serves"</span> <span class="s">"2"</span>) (<span class="s">"course"</span> <span class="s">"dessert"</span>))
+(node-list-every? (<span class="k">lambda</span> (see)
                     (not (node-list-empty? (refers-to see))))
-                  (all "see"))
-  ==&#62; #t</code></pre>
+                  (all <span class="s">"see"</span>))
+  ==&#62; <span class="n">#t</span></code></pre>
 <p class="para">The second and third show the set operations at their proper
       size: a handful of nodes. The fifth is a check the parser has made
       already, since <code class="literal">ref</code> is declared as an
@@ -816,7 +816,7 @@ water (for pears)</pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="typesetting.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part II. Typesetting</span></a><a rel="next" class="next" href="processing.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 15. Rules and the Processing Model</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="typesetting.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part II. Typesetting</span></a><a rel="next" class="next" href="processing.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 15. Rules and the Processing Model</span></a></nav>
 </footer>
 </body>
 </html>

@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="transformation.html">Part III. Transformation and Code Generation</a></li><li><span aria-current="page">Chapter 29. Writing Files</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="transform-backend.html" title="Chapter 28. The Transformation Backend"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="models.html" title="Chapter 30. Models in XML"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="transform-backend.html" title="Chapter 28. The Transformation Backend"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="models.html" title="Chapter 30. Models in XML"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="files" class="chapter">
@@ -33,11 +33,12 @@
 <li class="section"><a href="files.html#files-entity"><span class="label">29.2. </span>One file, and what is not in it</a></li>
 <li class="section"><a href="files.html#files-names"><span class="label">29.3. </span>Names from the model</a></li>
 <li class="section"><a href="files.html#files-directory"><span class="label">29.4. </span>Directories</a></li>
-<li class="section"><a href="files.html#files-stale"><span class="label">29.5. </span>Files that are no longer generated</a></li>
-<li class="section"><a href="files.html#files-apart"><span class="label">29.6. </span>Generated code and code written by hand</a></li>
-<li class="section"><a href="files.html#files-bytes"><span class="label">29.7. </span>Line ends and encoding</a></li>
-<li class="section"><a href="files.html#files-exercises"><span class="label">29.8. </span>Exercises</a></li>
-<li class="section"><a href="files.html#files-solutions"><span class="label">29.9. </span>Solutions</a></li>
+<li class="section"><a href="files.html#files-beside"><span class="label">29.5. </span>A file beside the output</a></li>
+<li class="section"><a href="files.html#files-stale"><span class="label">29.6. </span>Files that are no longer generated</a></li>
+<li class="section"><a href="files.html#files-apart"><span class="label">29.7. </span>Generated code and code written by hand</a></li>
+<li class="section"><a href="files.html#files-bytes"><span class="label">29.8. </span>Line ends and encoding</a></li>
+<li class="section"><a href="files.html#files-exercises"><span class="label">29.9. </span>Exercises</a></li>
+<li class="section"><a href="files.html#files-solutions"><span class="label">29.10. </span>Solutions</a></li>
 </ol>
 </nav>
 <p class="para">A generator is judged by the files it leaves behind: which ones,
@@ -62,112 +63,112 @@
       <code class="literal">enum</code> and <code class="literal">record</code> elements with
       names, in a record its <code class="literal">field</code>s.</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;!DOCTYPE schema [
-  &#60;!ELEMENT schema (doc?, (enum | record)+)&#62;
-  &#60;!ATTLIST schema
-            name     NMTOKEN                        #REQUIRED&#62;
-  &#60;!ELEMENT doc    (#PCDATA)&#62;
-  &#60;!ELEMENT enum   (doc?, value+)&#62;
-  &#60;!ATTLIST enum
-            name     ID                             #REQUIRED&#62;
-  &#60;!ELEMENT value  (doc?)&#62;
-  &#60;!ATTLIST value
-            name     NMTOKEN                        #REQUIRED&#62;
-  &#60;!ELEMENT record (doc?, field+)&#62;
-  &#60;!ATTLIST record
-            name     ID                             #REQUIRED&#62;
-  &#60;!ELEMENT field  (doc?)&#62;
-  &#60;!ATTLIST field
-            name     NMTOKEN                        #REQUIRED
-            type     (text|integer|date|enum|ref)   "text"
-            of       IDREF                          #IMPLIED
-            required (yes|no)                       "no"
-            default  CDATA                          #IMPLIED&#62;
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> schema [
+  <span class="d">&#60;!ELEMENT</span> schema (doc?, (enum | record)+)&#62;
+  <span class="d">&#60;!ATTLIST</span> schema
+            name     NMTOKEN                        <span class="k">#REQUIRED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> doc    (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> enum   (doc?, value+)&#62;
+  <span class="d">&#60;!ATTLIST</span> enum
+            name     ID                             <span class="k">#REQUIRED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> value  (doc?)&#62;
+  <span class="d">&#60;!ATTLIST</span> value
+            name     NMTOKEN                        <span class="k">#REQUIRED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> record (doc?, field+)&#62;
+  <span class="d">&#60;!ATTLIST</span> record
+            name     ID                             <span class="k">#REQUIRED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> field  (doc?)&#62;
+  <span class="d">&#60;!ATTLIST</span> field
+            name     NMTOKEN                        <span class="k">#REQUIRED</span>
+            type     (text|integer|date|enum|ref)   <span class="s">"text"</span>
+            of       IDREF                          <span class="k">#IMPLIED</span>
+            required (yes|no)                       <span class="s">"no"</span>
+            default  CDATA                          <span class="k">#IMPLIED</span>&#62;
 ]&#62;
-&#60;schema name="shop"&#62;
-  &#60;doc&#62;The records of a small shop.&#60;/doc&#62;
+&#60;<span class="t">schema</span> <span class="a">name</span>=<span class="s">"shop"</span>&#62;
+  &#60;<span class="t">doc</span>&#62;The records of a small shop.&#60;/<span class="t">doc</span>&#62;
 
-  &#60;enum name="order_state"&#62;
-    &#60;doc&#62;How far an order has come.&#60;/doc&#62;
-    &#60;value name="open"/&#62;
-    &#60;value name="paid"/&#62;
-    &#60;value name="shipped"&#62;
-      &#60;doc&#62;Handed to the carrier.&#60;/doc&#62;
-    &#60;/value&#62;
-  &#60;/enum&#62;
+  &#60;<span class="t">enum</span> <span class="a">name</span>=<span class="s">"order_state"</span>&#62;
+    &#60;<span class="t">doc</span>&#62;How far an order has come.&#60;/<span class="t">doc</span>&#62;
+    &#60;<span class="t">value</span> <span class="a">name</span>=<span class="s">"open"</span>/&#62;
+    &#60;<span class="t">value</span> <span class="a">name</span>=<span class="s">"paid"</span>/&#62;
+    &#60;<span class="t">value</span> <span class="a">name</span>=<span class="s">"shipped"</span>&#62;
+      &#60;<span class="t">doc</span>&#62;Handed to the carrier.&#60;/<span class="t">doc</span>&#62;
+    &#60;/<span class="t">value</span>&#62;
+  &#60;/<span class="t">enum</span>&#62;
 
-  &#60;record name="customer"&#62;
-    &#60;doc&#62;Someone who buys.&#60;/doc&#62;
-    &#60;field name="full_name" required="yes"/&#62;
-    &#60;field name="email" required="yes"/&#62;
-    &#60;field name="greeting" default='Dear "valued" customer'&#62;
-      &#60;doc&#62;How a letter to the customer begins.&#60;/doc&#62;
-    &#60;/field&#62;
-  &#60;/record&#62;
+  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"customer"</span>&#62;
+    &#60;<span class="t">doc</span>&#62;Someone who buys.&#60;/<span class="t">doc</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"full_name"</span> <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"email"</span> <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"greeting"</span> <span class="a">default</span>=<span class="s">'Dear "valued" customer'</span>&#62;
+      &#60;<span class="t">doc</span>&#62;How a letter to the customer begins.&#60;/<span class="t">doc</span>&#62;
+    &#60;/<span class="t">field</span>&#62;
+  &#60;/<span class="t">record</span>&#62;
 
-  &#60;record name="purchase_order"&#62;
-    &#60;doc&#62;What a customer ordered on one day.&#60;/doc&#62;
-    &#60;field name="customer" type="ref" of="customer" required="yes"/&#62;
-    &#60;field name="state" type="enum" of="order_state" default="open"/&#62;
-    &#60;field name="placed_on" type="date" required="yes"/&#62;
-  &#60;/record&#62;
+  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"purchase_order"</span>&#62;
+    &#60;<span class="t">doc</span>&#62;What a customer ordered on one day.&#60;/<span class="t">doc</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"customer"</span> <span class="a">type</span>=<span class="s">"ref"</span> <span class="a">of</span>=<span class="s">"customer"</span> <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"state"</span> <span class="a">type</span>=<span class="s">"enum"</span> <span class="a">of</span>=<span class="s">"order_state"</span> <span class="a">default</span>=<span class="s">"open"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"placed_on"</span> <span class="a">type</span>=<span class="s">"date"</span> <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;
 
-  &#60;record name="order_line"&#62;
-    &#60;doc&#62;One article of an order.&#60;/doc&#62;
-    &#60;field name="purchase_order" type="ref" of="purchase_order"
-           required="yes"/&#62;
-    &#60;field name="article" required="yes"/&#62;
-    &#60;field name="quantity" type="integer" default="1"/&#62;
-    &#60;field name="unit_price_cents" type="integer" required="yes"/&#62;
-  &#60;/record&#62;
-&#60;/schema&#62;</code></pre>
+  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"order_line"</span>&#62;
+    &#60;<span class="t">doc</span>&#62;One article of an order.&#60;/<span class="t">doc</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"purchase_order"</span> <span class="a">type</span>=<span class="s">"ref"</span> <span class="a">of</span>=<span class="s">"purchase_order"</span>
+           <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"article"</span> <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"quantity"</span> <span class="a">type</span>=<span class="s">"integer"</span> <span class="a">default</span>=<span class="s">"1"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"unit_price_cents"</span> <span class="a">type</span>=<span class="s">"integer"</span> <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;
+&#60;/<span class="t">schema</span>&#62;</code></pre>
 <p class="para">Every stylesheet of this chapter begins with the same lines:
       the declarations of the three flow object classes it needs
       (<a class="xref" href="transform-backend.html#transform-backend-classes">Section 28.2</a>), the two procedures
       for text from <a class="xref" href="first-transformation.html#first-transformation-text">Section 13.3</a>, and two
       small procedures that ask the model.</p>
 <pre class="programlisting">
-<code class="language-dsssl">(declare-flow-object-class formatting-instruction
-  "UNREGISTERED::James Clark//Flow Object Class::formatting-instruction")
+<code class="language-dsssl">(<span class="k">declare-flow-object-class</span> formatting-instruction
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::formatting-instruction"</span>)
 
-(declare-flow-object-class entity
-  "UNREGISTERED::James Clark//Flow Object Class::entity")
+(<span class="k">declare-flow-object-class</span> entity
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::entity"</span>)
 
-(declare-flow-object-class directory
-  "UNREGISTERED::Dazzle//Flow Object Class::directory")
+(<span class="k">declare-flow-object-class</span> directory
+  <span class="s">"UNREGISTERED::Dazzle//Flow Object Class::directory"</span>)
 
-(define newline "
-")
+(<span class="k">define</span> newline <span class="s">"
+"</span>)
 
-(define (line #!rest strings)
-  (make formatting-instruction
-    data: (string-append (apply string-append strings) newline)))
+(<span class="k">define</span> (line <span class="n">#!rest</span> strings)
+  (<span class="k">make</span> formatting-instruction
+    <span class="a">data:</span> (string-append (apply string-append strings) newline)))
 
-(define (name-of node)
-  (attribute-string "name" node))
+(<span class="k">define</span> (name-of node)
+  (attribute-string <span class="s">"name"</span> node))
 
-(define (records)
-  (select-elements (children (current-node)) "record"))</code></pre>
+(<span class="k">define</span> (records)
+  (select-elements (children (current-node)) <span class="s">"record"</span>))</code></pre>
 </section>
 <section id="files-entity" class="section">
 <h2 class="title"><span class="label">29.2. </span>One file, and what is not in it</h2>
 <p class="para"><span id="files-entity-indexterm-1" class="indexterm"></span>The flow object <span id="files-entity-indexterm-2" class="indexterm"></span><code class="literal">entity</code> writes its content to
-      a file. Its one characteristic, <code class="literal">system-id:</code>, is
+      a file. Its one characteristic, <code class="literal">system<span class="nb">-i</span>d:</code>, is
       the name of the file, a string.<sup class="footnote-call"><a id="files-entity-footnote-1-call" href="files.html#files-entity-footnote-1" role="doc-noteref">1</a></sup> The stylesheet
       <code class="filename">one.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element schema
+<code class="language-dsssl">(<span class="k">element</span> schema
   (sosofo-append
-    (line "Reading the schema " (name-of (current-node)) ".")
-    (make entity
-      system-id: "records.txt"
-      (line "The records of " (name-of (current-node)) ":")
-      (process-matching-children "record"))
-    (line "Wrote records.txt.")))
+    (line <span class="s">"Reading the schema "</span> (name-of (current-node)) <span class="s">"."</span>)
+    (<span class="k">make</span> entity
+      <span class="a">system-id:</span> <span class="s">"records.txt"</span>
+      (line <span class="s">"The records of "</span> (name-of (current-node)) <span class="s">":"</span>)
+      (process-matching-children <span class="s">"record"</span>))
+    (line <span class="s">"Wrote records.txt."</span>)))
 
-(element record
-  (line "  " (name-of (current-node))))</code></pre>
+(<span class="k">element</span> record
+  (line <span class="s">"  "</span> (name-of (current-node))))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d one.dsl xml.dcl shop.xml</kbd>
 Reading the schema shop.
@@ -197,23 +198,23 @@ Wrote records.txt.</pre>
       <code class="filename">each.dsl</code> writes one file for each
       record:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element schema
-  (process-matching-children "record"))
+<code class="language-dsssl">(<span class="k">element</span> schema
+  (process-matching-children <span class="s">"record"</span>))
 
-(element record
-  (make entity
-    system-id: (string-append (name-of (current-node)) ".txt")
-    (line "Record " (name-of (current-node)))
-    (process-matching-children "field")))
+(<span class="k">element</span> record
+  (<span class="k">make</span> entity
+    <span class="a">system-id:</span> (string-append (name-of (current-node)) <span class="s">".txt"</span>)
+    (line <span class="s">"Record "</span> (name-of (current-node)))
+    (process-matching-children <span class="s">"field"</span>)))
 
-(element field
-  (line "  " (name-of (current-node)) ": " (attribute-string "type")))</code></pre>
+(<span class="k">element</span> field
+  (line <span class="s">"  "</span> (name-of (current-node)) <span class="s">": "</span> (attribute-string <span class="s">"type"</span>)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d each.dsl xml.dcl shop.xml</kbd></pre>
 <p class="para">The run prints nothing and leaves three files,
       <code class="filename">customer.txt</code>,
-      <code class="filename">purchase_order.txt</code> and
-      <code class="filename">order_line.txt</code>. The second:</p>
+      <code class="filename">purchase_<wbr>order.txt</code> and
+      <code class="filename">order_<wbr>line.txt</code>. The second:</p>
 <pre class="programlisting">
 <code>Record purchase_order
   customer: ref
@@ -233,34 +234,34 @@ $ <kbd class="userinput">dazzle -t sgml -d each.dsl xml.dcl shop.xml</kbd></pre>
       directory in that one. With the two flow objects, one rule lays out a
       whole tree. The stylesheet <code class="filename">tree.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (header-file record)
-  (string-append (name-of record) ".h"))
+<code class="language-dsssl">(<span class="k">define</span> (header-file record)
+  (string-append (name-of record) <span class="s">".h"</span>))
 
-(element schema
-  (make directory
-    path: "generated"
-    (make entity
-      system-id: "README.txt"
-      (line "Generated from the schema " (name-of (current-node)) ".")
-      (line "Do not edit anything in this directory."))
-    (make directory
-      path: "sql"
-      (make entity
-        system-id: (string-append (name-of (current-node)) ".sql")
-        (with-mode sql (process-node-list (records)))))
-    (make directory
-      path: "include"
-      (with-mode c (process-node-list (records))))))
+(<span class="k">element</span> schema
+  (<span class="k">make</span> directory
+    <span class="a">path:</span> <span class="s">"generated"</span>
+    (<span class="k">make</span> entity
+      <span class="a">system-id:</span> <span class="s">"README.txt"</span>
+      (line <span class="s">"Generated from the schema "</span> (name-of (current-node)) <span class="s">"."</span>)
+      (line <span class="s">"Do not edit anything in this directory."</span>))
+    (<span class="k">make</span> directory
+      <span class="a">path:</span> <span class="s">"sql"</span>
+      (<span class="k">make</span> entity
+        <span class="a">system-id:</span> (string-append (name-of (current-node)) <span class="s">".sql"</span>)
+        (<span class="k">with-mode</span> sql (process-node-list (records)))))
+    (<span class="k">make</span> directory
+      <span class="a">path:</span> <span class="s">"include"</span>
+      (<span class="k">with-mode</span> c (process-node-list (records))))))
 
-(mode sql
-  (element record
-    (line "-- table " (name-of (current-node)))))
+(<span class="k">mode</span> sql
+  (<span class="k">element</span> record
+    (line <span class="s">"-- table "</span> (name-of (current-node)))))
 
-(mode c
-  (element record
-    (make entity
-      system-id: (header-file (current-node))
-      (line "/* struct " (name-of (current-node)) " */"))))</code></pre>
+(<span class="k">mode</span> c
+  (<span class="k">element</span> record
+    (<span class="k">make</span> entity
+      <span class="a">system-id:</span> (header-file (current-node))
+      (line <span class="s">"/* struct "</span> (name-of (current-node)) <span class="s">" */"</span>))))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d tree.dsl xml.dcl shop.xml &#38;&#38; find generated -type f | sort</kbd>
 generated/README.txt
@@ -273,7 +274,7 @@ generated/sql/shop.sql</pre>
       from the records processed in two modes
       (<a class="xref" href="modes.html">Chapter 11, “Modes”</a>); in the mode <code class="literal">c</code> each
       record makes a file of its own, and it lands in
-      <code class="filename">generated/include</code> because that is the
+      <code class="filename">generated/<wbr>include</code> because that is the
       <code class="literal">directory</code> the processing was asked for
       in.</p>
 <p class="para">Two limits are worth knowing before they are met. A
@@ -282,16 +283,16 @@ generated/sql/shop.sql</pre>
       <code class="literal">entity</code> does not make directories at all. The
       stylesheet <code class="filename">missing.dsl</code> runs into both:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element schema
+<code class="language-dsssl">(<span class="k">element</span> schema
   (sosofo-append
-    (make entity
-      system-id: "reports/summary.txt"
-      (line "A summary of " (name-of (current-node)) "."))
-    (make directory
-      path: "build/reports"
-      (make entity
-        system-id: "summary.txt"
-        (line "A summary of " (name-of (current-node)) ".")))))</code></pre>
+    (<span class="k">make</span> entity
+      <span class="a">system-id:</span> <span class="s">"reports/summary.txt"</span>
+      (line <span class="s">"A summary of "</span> (name-of (current-node)) <span class="s">"."</span>))
+    (<span class="k">make</span> directory
+      <span class="a">path:</span> <span class="s">"build/reports"</span>
+      (<span class="k">make</span> entity
+        <span class="a">system-id:</span> <span class="s">"summary.txt"</span>
+        (line <span class="s">"A summary of "</span> (name-of (current-node)) <span class="s">"."</span>)))))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d missing.dsl xml.dcl shop.xml</kbd>
 dazzle:E: cannot open output file "reports/summary.txt" (No such file or directory)
@@ -312,11 +313,95 @@ A summary of shop.</pre>
       fine, though the engine does not complain. The file is written
       twice, and what stays is what was written last.</p>
 </section>
+<section id="files-beside" class="section">
+<h2 class="title"><span class="label">29.5. </span>A file beside the output</h2>
+<p class="para"><span id="files-beside-indexterm-1" class="indexterm"></span>Not every file of a result is text a stylesheet writes. A page
+      of HTML shows a picture, and the picture is a file that must lie
+      where the page looks for it, exactly as it is. An
+      <code class="literal">entity</code> cannot put it there: its content is
+      characters, written in the encoding of the run with the line ends
+      of the run, and a picture is bytes. The flow object
+      <span id="files-beside-indexterm-2" class="indexterm"></span><code class="literal">file<span class="nb">-c</span>opy</code>, which is dazzle's as
+      <code class="literal">directory</code> is, lays a file down unchanged. It
+      has no content and two characteristics, both strings:
+      <code class="literal">source:</code> is the file to read, and
+      <code class="literal">system<span class="nb">-i</span>d:</code> the name to write it under. The
+      stylesheet <code class="filename">beside.dsl</code> makes a page for the
+      shop and lays the drawing of its records beside it:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-flow-object-class</span> file-copy
+  <span class="s">"UNREGISTERED::Dazzle//Flow Object Class::file-copy"</span>)
+
+(<span class="k">define</span> picture <span class="s">"fig/records.svg"</span>)
+
+(<span class="k">element</span> schema
+  (<span class="k">make</span> directory
+    <span class="a">path:</span> <span class="s">"site"</span>
+    (<span class="k">make</span> file-copy
+      <span class="a">source:</span> picture
+      <span class="a">system-id:</span> picture)
+    (<span class="k">make</span> entity
+      <span class="a">system-id:</span> <span class="s">"index.html"</span>
+      (<span class="k">make</span> <span class="k">element</span>
+        <span class="a">gi:</span> <span class="s">"html"</span>
+        (<span class="k">make</span> <span class="k">element</span>
+          <span class="a">gi:</span> <span class="s">"body"</span>
+          (<span class="k">make</span> <span class="k">element</span>
+            <span class="a">gi:</span> <span class="s">"h1"</span>
+            (literal <span class="s">"The records of "</span> (attribute-string <span class="s">"name"</span>)))
+          (<span class="k">make</span> empty-element
+            <span class="a">gi:</span> <span class="s">"img"</span>
+            <span class="a">attributes:</span> (list (list <span class="s">"src"</span> picture)
+                              (list <span class="s">"alt"</span> <span class="s">"The records and what they refer to"</span>)))
+          (<span class="k">make</span> <span class="k">element</span>
+            <span class="a">gi:</span> <span class="s">"ul"</span>
+            (process-matching-children <span class="s">"record"</span>)))))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml-html -d beside.dsl xml.dcl shop.xml &#38;&#38; find site -type f | sort &#38;&#38; cmp fig/records.svg site/fig/records.svg &#38;&#38; echo "the same bytes"</kbd>
+site/fig/records.svg
+site/index.html
+the same bytes</pre>
+<p class="para">The two names are read differently, and here they only happen
+      to be the same string. The source is looked for from the directory
+      the engine is started in, as the file of an
+      <code class="literal">external-<wbr>graphic</code> is
+      (<a class="xref" href="graphics.html#graphics-external">Section 22.1</a>). The name of the copy is
+      joined to the directories that are open, as the name of an
+      <code class="literal">entity</code> is, so the picture went into
+      <code class="filename">site</code>; and unlike an
+      <code class="literal">entity</code>, a <code class="literal">file<span class="nb">-c</span>opy</code> makes
+      every directory its name needs, here
+      <code class="filename">site<span class="nb">/f</span>ig</code>. The page says
+      <code class="literal">fig<span class="nb">/r</span>ecords.svg</code> and finds it, wherever the
+      directory <code class="filename">site</code> is moved to.</p>
+<p class="para">What the flow object will not do keeps a stylesheet from
+      writing where it has no business. The copy stays below the place
+      the output goes to: a <code class="literal">system<span class="nb">-i</span>d:</code> that is
+      empty, begins with a slash or has a step
+      <code class="literal">..</code> is refused. A file that already lies there
+      with the same bytes is left alone, and a second source with other
+      bytes for a name the run has written is reported and not written.
+      A directory is not copied, only a file. A source that is not
+      there is an error, and the rest of the run is whole:</p>
+<pre class="screen">
+$ <kbd class="userinput">rm -rf site; dazzle -t sgml-html -V picture=fig/none.svg -d beside.dsl xml.dcl shop.xml; echo "status $?"; find site -type f | sort</kbd>
+dazzle:E: cannot copy file "fig/none.svg" (No such file or directory)
+status 1
+site/index.html</pre>
+<p class="para">The page was written and the status says that something is
+      missing (<a class="xref" href="command-line.html#command-line-status">Section 33.13</a>). Under the
+      backends that set pages or write another format the flow object
+      is nothing: no file and no message, so a stylesheet that serves
+      two backends need not hide it. An engine that does not have the
+      class at all refuses its two characteristics, and a stylesheet
+      that is to run with such an engine too asks before it makes one
+      (<a class="xref" href="conformance.html#conformance-expressions-asking">Section 36.3.2</a>).</p>
+</section>
 <section id="files-stale" class="section">
-<h2 class="title"><span class="label">29.5. </span>Files that are no longer generated</h2>
+<h2 class="title"><span class="label">29.6. </span>Files that are no longer generated</h2>
 <p class="para"><span id="files-stale-indexterm-1" class="indexterm"></span>A record is taken out of the model. The next run writes no
       header for it. But the header of the last run is still lying in
-      <code class="filename">generated/include</code>, and the compiler will go on
+      <code class="filename">generated/<wbr>include</code>, and the compiler will go on
       finding it. A generator only ever writes; it cannot remove what an
       earlier run wrote, and it cannot even ask whether a file
       exists.</p>
@@ -330,36 +415,36 @@ A summary of shop.</pre>
       place, as procedures, and uses them twice: for the files, and for a
       list of them.</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (sql-file schema)
-  (string-append "sql/" (name-of schema) ".sql"))
+<code class="language-dsssl">(<span class="k">define</span> (sql-file schema)
+  (string-append <span class="s">"sql/"</span> (name-of schema) <span class="s">".sql"</span>))
 
-(define (header-file record)
-  (string-append "include/" (name-of record) ".h"))
+(<span class="k">define</span> (header-file record)
+  (string-append <span class="s">"include/"</span> (name-of record) <span class="s">".h"</span>))
 
-(define (all-files schema)
+(<span class="k">define</span> (all-files schema)
   (append
-    (list "MANIFEST" (sql-file schema))
+    (list <span class="s">"MANIFEST"</span> (sql-file schema))
     (map header-file
-         (node-list-&#62;list (select-elements (children schema) "record")))))
+         (node-list-&#62;list (select-elements (children schema) <span class="s">"record"</span>)))))
 
-(element schema
-  (make directory
-    path: "out"
-    (make entity
-      system-id: "MANIFEST"
+(<span class="k">element</span> schema
+  (<span class="k">make</span> directory
+    <span class="a">path:</span> <span class="s">"out"</span>
+    (<span class="k">make</span> entity
+      <span class="a">system-id:</span> <span class="s">"MANIFEST"</span>
       (apply sosofo-append (map line (all-files (current-node)))))
-    (make directory path: "sql" (empty-sosofo))
-    (make directory path: "include" (empty-sosofo))
-    (make entity
-      system-id: (sql-file (current-node))
-      (with-mode sql (process-node-list (records))))
-    (with-mode c (process-node-list (records)))))</code></pre>
-<p class="para"><code class="literal">all-files</code> gives the list of the names;
+    (<span class="k">make</span> directory <span class="a">path:</span> <span class="s">"sql"</span> (empty-sosofo))
+    (<span class="k">make</span> directory <span class="a">path:</span> <span class="s">"include"</span> (empty-sosofo))
+    (<span class="k">make</span> entity
+      <span class="a">system-id:</span> (sql-file (current-node))
+      (<span class="k">with-mode</span> sql (process-node-list (records))))
+    (<span class="k">with-mode</span> c (process-node-list (records)))))</code></pre>
+<p class="para"><code class="literal">all<span class="nb">-f</span>iles</code> gives the list of the names;
       <code class="literal">(map line ...)</code> makes a line of each, and
-      <code class="literal">(apply sosofo-append ...)</code> puts the lines one
+      <code class="literal">(apply sosofo-<wbr>append ...)</code> puts the lines one
       after the other, the pattern of <a class="xref" href="lists.html#lists-map">Section 5.5</a> with
       sosofos. The two directories are made empty, and the files then name
-      them in their <code class="literal">system-id:</code>.</p>
+      them in their <code class="literal">system<span class="nb">-i</span>d:</code>.</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d manifest.dsl xml.dcl shop.xml &#38;&#38; cat out/MANIFEST</kbd>
 MANIFEST
@@ -380,7 +465,7 @@ include/voucher.h</pre>
       procedures as the files, and cannot disagree with them.</p>
 </section>
 <section id="files-apart" class="section">
-<h2 class="title"><span class="label">29.6. </span>Generated code and code written by hand</h2>
+<h2 class="title"><span class="label">29.7. </span>Generated code and code written by hand</h2>
 <p class="para"><span id="files-apart-indexterm-1" class="indexterm"></span><span id="files-apart-indexterm-2" class="indexterm"></span>Generated files have one property that every rule about them
       follows from: the next run replaces them. Whatever a person changes
       in one of them is lost, without a warning. So the two kinds of
@@ -423,28 +508,28 @@ include/voucher.h</pre>
       starting points only when it is told to. The stylesheet
       <code class="filename">stubs.dsl</code> has a switch:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define stubs #f)
+<code class="language-dsssl">(<span class="k">define</span> stubs <span class="n">#f</span>)
 
-(element schema
-  (make directory
-    path: "project"
-    (make directory
-      path: "generated"
-      (with-mode base (process-node-list (records))))
-    (if stubs
-        (make directory
-          path: "src"
-          (with-mode stub (process-node-list (records))))
+(<span class="k">element</span> schema
+  (<span class="k">make</span> directory
+    <span class="a">path:</span> <span class="s">"project"</span>
+    (<span class="k">make</span> directory
+      <span class="a">path:</span> <span class="s">"generated"</span>
+      (<span class="k">with-mode</span> base (process-node-list (records))))
+    (<span class="k">if</span> stubs
+        (<span class="k">make</span> directory
+          <span class="a">path:</span> <span class="s">"src"</span>
+          (<span class="k">with-mode</span> stub (process-node-list (records))))
         (empty-sosofo))))
 
-(mode stub
-  (element record
-    (make entity
-      system-id: (string-append (name-of (current-node)) ".txt")
-      (line "Made once for " (name-of (current-node))
-            ". Yours to edit from here on."))))</code></pre>
+(<span class="k">mode</span> stub
+  (<span class="k">element</span> record
+    (<span class="k">make</span> entity
+      <span class="a">system-id:</span> (string-append (name-of (current-node)) <span class="s">".txt"</span>)
+      (line <span class="s">"Made once for "</span> (name-of (current-node))
+            <span class="s">". Yours to edit from here on."</span>))))</code></pre>
 <p class="para">The switch is an ordinary definition with the value
-      <code class="literal">#f</code>. The option <code class="option">-V</code> of the command
+      <code class="literal">#f</code>. The option <code class="option"><span class="nb">-V</span></code> of the command
       line defines a name as true for one run, and that definition comes
       before the stylesheet's. An ordinary run writes the generated
       files:</p>
@@ -469,16 +554,16 @@ project/src/purchase_order.txt</pre>
       difference to throw away.</p>
 </section>
 <section id="files-bytes" class="section">
-<h2 class="title"><span class="label">29.7. </span>Line ends and encoding</h2>
+<h2 class="title"><span class="label">29.8. </span>Line ends and encoding</h2>
 <p class="para"><span id="files-bytes-indexterm-1" class="indexterm"></span>A file gets exactly the characters its content makes. Three
       facts about them are specific to the engine.</p>
 <p class="para"><span id="files-bytes-indexterm-2" class="indexterm"></span>A line end in a string of the stylesheet is one character, the
       one the definition of <code class="literal">newline</code> holds. Written to a
       file it is a line feed. The
       character can also be written
-      <code class="literal">#\U-000D</code>; a tab is
-      <code class="literal">#\U-0009</code>, and
-      <code class="literal">(string #\U-0009)</code> is the string to indent with
+      <code class="literal">#\U<span class="nb">-0</span>00D</code>; a tab is
+      <code class="literal">#\U<span class="nb">-0</span>009</code>, and
+      <code class="literal">(string #\U<span class="nb">-0</span>009)</code> is the string to indent with
       where a target language wants tabs. A stylesheet cannot ask for
       another line end, such as the carriage return and line feed some
       tools insist on; the run can, for everything it writes, with the
@@ -492,11 +577,11 @@ project/src/purchase_order.txt</pre>
       procedure that deals with it.</p>
 <p class="para">The encoding of the files is that of the backend's output
       (<a class="xref" href="transform-backend.html#transform-backend-encoding">Section 28.6</a>): set
-      <code class="literal">SP_ENCODING=utf-8</code> for models and generated code
+      <code class="literal">SP_ENCODING=utf<span class="nb">-8</span></code> for models and generated code
       that go beyond ASCII.</p>
 </section>
 <section id="files-exercises" class="section">
-<h2 class="title"><span class="label">29.8. </span>Exercises</h2>
+<h2 class="title"><span class="label">29.9. </span>Exercises</h2>
 <div class="orderedlist">
 <ol type="1">
 <li class="listitem"><p class="para">Write a stylesheet that makes a directory
@@ -506,7 +591,7 @@ project/src/purchase_order.txt</pre>
           one to a line.</p>
 </li>
 <li class="listitem"><p class="para">Let the same stylesheet write
-          <code class="filename">lists/index.txt</code>, with one line for each
+          <code class="filename">lists/<wbr>index.txt</code>, with one line for each
           enumeration: the path of its file from
           <code class="filename">lists</code>, a colon, and the number of its
           values.</p>
@@ -515,54 +600,54 @@ project/src/purchase_order.txt</pre>
 </div>
 </section>
 <section id="files-solutions" class="section">
-<h2 class="title"><span class="label">29.9. </span>Solutions</h2>
+<h2 class="title"><span class="label">29.10. </span>Solutions</h2>
 <p class="para">The stylesheet <code class="filename">exercises.dsl</code>, after the
       common beginning:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (enums)
-  (select-elements (children (current-node)) "enum"))
+<code class="language-dsssl">(<span class="k">define</span> (enums)
+  (select-elements (children (current-node)) <span class="s">"enum"</span>))
 
-(define (file-of node)
-  (string-append (name-of node) ".txt"))
+(<span class="k">define</span> (file-of node)
+  (string-append (name-of node) <span class="s">".txt"</span>))
 
-(element schema
-  (make directory
-    path: "lists"
-    (make directory
-      path: "enums"
+(<span class="k">element</span> schema
+  (<span class="k">make</span> directory
+    <span class="a">path:</span> <span class="s">"lists"</span>
+    (<span class="k">make</span> directory
+      <span class="a">path:</span> <span class="s">"enums"</span>
       (process-node-list (enums)))
-    (make entity
-      system-id: "index.txt"
-      (with-mode index (process-node-list (enums))))))
+    (<span class="k">make</span> entity
+      <span class="a">system-id:</span> <span class="s">"index.txt"</span>
+      (<span class="k">with-mode</span> index (process-node-list (enums))))))
 
-(element enum
-  (make entity
-    system-id: (file-of (current-node))
-    (process-matching-children "value")))
+(<span class="k">element</span> enum
+  (<span class="k">make</span> entity
+    <span class="a">system-id:</span> (file-of (current-node))
+    (process-matching-children <span class="s">"value"</span>)))
 
-(element value
+(<span class="k">element</span> value
   (line (name-of (current-node))))
 
-(mode index
-  (element enum
-    (line "enums/" (file-of (current-node)) ": "
+(<span class="k">mode</span> index
+  (<span class="k">element</span> enum
+    (line <span class="s">"enums/"</span> (file-of (current-node)) <span class="s">": "</span>
           (number-&#62;string
             (node-list-length
-              (select-elements (children (current-node)) "value")))
-          " values")))</code></pre>
+              (select-elements (children (current-node)) <span class="s">"value"</span>)))
+          <span class="s">" values"</span>)))</code></pre>
 <p class="para">The model has one enumeration, so
-      <code class="filename">lists/enums/order_state.txt</code> is the only file
+      <code class="filename">lists/<wbr>enums/<wbr>order_<wbr>state.txt</code> is the only file
       in its directory,</p>
 <pre class="programlisting">
 <code>open
 paid
 shipped</code></pre>
-<p class="para">and <code class="filename">lists/index.txt</code> has one line:</p>
+<p class="para">and <code class="filename">lists/<wbr>index.txt</code> has one line:</p>
 <pre class="programlisting">
 <code>enums/order_state.txt: 3 values</code></pre>
 <p class="para">The name of the file is computed in one procedure and used by
       both rules, for the file and for the line about it: the habit of
-      <a class="xref" href="files.html#files-stale">Section 29.5</a>.</p>
+      <a class="xref" href="files.html#files-stale">Section 29.6</a>.</p>
 </section>
 </section>
 <section class="footnotes" role="doc-endnotes" aria-label="Notes">
@@ -573,7 +658,7 @@ shipped</code></pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="transform-backend.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 28. The Transformation Backend</span></a><a rel="next" class="next" href="models.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 30. Models in XML</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="transform-backend.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 28. The Transformation Backend</span></a><a rel="next" class="next" href="models.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 30. Models in XML</span></a></nav>
 </footer>
 </body>
 </html>

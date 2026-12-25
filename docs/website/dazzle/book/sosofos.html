@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="tutorial.html">Part I. A Tutorial</a></li><li><span aria-current="page">Chapter 10. Sosofos Are Values</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="characteristics.html" title="Chapter 9. Characteristics and Inheritance"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="modes.html" title="Chapter 11. Modes"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="characteristics.html" title="Chapter 9. Characteristics and Inheritance"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="modes.html" title="Chapter 11. Modes"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="sosofos" class="chapter">
@@ -50,19 +50,19 @@
 <p class="para"><span id="sosofos-names-indexterm-1" class="indexterm"></span>The stylesheet <code class="filename">names.dsl</code> gives names to
       sosofos with <code class="literal">let</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element recipe
-  (let ((heading (process-matching-children "title"))
-        (line    (make rule orientation: 'horizontal)))
+<code class="language-dsssl">(<span class="k">element</span> recipe
+  (<span class="k">let</span> ((heading (process-matching-children <span class="s">"title"</span>))
+        (line    (<span class="k">make</span> rule <span class="a">orientation:</span> 'horizontal)))
     (sosofo-append
       line
       heading
       line
-      (process-matching-children "steps"))))
+      (process-matching-children <span class="s">"steps"</span>))))
 
-(element step
-  (let ((number (literal (number-&#62;string (child-number)) ". "))
+(<span class="k">element</span> step
+  (<span class="k">let</span> ((number (literal (number-&#62;string (child-number)) <span class="s">". "</span>))
         (text   (process-children)))
-    (make paragraph number text)))</code></pre>
+    (<span class="k">make</span> paragraph number text)))</code></pre>
 <p class="para">In the rule for <code class="literal">step</code>,
       <code class="literal">number</code> is the text of the number and
       <code class="literal">text</code> is what the children of the step make; the
@@ -72,13 +72,13 @@
       earlier one could not. <code class="literal">line</code> is a horizontal rule
       across the page, and it is used twice:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;a name="soup"/&#62;
-&#60;rule orientation="horizontal"/&#62;
-&#60;paragraph font-weight="bold"&#62;
-&#60;a name="3"/&#62;
-&#60;text&#62;Tomato Soup&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;rule orientation="horizontal"/&#62;
+<code class="language-xml">&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"soup"</span>/&#62;
+&#60;<span class="t">rule</span> <span class="a">orientation</span>=<span class="s">"horizontal"</span>/&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-weight</span>=<span class="s">"bold"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Tomato Soup&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">rule</span> <span class="a">orientation</span>=<span class="s">"horizontal"</span>/&#62;
 ...</code></pre>
 <p class="para">One value, two lines in the result. That is possible because the
       value is not a line. It is the specification of one, and a
@@ -93,62 +93,62 @@
       procedures, each of which takes a sosofo as its last argument and
       gives a larger one that contains it:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (labelled label content)
-  (make paragraph
-    (make sequence
-      font-weight: 'bold
+<code class="language-dsssl">(<span class="k">define</span> (labelled label content)
+  (<span class="k">make</span> paragraph
+    (<span class="k">make</span> sequence
+      <span class="a">font-weight:</span> 'bold
       (literal label))
     content))
 
-(define (heading size content)
-  (make paragraph
-    font-size: size
-    line-spacing: (* 1.2 size)
-    font-weight: 'bold
-    space-before: (* 0.5 size)
+(<span class="k">define</span> (heading size content)
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> size
+    <span class="a">line-spacing:</span> (* <span class="n">1.2</span> size)
+    <span class="a">font-weight:</span> 'bold
+    <span class="a">space-before:</span> (* <span class="n">0.5</span> size)
     content))</code></pre>
 <p class="para">With them the rules become one-liners that say what an element
       is, and leave how such a thing looks to one place:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element title          (heading 20pt (process-children)))
-(element (recipe title) (heading 14pt (process-children)))
+<code class="language-dsssl">(<span class="k">element</span> title          (heading <span class="n">20pt</span> (process-children)))
+(<span class="k">element</span> (recipe title) (heading <span class="n">14pt</span> (process-children)))
 
-(element intro (labelled "About: " (process-children)))
-(element note  (labelled "Note: "  (process-children)))</code></pre>
+(<span class="k">element</span> intro (labelled <span class="s">"About: "</span> (process-children)))
+(<span class="k">element</span> note  (labelled <span class="s">"Note: "</span>  (process-children)))</code></pre>
 <pre class="programlisting">
-<code class="language-xml">&#60;paragraph space-before="10pt" font-size="20pt" line-spacing="24pt" font-weight="bold"&#62;
-&#60;a name="0"/&#62;
-&#60;a name="1"/&#62;
-&#60;text&#62;One Thing to Cook&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;paragraph space-before="7pt" font-size="14pt" line-spacing="16.8pt" font-weight="bold"&#62;
-&#60;a name="soup"/&#62;
-&#60;a name="3"/&#62;
-&#60;text&#62;Tomato Soup&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;paragraph&#62;
-&#60;sequence font-weight="bold"&#62;
-&#60;a name="4"/&#62;
-&#60;text&#62;About: &#60;/text&#62;
-&#60;/sequence&#62;
-&#60;text&#62;A soup for the end of summer, when tomatoes are
-      &#60;/text&#62;
-&#60;a name="5"/&#62;
-&#60;text&#62;ripe&#60;/text&#62;
-&#60;text&#62; and cheap.&#60;/text&#62;
-&#60;/paragraph&#62;
+<code class="language-xml">&#60;<span class="t">paragraph</span> <span class="a">space-before</span>=<span class="s">"10pt"</span> <span class="a">font-size</span>=<span class="s">"20pt"</span> <span class="a">line-spacing</span>=<span class="s">"24pt"</span> <span class="a">font-weight</span>=<span class="s">"bold"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"0"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">text</span>&#62;One Thing to Cook&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">space-before</span>=<span class="s">"7pt"</span> <span class="a">font-size</span>=<span class="s">"14pt"</span> <span class="a">line-spacing</span>=<span class="s">"16.8pt"</span> <span class="a">font-weight</span>=<span class="s">"bold"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"soup"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Tomato Soup&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">sequence</span> <span class="a">font-weight</span>=<span class="s">"bold"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"4"</span>/&#62;
+&#60;<span class="t">text</span>&#62;About: &#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">sequence</span>&#62;
+&#60;<span class="t">text</span>&#62;A soup for the end of summer, when tomatoes are
+      &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"5"</span>/&#62;
+&#60;<span class="t">text</span>&#62;ripe&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62; and cheap.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
 ...</code></pre>
-<p class="para">Notice where <code class="literal">(process-children)</code> stands: in
+<p class="para">Notice where <code class="literal">(process-<wbr>children)</code> stands: in
       the rule, as an argument. It is evaluated there, with the element of
       the rule as the current node, and the procedure receives the finished
       sosofo. A procedure may also call
-      <code class="literal">(process-children)</code> or
-      <code class="literal">(current-node)</code> itself; the current node is then
+      <code class="literal">(process-<wbr>children)</code> or
+      <code class="literal">(current<span class="nb">-n</span>ode)</code> itself; the current node is then
       still the node of the rule that called it.</p>
 <p class="para"><span id="sosofos-procedures-indexterm-2" class="indexterm"></span>Compare <code class="literal">heading</code> with the style of
       <a class="xref" href="characteristics.html#characteristics-style">Section 9.4</a>. A style can only hold
       inherited characteristics. A procedure can set anything, here
-      <code class="literal">space-before:</code>, and can compute what it sets from
+      <code class="literal">space-<wbr>before:</code>, and can compute what it sets from
       its arguments. Most stylesheets use both: styles for the look that is
       shared, procedures for the constructions that recur.</p>
 </section>
@@ -157,41 +157,41 @@
 <p class="para">An <code class="literal">if</code> has one of two values
       (<a class="xref" href="decisions.html#decisions-if">Section 4.1</a>), and the values may be sosofos. The
       part for <span class="quote">“nothing”</span> is
-      <span id="sosofos-choose-indexterm-1" class="indexterm"></span><code class="literal">(empty-sosofo)</code>. The stylesheet
+      <span id="sosofos-choose-indexterm-1" class="indexterm"></span><code class="literal">(empty-<wbr>sosofo)</code>. The stylesheet
       <code class="filename">choose.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (serves-line recipe)
-  (let ((serves (attribute-string "serves" recipe)))
-    (if serves
-        (make paragraph
-          font-posture: 'italic
-          (literal "Serves " serves "."))
+<code class="language-dsssl">(<span class="k">define</span> (serves-line recipe)
+  (<span class="k">let</span> ((serves (attribute-string <span class="s">"serves"</span> recipe)))
+    (<span class="k">if</span> serves
+        (<span class="k">make</span> paragraph
+          <span class="a">font-posture:</span> 'italic
+          (literal <span class="s">"Serves "</span> serves <span class="s">"."</span>))
         (empty-sosofo))))
 
-(define (course-line recipe)
-  (case (attribute-string "course" recipe)
-    (("starter") (make paragraph (literal "To begin with.")))
-    (("dessert") (make paragraph (literal "To finish.")))
-    (else        (empty-sosofo))))
+(<span class="k">define</span> (course-line recipe)
+  (<span class="k">case</span> (attribute-string <span class="s">"course"</span> recipe)
+    ((<span class="s">"starter"</span>) (<span class="k">make</span> paragraph (literal <span class="s">"To begin with."</span>)))
+    ((<span class="s">"dessert"</span>) (<span class="k">make</span> paragraph (literal <span class="s">"To finish."</span>)))
+    (<span class="k">else</span>        (empty-sosofo))))
 
-(element recipe
+(<span class="k">element</span> recipe
   (sosofo-append
-    (process-matching-children "title")
+    (process-matching-children <span class="s">"title"</span>)
     (serves-line (current-node))
     (course-line (current-node))
-    (process-matching-children "steps")))</code></pre>
+    (process-matching-children <span class="s">"steps"</span>)))</code></pre>
 <pre class="programlisting">
-<code class="language-xml">&#60;paragraph font-weight="bold"&#62;
-&#60;a name="soup"/&#62;
-&#60;a name="3"/&#62;
-&#60;text&#62;Tomato Soup&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;paragraph font-posture="italic"&#62;
-&#60;text&#62;Serves 4.&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;paragraph&#62;
-&#60;text&#62;To begin with.&#60;/text&#62;
-&#60;/paragraph&#62;
+<code class="language-xml">&#60;<span class="t">paragraph</span> <span class="a">font-weight</span>=<span class="s">"bold"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"soup"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Tomato Soup&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-posture</span>=<span class="s">"italic"</span>&#62;
+&#60;<span class="t">text</span>&#62;Serves 4.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">text</span>&#62;To begin with.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
 ...</code></pre>
 <p class="para">A recipe that does not say how many it serves gets no line about
       it; a main course gets no line about its course. The rule for the
@@ -208,78 +208,78 @@
       sosofos in the place of strings. The stylesheet
       <code class="filename">many.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (with-commas nodes)
-  (cond ((node-list-empty? nodes)
+<code class="language-dsssl">(<span class="k">define</span> (with-commas nodes)
+  (<span class="k">cond</span> ((node-list-empty? nodes)
          (empty-sosofo))
         ((node-list-empty? (node-list-rest nodes))
          (sosofo-append
            (process-node-list (node-list-first nodes))
-           (literal ".")))
-        (else
+           (literal <span class="s">"."</span>)))
+        (<span class="k">else</span>
          (sosofo-append
            (process-node-list (node-list-first nodes))
-           (literal ", ")
+           (literal <span class="s">", "</span>)
            (with-commas (node-list-rest nodes))))))</code></pre>
 <p class="para">The shape is the familiar one. What is made for no nodes?
       Nothing. For one node? What that node makes, and a full stop. For
       more? What the first makes, a comma, and what is made for the
       rest. Where <code class="literal">join</code> has
-      <code class="literal">string-append</code>, this has
-      <code class="literal">sosofo-append</code>; where it has the string itself,
-      this has <code class="literal">process-node-list</code>, which hands the node
+      <code class="literal">string-<wbr>append</code>, this has
+      <code class="literal">sosofo-<wbr>append</code>; where it has the string itself,
+      this has <code class="literal">process-<wbr>node<span class="nb">-l</span>ist</code>, which hands the node
       to the rules, so that an ingredient with an emphasized word in it
       would come out right.</p>
 <p class="para">The second procedure of the file counts down and makes one
       star for each number, to say after the title how many a recipe
       serves:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (stars n)
-  (if (= n 0)
+<code class="language-dsssl">(<span class="k">define</span> (stars n)
+  (<span class="k">if</span> (= n <span class="n">0</span>)
       (empty-sosofo)
-      (sosofo-append (literal "*") (stars (- n 1)))))
+      (sosofo-append (literal <span class="s">"*"</span>) (stars (- n <span class="n">1</span>)))))
 
-(element recipe
+(<span class="k">element</span> recipe
   (sosofo-append
-    (process-matching-children "title")
-    (make paragraph
-      (literal "You need: ")
+    (process-matching-children <span class="s">"title"</span>)
+    (<span class="k">make</span> paragraph
+      (literal <span class="s">"You need: "</span>)
       (with-commas
-        (select-elements (descendants (current-node)) "item")))
-    (process-matching-children "steps")))
+        (select-elements (descendants (current-node)) <span class="s">"item"</span>)))
+    (process-matching-children <span class="s">"steps"</span>)))
 
-(element title
-  (make paragraph
-    font-weight: 'bold
+(<span class="k">element</span> title
+  (<span class="k">make</span> paragraph
+    <span class="a">font-weight:</span> 'bold
     (process-children)
-    (literal " ")
+    (literal <span class="s">" "</span>)
     (stars (string-&#62;number
-             (or (attribute-string "serves" (parent)) "0")))))</code></pre>
+             (<span class="k">or</span> (attribute-string <span class="s">"serves"</span> (parent)) <span class="s">"0"</span>)))))</code></pre>
 <pre class="programlisting">
-<code class="language-xml">&#60;paragraph font-weight="bold"&#62;
-&#60;a name="soup"/&#62;
-&#60;a name="3"/&#62;
-&#60;text&#62;Tomato Soup&#60;/text&#62;
-&#60;text&#62; &#60;/text&#62;
-&#60;text&#62;*&#60;/text&#62;
-&#60;text&#62;*&#60;/text&#62;
-&#60;text&#62;*&#60;/text&#62;
-&#60;text&#62;*&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;paragraph&#62;
-&#60;text&#62;You need: &#60;/text&#62;
-&#60;a name="7"/&#62;
-&#60;text&#62;tomatoes&#60;/text&#62;
-&#60;text&#62;, &#60;/text&#62;
-&#60;a name="8"/&#62;
-&#60;text&#62;onions&#60;/text&#62;
-&#60;text&#62;, &#60;/text&#62;
-&#60;a name="9"/&#62;
-&#60;text&#62;vegetable stock&#60;/text&#62;
-&#60;text&#62;, &#60;/text&#62;
-&#60;a name="10"/&#62;
-&#60;text&#62;salt&#60;/text&#62;
-&#60;text&#62;.&#60;/text&#62;
-&#60;/paragraph&#62;
+<code class="language-xml">&#60;<span class="t">paragraph</span> <span class="a">font-weight</span>=<span class="s">"bold"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"soup"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Tomato Soup&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62; &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;*&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;*&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;*&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;*&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">text</span>&#62;You need: &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"7"</span>/&#62;
+&#60;<span class="t">text</span>&#62;tomatoes&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;, &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"8"</span>/&#62;
+&#60;<span class="t">text</span>&#62;onions&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;, &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"9"</span>/&#62;
+&#60;<span class="t">text</span>&#62;vegetable stock&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;, &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"10"</span>/&#62;
+&#60;<span class="t">text</span>&#62;salt&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
 ...</code></pre>
 <p class="para">The rule for <code class="literal">title</code> asks its parent for the
       attribute. The title of the book has a parent without one, so the
@@ -327,7 +327,7 @@
           alone, because nothing else can depend on its having run.</p>
 </li>
 <li class="listitem"><p class="para">Numbers and positions are not counted; they are asked for.
-          The number of a step is <code class="literal">(child-number)</code>, a
+          The number of a step is <code class="literal">(child-<wbr>number)</code>, a
           fact about the node in the tree. It is right however often and
           in whatever order the steps are processed.</p>
 </li>
@@ -370,51 +370,51 @@
 <p class="para">From the stylesheet
       <code class="filename">exercises.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (bulleted content)
-  (make paragraph
-    start-indent: 5mm
-    (literal "- ")
+<code class="language-dsssl">(<span class="k">define</span> (bulleted content)
+  (<span class="k">make</span> paragraph
+    <span class="a">start-indent:</span> <span class="n">5mm</span>
+    (literal <span class="s">"- "</span>)
     content))
 
-(element item
+(<span class="k">element</span> item
   (bulleted (process-children)))
 
-(element ingredients
+(<span class="k">element</span> ingredients
   (sosofo-append
-    (make paragraph
+    (<span class="k">make</span> paragraph
       (literal
         (number-&#62;string (node-list-length (children (current-node))))
-        " ingredients"))
+        <span class="s">" ingredients"</span>))
     (process-children)))
 
-(element note
-  (make paragraph
+(<span class="k">element</span> note
+  (<span class="k">make</span> paragraph
     (literal
-      (if (and (first-sibling?) (last-sibling?))
-          "Note: "
-          (string-append "Note " (number-&#62;string (child-number)) ": ")))
+      (<span class="k">if</span> (<span class="k">and</span> (first-sibling?) (last-sibling?))
+          <span class="s">"Note: "</span>
+          (string-append <span class="s">"Note "</span> (number-&#62;string (child-number)) <span class="s">": "</span>)))
     (process-children)))</code></pre>
 <p class="para">For the soup, which has one note, the flow object tree has
       these paragraphs among the others:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;paragraph&#62;
-&#60;a name="6"/&#62;
-&#60;text&#62;4 ingredients&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;paragraph start-indent="14.173pt"&#62;
-&#60;a name="7"/&#62;
-&#60;text&#62;- &#60;/text&#62;
-&#60;text&#62;tomatoes&#60;/text&#62;
-&#60;/paragraph&#62;
+<code class="language-xml">&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"6"</span>/&#62;
+&#60;<span class="t">text</span>&#62;4 ingredients&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">start-indent</span>=<span class="s">"14.173pt"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"7"</span>/&#62;
+&#60;<span class="t">text</span>&#62;- &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;tomatoes&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
 ...
-&#60;paragraph&#62;
-&#60;a name="16"/&#62;
-&#60;text&#62;Note: &#60;/text&#62;
-&#60;text&#62;Good with &#60;/text&#62;
-&#60;a name="17"/&#62;
-&#60;text&#62;fresh&#60;/text&#62;
-&#60;text&#62; bread.&#60;/text&#62;
-&#60;/paragraph&#62;</code></pre>
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"16"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Note: &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;Good with &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"17"</span>/&#62;
+&#60;<span class="t">text</span>&#62;fresh&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62; bread.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;</code></pre>
 <p class="para">The rule for <code class="literal">note</code> chooses between two
       strings, not between two paragraphs: the
       <code class="literal">if</code> stands where the difference is, and the
@@ -423,7 +423,7 @@
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="characteristics.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 9. Characteristics and Inheritance</span></a><a rel="next" class="next" href="modes.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 11. Modes</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="characteristics.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 9. Characteristics and Inheritance</span></a><a rel="next" class="next" href="modes.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 11. Modes</span></a></nav>
 </footer>
 </body>
 </html>

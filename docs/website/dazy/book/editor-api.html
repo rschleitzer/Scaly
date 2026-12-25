@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-embedding.html">Part IV. The Editor in a Page of Your Own</a></li><li><span aria-current="page">Chapter 23. The Editor Without a Screen</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="pieces.html" title="Chapter 22. The Pieces"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-embedding.html" title="Part IV. The Editor in a Page of Your Own"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="view-api.html" title="Chapter 24. The View and Its Panels"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="pieces.html" title="Chapter 22. The Pieces"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-embedding.html" title="Part IV. The Editor in a Page of Your Own"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="view-api.html" title="Chapter 24. The View and Its Panels"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="editor-api" class="chapter">
@@ -59,50 +59,50 @@
 <p class="para"><span id="editor-api-node-indexterm-1" class="indexterm"></span>The memo of <a class="xref" href="setup.html#setup-example">Section 18.1</a> again, in a
       directory <code class="filename">memo</code> beside the built pieces:</p>
 <pre class="programlisting">
-<code>import { readFileSync, writeFileSync } from 'node:fs';
-import { MemoryFiles } from './wasi.mjs';
-import { Core, REFUSED } from './core.mjs';
-import { Engine } from './engine.mjs';
-import { Editor, prolog_of } from './editor.mjs';
+<code class="language-javascript"><span class="k">import</span> { readFileSync, writeFileSync } <span class="k">from</span> <span class="s">'node:fs'</span>;
+<span class="k">import</span> { MemoryFiles } <span class="k">from</span> <span class="s">'./wasi.mjs'</span>;
+<span class="k">import</span> { Core, REFUSED } <span class="k">from</span> <span class="s">'./core.mjs'</span>;
+<span class="k">import</span> { Engine } <span class="k">from</span> <span class="s">'./engine.mjs'</span>;
+<span class="k">import</span> { Editor, prolog_of } <span class="k">from</span> <span class="s">'./editor.mjs'</span>;
 
-const read = name =&#62; readFileSync(new URL(name, import.meta.url));
-const files = {};
-for (const name of ['xml.dcl', 'memo.dtd', 'memo.xml', 'memo.dsl']) files['/work/' + name] = read('memo/' + name);
+<span class="k">const</span> read = name =&#62; readFileSync(<span class="k">new</span> URL(name, <span class="k">import</span>.meta.url));
+<span class="k">const</span> files = {};
+<span class="k">for</span> (<span class="k">const</span> name <span class="k">of</span> [<span class="s">'xml.dcl'</span>, <span class="s">'memo.dtd'</span>, <span class="s">'memo.xml'</span>, <span class="s">'memo.dsl'</span>]) files[<span class="s">'/work/'</span> + name] = read(<span class="s">'memo/'</span> + name);
 
-const core = new Core(await WebAssembly.compile(read('core.wasm')),
-  { cwd: '/work', files: new MemoryFiles(files) });
-const engine = new Engine(await WebAssembly.compile(read('engine.wasm')),
-  { env: { DAZZLE_FONTS: '', SP_CHARSET_FIXED: 'YES', SP_ENCODING: 'XML' }, cwd: '/work', files: new MemoryFiles(files) });
-const editor = new Editor({
-  core, engine, prolog: prolog_of(read('memo/memo.xml').toString()), stylesheet: 'memo.dsl', declaration: 'xml.dcl',
-  paragraph: 'p',
-  marks: { italic: 'em', bold: { element: 'em', attribute: 'kind', values: ['strong'] } },
+<span class="k">const</span> core = <span class="k">new</span> Core(<span class="k">await</span> WebAssembly.compile(read(<span class="s">'core.wasm'</span>)),
+  { cwd: <span class="s">'/work'</span>, files: <span class="k">new</span> MemoryFiles(files) });
+<span class="k">const</span> engine = <span class="k">new</span> Engine(<span class="k">await</span> WebAssembly.compile(read(<span class="s">'engine.wasm'</span>)),
+  { env: { DAZZLE_FONTS: <span class="s">''</span>, SP_CHARSET_FIXED: <span class="s">'YES'</span>, SP_ENCODING: <span class="s">'XML'</span> }, cwd: <span class="s">'/work'</span>, files: <span class="k">new</span> MemoryFiles(files) });
+<span class="k">const</span> editor = <span class="k">new</span> Editor({
+  core, engine, prolog: prolog_of(read(<span class="s">'memo/memo.xml'</span>).toString()), stylesheet: <span class="s">'memo.dsl'</span>, declaration: <span class="s">'xml.dcl'</span>,
+  paragraph: <span class="s">'p'</span>,
+  marks: { italic: <span class="s">'em'</span>, bold: { element: <span class="s">'em'</span>, attribute: <span class="s">'kind'</span>, values: [<span class="s">'strong'</span>] } },
 });
 
-const { status, messages } = await editor.open('memo.xml');
-if (status !== 0) throw new Error(messages);
-console.log('pages:', editor.description.pages.length);
+<span class="k">const</span> { status, messages } = <span class="k">await</span> editor.open(<span class="s">'memo.xml'</span>);
+<span class="k">if</span> (status !== <span class="n">0</span>) <span class="k">throw</span> <span class="k">new</span> Error(messages);
+console.log(<span class="s">'pages:'</span>, editor.description.pages.length);
 
-// a click on the subject: the second line of the first page (the first is the page number)
-const [x, top, , height] = editor.description.pages[0].lines[1];
-await editor.click(0, x, top + height / 2);
-console.log('the caret is in:', (await editor.path()).map(step =&#62; step.name).join(' &#62; '));
+<span class="c">// a click on the subject: the second line of the first page (the first is the page number)</span>
+<span class="k">const</span> [x, top, , height] = editor.description.pages[<span class="n">0</span>].lines[<span class="n">1</span>];
+<span class="k">await</span> editor.click(<span class="n">0</span>, x, top + height / <span class="n">2</span>);
+console.log(<span class="s">'the caret is in:'</span>, (<span class="k">await</span> editor.path()).map(step =&#62; step.name).join(<span class="s">' &#62; '</span>));
 
-// typing, a step with the Shift key, a mark
-await editor.insert('Re: ');
-await editor.step(1, { word: true, extend: true });
-console.log('selected:', JSON.stringify(await editor.copy()));
-console.log('italic:', await editor.toggle('italic'));
+<span class="c">// typing, a step with the Shift key, a mark</span>
+<span class="k">await</span> editor.insert(<span class="s">'Re: '</span>);
+<span class="k">await</span> editor.step(<span class="n">1</span>, { word: <span class="n">true</span>, extend: <span class="n">true</span> });
+console.log(<span class="s">'selected:'</span>, JSON.stringify(<span class="k">await</span> editor.copy()));
+console.log(<span class="s">'italic:'</span>, <span class="k">await</span> editor.toggle(<span class="s">'italic'</span>));
 
-// the document type decides: a subject takes no emphasis
-const { reason, missed } = await core.refusal();
-console.log('refused:', reason === REFUSED.INVALID, JSON.stringify(missed));
-console.log((await core.xml()).slice(0, 44));
+<span class="c">// the document type decides: a subject takes no emphasis</span>
+<span class="k">const</span> { reason, missed } = <span class="k">await</span> core.refusal();
+console.log(<span class="s">'refused:'</span>, reason === REFUSED.INVALID, JSON.stringify(missed));
+console.log((<span class="k">await</span> core.xml()).slice(<span class="n">0</span>, <span class="n">44</span>));
 
-// taken back, and the page as a PDF
-await editor.undo();
-console.log((await core.xml()).slice(0, 40));
-writeFileSync(new URL('memo.pdf', import.meta.url), await editor.pdf());</code></pre>
+<span class="c">// taken back, and the page as a PDF</span>
+<span class="k">await</span> editor.undo();
+console.log((<span class="k">await</span> core.xml()).slice(<span class="n">0</span>, <span class="n">40</span>));
+writeFileSync(<span class="k">new</span> URL(<span class="s">'memo.pdf'</span>, <span class="k">import</span>.meta.url), <span class="k">await</span> editor.pdf());</code></pre>
 <p class="para">Run with node 22, it prints</p>
 <pre class="screen">
 pages: 1
@@ -124,7 +124,7 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 <section id="editor-api-make" class="section">
 <h2 class="title"><span class="label">23.2. </span>Making an Editor</h2>
 <pre class="programlisting">
-<code>new Editor({ core, engine, prolog, stylesheet, declaration, work, arguments, …handles })</code></pre>
+<code class="language-javascript"><span class="k">new</span> Editor({ core, engine, prolog, stylesheet, declaration, work, arguments, …handles })</code></pre>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <thead class="thead">
@@ -137,7 +137,7 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 <td class="entry">The two libraries, each made with its files (<a class="xref" href="pieces.html#pieces-files">Section 22.3</a>).</td>
 </tr>
 <tr class="row"><td class="entry"><code class="code">prolog</code><span id="editor-api-make-indexterm-1" class="indexterm"></span></td>
-<td class="entry">What stands before the document element, given to the engine with every setting; <code class="code">prolog_of(text)</code> cuts it from a file's text. A property too: set it anew when the file was read again.</td>
+<td class="entry">What stands before the document element, given to the engine with every setting; <code class="code">prolog_<wbr>of(text)</code> cuts it from a file's text. A property too: set it anew when the file was read again.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="code">stylesheet</code></td>
 <td class="entry">The stylesheet's path among the engine's files.</td>
@@ -146,7 +146,7 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 <td class="entry">The SGML declaration read before the document, <code class="filename">xml.dcl</code> for XML; empty for none.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="code">work</code></td>
-<td class="entry">The engine's directory the editor writes the document into; <code class="filename">/work</code> unless said.</td>
+<td class="entry">The engine's directory the editor writes the document into; <code class="filename"><span class="nb">/w</span>ork</code> unless said.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="code">arguments</code></td>
 <td class="entry">More arguments for every run of the engine, as the program dazzle takes them.</td>
@@ -236,7 +236,7 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 <div class="varlistentry">
 <dt class="term"><code class="code">description</code>, <code class="code">geometry</code></dt>
 <dd class="listitem"><p class="para">The pages as the engine described them last
-            (<code class="literal">description.pages</code>, what
+            (<code class="literal">description<wbr>.pages</code>, what
             <code class="filename">pages.mjs</code> draws and <a class="xref" href="stylesheet.html#stylesheet-report">Section 21.6</a> explains), and the object that
             answers questions about places on them. Both are made anew
             or renewed by a setting; do not keep a geometry over
@@ -331,7 +331,7 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 <tr class="row"><td class="entry"><code class="code">click(page, x, y, extend)</code><span id="editor-api-caret-indexterm-2" class="indexterm"></span></td>
 <td class="entry">The caret to the nearest edge of a character at a point of a page. On an element that comes and goes as a whole: that element selected.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="code">select_word(page, x, y)</code><span id="editor-api-caret-indexterm-3" class="indexterm"></span>, <code class="code">select_paragraph(page, x, y)</code><span id="editor-api-caret-indexterm-4" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="code">select_<wbr>word(page, x, y)</code><span id="editor-api-caret-indexterm-3" class="indexterm"></span>, <code class="code">select_<wbr>paragraph(page, x, y)</code><span id="editor-api-caret-indexterm-4" class="indexterm"></span></td>
 <td class="entry">The word, the paragraph at a point: the second and the third click.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="code">step(direction, { word, extend })</code><span id="editor-api-caret-indexterm-5" class="indexterm"></span></td>
@@ -343,7 +343,7 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 <tr class="row"><td class="entry"><code class="code">paragraph(direction, { extend })</code><span id="editor-api-caret-indexterm-7" class="indexterm"></span></td>
 <td class="entry">To the beginning of the paragraph, from there of the one before; or of the next. Between elements: over a whole element.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="code">line_edge(end, { extend })</code><span id="editor-api-caret-indexterm-8" class="indexterm"></span>, <code class="code">document_edge(end, { extend })</code><span id="editor-api-caret-indexterm-9" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="code">line_edge(end, { extend })</code><span id="editor-api-caret-indexterm-8" class="indexterm"></span>, <code class="code">document_<wbr>edge(end, { extend })</code><span id="editor-api-caret-indexterm-9" class="indexterm"></span></td>
 <td class="entry">To the beginning (false) or the end (true) of the line; of the document, or in an island of the island.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="code">select_all()</code><span id="editor-api-caret-indexterm-10" class="indexterm"></span></td>
@@ -370,14 +370,14 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="code">selection()</code><span id="editor-api-caret-indexterm-14" class="indexterm"></span>, <code class="code">selected()</code><span id="editor-api-caret-indexterm-15" class="indexterm"></span>, <code class="code">selection_boxes()</code><span id="editor-api-caret-indexterm-16" class="indexterm"></span></dt>
+<dt class="term"><code class="code">selection()</code><span id="editor-api-caret-indexterm-14" class="indexterm"></span>, <code class="code">selected()</code><span id="editor-api-caret-indexterm-15" class="indexterm"></span>, <code class="code">selection_<wbr>boxes()</code><span id="editor-api-caret-indexterm-16" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">The two places; whether they differ; and a box
             <code class="literal">{ page, x, top, width, height }</code> for every
             line the selection has a part in.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="code">path()</code><span id="editor-api-caret-indexterm-17" class="indexterm"></span>, <code class="code">element_selected()</code><span id="editor-api-caret-indexterm-18" class="indexterm"></span>, <code class="code">block_here()</code><span id="editor-api-caret-indexterm-19" class="indexterm"></span></dt>
+<dt class="term"><code class="code">path()</code><span id="editor-api-caret-indexterm-17" class="indexterm"></span>, <code class="code">element_<wbr>selected()</code><span id="editor-api-caret-indexterm-18" class="indexterm"></span>, <code class="code">block_here()</code><span id="editor-api-caret-indexterm-19" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">The elements the caret is in, from the document element
             down, <code class="literal">[{ node, name }]</code>; the one element
             that is all that is selected, or null; the node of the
@@ -426,7 +426,7 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 <tr class="row"><td class="entry"><code class="code">cut()</code><span id="editor-api-text-indexterm-8" class="indexterm"></span></td>
 <td class="entry">What is selected goes and is the answer; null where it may not go.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="code">paste(text)</code><span id="editor-api-text-indexterm-9" class="indexterm"></span>, <code class="code">paste_html(html)</code><span id="editor-api-text-indexterm-10" class="indexterm"></span>, <code class="code">paste_rich(paragraphs)</code><span id="editor-api-text-indexterm-11" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="code">paste(text)</code><span id="editor-api-text-indexterm-9" class="indexterm"></span>, <code class="code">paste_<wbr>html(html)</code><span id="editor-api-text-indexterm-10" class="indexterm"></span>, <code class="code">paste_<wbr>rich(paragraphs)</code><span id="editor-api-text-indexterm-11" class="indexterm"></span></td>
 <td class="entry">Text put in at the caret, every line of it a paragraph; HTML, of which what the editor has elements for comes in.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="code">undo()</code><span id="editor-api-text-indexterm-12" class="indexterm"></span>, <code class="code">redo()</code><span id="editor-api-text-indexterm-13" class="indexterm"></span></td>
@@ -437,7 +437,7 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 </div>
 </div>
 <p class="para">Copied as HTML, the memo's <span class="quote">“nothing can be saved”</span>
-      is <code class="literal">&#60;p&#62;&#60;b&#62;nothing can be saved&#60;/b&#62;&#60;/p&#62;</code>:
+      is <code class="literal">&#60;p&#62;&#60;b&#62;nothing can be saved&#60;<span class="nb">/b</span>&#62;&#60;<span class="nb">/p</span>&#62;</code>:
       the clipboard carries what the handles call bold, italic and
       underline, bullets and numbers, and knows nothing of the document
       type.</p>
@@ -477,13 +477,13 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 <tr class="row"><td class="entry"><code class="code">mark_named(name)</code><span id="editor-api-marks-indexterm-3" class="indexterm"></span></td>
 <td class="entry">The same by the name of an element the handles do not name; it goes by the handles where they tell two marks of one element apart.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="code">mark_element(name, attributes)</code><span id="editor-api-marks-indexterm-4" class="indexterm"></span>, <code class="code">marks_named(names)</code><span id="editor-api-marks-indexterm-5" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="code">mark_element(name, attributes)</code><span id="editor-api-marks-indexterm-4" class="indexterm"></span>, <code class="code">marks_<wbr>named(names)</code><span id="editor-api-marks-indexterm-5" class="indexterm"></span></td>
 <td class="entry">An element by its name alone, whatever attributes it has, laid with attributes in one step; and which of some names all that is selected is in. Added for the bar made of the document type.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="code">set_value(handle, values)</code><span id="editor-api-marks-indexterm-6" class="indexterm"></span>, <code class="code">value_now(handle)</code><span id="editor-api-marks-indexterm-7" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="code">set_value(handle, values)</code><span id="editor-api-marks-indexterm-6" class="indexterm"></span>, <code class="code">value_<wbr>now(handle)</code><span id="editor-api-marks-indexterm-7" class="indexterm"></span></td>
 <td class="entry">A mark of <code class="code">values</code> laid with a value for each of its attributes, or taken with null; and the value over what is selected: null without the mark, undefined where it is not the same all over.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="code">set_attribute(handle, value)</code><span id="editor-api-marks-indexterm-8" class="indexterm"></span>, <code class="code">step_attribute(handle, direction)</code><span id="editor-api-marks-indexterm-9" class="indexterm"></span>, <code class="code">attribute_now(handle)</code><span id="editor-api-marks-indexterm-10" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="code">set_attribute(handle, value)</code><span id="editor-api-marks-indexterm-8" class="indexterm"></span>, <code class="code">step_attribute(handle, direction)</code><span id="editor-api-marks-indexterm-9" class="indexterm"></span>, <code class="code">attribute_<wbr>now(handle)</code><span id="editor-api-marks-indexterm-10" class="indexterm"></span></td>
 <td class="entry">An attribute of <code class="code">attributes</code> on every paragraph the selection touches: set, taken with null, a step on or back; and the value the caret's paragraph has.</td>
 </tr>
 </tbody>
@@ -501,28 +501,28 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 </tr>
 </thead>
 <tbody class="tbody">
-<tr class="row"><td class="entry"><code class="code">toggle_list(handle)</code><span id="editor-api-blocks-indexterm-1" class="indexterm"></span>, <code class="code">lists_now()</code><span id="editor-api-blocks-indexterm-2" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="code">toggle_<wbr>list(handle)</code><span id="editor-api-blocks-indexterm-1" class="indexterm"></span>, <code class="code">lists_now()</code><span id="editor-api-blocks-indexterm-2" class="indexterm"></span></td>
 <td class="entry">Every paragraph the selection touches becomes an item of that list, or a plain paragraph again; which list they are items of.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="code">item_level(direction)</code><span id="editor-api-blocks-indexterm-3" class="indexterm"></span>, <code class="code">in_item()</code><span id="editor-api-blocks-indexterm-4" class="indexterm"></span></td>
 <td class="entry">The caret's item one deeper (1) or less deep (−1), for items that hold paragraphs; whether the caret is in such an item.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="code">section()</code><span id="editor-api-blocks-indexterm-5" class="indexterm"></span>, <code class="code">section_level(direction)</code><span id="editor-api-blocks-indexterm-6" class="indexterm"></span>, <code class="code">in_section()</code><span id="editor-api-blocks-indexterm-7" class="indexterm"></span>, <code class="code">section_names()</code><span id="editor-api-blocks-indexterm-8" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="code">section()</code><span id="editor-api-blocks-indexterm-5" class="indexterm"></span>, <code class="code">section_<wbr>level(direction)</code><span id="editor-api-blocks-indexterm-6" class="indexterm"></span>, <code class="code">in_section()</code><span id="editor-api-blocks-indexterm-7" class="indexterm"></span>, <code class="code">section_<wbr>names()</code><span id="editor-api-blocks-indexterm-8" class="indexterm"></span></td>
 <td class="entry">The caret's paragraph becomes the heading of a new section; the section one deeper or less deep; whether the caret is in one; the names a section made here could have.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="code">entry()</code><span id="editor-api-blocks-indexterm-9" class="indexterm"></span>, <code class="code">leave_entry()</code><span id="editor-api-blocks-indexterm-10" class="indexterm"></span>, <code class="code">in_entry()</code><span id="editor-api-blocks-indexterm-11" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="code">entry()</code><span id="editor-api-blocks-indexterm-9" class="indexterm"></span>, <code class="code">leave_<wbr>entry()</code><span id="editor-api-blocks-indexterm-10" class="indexterm"></span>, <code class="code">in_entry()</code><span id="editor-api-blocks-indexterm-11" class="indexterm"></span></td>
 <td class="entry">The caret's paragraph becomes a term with an empty paragraph under it, or in an entry a new entry follows; the entry dissolved into paragraphs.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="code">insert_table(rows, columns)</code><span id="editor-api-blocks-indexterm-12" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="code">insert_<wbr>table(rows, columns)</code><span id="editor-api-blocks-indexterm-12" class="indexterm"></span></td>
 <td class="entry">A table of empty cells behind the caret's paragraph, the caret in its first cell.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="code">insert_row(direction)</code><span id="editor-api-blocks-indexterm-13" class="indexterm"></span>, <code class="code">insert_column(direction)</code><span id="editor-api-blocks-indexterm-14" class="indexterm"></span>, <code class="code">delete_row()</code><span id="editor-api-blocks-indexterm-15" class="indexterm"></span>, <code class="code">delete_column()</code><span id="editor-api-blocks-indexterm-16" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="code">insert_<wbr>row(direction)</code><span id="editor-api-blocks-indexterm-13" class="indexterm"></span>, <code class="code">insert_<wbr>column(direction)</code><span id="editor-api-blocks-indexterm-14" class="indexterm"></span>, <code class="code">delete_row()</code><span id="editor-api-blocks-indexterm-15" class="indexterm"></span>, <code class="code">delete_<wbr>column()</code><span id="editor-api-blocks-indexterm-16" class="indexterm"></span></td>
 <td class="entry">A row under (1) or over (−1), a column right or left; the caret's row or column gone, the last one with the table.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="code">tab(direction)</code><span id="editor-api-blocks-indexterm-17" class="indexterm"></span>, <code class="code">in_table()</code><span id="editor-api-blocks-indexterm-18" class="indexterm"></span></td>
 <td class="entry">To the next cell or the one before, its content selected; behind the last cell a row comes in.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="code">toggle_border()</code><span id="editor-api-blocks-indexterm-19" class="indexterm"></span>, <code class="code">border_now()</code><span id="editor-api-blocks-indexterm-20" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="code">toggle_<wbr>border()</code><span id="editor-api-blocks-indexterm-19" class="indexterm"></span>, <code class="code">border_now()</code><span id="editor-api-blocks-indexterm-20" class="indexterm"></span></td>
 <td class="entry">The borders of the caret's table switched; whether it has them.</td>
 </tr>
 </tbody>
@@ -563,7 +563,7 @@ refused: true {"how":"element","name":"em","takes":["text"]}
             memo, <code class="code">leave(1)</code> from the paragraph of the first
             item answers</p>
 <pre class="programlisting">
-<code>{ holder: 21, at: 1, within: "item", before: "p", behind: "" }</code></pre>
+<code class="language-javascript">{ holder: <span class="n">21</span>, at: <span class="n">1</span>, within: <span class="s">"item"</span>, before: <span class="s">"p"</span>, behind: <span class="s">""</span> }</code></pre>
 </dd>
 </div>
 <div class="varlistentry">
@@ -582,14 +582,14 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="code">select_element(node)</code><span id="editor-api-structure-indexterm-8" class="indexterm"></span>, <code class="code">elements_selected()</code><span id="editor-api-structure-indexterm-9" class="indexterm"></span>, <code class="code">erase_element(node)</code><span id="editor-api-structure-indexterm-10" class="indexterm"></span></dt>
+<dt class="term"><code class="code">select_<wbr>element(node)</code><span id="editor-api-structure-indexterm-8" class="indexterm"></span>, <code class="code">elements_<wbr>selected()</code><span id="editor-api-structure-indexterm-9" class="indexterm"></span>, <code class="code">erase_<wbr>element(node)</code><span id="editor-api-structure-indexterm-10" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">An element selected as a whole; the elements selected so,
             <code class="literal">{ holder, from, to, first, last }</code>; an
             element taken out with all that is in it.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="code">wrappers(around)</code><span id="editor-api-structure-indexterm-11" class="indexterm"></span>, <code class="code">wrap_in(name, { around, attributes })</code><span id="editor-api-structure-indexterm-12" class="indexterm"></span>, <code class="code">unwrap_element(node)</code><span id="editor-api-structure-indexterm-13" class="indexterm"></span></dt>
+<dt class="term"><code class="code">wrappers(around)</code><span id="editor-api-structure-indexterm-11" class="indexterm"></span>, <code class="code">wrap_in(name, { around, attributes })</code><span id="editor-api-structure-indexterm-12" class="indexterm"></span>, <code class="code">unwrap_<wbr>element(node)</code><span id="editor-api-structure-indexterm-13" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">What can be laid around the elements selected, each with
             what must come in with it; that done; and the tags of an
             element gone, what it holds left in its place. Around the
@@ -599,7 +599,7 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="code">attributes_of(node)</code><span id="editor-api-structure-indexterm-14" class="indexterm"></span>, <code class="code">set_attribute_of(node, name, value)</code><span id="editor-api-structure-indexterm-15" class="indexterm"></span>, <code class="code">declared_named(name)</code><span id="editor-api-structure-indexterm-16" class="indexterm"></span></dt>
+<dt class="term"><code class="code">attributes_<wbr>of(node)</code><span id="editor-api-structure-indexterm-14" class="indexterm"></span>, <code class="code">set_attribute_<wbr>of(node, name, value)</code><span id="editor-api-structure-indexterm-15" class="indexterm"></span>, <code class="code">declared_<wbr>named(name)</code><span id="editor-api-structure-indexterm-16" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">The attributes an element is declared to have, each with
             its value or null,
             <code class="literal">[{ name, value, required, fixed, id, refers, tokens }]</code>;
@@ -608,7 +608,7 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="code">used()</code><span id="editor-api-structure-indexterm-17" class="indexterm"></span>, <code class="code">values_used(element, attribute)</code><span id="editor-api-structure-indexterm-18" class="indexterm"></span></dt>
+<dt class="term"><code class="code">used()</code><span id="editor-api-structure-indexterm-17" class="indexterm"></span>, <code class="code">values_<wbr>used(element, attribute)</code><span id="editor-api-structure-indexterm-18" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">The elements the document uses in text, with how often;
             the values an attribute has in the document. Added for the
             application's bar and cards.</p>
@@ -646,7 +646,7 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="code">leads_at(page, x, y)</code><span id="editor-api-links-indexterm-5" class="indexterm"></span></dt>
+<dt class="term"><code class="code">leads_<wbr>at(page, x, y)</code><span id="editor-api-links-indexterm-5" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">Where a point leads by the page <em class="emphasis">or</em>
             by the document: an attribute declared to refer to an ID, an
             <code class="literal">href</code> of XLink's namespace, an address
@@ -670,7 +670,7 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="code">replace(text, replacement, { exact })</code><span id="editor-api-find-indexterm-2" class="indexterm"></span>, <code class="code">replace_all(text, replacement, { exact })</code><span id="editor-api-find-indexterm-3" class="indexterm"></span></dt>
+<dt class="term"><code class="code">replace(text, replacement, { exact })</code><span id="editor-api-find-indexterm-2" class="indexterm"></span>, <code class="code">replace_<wbr>all(text, replacement, { exact })</code><span id="editor-api-find-indexterm-3" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">The place that is selected replaced and the next found,
             <code class="literal">{ replaced, found }</code>; every place replaced
             but where the user may not change the document, how many, all
@@ -687,7 +687,7 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="code">misspellings()</code><span id="editor-api-find-indexterm-5" class="indexterm"></span>, <code class="code">misspelled_at(page, x, y)</code><span id="editor-api-find-indexterm-6" class="indexterm"></span>, <code class="code">correct(word)</code><span id="editor-api-find-indexterm-7" class="indexterm"></span>, <code class="code">learn(word)</code><span id="editor-api-find-indexterm-8" class="indexterm"></span></dt>
+<dt class="term"><code class="code">misspellings()</code><span id="editor-api-find-indexterm-5" class="indexterm"></span>, <code class="code">misspelled_<wbr>at(page, x, y)</code><span id="editor-api-find-indexterm-6" class="indexterm"></span>, <code class="code">correct(word)</code><span id="editor-api-find-indexterm-7" class="indexterm"></span>, <code class="code">learn(word)</code><span id="editor-api-find-indexterm-8" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">The words not spelled as the dictionary has them, with
             the boxes that show them; the one at a point, selected, with
             suggestions; what is selected made another word; a word
@@ -704,9 +704,9 @@ refused: true {"how":"element","name":"em","takes":["text"]}
 <p class="para"><span id="editor-api-refusals-indexterm-1" class="indexterm"></span>A command that the document does not take answers false and
       changes nothing. The reason is the core's:</p>
 <pre class="programlisting">
-<code>const before = await core.refusals();
-if (!await editor.enter() &#38;&#38; await core.refusals() !== before) {
-  const { reason, detail, node, missed } = await core.refusal();
+<code class="language-javascript"><span class="k">const</span> before = <span class="k">await</span> core.refusals();
+<span class="k">if</span> (!<span class="k">await</span> editor.enter() &#38;&#38; <span class="k">await</span> core.refusals() !== before) {
+  <span class="k">const</span> { reason, detail, node, missed } = <span class="k">await</span> core.refusal();
   …
 }</code></pre>
 <p class="para"><span id="editor-api-refusals-indexterm-2" class="indexterm"></span><code class="code">refusals()</code> counts, so that asked before and after
@@ -727,7 +727,7 @@ if (!await editor.enter() &#38;&#38; await core.refusals() !== before) {
       taken at that place. The memo's refused section in a note
       reads</p>
 <pre class="programlisting">
-<code>{ how: "element", name: "section", takes: ["p"] }</code></pre>
+<code class="language-javascript">{ how: <span class="s">"element"</span>, name: <span class="s">"section"</span>, takes: [<span class="s">"p"</span>] }</code></pre>
 <p class="para">A view does the counting for a page that listens to
       <code class="code">on_refused</code>.</p>
 </section>
@@ -740,10 +740,10 @@ if (!await editor.enter() &#38;&#38; await core.refusals() !== before) {
       clicks, buttons and timers all want the editor, so give every
       command to the view:</p>
 <pre class="programlisting">
-<code>view.run(() =&#62; editor.toggle('bold'));
+<code class="language-javascript">view.run(() =&#62; editor.toggle(<span class="s">'bold'</span>));
 
-let path = [];
-await view.run(async () =&#62; { path = await editor.path(); });</code></pre>
+<span class="k">let</span> path = [];
+<span class="k">await</span> view.run(<span class="k">async</span> () =&#62; { path = <span class="k">await</span> editor.path(); });</code></pre>
 <p class="para"><code class="code">view.run</code> runs them one after the other, brings the
       screen up to date after the last, and tells
       <code class="code">on_change</code>. What it gives back is a promise for the end
@@ -769,7 +769,7 @@ await view.run(async () =&#62; { path = await editor.path(); });</code></pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="pieces.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 22. The Pieces</span></a><a rel="next" class="next" href="view-api.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 24. The View and Its Panels</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="pieces.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 22. The Pieces</span></a><a rel="next" class="next" href="view-api.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 24. The View and Its Panels</span></a></nav>
 </footer>
 </body>
 </html>

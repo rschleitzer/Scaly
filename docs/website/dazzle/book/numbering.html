@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="typesetting.html">Part II. Typesetting</a></li><li><span aria-current="page">Chapter 21. Numbering, Cross-References and Contents</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="tables.html" title="Chapter 20. Tables"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="graphics.html" title="Chapter 22. Graphics and Mathematics"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="tables.html" title="Chapter 20. Tables"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="graphics.html" title="Chapter 22. Graphics and Mathematics"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="numbering" class="chapter">
@@ -56,79 +56,79 @@
       any depth. A section may have an ID, and the element
       <code class="literal">see</code> refers to one:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;!DOCTYPE handbook [
-  &#60;!ELEMENT handbook (title, section+)&#62;
-  &#60;!ELEMENT section  (title, (para | section)*)&#62;
-  &#60;!ATTLIST section
-            id       ID     #IMPLIED&#62;
-  &#60;!ELEMENT title    (#PCDATA)&#62;
-  &#60;!ELEMENT para     (#PCDATA | see)*&#62;
-  &#60;!ELEMENT see      EMPTY&#62;
-  &#60;!ATTLIST see
-            section  IDREF  #REQUIRED&#62;
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> handbook [
+  <span class="d">&#60;!ELEMENT</span> handbook (title, section+)&#62;
+  <span class="d">&#60;!ELEMENT</span> section  (title, (para | section)*)&#62;
+  <span class="d">&#60;!ATTLIST</span> section
+            id       ID     <span class="k">#IMPLIED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> title    (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> para     (<span class="k">#PCDATA</span> | see)*&#62;
+  <span class="d">&#60;!ELEMENT</span> see      EMPTY&#62;
+  <span class="d">&#60;!ATTLIST</span> see
+            section  IDREF  <span class="k">#REQUIRED</span>&#62;
 ]&#62;
-&#60;handbook&#62;
+&#60;<span class="t">handbook</span>&#62;
   ...
-    &#60;section id="puncture"&#62;
-      &#60;title&#62;A Puncture&#60;/title&#62;
-      &#60;para&#62;The commonest repair of all.&#60;/para&#62;
-      &#60;section&#62;
-        &#60;title&#62;Taking the Wheel Out&#60;/title&#62;
-        &#60;para&#62;Open the brake first, as in &#60;see section="brakes"/&#62;, then
-          the lever of the axle.&#60;/para&#62;
-      &#60;/section&#62;
-      &#60;section id="patch"&#62;
-        &#60;title&#62;Patching the Tube&#60;/title&#62;
-        &#60;para&#62;Find the hole, roughen the rubber around it, spread the
+    &#60;<span class="t">section</span> <span class="a">id</span>=<span class="s">"puncture"</span>&#62;
+      &#60;<span class="t">title</span>&#62;A Puncture&#60;/<span class="t">title</span>&#62;
+      &#60;<span class="t">para</span>&#62;The commonest repair of all.&#60;/<span class="t">para</span>&#62;
+      &#60;<span class="t">section</span>&#62;
+        &#60;<span class="t">title</span>&#62;Taking the Wheel Out&#60;/<span class="t">title</span>&#62;
+        &#60;<span class="t">para</span>&#62;Open the brake first, as in &#60;<span class="t">see</span> <span class="a">section</span>=<span class="s">"brakes"</span>/&#62;, then
+          the lever of the axle.&#60;/<span class="t">para</span>&#62;
+      &#60;/<span class="t">section</span>&#62;
+      &#60;<span class="t">section</span> <span class="a">id</span>=<span class="s">"patch"</span>&#62;
+        &#60;<span class="t">title</span>&#62;Patching the Tube&#60;/<span class="t">title</span>&#62;
+        &#60;<span class="t">para</span>&#62;Find the hole, roughen the rubber around it, spread the
           glue thin and wait until it is dry before pressing the patch
-          on.&#60;/para&#62;
-      &#60;/section&#62;
-      &#60;section&#62;
-        &#60;title&#62;Putting It Back&#60;/title&#62;
-        &#60;para&#62;Look for what made the hole before the tube goes in again,
-          or &#60;see section="patch"/&#62; is to do twice.&#60;/para&#62;
-      &#60;/section&#62;
-    &#60;/section&#62;
+          on.&#60;/<span class="t">para</span>&#62;
+      &#60;/<span class="t">section</span>&#62;
+      &#60;<span class="t">section</span>&#62;
+        &#60;<span class="t">title</span>&#62;Putting It Back&#60;/<span class="t">title</span>&#62;
+        &#60;<span class="t">para</span>&#62;Look for what made the hole before the tube goes in again,
+          or &#60;<span class="t">see</span> <span class="a">section</span>=<span class="s">"patch"</span>/&#62; is to do twice.&#60;/<span class="t">para</span>&#62;
+      &#60;/<span class="t">section</span>&#62;
+    &#60;/<span class="t">section</span>&#62;
   ...</code></pre>
 <p class="para">The procedures that count were met in <a class="xref" href="tree.html">Chapter 7, “The Document as a Tree”</a>, two
       of them at least. Here are all, asked about one section of the
       handbook and about its title. The file <code class="filename">count.dsl</code>
       gives the two nodes names</p>
 <pre class="programlisting">
-<code class="language-dsssl">;; The section "Patching the Tube" and its title.
-(define (patch)
-  (element-with-id "patch"))
-(define (heading)
-  (select-elements (children (patch)) "title"))</code></pre>
+<code class="language-dsssl"><span class="c">;; The section "Patching the Tube" and its title.</span>
+(<span class="k">define</span> (patch)
+  (element-with-id <span class="s">"patch"</span>))
+(<span class="k">define</span> (heading)
+  (select-elements (children (patch)) <span class="s">"title"</span>))</code></pre>
 <p class="para">and asks:</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d count.dsl xml.dcl handbook.xml</kbd></pre>
 <pre class="programlisting">
-<code class="language-dsssl">(data (heading))               ==&#62; "Patching the Tube"
-(child-number (patch))         ==&#62; 2
-(element-number (patch))       ==&#62; 7
-(child-number (heading))       ==&#62; 1
-(element-number (heading))     ==&#62; 8
-(ancestor-child-number "section" (patch)) ==&#62; 1
-(ancestor-child-number "section" (heading)) ==&#62; 2
-(ancestor-child-number "chapter" (heading)) ==&#62; #f
-(hierarchical-number-recursive "section" (patch)) ==&#62; (2 1)
-(hierarchical-number-recursive "section" (heading)) ==&#62; (2 1 2)
-(hierarchical-number '("section" "section") (heading)) ==&#62; (1 2)
-(hierarchical-number '("handbook" "section") (heading)) ==&#62; (1 2)
-(element-number-list '("section" "para") (heading)) ==&#62; (7 0)
-(element-number-list '("handbook" "title") (heading)) ==&#62; (1 8)
-(first-sibling? (patch))       ==&#62; #f
-(first-sibling? (heading))     ==&#62; #t
-(last-sibling? (patch))        ==&#62; #f
-(absolute-first-sibling? (patch)) ==&#62; #f
-(absolute-first-sibling? (heading)) ==&#62; #t
-(absolute-last-sibling? (heading)) ==&#62; #f</code></pre>
+<code class="language-dsssl">(data (heading))               ==&#62; <span class="s">"Patching the Tube"</span>
+(child-number (patch))         ==&#62; <span class="n">2</span>
+(element-number (patch))       ==&#62; <span class="n">7</span>
+(child-number (heading))       ==&#62; <span class="n">1</span>
+(element-number (heading))     ==&#62; <span class="n">8</span>
+(ancestor-child-number <span class="s">"section"</span> (patch)) ==&#62; <span class="n">1</span>
+(ancestor-child-number <span class="s">"section"</span> (heading)) ==&#62; <span class="n">2</span>
+(ancestor-child-number <span class="s">"chapter"</span> (heading)) ==&#62; <span class="n">#f</span>
+(hierarchical-number-recursive <span class="s">"section"</span> (patch)) ==&#62; (<span class="n">2</span> <span class="n">1</span>)
+(hierarchical-number-recursive <span class="s">"section"</span> (heading)) ==&#62; (<span class="n">2</span> <span class="n">1</span> <span class="n">2</span>)
+(hierarchical-number '(<span class="s">"section"</span> <span class="s">"section"</span>) (heading)) ==&#62; (<span class="n">1</span> <span class="n">2</span>)
+(hierarchical-number '(<span class="s">"handbook"</span> <span class="s">"section"</span>) (heading)) ==&#62; (<span class="n">1</span> <span class="n">2</span>)
+(element-number-list '(<span class="s">"section"</span> <span class="s">"para"</span>) (heading)) ==&#62; (<span class="n">7</span> <span class="n">0</span>)
+(element-number-list '(<span class="s">"handbook"</span> <span class="s">"title"</span>) (heading)) ==&#62; (<span class="n">1</span> <span class="n">8</span>)
+(first-sibling? (patch))       ==&#62; <span class="n">#f</span>
+(first-sibling? (heading))     ==&#62; <span class="n">#t</span>
+(last-sibling? (patch))        ==&#62; <span class="n">#f</span>
+(absolute-first-sibling? (patch)) ==&#62; <span class="n">#f</span>
+(absolute-first-sibling? (heading)) ==&#62; <span class="n">#t</span>
+(absolute-last-sibling? (heading)) ==&#62; <span class="n">#f</span></code></pre>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
-<dt class="term"><span id="numbering-count-indexterm-2" class="indexterm"></span><code class="literal">child-number</code></dt>
+<dt class="term"><span id="numbering-count-indexterm-2" class="indexterm"></span><code class="literal">child-<wbr>number</code></dt>
 <dd class="listitem"><p class="para">The position of an element among those of its siblings
             that have its name. <span class="quote">“Patching the Tube”</span> is the
             second section in its parent; its title is the first, and
@@ -136,7 +136,7 @@ $ <kbd class="userinput">dazzle -t sgml -d count.dsl xml.dcl handbook.xml</kbd><
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="numbering-count-indexterm-3" class="indexterm"></span><code class="literal">element-number</code></dt>
+<dt class="term"><span id="numbering-count-indexterm-3" class="indexterm"></span><code class="literal">element-<wbr>number</code></dt>
 <dd class="listitem"><p class="para">The position among all elements of that name from the
             beginning of the document, whatever they lie in: the seventh
             section, the eighth title (the handbook has a title
@@ -144,8 +144,8 @@ $ <kbd class="userinput">dazzle -t sgml -d count.dsl xml.dcl handbook.xml</kbd><
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="numbering-count-indexterm-4" class="indexterm"></span><code class="literal">ancestor-child-number</code></dt>
-<dd class="listitem"><p class="para">The <code class="literal">child-number</code> of the nearest element
+<dt class="term"><span id="numbering-count-indexterm-4" class="indexterm"></span><code class="literal">ancestor-<wbr>child-<wbr>number</code></dt>
+<dd class="listitem"><p class="para">The <code class="literal">child-<wbr>number</code> of the nearest element
             of a given name <em class="emphasis">around</em> the node, or
             <code class="literal">#f</code> if there is none. Asked from a section,
             it speaks of the section around it; asked from the title, of
@@ -153,7 +153,7 @@ $ <kbd class="userinput">dazzle -t sgml -d count.dsl xml.dcl handbook.xml</kbd><
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="numbering-count-indexterm-5" class="indexterm"></span><code class="literal">hierarchical-number-recursive</code></dt>
+<dt class="term"><span id="numbering-count-indexterm-5" class="indexterm"></span><code class="literal">hierarchical-<wbr>number-<wbr>recursive</code></dt>
 <dd class="listitem"><p class="para">The same for <em class="emphasis">every</em> element of that
             name around the node, from the outermost inwards, as a list.
             This is the procedure for elements that nest in themselves.
@@ -163,7 +163,7 @@ $ <kbd class="userinput">dazzle -t sgml -d count.dsl xml.dcl handbook.xml</kbd><
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="numbering-count-indexterm-6" class="indexterm"></span><code class="literal">hierarchical-number</code></dt>
+<dt class="term"><span id="numbering-count-indexterm-6" class="indexterm"></span><code class="literal">hierarchical-<wbr>number</code></dt>
 <dd class="listitem"><p class="para">For document types whose levels have names of their own,
             a chapter, in it a section, in it a subsection: it takes the
             list of the names, outermost first, and gives the child number
@@ -171,7 +171,7 @@ $ <kbd class="userinput">dazzle -t sgml -d count.dsl xml.dcl handbook.xml</kbd><
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="numbering-count-indexterm-7" class="indexterm"></span><code class="literal">element-number-list</code></dt>
+<dt class="term"><span id="numbering-count-indexterm-7" class="indexterm"></span><code class="literal">element-<wbr>number<span class="nb">-l</span>ist</code></dt>
 <dd class="listitem"><p class="para">Counts through the document instead of up the tree. The
             first number counts the elements of the first name up to the
             node; each further number counts the elements of its name
@@ -184,12 +184,12 @@ $ <kbd class="userinput">dazzle -t sgml -d count.dsl xml.dcl handbook.xml</kbd><
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="numbering-count-indexterm-8" class="indexterm"></span><code class="literal">first-sibling?</code>,
-          <span id="numbering-count-indexterm-9" class="indexterm"></span><code class="literal">last-sibling?</code></dt>
+<dt class="term"><span id="numbering-count-indexterm-8" class="indexterm"></span><code class="literal">first-<wbr>sibling?</code>,
+          <span id="numbering-count-indexterm-9" class="indexterm"></span><code class="literal">last<span class="nb">-s</span>ibling?</code></dt>
 <dd class="listitem"><p class="para">Whether no sibling of the same name stands before the
             node, or after it. With <code class="literal">absolute-</code> before the
             name, whether no element at all does: a title is the
-            <span id="numbering-count-indexterm-10" class="indexterm"></span><code class="literal">absolute-first-sibling?</code> in its
+            <span id="numbering-count-indexterm-10" class="indexterm"></span><code class="literal">absolute-<wbr>first-<wbr>sibling?</code> in its
             section.</p>
 </dd>
 </div>
@@ -201,19 +201,19 @@ $ <kbd class="userinput">dazzle -t sgml -d count.dsl xml.dcl handbook.xml</kbd><
       descends from, as an external procedure, which a stylesheet must
       declare before it uses it (<a class="xref" href="extensions.html">Chapter 37, “Extensions”</a>):</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define all-element-number
+<code class="language-dsssl">(<span class="k">define</span> all-element-number
   (external-procedure
-    "UNREGISTERED::James Clark//Procedure::all-element-number"))
+    <span class="s">"UNREGISTERED::James Clark//Procedure::all-element-number"</span>))
 
-(define (patch)
-  (element-with-id "patch"))</code></pre>
+(<span class="k">define</span> (patch)
+  (element-with-id <span class="s">"patch"</span>))</code></pre>
 <pre class="programlisting">
-<code class="language-dsssl">(all-element-number (patch))   ==&#62; 22
-(all-element-number (element-with-id "before")) ==&#62; 3
-(all-element-number (parent (element-with-id "before"))) ==&#62; 1
-(all-element-number (select-elements (children (patch)) "title")) ==&#62; 23
-(all-element-number)           ==&#62; #f</code></pre>
-<p class="para"><span id="numbering-count-indexterm-12" class="indexterm"></span><code class="literal">all-element-number</code> is the position of an
+<code class="language-dsssl">(all-element-number (patch))   ==&#62; <span class="n">22</span>
+(all-element-number (element-with-id <span class="s">"before"</span>)) ==&#62; <span class="n">3</span>
+(all-element-number (parent (element-with-id <span class="s">"before"</span>))) ==&#62; <span class="n">1</span>
+(all-element-number (select-elements (children (patch)) <span class="s">"title"</span>)) ==&#62; <span class="n">23</span>
+(all-element-number)           ==&#62; <span class="n">#f</span></code></pre>
+<p class="para"><span id="numbering-count-indexterm-12" class="indexterm"></span><code class="literal">all<span class="nb">-e</span>lement-<wbr>number</code> is the position of an
       element among <em class="emphasis">all</em> elements of the document,
       whatever their names: the handbook is the first, the section about
       patching the twenty-second, its title the next. It is
@@ -227,28 +227,28 @@ $ <kbd class="userinput">dazzle -t sgml -d count.dsl xml.dcl handbook.xml</kbd><
 <section id="numbering-format" class="section">
 <h2 class="title"><span class="label">21.2. </span>Numbers as text</h2>
 <p class="para"><span id="numbering-format-indexterm-1" class="indexterm"></span>A number goes onto a page as a string.
-      <code class="literal">number-&#62;string</code> writes it in digits;
-      <span id="numbering-format-indexterm-2" class="indexterm"></span><code class="literal">format-number</code> writes it in the way its second
+      <code class="literal">number<span class="nb">-&#62;</span>string</code> writes it in digits;
+      <span id="numbering-format-indexterm-2" class="indexterm"></span><code class="literal">format-<wbr>number</code> writes it in the way its second
       argument says:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(format-number 4 "1")          ==&#62; "4"
-(format-number 4 "01")         ==&#62; "04"
-(format-number 4 "001")        ==&#62; "004"
-(format-number 123 "01")       ==&#62; "123"
-(format-number 4 "a")          ==&#62; "d"
-(format-number 4 "A")          ==&#62; "D"
-(format-number 27 "a")         ==&#62; "aa"
-(format-number 4 "i")          ==&#62; "iv"
-(format-number 4 "I")          ==&#62; "IV"
-(format-number 1999 "I")       ==&#62; "MCMXCIX"
-(format-number 0 "1")          ==&#62; "0"
-(format-number 0 "a")          ==&#62; "0"
-(format-number 0 "i")          ==&#62; "0"
-(format-number-list '(2 1 3) "1" ".") ==&#62; "2.1.3"
-(format-number-list '(2 1 3) '("A" "1" "a") ".") ==&#62; "B.1.c"
-(format-number-list '(2 1 3) '("I" "1" "a") '("-" ")")) ==&#62; "II-1)c"
-(format-number-list '() "1" ".") ==&#62; ""
-(format-number-list '(7) "1" ".") ==&#62; "7"</code></pre>
+<code class="language-dsssl">(format-number <span class="n">4</span> <span class="s">"1"</span>)          ==&#62; <span class="s">"4"</span>
+(format-number <span class="n">4</span> <span class="s">"01"</span>)         ==&#62; <span class="s">"04"</span>
+(format-number <span class="n">4</span> <span class="s">"001"</span>)        ==&#62; <span class="s">"004"</span>
+(format-number <span class="n">123</span> <span class="s">"01"</span>)       ==&#62; <span class="s">"123"</span>
+(format-number <span class="n">4</span> <span class="s">"a"</span>)          ==&#62; <span class="s">"d"</span>
+(format-number <span class="n">4</span> <span class="s">"A"</span>)          ==&#62; <span class="s">"D"</span>
+(format-number <span class="n">27</span> <span class="s">"a"</span>)         ==&#62; <span class="s">"aa"</span>
+(format-number <span class="n">4</span> <span class="s">"i"</span>)          ==&#62; <span class="s">"iv"</span>
+(format-number <span class="n">4</span> <span class="s">"I"</span>)          ==&#62; <span class="s">"IV"</span>
+(format-number <span class="n">1999</span> <span class="s">"I"</span>)       ==&#62; <span class="s">"MCMXCIX"</span>
+(format-number <span class="n">0</span> <span class="s">"1"</span>)          ==&#62; <span class="s">"0"</span>
+(format-number <span class="n">0</span> <span class="s">"a"</span>)          ==&#62; <span class="s">"0"</span>
+(format-number <span class="n">0</span> <span class="s">"i"</span>)          ==&#62; <span class="s">"0"</span>
+(format-number-list '(<span class="n">2</span> <span class="n">1</span> <span class="n">3</span>) <span class="s">"1"</span> <span class="s">"."</span>) ==&#62; <span class="s">"2.1.3"</span>
+(format-number-list '(<span class="n">2</span> <span class="n">1</span> <span class="n">3</span>) '(<span class="s">"A"</span> <span class="s">"1"</span> <span class="s">"a"</span>) <span class="s">"."</span>) ==&#62; <span class="s">"B.1.c"</span>
+(format-number-list '(<span class="n">2</span> <span class="n">1</span> <span class="n">3</span>) '(<span class="s">"I"</span> <span class="s">"1"</span> <span class="s">"a"</span>) '(<span class="s">"-"</span> <span class="s">")"</span>)) ==&#62; <span class="s">"II-1)c"</span>
+(format-number-list '() <span class="s">"1"</span> <span class="s">"."</span>) ==&#62; <span class="s">""</span>
+(format-number-list '(<span class="n">7</span>) <span class="s">"1"</span> <span class="s">"."</span>) ==&#62; <span class="s">"7"</span></code></pre>
 <p class="para">The formats are those of the standard, and there are no others:
       <code class="literal">"1"</code> for digits; <code class="literal">"01"</code>,
       <code class="literal">"001"</code> and so on for digits filled up with zeros to
@@ -262,7 +262,7 @@ $ <kbd class="userinput">dazzle -t sgml -d count.dsl xml.dcl handbook.xml</kbd><
 $ <kbd class="userinput">dazzle -t sgml -d bad.dsl xml.dcl empty.xml</kbd>
 <samp class="computeroutput">dazzle:bad.dsl:15:4:E: invalid number format "one"
 dazzle:bad.dsl:10:21:I: debug ""4""</samp></pre>
-<p class="para"><span id="numbering-format-indexterm-3" class="indexterm"></span><code class="literal">format-number-list</code> takes a list of numbers,
+<p class="para"><span id="numbering-format-indexterm-3" class="indexterm"></span><code class="literal">format-<wbr>number<span class="nb">-l</span>ist</code> takes a list of numbers,
       one format for all or a list with a format for each, and one
       separator for all or a list with one for each gap. Its results look
       like the numbers of sections, and that is what it is for.</p>
@@ -274,40 +274,40 @@ dazzle:bad.dsl:10:21:I: debug ""4""</samp></pre>
       only for the current node, because a reference will need the number
       of a section that is somewhere else:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (level section)
-  (+ 1 (length (hierarchical-number-recursive "section" section))))
+<code class="language-dsssl">(<span class="k">define</span> (level section)
+  (+ <span class="n">1</span> (length (hierarchical-number-recursive <span class="s">"section"</span> section))))
 
-(define (section-number section)
+(<span class="k">define</span> (section-number section)
   (format-number-list
-    (append (hierarchical-number-recursive "section" section)
+    (append (hierarchical-number-recursive <span class="s">"section"</span> section)
             (list (child-number section)))
-    "1" "."))</code></pre>
-<p class="para"><code class="literal">section-number</code> appends the section's own
-      <code class="literal">child-number</code> to the numbers of the sections
+    <span class="s">"1"</span> <span class="s">"."</span>))</code></pre>
+<p class="para"><code class="literal">section-<wbr>number</code> appends the section's own
+      <code class="literal">child-<wbr>number</code> to the numbers of the sections
       around it and writes the list with full stops.
       <code class="literal">level</code> is the length of the same list, plus one:
       how deep the section lies. The rule for a title uses both, the
       level to choose the size of the heading:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element (section title)
-  (let ((level (level (parent))))
-    (make paragraph
-      font-weight: 'bold
-      font-size: (case level ((1) 14pt) ((2) 11pt) (else 9pt))
-      line-spacing: (case level ((1) 18pt) ((2) 14pt) (else 12pt))
-      space-before: 10pt
-      space-after: 4pt
-      keep-with-next?: #t
-      (literal (section-number (parent)) " ")
+<code class="language-dsssl">(<span class="k">element</span> (section title)
+  (<span class="k">let</span> ((level (level (parent))))
+    (<span class="k">make</span> paragraph
+      <span class="a">font-weight:</span> 'bold
+      <span class="a">font-size:</span> (<span class="k">case</span> level ((<span class="n">1</span>) <span class="n">14pt</span>) ((<span class="n">2</span>) <span class="n">11pt</span>) (<span class="k">else</span> <span class="n">9pt</span>))
+      <span class="a">line-spacing:</span> (<span class="k">case</span> level ((<span class="n">1</span>) <span class="n">18pt</span>) ((<span class="n">2</span>) <span class="n">14pt</span>) (<span class="k">else</span> <span class="n">12pt</span>))
+      <span class="a">space-before:</span> <span class="n">10pt</span>
+      <span class="a">space-after:</span> <span class="n">4pt</span>
+      <span class="a">keep-with-next?:</span> <span class="n">#t</span>
+      (literal (section-number (parent)) <span class="s">" "</span>)
       (process-children))))
 
-(element see
-  (literal "section "
-           (section-number (element-with-id (attribute-string "section")))))</code></pre>
+(<span class="k">element</span> see
+  (literal <span class="s">"section "</span>
+           (section-number (element-with-id (attribute-string <span class="s">"section"</span>)))))</code></pre>
 <p class="para">A <code class="literal">let</code> may give a value the name of the
       procedure that computes it; inside, <code class="literal">level</code> is the
       number. The rule for <code class="literal">see</code> finds the section an
-      IDREF names with <code class="literal">element-with-id</code> and writes its
+      IDREF names with <code class="literal">element-<wbr>with<span class="nb">-i</span>d</code> and writes its
       number. The flow object tree has the numbers as text, which
       <b class="command">grep</b> picks out:</p>
 <pre class="screen">
@@ -347,32 +347,32 @@ $ <kbd class="userinput">dazzle -t pdf -o numbers.pdf -d numbers.dsl xml.dcl han
       cookbook (<a class="xref" href="modes.html#modes-pages">Section 11.4</a>); here it is again in
       brief, with two modes:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (title-of section)
-  (select-elements (children section) "title"))
+<code class="language-dsssl">(<span class="k">define</span> (title-of section)
+  (select-elements (children section) <span class="s">"title"</span>))
 
-(mode plain
-  (element title
+(<span class="k">mode</span> plain
+  (<span class="k">element</span> title
     (process-children)))
 
-(mode page
-  (element section
+(<span class="k">mode</span> page
+  (<span class="k">element</span> section
     (current-node-page-number-sosofo)))
 
-(element see
-  (let ((target (element-with-id (attribute-string "section"))))
-    (make link
-      destination: (node-list-address target)
-      (literal "section " (section-number target) " (")
-      (with-mode plain
+(<span class="k">element</span> see
+  (<span class="k">let</span> ((target (element-with-id (attribute-string <span class="s">"section"</span>))))
+    (<span class="k">make</span> link
+      <span class="a">destination:</span> (node-list-address target)
+      (literal <span class="s">"section "</span> (section-number target) <span class="s">" ("</span>)
+      (<span class="k">with-mode</span> plain
         (process-node-list (title-of target)))
-      (literal ", page ")
-      (with-mode page
+      (literal <span class="s">", page "</span>)
+      (<span class="k">with-mode</span> page
         (process-node-list target))
-      (literal ")"))))</code></pre>
+      (literal <span class="s">")"</span>))))</code></pre>
 <p class="para"><span id="numbering-references-indexterm-2" class="indexterm"></span>A title processed in the mode <code class="literal">plain</code> is its
       text and no paragraph, so it can stand in a line. A section processed
       in the mode <code class="literal">page</code> is nothing but
-      <code class="literal">(current-node-page-number-sosofo)</code>: the number of
+      <code class="literal">(current-<wbr>node-<wbr>page-<wbr>number-<wbr>sosofo)</code>: the number of
       the page on which the current node begins. That is why it takes a
       mode. The sosofo speaks of the current node, and the node whose page
       is wanted is not the <code class="literal">see</code> but its target; processing
@@ -384,20 +384,20 @@ $ <kbd class="userinput">dazzle -t pdf -o numbers.pdf -d numbers.dsl xml.dcl han
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t fot -o references.fot -d references.dsl xml.dcl handbook.xml</kbd></pre>
 <pre class="programlisting">
-<code class="language-xml">&#60;text&#62;Open the brake first, as in &#60;/text&#62;
-&#60;link destination="brakes"&#62;
-&#60;a name="20"/&#62;
-&#60;text&#62;section 1.2 (&#60;/text&#62;
-&#60;text&#62;Brakes&#60;/text&#62;
-&#60;text&#62;, page &#60;/text&#62;
-&#60;page-number ref="brakes"/&#62;
-&#60;text&#62;)&#60;/text&#62;
-&#60;/link&#62;
-&#60;text&#62;, then
-          the lever of the axle.&#60;/text&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">text</span>&#62;Open the brake first, as in &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">link</span> <span class="a">destination</span>=<span class="s">"brakes"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"20"</span>/&#62;
+&#60;<span class="t">text</span>&#62;section 1.2 (&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;Brakes&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;, page &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">page-number</span> <span class="a">ref</span>=<span class="s">"brakes"</span>/&#62;
+&#60;<span class="t">text</span>&#62;)&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">link</span>&#62;
+&#60;<span class="t">text</span>&#62;, then
+          the lever of the axle.&#60;/<span class="t">text</span>&#62;</code></pre>
 <p class="para">The number of the section is text already; it depends on the
       document alone. The page is not. It is known only when the pages are
-      made, so the tree holds a <code class="literal">page-number</code> that names
+      made, so the tree holds a <code class="literal">page<span class="nb">-n</span>umber</code> that names
       the element, and the backend fills it in. It does so for references
       forwards as well as backwards:</p>
 <pre class="screen">
@@ -408,7 +408,7 @@ $ <kbd class="userinput">dazzle -t pdf -o references.pdf -d references.dsl xml.d
       which every element begins, and once more with the numbers in
       place.</p>
 <p class="para">The stylesheet also puts the number of each page at its foot,
-      with <code class="literal">center-footer: (page-number-sosofo)</code> in the
+      with <code class="literal">center-<wbr>footer: (page<span class="nb">-n</span>umber-<wbr>sosofo)</code> in the
       page sequence, so that a reader can find <span class="quote">“page 4”</span>.
       <a class="xref" href="pages.html">Chapter 18, “Pages”</a> is about headers and footers.</p>
 </section>
@@ -420,27 +420,27 @@ $ <kbd class="userinput">dazzle -t pdf -o references.pdf -d references.dsl xml.d
       The stylesheet <code class="filename">addresses.dsl</code> makes a link of
       each of four kinds on the first page of the handbook:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (line address text)
-  (make paragraph
-    (make link
-      destination: address
+<code class="language-dsssl">(<span class="k">define</span> (line address text)
+  (<span class="k">make</span> paragraph
+    (<span class="k">make</span> link
+      <span class="a">destination:</span> address
       (literal text))))
 
-(element handbook
-  (make simple-page-sequence
-    page-width: 105mm   page-height: 148mm
-    left-margin: 12mm   right-margin: 12mm
-    top-margin: 12mm    bottom-margin: 14mm
-    font-size: 9pt      line-spacing: 12pt
-    (line (node-list-address (element-with-id "patch"))
-          "To a node")
+(<span class="k">element</span> handbook
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">105mm</span>   <span class="a">page-height:</span> <span class="n">148mm</span>
+    <span class="a">left-margin:</span> <span class="n">12mm</span>   <span class="a">right-margin:</span> <span class="n">12mm</span>
+    <span class="a">top-margin:</span> <span class="n">12mm</span>    <span class="a">bottom-margin:</span> <span class="n">14mm</span>
+    <span class="a">font-size:</span> <span class="n">9pt</span>      <span class="a">line-spacing:</span> <span class="n">12pt</span>
+    (line (node-list-address (element-with-id <span class="s">"patch"</span>))
+          <span class="s">"To a node"</span>)
     (line (current-node-address)
-          "To the current node")
-    (line (idref-address "patch")
-          "To an ID")
-    (line (sgml-document-address "https://www.example.org/" "")
-          "To another document")
-    (process-matching-children "section")))</code></pre>
+          <span class="s">"To the current node"</span>)
+    (line (idref-address <span class="s">"patch"</span>)
+          <span class="s">"To an ID"</span>)
+    (line (sgml-document-address <span class="s">"https://www.example.org/"</span> <span class="s">""</span>)
+          <span class="s">"To another document"</span>)
+    (process-matching-children <span class="s">"section"</span>)))</code></pre>
 <p class="para">The command sets the PDF and looks into it for what the links
       point to:</p>
 <pre class="screen">
@@ -452,7 +452,7 @@ $ <kbd class="userinput">dazzle -t pdf -o a.pdf -d addresses.dsl xml.dcl handboo
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
-<dt class="term"><code class="literal">(node-list-address <var class="replaceable">node</var>)</code></dt>
+<dt class="term"><code class="literal">(node<span class="nb">-l</span>ist-<wbr>address <var class="replaceable">node</var>)</code></dt>
 <dd class="listitem"><p class="para"><span id="numbering-addresses-indexterm-5" class="indexterm"></span>The address of a node, and the one to use. The link goes
             to where that node begins on its page. In the file the
             destination has a name: the ID of the element, here
@@ -460,7 +460,7 @@ $ <kbd class="userinput">dazzle -t pdf -o a.pdf -d addresses.dsl xml.dcl handboo
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="numbering-addresses-indexterm-6" class="indexterm"></span><code class="literal">(current-node-address)</code></dt>
+<dt class="term"><span id="numbering-addresses-indexterm-6" class="indexterm"></span><code class="literal">(current-<wbr>node-<wbr>address)</code></dt>
 <dd class="listitem"><p class="para">The same for the current node, here the handbook itself.
             The handbook has no ID, so the engine names the destination
             itself: <code class="literal">e:0</code>, which a PDF spells
@@ -468,18 +468,18 @@ $ <kbd class="userinput">dazzle -t pdf -o a.pdf -d addresses.dsl xml.dcl handboo
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="literal">(idref-address <var class="replaceable">string</var>)</code></dt>
+<dt class="term"><code class="literal">(idref-<wbr>address <var class="replaceable">string</var>)</code></dt>
 <dd class="listitem"><p class="para">An address by an ID. The flow object tree written with
-            <code class="option">-t fot</code> has this link with its destination, and
+            <code class="option"><span class="nb">-t f</span>ot</code> has this link with its destination, and
             a program that reads the tree can follow it; the PDF backend
             makes no link of it, and the words <span class="quote">“To an ID”</span> are
             plain text on the page. For a PDF, find the element first:
-            <code class="literal">(node-list-address (element-with-id
+            <code class="literal">(node<span class="nb">-l</span>ist-<wbr>address (element-<wbr>with<span class="nb">-i</span>d
             <var class="replaceable">string</var>))</code>.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="literal">(sgml-document-address <var class="replaceable">system-id</var>
+<dt class="term"><code class="literal">(sgml<span class="nb">-d</span>ocument-<wbr>address <var class="replaceable">system-id</var>
           <var class="replaceable">id</var>)</code></dt>
 <dd class="listitem"><p class="para"><span id="numbering-addresses-indexterm-7" class="indexterm"></span>In the standard, an element of another SGML document. The
             PDF backend takes the first string as the address of a link
@@ -490,9 +490,9 @@ $ <kbd class="userinput">dazzle -t pdf -o a.pdf -d addresses.dsl xml.dcl handboo
 </dl>
 </div>
 <p class="para">The remaining procedures of the standard,
-      <span id="numbering-addresses-indexterm-8" class="indexterm"></span><code class="literal">entity-address</code> and
-      <span id="numbering-addresses-indexterm-9" class="indexterm"></span><code class="literal">hytime-linkend</code>, make addresses that the PDF
-      backend ignores as it ignores an <span id="numbering-addresses-indexterm-10" class="indexterm"></span><code class="literal">idref-address</code>.
+      <span id="numbering-addresses-indexterm-8" class="indexterm"></span><code class="literal">entity-<wbr>address</code> and
+      <span id="numbering-addresses-indexterm-9" class="indexterm"></span><code class="literal">hytime-<wbr>linkend</code>, make addresses that the PDF
+      backend ignores as it ignores an <span id="numbering-addresses-indexterm-10" class="indexterm"></span><code class="literal">idref-<wbr>address</code>.
       And where the standard lets <code class="literal">destination:</code> be a
       list of addresses, dazzle takes one address, or
       <code class="literal">#f</code>; a list is refused as an invalid value.</p>
@@ -509,26 +509,26 @@ $ <kbd class="userinput">dazzle -t pdf -o a.pdf -d addresses.dsl xml.dcl handboo
       of dots, its page. The last stylesheet of the chapter,
       <code class="filename">handbook.dsl</code>, has this mode:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(mode contents
-  (element section
+<code class="language-dsssl">(<span class="k">mode</span> contents
+  (<span class="k">element</span> section
     (sosofo-append
-      (make paragraph
-        start-indent: (* (- (level (current-node)) 1) 5mm)
-        (make link
-          destination: (node-list-address (current-node))
-          (literal (section-number (current-node)) " ")
-          (with-mode plain
+      (<span class="k">make</span> paragraph
+        <span class="a">start-indent:</span> (* (- (level (current-node)) <span class="n">1</span>) <span class="n">5mm</span>)
+        (<span class="k">make</span> link
+          <span class="a">destination:</span> (node-list-address (current-node))
+          (literal (section-number (current-node)) <span class="s">" "</span>)
+          (<span class="k">with-mode</span> plain
             (process-node-list (title-of (current-node)))))
-        (make leader
-          (literal " ."))
+        (<span class="k">make</span> leader
+          (literal <span class="s">" ."</span>))
         (current-node-page-number-sosofo))
-      (process-matching-children "section"))))</code></pre>
+      (process-matching-children <span class="s">"section"</span>))))</code></pre>
 <p class="para">Everything in it has been met. The line is a paragraph, indented
       by 5 mm for every level below the first. Number and title are a link
       to the section. The <code class="literal">leader</code> fills what is left of
       the line with copies of its content, so the page number ends up at
       the right margin. And after its own line, a section processes the
-      sections it holds. <code class="literal">process-matching-children</code>
+      sections it holds. <code class="literal">process-<wbr>matching-<wbr>children</code>
       stays in the mode it is called in, so those are lines of the
       contents too, one level deeper; the recursion of the mode follows
       the nesting of the document, and no rule has to know how deep that
@@ -537,24 +537,24 @@ $ <kbd class="userinput">dazzle -t pdf -o a.pdf -d addresses.dsl xml.dcl handboo
       come: the title, a heading, the contents, and then the sections as
       before.</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element handbook
-  (make simple-page-sequence
-    page-width: 105mm   page-height: 148mm
-    left-margin: 12mm   right-margin: 12mm
-    top-margin: 12mm    bottom-margin: 14mm
-    font-size: 9pt      line-spacing: 12pt
-    footer-margin: 7mm
-    center-footer: (page-number-sosofo)
-    (process-matching-children "title")
-    (make paragraph
-      heading-level: 1
-      font-weight: 'bold
-      space-before: 12pt
-      space-after: 4pt
-      (literal "Contents"))
-    (with-mode contents
-      (process-matching-children "section"))
-    (process-matching-children "section")))</code></pre>
+<code class="language-dsssl">(<span class="k">element</span> handbook
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">105mm</span>   <span class="a">page-height:</span> <span class="n">148mm</span>
+    <span class="a">left-margin:</span> <span class="n">12mm</span>   <span class="a">right-margin:</span> <span class="n">12mm</span>
+    <span class="a">top-margin:</span> <span class="n">12mm</span>    <span class="a">bottom-margin:</span> <span class="n">14mm</span>
+    <span class="a">font-size:</span> <span class="n">9pt</span>      <span class="a">line-spacing:</span> <span class="n">12pt</span>
+    <span class="a">footer-margin:</span> <span class="n">7mm</span>
+    <span class="a">center-footer:</span> (page-number-sosofo)
+    (process-matching-children <span class="s">"title"</span>)
+    (<span class="k">make</span> paragraph
+      <span class="a">heading-level:</span> <span class="n">1</span>
+      <span class="a">font-weight:</span> 'bold
+      <span class="a">space-before:</span> <span class="n">12pt</span>
+      <span class="a">space-after:</span> <span class="n">4pt</span>
+      (literal <span class="s">"Contents"</span>))
+    (<span class="k">with-mode</span> contents
+      (process-matching-children <span class="s">"section"</span>))
+    (process-matching-children <span class="s">"section"</span>)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t pdf -o handbook.pdf -d handbook.dsl xml.dcl handbook.xml</kbd></pre>
 <p class="para">The first page of the PDF has the title and, under a bold
@@ -571,41 +571,41 @@ $ <kbd class="userinput">dazzle -t pdf -o handbook.pdf -d handbook.dsl xml.dcl h
 <p class="para"><span id="numbering-outline-indexterm-1" class="indexterm"></span><span id="numbering-outline-indexterm-2" class="indexterm"></span>A PDF can carry a table of contents of its own, which a reader
       shows beside the pages: the outline, or the bookmarks. dazzle writes
       one, and it is made of paragraphs: every paragraph with a
-      <span id="numbering-outline-indexterm-3" class="indexterm"></span><code class="literal">heading-level:</code> above 0 is an entry, with the text
+      <span id="numbering-outline-indexterm-3" class="indexterm"></span><code class="literal">heading-<wbr>level:</code> above 0 is an entry, with the text
       of the paragraph as its title, and a click on it goes to the
       paragraph.</p>
-<p class="para"><code class="literal">heading-level:</code> is not a characteristic of the
+<p class="para"><code class="literal">heading-<wbr>level:</code> is not a characteristic of the
       standard. It comes from the RTF backend of the engine dazzle
       descends from, and like every characteristic of that kind it must be
       declared before a stylesheet can use it, with its public identifier
       and its initial value (<a class="xref" href="extensions.html">Chapter 37, “Extensions”</a>):</p>
 <pre class="programlisting">
-<code class="language-dsssl">(declare-characteristic heading-level
-  "UNREGISTERED::James Clark//Characteristic::heading-level" 0)</code></pre>
-<p class="para">Without the declaration, <code class="literal">heading-level:</code> in a
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> heading-level
+  <span class="s">"UNREGISTERED::James Clark//Characteristic::heading-level"</span> <span class="n">0</span>)</code></pre>
+<p class="para">Without the declaration, <code class="literal">heading-<wbr>level:</code> in a
       <code class="literal">make</code> is an error. With it,
       <code class="filename">handbook.dsl</code> sets the level in three places:
       the title of the handbook and the heading
       <span class="quote">“Contents”</span>, which was in the rule above, get 1, and
       the title of a section gets the level of its section.</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element (handbook title)
-  (make paragraph
-    font-size: 18pt line-spacing: 22pt font-weight: 'bold
-    heading-level: 1
+<code class="language-dsssl">(<span class="k">element</span> (handbook title)
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> <span class="n">18pt</span> <span class="a">line-spacing:</span> <span class="n">22pt</span> <span class="a">font-weight:</span> 'bold
+    <span class="a">heading-level:</span> <span class="n">1</span>
     (process-children)))
 
-(element (section title)
-  (let ((level (level (parent))))
-    (make paragraph
-      heading-level: level
-      font-weight: 'bold
-      font-size: (case level ((1) 14pt) ((2) 11pt) (else 9pt))
-      line-spacing: (case level ((1) 18pt) ((2) 14pt) (else 12pt))
-      space-before: 10pt
-      space-after: 4pt
-      keep-with-next?: #t
-      (literal (section-number (parent)) " ")
+(<span class="k">element</span> (section title)
+  (<span class="k">let</span> ((level (level (parent))))
+    (<span class="k">make</span> paragraph
+      <span class="a">heading-level:</span> level
+      <span class="a">font-weight:</span> 'bold
+      <span class="a">font-size:</span> (<span class="k">case</span> level ((<span class="n">1</span>) <span class="n">14pt</span>) ((<span class="n">2</span>) <span class="n">11pt</span>) (<span class="k">else</span> <span class="n">9pt</span>))
+      <span class="a">line-spacing:</span> (<span class="k">case</span> level ((<span class="n">1</span>) <span class="n">18pt</span>) ((<span class="n">2</span>) <span class="n">14pt</span>) (<span class="k">else</span> <span class="n">12pt</span>))
+      <span class="a">space-before:</span> <span class="n">10pt</span>
+      <span class="a">space-after:</span> <span class="n">4pt</span>
+      <span class="a">keep-with-next?:</span> <span class="n">#t</span>
+      (literal (section-number (parent)) <span class="s">" "</span>)
       (process-children))))</code></pre>
 <p class="para">The entries of the outline stand in the file as text, so
       <b class="command">grep</b> can show them:</p>
@@ -651,7 +651,7 @@ $ <kbd class="userinput">dazzle -t pdf -o h.pdf -d handbook.dsl xml.dcl handbook
 /Dest /repairs </samp></pre>
 <p class="para">These are the seven sections of the handbook that have an ID;
       the contents make a link to each. A link from elsewhere can
-      therefore say <code class="uri">handbook.pdf#patch</code> and arrive at
+      therefore say <code class="uri">handbook<wbr>.pdf#patch</code> and arrive at
       <span class="quote">“Patching the Tube”</span>, and it goes on arriving there
       when the handbook is set again with other page breaks, or by
       another stylesheet, as long as the ID stays. An element that no
@@ -666,7 +666,7 @@ $ <kbd class="userinput">dazzle -t pdf -o h.pdf -d handbook.dsl xml.dcl handbook
 <ol type="1">
 <li class="listitem"><p class="para">Number the sections of the first level with capital
           letters: <span class="quote">“B.1.2 Patching the Tube”</span>.
-          <code class="literal">format-number-list</code> takes a list of formats,
+          <code class="literal">format-<wbr>number<span class="nb">-l</span>ist</code> takes a list of formats,
           which must be as long as the list of numbers.</p>
 </li>
 <li class="listitem"><p class="para">Let the table of contents stop at the second level.</p>
@@ -680,62 +680,62 @@ $ <kbd class="userinput">dazzle -t pdf -o h.pdf -d handbook.dsl xml.dcl handbook
 <section id="numbering-solutions" class="section">
 <h2 class="title"><span class="label">21.9. </span>Solutions</h2>
 <p class="para">The stylesheet <code class="filename">exercises.dsl</code> has all three.
-      For the letters, only <code class="literal">section-number</code> changes; the
+      For the letters, only <code class="literal">section-<wbr>number</code> changes; the
       list of formats is built from the list of numbers, an
       <code class="literal">"A"</code> and then a <code class="literal">"1"</code> for every
       number after the first:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (section-number section)
-  (let ((numbers (append (hierarchical-number-recursive "section" section)
+<code class="language-dsssl">(<span class="k">define</span> (section-number section)
+  (<span class="k">let</span> ((numbers (append (hierarchical-number-recursive <span class="s">"section"</span> section)
                          (list (child-number section)))))
     (format-number-list
       numbers
-      (cons "A" (map (lambda (number) "1") (cdr numbers)))
-      ".")))</code></pre>
+      (cons <span class="s">"A"</span> (map (<span class="k">lambda</span> (number) <span class="s">"1"</span>) (cdr numbers)))
+      <span class="s">"."</span>)))</code></pre>
 <p class="para">Since the headings, the contents, the references and the outline
       all call this one procedure, all of them change together.</p>
 <p class="para">The contents stop when a section of the second level does not
       process the sections it holds:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(mode contents
-  (element section
+<code class="language-dsssl">(<span class="k">mode</span> contents
+  (<span class="k">element</span> section
     (sosofo-append
-      (make paragraph
-        start-indent: (* (- (level (current-node)) 1) 5mm)
-        (make link
-          destination: (node-list-address (current-node))
-          (literal (section-number (current-node)) " ")
-          (with-mode plain
+      (<span class="k">make</span> paragraph
+        <span class="a">start-indent:</span> (* (- (level (current-node)) <span class="n">1</span>) <span class="n">5mm</span>)
+        (<span class="k">make</span> link
+          <span class="a">destination:</span> (node-list-address (current-node))
+          (literal (section-number (current-node)) <span class="s">" "</span>)
+          (<span class="k">with-mode</span> plain
             (process-node-list (title-of (current-node)))))
-        (make leader
-          (literal " ."))
+        (<span class="k">make</span> leader
+          (literal <span class="s">" ."</span>))
         (current-node-page-number-sosofo))
-      (if (&#60; (level (current-node)) 2)
-          (process-matching-children "section")
+      (<span class="k">if</span> (&#60; (level (current-node)) <span class="n">2</span>)
+          (process-matching-children <span class="s">"section"</span>)
           (empty-sosofo)))))</code></pre>
 <p class="para">And <span class="quote">“above”</span> or <span class="quote">“below”</span> is a comparison
       of two positions in the document, for which
-      <code class="literal">all-element-number</code> was made:</p>
+      <code class="literal">all<span class="nb">-e</span>lement-<wbr>number</code> was made:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define all-element-number
+<code class="language-dsssl">(<span class="k">define</span> all-element-number
   (external-procedure
-    "UNREGISTERED::James Clark//Procedure::all-element-number"))
+    <span class="s">"UNREGISTERED::James Clark//Procedure::all-element-number"</span>))
 
-(define (before? node other)
+(<span class="k">define</span> (before? node other)
   (&#60; (all-element-number node) (all-element-number other)))
 
-(element see
-  (let ((target (element-with-id (attribute-string "section"))))
-    (make link
-      destination: (node-list-address target)
-      (literal "section " (section-number target) " (")
-      (with-mode plain
+(<span class="k">element</span> see
+  (<span class="k">let</span> ((target (element-with-id (attribute-string <span class="s">"section"</span>))))
+    (<span class="k">make</span> link
+      <span class="a">destination:</span> (node-list-address target)
+      (literal <span class="s">"section "</span> (section-number target) <span class="s">" ("</span>)
+      (<span class="k">with-mode</span> plain
         (process-node-list (title-of target)))
-      (literal ", page ")
-      (with-mode page
+      (literal <span class="s">", page "</span>)
+      (<span class="k">with-mode</span> page
         (process-node-list target))
-      (literal ")"
-               (if (before? target (current-node)) " above" " below")))))</code></pre>
+      (literal <span class="s">")"</span>
+               (<span class="k">if</span> (before? target (current-node)) <span class="s">" above"</span> <span class="s">" below"</span>)))))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t pdf -o exercises.pdf -d exercises.dsl xml.dcl handbook.xml</kbd></pre>
 <p class="para">The contents of this PDF have nine lines, from <span class="quote">“A Before
@@ -754,7 +754,7 @@ $ <kbd class="userinput">dazzle -t pdf -o exercises.pdf -d exercises.dsl xml.dcl
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="tables.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 20. Tables</span></a><a rel="next" class="next" href="graphics.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 22. Graphics and Mathematics</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="tables.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 20. Tables</span></a><a rel="next" class="next" href="graphics.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 22. Graphics and Mathematics</span></a></nav>
 </footer>
 </body>
 </html>

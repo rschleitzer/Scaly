@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-editing.html">Part I. Editing on the Page</a></li><li><span aria-current="page">Chapter 3. The Caret, Typing and Selecting</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="start.html" title="Chapter 2. Starting the Application"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="inline.html" title="Chapter 4. Marks and Elements in a Line"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="start.html" title="Chapter 2. Starting the Application"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="inline.html" title="Chapter 4. Marks and Elements in a Line"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="caret" class="chapter">
@@ -130,7 +130,7 @@
 <h2 class="title"><span class="label">3.3. </span>One Point, Several Places</h2>
 <p class="para">Take the sentence</p>
 <pre class="programlisting">
-<code>&#60;para&#62;Water is H&#60;subscript&#62;2&#60;/subscript&#62;O.&#60;/para&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">para</span>&#62;Water is H&#60;<span class="t">subscript</span>&#62;2&#60;/<span class="t">subscript</span>&#62;O.&#60;/<span class="t">para</span>&#62;</code></pre>
 <p class="para"><span id="caret-places-indexterm-1" class="indexterm"></span><span id="caret-places-indexterm-2" class="indexterm"></span>On the page there is one point between the H and the small 2.
       In the document there are two places at that point: behind the H,
       in the paragraph, and before the 2, in the
@@ -326,7 +326,7 @@
             arrives.</p>
 <p class="para">Here a sentence from a web page is put into a paragraph
             of the application, and the paragraph copied again (the
-            example <code class="filename">book/examples/03-caret</code> of the
+            example <code class="filename">book<span class="nb">/e</span>xamples/<wbr>03-<wbr>caret</code> of the
             repository, run again with the others):</p>
 <pre class="screen">
 put in behind "Ask first." and a blank, as HTML:
@@ -394,7 +394,7 @@ not done: an item goes deeper into the item before it, and this is the first of 
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="start.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 2. Starting the Application</span></a><a rel="next" class="next" href="inline.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 4. Marks and Elements in a Line</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="start.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 2. Starting the Application</span></a><a rel="next" class="next" href="inline.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 4. Marks and Elements in a Line</span></a></nav>
 </footer>
 </body>
 </html>

@@ -36,6 +36,16 @@
   --caution: #a8620b;
   --danger: #b42318;
   --term: #733399;
+  /* the words of a listing: a comment, a string, a keyword, a number,
+     a tag, an attribute, a reference, a declaration */
+  --code-c: #5b6470;
+  --code-s: #17643a;
+  --code-k: #6d32c4;
+  --code-n: #9c4a05;
+  --code-t: #0a4f9e;
+  --code-a: #0b6a6a;
+  --code-e: #a3225f;
+  --code-d: #6a5a2c;
   --shadow: 0 6px 24px rgba(20, 30, 45, 0.16);
   --measure: 44rem;
   --bar: 3.25rem;
@@ -59,6 +69,14 @@
     --caution: #e0a04a;
     --danger: #f0776c;
     --term: #c79be6;
+    --code-c: #96a0ad;
+    --code-s: #7fd6a0;
+    --code-k: #c3a6ff;
+    --code-n: #f0b266;
+    --code-t: #82b5f7;
+    --code-a: #62d0c6;
+    --code-e: #f29ac0;
+    --code-d: #d4c07e;
     --shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
   }
 }
@@ -177,10 +195,12 @@ span.indexterm:target::before, span.anchor:target::before {
 .trail li + li::before { content: '/'; margin-right: 0.35rem; color: var(--muted); }
 .trail a { text-decoration: none; }
 .trail a:hover { text-decoration: underline; }
-.trail .label, .steps .label { font-weight: inherit; color: inherit; }
+/* (The way to the pages around a page is page-steps: steps alone is the
+   list of a procedure's steps, which is no row of buttons.) */
+.trail .label, .page-steps .label { font-weight: inherit; color: inherit; }
 
-.steps { display: flex; gap: 0.25rem; flex: 0 0 auto; }
-.steps a, .steps > span {
+.page-steps { display: flex; gap: 0.25rem; flex: 0 0 auto; }
+.page-steps a, .page-steps > span {
   display: inline-flex;
   align-items: center;
   min-width: 2.2rem;
@@ -191,9 +211,9 @@ span.indexterm:target::before, span.anchor:target::before {
   text-decoration: none;
   white-space: nowrap;
 }
-.steps > span:empty { display: none; }
-.steps a:hover { background: var(--soft); }
-.steps .arrow { color: var(--muted); }
+.page-steps > span:empty { display: none; }
+.page-steps a:hover { background: var(--soft); }
+.page-steps .arrow { color: var(--muted); }
 
 /* --------------------------------------------------------- the search */
 
@@ -258,6 +278,9 @@ span.indexterm:target::before, span.anchor:target::before {
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+/* (what was found in another book of a set stands under its title) */
+.search .group.book { text-transform: none; letter-spacing: 0; font-size: 0.85rem; font-weight: 650; color: var(--fg); }
+.search a.group.book { display: block; text-decoration: none; }
 .search .entry { padding: 0.3rem 0.6rem 0.1rem; font-weight: 600; }
 .search .entry.under { padding-left: 1.6rem; font-weight: 500; }
 .search .entry.under.deeper { padding-left: 2.6rem; }
@@ -479,6 +502,13 @@ code, kbd, samp, var.parameter, var.nonterminal, pre { font-family: var(--mono);
    needs it. A listing keeps its lines and scrolls in its own box. */
 code, samp, kbd, var { overflow-wrap: anywhere; }
 pre code, pre samp, pre kbd, pre var { overflow-wrap: normal; }
+/* Where a line may end in a name the page says so itself (a wbr at each
+   of its places); a hyphen or a slash that is no such place is held to
+   the character behind it, so that a short name goes to the next line
+   whole. */
+.nb { white-space: nowrap; }
+/* (And so is a blank in an option or a command to what stands beside
+   it: an option with its argument stays in one line.) */
 code, samp { padding: 0.08em 0.3em; background: var(--soft); border-radius: 4px; }
 pre code, pre samp, a > code, h1 code, h2 code, h3 code, h4 code { background: none; padding: 0; }
 h1 code, h2 code, h3 code, h4 code { font-size: 0.92em; }
@@ -536,6 +566,16 @@ pre {
   white-space: pre;
   overflow-wrap: normal;
 }
+/* The words of a listing that says its language, each kind in its
+   colour: light and dark, each legible on the listing's ground. */
+pre code .c { color: var(--code-c); font-style: italic; }
+pre code .s { color: var(--code-s); }
+pre code .k { color: var(--code-k); font-weight: 600; }
+pre code .n { color: var(--code-n); }
+pre code .t { color: var(--code-t); font-weight: 600; }
+pre code .a { color: var(--code-a); }
+pre code .e { color: var(--code-e); }
+pre code .d { color: var(--code-d); }
 pre.literallayout { font-family: inherit; font-size: inherit; background: none; border: 0; padding: 0; white-space: pre-wrap; }
 pre.literallayout.monospaced { font-family: var(--mono); font-size: 0.875em; }
 address { margin: 0.8rem 0; font-style: normal; white-space: pre-line; }
@@ -700,8 +740,8 @@ section.refentry { margin: 2rem 0; }
   padding: 0 1.5rem 3rem;
   font-size: 0.9rem;
 }
-.steps.foot { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-.steps.foot a, .steps.foot > span {
+.page-steps.foot { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.page-steps.foot a, .page-steps.foot > span {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -710,10 +750,10 @@ section.refentry { margin: 2rem 0; }
   border-radius: 8px;
   white-space: normal;
 }
-.steps.foot > span:empty { display: block; border: 0; }
-.steps.foot .next { align-items: flex-end; text-align: right; }
-.steps.foot .way { color: var(--muted); font-size: 0.8rem; }
-.steps.foot .to { color: var(--link); font-weight: 600; }
+.page-steps.foot > span:empty { display: block; border: 0; }
+.page-steps.foot .next { align-items: flex-end; text-align: right; }
+.page-steps.foot .way { color: var(--muted); font-size: 0.8rem; }
+.page-steps.foot .to { color: var(--link); font-weight: 600; }
 p.foot-text { margin: 1.5rem 0 0; color: var(--muted); text-align: center; }
 
 /* ------------------------------------------------------ narrow screens */
@@ -726,12 +766,12 @@ p.foot-text { margin: 1.5rem 0 0; color: var(--muted); text-align: center; }
   .search { position: static; flex: 1 1 auto; }
   .search .found { left: 0.5rem; right: 0.5rem; top: calc(100% + 0.3rem); width: auto; }
   .search .key { display: none; }
-  .steps a .way { font-size: 0; }
-  .steps a .way .arrow { font-size: 1rem; }
-  .steps a.home { display: none; }
-  .steps.foot a .way { font-size: 0.8rem; }
-  .steps.foot a .way .arrow { font-size: inherit; }
-  .steps.foot { grid-template-columns: 1fr; }
+  .page-steps a .way { font-size: 0; }
+  .page-steps a .way .arrow { font-size: 1rem; }
+  .page-steps a.home { display: none; }
+  .page-steps.foot a .way { font-size: 0.8rem; }
+  .page-steps.foot a .way .arrow { font-size: inherit; }
+  .page-steps.foot { grid-template-columns: 1fr; }
   h1 { font-size: 1.6rem; }
   header.titlepage h1 { font-size: 1.9rem; }
   h2 { font-size: 1.3rem; }
@@ -747,9 +787,11 @@ p.foot-text { margin: 1.5rem 0 0; color: var(--muted); text-align: center; }
   :root {
     --bg: #ffffff; --fg: #000000; --muted: #444444; --line: #bbbbbb; --soft: #f3f3f3;
     --raised: #ffffff; --link: #000000; --visited: #000000; --mark: transparent;
+    --code-c: #555555; --code-s: #17643a; --code-k: #6d32c4; --code-n: #9c4a05;
+    --code-t: #0a4f9e; --code-a: #0b6a6a; --code-e: #a3225f; --code-d: #6a5a2c;
   }
   html { font-size: 11pt; }
-  .page-top, .page-foot .steps, nav.page-toc, .skip, a.footnote-back { display: none; }
+  .page-top, .page-foot .page-steps, nav.page-toc, .skip, a.footnote-back { display: none; }
   main, .page-foot { max-width: none; padding: 0; }
   a { text-decoration: none; }
   main a[href^=http]::after { content: ' (' attr(href) ')'; font-size: 0.85em; word-break: break-all; }

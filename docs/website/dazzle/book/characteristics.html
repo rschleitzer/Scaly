@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="tutorial.html">Part I. A Tutorial</a></li><li><span aria-current="page">Chapter 9. Characteristics and Inheritance</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="rules.html" title="Chapter 8. Construction Rules"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="sosofos.html" title="Chapter 10. Sosofos Are Values"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="rules.html" title="Chapter 8. Construction Rules"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="sosofos.html" title="Chapter 10. Sosofos Are Values"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="characteristics" class="chapter">
@@ -51,71 +51,71 @@
       size and a line spacing on the page sequence and nowhere else in the
       body of the text:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element cookbook
-  (make simple-page-sequence
-    font-family-name: "Times New Roman"
-    font-size: 11pt
-    line-spacing: 14pt
+<code class="language-dsssl">(<span class="k">element</span> cookbook
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">font-family-name:</span> <span class="s">"Times New Roman"</span>
+    <span class="a">font-size:</span> <span class="n">11pt</span>
+    <span class="a">line-spacing:</span> <span class="n">14pt</span>
     (process-children)))
 
-(element title
-  (make paragraph
-    font-size: 20pt
-    line-spacing: 24pt
-    font-weight: 'bold
+(<span class="k">element</span> title
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> <span class="n">20pt</span>
+    <span class="a">line-spacing:</span> <span class="n">24pt</span>
+    <span class="a">font-weight:</span> 'bold
     (process-children)))
 
-(element (recipe title)
-  (make paragraph
-    font-size: 14pt
-    line-spacing: 18pt
-    font-weight: 'bold
+(<span class="k">element</span> (recipe title)
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> <span class="n">14pt</span>
+    <span class="a">line-spacing:</span> <span class="n">18pt</span>
+    <span class="a">font-weight:</span> 'bold
     (process-children)))
 
-(element intro
-  (make paragraph
-    font-posture: 'italic
+(<span class="k">element</span> intro
+  (<span class="k">make</span> paragraph
+    <span class="a">font-posture:</span> 'italic
     (process-children)))
 
-(element item (make paragraph (process-children)))
-(element step (make paragraph (process-children)))
-(element note (make paragraph (process-children)))
+(<span class="k">element</span> item (<span class="k">make</span> paragraph (process-children)))
+(<span class="k">element</span> step (<span class="k">make</span> paragraph (process-children)))
+(<span class="k">element</span> note (<span class="k">make</span> paragraph (process-children)))
 
-(element em
-  (make sequence
-    font-weight: 'bold
+(<span class="k">element</span> em
+  (<span class="k">make</span> sequence
+    <span class="a">font-weight:</span> 'bold
     (process-children)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t fot -o inherit.fot -d inherit.dsl xml.dcl soup.xml</kbd></pre>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;fot&#62;
-&#60;simple-page-sequence font-family-name="Times New Roman" font-size="11pt" line-spacing="14pt"&#62;
-&#60;paragraph font-size="20pt" line-spacing="24pt" font-weight="bold"&#62;
-&#60;a name="0"/&#62;
-&#60;a name="1"/&#62;
-&#60;text&#62;One Thing to Cook&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;paragraph font-size="14pt" line-spacing="18pt" font-weight="bold"&#62;
-&#60;a name="soup"/&#62;
-&#60;a name="3"/&#62;
-&#60;text&#62;Tomato Soup&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;paragraph font-posture="italic"&#62;
-&#60;a name="4"/&#62;
-&#60;text&#62;A soup for the end of summer, when tomatoes are
-      &#60;/text&#62;
-&#60;sequence font-weight="bold"&#62;
-&#60;a name="5"/&#62;
-&#60;text&#62;ripe&#60;/text&#62;
-&#60;/sequence&#62;
-&#60;text&#62; and cheap.&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;paragraph&#62;
-&#60;a name="6"/&#62;
-&#60;a name="7"/&#62;
-&#60;text&#62;tomatoes&#60;/text&#62;
-&#60;/paragraph&#62;
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+&#60;<span class="t">fot</span>&#62;
+&#60;<span class="t">simple-page-sequence</span> <span class="a">font-family-name</span>=<span class="s">"Times New Roman"</span> <span class="a">font-size</span>=<span class="s">"11pt"</span> <span class="a">line-spacing</span>=<span class="s">"14pt"</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-size</span>=<span class="s">"20pt"</span> <span class="a">line-spacing</span>=<span class="s">"24pt"</span> <span class="a">font-weight</span>=<span class="s">"bold"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"0"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">text</span>&#62;One Thing to Cook&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-size</span>=<span class="s">"14pt"</span> <span class="a">line-spacing</span>=<span class="s">"18pt"</span> <span class="a">font-weight</span>=<span class="s">"bold"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"soup"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Tomato Soup&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-posture</span>=<span class="s">"italic"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"4"</span>/&#62;
+&#60;<span class="t">text</span>&#62;A soup for the end of summer, when tomatoes are
+      &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">sequence</span> <span class="a">font-weight</span>=<span class="s">"bold"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"5"</span>/&#62;
+&#60;<span class="t">text</span>&#62;ripe&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">sequence</span>&#62;
+&#60;<span class="t">text</span>&#62; and cheap.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"6"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"7"</span>/&#62;
+&#60;<span class="t">text</span>&#62;tomatoes&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
 ...</code></pre>
 <p class="para">The flow object tree shows each characteristic exactly where
       the stylesheet set it: the font on the page sequence, the sizes and
@@ -144,7 +144,7 @@ $ <kbd class="userinput">dazzle -t pdf -o inherit.pdf -d inherit.dsl xml.dcl sou
       think <span class="quote">“the <code class="literal">em</code> inherits from its
       <code class="literal">intro</code>”</span>. It stops being true as soon as a
       rule brings in a node from elsewhere with
-      <span id="characteristics-inherit-indexterm-2" class="indexterm"></span><code class="literal">process-node-list</code>: that node inherits from where
+      <span id="characteristics-inherit-indexterm-2" class="indexterm"></span><code class="literal">process-<wbr>node<span class="nb">-l</span>ist</code>: that node inherits from where
       its flow objects are put, not from where it stands in the
       document.</p>
 <p class="para">What does the outermost flow object inherit? Every characteristic
@@ -172,42 +172,42 @@ dazzle:initial.dsl:14:22:I: debug "0pt"</pre>
       object itself and nothing in it: the space above a paragraph, the
       fact that it must stay on a page with the next one. The stylesheet
       <code class="filename">group.dsl</code> puts the ingredients into a
-      <code class="literal">display-group</code> with four characteristics:</p>
+      <code class="literal">display-<wbr>group</code> with four characteristics:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element ingredients
-  (make display-group
-    start-indent: 10mm
-    font-size: 9pt
-    space-before: 6pt
-    space-after: 6pt
+<code class="language-dsssl">(<span class="k">element</span> ingredients
+  (<span class="k">make</span> display-group
+    <span class="a">start-indent:</span> <span class="n">10mm</span>
+    <span class="a">font-size:</span> <span class="n">9pt</span>
+    <span class="a">space-before:</span> <span class="n">6pt</span>
+    <span class="a">space-after:</span> <span class="n">6pt</span>
     (process-children)))</code></pre>
 <pre class="programlisting">
-<code class="language-xml">&#60;display-group space-before="6pt" space-after="6pt" start-indent="28.346pt" font-size="9pt"&#62;
-&#60;paragraph&#62;
-&#60;a name="6"/&#62;
-&#60;a name="7"/&#62;
-&#60;text&#62;tomatoes&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;paragraph&#62;
-&#60;a name="8"/&#62;
-&#60;text&#62;onions&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;paragraph&#62;
-&#60;a name="9"/&#62;
-&#60;text&#62;vegetable stock&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;paragraph&#62;
-&#60;a name="10"/&#62;
-&#60;text&#62;salt&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;/display-group&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">display-group</span> <span class="a">space-before</span>=<span class="s">"6pt"</span> <span class="a">space-after</span>=<span class="s">"6pt"</span> <span class="a">start-indent</span>=<span class="s">"28.346pt"</span> <span class="a">font-size</span>=<span class="s">"9pt"</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"6"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"7"</span>/&#62;
+&#60;<span class="t">text</span>&#62;tomatoes&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"8"</span>/&#62;
+&#60;<span class="t">text</span>&#62;onions&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"9"</span>/&#62;
+&#60;<span class="t">text</span>&#62;vegetable stock&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"10"</span>/&#62;
+&#60;<span class="t">text</span>&#62;salt&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;/<span class="t">display-group</span>&#62;</code></pre>
 <p class="para">On the page the four ingredients are set smaller than the rest
       and moved in by a centimetre, each of them: the paragraphs inherited
-      <span id="characteristics-own-indexterm-2" class="indexterm"></span><code class="literal">font-size:</code> and
-      <span id="characteristics-own-indexterm-3" class="indexterm"></span><code class="literal">start-indent:</code> from the group. And there is space
+      <span id="characteristics-own-indexterm-2" class="indexterm"></span><code class="literal">font<span class="nb">-s</span>ize:</code> and
+      <span id="characteristics-own-indexterm-3" class="indexterm"></span><code class="literal">start-<wbr>indent:</code> from the group. And there is space
       above the first and below the last, but none between them:
-      <span id="characteristics-own-indexterm-4" class="indexterm"></span><code class="literal">space-before:</code> and
-      <span id="characteristics-own-indexterm-5" class="indexterm"></span><code class="literal">space-after:</code> are the group's own, and the
+      <span id="characteristics-own-indexterm-4" class="indexterm"></span><code class="literal">space-<wbr>before:</code> and
+      <span id="characteristics-own-indexterm-5" class="indexterm"></span><code class="literal">space-<wbr>after:</code> are the group's own, and the
       paragraphs in it have their own, which nobody set.</p>
 <p class="para"><span id="characteristics-own-indexterm-6" class="indexterm"></span>Which is which follows from what a characteristic means, and
       with a little practice you will guess right. Of the ones a first
@@ -221,26 +221,26 @@ dazzle:initial.dsl:14:22:I: debug "0pt"</pre>
 </tr>
 </thead>
 <tbody class="tbody">
-<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-7" class="indexterm"></span><code class="literal">font-family-name:</code></td>
+<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-7" class="indexterm"></span><code class="literal">font<span class="nb">-f</span>amily<span class="nb">-n</span>ame:</code></td>
 <td class="entry">a string, the name of the family</td>
 <td class="entry">yes</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">font-size:</code></td>
+<tr class="row"><td class="entry"><code class="literal">font<span class="nb">-s</span>ize:</code></td>
 <td class="entry">a length</td>
 <td class="entry">yes</td>
 </tr>
-<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-8" class="indexterm"></span><code class="literal">font-weight:</code></td>
+<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-8" class="indexterm"></span><code class="literal">font<span class="nb">-w</span>eight:</code></td>
 <td class="entry"><code class="literal">'medium</code>, <code class="literal">'bold</code>
               and others</td>
 <td class="entry">yes</td>
 </tr>
-<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-9" class="indexterm"></span><code class="literal">font-posture:</code></td>
+<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-9" class="indexterm"></span><code class="literal">font<span class="nb">-p</span>osture:</code></td>
 <td class="entry"><code class="literal">'upright</code>,
               <code class="literal">'italic</code>,
               <code class="literal">'oblique</code></td>
 <td class="entry">yes</td>
 </tr>
-<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-10" class="indexterm"></span><code class="literal">line-spacing:</code></td>
+<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-10" class="indexterm"></span><code class="literal">line<span class="nb">-s</span>pacing:</code></td>
 <td class="entry">a length, from one baseline to the next</td>
 <td class="entry">yes</td>
 </tr>
@@ -250,12 +250,12 @@ dazzle:initial.dsl:14:22:I: debug "0pt"</pre>
               <code class="literal">'justify</code></td>
 <td class="entry">yes</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">start-indent:</code>,
-              <span id="characteristics-own-indexterm-12" class="indexterm"></span><code class="literal">end-indent:</code></td>
+<tr class="row"><td class="entry"><code class="literal">start-<wbr>indent:</code>,
+              <span id="characteristics-own-indexterm-12" class="indexterm"></span><code class="literal">end<span class="nb">-i</span>ndent:</code></td>
 <td class="entry">a length, from the edge of the text area</td>
 <td class="entry">yes</td>
 </tr>
-<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-13" class="indexterm"></span><code class="literal">first-line-start-indent:</code></td>
+<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-13" class="indexterm"></span><code class="literal">first-<wbr>line-<wbr>start-<wbr>indent:</code></td>
 <td class="entry">a length, added for the first line of a
               paragraph</td>
 <td class="entry">yes</td>
@@ -264,16 +264,16 @@ dazzle:initial.dsl:14:22:I: debug "0pt"</pre>
 <td class="entry">a colour (see below)</td>
 <td class="entry">yes</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">space-before:</code>,
-              <code class="literal">space-after:</code></td>
+<tr class="row"><td class="entry"><code class="literal">space-<wbr>before:</code>,
+              <code class="literal">space-<wbr>after:</code></td>
 <td class="entry">a length</td>
 <td class="entry">no</td>
 </tr>
-<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-15" class="indexterm"></span><code class="literal">keep-with-next?:</code></td>
+<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-15" class="indexterm"></span><code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code></td>
 <td class="entry"><code class="literal">#t</code> or <code class="literal">#f</code></td>
 <td class="entry">no</td>
 </tr>
-<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-16" class="indexterm"></span><code class="literal">break-before:</code></td>
+<tr class="row"><td class="entry"><span id="characteristics-own-indexterm-16" class="indexterm"></span><code class="literal">break-<wbr>before:</code></td>
 <td class="entry"><code class="literal">'page</code> or
               <code class="literal">#f</code></td>
 <td class="entry">no</td>
@@ -284,7 +284,7 @@ dazzle:initial.dsl:14:22:I: debug "0pt"</pre>
 </div>
 <p class="para">The measures of the page that
       <a class="xref" href="stylesheet.html">Chapter 12, “A Complete Stylesheet”</a> sets on the page sequence
-      (<code class="literal">page-width:</code>, <code class="literal">left-margin:</code>
+      (<code class="literal">page<span class="nb">-w</span>idth:</code>, <code class="literal">left<span class="nb">-m</span>argin:</code>
       and their kin) are inherited too.
       <a class="xref" href="flow-objects.html">Chapter 16, “Flow Objects”</a> has every class with all its
       characteristics.</p>
@@ -296,18 +296,18 @@ dazzle:initial.dsl:14:22:I: debug "0pt"</pre>
       unless the text around it is italic already. For such rules a
       stylesheet has to ask what it would inherit, and for every inherited
       characteristic there are two procedures that answer. For
-      <code class="literal">font-size:</code> they are called</p>
+      <code class="literal">font<span class="nb">-s</span>ize:</code> they are called</p>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
-<dt class="term"><span id="characteristics-relative-indexterm-4" class="indexterm"></span><code class="literal">(inherited-font-size)</code></dt>
+<dt class="term"><span id="characteristics-relative-indexterm-4" class="indexterm"></span><code class="literal">(inherited-<wbr>font<span class="nb">-s</span>ize)</code></dt>
 <dd class="listitem"><p class="para">the value the flow object being made takes from outside:
             the one that holds if the <code class="literal">make</code> does not set
             the characteristic;</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="characteristics-relative-indexterm-5" class="indexterm"></span><code class="literal">(actual-font-size)</code></dt>
+<dt class="term"><span id="characteristics-relative-indexterm-5" class="indexterm"></span><code class="literal">(actual-<wbr>font<span class="nb">-s</span>ize)</code></dt>
 <dd class="listitem"><p class="para">the value that holds for the flow object being made, with
             what this <code class="literal">make</code> sets.</p>
 </dd>
@@ -315,77 +315,77 @@ dazzle:initial.dsl:14:22:I: debug "0pt"</pre>
 </dl>
 </div>
 <p class="para"><span id="characteristics-relative-indexterm-6" class="indexterm"></span>and for the others alike:
-      <code class="literal">(inherited-start-indent)</code>,
-      <code class="literal">(actual-line-spacing)</code>. The stylesheet
+      <code class="literal">(inherited-<wbr>start-<wbr>indent)</code>,
+      <code class="literal">(actual-<wbr>line-<wbr>spacing)</code>. The stylesheet
       <code class="filename">relative.dsl</code> says nothing in absolute terms but
       the size of the body text:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element cookbook
-  (make simple-page-sequence
-    font-size: 11pt
-    line-spacing: 14pt
+<code class="language-dsssl">(<span class="k">element</span> cookbook
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">font-size:</span> <span class="n">11pt</span>
+    <span class="a">line-spacing:</span> <span class="n">14pt</span>
     (process-children)))
 
-(element title
-  (make paragraph
-    font-size: (* 2 (inherited-font-size))
-    line-spacing: (* 1.2 (actual-font-size))
+(<span class="k">element</span> title
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> (* <span class="n">2</span> (inherited-font-size))
+    <span class="a">line-spacing:</span> (* <span class="n">1.2</span> (actual-font-size))
     (process-children)))
 
-(element (recipe title)
-  (make paragraph
-    font-size: (* 1.5 (inherited-font-size))
-    line-spacing: (* 1.2 (actual-font-size))
+(<span class="k">element</span> (recipe title)
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> (* <span class="n">1.5</span> (inherited-font-size))
+    <span class="a">line-spacing:</span> (* <span class="n">1.2</span> (actual-font-size))
     (process-children)))
 
-(element intro
-  (make paragraph
-    font-posture: 'italic
+(<span class="k">element</span> intro
+  (<span class="k">make</span> paragraph
+    <span class="a">font-posture:</span> 'italic
     (process-children)))
 
-(element item (make paragraph (process-children)))
-(element step (make paragraph (process-children)))
+(<span class="k">element</span> item (<span class="k">make</span> paragraph (process-children)))
+(<span class="k">element</span> step (<span class="k">make</span> paragraph (process-children)))
 
-(element note
-  (make paragraph
-    font-size: (* 0.8 (inherited-font-size))
-    start-indent: (+ (inherited-start-indent) 10mm)
+(<span class="k">element</span> note
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> (* <span class="n">0.8</span> (inherited-font-size))
+    <span class="a">start-indent:</span> (+ (inherited-start-indent) <span class="n">10mm</span>)
     (process-children)))
 
-(element em
-  (make sequence
-    font-posture: (if (equal? (inherited-font-posture) 'italic)
+(<span class="k">element</span> em
+  (<span class="k">make</span> sequence
+    <span class="a">font-posture:</span> (<span class="k">if</span> (equal? (inherited-font-posture) 'italic)
                       'upright
                       'italic)
     (process-children)))</code></pre>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;fot&#62;
-&#60;simple-page-sequence font-size="11pt" line-spacing="14pt"&#62;
-&#60;paragraph font-size="22pt" line-spacing="26.4pt"&#62;
-&#60;a name="0"/&#62;
-&#60;a name="1"/&#62;
-&#60;text&#62;One Thing to Cook&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;paragraph font-size="16.5pt" line-spacing="19.8pt"&#62;
-&#60;a name="soup"/&#62;
-&#60;a name="3"/&#62;
-&#60;text&#62;Tomato Soup&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;paragraph font-posture="italic"&#62;
-&#60;a name="4"/&#62;
-&#60;text&#62;A soup for the end of summer, when tomatoes are
-      &#60;/text&#62;
-&#60;sequence font-posture="upright"&#62;
-&#60;a name="5"/&#62;
-&#60;text&#62;ripe&#60;/text&#62;
-&#60;/sequence&#62;
-&#60;text&#62; and cheap.&#60;/text&#62;
-&#60;/paragraph&#62;
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+&#60;<span class="t">fot</span>&#62;
+&#60;<span class="t">simple-page-sequence</span> <span class="a">font-size</span>=<span class="s">"11pt"</span> <span class="a">line-spacing</span>=<span class="s">"14pt"</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-size</span>=<span class="s">"22pt"</span> <span class="a">line-spacing</span>=<span class="s">"26.4pt"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"0"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">text</span>&#62;One Thing to Cook&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-size</span>=<span class="s">"16.5pt"</span> <span class="a">line-spacing</span>=<span class="s">"19.8pt"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"soup"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Tomato Soup&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-posture</span>=<span class="s">"italic"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"4"</span>/&#62;
+&#60;<span class="t">text</span>&#62;A soup for the end of summer, when tomatoes are
+      &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">sequence</span> <span class="a">font-posture</span>=<span class="s">"upright"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"5"</span>/&#62;
+&#60;<span class="t">text</span>&#62;ripe&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">sequence</span>&#62;
+&#60;<span class="t">text</span>&#62; and cheap.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
 ...</code></pre>
 <p class="para">The title of the book is twice 11 points, and its line spacing
-      1.2 times its own size: <code class="literal">(actual-font-size)</code> in the
-      value of <code class="literal">line-spacing:</code> is the 22 points the same
+      1.2 times its own size: <code class="literal">(actual-<wbr>font<span class="nb">-s</span>ize)</code> in the
+      value of <code class="literal">line<span class="nb">-s</span>pacing:</code> is the 22 points the same
       <code class="literal">make</code> has just asked for. The rule for
       <code class="literal">em</code> is the first in this book that decides by what
       it inherits: in the introduction, which is italic, the emphasized
@@ -397,10 +397,10 @@ dazzle:initial.dsl:14:22:I: debug "0pt"</pre>
       <code class="filename">outside.dsl</code> calls one in the content of a
       <code class="literal">make</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element cookbook
-  (make simple-page-sequence
-    (literal "The size is "
-             (number-&#62;string (/ (inherited-font-size) 1pt)))))</code></pre>
+<code class="language-dsssl">(<span class="k">element</span> cookbook
+  (<span class="k">make</span> simple-page-sequence
+    (literal <span class="s">"The size is "</span>
+             (number-&#62;string (/ (inherited-font-size) <span class="n">1pt</span>)))))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t fot -o outside.fot -d outside.dsl xml.dcl soup.xml</kbd>
 dazzle:outside.dsl:6:32:E: procedure can only be used in evaluation of characteristic value</pre>
@@ -419,46 +419,46 @@ dazzle:outside.dsl:6:32:E: procedure can only be used in evaluation of character
       <span id="characteristics-style-indexterm-2" class="indexterm"></span><code class="literal">use:</code>. The stylesheet
       <code class="filename">style.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define heading
-  (style
-    font-family-name: "Helvetica"
-    font-weight: 'bold
-    color: (color (color-space
-                    "ISO/IEC 10179:1996//Color-Space Family::Device RGB")
-                  0.6 0.1 0.1)))
+<code class="language-dsssl">(<span class="k">define</span> heading
+  (<span class="k">style</span>
+    <span class="a">font-family-name:</span> <span class="s">"Helvetica"</span>
+    <span class="a">font-weight:</span> 'bold
+    <span class="a">color:</span> (color (color-space
+                    <span class="s">"ISO/IEC 10179:1996//Color-Space Family::Device RGB"</span>)
+                  <span class="n">0.6</span> <span class="n">0.1</span> <span class="n">0.1</span>)))
 
-(element title
-  (make paragraph
-    use: heading
-    font-size: 20pt
-    line-spacing: 24pt
+(<span class="k">element</span> title
+  (<span class="k">make</span> paragraph
+    <span class="a">use:</span> heading
+    <span class="a">font-size:</span> <span class="n">20pt</span>
+    <span class="a">line-spacing:</span> <span class="n">24pt</span>
     (process-children)))
 
-(element (recipe title)
-  (make paragraph
-    use: heading
-    font-size: 14pt
-    line-spacing: 18pt
+(<span class="k">element</span> (recipe title)
+  (<span class="k">make</span> paragraph
+    <span class="a">use:</span> heading
+    <span class="a">font-size:</span> <span class="n">14pt</span>
+    <span class="a">line-spacing:</span> <span class="n">18pt</span>
     (process-children)))</code></pre>
 <pre class="programlisting">
-<code class="language-xml">&#60;paragraph font-size="20pt" line-spacing="24pt" font-family-name="Helvetica" font-weight="bold" color="#991A1A"&#62;
-&#60;a name="0"/&#62;
-&#60;a name="1"/&#62;
-&#60;text&#62;One Thing to Cook&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;paragraph font-size="14pt" line-spacing="18pt" font-family-name="Helvetica" font-weight="bold" color="#991A1A"&#62;
-&#60;a name="soup"/&#62;
-&#60;a name="3"/&#62;
-&#60;text&#62;Tomato Soup&#60;/text&#62;
-&#60;/paragraph&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">paragraph</span> <span class="a">font-size</span>=<span class="s">"20pt"</span> <span class="a">line-spacing</span>=<span class="s">"24pt"</span> <span class="a">font-family-name</span>=<span class="s">"Helvetica"</span> <span class="a">font-weight</span>=<span class="s">"bold"</span> <span class="a">color</span>=<span class="s">"#991A1A"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"0"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">text</span>&#62;One Thing to Cook&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-size</span>=<span class="s">"14pt"</span> <span class="a">line-spacing</span>=<span class="s">"18pt"</span> <span class="a">font-family-name</span>=<span class="s">"Helvetica"</span> <span class="a">font-weight</span>=<span class="s">"bold"</span> <span class="a">color</span>=<span class="s">"#991A1A"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"soup"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Tomato Soup&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;</code></pre>
 <p class="para">What a <code class="literal">make</code> sets itself comes before what
       its style says, so a rule can use a style and differ from it in one
       point.</p>
 <p class="para">A style is a bundle of things to inherit, and only inherited
       characteristics can be in it. The stylesheet
-      <code class="filename">not-inherited.dsl</code> puts
-      <code class="literal">space-before:</code> and
-      <code class="literal">keep-with-next?:</code> into a style:</p>
+      <code class="filename">not<span class="nb">-i</span>nherited.dsl</code> puts
+      <code class="literal">space-<wbr>before:</code> and
+      <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code> into a style:</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t fot -o not-inherited.fot -d not-inherited.dsl xml.dcl soup.xml</kbd>
 dazzle:not-inherited.dsl:4:3:E: "space-before:" is not a valid keyword in a style expression
@@ -469,7 +469,7 @@ dazzle:not-inherited.dsl:4:3:E: "keep-with-next?:" is not a valid keyword in a s
 <p class="para"><span id="characteristics-style-indexterm-3" class="indexterm"></span>The colour in the style needs a word. A colour is a value of its
       own kind, made by the procedure <span id="characteristics-style-indexterm-4" class="indexterm"></span><code class="literal">color</code> from a
       colour space and the numbers that space wants; a colour space is
-      made by <span id="characteristics-style-indexterm-5" class="indexterm"></span><code class="literal">color-space</code> from its standard name. For
+      made by <span id="characteristics-style-indexterm-5" class="indexterm"></span><code class="literal">color-<wbr>space</code> from its standard name. For
       red, green and blue, each between 0 and 1, the space is the one
       named above. The flow object tree shows the result as
       <code class="literal">#991A1A</code>, and on the page of
@@ -484,18 +484,18 @@ dazzle:not-inherited.dsl:4:3:E: "keep-with-next?:" is not a valid keyword in a s
       it does not set the font of the body on the page sequence. It
       declares it:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(declare-initial-value font-family-name "Times New Roman")
-(declare-initial-value font-size 11pt)
-(declare-initial-value line-spacing 14pt)</code></pre>
-<p class="para"><span id="characteristics-initial-indexterm-2" class="indexterm"></span><code class="literal">declare-initial-value</code> replaces the initial
+<code class="language-dsssl">(<span class="k">declare-initial-value</span> font-family-name <span class="s">"Times New Roman"</span>)
+(<span class="k">declare-initial-value</span> font-size <span class="n">11pt</span>)
+(<span class="k">declare-initial-value</span> line-spacing <span class="n">14pt</span>)</code></pre>
+<p class="para"><span id="characteristics-initial-indexterm-2" class="indexterm"></span><code class="literal">declare-<wbr>initial-<wbr>value</code> replaces the initial
       value of an inherited characteristic for the whole stylesheet. Like
       a definition it stands at the top, and the name of the characteristic
       is written without the colon. In the flow object tree the engine
       shows these values on a <code class="literal">sequence</code> that it lays
       around everything:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;sequence font-family-name="Times New Roman" font-size="11pt" line-spacing="14pt"&#62;
-&#60;simple-page-sequence&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">sequence</span> <span class="a">font-family-name</span>=<span class="s">"Times New Roman"</span> <span class="a">font-size</span>=<span class="s">"11pt"</span> <span class="a">line-spacing</span>=<span class="s">"14pt"</span>&#62;
+&#60;<span class="t">simple-page-sequence</span>&#62;</code></pre>
 <p class="para">Which of the two ways you take is a matter of taste for a
       stylesheet with one page sequence. With several, the declarations
       say it once.</p>
@@ -505,7 +505,7 @@ dazzle:not-inherited.dsl:4:3:E: "keep-with-next?:" is not a valid keyword in a s
 <div class="orderedlist">
 <ol type="1">
 <li class="listitem"><p class="para">In <code class="filename">inherit.dsl</code>, move
-          <code class="literal">font-size: 11pt</code> from the rule for
+          <code class="literal">font<span class="nb">-s</span>ize: 11pt</code> from the rule for
           <code class="literal">cookbook</code> to the rule for
           <code class="literal">step</code>. Before you run it: in which size are
           the ingredients set now?</p>
@@ -514,7 +514,7 @@ dazzle:not-inherited.dsl:4:3:E: "keep-with-next?:" is not a valid keyword in a s
           tenth smaller than the text around it and moves it in by 5 mm
           from wherever the text around it begins.</p>
 </li>
-<li class="listitem"><p class="para">Define a style <code class="literal">small-print</code>, 8 points on
+<li class="listitem"><p class="para">Define a style <code class="literal">small-<wbr>print</code>, 8 points on
           lines of 10, and use it for the ingredients and for the notes;
           set the notes in italics besides.</p>
 </li>
@@ -529,37 +529,37 @@ dazzle:not-inherited.dsl:4:3:E: "keep-with-next?:" is not a valid keyword in a s
 <p class="para">2. and 3. From the stylesheet
       <code class="filename">exercises.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define small-print
-  (style
-    font-size: 8pt
-    line-spacing: 10pt))
+<code class="language-dsssl">(<span class="k">define</span> small-print
+  (<span class="k">style</span>
+    <span class="a">font-size:</span> <span class="n">8pt</span>
+    <span class="a">line-spacing:</span> <span class="n">10pt</span>))
 
-(element item
-  (make paragraph
-    use: small-print
+(<span class="k">element</span> item
+  (<span class="k">make</span> paragraph
+    <span class="a">use:</span> small-print
     (process-children)))
 
-(element step
-  (make paragraph
-    font-size: (* 0.9 (inherited-font-size))
-    start-indent: (+ (inherited-start-indent) 5mm)
+(<span class="k">element</span> step
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> (* <span class="n">0.9</span> (inherited-font-size))
+    <span class="a">start-indent:</span> (+ (inherited-start-indent) <span class="n">5mm</span>)
     (process-children)))
 
-(element note
-  (make paragraph
-    use: small-print
-    font-posture: 'italic
+(<span class="k">element</span> note
+  (<span class="k">make</span> paragraph
+    <span class="a">use:</span> small-print
+    <span class="a">font-posture:</span> 'italic
     (process-children)))</code></pre>
 <p class="para">In the flow object tree a step is
-      <code class="literal">&#60;paragraph font-size="9.9pt"
-      start-indent="14.173pt"&#62;</code>, and a note
-      <code class="literal">&#60;paragraph font-posture="italic" font-size="8pt"
-      line-spacing="10pt"&#62;</code>.</p>
+      <code class="literal">&#60;paragraph font<span class="nb">-s</span>ize="9.9pt"
+      start-<wbr>indent="14.173pt"&#62;</code>, and a note
+      <code class="literal">&#60;paragraph font<span class="nb">-p</span>osture="italic" font<span class="nb">-s</span>ize="8pt"
+      line<span class="nb">-s</span>pacing="10pt"&#62;</code>.</p>
 </section>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="rules.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 8. Construction Rules</span></a><a rel="next" class="next" href="sosofos.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 10. Sosofos Are Values</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="rules.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 8. Construction Rules</span></a><a rel="next" class="next" href="sosofos.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 10. Sosofos Are Values</span></a></nav>
 </footer>
 </body>
 </html>

@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><span aria-current="page">Appendix A. The Procedures of the Expression Language</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="browser.html" title="Chapter 39. The Engine in a Web Page"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The dazzle Book"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="appendix-flow-objects.html" title="Appendix B. Flow Object Classes and Characteristics"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="browser.html" title="Chapter 39. The Engine in a Web Page"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The dazzle Book"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="appendix-flow-objects.html" title="Appendix B. Flow Object Classes and Characteristics"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="appendix-procedures" class="appendix">
@@ -55,7 +55,7 @@
 <p class="para"><span id="ix.appendix-procedures-forms.1" class="indexterm"></span>A form is a word the language reads in its own way, where a
       procedure is a value that is called. The engine has
       46 forms. 6 of them are read
-      only with the option <code class="option">-2</code>, which
+      only with the option <code class="option"><span class="nb">-2</span></code>, which
       <a class="xref" href="command-line.html">Chapter 33, “The Command Line”</a> describes. Without it the engine
       does not know them, and what it says then seldom names the cause:
       <code class="literal">begin</code> is reported as a variable nothing defines,
@@ -74,7 +74,7 @@
 <td class="entry"></td>
 <td class="entry">In a clause of cond: the value of the test is handed to the procedure behind it.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">add-char-properties</code><span id="appendix-procedures-forms-indexterm-3" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">add<span class="nb">-c</span>har-<wbr>properties</code><span id="appendix-procedures-forms-indexterm-3" class="indexterm"></span></td>
 <td class="entry"></td>
 <td class="entry">Values of properties for the characters listed.</td>
 </tr>
@@ -83,7 +83,7 @@
 <td class="entry">The expressions in turn until one is #f; the value of the last.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">begin</code><span id="appendix-procedures-forms-indexterm-5" class="indexterm"></span></td>
-<td class="entry">with <code class="option">-2</code></td>
+<td class="entry">with <code class="option"><span class="nb">-2</span></code></td>
 <td class="entry">Expressions evaluated in turn; the value of the last.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">case</code><span id="appendix-procedures-forms-indexterm-6" class="indexterm"></span></td>
@@ -94,43 +94,43 @@
 <td class="entry"></td>
 <td class="entry">Clauses of a test and expressions; the first whose test is true is taken. else takes what is left.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">declare-char-characteristic+property</code><span id="appendix-procedures-forms-indexterm-8" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">declare-<wbr>char-<wbr>characteristic+property</code><span id="appendix-procedures-forms-indexterm-8" class="indexterm"></span></td>
 <td class="entry"></td>
 <td class="entry">A characteristic of the character flow object and the property of characters it takes its default from.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">declare-char-property</code><span id="appendix-procedures-forms-indexterm-9" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">declare-<wbr>char-<wbr>property</code><span id="appendix-procedures-forms-indexterm-9" class="indexterm"></span></td>
 <td class="entry"></td>
 <td class="entry">A property of characters with a name and the value a character has where none is given.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">declare-characteristic</code><span id="appendix-procedures-forms-indexterm-10" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">declare-<wbr>characteristic</code><span id="appendix-procedures-forms-indexterm-10" class="indexterm"></span></td>
 <td class="entry"></td>
 <td class="entry">A characteristic of an extension, with the value it has where nothing set it.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">declare-class-attribute</code><span id="appendix-procedures-forms-indexterm-11" class="indexterm"></span></td>
-<td class="entry">with <code class="option">-2</code></td>
+<tr class="row"><td class="entry"><code class="literal">declare-<wbr>class-<wbr>attribute</code><span id="appendix-procedures-forms-indexterm-11" class="indexterm"></span></td>
+<td class="entry">with <code class="option"><span class="nb">-2</span></code></td>
 <td class="entry">The attribute of the document whose value counts as the class of an element in patterns.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">declare-default-language</code><span id="appendix-procedures-forms-indexterm-12" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">declare-<wbr>default-<wbr>language</code><span id="appendix-procedures-forms-indexterm-12" class="indexterm"></span></td>
 <td class="entry"></td>
 <td class="entry">The language the procedures that compare and convert text work in.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">declare-flow-object-class</code><span id="appendix-procedures-forms-indexterm-13" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">declare-<wbr>flow-<wbr>object-<wbr>class</code><span id="appendix-procedures-forms-indexterm-13" class="indexterm"></span></td>
 <td class="entry"></td>
 <td class="entry">A flow object class of an extension, known by a public identifier.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">declare-flow-object-macro</code><span id="appendix-procedures-forms-indexterm-14" class="indexterm"></span></td>
-<td class="entry">with <code class="option">-2</code></td>
+<tr class="row"><td class="entry"><code class="literal">declare-<wbr>flow-<wbr>object-<wbr>macro</code><span id="appendix-procedures-forms-indexterm-14" class="indexterm"></span></td>
+<td class="entry">with <code class="option"><span class="nb">-2</span></code></td>
 <td class="entry">A flow object class made of others: its characteristics and the expression that makes it.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">declare-id-attribute</code><span id="appendix-procedures-forms-indexterm-15" class="indexterm"></span></td>
-<td class="entry">with <code class="option">-2</code></td>
+<tr class="row"><td class="entry"><code class="literal">declare-<wbr>id-<wbr>attribute</code><span id="appendix-procedures-forms-indexterm-15" class="indexterm"></span></td>
+<td class="entry">with <code class="option"><span class="nb">-2</span></code></td>
 <td class="entry">The attribute of the document whose value counts as the unique identifier of an element.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">declare-initial-value</code><span id="appendix-procedures-forms-indexterm-16" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">declare-<wbr>initial-<wbr>value</code><span id="appendix-procedures-forms-indexterm-16" class="indexterm"></span></td>
 <td class="entry"></td>
 <td class="entry">The value an inherited characteristic has where nothing set it.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">declare-reference-value-type</code><span id="appendix-procedures-forms-indexterm-17" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">declare-<wbr>reference-<wbr>value<span class="nb">-t</span>ype</code><span id="appendix-procedures-forms-indexterm-17" class="indexterm"></span></td>
 <td class="entry"></td>
 <td class="entry">Says that a type of value may be given where a reference value is wanted. Read and not acted on.</td>
 </tr>
@@ -142,19 +142,19 @@
 <td class="entry"></td>
 <td class="entry">Gives a name a value, or with (name arguments) a procedure. Only at the top of a specification; the first definition of a name is the one that counts.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">define-column-set-model</code><span id="appendix-procedures-forms-indexterm-20" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">define-<wbr>column-<wbr>set-<wbr>model</code><span id="appendix-procedures-forms-indexterm-20" class="indexterm"></span></td>
 <td class="entry"></td>
 <td class="entry">A column set model with a name: the columns a column-set-sequence fills.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">define-language</code><span id="appendix-procedures-forms-indexterm-21" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">define-<wbr>language</code><span id="appendix-procedures-forms-indexterm-21" class="indexterm"></span></td>
 <td class="entry"></td>
 <td class="entry">A language: how its text is ordered and turned to upper and lower case.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">define-page-model</code><span id="appendix-procedures-forms-indexterm-22" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">define-<wbr>page-<wbr>model</code><span id="appendix-procedures-forms-indexterm-22" class="indexterm"></span></td>
 <td class="entry"></td>
 <td class="entry">A page model with a name: the size of a page, its regions and what decorates it.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">define-unit</code><span id="appendix-procedures-forms-indexterm-23" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">define<span class="nb">-u</span>nit</code><span id="appendix-procedures-forms-indexterm-23" class="indexterm"></span></td>
 <td class="entry"></td>
 <td class="entry">A unit of a name, as a length in other units.</td>
 </tr>
@@ -166,7 +166,7 @@
 <td class="entry"></td>
 <td class="entry">The last clause of a cond or a case: taken when no other is.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">for-all?</code><span id="appendix-procedures-forms-indexterm-26" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">for<span class="nb">-a</span>ll?</code><span id="appendix-procedures-forms-indexterm-26" class="indexterm"></span></td>
 <td class="entry"></td>
 <td class="entry">Is the expression true for every node of a node list.</td>
 </tr>
@@ -206,8 +206,8 @@
 <td class="entry"></td>
 <td class="entry">The expressions in turn until one is not #f; that value.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">or-element</code><span id="appendix-procedures-forms-indexterm-36" class="indexterm"></span></td>
-<td class="entry">with <code class="option">-2</code></td>
+<tr class="row"><td class="entry"><code class="literal">or<span class="nb">-e</span>lement</code><span id="appendix-procedures-forms-indexterm-36" class="indexterm"></span></td>
+<td class="entry">with <code class="option"><span class="nb">-2</span></code></td>
 <td class="entry">A construction rule for several elements at once.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">quasiquote</code><span id="appendix-procedures-forms-indexterm-37" class="indexterm"></span></td>
@@ -222,23 +222,23 @@
 <td class="entry"></td>
 <td class="entry">The construction rule for the root of the document.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">select-each</code><span id="appendix-procedures-forms-indexterm-40" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">select<span class="nb">-e</span>ach</code><span id="appendix-procedures-forms-indexterm-40" class="indexterm"></span></td>
 <td class="entry"></td>
 <td class="entry">The nodes of a node list for which the expression is true.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">set!</code><span id="appendix-procedures-forms-indexterm-41" class="indexterm"></span></td>
-<td class="entry">with <code class="option">-2</code></td>
+<td class="entry">with <code class="option"><span class="nb">-2</span></code></td>
 <td class="entry">Another value for a name that is bound.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">style</code><span id="appendix-procedures-forms-indexterm-42" class="indexterm"></span></td>
 <td class="entry"></td>
 <td class="entry">Characteristics with their values, kept as a value one gives to use: later.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">there-exists?</code><span id="appendix-procedures-forms-indexterm-43" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">there-<wbr>exists?</code><span id="appendix-procedures-forms-indexterm-43" class="indexterm"></span></td>
 <td class="entry"></td>
 <td class="entry">Is the expression true for some node of a node list, each bound to the name in turn.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">union-for-each</code><span id="appendix-procedures-forms-indexterm-44" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">union-<wbr>for<span class="nb">-e</span>ach</code><span id="appendix-procedures-forms-indexterm-44" class="indexterm"></span></td>
 <td class="entry"></td>
 <td class="entry">The node lists the expression gives for each node, as one without duplicates.</td>
 </tr>
@@ -246,11 +246,11 @@
 <td class="entry"></td>
 <td class="entry">Inside a quasiquote: the expression is evaluated and its value put in. Written with a comma.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">unquote-splicing</code><span id="appendix-procedures-forms-indexterm-46" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">unquote-<wbr>splicing</code><span id="appendix-procedures-forms-indexterm-46" class="indexterm"></span></td>
 <td class="entry"></td>
 <td class="entry">Inside a quasiquote: the expression gives a list, and its members are put in. Written ,@.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">with-mode</code><span id="appendix-procedures-forms-indexterm-47" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">with<span class="nb">-m</span>ode</code><span id="appendix-procedures-forms-indexterm-47" class="indexterm"></span></td>
 <td class="entry"></td>
 <td class="entry">The expression is evaluated with the rules of a mode.</td>
 </tr>
@@ -278,7 +278,7 @@
             where any number may follow, <span class="quote">“any”</span> where none is
             needed and any number taken. Arguments given by keyword, such
             as <code class="literal">default:</code> of
-            <code class="literal">node-property</code>, are not counted.</p>
+            <code class="literal">node<span class="nb">-p</span>roperty</code>, are not counted.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -290,7 +290,7 @@
             89 procedures are of this kind. They can be
             read, and they cost what an expression of the stylesheet
             would cost (<a class="xref" href="groves.html#groves-cost">Section 14.9</a>).
-            <span class="quote">“with <code class="option">-2</code>”</span> for one of the
+            <span class="quote">“with <code class="option"><span class="nb">-2</span></code>”</span> for one of the
             13 that are there only in a run with
             that option, which turns on what the standard has beyond
             its core (<a class="xref" href="conformance.html#conformance-expressions-two">Section 36.3.1</a>);
@@ -375,12 +375,12 @@
 <td class="entry"></td>
 <td class="entry">The magnitude of a number or quantity.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">absolute-first-sibling?</code><span id="appendix-procedures-list-indexterm-12" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">absolute-<wbr>first-<wbr>sibling?</code><span id="appendix-procedures-list-indexterm-12" class="indexterm"></span></td>
 <td class="entry">0 to 1</td>
 <td class="entry"></td>
 <td class="entry">Is the node the first child element of its parent.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">absolute-last-sibling?</code><span id="appendix-procedures-list-indexterm-13" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">absolute-<wbr>last-<wbr>sibling?</code><span id="appendix-procedures-list-indexterm-13" class="indexterm"></span></td>
 <td class="entry">0 to 1</td>
 <td class="entry"></td>
 <td class="entry">Is the node the last child element of its parent.</td>
@@ -390,12 +390,12 @@
 <td class="entry"></td>
 <td class="entry">The angle whose cosine is given.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">address-local?</code><span id="appendix-procedures-list-indexterm-15" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">address-<wbr>local?</code><span id="appendix-procedures-list-indexterm-15" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">Does an address lead to a place in the document being processed.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">address-visited?</code><span id="appendix-procedures-list-indexterm-16" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">address-<wbr>visited?</code><span id="appendix-procedures-list-indexterm-16" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">Has the place an address leads to been visited. Always the same answer where nothing is interactive.</td>
@@ -410,7 +410,7 @@
 <td class="entry"></td>
 <td class="entry">The nearest element of a name around a node.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">ancestor-child-number</code><span id="appendix-procedures-list-indexterm-19" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">ancestor-<wbr>child-<wbr>number</code><span id="appendix-procedures-list-indexterm-19" class="indexterm"></span></td>
 <td class="entry">1 to 2</td>
 <td class="entry"></td>
 <td class="entry">The child number of the nearest element of a name around a node.</td>
@@ -450,7 +450,7 @@
 <td class="entry">prolog</td>
 <td class="entry">The attribute of a name, for each node of a node list.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">attribute-string</code><span id="appendix-procedures-list-indexterm-27" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">attribute-<wbr>string</code><span id="appendix-procedures-list-indexterm-27" class="indexterm"></span></td>
 <td class="entry">1 to 2</td>
 <td class="entry"></td>
 <td class="entry">The value of an attribute of a node, #f if it has none.</td>
@@ -465,9 +465,9 @@
 <td class="entry"></td>
 <td class="entry">Is a value #t or #f.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">call-with-current-continuation</code><span id="appendix-procedures-list-indexterm-30" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">call<span class="nb">-w</span>ith-<wbr>current-<wbr>continuation</code><span id="appendix-procedures-list-indexterm-30" class="indexterm"></span></td>
 <td class="entry">1</td>
-<td class="entry">with <code class="option">-2</code></td>
+<td class="entry">with <code class="option"><span class="nb">-2</span></code></td>
 <td class="entry">Calls a procedure with a procedure that, called, ends the call with its argument as the value.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">car</code><span id="appendix-procedures-list-indexterm-31" class="indexterm"></span></td>
@@ -485,47 +485,47 @@
 <td class="entry"></td>
 <td class="entry">The smallest integer not below a number.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">char-ci&#60;=?</code><span id="appendix-procedures-list-indexterm-34" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">char<span class="nb">-c</span>i&#60;=?</code><span id="appendix-procedures-list-indexterm-34" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry">prolog</td>
 <td class="entry">Is the first character not behind the second, their case not counted.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">char-ci&#60;?</code><span id="appendix-procedures-list-indexterm-35" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">char<span class="nb">-c</span>i&#60;?</code><span id="appendix-procedures-list-indexterm-35" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry">prolog</td>
 <td class="entry">Is the first character before the second, their case not counted.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">char-ci=?</code><span id="appendix-procedures-list-indexterm-36" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">char<span class="nb">-c</span>i=?</code><span id="appendix-procedures-list-indexterm-36" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry">prolog</td>
 <td class="entry">Are two characters the same but for their case, by the current language.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">char-ci&#62;=?</code><span id="appendix-procedures-list-indexterm-37" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">char<span class="nb">-c</span>i&#62;=?</code><span id="appendix-procedures-list-indexterm-37" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry">prolog</td>
 <td class="entry">Is the first character not before the second, their case not counted.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">char-ci&#62;?</code><span id="appendix-procedures-list-indexterm-38" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">char<span class="nb">-c</span>i&#62;?</code><span id="appendix-procedures-list-indexterm-38" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry">prolog</td>
 <td class="entry">Is the first character behind the second, their case not counted.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">char-downcase</code><span id="appendix-procedures-list-indexterm-39" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">char<span class="nb">-d</span>owncase</code><span id="appendix-procedures-list-indexterm-39" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">The small letter of a character, as the current language says.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">char-property</code><span id="appendix-procedures-list-indexterm-40" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">char<span class="nb">-p</span>roperty</code><span id="appendix-procedures-list-indexterm-40" class="indexterm"></span></td>
 <td class="entry">2 to 3</td>
 <td class="entry"></td>
 <td class="entry">The value of a property of a character, named by a symbol.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">char-script-case</code><span id="appendix-procedures-list-indexterm-41" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">char<span class="nb">-s</span>cript<span class="nb">-c</span>ase</code><span id="appendix-procedures-list-indexterm-41" class="indexterm"></span></td>
 <td class="entry">1 or more</td>
 <td class="entry"></td>
 <td class="entry">One of several values, chosen by the script the text is in.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">char-upcase</code><span id="appendix-procedures-list-indexterm-42" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">char<span class="nb">-u</span>pcase</code><span id="appendix-procedures-list-indexterm-42" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">The capital of a character, as the current language says.</td>
@@ -560,7 +560,7 @@
 <td class="entry"></td>
 <td class="entry">Is a value a character.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">child-number</code><span id="appendix-procedures-list-indexterm-49" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">child-<wbr>number</code><span id="appendix-procedures-list-indexterm-49" class="indexterm"></span></td>
 <td class="entry">0 to 1</td>
 <td class="entry"></td>
 <td class="entry">The number of a node among its siblings of the same element name, from 1.</td>
@@ -575,12 +575,12 @@
 <td class="entry"></td>
 <td class="entry">A colour of a colour space.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">color-space</code><span id="appendix-procedures-list-indexterm-52" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">color-<wbr>space</code><span id="appendix-procedures-list-indexterm-52" class="indexterm"></span></td>
 <td class="entry">1 or more</td>
 <td class="entry"></td>
 <td class="entry">A colour space by its public identifier.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">color-space?</code><span id="appendix-procedures-list-indexterm-53" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">color-<wbr>space?</code><span id="appendix-procedures-list-indexterm-53" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">Is a value a colour space.</td>
@@ -590,7 +590,7 @@
 <td class="entry"></td>
 <td class="entry">Is a value a colour.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">column-set-model?</code><span id="appendix-procedures-list-indexterm-55" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">column-<wbr>set-<wbr>model?</code><span id="appendix-procedures-list-indexterm-55" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">Is a value a column set model.</td>
@@ -605,27 +605,27 @@
 <td class="entry"></td>
 <td class="entry">The cosine of an angle in radians.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">current-language</code><span id="appendix-procedures-list-indexterm-58" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">current-<wbr>language</code><span id="appendix-procedures-list-indexterm-58" class="indexterm"></span></td>
 <td class="entry">0</td>
 <td class="entry"></td>
 <td class="entry">The language in force where the expression is evaluated.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">current-node</code><span id="appendix-procedures-list-indexterm-59" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">current<span class="nb">-n</span>ode</code><span id="appendix-procedures-list-indexterm-59" class="indexterm"></span></td>
 <td class="entry">0</td>
 <td class="entry"></td>
 <td class="entry">The node the rule is evaluated for.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">current-node-address</code><span id="appendix-procedures-list-indexterm-60" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">current-<wbr>node-<wbr>address</code><span id="appendix-procedures-list-indexterm-60" class="indexterm"></span></td>
 <td class="entry">0</td>
 <td class="entry"></td>
 <td class="entry">The address of the current node.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">current-node-page-number-sosofo</code><span id="appendix-procedures-list-indexterm-61" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">current-<wbr>node-<wbr>page-<wbr>number-<wbr>sosofo</code><span id="appendix-procedures-list-indexterm-61" class="indexterm"></span></td>
 <td class="entry">0</td>
 <td class="entry"></td>
 <td class="entry">The number of the page the current node begins on.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">current-root</code><span id="appendix-procedures-list-indexterm-62" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">current<span class="nb">-r</span>oot</code><span id="appendix-procedures-list-indexterm-62" class="indexterm"></span></td>
 <td class="entry">0</td>
 <td class="entry">prolog</td>
 <td class="entry">The root of the grove the current node is in.</td>
@@ -650,17 +650,17 @@
 <td class="entry"></td>
 <td class="entry">The text of a node list.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">decorated-area-height</code><span id="appendix-procedures-list-indexterm-64" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">decorated-<wbr>area-<wbr>height</code><span id="appendix-procedures-list-indexterm-64" class="indexterm"></span></td>
 <td class="entry">0</td>
 <td class="entry"></td>
 <td class="entry">The height of the area a decoration area decorates.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">decorated-area-width</code><span id="appendix-procedures-list-indexterm-65" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">decorated-<wbr>area-<wbr>width</code><span id="appendix-procedures-list-indexterm-65" class="indexterm"></span></td>
 <td class="entry">0</td>
 <td class="entry"></td>
 <td class="entry">The width of the area a decoration area decorates.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">decoration-area</code><span id="appendix-procedures-list-indexterm-66" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">decoration<span class="nb">-a</span>rea</code><span id="appendix-procedures-list-indexterm-66" class="indexterm"></span></td>
 <td class="entry">1 or more</td>
 <td class="entry"></td>
 <td class="entry">A decoration area of a page model: a sosofo with its place on the page.</td>
@@ -670,87 +670,87 @@
 <td class="entry"></td>
 <td class="entry">Everything inside the nodes of a node list.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">display-size</code><span id="appendix-procedures-list-indexterm-68" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">display<span class="nb">-s</span>ize</code><span id="appendix-procedures-list-indexterm-68" class="indexterm"></span></td>
 <td class="entry">0</td>
 <td class="entry"></td>
 <td class="entry">The width there is for a displayed flow object where the expression is evaluated.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">display-space</code><span id="appendix-procedures-list-indexterm-69" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">display-<wbr>space</code><span id="appendix-procedures-list-indexterm-69" class="indexterm"></span></td>
 <td class="entry">1 or more</td>
 <td class="entry"></td>
 <td class="entry">A space before or after a display: nominal, minimum, maximum, whether it goes at a break.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">display-space?</code><span id="appendix-procedures-list-indexterm-70" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">display-<wbr>space?</code><span id="appendix-procedures-list-indexterm-70" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">Is a value a display space.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">element-number</code><span id="appendix-procedures-list-indexterm-71" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">element-<wbr>number</code><span id="appendix-procedures-list-indexterm-71" class="indexterm"></span></td>
 <td class="entry">0 to 1</td>
 <td class="entry"></td>
 <td class="entry">The number of an element among all of its name before it in the document.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">element-number-list</code><span id="appendix-procedures-list-indexterm-72" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">element-<wbr>number<span class="nb">-l</span>ist</code><span id="appendix-procedures-list-indexterm-72" class="indexterm"></span></td>
 <td class="entry">1 to 2</td>
 <td class="entry"></td>
 <td class="entry">The element numbers for a list of names, each counted within the one before.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">element-with-id</code><span id="appendix-procedures-list-indexterm-73" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">element-<wbr>with<span class="nb">-i</span>d</code><span id="appendix-procedures-list-indexterm-73" class="indexterm"></span></td>
 <td class="entry">1 to 2</td>
 <td class="entry"></td>
 <td class="entry">The element with a unique identifier.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">empty-node-list</code><span id="appendix-procedures-list-indexterm-74" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">empty-<wbr>node<span class="nb">-l</span>ist</code><span id="appendix-procedures-list-indexterm-74" class="indexterm"></span></td>
 <td class="entry">0</td>
 <td class="entry"></td>
 <td class="entry">A node list without nodes.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">empty-sosofo</code><span id="appendix-procedures-list-indexterm-75" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">empty-<wbr>sosofo</code><span id="appendix-procedures-list-indexterm-75" class="indexterm"></span></td>
 <td class="entry">0</td>
 <td class="entry"></td>
 <td class="entry">No flow objects at all.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">entity-address</code><span id="appendix-procedures-list-indexterm-76" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">entity-<wbr>address</code><span id="appendix-procedures-list-indexterm-76" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">An address that leads to an entity, by its name.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">entity-attribute-string</code><span id="appendix-procedures-list-indexterm-77" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">entity-<wbr>attribute-<wbr>string</code><span id="appendix-procedures-list-indexterm-77" class="indexterm"></span></td>
 <td class="entry">2 to 3</td>
 <td class="entry"></td>
 <td class="entry">The value of a data attribute of the entity of a name.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">entity-generated-system-id</code><span id="appendix-procedures-list-indexterm-78" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">entity-<wbr>generated-<wbr>system<span class="nb">-i</span>d</code><span id="appendix-procedures-list-indexterm-78" class="indexterm"></span></td>
 <td class="entry">1 to 2</td>
 <td class="entry"></td>
 <td class="entry">The system identifier the parser worked out for the entity of a name.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">entity-name-normalize</code><span id="appendix-procedures-list-indexterm-79" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">entity-<wbr>name-<wbr>normalize</code><span id="appendix-procedures-list-indexterm-79" class="indexterm"></span></td>
 <td class="entry">1 to 2</td>
 <td class="entry"></td>
 <td class="entry">An entity name as the document's SGML declaration writes it.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">entity-notation</code><span id="appendix-procedures-list-indexterm-80" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">entity-<wbr>notation</code><span id="appendix-procedures-list-indexterm-80" class="indexterm"></span></td>
 <td class="entry">1 to 2</td>
 <td class="entry"></td>
 <td class="entry">The name of the notation of the entity of a name.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">entity-public-id</code><span id="appendix-procedures-list-indexterm-81" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">entity-<wbr>public<span class="nb">-i</span>d</code><span id="appendix-procedures-list-indexterm-81" class="indexterm"></span></td>
 <td class="entry">1 to 2</td>
 <td class="entry"></td>
 <td class="entry">The public identifier of the entity of a name, #f if it has none.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">entity-system-id</code><span id="appendix-procedures-list-indexterm-82" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">entity-<wbr>system<span class="nb">-i</span>d</code><span id="appendix-procedures-list-indexterm-82" class="indexterm"></span></td>
 <td class="entry">1 to 2</td>
 <td class="entry"></td>
 <td class="entry">The system identifier of the entity of a name.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">entity-text</code><span id="appendix-procedures-list-indexterm-83" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">entity<span class="nb">-t</span>ext</code><span id="appendix-procedures-list-indexterm-83" class="indexterm"></span></td>
 <td class="entry">1 to 2</td>
 <td class="entry"></td>
 <td class="entry">The replacement text of the internal entity of a name.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">entity-type</code><span id="appendix-procedures-list-indexterm-84" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">entity<span class="nb">-t</span>ype</code><span id="appendix-procedures-list-indexterm-84" class="indexterm"></span></td>
 <td class="entry">1 to 2</td>
 <td class="entry"></td>
 <td class="entry">The type of the entity of a name, as a symbol: text, cdata, sdata, ndata, subdocument, pi.</td>
@@ -762,7 +762,7 @@
 </tr>
 <tr class="row"><td class="entry"><code class="literal">eqv?</code><span id="appendix-procedures-list-indexterm-86" class="indexterm"></span></td>
 <td class="entry">2</td>
-<td class="entry">with <code class="option">-2</code></td>
+<td class="entry">with <code class="option"><span class="nb">-2</span></code></td>
 <td class="entry">Are two values the same value.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">error</code><span id="appendix-procedures-list-indexterm-87" class="indexterm"></span></td>
@@ -775,7 +775,7 @@
 <td class="entry"></td>
 <td class="entry">Is an integer even.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">exact-&#62;inexact</code><span id="appendix-procedures-list-indexterm-89" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">exact<span class="nb">-&#62;</span>inexact</code><span id="appendix-procedures-list-indexterm-89" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">The inexact number nearest to an exact one.</td>
@@ -795,17 +795,17 @@
 <td class="entry"></td>
 <td class="entry">A number to the power of another.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">external-procedure</code><span id="appendix-procedures-list-indexterm-93" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">external-<wbr>procedure</code><span id="appendix-procedures-list-indexterm-93" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">A procedure known by a public identifier, #f if the engine has none of it.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">first-child-gi</code><span id="appendix-procedures-list-indexterm-94" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">first-<wbr>child<span class="nb">-g</span>i</code><span id="appendix-procedures-list-indexterm-94" class="indexterm"></span></td>
 <td class="entry">0 to 1</td>
 <td class="entry"></td>
 <td class="entry">The element name of the first child that is an element.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">first-sibling?</code><span id="appendix-procedures-list-indexterm-95" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">first-<wbr>sibling?</code><span id="appendix-procedures-list-indexterm-95" class="indexterm"></span></td>
 <td class="entry">0 to 1</td>
 <td class="entry"></td>
 <td class="entry">Is the node the first of its element name among its siblings.</td>
@@ -820,27 +820,27 @@
 <td class="entry"></td>
 <td class="entry">The siblings behind a node.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">format-number</code><span id="appendix-procedures-list-indexterm-98" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">format-<wbr>number</code><span id="appendix-procedures-list-indexterm-98" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry"></td>
 <td class="entry">A number as text in a format: "1", "01", "a", "A", "i", "I".</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">format-number-list</code><span id="appendix-procedures-list-indexterm-99" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">format-<wbr>number<span class="nb">-l</span>ist</code><span id="appendix-procedures-list-indexterm-99" class="indexterm"></span></td>
 <td class="entry">3</td>
 <td class="entry"></td>
 <td class="entry">Numbers as text, each in its format, with separators.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">general-indirect-sosofo</code><span id="appendix-procedures-list-indexterm-100" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">general-<wbr>indirect-<wbr>sosofo</code><span id="appendix-procedures-list-indexterm-100" class="indexterm"></span></td>
 <td class="entry">1 or more</td>
 <td class="entry"></td>
 <td class="entry">A sosofo made by a procedure once the values of indirect quantities are known.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">general-name-normalize</code><span id="appendix-procedures-list-indexterm-101" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">general-<wbr>name-<wbr>normalize</code><span id="appendix-procedures-list-indexterm-101" class="indexterm"></span></td>
 <td class="entry">1 to 2</td>
 <td class="entry"></td>
 <td class="entry">A general name as the document's SGML declaration writes it: in capitals, where it folds case.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">generated-object?</code><span id="appendix-procedures-list-indexterm-102" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">generated-<wbr>object?</code><span id="appendix-procedures-list-indexterm-102" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">Is a value one that is known only when the pages are set.</td>
@@ -850,62 +850,62 @@
 <td class="entry"></td>
 <td class="entry">The element name of a node, by default the current one.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">glyph-id</code><span id="appendix-procedures-list-indexterm-104" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">glyph<span class="nb">-i</span>d</code><span id="appendix-procedures-list-indexterm-104" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">A glyph identifier, from a public identifier in a string.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">glyph-id?</code><span id="appendix-procedures-list-indexterm-105" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">glyph<span class="nb">-i</span>d?</code><span id="appendix-procedures-list-indexterm-105" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">Is a value a glyph identifier.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">glyph-subst</code><span id="appendix-procedures-list-indexterm-106" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">glyph-<wbr>subst</code><span id="appendix-procedures-list-indexterm-106" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry"></td>
 <td class="entry">The glyph a table of substitutions puts for a glyph.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">glyph-subst-table</code><span id="appendix-procedures-list-indexterm-107" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">glyph-<wbr>subst-<wbr>table</code><span id="appendix-procedures-list-indexterm-107" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">A table of glyph substitutions, from a list of pairs of glyph identifiers.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">glyph-subst-table?</code><span id="appendix-procedures-list-indexterm-108" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">glyph-<wbr>subst-<wbr>table?</code><span id="appendix-procedures-list-indexterm-108" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">Is a value a table of glyph substitutions.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">grove-before?</code><span id="appendix-procedures-list-indexterm-109" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">grove-<wbr>before?</code><span id="appendix-procedures-list-indexterm-109" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry">prolog</td>
 <td class="entry">Is a node before another in the order of the grove.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">grove-root</code><span id="appendix-procedures-list-indexterm-110" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">grove<span class="nb">-r</span>oot</code><span id="appendix-procedures-list-indexterm-110" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry">prolog</td>
 <td class="entry">The root of the grove a node is in.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">grove-root-path</code><span id="appendix-procedures-list-indexterm-111" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">grove-<wbr>root<span class="nb">-p</span>ath</code><span id="appendix-procedures-list-indexterm-111" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry">prolog</td>
 <td class="entry">The origins of a node, from the root of the grove down.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">have-ancestor?</code><span id="appendix-procedures-list-indexterm-112" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">have<span class="nb">-a</span>ncestor?</code><span id="appendix-procedures-list-indexterm-112" class="indexterm"></span></td>
 <td class="entry">1 to 2</td>
 <td class="entry"></td>
 <td class="entry">Is the node inside an element of a name.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">hierarchical-number</code><span id="appendix-procedures-list-indexterm-113" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">hierarchical-<wbr>number</code><span id="appendix-procedures-list-indexterm-113" class="indexterm"></span></td>
 <td class="entry">1 to 2</td>
 <td class="entry"></td>
 <td class="entry">The child numbers of the elements named, from the outermost in.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">hierarchical-number-recursive</code><span id="appendix-procedures-list-indexterm-114" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">hierarchical-<wbr>number-<wbr>recursive</code><span id="appendix-procedures-list-indexterm-114" class="indexterm"></span></td>
 <td class="entry">1 to 2</td>
 <td class="entry"></td>
 <td class="entry">The child numbers of every element of a name around a node.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">hytime-linkend</code><span id="appendix-procedures-list-indexterm-115" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">hytime-<wbr>linkend</code><span id="appendix-procedures-list-indexterm-115" class="indexterm"></span></td>
 <td class="entry">0</td>
 <td class="entry"></td>
 <td class="entry">An address that leads to where the HyTime link of the current node ends.</td>
@@ -930,7 +930,7 @@
 <td class="entry"></td>
 <td class="entry">The construction rule for the element with a unique identifier.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">idref-address</code><span id="appendix-procedures-list-indexterm-117" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">idref-<wbr>address</code><span id="appendix-procedures-list-indexterm-117" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">The address of the element with an identifier.</td>
@@ -940,7 +940,7 @@
 <td class="entry">prolog</td>
 <td class="entry">The sibling just behind a node.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">inexact-&#62;exact</code><span id="appendix-procedures-list-indexterm-119" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">inexact<span class="nb">-&#62;</span>exact</code><span id="appendix-procedures-list-indexterm-119" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">The exact number nearest to an inexact one.</td>
@@ -950,22 +950,22 @@
 <td class="entry"></td>
 <td class="entry">Is a number inexact.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">inherited-attribute-string</code><span id="appendix-procedures-list-indexterm-121" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">inherited-<wbr>attribute-<wbr>string</code><span id="appendix-procedures-list-indexterm-121" class="indexterm"></span></td>
 <td class="entry">1 to 2</td>
 <td class="entry"></td>
 <td class="entry">The value of an attribute of a node or of the nearest element around it that has one.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">inherited-element-attribute-string</code><span id="appendix-procedures-list-indexterm-122" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">inherited-<wbr>element-<wbr>attribute-<wbr>string</code><span id="appendix-procedures-list-indexterm-122" class="indexterm"></span></td>
 <td class="entry">2 to 3</td>
 <td class="entry"></td>
 <td class="entry">The value of an attribute of the nearest element of a name around a node, #f if it has none.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">inline-space</code><span id="appendix-procedures-list-indexterm-123" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">inline-<wbr>space</code><span id="appendix-procedures-list-indexterm-123" class="indexterm"></span></td>
 <td class="entry">1 or more</td>
 <td class="entry"></td>
 <td class="entry">A space in a line: nominal, minimum, maximum.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">inline-space?</code><span id="appendix-procedures-list-indexterm-124" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">inline-<wbr>space?</code><span id="appendix-procedures-list-indexterm-124" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">Is a value an inline space.</td>
@@ -980,7 +980,7 @@
 <td class="entry">prolog</td>
 <td class="entry">The sibling just before a node.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">keyword-&#62;string</code><span id="appendix-procedures-list-indexterm-127" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">keyword<span class="nb">-&#62;</span>string</code><span id="appendix-procedures-list-indexterm-127" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">The name of a keyword as a string, without its colon.</td>
@@ -995,7 +995,7 @@
 <td class="entry"></td>
 <td class="entry">Is a value a language.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">last-sibling?</code><span id="appendix-procedures-list-indexterm-130" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">last<span class="nb">-s</span>ibling?</code><span id="appendix-procedures-list-indexterm-130" class="indexterm"></span></td>
 <td class="entry">0 to 1</td>
 <td class="entry"></td>
 <td class="entry">Is the node the last of its element name among its siblings.</td>
@@ -1010,22 +1010,22 @@
 <td class="entry"></td>
 <td class="entry">A list of the values given.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">list-&#62;string</code><span id="appendix-procedures-list-indexterm-133" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">list<span class="nb">-&#62;</span>string</code><span id="appendix-procedures-list-indexterm-133" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">A list of characters as a string.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">list-&#62;vector</code><span id="appendix-procedures-list-indexterm-134" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">list<span class="nb">-&#62;</span>vector</code><span id="appendix-procedures-list-indexterm-134" class="indexterm"></span></td>
 <td class="entry">1</td>
-<td class="entry">with <code class="option">-2</code></td>
+<td class="entry">with <code class="option"><span class="nb">-2</span></code></td>
 <td class="entry">The members of a list as a vector.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">list-ref</code><span id="appendix-procedures-list-indexterm-135" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">list<span class="nb">-r</span>ef</code><span id="appendix-procedures-list-indexterm-135" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry"></td>
 <td class="entry">The element at a place of a list, counted from 0.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">list-tail</code><span id="appendix-procedures-list-indexterm-136" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">list<span class="nb">-t</span>ail</code><span id="appendix-procedures-list-indexterm-136" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry"></td>
 <td class="entry">A list without its first elements.</td>
@@ -1045,9 +1045,9 @@
 <td class="entry"></td>
 <td class="entry">The natural logarithm.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">make-vector</code><span id="appendix-procedures-list-indexterm-140" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">make<span class="nb">-v</span>ector</code><span id="appendix-procedures-list-indexterm-140" class="indexterm"></span></td>
 <td class="entry">1 to 2</td>
-<td class="entry">with <code class="option">-2</code></td>
+<td class="entry">with <code class="option"><span class="nb">-2</span></code></td>
 <td class="entry">A vector of so many members, each the second argument.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">map</code><span id="appendix-procedures-list-indexterm-141" class="indexterm"></span></td>
@@ -1055,12 +1055,12 @@
 <td class="entry">prolog</td>
 <td class="entry">A procedure applied to every element of a list; the list of what it answers.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">map-constructor</code><span id="appendix-procedures-list-indexterm-142" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">map<span class="nb">-c</span>onstructor</code><span id="appendix-procedures-list-indexterm-142" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry"></td>
 <td class="entry">A procedure of no arguments called with each node of a node list as the current one; the sosofos it gives, one after the other.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">match-element?</code><span id="appendix-procedures-list-indexterm-143" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">match-<wbr>element?</code><span id="appendix-procedures-list-indexterm-143" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry"></td>
 <td class="entry">Does a node match a pattern, written as the pattern of a rule is.</td>
@@ -1077,10 +1077,10 @@
 </tr>
 <tr class="row"><td class="entry"><code class="literal">memv</code><span id="appendix-procedures-list-indexterm-146" class="indexterm"></span></td>
 <td class="entry">2</td>
-<td class="entry">with <code class="option">-2</code></td>
+<td class="entry">with <code class="option"><span class="nb">-2</span></code></td>
 <td class="entry">The rest of a list from the first member that is the same value as the first argument, #f if none is.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">merge-style</code><span id="appendix-procedures-list-indexterm-147" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">merge-<wbr>style</code><span id="appendix-procedures-list-indexterm-147" class="indexterm"></span></td>
 <td class="entry">any</td>
 <td class="entry"></td>
 <td class="entry">Several styles as one; a later one wins where two set the same characteristic.</td>
@@ -1110,22 +1110,22 @@
 </tr>
 </thead>
 <tbody class="tbody">
-<tr class="row"><td class="entry"><code class="literal">named-node</code><span id="appendix-procedures-list-indexterm-150" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">named<span class="nb">-n</span>ode</code><span id="appendix-procedures-list-indexterm-150" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry"></td>
 <td class="entry">The member of a named node list that has a name.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">named-node-list-names</code><span id="appendix-procedures-list-indexterm-151" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">named-<wbr>node-<wbr>list-<wbr>names</code><span id="appendix-procedures-list-indexterm-151" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">The names of the members of a named node list, as a list of strings.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">named-node-list-normalize</code><span id="appendix-procedures-list-indexterm-152" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">named-<wbr>node-<wbr>list-<wbr>normalize</code><span id="appendix-procedures-list-indexterm-152" class="indexterm"></span></td>
 <td class="entry">3</td>
 <td class="entry"></td>
 <td class="entry">A name as a named node list writes it, by the rules for names of its kind.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">named-node-list?</code><span id="appendix-procedures-list-indexterm-153" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">named-<wbr>node<span class="nb">-l</span>ist?</code><span id="appendix-procedures-list-indexterm-153" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">Is a value a node list whose members have names.</td>
@@ -1135,167 +1135,167 @@
 <td class="entry"></td>
 <td class="entry">Is it less than zero.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">next-match</code><span id="appendix-procedures-list-indexterm-155" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">next<span class="nb">-m</span>atch</code><span id="appendix-procedures-list-indexterm-155" class="indexterm"></span></td>
 <td class="entry">0 to 1</td>
 <td class="entry"></td>
 <td class="entry">What the next rule that matches the current node makes.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list</code><span id="appendix-procedures-list-indexterm-156" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist</code><span id="appendix-procedures-list-indexterm-156" class="indexterm"></span></td>
 <td class="entry">any</td>
 <td class="entry"></td>
 <td class="entry">Several node lists as one.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-&#62;list</code><span id="appendix-procedures-list-indexterm-157" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist<span class="nb">-&#62;</span>list</code><span id="appendix-procedures-list-indexterm-157" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry">prolog</td>
 <td class="entry">The nodes of a node list as a list.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-address</code><span id="appendix-procedures-list-indexterm-158" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist-<wbr>address</code><span id="appendix-procedures-list-indexterm-158" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">The address of the nodes of a node list.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-contains?</code><span id="appendix-procedures-list-indexterm-159" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist-<wbr>contains?</code><span id="appendix-procedures-list-indexterm-159" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry">prolog</td>
 <td class="entry">Is a node among the nodes of a node list.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-count</code><span id="appendix-procedures-list-indexterm-160" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist-<wbr>count</code><span id="appendix-procedures-list-indexterm-160" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry">prolog</td>
 <td class="entry">How many different nodes a node list has.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-difference</code><span id="appendix-procedures-list-indexterm-161" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist-<wbr>difference</code><span id="appendix-procedures-list-indexterm-161" class="indexterm"></span></td>
 <td class="entry">any</td>
 <td class="entry">prolog</td>
 <td class="entry">The nodes of the first node list that are in none of the others.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-empty?</code><span id="appendix-procedures-list-indexterm-162" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist-<wbr>empty?</code><span id="appendix-procedures-list-indexterm-162" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">Is a node list empty.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-error</code><span id="appendix-procedures-list-indexterm-163" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist-<wbr>error</code><span id="appendix-procedures-list-indexterm-163" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry"></td>
 <td class="entry">Reports an error with a message, about the nodes of a node list.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-every?</code><span id="appendix-procedures-list-indexterm-164" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist-<wbr>every?</code><span id="appendix-procedures-list-indexterm-164" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry">prolog</td>
 <td class="entry">Does a procedure answer true for every node.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-filter</code><span id="appendix-procedures-list-indexterm-165" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist-<wbr>filter</code><span id="appendix-procedures-list-indexterm-165" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry">prolog</td>
 <td class="entry">The nodes for which a procedure answers true.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-first</code><span id="appendix-procedures-list-indexterm-166" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist-<wbr>first</code><span id="appendix-procedures-list-indexterm-166" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">A node list of the first node.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-head</code><span id="appendix-procedures-list-indexterm-167" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist<span class="nb">-h</span>ead</code><span id="appendix-procedures-list-indexterm-167" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry">prolog</td>
 <td class="entry">The first nodes of a node list, as many as said.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-intersection</code><span id="appendix-procedures-list-indexterm-168" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist-<wbr>intersection</code><span id="appendix-procedures-list-indexterm-168" class="indexterm"></span></td>
 <td class="entry">any</td>
 <td class="entry">prolog</td>
 <td class="entry">The nodes that are in all of the node lists.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-last</code><span id="appendix-procedures-list-indexterm-169" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist<span class="nb">-l</span>ast</code><span id="appendix-procedures-list-indexterm-169" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry">prolog</td>
 <td class="entry">A node list of the last node.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-length</code><span id="appendix-procedures-list-indexterm-170" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist-<wbr>length</code><span id="appendix-procedures-list-indexterm-170" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">How many nodes a node list has.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-map</code><span id="appendix-procedures-list-indexterm-171" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist<span class="nb">-m</span>ap</code><span id="appendix-procedures-list-indexterm-171" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry"></td>
 <td class="entry">A procedure applied to every node; the node lists it answers as one.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-no-order</code><span id="appendix-procedures-list-indexterm-172" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist-<wbr>no-<wbr>order</code><span id="appendix-procedures-list-indexterm-172" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">A node list with the same nodes, whose order the engine need not keep.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-property</code><span id="appendix-procedures-list-indexterm-173" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist-<wbr>property</code><span id="appendix-procedures-list-indexterm-173" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry">prolog</td>
 <td class="entry">The values of a property for every node of a node list, as one node list.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-reduce</code><span id="appendix-procedures-list-indexterm-174" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist-<wbr>reduce</code><span id="appendix-procedures-list-indexterm-174" class="indexterm"></span></td>
 <td class="entry">3</td>
 <td class="entry">prolog</td>
 <td class="entry">A node list folded: a procedure, an initial value.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-ref</code><span id="appendix-procedures-list-indexterm-175" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist<span class="nb">-r</span>ef</code><span id="appendix-procedures-list-indexterm-175" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry"></td>
 <td class="entry">The node at a place of a node list, counted from 0.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-remove-duplicates</code><span id="appendix-procedures-list-indexterm-176" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist-<wbr>remove-<wbr>duplicates</code><span id="appendix-procedures-list-indexterm-176" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry">prolog</td>
 <td class="entry">A node list with each node once.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-rest</code><span id="appendix-procedures-list-indexterm-177" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist<span class="nb">-r</span>est</code><span id="appendix-procedures-list-indexterm-177" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">A node list without its first node.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-reverse</code><span id="appendix-procedures-list-indexterm-178" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist-<wbr>reverse</code><span id="appendix-procedures-list-indexterm-178" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">A node list from its last node to its first.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-some?</code><span id="appendix-procedures-list-indexterm-179" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist<span class="nb">-s</span>ome?</code><span id="appendix-procedures-list-indexterm-179" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry">prolog</td>
 <td class="entry">Does a procedure answer true for some node.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-sublist</code><span id="appendix-procedures-list-indexterm-180" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist-<wbr>sublist</code><span id="appendix-procedures-list-indexterm-180" class="indexterm"></span></td>
 <td class="entry">3</td>
 <td class="entry">prolog</td>
 <td class="entry">The nodes of a node list from one place up to another, counted from 0.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-symmetric-difference</code><span id="appendix-procedures-list-indexterm-181" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist-<wbr>symmetric-<wbr>difference</code><span id="appendix-procedures-list-indexterm-181" class="indexterm"></span></td>
 <td class="entry">any</td>
 <td class="entry">prolog</td>
 <td class="entry">The nodes that are in exactly one of the node lists.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-tail</code><span id="appendix-procedures-list-indexterm-182" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist<span class="nb">-t</span>ail</code><span id="appendix-procedures-list-indexterm-182" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry">prolog</td>
 <td class="entry">A node list without its first nodes, as many as said.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-union</code><span id="appendix-procedures-list-indexterm-183" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist-<wbr>union</code><span id="appendix-procedures-list-indexterm-183" class="indexterm"></span></td>
 <td class="entry">any</td>
 <td class="entry">prolog</td>
 <td class="entry">The nodes that are in any of the node lists, each once.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list-union-map</code><span id="appendix-procedures-list-indexterm-184" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist-<wbr>union<span class="nb">-m</span>ap</code><span id="appendix-procedures-list-indexterm-184" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry">prolog</td>
 <td class="entry">A procedure applied to every node; the node lists it gives as one without duplicates.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list=?</code><span id="appendix-procedures-list-indexterm-185" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist=?</code><span id="appendix-procedures-list-indexterm-185" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry"></td>
 <td class="entry">Do two node lists hold the same nodes in the same order.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-list?</code><span id="appendix-procedures-list-indexterm-186" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-l</span>ist?</code><span id="appendix-procedures-list-indexterm-186" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">Is a value a node list.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">node-property</code><span id="appendix-procedures-list-indexterm-187" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">node<span class="nb">-p</span>roperty</code><span id="appendix-procedures-list-indexterm-187" class="indexterm"></span></td>
 <td class="entry">2 or more</td>
 <td class="entry"></td>
 <td class="entry">The value of a property of a node, named by a symbol; default: says what to give where it has none.</td>
@@ -1305,17 +1305,17 @@
 <td class="entry"></td>
 <td class="entry">#t for #f, #f for everything else.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">notation-generated-system-id</code><span id="appendix-procedures-list-indexterm-189" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">notation-<wbr>generated-<wbr>system<span class="nb">-i</span>d</code><span id="appendix-procedures-list-indexterm-189" class="indexterm"></span></td>
 <td class="entry">1 to 2</td>
 <td class="entry"></td>
 <td class="entry">The system identifier the parser worked out for the notation of a name.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">notation-public-id</code><span id="appendix-procedures-list-indexterm-190" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">notation-<wbr>public<span class="nb">-i</span>d</code><span id="appendix-procedures-list-indexterm-190" class="indexterm"></span></td>
 <td class="entry">1 to 2</td>
 <td class="entry"></td>
 <td class="entry">The public identifier of the notation of a name.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">notation-system-id</code><span id="appendix-procedures-list-indexterm-191" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">notation-<wbr>system<span class="nb">-i</span>d</code><span id="appendix-procedures-list-indexterm-191" class="indexterm"></span></td>
 <td class="entry">1 to 2</td>
 <td class="entry"></td>
 <td class="entry">The system identifier of the notation of a name.</td>
@@ -1325,12 +1325,12 @@
 <td class="entry"></td>
 <td class="entry">Is the value the empty list.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">number-&#62;string</code><span id="appendix-procedures-list-indexterm-193" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">number<span class="nb">-&#62;</span>string</code><span id="appendix-procedures-list-indexterm-193" class="indexterm"></span></td>
 <td class="entry">1 to 2</td>
 <td class="entry"></td>
 <td class="entry">A number as text.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">number-indirect-sosofo</code><span id="appendix-procedures-list-indexterm-194" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">number-<wbr>indirect-<wbr>sosofo</code><span id="appendix-procedures-list-indexterm-194" class="indexterm"></span></td>
 <td class="entry">1 or more</td>
 <td class="entry"></td>
 <td class="entry">A sosofo made by a procedure from numbers that are known only when the pages are set.</td>
@@ -1365,22 +1365,22 @@
 <td class="entry">prolog</td>
 <td class="entry">The node a node belongs to: for a child its parent, for an attribute its element.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">origin-to-subnode-rel</code><span id="appendix-procedures-list-indexterm-198" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">origin-<wbr>to-<wbr>subnode<span class="nb">-r</span>el</code><span id="appendix-procedures-list-indexterm-198" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry">prolog</td>
 <td class="entry">The name of the property of its origin a node is a value of, as a symbol.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">page-model?</code><span id="appendix-procedures-list-indexterm-199" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">page<span class="nb">-m</span>odel?</code><span id="appendix-procedures-list-indexterm-199" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">Is a value a page model.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">page-number</code><span id="appendix-procedures-list-indexterm-200" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">page<span class="nb">-n</span>umber</code><span id="appendix-procedures-list-indexterm-200" class="indexterm"></span></td>
 <td class="entry">any</td>
 <td class="entry"></td>
 <td class="entry">The number of a page, as a value for an indirect sosofo.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">page-number-sosofo</code><span id="appendix-procedures-list-indexterm-201" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">page<span class="nb">-n</span>umber-<wbr>sosofo</code><span id="appendix-procedures-list-indexterm-201" class="indexterm"></span></td>
 <td class="entry">0</td>
 <td class="entry"></td>
 <td class="entry">The number of the page, set when the page is known.</td>
@@ -1410,64 +1410,64 @@
 <td class="entry"></td>
 <td class="entry">Is a value a procedure.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">process-children</code><span id="appendix-procedures-list-indexterm-207" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">process-<wbr>children</code><span id="appendix-procedures-list-indexterm-207" class="indexterm"></span></td>
 <td class="entry">0</td>
 <td class="entry"></td>
 <td class="entry">The flow objects the rules make of the children of the current node.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">process-children-trim</code><span id="appendix-procedures-list-indexterm-208" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">process-<wbr>children<span class="nb">-t</span>rim</code><span id="appendix-procedures-list-indexterm-208" class="indexterm"></span></td>
 <td class="entry">0</td>
 <td class="entry"></td>
 <td class="entry">As process-children, white space at the beginning and the end left out.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">process-element-with-id</code><span id="appendix-procedures-list-indexterm-209" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">process-<wbr>element-<wbr>with<span class="nb">-i</span>d</code><span id="appendix-procedures-list-indexterm-209" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">The element with an identifier, processed.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">process-first-descendant</code><span id="appendix-procedures-list-indexterm-210" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">process-<wbr>first-<wbr>descendant</code><span id="appendix-procedures-list-indexterm-210" class="indexterm"></span></td>
 <td class="entry">any</td>
 <td class="entry"></td>
 <td class="entry">The first descendant that is one of the elements named, processed.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">process-matching-children</code><span id="appendix-procedures-list-indexterm-211" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">process-<wbr>matching-<wbr>children</code><span id="appendix-procedures-list-indexterm-211" class="indexterm"></span></td>
 <td class="entry">any</td>
 <td class="entry"></td>
 <td class="entry">The children whose element names are given, processed.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">process-node-list</code><span id="appendix-procedures-list-indexterm-212" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">process-<wbr>node<span class="nb">-l</span>ist</code><span id="appendix-procedures-list-indexterm-212" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">Every node of a node list, processed.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">property-lookup</code><span id="appendix-procedures-list-indexterm-213" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">property-<wbr>lookup</code><span id="appendix-procedures-list-indexterm-213" class="indexterm"></span></td>
 <td class="entry">4</td>
 <td class="entry">prolog</td>
 <td class="entry">The value of a property of a node handed to one procedure, or another procedure called where it has none.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">q-class</code><span id="appendix-procedures-list-indexterm-214" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">q<span class="nb">-c</span>lass</code><span id="appendix-procedures-list-indexterm-214" class="indexterm"></span></td>
 <td class="entry">1 to 3</td>
 <td class="entry">prolog</td>
 <td class="entry">The nodes of a class among the descendants of a node list.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">q-element</code><span id="appendix-procedures-list-indexterm-215" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">q<span class="nb">-e</span>lement</code><span id="appendix-procedures-list-indexterm-215" class="indexterm"></span></td>
 <td class="entry">1 to 3</td>
 <td class="entry">prolog</td>
 <td class="entry">The elements of a name among the descendants of a node list.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">q-sdata</code><span id="appendix-procedures-list-indexterm-216" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">q<span class="nb">-s</span>data</code><span id="appendix-procedures-list-indexterm-216" class="indexterm"></span></td>
 <td class="entry">1 to 3</td>
 <td class="entry">prolog</td>
 <td class="entry">The SDATA entity references of a text among the descendants of a node list.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">quantity-&#62;number</code><span id="appendix-procedures-list-indexterm-217" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">quantity<span class="nb">-&#62;</span>number</code><span id="appendix-procedures-list-indexterm-217" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">The number of a quantity, in the base unit, the metre.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">quantity-&#62;string</code><span id="appendix-procedures-list-indexterm-218" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">quantity<span class="nb">-&#62;</span>string</code><span id="appendix-procedures-list-indexterm-218" class="indexterm"></span></td>
 <td class="entry">1 to 2</td>
-<td class="entry">with <code class="option">-2</code></td>
+<td class="entry">with <code class="option"><span class="nb">-2</span></code></td>
 <td class="entry">A quantity written as a string, a number in the radix given.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">quantity?</code><span id="appendix-procedures-list-indexterm-219" class="indexterm"></span></td>
@@ -1530,37 +1530,37 @@
 </tr>
 </thead>
 <tbody class="tbody">
-<tr class="row"><td class="entry"><code class="literal">select-by-class</code><span id="appendix-procedures-list-indexterm-228" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">select-<wbr>by-<wbr>class</code><span id="appendix-procedures-list-indexterm-228" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry"></td>
 <td class="entry">The nodes of a node list that are of a class, named by a symbol.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">select-by-missing-property</code><span id="appendix-procedures-list-indexterm-229" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">select-<wbr>by-<wbr>missing-<wbr>property</code><span id="appendix-procedures-list-indexterm-229" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry">prolog</td>
 <td class="entry">The nodes of a node list that do not have the property.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">select-by-null-property</code><span id="appendix-procedures-list-indexterm-230" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">select-<wbr>by-<wbr>null-<wbr>property</code><span id="appendix-procedures-list-indexterm-230" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry">prolog</td>
 <td class="entry">The nodes of a node list whose property is null.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">select-by-property</code><span id="appendix-procedures-list-indexterm-231" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">select-<wbr>by-<wbr>property</code><span id="appendix-procedures-list-indexterm-231" class="indexterm"></span></td>
 <td class="entry">3</td>
 <td class="entry">prolog</td>
 <td class="entry">The nodes of a node list for whose property a procedure answers true.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">select-elements</code><span id="appendix-procedures-list-indexterm-232" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">select-<wbr>elements</code><span id="appendix-procedures-list-indexterm-232" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry"></td>
 <td class="entry">The elements of a node list that match a pattern.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">sgml-document-address</code><span id="appendix-procedures-list-indexterm-233" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">sgml<span class="nb">-d</span>ocument-<wbr>address</code><span id="appendix-procedures-list-indexterm-233" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry"></td>
 <td class="entry">An address that leads into another SGML document, named by its system identifier.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">sgml-parse</code><span id="appendix-procedures-list-indexterm-234" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">sgml<span class="nb">-p</span>arse</code><span id="appendix-procedures-list-indexterm-234" class="indexterm"></span></td>
 <td class="entry">1 or more</td>
 <td class="entry"></td>
 <td class="entry">Parses a document, named by its system identifier, and gives the root of its grove.</td>
@@ -1570,22 +1570,22 @@
 <td class="entry"></td>
 <td class="entry">The sine of an angle in radians.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">sort-in-tree-order</code><span id="appendix-procedures-list-indexterm-236" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">sort<span class="nb">-i</span>n-<wbr>tree-<wbr>order</code><span id="appendix-procedures-list-indexterm-236" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry">prolog</td>
 <td class="entry">A node list in the order of the document, each node once.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">sosofo-append</code><span id="appendix-procedures-list-indexterm-237" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">sosofo-<wbr>append</code><span id="appendix-procedures-list-indexterm-237" class="indexterm"></span></td>
 <td class="entry">any</td>
 <td class="entry"></td>
 <td class="entry">Several flow object sequences as one.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">sosofo-discard-labeled</code><span id="appendix-procedures-list-indexterm-238" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">sosofo-<wbr>discard-<wbr>labeled</code><span id="appendix-procedures-list-indexterm-238" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry"></td>
 <td class="entry">A sosofo without what carries a label.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">sosofo-label</code><span id="appendix-procedures-list-indexterm-239" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">sosofo-<wbr>label</code><span id="appendix-procedures-list-indexterm-239" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry"></td>
 <td class="entry">A sosofo with a label, by which a flow object with ports sorts it into one of them.</td>
@@ -1610,72 +1610,72 @@
 <td class="entry"></td>
 <td class="entry">A string of the characters given.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">string-&#62;keyword</code><span id="appendix-procedures-list-indexterm-244" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">string<span class="nb">-&#62;</span>keyword</code><span id="appendix-procedures-list-indexterm-244" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">The keyword of a name.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">string-&#62;list</code><span id="appendix-procedures-list-indexterm-245" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">string<span class="nb">-&#62;</span>list</code><span id="appendix-procedures-list-indexterm-245" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">The characters of a string as a list.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">string-&#62;number</code><span id="appendix-procedures-list-indexterm-246" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">string<span class="nb">-&#62;</span>number</code><span id="appendix-procedures-list-indexterm-246" class="indexterm"></span></td>
 <td class="entry">1 to 2</td>
 <td class="entry"></td>
 <td class="entry">The number a text is, #f if it is none.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">string-&#62;quantity</code><span id="appendix-procedures-list-indexterm-247" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">string<span class="nb">-&#62;</span>quantity</code><span id="appendix-procedures-list-indexterm-247" class="indexterm"></span></td>
 <td class="entry">1 to 2</td>
-<td class="entry">with <code class="option">-2</code></td>
+<td class="entry">with <code class="option"><span class="nb">-2</span></code></td>
 <td class="entry">The number a string writes, in the radix given; #f where it writes none.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">string-&#62;symbol</code><span id="appendix-procedures-list-indexterm-248" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">string<span class="nb">-&#62;</span>symbol</code><span id="appendix-procedures-list-indexterm-248" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">The symbol of a name.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">string-append</code><span id="appendix-procedures-list-indexterm-249" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">string-<wbr>append</code><span id="appendix-procedures-list-indexterm-249" class="indexterm"></span></td>
 <td class="entry">any</td>
 <td class="entry"></td>
 <td class="entry">Strings joined.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">string-ci&#60;=?</code><span id="appendix-procedures-list-indexterm-250" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">string<span class="nb">-c</span>i&#60;=?</code><span id="appendix-procedures-list-indexterm-250" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry">prolog</td>
 <td class="entry">Is the first string not behind the second, the case of their letters not counted.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">string-ci&#60;?</code><span id="appendix-procedures-list-indexterm-251" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">string<span class="nb">-c</span>i&#60;?</code><span id="appendix-procedures-list-indexterm-251" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry">prolog</td>
 <td class="entry">Is the first string before the second, the case of their letters not counted.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">string-ci=?</code><span id="appendix-procedures-list-indexterm-252" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">string<span class="nb">-c</span>i=?</code><span id="appendix-procedures-list-indexterm-252" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry">prolog</td>
 <td class="entry">Are two strings the same but for the case of their letters, by the current language.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">string-ci&#62;=?</code><span id="appendix-procedures-list-indexterm-253" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">string<span class="nb">-c</span>i&#62;=?</code><span id="appendix-procedures-list-indexterm-253" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry">prolog</td>
 <td class="entry">Is the first string not before the second, the case of their letters not counted.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">string-ci&#62;?</code><span id="appendix-procedures-list-indexterm-254" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">string<span class="nb">-c</span>i&#62;?</code><span id="appendix-procedures-list-indexterm-254" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry">prolog</td>
 <td class="entry">Is the first string behind the second, the case of their letters not counted.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">string-equiv?</code><span id="appendix-procedures-list-indexterm-255" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">string-<wbr>equiv?</code><span id="appendix-procedures-list-indexterm-255" class="indexterm"></span></td>
 <td class="entry">3</td>
 <td class="entry"></td>
 <td class="entry">Are two strings equal down to a level of the current language's order.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">string-length</code><span id="appendix-procedures-list-indexterm-256" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">string-<wbr>length</code><span id="appendix-procedures-list-indexterm-256" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">How many characters a string has.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">string-ref</code><span id="appendix-procedures-list-indexterm-257" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">string<span class="nb">-r</span>ef</code><span id="appendix-procedures-list-indexterm-257" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry"></td>
 <td class="entry">The character at a place of a string, counted from 0.</td>
@@ -1730,7 +1730,7 @@
 <td class="entry">prolog</td>
 <td class="entry">A node with all its descendants.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">symbol-&#62;string</code><span id="appendix-procedures-list-indexterm-268" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">symbol<span class="nb">-&#62;</span>string</code><span id="appendix-procedures-list-indexterm-268" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">The name of a symbol as a string.</td>
@@ -1740,7 +1740,7 @@
 <td class="entry"></td>
 <td class="entry">Is a value a symbol.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">table-unit</code><span id="appendix-procedures-list-indexterm-270" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">table<span class="nb">-u</span>nit</code><span id="appendix-procedures-list-indexterm-270" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">A share of the width a table has to give.</td>
@@ -1755,7 +1755,7 @@
 <td class="entry"></td>
 <td class="entry">The time now, as a number of seconds.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">time-&#62;string</code><span id="appendix-procedures-list-indexterm-273" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">time<span class="nb">-&#62;</span>string</code><span id="appendix-procedures-list-indexterm-273" class="indexterm"></span></td>
 <td class="entry">1 to 2</td>
 <td class="entry"></td>
 <td class="entry">A time as a string, in the form of ISO 8601.</td>
@@ -1780,22 +1780,22 @@
 <td class="entry"></td>
 <td class="entry">Is a time, given as a string, after another.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">total-node-page-numbers</code><span id="appendix-procedures-list-indexterm-278" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">total-<wbr>node-<wbr>page-<wbr>numbers</code><span id="appendix-procedures-list-indexterm-278" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry"></td>
 <td class="entry">The number of pages the node list takes, as a value for an indirect sosofo.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">tree-before</code><span id="appendix-procedures-list-indexterm-279" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">tree<span class="nb">-b</span>efore</code><span id="appendix-procedures-list-indexterm-279" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry">prolog</td>
 <td class="entry">The nodes of the tree that stand before a node.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">tree-before?</code><span id="appendix-procedures-list-indexterm-280" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">tree<span class="nb">-b</span>efore?</code><span id="appendix-procedures-list-indexterm-280" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry">prolog</td>
 <td class="entry">Is a node before another in the order of their tree.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">tree-root</code><span id="appendix-procedures-list-indexterm-281" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">tree<span class="nb">-r</span>oot</code><span id="appendix-procedures-list-indexterm-281" class="indexterm"></span></td>
 <td class="entry">1</td>
 <td class="entry">prolog</td>
 <td class="entry">The root of the tree a node is in.</td>
@@ -1807,35 +1807,35 @@
 </tr>
 <tr class="row"><td class="entry"><code class="literal">vector</code><span id="appendix-procedures-list-indexterm-283" class="indexterm"></span></td>
 <td class="entry">any</td>
-<td class="entry">with <code class="option">-2</code></td>
+<td class="entry">with <code class="option"><span class="nb">-2</span></code></td>
 <td class="entry">A vector of its arguments.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">vector-&#62;list</code><span id="appendix-procedures-list-indexterm-284" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">vector<span class="nb">-&#62;</span>list</code><span id="appendix-procedures-list-indexterm-284" class="indexterm"></span></td>
 <td class="entry">1</td>
-<td class="entry">with <code class="option">-2</code></td>
+<td class="entry">with <code class="option"><span class="nb">-2</span></code></td>
 <td class="entry">The members of a vector as a list.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">vector-fill!</code><span id="appendix-procedures-list-indexterm-285" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">vector<span class="nb">-f</span>ill!</code><span id="appendix-procedures-list-indexterm-285" class="indexterm"></span></td>
 <td class="entry">2</td>
-<td class="entry">with <code class="option">-2</code></td>
+<td class="entry">with <code class="option"><span class="nb">-2</span></code></td>
 <td class="entry">Puts one value at every place of a vector.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">vector-ref</code><span id="appendix-procedures-list-indexterm-286" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">vector<span class="nb">-r</span>ef</code><span id="appendix-procedures-list-indexterm-286" class="indexterm"></span></td>
 <td class="entry">2</td>
-<td class="entry">with <code class="option">-2</code></td>
+<td class="entry">with <code class="option"><span class="nb">-2</span></code></td>
 <td class="entry">The member of a vector at a place, counted from 0.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">vector-set!</code><span id="appendix-procedures-list-indexterm-287" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">vector<span class="nb">-s</span>et!</code><span id="appendix-procedures-list-indexterm-287" class="indexterm"></span></td>
 <td class="entry">3</td>
-<td class="entry">with <code class="option">-2</code></td>
+<td class="entry">with <code class="option"><span class="nb">-2</span></code></td>
 <td class="entry">Puts a value at a place of a vector.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">vector?</code><span id="appendix-procedures-list-indexterm-288" class="indexterm"></span></td>
 <td class="entry">1</td>
-<td class="entry">with <code class="option">-2</code></td>
+<td class="entry">with <code class="option"><span class="nb">-2</span></code></td>
 <td class="entry">Is a value a vector.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">with-language</code><span id="appendix-procedures-list-indexterm-289" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">with<span class="nb">-l</span>anguage</code><span id="appendix-procedures-list-indexterm-289" class="indexterm"></span></td>
 <td class="entry">2</td>
 <td class="entry"></td>
 <td class="entry">Calls a procedure of no arguments with another language in force.</td>
@@ -1885,9 +1885,9 @@
 </div>
 <p class="para"><span id="appendix-procedures-families-indexterm-9" class="indexterm"></span>Ten procedures of the tables are made by the prolog out of
       others: the comparisons that take no notice of case, from
-      <span id="appendix-procedures-families-indexterm-10" class="indexterm"></span><code class="literal">char-ci=?</code> to <code class="literal">string-ci&#62;=?</code>.
+      <span id="appendix-procedures-families-indexterm-10" class="indexterm"></span><code class="literal">char<span class="nb">-c</span>i=?</code> to <code class="literal">string<span class="nb">-c</span>i&#62;=?</code>.
       Each takes two arguments and compares characters or strings as
-      its counterpart without <code class="literal">-ci</code> does, after both
+      its counterpart without <code class="literal"><span class="nb">-c</span>i</code> does, after both
       have been turned to capitals by the current language, and so each
       needs a language to be declared
       (<a class="xref" href="generators.html#generators-language">Section 31.3</a>).</p>
@@ -1898,13 +1898,13 @@
 <section id="appendix-procedures-external" class="section">
 <h2 class="title"><span class="label">A.4. </span>Procedures by public identifier</h2>
 <p class="para"><span id="appendix-procedures-external-indexterm-1" class="indexterm"></span>A procedure can also be had by its public identifier, with
-      <span id="appendix-procedures-external-indexterm-2" class="indexterm"></span><code class="literal">external-procedure</code>. For
-      8 procedures that is the only
+      <span id="appendix-procedures-external-indexterm-2" class="indexterm"></span><code class="literal">external-<wbr>procedure</code>. For
+      9 procedures that is the only
       way: they are extensions, no name is bound to them, and a
       stylesheet that wants one gives it a name
       (<a class="xref" href="extensions.html#extensions-procedures">Section 37.2</a>). The identifier is
       <code class="literal">UNREGISTERED::</code>, the owner,
-      <code class="literal">//Procedure::</code> and the name; the engine binds
+      <code class="literal"><span class="nb">//P</span>rocedure::</code> and the name; the engine binds
       all of them under every backend.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
@@ -1917,7 +1917,7 @@
 </tr>
 </thead>
 <tbody class="tbody">
-<tr class="row"><td class="entry"><code class="literal">all-element-number</code><span id="appendix-procedures-external-indexterm-3" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">all<span class="nb">-e</span>lement-<wbr>number</code><span id="appendix-procedures-external-indexterm-3" class="indexterm"></span></td>
 <td class="entry">James Clark</td>
 <td class="entry">0 to 1</td>
 <td class="entry">The number of an element among all elements of the document, in their order (<a class="xref" href="numbering.html#numbering-count">Section 21.1</a>).</td>
@@ -1932,27 +1932,32 @@
 <td class="entry">2</td>
 <td class="entry">A quantity raised to a whole power, keeping its dimension; not the standard's procedure of this name (<a class="xref" href="extensions.html#extensions-procedures">Section 37.2</a>).</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">if-first-page</code><span id="appendix-procedures-external-indexterm-6" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">flow<span class="nb">-o</span>bject-<wbr>class?</code><span id="appendix-procedures-external-indexterm-6" class="indexterm"></span></td>
+<td class="entry">Dazzle</td>
+<td class="entry">1</td>
+<td class="entry">Is a public identifier that of a flow object class this engine has: a stylesheet asks before it makes one an older engine lacks.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">if<span class="nb">-f</span>irst<span class="nb">-p</span>age</code><span id="appendix-procedures-external-indexterm-7" class="indexterm"></span></td>
 <td class="entry">James Clark</td>
 <td class="entry">2</td>
 <td class="entry">In a header or footer: the first sosofo on the first page of the page sequence, the second on the others (<a class="xref" href="pages.html#pages-numbers">Section 18.2</a>).</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">if-front-page</code><span id="appendix-procedures-external-indexterm-7" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">if<span class="nb">-f</span>ront<span class="nb">-p</span>age</code><span id="appendix-procedures-external-indexterm-8" class="indexterm"></span></td>
 <td class="entry">James Clark</td>
 <td class="entry">2</td>
 <td class="entry">In a header or footer: the first sosofo on pages with an odd number, the second on the others (<a class="xref" href="pages.html#pages-numbers">Section 18.2</a>).</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">language</code><span id="appendix-procedures-external-indexterm-8" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">language</code><span id="appendix-procedures-external-indexterm-9" class="indexterm"></span></td>
 <td class="entry">OpenJade</td>
 <td class="entry">2</td>
 <td class="entry">A language of the system by its name and a country, or #f.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">read-entity</code><span id="appendix-procedures-external-indexterm-9" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">read<span class="nb">-e</span>ntity</code><span id="appendix-procedures-external-indexterm-10" class="indexterm"></span></td>
 <td class="entry">James Clark</td>
 <td class="entry">1</td>
 <td class="entry">The content of a file, as a string (<a class="xref" href="patterns.html#patterns-fixed">Section 32.4</a>).</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">sgml-parse</code><span id="appendix-procedures-external-indexterm-10" class="indexterm"></span></td>
+<tr class="row"><td class="entry"><code class="literal">sgml<span class="nb">-p</span>arse</code><span id="appendix-procedures-external-indexterm-11" class="indexterm"></span></td>
 <td class="entry">OpenJade</td>
 <td class="entry">1 or more</td>
 <td class="entry">The standard's procedure with one more keyword, architecture: (<a class="xref" href="groves.html#groves-second">Section 14.8</a>).</td>
@@ -1963,42 +1968,42 @@
 </div>
 <p class="para">The other 215 public identifiers
       the engine knows are those of procedures of the standard, formed as
-      <code class="literal">ISO/IEC 10179:1996//Procedure::</code> and the name.
+      <code class="literal">ISO<span class="nb">/I</span>EC 10179:1996<span class="nb">//</span><wbr>Procedure::</code> and the name.
       They matter in one case. A stylesheet may define a name the engine
       has bound already, and from then on the name means what the
       stylesheet says; the public identifier still leads to the
       original. On the workbench, with these definitions:</p>
 <pre class="programlisting">
-<code class="language-dsssl">;; A procedure of the standard, by its public identifier.
-(define original-list
-  (external-procedure "ISO/IEC 10179:1996//Procedure::list"))
+<code class="language-dsssl"><span class="c">;; A procedure of the standard, by its public identifier.</span>
+(<span class="k">define</span> original-list
+  (external-procedure <span class="s">"ISO/IEC 10179:1996//Procedure::list"</span>))
 
-;; The stylesheet gives the name another meaning.
-(define (list #!rest items)
-  "not a list any more")
+<span class="c">;; The stylesheet gives the name another meaning.</span>
+(<span class="k">define</span> (list <span class="n">#!rest</span> items)
+  <span class="s">"not a list any more"</span>)
 
-;; Nothing has this public identifier.
-(define missing
-  (external-procedure "UNREGISTERED::Nobody//Procedure::nothing"))</code></pre>
+<span class="c">;; Nothing has this public identifier.</span>
+(<span class="k">define</span> missing
+  (external-procedure <span class="s">"UNREGISTERED::Nobody//Procedure::nothing"</span>))</code></pre>
 <pre class="programlisting">
-<code class="language-dsssl">(list 1 2 3)                   ==&#62; "not a list any more"
-(original-list 1 2 3)          ==&#62; (1 2 3)
-missing                        ==&#62; #f
-(procedure? original-list)     ==&#62; #t</code></pre>
+<code class="language-dsssl">(list <span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)                   ==&#62; <span class="s">"not a list any more"</span>
+(original-list <span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)          ==&#62; (<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)
+missing                        ==&#62; <span class="n">#f</span>
+(procedure? original-list)     ==&#62; <span class="n">#t</span></code></pre>
 <p class="para">A public identifier nothing answers to is not an error:
-      <code class="literal">external-procedure</code> gives <code class="literal">#f</code>,
+      <code class="literal">external-<wbr>procedure</code> gives <code class="literal">#f</code>,
       and a stylesheet can ask before it calls.</p>
 </section>
 <section id="appendix-procedures-data" class="section">
 <h2 class="title"><span class="label">A.5. </span>Units and named characters</h2>
 <p class="para"><span id="appendix-procedures-data-indexterm-1" class="indexterm"></span>A number may carry one of the units <code class="literal">m</code>, <code class="literal">cm</code>, <code class="literal">mm</code>, <code class="literal">in</code>, <code class="literal">pt</code>, <code class="literal">pica</code>; further
-      units are defined with <code class="literal">define-unit</code>
+      units are defined with <code class="literal">define<span class="nb">-u</span>nit</code>
       (<a class="xref" href="quantities.html">Chapter 6, “Quantities, Symbols and Keywords”</a>).</p>
 <p class="para"><span id="appendix-procedures-data-indexterm-2" class="indexterm"></span>A character is written <code class="literal">#\</code> and the character
       itself, or <code class="literal">#\</code> and a name. The engine knows
       894 names, those of ISO/IEC 10646 in small
       letters with hyphens; the first of its list are
-      <code class="literal">line-feed</code>, <code class="literal">carriage-return</code>, <code class="literal">space</code>, <code class="literal">exclamation-mark</code>, <code class="literal">quotation-mark</code>, <code class="literal">number-sign</code>, <code class="literal">dollar-sign</code>, <code class="literal">percent-sign</code>, <code class="literal">ampersand</code>, <code class="literal">apostrophe</code>, <code class="literal">left-parenthesis</code>, <code class="literal">right-parenthesis</code>. Any character can be written by its number,
+      <code class="literal">line<span class="nb">-f</span>eed</code>, <code class="literal">carriage-<wbr>return</code>, <code class="literal">space</code>, <code class="literal">exclamation<span class="nb">-m</span>ark</code>, <code class="literal">quotation<span class="nb">-m</span>ark</code>, <code class="literal">number<span class="nb">-s</span>ign</code>, <code class="literal">dollar<span class="nb">-s</span>ign</code>, <code class="literal">percent<span class="nb">-s</span>ign</code>, <code class="literal">ampersand</code>, <code class="literal">apostrophe</code>, <code class="literal">left<span class="nb">-p</span>arenthesis</code>, <code class="literal">right-<wbr>parenthesis</code>. Any character can be written by its number,
       as <code class="literal">#\U-</code> and four hexadecimal digits.</p>
 </section>
 <section id="appendix-procedures-made" class="section">
@@ -2006,7 +2011,7 @@ missing                        ==&#62; #f
 <p class="para"><span id="appendix-procedures-made-indexterm-1" class="indexterm"></span>The language server <b class="command">dssslls</b>
       (<a class="xref" href="language-server.html">Chapter 38, “Writing Stylesheets in an Editor”</a>) has the engine linked into it
       and asks the engine's interpreter what the language is. With the
-      option <span id="appendix-procedures-made-indexterm-2" class="indexterm"></span><code class="option">--knowledge</code> it prints the answer and ends:</p>
+      option <span id="appendix-procedures-made-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">--k</span>nowledge</code> it prints the answer and ends:</p>
 <pre class="screen">
 $ <kbd class="userinput">dssslls --knowledge</kbd>
 {
@@ -2028,14 +2033,14 @@ $ <kbd class="userinput">dssslls --knowledge</kbd>
       examples (<a class="xref" href="appendix-building.html">Appendix D, “Installing, Building and Testing dazzle”</a>) reports when an
       engine says something else; and the tables of this appendix and of
       the next are written from it by a script,
-      <code class="filename">tools/reference.py</code>. A procedure added to the
+      <code class="filename">tools/<wbr>reference.py</code>. A procedure added to the
       engine appears here when the book is built again, and the script
       names it as one without a line until somebody writes one.</p>
 </section>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="browser.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 39. The Engine in a Web Page</span></a><a rel="next" class="next" href="appendix-flow-objects.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Appendix B. Flow Object Classes and Characteristics</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="browser.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 39. The Engine in a Web Page</span></a><a rel="next" class="next" href="appendix-flow-objects.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Appendix B. Flow Object Classes and Characteristics</span></a></nav>
 </footer>
 </body>
 </html>

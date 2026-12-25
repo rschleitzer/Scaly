@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="reference.html">Part IV. Reference</a></li><li><span aria-current="page">Chapter 34. Stylesheets as Documents</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="command-line.html" title="Chapter 33. The Command Line"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.html" title="Part IV. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="backends.html" title="Chapter 35. The Backends"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="command-line.html" title="Chapter 33. The Command Line"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.html" title="Part IV. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="backends.html" title="Chapter 35. The Backends"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="specifications" class="chapter">
@@ -55,20 +55,20 @@
     write a line of text with a procedure <code class="literal">say</code>, which
     every specification here defines or uses:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(declare-flow-object-class formatting-instruction
-  "UNREGISTERED::James Clark//Flow Object Class::formatting-instruction")
+<code class="language-dsssl">(<span class="k">declare-flow-object-class</span> formatting-instruction
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::formatting-instruction"</span>)
 
-(define (say text)
-  (make formatting-instruction
-    data: (string-append text "
-")))</code></pre>
+(<span class="k">define</span> (say text)
+  (<span class="k">make</span> formatting-instruction
+    <span class="a">data:</span> (string-append text <span class="s">"
+"</span>)))</code></pre>
 <section id="specifications-document" class="section">
 <h2 class="title"><span class="label">34.1. </span>The document type of stylesheets</h2>
 <p class="para"><span id="specifications-document-indexterm-1" class="indexterm"></span>The first line of a stylesheet,</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN"&#62;</code></pre>
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;</code></pre>
 <p class="para">is a document type declaration. It says that the document
-      element is <code class="literal">style-sheet</code> and names the document
+      element is <code class="literal">style-<wbr>sheet</code> and names the document
       type by a public identifier. The engine carries that document type
       with it, together with a catalog that says which file the public
       identifier means (<a class="xref" href="command-line.html#command-line-catalogs-which">Section 33.7.1</a>).
@@ -87,7 +87,7 @@ style-sheet.dtd</pre>
       five files are the engine's: the prolog
       (<a class="xref" href="specifications.html#specifications-prolog">Section 34.9</a>), the catalog, the
       document type of the DSSSL architecture, the document type of the
-      flow object tree that <code class="option">-t fot</code> writes, and the
+      flow object tree that <code class="option"><span class="nb">-t f</span>ot</code> writes, and the
       document type of stylesheets. The catalog:</p>
 <pre class="programlisting">
 <code>PUBLIC "-//James Clark//DTD DSSSL Flow Object Tree//EN" "fot.dtd"
@@ -98,7 +98,7 @@ SYSTEM "builtins.dsl" "builtins.dsl"</code></pre>
 <p class="para"><span id="specifications-document-indexterm-3" class="indexterm"></span><span id="specifications-document-indexterm-4" class="indexterm"></span>Two public identifiers name the document type of stylesheets,
       James Clark's and the OpenJade Project's; a stylesheet may begin
       with either. Its declarations for the elements this chapter is
-      about, from <code class="filename">style-sheet.dtd</code>:</p>
+      about, from <code class="filename">style-<wbr>sheet.dtd</code>:</p>
 <pre class="screen">
 $ <kbd class="userinput">sed -n 11,27p engine/style-sheet.dtd</kbd>
 &#60;!element style-sheet o o ((%declarations;)*, style-specification,
@@ -119,11 +119,11 @@ $ <kbd class="userinput">sed -n 11,27p engine/style-sheet.dtd</kbd>
   specid name #implied
 &#62;</pre>
 <p class="para">Read as a description of a stylesheet: a
-      <code class="literal">style-sheet</code> holds one or more
-      <code class="literal">style-specification</code>s and, between and behind
-      them, <code class="literal">external-specification</code>s. A specification
+      <code class="literal">style-<wbr>sheet</code> holds one or more
+      <code class="literal">style-<wbr>specification</code>s and, between and behind
+      them, <code class="literal">external-<wbr>specification</code>s. A specification
       has an ID, may name others in <code class="literal">use</code>, and holds
-      one <code class="literal">style-specification-body</code>, whose content is
+      one <code class="literal">style-<wbr>specification<span class="nb">-b</span>ody</code>, whose content is
       text: the expressions.</p>
 <p class="para">The two letters <code class="literal">o o</code> behind the names of the
       first three elements say that their start tags and end tags may be
@@ -132,7 +132,7 @@ $ <kbd class="userinput">sed -n 11,27p engine/style-sheet.dtd</kbd>
       <code class="filename">minimal.dsl</code> ends its declaration and begins
       with expressions:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN"&#62;
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
 
 (declare-flow-object-class formatting-instruction
   "UNREGISTERED::James Clark//Flow Object Class::formatting-instruction")
@@ -144,15 +144,15 @@ $ <kbd class="userinput">sed -n 11,27p engine/style-sheet.dtd</kbd>
 
 (element note
   (say "a note"))</code></pre>
-<p class="para">The parser meets text where a <code class="literal">style-sheet</code>
+<p class="para">The parser meets text where a <code class="literal">style-<wbr>sheet</code>
       has to begin, and supplies the three start tags that make text
       possible there. <code class="filename">full.dsl</code> is the same
       stylesheet with every tag written:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN"&#62;
-&#60;style-sheet&#62;
-&#60;style-specification id="main"&#62;
-&#60;style-specification-body&#62;
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+&#60;<span class="t">style-sheet</span>&#62;
+&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"main"</span>&#62;
+&#60;<span class="t">style-specification-body</span>&#62;
 
 (declare-flow-object-class formatting-instruction
   "UNREGISTERED::James Clark//Flow Object Class::formatting-instruction")
@@ -165,9 +165,9 @@ $ <kbd class="userinput">sed -n 11,27p engine/style-sheet.dtd</kbd>
 (element note
   (say "a note"))
 
-&#60;/style-specification-body&#62;
-&#60;/style-specification&#62;
-&#60;/style-sheet&#62;</code></pre>
+&#60;/<span class="t">style-specification-body</span>&#62;
+&#60;/<span class="t">style-specification</span>&#62;
+&#60;/<span class="t">style-sheet</span>&#62;</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d minimal.dsl xml.dcl note.xml</kbd>
 a note</pre>
@@ -181,20 +181,20 @@ a note</pre>
       follow. The names of elements and attributes, and IDs, are not
       case-sensitive; the parser turns them into capitals, and messages
       show them that way. And none of XML's rules hold: an empty element
-      has no slash, as <code class="literal">external-specification</code> above,
+      has no slash, as <code class="literal">external-<wbr>specification</code> above,
       and an end tag may be missing.
       <code class="filename">capitals.dsl</code> spells its tags three ways and
       its ID with one capital, and is asked for the specification
       <code class="literal">MAIN</code>:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;!DOCTYPE STYLE-SHEET PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN"&#62;
-&#60;Style-Sheet&#62;
-&#60;STYLE-SPECIFICATION ID="Main"&#62;
-&#60;style-specification-body&#62;
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> STYLE-SHEET PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+&#60;<span class="t">Style-Sheet</span>&#62;
+&#60;<span class="t">STYLE-SPECIFICATION</span> <span class="a">ID</span>=<span class="s">"Main"</span>&#62;
+&#60;<span class="t">style-specification-body</span>&#62;
   ...
 
-&#60;/STYLE-SPECIFICATION-BODY&#62;
-&#60;/STYLE-SPECIFICATION&#62;</code></pre>
+&#60;/<span class="t">STYLE-SPECIFICATION-BODY</span>&#62;
+&#60;/<span class="t">STYLE-SPECIFICATION</span>&#62;</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d "capitals.dsl#MAIN" xml.dcl note.xml</kbd>
 a note, from capitals</pre>
@@ -203,18 +203,18 @@ a note, from capitals</pre>
       a <code class="literal">&#60;</code> is not parsed as SGML at all. It is read
       as one body of expressions, and nothing in it is markup:</p>
 <pre class="programlisting">
-<code class="language-dsssl">;; raw.dsl: no declaration and no tags, expressions alone.
+<code class="language-dsssl"><span class="c">;; raw.dsl: no declaration and no tags, expressions alone.</span>
 
-(declare-flow-object-class formatting-instruction
-  "UNREGISTERED::James Clark//Flow Object Class::formatting-instruction")
+(<span class="k">declare-flow-object-class</span> formatting-instruction
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::formatting-instruction"</span>)
 
-(define (say text)
-  (make formatting-instruction
-    data: (string-append text "
-")))
+(<span class="k">define</span> (say text)
+  (<span class="k">make</span> formatting-instruction
+    <span class="a">data:</span> (string-append text <span class="s">"
+"</span>)))
 
-(element note
-  (say "&#60;b&#62;bold&#60;/b&#62;, AT&#38;T, &#60;?x&#62;: nothing is markup here"))</code></pre>
+(<span class="k">element</span> note
+  (say <span class="s">"&#60;b&#62;bold&#60;/b&#62;, AT&#38;T, &#60;?x&#62;: nothing is markup here"</span>))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d raw.dsl xml.dcl note.xml</kbd>
 &#60;b&#62;bold&#60;/b&#62;, AT&#38;T, &#60;?x&#62;: nothing is markup here</pre>
@@ -237,11 +237,11 @@ $ <kbd class="userinput">dazzle -t sgml -d raw.dsl xml.dcl note.xml</kbd>
 </tr>
 </thead>
 <tbody class="tbody">
-<tr class="row"><td class="entry"><span id="specifications-elements-indexterm-1" class="indexterm"></span><code class="literal">style-sheet</code></td>
+<tr class="row"><td class="entry"><span id="specifications-elements-indexterm-1" class="indexterm"></span><code class="literal">style-<wbr>sheet</code></td>
 <td class="entry">none</td>
 <td class="entry">The document element.</td>
 </tr>
-<tr class="row"><td class="entry"><span id="specifications-elements-indexterm-2" class="indexterm"></span><code class="literal">style-specification</code></td>
+<tr class="row"><td class="entry"><span id="specifications-elements-indexterm-2" class="indexterm"></span><code class="literal">style-<wbr>specification</code></td>
 <td class="entry"><code class="literal">id</code></td>
 <td class="entry">The name by which the command line and other
               specifications mean this one. Optional.</td>
@@ -252,11 +252,11 @@ $ <kbd class="userinput">dazzle -t sgml -d raw.dsl xml.dcl note.xml</kbd>
               this one consists of beside its own body
               (<a class="xref" href="specifications.html#specifications-use">Section 34.4</a>).</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">style-specification-body</code></td>
+<tr class="row"><td class="entry"><code class="literal">style-<wbr>specification<span class="nb">-b</span>ody</code></td>
 <td class="entry">none that is acted on</td>
 <td class="entry">The expressions.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">external-specification</code></td>
+<tr class="row"><td class="entry"><code class="literal">external-<wbr>specification</code></td>
 <td class="entry"><code class="literal">id</code></td>
 <td class="entry">The name the specification of another file has in
               this one. Required.</td>
@@ -283,7 +283,7 @@ $ <kbd class="userinput">dazzle -t sgml -d raw.dsl xml.dcl note.xml</kbd>
       parser reports them, and the stylesheet is used all the
       same:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;style-specification id="main" desc="For notes." partial="complete"&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"main"</span> <span class="a">desc</span>=<span class="s">"For notes."</span> <span class="a">partial</span>=<span class="s">"complete"</span>&#62;</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d attributes.dsl xml.dcl note.xml</kbd>
 dazzle:attributes.dsl:3:36:E: there is no attribute "DESC"
@@ -295,14 +295,14 @@ a note</pre>
       this attribute, and the document is processed as if the stylesheet
       were empty, without a message:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" [
-  &#60;!ENTITY body SYSTEM "body.scm" CDATA DSSSL&#62;
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+  <span class="d">&#60;!ENTITY</span> body SYSTEM <span class="s">"body.scm"</span> CDATA DSSSL&#62;
 ]&#62;
-&#60;style-sheet&#62;
-&#60;style-specification&#62;
-&#60;style-specification-body content="body"&#62;
-&#60;/style-specification&#62;
-&#60;/style-sheet&#62;</code></pre>
+&#60;<span class="t">style-sheet</span>&#62;
+&#60;<span class="t">style-specification</span>&#62;
+&#60;<span class="t">style-specification-body</span> <span class="a">content</span>=<span class="s">"body"</span>&#62;
+&#60;/<span class="t">style-specification</span>&#62;
+&#60;/<span class="t">style-sheet</span>&#62;</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d content.dsl xml.dcl note.xml; echo</kbd>
 First.Second.</pre>
@@ -311,12 +311,12 @@ First.Second.</pre>
 <p class="para"><span id="specifications-elements-indexterm-3" class="indexterm"></span>And before its body a specification may hold declarations
       about characters, the elements named in the first lines of the
       document type. One of them is of use:
-      <code class="literal">standard-chars</code> gives names to characters by
+      <code class="literal">standard-<wbr>chars</code> gives names to characters by
       their numbers in Unicode, and the names are then known behind
       <code class="literal">#\</code>.</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;style-specification&#62;
-&#60;standard-chars&#62;dot 8226 ring 8728&#60;/standard-chars&#62;
+<code class="language-xml">&#60;<span class="t">style-specification</span>&#62;
+&#60;<span class="t">standard-chars</span>&#62;dot 8226 ring 8728&#60;/<span class="t">standard-chars</span>&#62;
   ...
 (element note
   (say (string #\dot #\space #\ring)))</code></pre>
@@ -325,9 +325,9 @@ $ <kbd class="userinput">SP_ENCODING=utf-8 dazzle -t sgml -d chars.dsl xml.dcl n
 • ∘</pre>
 <p class="para">(The engine knows several hundred characters by name without
       being told; <a class="xref" href="extensions.html">Chapter 37, “Extensions”</a> says which, and the option
-      <code class="option">-s</code> takes them away.) Of the other declarations,
-      <code class="literal">add-name-chars</code> and
-      <code class="literal">add-separator-chars</code> end in the message
+      <code class="option"><span class="nb">-s</span></code> takes them away.) Of the other declarations,
+      <code class="literal">add<span class="nb">-n</span>ame-<wbr>chars</code> and
+      <code class="literal">add<span class="nb">-s</span>eparator-<wbr>chars</code> end in the message
       <samp class="computeroutput">error in declaration element</samp>, and
       are not needed: every character beyond ASCII may stand in a name
       as it is.</p>
@@ -336,34 +336,34 @@ $ <kbd class="userinput">SP_ENCODING=utf-8 dazzle -t sgml -d chars.dsl xml.dcl n
 <h2 class="title"><span class="label">34.3. </span>Which specification a run takes</h2>
 <p class="para"><span id="specifications-choice-indexterm-1" class="indexterm"></span>A run takes one specification: the first of the file, or the
       one whose ID stands behind the name of the file and a
-      <code class="literal">#</code> in the option <span id="specifications-choice-indexterm-2" class="indexterm"></span><code class="option">-d</code>. The file
+      <code class="literal">#</code> in the option <span id="specifications-choice-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">-d</span></code>. The file
       <code class="filename">several.dsl</code> has two, and neither has anything
       but one rule, since both get <code class="literal">say</code> and a
       definition of <code class="literal">who</code> from another file:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" [
-  &#60;!ENTITY lib SYSTEM "lib.dsl" CDATA DSSSL&#62;
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+  <span class="d">&#60;!ENTITY</span> lib SYSTEM <span class="s">"lib.dsl"</span> CDATA DSSSL&#62;
 ]&#62;
-&#60;style-sheet&#62;
-&#60;style-specification id="plain" use="words"&#62;
-&#60;style-specification-body&#62;
+&#60;<span class="t">style-sheet</span>&#62;
+&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"plain"</span> <span class="a">use</span>=<span class="s">"words"</span>&#62;
+&#60;<span class="t">style-specification-body</span>&#62;
 
 (element note
   (say (string-append "plain, with " who)))
 
-&#60;/style-specification-body&#62;
-&#60;/style-specification&#62;
-&#60;style-specification id="shouted" use="shouts"&#62;
-&#60;style-specification-body&#62;
+&#60;/<span class="t">style-specification-body</span>&#62;
+&#60;/<span class="t">style-specification</span>&#62;
+&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"shouted"</span> <span class="a">use</span>=<span class="s">"shouts"</span>&#62;
+&#60;<span class="t">style-specification-body</span>&#62;
 
 (element note
   (say (string-append "shouted, with " who)))
 
-&#60;/style-specification-body&#62;
-&#60;/style-specification&#62;
-&#60;external-specification id="words"  document="lib" specid="text"&#62;
-&#60;external-specification id="shouts" document="lib" specid="loud"&#62;
-&#60;/style-sheet&#62;</code></pre>
+&#60;/<span class="t">style-specification-body</span>&#62;
+&#60;/<span class="t">style-specification</span>&#62;
+&#60;<span class="t">external-specification</span> <span class="a">id</span>=<span class="s">"words"</span>  <span class="a">document</span>=<span class="s">"lib"</span> <span class="a">specid</span>=<span class="s">"text"</span>&#62;
+&#60;<span class="t">external-specification</span> <span class="a">id</span>=<span class="s">"shouts"</span> <span class="a">document</span>=<span class="s">"lib"</span> <span class="a">specid</span>=<span class="s">"loud"</span>&#62;
+&#60;/<span class="t">style-sheet</span>&#62;</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d several.dsl xml.dcl note.xml</kbd>
 plain, with text, of lib.dsl</pre>
@@ -372,11 +372,11 @@ $ <kbd class="userinput">dazzle -t sgml -d "several.dsl#shouted" xml.dcl note.xm
 shouted, with loud, of lib.dsl</pre>
 <p class="para">The quotation marks keep the shell from reading the
       <code class="literal">#</code>. An ID the file does not have is an error,
-      and the document is then processed without a stylesheet:</p>
+      and nothing is processed:</p>
 <pre class="screen">
-$ <kbd class="userinput">dazzle -t sgml -d "several.dsl#whispered" xml.dcl note.xml; echo</kbd>
+$ <kbd class="userinput">dazzle -t sgml -d "several.dsl#whispered" xml.dcl note.xml; echo "status $?"</kbd>
 dazzle:E: no style-specification or external-specification with ID "WHISPERED"
-First.Second.</pre>
+status 1</pre>
 <p class="para">The specifications that are not taken, and that the one taken
       does not use, are parsed with the rest of the file and otherwise
       ignored. A mistake in their markup is reported; a mistake in their
@@ -403,19 +403,19 @@ First.Second.</pre>
       <code class="literal">left</code> uses <code class="literal">deep</code>; each defines
       some of four names, saying who it is:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;style-specification id="top" use="left right"&#62;
+<code class="language-xml">&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"top"</span> <span class="a">use</span>=<span class="s">"left right"</span>&#62;
 (define a "top")
   ...
-&#60;style-specification id="left" use="deep"&#62;
+&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"left"</span> <span class="a">use</span>=<span class="s">"deep"</span>&#62;
 (define a "left")
 (define b "left")
   ...
-&#60;style-specification id="right"&#62;
+&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"right"</span>&#62;
 (define a "right")
 (define b "right")
 (define c "right")
   ...
-&#60;style-specification id="deep"&#62;
+&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"deep"</span>&#62;
 (define a "deep")
 (define b "deep")
 (define c "deep")
@@ -442,8 +442,8 @@ a paragraph, by left</pre>
 <ul>
 <li class="listitem"><p class="para">A definition of a later part sees the winning definition
           of a name, whichever part it is from. A base that says
-          <code class="literal">(define (heading) (size %body-size%))</code> uses
-          the <code class="literal">%body-size%</code> of the specification that
+          <code class="literal">(define (heading) (size %body<span class="nb">-s</span>ize%))</code> uses
+          the <code class="literal">%body<span class="nb">-s</span>ize%</code> of the specification that
           adapts it.</p>
 </li>
 <li class="listitem"><p class="para"><span id="specifications-use-indexterm-3" class="indexterm"></span>Within one part a name can be defined once. A second
@@ -457,7 +457,7 @@ first</pre>
           until a node matches both (<a class="xref" href="rules.html">Chapter 8, “Construction Rules”</a>).</p>
 </li>
 <li class="listitem"><p class="para">A definition from the command line, with
-          <code class="option">-V</code>, comes before all parts
+          <code class="option"><span class="nb">-V</span></code>, comes before all parts
           (<a class="xref" href="command-line.html#command-line-variables">Section 33.5</a>).</p>
 </li>
 </ul>
@@ -481,14 +481,14 @@ one</pre>
 </section>
 <section id="specifications-external" class="section">
 <h2 class="title"><span class="label">34.5. </span>Specifications of other files</h2>
-<p class="para"><span id="specifications-external-indexterm-1" class="indexterm"></span>An <span id="specifications-external-indexterm-2" class="indexterm"></span><code class="literal">external-specification</code> gives a
+<p class="para"><span id="specifications-external-indexterm-1" class="indexterm"></span>An <span id="specifications-external-indexterm-2" class="indexterm"></span><code class="literal">external-<wbr>specification</code> gives a
       specification in another file an ID in this one, so that
       <code class="literal">use</code> can name it. It takes two steps, both
       visible in <code class="filename">several.dsl</code> above.</p>
 <p class="para">The other file is declared as an entity, in the brackets of
       the document type declaration:</p>
 <pre class="programlisting">
-<code class="language-xml">  &#60;!ENTITY lib SYSTEM "lib.dsl" CDATA DSSSL&#62;</code></pre>
+<code class="language-xml">  <span class="d">&#60;!ENTITY</span> lib SYSTEM <span class="s">"lib.dsl"</span> CDATA DSSSL&#62;</code></pre>
 <p class="para">The two words behind the file name matter.
       <code class="literal">CDATA DSSSL</code> declares the entity as data in the
       notation <code class="literal">DSSSL</code>, a thing that is referred to and
@@ -514,7 +514,7 @@ First.Second.</pre>
       meant, with <span id="specifications-external-indexterm-3" class="indexterm"></span><code class="literal">specid</code>. The standard lets
       <code class="literal">specid</code> be left out, for the first specification
       of the file. Do not rely on that. As soon as a second
-      <code class="literal">external-specification</code> for the same file names
+      <code class="literal">external-<wbr>specification</code> for the same file names
       a <code class="literal">specid</code>, the one without it gets that
       specification too. <code class="filename">nospecid.dsl</code> is
       <code class="filename">several.dsl</code> without
@@ -539,8 +539,8 @@ plain, with loud, of lib.dsl</pre>
       <code class="literal">&#38;</code>, its name and a semicolon, is replaced by
       the content of the file before the engine sees the body.</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" [
-  &#60;!ENTITY rules SYSTEM "rules.scm"&#62;
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+  <span class="d">&#60;!ENTITY</span> rules SYSTEM <span class="s">"rules.scm"</span>&#62;
 ]&#62;
 
 (declare-flow-object-class formatting-instruction
@@ -551,13 +551,13 @@ plain, with loud, of lib.dsl</pre>
     data: (string-append text "
 ")))
 
-&#38;rules;</code></pre>
+<span class="e">&#38;rules;</span></code></pre>
 <pre class="programlisting">
-<code class="language-dsssl">;; rules.scm: a part of parts.dsl. No declaration, no tags.
-(element note
-  (say (if (&#38;#60; 1 2)
-           "a note, from a part"
-           "")))</code></pre>
+<code class="language-dsssl"><span class="c">;; rules.scm: a part of parts.dsl. No declaration, no tags.</span>
+(<span class="k">element</span> note
+  (say (<span class="k">if</span> (&#38;#60<span class="c">; 1 2)</span>
+           <span class="s">"a note, from a part"</span>
+           <span class="s">""</span>)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d parts.dsl xml.dcl note.xml</kbd>
 a note, from a part</pre>
@@ -583,7 +583,7 @@ a note, from a part</pre>
 <td class="entry">is defined twice in one part: an error</td>
 <td class="entry">is the body's</td>
 </tr>
-<tr class="row"><td class="entry">It can be given to <code class="option">-d</code></td>
+<tr class="row"><td class="entry">It can be given to <code class="option"><span class="nb">-d</span></code></td>
 <td class="entry">no</td>
 <td class="entry">yes</td>
 </tr>
@@ -602,9 +602,9 @@ a note, from a part</pre>
       <code class="literal">INCLUDE</code> and skipped if it says
       <code class="literal">IGNORE</code>:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" [
-  &#60;!ENTITY % draft "IGNORE"&#62;
-  &#60;!ENTITY % final "INCLUDE"&#62;
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+  <span class="d">&#60;!ENTITY</span> % draft <span class="s">"IGNORE"</span>&#62;
+  <span class="d">&#60;!ENTITY</span> % final <span class="s">"INCLUDE"</span>&#62;
 ]&#62;
 
 (declare-flow-object-class formatting-instruction
@@ -628,11 +628,11 @@ a note, from a part</pre>
 $ <kbd class="userinput">dazzle -t sgml -d conditional.dsl xml.dcl note.xml</kbd>
 a note, final</pre>
 <p class="para">Large stylesheets of the past kept their variants apart this
-      way. The switch is in the file: the option <code class="option">-i</code> of
+      way. The switch is in the file: the option <code class="option"><span class="nb">-i</span></code> of
       the command line declares such an entity for the document and does
       not reach the stylesheet
       (<a class="xref" href="command-line.html#command-line-include">Section 33.9</a>). To switch from the
-      command line, define a name with <code class="option">-V</code> and ask it in
+      command line, define a name with <code class="option"><span class="nb">-V</span></code> and ask it in
       an <code class="literal">if</code>.</p>
 </section>
 <section id="specifications-markup" class="section">
@@ -650,7 +650,7 @@ a note, final</pre>
           <code class="literal">&#60;&#62;</code>, an empty start tag.</p>
 </li>
 <li class="listitem"><p class="para"><code class="literal">&#60;!</code> followed by a letter, by
-          <code class="literal">--</code> or by <code class="literal">[</code>: a
+          <code class="literal"><span class="nb">--</span></code> or by <code class="literal">[</code>: a
           declaration, a comment, a marked section.</p>
 </li>
 <li class="listitem"><p class="para"><code class="literal">&#60;?</code>, a processing instruction,
@@ -678,11 +678,11 @@ a note, final</pre>
       as one depends on the piece, and the messages speak of elements and
       entities, never of strings:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element note
+<code class="language-dsssl">(<span class="k">element</span> note
   (sosofo-append
-    (say "&#60;b&#62;bold&#60;/b&#62;")
-    (say "AT&#38;T")
-    (say "done ]]&#62;")))</code></pre>
+    (say <span class="s">"&#60;b&#62;bold&#60;/b&#62;"</span>)
+    (say <span class="s">"AT&#38;T"</span>)
+    (say <span class="s">"done ]]&#62;"</span>)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d taken.dsl xml.dcl note.xml; echo</kbd>
 dazzle:taken.dsl:13:12:E: element "B" undefined
@@ -697,9 +697,9 @@ done </pre>
 <p class="para">There are four ways to write such characters, and
       <code class="filename">escaped.dsl</code> uses each:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" [
-  &#60;!ENTITY lt  CDATA "&#60;"&#62;
-  &#60;!ENTITY amp CDATA "&#38;"&#62;
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+  <span class="d">&#60;!ENTITY</span> lt  CDATA <span class="s">"&#60;"</span>&#62;
+  <span class="d">&#60;!ENTITY</span> amp CDATA <span class="s">"&#38;"</span>&#62;
 ]&#62;
 
 (declare-flow-object-class formatting-instruction
@@ -715,9 +715,9 @@ done </pre>
 
 (element note
   (sosofo-append
-    (say "1. x &#60; y, x &#60;= y, x&#60;1, a &#38; b, a &#38;1")
-    (say "2. &#38;#60;b&#62;bold&#38;#60;/b&#62;, AT&#38;#38;T")
-    (say "3. &#38;lt;b&#62;bold&#38;lt;/b&#62;, AT&#38;amp;T")
+    (say "1. x &#60; y, x &#60;= y, x&#60;<span class="t">1,</span> <span class="a">a</span> &#38; <span class="a">b,</span> <span class="a">a</span> &#38;<span class="n">1</span><span class="s">")
+    (say "</span><span class="n">2.</span> &#38;<span class="a">#60</span>;<span class="a">b</span>&#62;bold<span class="e">&#38;#60;</span>/b&#62;, AT<span class="e">&#38;#38;</span>T")
+    (say "3. <span class="e">&#38;lt;</span>b&#62;bold<span class="e">&#38;lt;</span>/b&#62;, AT<span class="e">&#38;amp;</span>T")
 &#60;![CDATA[
     (say "4. &#60;b&#62;bold&#60;/b&#62;, AT&#38;T, &#60;!-- kept --&#62;, &#60;?kept&#62;")
 ]]&#62;
@@ -767,7 +767,7 @@ $ <kbd class="userinput">dazzle -t sgml -d escaped.dsl xml.dcl note.xml</kbd>
 </dl>
 </div>
 <p class="para"><span id="specifications-markup-indexterm-5" class="indexterm"></span>Markup that is meant is, of course, available: the comments
-      of SGML, <code class="literal">&#60;!-- ... --&#62;</code>, can stand between
+      of SGML, <code class="literal">&#60;!<span class="nb">--</span> ... <span class="nb">--&#62;</span></code>, can stand between
       expressions, and take a stretch of many lines out of a stylesheet
       at once.</p>
 </section>
@@ -778,7 +778,7 @@ $ <kbd class="userinput">dazzle -t sgml -d escaped.dsl xml.dcl note.xml</kbd>
       document is that it conform to the <dfn class="firstterm">DSSSL
       architecture</dfn><span id="specifications-own-indexterm-2" class="indexterm"></span>: that its elements can be mapped onto
       those of a document type the standard defines, whose document
-      element is <code class="literal">dsssl-specification</code>. The mechanism is
+      element is <code class="literal">dsssl-<wbr>specification</code>. The mechanism is
       that of architectural forms, of the HyTime standard
       (ISO/IEC 10744). An element says by a fixed attribute, named after
       the architecture, which element of the architecture it is; an
@@ -790,31 +790,31 @@ $ <kbd class="userinput">dazzle -t sgml -d escaped.dsl xml.dcl note.xml</kbd>
       that is a text about itself, with the code in elements between the
       prose. <code class="filename">literate.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;!DOCTYPE sheet [
-  &#60;?IS10744 ArcBase DSSSL&#62;
-  &#60;!NOTATION DSSSL PUBLIC
-    "ISO/IEC 10179:1996//NOTATION DSSSL Architecture Definition Document//EN"&#62;
-  &#60;!ATTLIST #NOTATION DSSSL
-            ArcQuant CDATA #FIXED "NAMELEN 64"
-            ArcDTD   CDATA #FIXED "%DSSSLDTD"
-            ArcDocF  NAME  #FIXED dsssl-specification
-            ArcDataF NAME  #FIXED dsssl-specification&#62;
-  &#60;!ENTITY % DSSSLDTD PUBLIC "ISO/IEC 10179:1996//DTD DSSSL Architecture//EN"&#62;
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> sheet [
+  <span class="d">&#60;?IS10744</span> <span class="a">ArcBase</span> <span class="a">DSSSL</span>&#62;
+  <span class="d">&#60;!NOTATION</span> DSSSL PUBLIC
+    <span class="s">"ISO/IEC 10179:1996//NOTATION DSSSL Architecture Definition Document//EN"</span>&#62;
+  <span class="d">&#60;!ATTLIST</span> <span class="k">#NOTATION</span> DSSSL
+            ArcQuant CDATA <span class="k">#FIXED</span> <span class="s">"NAMELEN 64"</span>
+            ArcDTD   CDATA <span class="k">#FIXED</span> <span class="s">"%DSSSLDTD"</span>
+            ArcDocF  NAME  <span class="k">#FIXED</span> dsssl-specification
+            ArcDataF NAME  <span class="k">#FIXED</span> dsssl-specification&#62;
+  <span class="d">&#60;!ENTITY</span> % DSSSLDTD PUBLIC <span class="s">"ISO/IEC 10179:1996//DTD DSSSL Architecture//EN"</span>&#62;
 
-  &#60;!ELEMENT sheet - - (part+)&#62;
-  &#60;!ATTLIST sheet DSSSL NAME #FIXED dsssl-specification&#62;
-  &#60;!ELEMENT part  - - (about, code)+&#62;
-  &#60;!ATTLIST part  DSSSL NAME #FIXED style-specification
-                  id    ID   #IMPLIED&#62;
-  &#60;!ELEMENT about - - (#PCDATA)&#62;
-  &#60;!ELEMENT code  - - CDATA&#62;
-  &#60;!ATTLIST code  DSSSL NAME #FIXED style-specification-body&#62;
+  <span class="d">&#60;!ELEMENT</span> sheet - - (part+)&#62;
+  <span class="d">&#60;!ATTLIST</span> sheet DSSSL NAME <span class="k">#FIXED</span> dsssl-specification&#62;
+  <span class="d">&#60;!ELEMENT</span> part  - - (about, code)+&#62;
+  <span class="d">&#60;!ATTLIST</span> part  DSSSL NAME <span class="k">#FIXED</span> style-specification
+                  id    ID   <span class="k">#IMPLIED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> about - - (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> code  - - CDATA&#62;
+  <span class="d">&#60;!ATTLIST</span> code  DSSSL NAME <span class="k">#FIXED</span> style-specification-body&#62;
 ]&#62;
-&#60;sheet&#62;
-&#60;part id="main"&#62;
+&#60;<span class="t">sheet</span>&#62;
+&#60;<span class="t">part</span> <span class="a">id</span>=<span class="s">"main"</span>&#62;
 
-&#60;about&#62;Lines of text are made by one procedure.&#60;/about&#62;
-&#60;code&#62;
+&#60;<span class="t">about</span>&#62;Lines of text are made by one procedure.&#60;/<span class="t">about</span>&#62;
+&#60;<span class="t">code</span>&#62;
 (declare-flow-object-class formatting-instruction
   "UNREGISTERED::James Clark//Flow Object Class::formatting-instruction")
 
@@ -822,19 +822,19 @@ $ <kbd class="userinput">dazzle -t sgml -d escaped.dsl xml.dcl note.xml</kbd>
   (make formatting-instruction
     data: (string-append text "
 ")))
-&#60;/code&#62;
+&#60;/<span class="t">code</span>&#62;
 
-&#60;about&#62;A note says what it is, as long as 1 &#60; 2 &#38; nothing changes
-that.&#60;/about&#62;
-&#60;code&#62;
+&#60;<span class="t">about</span>&#62;A note says what it is, as long as 1 &#60; 2 &#38; nothing changes
+that.&#60;/<span class="t">about</span>&#62;
+&#60;<span class="t">code</span>&#62;
 (element note
   (say (if (&#60; 1 2)
            "a note, &#38; nothing escaped"
            "")))
-&#60;/code&#62;
+&#60;/<span class="t">code</span>&#62;
 
-&#60;/part&#62;
-&#60;/sheet&#62;</code></pre>
+&#60;/<span class="t">part</span>&#62;
+&#60;/<span class="t">sheet</span>&#62;</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d literate.dsl xml.dcl note.xml</kbd>
 a note, &#38; nothing escaped</pre>
@@ -845,10 +845,10 @@ a note, &#38; nothing escaped</pre>
       entity for that document type, which the engine's catalog
       resolves. The rest is the document type itself.
       <code class="literal">sheet</code> is the
-      <code class="literal">dsssl-specification</code>, a
-      <code class="literal">part</code> a <code class="literal">style-specification</code>,
+      <code class="literal">dsssl-<wbr>specification</code>, a
+      <code class="literal">part</code> a <code class="literal">style-<wbr>specification</code>,
       and <code class="literal">code</code> a
-      <code class="literal">style-specification-body</code>;
+      <code class="literal">style-<wbr>specification<span class="nb">-b</span>ody</code>;
       <code class="literal">about</code> is nothing to the engine. The bodies of
       a part are put together in their order.</p>
 <p class="para">The example makes use of a second freedom.
@@ -877,8 +877,8 @@ a note, &#38; nothing escaped</pre>
       <code class="literal">car</code> and <code class="literal">cdr</code> down to
       <code class="literal">cddddr</code>, the comparisons of characters and
       strings that ignore case, <code class="literal">map</code>, and many of the
-      procedures on node lists, from <code class="literal">node-list-reduce</code>
-      and <code class="literal">node-list-filter</code> to
+      procedures on node lists, from <code class="literal">node<span class="nb">-l</span>ist-<wbr>reduce</code>
+      and <code class="literal">node<span class="nb">-l</span>ist-<wbr>filter</code> to
       <code class="literal">ancestors</code>.
       <a class="xref" href="appendix-procedures.html">Appendix A, “The Procedures of the Expression Language”</a> marks each procedure that
       comes from there.</p>
@@ -890,14 +890,14 @@ a note, &#38; nothing escaped</pre>
       reported without a place, and may name a procedure the stylesheet
       never called. <code class="filename">inside.dsl</code> gives a number to
       <code class="literal">cadr</code>, which the prolog defines with
-      <code class="literal">list-ref</code>:</p>
+      <code class="literal">list<span class="nb">-r</span>ef</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element note
-  (literal (cadr 5)))</code></pre>
+<code class="language-dsssl">(<span class="k">element</span> note
+  (literal (cadr <span class="n">5</span>)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d inside.dsl xml.dcl note.xml; echo</kbd>
 dazzle:E: 1st argument for primitive "list-ref" of wrong type: "5" not a list</pre>
-<p class="para">The option <span id="specifications-prolog-indexterm-3" class="indexterm"></span><code class="option">-G</code> finds the place in the
+<p class="para">The option <span id="specifications-prolog-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">-G</span></code> finds the place in the
       stylesheet (<a class="xref" href="command-line.html#command-line-messages">Section 33.10</a>):</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -G -t sgml -d inside.dsl xml.dcl note.xml; echo</kbd>
@@ -909,16 +909,16 @@ dazzle:inside.dsl:4:11:I: called from here</pre>
       built in. <code class="filename">prolog.dsl</code> defines one of each
       kind:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (cadr items)
-  "my own cadr")
+<code class="language-dsssl">(<span class="k">define</span> (cadr items)
+  <span class="s">"my own cadr"</span>)
 
-(define (length items)
-  -1)
+(<span class="k">define</span> (length items)
+  <span class="n">-1</span>)
 
-(element note
+(<span class="k">element</span> note
   (sosofo-append
-    (say (cadr '(1 2 3)))
-    (say (number-&#62;string (length '(1 2 3))))))</code></pre>
+    (say (cadr '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)))
+    (say (number-&#62;string (length '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>))))))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d prolog.dsl xml.dcl note.xml</kbd>
 my own cadr
@@ -940,7 +940,7 @@ my own cadr
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="command-line.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 33. The Command Line</span></a><a rel="next" class="next" href="backends.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 35. The Backends</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="command-line.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 33. The Command Line</span></a><a rel="next" class="next" href="backends.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 35. The Backends</span></a></nav>
 </footer>
 </body>
 </html>

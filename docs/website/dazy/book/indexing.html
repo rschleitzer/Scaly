@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-editing.html">Part I. Editing on the Page</a></li><li><span aria-current="page">Chapter 11. Indexing a Book</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="files.html" title="Chapter 10. Files: Saving, Modules, Changes from Outside, the PDF"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="limits.html" title="Chapter 12. What Is Not There"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="files.html" title="Chapter 10. Files: Saving, Modules, Changes from Outside, the PDF"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="limits.html" title="Chapter 12. What Is Not There"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="indexing" class="chapter">
@@ -77,7 +77,7 @@
     <code class="code">primary</code>; with another document type the three buttons
     this chapter names are not in the row. The outputs printed here are
     what the examples under
-    <code class="filename">book/examples/11-index</code> gave when they were last
+    <code class="filename">book<span class="nb">/e</span>xamples/<wbr>11-<wbr>index</code> gave when they were last
     run: the application started at a small book, in a browser without a
     window, and worked with the keys and the pointer as you would. A
     line that is longer than the page is wide goes on in the next,
@@ -90,46 +90,46 @@
       index terms and, at its end, an <code class="code">index</code> without
       entries, which the stylesheets fill:</p>
 <pre class="programlisting">
-<code>&#60;?xml version="1.0" encoding="UTF-8"?&#62;
-&#60;!DOCTYPE book PUBLIC "-//dazy//DTD DocBook V5.2.1-Based Variant dazy V1.0//EN"
-  "docbook/dazy.dtd"&#62;
-&#60;book xml:id="tables" xml:lang="en"&#62;
-&#60;title&#62;Tide Tables&#60;/title&#62;
-&#60;chapter xml:id="reading"&#62;
-&#60;title&#62;Reading a Table&#60;/title&#62;
-&#60;para&#62;&#60;indexterm significance="preferred"&#62;&#60;primary&#62;tide tables&#60;/primary&#62;
-&#60;/indexterm&#62;A tide table says for every day of a year when the water in a
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span> <span class="a">encoding</span>=<span class="s">"UTF-8"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> book PUBLIC <span class="s">"-//dazy//DTD DocBook V5.2.1-Based Variant dazy V1.0//EN"</span>
+  <span class="s">"docbook/dazy.dtd"</span>&#62;
+&#60;<span class="t">book</span> <span class="a">xml:id</span>=<span class="s">"tables"</span> <span class="a">xml:lang</span>=<span class="s">"en"</span>&#62;
+&#60;<span class="t">title</span>&#62;Tide Tables&#60;/<span class="t">title</span>&#62;
+&#60;<span class="t">chapter</span> <span class="a">xml:id</span>=<span class="s">"reading"</span>&#62;
+&#60;<span class="t">title</span>&#62;Reading a Table&#60;/<span class="t">title</span>&#62;
+&#60;<span class="t">para</span>&#62;&#60;<span class="t">indexterm</span> <span class="a">significance</span>=<span class="s">"preferred"</span>&#62;&#60;<span class="t">primary</span>&#62;tide tables&#60;/<span class="t">primary</span>&#62;
+&#60;/<span class="t">indexterm</span>&#62;A tide table says for every day of a year when the water in a
 port is highest and when it is lowest, and how high it stands
-then.&#60;footnote&#62;&#60;para&#62;Heights are measured from chart datum, the level the
-depths of a chart are measured from.&#60;/para&#62;&#60;/footnote&#62; The harbour office
-prints one for each port.&#60;/para&#62;
-&#60;para&#62;&#60;indexterm&#62;&#60;primary&#62;tides&#60;/primary&#62;&#60;secondary&#62;spring&#60;/secondary&#62;
-&#60;/indexterm&#62;Twice a month, near full moon and new moon, the tide rises
+then.&#60;<span class="t">footnote</span>&#62;&#60;<span class="t">para</span>&#62;Heights are measured from chart datum, the level the
+depths of a chart are measured from.&#60;/<span class="t">para</span>&#62;&#60;/<span class="t">footnote</span>&#62; The harbour office
+prints one for each port.&#60;/<span class="t">para</span>&#62;
+&#60;<span class="t">para</span>&#62;&#60;<span class="t">indexterm</span>&#62;&#60;<span class="t">primary</span>&#62;tides&#60;/<span class="t">primary</span>&#62;&#60;<span class="t">secondary</span>&#62;spring&#60;/<span class="t">secondary</span>&#62;
+&#60;/<span class="t">indexterm</span>&#62;Twice a month, near full moon and new moon, the tide rises
 higher and falls lower than on other days: that is a spring tide.
-&#60;indexterm&#62;&#60;primary&#62;neap tides&#60;/primary&#62;&#60;/indexterm&#62;Between two of them it
-rises and falls least, at a neap tide.&#60;/para&#62;
-&#60;section xml:id="low"&#62;
-&#60;title&#62;Low Water&#60;/title&#62;
-&#60;para&#62;The inner basin falls dry at low water. A boat that draws more than a
-metre leaves it two hours before.&#60;/para&#62;
-&#60;para&#62;The time of low water is later every day, by fifty minutes or
-so.&#60;/para&#62;
-&#60;/section&#62;
-&#60;section&#62;
-&#60;title&#62;Other Ports&#60;/title&#62;
-&#60;para&#62;&#60;indexterm&#62;&#60;primary&#62;west port&#60;/primary&#62;&#60;/indexterm&#62;For the west port
-add twenty minutes to every time of the table.&#60;/para&#62;
-&#60;/section&#62;
-&#60;/chapter&#62;
-&#60;chapter&#62;
-&#60;title&#62;The Program&#60;/title&#62;
-&#60;para&#62;The table of a port is printed by &#60;command&#62;tides&#60;/command&#62;. Its option
-&#60;option&#62;--port&#60;/option&#62; names the port, and &#60;option&#62;--year&#60;/option&#62; the
-year.&#60;/para&#62;
-&#60;screen&#62;tides --port west --year 2027&#60;/screen&#62;
-&#60;/chapter&#62;
-&#60;index/&#62;
-&#60;/book&#62;</code></pre>
+&#60;<span class="t">indexterm</span>&#62;&#60;<span class="t">primary</span>&#62;neap tides&#60;/<span class="t">primary</span>&#62;&#60;/<span class="t">indexterm</span>&#62;Between two of them it
+rises and falls least, at a neap tide.&#60;/<span class="t">para</span>&#62;
+&#60;<span class="t">section</span> <span class="a">xml:id</span>=<span class="s">"low"</span>&#62;
+&#60;<span class="t">title</span>&#62;Low Water&#60;/<span class="t">title</span>&#62;
+&#60;<span class="t">para</span>&#62;The inner basin falls dry at low water. A boat that draws more than a
+metre leaves it two hours before.&#60;/<span class="t">para</span>&#62;
+&#60;<span class="t">para</span>&#62;The time of low water is later every day, by fifty minutes or
+so.&#60;/<span class="t">para</span>&#62;
+&#60;/<span class="t">section</span>&#62;
+&#60;<span class="t">section</span>&#62;
+&#60;<span class="t">title</span>&#62;Other Ports&#60;/<span class="t">title</span>&#62;
+&#60;<span class="t">para</span>&#62;&#60;<span class="t">indexterm</span>&#62;&#60;<span class="t">primary</span>&#62;west port&#60;/<span class="t">primary</span>&#62;&#60;/<span class="t">indexterm</span>&#62;For the west port
+add twenty minutes to every time of the table.&#60;/<span class="t">para</span>&#62;
+&#60;/<span class="t">section</span>&#62;
+&#60;/<span class="t">chapter</span>&#62;
+&#60;<span class="t">chapter</span>&#62;
+&#60;<span class="t">title</span>&#62;The Program&#60;/<span class="t">title</span>&#62;
+&#60;<span class="t">para</span>&#62;The table of a port is printed by &#60;<span class="t">command</span>&#62;tides&#60;/<span class="t">command</span>&#62;. Its option
+&#60;<span class="t">option</span>&#62;--port&#60;/<span class="t">option</span>&#62; names the port, and &#60;<span class="t">option</span>&#62;--year&#60;/<span class="t">option</span>&#62; the
+year.&#60;/<span class="t">para</span>&#62;
+&#60;<span class="t">screen</span>&#62;tides --port west --year 2027&#60;/<span class="t">screen</span>&#62;
+&#60;/<span class="t">chapter</span>&#62;
+&#60;<span class="t">index</span>/&#62;
+&#60;/<span class="t">book</span>&#62;</code></pre>
 <p class="para"><span id="indexing-book-indexterm-2" class="indexterm"></span>An index term stands in the text at the place the index is to
       lead to, and says what it is filed under: a
       <code class="code">primary</code>, the word of the line; under it, where the
@@ -211,7 +211,7 @@ year.&#60;/para&#62;
               what says the kind stands behind the markup, outside
               it:</p>
 <pre class="programlisting">
-<code>&#60;indexterm&#62;&#60;primary&#62;&#60;option&#62;--port&#60;/option&#62; (option)&#60;/primary&#62;&#60;/indexterm&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">indexterm</span>&#62;&#60;<span class="t">primary</span>&#62;&#60;<span class="t">option</span>&#62;--port&#60;/<span class="t">option</span>&#62; (option)&#60;/<span class="t">primary</span>&#62;&#60;/<span class="t">indexterm</span>&#62;</code></pre>
 <p class="para">Terms are filed and made one line by their text
               alone, so the markup changes nothing but the face; all
               the terms of one line carry the same.</p>
@@ -293,8 +293,8 @@ year.&#60;/para&#62;
               number written as a word, a sign the filing does not pass
               over. The stylesheets file by letters and digits whatever
               signs stand before them, so
-              <code class="code">%bf-size%</code> stands under B and
-              <code class="option">--port</code> under P without it.</p>
+              <code class="code">%bf<span class="nb">-s</span>ize%</code> stands under B and
+              <code class="option"><span class="nb">--p</span>ort</code> under P without it.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -383,9 +383,9 @@ Alt+Shift+I again: index terms are left out of the text again, as the
     stylesheet says
 lines that show an index term: 0 | the document changed: false</pre>
 <p class="para">The switch changes these pages and nothing else. The stylesheets
-      have a parameter for it, <code class="code">%show-indexterms%</code> (<a class="xref" href="parameters.html#parameters-shown">Section 15.4</a>), and the switch defines it for the
+      have a parameter for it, <code class="code">%show<span class="nb">-i</span>ndexterms%</code> (<a class="xref" href="parameters.html#parameters-shown">Section 15.4</a>), and the switch defines it for the
       engine <em class="emphasis">beside</em> the stylesheet, as
-      <code class="option">-V</code> does on a command line (<a class="xref" href="parameters.html#parameters-once">Section 15.2.1</a>). So no file is written, the document
+      <code class="option"><span class="nb">-V</span></code> does on a command line (<a class="xref" href="parameters.html#parameters-once">Section 15.2.1</a>). So no file is written, the document
       is not changed, a stylesheet of your own over the outfit's is set
       the same way, and the PDF is as the stylesheet says: written while
       terms are shown on the screen, it has the pages it has without
@@ -436,9 +436,9 @@ the caret in "harbour", Alt+Shift+X: the card "a new index term, before the
           stands out in the index;</p>
 </li>
 <li class="listitem"><p class="para"><span class="guilabel">stands for</span>: <span class="guimenuitem">this
-          place</span>, <span class="guimenuitem">what is selected, as a
-          range</span>, or the whole section the caret is in as a
-          range;</p>
+          place</span>, where something is selected
+          <span class="guimenuitem">what is selected, as a range</span>, or
+          the whole section the caret is in as a range;</p>
 </li>
 <li class="listitem"><p class="para">the buttons <span class="guibutton">index it</span>, which is
           <kbd class="keycap">Enter</kbd>, and <span class="guibutton">close</span>, which
@@ -477,13 +477,18 @@ Enter again: indexed under tide tables
 </section>
 <section id="indexing-this-range" class="section">
 <h3 class="title"><span class="label">11.4.2. </span>A Range</h3>
-<p class="para">Select what the range is to cover and ask for the term. Where
-        more than one paragraph is selected, the card proposes
-        <span class="guimenuitem">what is selected, as a range</span> and
-        leaves the primary to you, since two paragraphs are no wording.
-        For a section it is less work still: with the caret anywhere in
-        it, choose <span class="guimenuitem">this whole section, as a
-        range</span>.</p>
+<p class="para">Select what the range is to cover and ask for the term. The
+        card then offers <span class="guimenuitem">what is selected, as a
+        range</span>. It still proposes <span class="guimenuitem">this
+        place</span>, and the range is yours to choose; only
+        where more than one paragraph is selected does it propose the
+        range, and leaves the primary to you, since two paragraphs are
+        no wording. Without a selection there is no such choice: the
+        word the caret stands in is taken as the wording and is no
+        range. For a section it is less work still: with the caret
+        anywhere in it, choose <span class="guimenuitem">this whole section, as a
+        range</span>. With the caret in the title of the section
+        the range begins behind the title.</p>
 <pre class="screen">
 the two paragraphs under "Low Water" selected, Alt+Shift+X: its primary "", it
     stands for "what is selected, as a range"
@@ -542,10 +547,13 @@ Alt+Shift+X where the caret stands now, behind that term: "the index term
         <span class="guibutton">take away</span> removes the term, a range with
         its other end, and <span class="guibutton">another term here</span> lays
         a second one at the same place, for a thing that is filed under
-        two words. Each is one step of the history. Two more ways lead
+        two words. Each is one step of the history. More ways lead
         to the card: the other button of the pointer on a term the pages
-        show, and <kbd class="keycap">F2</kbd> with the caret at one they leave
-        out.</p>
+        show, <kbd class="keycap">F2</kbd> with the caret at one they leave
+        out, a click on <code class="code">indexterm</code> in the path under the
+        bar while the caret is in a term, and <span class="guimenuitem">its index
+        term …</span> at the end of the menu a term's row has in
+        the structure.</p>
 <p class="para">The four terms of this section, saved:</p>
 <pre class="screen">
 saved: the file has 9 index terms for 4, and without them it is the file it
@@ -660,20 +668,67 @@ a click on "low water": low water: its place, on page 3 -- a range, to page 3
 </div>
 <div class="varlistentry">
 <dt class="term"><span class="guimenuitem">where else it stands</span></dt>
-<dd class="listitem"><p class="para">For a primary: a walk through the places where its
-              wording stands in the text, as a whole word, with a plural
-              ending or without, and no term of the entry is in the same
-              paragraph. They come one after the other from the caret
-              on, once round the document; headings and listings are
-              passed over. At each,
-              <span class="guibutton">index here</span> or
-              <kbd class="keycap">Enter</kbd> lays a term before the word,
-              <span class="guibutton">pass</span> or <kbd class="keycap">Right</kbd> goes
-              on, and <span class="guibutton">done</span> or
-              <kbd class="keycap">Escape</kbd> ends the walk. It finds the places a
-              first pass missed. It does not judge them: a word that
-              stands somewhere is not yet a place a reader should be
-              sent to.</p>
+<dd class="listitem"><p class="para">For any line of the index: the places where the words
+              of the entry stand in the text and no term of it stands in
+              the same paragraph. They are listed in the place of the
+              index, in the order of the book, under the headings of
+              their sections: a row for each such paragraph, with the
+              sentence the words stand in, and <code class="literal">+n</code>
+              where the paragraph says them more than once. The row the
+              list stands at is selected on the page and brought into
+              sight, and the keys stay in the list:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><kbd class="keycap">Enter</kbd> or <kbd class="keycap">i</kbd>, or
+                  <span class="guibutton">index here</span>, lays a term of the
+                  entry before the words, written as the index writes
+                  the entry, in one step, and goes on to the next
+                  place. <span class="guibutton">+</span> at a row does it for
+                  that row.</p>
+</li>
+<li class="listitem"><p class="para"><kbd class="keycap">Down</kbd>, <kbd class="keycap">Right</kbd>, the
+                  space bar or <kbd class="keycap">n</kbd>, or
+                  <span class="guibutton">pass</span>, goes on;
+                  <kbd class="keycap">Up</kbd>, <kbd class="keycap">Left</kbd> or
+                  <kbd class="keycap">p</kbd> goes back.</p>
+</li>
+<li class="listitem"><p class="para"><kbd class="keycap">Escape</kbd> or
+                  <span class="guibutton">done</span> ends it.</p>
+</li>
+</ul>
+</div>
+<p class="para">Over the list stands which place of how many that are
+              left it is, and how many were indexed. The list is read
+              anew whenever the document changes: a term taken back,
+              its row is there again.</p>
+<p class="para">What is looked for is made from the entry, by rule
+              and without a dictionary. A notion, which is a part
+              without markup, is looked for word by word, in whole
+              words, in small letters or capitals, and each word in the
+              forms the rule makes of it. In English those are the
+              plural, of an entry in the plural the singular, the forms
+              in <code class="literal"><span class="nb">-e</span>d</code> and <code class="literal"><span class="nb">-i</span>ng</code>,
+              and <code class="literal">'s</code>. In a document whose first
+              element says it is German they are the word without one
+              of eight endings and with any of them, and a word the
+              entry writes with a capital only with a capital. So
+              <span class="quote">“index”</span> finds <span class="quote">“indexed”</span> and
+              does not find <span class="quote">“indices”</span>. A name, which is a
+              part its term marks up, is looked for exactly as it is
+              written, and only inside an element named like that
+              markup: the function <code class="code">element</code> is not the word
+              element. And a notion is not looked for inside the markup
+              of a name. A line under a primary stands where the
+              primary stands and, in the same sentence, every word of
+              the line's own wording that says something, in any
+              order. A paragraph that lies in a range of the entry, or
+              in an element one of its terms names, counts as indexed.
+              Headings, listings and what is said about the document
+              are not looked at.</p>
+<p class="para">It finds the places a first pass missed. It knows no
+              synonym, and it does not judge: a word that stands
+              somewhere is not yet a place a reader should be sent
+              to.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -837,7 +892,7 @@ one undo: taken back in the document, on page 5
 <section id="indexing-terminal" class="section">
 <h2 class="title"><span class="label">11.6. </span>The Same Measures in a Terminal</h2>
 <p class="para"><span id="indexing-terminal-indexterm-1" class="indexterm"></span>The repository of dazy has a script that says the same without
-      the application, <code class="filename">tools/index.py</code>. It needs
+      the application, <code class="filename">tools/<wbr>index.py</code>. It needs
       python3 and nothing else. Give it the files of a book, or its
       directory; a file that a document names as an entity of its own
       is read where it is referred to, so the master file of a book in
@@ -870,34 +925,47 @@ lines whose terms do not write them alike (with markup and without, or in
     another element): 0</pre>
 <p class="para">It says how many terms, lines and places the index has, and
       then every measure with the lines it is said of, in the words of
-      the panel. Four options make it say less or more:</p>
+      the panel. Five options make it say less or more:</p>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
-<dt class="term"><code class="option">--full</code></dt>
+<dt class="term"><code class="option"><span class="nb">--f</span>ull</code></dt>
 <dd class="listitem"><p class="para">After the measures the whole index as it will be filed,
             each line with the number of its places and what it refers
             to; what a term marks up stands between two accents.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="option">--wrong</code></dt>
+<dt class="term"><code class="option"><span class="nb">--w</span>rong</code></dt>
 <dd class="listitem"><p class="para">Nothing but what is to look at, a line each: the kind,
             a tab, and the line of the index. For a script that holds a
             book to its index.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="option">--index</code></dt>
+<dt class="term"><code class="option"><span class="nb">--i</span>ndex</code></dt>
 <dd class="listitem"><p class="para">Nothing but the index, a line each.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="option">--by-signs</code></dt>
+<dt class="term"><code class="option"><span class="nb">--b</span>y<span class="nb">-s</span>igns</code></dt>
 <dd class="listitem"><p class="para">The index filed with the signs first, as the
             stylesheets file it where
-            <code class="code">%index-file-by-letters%</code> is
+            <code class="code">%index-<wbr>file-<wbr>by-<wbr>letters%</code> is
             <code class="code">#f</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="option"><span class="nb">--w</span>here</code> <var class="replaceable">entry</var></dt>
+<dd class="listitem"><p class="para">The places where the words of an entry stand in the
+            text and no term of it stands in the same paragraph, as
+            <span class="guimenuitem">where else it stands</span> lists them
+            in the panel: a line each, the heading of the section, a
+            tab, and the sentence with what was found between
+            asterisks. The entry is named as <code class="option"><span class="nb">--i</span>ndex</code>
+            says it, a line under a primary with the primary and a
+            comma before it. An entry the index has not is a message
+            and the status 1.</p>
 </dd>
 </div>
 </dl>
@@ -937,6 +1005,27 @@ $ python3 tools/index.py --index tides.xml
   tides (command)  [1]
   west port  [1]
   (status 0)</pre>
+<p class="para">And where its entries stand without a term, asked of the
+      finished book. The paragraphs that say low water lie in the range
+      of that entry, the paragraph of the neap tide has its term, and
+      one paragraph says <span class="quote">“tide”</span> and has no term of
+      <span class="quote">“tides”</span>:</p>
+<pre class="screen">
+$ python3 tools/index.py --where 'tides' tides.xml
+  Reading a Table    A *tide* table says for every day of a year when the
+      water in a port is highest and when it is lowest, and how high it stands
+      then. The…
+  (status 0)
+$ python3 tools/index.py --where 'low water' tides.xml
+  (nothing)
+  (status 0)
+$ python3 tools/index.py --where 'tides, neap' tides.xml
+  (nothing)
+  (status 0)
+$ python3 tools/index.py --where 'high water' tides.xml
+  index.py: the index has no line "high water" (a line is named as --index
+      says it, one under a primary with the primary and a comma before it)
+  (status 1)</pre>
 <p class="para">The script reads the files with patterns and is no parser. A
       term in a comment is left out; one in a marked section is not
       told from one in the text; an entity of the document's own in a
@@ -1069,12 +1158,10 @@ with the terms shown, the index is page 5 of 5, and a click on the number
           is set now, counted from the first, not the number printed on
           it.</p>
 </li>
-<li class="listitem"><p class="para">The walk through the places that are not indexed knows the
-          wording of the primary alone: not what a secondary says, and
-          no other form of the word than a plural.</p>
-</li>
-<li class="listitem"><p class="para">The path under the bar and the tree open the card every
-          element has, not the card of the index.</p>
+<li class="listitem"><p class="para">The places where an entry stands and is not indexed are
+          found by its words. No synonym is known and no irregular
+          plural, and whether a mention is worth a term is not
+          judged.</p>
 </li>
 <li class="listitem"><p class="para">The panel and the structure are not seen side by
           side.</p>
@@ -1085,7 +1172,7 @@ with the terms shown, the index is page 5 of 5, and a click on the number
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="files.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 10. Files: Saving, Modules, Changes from Outside, the PDF</span></a><a rel="next" class="next" href="limits.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 12. What Is Not There</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="files.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 10. Files: Saving, Modules, Changes from Outside, the PDF</span></a><a rel="next" class="next" href="limits.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 12. What Is Not There</span></a></nav>
 </footer>
 </body>
 </html>

@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-docbook.html">Part II. Setting DocBook</a></li><li><span aria-current="page">Chapter 14. How a Page Is Made</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="outfit.html" title="Chapter 13. The DocBook Outfit"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-docbook.html" title="Part II. Setting DocBook"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="parameters.html" title="Chapter 15. The Parameters of the Stylesheets"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="outfit.html" title="Chapter 13. The DocBook Outfit"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-docbook.html" title="Part II. Setting DocBook"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="parameters.html" title="Chapter 15. The Parameters of the Stylesheets"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="pages" class="chapter">
@@ -78,25 +78,25 @@
 <h2 class="title"><span class="label">14.2. </span>A Small Book on Its Pages</h2>
 <p class="para">Take this book of two chapters:</p>
 <pre class="programlisting">
-<code>&#60;book xml:id="small"&#62;
-&#60;title&#62;A Small Book&#60;/title&#62;
-&#60;chapter xml:id="one"&#62;
-&#60;title&#62;The First Chapter&#60;/title&#62;
-&#60;para&#62;A paragraph, and a reference to &#60;xref linkend="two-more"/&#62;.&#60;/para&#62;
-&#60;orderedlist&#62;
-&#60;listitem&#62;&#60;para&#62;First of two.&#60;/para&#62;&#60;/listitem&#62;
-&#60;listitem&#62;&#60;para&#62;Second of two.&#60;/para&#62;&#60;/listitem&#62;
-&#60;/orderedlist&#62;
-&#60;/chapter&#62;
-&#60;chapter xml:id="two"&#62;
-&#60;title&#62;The Second Chapter&#60;/title&#62;
-&#60;para&#62;Its paragraph.&#60;/para&#62;
-&#60;section xml:id="two-more"&#62;
-&#60;title&#62;More of It&#60;/title&#62;
-&#60;para&#62;A paragraph in a section.&#60;/para&#62;
-&#60;/section&#62;
-&#60;/chapter&#62;
-&#60;/book&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">book</span> <span class="a">xml:id</span>=<span class="s">"small"</span>&#62;
+&#60;<span class="t">title</span>&#62;A Small Book&#60;/<span class="t">title</span>&#62;
+&#60;<span class="t">chapter</span> <span class="a">xml:id</span>=<span class="s">"one"</span>&#62;
+&#60;<span class="t">title</span>&#62;The First Chapter&#60;/<span class="t">title</span>&#62;
+&#60;<span class="t">para</span>&#62;A paragraph, and a reference to &#60;<span class="t">xref</span> <span class="a">linkend</span>=<span class="s">"two-more"</span>/&#62;.&#60;/<span class="t">para</span>&#62;
+&#60;<span class="t">orderedlist</span>&#62;
+&#60;<span class="t">listitem</span>&#62;&#60;<span class="t">para</span>&#62;First of two.&#60;/<span class="t">para</span>&#62;&#60;/<span class="t">listitem</span>&#62;
+&#60;<span class="t">listitem</span>&#62;&#60;<span class="t">para</span>&#62;Second of two.&#60;/<span class="t">para</span>&#62;&#60;/<span class="t">listitem</span>&#62;
+&#60;/<span class="t">orderedlist</span>&#62;
+&#60;/<span class="t">chapter</span>&#62;
+&#60;<span class="t">chapter</span> <span class="a">xml:id</span>=<span class="s">"two"</span>&#62;
+&#60;<span class="t">title</span>&#62;The Second Chapter&#60;/<span class="t">title</span>&#62;
+&#60;<span class="t">para</span>&#62;Its paragraph.&#60;/<span class="t">para</span>&#62;
+&#60;<span class="t">section</span> <span class="a">xml:id</span>=<span class="s">"two-more"</span>&#62;
+&#60;<span class="t">title</span>&#62;More of It&#60;/<span class="t">title</span>&#62;
+&#60;<span class="t">para</span>&#62;A paragraph in a section.&#60;/<span class="t">para</span>&#62;
+&#60;/<span class="t">section</span>&#62;
+&#60;/<span class="t">chapter</span>&#62;
+&#60;/<span class="t">book</span>&#62;</code></pre>
 <p class="para">The stylesheets make four pages of it: a title page, a table
       of contents, and a page for each chapter, since a chapter begins a
       page. These are their lines as the engine reports them, the number
@@ -333,12 +333,20 @@ them: a name is a word – it goes to the next line whole or is broken behind
 a hyphen between two letters, however short the piece (ed-), and one wider
 than its line is parted where the line ends without a sign. And one that
 knows the three but not the places of last resort breaks a short name behind
-its hyphen (line- and height) whatever %name-wrap-min% says.</pre>
+its hyphen (line- and height) whatever %name-wrap-min% says. One that does
+nothing with inhibit-line-breaks?: lets a line end at the blank of an option
+written with its argument, and keeps a heading with a block but not with
+columns that begin behind it: %index-new-page% #t, the default, is for that
+one. And an engine that cannot lay a file beside what it writes (before the
+flow object file-copy, a dazzle of 2026-12-25) copies no picture beside the
+pages of HTML: the stylesheets ask it first, say nothing, and the pages
+address each picture where the document has it, as with %html-copy-media%
+#f.</pre>
 <p class="para">None of it loses a character of the document. The pages are
       then other pages than those of this book, and three parameters
-      are there to make them sound: <code class="code">%page-numbers-begin-with-text%</code>
-      for the numbers, <code class="code">%linenumber-max-lines%</code> for a long
-      listing with numbered lines, and <code class="code">bop-footnotes</code> for
+      are there to make them sound: <code class="code">%page<span class="nb">-n</span>umbers-<wbr>begin-<wbr>with<span class="nb">-t</span>ext%</code>
+      for the numbers, <code class="code">%linenumber-<wbr>max-<wbr>lines%</code> for a long
+      listing with numbered lines, and <code class="code">bop<span class="nb">-f</span>ootnotes</code> for
       the footnotes (<a class="xref" href="parameters.html#parameters-numbers">Section 15.5</a>, <a class="xref" href="parameters.html#parameters-numbered">Section 15.6.1</a>, <a class="xref" href="parameters.html#parameters-footnotes">Section 15.10</a>).</p>
 </section>
 <section id="pages-others" class="section">
@@ -347,7 +355,7 @@ its hyphen (line- and height) whatever %name-wrap-min% says.</pre>
       the pages of other DSSSL stylesheets as well. The ones most
       DocBook books were set with for many years are the DocBook DSSSL
       Stylesheets, version 1.79, for print. A directory that holds them
-      names their <code class="filename">print/docbook.dsl</code> as its
+      names their <code class="filename">print/<wbr>docbook.dsl</code> as its
       stylesheet, or a customization of its own over it. This is the
       small book on their pages, each line with its page, then three of
       the keys of this chapter, and a footnote:</p>
@@ -401,7 +409,7 @@ a footnote behind "section": taken; its number in the line: yes; its text: on
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="outfit.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 13. The DocBook Outfit</span></a><a rel="next" class="next" href="parameters.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 15. The Parameters of the Stylesheets</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="outfit.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 13. The DocBook Outfit</span></a><a rel="next" class="next" href="parameters.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 15. The Parameters of the Stylesheets</span></a></nav>
 </footer>
 </body>
 </html>

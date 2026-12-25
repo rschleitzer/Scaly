@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="tutorial.html">Part I. A Tutorial</a></li><li><span aria-current="page">Chapter 3. Names and Procedures</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="expressions.html" title="Chapter 2. Expressions"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="decisions.html" title="Chapter 4. Decisions"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="expressions.html" title="Chapter 2. Expressions"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="decisions.html" title="Chapter 4. Decisions"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="definitions" class="chapter">
@@ -49,26 +49,26 @@
 <p class="para"><span id="definitions-names-indexterm-1" class="indexterm"></span>A <dfn class="firstterm">definition</dfn><span id="definitions-names-indexterm-2" class="indexterm"></span> gives a name to the value of
       an expression:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define <var class="replaceable">name</var> <var class="replaceable">expression</var>)</code></pre>
+<code class="language-dsssl">(<span class="k">define</span> <var class="replaceable">name</var> <var class="replaceable">expression</var>)</code></pre>
 <p class="para">The file <code class="filename">names.dsl</code> has four definitions
       between the workbench and its rule:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define text-width (- page-width (* 2 margin)))
-(define page-width 210)
-(define margin 25)
-(define title "The dazzle Book")</code></pre>
+<code class="language-dsssl">(<span class="k">define</span> text-width (- page-width (* <span class="n">2</span> margin)))
+(<span class="k">define</span> page-width <span class="n">210</span>)
+(<span class="k">define</span> margin <span class="n">25</span>)
+(<span class="k">define</span> title <span class="s">"The dazzle Book"</span>)</code></pre>
 <p class="para">A name, wherever it stands as an expression, has the value it was
       defined with:</p>
 <pre class="programlisting">
-<code class="language-dsssl">page-width                     ==&#62; 210
-margin                         ==&#62; 25
-text-width                     ==&#62; 160
-title                          ==&#62; "The dazzle Book"
-(string-length title)          ==&#62; 15
-(string-append title ", second edition")
-  ==&#62; "The dazzle Book, second edition"</code></pre>
+<code class="language-dsssl">page-width                     ==&#62; <span class="n">210</span>
+margin                         ==&#62; <span class="n">25</span>
+text-width                     ==&#62; <span class="n">160</span>
+title                          ==&#62; <span class="s">"The dazzle Book"</span>
+(string-length title)          ==&#62; <span class="n">15</span>
+(string-append title <span class="s">", second edition"</span>)
+  ==&#62; <span class="s">"The dazzle Book, second edition"</span></code></pre>
 <p class="para"><span id="definitions-names-indexterm-3" class="indexterm"></span>Look at the order of the definitions.
-      <code class="literal">text-width</code> is defined first, and in terms of two
+      <code class="literal">text<span class="nb">-w</span>idth</code> is defined first, and in terms of two
       names that are defined after it. That is no mistake. The definitions
       of a stylesheet are not instructions that are carried out one after
       the other; they are statements of what each name stands for, and the
@@ -81,15 +81,15 @@ title                          ==&#62; "The dazzle Book"
 <section id="definitions-once" class="section">
 <h2 class="title"><span class="label">3.2. </span>A name stands for one value</h2>
 <p class="para"><span id="definitions-once-indexterm-1" class="indexterm"></span>If you know other languages, you call
-      <code class="literal">page-width</code> a variable. The standard uses that word
+      <code class="literal">page<span class="nb">-w</span>idth</code> a variable. The standard uses that word
       too. But a variable in DSSSL does not vary: there is no way to give
       it another value later. A second definition of the same name is an
       error. The stylesheet <code class="filename">twice.dsl</code> tries:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define margin 25)
-(define margin 30)
+<code class="language-dsssl">(<span class="k">define</span> margin <span class="n">25</span>)
+(<span class="k">define</span> margin <span class="n">30</span>)
 
-(root
+(<span class="k">root</span>
   (literal (number-&#62;string margin)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d twice.dsl xml.dcl empty.xml</kbd>
@@ -115,28 +115,28 @@ dazzle:assign.dsl:6:28:E: reference to undefined variable "set!"</pre>
 </section>
 <section id="definitions-procedures" class="section">
 <h2 class="title"><span class="label">3.3. </span>Procedures of your own</h2>
-<p class="para"><span id="definitions-procedures-indexterm-1" class="indexterm"></span><code class="literal">+</code> and <code class="literal">string-append</code> are
+<p class="para"><span id="definitions-procedures-indexterm-1" class="indexterm"></span><code class="literal">+</code> and <code class="literal">string-<wbr>append</code> are
       procedures the language brings along. You define one of your own with
       a second form of <span id="definitions-procedures-indexterm-2" class="indexterm"></span><code class="literal">define</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (<var class="replaceable">name</var> <var class="replaceable">parameter</var> ...)
+<code class="language-dsssl">(<span class="k">define</span> (<var class="replaceable">name</var> <var class="replaceable">parameter</var> ...)
   <var class="replaceable">expression</var>)</code></pre>
 <p class="para">The file <code class="filename">procedures.dsl</code> defines
       five:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (square x)
+<code class="language-dsssl">(<span class="k">define</span> (square x)
   (* x x))
 
-(define (average a b)
-  (/ (+ a b) 2))
+(<span class="k">define</span> (average a b)
+  (/ (+ a b) <span class="n">2</span>))
 
-(define (page-label n)
-  (string-append "Page " (number-&#62;string n)))
+(<span class="k">define</span> (page-label n)
+  (string-append <span class="s">"Page "</span> (number-&#62;string n)))
 
-(define (between? x low high)
-  (and (&#62;= x low) (&#60;= x high)))
+(<span class="k">define</span> (between? x low high)
+  (<span class="k">and</span> (&#62;= x low) (&#60;= x high)))
 
-(define (sum-of-squares a b)
+(<span class="k">define</span> (sum-of-squares a b)
   (+ (square a) (square b)))</code></pre>
 <p class="para">Read the first one as: <span class="quote">“the square of
       <code class="literal">x</code> is <code class="literal">x</code> times
@@ -149,17 +149,17 @@ dazzle:assign.dsl:6:28:E: reference to undefined variable "set!"</pre>
       the argument in its place, and the value of the expression is the
       value of the call.</p>
 <pre class="programlisting">
-<code class="language-dsssl">(square 7)                     ==&#62; 49
-(square (square 2))            ==&#62; 16
-(average 3 8)                  ==&#62; 5.5
-(page-label 12)                ==&#62; "Page 12"
-(between? 15 10 20)            ==&#62; #t
-(sum-of-squares 3 4)           ==&#62; 25</code></pre>
+<code class="language-dsssl">(square <span class="n">7</span>)                     ==&#62; <span class="n">49</span>
+(square (square <span class="n">2</span>))            ==&#62; <span class="n">16</span>
+(average <span class="n">3</span> <span class="n">8</span>)                  ==&#62; <span class="n">5.5</span>
+(page-label <span class="n">12</span>)                ==&#62; <span class="s">"Page 12"</span>
+(between? <span class="n">15</span> <span class="n">10</span> <span class="n">20</span>)            ==&#62; <span class="n">#t</span>
+(sum-of-squares <span class="n">3</span> <span class="n">4</span>)           ==&#62; <span class="n">25</span></code></pre>
 <p class="para">There is no <code class="literal">return</code>. The body of a procedure
       is one expression, and its value is what the procedure gives back. A
       procedure of yours is called exactly as a built-in one is, and may be
       used in the definition of another, as <code class="literal">square</code> is in
-      <code class="literal">sum-of-squares</code>. A parameter is known only inside
+      <code class="literal">sum<span class="nb">-o</span>f-<wbr>squares</code>. A parameter is known only inside
       its procedure: the <code class="literal">x</code> of
       <code class="literal">square</code> and the <code class="literal">x</code> of
       <code class="literal">between?</code> have nothing to do with each
@@ -172,7 +172,7 @@ dazzle:assign.dsl:6:28:E: reference to undefined variable "set!"</pre>
       a procedure, as <code class="literal">"hello"</code> is an expression whose
       value is a string:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(lambda (<var class="replaceable">parameter</var> ...) <var class="replaceable">expression</var>)</code></pre>
+<code class="language-dsssl">(<span class="k">lambda</span> (<var class="replaceable">parameter</var> ...) <var class="replaceable">expression</var>)</code></pre>
 <p class="para">The word <span id="definitions-lambda-indexterm-2" class="indexterm"></span><code class="literal">lambda</code> comes from mathematics, where
       the Greek letter was used for writing down functions; read it as
       <span class="quote">“the procedure that, given these parameters, has this
@@ -182,26 +182,26 @@ dazzle:assign.dsl:6:28:E: reference to undefined variable "set!"</pre>
       <code class="filename">lambda.dsl</code> are of the same kind, written the two
       ways:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (square x) (* x x))
+<code class="language-dsssl">(<span class="k">define</span> (square x) (* x x))
 
-(define cube
-  (lambda (x) (* x x x)))
+(<span class="k">define</span> cube
+  (<span class="k">lambda</span> (x) (* x x x)))
 
-(define (twice f x)
+(<span class="k">define</span> (twice f x)
   (f (f x)))</code></pre>
 <p class="para">The third definition shows what follows from procedures being
       values: a procedure can be an argument. <code class="literal">twice</code>
       takes a procedure <code class="literal">f</code> and a value, and applies
       <code class="literal">f</code> to the value two times.</p>
 <pre class="programlisting">
-<code class="language-dsssl">(cube 3)                       ==&#62; 27
-((lambda (x) (* x x x)) 3)     ==&#62; 27
-(twice square 3)               ==&#62; 81
-(twice cube 2)                 ==&#62; 512
-(twice (lambda (s) (string-append s "!")) "go") ==&#62; "go!!"
-(procedure? square)            ==&#62; #t
-(procedure? +)                 ==&#62; #t
-(procedure? 3)                 ==&#62; #f</code></pre>
+<code class="language-dsssl">(cube <span class="n">3</span>)                       ==&#62; <span class="n">27</span>
+((<span class="k">lambda</span> (x) (* x x x)) <span class="n">3</span>)     ==&#62; <span class="n">27</span>
+(twice square <span class="n">3</span>)               ==&#62; <span class="n">81</span>
+(twice cube <span class="n">2</span>)                 ==&#62; <span class="n">512</span>
+(twice (<span class="k">lambda</span> (s) (string-append s <span class="s">"!"</span>)) <span class="s">"go"</span>) ==&#62; <span class="s">"go!!"</span>
+(procedure? square)            ==&#62; <span class="n">#t</span>
+(procedure? +)                 ==&#62; <span class="n">#t</span>
+(procedure? <span class="n">3</span>)                 ==&#62; <span class="n">#f</span></code></pre>
 <p class="para">In the second line the procedure is written down and called on
       the spot. In the fifth a procedure made for the occasion is handed to
       <code class="literal">twice</code> without ever getting a name. Both are rare
@@ -217,7 +217,7 @@ dazzle:assign.dsl:6:28:E: reference to undefined variable "set!"</pre>
       <span id="definitions-let-indexterm-3" class="indexterm"></span><code class="literal">let</code> gives names that hold for the length of one
       expression:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(let ((<var class="replaceable">name</var> <var class="replaceable">expression</var>)
+<code class="language-dsssl">(<span class="k">let</span> ((<var class="replaceable">name</var> <var class="replaceable">expression</var>)
       (<var class="replaceable">name</var> <var class="replaceable">expression</var>) ...)
   <var class="replaceable">body</var>)</code></pre>
 <p class="para">Mind the parentheses: there is one pair around each name with
@@ -226,28 +226,28 @@ dazzle:assign.dsl:6:28:E: reference to undefined variable "set!"</pre>
       may be used. The file <code class="filename">let.dsl</code> defines two
       procedures with local names,</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (hypotenuse a b)
-  (let ((a2 (* a a))
+<code class="language-dsssl">(<span class="k">define</span> (hypotenuse a b)
+  (<span class="k">let</span> ((a2 (* a a))
         (b2 (* b b)))
     (sqrt (+ a2 b2))))
 
-(define (label number title)
-  (let* ((n (number-&#62;string number))
-         (prefix (string-append n ". ")))
+(<span class="k">define</span> (label number title)
+  (<span class="k">let*</span> ((n (number-&#62;string number))
+         (prefix (string-append n <span class="s">". "</span>)))
     (string-append prefix title)))</code></pre>
 <p class="para">and tries these expressions:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(let ((x 2) (y 3)) (* x y))    ==&#62; 6
-(let ((width 100) (margin 15))
-  (- width (* 2 margin)))
-  ==&#62; 70
-(hypotenuse 3 4)               ==&#62; 5
-(let* ((x 2) (y (* x 10))) (+ x y)) ==&#62; 22
-(label 3 "Names and Procedures") ==&#62; "3. Names and Procedures"
-(let ((x 1))
-  (let ((x 2) (y x))
-    (+ (* 10 x) y)))
-  ==&#62; 21</code></pre>
+<code class="language-dsssl">(<span class="k">let</span> ((x <span class="n">2</span>) (y <span class="n">3</span>)) (* x y))    ==&#62; <span class="n">6</span>
+(<span class="k">let</span> ((width <span class="n">100</span>) (margin <span class="n">15</span>))
+  (- width (* <span class="n">2</span> margin)))
+  ==&#62; <span class="n">70</span>
+(hypotenuse <span class="n">3</span> <span class="n">4</span>)               ==&#62; <span class="n">5</span>
+(<span class="k">let*</span> ((x <span class="n">2</span>) (y (* x <span class="n">10</span>))) (+ x y)) ==&#62; <span class="n">22</span>
+(label <span class="n">3</span> <span class="s">"Names and Procedures"</span>) ==&#62; <span class="s">"3. Names and Procedures"</span>
+(<span class="k">let</span> ((x <span class="n">1</span>))
+  (<span class="k">let</span> ((x <span class="n">2</span>) (y x))
+    (+ (* <span class="n">10</span> x) y)))
+  ==&#62; <span class="n">21</span></code></pre>
 <p class="para">In a <code class="literal">let</code>, the expressions for the names are
       all evaluated before any of the names exists. None of them can use a
       name of the same <code class="literal">let</code>. The last expression of the
@@ -278,22 +278,22 @@ dazzle:assign.dsl:6:28:E: reference to undefined variable "set!"</pre>
       take more or fewer. The file
       <code class="filename">arguments.dsl</code> has one of each:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (greet name #!optional (greeting "Hello"))
-  (string-append greeting ", " name "!"))
+<code class="language-dsssl">(<span class="k">define</span> (greet name <span class="n">#!optional</span> (greeting <span class="s">"Hello"</span>))
+  (string-append greeting <span class="s">", "</span> name <span class="s">"!"</span>))
 
-(define (area #!key (width 10) (height 20))
+(<span class="k">define</span> (area <span class="n">#!key</span> (width <span class="n">10</span>) (height <span class="n">20</span>))
   (* width height))
 
-(define (count-them #!rest things)
+(<span class="k">define</span> (count-them <span class="n">#!rest</span> things)
   (length things))</code></pre>
 <pre class="programlisting">
-<code class="language-dsssl">(greet "Ada")                  ==&#62; "Hello, Ada!"
-(greet "Ada" "Good morning")   ==&#62; "Good morning, Ada!"
-(area)                         ==&#62; 200
-(area height: 2)               ==&#62; 20
-(area height: 2 width: 3)      ==&#62; 6
-(count-them 1 "two" 3)         ==&#62; 3
-(count-them)                   ==&#62; 0</code></pre>
+<code class="language-dsssl">(greet <span class="s">"Ada"</span>)                  ==&#62; <span class="s">"Hello, Ada!"</span>
+(greet <span class="s">"Ada"</span> <span class="s">"Good morning"</span>)   ==&#62; <span class="s">"Good morning, Ada!"</span>
+(area)                         ==&#62; <span class="n">200</span>
+(area <span class="a">height:</span> <span class="n">2</span>)               ==&#62; <span class="n">20</span>
+(area <span class="a">height:</span> <span class="n">2</span> <span class="a">width:</span> <span class="n">3</span>)      ==&#62; <span class="n">6</span>
+(count-them <span class="n">1</span> <span class="s">"two"</span> <span class="n">3</span>)         ==&#62; <span class="n">3</span>
+(count-them)                   ==&#62; <span class="n">0</span></code></pre>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
@@ -309,7 +309,7 @@ dazzle:assign.dsl:6:28:E: reference to undefined variable "set!"</pre>
 <dd class="listitem"><p class="para">The parameters after it are given by name, in any order:
             the name with a colon at its end, then the value. You have
             seen this form in <a class="xref" href="first-run.html">Chapter 1, “A First Run”</a>:
-            <code class="literal">font-size: 18pt</code> in a
+            <code class="literal">font<span class="nb">-s</span>ize: 18pt</code> in a
             <code class="literal">make</code> is written the same way.</p>
 </dd>
 </div>
@@ -345,7 +345,7 @@ dazzle:assign.dsl:6:28:E: reference to undefined variable "set!"</pre>
           <code class="literal">"* Note *"</code>. Let the mark be a second argument
           that may be left out.</p>
 </li>
-<li class="listitem"><p class="para">Define a procedure <code class="literal">text-width</code> that
+<li class="listitem"><p class="para">Define a procedure <code class="literal">text<span class="nb">-w</span>idth</code> that
           computes the width of the text from the width of the page and
           one margin, the same on both sides. Use a
           <code class="literal">let</code> to name the two margins together.</p>
@@ -357,34 +357,34 @@ dazzle:assign.dsl:6:28:E: reference to undefined variable "set!"</pre>
 <h2 class="title"><span class="label">3.8. </span>Solutions</h2>
 <p class="para">The definitions of <code class="filename">exercises.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (double x) (* 2 x))
+<code class="language-dsssl">(<span class="k">define</span> (double x) (* <span class="n">2</span> x))
 
-(define (fahrenheit celsius)
-  (+ 32 (* 1.8 celsius)))
+(<span class="k">define</span> (fahrenheit celsius)
+  (+ <span class="n">32</span> (* <span class="n">1.8</span> celsius)))
 
-(define (initial s)
-  (substring s 0 1))
+(<span class="k">define</span> (initial s)
+  (substring s <span class="n">0</span> <span class="n">1</span>))
 
-(define (framed s #!optional (mark "*"))
-  (string-append mark " " s " " mark))
+(<span class="k">define</span> (framed s <span class="n">#!optional</span> (mark <span class="s">"*"</span>))
+  (string-append mark <span class="s">" "</span> s <span class="s">" "</span> mark))
 
-(define (text-width page-width margin)
-  (let ((both (* 2 margin)))
+(<span class="k">define</span> (text-width page-width margin)
+  (<span class="k">let</span> ((both (* <span class="n">2</span> margin)))
     (- page-width both)))</code></pre>
 <p class="para">and what they give:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(double 21)                    ==&#62; 42
-(fahrenheit 100)               ==&#62; 212
-(fahrenheit 37)                ==&#62; 98.6
-(initial "dazzle")             ==&#62; "d"
-(framed "Note")                ==&#62; "* Note *"
-(framed "Note" "#")            ==&#62; "# Note #"
-(text-width 210 25)            ==&#62; 160</code></pre>
+<code class="language-dsssl">(double <span class="n">21</span>)                    ==&#62; <span class="n">42</span>
+(fahrenheit <span class="n">100</span>)               ==&#62; <span class="n">212</span>
+(fahrenheit <span class="n">37</span>)                ==&#62; <span class="n">98.6</span>
+(initial <span class="s">"dazzle"</span>)             ==&#62; <span class="s">"d"</span>
+(framed <span class="s">"Note"</span>)                ==&#62; <span class="s">"* Note *"</span>
+(framed <span class="s">"Note"</span> <span class="s">"#"</span>)            ==&#62; <span class="s">"# Note #"</span>
+(text-width <span class="n">210</span> <span class="n">25</span>)            ==&#62; <span class="n">160</span></code></pre>
 </section>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="expressions.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 2. Expressions</span></a><a rel="next" class="next" href="decisions.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 4. Decisions</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="expressions.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 2. Expressions</span></a><a rel="next" class="next" href="decisions.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 4. Decisions</span></a></nav>
 </footer>
 </body>
 </html>

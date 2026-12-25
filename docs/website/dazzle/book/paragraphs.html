@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="typesetting.html">Part II. Typesetting</a></li><li><span aria-current="page">Chapter 17. Paragraphs and Lines</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="flow-objects.html" title="Chapter 16. Flow Objects"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="pages.html" title="Chapter 18. Pages"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="flow-objects.html" title="Chapter 16. Flow Objects"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="pages.html" title="Chapter 18. Pages"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="paragraphs" class="chapter">
@@ -59,45 +59,45 @@
 <p class="para"><span id="paragraphs-quadding-indexterm-1" class="indexterm"></span>The examples of the first sections set four short paragraphs
       about a harbour, <code class="filename">harbour.xml</code>:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;!DOCTYPE notes [
-  &#60;!ELEMENT notes (p+)&#62;
-  &#60;!ELEMENT p     (#PCDATA)&#62;
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> notes [
+  <span class="d">&#60;!ELEMENT</span> notes (p+)&#62;
+  <span class="d">&#60;!ELEMENT</span> p     (<span class="k">#PCDATA)</span>&#62;
 ]&#62;
-&#60;notes&#62;
-  &#60;p&#62;The harbour lies on the north side of the town, behind a mole
+&#60;<span class="t">notes</span>&#62;
+  &#60;<span class="t">p</span>&#62;The harbour lies on the north side of the town, behind a mole
     of grey stone that was built when the fishing boats were still
-    under sail.&#60;/p&#62;
-  &#60;p&#62;In the morning the boats come in with the tide, one after the
+    under sail.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">p</span>&#62;In the morning the boats come in with the tide, one after the
     other, and the catch is sold from the quay before the sun is
-    over the roofs.&#60;/p&#62;
-  &#60;p&#62;By noon the nets hang on the rails to dry, and nobody is about
-    but the gulls and a man who mends a rudder.&#60;/p&#62;
-  &#60;p&#62;In the evening the lamps are lit along the mole, and their
-    light lies on the water like a row of coins.&#60;/p&#62;
-&#60;/notes&#62;</code></pre>
+    over the roofs.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">p</span>&#62;By noon the nets hang on the rails to dry, and nobody is about
+    but the gulls and a man who mends a rudder.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">p</span>&#62;In the evening the lamps are lit along the mole, and their
+    light lies on the water like a row of coins.&#60;/<span class="t">p</span>&#62;
+&#60;/<span class="t">notes</span>&#62;</code></pre>
 <p class="para">How the lines of a paragraph are aligned is its
       <span id="paragraphs-quadding-indexterm-2" class="indexterm"></span><code class="literal">quadding:</code>, a printer's word. The stylesheet
       <code class="filename">quadding.dsl</code> gives each of the four paragraphs
       another one, by its number:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element notes
-  (make simple-page-sequence
-    page-width: 105mm
-    page-height: 148mm
-    left-margin: 15mm
-    right-margin: 15mm
-    top-margin: 15mm
-    bottom-margin: 15mm
-    font-size: 10pt
-    line-spacing: 13pt
+<code class="language-dsssl">(<span class="k">element</span> notes
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">105mm</span>
+    <span class="a">page-height:</span> <span class="n">148mm</span>
+    <span class="a">left-margin:</span> <span class="n">15mm</span>
+    <span class="a">right-margin:</span> <span class="n">15mm</span>
+    <span class="a">top-margin:</span> <span class="n">15mm</span>
+    <span class="a">bottom-margin:</span> <span class="n">15mm</span>
+    <span class="a">font-size:</span> <span class="n">10pt</span>
+    <span class="a">line-spacing:</span> <span class="n">13pt</span>
     (process-children)))
 
-(element p
-  (make paragraph
-    quadding: (list-ref '(start end center justify)
-                        (- (child-number) 1))
-    space-after: 8pt
+(<span class="k">element</span> p
+  (<span class="k">make</span> paragraph
+    <span class="a">quadding:</span> (list-ref '(start end center justify)
+                        (- (child-number) <span class="n">1</span>))
+    <span class="a">space-after:</span> <span class="n">8pt</span>
     (process-children)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t pdf -o quadding.pdf -d quadding.dsl xml.dcl harbour.xml</kbd></pre>
@@ -126,18 +126,18 @@ $ <kbd class="userinput">dazzle -t pdf -o quadding.pdf -d quadding.dsl xml.dcl h
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
-<dt class="term"><span id="paragraphs-indents-indexterm-2" class="indexterm"></span><code class="literal">start-indent:</code></dt>
+<dt class="term"><span id="paragraphs-indents-indexterm-2" class="indexterm"></span><code class="literal">start-<wbr>indent:</code></dt>
 <dd class="listitem"><p class="para">the distance of every line from the start edge of the
             area the paragraph stands in;</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="paragraphs-indents-indexterm-3" class="indexterm"></span><code class="literal">end-indent:</code></dt>
+<dt class="term"><span id="paragraphs-indents-indexterm-3" class="indexterm"></span><code class="literal">end<span class="nb">-i</span>ndent:</code></dt>
 <dd class="listitem"><p class="para">the same at the end edge;</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="paragraphs-indents-indexterm-4" class="indexterm"></span><code class="literal">first-line-start-indent:</code></dt>
+<dt class="term"><span id="paragraphs-indents-indexterm-4" class="indexterm"></span><code class="literal">first-<wbr>line-<wbr>start-<wbr>indent:</code></dt>
 <dd class="listitem"><p class="para">a length added to the start indent for the first line
             alone. It may be negative.</p>
 </dd>
@@ -148,23 +148,23 @@ $ <kbd class="userinput">dazzle -t pdf -o quadding.pdf -d quadding.dsl xml.dcl h
       pages as the one before, with <code class="literal">quadding: 'justify</code>
       on the page sequence, and this rule:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element p
-  (case (child-number)
-    ((1) (make paragraph
-           first-line-start-indent: 5mm
+<code class="language-dsssl">(<span class="k">element</span> p
+  (<span class="k">case</span> (child-number)
+    ((<span class="n">1</span>) (<span class="k">make</span> paragraph
+           <span class="a">first-line-start-indent:</span> <span class="n">5mm</span>
            (process-children)))
-    ((2) (make paragraph
-           start-indent: 10mm
-           end-indent: 10mm
-           space-before: 8pt
-           space-after: 8pt
+    ((<span class="n">2</span>) (<span class="k">make</span> paragraph
+           <span class="a">start-indent:</span> <span class="n">10mm</span>
+           <span class="a">end-indent:</span> <span class="n">10mm</span>
+           <span class="a">space-before:</span> <span class="n">8pt</span>
+           <span class="a">space-after:</span> <span class="n">8pt</span>
            (process-children)))
-    ((3) (make paragraph
-           start-indent: 8mm
-           first-line-start-indent: -8mm
+    ((<span class="n">3</span>) (<span class="k">make</span> paragraph
+           <span class="a">start-indent:</span> <span class="n">8mm</span>
+           <span class="a">first-line-start-indent:</span> <span class="n">-8mm</span>
            (process-children)))
-    (else (make paragraph
-            space-before: 8pt
+    (<span class="k">else</span> (<span class="k">make</span> paragraph
+            <span class="a">space-before:</span> <span class="n">8pt</span>
             (process-children)))))</code></pre>
 <p class="para">The first paragraph on the page begins 5 mm in and has its other
       lines at the margin: the indent of a book's paragraphs. The second
@@ -177,54 +177,54 @@ $ <kbd class="userinput">dazzle -t pdf -o quadding.pdf -d quadding.dsl xml.dcl h
 <p class="para"><span id="paragraphs-indents-indexterm-6" class="indexterm"></span>An indent is a distance from the edge of the area, not from the
       indent of the flow object around. A paragraph that is to stand
       5 mm further in than its surroundings, whatever they are, says
-      <code class="literal">(+ (inherited-start-indent) 5mm)</code>
+      <code class="literal">(+ (inherited-<wbr>start-<wbr>indent) 5mm)</code>
       (<a class="xref" href="characteristics.html#characteristics-relative">Section 9.3</a>).</p>
 <p class="para">The standard has more characteristics for the last line of a
-      paragraph, <span id="paragraphs-indents-indexterm-7" class="indexterm"></span><code class="literal">last-line-quadding:</code> among them. The
+      paragraph, <span id="paragraphs-indents-indexterm-7" class="indexterm"></span><code class="literal">last<span class="nb">-l</span>ine-<wbr>quadding:</code> among them. The
       engine accepts them, and the PDF backend does not act on them: the
       last line of a justified paragraph is set at the start.</p>
 </section>
 <section id="paragraphs-space" class="section">
 <h2 class="title"><span class="label">17.3. </span>Space between paragraphs</h2>
-<p class="para"><span id="paragraphs-space-indexterm-1" class="indexterm"></span><span id="paragraphs-space-indexterm-2" class="indexterm"></span><span id="paragraphs-space-indexterm-3" class="indexterm"></span><code class="literal">space-before:</code> and
-      <span id="paragraphs-space-indexterm-4" class="indexterm"></span><code class="literal">space-after:</code> belong to every displayed flow
+<p class="para"><span id="paragraphs-space-indexterm-1" class="indexterm"></span><span id="paragraphs-space-indexterm-2" class="indexterm"></span><span id="paragraphs-space-indexterm-3" class="indexterm"></span><code class="literal">space-<wbr>before:</code> and
+      <span id="paragraphs-space-indexterm-4" class="indexterm"></span><code class="literal">space-<wbr>after:</code> belong to every displayed flow
       object: paragraphs, display groups, rules, tables. They are not
       inherited. What happens where the space after one flow object meets
       the space before the next is a rule of its own, and the stylesheet
       <code class="filename">space.dsl</code> is made to show it. The
       document:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;notes&#62;
-  &#60;head&#62;Morning&#60;/head&#62;
-  &#60;p&#62;The boats come in.&#60;/p&#62;
-  &#60;p&#62;The catch is sold.&#60;/p&#62;
-  &#60;head&#62;Noon&#60;/head&#62;
-  &#60;group&#62;
-    &#60;p&#62;The nets dry.&#60;/p&#62;
-    &#60;p&#62;A man mends a rudder.&#60;/p&#62;
-  &#60;/group&#62;
-  &#60;p&#62;Nobody else is about.&#60;/p&#62;
-&#60;/notes&#62;
+<code class="language-xml">&#60;<span class="t">notes</span>&#62;
+  &#60;<span class="t">head</span>&#62;Morning&#60;/<span class="t">head</span>&#62;
+  &#60;<span class="t">p</span>&#62;The boats come in.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">p</span>&#62;The catch is sold.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">head</span>&#62;Noon&#60;/<span class="t">head</span>&#62;
+  &#60;<span class="t">group</span>&#62;
+    &#60;<span class="t">p</span>&#62;The nets dry.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;A man mends a rudder.&#60;/<span class="t">p</span>&#62;
+  &#60;/<span class="t">group</span>&#62;
+  &#60;<span class="t">p</span>&#62;Nobody else is about.&#60;/<span class="t">p</span>&#62;
+&#60;/<span class="t">notes</span>&#62;
 </code></pre>
 <pre class="programlisting">
-<code class="language-dsssl">(element head
-  (make paragraph
-    font-weight: 'bold
-    space-before: 24pt
-    space-after: 6pt
+<code class="language-dsssl">(<span class="k">element</span> head
+  (<span class="k">make</span> paragraph
+    <span class="a">font-weight:</span> 'bold
+    <span class="a">space-before:</span> <span class="n">24pt</span>
+    <span class="a">space-after:</span> <span class="n">6pt</span>
     (process-children)))
 
-(element p
-  (make paragraph
-    space-before: 3pt
-    space-after: 3pt
+(<span class="k">element</span> p
+  (<span class="k">make</span> paragraph
+    <span class="a">space-before:</span> <span class="n">3pt</span>
+    <span class="a">space-after:</span> <span class="n">3pt</span>
     (process-children)))
 
-(element group
-  (make display-group
-    space-before: 10pt
-    space-after: 10pt
-    start-indent: 5mm
+(<span class="k">element</span> group
+  (<span class="k">make</span> display-group
+    <span class="a">space-before:</span> <span class="n">10pt</span>
+    <span class="a">space-after:</span> <span class="n">10pt</span>
+    <span class="a">start-indent:</span> <span class="n">5mm</span>
     (process-children)))</code></pre>
 <p class="para">To see what the engine made of it, this time the pages are not
       written as PDF but as a page description, which says where every
@@ -289,15 +289,15 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o space.json 
 <p class="para">At the top of a page, space is dropped. The 24 points before
       <span class="quote">“Morning”</span> are not there, and the heading stands at the
       top margin. A space that must be kept even there is made with the
-      procedure <span id="paragraphs-space-indexterm-6" class="indexterm"></span><code class="literal">display-space</code>, which builds a space
+      procedure <span id="paragraphs-space-indexterm-6" class="indexterm"></span><code class="literal">display-<wbr>space</code>, which builds a space
       with more to it than a length. The stylesheet
-      <code class="filename">space-kept.dsl</code> differs in one line:</p>
+      <code class="filename">space-<wbr>kept.dsl</code> differs in one line:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element head
-  (make paragraph
-    font-weight: 'bold
-    space-before: (display-space 24pt conditional?: #f)
-    space-after: 6pt
+<code class="language-dsssl">(<span class="k">element</span> head
+  (<span class="k">make</span> paragraph
+    <span class="a">font-weight:</span> 'bold
+    <span class="a">space-before:</span> (display-space <span class="n">24pt</span> <span class="a">conditional?:</span> <span class="n">#f</span>)
+    <span class="a">space-after:</span> <span class="n">6pt</span>
     (process-children)))</code></pre>
 <p class="para">In its description the first line stands 24 points below the top
       margin. A space is <dfn class="firstterm">conditional</dfn><span id="paragraphs-space-indexterm-7" class="indexterm"></span> unless it
@@ -309,7 +309,7 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o space.json 
 </section>
 <section id="paragraphs-heights" class="section">
 <h2 class="title"><span class="label">17.4. </span>The height of a line</h2>
-<p class="para"><span id="paragraphs-heights-indexterm-1" class="indexterm"></span><span id="paragraphs-heights-indexterm-2" class="indexterm"></span><span id="paragraphs-heights-indexterm-3" class="indexterm"></span><code class="literal">line-spacing:</code> is the distance from one
+<p class="para"><span id="paragraphs-heights-indexterm-1" class="indexterm"></span><span id="paragraphs-heights-indexterm-2" class="indexterm"></span><span id="paragraphs-heights-indexterm-3" class="indexterm"></span><code class="literal">line<span class="nb">-s</span>pacing:</code> is the distance from one
       baseline to the next, and by itself it is exact: every line of the
       paragraph is that high, whatever stands in it. Three further
       characteristics change the rule. The document
@@ -319,26 +319,26 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o space.json 
       <code class="filename">heights.dsl</code> sets that word in 20 points within
       text of 10 on 12:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element p
-  (case (child-number)
-    ((1) (make paragraph
-           space-after: 10pt
+<code class="language-dsssl">(<span class="k">element</span> p
+  (<span class="k">case</span> (child-number)
+    ((<span class="n">1</span>) (<span class="k">make</span> paragraph
+           <span class="a">space-after:</span> <span class="n">10pt</span>
            (process-children)))
-    ((2) (make paragraph
-           space-after: 10pt
-           min-leading: 0pt
+    ((<span class="n">2</span>) (<span class="k">make</span> paragraph
+           <span class="a">space-after:</span> <span class="n">10pt</span>
+           <span class="a">min-leading:</span> <span class="n">0pt</span>
            (process-children)))
-    ((3) (make paragraph
-           space-after: 10pt
-           min-leading: 2pt
+    ((<span class="n">3</span>) (<span class="k">make</span> paragraph
+           <span class="a">space-after:</span> <span class="n">10pt</span>
+           <span class="a">min-leading:</span> <span class="n">2pt</span>
            (process-children)))
-    (else (make paragraph
-            min-post-line-spacing: 5pt
+    (<span class="k">else</span> (<span class="k">make</span> paragraph
+            <span class="a">min-post-line-spacing:</span> <span class="n">5pt</span>
             (process-children)))))
 
-(element loud
-  (make sequence
-    font-size: 20pt
+(<span class="k">element</span> loud
+  (<span class="k">make</span> sequence
+    <span class="a">font-size:</span> <span class="n">20pt</span>
     (process-children)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o heights.json -d heights.dsl xml.dcl tides.xml</kbd></pre>
@@ -357,15 +357,15 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o heights.jso
 <td class="entry">12 pt</td>
 <td class="entry">12 pt</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">min-leading: 0pt</code></td>
+<tr class="row"><td class="entry"><code class="literal">min<span class="nb">-l</span>eading: 0pt</code></td>
 <td class="entry">12 pt</td>
 <td class="entry">23 pt</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">min-leading: 2pt</code></td>
+<tr class="row"><td class="entry"><code class="literal">min<span class="nb">-l</span>eading: 2pt</code></td>
 <td class="entry">13.5 pt</td>
 <td class="entry">25 pt</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">min-post-line-spacing: 5pt</code></td>
+<tr class="row"><td class="entry"><code class="literal">min<span class="nb">-p</span>ost-<wbr>line-<wbr>spacing: 5pt</code></td>
 <td class="entry">12 pt</td>
 <td class="entry">12 pt</td>
 </tr>
@@ -377,7 +377,7 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o heights.jso
       as the others, and the word reaches up into the line above it.
       That is what exact line spacing means: the paragraph is as high as
       its number of lines says, whatever they hold.</p>
-<p class="para">With <span id="paragraphs-heights-indexterm-4" class="indexterm"></span><code class="literal">min-leading:</code> the line spacing becomes a
+<p class="para">With <span id="paragraphs-heights-indexterm-4" class="indexterm"></span><code class="literal">min<span class="nb">-l</span>eading:</code> the line spacing becomes a
       minimum. A line is then at least as high as its largest font needs
       plus the leading: 20 point type in the standard font needs 23
       points, and the line gets them. The plain lines of the second
@@ -389,10 +389,10 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o heights.jso
 <p class="para">The last two characteristics say where in the line the baseline
       lies. Without them the text stands as low in its line as its font
       allows: the baseline is the font's descent above the foot of the
-      line. <span id="paragraphs-heights-indexterm-5" class="indexterm"></span><code class="literal">min-post-line-spacing:</code> asks for at least
+      line. <span id="paragraphs-heights-indexterm-5" class="indexterm"></span><code class="literal">min<span class="nb">-p</span>ost-<wbr>line-<wbr>spacing:</code> asks for at least
       that much below the baseline, here 5 points, and the text of the
       fourth paragraph stands some 3 points higher in its lines than that
-      of the first. <span id="paragraphs-heights-indexterm-6" class="indexterm"></span><code class="literal">min-pre-line-spacing:</code> asks for space
+      of the first. <span id="paragraphs-heights-indexterm-6" class="indexterm"></span><code class="literal">min<span class="nb">-p</span>re-<wbr>line-<wbr>spacing:</code> asks for space
       above the baseline, and what the line has more goes below.</p>
 </section>
 <section id="paragraphs-keeps" class="section">
@@ -402,21 +402,21 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o heights.jso
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
-<dt class="term"><span id="paragraphs-keeps-indexterm-2" class="indexterm"></span><code class="literal">break-before:</code>,
-          <span id="paragraphs-keeps-indexterm-3" class="indexterm"></span><code class="literal">break-after:</code></dt>
+<dt class="term"><span id="paragraphs-keeps-indexterm-2" class="indexterm"></span><code class="literal">break-<wbr>before:</code>,
+          <span id="paragraphs-keeps-indexterm-3" class="indexterm"></span><code class="literal">break-<wbr>after:</code></dt>
 <dd class="listitem"><p class="para"><span id="paragraphs-keeps-indexterm-4" class="indexterm"></span>with the value <code class="literal">'page</code>, begin a new page
             before or after a displayed flow object. Not inherited.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="paragraphs-keeps-indexterm-5" class="indexterm"></span><code class="literal">keep-with-next?:</code></dt>
+<dt class="term"><span id="paragraphs-keeps-indexterm-5" class="indexterm"></span><code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code></dt>
 <dd class="listitem"><p class="para">with the value <code class="literal">#t</code>, keeps a displayed
             flow object on the page of the one that follows it. It is
             what a heading needs. Not inherited.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="paragraphs-keeps-indexterm-6" class="indexterm"></span><code class="literal">keep-with-previous?:</code></dt>
+<dt class="term"><span id="paragraphs-keeps-indexterm-6" class="indexterm"></span><code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?:</code></dt>
 <dd class="listitem"><p class="para">with the value <code class="literal">#t</code>, keeps a displayed
             flow object on the page of the one before it. It is what
             the caption under a figure needs. Not inherited.</p>
@@ -431,8 +431,8 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o heights.jso
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="paragraphs-keeps-indexterm-8" class="indexterm"></span><code class="literal">orphan-count:</code>,
-          <span id="paragraphs-keeps-indexterm-9" class="indexterm"></span><code class="literal">widow-count:</code></dt>
+<dt class="term"><span id="paragraphs-keeps-indexterm-8" class="indexterm"></span><code class="literal">orphan-<wbr>count:</code>,
+          <span id="paragraphs-keeps-indexterm-9" class="indexterm"></span><code class="literal">widow-<wbr>count:</code></dt>
 <dd class="listitem"><p class="para"><span id="paragraphs-keeps-indexterm-10" class="indexterm"></span>the number of lines of a paragraph that must stay together
             at the foot of a page, and at the top of the next. Both are
             inherited, and both are 2 where nothing is said: a paragraph
@@ -447,56 +447,56 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas --origins -o heights.jso
       it on pages so small that each holds five lines, to bring the cases
       about:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;log&#62;
-  &#60;day&#62;
-    &#60;p&#62;Wind from the west.&#60;/p&#62;
-    &#60;p&#62;Two boats out.&#60;/p&#62;
-    &#60;p&#62;Rain at nine.&#60;/p&#62;
-    &#60;p&#62;Both back by ten.&#60;/p&#62;
-    &#60;head&#62;The catch&#60;/head&#62;
-    &#60;p&#62;Herring for the most part, and more of it than the quay could
-      sell before noon, so that half of it went to the smokehouse.&#60;/p&#62;
-  &#60;/day&#62;
-  &#60;day&#62;
-    &#60;p&#62;Wind from the north.&#60;/p&#62;
-    &#60;p&#62;No boat out.&#60;/p&#62;
-    &#60;p&#62;Nets mended.&#60;/p&#62;
-    &#60;p&#62;Mole inspected.&#60;/p&#62;
-    &#60;p&#62;Three stones of the outer course have moved since the autumn
-      and will have to be set again before the winter storms.&#60;/p&#62;
-  &#60;/day&#62;
-  &#60;day&#62;
-    &#60;p&#62;Calm.&#60;/p&#62;
-    &#60;p&#62;All boats out.&#60;/p&#62;
-    &#60;p&#62;The buyer from the town came with his cart at seven and
+<code class="language-xml">&#60;<span class="t">log</span>&#62;
+  &#60;<span class="t">day</span>&#62;
+    &#60;<span class="t">p</span>&#62;Wind from the west.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;Two boats out.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;Rain at nine.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;Both back by ten.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">head</span>&#62;The catch&#60;/<span class="t">head</span>&#62;
+    &#60;<span class="t">p</span>&#62;Herring for the most part, and more of it than the quay could
+      sell before noon, so that half of it went to the smokehouse.&#60;/<span class="t">p</span>&#62;
+  &#60;/<span class="t">day</span>&#62;
+  &#60;<span class="t">day</span>&#62;
+    &#60;<span class="t">p</span>&#62;Wind from the north.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;No boat out.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;Nets mended.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;Mole inspected.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;Three stones of the outer course have moved since the autumn
+      and will have to be set again before the winter storms.&#60;/<span class="t">p</span>&#62;
+  &#60;/<span class="t">day</span>&#62;
+  &#60;<span class="t">day</span>&#62;
+    &#60;<span class="t">p</span>&#62;Calm.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;All boats out.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;The buyer from the town came with his cart at seven and
       waited on the quay until the first boat was in, which was not
-      before ten.&#60;/p&#62;</code></pre>
+      before ten.&#60;/<span class="t">p</span>&#62;</code></pre>
 <pre class="programlisting">
-<code class="language-dsssl">(element log
-  (make simple-page-sequence
-    page-width: 80mm
-    page-height: 110pt
-    left-margin: 10mm
-    right-margin: 10mm
-    top-margin: 25pt
-    bottom-margin: 25pt
-    font-size: 10pt
-    line-spacing: 12pt
+<code class="language-dsssl">(<span class="k">element</span> log
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">80mm</span>
+    <span class="a">page-height:</span> <span class="n">110pt</span>
+    <span class="a">left-margin:</span> <span class="n">10mm</span>
+    <span class="a">right-margin:</span> <span class="n">10mm</span>
+    <span class="a">top-margin:</span> <span class="n">25pt</span>
+    <span class="a">bottom-margin:</span> <span class="n">25pt</span>
+    <span class="a">font-size:</span> <span class="n">10pt</span>
+    <span class="a">line-spacing:</span> <span class="n">12pt</span>
     (process-children)))
 
-(element day
-  (make display-group
-    break-before: 'page
+(<span class="k">element</span> day
+  (<span class="k">make</span> display-group
+    <span class="a">break-before:</span> 'page
     (process-children)))
 
-(element head
-  (make paragraph
-    font-weight: 'bold
-    keep-with-next?: #t
+(<span class="k">element</span> head
+  (<span class="k">make</span> paragraph
+    <span class="a">font-weight:</span> 'bold
+    <span class="a">keep-with-next?:</span> <span class="n">#t</span>
     (process-children)))
 
-(element p
-  (make paragraph
+(<span class="k">element</span> p
+  (<span class="k">make</span> paragraph
     (process-children)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o keeps.json -d keeps.dsl xml.dcl log.xml</kbd></pre>
@@ -504,7 +504,7 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o keeps.json -d keeps.d
 <p class="para"><span id="paragraphs-keeps-indexterm-11" class="indexterm"></span>On the first day four short paragraphs fill four lines, and the
       heading <span class="quote">“The catch”</span> would fit as the fifth. It is on
       the second page all the same, above the paragraph it belongs to:
-      <code class="literal">keep-with-next?:</code>.</p>
+      <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code>.</p>
 <p class="para"><span id="paragraphs-keeps-indexterm-12" class="indexterm"></span>On the second day the fifth line of the page would be the first
       line of a paragraph of four. The page ends after four lines, and the
       paragraph begins the next: the first line alone would have been an
@@ -513,11 +513,11 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o keeps.json -d keeps.d
       line of the page. Three of its lines would fit. The engine puts two
       there and takes two to the next page, since the last line alone
       would have been a widow.</p>
-<p class="para">The stylesheet <code class="filename">keeps-loose.dsl</code> is the same
+<p class="para">The stylesheet <code class="filename">keeps-<wbr>loose.dsl</code> is the same
       without the keep on the heading, and with</p>
 <pre class="programlisting">
-<code class="language-dsssl">    widow-count: 1
-    orphan-count: 1</code></pre>
+<code class="language-dsssl">    <span class="a">widow-count:</span> <span class="n">1</span>
+    <span class="a">orphan-count:</span> <span class="n">1</span></code></pre>
 <p class="para">on the page sequence. In its description every first page has
       five lines: the heading at the foot of a page with its paragraph
       overleaf, one line of the second day's paragraph before the break,
@@ -529,46 +529,46 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o keeps.json -d keeps.d
       lighthouse keeper for three nights, with the signals he showed
       as lines that are to stay as they were typed:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;watch&#62;
-  &#60;night&#62;
-    &#60;p&#62;Monday. Wind from the west.&#60;/p&#62;
-    &#60;p&#62;The light was lit at five.&#60;/p&#62;
-    &#60;p&#62;Two boats were out.&#60;/p&#62;
-    &#60;p&#62;Signals shown:&#60;/p&#62;
-    &#60;signals&#62;17:10  one ball   boats out
+<code class="language-xml">&#60;<span class="t">watch</span>&#62;
+  &#60;<span class="t">night</span>&#62;
+    &#60;<span class="t">p</span>&#62;Monday. Wind from the west.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;The light was lit at five.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;Two boats were out.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;Signals shown:&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">signals</span>&#62;17:10  one ball   boats out
 19:40  two balls  gale warning
 21:05  cone up    wind veering
-23:30  none       all in&#60;/signals&#62;
-  &#60;/night&#62;
-  &#60;night&#62;
-    &#60;p&#62;Tuesday. Calm.&#60;/p&#62;
-    &#60;p&#62;The light was lit at five.&#60;/p&#62;
-    &#60;p&#62;All boats were out.&#60;/p&#62;
-    &#60;p&#62;No signals were shown.&#60;/p&#62;
-    &#60;p&#62;The depths at the bar:&#60;/p&#62;
-    &#60;chart&#62;( the chart of the bar )&#60;/chart&#62;
-    &#60;caption&#62;Depths at low water, in feet.&#60;/caption&#62;
-  &#60;/night&#62;
-  &#60;night&#62;</code></pre>
+23:30  none       all in&#60;/<span class="t">signals</span>&#62;
+  &#60;/<span class="t">night</span>&#62;
+  &#60;<span class="t">night</span>&#62;
+    &#60;<span class="t">p</span>&#62;Tuesday. Calm.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;The light was lit at five.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;All boats were out.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;No signals were shown.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span>&#62;The depths at the bar:&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">chart</span>&#62;( the chart of the bar )&#60;/<span class="t">chart</span>&#62;
+    &#60;<span class="t">caption</span>&#62;Depths at low water, in feet.&#60;/<span class="t">caption</span>&#62;
+  &#60;/<span class="t">night</span>&#62;
+  &#60;<span class="t">night</span>&#62;</code></pre>
 <p class="para">The stylesheet <code class="filename">whole.dsl</code> sets a night on
       pages that hold six lines. The table of signals is a paragraph
       that is to stay whole, and a caption stays with what it is the
       caption of:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define loose #f)
+<code class="language-dsssl">(<span class="k">define</span> loose <span class="n">#f</span>)
 
-(element signals
-  (make paragraph
-    keep: (if loose #f 'page)
-    lines: 'asis
-    font-family-name: "Courier"
-    font-size: 8pt
+(<span class="k">element</span> signals
+  (<span class="k">make</span> paragraph
+    <span class="a">keep:</span> (<span class="k">if</span> loose <span class="n">#f</span> 'page)
+    <span class="a">lines:</span> 'asis
+    <span class="a">font-family-name:</span> <span class="s">"Courier"</span>
+    <span class="a">font-size:</span> <span class="n">8pt</span>
     (process-children)))
 
-(element caption
-  (make paragraph
-    keep-with-previous?: (not loose)
-    font-posture: 'italic
+(<span class="k">element</span> caption
+  (<span class="k">make</span> paragraph
+    <span class="a">keep-with-previous?:</span> (not loose)
+    <span class="a">font-posture:</span> 'italic
     (process-children)))</code></pre>
 <p class="para">The script <code class="filename">lines.sh</code>, which lies with
       the examples, prints the lines of a page description
@@ -614,7 +614,7 @@ page
       page: <code class="literal">keep: 'page</code>. On the second night the
       chart would be the sixth line of its page and its caption the
       first of the next. The chart has gone over with the caption:
-      <code class="literal">keep-with-previous?:</code>. The third night has
+      <code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?:</code>. The third night has
       eight lines of signals, more than any page holds. Such a block
       is not moved; it begins where it stands and is broken as if it
       had asked for nothing.</p>
@@ -651,15 +651,15 @@ page
       would anywhere. The space before a block is dropped at the top
       of a page (<a class="xref" href="paragraphs.html#paragraphs-space">Section 17.3</a>), and a block
       that brought its heading along is not at the top: the heading
-      is. The stylesheet <code class="filename">keeps-room.dsl</code> is
+      is. The stylesheet <code class="filename">keeps-<wbr>room.dsl</code> is
       <code class="filename">keeps.dsl</code> with 6 points after a
       heading:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element head
-  (make paragraph
-    font-weight: 'bold
-    keep-with-next?: #t
-    space-after: 6pt
+<code class="language-dsssl">(<span class="k">element</span> head
+  (<span class="k">make</span> paragraph
+    <span class="a">font-weight:</span> 'bold
+    <span class="a">keep-with-next?:</span> <span class="n">#t</span>
+    <span class="a">space-after:</span> <span class="n">6pt</span>
     (process-children)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o room.json -d keeps-room.dsl xml.dcl log.xml &#38;&#38; sh lines.sh room.json | sed -n "1,9p"</kbd>
@@ -678,9 +678,9 @@ page
       middle of a page.</p>
 <p class="para"><code class="literal">keep:</code> is taken on a paragraph, a display
       group, a table and a displayed box, and so are the other two;
-      on a display group, <code class="literal">keep-with-next?:</code> speaks
+      on a display group, <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code> speaks
       of its last block and
-      <code class="literal">keep-with-previous?:</code> of its first. Three
+      <code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?:</code> of its first. Three
       limits are worth knowing:</p>
 <div class="itemizedlist">
 <ul>
@@ -690,7 +690,7 @@ page
           broken where it grows beyond that. What it stays with may
           be of any height. It is enough of the next block that it
           stays with: the first lines of a paragraph, as many as
-          <code class="literal">orphan-count:</code> keeps together, and of a
+          <code class="literal">orphan-<wbr>count:</code> keeps together, and of a
           row of a table that is set in parts the first part
           (<a class="xref" href="tables.html#tables-pages">Section 20.7</a>).</p>
 </li>
@@ -713,30 +713,30 @@ page
       file. The document <code class="filename">signals.xml</code> has all of
       it:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;notes&#62;
-  &#60;p&#62;The   harbour   master   keeps
-     the  signals  in  a  table.&#60;/p&#62;
-  &#60;code&#62;flag    meaning
+<code class="language-xml">&#60;<span class="t">notes</span>&#62;
+  &#60;<span class="t">p</span>&#62;The   harbour   master   keeps
+     the  signals  in  a  table.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">code</span>&#62;flag    meaning
 ----    -------
 red     stay in
 green   come in
-  both  wait outside&#60;/code&#62;
-  &#60;p&#62;A boat that sees both flags lies outside the mole until the
-    harbour&#38;#173;master has cleared the en&#38;#173;trance; this is
-    seldom longer than a quarter-hour.&#60;/p&#62;
-&#60;/notes&#62;
+  both  wait outside&#60;/<span class="t">code</span>&#62;
+  &#60;<span class="t">p</span>&#62;A boat that sees both flags lies outside the mole until the
+    harbour<span class="e">&#38;#173;</span>master has cleared the en<span class="e">&#38;#173;</span>trance; this is
+    seldom longer than a quarter-hour.&#60;/<span class="t">p</span>&#62;
+&#60;/<span class="t">notes</span>&#62;
 </code></pre>
 <pre class="programlisting">
-<code class="language-dsssl">(element p
-  (make paragraph
-    space-after: 6pt
+<code class="language-dsssl">(<span class="k">element</span> p
+  (<span class="k">make</span> paragraph
+    <span class="a">space-after:</span> <span class="n">6pt</span>
     (process-children)))
 
-(element code
-  (make paragraph
-    font-family-name: "Courier"
-    lines: 'asis
-    space-after: 6pt
+(<span class="k">element</span> code
+  (<span class="k">make</span> paragraph
+    <span class="a">font-family-name:</span> <span class="s">"Courier"</span>
+    <span class="a">lines:</span> 'asis
+    <span class="a">space-after:</span> <span class="n">6pt</span>
     (process-children)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t pdf -o verbatim.pdf -d verbatim.dsl xml.dcl signals.xml</kbd></pre>
@@ -752,11 +752,11 @@ $ <kbd class="userinput">dazzle -t pdf -o verbatim.pdf -d verbatim.dsl xml.dcl s
       <code class="literal">lines: 'asis</code>: every line end of the text ends a
       line, and spaces are kept as they are. A line that is too long for
       the measure runs out over the margin; with
-      <code class="literal">lines: 'asis-wrap</code> it is broken there as
+      <code class="literal">lines: 'asis<span class="nb">-w</span>rap</code> it is broken there as
       well, and <a class="xref" href="paragraphs.html#paragraphs-asis-wrap">Section 17.7</a> shows how a
       reader is told that it was.</p>
 <p class="para">The characteristic that the standard has for the white space
-      itself is <span id="paragraphs-whitespace-indexterm-5" class="indexterm"></span><code class="literal">input-whitespace-treatment:</code>, with the
+      itself is <span id="paragraphs-whitespace-indexterm-5" class="indexterm"></span><code class="literal">input-<wbr>whitespace-<wbr>treatment:</code>, with the
       values <code class="literal">'preserve</code>, <code class="literal">'collapse</code>
       and <code class="literal">'ignore</code>. This backend parts from the
       standard here, and it is as well to know exactly how:</p>
@@ -775,7 +775,7 @@ $ <kbd class="userinput">dazzle -t pdf -o verbatim.pdf -d verbatim.dsl xml.dcl s
           <code class="literal">'collapse</code>.</p>
 </li>
 <li class="listitem"><p class="para">With <code class="literal">lines: 'asis</code> or
-          <code class="literal">'asis-wrap</code> white space is kept whatever the
+          <code class="literal">'asis<span class="nb">-w</span>rap</code> white space is kept whatever the
           treatment says.</p>
 </li>
 </ul>
@@ -806,31 +806,31 @@ $ <kbd class="userinput">dazzle -t pdf -o verbatim.pdf -d verbatim.dsl xml.dcl s
       a fault that running text has not: nobody can tell a line of the
       document from the second half of one. The standard has two
       characteristics for that, and the PDF backend acts on both.
-      <span id="paragraphs-asis-wrap-indexterm-4" class="indexterm"></span><code class="literal">asis-wrap-indent:</code> is a length: a line that goes
+      <span id="paragraphs-asis-wrap-indexterm-4" class="indexterm"></span><code class="literal">asis<span class="nb">-w</span>rap-<wbr>indent:</code> is a length: a line that goes
       on begins that far in from the start indent.
-      <span id="paragraphs-asis-wrap-indexterm-5" class="indexterm"></span><code class="literal">asis-wrap-char:</code> is a character, or
+      <span id="paragraphs-asis-wrap-indexterm-5" class="indexterm"></span><code class="literal">asis<span class="nb">-w</span>rap<span class="nb">-c</span>har:</code> is a character, or
       <code class="literal">#f</code> for none: it is set at the end of a line
       that was broken, and the line is broken early enough to leave room
       for it. A line that ends where the document ends it has neither.
       The notes <code class="filename">commands.xml</code> have three commands,
       two of them longer than the page is wide:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;notes&#62;
-&#60;p&#62;The tide tables are fetched once a year:&#60;/p&#62;
-&#60;listing&#62;fetch --quiet --year 1997 --port Westhaven --output tides.txt https://tides.example/tables
+<code class="language-xml">&#60;<span class="t">notes</span>&#62;
+&#60;<span class="t">p</span>&#62;The tide tables are fetched once a year:&#60;/<span class="t">p</span>&#62;
+&#60;<span class="t">listing</span>&#62;fetch --quiet --year 1997 --port Westhaven --output tides.txt https://tides.example/tables
 sort tides.txt
-print --columns 2 --title Westhaven --paper A5 tides.txt&#60;/listing&#62;
-&#60;/notes&#62;</code></pre>
+print --columns 2 --title Westhaven --paper A5 tides.txt&#60;/<span class="t">listing</span>&#62;
+&#60;/<span class="t">notes</span>&#62;</code></pre>
 <p class="para">and <code class="filename">wraps.dsl</code> sets them so:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define plain #f)
+<code class="language-dsssl">(<span class="k">define</span> plain <span class="n">#f</span>)
 
-(element listing
-  (make paragraph
-    font-family-name: "Courier"
-    lines: 'asis-wrap
-    asis-wrap-indent: (if plain 0pt 12pt)
-    asis-wrap-char: (if plain #f #\+)
+(<span class="k">element</span> listing
+  (<span class="k">make</span> paragraph
+    <span class="a">font-family-name:</span> <span class="s">"Courier"</span>
+    <span class="a">lines:</span> 'asis-wrap
+    <span class="a">asis-wrap-indent:</span> (<span class="k">if</span> plain <span class="n">0pt</span> <span class="n">12pt</span>)
+    <span class="a">asis-wrap-char:</span> (<span class="k">if</span> plain <span class="n">#f</span> <span class="n">#\+</span>)
     (process-children)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o wraps.json -d wraps.dsl xml.dcl commands.xml &#38;&#38; sh lines.sh wraps.json</kbd>
@@ -846,7 +846,7 @@ page
       plus sign, and the second and third begin 12 points in, at 40.
       The second command is a line of the document and of the page,
       and has nothing at its end; the third is two lines again. With
-      <code class="option">-V plain</code> the stylesheet asks for no indent and
+      <code class="option"><span class="nb">-V p</span>lain</code> the stylesheet asks for no indent and
       no character, and the same six lines tell nothing of where a
       command begins:</p>
 <pre class="screen">
@@ -862,17 +862,17 @@ page
 <p class="para">Here the lines end at the same words in both runs; a line
       that needs the room for its sign may end a word earlier than it
       would without one. The sign is not part of the document. In a
-      page description with <code class="option">--origins</code> it is a run that
+      page description with <code class="option"><span class="nb">--o</span>rigins</code> it is a run that
       names no element, like any text a stylesheet writes
       (<a class="xref" href="page-description.html#page-description-lines">Section 24.3.1</a>). A reader of such a
       listing has to be told what the sign means; this book uses one,
       and says so where it first appears
       (<a class="xref" href="first-run.html#first-run-setup">Section 1.2</a>).</p>
 <p class="para">The third value of the kind,
-      <code class="literal">lines: 'asis-truncate</code>, which the standard has
+      <code class="literal">lines: 'asis<span class="nb">-t</span>runcate</code>, which the standard has
       for a line that is cut off where the measure ends, is set as
       <code class="literal">'asis</code>: the line runs over the margin, and
-      <span id="paragraphs-asis-wrap-indexterm-6" class="indexterm"></span><code class="literal">asis-truncate-char:</code> is not drawn.</p>
+      <span id="paragraphs-asis-wrap-indexterm-6" class="indexterm"></span><code class="literal">asis<span class="nb">-t</span>runcate<span class="nb">-c</span>har:</code> is not drawn.</p>
 </section>
 <section id="paragraphs-hyphenation" class="section">
 <h2 class="title"><span class="label">17.8. </span>Hyphenation</h2>
@@ -897,8 +897,8 @@ page
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="paragraphs-hyphenation-indexterm-6" class="indexterm"></span><code class="literal">hyphenation-remain-char-count:</code>,
-          <span id="paragraphs-hyphenation-indexterm-7" class="indexterm"></span><code class="literal">hyphenation-push-char-count:</code></dt>
+<dt class="term"><span id="paragraphs-hyphenation-indexterm-6" class="indexterm"></span><code class="literal">hyphenation-<wbr>remain-<wbr>char-<wbr>count:</code>,
+          <span id="paragraphs-hyphenation-indexterm-7" class="indexterm"></span><code class="literal">hyphenation-<wbr>push-<wbr>char-<wbr>count:</code></dt>
 <dd class="listitem"><p class="para">the fewest letters that stay before the hyphen, and the
             fewest that go to the next line; 2 each where nothing is
             said.</p>
@@ -910,14 +910,14 @@ page
       about that language, and the engine carries none of it. It reads
       <dfn class="firstterm">hyphenation patterns</dfn><span id="paragraphs-hyphenation-indexterm-8" class="indexterm"></span> from files, in the
       directories that the environment variable
-      <span id="paragraphs-hyphenation-indexterm-9" class="indexterm"></span><code class="literal">DAZZLE_HYPHENATION</code> names, several separated by
+      <span id="paragraphs-hyphenation-indexterm-9" class="indexterm"></span><code class="literal">DAZZLE_<wbr>HYPHENATION</code> names, several separated by
       colons. For the language <code class="literal">'EN</code> and the country
       <code class="literal">'US</code> it looks for
-      <code class="filename">hyph-en-us.pat.txt</code> and, if there is no such
-      file, for <code class="filename">hyph-en.pat.txt</code>; the names are in
+      <code class="filename">hyph<span class="nb">-e</span>n-<wbr>us<wbr>.pat.txt</code> and, if there is no such
+      file, for <code class="filename">hyph<span class="nb">-e</span>n<wbr>.pat.txt</code>; the names are in
       lower case. A file has a pattern a line, in UTF-8, in the form
       in which TeX has its patterns and in which the text files of its
-      <code class="literal">hyph-utf8</code> collection are written: letters,
+      <code class="literal">hyph<span class="nb">-u</span>tf8</code> collection are written: letters,
       with a digit between two of them where that place is rated (an
       odd digit allows a division, an even one forbids it, the higher
       digit wins), and a dot for the beginning or the end of a word. A
@@ -932,42 +932,42 @@ page
       patterns, for the words of one sentence, under the name
       <code class="literal">zz</code>, and one word that is an exception:</p>
 <pre class="programlisting">
-<code>% A handful of patterns for the words of narrow.xml. They are the
-% patterns of no language; that is why the language is called zz.
-1bour
-1house
-1wa
-1ter
-1mas
-1side</code></pre>
+<code class="language-tex"><span class="c">% A handful of patterns for the words of narrow.xml. They are the</span>
+<span class="c">% patterns of no language; that is why the language is called zz.</span>
+<span class="n">1bour</span>
+<span class="n">1house</span>
+<span class="n">1wa</span>
+<span class="n">1ter</span>
+<span class="n">1mas</span>
+<span class="n">1side</span></code></pre>
 <pre class="programlisting">
-<code>% Words parted otherwise than the patterns part them.
+<code class="language-tex"><span class="c">% Words parted otherwise than the patterns part them.</span>
 break-water</code></pre>
 <p class="para">The stylesheet <code class="filename">parted.dsl</code> sets the
       sentence of <code class="filename">narrow.xml</code> four times in a
       measure of 40 mm, each time under a heading that says how:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (column heading language least)
-  (make display-group
-    space-after: 8pt
-    (make paragraph
-      font-weight: 'bold
-      keep-with-next?: #t
+<code class="language-dsssl">(<span class="k">define</span> (column heading language least)
+  (<span class="k">make</span> display-group
+    <span class="a">space-after:</span> <span class="n">8pt</span>
+    (<span class="k">make</span> paragraph
+      <span class="a">font-weight:</span> 'bold
+      <span class="a">keep-with-next?:</span> <span class="n">#t</span>
       (literal heading))
-    (make paragraph
-      quadding: 'justify
-      hyphenate?: (if language #t #f)
-      language: language
-      hyphenation-remain-char-count: least
-      hyphenation-push-char-count: least
+    (<span class="k">make</span> paragraph
+      <span class="a">quadding:</span> 'justify
+      <span class="a">hyphenate?:</span> (<span class="k">if</span> language <span class="n">#t</span> <span class="n">#f</span>)
+      <span class="a">language:</span> language
+      <span class="a">hyphenation-remain-char-count:</span> least
+      <span class="a">hyphenation-push-char-count:</span> least
       (process-children))))
 
-(element p
+(<span class="k">element</span> p
   (sosofo-append
-    (column "Whole words" #f 2)
-    (column "The patterns of ZZ" 'ZZ 2)
-    (column "Five letters at least" 'ZZ 5)
-    (column "A language without patterns" 'YY 2)))</code></pre>
+    (column <span class="s">"Whole words"</span> <span class="n">#f</span> <span class="n">2</span>)
+    (column <span class="s">"The patterns of ZZ"</span> 'ZZ <span class="n">2</span>)
+    (column <span class="s">"Five letters at least"</span> 'ZZ <span class="n">5</span>)
+    (column <span class="s">"A language without patterns"</span> 'YY <span class="n">2</span>)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">DAZZLE_HYPHENATION=patterns DAZZLE_FONTS= dazzle -t canvas -o parted.json -d parted.dsl xml.dcl narrow.xml &#38;&#38; sh lines.sh parted.json</kbd>
 page
@@ -1050,25 +1050,25 @@ status 0
       the standard's, so a stylesheet declares each before it uses
       it, with the value it has where nothing is said:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(declare-characteristic break-after-chars
-  "UNREGISTERED::Dazzle//Characteristic::break-after-chars" "")
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> break-after-chars
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::break-after-chars"</span> <span class="s">""</span>)
 
-(declare-characteristic break-before-chars
-  "UNREGISTERED::Dazzle//Characteristic::break-before-chars" "")
+(<span class="k">declare-characteristic</span> break-before-chars
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::break-before-chars"</span> <span class="s">""</span>)
 
-(declare-characteristic word-wrap-char
-  "UNREGISTERED::Dazzle//Characteristic::word-wrap-char" #f)</code></pre>
+(<span class="k">declare-characteristic</span> word-wrap-char
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::word-wrap-char"</span> <span class="n">#f</span>)</code></pre>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
-<dt class="term"><span id="paragraphs-names-indexterm-2" class="indexterm"></span><code class="literal">break-after-chars:</code></dt>
+<dt class="term"><span id="paragraphs-names-indexterm-2" class="indexterm"></span><code class="literal">break-<wbr>after-<wbr>chars:</code></dt>
 <dd class="listitem"><p class="para">a string: the characters behind which a line may end
             inside a word. The character stays on the upper line, and
             nothing is put in.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="paragraphs-names-indexterm-3" class="indexterm"></span><code class="literal">break-before-chars:</code></dt>
+<dt class="term"><span id="paragraphs-names-indexterm-3" class="indexterm"></span><code class="literal">break-<wbr>before-<wbr>chars:</code></dt>
 <dd class="listitem"><p class="para">a string: the characters before which a line may
             end. They are those that would be read as something else
             at the end of a line, above all the point, which there
@@ -1076,7 +1076,7 @@ status 0
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="paragraphs-names-indexterm-4" class="indexterm"></span><code class="literal">word-wrap-char:</code></dt>
+<dt class="term"><span id="paragraphs-names-indexterm-4" class="indexterm"></span><code class="literal">word<span class="nb">-w</span>rap<span class="nb">-c</span>har:</code></dt>
 <dd class="listitem"><p class="para">a character, or <code class="literal">#f</code> for none: it is
             set at the end of a line that ends inside a word, at no
             space, no hyphen and no place of the other two, so that
@@ -1092,47 +1092,47 @@ status 0
       of day. The notice <code class="filename">names.xml</code> is one
       paragraph with seven names in it:</p>
 <pre class="programlisting">
-<code class="language-xml">  &#60;p&#62;The tables lie in
-    &#60;name&#62;/var/harbour/westhaven-tides-1997.txt&#60;/name&#62; and are printed
-    by &#60;name&#62;tide_table_printer&#60;/name&#62;, version &#60;name&#62;0.2.38&#60;/name&#62;,
-    which takes &#60;name&#62;--high-water-only&#60;/name&#62; and &#60;name&#62;-q&#60;/name&#62;. The
-    keeper's own program is &#60;name&#62;lighthousekeepersalmanack&#60;/name&#62;,
-    and it asks &#60;name&#62;is_harbourmasteronduty&#60;/name&#62; first.&#60;/p&#62;</code></pre>
+<code class="language-xml">  &#60;<span class="t">p</span>&#62;The tables lie in
+    &#60;<span class="t">name</span>&#62;/var/harbour/westhaven-tides-1997.txt&#60;/<span class="t">name</span>&#62; and are printed
+    by &#60;<span class="t">name</span>&#62;tide_table_printer&#60;/<span class="t">name</span>&#62;, version &#60;<span class="t">name</span>&#62;0.2.38&#60;/<span class="t">name</span>&#62;,
+    which takes &#60;<span class="t">name</span>&#62;--high-water-only&#60;/<span class="t">name</span>&#62; and &#60;<span class="t">name</span>&#62;-q&#60;/<span class="t">name</span>&#62;. The
+    keeper's own program is &#60;<span class="t">name</span>&#62;lighthousekeepersalmanack&#60;/<span class="t">name</span>&#62;,
+    and it asks &#60;<span class="t">name</span>&#62;is_harbourmasteronduty&#60;/<span class="t">name</span>&#62; first.&#60;/<span class="t">p</span>&#62;</code></pre>
 <p class="para">The stylesheet <code class="filename">names.dsl</code> sets the
       paragraph three times in a measure of 40 mm, and a mode decides
       each time what is said of a name: nothing; the two strings;
       and the two strings with five letters asked for on either side
       of a place, and a sign:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (typewriter behind before least sign)
-  (make sequence
-    font-family-name: "Courier"
-    break-after-chars: behind
-    break-before-chars: before
-    hyphenation-remain-char-count: least
-    hyphenation-push-char-count: least
-    word-wrap-char: sign
+<code class="language-dsssl">(<span class="k">define</span> (typewriter behind before least sign)
+  (<span class="k">make</span> sequence
+    <span class="a">font-family-name:</span> <span class="s">"Courier"</span>
+    <span class="a">break-after-chars:</span> behind
+    <span class="a">break-before-chars:</span> before
+    <span class="a">hyphenation-remain-char-count:</span> least
+    <span class="a">hyphenation-push-char-count:</span> least
+    <span class="a">word-wrap-char:</span> sign
     (process-children)))
 
-(element p
+(<span class="k">element</span> p
   (sosofo-append
-    (setting "Nothing said"
+    (setting <span class="s">"Nothing said"</span>
              (process-children))
-    (setting "The places of a name"
-             (with-mode places (process-children)))
-    (setting "Five letters, and a sign"
-             (with-mode signed (process-children)))))
+    (setting <span class="s">"The places of a name"</span>
+             (<span class="k">with-mode</span> places (process-children)))
+    (setting <span class="s">"Five letters, and a sign"</span>
+             (<span class="k">with-mode</span> signed (process-children)))))
 
-(element name
-  (typewriter "" "" 2 #f))
+(<span class="k">element</span> name
+  (typewriter <span class="s">""</span> <span class="s">""</span> <span class="n">2</span> <span class="n">#f</span>))
 
-(mode places
-  (element name
-    (typewriter "-_/:" "." 2 #f)))
+(<span class="k">mode</span> places
+  (<span class="k">element</span> name
+    (typewriter <span class="s">"-_/:"</span> <span class="s">"."</span> <span class="n">2</span> <span class="n">#f</span>)))
 
-(mode signed
-  (element name
-    (typewriter "-_/:" "." 5 #\+)))</code></pre>
+(<span class="k">mode</span> signed
+  (<span class="k">element</span> name
+    (typewriter <span class="s">"-_/:"</span> <span class="s">"."</span> <span class="n">5</span> <span class="n">#\+</span>)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o names.json -d names.dsl xml.dcl names.xml &#38;&#38; sh lines.sh names.json</kbd>
 page
@@ -1188,7 +1188,7 @@ page
       (The filter prints the pieces of a line with spaces between
       them, and a piece ends where the face changes or where the
       line could have ended. The hyphens of
-      <code class="literal">westhaven-tides</code> and of the option are such
+      <code class="literal">westhaven-<wbr>tides</code> and of the option are such
       places with nothing said: a line may end behind a hyphen that
       stands between two letters,
       <a class="xref" href="paragraphs.html#paragraphs-whitespace">Section 17.6</a>, and the seventh line
@@ -1208,7 +1208,7 @@ page
           character of a run is another than the one before it, it
           begins what follows, and the place is before it: with the
           point among the characters,
-          <code class="literal">/usr/local/.config</code> is divided behind
+          <code class="literal"><span class="nb">/u</span>sr<span class="nb">/l</span>ocal/<wbr>.config</code> is divided behind
           the slash, and the point goes down with
           <code class="literal">config</code>. Characters of both strings make
           one run, with its place before the first of those a line
@@ -1217,8 +1217,8 @@ page
 </li>
 <li class="listitem"><p class="para">A run has its place only between a letter or digit
           before it and one behind it. So
-          <code class="literal">--high-water-only</code> is not left as its two
-          hyphens at the end of a line, and <code class="literal">-q</code> is
+          <code class="literal"><span class="nb">--h</span>igh<span class="nb">-w</span>ater<span class="nb">-o</span>nly</code> is not left as its two
+          hyphens at the end of a line, and <code class="literal"><span class="nb">-q</span></code> is
           whole.</p>
 </li>
 <li class="listitem"><p class="para">A place is not between two digits. The version
@@ -1230,14 +1230,14 @@ page
           text that has either string it may do so only where the
           hyphen is one of the characters named, and where the other
           rules allow a place: a stylesheet that names
-          <code class="literal">"_/:"</code> keeps the option on one
+          <code class="literal">"_<span class="nb">/:</span>"</code> keeps the option on one
           line.</p>
 </li>
 <li class="listitem"><p class="para">A place asks for letters or digits of the word on both
           sides of it: as many before it as
-          <code class="literal">hyphenation-remain-char-count:</code> says, and
+          <code class="literal">hyphenation-<wbr>remain-<wbr>char-<wbr>count:</code> says, and
           as many behind it as
-          <code class="literal">hyphenation-push-char-count:</code>
+          <code class="literal">hyphenation-<wbr>push-<wbr>char-<wbr>count:</code>
           (<a class="xref" href="paragraphs.html#paragraphs-hyphenation">Section 17.8</a>), two each where
           nothing is said, which keeps <span class="quote">“e.g.”</span> whole. A
           place that has fewer on one side is not lost. It is a
@@ -1249,13 +1249,13 @@ page
 <p class="para"><span id="paragraphs-names-indexterm-6" class="indexterm"></span>The third setting asks for five on either side, as a
       stylesheet does that wants a short name to stay whole. Six
       places now have too few letters on one side: behind
-      <code class="literal">/var/</code>, <code class="literal">tide_</code>,
-      <code class="literal">--high-</code>, <code class="literal">water-</code> and
+      <code class="literal"><span class="nb">/v</span>ar/</code>, <code class="literal">tide_</code>,
+      <code class="literal"><span class="nb">--h</span>igh-</code>, <code class="literal">water-</code> and
       <code class="literal">is_</code>, and before <code class="literal">.txt</code>.
       The pieces still show them. No line
       ends at a place of last resort while the name has room in the
       next line, so the first line does not take
-      <code class="literal">/var/</code> any more, and the option, which the
+      <code class="literal"><span class="nb">/v</span>ar/</code> any more, and the option, which the
       second setting divided, goes down whole and leaves
       <span class="quote">“takes”</span> alone in its line. But a line that would
       otherwise end inside the word by force ends at such a place,
@@ -1279,14 +1279,14 @@ page
       is a word parted where the line ends. The keeper's program has
       no place at all, and in the third setting its line says what
       happened: it ends with the plus sign, which the stylesheet
-      gave as <code class="literal">word-wrap-char:</code>, and holds one
+      gave as <code class="literal">word<span class="nb">-w</span>rap<span class="nb">-c</span>har:</code>, and holds one
       letter less than before, because room is left for the sign.
       The sign is set in the face of the word it ends. It is the
       text's characteristic and may be said for the names alone, as
       here, or for a whole paragraph. Like the sign of a broken
       listing (<a class="xref" href="paragraphs.html#paragraphs-asis-wrap">Section 17.7</a>) it is no
       character of the document, and a page description with
-      <code class="option">--origins</code> has it as a run that names no
+      <code class="option"><span class="nb">--o</span>rigins</code> has it as a run that names no
       element. A sign for names should be one that no name
       contains; the plus sign of this example is easy to read in a
       listing of lines and would be a poor choice for a book about
@@ -1295,8 +1295,8 @@ page
       (<a class="xref" href="appendix-building.html#appendix-building-book">Section D.8.3</a>).</p>
 <p class="para">The standard has a way of its own to say where a line may
       end, the characteristics
-      <code class="literal">break-before-priority:</code> and
-      <code class="literal">break-after-priority:</code>. They are said of one
+      <code class="literal">break-<wbr>before-<wbr>priority:</code> and
+      <code class="literal">break-<wbr>after-<wbr>priority:</code>. They are said of one
       inlined flow object at a time, of a single
       <code class="literal">character</code> for instance, and are not
       inherited, so that a stylesheet would have to make every
@@ -1305,9 +1305,9 @@ page
       them and breaks no line by them.</p>
 <p class="para">What is not done: a line kept as it is knows none of these
       places. A listing set with
-      <code class="literal">lines: 'asis-wrap</code> is broken at its spaces
+      <code class="literal">lines: 'asis<span class="nb">-w</span>rap</code> is broken at its spaces
       and where the line ends, and where it has an
-      <code class="literal">asis-wrap-char:</code> that sign stands at the end
+      <code class="literal">asis<span class="nb">-w</span>rap<span class="nb">-c</span>har:</code> that sign stands at the end
       of every line that was broken, wherever the break fell. There
       is no place between two letters, so an identifier written
       <code class="literal">likeThisOne</code> is not divided before its
@@ -1320,69 +1320,69 @@ page
 <h2 class="title"><span class="label">17.10. </span>What stands in a line</h2>
 <p class="para"><span id="paragraphs-inline-indexterm-1" class="indexterm"></span>A line holds characters, and it holds other inlined flow
       objects among them. The document
-      <code class="filename">price-list.xml</code> is a fishmonger's list:</p>
+      <code class="filename">price-<wbr>list.xml</code> is a fishmonger's list:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;list&#62;
-  &#60;title&#62;From the Boats Today&#60;/title&#62;
-  &#60;entry&#62;&#60;name&#62;Herring&#60;/name&#62;&#60;price&#62;4.00&#60;/price&#62;&#60;/entry&#62;
-  &#60;entry state="new"&#62;&#60;name&#62;Mackerel&#60;/name&#62;&#60;price&#62;6.50&#60;/price&#62;&#60;/entry&#62;
-  &#60;entry state="gone"&#62;&#60;name&#62;Plaice&#60;/name&#62;&#60;price&#62;9.00&#60;/price&#62;&#60;/entry&#62;
-  &#60;entry&#62;&#60;name&#62;Cod&#60;/name&#62;&#60;price&#62;11.00&#60;/price&#62;&#60;/entry&#62;
-  &#60;remark&#62;Prices for a kilogram&#60;sup&#62;1&#60;/sup&#62;, kept on clean
-    H&#60;sub&#62;2&#60;/sub&#62;O ice.&#60;/remark&#62;
-&#60;/list&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">list</span>&#62;
+  &#60;<span class="t">title</span>&#62;From the Boats Today&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">entry</span>&#62;&#60;<span class="t">name</span>&#62;Herring&#60;/<span class="t">name</span>&#62;&#60;<span class="t">price</span>&#62;4.00&#60;/<span class="t">price</span>&#62;&#60;/<span class="t">entry</span>&#62;
+  &#60;<span class="t">entry</span> <span class="a">state</span>=<span class="s">"new"</span>&#62;&#60;<span class="t">name</span>&#62;Mackerel&#60;/<span class="t">name</span>&#62;&#60;<span class="t">price</span>&#62;6.50&#60;/<span class="t">price</span>&#62;&#60;/<span class="t">entry</span>&#62;
+  &#60;<span class="t">entry</span> <span class="a">state</span>=<span class="s">"gone"</span>&#62;&#60;<span class="t">name</span>&#62;Plaice&#60;/<span class="t">name</span>&#62;&#60;<span class="t">price</span>&#62;9.00&#60;/<span class="t">price</span>&#62;&#60;/<span class="t">entry</span>&#62;
+  &#60;<span class="t">entry</span>&#62;&#60;<span class="t">name</span>&#62;Cod&#60;/<span class="t">name</span>&#62;&#60;<span class="t">price</span>&#62;11.00&#60;/<span class="t">price</span>&#62;&#60;/<span class="t">entry</span>&#62;
+  &#60;<span class="t">remark</span>&#62;Prices for a kilogram&#60;<span class="t">sup</span>&#62;1&#60;/<span class="t">sup</span>&#62;, kept on clean
+    H&#60;<span class="t">sub</span>&#62;2&#60;/<span class="t">sub</span>&#62;O ice.&#60;/<span class="t">remark</span>&#62;
+&#60;/<span class="t">list</span>&#62;</code></pre>
 <p class="para">The stylesheet <code class="filename">inline.dsl</code> sets it with
       most of what there is. First a displayed flow object that is no
       text at all, a <code class="literal">rule</code> under the title:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element title
+<code class="language-dsssl">(<span class="k">element</span> title
   (sosofo-append
-    (make paragraph
-      font-size: 14pt
-      line-spacing: 18pt
-      font-weight: 'bold
+    (<span class="k">make</span> paragraph
+      <span class="a">font-size:</span> <span class="n">14pt</span>
+      <span class="a">line-spacing:</span> <span class="n">18pt</span>
+      <span class="a">font-weight:</span> 'bold
       (process-children))
-    (make rule
-      orientation: 'horizontal
-      line-thickness: 1pt
-      space-before: 2pt
-      space-after: 6pt)))</code></pre>
+    (<span class="k">make</span> rule
+      <span class="a">orientation:</span> 'horizontal
+      <span class="a">line-thickness:</span> <span class="n">1pt</span>
+      <span class="a">space-before:</span> <span class="n">2pt</span>
+      <span class="a">space-after:</span> <span class="n">6pt</span>)))</code></pre>
 <p class="para">A rule with <code class="literal">orientation: 'horizontal</code> is a line
       across the measure, or of a <code class="literal">length:</code> if it has
-      one, with a <code class="literal">line-thickness:</code> and space before and
+      one, with a <code class="literal">line<span class="nb">-t</span>hickness:</code> and space before and
       after like a paragraph. (The same class with
       <code class="literal">orientation: 'escapement</code> and a length is a line
       within a line of text, along the baseline.)</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element entry
-  (make paragraph
-    (make line-field
-      field-width: 8mm
-      field-align: 'end
-      (literal (number-&#62;string (child-number)) ". "))
+<code class="language-dsssl">(<span class="k">element</span> entry
+  (<span class="k">make</span> paragraph
+    (<span class="k">make</span> line-field
+      <span class="a">field-width:</span> <span class="n">8mm</span>
+      <span class="a">field-align:</span> 'end
+      (literal (number-&#62;string (child-number)) <span class="s">". "</span>))
     (process-children)))
 
-(element name
-  (case (attribute-string "state" (parent))
-    (("new")  (make score type: 'after (process-children)))
-    (("gone") (make score type: 'through (process-children)))
-    (else     (process-children))))
+(<span class="k">element</span> name
+  (<span class="k">case</span> (attribute-string <span class="s">"state"</span> (parent))
+    ((<span class="s">"new"</span>)  (<span class="k">make</span> score <span class="a">type:</span> 'after (process-children)))
+    ((<span class="s">"gone"</span>) (<span class="k">make</span> score <span class="a">type:</span> 'through (process-children)))
+    (<span class="k">else</span>     (process-children))))
 
-(element price
+(<span class="k">element</span> price
   (sosofo-append
-    (make leader (literal " ."))
-    (make line-field
-      field-width: 14mm
-      field-align: 'end
+    (<span class="k">make</span> leader (literal <span class="s">" ."</span>))
+    (<span class="k">make</span> line-field
+      <span class="a">field-width:</span> <span class="n">14mm</span>
+      <span class="a">field-align:</span> 'end
       (process-children))))</code></pre>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
-<dt class="term"><span id="paragraphs-inline-indexterm-2" class="indexterm"></span><code class="literal">line-field</code></dt>
+<dt class="term"><span id="paragraphs-inline-indexterm-2" class="indexterm"></span><code class="literal">line<span class="nb">-f</span>ield</code></dt>
 <dd class="listitem"><p class="para">is a stretch of a line with a width of its own,
-            <code class="literal">field-width:</code>, in which its content is set
+            <code class="literal">field-<wbr>width:</code>, in which its content is set
             at the start, at the end or in the middle
-            (<code class="literal">field-align:</code>). Fields of the same width in
+            (<code class="literal">field-<wbr>align:</code>). Fields of the same width in
             successive lines make columns. Content that is wider than its
             field is not cut off; the field grows.</p>
 </dd>
@@ -1401,39 +1401,39 @@ page
             <code class="literal">'through</code>, above it with
             <code class="literal">'before</code>, or, with a length in place of the
             symbol, that far below the baseline.
-            <code class="literal">score-spaces?: #f</code> leaves the spaces
+            <code class="literal">score-<wbr>spaces?: #f</code> leaves the spaces
             between the words out.</p>
 </dd>
 </div>
 </dl>
 </div>
 <pre class="programlisting">
-<code class="language-dsssl">(define pale
+<code class="language-dsssl">(<span class="k">define</span> pale
   (color (color-space
-           "ISO/IEC 10179:1996//Color-Space Family::Device RGB")
-         0.9 0.9 0.8))
+           <span class="s">"ISO/IEC 10179:1996//Color-Space Family::Device RGB"</span>)
+         <span class="n">0.9</span> <span class="n">0.9</span> <span class="n">0.8</span>))
 
-(element remark
-  (make paragraph
-    space-before: 10pt
-    background-color: pale
+(<span class="k">element</span> remark
+  (<span class="k">make</span> paragraph
+    <span class="a">space-before:</span> <span class="n">10pt</span>
+    <span class="a">background-color:</span> pale
     (process-children)))
 
-(element sup
-  (make sequence
-    font-size: (* 0.7 (inherited-font-size))
-    position-point-shift: 3pt
+(<span class="k">element</span> sup
+  (<span class="k">make</span> sequence
+    <span class="a">font-size:</span> (* <span class="n">0.7</span> (inherited-font-size))
+    <span class="a">position-point-shift:</span> <span class="n">3pt</span>
     (process-children)))
 
-(element sub
-  (make sequence
-    font-size: (* 0.7 (inherited-font-size))
-    position-point-shift: -2pt
+(<span class="k">element</span> sub
+  (<span class="k">make</span> sequence
+    <span class="a">font-size:</span> (* <span class="n">0.7</span> (inherited-font-size))
+    <span class="a">position-point-shift:</span> <span class="n">-2pt</span>
     (process-children)))</code></pre>
-<p class="para"><span id="paragraphs-inline-indexterm-5" class="indexterm"></span><code class="literal">position-point-shift:</code> moves text up from the
+<p class="para"><span id="paragraphs-inline-indexterm-5" class="indexterm"></span><code class="literal">position-<wbr>point-<wbr>shift:</code> moves text up from the
       baseline by a length, or down by a negative one; with a smaller font
       it makes superscripts and subscripts.
-      <span id="paragraphs-inline-indexterm-6" class="indexterm"></span><code class="literal">background-color:</code> on a paragraph lays a colour
+      <span id="paragraphs-inline-indexterm-6" class="indexterm"></span><code class="literal">background-<wbr>color:</code> on a paragraph lays a colour
       behind its lines.</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t pdf -o inline.pdf -d inline.dsl xml.dcl price-list.xml</kbd></pre>
@@ -1457,24 +1457,24 @@ $ <kbd class="userinput">dazzle -t pdf -o inline.pdf -d inline.dsl xml.dcl price
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
-<dt class="term"><span id="paragraphs-boxes-indexterm-4" class="indexterm"></span><code class="literal">box-type:</code></dt>
+<dt class="term"><span id="paragraphs-boxes-indexterm-4" class="indexterm"></span><code class="literal">box<span class="nb">-t</span>ype:</code></dt>
 <dd class="listitem"><p class="para"><span id="paragraphs-boxes-indexterm-5" class="indexterm"></span><span id="paragraphs-boxes-indexterm-6" class="indexterm"></span><code class="literal">'border</code> for a frame,
             <code class="literal">'background</code> for a ground,
             <code class="literal">'both</code> for both. The frame is drawn in
-            the <code class="literal">line-thickness:</code> and the
+            the <code class="literal">line<span class="nb">-t</span>hickness:</code> and the
             <code class="literal">color:</code> of the box, the ground in its
-            <code class="literal">background-color:</code>.</p>
+            <code class="literal">background-<wbr>color:</code>.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="literal">start-indent:</code>,
-          <code class="literal">end-indent:</code></dt>
+<dt class="term"><code class="literal">start-<wbr>indent:</code>,
+          <code class="literal">end<span class="nb">-i</span>ndent:</code></dt>
 <dd class="listitem"><p class="para">where the frame stands: it runs from the start indent
             of the box to its end indent.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="paragraphs-boxes-indexterm-7" class="indexterm"></span><code class="literal">box-open-end?:</code></dt>
+<dt class="term"><span id="paragraphs-boxes-indexterm-7" class="indexterm"></span><code class="literal">box<span class="nb">-o</span>pen<span class="nb">-e</span>nd?:</code></dt>
 <dd class="listitem"><p class="para">with <code class="literal">#t</code>, a frame that is cut by the
             end of a page is left open there and at the top of the
             next page.</p>
@@ -1489,28 +1489,28 @@ $ <kbd class="userinput">dazzle -t pdf -o inline.pdf -d inline.dsl xml.dcl price
       piece in a box, the title in a frame, the entries on a ground,
       the remark with both:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (framed type sosofo)
-  (make box
-    display?: #t
-    box-type: type
-    line-thickness: 1pt
-    background-color: (if (equal? type 'border) #f pale)
-    space-after: 6pt
+<code class="language-dsssl">(<span class="k">define</span> (framed type sosofo)
+  (<span class="k">make</span> box
+    <span class="a">display?:</span> <span class="n">#t</span>
+    <span class="a">box-type:</span> type
+    <span class="a">line-thickness:</span> <span class="n">1pt</span>
+    <span class="a">background-color:</span> (<span class="k">if</span> (equal? type 'border) <span class="n">#f</span> pale)
+    <span class="a">space-after:</span> <span class="n">6pt</span>
     sosofo))
 
-(define (inside)
-  (make paragraph
-    start-indent: (+ (inherited-start-indent) 4pt)
-    end-indent: (+ (inherited-end-indent) 4pt)
-    space-before: 3pt
-    space-after: 3pt
+(<span class="k">define</span> (inside)
+  (<span class="k">make</span> paragraph
+    <span class="a">start-indent:</span> (+ (inherited-start-indent) <span class="n">4pt</span>)
+    <span class="a">end-indent:</span> (+ (inherited-end-indent) <span class="n">4pt</span>)
+    <span class="a">space-before:</span> <span class="n">3pt</span>
+    <span class="a">space-after:</span> <span class="n">3pt</span>
     (process-children)))
 
-(element title (framed 'border (inside)))
+(<span class="k">element</span> title (framed 'border (inside)))
 
-(element entry (framed 'background (inside)))
+(<span class="k">element</span> entry (framed 'background (inside)))
 
-(element remark (framed 'both (inside)))</code></pre>
+(<span class="k">element</span> remark (framed 'both (inside)))</code></pre>
 <p class="para">The script <code class="filename">ruled.sh</code>, another of the
       examples, prints what a page description draws that is not
       text: a line from where to where, in points from the left and
@@ -1545,14 +1545,14 @@ line 269 49 to 269 67 of 1000</pre>
       the harbour log (<a class="xref" href="paragraphs.html#paragraphs-keeps">Section 17.5</a>) in one box,
       on the pages of five lines:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define open #f)
+<code class="language-dsssl">(<span class="k">define</span> open <span class="n">#f</span>)
 
-(element day
-  (make box
-    display?: #t
-    box-type: 'border
-    box-open-end?: open
-    line-thickness: 1pt
+(<span class="k">element</span> day
+  (<span class="k">make</span> box
+    <span class="a">display?:</span> <span class="n">#t</span>
+    <span class="a">box-type:</span> 'border
+    <span class="a">box-open-end?:</span> open
+    <span class="a">line-thickness:</span> <span class="n">1pt</span>
     (process-children)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o frames.json -d frames.dsl xml.dcl log.xml &#38;&#38; sh ruled.sh frames.json</kbd>
@@ -1583,7 +1583,7 @@ line 198 25 to 198 85 of 1000</pre>
 <p class="para">A box that is not displayed stands in a line, and of that
       one the PDF backend still sets the content alone, without a
       frame. For a few words in a line, a ground is to be had from
-      <code class="literal">background-color:</code> and a line under them from
+      <code class="literal">background-<wbr>color:</code> and a line under them from
       a score.<span id="paragraphs-boxes-indexterm-8" class="indexterm"></span></p>
 </section>
 <section id="paragraphs-more" class="section">
@@ -1591,13 +1591,13 @@ line 198 25 to 198 85 of 1000</pre>
 <p class="para">For documents that are to match pages a word processor set, the
       PDF backend has some characteristics that the standard does not
       have: a space after every character
-      (<code class="literal">letter-spacing</code>), justified lines that may be
-      squeezed as well as stretched (<code class="literal">justify-squeeze</code>
+      (<code class="literal">letter-<wbr>spacing</code>), justified lines that may be
+      squeezed as well as stretched (<code class="literal">justify-<wbr>squeeze</code>
       and its relatives), conditions under which a line may end at a soft
-      hyphen (<code class="literal">hyphenation-zone</code> and others), and line
+      hyphen (<code class="literal">hyphenation<span class="nb">-z</span>one</code> and others), and line
       heights computed from the text of each line
-      (<code class="literal">line-height-factor</code>,
-      <code class="literal">text-line-height</code>). A stylesheet has to declare
+      (<code class="literal">line<span class="nb">-h</span>eight-<wbr>factor</code>,
+      <code class="literal">text<span class="nb">-l</span>ine-<wbr>height</code>). A stylesheet has to declare
       each before it uses it. <a class="xref" href="extensions.html">Chapter 37, “Extensions”</a> lists them with
       their declarations. The three for the names in a text are of
       the same kind (<a class="xref" href="paragraphs.html#paragraphs-names">Section 17.9</a>).</p>
@@ -1627,13 +1627,13 @@ line 198 25 to 198 85 of 1000</pre>
 </section>
 <section id="paragraphs-solutions" class="section">
 <h2 class="title"><span class="label">17.14. </span>Solutions</h2>
-<p class="para">1. From <code class="filename">exercise-1.dsl</code>, with
+<p class="para">1. From <code class="filename">exercise<span class="nb">-1</span>.dsl</code>, with
       <code class="literal">quadding: 'justify</code> on the page sequence:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element p
-  (make paragraph
-    first-line-start-indent: (if (first-sibling?)
-                                 0pt
+<code class="language-dsssl">(<span class="k">element</span> p
+  (<span class="k">make</span> paragraph
+    <span class="a">first-line-start-indent:</span> (<span class="k">if</span> (first-sibling?)
+                                 <span class="n">0pt</span>
                                  (inherited-font-size))
     (process-children)))</code></pre>
 <p class="para">The language has no unit that follows the font, but the size of
@@ -1641,29 +1641,29 @@ line 198 25 to 198 85 of 1000</pre>
       value. In the description the first line of the second paragraph
       begins 10 points right of the margin, and the first line of the
       first paragraph at the margin.</p>
-<p class="para">2. From <code class="filename">exercise-2.dsl</code>:</p>
+<p class="para">2. From <code class="filename">exercise<span class="nb">-2</span>.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (thin-rule)
-  (make rule
-    orientation: 'horizontal
-    line-thickness: 0.5pt))
+<code class="language-dsssl">(<span class="k">define</span> (thin-rule)
+  (<span class="k">make</span> rule
+    <span class="a">orientation:</span> 'horizontal
+    <span class="a">line-thickness:</span> <span class="n">0.5pt</span>))
 
-(element p
-  (if (= (child-number) 2)
-      (make display-group
-        start-indent: 8mm
-        end-indent: 8mm
-        font-size: 9pt
-        line-spacing: 11pt
-        space-before: 8pt
-        space-after: 8pt
+(<span class="k">element</span> p
+  (<span class="k">if</span> (= (child-number) <span class="n">2</span>)
+      (<span class="k">make</span> display-group
+        <span class="a">start-indent:</span> <span class="n">8mm</span>
+        <span class="a">end-indent:</span> <span class="n">8mm</span>
+        <span class="a">font-size:</span> <span class="n">9pt</span>
+        <span class="a">line-spacing:</span> <span class="n">11pt</span>
+        <span class="a">space-before:</span> <span class="n">8pt</span>
+        <span class="a">space-after:</span> <span class="n">8pt</span>
         (thin-rule)
-        (make paragraph
-          space-before: 3pt
-          space-after: 3pt
+        (<span class="k">make</span> paragraph
+          <span class="a">space-before:</span> <span class="n">3pt</span>
+          <span class="a">space-after:</span> <span class="n">3pt</span>
           (process-children))
         (thin-rule))
-      (make paragraph
+      (<span class="k">make</span> paragraph
         (process-children))))</code></pre>
 <p class="para">The indents and the font are set on a group and inherited by the
       paragraph and by the rules, which is why the rules are as wide as
@@ -1675,7 +1675,7 @@ line 198 25 to 198 85 of 1000</pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="flow-objects.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 16. Flow Objects</span></a><a rel="next" class="next" href="pages.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 18. Pages</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="flow-objects.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 16. Flow Objects</span></a><a rel="next" class="next" href="pages.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 18. Pages</span></a></nav>
 </footer>
 </body>
 </html>

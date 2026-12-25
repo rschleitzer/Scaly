@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-docbook.html">Part II. Setting DocBook</a></li><li><span aria-current="page">Chapter 16. A Stylesheet of Your Own</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="parameters.html" title="Chapter 15. The Parameters of the Stylesheets"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-docbook.html" title="Part II. Setting DocBook"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="html.html" title="Chapter 17. The Same Book in HTML"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="parameters.html" title="Chapter 15. The Parameters of the Stylesheets"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-docbook.html" title="Part II. Setting DocBook"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="html.html" title="Chapter 17. The Same Book in HTML"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="adapting" class="chapter">
@@ -63,7 +63,7 @@
     the outfit is written the same way and has a section of its own
     (<a class="xref" href="html.html#html-own">Section 17.7</a>).</p>
 <p class="para">The outputs printed here are what the examples under
-    <code class="filename">book/examples/15-adapting</code> gave when they were
+    <code class="filename">book<span class="nb">/e</span>xamples/<wbr>15-<wbr>adapting</code> gave when they were
     last run, a line that is longer than the page is wide continued in
     the next, further in.</p>
 <section id="adapting-own" class="section">
@@ -72,60 +72,60 @@
       <code class="filename">guide.xml</code> and is the stylesheet of the
       directory (<a class="xref" href="parameters.html#parameters-where">Section 15.2</a>):</p>
 <pre class="programlisting">
-<code>&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" [
-&#60;!ENTITY dazy.dsl SYSTEM "docbook/dsssl/dazy.dsl" CDATA DSSSL&#62;
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+&#60;!ENTITY dazy.dsl SYSTEM <span class="s">"docbook/dsssl/dazy.dsl"</span> CDATA DSSSL&#62;
 ]&#62;
 &#60;style-sheet&#62;
-&#60;style-specification use="dazy"&#62;
+&#60;style-specification use=<span class="s">"dazy"</span>&#62;
 &#60;style-specification-body&#62;
 
-;; ---- parameters
+<span class="c">;; ---- parameters</span>
 
-(define %paper-type% "A5")
-(define %bf-size% 10pt)
+(<span class="k">define</span> %paper-type% <span class="s">"A5"</span>)
+(<span class="k">define</span> %bf-size% <span class="n">10pt</span>)
 
-;; ---- a procedure of the stylesheets, defined again
+<span class="c">;; ---- a procedure of the stylesheets, defined again</span>
 
-;; The word over a note: with a colon behind it.
-(define (admonition-word nd)
-  (make paragraph
-    font-family-name: %admon-font-family%
-    font-weight: 'bold
-    font-size: (* %bf-size% %smaller-size-factor%)
-    keep-with-next?: #t
-    (literal (element-word nd) ":")))
+<span class="c">;; The word over a note: with a colon behind it.</span>
+(<span class="k">define</span> (admonition-word nd)
+  (<span class="k">make</span> paragraph
+    <span class="a">font-family-name:</span> %admon-font-family%
+    <span class="a">font-weight:</span> 'bold
+    <span class="a">font-size:</span> (* %bf-size% %smaller-size-factor%)
+    <span class="a">keep-with-next?:</span> <span class="n">#t</span>
+    (literal (element-word nd) <span class="s">":"</span>)))
 
-;; ---- rules
+<span class="c">;; ---- rules</span>
 
-;; A command in the typewriter face, bold.
-(element command (mono-bold))
+<span class="c">;; A command in the typewriter face, bold.</span>
+(<span class="k">element</span> command (mono-bold))
 
-;; A sidebar that is an entry of the harbour's log (role="log"): stood
-;; in, under a line that says so. Any other sidebar is set by the rule
-;; under this one.
-(element sidebar
-  (if (equal? (attr "role") "log")
-      (make display-group
-        space-before: %block-sep%
-        space-after: %block-sep%
-        start-indent: (+ (inherited-start-indent) 2em)
-        (with-mode log-line (process-node-list (current-node)))
+<span class="c">;; A sidebar that is an entry of the harbour's log (role="log"): stood</span>
+<span class="c">;; in, under a line that says so. Any other sidebar is set by the rule</span>
+<span class="c">;; under this one.</span>
+(<span class="k">element</span> sidebar
+  (<span class="k">if</span> (equal? (attr <span class="s">"role"</span>) <span class="s">"log"</span>)
+      (<span class="k">make</span> display-group
+        <span class="a">space-before:</span> %block-sep%
+        <span class="a">space-after:</span> %block-sep%
+        <span class="a">start-indent:</span> (+ (inherited-start-indent) <span class="n">2em</span>)
+        (<span class="k">with-mode</span> log-line (process-node-list (current-node)))
         (process-children))
       (next-match)))
 
-;; The line is one the stylesheet writes: made in a mode, so that the
-;; sidebar, which holds paragraphs, is not a paragraph itself.
-(mode log-line
-  (default
-    (make paragraph
-      font-family-name: %title-font-family%
-      font-size: (* %bf-size% 0.8)
-      keep-with-next?: #t
-      (literal "FROM THE LOG"))))
+<span class="c">;; The line is one the stylesheet writes: made in a mode, so that the</span>
+<span class="c">;; sidebar, which holds paragraphs, is not a paragraph itself.</span>
+(<span class="k">mode</span> log-line
+  (<span class="k">default</span>
+    (<span class="k">make</span> paragraph
+      <span class="a">font-family-name:</span> %title-font-family%
+      <span class="a">font-size:</span> (* %bf-size% <span class="n">0.8</span>)
+      <span class="a">keep-with-next?:</span> <span class="n">#t</span>
+      (literal <span class="s">"FROM THE LOG"</span>))))
 
 &#60;/style-specification-body&#62;
 &#60;/style-specification&#62;
-&#60;external-specification id="dazy" document="dazy.dsl"&#62;
+&#60;external-specification id=<span class="s">"dazy"</span> document=<span class="s">"dazy.dsl"</span>&#62;
 &#60;/style-sheet&#62;</code></pre>
 <div class="variablelist">
 <dl>
@@ -139,31 +139,31 @@
 <dt class="term">A procedure of the stylesheets</dt>
 <dd class="listitem"><p class="para">The dazy stylesheets are written as many small
             procedures, each making one thing, and their files say of
-            each what it makes. <code class="code">admonition-word</code> makes the
+            each what it makes. <code class="code">admonition<span class="nb">-w</span>ord</code> makes the
             line over a note that has no title: the word
             <span class="quote">“Note”</span>. A stylesheet that defines a procedure of
             that name has it called in the place of the original, by the
             rules that are already there. Here the line gets a colon. The
             definition is written after the one in
-            <code class="filename">docbook/dsssl/blocks.dsl</code>, shortened, with the
+            <code class="filename">docbook/<wbr>dsssl/<wbr>blocks.dsl</code>, shortened, with the
             colon added.</p>
 </dd>
 </div>
 <div class="varlistentry">
 <dt class="term">Rules</dt>
-<dd class="listitem"><p class="para"><code class="code">(element command (mono-bold))</code> is a whole
+<dd class="listitem"><p class="para"><code class="code">(element command (mono<span class="nb">-b</span>old))</code> is a whole
             rule: the element, and what is made of it. What is made is
             again a procedure of the stylesheets. For text in a line they
             have <code class="code">plain</code>, <code class="code">italic</code>,
             <code class="code">bold</code>, <code class="code">mono</code>,
-            <code class="code">mono-italic</code>, <code class="code">mono-bold</code> and
+            <code class="code">mono<span class="nb">-i</span>talic</code>, <code class="code">mono<span class="nb">-b</span>old</code> and
             <code class="code">gui</code>, and a rule that uses one of them has
             everything a rule for such an element needs, the link around
             it included where the element refers to something.</p>
 <p class="para"><span id="adapting-own-indexterm-3" class="indexterm"></span><span id="adapting-own-indexterm-4" class="indexterm"></span>The rule for <code class="code">sidebar</code> is written out. It
             looks at an attribute: a sidebar with
             <code class="code">role="log"</code> is stood in under a line of its own,
-            and for any other one <code class="code">(next-match)</code> hands the
+            and for any other one <code class="code">(next<span class="nb">-m</span>atch)</code> hands the
             element on to the rule under this one, which is the
             stylesheets' own. A rule that is meant for some of the
             elements of a name should always end that way.</p>
@@ -226,14 +226,14 @@ the paper: 148 x 210 mm
 </tr>
 <tr class="row"><td class="entry"><code class="code">(make paragraph … )</code></td>
 <td class="entry">a paragraph on the page; <code class="code">sequence</code> is a
-              piece of a line, <code class="code">display-group</code> a group of
+              piece of a line, <code class="code">display-<wbr>group</code> a group of
               paragraphs</td>
 </tr>
-<tr class="row"><td class="entry"><code class="code">font-size: 9pt</code></td>
+<tr class="row"><td class="entry"><code class="code">font<span class="nb">-s</span>ize: 9pt</code></td>
 <td class="entry">inside a <code class="code">make</code>: how what is made looks.
               The name ends in a colon, the value follows</td>
 </tr>
-<tr class="row"><td class="entry"><code class="code">(process-children)</code></td>
+<tr class="row"><td class="entry"><code class="code">(process-<wbr>children)</code></td>
 <td class="entry">at this place, what the element holds, each by its
               own rule</td>
 </tr>
@@ -249,12 +249,12 @@ the paper: 148 x 210 mm
 <td class="entry"><code class="code">b</code> where <code class="code">a</code> holds, else
               <code class="code">c</code></td>
 </tr>
-<tr class="row"><td class="entry"><code class="code">(next-match)</code></td>
+<tr class="row"><td class="entry"><code class="code">(next<span class="nb">-m</span>atch)</code></td>
 <td class="entry">what the next rule for this element makes: the one
               this rule stands over</td>
 </tr>
 <tr class="row"><td class="entry"><code class="code">(mode name …)</code>,
-              <code class="code">(with-mode name …)</code></td>
+              <code class="code">(with<span class="nb">-m</span>ode name …)</code></td>
 <td class="entry">rules that hold only where they are asked for, and
               the asking</td>
 </tr>
@@ -275,7 +275,7 @@ the less-than sign and the ampersand by their numbers: "&#60;/b&#62; &#38;b; Its
 <p class="para">A less-than sign before a letter, a slash, an exclamation mark
       or a question mark is the beginning of markup, in a string too,
       and so is an ampersand before a letter. Write the two by their
-      numbers, <code class="code">\U-003C;</code> and <code class="code">\U-0026;</code>, as the
+      numbers, <code class="code">\U<span class="nb">-0</span>03C;</code> and <code class="code">\U<span class="nb">-0</span>026;</code>, as the
       last line does. Any other character can be written by its number
       in the same way, and the dazy stylesheets keep their own files to
       ASCII by doing so.</p>
@@ -302,7 +302,7 @@ the same for one role, any other paragraph left to the rule under it: "1.
     First of two.", "2. Second of two."</pre>
 <p class="para">The third line is the rule written as the sidebar's above:
         it sets the paragraphs it is meant for and ends in
-        <code class="code">(next-match)</code>.</p>
+        <code class="code">(next<span class="nb">-m</span>atch)</code>.</p>
 </section>
 <section id="adapting-keep-mode" class="section">
 <h3 class="title"><span class="label">16.3.2. </span>Write Your Own Lines in a Mode</h3>
@@ -312,7 +312,7 @@ the same for one role, any other paragraph left to the rule under it: "1.
         the line <span class="quote">“FROM THE LOG”</span> is not made by
         <code class="code">(make paragraph …)</code> in the rule of the sidebar. The
         rule processes the sidebar once more in a mode,
-        <code class="code">log-line</code>, and the one rule of that mode makes the
+        <code class="code">log<span class="nb">-l</span>ine</code>, and the one rule of that mode makes the
         line. The pages tell the difference. These are the elements of
         the guide's last section that the pages name as paragraphs, first
         with <code class="filename">own.dsl</code> as it is and then with the line
@@ -332,7 +332,7 @@ with the line made in the rule of the sidebar itself: title para
 <h3 class="title"><span class="label">16.3.3. </span>Let Every Element Make Its Own Text</h3>
 <p class="para">The rule for the sidebar makes a group and leaves the
         paragraphs in it to their own rule,
-        <code class="code">(process-children)</code>. That is why the entry of the
+        <code class="code">(process-<wbr>children)</code>. That is why the entry of the
         log is edited as any paragraph is. A click on the line the
         stylesheet wrote goes to the nearest text of the document; the
         <kbd class="keycap">Enter</kbd> key behind the entry makes a second
@@ -498,7 +498,7 @@ element-word is defined in docbook/dsssl/text.dsl</pre>
 <p class="para"><span id="adapting-pages-follow-indexterm-1" class="indexterm"></span>When your hand has rested for a little less than a second,
         the document is set again with the stylesheet as it stands, and
         the line under the buttons says so with the time it took. Change
-        <code class="code">(mono-bold)</code> to <code class="code">(mono)</code> in
+        <code class="code">(mono<span class="nb">-b</span>old)</code> to <code class="code">(mono)</code> in
         <code class="filename">own.dsl</code>:</p>
 <pre class="screen">
 the command on the page: Courier-Bold 9 pt; settings so far: 1
@@ -588,7 +588,7 @@ the paragraph of the other sidebar -- what set this para on its page, and from
   can be: docbook/dsssl/blocks.dsl: (element para (text-paragraph))</pre>
 <p class="para">Both are set by the stylesheets' rule for
         <code class="code">para</code>. What differs is the way there, and it shows
-        what <code class="code">(next-match)</code> does: the entry of the log was
+        what <code class="code">(next<span class="nb">-m</span>atch)</code> does: the entry of the log was
         come to from the rule of <code class="filename">own.dsl</code> alone,
         which sets a sidebar with <code class="code">role="log"</code> itself; for
         the other sidebar that rule handed on to the stylesheets' own,
@@ -669,53 +669,53 @@ saved: own.dsl; the file in the directory says "(element command (mono))":
 <section id="adapting-book" class="section">
 <h2 class="title"><span class="label">16.6. </span>A Small Example: The Stylesheet of This Book</h2>
 <p class="para"><span id="adapting-book-indexterm-1" class="indexterm"></span>This book is set with a stylesheet of its own,
-      <code class="filename">style/dazy-book.dsl</code> in its directory. It is
+      <code class="filename">style/<wbr>dazy-<wbr>book.dsl</code> in its directory. It is
       all three things in a few lines: two parameters, two procedures
       of the stylesheets said again, and a rule.</p>
 <pre class="programlisting">
-<code>&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" [
-&#60;!ENTITY dazy.dsl SYSTEM "../docbook/dsssl/dazy.dsl" CDATA DSSSL&#62;
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+&#60;!ENTITY dazy.dsl SYSTEM <span class="s">"../docbook/dsssl/dazy.dsl"</span> CDATA DSSSL&#62;
 ]&#62;
 &#60;!--
-    dazy-book.dsl: the stylesheet The dazy Book is set with, a stylesheet
+    <span class="a">dazy-book.dsl:</span> the stylesheet The dazy Book is set with, a stylesheet
     over the dazy stylesheets for DocBook. It says again the few things
-    this book wants otherwise, and nothing else.
+    this book wants otherwise, <span class="k">and</span> nothing else.
 --&#62;
 &#60;style-sheet&#62;
-&#60;style-specification use="dazy"&#62;
+&#60;style-specification use=<span class="s">"dazy"</span>&#62;
 &#60;style-specification-body&#62;
 
-;; The contents name chapters and their sections, not what is in those:
-;; the book has some three hundred sections.
-(define %toc-section-depth% 1)
+<span class="c">;; The contents name chapters and their sections, not what is in those:</span>
+<span class="c">;; the book has some three hundred sections.</span>
+(<span class="k">define</span> %toc-section-depth% <span class="n">1</span>)
 
-;; The front of the title page says what kind of book this is, the back
-;; what it is about; both lists in the order they are written here.
-(define %titlepage-in-info-order% #f)
-(define (book-titlepage-recto-elements)
-  '("title" "subtitle" "releaseinfo"))
-(define (book-titlepage-verso-elements)
-  '("title" "abstract"))
+<span class="c">;; The front of the title page says what kind of book this is, the back</span>
+<span class="c">;; what it is about; both lists in the order they are written here.</span>
+(<span class="k">define</span> %titlepage-in-info-order% <span class="n">#f</span>)
+(<span class="k">define</span> (book-titlepage-recto-elements)
+  '(<span class="s">"title"</span> <span class="s">"subtitle"</span> <span class="s">"releaseinfo"</span>))
+(<span class="k">define</span> (book-titlepage-verso-elements)
+  '(<span class="s">"title"</span> <span class="s">"abstract"</span>))
 
-;; A key is set as keys are lettered: upright, heavy, in the face of the
-;; headings, a little smaller than the text around it. The rule makes a
-;; sequence of its own and processes its children, so the caret in a
-;; keycap has its shape and its place like in any other element.
-(element keycap
-  (make sequence
-    font-family-name: %title-font-family%
-    font-weight: 'bold
-    font-posture: 'upright
-    font-size: (* (inherited-font-size) %smaller-size-factor%)
+<span class="c">;; A key is set as keys are lettered: upright, heavy, in the face of the</span>
+<span class="c">;; headings, a little smaller than the text around it. The rule makes a</span>
+<span class="c">;; sequence of its own and processes its children, so the caret in a</span>
+<span class="c">;; keycap has its shape and its place like in any other element.</span>
+(<span class="k">element</span> keycap
+  (<span class="k">make</span> sequence
+    <span class="a">font-family-name:</span> %title-font-family%
+    <span class="a">font-weight:</span> 'bold
+    <span class="a">font-posture:</span> 'upright
+    <span class="a">font-size:</span> (* (inherited-font-size) %smaller-size-factor%)
     (process-children)))
 
 &#60;/style-specification-body&#62;
 &#60;/style-specification&#62;
-&#60;external-specification id="dazy" document="dazy.dsl"&#62;
+&#60;external-specification id=<span class="s">"dazy"</span> document=<span class="s">"dazy.dsl"</span>&#62;
 &#60;/style-sheet&#62;</code></pre>
 <p class="para"><span id="adapting-book-indexterm-2" class="indexterm"></span>The two lists are how a title page is put together: what an
       <code class="code">info</code> holds is set on the front or on the back as the
-      lists name it, and with <code class="code">%titlepage-in-info-order%</code>
+      lists name it, and with <code class="code">%titlepage-<wbr>in-<wbr>info-<wbr>order%</code>
       off, in their order. The keys you read in this book, <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">B</kbd>,
       are set by the last rule.</p>
 <p class="para">A stylesheet of your own lies beside the document, as the
@@ -748,7 +748,7 @@ a stylesheet beside a catalog that names no declaration: set</pre>
 <section id="adapting-others" class="section">
 <h2 class="title"><span class="label">16.7. </span>Two Larger Examples</h2>
 <p class="para"><span id="adapting-others-indexterm-1" class="indexterm"></span>Two stylesheets over the main one come with the dazy
-      stylesheets, in <code class="filename">docbook/dsssl/</code> of every copy,
+      stylesheets, in <code class="filename">docbook/<wbr>dsssl/</code> of every copy,
       and are meant to be read:
       <code class="filename">scaly.dsl</code>, the look of a book about a
       programming language, and <code class="filename">standard.dsl</code>,
@@ -802,7 +802,7 @@ docbook/dsssl/standard.dsl: status 0, the engine said nothing; "1 Tides" and
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="parameters.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 15. The Parameters of the Stylesheets</span></a><a rel="next" class="next" href="html.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 17. The Same Book in HTML</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="parameters.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 15. The Parameters of the Stylesheets</span></a><a rel="next" class="next" href="html.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 17. The Same Book in HTML</span></a></nav>
 </footer>
 </body>
 </html>

@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="typesetting.html">Part II. Typesetting</a></li><li><span aria-current="page">Chapter 22. Graphics and Mathematics</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="numbering.html" title="Chapter 21. Numbering, Cross-References and Contents"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="organising.html" title="Chapter 23. Organising a Stylesheet"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="numbering.html" title="Chapter 21. Numbering, Cross-References and Contents"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="organising.html" title="Chapter 23. Organising a Stylesheet"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="graphics" class="chapter">
@@ -54,39 +54,39 @@
 <section id="graphics-external" class="section">
 <h2 class="title"><span class="label">22.1. </span>A picture from a file</h2>
 <p class="para"><span id="graphics-external-indexterm-1" class="indexterm"></span>The flow object for a picture is
-      <span id="graphics-external-indexterm-2" class="indexterm"></span><code class="literal">external-graphic</code>. It has no content. What it
+      <span id="graphics-external-indexterm-2" class="indexterm"></span><code class="literal">external-<wbr>graphic</code>. It has no content. What it
       shows is the file its characteristic
-      <span id="graphics-external-indexterm-3" class="indexterm"></span><code class="literal">entity-system-id:</code> names. The PDF backend reads
+      <span id="graphics-external-indexterm-3" class="indexterm"></span><code class="literal">entity-<wbr>system<span class="nb">-i</span>d:</code> names. The PDF backend reads
       three kinds of files: PNG and JPEG, which are images made of
       pixels, and SVG, which is a drawing made of shapes.</p>
 <p class="para">The document of this chapter is a guide to a walk,
       <code class="filename">guide.xml</code>. It has pictures that stand between
       the paragraphs, and a small one inside a sentence:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;!DOCTYPE guide [
-  &#60;!ELEMENT guide   (title, (para | picture)+)&#62;
-  &#60;!ELEMENT title   (#PCDATA)&#62;
-  &#60;!ELEMENT para    (#PCDATA | mark)*&#62;
-  &#60;!ELEMENT picture EMPTY&#62;
-  &#60;!ATTLIST picture
-            file    CDATA  #REQUIRED
-            width   CDATA  #IMPLIED&#62;
-  &#60;!ELEMENT mark    EMPTY&#62;
-  &#60;!ATTLIST mark
-            file    CDATA  #REQUIRED&#62;
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> guide [
+  <span class="d">&#60;!ELEMENT</span> guide   (title, (para | picture)+)&#62;
+  <span class="d">&#60;!ELEMENT</span> title   (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> para    (<span class="k">#PCDATA</span> | mark)*&#62;
+  <span class="d">&#60;!ELEMENT</span> picture EMPTY&#62;
+  <span class="d">&#60;!ATTLIST</span> picture
+            file    CDATA  <span class="k">#REQUIRED</span>
+            width   CDATA  <span class="k">#IMPLIED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> mark    EMPTY&#62;
+  <span class="d">&#60;!ATTLIST</span> mark
+            file    CDATA  <span class="k">#REQUIRED</span>&#62;
 ]&#62;
-&#60;guide&#62;
-  &#60;title&#62;The Ridge Path&#60;/title&#62;
-  &#60;para&#62;The path is marked with a white bar between two red ones,
-    &#60;mark file="waymark.png"/&#62;, painted on trees and stones. Where two
-    of them stand one above the other, the path turns.&#60;/para&#62;
-  &#60;picture file="waymark.png"/&#62;
-  &#60;para&#62;From the car park the path runs north for an hour.&#60;/para&#62;
-  &#60;picture file="compass.svg" width="30mm"/&#62;
-  &#60;para&#62;The ridge is reached in the evening light.&#60;/para&#62;
-  &#60;picture file="evening.jpg" width="45mm"/&#62;
-&#60;/guide&#62;</code></pre>
+&#60;<span class="t">guide</span>&#62;
+  &#60;<span class="t">title</span>&#62;The Ridge Path&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">para</span>&#62;The path is marked with a white bar between two red ones,
+    &#60;<span class="t">mark</span> <span class="a">file</span>=<span class="s">"waymark.png"</span>/&#62;, painted on trees and stones. Where two
+    of them stand one above the other, the path turns.&#60;/<span class="t">para</span>&#62;
+  &#60;<span class="t">picture</span> <span class="a">file</span>=<span class="s">"waymark.png"</span>/&#62;
+  &#60;<span class="t">para</span>&#62;From the car park the path runs north for an hour.&#60;/<span class="t">para</span>&#62;
+  &#60;<span class="t">picture</span> <span class="a">file</span>=<span class="s">"compass.svg"</span> <span class="a">width</span>=<span class="s">"30mm"</span>/&#62;
+  &#60;<span class="t">para</span>&#62;The ridge is reached in the evening light.&#60;/<span class="t">para</span>&#62;
+  &#60;<span class="t">picture</span> <span class="a">file</span>=<span class="s">"evening.jpg"</span> <span class="a">width</span>=<span class="s">"45mm"</span>/&#62;
+&#60;/<span class="t">guide</span>&#62;</code></pre>
 <p class="para">Beside it lie the three files: <code class="filename">waymark.png</code>,
       36 by 24 pixels and a hundred bytes; <code class="filename">evening.jpg</code>,
       a photograph of sorts, 96 by 64 pixels; and
@@ -94,21 +94,21 @@
       <code class="filename">plain.dsl</code> has the usual rules for the page, the
       title and the paragraphs, and these two:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element picture
-  (make external-graphic
-    entity-system-id: (attribute-string "file")
-    display?: #t
-    space-after: 6pt))
+<code class="language-dsssl">(<span class="k">element</span> picture
+  (<span class="k">make</span> external-graphic
+    <span class="a">entity-system-id:</span> (attribute-string <span class="s">"file"</span>)
+    <span class="a">display?:</span> <span class="n">#t</span>
+    <span class="a">space-after:</span> <span class="n">6pt</span>))
 
-(element mark
-  (make external-graphic
-    entity-system-id: (attribute-string "file")))</code></pre>
+(<span class="k">element</span> mark
+  (<span class="k">make</span> external-graphic
+    <span class="a">entity-system-id:</span> (attribute-string <span class="s">"file"</span>)))</code></pre>
 <p class="para">The difference between them is <span id="graphics-external-indexterm-4" class="indexterm"></span><code class="literal">display?:</code>. A
       graphic with <code class="literal">display?: #t</code> is displayed: it stands
       by itself between what is before and after it, as a paragraph does,
       and takes the characteristics of displayed things,
-      <code class="literal">space-before:</code>, <code class="literal">space-after:</code>,
-      <code class="literal">keep-with-next?:</code> and the rest. Without it, the
+      <code class="literal">space-<wbr>before:</code>, <code class="literal">space-<wbr>after:</code>,
+      <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code> and the rest. Without it, the
       graphic is inline. It stands in a line of text like a very large
       character.</p>
 <pre class="screen">
@@ -145,25 +145,25 @@ $ <kbd class="userinput">dazzle -t pdf -o plain.pdf -d plain.dsl xml.dcl guide.x
 <section id="graphics-size" class="section">
 <h2 class="title"><span class="label">22.2. </span>Size and place</h2>
 <p class="para"><span id="graphics-size-indexterm-1" class="indexterm"></span><span id="graphics-size-indexterm-2" class="indexterm"></span>Three characteristics decide how large a graphic is:
-      <span id="graphics-size-indexterm-3" class="indexterm"></span><code class="literal">scale:</code>, <span id="graphics-size-indexterm-4" class="indexterm"></span><code class="literal">max-width:</code> and
-      <span id="graphics-size-indexterm-5" class="indexterm"></span><code class="literal">max-height:</code>. The stylesheet
+      <span id="graphics-size-indexterm-3" class="indexterm"></span><code class="literal">scale:</code>, <span id="graphics-size-indexterm-4" class="indexterm"></span><code class="literal">max<span class="nb">-w</span>idth:</code> and
+      <span id="graphics-size-indexterm-5" class="indexterm"></span><code class="literal">max<span class="nb">-h</span>eight:</code>. The stylesheet
       <code class="filename">scales.dsl</code> ignores the text of the guide and
       sets the waymark seven times, each with a caption that says how. One
       of the seven:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (shown caption graphic)
+<code class="language-dsssl">(<span class="k">define</span> (shown caption graphic)
   (sosofo-append
-    (make paragraph
-      space-before: 6pt
+    (<span class="k">make</span> paragraph
+      <span class="a">space-before:</span> <span class="n">6pt</span>
       (literal caption))
     graphic))
 
-    (shown "max-width: 20mm max-height: 4mm"
-           (make external-graphic
-             entity-system-id: "waymark.png"
-             display?: #t
-             max-width: 20mm
-             max-height: 4mm))</code></pre>
+    (shown <span class="s">"max-width: 20mm max-height: 4mm"</span>
+           (<span class="k">make</span> external-graphic
+             <span class="a">entity-system-id:</span> <span class="s">"waymark.png"</span>
+             <span class="a">display?:</span> <span class="n">#t</span>
+             <span class="a">max-width:</span> <span class="n">20mm</span>
+             <span class="a">max-height:</span> <span class="n">4mm</span>))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t pdf -o scales.pdf -d scales.dsl xml.dcl guide.xml</kbd></pre>
 <p class="para">What the page shows, from top to bottom:</p>
@@ -185,10 +185,10 @@ $ <kbd class="userinput">dazzle -t pdf -o scales.pdf -d scales.dsl xml.dcl guide
 <td class="entry">three times as wide and half as high: a flat
               ribbon</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">max-width: 20mm</code></td>
+<tr class="row"><td class="entry"><code class="literal">max<span class="nb">-w</span>idth: 20mm</code></td>
 <td class="entry">20 mm wide, and as high as its shape then needs</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">max-height: 4mm</code></td>
+<tr class="row"><td class="entry"><code class="literal">max<span class="nb">-h</span>eight: 4mm</code></td>
 <td class="entry">4 mm high, and 6 mm wide</td>
 </tr>
 <tr class="row"><td class="entry">both maxima</td>
@@ -205,12 +205,12 @@ $ <kbd class="userinput">dazzle -t pdf -o scales.pdf -d scales.dsl xml.dcl guide
 <p class="para">The rule behind the table: <code class="literal">scale:</code> is a
       factor, or a list of two, one across and one down, and then the
       maxima play no part. Or it is one of two symbols.
-      <code class="literal">'max-uniform</code>, which it is when nothing is said,
+      <code class="literal">'max<span class="nb">-u</span>niform</code>, which it is when nothing is said,
       makes the graphic as large as the maxima allow without changing its
       shape; <code class="literal">'max</code> stretches it to both. Notice that a
       maximum is not only a limit. The waymark is narrower than 20 mm, and
-      <code class="literal">max-width: 20mm</code> made it larger. With
-      <code class="literal">'max-uniform</code> a maximum is the size asked
+      <code class="literal">max<span class="nb">-w</span>idth: 20mm</code> made it larger. With
+      <code class="literal">'max<span class="nb">-u</span>niform</code> a maximum is the size asked
       for.</p>
 <p class="para">Two more things the page does not show. A graphic with neither
       a factor nor a maximum that is wider than the text is made as wide
@@ -223,25 +223,25 @@ $ <kbd class="userinput">dazzle -t pdf -o scales.pdf -d scales.dsl xml.dcl guide
 <p class="para">The stylesheet <code class="filename">sized.dsl</code> puts this to use
       for the guide:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (millimetres text)
-  (* (string-&#62;number (substring text 0 (- (string-length text) 2)))
-     1mm))
+<code class="language-dsssl">(<span class="k">define</span> (millimetres text)
+  (* (string-&#62;number (substring text <span class="n">0</span> (- (string-length text) <span class="n">2</span>)))
+     <span class="n">1mm</span>))
 
-(element picture
-  (let ((width (attribute-string "width")))
-    (make external-graphic
-      entity-system-id: (attribute-string "file")
-      display?: #t
-      display-alignment: 'center
-      max-width: (if width (millimetres width) 20mm)
-      space-after: 6pt)))
+(<span class="k">element</span> picture
+  (<span class="k">let</span> ((width (attribute-string <span class="s">"width"</span>)))
+    (<span class="k">make</span> external-graphic
+      <span class="a">entity-system-id:</span> (attribute-string <span class="s">"file"</span>)
+      <span class="a">display?:</span> <span class="n">#t</span>
+      <span class="a">display-alignment:</span> 'center
+      <span class="a">max-width:</span> (<span class="k">if</span> width (millimetres width) <span class="n">20mm</span>)
+      <span class="a">space-after:</span> <span class="n">6pt</span>)))
 
-(element mark
-  (make external-graphic
-    entity-system-id: (attribute-string "file")
-    max-height: 6pt))</code></pre>
+(<span class="k">element</span> mark
+  (<span class="k">make</span> external-graphic
+    <span class="a">entity-system-id:</span> (attribute-string <span class="s">"file"</span>)
+    <span class="a">max-height:</span> <span class="n">6pt</span>))</code></pre>
 <p class="para">A picture is as wide as the document says, or 20 mm, and
-      <code class="literal">display-alignment: 'center</code> puts it in the middle
+      <code class="literal">display-<wbr>alignment: 'center</code> puts it in the middle
       of the line; <code class="literal">'start</code> and <code class="literal">'end</code>
       are the other values. The mark in the sentence is 6 points high, the
       height of a capital letter at this font size.</p>
@@ -261,25 +261,25 @@ $ <kbd class="userinput">dazzle -t pdf -o sized.pdf -d sized.dsl xml.dcl guide.x
       draws its shapes into the page as it draws its own rules and
       borders. This is the compass:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"
-     viewBox="-60 -60 120 120"&#62;
-  &#60;title&#62;A compass rose&#60;/title&#62;
-  &#60;circle r="40" fill="#f4f0e0" stroke="#333333" stroke-width="2"/&#62;
-  &#60;circle r="35" fill="none" stroke="#333333" stroke-width="0.5"/&#62;
-  &#60;path d="M -24 -24 L 24 24 M -24 24 L 24 -24"
-        stroke="#999999" stroke-width="0.5"/&#62;
-  &#60;!-- the four points: one drawn in red, three turned and grey --&#62;
-  &#60;g fill="#999999"&#62;
-    &#60;polygon points="0,-32 5,0 -5,0" fill="#c81e1e"/&#62;
-    &#60;polygon points="0,-32 5,0 -5,0" transform="rotate(90)"/&#62;
-    &#60;polygon points="0,-32 5,0 -5,0" transform="rotate(180)"/&#62;
-    &#60;polygon points="0,-32 5,0 -5,0" transform="rotate(270)"/&#62;
-  &#60;/g&#62;
-  &#60;path d="M 0 -16 A 16 16 0 0 1 16 0" fill="none" stroke="#333333"/&#62;
-  &#60;circle r="3" fill="#333333"/&#62;
-  &#60;text x="0" y="-45" font-size="12" text-anchor="middle"
-        fill="#333333"&#62;N&#60;/text&#62;
-&#60;/svg&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">svg</span> <span class="a">xmlns</span>=<span class="s">"http://www.w3.org/2000/svg"</span> <span class="a">width</span>=<span class="s">"120"</span> <span class="a">height</span>=<span class="s">"120"</span>
+     <span class="a">viewBox</span>=<span class="s">"-60 -60 120 120"</span>&#62;
+  &#60;<span class="t">title</span>&#62;A compass rose&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">circle</span> <span class="a">r</span>=<span class="s">"40"</span> <span class="a">fill</span>=<span class="s">"#f4f0e0"</span> <span class="a">stroke</span>=<span class="s">"#333333"</span> <span class="a">stroke-width</span>=<span class="s">"2"</span>/&#62;
+  &#60;<span class="t">circle</span> <span class="a">r</span>=<span class="s">"35"</span> <span class="a">fill</span>=<span class="s">"none"</span> <span class="a">stroke</span>=<span class="s">"#333333"</span> <span class="a">stroke-width</span>=<span class="s">"0.5"</span>/&#62;
+  &#60;<span class="t">path</span> <span class="a">d</span>=<span class="s">"M -24 -24 L 24 24 M -24 24 L 24 -24"</span>
+        <span class="a">stroke</span>=<span class="s">"#999999"</span> <span class="a">stroke-width</span>=<span class="s">"0.5"</span>/&#62;
+  <span class="c">&#60;!-- the four points: one drawn in red, three turned and grey --&#62;</span>
+  &#60;<span class="t">g</span> <span class="a">fill</span>=<span class="s">"#999999"</span>&#62;
+    &#60;<span class="t">polygon</span> <span class="a">points</span>=<span class="s">"0,-32 5,0 -5,0"</span> <span class="a">fill</span>=<span class="s">"#c81e1e"</span>/&#62;
+    &#60;<span class="t">polygon</span> <span class="a">points</span>=<span class="s">"0,-32 5,0 -5,0"</span> <span class="a">transform</span>=<span class="s">"rotate(90)"</span>/&#62;
+    &#60;<span class="t">polygon</span> <span class="a">points</span>=<span class="s">"0,-32 5,0 -5,0"</span> <span class="a">transform</span>=<span class="s">"rotate(180)"</span>/&#62;
+    &#60;<span class="t">polygon</span> <span class="a">points</span>=<span class="s">"0,-32 5,0 -5,0"</span> <span class="a">transform</span>=<span class="s">"rotate(270)"</span>/&#62;
+  &#60;/<span class="t">g</span>&#62;
+  &#60;<span class="t">path</span> <span class="a">d</span>=<span class="s">"M 0 -16 A 16 16 0 0 1 16 0"</span> <span class="a">fill</span>=<span class="s">"none"</span> <span class="a">stroke</span>=<span class="s">"#333333"</span>/&#62;
+  &#60;<span class="t">circle</span> <span class="a">r</span>=<span class="s">"3"</span> <span class="a">fill</span>=<span class="s">"#333333"</span>/&#62;
+  &#60;<span class="t">text</span> <span class="a">x</span>=<span class="s">"0"</span> <span class="a">y</span>=<span class="s">"-45"</span> <span class="a">font-size</span>=<span class="s">"12"</span> <span class="a">text-anchor</span>=<span class="s">"middle"</span>
+        <span class="a">fill</span>=<span class="s">"#333333"</span>&#62;N&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">svg</span>&#62;</code></pre>
 <p class="para">On the page it is a cream disc in a dark ring, with a thin
       circle inside it and two thin grey diagonals; four pointed needles
       meet in the middle, the one to the north red and the other three
@@ -306,13 +306,13 @@ $ <kbd class="userinput">dazzle -t pdf -o sized.pdf -d sized.dsl xml.dcl guide.x
 <li class="listitem"><p class="para"><code class="literal">fill</code> and <code class="literal">stroke</code> as
           colours (<code class="literal">#rrggbb</code>, <code class="literal">#rgb</code>,
           <code class="literal">rgb(...)</code>, the basic names),
-          <code class="literal">stroke-width</code>, the caps and joins of lines,
-          and <code class="literal">fill-rule</code>, written as attributes or in a
+          <code class="literal">stroke-<wbr>width</code>, the caps and joins of lines,
+          and <code class="literal">fill<span class="nb">-r</span>ule</code>, written as attributes or in a
           <code class="literal">style</code> attribute;</p>
 </li>
 <li class="listitem"><p class="para"><code class="literal">text</code> and <code class="literal">tspan</code>, with
-          <code class="literal">font-size</code>, <code class="literal">font-family</code>
-          and <code class="literal">text-anchor</code>; a text that names no family,
+          <code class="literal">font<span class="nb">-s</span>ize</code>, <code class="literal">font<span class="nb">-f</span>amily</code>
+          and <code class="literal">text<span class="nb">-a</span>nchor</code>; a text that names no family,
           like the N, is set in a serif face;</p>
 </li>
 <li class="listitem"><p class="para">the size of the drawing from <code class="literal">width</code> and
@@ -324,20 +324,20 @@ $ <kbd class="userinput">dazzle -t pdf -o sized.pdf -d sized.dsl xml.dcl guide.x
 <p class="para"><span id="graphics-svg-indexterm-2" class="indexterm"></span>What is not drawn, the engine says. The file
       <code class="filename">broken.svg</code> collects five such things:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;svg xmlns="http://www.w3.org/2000/svg" width="120" height="60"&#62;
-  &#60;defs&#62;
-    &#60;linearGradient id="fade"&#62;
-      &#60;stop offset="0" stop-color="#ffffff"/&#62;
-      &#60;stop offset="1" stop-color="#c81e1e"/&#62;
-    &#60;/linearGradient&#62;
-  &#60;/defs&#62;
-  &#60;rect width="120" height="60" fill="url(#fade)"/&#62;
-  &#60;line x1="10" y1="50" x2="110" y2="50" stroke="black"
-        stroke-dasharray="4 2"/&#62;
-  &#60;image href="waymark.png" x="10" y="10" width="36" height="24"/&#62;
-  &#60;text x="60" y="30" transform="rotate(30 60 30)"&#62;turned&#60;/text&#62;
-  &#60;rect x="60" y="5" width="50" height="20" fill="black" opacity="0.5"/&#62;
-&#60;/svg&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">svg</span> <span class="a">xmlns</span>=<span class="s">"http://www.w3.org/2000/svg"</span> <span class="a">width</span>=<span class="s">"120"</span> <span class="a">height</span>=<span class="s">"60"</span>&#62;
+  &#60;<span class="t">defs</span>&#62;
+    &#60;<span class="t">linearGradient</span> <span class="a">id</span>=<span class="s">"fade"</span>&#62;
+      &#60;<span class="t">stop</span> <span class="a">offset</span>=<span class="s">"0"</span> <span class="a">stop-color</span>=<span class="s">"#ffffff"</span>/&#62;
+      &#60;<span class="t">stop</span> <span class="a">offset</span>=<span class="s">"1"</span> <span class="a">stop-color</span>=<span class="s">"#c81e1e"</span>/&#62;
+    &#60;/<span class="t">linearGradient</span>&#62;
+  &#60;/<span class="t">defs</span>&#62;
+  &#60;<span class="t">rect</span> <span class="a">width</span>=<span class="s">"120"</span> <span class="a">height</span>=<span class="s">"60"</span> <span class="a">fill</span>=<span class="s">"url(#fade)"</span>/&#62;
+  &#60;<span class="t">line</span> <span class="a">x1</span>=<span class="s">"10"</span> <span class="a">y1</span>=<span class="s">"50"</span> <span class="a">x2</span>=<span class="s">"110"</span> <span class="a">y2</span>=<span class="s">"50"</span> <span class="a">stroke</span>=<span class="s">"black"</span>
+        <span class="a">stroke-dasharray</span>=<span class="s">"4 2"</span>/&#62;
+  &#60;<span class="t">image</span> <span class="a">href</span>=<span class="s">"waymark.png"</span> <span class="a">x</span>=<span class="s">"10"</span> <span class="a">y</span>=<span class="s">"10"</span> <span class="a">width</span>=<span class="s">"36"</span> <span class="a">height</span>=<span class="s">"24"</span>/&#62;
+  &#60;<span class="t">text</span> <span class="a">x</span>=<span class="s">"60"</span> <span class="a">y</span>=<span class="s">"30"</span> <span class="a">transform</span>=<span class="s">"rotate(30 60 30)"</span>&#62;turned&#60;/<span class="t">text</span>&#62;
+  &#60;<span class="t">rect</span> <span class="a">x</span>=<span class="s">"60"</span> <span class="a">y</span>=<span class="s">"5"</span> <span class="a">width</span>=<span class="s">"50"</span> <span class="a">height</span>=<span class="s">"20"</span> <span class="a">fill</span>=<span class="s">"black"</span> <span class="a">opacity</span>=<span class="s">"0.5"</span>/&#62;
+&#60;/<span class="t">svg</span>&#62;</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t pdf -o broken.pdf -d broken.dsl xml.dcl guide.xml</kbd>
 <samp class="computeroutput">dazzle:E: a gradient or a pattern of SVG is not supported: what is painted with one is left out
@@ -367,47 +367,47 @@ dazzle:E: opacity of SVG is not supported: what it says is drawn opaque</samp></
       say. The document <code class="filename">formulas.xml</code> has a small
       vocabulary of its own for formulas, made up for this chapter:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;!DOCTYPE notes [
-  &#60;!ENTITY % atoms "v | n | o | r | s | frac | paren | root | text"&#62;
-  &#60;!ELEMENT notes   (para | display)+&#62;
-  &#60;!ELEMENT para    (#PCDATA | math)*&#62;
-  &#60;!ELEMENT display (math)&#62;
-  &#60;!ELEMENT math    (%atoms;)+&#62;
-  &#60;!ELEMENT v       (#PCDATA)&#62;          &#60;!-- a variable --&#62;
-  &#60;!ELEMENT n       (#PCDATA)&#62;          &#60;!-- a number --&#62;
-  &#60;!ELEMENT o       (#PCDATA)&#62;          &#60;!-- a sign between two terms --&#62;
-  &#60;!ELEMENT r       (#PCDATA)&#62;          &#60;!-- a relation --&#62;
-  &#60;!ELEMENT s       ((%atoms;), (sup | sub)+)&#62;
-  &#60;!ELEMENT sup     (%atoms;)+&#62;
-  &#60;!ELEMENT sub     (%atoms;)+&#62;
-  &#60;!ELEMENT frac    (num, den)&#62;
-  &#60;!ELEMENT num     (%atoms;)+&#62;
-  &#60;!ELEMENT den     (%atoms;)+&#62;
-  &#60;!ELEMENT paren   (%atoms;)+&#62;
-  &#60;!ELEMENT root    (%atoms;)+&#62;
-  &#60;!ELEMENT text    (#PCDATA)&#62;
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> notes [
+  <span class="d">&#60;!ENTITY</span> % atoms <span class="s">"v | n | o | r | s | frac | paren | root | text"</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> notes   (para | display)+&#62;
+  <span class="d">&#60;!ELEMENT</span> para    (<span class="k">#PCDATA</span> | math)*&#62;
+  <span class="d">&#60;!ELEMENT</span> display (math)&#62;
+  <span class="d">&#60;!ELEMENT</span> math    (<span class="e">%atoms;</span>)+&#62;
+  <span class="d">&#60;!ELEMENT</span> v       (<span class="k">#PCDATA)</span>&#62;          <span class="c">&#60;!-- a variable --&#62;</span>
+  <span class="d">&#60;!ELEMENT</span> n       (<span class="k">#PCDATA)</span>&#62;          <span class="c">&#60;!-- a number --&#62;</span>
+  <span class="d">&#60;!ELEMENT</span> o       (<span class="k">#PCDATA)</span>&#62;          <span class="c">&#60;!-- a sign between two terms --&#62;</span>
+  <span class="d">&#60;!ELEMENT</span> r       (<span class="k">#PCDATA)</span>&#62;          <span class="c">&#60;!-- a relation --&#62;</span>
+  <span class="d">&#60;!ELEMENT</span> s       ((<span class="e">%atoms;</span>), (sup | sub)+)&#62;
+  <span class="d">&#60;!ELEMENT</span> sup     (<span class="e">%atoms;</span>)+&#62;
+  <span class="d">&#60;!ELEMENT</span> sub     (<span class="e">%atoms;</span>)+&#62;
+  <span class="d">&#60;!ELEMENT</span> frac    (num, den)&#62;
+  <span class="d">&#60;!ELEMENT</span> num     (<span class="e">%atoms;</span>)+&#62;
+  <span class="d">&#60;!ELEMENT</span> den     (<span class="e">%atoms;</span>)+&#62;
+  <span class="d">&#60;!ELEMENT</span> paren   (<span class="e">%atoms;</span>)+&#62;
+  <span class="d">&#60;!ELEMENT</span> root    (<span class="e">%atoms;</span>)+&#62;
+  <span class="d">&#60;!ELEMENT</span> text    (<span class="k">#PCDATA)</span>&#62;
 ]&#62;
-&#60;notes&#62;
-  &#60;para&#62;The mean of two numbers is
-    &#60;math&#62;&#60;v&#62;m&#60;/v&#62;&#60;r&#62;=&#60;/r&#62;&#60;frac&#62;&#60;num&#62;&#60;v&#62;a&#60;/v&#62;&#60;o&#62;+&#60;/o&#62;&#60;v&#62;b&#60;/v&#62;&#60;/num&#62;
-    &#60;den&#62;&#60;n&#62;2&#60;/n&#62;&#60;/den&#62;&#60;/frac&#62;&#60;/math&#62;, half their sum.&#60;/para&#62;
-  &#60;para&#62;Written by itself, the same formula has more room:&#60;/para&#62;
-  &#60;display&#62;&#60;math&#62;&#60;v&#62;m&#60;/v&#62;&#60;r&#62;=&#60;/r&#62;&#60;frac&#62;&#60;num&#62;&#60;v&#62;a&#60;/v&#62;&#60;o&#62;+&#60;/o&#62;&#60;v&#62;b&#60;/v&#62;&#60;/num&#62;
-    &#60;den&#62;&#60;n&#62;2&#60;/n&#62;&#60;/den&#62;&#60;/frac&#62;&#60;/math&#62;&#60;/display&#62;
-  &#60;para&#62;In a right triangle the sides obey&#60;/para&#62;
-  &#60;display&#62;&#60;math&#62;&#60;s&#62;&#60;v&#62;a&#60;/v&#62;&#60;sup&#62;&#60;n&#62;2&#60;/n&#62;&#60;/sup&#62;&#60;/s&#62;&#60;o&#62;+&#60;/o&#62;
-    &#60;s&#62;&#60;v&#62;b&#60;/v&#62;&#60;sup&#62;&#60;n&#62;2&#60;/n&#62;&#60;/sup&#62;&#60;/s&#62;&#60;r&#62;=&#60;/r&#62;
-    &#60;s&#62;&#60;v&#62;c&#60;/v&#62;&#60;sup&#62;&#60;n&#62;2&#60;/n&#62;&#60;/sup&#62;&#60;/s&#62;&#60;/math&#62;&#60;/display&#62;
-  &#60;para&#62;so that &#60;math&#62;&#60;v&#62;c&#60;/v&#62;&#60;r&#62;=&#60;/r&#62;&#60;root&#62;&#60;v&#62;s&#60;/v&#62;&#60;/root&#62;&#60;/math&#62;
-    where &#60;math&#62;&#60;v&#62;s&#60;/v&#62;&#60;/math&#62; is the sum of the squares. And for any
-    two numbers&#60;/para&#62;
-  &#60;display&#62;&#60;math&#62;&#60;paren&#62;&#60;v&#62;a&#60;/v&#62;&#60;o&#62;+&#60;/o&#62;&#60;v&#62;b&#60;/v&#62;&#60;/paren&#62;
-    &#60;paren&#62;&#60;v&#62;a&#60;/v&#62;&#60;o&#62;&#38;#8722;&#60;/o&#62;&#60;v&#62;b&#60;/v&#62;&#60;/paren&#62;&#60;r&#62;=&#60;/r&#62;
-    &#60;s&#62;&#60;v&#62;a&#60;/v&#62;&#60;sup&#62;&#60;n&#62;2&#60;/n&#62;&#60;/sup&#62;&#60;/s&#62;&#60;o&#62;&#38;#8722;&#60;/o&#62;
-    &#60;s&#62;&#60;v&#62;b&#60;/v&#62;&#60;sup&#62;&#60;n&#62;2&#60;/n&#62;&#60;/sup&#62;&#60;/s&#62;&#60;text&#62; whatever &#60;/text&#62;
-    &#60;s&#62;&#60;v&#62;a&#60;/v&#62;&#60;sub&#62;&#60;n&#62;1&#60;/n&#62;&#60;/sub&#62;&#60;/s&#62;&#60;text&#62; is.&#60;/text&#62;&#60;/math&#62;&#60;/display&#62;
-&#60;/notes&#62;</code></pre>
+&#60;<span class="t">notes</span>&#62;
+  &#60;<span class="t">para</span>&#62;The mean of two numbers is
+    &#60;<span class="t">math</span>&#62;&#60;<span class="t">v</span>&#62;m&#60;/<span class="t">v</span>&#62;&#60;<span class="t">r</span>&#62;=&#60;/<span class="t">r</span>&#62;&#60;<span class="t">frac</span>&#62;&#60;<span class="t">num</span>&#62;&#60;<span class="t">v</span>&#62;a&#60;/<span class="t">v</span>&#62;&#60;<span class="t">o</span>&#62;+&#60;/<span class="t">o</span>&#62;&#60;<span class="t">v</span>&#62;b&#60;/<span class="t">v</span>&#62;&#60;/<span class="t">num</span>&#62;
+    &#60;<span class="t">den</span>&#62;&#60;<span class="t">n</span>&#62;2&#60;/<span class="t">n</span>&#62;&#60;/<span class="t">den</span>&#62;&#60;/<span class="t">frac</span>&#62;&#60;/<span class="t">math</span>&#62;, half their sum.&#60;/<span class="t">para</span>&#62;
+  &#60;<span class="t">para</span>&#62;Written by itself, the same formula has more room:&#60;/<span class="t">para</span>&#62;
+  &#60;<span class="t">display</span>&#62;&#60;<span class="t">math</span>&#62;&#60;<span class="t">v</span>&#62;m&#60;/<span class="t">v</span>&#62;&#60;<span class="t">r</span>&#62;=&#60;/<span class="t">r</span>&#62;&#60;<span class="t">frac</span>&#62;&#60;<span class="t">num</span>&#62;&#60;<span class="t">v</span>&#62;a&#60;/<span class="t">v</span>&#62;&#60;<span class="t">o</span>&#62;+&#60;/<span class="t">o</span>&#62;&#60;<span class="t">v</span>&#62;b&#60;/<span class="t">v</span>&#62;&#60;/<span class="t">num</span>&#62;
+    &#60;<span class="t">den</span>&#62;&#60;<span class="t">n</span>&#62;2&#60;/<span class="t">n</span>&#62;&#60;/<span class="t">den</span>&#62;&#60;/<span class="t">frac</span>&#62;&#60;/<span class="t">math</span>&#62;&#60;/<span class="t">display</span>&#62;
+  &#60;<span class="t">para</span>&#62;In a right triangle the sides obey&#60;/<span class="t">para</span>&#62;
+  &#60;<span class="t">display</span>&#62;&#60;<span class="t">math</span>&#62;&#60;<span class="t">s</span>&#62;&#60;<span class="t">v</span>&#62;a&#60;/<span class="t">v</span>&#62;&#60;<span class="t">sup</span>&#62;&#60;<span class="t">n</span>&#62;2&#60;/<span class="t">n</span>&#62;&#60;/<span class="t">sup</span>&#62;&#60;/<span class="t">s</span>&#62;&#60;<span class="t">o</span>&#62;+&#60;/<span class="t">o</span>&#62;
+    &#60;<span class="t">s</span>&#62;&#60;<span class="t">v</span>&#62;b&#60;/<span class="t">v</span>&#62;&#60;<span class="t">sup</span>&#62;&#60;<span class="t">n</span>&#62;2&#60;/<span class="t">n</span>&#62;&#60;/<span class="t">sup</span>&#62;&#60;/<span class="t">s</span>&#62;&#60;<span class="t">r</span>&#62;=&#60;/<span class="t">r</span>&#62;
+    &#60;<span class="t">s</span>&#62;&#60;<span class="t">v</span>&#62;c&#60;/<span class="t">v</span>&#62;&#60;<span class="t">sup</span>&#62;&#60;<span class="t">n</span>&#62;2&#60;/<span class="t">n</span>&#62;&#60;/<span class="t">sup</span>&#62;&#60;/<span class="t">s</span>&#62;&#60;/<span class="t">math</span>&#62;&#60;/<span class="t">display</span>&#62;
+  &#60;<span class="t">para</span>&#62;so that &#60;<span class="t">math</span>&#62;&#60;<span class="t">v</span>&#62;c&#60;/<span class="t">v</span>&#62;&#60;<span class="t">r</span>&#62;=&#60;/<span class="t">r</span>&#62;&#60;<span class="t">root</span>&#62;&#60;<span class="t">v</span>&#62;s&#60;/<span class="t">v</span>&#62;&#60;/<span class="t">root</span>&#62;&#60;/<span class="t">math</span>&#62;
+    where &#60;<span class="t">math</span>&#62;&#60;<span class="t">v</span>&#62;s&#60;/<span class="t">v</span>&#62;&#60;/<span class="t">math</span>&#62; is the sum of the squares. And for any
+    two numbers&#60;/<span class="t">para</span>&#62;
+  &#60;<span class="t">display</span>&#62;&#60;<span class="t">math</span>&#62;&#60;<span class="t">paren</span>&#62;&#60;<span class="t">v</span>&#62;a&#60;/<span class="t">v</span>&#62;&#60;<span class="t">o</span>&#62;+&#60;/<span class="t">o</span>&#62;&#60;<span class="t">v</span>&#62;b&#60;/<span class="t">v</span>&#62;&#60;/<span class="t">paren</span>&#62;
+    &#60;<span class="t">paren</span>&#62;&#60;<span class="t">v</span>&#62;a&#60;/<span class="t">v</span>&#62;&#60;<span class="t">o</span>&#62;<span class="e">&#38;#8722;</span>&#60;/<span class="t">o</span>&#62;&#60;<span class="t">v</span>&#62;b&#60;/<span class="t">v</span>&#62;&#60;/<span class="t">paren</span>&#62;&#60;<span class="t">r</span>&#62;=&#60;/<span class="t">r</span>&#62;
+    &#60;<span class="t">s</span>&#62;&#60;<span class="t">v</span>&#62;a&#60;/<span class="t">v</span>&#62;&#60;<span class="t">sup</span>&#62;&#60;<span class="t">n</span>&#62;2&#60;/<span class="t">n</span>&#62;&#60;/<span class="t">sup</span>&#62;&#60;/<span class="t">s</span>&#62;&#60;<span class="t">o</span>&#62;<span class="e">&#38;#8722;</span>&#60;/<span class="t">o</span>&#62;
+    &#60;<span class="t">s</span>&#62;&#60;<span class="t">v</span>&#62;b&#60;/<span class="t">v</span>&#62;&#60;<span class="t">sup</span>&#62;&#60;<span class="t">n</span>&#62;2&#60;/<span class="t">n</span>&#62;&#60;/<span class="t">sup</span>&#62;&#60;/<span class="t">s</span>&#62;&#60;<span class="t">text</span>&#62; whatever &#60;/<span class="t">text</span>&#62;
+    &#60;<span class="t">s</span>&#62;&#60;<span class="t">v</span>&#62;a&#60;/<span class="t">v</span>&#62;&#60;<span class="t">sub</span>&#62;&#60;<span class="t">n</span>&#62;1&#60;/<span class="t">n</span>&#62;&#60;/<span class="t">sub</span>&#62;&#60;/<span class="t">s</span>&#62;&#60;<span class="t">text</span>&#62; is.&#60;/<span class="t">text</span>&#62;&#60;/<span class="t">math</span>&#62;&#60;/<span class="t">display</span>&#62;
+&#60;/<span class="t">notes</span>&#62;</code></pre>
 <p class="para">A <code class="literal">math</code> is a row of atoms. The atoms are
       variables, numbers, signs between terms, relations, an atom with
       something raised or lowered (<code class="literal">s</code>), fractions,
@@ -417,34 +417,34 @@ dazzle:E: opacity of SVG is not supported: what it says is drawn opaque</samp></
 <section id="graphics-math-sequence" class="section">
 <h3 class="title"><span class="label">22.4.1. </span>The row and its characters</h3>
 <pre class="programlisting">
-<code class="language-dsssl">(define (characters string class)
-  (let loop ((rest (string-&#62;list string)))
-    (if (null? rest)
+<code class="language-dsssl">(<span class="k">define</span> (characters string class)
+  (<span class="k">let</span> loop ((rest (string-&#62;list string)))
+    (<span class="k">if</span> (null? rest)
         (empty-sosofo)
         (sosofo-append
-          (make character
-            char: (car rest)
-            math-class: class)
+          (<span class="k">make</span> character
+            <span class="a">char:</span> (car rest)
+            <span class="a">math-class:</span> class)
           (loop (cdr rest))))))
 
-(element math
-  (make math-sequence
+(<span class="k">element</span> math
+  (<span class="k">make</span> math-sequence
     (process-children)))
 
-(element v
-  (make sequence
-    font-posture: 'italic
+(<span class="k">element</span> v
+  (<span class="k">make</span> sequence
+    <span class="a">font-posture:</span> 'italic
     (process-children)))
 
-(element o
+(<span class="k">element</span> o
   (characters (data (current-node)) 'binary))
 
-(element r
+(<span class="k">element</span> r
   (characters (data (current-node)) 'relation))</code></pre>
-<p class="para"><span id="graphics-math-sequence-indexterm-1" class="indexterm"></span>The row is a <span id="graphics-math-sequence-indexterm-2" class="indexterm"></span><code class="literal">math-sequence</code>. Inside it,
+<p class="para"><span id="graphics-math-sequence-indexterm-1" class="indexterm"></span>The row is a <span id="graphics-math-sequence-indexterm-2" class="indexterm"></span><code class="literal">math<span class="nb">-s</span>equence</code>. Inside it,
         characters are not spaced like the letters of a word but by what
         they <em class="emphasis">are</em>, and that is said by the
-        characteristic <span id="graphics-math-sequence-indexterm-3" class="indexterm"></span><code class="literal">math-class:</code> of a
+        characteristic <span id="graphics-math-sequence-indexterm-3" class="indexterm"></span><code class="literal">math<span class="nb">-c</span>lass:</code> of a
         <span id="graphics-math-sequence-indexterm-4" class="indexterm"></span><code class="literal">character</code> flow object:
         <code class="literal">'ordinary</code>, <code class="literal">'operator</code>,
         <code class="literal">'binary</code>, <code class="literal">'relation</code>,
@@ -455,55 +455,55 @@ dazzle:E: opacity of SVG is not supported: what it says is drawn opaque</samp></
         sign that is a <code class="literal">'relation</code> a larger one, and two
         ordinary characters none.</p>
 <p class="para">The engine does not guess the class from the character. Text
-        that is simply processed inside a <code class="literal">math-sequence</code>
+        that is simply processed inside a <code class="literal">math<span class="nb">-s</span>equence</code>
         is all ordinary, and <code class="literal">a+b=c</code> comes out as tight
         as it is written here. So the rules for <code class="literal">o</code> and
         <code class="literal">r</code> do not process their children; they take the
         text with <code class="literal">data</code> and make the characters
         themselves, one <code class="literal">make character</code> for each, with
         the class. Variables and numbers are ordinary, and
-        <code class="literal">process-children</code> will do for them; the
+        <code class="literal">process-<wbr>children</code> will do for them; the
         variables are put in italics. (The element <code class="literal">n</code> has no
         rule at all.)</p>
 </section>
 <section id="graphics-math-ports" class="section">
 <h3 class="title"><span class="label">22.4.2. </span>Fractions, scripts and fences</h3>
 <pre class="programlisting">
-<code class="language-dsssl">(element frac
-  (make fraction
+<code class="language-dsssl">(<span class="k">element</span> frac
+  (<span class="k">make</span> fraction
     (process-children)))
 
-(element num
-  (make math-sequence
-    label: 'numerator
+(<span class="k">element</span> num
+  (<span class="k">make</span> math-sequence
+    <span class="a">label:</span> 'numerator
     (process-children)))
 
-(element den
-  (make math-sequence
-    label: 'denominator
+(<span class="k">element</span> den
+  (<span class="k">make</span> math-sequence
+    <span class="a">label:</span> 'denominator
     (process-children)))
 
-(element s
-  (make script
+(<span class="k">element</span> s
+  (<span class="k">make</span> script
     (process-children)))
 
-(element sup
-  (make math-sequence
-    label: 'post-sup
+(<span class="k">element</span> sup
+  (<span class="k">make</span> math-sequence
+    <span class="a">label:</span> 'post-sup
     (process-children)))
 
-(element paren
-  (make fence
-    (make sequence
-      label: 'open
-      (characters "(" 'opening))
-    (make sequence
-      label: 'close
-      (characters ")" 'closing))
+(<span class="k">element</span> paren
+  (<span class="k">make</span> fence
+    (<span class="k">make</span> sequence
+      <span class="a">label:</span> 'open
+      (characters <span class="s">"("</span> 'opening))
+    (<span class="k">make</span> sequence
+      <span class="a">label:</span> 'close
+      (characters <span class="s">")"</span> 'closing))
     (process-children)))
 
-(element text
-  (make unmath
+(<span class="k">element</span> text
+  (<span class="k">make</span> unmath
     (process-children)))</code></pre>
 <p class="para"><span id="graphics-math-ports-indexterm-1" class="indexterm"></span><span id="graphics-math-ports-indexterm-2" class="indexterm"></span><span id="graphics-math-ports-indexterm-3" class="indexterm"></span>These flow objects have more than one place for content, and
         <code class="literal">label:</code> says which is meant, as it did for the
@@ -511,55 +511,55 @@ dazzle:E: opacity of SVG is not supported: what it says is drawn opaque</samp></
         <span id="graphics-math-ports-indexterm-4" class="indexterm"></span><code class="literal">fraction</code> has the places
         <code class="literal">numerator</code> and <code class="literal">denominator</code>.
         A <span id="graphics-math-ports-indexterm-5" class="indexterm"></span><code class="literal">script</code> has its base as ordinary content and
-        the places <code class="literal">post-sup</code> and
-        <code class="literal">post-sub</code> for what is raised and lowered behind
+        the places <code class="literal">post<span class="nb">-s</span>up</code> and
+        <code class="literal">post<span class="nb">-s</span>ub</code> for what is raised and lowered behind
         it (the rule for <code class="literal">sub</code> is that for
         <code class="literal">sup</code> with the other label). A
         <span id="graphics-math-ports-indexterm-6" class="indexterm"></span><code class="literal">fence</code> has its content and the places
         <code class="literal">open</code> and <code class="literal">close</code> for the two
         signs around it. What goes into a place is again a
-        <code class="literal">math-sequence</code>, or for the fences a plain
+        <code class="literal">math<span class="nb">-s</span>equence</code>, or for the fences a plain
         <code class="literal">sequence</code>. And <span id="graphics-math-ports-indexterm-7" class="indexterm"></span><code class="literal">unmath</code> is the
         way out: its content is set as text, upright and with the spaces
         of words.</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t fot -o formulas.fot -d formulas.dsl xml.dcl formulas.xml</kbd></pre>
 <pre class="programlisting">
-<code class="language-xml">&#60;math-sequence&#62;
-&#60;sequence font-posture="italic"&#62;
-&#60;a name="2"/&#62;
-&#60;a name="3"/&#62;
-&#60;text&#62;m&#60;/text&#62;
-&#60;/sequence&#62;
-&#60;a name="4"/&#62;
-&#60;character char="&#38;#61;" math-class="relation"
-/&#62;&#60;fraction&#62;
-&#60;fraction.fraction-bar/&#62;
-&#60;fraction.numerator&#62;
-&#60;math-sequence&#62;
-&#60;sequence font-posture="italic"&#62;
-&#60;a name="5"/&#62;
-&#60;a name="6"/&#62;
-&#60;a name="7"/&#62;
-&#60;text&#62;a&#60;/text&#62;
-&#60;/sequence&#62;
-&#60;a name="8"/&#62;
-&#60;character char="&#38;#43;" math-class="binary"
-/&#62;&#60;sequence font-posture="italic"&#62;
-&#60;a name="9"/&#62;
-&#60;text&#62;b&#60;/text&#62;
-&#60;/sequence&#62;
-&#60;/math-sequence&#62;
-&#60;/fraction.numerator&#62;
-&#60;fraction.denominator&#62;
-&#60;math-sequence&#62;
-&#60;a name="10"/&#62;
-&#60;a name="11"/&#62;
-&#60;text&#62;2&#60;/text&#62;
-&#60;/math-sequence&#62;
-&#60;/fraction.denominator&#62;
-&#60;/fraction&#62;
-&#60;/math-sequence&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">math-sequence</span>&#62;
+&#60;<span class="t">sequence</span> <span class="a">font-posture</span>=<span class="s">"italic"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"2"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;m&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">sequence</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"4"</span>/&#62;
+&#60;<span class="t">character</span> <span class="a">char</span>=<span class="s">"&#38;#61;"</span> <span class="a">math-class</span>=<span class="s">"relation"</span>
+/&#62;&#60;<span class="t">fraction</span>&#62;
+&#60;<span class="t">fraction.fraction-bar</span>/&#62;
+&#60;<span class="t">fraction.numerator</span>&#62;
+&#60;<span class="t">math-sequence</span>&#62;
+&#60;<span class="t">sequence</span> <span class="a">font-posture</span>=<span class="s">"italic"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"5"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"6"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"7"</span>/&#62;
+&#60;<span class="t">text</span>&#62;a&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">sequence</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"8"</span>/&#62;
+&#60;<span class="t">character</span> <span class="a">char</span>=<span class="s">"&#38;#43;"</span> <span class="a">math-class</span>=<span class="s">"binary"</span>
+/&#62;&#60;<span class="t">sequence</span> <span class="a">font-posture</span>=<span class="s">"italic"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"9"</span>/&#62;
+&#60;<span class="t">text</span>&#62;b&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">sequence</span>&#62;
+&#60;/<span class="t">math-sequence</span>&#62;
+&#60;/<span class="t">fraction.numerator</span>&#62;
+&#60;<span class="t">fraction.denominator</span>&#62;
+&#60;<span class="t">math-sequence</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"10"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"11"</span>/&#62;
+&#60;<span class="t">text</span>&#62;2&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">math-sequence</span>&#62;
+&#60;/<span class="t">fraction.denominator</span>&#62;
+&#60;/<span class="t">fraction</span>&#62;
+&#60;/<span class="t">math-sequence</span>&#62;</code></pre>
 <p class="para">The first formula of the document, as a tree: the places of
         the fraction are elements of their own, and the fraction has
         made a bar that no rule asked for.</p>
@@ -590,7 +590,7 @@ $ <kbd class="userinput">dazzle -t pdf -o formulas.pdf -d formulas.dsl xml.dcl f
         shares its paragraph with anything else, even with a number at
         the end of the line, is set in the text style, small. The
         characteristic the standard has for this choice,
-        <span id="graphics-math-page-indexterm-2" class="indexterm"></span><code class="literal">math-display-mode:</code>, is accepted and has no
+        <span id="graphics-math-page-indexterm-2" class="indexterm"></span><code class="literal">math<span class="nb">-d</span>isplay<span class="nb">-m</span>ode:</code>, is accepted and has no
         effect.</p>
 </section>
 <section id="graphics-math-limits" class="section">
@@ -605,14 +605,14 @@ $ <kbd class="userinput">dazzle -t pdf -o formulas.pdf -d formulas.dsl xml.dcl f
 </tr>
 </thead>
 <tbody class="tbody">
-<tr class="row"><td class="entry"><code class="literal">math-sequence</code>,
+<tr class="row"><td class="entry"><code class="literal">math<span class="nb">-s</span>equence</code>,
                 <code class="literal">fraction</code>, <code class="literal">unmath</code>,
-                characters with a <code class="literal">math-class:</code></td>
+                characters with a <code class="literal">math<span class="nb">-c</span>lass:</code></td>
 <td class="entry">set as described</td>
 </tr>
 <tr class="row"><td class="entry"><span id="graphics-math-limits-indexterm-2" class="indexterm"></span><code class="literal">script</code></td>
-<td class="entry"><code class="literal">post-sup</code> and
-                <code class="literal">post-sub</code> are set, also both at one
+<td class="entry"><code class="literal">post<span class="nb">-s</span>up</code> and
+                <code class="literal">post<span class="nb">-s</span>ub</code> are set, also both at one
                 base; the four places before and above the base are
                 dropped</td>
 </tr>
@@ -625,7 +625,7 @@ $ <kbd class="userinput">dazzle -t pdf -o formulas.pdf -d formulas.dsl xml.dcl f
                 does not grow with what is under it, and a
                 <code class="literal">degree</code> is dropped</td>
 </tr>
-<tr class="row"><td class="entry"><span id="graphics-math-limits-indexterm-5" class="indexterm"></span><code class="literal">math-operator</code></td>
+<tr class="row"><td class="entry"><span id="graphics-math-limits-indexterm-5" class="indexterm"></span><code class="literal">math<span class="nb">-o</span>perator</code></td>
 <td class="entry">the operator with its limits raised and lowered
                 behind it, like scripts, in both styles</td>
 </tr>
@@ -634,7 +634,7 @@ $ <kbd class="userinput">dazzle -t pdf -o formulas.pdf -d formulas.dsl xml.dcl f
                 it</td>
 </tr>
 <tr class="row"><td class="entry"><span id="graphics-math-limits-indexterm-7" class="indexterm"></span><code class="literal">grid</code>,
-                <span id="graphics-math-limits-indexterm-8" class="indexterm"></span><code class="literal">grid-cell</code></td>
+                <span id="graphics-math-limits-indexterm-8" class="indexterm"></span><code class="literal">grid<span class="nb">-c</span>ell</code></td>
 <td class="entry">the cells one after the other in a row</td>
 </tr>
 <tr class="row"><td class="entry"><span id="graphics-math-limits-indexterm-9" class="indexterm"></span><code class="literal">superscript</code>,
@@ -675,7 +675,7 @@ $ <kbd class="userinput">dazzle -t pdf -o formulas.pdf -d formulas.dsl xml.dcl f
 <ol type="1">
 <li class="listitem"><p class="para">A picture for which the document gives no width should keep
           its own size and not be blown up to 20 mm. Remember that
-          <code class="literal">max-width:</code> does not take
+          <code class="literal">max<span class="nb">-w</span>idth:</code> does not take
           <code class="literal">#f</code>.</p>
 </li>
 <li class="listitem"><p class="para">The mark in a line is 6 points high whatever the size of
@@ -689,28 +689,28 @@ $ <kbd class="userinput">dazzle -t pdf -o formulas.pdf -d formulas.dsl xml.dcl f
 <h2 class="title"><span class="label">22.6. </span>Solutions</h2>
 <p class="para">The stylesheet <code class="filename">exercises.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element picture
-  (let ((width (attribute-string "width")))
-    (if width
-        (make external-graphic
-          entity-system-id: (attribute-string "file")
-          display?: #t
-          display-alignment: 'center
-          max-width: (millimetres width)
-          space-after: 6pt)
-        (make external-graphic
-          entity-system-id: (attribute-string "file")
-          display?: #t
-          display-alignment: 'center
-          space-after: 6pt))))
+<code class="language-dsssl">(<span class="k">element</span> picture
+  (<span class="k">let</span> ((width (attribute-string <span class="s">"width"</span>)))
+    (<span class="k">if</span> width
+        (<span class="k">make</span> external-graphic
+          <span class="a">entity-system-id:</span> (attribute-string <span class="s">"file"</span>)
+          <span class="a">display?:</span> <span class="n">#t</span>
+          <span class="a">display-alignment:</span> 'center
+          <span class="a">max-width:</span> (millimetres width)
+          <span class="a">space-after:</span> <span class="n">6pt</span>)
+        (<span class="k">make</span> external-graphic
+          <span class="a">entity-system-id:</span> (attribute-string <span class="s">"file"</span>)
+          <span class="a">display?:</span> <span class="n">#t</span>
+          <span class="a">display-alignment:</span> 'center
+          <span class="a">space-after:</span> <span class="n">6pt</span>))))
 
-(element mark
-  (make external-graphic
-    entity-system-id: (attribute-string "file")
-    max-height: (* 0.7 (inherited-font-size))))</code></pre>
+(<span class="k">element</span> mark
+  (<span class="k">make</span> external-graphic
+    <span class="a">entity-system-id:</span> (attribute-string <span class="s">"file"</span>)
+    <span class="a">max-height:</span> (* <span class="n">0.7</span> (inherited-font-size))))</code></pre>
 <p class="para">The choice between a graphic with a maximum and one without is
       made around the two <code class="literal">make</code> expressions, since it
-      cannot be made inside one. And <code class="literal">(inherited-font-size)</code>
+      cannot be made inside one. And <code class="literal">(inherited-<wbr>font<span class="nb">-s</span>ize)</code>
       may be asked where the value of a characteristic is computed; in a
       heading the same rule would give a larger mark.</p>
 <pre class="screen">
@@ -723,7 +723,7 @@ $ <kbd class="userinput">dazzle -t pdf -o exercises.pdf -d exercises.dsl xml.dcl
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="numbering.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 21. Numbering, Cross-References and Contents</span></a><a rel="next" class="next" href="organising.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 23. Organising a Stylesheet</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="numbering.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 21. Numbering, Cross-References and Contents</span></a><a rel="next" class="next" href="organising.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 23. Organising a Stylesheet</span></a></nav>
 </footer>
 </body>
 </html>

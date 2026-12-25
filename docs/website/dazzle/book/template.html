@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="transformation.html">Part III. Transformation and Code Generation</a></li><li><span aria-current="page">Chapter 26. From a Template to a Generator</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="prototype.html" title="Chapter 25. A Prototype, a Model and a Metamodel"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="extending.html" title="Chapter 27. Extending the Model"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="prototype.html" title="Chapter 25. A Prototype, a Model and a Metamodel"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="extending.html" title="Chapter 27. Extending the Model"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="template" class="chapter">
@@ -68,9 +68,9 @@
       rule makes nothing. It is <code class="filename">generate.dsl</code> in
       the directory <code class="filename">s01</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN"&#62;
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
 
-(element schema
+(<span class="k">element</span> schema
   (empty-sosofo))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d s01/generate.dsl xml.dcl shop.xml; echo "status $?"</kbd>
@@ -78,7 +78,7 @@ status 0</pre>
 <p class="para">The first line is the same in every stylesheet
       (<a class="xref" href="specifications.html">Chapter 34, “Stylesheets as Documents”</a> says what it means). The rule
       says that for the element <code class="literal">schema</code>, the top of
-      the model, the result is <code class="literal">(empty-sosofo)</code>:
+      the model, the result is <code class="literal">(empty-<wbr>sosofo)</code>:
       nothing (<a class="xref" href="rules.html#rules-sosofo">Section 8.5</a>). Because a rule that
       does not say otherwise does not go on to the children of its
       element, the whole model is dealt with.</p>
@@ -95,41 +95,39 @@ status 0</pre>
       generator can do. So that it can be compared with the reference,
       what is generated goes into a directory of its own beside it,
       <code class="filename">shop.generated</code>.
-      <code class="filename">s02/generate.dsl</code> after its first
+      <code class="filename">s02<span class="nb">/g</span>enerate.dsl</code> after its first
       line:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(declare-flow-object-class entity
-  "UNREGISTERED::James Clark//Flow Object Class::entity")
-(declare-flow-object-class formatting-instruction
-  "UNREGISTERED::James Clark//Flow Object Class::formatting-instruction")
+<code class="language-dsssl">(<span class="k">declare-flow-object-class</span> entity
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::entity"</span>)
+(<span class="k">declare-flow-object-class</span> formatting-instruction
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::formatting-instruction"</span>)
 
-(element schema
-  (make entity
-    system-id: "shop.generated/check.py"
-    (make formatting-instruction
-      data: "")))</code></pre>
+(<span class="k">element</span> schema
+  (<span class="k">make</span> entity
+    <span class="a">system-id:</span> <span class="s">"shop.generated/check.py"</span>
+    (<span class="k">make</span> formatting-instruction
+      <span class="a">data:</span> <span class="s">""</span>)))</code></pre>
 <p class="para">The backend that writes text has flow object classes of its
       own, which the standard does not know and a stylesheet therefore
       declares before it uses them
       (<a class="xref" href="transform-backend.html#transform-backend-classes">Section 28.2</a>). An
       <code class="literal">entity</code> is a file of the output, named by its
-      <code class="literal">system-id:</code>; what the entity contains is what
+      <code class="literal">system<span class="nb">-i</span>d:</code>; what the entity contains is what
       is written to the file. A
-      <code class="literal">formatting-instruction</code> is text written exactly
+      <code class="literal">formatting-<wbr>instruction</code> is text written exactly
       as it stands in <code class="literal">data:</code>, here no text at all.
       The rule is applied once, since a model has one
       <code class="literal">schema</code>, and so one file is written:</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d s02/generate.dsl xml.dcl shop.xml; echo "status $?"</kbd>
 dazzle:E: cannot open output file "shop.generated/check.py" (No such file or directory)
-status 0</pre>
+status 1</pre>
 <p class="para">It is not. An <code class="literal">entity</code> writes a file and
-      does not make the directory the file is to lie in. Note the
-      status: the engine says what it could not do and ends with 0 all
-      the same, because with this backend the status speaks of the
-      document alone (<a class="xref" href="command-line.html#command-line-status">Section 33.13</a>). A
-      generator is watched by its messages. With the directory made by
-      hand the run is silent:</p>
+      does not make the directory the file is to lie in. The engine
+      says what it could not do, and the status of the run is 1
+      (<a class="xref" href="command-line.html#command-line-status">Section 33.13</a>). With the directory made
+      by hand the run is silent:</p>
 <pre class="screen">
 $ <kbd class="userinput">mkdir shop.generated &#38;&#38; dazzle -t sgml -d s02/generate.dsl xml.dcl shop.xml</kbd>
 $ <kbd class="userinput">diff -r -q shop shop.generated</kbd>
@@ -138,9 +136,9 @@ Only in shop: Customer.py
 Files shop/check.py and shop.generated/check.py differ
 Only in shop: index.html</pre>
 <p class="para"><span id="template-file-indexterm-1" class="indexterm"></span>The second command is the comparison with the reference,
-      for the first time. The option <code class="option">-r</code> of
+      for the first time. The option <code class="option"><span class="nb">-r</span></code> of
       <b class="command">diff</b> compares two directories with all that
-      is in them, and <code class="option">-q</code> names the files that differ
+      is in them, and <code class="option"><span class="nb">-q</span></code> names the files that differ
       instead of showing their differences. The four lines are the
       work that is left, and from now on they are the measure of every
       step: three files are not written at all, and one is there and
@@ -161,24 +159,24 @@ Only in shop: index.html</pre>
       the procedure and its parameters, and its last expression is the
       value of a call.</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (create-file filename content)
-  (make entity
-    system-id: filename
-    (make formatting-instruction
-      data: content)))</code></pre>
+<code class="language-dsssl">(<span class="k">define</span> (create-file filename content)
+  (<span class="k">make</span> entity
+    <span class="a">system-id:</span> filename
+    (<span class="k">make</span> formatting-instruction
+      <span class="a">data:</span> content)))</code></pre>
 <p class="para">A procedure that returns a sosofo is used wherever a sosofo
       may stand, so the rule could now call
-      <code class="literal">create-file</code> with a name and an empty string.
+      <code class="literal">create<span class="nb">-f</span>ile</code> with a name and an empty string.
       It goes one step further and gives each file of the output a
       procedure of its own, which knows the file's name and will know
       its content:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (check-file)
+<code class="language-dsssl">(<span class="k">define</span> (check-file)
   (create-file
-    "shop.generated/check.py"
-    ""))
+    <span class="s">"shop.generated/check.py"</span>
+    <span class="s">""</span>))
 
-(element schema
+(<span class="k">element</span> schema
   (check-file))</code></pre>
 <p class="para">The rule now reads as a list of the files a schema is
       written to, and it will keep that shape. Running the generator
@@ -186,12 +184,12 @@ Only in shop: index.html</pre>
       between two runs; the script <code class="filename">try.sh</code> does
       all of it, for the generator in the directory it is given:</p>
 <pre class="programlisting">
-<code># try.sh GENERATOR [MODEL]: generate with the generator in that directory,
-# and say which files are not what the reference has
+<code class="language-sh"><span class="c"># try.sh GENERATOR [MODEL]: generate with the generator in that directory,</span>
+<span class="c"># and say which files are not what the reference has</span>
 rm -rf shop.generated
 mkdir shop.generated
-dazzle -t sgml -d $1/generate.dsl xml.dcl ${2:-shop.xml}
-diff -r -q shop shop.generated &#38;&#38; echo "No difference."</code></pre>
+dazzle -t sgml -d <span class="e">$1</span>/generate.dsl xml.dcl <span class="e">${2:-shop.xml}</span>
+diff -r -q shop shop.generated &#38;&#38; <span class="k">echo</span> <span class="s">"No difference."</span></code></pre>
 <pre class="screen">
 $ <kbd class="userinput">sh try.sh s03</kbd>
 Only in shop: Article.py
@@ -211,59 +209,59 @@ Only in shop: index.html</pre>
       The parts are entities of the stylesheet, declared in its first
       lines and referred to where their text is to stand
       (<a class="xref" href="organising.html#organising-parts">Section 23.2</a>).
-      <code class="filename">s04/generate.dsl</code>:</p>
+      <code class="filename">s04<span class="nb">/g</span>enerate.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" [
-&#60;!ENTITY utilities SYSTEM "utilities.dsl"&#62;
-&#60;!ENTITY check     SYSTEM "check.dsl"&#62;
-&#60;!ENTITY record    SYSTEM "record.dsl"&#62;
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+&#60;!ENTITY utilities SYSTEM <span class="s">"utilities.dsl"</span>&#62;
+&#60;!ENTITY check     SYSTEM <span class="s">"check.dsl"</span>&#62;
+&#60;!ENTITY record    SYSTEM <span class="s">"record.dsl"</span>&#62;
 ]&#62;
 
-&#38;utilities;
-&#38;check;
-&#38;record;
+&#38;utilities<span class="c">;</span>
+&#38;check<span class="c">;</span>
+&#38;record<span class="c">;</span>
 
-(element schema
+(<span class="k">element</span> schema
   (sosofo-append
     (check-file)
     (process-children)))
 
-(element record
+(<span class="k">element</span> record
   (record-file))</code></pre>
 <p class="para"><code class="filename">utilities.dsl</code> has what was at the top
       of the one file, the two declarations and
-      <code class="literal">create-file</code>;
+      <code class="literal">create<span class="nb">-f</span>ile</code>;
       <code class="filename">check.dsl</code> has
-      <code class="literal">check-file</code>. Such a part has no first line of
+      <code class="literal">check<span class="nb">-f</span>ile</code>. Such a part has no first line of
       its own: the parser reads it in the place of the reference to
       it, as if its text stood there.</p>
 <p class="para">The rule for the schema has grown.
-      <code class="literal">(process-children)</code> goes on to the children of
+      <code class="literal">(process-<wbr>children)</code> goes on to the children of
       the current element, here the records, and applies to each the
       rule for it (<a class="xref" href="rules.html#rules-model">Section 8.1</a>). A rule has one
-      result, and <code class="literal">sosofo-append</code> makes one of
+      result, and <code class="literal">sosofo-<wbr>append</code> makes one of
       several by putting them in a row
       (<a class="xref" href="rules.html#rules-sosofo">Section 8.5</a>). So the schema writes its own
       file and then lets each record write one, by the second rule and
       the procedure in <code class="filename">record.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (record-file)
+<code class="language-dsssl">(<span class="k">define</span> (record-file)
   (create-file
     (string-append
-      "shop.generated/"
-      (attribute-string "name" (current-node))
-      ".py")
-    ""))</code></pre>
+      <span class="s">"shop.generated/"</span>
+      (attribute-string <span class="s">"name"</span> (current-node))
+      <span class="s">".py"</span>)
+    <span class="s">""</span>))</code></pre>
 <p class="para">The name of the file is no longer a fixed string. Three
       procedures of the language make it, and all three will be used
       on every page from here on.
-      <code class="literal">(current-node)</code> is the element the rule is
+      <code class="literal">(current<span class="nb">-n</span>ode)</code> is the element the rule is
       being applied to, here one record after the other
       (<a class="xref" href="tree.html#tree-current">Section 7.7</a>).
-      <code class="literal">attribute-string</code> gives the value of an
+      <code class="literal">attribute-<wbr>string</code> gives the value of an
       attribute of a node, as a string
       (<a class="xref" href="tree.html#tree-attributes">Section 7.3</a>).
-      <code class="literal">string-append</code> joins strings end to end
+      <code class="literal">string-<wbr>append</code> joins strings end to end
       (<a class="xref" href="expressions.html#expressions-strings">Section 2.4</a>).</p>
 <pre class="screen">
 $ <kbd class="userinput">sh try.sh s04</kbd>
@@ -282,17 +280,17 @@ Only in shop: index.html</pre>
 <h2 class="title"><span class="label">26.5. </span>The template: a file as one string</h2>
 <p class="para">The content of a record's file comes into the generator the
       shortest way there is. Open
-      <code class="filename">shop/Customer.py</code>, copy all of it, and paste
+      <code class="filename">shop<span class="nb">/C</span>ustomer.py</code>, copy all of it, and paste
       it between the two quotation marks of the empty string in
       <code class="filename">record.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (record-file)
+<code class="language-dsssl">(<span class="k">define</span> (record-file)
   (create-file
     (string-append
-      "shop.generated/"
-      (attribute-string "name" (current-node))
-      ".py")
-    "# A record of shop. Do not edit.
+      <span class="s">"shop.generated/"</span>
+      (attribute-string <span class="s">"name"</span> (current-node))
+      <span class="s">".py"</span>)
+    <span class="s">"# A record of shop. Do not edit.
 from dataclasses import dataclass
 
 
@@ -300,7 +298,7 @@ from dataclasses import dataclass
 class Customer:
     full_name: str = None
     email: str = None
-"))</code></pre>
+"</span>))</code></pre>
 <p class="para">A string of the expression language may run over as many
       lines as it likes, and the ends of its lines are characters of
       it like any others. That is what makes this possible: the text
@@ -335,36 +333,36 @@ Only in shop: index.html
 <section id="template-cut" class="section">
 <h2 class="title"><span class="label">26.6. </span>Cutting the string open</h2>
 <p class="para"><span id="template-cut-indexterm-1" class="indexterm"></span>Two changes make the first hole. The string is put into a
-      call of <code class="literal">string-append</code>, as its only argument,
+      call of <code class="literal">string-<wbr>append</code>, as its only argument,
       which changes nothing. And the word
       <code class="literal">Customer</code> behind <code class="literal">class</code> is
       replaced by this:</p>
 <pre class="programlisting">
-<code class="language-dsssl">"(attribute-string "name" (current-node))"</code></pre>
+<code class="language-dsssl"><span class="s">"(attribute-string "</span>name<span class="s">" (current-node))"</span></code></pre>
 <p class="para">with its two quotation marks.
-      <code class="filename">s06/record.dsl</code>:</p>
+      <code class="filename">s06<span class="nb">/r</span>ecord.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (record-file)
+<code class="language-dsssl">(<span class="k">define</span> (record-file)
   (create-file
     (string-append
-      "shop.generated/"
-      (attribute-string "name" (current-node))
-      ".py")
+      <span class="s">"shop.generated/"</span>
+      (attribute-string <span class="s">"name"</span> (current-node))
+      <span class="s">".py"</span>)
     (string-append
-"# A record of shop. Do not edit.
+<span class="s">"# A record of shop. Do not edit.
 from dataclasses import dataclass
 
 
 @dataclass
-class "(attribute-string "name" (current-node))":
+class "</span>(attribute-string <span class="s">"name"</span> (current-node))<span class="s">":
     full_name: str = None
     email: str = None
-")))</code></pre>
+"</span>)))</code></pre>
 <p class="para">Read what the two quotation marks did. The first one ends
       the string that began in the line with the comment. The second
       one begins a new string, which runs to the end of the template.
       Between them, outside of any string, stands an expression. The
-      one argument of <code class="literal">string-append</code> has become
+      one argument of <code class="literal">string-<wbr>append</code> has become
       three: the text before the name, the name computed from the
       model, the text after it. What was pasted in looks like a
       string turned inside out: quotation marks around the expression
@@ -397,24 +395,24 @@ Only in shop: index.html
       A pair of quotation marks goes before the line that is left and
       another pair behind it, and a line end is put into each pair, so
       that the piece stands apart from the text around it.
-      <code class="filename">s06b/record.dsl</code> from its eighth line
+      <code class="filename">s06b<span class="nb">/r</span>ecord.dsl</code> from its eighth line
       on:</p>
 <pre class="programlisting">
-<code class="language-dsssl">"# A record of shop. Do not edit.
+<code class="language-dsssl"><span class="s">"# A record of shop. Do not edit.
 from dataclasses import dataclass
 
 
 @dataclass
-class "(attribute-string "name" (current-node))":
-"
-"    full_name: str = None
-"
-"")))</code></pre>
+class "</span>(attribute-string <span class="s">"name"</span> (current-node))<span class="s">":
+"</span>
+<span class="s">"    full_name: str = None
+"</span>
+<span class="s">""</span>)))</code></pre>
 <p class="para">The template is now four strings and an expression. The
       third string is the line for one field, with the end of its
       line; the fourth is what follows the fields in the file, which
       is nothing, an empty string that
-      <code class="literal">string-append</code> does not mind.</p>
+      <code class="literal">string-<wbr>append</code> does not mind.</p>
 <pre class="screen">
 $ <kbd class="userinput">sh try.sh s06b; diff shop/Customer.py shop.generated/Customer.py</kbd>
 Files shop/Article.py and shop.generated/Article.py differ
@@ -430,23 +428,23 @@ Only in shop: index.html
 <p class="para"><em class="emphasis">Give it a name.</em> The piece that stands
       apart moves into a procedure of its own, at the end of the file,
       and a call of the procedure fills the gap it leaves.
-      <code class="filename">s07/record.dsl</code> from the same line
+      <code class="filename">s07<span class="nb">/r</span>ecord.dsl</code> from the same line
       on:</p>
 <pre class="programlisting">
-<code class="language-dsssl">"# A record of shop. Do not edit.
+<code class="language-dsssl"><span class="s">"# A record of shop. Do not edit.
 from dataclasses import dataclass
 
 
 @dataclass
-class "(attribute-string "name" (current-node))":
-"
+class "</span>(attribute-string <span class="s">"name"</span> (current-node))<span class="s">":
+"</span>
       (field-line)
-"")))
+<span class="s">""</span>)))
 
-(define (field-line)
+(<span class="k">define</span> (field-line)
   (string-append
-"    full_name: str = None
-"))</code></pre>
+<span class="s">"    full_name: str = None
+"</span>))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">sh try.sh s07</kbd>
 Files shop/Article.py and shop.generated/Article.py differ
@@ -460,19 +458,19 @@ Only in shop: index.html</pre>
       the field, and asks that node for what varies. Two small helpers
       in <code class="filename">utilities.dsl</code> ask it:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (name-of node)
-  (attribute-string "name" node))
+<code class="language-dsssl">(<span class="k">define</span> (name-of node)
+  (attribute-string <span class="s">"name"</span> node))
 
-(define (type-of node)
-  (attribute-string "type" node))</code></pre>
+(<span class="k">define</span> (type-of node)
+  (attribute-string <span class="s">"type"</span> node))</code></pre>
 <p class="para">and the procedure cuts its line open with them, twice:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (field-line node)
+<code class="language-dsssl">(<span class="k">define</span> (field-line node)
   (string-append
-"    "(name-of node)": "(type-of node)" = None
-"))</code></pre>
+<span class="s">"    "</span>(name-of node)<span class="s">": "</span>(type-of node)<span class="s">" = None
+"</span>))</code></pre>
 <p class="para">In the template the call
-      <code class="literal">(field-line)</code> is replaced by an expression that
+      <code class="literal">(field<span class="nb">-l</span>ine)</code> is replaced by an expression that
       calls the procedure for each field and joins what the calls
       return:</p>
 <pre class="programlisting">
@@ -487,7 +485,7 @@ Only in shop: index.html</pre>
       steps.</p>
 <div class="orderedlist">
 <ol type="1">
-<li class="listitem"><p class="para"><code class="literal">(current-node)</code> is the record whose
+<li class="listitem"><p class="para"><code class="literal">(current<span class="nb">-n</span>ode)</code> is the record whose
           file is being written.</p>
 </li>
 <li class="listitem"><p class="para"><code class="literal">children</code> gives its children: the
@@ -495,7 +493,7 @@ Only in shop: index.html</pre>
           the engine hands out nodes of a document
           (<a class="xref" href="tree.html#tree-nodes">Section 7.2</a>).</p>
 </li>
-<li class="listitem"><p class="para"><code class="literal">node-list-&#62;list</code> makes an ordinary
+<li class="listitem"><p class="para"><code class="literal">node<span class="nb">-l</span>ist<span class="nb">-&#62;</span>list</code> makes an ordinary
           list of the node list, with one node as each of its items.
           The procedures that work on lists do not take node
           lists.</p>
@@ -503,14 +501,14 @@ Only in shop: index.html</pre>
 <li class="listitem"><p class="para"><code class="literal">map</code> calls a procedure for every item
           of a list and gives the list of what the calls returned
           (<a class="xref" href="lists.html#lists-map">Section 5.5</a>). The procedure is
-          <code class="literal">field-line</code>, given by its name, without
+          <code class="literal">field<span class="nb">-l</span>ine</code>, given by its name, without
           parentheses: with parentheses it would be called here, once
           and with no field. The result is a list of strings, one line
           of Python for each field.</p>
 </li>
 <li class="listitem"><p class="para"><code class="literal">apply</code> calls a procedure with the
           items of a list as its arguments. The procedure is
-          <code class="literal">string-append</code>, and so the lines become
+          <code class="literal">string-<wbr>append</code>, and so the lines become
           one string.</p>
 </li>
 </ol>
@@ -541,27 +539,27 @@ Only in shop: index.html</pre>
       <code class="filename">utilities.dsl</code> that takes the procedure to
       call as its argument:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (apply-to-fields proc)
+<code class="language-dsssl">(<span class="k">define</span> (apply-to-fields proc)
   (apply
     string-append
     (map
       proc
       (node-list-&#62;list
         (children (current-node))))))</code></pre>
-<p class="para">The second half of <code class="filename">s09/record.dsl</code> then
+<p class="para">The second half of <code class="filename">s09<span class="nb">/r</span>ecord.dsl</code> then
       reads:</p>
 <pre class="programlisting">
-<code class="language-dsssl">class "(attribute-string "name" (current-node))":
-"
+<code class="language-dsssl">class <span class="s">"(attribute-string "</span>name<span class="s">" (current-node))"</span>:
+<span class="s">"
       (apply-to-fields field-line))))
 
 (define field-line
   (lambda (node)
     (string-append
-"    "(name-of node)": "(type-of node)" = None
-")))</code></pre>
+"</span>    <span class="s">"(name-of node)"</span>: <span class="s">"(type-of node)"</span> = None
+<span class="s">")))</span></code></pre>
 <p class="para">The empty string at the end is gone with the rest of the
-      tidying. The definition of <code class="literal">field-line</code> is
+      tidying. The definition of <code class="literal">field<span class="nb">-l</span>ine</code> is
       written in another form than before, and it says the same. A
       definition with the name and the parameters in parentheses is
       the short way of writing what stands here: a
@@ -575,29 +573,29 @@ Only in shop: index.html</pre>
 <p class="para">The long form shows what the second step can do. A
       <code class="literal">lambda</code> expression may stand wherever a
       procedure is expected, and the name
-      <code class="literal">field-line</code> is used at one place only, as the
-      argument of <code class="literal">apply-to-fields</code>. So the
+      <code class="literal">field<span class="nb">-l</span>ine</code> is used at one place only, as the
+      argument of <code class="literal">apply-<wbr>to-<wbr>fields</code>. So the
       expression is cut out of the definition and pasted over the name
       there, parentheses counted, and the definition, now empty, is
-      deleted. <code class="filename">s10/record.dsl</code> is the whole
+      deleted. <code class="filename">s10<span class="nb">/r</span>ecord.dsl</code> is the whole
       generator of a record's file:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (record-file)
+<code class="language-dsssl">(<span class="k">define</span> (record-file)
   (create-file
     (string-append
-      "shop.generated/"
+      <span class="s">"shop.generated/"</span>
       (name-of (current-node))
-      ".py")
+      <span class="s">".py"</span>)
     (string-append
-"# A record of shop. Do not edit.
+<span class="s">"# A record of shop. Do not edit.
 from dataclasses import dataclass
 
 
 @dataclass
-class "(name-of (current-node))":
-"     (apply-to-fields (lambda (node) (string-append
-"    "(name-of node)": "(type-of node)" = None
-"     )))
+class "</span>(name-of (current-node))<span class="s">":
+"</span>     (apply-to-fields (<span class="k">lambda</span> (node) (string-append
+<span class="s">"    "</span>(name-of node)<span class="s">": "</span>(type-of node)<span class="s">" = None
+"</span>     )))
 )))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">sh try.sh s10</kbd>
@@ -609,7 +607,7 @@ Only in shop: index.html</pre>
       <code class="literal">node</code>”</span>, the line behind it closes what
       the line before opened. Read past these two lines and the
       template is the file again, from its first line to its last. (At
-      two places the step also wrote <code class="literal">name-of</code> for
+      two places the step also wrote <code class="literal">name<span class="nb">-o</span>f</code> for
       the longer expression it stands for.)</p>
 <p class="para">This is the form a template keeps: the text of the
       generated file, in the order of the file, with an expression
@@ -623,31 +621,31 @@ Only in shop: index.html</pre>
       from a record that element is the parent. So each
       <code class="literal">shop</code> is replaced by</p>
 <pre class="programlisting">
-<code class="language-dsssl">"(name-of (parent (current-node)))"</code></pre>
+<code class="language-dsssl"><span class="s">"(name-of (parent (current-node)))"</span></code></pre>
 <p class="para">with the quotation marks where it stands in a string, and
       without them in the name of the file, which is a call of
-      <code class="literal">string-append</code> already.
+      <code class="literal">string-<wbr>append</code> already.
       <code class="literal">parent</code> gives the node a node is a child of
       (<a class="xref" href="tree.html#tree-nodes">Section 7.2</a>).
-      <code class="filename">s11/record.dsl</code>:</p>
+      <code class="filename">s11<span class="nb">/r</span>ecord.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (record-file)
+<code class="language-dsssl">(<span class="k">define</span> (record-file)
   (create-file
     (string-append
       (name-of (parent (current-node)))
-      ".generated/"
+      <span class="s">".generated/"</span>
       (name-of (current-node))
-      ".py")
+      <span class="s">".py"</span>)
     (string-append
-"# A record of "(name-of (parent (current-node)))". Do not edit.
+<span class="s">"# A record of "</span>(name-of (parent (current-node)))<span class="s">". Do not edit.
 from dataclasses import dataclass
 
 
 @dataclass
-class "(name-of (current-node))":
-"     (apply-to-fields (lambda (node) (string-append
-"    "(name-of node)": "(type-of node)" = None
-"     )))
+class "</span>(name-of (current-node))<span class="s">":
+"</span>     (apply-to-fields (<span class="k">lambda</span> (node) (string-append
+<span class="s">"    "</span>(name-of node)<span class="s">": "</span>(type-of node)<span class="s">" = None
+"</span>     )))
 )))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">sh try.sh s11</kbd>
@@ -659,7 +657,7 @@ Only in shop: index.html</pre>
 <p class="para"><span id="template-quotes-indexterm-1" class="indexterm"></span>The next file is <code class="filename">check.py</code>, and its
       procedure is waiting in <code class="filename">check.dsl</code> with an
       empty string. The reference is pasted in as before
-      (<code class="filename">s12/check.dsl</code>):</p>
+      (<code class="filename">s12<span class="nb">/c</span>heck.dsl</code>):</p>
 <div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
   1 
 
@@ -673,17 +671,17 @@ Only in shop: index.html</pre>
  10 
 
 </pre><pre class="programlisting">
-<code class="language-dsssl">(define (check-file)
+<code class="language-dsssl">(<span class="k">define</span> (check-file)
   (create-file
-    "shop.generated/check.py"
-    "# Makes one of every record of shop and shows it.
+    <span class="s">"shop.generated/check.py"</span>
+    <span class="s">"# Makes one of every record of shop and shows it.
 from Customer import Customer
 from Article import Article
 
-print("The records of shop:\n")
+print("</span>The records of shop:\n<span class="s">")
 print(Customer())
 print(Article())
-"))</code></pre></div>
+"</span>))</code></pre></div>
 <pre class="screen">
 $ <kbd class="userinput">sh try.sh s12</kbd>
 dazzle:s12/check.dsl:8:22:E: "shop:\n" is not a valid identifier
@@ -698,7 +696,7 @@ Only in shop: index.html</pre>
       mark is written <code class="literal">\"</code>
       (<code class="filename">s13</code>):</p>
 <pre class="programlisting">
-<code class="language-dsssl">print(\"The records of shop:\n\")</code></pre>
+<code class="language-dsssl">print(\<span class="s">"The records of shop:\n\")</span></code></pre>
 <pre class="screen">
 $ <kbd class="userinput">sh try.sh s13; diff shop/check.py shop.generated/check.py</kbd>
 dazzle:s13/check.dsl:4:4:E: unknown character name "n"
@@ -720,7 +718,7 @@ Only in shop: index.html
       is meant as one is written twice
       (<code class="filename">s14</code>):</p>
 <pre class="programlisting">
-<code class="language-dsssl">print(\"The records of shop:\\n\")</code></pre>
+<code class="language-dsssl">print(\<span class="s">"The records of shop:\\n\")</span></code></pre>
 <pre class="screen">
 $ <kbd class="userinput">sh try.sh s14</kbd>
 Only in shop: index.html</pre>
@@ -734,23 +732,23 @@ Only in shop: index.html</pre>
       name of the schema, at two places of the template and in the
       name of the file, and a loop around each of the two parts that
       repeat, of which one instance is left
-      (<code class="filename">s15/check.dsl</code>):</p>
+      (<code class="filename">s15<span class="nb">/c</span>heck.dsl</code>):</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (check-file)
+<code class="language-dsssl">(<span class="k">define</span> (check-file)
   (create-file
     (string-append
       (name-of (current-node))
-      ".generated/check.py")
+      <span class="s">".generated/check.py"</span>)
     (string-append
-"# Makes one of every record of "(name-of (current-node))" and shows it.
-"     (apply-to-fields (lambda (node) (string-append
-"from "(name-of node)" import "(name-of node)"
-"     )))
-"
-print(\"The records of "(name-of (current-node))":\\n\")
-"     (apply-to-fields (lambda (node) (string-append
-"print("(name-of node)"())
-"     )))
+<span class="s">"# Makes one of every record of "</span>(name-of (current-node))<span class="s">" and shows it.
+"</span>     (apply-to-fields (<span class="k">lambda</span> (node) (string-append
+<span class="s">"from "</span>(name-of node)<span class="s">" import "</span>(name-of node)<span class="s">"
+"</span>     )))
+<span class="s">"
+print(\"The records of "</span>(name-of (current-node))<span class="s">":\\n\")
+"</span>     (apply-to-fields (<span class="k">lambda</span> (node) (string-append
+<span class="s">"print("</span>(name-of node)<span class="s">"())
+"</span>     )))
 )))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">sh try.sh s15</kbd>
@@ -758,7 +756,7 @@ Only in shop: index.html</pre>
 <p class="para">This procedure is called by the rule for the schema, so
       here the current node is the schema itself, and its children are
       the records. The helper does what is wanted and has the wrong
-      name for it: <code class="literal">apply-to-fields</code> goes through the
+      name for it: <code class="literal">apply-<wbr>to-<wbr>fields</code> goes through the
       children of the current node, whatever they are. Leave it for
       now, and remember it; the next chapter meets it again.</p>
 <p class="para">An editor that asks dazzle's language server
@@ -778,10 +776,10 @@ quotes/check.dsl:8:12: warning: "records" is not defined: no file of this specif
 <h2 class="title"><span class="label">26.11. </span>A template that is markup</h2>
 <p class="para"><span id="template-markup-indexterm-1" class="indexterm"></span>The page is the last of the four files. It gets a module
       <code class="filename">page.dsl</code>, an entity for it in the main
-      file, and a call <code class="literal">(page-file)</code> in the rule for
+      file, and a call <code class="literal">(page<span class="nb">-f</span>ile)</code> in the rule for
       the schema; and it is pasted in the three moves, the backslash
       before the quotation marks of its second line included
-      (<code class="filename">s16/page.dsl</code>):</p>
+      (<code class="filename">s16<span class="nb">/p</span>age.dsl</code>):</p>
 <div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
   1 
 
@@ -803,12 +801,12 @@ quotes/check.dsl:8:12: warning: "records" is not defined: no file of this specif
 
 
 </pre><pre class="programlisting">
-<code class="language-dsssl">(define (page-file)
+<code class="language-dsssl">(<span class="k">define</span> (page-file)
   (create-file
     (string-append
       (name-of (current-node))
-      ".generated/index.html")
-    "&#60;!DOCTYPE html&#62;
+      <span class="s">".generated/index.html"</span>)
+    <span class="s">"&#60;!DOCTYPE html&#62;
 &#60;html lang=\"en\"&#62;
 &#60;head&#62;
 &#60;title&#62;shop&#60;/title&#62;
@@ -821,7 +819,7 @@ quotes/check.dsl:8:12: warning: "records" is not defined: no file of this specif
 &#60;/ul&#62;
 &#60;/body&#62;
 &#60;/html&#62;
-"))</code></pre></div>
+"</span>))</code></pre></div>
 <pre class="screen">
 $ <kbd class="userinput">sh try.sh s16 2&#62;&#38;1 | head -n 4</kbd>
 dazzle:s16/page.dsl:6:7:E: "DOCTYPE" declaration not allowed in instance
@@ -850,19 +848,19 @@ markup/page.dsl:7:1: Write the character by its number: \U-003C;</pre>
       begins with <code class="literal">&#60;![CDATA[</code> and ends with
       <code class="literal">]]&#62;</code>, and in which the parser takes nothing
       for markup. It is put around the whole template, and the
-      template into a call of <code class="literal">string-append</code>, as
+      template into a call of <code class="literal">string-<wbr>append</code>, as
       every template so far
-      (<code class="filename">s16b/page.dsl</code>):</p>
+      (<code class="filename">s16b<span class="nb">/p</span>age.dsl</code>):</p>
 <pre class="programlisting">
 <code class="language-dsssl">    (string-append
 &#60;![CDATA[
-"&#60;!DOCTYPE html&#62;
+<span class="s">"&#60;!DOCTYPE html&#62;
 &#60;html lang=\"en\"&#62;
 &#60;head&#62;
 ...
 &#60;/body&#62;
 &#60;/html&#62;
-"
+"</span>
 ]]&#62;
 )))</code></pre>
 <pre class="screen">
@@ -882,30 +880,30 @@ No difference.</pre>
       tells the two apart is a look at the template, in which no word
       of the example may be left, and a run with another model, which
       a later section makes. The cuts
-      (<code class="filename">s17/page.dsl</code>):</p>
+      (<code class="filename">s17<span class="nb">/p</span>age.dsl</code>):</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (page-file)
+<code class="language-dsssl">(<span class="k">define</span> (page-file)
   (create-file
     (string-append
       (name-of (current-node))
-      ".generated/index.html")
+      <span class="s">".generated/index.html"</span>)
     (string-append
 &#60;![CDATA[
-"&#60;!DOCTYPE html&#62;
+<span class="s">"&#60;!DOCTYPE html&#62;
 &#60;html lang=\"en\"&#62;
 &#60;head&#62;
-&#60;title&#62;"(name-of (current-node))"&#60;/title&#62;
+&#60;title&#62;"</span>(name-of (current-node))<span class="s">"&#60;/title&#62;
 &#60;/head&#62;
 &#60;body&#62;
-&#60;h1&#62;The records of "(name-of (current-node))"&#60;/h1&#62;
+&#60;h1&#62;The records of "</span>(name-of (current-node))<span class="s">"&#60;/h1&#62;
 &#60;ul&#62;
-"     (apply-to-fields (lambda (node) (string-append
-"&#60;li&#62;"(name-of node)"&#60;/li&#62;
-"     )))
-"&#60;/ul&#62;
+"</span>     (apply-to-fields (<span class="k">lambda</span> (node) (string-append
+<span class="s">"&#60;li&#62;"</span>(name-of node)<span class="s">"&#60;/li&#62;
+"</span>     )))
+<span class="s">"&#60;/ul&#62;
 &#60;/body&#62;
 &#60;/html&#62;
-"
+"</span>
 ]]&#62;
 )))</code></pre>
 <pre class="screen">
@@ -922,32 +920,32 @@ status 0</pre>
       is left for you. The people who work with the shop's program
       want to try the generated code with one command, and so the
       reference gets a fifth file by hand,
-      <code class="filename">shop/show.sh</code>:</p>
+      <code class="filename">shop<span class="nb">/s</span>how.sh</code>:</p>
 <pre class="programlisting">
-<code>#!/bin/sh
-# Shows one of every record of shop.
-echo "The generated code of shop runs."
+<code class="language-sh"><span class="c">#!/bin/sh</span>
+<span class="c"># Shows one of every record of shop.</span>
+<span class="k">echo</span> <span class="s">"The generated code of shop runs."</span>
 python3 -B check.py</code></pre>
 <p class="para">Generate it: a module <code class="filename">script.dsl</code> with a
-      procedure <code class="literal">script-file</code>, declared and referred
+      procedure <code class="literal">script<span class="nb">-f</span>ile</code>, declared and referred
       to in the main file and called in the rule for the schema; the
       template pasted in its three moves; the name of the shop cut
       out. You are done when <code class="filename">try.sh</code> says there is
       no difference and no <code class="literal">shop</code> is left in your
       template. The solution is the rest of this section.</p>
-<p class="para"><code class="filename">s18/script.dsl</code>:</p>
+<p class="para"><code class="filename">s18<span class="nb">/s</span>cript.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (script-file)
+<code class="language-dsssl">(<span class="k">define</span> (script-file)
   (create-file
     (string-append
       (name-of (current-node))
-      ".generated/show.sh")
+      <span class="s">".generated/show.sh"</span>)
     (string-append
-"#!/bin/sh
-# Shows one of every record of "(name-of (current-node))".
-echo \"The generated code of "(name-of (current-node))" runs.\"
+<span class="s">"#!/bin/sh
+# Shows one of every record of "</span>(name-of (current-node))<span class="s">".
+echo \"The generated code of "</span>(name-of (current-node))<span class="s">" runs.\"
 python3 -B check.py
-")))</code></pre>
+"</span>)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">cp exercise/show.sh shop/ &#38;&#38; sh try.sh s18</kbd>
 No difference.</pre>
@@ -971,24 +969,24 @@ No difference.</pre>
       quotation marks with something between them, this time not a
       call but a name:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (script-file)
+<code class="language-dsssl">(<span class="k">define</span> (script-file)
   (create-file
     (string-append
       (name-of (current-node))
       generated-extension
-      "/show.sh")
+      <span class="s">"/show.sh"</span>)
     (string-append
-"#!/bin/sh
-# Shows one of every record of "(name-of (current-node))".
-echo \"The generated code of "(name-of (current-node))" runs.\"
+<span class="s">"#!/bin/sh
+# Shows one of every record of "</span>(name-of (current-node))<span class="s">".
+echo \"The generated code of "</span>(name-of (current-node))<span class="s">" runs.\"
 python3 -B check.py
-")))</code></pre>
+"</span>)))</code></pre>
 <p class="para">The name is defined in a module of its own,
       <code class="filename">switches.dsl</code>, the first one the main file
       refers to:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define generated-extension
-  ".generated"
+<code class="language-dsssl">(<span class="k">define</span> generated-extension
+  <span class="s">".generated"</span>
 )</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">sh try.sh s19</kbd>
@@ -1015,12 +1013,12 @@ Supplier(company=None, city=None, days_to_deliver=None)</pre>
       generator writes what was written by hand; the run says that
       what it writes for a model nobody wrote by hand is a
       program.</p>
-<p class="para">Now the switch. In <code class="filename">s20/switches.dsl</code> a
+<p class="para">Now the switch. In <code class="filename">s20<span class="nb">/s</span>witches.dsl</code> a
       semicolon has been moved:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define generated-extension
-;  ".generated"
-  ""
+<code class="language-dsssl">(<span class="k">define</span> generated-extension
+<span class="c">;  ".generated"</span>
+  <span class="s">""</span>
 )</code></pre>
 <p class="para">A semicolon makes the rest of its line a comment. The
       definition keeps both values, one of them commented out, and
@@ -1058,24 +1056,24 @@ Article(title=None, price_cents=None)</pre>
       makes a directory if it is not there, and every file written
       inside it is written there (<a class="xref" href="files.html#files-directory">Section 29.4</a>).
       With it the directory is named once, in the rule for the schema
-      (<code class="filename">s21/generate.dsl</code>, after the declaration
+      (<code class="filename">s21<span class="nb">/g</span>enerate.dsl</code>, after the declaration
       of the class has joined the two others in
       <code class="filename">utilities.dsl</code>):</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element schema
-  (make directory
-    path: (string-append (name-of (current-node)) generated-extension)
+<code class="language-dsssl">(<span class="k">element</span> schema
+  (<span class="k">make</span> directory
+    <span class="a">path:</span> (string-append (name-of (current-node)) generated-extension)
     (check-file)
     (page-file)
     (script-file)
     (process-children)))</code></pre>
 <p class="para">and the modules name their files and nothing else:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (record-file)
+<code class="language-dsssl">(<span class="k">define</span> (record-file)
   (create-file
     (string-append
       (name-of (current-node))
-      ".py")</code></pre>
+      <span class="s">".py"</span>)</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">rm -r shop.generated &#38;&#38; dazzle -t sgml -d s21/generate.dsl xml.dcl shop.xml</kbd>
 $ <kbd class="userinput">diff -r shop shop.generated &#38;&#38; echo "No difference."</kbd>
@@ -1083,7 +1081,7 @@ No difference.</pre>
 <p class="para">The first command removed the directory and the generator
       made it again.</p>
 <p class="para">The switch needed a hand to turn it and a head to turn it
-      back. The option <code class="option">-V</code> gives a run a definition
+      back. The option <code class="option"><span class="nb">-V</span></code> gives a run a definition
       from the command line, which wins over the one in the stylesheet
       (<a class="xref" href="organising.html#organising-command-line">Section 23.5</a>). So the module
       keeps the safe value for good, and the run that is to write
@@ -1143,7 +1141,7 @@ No difference.</pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="prototype.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 25. A Prototype, a Model and a Metamodel</span></a><a rel="next" class="next" href="extending.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 27. Extending the Model</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="prototype.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 25. A Prototype, a Model and a Metamodel</span></a><a rel="next" class="next" href="extending.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 27. Extending the Model</span></a></nav>
 </footer>
 </body>
 </html>

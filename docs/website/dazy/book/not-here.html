@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><span aria-current="page">Appendix D. What Is Not Here</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="program.html" title="Appendix C. The Local Program"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The dazy Book"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="index-index.html" title="Index"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="program.html" title="Appendix C. The Local Program"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The dazy Book"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="index-index.html" title="Index"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="not-here" class="appendix">
@@ -150,11 +150,11 @@
             in another is kept where a part has it and made in the
             file. The terms a book has already are not marked up by a
             command of their own. The page of a place is counted from
-            the first page, not the number printed on it. The walk
-            through the places that are not indexed knows the wording
-            of the primary alone, and no other form of the word than a
-            plural. The path and the tree open the card every element
-            has, not the index's. The index beside the pages and the
+            the first page, not the number printed on it. The places
+            where an entry stands and is not indexed are found by its
+            words: no synonym is known and no irregular plural, and
+            whether a mention is worth a term is not judged. The index
+            beside the pages and the
             structure are not seen side by side (<a class="xref" href="indexing.html#indexing-not">Section 11.9</a>).</p>
 </dd>
 </div>
@@ -321,34 +321,37 @@
       DocBook DSSSL Stylesheets 1.79 that are not here are in <a class="xref" href="parameters.html#parameters-179">Section 15.12</a>.</p>
 <div class="itemizedlist">
 <ul>
-<li class="listitem"><p class="para"><strong class="emphasis strong">In HTML:</strong> the pages of a
-        document in more than one directory; a search of the whole
-        TEXT (the box searches the index and the titles); an index
-        page for a document that has index terms and no
-        <code class="code">index</code> element (the box finds them all the
-        same); <code class="code">olink</code> resolved; colours for the words of
-        a listing (<code class="code">language</code> is the class
-        <code class="code">language-...</code> of its <code class="code">code</code>, for a
-        script of one's own); the pictures copied beside the pages
-        (they are addressed where they lie); a page number in a
-        reference; the pages of 1.79's HTML stylesheets by their
-        names (<code class="code">chunk</code>, <code class="code">html-manifest</code>,
-        <code class="code">%stylesheet%</code>: none of their parameters is taken
-        over).</p>
+<li class="listitem"><p class="para"><strong class="emphasis strong">In HTML:</strong> a search of the
+        whole TEXT (the box searches the index and the titles: the
+        text of a book is a file ten times the size and another
+        ranking); the pages of a document OTHER than a set in more
+        than one directory; a page number in a reference; a sign at
+        the end of a line that ends in a name by force, and a place
+        with fewer letters taken before that (a browser has
+        neither); colours for a listing in a language the
+        stylesheets have no line for, and a language read by its
+        grammar (a string that goes over lines is one only in a
+        language of parentheses and in markup); a line of the
+        contents for the index page that is made; the pages of
+        1.79's HTML stylesheets by their names (<code class="code">chunk</code>,
+        <code class="code">html<span class="nb">-m</span>anifest</code>, <code class="code">%stylesheet%</code>: none
+        of their parameters is taken over).</p>
 </li>
 <li class="listitem"><p class="para"><strong class="emphasis strong">What the engine does not do
-        yet</strong>: floats (a figure stands where it is written,
-        and is not divided), margins that change sides on a page
-        printed on both, a table taken from one column to the next
-        (in columns a table that is divided goes on on the next
+        yet</strong>: colours for the words of a listing on the
+        printed page (a stylesheet cannot colour a text that stays
+        the document's), floats (a figure stands where it is
+        written, and is not divided), margins that change sides on a
+        page printed on both, a table taken from one column to the
+        next (in columns a table that is divided goes on on the next
         page), a matrix (<code class="code">mml:mtable</code> is set in a row),
         the degree of a root in the hook of its sign.</p>
 </li>
-<li class="listitem"><p class="para"><strong class="emphasis strong"><code class="code">olink</code>
-        resolved</strong> (an <code class="code">olink</code> is its content,
-        or its <code class="code">targetptr</code>), and the named styles of
-        <code class="code">xrefstyle</code> (only <code class="code">select:</code> and
-        <code class="code">template:</code>).</p>
+<li class="listitem"><p class="para"><strong class="emphasis strong"><code class="code">olink</code> into another
+        document</strong> (it leads into a book of the same set;
+        any other is its content, or the document and the place it
+        names), and the named styles of <code class="code">xrefstyle</code> (only
+        <code class="code">select:</code> and <code class="code">template:</code>).</p>
 </li>
 <li class="listitem"><p class="para"><strong class="emphasis strong">An index of anything but the
         alphabet the stylesheet knows.</strong> The letters of the
@@ -377,7 +380,7 @@
         <code class="code">subjectterm</code>, <code class="code">biblioid</code>,
         <code class="code">refmiscinfo</code>, <code class="code">meta</code> take text and
         are on no page; the parts of an <code class="code">indexterm</code> are
-        on one only with <code class="code">%show-indexterms%</code>, and an
+        on one only with <code class="code">%show<span class="nb">-i</span>ndexterms%</code>, and an
         index term in the <code class="code">info</code> of a chapter or a
         section not then either.</p>
 </li>
@@ -435,7 +438,7 @@
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="program.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Appendix C. The Local Program</span></a><a rel="next" class="next" href="index-index.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Index</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="program.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Appendix C. The Local Program</span></a><a rel="next" class="next" href="index-index.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Index</span></a></nav>
 </footer>
 </body>
 </html>

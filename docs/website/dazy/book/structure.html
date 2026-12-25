@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-editing.html">Part I. Editing on the Page</a></li><li><span aria-current="page">Chapter 6. The Structure: Between Elements, and the Tree</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="elements.html" title="Chapter 5. The Path, the Cards and the Catalogue"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="blocks.html" title="Chapter 7. Paragraphs, Lists, Sections, Terms and Tables"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="elements.html" title="Chapter 5. The Path, the Cards and the Catalogue"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="blocks.html" title="Chapter 7. Paragraphs, Lists, Sections, Terms and Tables"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="structure" class="chapter">
@@ -57,15 +57,15 @@
 <h2 class="title"><span class="label">6.1. </span>Places Between Elements</h2>
 <p class="para">Look at a piece of a document as XML:</p>
 <pre class="programlisting">
-<code>&#60;section&#62;
-  &#60;title&#62;Installing&#60;/title&#62;
-  &#60;para&#62;Unpack the archive.&#60;/para&#62;
-  &#60;itemizedlist&#62;
-    &#60;listitem&#62;
-      &#60;para&#62;An item.&#60;/para&#62;
-    &#60;/listitem&#62;
-  &#60;/itemizedlist&#62;
-&#60;/section&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">section</span>&#62;
+  &#60;<span class="t">title</span>&#62;Installing&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">para</span>&#62;Unpack the archive.&#60;/<span class="t">para</span>&#62;
+  &#60;<span class="t">itemizedlist</span>&#62;
+    &#60;<span class="t">listitem</span>&#62;
+      &#60;<span class="t">para</span>&#62;An item.&#60;/<span class="t">para</span>&#62;
+    &#60;/<span class="t">listitem</span>&#62;
+  &#60;/<span class="t">itemizedlist</span>&#62;
+&#60;/<span class="t">section</span>&#62;</code></pre>
 <p class="para"><span id="structure-places-indexterm-1" class="indexterm"></span><span id="structure-places-indexterm-2" class="indexterm"></span>A <code class="code">section</code> takes no text of its own. It holds
       elements: a title, a paragraph, a list. Between those elements are
       places where nothing can be typed but where another element could
@@ -372,7 +372,7 @@ para                         in the text, before "An item."</pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="elements.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 5. The Path, the Cards and the Catalogue</span></a><a rel="next" class="next" href="blocks.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 7. Paragraphs, Lists, Sections, Terms and Tables</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="elements.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 5. The Path, the Cards and the Catalogue</span></a><a rel="next" class="next" href="blocks.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 7. Paragraphs, Lists, Sections, Terms and Tables</span></a></nav>
 </footer>
 </body>
 </html>

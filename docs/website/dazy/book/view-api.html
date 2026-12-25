@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-embedding.html">Part IV. The Editor in a Page of Your Own</a></li><li><span aria-current="page">Chapter 24. The View and Its Panels</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="editor-api.html" title="Chapter 23. The Editor Without a Screen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-embedding.html" title="Part IV. The Editor in a Page of Your Own"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="host.html" title="Chapter 25. Documents, Rules and Files of a Host"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="editor-api.html" title="Chapter 23. The Editor Without a Screen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-embedding.html" title="Part IV. The Editor in a Page of Your Own"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="host.html" title="Chapter 25. Documents, Rules and Files of a Host"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="view-api" class="chapter">
@@ -50,8 +50,8 @@
 <section id="view-make" class="section">
 <h2 class="title"><span class="label">24.1. </span>Making a View</h2>
 <pre class="programlisting">
-<code>const view = new View(editor, container, { scale, bytes_of, label, page_label, announce, roles, blocks_wait, patience });
-await view.refresh();</code></pre>
+<code class="language-javascript"><span class="k">const</span> view = <span class="k">new</span> View(editor, container, { scale, bytes_of, label, page_label, announce, roles, blocks_wait, patience, near, leaves });
+<span class="k">await</span> view.refresh();</code></pre>
 <p class="para"><span id="view-make-indexterm-1" class="indexterm"></span><code class="code">container</code> is an element of your page. The view
       puts into it a frame for every page of the document with a canvas
       in it, the caret, the text area that takes the keys, and an element
@@ -86,7 +86,13 @@ await view.refresh();</code></pre>
 <td class="entry">How many milliseconds after a page was set its text is written beside it for screen readers; 300, and 0 for at once.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="code">patience</code></td>
-<td class="entry">In a run of commands that does not end (a key held down) the screen is brought up to date every so many milliseconds; 1500.</td>
+<td class="entry">How many milliseconds a run of commands that is not waited for may go on before the pages are set and the screen is brought up to date: they are after the last command of the run, and in a run that does not end (a key held down) every so often, and <code class="code">on_change</code> is told then. 0 unless said: the screen is up to date and <code class="code">on_change</code> is told after every command. The application uses 1500.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">near</code></td>
+<td class="entry">Which pages are drawn and described beside their canvas. Unless said, every page is. <code class="literal">true</code>: those near what the window shows, the others keeping their room; an element: those near what that element shows, for pages that scroll in it.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="code">leaves</code></td>
+<td class="entry">Whether <kbd class="keycap">Alt</kbd> with the arrow up or down (on a Mac <kbd class="keycap">Option</kbd> and <kbd class="keycap">Command</kbd>) takes the caret out of the element it is in, to the place between elements. Unless said it does not, and the keys are the plain arrow keys: a page that shows no such place has no use for it.</td>
 </tr>
 </tbody>
 </table>
@@ -96,12 +102,14 @@ await view.refresh();</code></pre>
       (<a class="xref" href="editor-api.html#editor-api-order">Section 23.12</a>), <code class="code">refresh()</code>,
       <code class="code">input</code> (the text area: give it the focus back after a
       button of yours took a click, with
-      <code class="code">view.input.focus({ preventScroll: true })</code>),
+      <code class="code">view.input<wbr>.focus({ preventScroll: true })</code>),
       <code class="code">frames</code> (one entry a page, each with its
       <code class="code">frame</code> element and its <code class="code">canvas</code>),
       <code class="code">scale</code>, <code class="code">waiting</code> (how many commands have
       not run yet) and <code class="code">busy</code> (the promise of the last
-      one).</p>
+      one). A <code class="code">scale</code> that is changed, or
+      <code class="code">view.stale = true</code>, draws every page anew at the next
+      turn.</p>
 </section>
 <section id="view-listen" class="section">
 <h2 class="title"><span class="label">24.2. </span>What a Page Listens To</h2>
@@ -173,8 +181,8 @@ await view.refresh();</code></pre>
 <h3 class="title"><span class="label">24.2.1. </span>Following Links</h3>
 <p class="para"><span id="view-links-indexterm-1" class="indexterm"></span>A view follows links only when told:</p>
 <pre class="programlisting">
-<code>view.links = true;
-view.on_address = ({ address }) =&#62; { window.open(address, '_blank', 'noopener'); };</code></pre>
+<code class="language-javascript">view.links = <span class="n">true</span>;
+view.on_address = ({ address }) =&#62; { window.open(address, <span class="s">'_blank'</span>, <span class="s">'noopener'</span>); };</code></pre>
 <p class="para">Then a click with the command key goes where the link at
         that point leads, by the page or by the document
         (<code class="code">leads_at</code>), and a plain click follows a link the
@@ -203,7 +211,7 @@ view.on_address = ({ address }) =&#62; { window.open(address, '_blank', 'noopene
       learned the hard way: the core answers within the same task, so
       what a key's listener starts is finished before the key has gone on
       to the next listener. A key that opens something should stop
-      there (<code class="code">event.stopPropagation()</code>), or what it opened
+      there (<code class="code">event<wbr>.stopPropagation()</code>), or what it opened
       gets the same key.</p>
 </section>
 <section id="view-bars" class="section">
@@ -229,7 +237,7 @@ view.on_address = ({ address }) =&#62; { window.open(address, '_blank', 'noopene
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="code">element_bar(element, editor, view, told, { handles, history, path, tips, icons })</code><span id="view-bars-indexterm-3" class="indexterm"></span></dt>
+<dt class="term"><code class="code">element_<wbr>bar(element, editor, view, told, { handles, history, path, tips, icons })</code><span id="view-bars-indexterm-3" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">The bar made of the document type
             (<code class="filename">elements.mjs</code>): the elements the
             document uses in text as buttons, a field for any other, and
@@ -244,15 +252,15 @@ view.on_address = ({ address }) =&#62; { window.open(address, '_blank', 'noopene
 </dl>
 </div>
 <p class="para">Neither is needed. A bar of your own is a few buttons that call
-      <code class="code">view.run(() =&#62; editor.toggle('bold'))</code> and read
-      <code class="code">editor.marks_now()</code> in <code class="code">told</code>; prevent the
+      <code class="code">view.run(() =&#62; editor<wbr>.toggle('bold'))</code> and read
+      <code class="code">editor<wbr>.marks_now()</code> in <code class="code">told</code>; prevent the
       default of <code class="literal">mousedown</code> on a button, or it takes
       the focus from the text.</p>
 </section>
 <section id="view-path" class="section">
 <h2 class="title"><span class="label">24.5. </span>The Path</h2>
 <pre class="programlisting">
-<code>const path = path_bar(element, editor, view, told, { asked, used, selected, over, tips });</code></pre>
+<code class="language-javascript"><span class="k">const</span> path = path_bar(element, editor, view, told, { asked, used, selected, over, tips });</code></pre>
 <p class="para"><span id="view-path-indexterm-1" class="indexterm"></span><span id="view-path-indexterm-2" class="indexterm"></span>The row that names the elements the caret is in, from the
       document element down, with <span class="guibutton">insert …</span> for
       the catalogue of the caret (<code class="filename">path.mjs</code>). The
@@ -298,7 +306,7 @@ view.on_address = ({ address }) =&#62; { window.open(address, '_blank', 'noopene
       the card of the element at the caret where the pointer is. The
       application sets it as the view's <code class="code">on_context</code>:</p>
 <pre class="programlisting">
-<code>view.on_context = at =&#62; path.card_at(at);</code></pre>
+<code class="language-javascript">view.on_context = at =&#62; path.card_at(at);</code></pre>
 </section>
 <section id="view-tree" class="section">
 <h2 class="title"><span class="label">24.6. </span>The Tree, the Menu of a Word, the Find Bar</h2>
@@ -343,20 +351,20 @@ view.on_address = ({ address }) =&#62; { window.open(address, '_blank', 'noopene
 <p class="para"><span id="view-hints-indexterm-1" class="indexterm"></span><code class="filename">hints.mjs</code> reads the hints of a document
       type from a core that has the document open; <a class="xref" href="hints-reference.html">Appendix B</a> has the vocabulary.</p>
 <pre class="programlisting">
-<code>await core.open('memo.xml', { declaration: 'xml.dcl' });
-const hints = await hints_of(core);          // { version, own, handles, left, errors, warnings, … }
-const tips = tips_of(hints);                 // tips.element(name, parent), tips.attribute(element, name), tips.value(element, name, value)
-const icons = icons_of(hints, handles);      // of icons.mjs</code></pre>
-<p class="para"><code class="code">hints.handles</code> are options for an
+<code class="language-javascript"><span class="k">await</span> core.open(<span class="s">'memo.xml'</span>, { declaration: <span class="s">'xml.dcl'</span> });
+<span class="k">const</span> hints = <span class="k">await</span> hints_of(core);          <span class="c">// { version, own, handles, left, errors, warnings, … }</span>
+<span class="k">const</span> tips = tips_of(hints);                 <span class="c">// tips.element(name, parent), tips.attribute(element, name), tips.value(element, name, value)</span>
+<span class="k">const</span> icons = icons_of(hints, handles);      <span class="c">// of icons.mjs</span></code></pre>
+<p class="para"><code class="code">hints<wbr>.handles</code> are options for an
       <code class="code">Editor</code>; <code class="code">tips</code> goes to
       <code class="code">path_bar</code> and <code class="code">element_bar</code>, and
       <code class="code">icons</code> to <code class="code">element_bar</code>.
-      <code class="code">hints_of(core, { under })</code> lays hints under a document
+      <code class="code">hints_<wbr>of(core, { under })</code> lays hints under a document
       type that has none: <code class="code">under</code> is the lines of a file of
-      hints, which <code class="code">lines_of(text)</code> cuts from its text.
+      hints, which <code class="code">lines_<wbr>of(text)</code> cuts from its text.
       <code class="code">read_hints</code> and <code class="code">handles_of</code> are the two
       steps of <code class="code">hints_of</code> for a program that has the
-      declarations from elsewhere, and <code class="code">catalogue_of(core)</code>
+      declarations from elsewhere, and <code class="code">catalogue_<wbr>of(core)</code>
       gives every element of the document type with its declaration, its
       tips and its roles in one object. All of this was added for the
       application; the bar of the handles and the path without options
@@ -403,7 +411,7 @@ const icons = icons_of(hints, handles);      // of icons.mjs</code></pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="editor-api.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 23. The Editor Without a Screen</span></a><a rel="next" class="next" href="host.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 25. Documents, Rules and Files of a Host</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="editor-api.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 23. The Editor Without a Screen</span></a><a rel="next" class="next" href="host.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 25. Documents, Rules and Files of a Host</span></a></nav>
 </footer>
 </body>
 </html>

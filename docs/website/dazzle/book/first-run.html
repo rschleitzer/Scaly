@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="tutorial.html">Part I. A Tutorial</a></li><li><span aria-current="page">Chapter 1. A First Run</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="expressions.html" title="Chapter 2. Expressions"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="expressions.html" title="Chapter 2. Expressions"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="first-run" class="chapter">
@@ -122,15 +122,14 @@ $ <kbd class="userinput">dazzle --help</kbd>
 Usage: dazzle [OPTION] SYSID...
 Short options need the same arguments as their long forms.
 ...</pre>
-<p class="para">(The option <span id="first-run-setup-indexterm-6" class="indexterm"></span><code class="option">-v</code>, which other programs answer
-      with their version and nothing else, is no such question here:
-      dazzle writes its version and goes on to read a document, from the
-      keyboard if none is named. It belongs in front of a run.)</p>
+<p class="para">(The option <span id="first-run-setup-indexterm-6" class="indexterm"></span><code class="option"><span class="nb">-v</span></code> says the version, and with
+      no file named nothing else. In front of a run it puts the version
+      before what the run says.)</p>
 <p class="para"><span id="first-run-setup-indexterm-7" class="indexterm"></span><span id="first-run-setup-indexterm-8" class="indexterm"></span>You also need one file that is not yours to write:
       <code class="filename">xml.dcl</code>. dazzle's parser is an SGML parser. XML is
       a restricted form of SGML, and the parser has to be told that these
       restrictions apply: that names are case-sensitive, that an empty
-      element is written <code class="literal">&#60;br/&#62;</code>, that end tags are
+      element is written <code class="literal">&#60;br<span class="nb">/&#62;</span></code>, that end tags are
       never left out. The file that tells it is called an <dfn class="firstterm">SGML
       declaration</dfn><span id="first-run-setup-indexterm-9" class="indexterm"></span>, and the one for XML came with the release:
       it lies beside the directory of the programs. Make a directory to
@@ -155,13 +154,13 @@ PS&#62; <kbd class="userinput">Copy-Item $env:USERPROFILE\.dazzle\xml.dcl .</kbd
             release fits, or where you would rather build what you run,
             there are two more ways to the same program. With the tools
             of Scaly installed, the language dazzle is written in,
-            <b class="command">scaly install github.com/rschleitzer/dazzle dazzle
+            <b class="command">scal<span class="nb">y i</span>nstal<span class="nb">l g</span>ithub<wbr>.com/<wbr>rschleitzer/<wbr>dazzl<span class="nb">e d</span>azzle
             <var class="replaceable">version</var></b> fetches the
             sources, builds the program and installs it; and it is built
             in a few minutes from a checkout of the repository. Either
             way <code class="filename">xml.dcl</code> is taken from the
             repository, where it is
-            <code class="filename">upstream/pubtext/xml.dcl</code>.
+            <code class="filename">upstream/<wbr>pubtext/<wbr>xml.dcl</code>.
             <a class="xref" href="appendix-building.html">Appendix D, “Installing, Building and Testing dazzle”</a> describes all three
             ways, with what the installation scripts can be asked for:
             another directory, an older release, an archive fetched by
@@ -199,8 +198,8 @@ PS&#62; <kbd class="userinput">Copy-Item $env:USERPROFILE\.dazzle\xml.dcl .</kbd
             Linux install there, and everything is as printed. The shell that comes with Git for Windows finds the
             programs PowerShell installed, and has
             <b class="command">sed</b> and its like. Or a line is carried
-            over: <code class="literal">SP_ENCODING=utf-8 dazzle ...</code> is
-            <code class="literal">$env:SP_ENCODING = 'utf-8'; dazzle ...</code> in
+            over: <code class="literal">SP_ENCODING=utf<span class="nb">-8</span> dazzle ...</code> is
+            <code class="literal">$env:SP_<wbr>ENCODING = 'utf<span class="nb">-8</span>'; dazzle ...</code> in
             PowerShell. None of the three was tried for this book, whose
             examples were recorded on macOS.</p>
 </dd>
@@ -228,18 +227,18 @@ PS&#62; <kbd class="userinput">Copy-Item $env:USERPROFILE\.dazzle\xml.dcl .</kbd
 
 
 </pre><pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;!DOCTYPE note [
-  &#60;!ELEMENT note  (title, para+)&#62;
-  &#60;!ELEMENT title (#PCDATA)&#62;
-  &#60;!ELEMENT para  (#PCDATA | em)*&#62;
-  &#60;!ELEMENT em    (#PCDATA)&#62;
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> note [
+  <span class="d">&#60;!ELEMENT</span> note  (title, para+)&#62;
+  <span class="d">&#60;!ELEMENT</span> title (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> para  (<span class="k">#PCDATA</span> | em)*&#62;
+  <span class="d">&#60;!ELEMENT</span> em    (<span class="k">#PCDATA)</span>&#62;
 ]&#62;
-&#60;note&#62;
-  &#60;title&#62;Hello&#60;/title&#62;
-  &#60;para&#62;This is the &#60;em&#62;first&#60;/em&#62; document.&#60;/para&#62;
-  &#60;para&#62;It has two paragraphs.&#60;/para&#62;
-&#60;/note&#62;</code></pre></div>
+&#60;<span class="t">note</span>&#62;
+  &#60;<span class="t">title</span>&#62;Hello&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">para</span>&#62;This is the &#60;<span class="t">em</span>&#62;first&#60;/<span class="t">em</span>&#62; document.&#60;/<span class="t">para</span>&#62;
+  &#60;<span class="t">para</span>&#62;It has two paragraphs.&#60;/<span class="t">para</span>&#62;
+&#60;/<span class="t">note</span>&#62;</code></pre></div>
 <p class="para">The lines between <code class="literal">&#60;!DOCTYPE note [</code> and
       <code class="literal">]&#62;</code> are the <dfn class="firstterm">document type
       definition</dfn><span id="first-run-document-indexterm-1" class="indexterm"></span>, the DTD: they say which elements the document
@@ -257,12 +256,12 @@ PS&#62; <kbd class="userinput">Copy-Item $env:USERPROFILE\.dazzle\xml.dcl .</kbd
 <p class="para"><span id="first-run-stylesheet-indexterm-1" class="indexterm"></span>Beside the document, make the file
       <code class="filename">hello.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN"&#62;
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
 
-(element note  (make simple-page-sequence (process-children)))
-(element title (make paragraph font-size: 18pt (process-children)))
-(element para  (make paragraph (process-children)))
-(element em    (make sequence font-posture: 'italic (process-children)))</code></pre>
+(<span class="k">element</span> note  (<span class="k">make</span> simple-page-sequence (process-children)))
+(<span class="k">element</span> title (<span class="k">make</span> paragraph <span class="a">font-size:</span> <span class="n">18pt</span> (process-children)))
+(<span class="k">element</span> para  (<span class="k">make</span> paragraph (process-children)))
+(<span class="k">element</span> em    (<span class="k">make</span> sequence <span class="a">font-posture:</span> 'italic (process-children)))</code></pre>
 <p class="para">The first line you will copy into every stylesheet you write. A
       stylesheet is itself an SGML document, and this line says of which
       type it is. (<a class="xref" href="specifications.html">Chapter 34, “Stylesheets as Documents”</a> has the whole story; one
@@ -272,7 +271,7 @@ PS&#62; <kbd class="userinput">Copy-Item $env:USERPROFILE\.dazzle\xml.dcl .</kbd
       <dfn class="firstterm">construction rule</dfn>. Read the first one
       aloud:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element note (make simple-page-sequence (process-children)))</code></pre>
+<code class="language-dsssl">(<span class="k">element</span> note (<span class="k">make</span> simple-page-sequence (process-children)))</code></pre>
 <p class="para"><span class="quote">“For an element <code class="literal">note</code>: make a sequence of
       pages, and put into it whatever the children of the element
       make.”</span> The other three say the same kind of thing. For a
@@ -288,7 +287,7 @@ PS&#62; <kbd class="userinput">Copy-Item $env:USERPROFILE\.dazzle\xml.dcl .</kbd
 <p class="para">Do not worry about the parentheses yet. For now it is enough to
       see that every opening parenthesis is followed by a word that says
       what the parenthesis is about (<code class="literal">element</code>,
-      <code class="literal">make</code>, <code class="literal">process-children</code>) and
+      <code class="literal">make</code>, <code class="literal">process-<wbr>children</code>) and
       that the things after that word belong to it.
       <a class="xref" href="expressions.html">Chapter 2, “Expressions”</a> starts from the beginning.</p>
 </section>
@@ -304,21 +303,21 @@ $ <kbd class="userinput">dazzle -t fot -o hello.fot -d hello.dsl xml.dcl hello.x
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
-<dt class="term"><span id="first-run-fot-indexterm-3" class="indexterm"></span><code class="option">-t fot</code></dt>
+<dt class="term"><span id="first-run-fot-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">-t f</span>ot</code></dt>
 <dd class="listitem"><p class="para">The kind of output, here the flow object tree. The part of
             dazzle that writes one kind of output is called a
             <dfn class="firstterm">backend</dfn><span id="first-run-fot-indexterm-4" class="indexterm"></span>.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="first-run-fot-indexterm-5" class="indexterm"></span><code class="option">-o hello.fot</code></dt>
+<dt class="term"><span id="first-run-fot-indexterm-5" class="indexterm"></span><code class="option"><span class="nb">-o h</span>ello.fot</code></dt>
 <dd class="listitem"><p class="para">The file to write. Without it the file is named after the
             document, so here it would have been
             <code class="filename">hello.fot</code> anyway.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="first-run-fot-indexterm-6" class="indexterm"></span><code class="option">-d hello.dsl</code></dt>
+<dt class="term"><span id="first-run-fot-indexterm-6" class="indexterm"></span><code class="option"><span class="nb">-d h</span>ello.dsl</code></dt>
 <dd class="listitem"><p class="para">The stylesheet.</p>
 </dd>
 </div>
@@ -333,40 +332,40 @@ $ <kbd class="userinput">dazzle -t fot -o hello.fot -d hello.dsl xml.dcl hello.x
 <p class="para">The command prints nothing, which means that nothing was wrong.
       Look at <code class="filename">hello.fot</code>:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;fot&#62;
-&#60;simple-page-sequence&#62;
-&#60;paragraph font-size="18pt"&#62;
-&#60;a name="0"/&#62;
-&#60;a name="1"/&#62;
-&#60;text&#62;Hello&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;paragraph&#62;
-&#60;a name="2"/&#62;
-&#60;text&#62;This is the &#60;/text&#62;
-&#60;sequence font-posture="italic"&#62;
-&#60;a name="3"/&#62;
-&#60;text&#62;first&#60;/text&#62;
-&#60;/sequence&#62;
-&#60;text&#62; document.&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;paragraph&#62;
-&#60;a name="4"/&#62;
-&#60;text&#62;It has two paragraphs.&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;/simple-page-sequence&#62;
-&#60;/fot&#62;</code></pre>
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+&#60;<span class="t">fot</span>&#62;
+&#60;<span class="t">simple-page-sequence</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-size</span>=<span class="s">"18pt"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"0"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Hello&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"2"</span>/&#62;
+&#60;<span class="t">text</span>&#62;This is the &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">sequence</span> <span class="a">font-posture</span>=<span class="s">"italic"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;first&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">sequence</span>&#62;
+&#60;<span class="t">text</span>&#62; document.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"4"</span>/&#62;
+&#60;<span class="t">text</span>&#62;It has two paragraphs.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;/<span class="t">simple-page-sequence</span>&#62;
+&#60;/<span class="t">fot</span>&#62;</code></pre>
 <p class="para">Compare it with the document. Where the document had
       <code class="literal">note</code>, there is a
-      <code class="literal">simple-page-sequence</code>. Where it had
+      <code class="literal">simple-<wbr>page-<wbr>sequence</code>. Where it had
       <code class="literal">title</code>, there is a <code class="literal">paragraph</code>
-      with <code class="literal">font-size="18pt"</code>. The <code class="literal">em</code>
+      with <code class="literal">font<span class="nb">-s</span>ize="18pt"</code>. The <code class="literal">em</code>
       became a <code class="literal">sequence</code> with
-      <code class="literal">font-posture="italic"</code>, inside the paragraph of the
+      <code class="literal">font<span class="nb">-p</span>osture="italic"</code>, inside the paragraph of the
       <code class="literal">para</code> it stands in. The text of the document is in
       <code class="literal">text</code> elements. The tree has the shape of the
       document because each rule put the result of its children
-      (<code class="literal">(process-children)</code>) inside the flow object it
+      (<code class="literal">(process-<wbr>children)</code>) inside the flow object it
       made.</p>
 <p class="para">The <code class="literal">a</code> elements are not flow objects. They mark
       where each element of the document begins in the output, by its number
@@ -423,11 +422,11 @@ dazzle:hello.xml:6:27:E: omitted tag minimization parameter can be omitted only 
 <p class="para"><span id="first-run-errors-dtd-indexterm-1" class="indexterm"></span>The file <code class="filename">plain.xml</code> is well-formed XML and
         has no document type declaration:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;note&#62;
-  &#60;title&#62;Hello&#60;/title&#62;
-  &#60;para&#62;This document says nothing about its type.&#60;/para&#62;
-&#60;/note&#62;</code></pre>
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+&#60;<span class="t">note</span>&#62;
+  &#60;<span class="t">title</span>&#62;Hello&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">para</span>&#62;This document says nothing about its type.&#60;/<span class="t">para</span>&#62;
+&#60;/<span class="t">note</span>&#62;</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t fot -o plain.fot -d hello.dsl xml.dcl plain.xml</kbd>
 dazzle:plain.xml:2:0:E: prolog can't be omitted unless CONCUR NO and LINK EXPLICIT NO and either IMPLYDEF ELEMENT YES or IMPLYDEF DOCTYPE YES
@@ -442,15 +441,15 @@ dazzle:plain.xml:2:0:E: no document type declaration; will parse without validat
 <h3 class="title"><span class="label">1.7.3. </span>A mistake in the stylesheet</h3>
 <p class="para"><span id="first-run-errors-typo-indexterm-1" class="indexterm"></span>The stylesheet <code class="filename">typo.dsl</code> is
         <code class="filename">hello.dsl</code> with three mistakes: a flow object
-        that does not exist, a misspelled <code class="literal">font-size:</code>, and
+        that does not exist, a misspelled <code class="literal">font<span class="nb">-s</span>ize:</code>, and
         a closing parenthesis missing at the very end.</p>
 <pre class="programlisting">
-<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN"&#62;
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
 
-(element note  (make simple-page-sequence (process-children)))
-(element title (make paragraf font-size: 18pt (process-children)))
-(element para  (make paragraph font-sise: 12pt (process-children)))
-(element em    (make sequence font-posture: 'italic (process-children))</code></pre>
+(<span class="k">element</span> note  (<span class="k">make</span> simple-page-sequence (process-children)))
+(<span class="k">element</span> title (<span class="k">make</span> paragraf <span class="a">font-size:</span> <span class="n">18pt</span> (process-children)))
+(<span class="k">element</span> para  (<span class="k">make</span> paragraph <span class="a">font-sise:</span> <span class="n">12pt</span> (process-children)))
+(<span class="k">element</span> em    (<span class="k">make</span> sequence <span class="a">font-posture:</span> 'italic (process-children))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t fot -o typo.fot -d typo.dsl xml.dcl hello.xml</kbd>
 dazzle:typo.dsl:6:71:E: missing closing parenthesis
@@ -469,7 +468,7 @@ dazzle:typo.dsl:4:16:E: "paragraf" is not the name of any flow object class</pre
 <div class="orderedlist">
 <ol type="1">
 <li class="listitem"><p class="para">Make the title larger, 24 point, and bold. The name for the
-          weight of a font is <code class="literal">font-weight:</code>, and the value
+          weight of a font is <code class="literal">font<span class="nb">-w</span>eight:</code>, and the value
           you want is written <code class="literal">'bold</code>, with the apostrophe
           in front as in <code class="literal">'italic</code>. Look at the flow
           object tree.</p>
@@ -479,7 +478,7 @@ dazzle:typo.dsl:4:16:E: "paragraf" is not the name of any flow object class</pre
           <span class="quote">“first”</span> lost?</p>
 </li>
 <li class="listitem"><p class="para">Paragraphs can be set apart with
-          <code class="literal">space-before:</code>, which takes a length such as
+          <code class="literal">space-<wbr>before:</code>, which takes a length such as
           <code class="literal">6pt</code>. Give the paragraphs of the note some air,
           make the PDF, and look at it.</p>
 </li>
@@ -492,44 +491,44 @@ dazzle:typo.dsl:4:16:E: "paragraf" is not the name of any flow object class</pre
       be broken over lines as you like; the engine does not care about
       line ends and indentation.</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element title (make paragraph
-                 font-size: 24pt
-                 font-weight: 'bold
+<code class="language-dsssl">(<span class="k">element</span> title (<span class="k">make</span> paragraph
+                 <span class="a">font-size:</span> <span class="n">24pt</span>
+                 <span class="a">font-weight:</span> 'bold
                  (process-children)))</code></pre>
 <p class="para">The paragraph of the title in the flow object tree is now
-      <code class="literal">&#60;paragraph font-size="24pt"
-      font-weight="bold"&#62;</code>.</p>
+      <code class="literal">&#60;paragraph font<span class="nb">-s</span>ize="24pt"
+      font<span class="nb">-w</span>eight="bold"&#62;</code>.</p>
 <p class="para">2. The word is not lost. An element without a rule is not
       skipped: its children are processed as if the rule had been
-      <code class="literal">(process-children)</code> alone. The text of the
+      <code class="literal">(process-<wbr>children)</code> alone. The text of the
       <code class="literal">em</code> therefore arrives in the paragraph, only without
       a sequence around it and so without the italics:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;fot&#62;
-&#60;simple-page-sequence&#62;
-&#60;paragraph font-size="18pt"&#62;
-&#60;a name="0"/&#62;
-&#60;a name="1"/&#62;
-&#60;text&#62;Hello&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;paragraph&#62;
-&#60;a name="2"/&#62;
-&#60;text&#62;This is the &#60;/text&#62;
-&#60;a name="3"/&#62;
-&#60;text&#62;first&#60;/text&#62;
-&#60;text&#62; document.&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;paragraph&#62;
-&#60;a name="4"/&#62;
-&#60;text&#62;It has two paragraphs.&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;/simple-page-sequence&#62;
-&#60;/fot&#62;</code></pre>
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+&#60;<span class="t">fot</span>&#62;
+&#60;<span class="t">simple-page-sequence</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-size</span>=<span class="s">"18pt"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"0"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Hello&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"2"</span>/&#62;
+&#60;<span class="t">text</span>&#62;This is the &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;first&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62; document.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"4"</span>/&#62;
+&#60;<span class="t">text</span>&#62;It has two paragraphs.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;/<span class="t">simple-page-sequence</span>&#62;
+&#60;/<span class="t">fot</span>&#62;</code></pre>
 <p class="para">3. One more characteristic on the paragraphs:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element para  (make paragraph
-                 space-before: 6pt
+<code class="language-dsssl">(<span class="k">element</span> para  (<span class="k">make</span> paragraph
+                 <span class="a">space-before:</span> <span class="n">6pt</span>
                  (process-children)))</code></pre>
 <p class="para">On the page the two paragraphs now stand a little apart from the
       title and from each other.</p>
@@ -537,7 +536,7 @@ dazzle:typo.dsl:4:16:E: "paragraf" is not the name of any flow object class</pre
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="tutorial.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part I. A Tutorial</span></a><a rel="next" class="next" href="expressions.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 2. Expressions</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="tutorial.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part I. A Tutorial</span></a><a rel="next" class="next" href="expressions.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 2. Expressions</span></a></nav>
 </footer>
 </body>
 </html>

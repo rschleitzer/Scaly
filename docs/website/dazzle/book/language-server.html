@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="reference.html">Part IV. Reference</a></li><li><span aria-current="page">Chapter 38. Writing Stylesheets in an Editor</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="extensions.html" title="Chapter 37. Extensions"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.html" title="Part IV. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="browser.html" title="Chapter 39. The Engine in a Web Page"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="extensions.html" title="Chapter 37. Extensions"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.html" title="Part IV. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="browser.html" title="Chapter 39. The Engine in a Web Page"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="language-server" class="chapter">
@@ -142,43 +142,43 @@
 
 
 </pre><pre class="programlisting">
-<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" [
-  &#60;!ENTITY sizes SYSTEM "sizes.scm"&#62;
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+  &#60;!ENTITY sizes SYSTEM <span class="s">"sizes.scm"</span>&#62;
 ]&#62;
 
-&#38;sizes;
+&#38;sizes<span class="c">;</span>
 
-;; The space above a block, by how much it matters.
-(define (space-above level)
+<span class="c">;; The space above a block, by how much it matters.</span>
+(<span class="k">define</span> (space-above level)
   (* level half-line))
 
-(define (block level)
-  (make paragraph
-    space-before: (space-above level)
-    quadding: 'start
+(<span class="k">define</span> (block level)
+  (<span class="k">make</span> paragraph
+    <span class="a">space-before:</span> (space-above level)
+    <span class="a">quadding:</span> 'start
     (process-children)))
 
-(element memo
-  (make simple-page-sequence
-    font-size: body-size
-    line-spacing: (* 2 half-line)
-    left-margin: 25mm
-    right-margin: 25mm
+(<span class="k">element</span> memo
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">font-size:</span> body-size
+    <span class="a">line-spacing:</span> (* <span class="n">2</span> half-line)
+    <span class="a">left-margin:</span> <span class="n">25mm</span>
+    <span class="a">right-margin:</span> <span class="n">25mm</span>
     (process-children)))
 
-(element subject
-  (make paragraph
-    font-size: (heading-size 1)
-    font-weight: 'bold
-    space-after: (space-above 2)
+(<span class="k">element</span> subject
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> (heading-size <span class="n">1</span>)
+    <span class="a">font-weight:</span> 'bold
+    <span class="a">space-after:</span> (space-above <span class="n">2</span>)
     (process-children)))
 
-(element p
-  (block 1))
+(<span class="k">element</span> p
+  (block <span class="n">1</span>))
 
-(element b
-  (make sequence
-    font-weight: 'bold
+(<span class="k">element</span> b
+  (<span class="k">make</span> sequence
+    <span class="a">font-weight:</span> 'bold
     (process-children)))</code></pre></div>
 <p class="para">and <code class="filename">sizes.scm</code> is that entity, a piece of a
       stylesheet and no stylesheet by itself:</p>
@@ -196,18 +196,18 @@
 
 
 </pre><pre class="programlisting">
-<code class="language-dsssl">;; The sizes of the memo, in one place.
+<code class="language-dsssl"><span class="c">;; The sizes of the memo, in one place.</span>
 
-(define body-size 11pt)
+(<span class="k">define</span> body-size <span class="n">11pt</span>)
 
-(define half-line 7pt)
+(<span class="k">define</span> half-line <span class="n">7pt</span>)
 
-;; The size of a heading: level 1 is the largest.
-(define (heading-size level)
-  (case level
-    ((1) (* body-size 1.5))
-    ((2) (* body-size 1.2))
-    (else body-size)))</code></pre></div>
+<span class="c">;; The size of a heading: level 1 is the largest.</span>
+(<span class="k">define</span> (heading-size level)
+  (<span class="k">case</span> level
+    ((<span class="n">1</span>) (* body-size <span class="n">1.5</span>))
+    ((<span class="n">2</span>) (* body-size <span class="n">1.2</span>))
+    (<span class="k">else</span> body-size)))</code></pre></div>
 </section>
 <section id="language-server-problems" class="section">
 <h2 class="title"><span class="label">38.2. </span>Problems, as one types</h2>
@@ -253,44 +253,44 @@
 
 
 </pre><pre class="programlisting">
-<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN"&#62;
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
 
-(define body-size 11pt)
+(<span class="k">define</span> body-size <span class="n">11pt</span>)
 
-(define small-size 9pt)
+(<span class="k">define</span> small-size <span class="n">9pt</span>)
 
-(define (block level)
-  (make paragraph
-    space-before: (* level half-line)
-    quading: 'start
+(<span class="k">define</span> (block level)
+  (<span class="k">make</span> paragraph
+    <span class="a">space-before:</span> (* level half-line)
+    <span class="a">quading:</span> 'start
     (process-children)))
 
-(define (twice size)
-  (define factor 2)
+(<span class="k">define</span> (twice size)
+  (<span class="k">define</span> factor <span class="n">2</span>)
   (* size factor))
 
-(element memo
-  (make simple-page-sequence
-    font-size: body-size
+(<span class="k">element</span> memo
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">font-size:</span> body-size
     (process-children)))
 
-(element subject
-  (make paragraf
-    font-weight: 'fat
+(<span class="k">element</span> subject
+  (<span class="k">make</span> paragraf
+    <span class="a">font-weight:</span> 'fat
     (process-children)))
 
-(element p
+(<span class="k">element</span> p
   (block))
 
-(element note
-  (with-mode margin
+(<span class="k">element</span> note
+  (<span class="k">with-mode</span> margin
     (process-children)))
 
-(element b
-  (make rule
-    (literal "bold")))
+(<span class="k">element</span> b
+  (<span class="k">make</span> rule
+    (literal <span class="s">"bold"</span>)))
 
-(define body-size 12pt)</code></pre></div>
+(<span class="k">define</span> body-size <span class="n">12pt</span>)</code></pre></div>
 <p class="para">The server says them all, each at its place, as soon as the
       file is open and again after every key:</p>
 <pre class="screen">
@@ -342,12 +342,12 @@ dazzle:flawed.dsl:24:18:E: invalid value for "font-weight" characteristic</pre>
           loads the stylesheet, whatever the document: the run would
           not be clean. A <em class="emphasis">warning</em> is what the
           engine would say only when the definition concerned is used:
-          <code class="literal">half-line</code> and the misspelled
+          <code class="literal">half<span class="nb">-l</span>ine</code> and the misspelled
           <code class="literal">quading:</code> are inside
           <code class="literal">block</code>, and the engine reports them here
           only because a rule calls it. A <em class="emphasis">hint</em> is
           no mistake at all: nothing uses
-          <code class="literal">small-size</code> and <code class="literal">twice</code>,
+          <code class="literal">small<span class="nb">-s</span>ize</code> and <code class="literal">twice</code>,
           which the engine never mentions.</p>
 </li>
 <li class="listitem"><p class="para">The engine needed a document to say any of it, and found
@@ -369,7 +369,7 @@ dazzle:flawed.dsl:24:18:E: invalid value for "font-weight" characteristic</pre>
       <code class="literal">use</code> that names no specification; a name defined
       twice in one specification; a definition inside a body; a first
       word that is no form at the top of a specification; a form, a
-      procedure or a unit that only the option <code class="option">-2</code> has;
+      procedure or a unit that only the option <code class="option"><span class="nb">-2</span></code> has;
       two rules with one pattern; and a definition nothing uses. Beside
       these it knows a number of traps, which have a section of their
       own (<a class="xref" href="language-server.html#language-server-traps">Section 38.3</a>).</p>
@@ -378,12 +378,12 @@ dazzle:flawed.dsl:24:18:E: invalid value for "font-weight" characteristic</pre>
       the rule for <code class="literal">memo</code> lacks its last
       parenthesis:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element memo
-  (make simple-page-sequence
+<code class="language-dsssl">(<span class="k">element</span> memo
+  (<span class="k">make</span> simple-page-sequence
     (process-children))
 
-(element subject
-  (make paragraph
+(<span class="k">element</span> subject
+  (<span class="k">make</span> paragraph
     (process-children)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">python3 ask.py problems open.dsl</kbd>
@@ -446,26 +446,26 @@ dazzle:open.dsl:7:0:E: missing closing parenthesis</pre>
  20 
 
 </pre><pre class="programlisting">
-<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN"&#62;
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
 
-;; The memo as a page of HTML, with a comment at its head.
+<span class="c">;; The memo as a page of HTML, with a comment at its head.</span>
 
-(define comment-open "&#60;!-- ")
+(<span class="k">define</span> comment-open <span class="s">"&#60;!-- "</span>)
 
-(define (heading text)
-  (string-append "&#60;h1&#62;" text "&#60;/h1&#62;"))
+(<span class="k">define</span> (heading text)
+  (string-append <span class="s">"&#60;h1&#62;"</span> text <span class="s">"&#60;/h1&#62;"</span>))
 
-(define comment-close " --&#62;")
+(<span class="k">define</span> comment-close <span class="s">" --&#62;"</span>)
 
-(define (comment text)
+(<span class="k">define</span> (comment text)
   (string-append comment-open text comment-close))
 
-(element memo
-  (make sequence
-    (literal (comment "made from a memo"))
+(<span class="k">element</span> memo
+  (<span class="k">make</span> sequence
+    (literal (comment <span class="s">"made from a memo"</span>))
     (process-children)))
 
-(element subject
+(<span class="k">element</span> subject
   (literal (heading (data (current-node)))))</code></pre></div>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d markup.dsl xml.dcl memo.xml</kbd>
@@ -476,10 +476,10 @@ Fish and chipsFriday is fish and chips day. Come early.That is all.</pre>
         plain sight, and the messages stand at the places that use
         them, lines 21 and 13. What happened is in line 5. The string
         there begins a comment of SGML, and the parser took everything
-        up to the next <code class="literal">--&#62;</code>, which is in line 10,
+        up to the next <code class="literal"><span class="nb">--&#62;</span></code>, which is in line 10,
         for that comment: the lines between, and with them the
         definitions of <code class="literal">heading</code> and of
-        <code class="literal">comment-close</code>, never reached the engine. Nothing was
+        <code class="literal">comment-<wbr>close</code>, never reached the engine. Nothing was
         reported about it, since a comment is nothing to report. The
         server says it:</p>
 <pre class="screen">
@@ -498,9 +498,9 @@ markup.dsl:8:19: Write the character by its number: \U-003C;
 markup.dsl:8:31: Write the character by its number: \U-003C;</pre>
 <p class="para">In a string a character can be written by its number, and a
         less-than sign written so is no markup. With
-        <code class="literal">"\U-003C;!-- "</code>,
-        <code class="literal">"\U-003C;h1&#62;"</code> and
-        <code class="literal">"\U-003C;/h1&#62;"</code> in their places the server has
+        <code class="literal">"\U<span class="nb">-0</span>03C;!<span class="nb">--</span> "</code>,
+        <code class="literal">"\U<span class="nb">-0</span>03C;h1&#62;"</code> and
+        <code class="literal">"\U<span class="nb">-0</span>03C;<span class="nb">/h</span>1&#62;"</code> in their places the server has
         nothing to say, and the run gives the comment and the
         heading:<sup class="footnote-call"><a id="language-server-traps-markup-footnote-1-call" href="language-server.html#language-server-traps-markup-footnote-1" role="doc-noteref">1</a></sup></p>
 <pre class="screen">
@@ -524,18 +524,18 @@ $ <kbd class="userinput">python3 ask.py problems markup-right.dsl &#38;&#38; daz
 
 
 </pre><pre class="programlisting">
-<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN"&#62;
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
 &#60;!-- The memo, a second try. --&#62;
 
-;; Paragraphs come out as &#60;p&#62; ... &#60;/p&#62;; the subject is skipped.
+<span class="c">;; Paragraphs come out as &#60;p&#62; ... &#60;/p&#62;; the subject is skipped.</span>
 
-(define (earlier? a b)
+(<span class="k">define</span> (earlier? a b)
   (string&#60;? a b))
 
-(define label "Für Freitag: ")
+(<span class="k">define</span> label <span class="s">"Für Freitag: "</span>)
 
-(element p
-  (make sequence
+(<span class="k">element</span> p
+  (<span class="k">make</span> sequence
     (literal label)
     (process-children)))</code></pre></div>
 <pre class="screen">
@@ -562,7 +562,7 @@ signs.dsl:9:17: information: a character beyond ASCII: the engine reads it as it
             when the engine is told the encoding of the file
             (<a class="xref" href="command-line.html#command-line-encoding">Section 33.11</a>). This is
             information, not an error: with
-            <code class="literal">SP_ENCODING=utf-8</code> the file is right as
+            <code class="literal">SP_ENCODING=utf<span class="nb">-8</span></code> the file is right as
             it stands.</p>
 </li>
 </ul>
@@ -583,18 +583,17 @@ Fish and chipsFriday is fish and chips day. Come early.That is all.</pre>
         a comment of SGML two hyphens end the comment, so a dash typed
         as two hyphens in the middle of one breaks it:</p>
 <pre class="programlisting">
-<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN"&#62;
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
 &#60;!-- The memo -- a second try. --&#62;
 
-(element p
-  (make sequence
+(<span class="k">element</span> p
+  (<span class="k">make</span> sequence
     (process-children)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">python3 ask.py problems dashes.dsl; dazzle -t sgml -d dashes.dsl xml.dcl memo.xml</kbd>
 dazzle:dashes.dsl:2:17:E: invalid comment declaration: found name start character outside comment but inside comment declaration
 dazzle:dashes.dsl:2:0: comment declaration started here
-dashes.dsl:2:15: error: two hyphens end a comment of SGML: behind them only white space and the end of the declaration may follow, or another comment
-Fish and chipsFriday is fish and chips day. Come early.That is all.</pre>
+dashes.dsl:2:15: error: two hyphens end a comment of SGML: behind them only white space and the end of the declaration may follow, or another comment</pre>
 </section>
 <section id="language-server-traps-late" class="section">
 <h3 class="title"><span class="label">38.3.2. </span>Mistakes that show elsewhere</h3>
@@ -630,31 +629,31 @@ Fish and chipsFriday is fish and chips day. Come early.That is all.</pre>
  25 
 
 </pre><pre class="programlisting">
-<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN"&#62;
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
 
-;; A paragraph with room above it.
-(define (paragraph content)
-  (make paragraph
-    space-before: 6pt
+<span class="c">;; A paragraph with room above it.</span>
+(<span class="k">define</span> (paragraph content)
+  (<span class="k">make</span> paragraph
+    <span class="a">space-before:</span> <span class="n">6pt</span>
     content))
 
-(define tight
-  (style
-    font-size: 9pt
-    space-before: 2pt))
+(<span class="k">define</span> tight
+  (<span class="k">style</span>
+    <span class="a">font-size:</span> <span class="n">9pt</span>
+    <span class="a">space-before:</span> <span class="n">2pt</span>))
 
-(define text-size (inherited-font-size))
+(<span class="k">define</span> text-size (inherited-font-size))
 
-(root
-  (make simple-page-sequence
-    left-margin: 6pi
+(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">left-margin:</span> <span class="n">6pi</span>
     (process-node-list (children (current-node)))))
 
-(element memo
-  (make display-group
+(<span class="k">element</span> memo
+  (<span class="k">make</span> display-group
     (process-children)))
 
-(element p
+(<span class="k">element</span> p
   (paragraph (process-children)))</code></pre></div>
 <pre class="screen">
 $ <kbd class="userinput">python3 ask.py problems traps.dsl</kbd>
@@ -676,10 +675,10 @@ traps.dsl:19:24: warning: in the rule of the root this is the empty node list: t
 </li>
 <li class="listitem"><p class="para">A style holds inherited characteristics only
             (<a class="xref" href="characteristics.html#characteristics-style">Section 9.4</a>).
-            <code class="literal">space-before:</code> is the paragraph's
+            <code class="literal">space-<wbr>before:</code> is the paragraph's
             own.</p>
 </li>
-<li class="listitem"><p class="para"><code class="literal">inherited-font-size</code> has a value only
+<li class="listitem"><p class="para"><code class="literal">inherited-<wbr>font<span class="nb">-s</span>ize</code> has a value only
             while the value of a characteristic is worked out
             (<a class="xref" href="characteristics.html#characteristics-relative">Section 9.3</a>), not at the
             top of a stylesheet.</p>
@@ -714,9 +713,9 @@ traps.dsl:19:24: Ask for the element of the document: (node-property 'document-e
 <h3 class="title"><span class="label">38.3.3. </span>Beyond the standard</h3>
 <p class="para">The server knows the extensions the engine binds
         (<a class="xref" href="extensions.html">Chapter 37, “Extensions”</a>): in a
-        <code class="literal">declare-flow-object-class</code>, a
-        <code class="literal">declare-characteristic</code> and an
-        <code class="literal">external-procedure</code> it offers their public
+        <code class="literal">declare-<wbr>flow-<wbr>object-<wbr>class</code>, a
+        <code class="literal">declare-<wbr>characteristic</code> and an
+        <code class="literal">external-<wbr>procedure</code> it offers their public
         identifiers, each as the whole text of the string, and it holds
         a <code class="literal">make</code> of a declared class to the keywords
         that class takes. The stylesheet
@@ -754,36 +753,36 @@ traps.dsl:19:24: Ask for the element of the document: (node-property 'document-e
 
  30 
 </pre><pre class="programlisting">
-<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN"&#62;
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
 
-(declare-flow-object-class page-footnote
-  "UNREGISTERED::Sebastian Rahtz//Flow Object Class::page-footnote")
+(<span class="k">declare-flow-object-class</span> page-footnote
+  <span class="s">"UNREGISTERED::Sebastian Rahtz//Flow Object Class::page-footnote"</span>)
 
-(declare-flow-object-class side-note
-  "UNREGISTERED::Sebastian Rahtz//Flow Object Class::side-note")
+(<span class="k">declare-flow-object-class</span> side-note
+  <span class="s">"UNREGISTERED::Sebastian Rahtz//Flow Object Class::side-note"</span>)
 
-(declare-characteristic heading-level
-  "UNREGISTERED::James Clark//Characteristic::heading-level" 0)
+(<span class="k">declare-characteristic</span> heading-level
+  <span class="s">"UNREGISTERED::James Clark//Characteristic::heading-level"</span> <span class="n">0</span>)
 
-(define counts (vector 0 0 0))
+(<span class="k">define</span> counts (vector <span class="n">0</span> <span class="n">0</span> <span class="n">0</span>))
 
-(element memo
-  (make simple-page-sequence
+(<span class="k">element</span> memo
+  (<span class="k">make</span> simple-page-sequence
     (process-children)))
 
-(element subject
-  (make paragraph
-    heading-level: 1
+(<span class="k">element</span> subject
+  (<span class="k">make</span> paragraph
+    <span class="a">heading-level:</span> <span class="n">1</span>
     (process-children)
-    (make page-footnote
-      placement: 'bottom
-      (literal "A memo."))))
+    (<span class="k">make</span> page-footnote
+      <span class="a">placement:</span> 'bottom
+      (literal <span class="s">"A memo."</span>))))
 
-(element p
-  (make paragraph
+(<span class="k">element</span> p
+  (<span class="k">make</span> paragraph
     (process-children)
-    (make side-note
-      (literal "Read me."))))</code></pre></div>
+    (<span class="k">make</span> side-note
+      (literal <span class="s">"Read me."</span>))))</code></pre></div>
 <pre class="screen">
 $ <kbd class="userinput">python3 ask.py problems beyond.dsl</kbd>
 beyond.dsl:7:3: information: the engine binds no flow object class to this public identifier, under any backend: the class is a sequence under -t sgml and -t xml, and elsewhere one the engine does not know -- any keyword, the content passed on
@@ -794,9 +793,9 @@ beyond.dsl:23:7: warning: "placement:" is no characteristic of the flow object c
         error (<a class="xref" href="extensions.html#extensions-door">Section 37.1</a>), and the server only
         notes it, since a misspelled identifier looks exactly the same.
         <code class="literal">vector</code> is a procedure of the full language,
-        there only with the option <code class="option">-2</code>. And
+        there only with the option <code class="option"><span class="nb">-2</span></code>. And
         <span id="language-server-traps-beyond-indexterm-1" class="indexterm"></span><code class="literal">placement:</code> is a keyword of the other class
-        of that owner, <code class="literal">page-float</code>; the engine
+        of that owner, <code class="literal">page<span class="nb">-f</span>loat</code>; the engine
         refuses it when it reads the stylesheet:</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t pdf -o beyond.pdf -d beyond.dsl xml.dcl memo.xml; echo "status $?"</kbd>
@@ -804,7 +803,7 @@ dazzle:beyond.dsl:22:5:E: "placement:" is not a valid keyword in a make expressi
 status 1</pre>
 <p class="para">A hover on a declared name says what the engine makes of
         it, and under which backend. On
-        <code class="literal">heading-level:</code> in line 20:</p>
+        <code class="literal">heading-<wbr>level:</code> in line 20:</p>
 <pre class="screen">
 $ <kbd class="userinput">python3 ask.py hover beyond.dsl 20:8</kbd>
 ```dsssl
@@ -843,7 +842,7 @@ flawed.dsl:14:3: Bind the name with a let around the rest of the body</pre>
       ASCII, by their numbers; asks for the element of the document in
       the rule of the root; writes <code class="literal">pica</code> for
       <code class="literal">pi</code>; and gives a keyword the question mark it
-      has without the option <code class="option">-2</code>. The
+      has without the option <code class="option"><span class="nb">-2</span></code>. The
       fixes are small on purpose: each is a change whose result can be
       seen at a glance.</p>
 </section>
@@ -855,18 +854,18 @@ flawed.dsl:14:3: Bind the name with a let around the rest of the body</pre>
       <code class="filename">half.dsl</code> is a stylesheet somebody is in the
       middle of:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(mode contents
-  (element subject
-    (make paragraph
+<code class="language-dsssl">(<span class="k">mode</span> contents
+  (<span class="k">element</span> subject
+    (<span class="k">make</span> paragraph
       (process-children))))
 
-(element memo
-  (make simple-page-sequence
-    font-size: body-size
-    quadding: '
-    (with-mode 
-    (make paragraph
-      font-size: (h</code></pre>
+(<span class="k">element</span> memo
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">font-size:</span> body-size
+    <span class="a">quadding:</span> '
+    (<span class="k">with-mode</span> 
+    (<span class="k">make</span> paragraph
+      <span class="a">font-size:</span> (h</code></pre>
 <p class="para">The engine has one thing to say of such a file, and stops:</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t fot -o /dev/null -d half.dsl xml.dcl memo.xml</kbd>
@@ -895,14 +894,14 @@ use: label: content-map: left-header: center-header: right-header: left-footer: 
 $ <kbd class="userinput">python3 ask.py complete half.dsl "quadding: '"</kbd>
 'start 'end 'center 'justify body-size half-line heading-size attributes children parent id min
 ... 400 in all</pre>
-<p class="para">Behind <code class="literal">with-mode</code>, the modes the
+<p class="para">Behind <code class="literal">with<span class="nb">-m</span>ode</code>, the modes the
       specification defines, of which there is one:</p>
 <pre class="screen">
 $ <kbd class="userinput">python3 ask.py complete half.dsl "(with-mode "</kbd>
 contents</pre>
 <p class="para">And where a name is begun, the names that begin so: the
       stylesheet's own first, from every file of the specification
-      (<code class="literal">half-line</code> and <code class="literal">heading-size</code>
+      (<code class="literal">half<span class="nb">-l</span>ine</code> and <code class="literal">heading<span class="nb">-s</span>ize</code>
       are defined in <code class="filename">sizes.scm</code>), then the
       engine's:</p>
 <pre class="screen">
@@ -1059,15 +1058,15 @@ refused: the stylesheet does not define this name: it is the engine's, or it is 
       each other, the body of a form two spaces in. The file
       <code class="filename">ragged.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element memo
-(make simple-page-sequence
-font-size: 11pt
+<code class="language-dsssl">(<span class="k">element</span> memo
+(<span class="k">make</span> simple-page-sequence
+<span class="a">font-size:</span> <span class="n">11pt</span>
       (process-children)))
 
-(define (heading-size level)
-(case level
-((1) 18pt)
-(else 11pt)))</code></pre>
+(<span class="k">define</span> (heading-size level)
+(<span class="k">case</span> level
+((<span class="n">1</span>) <span class="n">18pt</span>)
+(<span class="k">else</span> <span class="n">11pt</span>)))</code></pre>
 <p class="para">as the server would have it:</p>
 <pre class="screen">
 $ <kbd class="userinput">python3 ask.py indent ragged.dsl</kbd>
@@ -1095,7 +1094,7 @@ $ <kbd class="userinput">python3 ask.py indent ragged.dsl</kbd>
       has settings for that, which an editor passes on from its own. For
       the script they are a file, <code class="filename">settings.json</code>:</p>
 <pre class="programlisting">
-<code class="language-json">{ "document": "memo.xml", "declaration": "xml.dcl" }</code></pre>
+<code class="language-json">{ <span class="s">"document"</span>: <span class="s">"memo.xml"</span>, <span class="s">"declaration"</span>: <span class="s">"xml.dcl"</span> }</code></pre>
 <p class="para"><code class="literal">document</code> names the document,
       <code class="literal">declaration</code> the SGML declaration the engine reads
       before it, both from the directory the editor has open. The
@@ -1116,18 +1115,18 @@ $ <kbd class="userinput">python3 ask.py indent ragged.dsl</kbd>
 
  15 
 </pre><pre class="programlisting">
-<code class="language-dsssl">(element memo
-  (make simple-page-sequence
+<code class="language-dsssl">(<span class="k">element</span> memo
+  (<span class="k">make</span> simple-page-sequence
     (process-children)))
 
-(element subject
-  (make paragraph
-    font-size: (string-append "12" "pt")
+(<span class="k">element</span> subject
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> (string-append <span class="s">"12"</span> <span class="s">"pt"</span>)
     (process-children)))
 
-(element para
-  (make paragraph
-    start-indent: (attribute-string "indent")
+(<span class="k">element</span> para
+  (<span class="k">make</span> paragraph
+    <span class="a">start-indent:</span> (attribute-string <span class="s">"indent"</span>)
     (process-children)))</code></pre></div>
 <p class="para">With the settings, the server reads the document type of the
       memo for its names, and a rule for an element the document type
@@ -1137,7 +1136,7 @@ $ <kbd class="userinput">python3 ask.py -s settings.json problems runtime.dsl</k
 runtime.dsl:12:10: warning: the document type of the configured document has no element "para"</pre>
 <p class="para">The names are offered, too: the elements where the pattern of
       a rule is written, the attributes inside the string of an
-      <code class="literal">attribute-string</code>.</p>
+      <code class="literal">attribute-<wbr>string</code>.</p>
 <pre class="screen">
 $ <kbd class="userinput">python3 ask.py -s settings.json complete runtime.dsl "(element "</kbd>
 memo subject p b</pre>
@@ -1202,11 +1201,22 @@ runtime.dsl:12:10: warning: the document type of the configured document has no 
 <section id="language-server-editors" class="section">
 <h2 class="title"><span class="label">38.11. </span>Setting up an editor</h2>
 <p class="para"><span id="language-server-editors-indexterm-1" class="indexterm"></span>dazzle has an extension for Visual Studio Code. It is not in
-      that editor's Marketplace. It comes with a release of dazzle, as a
-      file for each system that the editor installs from its command
+      that editor's Marketplace. It is a file for each system, fetched
+      from scaly.io, that the editor installs from its command
       line:</p>
 <pre class="screen">
-$ <kbd class="userinput">code --install-extension dsssl-<var class="replaceable">version</var>-<var class="replaceable">target</var>.vsix</kbd></pre>
+$ <kbd class="userinput">curl -fLO https://scaly.io/downloads/dsssl-vscode-<var class="replaceable">target</var>.vsix</kbd>
+$ <kbd class="userinput">code --install-extension dsssl-vscode-<var class="replaceable">target</var>.vsix</kbd></pre>
+<p class="para">The target is the name the editor knows a system by:
+      <code class="literal">darwin-<wbr>arm64</code>, <code class="literal">darwin<span class="nb">-x</span>64</code>,
+      <code class="literal">linux<span class="nb">-x</span>64</code>, <code class="literal">linux-<wbr>arm64</code>,
+      <code class="literal">win32<span class="nb">-x</span>64</code> or <code class="literal">win32-<wbr>arm64</code>.
+      In PowerShell the first line is <b class="command">iwr</b> with the
+      same address and <code class="option"><span class="nb">-O</span>utFile</code> with the name of the
+      file. The files there are those of the newest release of dazzle,
+      under names that stay from one release to the next, and since no
+      Marketplace is in between, nothing brings a newer extension by
+      itself: the same two lines, run again, do.</p>
 <p class="para">The file for a system has that system's
       <b class="command">dssslls</b> and <b class="command">dazzle</b> inside
       it, and the extension starts those. No program has to be
@@ -1227,8 +1237,8 @@ $ <kbd class="userinput">code --install-extension dsssl-<var class="replaceable"
       stylesheet, are DSSSL; a grammar that colours a file before the
       server has answered; and some thirty lines that start the server.
       Other programs than those it brought are named in its settings
-      <code class="literal">dsssl.server</code> and
-      <code class="literal">dsssl.engine</code>; an extension that brought none,
+      <code class="literal">dsssl<wbr>.server</code> and
+      <code class="literal">dsssl<wbr>.engine</code>; an extension that brought none,
       as the one started from the sources, takes those of the search
       path. The settings of the last section
       are found in the editor's settings under the same names with
@@ -1248,7 +1258,7 @@ $ <kbd class="userinput">code --install-extension dsssl-<var class="replaceable"
 <li class="listitem"><p class="para">The program is <b class="command">dssslls</b>, started
           without arguments. It reads and writes its standard input and
           output. An installed release has it in
-          <code class="filename">.dazzle/bin</code> under the home directory,
+          <code class="filename">.dazzle<span class="nb">/b</span>in</code> under the home directory,
           beside the engine.</p>
 </li>
 <li class="listitem"><p class="para">The files are those of stylesheets; the language is called
@@ -1269,64 +1279,64 @@ $ <kbd class="userinput">code --install-extension dsssl-<var class="replaceable"
       asked for, the problems of a file among it, is kept as it
       comes.</p>
 <pre class="programlisting">
-<code class="language-python">class Server:
-    """The server as a process, and the framing of the protocol."""
-    def __init__(self):
-        self.process = subprocess.Popen(['dssslls'], stdin=subprocess.PIPE,
+<code class="language-python"><span class="k">class</span> Server:
+    <span class="s">""</span><span class="s">"The server as a process, and the framing of the protocol."</span><span class="s">""</span>
+    <span class="k">def</span> __init__(self):
+        self.process = subprocess.Popen([<span class="s">'dssslls'</span>], stdin=subprocess.PIPE,
                                         stdout=subprocess.PIPE)
-        self.last = 0
+        self.last = <span class="n">0</span>
         self.problems = {}
 
-    def send(self, message):
-        message['jsonrpc'] = '2.0'
+    <span class="k">def</span> send(self, message):
+        message[<span class="s">'jsonrpc'</span>] = <span class="s">'2.0'</span>
         body = json.dumps(message).encode()
-        self.process.stdin.write(b'Content-Length: %d\r\n\r\n' % len(body) + body)
+        self.process.stdin.write(b<span class="s">'Content-Length: %d\r\n\r\n'</span> % len(body) + body)
         self.process.stdin.flush()
 
-    def read(self):
-        length = 0
-        while True:
+    <span class="k">def</span> read(self):
+        length = <span class="n">0</span>
+        <span class="k">while</span> <span class="n">True</span>:
             line = self.process.stdout.readline().strip()
-            if not line: break
-            if line.lower().startswith(b'content-length:'):
-                length = int(line.split(b':')[1])
-        return json.loads(self.process.stdout.read(length))
+            <span class="k">if</span> <span class="k">not</span> line: <span class="k">break</span>
+            <span class="k">if</span> line.lower().startswith(b<span class="s">'content-length:'</span>):
+                length = int(line.split(b<span class="s">':'</span>)[<span class="n">1</span>])
+        <span class="k">return</span> json.loads(self.process.stdout.read(length))
 
-    def notify(self, method, params):
-        self.send({'method': method, 'params': params})
+    <span class="k">def</span> notify(self, method, params):
+        self.send({<span class="s">'method'</span>: method, <span class="s">'params'</span>: params})
 
-    def request(self, method, params):
-        self.last += 1
-        self.send({'id': self.last, 'method': method, 'params': params})
-        while True:
+    <span class="k">def</span> request(self, method, params):
+        self.last += <span class="n">1</span>
+        self.send({<span class="s">'id'</span>: self.last, <span class="s">'method'</span>: method, <span class="s">'params'</span>: params})
+        <span class="k">while</span> <span class="n">True</span>:
             message = self.read()
-            if 'method' not in message and message.get('id') == self.last:
-                if 'error' in message:
-                    return {'refused': message['error']['message']}
-                return message.get('result')
-            if 'id' in message:                 # the server asks the editor
-                self.send({'id': message['id'], 'result': None})
-            elif message['method'] == 'textDocument/publishDiagnostics':
-                self.problems[message['params']['uri']] = message['params']['diagnostics']</code></pre>
+            <span class="k">if</span> <span class="s">'method'</span> <span class="k">not</span> <span class="k">in</span> message <span class="k">and</span> message.get(<span class="s">'id'</span>) == self.last:
+                <span class="k">if</span> <span class="s">'error'</span> <span class="k">in</span> message:
+                    <span class="k">return</span> {<span class="s">'refused'</span>: message[<span class="s">'error'</span>][<span class="s">'message'</span>]}
+                <span class="k">return</span> message.get(<span class="s">'result'</span>)
+            <span class="k">if</span> <span class="s">'id'</span> <span class="k">in</span> message:                 <span class="c"># the server asks the editor</span>
+                self.send({<span class="s">'id'</span>: message[<span class="s">'id'</span>], <span class="s">'result'</span>: <span class="n">None</span>})
+            <span class="k">elif</span> message[<span class="s">'method'</span>] == <span class="s">'textDocument/publishDiagnostics'</span>:
+                self.problems[message[<span class="s">'params'</span>][<span class="s">'uri'</span>]] = message[<span class="s">'params'</span>][<span class="s">'diagnostics'</span>]</code></pre>
 <p class="para">With that, beginning, opening a file, naming a place in it and
       asking where a name is defined or used are a few lines:</p>
 <pre class="programlisting">
 <code class="language-python">server = Server()
-server.request('initialize', {'processId': None, 'rootUri': here.as_uri(), 'capabilities': {},
-                              'initializationOptions': settings})
-server.notify('initialized', {})
-document = {'uri': uri(name)}
-server.notify('textDocument/didOpen',
-              {'textDocument': dict(document, languageId='dsssl', version=1, text=text)})
-at = {'textDocument': document}
-if more and question not in ('rules',):
-    at['position'] = place(text, more[0])
+server.request(<span class="s">'initialize'</span>, {<span class="s">'processId'</span>: <span class="n">None</span>, <span class="s">'rootUri'</span>: here.as_uri(), <span class="s">'capabilities'</span>: {},
+                              <span class="s">'initializationOptions'</span>: settings})
+server.notify(<span class="s">'initialized'</span>, {})
+document = {<span class="s">'uri'</span>: uri(name)}
+server.notify(<span class="s">'textDocument/didOpen'</span>,
+              {<span class="s">'textDocument'</span>: dict(document, languageId=<span class="s">'dsssl'</span>, version=<span class="n">1</span>, text=text)})
+at = {<span class="s">'textDocument'</span>: document}
+<span class="k">if</span> more <span class="k">and</span> question <span class="k">not</span> <span class="k">in</span> (<span class="s">'rules'</span>,):
+    at[<span class="s">'position'</span>] = place(text, more[<span class="n">0</span>])
   ...
-elif question in ('definition', 'references'):
-    if question == 'references': at['context'] = {'includeDeclaration': False}
-    answer = server.request('textDocument/' + question, at) or []
-    for l in ([answer] if isinstance(answer, dict) else answer):
-        print(spot(l['uri'], l['range']['start']))</code></pre>
+<span class="k">elif</span> question <span class="k">in</span> (<span class="s">'definition'</span>, <span class="s">'references'</span>):
+    <span class="k">if</span> question == <span class="s">'references'</span>: at[<span class="s">'context'</span>] = {<span class="s">'includeDeclaration'</span>: <span class="n">False</span>}
+    answer = server.request(<span class="s">'textDocument/'</span> + question, at) <span class="k">or</span> []
+    <span class="k">for</span> l <span class="k">in</span> ([answer] <span class="k">if</span> isinstance(answer, dict) <span class="k">else</span> answer):
+        print(spot(l[<span class="s">'uri'</span>], l[<span class="s">'range'</span>][<span class="s">'start'</span>]))</code></pre>
 <p class="para">The script is a way to try the server from a terminal, and a
       way to ask it from a program: a check in a build that fails when a
       stylesheet has problems is <code class="literal">ask.py problems</code> and a
@@ -1382,7 +1392,7 @@ elif question in ('definition', 'references'):
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="extensions.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 37. Extensions</span></a><a rel="next" class="next" href="browser.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 39. The Engine in a Web Page</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="extensions.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 37. Extensions</span></a><a rel="next" class="next" href="browser.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 39. The Engine in a Web Page</span></a></nav>
 </footer>
 </body>
 </html>

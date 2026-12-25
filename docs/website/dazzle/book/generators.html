@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="transformation.html">Part III. Transformation and Code Generation</a></li><li><span aria-current="page">Chapter 31. Writing a Generator</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="models.html" title="Chapter 30. Models in XML"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="patterns.html" title="Chapter 32. Patterns and Limits"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="models.html" title="Chapter 30. Models in XML"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="patterns.html" title="Chapter 32. Patterns and Limits"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="generators" class="chapter">
@@ -57,24 +57,24 @@
     articles, with a field whose name will be trouble, and a line of an
     order refers to one:</p>
 <pre class="programlisting">
-<code class="language-xml">  &#60;record name="article"&#62;
-    &#60;doc&#62;Something the shop sells.&#60;/doc&#62;
-    &#60;field name="title" required="yes"/&#62;
-    &#60;field name="group"&#62;
-      &#60;doc&#62;The group of the catalogue
-        the article is listed in.&#60;/doc&#62;
-    &#60;/field&#62;
-    &#60;field name="price_cents" type="integer" required="yes"/&#62;
-  &#60;/record&#62;
+<code class="language-xml">  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"article"</span>&#62;
+    &#60;<span class="t">doc</span>&#62;Something the shop sells.&#60;/<span class="t">doc</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"title"</span> <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"group"</span>&#62;
+      &#60;<span class="t">doc</span>&#62;The group of the catalogue
+        the article is listed in.&#60;/<span class="t">doc</span>&#62;
+    &#60;/<span class="t">field</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"price_cents"</span> <span class="a">type</span>=<span class="s">"integer"</span> <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;
 
-  &#60;record name="order_line"&#62;
-    &#60;doc&#62;One article of an order.&#60;/doc&#62;
-    &#60;field name="purchase_order" type="ref" of="purchase_order"
-           required="yes"/&#62;
-    &#60;field name="article" type="ref" of="article" required="yes"/&#62;
-    &#60;field name="quantity" type="integer" default="1"/&#62;
-    &#60;field name="unit_price_cents" type="integer" required="yes"/&#62;
-  &#60;/record&#62;</code></pre>
+  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"order_line"</span>&#62;
+    &#60;<span class="t">doc</span>&#62;One article of an order.&#60;/<span class="t">doc</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"purchase_order"</span> <span class="a">type</span>=<span class="s">"ref"</span> <span class="a">of</span>=<span class="s">"purchase_order"</span>
+           <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"article"</span> <span class="a">type</span>=<span class="s">"ref"</span> <span class="a">of</span>=<span class="s">"article"</span> <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"quantity"</span> <span class="a">type</span>=<span class="s">"integer"</span> <span class="a">default</span>=<span class="s">"1"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"unit_price_cents"</span> <span class="a">type</span>=<span class="s">"integer"</span> <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;</code></pre>
 <p class="para">The generator begins with the declarations of the three flow object
     classes and with the layer of procedures over the model from
     <a class="xref" href="models.html#models-layer">Section 30.3</a>; neither is repeated here.</p>
@@ -99,17 +99,17 @@
       strings into a sosofo, <code class="literal">line</code>, and one that makes
       the space at the beginning of a line:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define newline "
-")
+<code class="language-dsssl">(<span class="k">define</span> newline <span class="s">"
+"</span>)
 
-(define (line #!rest strings)
-  (make formatting-instruction
-    data: (string-append (apply string-append strings) newline)))
+(<span class="k">define</span> (line <span class="n">#!rest</span> strings)
+  (<span class="k">make</span> formatting-instruction
+    <span class="a">data:</span> (string-append (apply string-append strings) newline)))
 
-(define (indent depth)
-  (if (= depth 0)
-      ""
-      (string-append "  " (indent (- depth 1)))))</code></pre>
+(<span class="k">define</span> (indent depth)
+  (<span class="k">if</span> (= depth <span class="n">0</span>)
+      <span class="s">""</span>
+      (string-append <span class="s">"  "</span> (indent (- depth <span class="n">1</span>)))))</code></pre>
 <p class="para"><code class="literal">(line)</code> without arguments is an empty line.
       <code class="literal">(indent 2)</code> is four spaces. A procedure that
       writes lines at a depth that depends on where it is called takes the
@@ -129,23 +129,23 @@
       <code class="literal">case</code> is the form for it, since it compares one
       value with lists of constants:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (ts-type-name node)
+<code class="language-dsssl">(<span class="k">define</span> (ts-type-name node)
   (pascal-case (name-of node)))
 
-(define (ts-type field)
-  (case (type-of field)
-    (("text" "date") "string")
-    (("integer" "ref") "number")
-    (("enum") (ts-type-name (target-of field)))
-    (else (error (string-append "no TypeScript type for "
+(<span class="k">define</span> (ts-type field)
+  (<span class="k">case</span> (type-of field)
+    ((<span class="s">"text"</span> <span class="s">"date"</span>) <span class="s">"string"</span>)
+    ((<span class="s">"integer"</span> <span class="s">"ref"</span>) <span class="s">"number"</span>)
+    ((<span class="s">"enum"</span>) (ts-type-name (target-of field)))
+    (<span class="k">else</span> (error (string-append <span class="s">"no TypeScript type for "</span>
                                 (type-of field))))))
 
-(define (sql-type field)
-  (case (type-of field)
-    (("text" "enum") "TEXT")
-    (("integer" "ref") "INTEGER")
-    (("date") "DATE")
-    (else (error (string-append "no SQL type for " (type-of field))))))</code></pre>
+(<span class="k">define</span> (sql-type field)
+  (<span class="k">case</span> (type-of field)
+    ((<span class="s">"text"</span> <span class="s">"enum"</span>) <span class="s">"TEXT"</span>)
+    ((<span class="s">"integer"</span> <span class="s">"ref"</span>) <span class="s">"INTEGER"</span>)
+    ((<span class="s">"date"</span>) <span class="s">"DATE"</span>)
+    (<span class="k">else</span> (error (string-append <span class="s">"no SQL type for "</span> (type-of field))))))</code></pre>
 <p class="para">The two procedures are where the decisions about a target are
       written down: that a date travels as a string in TypeScript, that an
       enumeration is a type of its own there and a text with a constraint
@@ -164,16 +164,16 @@
 </section>
 <section id="generators-language" class="section">
 <h2 class="title"><span class="label">31.3. </span>Capital letters need a language</h2>
-<p class="para">The model writes <code class="literal">purchase_order</code>. TypeScript
+<p class="para">The model writes <code class="literal">purchase_<wbr>order</code>. TypeScript
       wants the type <code class="literal">PurchaseOrder</code> and the property
       <code class="literal">purchaseOrder</code>; a constant would be
-      <code class="literal">PURCHASE_ORDER</code>. Every such conversion needs the
+      <code class="literal">PURCHASE_<wbr>ORDER</code>. Every such conversion needs the
       capital of a letter, and here the expression language holds a
       surprise. The stylesheet <code class="filename">nolanguage.dsl</code> asks
       for the capital of <span class="quote">“a”</span>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(root
-  (literal (string (char-upcase #\a))))</code></pre>
+<code class="language-dsssl">(<span class="k">root</span>
+  (literal (string (char-upcase <span class="n">#\a</span>))))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d nolanguage.dsl xml.dcl shop.xml</kbd>
 dazzle:E: no current language</pre>
@@ -187,29 +187,29 @@ dazzle:E: no current language</pre>
       an object a stylesheet defines, and until one is declared as the
       default they fail. The message names no line; it is the same
       wherever in the stylesheet the call stands.</p>
-<p class="para">A language is defined with <span id="generators-language-indexterm-2" class="indexterm"></span><code class="literal">define-language</code>
+<p class="para">A language is defined with <span id="generators-language-indexterm-2" class="indexterm"></span><code class="literal">define-<wbr>language</code>
       and made the default with
-      <span id="generators-language-indexterm-3" class="indexterm"></span><code class="literal">declare-default-language</code>. For names in a model,
+      <span id="generators-language-indexterm-3" class="indexterm"></span><code class="literal">declare-<wbr>default-<wbr>language</code>. For names in a model,
       the twenty-six letters are all it has to know:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define-language latin
-  (toupper (#\a #\A) (#\b #\B) (#\c #\C) (#\d #\D) (#\e #\E) (#\f #\F)
-           (#\g #\G) (#\h #\H) (#\i #\I) (#\j #\J) (#\k #\K) (#\l #\L)
-           (#\m #\M) (#\n #\N) (#\o #\O) (#\p #\P) (#\q #\Q) (#\r #\R)
-           (#\s #\S) (#\t #\T) (#\u #\U) (#\v #\V) (#\w #\W) (#\x #\X)
-           (#\y #\Y) (#\z #\Z))
-  (tolower (#\A #\a) (#\B #\b) (#\C #\c) (#\D #\d) (#\E #\e) (#\F #\f)
-           (#\G #\g) (#\H #\h) (#\I #\i) (#\J #\j) (#\K #\k) (#\L #\l)
-           (#\M #\m) (#\N #\n) (#\O #\o) (#\P #\p) (#\Q #\q) (#\R #\r)
-           (#\S #\s) (#\T #\t) (#\U #\u) (#\V #\v) (#\W #\w) (#\X #\x)
-           (#\Y #\y) (#\Z #\z)))
+<code class="language-dsssl">(<span class="k">define-language</span> latin
+  (toupper (<span class="n">#\a</span> <span class="n">#\A</span>) (<span class="n">#\b</span> <span class="n">#\B</span>) (<span class="n">#\c</span> <span class="n">#\C</span>) (<span class="n">#\d</span> <span class="n">#\D</span>) (<span class="n">#\e</span> <span class="n">#\E</span>) (<span class="n">#\f</span> <span class="n">#\F</span>)
+           (<span class="n">#\g</span> <span class="n">#\G</span>) (<span class="n">#\h</span> <span class="n">#\H</span>) (<span class="n">#\i</span> <span class="n">#\I</span>) (<span class="n">#\j</span> <span class="n">#\J</span>) (<span class="n">#\k</span> <span class="n">#\K</span>) (<span class="n">#\l</span> <span class="n">#\L</span>)
+           (<span class="n">#\m</span> <span class="n">#\M</span>) (<span class="n">#\n</span> <span class="n">#\N</span>) (<span class="n">#\o</span> <span class="n">#\O</span>) (<span class="n">#\p</span> <span class="n">#\P</span>) (<span class="n">#\q</span> <span class="n">#\Q</span>) (<span class="n">#\r</span> <span class="n">#\R</span>)
+           (<span class="n">#\s</span> <span class="n">#\S</span>) (<span class="n">#\t</span> <span class="n">#\T</span>) (<span class="n">#\u</span> <span class="n">#\U</span>) (<span class="n">#\v</span> <span class="n">#\V</span>) (<span class="n">#\w</span> <span class="n">#\W</span>) (<span class="n">#\x</span> <span class="n">#\X</span>)
+           (<span class="n">#\y</span> <span class="n">#\Y</span>) (<span class="n">#\z</span> <span class="n">#\Z</span>))
+  (tolower (<span class="n">#\A</span> <span class="n">#\a</span>) (<span class="n">#\B</span> <span class="n">#\b</span>) (<span class="n">#\C</span> <span class="n">#\c</span>) (<span class="n">#\D</span> <span class="n">#\d</span>) (<span class="n">#\E</span> <span class="n">#\e</span>) (<span class="n">#\F</span> <span class="n">#\f</span>)
+           (<span class="n">#\G</span> <span class="n">#\g</span>) (<span class="n">#\H</span> <span class="n">#\h</span>) (<span class="n">#\I</span> <span class="n">#\i</span>) (<span class="n">#\J</span> <span class="n">#\j</span>) (<span class="n">#\K</span> <span class="n">#\k</span>) (<span class="n">#\L</span> <span class="n">#\l</span>)
+           (<span class="n">#\M</span> <span class="n">#\m</span>) (<span class="n">#\N</span> <span class="n">#\n</span>) (<span class="n">#\O</span> <span class="n">#\o</span>) (<span class="n">#\P</span> <span class="n">#\p</span>) (<span class="n">#\Q</span> <span class="n">#\q</span>) (<span class="n">#\R</span> <span class="n">#\r</span>)
+           (<span class="n">#\S</span> <span class="n">#\s</span>) (<span class="n">#\T</span> <span class="n">#\t</span>) (<span class="n">#\U</span> <span class="n">#\u</span>) (<span class="n">#\V</span> <span class="n">#\v</span>) (<span class="n">#\W</span> <span class="n">#\w</span>) (<span class="n">#\X</span> <span class="n">#\x</span>)
+           (<span class="n">#\Y</span> <span class="n">#\y</span>) (<span class="n">#\Z</span> <span class="n">#\z</span>)))
 
-(declare-default-language latin)</code></pre>
+(<span class="k">declare-default-language</span> latin)</code></pre>
 <p class="para">The clause <code class="literal">toupper</code> lists pairs of a
       character and its capital; <code class="literal">tolower</code> lists the
       pairs for the other direction, and neither is derived from the
-      other. <span id="generators-language-indexterm-4" class="indexterm"></span><code class="literal">char-upcase</code> looks its argument up in the
-      first list, <span id="generators-language-indexterm-5" class="indexterm"></span><code class="literal">char-downcase</code> in the second. A
+      other. <span id="generators-language-indexterm-4" class="indexterm"></span><code class="literal">char<span class="nb">-u</span>pcase</code> looks its argument up in the
+      first list, <span id="generators-language-indexterm-5" class="indexterm"></span><code class="literal">char<span class="nb">-d</span>owncase</code> in the second. A
       character that is not listed is its own capital: digits and the
       underscore pass through, and so does every letter you did not think
       of. If the names of your models have letters beyond these, the lists
@@ -229,45 +229,45 @@ dazzle:E: no current language</pre>
       it into its words, and put the words together as the target
       likes.</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (join strings separator)
-  (cond ((null? strings) "")
+<code class="language-dsssl">(<span class="k">define</span> (join strings separator)
+  (<span class="k">cond</span> ((null? strings) <span class="s">""</span>)
         ((null? (cdr strings)) (car strings))
-        (else (string-append (car strings)
+        (<span class="k">else</span> (string-append (car strings)
                              separator
                              (join (cdr strings) separator)))))
 
-(define (words name)
-  (let loop ((rest (string-&#62;list name)) (word '()) (done '()))
-    (let ((closed (if (null? word)
+(<span class="k">define</span> (words name)
+  (<span class="k">let</span> loop ((rest (string-&#62;list name)) (word '()) (done '()))
+    (<span class="k">let</span> ((closed (<span class="k">if</span> (null? word)
                       done
                       (cons (list-&#62;string (reverse word)) done))))
-      (cond ((null? rest) (reverse closed))
-            ((equal? (car rest) #\_) (loop (cdr rest) '() closed))
-            (else (loop (cdr rest) (cons (car rest) word) done))))))
+      (<span class="k">cond</span> ((null? rest) (reverse closed))
+            ((equal? (car rest) <span class="n">#\_</span>) (loop (cdr rest) '() closed))
+            (<span class="k">else</span> (loop (cdr rest) (cons (car rest) word) done))))))
 
-(define (upper string)
+(<span class="k">define</span> (upper string)
   (list-&#62;string (map char-upcase (string-&#62;list string))))
 
-(define (upper-snake name)
+(<span class="k">define</span> (upper-snake name)
   (upper name))
 
-(define (capitalized word)
-  (string-append (upper (substring word 0 1))
-                 (substring word 1 (string-length word))))
+(<span class="k">define</span> (capitalized word)
+  (string-append (upper (substring word <span class="n">0</span> <span class="n">1</span>))
+                 (substring word <span class="n">1</span> (string-length word))))
 
-(define (pascal-case name)
+(<span class="k">define</span> (pascal-case name)
   (apply string-append (map capitalized (words name))))
 
-(define (camel-case name)
-  (let ((all (words name)))
+(<span class="k">define</span> (camel-case name)
+  (<span class="k">let</span> ((all (words name)))
     (apply string-append
            (cons (car all) (map capitalized (cdr all))))))
 
-(define (upper-snake name)
+(<span class="k">define</span> (upper-snake name)
   (upper name))
 
-(define (kebab-case name)
-  (join (words name) "-"))</code></pre>
+(<span class="k">define</span> (kebab-case name)
+  (join (words name) <span class="s">"-"</span>))</code></pre>
 <p class="para"><code class="literal">words</code> is the one procedure here that takes
       some reading. It is a loop (<a class="xref" href="lists.html#lists-loop">Section 5.6</a>) over the
       characters of the name that carries two results: the characters of
@@ -275,22 +275,22 @@ dazzle:E: no current language</pre>
       reverse. At an underscore and at the end the word is closed, if
       there is one, so that a doubled underscore makes no empty word. All
       the others are one line of <code class="literal">map</code>,
-      <code class="literal">apply</code> and <code class="literal">string-append</code> each.
+      <code class="literal">apply</code> and <code class="literal">string-<wbr>append</code> each.
       On the workbench:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(words "unit_price_cents")     ==&#62; ("unit" "price" "cents")
-(words "email")                ==&#62; ("email")
-(upper "order_state")          ==&#62; "ORDER_STATE"
-(capitalized "order")          ==&#62; "Order"
-(pascal-case "purchase_order") ==&#62; "PurchaseOrder"
-(camel-case "purchase_order")  ==&#62; "purchaseOrder"
-(camel-case "email")           ==&#62; "email"
-(upper-snake "order_state")    ==&#62; "ORDER_STATE"
-(kebab-case "unit_price_cents") ==&#62; "unit-price-cents"
-(string-append (upper-snake "order_state") "_" (upper "shipped"))
-  ==&#62; "ORDER_STATE_SHIPPED"
-(safe "default" '("class" "default" "function")) ==&#62; "default_"
-(safe "email" '("class" "default" "function")) ==&#62; "email"</code></pre>
+<code class="language-dsssl">(words <span class="s">"unit_price_cents"</span>)     ==&#62; (<span class="s">"unit"</span> <span class="s">"price"</span> <span class="s">"cents"</span>)
+(words <span class="s">"email"</span>)                ==&#62; (<span class="s">"email"</span>)
+(upper <span class="s">"order_state"</span>)          ==&#62; <span class="s">"ORDER_STATE"</span>
+(capitalized <span class="s">"order"</span>)          ==&#62; <span class="s">"Order"</span>
+(pascal-case <span class="s">"purchase_order"</span>) ==&#62; <span class="s">"PurchaseOrder"</span>
+(camel-case <span class="s">"purchase_order"</span>)  ==&#62; <span class="s">"purchaseOrder"</span>
+(camel-case <span class="s">"email"</span>)           ==&#62; <span class="s">"email"</span>
+(upper-snake <span class="s">"order_state"</span>)    ==&#62; <span class="s">"ORDER_STATE"</span>
+(kebab-case <span class="s">"unit_price_cents"</span>) ==&#62; <span class="s">"unit-price-cents"</span>
+(string-append (upper-snake <span class="s">"order_state"</span>) <span class="s">"_"</span> (upper <span class="s">"shipped"</span>))
+  ==&#62; <span class="s">"ORDER_STATE_SHIPPED"</span>
+(safe <span class="s">"default"</span> '(<span class="s">"class"</span> <span class="s">"default"</span> <span class="s">"function"</span>)) ==&#62; <span class="s">"default_"</span>
+(safe <span class="s">"email"</span> '(<span class="s">"class"</span> <span class="s">"default"</span> <span class="s">"function"</span>)) ==&#62; <span class="s">"email"</span></code></pre>
 <p class="para">The conversions go one way, from the convention of the model to
       those of the targets. That is why the model's convention was chosen
       as it was (<a class="xref" href="models.html#models-what">Section 30.1</a>): words separated by a
@@ -300,15 +300,15 @@ dazzle:E: no current language</pre>
       And it is why the checking stylesheet of
       <a class="xref" href="models.html#models-check">Section 30.5</a> insists on the convention: a name
       with a capital letter in the model would come out of
-      <code class="literal">camel-case</code> unharmed and wrong.</p>
+      <code class="literal">camel<span class="nb">-c</span>ase</code> unharmed and wrong.</p>
 <p class="para">The generator wraps the conversions once more, in procedures
       that say what a name is <em class="emphasis">for</em>:
-      <code class="literal">ts-type-name</code> above, and for the property of a
+      <code class="literal">ts<span class="nb">-t</span>ype<span class="nb">-n</span>ame</code> above, and for the property of a
       field</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (ts-property field)
-  (if (equal? (type-of field) "ref")
-      (string-append (camel-case (name-of field)) "Id")
+<code class="language-dsssl">(<span class="k">define</span> (ts-property field)
+  (<span class="k">if</span> (equal? (type-of field) <span class="s">"ref"</span>)
+      (string-append (camel-case (name-of field)) <span class="s">"Id"</span>)
       (camel-case (name-of field))))</code></pre>
 <p class="para">so that the decision <span class="quote">“a reference is called after its
       record, with <code class="literal">Id</code> behind”</span> is made in one
@@ -326,17 +326,17 @@ dazzle:E: no current language</pre>
 <p class="para">What to do with such a name depends on the target. SQL has a
       way to write any name: between quotation marks.</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define sql-reserved
-  '("check" "default" "group" "order" "select" "table" "user" "where"))
+<code class="language-dsssl">(<span class="k">define</span> sql-reserved
+  '(<span class="s">"check"</span> <span class="s">"default"</span> <span class="s">"group"</span> <span class="s">"order"</span> <span class="s">"select"</span> <span class="s">"table"</span> <span class="s">"user"</span> <span class="s">"where"</span>))
 
-(define (sql-name name)
-  (if (member name sql-reserved)
-      (string-append "\"" name "\"")
+(<span class="k">define</span> (sql-name name)
+  (<span class="k">if</span> (member name sql-reserved)
+      (string-append <span class="s">"\""</span> name <span class="s">"\""</span>)
       name))
 
-(define (sql-column-name field)
-  (sql-name (if (equal? (type-of field) "ref")
-                (string-append (name-of field) "_id")
+(<span class="k">define</span> (sql-column-name field)
+  (sql-name (<span class="k">if</span> (equal? (type-of field) <span class="s">"ref"</span>)
+                (string-append (name-of field) <span class="s">"_id"</span>)
                 (name-of field))))</code></pre>
 <p class="para">The list here is short for the page; a real one has the words
       of the dialect in question, a few hundred, and is the second thing
@@ -364,79 +364,79 @@ dazzle:E: no current language</pre>
 <p class="para">One general procedure does the work for all of them: it
       replaces characters according to a table.</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (replaced text table)
+<code class="language-dsssl">(<span class="k">define</span> (replaced text table)
   (apply string-append
-         (map (lambda (c)
-                (let ((entry (assoc c table)))
-                  (if entry (cdr entry) (string c))))
+         (map (<span class="k">lambda</span> (c)
+                (<span class="k">let</span> ((entry (assoc c table)))
+                  (<span class="k">if</span> entry (cdr entry) (string c))))
               (string-&#62;list text))))
 
-(define (c-string text)
+(<span class="k">define</span> (c-string text)
   (string-append
-    "\""
-    (replaced text (list (cons #\\ "\\\\")
-                         (cons #\" "\\\"")))
-    "\""))
+    <span class="s">"\""</span>
+    (replaced text (list (cons <span class="n">#\\</span> <span class="s">"\\\\"</span>)
+                         (cons <span class="n">#\</span><span class="s">" "</span>\\\<span class="s">""</span>)))
+    <span class="s">"\""</span>))
 
-(define (sql-string text)
+(<span class="k">define</span> (sql-string text)
   (string-append
-    "'"
-    (replaced text (list (cons #\' "''")))
-    "'"))
+    <span class="s">"'"</span>
+    (replaced text (list (cons <span class="n">#\</span>' <span class="s">"''"</span>)))
+    <span class="s">"'"</span>))
 
-(define (xml-value text)
-  (replaced text (list (cons #\&#38;#38; "&#38;#38;amp;")
-                       (cons #\&#38;#60; "&#38;#38;lt;")
-                       (cons #\" "&#38;#38;quot;"))))</code></pre>
+(<span class="k">define</span> (xml-value text)
+  (replaced text (list (cons <span class="n">#\&#38;#38</span><span class="c">; "&#38;#38;amp;")</span>
+                       (cons <span class="n">#\&#38;#60</span><span class="c">; "&#38;#38;lt;")</span>
+                       (cons <span class="n">#\</span><span class="s">" "</span>&#38;#38<span class="c">;quot;"))))</span></code></pre>
 <p class="para">The table is a list of pairs
       (<a class="xref" href="lists.html#lists-tables">Section 5.7</a>), and
       <code class="literal">assoc</code> finds the pair of a character or gives
       <code class="literal">#f</code>. Reading these definitions takes care,
       because two languages escape at once. In
-      <code class="literal">c-string</code>, <code class="literal">#\\</code> is the
+      <code class="literal">c<span class="nb">-s</span>tring</code>, <code class="literal">#\\</code> is the
       character backslash and <code class="literal">#\"</code> the quotation mark;
       <code class="literal">"\\\\"</code> is a string of two backslashes and
       <code class="literal">"\\\""</code> a backslash and a quotation mark, each
       written with the backslashes the expression language itself wants.
-      In <code class="literal">xml-value</code> a third language joins in, the
+      In <code class="literal">xml<span class="nb">-v</span>alue</code> a third language joins in, the
       markup of the stylesheet
       (<a class="xref" href="expressions.html#expressions-markup">Section 2.7</a>): the three characters are an
       ampersand, a less-than sign and a quotation mark.
-      <code class="literal">xml-value</code> is the procedure that
+      <code class="literal">xml<span class="nb">-v</span>alue</code> is the procedure that
       <a class="xref" href="transform-backend.html#transform-backend-escaping">Section 28.4</a> asked for.</p>
 <p class="para">Descriptions need another treatment. The text of a
       <code class="literal">doc</code> element comes with the line ends and the
       indentation it has in the model, and should become one line of a
       comment:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (blank? c)
-  (member c (list #\space #\U-0009 #\U-000D #\U-000A)))
+<code class="language-dsssl">(<span class="k">define</span> (blank? c)
+  (member c (list <span class="n">#\space</span> <span class="n">#\U-0009</span> <span class="n">#\U-000D</span> <span class="n">#\U-000A</span>)))
 
-(define (normalized text)
-  (let loop ((rest (string-&#62;list text)) (out '()) (gap #f))
-    (cond ((null? rest) (list-&#62;string (reverse out)))
+(<span class="k">define</span> (normalized text)
+  (<span class="k">let</span> loop ((rest (string-&#62;list text)) (out '()) (gap <span class="n">#f</span>))
+    (<span class="k">cond</span> ((null? rest) (list-&#62;string (reverse out)))
           ((blank? (car rest)) (loop (cdr rest) out (not (null? out))))
-          (else (loop (cdr rest)
-                      (cons (car rest) (if gap (cons #\space out) out))
-                      #f)))))</code></pre>
+          (<span class="k">else</span> (loop (cdr rest)
+                      (cons (car rest) (<span class="k">if</span> gap (cons <span class="n">#\space</span> out) out))
+                      <span class="n">#f</span>)))))</code></pre>
 <p class="para"><code class="literal">normalized</code> makes one space of every run of
       spaces, tabs and line ends and drops those at the two ends. A line
       end in the text of a document is two characters to the engine
-      (<a class="xref" href="files.html#files-bytes">Section 29.7</a>); <code class="literal">blank?</code> knows
+      (<a class="xref" href="files.html#files-bytes">Section 29.8</a>); <code class="literal">blank?</code> knows
       both. The stylesheet <code class="filename">escape.dsl</code> writes a few
       values through these procedures, the last one between
       brackets:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element schema
+<code class="language-dsssl">(<span class="k">element</span> schema
   (sosofo-append
-    (line (c-string "open"))
-    (line (c-string "Dear \"valued\" customer"))
-    (line (c-string "C:\\shop"))
-    (line (sql-string "open"))
-    (line (sql-string "it's paid"))
-    (line (xml-value "a &#38;#60; b &#38;#38; \"c\""))
-    (line "[" (normalized "   Handed   to
-        the carrier.  ") "]")))</code></pre>
+    (line (c-string <span class="s">"open"</span>))
+    (line (c-string <span class="s">"Dear \"valued\" customer"</span>))
+    (line (c-string <span class="s">"C:\\shop"</span>))
+    (line (sql-string <span class="s">"open"</span>))
+    (line (sql-string <span class="s">"it's paid"</span>))
+    (line (xml-value <span class="s">"a &#38;#60; b &#38;#38; \"c\""</span>))
+    (line <span class="s">"["</span> (normalized <span class="s">"   Handed   to
+        the carrier.  "</span>) <span class="s">"]"</span>)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d escape.dsl xml.dcl shop.xml</kbd>
 "open"
@@ -460,33 +460,33 @@ a &#38;lt; b &#38;amp; &#38;quot;c&#38;quot;
 <p class="para">The first way stays with strings. The names are a list, and
       <code class="literal">join</code> puts a separator between each two:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (field-names record)
+<code class="language-dsssl">(<span class="k">define</span> (field-names record)
   (map name-of
-       (node-list-&#62;list (select-elements (children record) "field"))))
+       (node-list-&#62;list (select-elements (children record) <span class="s">"field"</span>))))
 
-(element record
+(<span class="k">element</span> record
   (line (name-of (current-node))
-        "(" (join (field-names (current-node)) ", ") ")"))</code></pre>
+        <span class="s">"("</span> (join (field-names (current-node)) <span class="s">", "</span>) <span class="s">")"</span>))</code></pre>
 <p class="para">The second way lets every field write itself in a rule, and
       the field asks whether it is the last of its kind:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (text string)
-  (make formatting-instruction data: string))
+<code class="language-dsssl">(<span class="k">define</span> (text string)
+  (<span class="k">make</span> formatting-instruction <span class="a">data:</span> string))
 
-(mode ruled
-  (element record
+(<span class="k">mode</span> ruled
+  (<span class="k">element</span> record
     (sosofo-append
       (text (name-of (current-node)))
-      (text "(")
-      (process-matching-children "field")
-      (line ")")))
+      (text <span class="s">"("</span>)
+      (process-matching-children <span class="s">"field"</span>)
+      (line <span class="s">")"</span>)))
 
-  (element field
+  (<span class="k">element</span> field
     (sosofo-append
       (text (name-of (current-node)))
-      (if (last-sibling?)
+      (<span class="k">if</span> (last-sibling?)
           (empty-sosofo)
-          (text ", ")))))</code></pre>
+          (text <span class="s">", "</span>)))))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d separators.dsl xml.dcl shop.xml</kbd>
 customer(full_name, email, greeting)
@@ -497,9 +497,9 @@ customer(full_name, email, greeting)
 purchase_order(customer, state, placed_on)
 article(title, group, price_cents)
 order_line(purchase_order, article, quantity, unit_price_cents)</pre>
-<p class="para"><span id="generators-separators-indexterm-2" class="indexterm"></span><code class="literal">(last-sibling?)</code> is true for a node that has
+<p class="para"><span id="generators-separators-indexterm-2" class="indexterm"></span><code class="literal">(last<span class="nb">-s</span>ibling?)</code> is true for a node that has
       no later sibling of the same name;
-      <code class="literal">(first-sibling?)</code> is its counterpart. The second
+      <code class="literal">(first-<wbr>sibling?)</code> is its counterpart. The second
       way needs a procedure that makes text without ending the line, here
       <code class="literal">text</code>.</p>
 <p class="para">Prefer the first way. It keeps the whole line in one
@@ -517,41 +517,41 @@ order_line(purchase_order, article, quantity, unit_price_cents)</pre>
       strings, for the default of a field, and two that give lines, for
       the comment of a node and for the defaults of a record:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (ts-value field)
-  (case (type-of field)
-    (("integer") (default-of field))
-    (("enum") (string-append (ts-type-name (target-of field))
-                             "."
+<code class="language-dsssl">(<span class="k">define</span> (ts-value field)
+  (<span class="k">case</span> (type-of field)
+    ((<span class="s">"integer"</span>) (default-of field))
+    ((<span class="s">"enum"</span>) (string-append (ts-type-name (target-of field))
+                             <span class="s">"."</span>
                              (pascal-case (default-of field))))
-    (else (c-string (default-of field)))))
+    (<span class="k">else</span> (c-string (default-of field)))))
 
-(define (ts-comment node depth)
-  (if (doc-of node)
-      (line (indent depth) "/** " (normalized (doc-of node)) " */")
+(<span class="k">define</span> (ts-comment node depth)
+  (<span class="k">if</span> (doc-of node)
+      (line (indent depth) <span class="s">"/** "</span> (normalized (doc-of node)) <span class="s">" */"</span>)
       (empty-sosofo)))
 
-(define (has-default? field)
-  (if (default-of field) #t #f))
+(<span class="k">define</span> (has-default? field)
+  (<span class="k">if</span> (default-of field) <span class="n">#t</span> <span class="n">#f</span>))
 
-(define (some? good? items)
-  (and (not (null? items))
-       (or (good? (car items))
+(<span class="k">define</span> (some? good? items)
+  (<span class="k">and</span> (not (null? items))
+       (<span class="k">or</span> (good? (car items))
            (some? good? (cdr items)))))
 
-(define (ts-defaults record)
-  (if (some? has-default? (fields record))
+(<span class="k">define</span> (ts-defaults record)
+  (<span class="k">if</span> (some? has-default? (fields record))
       (sosofo-append
         (line)
-        (line "export const " (camel-case (name-of record))
-              "Defaults: Partial&#60;" (ts-type-name record) "&#62; = {")
+        (line <span class="s">"export const "</span> (camel-case (name-of record))
+              <span class="s">"Defaults: Partial&#60;"</span> (ts-type-name record) <span class="s">"&#62; = {"</span>)
         (apply sosofo-append
-               (map (lambda (field)
-                      (if (has-default? field)
-                          (line (indent 1) (ts-property field) ": "
-                                (ts-value field) ",")
+               (map (<span class="k">lambda</span> (field)
+                      (<span class="k">if</span> (has-default? field)
+                          (line (indent <span class="n">1</span>) (ts-property field) <span class="s">": "</span>
+                                (ts-value field) <span class="s">","</span>)
                           (empty-sosofo)))
                     (fields record)))
-        (line "};"))
+        (line <span class="s">"};"</span>))
       (empty-sosofo)))</code></pre>
 <p class="para">Both procedures that give lines give the empty sosofo when
       there is nothing to say: a node without a description gets no
@@ -559,40 +559,40 @@ order_line(purchase_order, article, quantity, unit_price_cents)</pre>
       they answer for themselves, the rules that call them need no
       conditions. The rules are one mode:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(mode ts
-  (element enum
+<code class="language-dsssl">(<span class="k">mode</span> ts
+  (<span class="k">element</span> enum
     (sosofo-append
       (line)
-      (ts-comment (current-node) 0)
-      (line "export enum " (ts-type-name (current-node)) " {")
-      (process-matching-children "value")
-      (line "}")))
+      (ts-comment (current-node) <span class="n">0</span>)
+      (line <span class="s">"export enum "</span> (ts-type-name (current-node)) <span class="s">" {"</span>)
+      (process-matching-children <span class="s">"value"</span>)
+      (line <span class="s">"}"</span>)))
 
-  (element value
+  (<span class="k">element</span> value
     (sosofo-append
-      (ts-comment (current-node) 1)
-      (line (indent 1) (pascal-case (name-of (current-node)))
-            " = " (c-string (name-of (current-node))) ",")))
+      (ts-comment (current-node) <span class="n">1</span>)
+      (line (indent <span class="n">1</span>) (pascal-case (name-of (current-node)))
+            <span class="s">" = "</span> (c-string (name-of (current-node))) <span class="s">","</span>)))
 
-  (element record
+  (<span class="k">element</span> record
     (sosofo-append
       (line)
-      (ts-comment (current-node) 0)
-      (line "export interface " (ts-type-name (current-node)) " {")
-      (line (indent 1) "id: number;")
-      (process-matching-children "field")
-      (line "}")
+      (ts-comment (current-node) <span class="n">0</span>)
+      (line <span class="s">"export interface "</span> (ts-type-name (current-node)) <span class="s">" {"</span>)
+      (line (indent <span class="n">1</span>) <span class="s">"id: number;"</span>)
+      (process-matching-children <span class="s">"field"</span>)
+      (line <span class="s">"}"</span>)
       (ts-defaults (current-node))))
 
-  (element field
+  (<span class="k">element</span> field
     (sosofo-append
-      (ts-comment (current-node) 1)
-      (line (indent 1)
+      (ts-comment (current-node) <span class="n">1</span>)
+      (line (indent <span class="n">1</span>)
             (ts-property (current-node))
-            (if (required? (current-node)) "" "?")
-            ": "
+            (<span class="k">if</span> (required? (current-node)) <span class="s">""</span> <span class="s">"?"</span>)
+            <span class="s">": "</span>
             (ts-type (current-node))
-            ";"))))</code></pre>
+            <span class="s">";"</span>))))</code></pre>
 <p class="para">Each rule reads like the piece of code it writes, top to
       bottom, with the children's part where the children go. That
       likeness is the chief merit of writing a generator this way, and it
@@ -607,51 +607,51 @@ order_line(purchase_order, article, quantity, unit_price_cents)</pre>
       for each field, put together by <code class="literal">join</code>
       (<a class="xref" href="generators.html#generators-separators">Section 31.7</a>):</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (sql-default field)
-  (cond ((not (default-of field)) "")
-        ((equal? (type-of field) "integer")
-         (string-append " DEFAULT " (default-of field)))
-        (else
-         (string-append " DEFAULT " (sql-string (default-of field))))))
+<code class="language-dsssl">(<span class="k">define</span> (sql-default field)
+  (<span class="k">cond</span> ((not (default-of field)) <span class="s">""</span>)
+        ((equal? (type-of field) <span class="s">"integer"</span>)
+         (string-append <span class="s">" DEFAULT "</span> (default-of field)))
+        (<span class="k">else</span>
+         (string-append <span class="s">" DEFAULT "</span> (sql-string (default-of field))))))
 
-(define (sql-constraint field)
-  (case (type-of field)
-    (("ref")
-     (string-append " REFERENCES "
-                    (sql-name (name-of (target-of field))) " (id)"))
-    (("enum")
-     (string-append " CHECK (" (sql-column-name field) " IN ("
+(<span class="k">define</span> (sql-constraint field)
+  (<span class="k">case</span> (type-of field)
+    ((<span class="s">"ref"</span>)
+     (string-append <span class="s">" REFERENCES "</span>
+                    (sql-name (name-of (target-of field))) <span class="s">" (id)"</span>))
+    ((<span class="s">"enum"</span>)
+     (string-append <span class="s">" CHECK ("</span> (sql-column-name field) <span class="s">" IN ("</span>
                     (join (map sql-string
                                (map name-of (values-of (target-of field))))
-                          ", ")
-                    "))"))
-    (else "")))
+                          <span class="s">", "</span>)
+                    <span class="s">"))"</span>))
+    (<span class="k">else</span> <span class="s">""</span>)))
 
-(define (sql-column field)
-  (string-append (indent 2)
+(<span class="k">define</span> (sql-column field)
+  (string-append (indent <span class="n">2</span>)
                  (sql-column-name field)
-                 " "
+                 <span class="s">" "</span>
                  (sql-type field)
-                 (if (required? field) " NOT NULL" "")
+                 (<span class="k">if</span> (required? field) <span class="s">" NOT NULL"</span> <span class="s">""</span>)
                  (sql-default field)
                  (sql-constraint field)))
 
-(mode sql
-  (element record
+(<span class="k">mode</span> sql
+  (<span class="k">element</span> record
     (sosofo-append
       (line)
-      (if (doc-of (current-node))
-          (line "-- " (normalized (doc-of (current-node))))
+      (<span class="k">if</span> (doc-of (current-node))
+          (line <span class="s">"-- "</span> (normalized (doc-of (current-node))))
           (empty-sosofo))
-      (line "CREATE TABLE " (sql-name (name-of (current-node))) " (")
-      (line (join (cons (string-append (indent 2) "id INTEGER PRIMARY KEY")
+      (line <span class="s">"CREATE TABLE "</span> (sql-name (name-of (current-node))) <span class="s">" ("</span>)
+      (line (join (cons (string-append (indent <span class="n">2</span>) <span class="s">"id INTEGER PRIMARY KEY"</span>)
                         (map sql-column (fields (current-node))))
-                  (string-append "," newline)))
-      (line ");"))))</code></pre>
+                  (string-append <span class="s">","</span> newline)))
+      (line <span class="s">");"</span>))))</code></pre>
 <p class="para">A column is a string put together of five parts, each from a
       procedure that gives the empty string when it has nothing to add.
       It is the same idea as the empty sosofo of the last section, one
-      level down. <code class="literal">sql-constraint</code> follows the reference
+      level down. <code class="literal">sql<span class="nb">-c</span>onstraint</code> follows the reference
       of a field into the model, to the name of the table referred to or
       to the values of the enumeration, which it quotes and joins. The
       separator of the columns is a comma and a line end, so the one
@@ -663,23 +663,23 @@ order_line(purchase_order, article, quantity, unit_price_cents)</pre>
 <p class="para"><span id="generators-whole-indexterm-1" class="indexterm"></span>What remains is the rule that says which file gets what
       (<a class="xref" href="files.html#files-directory">Section 29.4</a>):</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (notice comment schema)
-  (line comment " Generated from the schema " (name-of schema)
-        ". Do not edit."))
+<code class="language-dsssl">(<span class="k">define</span> (notice comment schema)
+  (line comment <span class="s">" Generated from the schema "</span> (name-of schema)
+        <span class="s">". Do not edit."</span>))
 
-(element schema
-  (make directory
-    path: "generated"
-    (make entity
-      system-id: (string-append (name-of (current-node)) ".ts")
-      (notice "//" (current-node))
-      (with-mode ts (process-children)))
-    (make entity
-      system-id: (string-append (name-of (current-node)) ".sql")
-      (notice "--" (current-node))
-      (with-mode sql (process-matching-children "record")))))
+(<span class="k">element</span> schema
+  (<span class="k">make</span> directory
+    <span class="a">path:</span> <span class="s">"generated"</span>
+    (<span class="k">make</span> entity
+      <span class="a">system-id:</span> (string-append (name-of (current-node)) <span class="s">".ts"</span>)
+      (notice <span class="s">"//"</span> (current-node))
+      (<span class="k">with-mode</span> ts (process-children)))
+    (<span class="k">make</span> entity
+      <span class="a">system-id:</span> (string-append (name-of (current-node)) <span class="s">".sql"</span>)
+      (notice <span class="s">"--"</span> (current-node))
+      (<span class="k">with-mode</span> sql (process-matching-children <span class="s">"record"</span>)))))
 
-(element doc (empty-sosofo))</code></pre>
+(<span class="k">element</span> doc (empty-sosofo))</code></pre>
 <p class="para"><span id="generators-whole-indexterm-2" class="indexterm"></span>The last rule is easy to forget. In the mode
       <code class="literal">ts</code> all children of the schema are processed,
       and its first child is its description. The mode has no rule for
@@ -690,54 +690,54 @@ order_line(purchase_order, article, quantity, unit_price_cents)</pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d shop.dsl xml.dcl shop.xml</kbd></pre>
 <p class="para">The run prints nothing. The file
-      <code class="filename">generated/shop.ts</code>:</p>
+      <code class="filename">generated/<wbr>shop.ts</code>:</p>
 <pre class="programlisting">
-<code class="language-typescript">// Generated from the schema shop. Do not edit.
+<code class="language-typescript"><span class="c">// Generated from the schema shop. Do not edit.</span>
 
-/** How far an order has come. */
-export enum OrderState {
-  Open = "open",
-  Paid = "paid",
-  /** Handed to the carrier. */
-  Shipped = "shipped",
+<span class="c">/** How far an order has come. */</span>
+<span class="k">export</span> <span class="k">enum</span> OrderState {
+  Open = <span class="s">"open"</span>,
+  Paid = <span class="s">"paid"</span>,
+  <span class="c">/** Handed to the carrier. */</span>
+  Shipped = <span class="s">"shipped"</span>,
 }
 
-/** Someone who buys. */
-export interface Customer {
+<span class="c">/** Someone who buys. */</span>
+<span class="k">export</span> <span class="k">interface</span> Customer {
   id: number;
   fullName: string;
   email: string;
-  /** How a letter to the customer begins. */
+  <span class="c">/** How a letter to the customer begins. */</span>
   greeting?: string;
 }
 
-export const customerDefaults: Partial&#60;Customer&#62; = {
-  greeting: "Dear \"valued\" customer",
+<span class="k">export</span> <span class="k">const</span> customerDefaults: Partial&#60;Customer&#62; = {
+  greeting: <span class="s">"Dear \"valued\" customer"</span>,
 };
 
-/** What a customer ordered on one day. */
-export interface PurchaseOrder {
+<span class="c">/** What a customer ordered on one day. */</span>
+<span class="k">export</span> <span class="k">interface</span> PurchaseOrder {
   id: number;
   customerId: number;
   state?: OrderState;
   placedOn: string;
 }
 
-export const purchaseOrderDefaults: Partial&#60;PurchaseOrder&#62; = {
+<span class="k">export</span> <span class="k">const</span> purchaseOrderDefaults: Partial&#60;PurchaseOrder&#62; = {
   state: OrderState.Open,
 };
 
-/** Something the shop sells. */
-export interface Article {
+<span class="c">/** Something the shop sells. */</span>
+<span class="k">export</span> <span class="k">interface</span> Article {
   id: number;
   title: string;
-  /** The group of the catalogue the article is listed in. */
+  <span class="c">/** The group of the catalogue the article is listed in. */</span>
   group?: string;
   priceCents: number;
 }
 
-/** One article of an order. */
-export interface OrderLine {
+<span class="c">/** One article of an order. */</span>
+<span class="k">export</span> <span class="k">interface</span> OrderLine {
   id: number;
   purchaseOrderId: number;
   articleId: number;
@@ -745,44 +745,44 @@ export interface OrderLine {
   unitPriceCents: number;
 }
 
-export const orderLineDefaults: Partial&#60;OrderLine&#62; = {
-  quantity: 1,
+<span class="k">export</span> <span class="k">const</span> orderLineDefaults: Partial&#60;OrderLine&#62; = {
+  quantity: <span class="n">1</span>,
 };</code></pre>
-<p class="para">and <code class="filename">generated/shop.sql</code>:</p>
+<p class="para">and <code class="filename">generated/<wbr>shop.sql</code>:</p>
 <pre class="programlisting">
-<code class="language-sql">-- Generated from the schema shop. Do not edit.
+<code class="language-sql"><span class="c">-- Generated from the schema shop. Do not edit.</span>
 
--- Someone who buys.
-CREATE TABLE customer (
-    id INTEGER PRIMARY KEY,
-    full_name TEXT NOT NULL,
-    email TEXT NOT NULL,
-    greeting TEXT DEFAULT 'Dear "valued" customer'
+<span class="c">-- Someone who buys.</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> customer (
+    id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+    full_name TEXT <span class="k">NOT</span> <span class="n">NULL</span>,
+    email TEXT <span class="k">NOT</span> <span class="n">NULL</span>,
+    greeting TEXT <span class="k">DEFAULT</span> <span class="s">'Dear "valued" customer'</span>
 );
 
--- What a customer ordered on one day.
-CREATE TABLE purchase_order (
-    id INTEGER PRIMARY KEY,
-    customer_id INTEGER NOT NULL REFERENCES customer (id),
-    state TEXT DEFAULT 'open' CHECK (state IN ('open', 'paid', 'shipped')),
-    placed_on DATE NOT NULL
+<span class="c">-- What a customer ordered on one day.</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> purchase_order (
+    id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+    customer_id INTEGER <span class="k">NOT</span> <span class="n">NULL</span> <span class="k">REFERENCES</span> customer (id),
+    state TEXT <span class="k">DEFAULT</span> <span class="s">'open'</span> CHECK (state <span class="k">IN</span> (<span class="s">'open'</span>, <span class="s">'paid'</span>, <span class="s">'shipped'</span>)),
+    placed_on DATE <span class="k">NOT</span> <span class="n">NULL</span>
 );
 
--- Something the shop sells.
-CREATE TABLE article (
-    id INTEGER PRIMARY KEY,
-    title TEXT NOT NULL,
-    "group" TEXT,
-    price_cents INTEGER NOT NULL
+<span class="c">-- Something the shop sells.</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> article (
+    id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+    title TEXT <span class="k">NOT</span> <span class="n">NULL</span>,
+    "<span class="k">group</span>" TEXT,
+    price_cents INTEGER <span class="k">NOT</span> <span class="n">NULL</span>
 );
 
--- One article of an order.
-CREATE TABLE order_line (
-    id INTEGER PRIMARY KEY,
-    purchase_order_id INTEGER NOT NULL REFERENCES purchase_order (id),
-    article_id INTEGER NOT NULL REFERENCES article (id),
-    quantity INTEGER DEFAULT 1,
-    unit_price_cents INTEGER NOT NULL
+<span class="c">-- One article of an order.</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> order_line (
+    id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+    purchase_order_id INTEGER <span class="k">NOT</span> <span class="n">NULL</span> <span class="k">REFERENCES</span> purchase_order (id),
+    article_id INTEGER <span class="k">NOT</span> <span class="n">NULL</span> <span class="k">REFERENCES</span> article (id),
+    quantity INTEGER <span class="k">DEFAULT</span> <span class="n">1</span>,
+    unit_price_cents INTEGER <span class="k">NOT</span> <span class="n">NULL</span>
 );</code></pre>
 <p class="para">Everything this chapter was about is in these two files, and
       worth finding: the three conventions of names; the comment of the
@@ -812,26 +812,26 @@ CREATE TABLE order_line (
       stylesheet <code class="filename">json.dsl</code> has four procedures for
       it:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (indented block)
-  (map (lambda (text) (string-append "  " text)) block))
+<code class="language-dsssl">(<span class="k">define</span> (indented block)
+  (map (<span class="k">lambda</span> (text) (string-append <span class="s">"  "</span> text)) block))
 
-(define (with-comma block)
-  (if (null? (cdr block))
-      (list (string-append (car block) ","))
+(<span class="k">define</span> (with-comma block)
+  (<span class="k">if</span> (null? (cdr block))
+      (list (string-append (car block) <span class="s">","</span>))
       (cons (car block) (with-comma (cdr block)))))
 
-(define (separated blocks)
-  (cond ((null? blocks) '())
+(<span class="k">define</span> (separated blocks)
+  (<span class="k">cond</span> ((null? blocks) '())
         ((null? (cdr blocks)) (car blocks))
-        (else (append (with-comma (car blocks))
+        (<span class="k">else</span> (append (with-comma (car blocks))
                       (separated (cdr blocks))))))
 
-(define (bracketed open blocks close)
+(<span class="k">define</span> (bracketed open blocks close)
   (append (list open)
           (indented (separated blocks))
           (list close)))</code></pre>
 <p class="para"><code class="literal">indented</code> moves a block to the right,
-      whatever is in it. <code class="literal">with-comma</code> puts a comma behind
+      whatever is in it. <code class="literal">with<span class="nb">-c</span>omma</code> puts a comma behind
       its last line. <code class="literal">separated</code> makes one block of
       several, with a comma behind each but the last.
       <code class="literal">bracketed</code> puts blocks between an opening and a
@@ -841,34 +841,34 @@ CREATE TABLE order_line (
 <p class="para"><span id="generators-blocks-indexterm-2" class="indexterm"></span>The schema as JSON is then a description of its
       structure:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (member-line name value)
-  (list (string-append (quoted name) ": " value)))
+<code class="language-dsssl">(<span class="k">define</span> (member-line name value)
+  (list (string-append (quoted name) <span class="s">": "</span> value)))
 
-(define (json-record record)
+(<span class="k">define</span> (json-record record)
   (bracketed
-    "{"
-    (list (member-line "name" (quoted (name-of record)))
+    <span class="s">"{"</span>
+    (list (member-line <span class="s">"name"</span> (quoted (name-of record)))
           (bracketed
-            "\"fields\": {"
-            (map (lambda (field)
+            <span class="s">"\"fields\": {"</span>
+            (map (<span class="k">lambda</span> (field)
                    (member-line (name-of field) (quoted (type-of field))))
-                 (parts "field" record))
-            "}"))
-    "}"))
+                 (parts <span class="s">"field"</span> record))
+            <span class="s">"}"</span>))
+    <span class="s">"}"</span>))
 
-(define (json-schema schema)
+(<span class="k">define</span> (json-schema schema)
   (bracketed
-    "{"
-    (list (member-line "schema" (quoted (name-of schema)))
+    <span class="s">"{"</span>
+    (list (member-line <span class="s">"schema"</span> (quoted (name-of schema)))
           (bracketed
-            "\"records\": ["
-            (map json-record (parts "record" schema))
-            "]"))
-    "}"))
+            <span class="s">"\"records\": ["</span>
+            (map json-record (parts <span class="s">"record"</span> schema))
+            <span class="s">"]"</span>))
+    <span class="s">"}"</span>))
 
-(element schema
-  (make entity
-    system-id: (string-append (name-of (current-node)) ".json")
+(<span class="k">element</span> schema
+  (<span class="k">make</span> entity
+    <span class="a">system-id:</span> (string-append (name-of (current-node)) <span class="s">".json"</span>)
     (apply sosofo-append
            (map line (json-schema (current-node))))))</code></pre>
 <pre class="screen">
@@ -876,27 +876,27 @@ $ <kbd class="userinput">dazzle -t sgml -d json.dsl xml.dcl shop.xml</kbd></pre>
 <p class="para">The file <code class="filename">shop.json</code> begins:</p>
 <pre class="programlisting">
 <code class="language-json">{
-  "schema": "shop",
-  "records": [
+  <span class="s">"schema"</span>: <span class="s">"shop"</span>,
+  <span class="s">"records"</span>: [
     {
-      "name": "customer",
-      "fields": {
-        "full_name": "text",
-        "email": "text",
-        "greeting": "text"
+      <span class="s">"name"</span>: <span class="s">"customer"</span>,
+      <span class="s">"fields"</span>: {
+        <span class="s">"full_name"</span>: <span class="s">"text"</span>,
+        <span class="s">"email"</span>: <span class="s">"text"</span>,
+        <span class="s">"greeting"</span>: <span class="s">"text"</span>
       }
     },
     {
-      "name": "purchase_order",
-      "fields": {
-        "customer": "ref",
-        "state": "enum",
-        "placed_on": "date"
+      <span class="s">"name"</span>: <span class="s">"purchase_order"</span>,
+      <span class="s">"fields"</span>: {
+        <span class="s">"customer"</span>: <span class="s">"ref"</span>,
+        <span class="s">"state"</span>: <span class="s">"enum"</span>,
+        <span class="s">"placed_on"</span>: <span class="s">"date"</span>
       }
     },
     {</code></pre>
 <p class="para">The record sits four levels deep and
-      <code class="literal">json-record</code> has no number in it. The price of
+      <code class="literal">json<span class="nb">-r</span>ecord</code> has no number in it. The price of
       the technique is that the whole file exists as a list in memory
       before the first line is written; for the sizes of generated source
       files that is no concern.</p>
@@ -914,31 +914,31 @@ $ <kbd class="userinput">dazzle -t sgml -d json.dsl xml.dcl shop.xml</kbd></pre>
       <code class="literal">collate</code>. From the stylesheet
       <code class="filename">sorted.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define-language sorting
+<code class="language-dsssl">(<span class="k">define-language</span> sorting
   (collate
     (order ((forward))
-           #\_ #\a #\b #\c #\d #\e #\f #\g #\h #\i #\j #\k #\l #\m
-           #\n #\o #\p #\q #\r #\s #\t #\u #\v #\w #\x #\y #\z)))
+           <span class="n">#\_</span> <span class="n">#\a</span> <span class="n">#\b</span> <span class="n">#\c</span> <span class="n">#\d</span> <span class="n">#\e</span> <span class="n">#\f</span> <span class="n">#\g</span> <span class="n">#\h</span> <span class="n">#\i</span> <span class="n">#\j</span> <span class="n">#\k</span> <span class="n">#\l</span> <span class="n">#\m</span>
+           <span class="n">#\n</span> <span class="n">#\o</span> <span class="n">#\p</span> <span class="n">#\q</span> <span class="n">#\r</span> <span class="n">#\s</span> <span class="n">#\t</span> <span class="n">#\u</span> <span class="n">#\v</span> <span class="n">#\w</span> <span class="n">#\x</span> <span class="n">#\y</span> <span class="n">#\z</span>)))
 
-(declare-default-language sorting)
+(<span class="k">declare-default-language</span> sorting)
 
-(define (inserted item sorted)
-  (cond ((null? sorted) (list item))
+(<span class="k">define</span> (inserted item sorted)
+  (<span class="k">cond</span> ((null? sorted) (list item))
         ((string&#60;? item (car sorted)) (cons item sorted))
-        (else (cons (car sorted) (inserted item (cdr sorted))))))
+        (<span class="k">else</span> (cons (car sorted) (inserted item (cdr sorted))))))
 
-(define (sorted strings)
-  (if (null? strings)
+(<span class="k">define</span> (sorted strings)
+  (<span class="k">if</span> (null? strings)
       '()
       (inserted (car strings) (sorted (cdr strings)))))
 
-(define (unique sorted)
-  (cond ((null? sorted) '())
+(<span class="k">define</span> (unique sorted)
+  (<span class="k">cond</span> ((null? sorted) '())
         ((null? (cdr sorted)) sorted)
         ((equal? (car sorted) (car (cdr sorted))) (unique (cdr sorted)))
-        (else (cons (car sorted) (unique (cdr sorted))))))
+        (<span class="k">else</span> (cons (car sorted) (unique (cdr sorted))))))
 
-(element schema
+(<span class="k">element</span> schema
   (apply sosofo-append
          (map line
               (unique
@@ -946,7 +946,7 @@ $ <kbd class="userinput">dazzle -t sgml -d json.dsl xml.dcl shop.xml</kbd></pre>
                   (map name-of
                        (node-list-&#62;list
                          (select-elements (descendants (current-node))
-                                          "field"))))))))</code></pre>
+                                          <span class="s">"field"</span>))))))))</code></pre>
 <p class="para"><span id="generators-sorted-indexterm-5" class="indexterm"></span>The order of the characters is the order in which they are
       listed: the underscore first here, then the letters. Sorting is by
       insertion, the simplest way there is: a list is sorted by sorting
@@ -986,21 +986,21 @@ unit_price_cents</pre>
 <h2 class="title"><span class="label">31.13. </span>Exercises</h2>
 <div class="orderedlist">
 <ol type="1">
-<li class="listitem"><p class="para">Write <code class="literal">title-case</code>, which makes
+<li class="listitem"><p class="para">Write <code class="literal">title<span class="nb">-c</span>ase</code>, which makes
           <code class="literal">Purchase Order</code> of
-          <code class="literal">purchase_order</code>, for the headings of
+          <code class="literal">purchase_<wbr>order</code>, for the headings of
           generated documentation.</p>
 </li>
-<li class="listitem"><p class="para">Write <code class="literal">sql-insert</code>, which gives for a
+<li class="listitem"><p class="para">Write <code class="literal">sql<span class="nb">-i</span>nsert</code>, which gives for a
           record the statement that inserts a row, with a question mark
           in place of each value:
           <code class="literal">INSERT INTO customer (full_name, email, greeting)
           VALUES (?, ?, ?);</code></p>
 </li>
-<li class="listitem"><p class="para">Write <code class="literal">ts-values</code>, which gives for an
+<li class="listitem"><p class="para">Write <code class="literal">ts<span class="nb">-v</span>alues</code>, which gives for an
           enumeration a line of TypeScript that declares its values as a
           constant list:
-          <code class="literal">export const ORDER_STATE_VALUES = ["open", "paid",
+          <code class="literal">export const ORDER_<wbr>STATE_<wbr>VALUES = ["open", "paid",
           "shipped"] as const;</code></p>
 </li>
 <li class="listitem"><p class="para">The statements of the second exercise are wrong for three
@@ -1013,24 +1013,24 @@ unit_price_cents</pre>
 <section id="generators-solutions" class="section">
 <h2 class="title"><span class="label">31.14. </span>Solutions</h2>
 <pre class="programlisting">
-<code class="language-dsssl">(define (title-case name)
-  (join (map capitalized (words name)) " "))
+<code class="language-dsssl">(<span class="k">define</span> (title-case name)
+  (join (map capitalized (words name)) <span class="s">" "</span>))
 
-(define (sql-insert record)
-  (let ((names (map name-of (parts "field" record))))
-    (string-append "INSERT INTO " (name-of record)
-                   " (" (join names ", ") ")"
-                   " VALUES ("
-                   (join (map (lambda (name) "?") names) ", ")
-                   ");")))
+(<span class="k">define</span> (sql-insert record)
+  (<span class="k">let</span> ((names (map name-of (parts <span class="s">"field"</span> record))))
+    (string-append <span class="s">"INSERT INTO "</span> (name-of record)
+                   <span class="s">" ("</span> (join names <span class="s">", "</span>) <span class="s">")"</span>
+                   <span class="s">" VALUES ("</span>
+                   (join (map (<span class="k">lambda</span> (name) <span class="s">"?"</span>) names) <span class="s">", "</span>)
+                   <span class="s">");"</span>)))
 
-(define (quoted text)
-  (string-append "\"" text "\""))
+(<span class="k">define</span> (quoted text)
+  (string-append <span class="s">"\""</span> text <span class="s">"\""</span>))
 
-(define (ts-values enum)
-  (string-append "export const " (upper-snake (name-of enum)) "_VALUES = ["
-                 (join (map quoted (map name-of (parts "value" enum))) ", ")
-                 "] as const;"))</code></pre>
+(<span class="k">define</span> (ts-values enum)
+  (string-append <span class="s">"export const "</span> (upper-snake (name-of enum)) <span class="s">"_VALUES = ["</span>
+                 (join (map quoted (map name-of (parts <span class="s">"value"</span> enum))) <span class="s">", "</span>)
+                 <span class="s">"] as const;"</span>))</code></pre>
 <p class="para">Written out for every record and the enumeration by the
       stylesheet <code class="filename">exercises.dsl</code>:</p>
 <pre class="screen">
@@ -1044,17 +1044,17 @@ INSERT INTO article (title, group, price_cents) VALUES (?, ?, ?);
 Order Line
 INSERT INTO order_line (purchase_order, article, quantity, unit_price_cents) VALUES (?, ?, ?, ?);
 export const ORDER_STATE_VALUES = ["open", "paid", "shipped"] as const;</pre>
-<p class="para">In <code class="literal">sql-insert</code>, the question marks are made
+<p class="para">In <code class="literal">sql<span class="nb">-i</span>nsert</code>, the question marks are made
       by mapping every name to the same string, a small trick for
       <span class="quote">“as many of these as of those”</span>.</p>
 <p class="para">For the fourth exercise, look at the statements for the
       article, the order and the line of an order. The column of the article is called
       <code class="literal">"group"</code> in the table, with its quotation marks,
       and the columns of the references are called
-      <code class="literal">customer_id</code>, <code class="literal">purchase_order_id</code>
+      <code class="literal">customer_id</code>, <code class="literal">purchase_<wbr>order_id</code>
       and <code class="literal">article_id</code>. The solution made the names of
-      the columns itself, from <code class="literal">name-of</code>, instead of
-      asking <code class="literal">sql-column-name</code>, the procedure that
+      the columns itself, from <code class="literal">name<span class="nb">-o</span>f</code>, instead of
+      asking <code class="literal">sql<span class="nb">-c</span>olumn<span class="nb">-n</span>ame</code>, the procedure that
       knows. That is the mistake
       <a class="xref" href="generators.html#generators-reserved">Section 31.5</a> warned of, and it is the
       commonest one in generators: a name made in two places, in two
@@ -1063,7 +1063,7 @@ export const ORDER_STATE_VALUES = ["open", "paid", "shipped"] as const;</pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="models.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 30. Models in XML</span></a><a rel="next" class="next" href="patterns.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 32. Patterns and Limits</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="models.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 30. Models in XML</span></a><a rel="next" class="next" href="patterns.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 32. Patterns and Limits</span></a></nav>
 </footer>
 </body>
 </html>

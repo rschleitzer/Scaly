@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-editing.html">Part I. Editing on the Page</a></li><li><span aria-current="page">Chapter 9. Finding, Replacing and Spelling</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="links.html" title="Chapter 8. References and Links"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="files.html" title="Chapter 10. Files: Saving, Modules, Changes from Outside, the PDF"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="links.html" title="Chapter 8. References and Links"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="files.html" title="Chapter 10. Files: Saving, Modules, Changes from Outside, the PDF"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="find-spell" class="chapter">
@@ -138,14 +138,14 @@
 <kbd class="userinput">dazy --dictionary en=/usr/share/hunspell/en_US --dictionary de=/usr/share/hunspell/de_DE manual</kbd></pre>
 <p class="para"><span id="spell-dictionaries-indexterm-2" class="indexterm"></span><span id="spell-dictionaries-indexterm-3" class="indexterm"></span>For every start, write them into your own settings, the file
         <code class="filename">settings.json</code> in the directory
-        <code class="filename">~/.config/dazy</code> (or in
+        <code class="filename">~<span class="nb">/.</span>config<span class="nb">/d</span>azy</code> (or in
         <code class="filename">dazy</code> under
         <code class="code">XDG_CONFIG_HOME</code>, where that is set):</p>
 <pre class="programlisting">
-<code>{
-  "dictionaries": {
-    "en": "/usr/share/hunspell/en_US",
-    "de": "/usr/share/hunspell/de_DE"
+<code class="language-json">{
+  <span class="s">"dictionaries"</span>: {
+    <span class="s">"en"</span>: <span class="s">"/usr/share/hunspell/en_US"</span>,
+    <span class="s">"de"</span>: <span class="s">"/usr/share/hunspell/de_DE"</span>
   }
 }</code></pre>
 <p class="para">Dictionaries named at the start go before those of the
@@ -177,7 +177,7 @@
 <li class="listitem"><p class="para">anything with a digit or an underscore in it;</p>
 </li>
 <li class="listitem"><p class="para">an address written out in the text: the word before
-            <code class="literal">://</code> and what follows it up to the next
+            <code class="literal">:<span class="nb">//</span></code> and what follows it up to the next
             white space;</p>
 </li>
 <li class="listitem"><p class="para">words all in capitals, and words with a capital behind a
@@ -198,11 +198,11 @@
         the attribute <code class="code">xml:lang</code>; the nearest one around a word
         counts:</p>
 <pre class="programlisting">
-<code>&#60;para&#62;The German word &#60;foreignphrase xml:lang="de"&#62;Schriftsatz&#60;/foreignphrase&#62;
-means typesetting.&#60;/para&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">para</span>&#62;The German word &#60;<span class="t">foreignphrase</span> <span class="a">xml:lang</span>=<span class="s">"de"</span>&#62;Schriftsatz&#60;/<span class="t">foreignphrase</span>&#62;
+means typesetting.&#60;/<span class="t">para</span>&#62;</code></pre>
 <div class="itemizedlist">
 <ul>
-<li class="listitem"><p class="para"><code class="literal">de</code> and <code class="literal">de-DE</code> are
+<li class="listitem"><p class="para"><code class="literal">de</code> and <code class="literal">de<span class="nb">-D</span>E</code> are
             the same language as long as no dictionary is named more
             precisely.</p>
 </li>
@@ -275,7 +275,7 @@ means typesetting.&#60;/para&#62;</code></pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="links.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 8. References and Links</span></a><a rel="next" class="next" href="files.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 10. Files: Saving, Modules, Changes from Outside, the PDF</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="links.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 8. References and Links</span></a><a rel="next" class="next" href="files.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 10. Files: Saving, Modules, Changes from Outside, the PDF</span></a></nav>
 </footer>
 </body>
 </html>

@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="transformation.html">Part III. Transformation and Code Generation</a></li><li><span aria-current="page">Chapter 32. Patterns and Limits</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="generators.html" title="Chapter 31. Writing a Generator"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="reference.html" title="Part IV. Reference"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="generators.html" title="Chapter 31. Writing a Generator"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="reference.html" title="Part IV. Reference"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="patterns" class="chapter">
@@ -109,34 +109,34 @@
       uses the first and adds the procedures for lines, names and
       escaping. Its frame, with the bodies left out:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;style-sheet&#62;
-&#60;style-specification id="language"&#62;
-&#60;style-specification-body&#62;
+<code class="language-xml">&#60;<span class="t">style-sheet</span>&#62;
+&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"language"</span>&#62;
+&#60;<span class="t">style-specification-body</span>&#62;
   ...
-&#60;/style-specification-body&#62;
-&#60;/style-specification&#62;
+&#60;/<span class="t">style-specification-body</span>&#62;
+&#60;/<span class="t">style-specification</span>&#62;
 
-&#60;style-specification id="text" use="language"&#62;
-&#60;style-specification-body&#62;
+&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"text"</span> <span class="a">use</span>=<span class="s">"language"</span>&#62;
+&#60;<span class="t">style-specification-body</span>&#62;
   ...
-&#60;/style-specification-body&#62;
-&#60;/style-specification&#62;
-&#60;/style-sheet&#62;</code></pre>
+&#60;/<span class="t">style-specification-body</span>&#62;
+&#60;/<span class="t">style-specification</span>&#62;
+&#60;/<span class="t">style-sheet</span>&#62;</code></pre>
 <p class="para">A file for a target begins by saying which files it needs, and
       ends by saying which specifications of them. Here are the first and
       the last lines of <code class="filename">typescript.dsl</code>; between them
       is the TypeScript half of the last chapter, unchanged:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" [
-  &#60;!ENTITY text.dsl   SYSTEM "text.dsl"   CDATA DSSSL&#62;
-  &#60;!ENTITY schema.dsl SYSTEM "schema.dsl" CDATA DSSSL&#62;
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+  <span class="d">&#60;!ENTITY</span> text.dsl   SYSTEM <span class="s">"text.dsl"</span>   CDATA DSSSL&#62;
+  <span class="d">&#60;!ENTITY</span> schema.dsl SYSTEM <span class="s">"schema.dsl"</span> CDATA DSSSL&#62;
 ]&#62;
 
-&#60;!-- A schema as types of TypeScript. --&#62;
+<span class="c">&#60;!-- A schema as types of TypeScript. --&#62;</span>
 
-&#60;style-sheet&#62;
-&#60;style-specification id="typescript" use="text schema"&#62;
-&#60;style-specification-body&#62;
+&#60;<span class="t">style-sheet</span>&#62;
+&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"typescript"</span> <span class="a">use</span>=<span class="s">"text schema"</span>&#62;
+&#60;<span class="t">style-specification-body</span>&#62;
   ...
 ;; The file of the types. Called where the schema is the current node.
 (define (ts-file)
@@ -148,14 +148,14 @@
 ;; The description of the schema is in no file.
 (element doc (empty-sosofo))
 
-&#60;/style-specification-body&#62;
-&#60;/style-specification&#62;
-&#60;external-specification id="text"   document="text.dsl"   specid="text"&#62;
-&#60;external-specification id="schema" document="schema.dsl" specid="schema"&#62;
-&#60;/style-sheet&#62;</code></pre>
+&#60;/<span class="t">style-specification-body</span>&#62;
+&#60;/<span class="t">style-specification</span>&#62;
+&#60;<span class="t">external-specification</span> <span class="a">id</span>=<span class="s">"text"</span>   <span class="a">document</span>=<span class="s">"text.dsl"</span>   <span class="a">specid</span>=<span class="s">"text"</span>&#62;
+&#60;<span class="t">external-specification</span> <span class="a">id</span>=<span class="s">"schema"</span> <span class="a">document</span>=<span class="s">"schema.dsl"</span> <span class="a">specid</span>=<span class="s">"schema"</span>&#62;
+&#60;/<span class="t">style-sheet</span>&#62;</code></pre>
 <p class="para">Three things happen in the frame. The two
       <code class="literal">ENTITY</code> declarations give names to the two files.
-      The two <code class="literal">external-specification</code> elements at the
+      The two <code class="literal">external-<wbr>specification</code> elements at the
       end say that the ID <code class="literal">text</code> stands for the
       specification <code class="literal">text</code> in the first file and
       <code class="literal">schema</code> for the one in the second. And
@@ -163,23 +163,23 @@
       consist of both and of its own body.</p>
 <p class="para">One thing is new in the body. The rule that wrote the file in
       the last chapter has become a procedure,
-      <code class="literal">ts-file</code>. A target does not decide where its file
+      <code class="literal">ts<span class="nb">-f</span>ile</code>. A target does not decide where its file
       goes or whether it is written at all; it offers the file, as a
       procedure to be called where the schema is the current node, and
       leaves the rule for <code class="literal">schema</code> to the part that
       decides.</p>
 <p class="para">That part is <code class="filename">generate.dsl</code>, whole:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" [
-  &#60;!ENTITY typescript.dsl SYSTEM "typescript.dsl" CDATA DSSSL&#62;
-  &#60;!ENTITY sql.dsl        SYSTEM "sql.dsl"        CDATA DSSSL&#62;
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+  <span class="d">&#60;!ENTITY</span> typescript.dsl SYSTEM <span class="s">"typescript.dsl"</span> CDATA DSSSL&#62;
+  <span class="d">&#60;!ENTITY</span> sql.dsl        SYSTEM <span class="s">"sql.dsl"</span>        CDATA DSSSL&#62;
 ]&#62;
 
-&#60;!-- The generator of the shop: which files, where. --&#62;
+<span class="c">&#60;!-- The generator of the shop: which files, where. --&#62;</span>
 
-&#60;style-sheet&#62;
-&#60;style-specification id="all" use="typescript sql"&#62;
-&#60;style-specification-body&#62;
+&#60;<span class="t">style-sheet</span>&#62;
+&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"all"</span> <span class="a">use</span>=<span class="s">"typescript sql"</span>&#62;
+&#60;<span class="t">style-specification-body</span>&#62;
 
 ;; Where the files go: -V output=DIRECTORY names another place.
 (define output "generated")
@@ -190,28 +190,28 @@
     (ts-file)
     (sql-file)))
 
-&#60;/style-specification-body&#62;
-&#60;/style-specification&#62;
-&#60;style-specification id="database" use="sql"&#62;
-&#60;style-specification-body&#62;
+&#60;/<span class="t">style-specification-body</span>&#62;
+&#60;/<span class="t">style-specification</span>&#62;
+&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"database"</span> <span class="a">use</span>=<span class="s">"sql"</span>&#62;
+&#60;<span class="t">style-specification-body</span>&#62;
 
 (element schema
   (make directory
     path: "database"
     (sql-file)))
 
-&#60;/style-specification-body&#62;
-&#60;/style-specification&#62;
-&#60;external-specification id="typescript" document="typescript.dsl"
-                        specid="typescript"&#62;
-&#60;external-specification id="sql" document="sql.dsl" specid="sql"&#62;
-&#60;/style-sheet&#62;</code></pre>
+&#60;/<span class="t">style-specification-body</span>&#62;
+&#60;/<span class="t">style-specification</span>&#62;
+&#60;<span class="t">external-specification</span> <span class="a">id</span>=<span class="s">"typescript"</span> <span class="a">document</span>=<span class="s">"typescript.dsl"</span>
+                        <span class="a">specid</span>=<span class="s">"typescript"</span>&#62;
+&#60;<span class="t">external-specification</span> <span class="a">id</span>=<span class="s">"sql"</span> <span class="a">document</span>=<span class="s">"sql.dsl"</span> <span class="a">specid</span>=<span class="s">"sql"</span>&#62;
+&#60;/<span class="t">style-sheet</span>&#62;</code></pre>
 <p class="para">It has two specifications. The first is the first in the file,
       and so the one a run takes when it names none:</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d generate.dsl xml.dcl shop.xml</kbd></pre>
-<p class="para">The run leaves <code class="filename">generated/shop.ts</code> and
-      <code class="filename">generated/shop.sql</code>, and they are, byte for
+<p class="para">The run leaves <code class="filename">generated/<wbr>shop.ts</code> and
+      <code class="filename">generated/<wbr>shop.sql</code>, and they are, byte for
       byte, the files of the last chapter. (A later section proves it.)
       Taking a program apart without changing what it does is a thing to
       check, and a generator makes the check trivial: its whole behaviour
@@ -237,7 +237,7 @@ $ <kbd class="userinput">dazzle -t sgml -d generate.dsl xml.dcl shop.xml</kbd></
           <code class="literal">text</code> and <code class="literal">schema</code>. Nothing
           is defined twice by that.</p>
 </li>
-<li class="listitem"><p class="para">The rule <code class="literal">(element doc (empty-sosofo))</code>
+<li class="listitem"><p class="para">The rule <code class="literal">(element doc (empty-<wbr>sosofo))</code>
           stands in both targets, and the same rule from two used
           specifications is no conflict.</p>
 </li>
@@ -259,7 +259,7 @@ database/shop.sql</pre>
       <code class="literal">#</code>.</p>
 <p class="para"><span id="patterns-choosing-indexterm-2" class="indexterm"></span>For a value, the tool is a definition that the command line
       can replace. <code class="literal">output</code> in the first specification
-      is one: <span id="patterns-choosing-indexterm-3" class="indexterm"></span><code class="option">-V</code> with a name, an equals sign and a text
+      is one: <span id="patterns-choosing-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">-V</span></code> with a name, an equals sign and a text
       defines the name as that string, ahead of the stylesheet's own
       definition.</p>
 <pre class="screen">
@@ -271,7 +271,7 @@ src-gen/shop.ts</pre>
       same way by everyone who runs the generator. What describes the
       subject belongs in the model, where it is written once; an option is
       for what describes the run: where the files go, whether the starting
-      points of <a class="xref" href="files.html#files-apart">Section 29.6</a> are written.</p>
+      points of <a class="xref" href="files.html#files-apart">Section 29.7</a> are written.</p>
 </section>
 <section id="patterns-fixed" class="section">
 <h2 class="title"><span class="label">32.4. </span>Fixed text from a file</h2>
@@ -282,41 +282,41 @@ src-gen/shop.ts</pre>
       <code class="literal">line</code>, and nobody can edit it with the tools of
       its language. It is better kept in a file of its own, as it is, and
       read by the stylesheet. The engine has a procedure for that,
-      <span id="patterns-fixed-indexterm-2" class="indexterm"></span><code class="literal">read-entity</code>, an addition it has from Jade; it has
+      <span id="patterns-fixed-indexterm-2" class="indexterm"></span><code class="literal">read<span class="nb">-e</span>ntity</code>, an addition it has from Jade; it has
       to be asked for by its public identifier, as
       <code class="literal">debug</code> had to be. It takes the name of a file,
       relative to the directory the program runs in, and gives the
       content as a string. The file
       <code class="filename">prelude.txt</code>:</p>
 <pre class="programlisting">
-<code class="language-typescript">// Written by hand: what the generated types rely on.
-export type Cents = number;</code></pre>
+<code class="language-typescript"><span class="c">// Written by hand: what the generated types rely on.</span>
+<span class="k">export</span> <span class="k">type</span> Cents = number;</code></pre>
 <p class="para">and the body of the stylesheet
       <code class="filename">prelude.dsl</code>, which uses the text part and the
       model part like every stylesheet of this chapter:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define read-entity
-  (external-procedure "UNREGISTERED::James Clark//Procedure::read-entity"))
+<code class="language-dsssl">(<span class="k">define</span> read-entity
+  (external-procedure <span class="s">"UNREGISTERED::James Clark//Procedure::read-entity"</span>))
 
-(element schema
-  (make entity
-    system-id: "money.ts"
-    (notice "//" (name-of (current-node)))
+(<span class="k">element</span> schema
+  (<span class="k">make</span> entity
+    <span class="a">system-id:</span> <span class="s">"money.ts"</span>
+    (notice <span class="s">"//"</span> (name-of (current-node)))
     (line)
-    (make formatting-instruction
-      data: (read-entity "prelude.txt"))
+    (<span class="k">make</span> formatting-instruction
+      <span class="a">data:</span> (read-entity <span class="s">"prelude.txt"</span>))
     (line)
-    (line "export const currency: string = " (c-string "EUR") ";")))</code></pre>
+    (line <span class="s">"export const currency: string = "</span> (c-string <span class="s">"EUR"</span>) <span class="s">";"</span>)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d prelude.dsl xml.dcl shop.xml</kbd></pre>
 <p class="para">The file <code class="filename">money.ts</code>:</p>
 <pre class="programlisting">
-<code class="language-typescript">// Generated from the schema shop. Do not edit.
+<code class="language-typescript"><span class="c">// Generated from the schema shop. Do not edit.</span>
 
-// Written by hand: what the generated types rely on.
-export type Cents = number;
+<span class="c">// Written by hand: what the generated types rely on.</span>
+<span class="k">export</span> <span class="k">type</span> Cents = number;
 
-export const currency: string = "EUR";</code></pre>
+<span class="k">export</span> <span class="k">const</span> currency: string = <span class="s">"EUR"</span>;</code></pre>
 <p class="para">The string is an ordinary string. A stylesheet could look into
       it, and with enough patience parse a format of its own out of it;
       the last section of this chapter says why it should not.</p>
@@ -340,36 +340,36 @@ export const currency: string = "EUR";</code></pre>
       rule of its own. From the stylesheet
       <code class="filename">referrers.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (references schema)
-  (let loop ((rest (node-list-&#62;list
-                     (select-elements (descendants schema) "field")))
+<code class="language-dsssl">(<span class="k">define</span> (references schema)
+  (<span class="k">let</span> loop ((rest (node-list-&#62;list
+                     (select-elements (descendants schema) <span class="s">"field"</span>)))
              (found '()))
-    (cond ((null? rest) (reverse found))
-          ((attribute-string "of" (car rest))
+    (<span class="k">cond</span> ((null? rest) (reverse found))
+          ((attribute-string <span class="s">"of"</span> (car rest))
            (loop (cdr rest)
-                 (cons (cons (attribute-string "of" (car rest)) (car rest))
+                 (cons (cons (attribute-string <span class="s">"of"</span> (car rest)) (car rest))
                        found)))
-          (else (loop (cdr rest) found)))))
+          (<span class="k">else</span> (loop (cdr rest) found)))))
 
-(define (referring name references)
-  (cond ((null? references) '())
+(<span class="k">define</span> (referring name references)
+  (<span class="k">cond</span> ((null? references) '())
         ((equal? (car (car references)) name)
          (cons (cdr (car references))
                (referring name (cdr references))))
-        (else (referring name (cdr references)))))
+        (<span class="k">else</span> (referring name (cdr references)))))
 
-(define (full-name field)
-  (string-append (name-of (parent field)) "." (name-of field)))
+(<span class="k">define</span> (full-name field)
+  (string-append (name-of (parent field)) <span class="s">"."</span> (name-of field)))
 
-(element schema
-  (let ((all (references (current-node))))
+(<span class="k">element</span> schema
+  (<span class="k">let</span> ((all (references (current-node))))
     (apply sosofo-append
-           (map (lambda (record)
-                  (let ((fields (referring (name-of record) all)))
-                    (line (name-of record) ": "
-                          (if (null? fields)
-                              "nothing refers to it"
-                              (join (map full-name fields) ", ")))))
+           (map (<span class="k">lambda</span> (record)
+                  (<span class="k">let</span> ((fields (referring (name-of record) all)))
+                    (line (name-of record) <span class="s">": "</span>
+                          (<span class="k">if</span> (null? fields)
+                              <span class="s">"nothing refers to it"</span>
+                              (join (map full-name fields) <span class="s">", "</span>)))))
                 (records (current-node))))))</code></pre>
 <p class="para"><code class="literal">references</code> walks the schema once and keeps,
       for each field that refers to something, a pair of the name it
@@ -391,28 +391,28 @@ order_line: nothing refers to it</pre>
       records as it is told, each with twelve fields, one of them a
       reference to the record before:</p>
 <pre class="programlisting">
-<code class="language-sh">#!/bin/sh
-# big.sh RECORDS: writes a schema of that many records, twelve fields each.
-awk -v n="$1" 'BEGIN {
-  print "&#60;?xml version=\"1.0\"?&#62;"
-  print "&#60;!DOCTYPE schema SYSTEM \"schema.dtd\"&#62;"
-  print "&#60;schema name=\"big\"&#62;"
-  print "  &#60;enum name=\"colour\"&#62;"
-  print "    &#60;value name=\"red\"/&#62;"
-  print "    &#60;value name=\"green\"/&#62;"
-  print "  &#60;/enum&#62;"
-  for (r = 1; r &#60;= n; r++) {
-    print "  &#60;record name=\"thing_" r "\"&#62;"
-    print "    &#60;doc&#62;The thing number " r ".&#60;/doc&#62;"
-    for (f = 1; f &#60;= 10; f++)
-      print "    &#60;field name=\"some_value_" f "\" type=\"integer\" default=\"" f "\"/&#62;"
-    print "    &#60;field name=\"colour\" type=\"enum\" of=\"colour\" required=\"yes\"/&#62;"
-    if (r &#62; 1)
-      print "    &#60;field name=\"previous\" type=\"ref\" of=\"thing_" (r - 1) "\"/&#62;"
-    print "  &#60;/record&#62;"
+<code class="language-sh"><span class="c">#!/bin/sh</span>
+<span class="c"># big.sh RECORDS: writes a schema of that many records, twelve fields each.</span>
+awk -v n=<span class="s">"$1"</span> <span class="s">'BEGIN {</span>
+  print <span class="s">"&#60;?xml version=\"1.0\"?&#62;"</span>
+  print <span class="s">"&#60;!DOCTYPE schema SYSTEM \"schema.dtd\"&#62;"</span>
+  print <span class="s">"&#60;schema name=\"big\"&#62;"</span>
+  print <span class="s">"  &#60;enum name=\"colour\"&#62;"</span>
+  print <span class="s">"    &#60;value name=\"red\"/&#62;"</span>
+  print <span class="s">"    &#60;value name=\"green\"/&#62;"</span>
+  print <span class="s">"  &#60;/enum&#62;"</span>
+  <span class="k">for</span> (r = <span class="n">1</span>; r &#60;= n; r++) {
+    print <span class="s">"  &#60;record name=\"thing_"</span> r <span class="s">"\"&#62;"</span>
+    print <span class="s">"    &#60;doc&#62;The thing number "</span> r <span class="s">".&#60;/doc&#62;"</span>
+    <span class="k">for</span> (f = <span class="n">1</span>; f &#60;= <span class="n">10</span>; f++)
+      print <span class="s">"    &#60;field name=\"some_value_"</span> f <span class="s">"\" type=\"integer\" default=\""</span> f <span class="s">"\"/&#62;"</span>
+    print <span class="s">"    &#60;field name=\"colour\" type=\"enum\" of=\"colour\" required=\"yes\"/&#62;"</span>
+    <span class="k">if</span> (r &#62; <span class="n">1</span>)
+      print <span class="s">"    &#60;field name=\"previous\" type=\"ref\" of=\"thing_"</span> (r - <span class="n">1</span>) <span class="s">"\"/&#62;"</span>
+    print <span class="s">"  &#60;/record&#62;"</span>
   }
-  print "&#60;/schema&#62;"
-}'</code></pre>
+  print <span class="s">"&#60;/schema&#62;"</span>
+}<span class="s">'</span></code></pre>
 <pre class="screen">
 $ <kbd class="userinput">sh big.sh 1000 &#62; big.xml &#38;&#38; dazzle -t sgml -V output=big -d generate.dsl xml.dcl big.xml &#38;&#38; wc -l big/big.ts big/big.sql | sed "s/^ *//" &#38;&#38; rm -r big big.xml</kbd>
 30005 big/big.ts
@@ -494,10 +494,10 @@ $ <kbd class="userinput">sh big.sh 1000 &#62; big.xml &#38;&#38; dazzle -t sgml 
       ten times the size expected.</p>
 <p class="para">The same goes for every question a node asks of the whole
       document: counting all elements of a kind
-      (<code class="literal">node-list-length</code> of the
+      (<code class="literal">node<span class="nb">-l</span>ist-<wbr>length</code> of the
       <code class="literal">descendants</code> of the root, asked by each of 5000
       records: 16 seconds), numbering across the document, searching by
-      anything but an ID. <span id="patterns-size-indexterm-2" class="indexterm"></span><code class="literal">element-with-id</code> is the
+      anything but an ID. <span id="patterns-size-indexterm-2" class="indexterm"></span><code class="literal">element-<wbr>with<span class="nb">-i</span>d</code> is the
       exception, and a reason more to make an <code class="literal">ID</code> of
       whatever is referred to: it does not search.
       <a class="xref" href="groves.html#groves-cost">Section 14.9</a> has more on what the procedures on
@@ -513,7 +513,7 @@ $ <kbd class="userinput">sh big.sh 1000 &#62; big.xml &#38;&#38; dazzle -t sgml 
 <p class="para"><span id="patterns-testing-indexterm-1" class="indexterm"></span>A generator has an advantage over most programs when it comes
       to testing: what it does is completely visible in files, and the
       same input gives the same files
-      (<a class="xref" href="files.html#files-apart">Section 29.6</a>). The test that follows from this is
+      (<a class="xref" href="files.html#files-apart">Section 29.7</a>). The test that follows from this is
       old and hard to beat. Keep a model and the files generated from it
       that somebody has read and found right; run the generator; compare.
       It is the reference of <a class="xref" href="prototype.html#prototype-reference">Section 25.2</a>, kept
@@ -526,7 +526,7 @@ as approved</pre>
 <p class="para">This is the promised proof that taking the generator apart
       changed nothing. When something does change, the comparison shows
       what, in the terms that matter, the generated code. The model
-      <code class="filename">shop-phone.xml</code> has one field more than the
+      <code class="filename">shop<span class="nb">-p</span>hone.xml</code> has one field more than the
       shop's, a telephone number of the customer:</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -V output=actual-phone -d generate.dsl xml.dcl shop-phone.xml &#38;&#38; diff -r approved actual-phone; echo "status $?"</kbd>
@@ -568,47 +568,45 @@ status 1</pre>
 <section id="patterns-build" class="section">
 <h2 class="title"><span class="label">32.8. </span>A generator in a build</h2>
 <p class="para"><span id="patterns-build-indexterm-1" class="indexterm"></span><a class="xref" href="models.html#models-check">Section 30.5</a> ended with a gate of three steps
-      and a warning: the engine's status speaks of the document, and a
-      generator that met an error in a rule still reports success. A
-      build needs one command with a status it can trust. The script
+      and a warning: a generator that met an error in a rule has written
+      its files by the time its status says so. A build needs one
+      command that leaves either sound files or none. The script
       <code class="filename">generate.sh</code> is that command for the shop;
       <code class="filename">check.dsl</code> is the checking stylesheet of
       <a class="xref" href="models.html#models-check">Section 30.5</a>, now a specification that uses the
       text part and the model part like the others.</p>
 <pre class="programlisting">
-<code class="language-sh">#!/bin/sh
-# generate.sh MODEL: checks a schema and, if it is sound, generates
-# from it. The status says whether there are generated files to use.
+<code class="language-sh"><span class="c">#!/bin/sh</span>
+<span class="c"># generate.sh MODEL: checks a schema and, if it is sound, generates</span>
+<span class="c"># from it. The status says whether there are generated files to use.</span>
 
-model=$1
+model=<span class="e">$1</span>
 
-# Whatever happens next, the files of the last run are gone.
+<span class="c"># Whatever happens next, the files of the last run are gone.</span>
 rm -rf generated
 
-# 1. The document type: the parser's status.
-dazzle -t sgml -d nothing.dsl xml.dcl "$model" || exit 1
+<span class="c"># 1. The document type: the parser's status.</span>
+dazzle -t sgml -d nothing.dsl xml.dcl <span class="s">"$model"</span> || <span class="k">exit</span> <span class="n">1</span>
 
-# 2. The rules beyond the document type: a sound model gives no line.
-problems=$(dazzle -t sgml -d check.dsl xml.dcl "$model")
-if [ -n "$problems" ]; then
-    echo "$problems" &#62;&#38;2
-    exit 1
-fi
+<span class="c"># 2. The rules beyond the document type: a sound model gives no line.</span>
+problems=$(dazzle -t sgml -d check.dsl xml.dcl <span class="s">"$model"</span>)
+<span class="k">if</span> [ -n <span class="s">"$problems"</span> ]; <span class="k">then</span>
+    <span class="k">echo</span> <span class="s">"$problems"</span> &#62;&#38;<span class="n">2</span>
+    <span class="k">exit</span> <span class="n">1</span>
+<span class="k">fi</span>
 
-# 3. The generator. A message of any kind means that its files are
-#    not to be trusted.
-messages=$(dazzle -t sgml -d generate.dsl xml.dcl "$model" 2&#62;&#38;1)
-if [ -n "$messages" ]; then
-    echo "$messages" &#62;&#38;2
+<span class="c"># 3. The generator. After an error of any kind its files are not to</span>
+<span class="c">#    be trusted, and they go.</span>
+<span class="k">if</span> ! dazzle -t sgml -d generate.dsl xml.dcl <span class="s">"$model"</span>; <span class="k">then</span>
     rm -rf generated
-    exit 1
-fi</code></pre>
+    <span class="k">exit</span> <span class="n">1</span>
+<span class="k">fi</span></code></pre>
 <p class="para">The script removes the generated files first, so that whatever
       goes wrong, no files of an earlier run are left to be taken for
-      new ones (<a class="xref" href="files.html#files-stale">Section 29.5</a>). The third step treats any
-      message of the generator as a failure, and removes what was written
-      with it. That is strict, and it is the only safe reading of a
-      program that says <span class="quote">“error”</span> and returns success.</p>
+      new ones (<a class="xref" href="files.html#files-stale">Section 29.6</a>). The third step looks at
+      the status of the generator, which is 1 after any error of the
+      model or of a rule, and removes what was written with it: half a
+      set of generated files is worse than none.</p>
 <pre class="screen">
 $ <kbd class="userinput">sh generate.sh shop.xml; echo "status $?"; ls generated</kbd>
 status 0
@@ -633,45 +631,45 @@ no generated files</pre>
       <code class="filename">dictionary.dsl</code> uses the model part and the
       text part and makes pages:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (described node)
-  (if (doc-of node)
-      (literal " " (normalized (doc-of node)))
+<code class="language-dsssl">(<span class="k">define</span> (described node)
+  (<span class="k">if</span> (doc-of node)
+      (literal <span class="s">" "</span> (normalized (doc-of node)))
       (empty-sosofo)))
 
-(define (kind field)
-  (case (type-of field)
-    (("ref") (string-append "a reference to "
+(<span class="k">define</span> (kind field)
+  (<span class="k">case</span> (type-of field)
+    ((<span class="s">"ref"</span>) (string-append <span class="s">"a reference to "</span>
                             (name-of (target-of field))))
-    (("enum") (string-append "one of "
+    ((<span class="s">"enum"</span>) (string-append <span class="s">"one of "</span>
                              (join (map name-of (values-of (target-of field)))
-                                   ", ")))
-    (else (type-of field))))
+                                   <span class="s">", "</span>)))
+    (<span class="k">else</span> (type-of field))))
 
-(element record
-  (make display-group
-    space-before: 13pt
-    (make paragraph
-      font-weight: 'bold
-      keep-with-next?: #t
+(<span class="k">element</span> record
+  (<span class="k">make</span> display-group
+    <span class="a">space-before:</span> <span class="n">13pt</span>
+    (<span class="k">make</span> paragraph
+      <span class="a">font-weight:</span> 'bold
+      <span class="a">keep-with-next?:</span> <span class="n">#t</span>
       (literal (name-of (current-node))))
-    (make paragraph
-      keep-with-next?: #t
+    (<span class="k">make</span> paragraph
+      <span class="a">keep-with-next?:</span> <span class="n">#t</span>
       (literal (normalized (doc-of (current-node)))))
-    (process-matching-children "field")))
+    (process-matching-children <span class="s">"field"</span>)))
 
-(element field
-  (make paragraph
-    start-indent: 8mm
-    first-line-start-indent: -8mm
-    (make sequence
-      font-family-name: "Courier"
+(<span class="k">element</span> field
+  (<span class="k">make</span> paragraph
+    <span class="a">start-indent:</span> <span class="n">8mm</span>
+    <span class="a">first-line-start-indent:</span> <span class="n">-8mm</span>
+    (<span class="k">make</span> sequence
+      <span class="a">font-family-name:</span> <span class="s">"Courier"</span>
       (literal (name-of (current-node))))
-    (literal ": " (kind (current-node)))
-    (literal (if (required? (current-node)) ", required" ""))
-    (literal (if (default-of (current-node))
-                 (string-append ", by default " (default-of (current-node)))
-                 ""))
-    (literal ".")
+    (literal <span class="s">": "</span> (kind (current-node)))
+    (literal (<span class="k">if</span> (required? (current-node)) <span class="s">", required"</span> <span class="s">""</span>))
+    (literal (<span class="k">if</span> (default-of (current-node))
+                 (string-append <span class="s">", by default "</span> (default-of (current-node)))
+                 <span class="s">""</span>))
+    (literal <span class="s">"."</span>)
     (described (current-node))))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t pdf -o dictionary.pdf -d dictionary.dsl xml.dcl shop.xml</kbd></pre>
@@ -686,7 +684,7 @@ $ <kbd class="userinput">dazzle -t pdf -o dictionary.pdf -d dictionary.dsl xml.d
       state reads <span class="quote">“state: one of open, paid, shipped, by default
       open.”</span></p>
 <p class="para"><code class="literal">kind</code> follows a reference into the model
-      exactly as <code class="literal">sql-constraint</code> did, and
+      exactly as <code class="literal">sql<span class="nb">-c</span>onstraint</code> did, and
       <code class="literal">normalized</code> and <code class="literal">join</code> do for
       the page what they did for the code. The parts of a generator that
       know nothing of a target are not parts of a generator only.
@@ -709,7 +707,7 @@ $ <kbd class="userinput">dazzle -t pdf -o dictionary.pdf -d dictionary.dsl xml.d
             of another program: all of these would have to be converted
             first, by another tool. If that tool has to understand the
             model anyway, let it generate. Reading such a format through
-            <code class="literal">read-entity</code>, character by character, is
+            <code class="literal">read<span class="nb">-e</span>ntity</code>, character by character, is
             possible and a mistake.</p>
 </dd>
 </div>
@@ -718,11 +716,11 @@ $ <kbd class="userinput">dazzle -t pdf -o dictionary.pdf -d dictionary.dsl xml.d
           there</dt>
 <dd class="listitem"><p class="para">A stylesheet writes files and cannot read them back
             in any useful way, ask whether they exist, or remove them
-            (<a class="xref" href="files.html#files-stale">Section 29.5</a>). Everything that updates code
+            (<a class="xref" href="files.html#files-stale">Section 29.6</a>). Everything that updates code
             in place is out of reach: keeping hand-written regions
             inside generated files, adding a method to an existing class,
             migrating a database from its present state to the model's.
-            The discipline of <a class="xref" href="files.html#files-apart">Section 29.6</a> avoids the
+            The discipline of <a class="xref" href="files.html#files-apart">Section 29.7</a> avoids the
             need in new projects. In an old one that mixes the two kinds
             of code in its files, it cannot be had.</p>
 </dd>
@@ -735,7 +733,7 @@ $ <kbd class="userinput">dazzle -t pdf -o dictionary.pdf -d dictionary.dsl xml.d
             <code class="literal">line</code> with every quotation mark escaped,
             and a template language, in which the text is the text and
             only the holes are marked, serves better.
-            <code class="literal">read-entity</code> helps for text without holes
+            <code class="literal">read<span class="nb">-e</span>ntity</code> helps for text without holes
             (<a class="xref" href="patterns.html#patterns-fixed">Section 32.4</a>) and no further.</p>
 </dd>
 </div>
@@ -743,10 +741,10 @@ $ <kbd class="userinput">dazzle -t pdf -o dictionary.pdf -d dictionary.dsl xml.d
 <dt class="term">The work is on strings, not on structure</dt>
 <dd class="listitem"><p class="para">The expression language has what this part of the book
             used: lists of characters, <code class="literal">substring</code>,
-            <code class="literal">string-append</code>. It has no regular
+            <code class="literal">string-<wbr>append</code>. It has no regular
             expressions, no formatting of numbers beyond
-            <code class="literal">number-&#62;string</code> and
-            <code class="literal">format-number</code>, no capitals without a
+            <code class="literal">number<span class="nb">-&#62;</span>string</code> and
+            <code class="literal">format-<wbr>number</code>, no capitals without a
             table. Cutting names at underscores is comfortable. Parsing
             expressions that are written inside attribute values, or
             wrapping comments at eighty columns with regard to the
@@ -811,7 +809,7 @@ $ <kbd class="userinput">dazzle -t pdf -o dictionary.pdf -d dictionary.dsl xml.d
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="generators.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 31. Writing a Generator</span></a><a rel="next" class="next" href="reference.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part IV. Reference</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="generators.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 31. Writing a Generator</span></a><a rel="next" class="next" href="reference.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part IV. Reference</span></a></nav>
 </footer>
 </body>
 </html>

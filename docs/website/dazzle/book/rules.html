@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="tutorial.html">Part I. A Tutorial</a></li><li><span aria-current="page">Chapter 8. Construction Rules</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="tree.html" title="Chapter 7. The Document as a Tree"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="characteristics.html" title="Chapter 9. Characteristics and Inheritance"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="tree.html" title="Chapter 7. The Document as a Tree"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="characteristics.html" title="Chapter 9. Characteristics and Inheritance"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="rules" class="chapter">
@@ -60,7 +60,7 @@
           Such a value is called a <dfn class="firstterm">sosofo</dfn><span id="rules-model-indexterm-2" class="indexterm"></span>.</p>
 </li>
 <li class="listitem"><p class="para">Where the expression says
-          <span id="rules-model-indexterm-3" class="indexterm"></span><code class="literal">(process-children)</code>, the engine processes each
+          <span id="rules-model-indexterm-3" class="indexterm"></span><code class="literal">(process-<wbr>children)</code>, the engine processes each
           child of the node in turn, in the same way, and puts what they
           make in that place.</p>
 </li>
@@ -89,57 +89,57 @@
       only. Its document type is the same; after the declarations it
       reads:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;cookbook&#62;
-  &#60;title&#62;One Thing to Cook&#60;/title&#62;
+<code class="language-xml">&#60;<span class="t">cookbook</span>&#62;
+  &#60;<span class="t">title</span>&#62;One Thing to Cook&#60;/<span class="t">title</span>&#62;
 
-  &#60;recipe id="soup" serves="4" course="starter"&#62;
-    &#60;title&#62;Tomato Soup&#60;/title&#62;
-    &#60;intro&#62;A soup for the end of summer, when tomatoes are
-      &#60;em&#62;ripe&#60;/em&#62; and cheap.&#60;/intro&#62;
-    &#60;ingredients&#62;
-      &#60;item amount="1" unit="kg"&#62;tomatoes&#60;/item&#62;
-      &#60;item amount="2"&#62;onions&#60;/item&#62;
-      &#60;item amount="500" unit="ml"&#62;vegetable stock&#60;/item&#62;
-      &#60;item&#62;salt&#60;/item&#62;
-    &#60;/ingredients&#62;
-    &#60;steps&#62;
-      &#60;step&#62;Chop the onions and fry them until they are soft.&#60;/step&#62;
-      &#60;step&#62;Add the tomatoes and the stock, and simmer for
-        &#60;em&#62;twenty&#60;/em&#62; minutes.&#60;/step&#62;
-      &#60;step&#62;Blend, and season with salt.&#60;/step&#62;
-    &#60;/steps&#62;
-    &#60;note&#62;Good with &#60;em&#62;fresh&#60;/em&#62; bread.&#60;/note&#62;
-  &#60;/recipe&#62;
-&#60;/cookbook&#62;</code></pre>
+  &#60;<span class="t">recipe</span> <span class="a">id</span>=<span class="s">"soup"</span> <span class="a">serves</span>=<span class="s">"4"</span> <span class="a">course</span>=<span class="s">"starter"</span>&#62;
+    &#60;<span class="t">title</span>&#62;Tomato Soup&#60;/<span class="t">title</span>&#62;
+    &#60;<span class="t">intro</span>&#62;A soup for the end of summer, when tomatoes are
+      &#60;<span class="t">em</span>&#62;ripe&#60;/<span class="t">em</span>&#62; and cheap.&#60;/<span class="t">intro</span>&#62;
+    &#60;<span class="t">ingredients</span>&#62;
+      &#60;<span class="t">item</span> <span class="a">amount</span>=<span class="s">"1"</span> <span class="a">unit</span>=<span class="s">"kg"</span>&#62;tomatoes&#60;/<span class="t">item</span>&#62;
+      &#60;<span class="t">item</span> <span class="a">amount</span>=<span class="s">"2"</span>&#62;onions&#60;/<span class="t">item</span>&#62;
+      &#60;<span class="t">item</span> <span class="a">amount</span>=<span class="s">"500"</span> <span class="a">unit</span>=<span class="s">"ml"</span>&#62;vegetable stock&#60;/<span class="t">item</span>&#62;
+      &#60;<span class="t">item</span>&#62;salt&#60;/<span class="t">item</span>&#62;
+    &#60;/<span class="t">ingredients</span>&#62;
+    &#60;<span class="t">steps</span>&#62;
+      &#60;<span class="t">step</span>&#62;Chop the onions and fry them until they are soft.&#60;/<span class="t">step</span>&#62;
+      &#60;<span class="t">step</span>&#62;Add the tomatoes and the stock, and simmer for
+        &#60;<span class="t">em</span>&#62;twenty&#60;/<span class="t">em</span>&#62; minutes.&#60;/<span class="t">step</span>&#62;
+      &#60;<span class="t">step</span>&#62;Blend, and season with salt.&#60;/<span class="t">step</span>&#62;
+    &#60;/<span class="t">steps</span>&#62;
+    &#60;<span class="t">note</span>&#62;Good with &#60;<span class="t">em</span>&#62;fresh&#60;/<span class="t">em</span>&#62; bread.&#60;/<span class="t">note</span>&#62;
+  &#60;/<span class="t">recipe</span>&#62;
+&#60;/<span class="t">cookbook</span>&#62;</code></pre>
 <p class="para">What does the engine make of it when the stylesheet has no rule?
       The stylesheet <code class="filename">none.dsl</code> has a definition, so
       that it is not empty, and nothing else:</p>
 <pre class="programlisting">
-<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN"&#62;
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
 
-(define %body-size% 10pt)</code></pre>
+(<span class="k">define</span> %body-size% <span class="n">10pt</span>)</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t fot -o none.fot -d none.dsl xml.dcl soup.xml</kbd></pre>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;fot&#62;
-&#60;a name="0"/&#62;
-&#60;a name="1"/&#62;
-&#60;text&#62;One Thing to Cook&#60;/text&#62;
-&#60;a name="soup"/&#62;
-&#60;a name="3"/&#62;
-&#60;text&#62;Tomato Soup&#60;/text&#62;
-&#60;a name="4"/&#62;
-&#60;text&#62;A soup for the end of summer, when tomatoes are
-      &#60;/text&#62;
-&#60;a name="5"/&#62;
-&#60;text&#62;ripe&#60;/text&#62;
-&#60;text&#62; and cheap.&#60;/text&#62;
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+&#60;<span class="t">fot</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"0"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">text</span>&#62;One Thing to Cook&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"soup"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Tomato Soup&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"4"</span>/&#62;
+&#60;<span class="t">text</span>&#62;A soup for the end of summer, when tomatoes are
+      &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"5"</span>/&#62;
+&#60;<span class="t">text</span>&#62;ripe&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62; and cheap.&#60;/<span class="t">text</span>&#62;
 ...
-&#60;a name="17"/&#62;
-&#60;text&#62;fresh&#60;/text&#62;
-&#60;text&#62; bread.&#60;/text&#62;
-&#60;/fot&#62;</code></pre>
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"17"</span>/&#62;
+&#60;<span class="t">text</span>&#62;fresh&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62; bread.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">fot</span>&#62;</code></pre>
 <p class="para"><span id="rules-none-indexterm-1" class="indexterm"></span>All the text of the document is there, and nothing else. Two
       rules are built into the engine, for the nodes the stylesheet says
       nothing about:</p>
@@ -147,7 +147,7 @@ $ <kbd class="userinput">dazzle -t fot -o none.fot -d none.dsl xml.dcl soup.xml<
 <ul>
 <li class="listitem"><p class="para">For an element without a rule, its children are processed,
           as if the rule were
-          <code class="literal">(process-children)</code>.</p>
+          <code class="literal">(process-<wbr>children)</code>.</p>
 </li>
 <li class="listitem"><p class="para">For a character, the character is made: it becomes text of
           the result.</p>
@@ -166,31 +166,31 @@ $ <kbd class="userinput">dazzle -t fot -o none.fot -d none.dsl xml.dcl soup.xml<
 <p class="para"><span id="rules-make-indexterm-1" class="indexterm"></span>The stylesheet <code class="filename">pages.dsl</code> has three
       rules:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element cookbook
-  (make simple-page-sequence
+<code class="language-dsssl">(<span class="k">element</span> cookbook
+  (<span class="k">make</span> simple-page-sequence
     (process-children)))
 
-(element title
-  (make paragraph
-    font-size: 16pt
+(<span class="k">element</span> title
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> <span class="n">16pt</span>
     (process-children)))
 
-(element step
-  (make paragraph
+(<span class="k">element</span> step
+  (<span class="k">make</span> paragraph
     (process-children)))</code></pre>
 <p class="para"><span id="rules-make-indexterm-2" class="indexterm"></span>A rule for elements has the form</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element <var class="replaceable">name</var> <var class="replaceable">expression</var>)</code></pre>
+<code class="language-dsssl">(<span class="k">element</span> <var class="replaceable">name</var> <var class="replaceable">expression</var>)</code></pre>
 <p class="para">and the expression is, most of the time, a
       <span id="rules-make-indexterm-3" class="indexterm"></span><code class="literal">make</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(make <var class="replaceable">class</var>
+<code class="language-dsssl">(<span class="k">make</span> <var class="replaceable">class</var>
   <var class="replaceable">keyword:</var> <var class="replaceable">value</var> ...
   <var class="replaceable">content</var> ...)</code></pre>
 <p class="para"><code class="literal">make</code> gives a sosofo that stands for one flow
       object. After the word comes the <dfn class="firstterm">class</dfn> of the
       flow object: a <code class="literal">paragraph</code>, a
-      <code class="literal">simple-page-sequence</code>. Then come its
+      <code class="literal">simple-<wbr>page-<wbr>sequence</code>. Then come its
       <dfn class="firstterm">characteristics</dfn><span id="rules-make-indexterm-4" class="indexterm"></span>, each a keyword and a value:
       the size of the font, the space above. Last comes its content: any
       number of expressions whose values are sosofos, and what they stand
@@ -202,32 +202,32 @@ $ <kbd class="userinput">dazzle -t fot -o none.fot -d none.dsl xml.dcl soup.xml<
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t fot -o pages.fot -d pages.dsl xml.dcl soup.xml</kbd></pre>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;fot&#62;
-&#60;simple-page-sequence&#62;
-&#60;paragraph font-size="16pt"&#62;
-&#60;a name="0"/&#62;
-&#60;a name="1"/&#62;
-&#60;text&#62;One Thing to Cook&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;paragraph font-size="16pt"&#62;
-&#60;a name="soup"/&#62;
-&#60;a name="3"/&#62;
-&#60;text&#62;Tomato Soup&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;a name="4"/&#62;
-&#60;text&#62;A soup for the end of summer, when tomatoes are
-      &#60;/text&#62;
-&#60;a name="5"/&#62;
-&#60;text&#62;ripe&#60;/text&#62;
-&#60;text&#62; and cheap.&#60;/text&#62;
-&#60;a name="6"/&#62;
-&#60;a name="7"/&#62;
-&#60;text&#62;tomatoes&#60;/text&#62;
-&#60;a name="8"/&#62;
-&#60;text&#62;onions&#60;/text&#62;
-&#60;a name="9"/&#62;
-&#60;text&#62;vegetable stock&#60;/text&#62;
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+&#60;<span class="t">fot</span>&#62;
+&#60;<span class="t">simple-page-sequence</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-size</span>=<span class="s">"16pt"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"0"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">text</span>&#62;One Thing to Cook&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-size</span>=<span class="s">"16pt"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"soup"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Tomato Soup&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"4"</span>/&#62;
+&#60;<span class="t">text</span>&#62;A soup for the end of summer, when tomatoes are
+      &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"5"</span>/&#62;
+&#60;<span class="t">text</span>&#62;ripe&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62; and cheap.&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"6"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"7"</span>/&#62;
+&#60;<span class="t">text</span>&#62;tomatoes&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"8"</span>/&#62;
+&#60;<span class="t">text</span>&#62;onions&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"9"</span>/&#62;
+&#60;<span class="t">text</span>&#62;vegetable stock&#60;/<span class="t">text</span>&#62;
 ...</code></pre>
 <p class="para">Follow the engine. It processes the
       <code class="literal">cookbook</code>; the rule makes a page sequence and asks
@@ -250,14 +250,14 @@ $ <kbd class="userinput">dazzle -t fot -o pages.fot -d pages.dsl xml.dcl soup.xm
       a list of names in the place of the name, it is for an element in a
       context:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element title
-  (make paragraph
-    font-size: 24pt
+<code class="language-dsssl">(<span class="k">element</span> title
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> <span class="n">24pt</span>
     (process-children)))
 
-(element (recipe title)
-  (make paragraph
-    font-size: 16pt
+(<span class="k">element</span> (recipe title)
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> <span class="n">16pt</span>
     (process-children)))</code></pre>
 <p class="para"><span id="rules-which-indexterm-5" class="indexterm"></span><code class="literal">(recipe title)</code> means a
       <code class="literal">title</code> whose parent is a
@@ -269,44 +269,44 @@ $ <kbd class="userinput">dazzle -t fot -o pages.fot -d pages.dsl xml.dcl soup.xm
       <code class="filename">specific.dsl</code> has these two and plain paragraphs
       for the rest:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element intro       (make paragraph (process-children)))
-(element item        (make paragraph (process-children)))
-(element step        (make paragraph (process-children)))
-(element note        (make paragraph (process-children)))
+<code class="language-dsssl">(<span class="k">element</span> intro       (<span class="k">make</span> paragraph (process-children)))
+(<span class="k">element</span> item        (<span class="k">make</span> paragraph (process-children)))
+(<span class="k">element</span> step        (<span class="k">make</span> paragraph (process-children)))
+(<span class="k">element</span> note        (<span class="k">make</span> paragraph (process-children)))
 
-(element em
-  (make sequence
-    font-posture: 'italic
+(<span class="k">element</span> em
+  (<span class="k">make</span> sequence
+    <span class="a">font-posture:</span> 'italic
     (process-children)))</code></pre>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;fot&#62;
-&#60;simple-page-sequence&#62;
-&#60;paragraph font-size="24pt"&#62;
-&#60;a name="0"/&#62;
-&#60;a name="1"/&#62;
-&#60;text&#62;One Thing to Cook&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;paragraph font-size="16pt"&#62;
-&#60;a name="soup"/&#62;
-&#60;a name="3"/&#62;
-&#60;text&#62;Tomato Soup&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;paragraph&#62;
-&#60;a name="4"/&#62;
-&#60;text&#62;A soup for the end of summer, when tomatoes are
-      &#60;/text&#62;
-&#60;sequence font-posture="italic"&#62;
-&#60;a name="5"/&#62;
-&#60;text&#62;ripe&#60;/text&#62;
-&#60;/sequence&#62;
-&#60;text&#62; and cheap.&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;paragraph&#62;
-&#60;a name="6"/&#62;
-&#60;a name="7"/&#62;
-&#60;text&#62;tomatoes&#60;/text&#62;
-&#60;/paragraph&#62;
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+&#60;<span class="t">fot</span>&#62;
+&#60;<span class="t">simple-page-sequence</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-size</span>=<span class="s">"24pt"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"0"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">text</span>&#62;One Thing to Cook&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span> <span class="a">font-size</span>=<span class="s">"16pt"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"soup"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Tomato Soup&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"4"</span>/&#62;
+&#60;<span class="t">text</span>&#62;A soup for the end of summer, when tomatoes are
+      &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">sequence</span> <span class="a">font-posture</span>=<span class="s">"italic"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"5"</span>/&#62;
+&#60;<span class="t">text</span>&#62;ripe&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">sequence</span>&#62;
+&#60;<span class="t">text</span>&#62; and cheap.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"6"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"7"</span>/&#62;
+&#60;<span class="t">text</span>&#62;tomatoes&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
 ...</code></pre>
 <p class="para">The rule for <code class="literal">em</code> makes a
       <span id="rules-which-indexterm-6" class="indexterm"></span><code class="literal">sequence</code>, which is the flow object for
@@ -363,11 +363,11 @@ dazzle:soup.xml:41:6:E: node matches more than one pattern with the same specifi
 <h2 class="title"><span class="label">8.5. </span>What a rule may give back</h2>
 <p class="para"><span id="rules-sosofo-indexterm-1" class="indexterm"></span><span id="rules-sosofo-indexterm-2" class="indexterm"></span>The value of a rule must be a sosofo. A rule cannot give back a
       string, however much a string looks like something to put on a page.
-      The stylesheet <code class="filename">not-a-sosofo.dsl</code>
+      The stylesheet <code class="filename">not<span class="nb">-a</span><span class="nb">-s</span>osofo.dsl</code>
       tries:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element title
-  (string-append "Recipe: " (data (current-node))))</code></pre>
+<code class="language-dsssl">(<span class="k">element</span> title
+  (string-append <span class="s">"Recipe: "</span> (data (current-node))))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t fot -o not-a-sosofo.fot -d not-a-sosofo.dsl xml.dcl soup.xml</kbd>
 dazzle:not-a-sosofo.dsl:7:9:E: this context requires a sosofo
@@ -386,17 +386,17 @@ dazzle:not-a-sosofo.dsl:7:9:E: this context requires a sosofo</pre>
               ...)</code></td>
 <td class="entry">one flow object, with what is inside it</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">(process-children)</code></td>
+<tr class="row"><td class="entry"><code class="literal">(process-<wbr>children)</code></td>
 <td class="entry">what the children of the current node make</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">(literal
               <var class="replaceable">string</var> ...)</code></td>
 <td class="entry">the text of the strings</td>
 </tr>
-<tr class="row"><td class="entry"><span id="rules-sosofo-indexterm-3" class="indexterm"></span><code class="literal">(empty-sosofo)</code></td>
+<tr class="row"><td class="entry"><span id="rules-sosofo-indexterm-3" class="indexterm"></span><code class="literal">(empty-<wbr>sosofo)</code></td>
 <td class="entry">nothing</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">(sosofo-append
+<tr class="row"><td class="entry"><code class="literal">(sosofo-<wbr>append
               <var class="replaceable">sosofo</var> ...)</code></td>
 <td class="entry">its arguments, one after the other</td>
 </tr>
@@ -406,7 +406,7 @@ dazzle:not-a-sosofo.dsl:7:9:E: this context requires a sosofo</pre>
 </div>
 <p class="para"><span id="rules-sosofo-indexterm-4" class="indexterm"></span><span id="rules-sosofo-indexterm-5" class="indexterm"></span><span id="rules-sosofo-indexterm-6" class="indexterm"></span><code class="literal">literal</code> is the way from a string to the
       page: text that is not in the document, or that is computed from
-      it. <code class="literal">(empty-sosofo)</code> is the <span class="quote">“nothing”</span>
+      it. <code class="literal">(empty-<wbr>sosofo)</code> is the <span class="quote">“nothing”</span>
       of sosofos, as <code class="literal">""</code> is of strings; a rule whose
       value it is makes nothing for its element and, since it does not ask
       for the children, nothing for anything inside it either. (It is what
@@ -414,68 +414,68 @@ dazzle:not-a-sosofo.dsl:7:9:E: this context requires a sosofo</pre>
       reported its values, and why the workbench makes nothing.) The
       stylesheet <code class="filename">literal.dsl</code> uses both:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element intro (empty-sosofo))
-(element note  (empty-sosofo))
+<code class="language-dsssl">(<span class="k">element</span> intro (empty-sosofo))
+(<span class="k">element</span> note  (empty-sosofo))
 
-(element item
-  (make paragraph
-    (literal (or (attribute-string "amount") "some"))
-    (literal " ")
-    (literal (or (attribute-string "unit") ""))
-    (literal " ")
+(<span class="k">element</span> item
+  (<span class="k">make</span> paragraph
+    (literal (<span class="k">or</span> (attribute-string <span class="s">"amount"</span>) <span class="s">"some"</span>))
+    (literal <span class="s">" "</span>)
+    (literal (<span class="k">or</span> (attribute-string <span class="s">"unit"</span>) <span class="s">""</span>))
+    (literal <span class="s">" "</span>)
     (process-children)))
 
-(element step
-  (make paragraph
-    (literal (number-&#62;string (child-number)) ". ")
+(<span class="k">element</span> step
+  (<span class="k">make</span> paragraph
+    (literal (number-&#62;string (child-number)) <span class="s">". "</span>)
     (process-children)))</code></pre>
 <p class="para">The introduction and the note are left out. An ingredient
       begins with its amount and its unit, read from the attributes of the
       current node, with <code class="literal">or</code> for the case that there is
       none. A step begins with its number.
       <code class="literal">literal</code> wants strings, so the number goes through
-      <code class="literal">number-&#62;string</code>.</p>
+      <code class="literal">number<span class="nb">-&#62;</span>string</code>.</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;paragraph&#62;
-&#60;a name="6"/&#62;
-&#60;a name="7"/&#62;
-&#60;text&#62;1&#60;/text&#62;
-&#60;text&#62; &#60;/text&#62;
-&#60;text&#62;kg&#60;/text&#62;
-&#60;text&#62; &#60;/text&#62;
-&#60;text&#62;tomatoes&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;paragraph&#62;
-&#60;a name="8"/&#62;
-&#60;text&#62;2&#60;/text&#62;
-&#60;text&#62; &#60;/text&#62;
-&#60;text&#62; &#60;/text&#62;
-&#60;text&#62;onions&#60;/text&#62;
-&#60;/paragraph&#62;
+<code class="language-xml">&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"6"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"7"</span>/&#62;
+&#60;<span class="t">text</span>&#62;1&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62; &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;kg&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62; &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;tomatoes&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"8"</span>/&#62;
+&#60;<span class="t">text</span>&#62;2&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62; &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62; &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;onions&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
 ...
-&#60;paragraph&#62;
-&#60;a name="11"/&#62;
-&#60;a name="12"/&#62;
-&#60;text&#62;1. &#60;/text&#62;
-&#60;text&#62;Chop the onions and fry them until they are soft.&#60;/text&#62;
-&#60;/paragraph&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"11"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"12"</span>/&#62;
+&#60;<span class="t">text</span>&#62;1. &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;Chop the onions and fry them until they are soft.&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
 ...</code></pre>
 </section>
 <section id="rules-children" class="section">
 <h2 class="title"><span class="label">8.6. </span>Choosing among the children</h2>
-<p class="para"><span id="rules-children-indexterm-1" class="indexterm"></span><span id="rules-children-indexterm-2" class="indexterm"></span><span id="rules-children-indexterm-3" class="indexterm"></span><code class="literal">(process-children)</code> takes all children, in
+<p class="para"><span id="rules-children-indexterm-1" class="indexterm"></span><span id="rules-children-indexterm-2" class="indexterm"></span><span id="rules-children-indexterm-3" class="indexterm"></span><code class="literal">(process-<wbr>children)</code> takes all children, in
       their order. A rule can be more particular.</p>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
-<dt class="term"><code class="literal">(process-matching-children
+<dt class="term"><code class="literal">(process-<wbr>matching-<wbr>children
           <var class="replaceable">name</var> ...)</code></dt>
 <dd class="listitem"><p class="para">processes those children of the current node that have one
             of the names, in the order of the document.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="literal">(process-node-list
+<dt class="term"><code class="literal">(process-<wbr>node<span class="nb">-l</span>ist
           <var class="replaceable">nodes</var>)</code></dt>
 <dd class="listitem"><p class="para">processes the nodes of any node list, wherever in the
             document they are. With it and the procedures of
@@ -491,77 +491,77 @@ dazzle:not-a-sosofo.dsl:7:9:E: this context requires a sosofo</pre>
       steps and the note. The introduction is not asked for and so does
       not appear.</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element recipe
+<code class="language-dsssl">(<span class="k">element</span> recipe
   (sosofo-append
-    (process-matching-children "title")
-    (make paragraph
-      (literal "For " (attribute-string "serves") " people. ")
-      (literal "You need: ")
-      (process-matching-children "ingredients"))
-    (process-matching-children "steps" "note")))
+    (process-matching-children <span class="s">"title"</span>)
+    (<span class="k">make</span> paragraph
+      (literal <span class="s">"For "</span> (attribute-string <span class="s">"serves"</span>) <span class="s">" people. "</span>)
+      (literal <span class="s">"You need: "</span>)
+      (process-matching-children <span class="s">"ingredients"</span>))
+    (process-matching-children <span class="s">"steps"</span> <span class="s">"note"</span>)))
 
-(element item  (sosofo-append (process-children) (literal "; ")))</code></pre>
+(<span class="k">element</span> item  (sosofo-append (process-children) (literal <span class="s">"; "</span>)))</code></pre>
 <p class="para"><span id="rules-children-indexterm-4" class="indexterm"></span>The rule for the recipe makes three things in a row and no flow
-      object around them; that is what <span id="rules-children-indexterm-5" class="indexterm"></span><code class="literal">sosofo-append</code>
+      object around them; that is what <span id="rules-children-indexterm-5" class="indexterm"></span><code class="literal">sosofo-<wbr>append</code>
       is for. Inside a <code class="literal">make</code> it is not needed, since the
       content of a <code class="literal">make</code> is a row of sosofos anyway. The
       rule for <code class="literal">item</code> uses it to put a semicolon after
       the text of each ingredient.</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;paragraph font-size="16pt"&#62;
-&#60;a name="soup"/&#62;
-&#60;a name="3"/&#62;
-&#60;text&#62;Tomato Soup&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;paragraph&#62;
-&#60;text&#62;For 4 people. &#60;/text&#62;
-&#60;text&#62;You need: &#60;/text&#62;
-&#60;a name="6"/&#62;
-&#60;a name="7"/&#62;
-&#60;text&#62;tomatoes&#60;/text&#62;
-&#60;text&#62;; &#60;/text&#62;
-&#60;a name="8"/&#62;
-&#60;text&#62;onions&#60;/text&#62;
-&#60;text&#62;; &#60;/text&#62;
-&#60;a name="9"/&#62;
-&#60;text&#62;vegetable stock&#60;/text&#62;
-&#60;text&#62;; &#60;/text&#62;
-&#60;a name="10"/&#62;
-&#60;text&#62;salt&#60;/text&#62;
+<code class="language-xml">&#60;<span class="t">paragraph</span> <span class="a">font-size</span>=<span class="s">"16pt"</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"soup"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Tomato Soup&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">text</span>&#62;For 4 people. &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;You need: &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"6"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"7"</span>/&#62;
+&#60;<span class="t">text</span>&#62;tomatoes&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;; &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"8"</span>/&#62;
+&#60;<span class="t">text</span>&#62;onions&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;; &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"9"</span>/&#62;
+&#60;<span class="t">text</span>&#62;vegetable stock&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">text</span>&#62;; &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"10"</span>/&#62;
+&#60;<span class="t">text</span>&#62;salt&#60;/<span class="t">text</span>&#62;
 ...</code></pre>
 <p class="para">The stylesheet <code class="filename">titles.dsl</code> turns the
       built-in rule around with a <code class="literal">default</code> rule: what is
       not named is left out.</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element cookbook
-  (make simple-page-sequence
+<code class="language-dsssl">(<span class="k">element</span> cookbook
+  (<span class="k">make</span> simple-page-sequence
     (process-children)))
 
-(element recipe
+(<span class="k">element</span> recipe
   (process-children))
 
-(element title
-  (make paragraph
+(<span class="k">element</span> title
+  (<span class="k">make</span> paragraph
     (process-children)))
 
-(default
+(<span class="k">default</span>
   (empty-sosofo))</code></pre>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;fot&#62;
-&#60;simple-page-sequence&#62;
-&#60;paragraph&#62;
-&#60;a name="0"/&#62;
-&#60;a name="1"/&#62;
-&#60;text&#62;One Thing to Cook&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;paragraph&#62;
-&#60;a name="soup"/&#62;
-&#60;a name="3"/&#62;
-&#60;text&#62;Tomato Soup&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;/simple-page-sequence&#62;
-&#60;/fot&#62;</code></pre>
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+&#60;<span class="t">fot</span>&#62;
+&#60;<span class="t">simple-page-sequence</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"0"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">text</span>&#62;One Thing to Cook&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"soup"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"3"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Tomato Soup&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;/<span class="t">simple-page-sequence</span>&#62;
+&#60;/<span class="t">fot</span>&#62;</code></pre>
 <p class="para">The rule for <code class="literal">recipe</code> is needed here. Without
       it the recipe itself would fall under the
       <code class="literal">default</code> rule and be left out, with its title in
@@ -581,7 +581,7 @@ dazzle:not-a-sosofo.dsl:7:9:E: this context requires a sosofo</pre>
 </tr>
 </thead>
 <tbody class="tbody">
-<tr class="row"><td class="entry"><span id="rules-classes-indexterm-2" class="indexterm"></span><code class="literal">simple-page-sequence</code></td>
+<tr class="row"><td class="entry"><span id="rules-classes-indexterm-2" class="indexterm"></span><code class="literal">simple-<wbr>page-<wbr>sequence</code></td>
 <td class="entry">pages of one size, with margins, a header and a footer,
               filled with its content; the outermost flow object of a
               simple document</td>
@@ -589,7 +589,7 @@ dazzle:not-a-sosofo.dsl:7:9:E: this context requires a sosofo</pre>
 <tr class="row"><td class="entry"><span id="rules-classes-indexterm-3" class="indexterm"></span><code class="literal">paragraph</code></td>
 <td class="entry">text broken into lines</td>
 </tr>
-<tr class="row"><td class="entry"><span id="rules-classes-indexterm-4" class="indexterm"></span><code class="literal">display-group</code></td>
+<tr class="row"><td class="entry"><span id="rules-classes-indexterm-4" class="indexterm"></span><code class="literal">display-<wbr>group</code></td>
 <td class="entry">nothing visible: a group of paragraphs and the like,
               to give them space above and below or common
               characteristics</td>
@@ -598,7 +598,7 @@ dazzle:not-a-sosofo.dsl:7:9:E: this context requires a sosofo</pre>
 <td class="entry">nothing visible: a stretch of content, to give it
               characteristics</td>
 </tr>
-<tr class="row"><td class="entry"><span id="rules-classes-indexterm-6" class="indexterm"></span><code class="literal">line-field</code></td>
+<tr class="row"><td class="entry"><span id="rules-classes-indexterm-6" class="indexterm"></span><code class="literal">line<span class="nb">-f</span>ield</code></td>
 <td class="entry">a box of a fixed width within a line, for the number
               or the bullet of a list item</td>
 </tr>
@@ -642,11 +642,11 @@ dazzle:not-a-sosofo.dsl:7:9:E: this context requires a sosofo</pre>
           these two rules. Predict the flow object tree before you run
           it.</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element recipe
-  (process-matching-children "steps"))
+<code class="language-dsssl">(<span class="k">element</span> recipe
+  (process-matching-children <span class="s">"steps"</span>))
 
-(element step
-  (literal "step "))</code></pre>
+(<span class="k">element</span> step
+  (literal <span class="s">"step "</span>))</code></pre>
 </li>
 </ol>
 </div>
@@ -655,46 +655,46 @@ dazzle:not-a-sosofo.dsl:7:9:E: this context requires a sosofo</pre>
 <h2 class="title"><span class="label">8.9. </span>Solutions</h2>
 <p class="para">1. One rule for each element that is to make something:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element cookbook
-  (make simple-page-sequence
+<code class="language-dsssl">(<span class="k">element</span> cookbook
+  (<span class="k">make</span> simple-page-sequence
     (process-children)))
 
-(element title
-  (make paragraph
-    font-size: 16pt
+(<span class="k">element</span> title
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> <span class="n">16pt</span>
     (process-children)))
 
-(element intro
-  (make paragraph
+(<span class="k">element</span> intro
+  (<span class="k">make</span> paragraph
     (process-children)))
 
-(element item
-  (make paragraph
-    (literal "- ")
+(<span class="k">element</span> item
+  (<span class="k">make</span> paragraph
+    (literal <span class="s">"- "</span>)
     (process-children)))
 
-(element step
-  (make paragraph
-    (literal (number-&#62;string (child-number)) ". ")
+(<span class="k">element</span> step
+  (<span class="k">make</span> paragraph
+    (literal (number-&#62;string (child-number)) <span class="s">". "</span>)
     (process-children)))
 
-(element note
-  (make paragraph
-    (literal "Note: ")
+(<span class="k">element</span> note
+  (<span class="k">make</span> paragraph
+    (literal <span class="s">"Note: "</span>)
     (process-children)))
 
-(element em
-  (make sequence
-    font-posture: 'italic
+(<span class="k">element</span> em
+  (<span class="k">make</span> sequence
+    <span class="a">font-posture:</span> 'italic
     (process-children)))</code></pre>
 <p class="para">2. The rule for the recipe asks for its children in two
       portions. The notes are not asked for.</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element recipe
+<code class="language-dsssl">(<span class="k">element</span> recipe
   (sosofo-append
-    (process-matching-children "title" "ingredients" "steps")
-    (process-matching-children "intro")))</code></pre>
-<p class="para">The names of one <code class="literal">process-matching-children</code>
+    (process-matching-children <span class="s">"title"</span> <span class="s">"ingredients"</span> <span class="s">"steps"</span>)
+    (process-matching-children <span class="s">"intro"</span>)))</code></pre>
+<p class="para">The names of one <code class="literal">process-<wbr>matching-<wbr>children</code>
       say which children are meant, not in which order: the children come
       as the document has them. To change the order, ask more than
       once.</p>
@@ -704,22 +704,22 @@ dazzle:not-a-sosofo.dsl:7:9:E: this context requires a sosofo</pre>
       <span class="quote">“step”</span> and does not ask for its children, so its own
       text is gone too. No paragraph is made anywhere:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;fot&#62;
-&#60;simple-page-sequence&#62;
-&#60;a name="0"/&#62;
-&#60;a name="1"/&#62;
-&#60;text&#62;One Thing to Cook&#60;/text&#62;
-&#60;a name="soup"/&#62;
-&#60;a name="11"/&#62;
-&#60;a name="12"/&#62;
-&#60;text&#62;step &#60;/text&#62;
-&#60;a name="13"/&#62;
-&#60;text&#62;step &#60;/text&#62;
-&#60;a name="15"/&#62;
-&#60;text&#62;step &#60;/text&#62;
-&#60;/simple-page-sequence&#62;
-&#60;/fot&#62;</code></pre>
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+&#60;<span class="t">fot</span>&#62;
+&#60;<span class="t">simple-page-sequence</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"0"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">text</span>&#62;One Thing to Cook&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"soup"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"11"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"12"</span>/&#62;
+&#60;<span class="t">text</span>&#62;step &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"13"</span>/&#62;
+&#60;<span class="t">text</span>&#62;step &#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"15"</span>/&#62;
+&#60;<span class="t">text</span>&#62;step &#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">simple-page-sequence</span>&#62;
+&#60;/<span class="t">fot</span>&#62;</code></pre>
 </section>
 </section>
 <section class="footnotes" role="doc-endnotes" aria-label="Notes">
@@ -730,7 +730,7 @@ dazzle:not-a-sosofo.dsl:7:9:E: this context requires a sosofo</pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="tree.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 7. The Document as a Tree</span></a><a rel="next" class="next" href="characteristics.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 9. Characteristics and Inheritance</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="tree.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 7. The Document as a Tree</span></a><a rel="next" class="next" href="characteristics.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 9. Characteristics and Inheritance</span></a></nav>
 </footer>
 </body>
 </html>

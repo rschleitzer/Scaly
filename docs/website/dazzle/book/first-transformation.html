@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="tutorial.html">Part I. A Tutorial</a></li><li><span aria-current="page">Chapter 13. A First Transformation</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="stylesheet.html" title="Chapter 12. A Complete Stylesheet"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="typesetting.html" title="Part II. Typesetting"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="stylesheet.html" title="Chapter 12. A Complete Stylesheet"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="typesetting.html" title="Part II. Typesetting"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="first-transformation" class="chapter">
@@ -48,24 +48,24 @@
     model in XML.</p>
 <section id="first-transformation-backend" class="section">
 <h2 class="title"><span class="label">13.1. </span>The transformation backend</h2>
-<p class="para"><span id="first-transformation-backend-indexterm-1" class="indexterm"></span>The backend is chosen with <code class="option">-t sgml</code>, and you
+<p class="para"><span id="first-transformation-backend-indexterm-1" class="indexterm"></span>The backend is chosen with <code class="option"><span class="nb">-t s</span>gml</code>, and you
       have used it since <a class="xref" href="expressions.html">Chapter 2, “Expressions”</a>, where the workbench
       needed a backend that needs nothing. It differs from the typesetting
       backends in two ways. It writes to the standard output, not to a file
-      named with <code class="option">-o</code>. And it knows no paragraphs and no
+      named with <code class="option"><span class="nb">-o</span></code>. And it knows no paragraphs and no
       pages: the flow objects it understands are text, and a handful of
       classes of its own that stand for the markup of the result.</p>
 <p class="para">The smallest transformation makes text only. The stylesheet
       <code class="filename">titles.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element cookbook
-  (process-matching-children "recipe"))
+<code class="language-dsssl">(<span class="k">element</span> cookbook
+  (process-matching-children <span class="s">"recipe"</span>))
 
-(element recipe
+(<span class="k">element</span> recipe
   (sosofo-append
-    (literal (number-&#62;string (child-number)) " ")
-    (process-matching-children "title")
-    (literal "; ")))</code></pre>
+    (literal (number-&#62;string (child-number)) <span class="s">" "</span>)
+    (process-matching-children <span class="s">"title"</span>)
+    (literal <span class="s">"; "</span>)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d titles.dsl xml.dcl cookbook.xml</kbd>
 1 Tomato Soup; 2 Flat Bread; 3 Poached Pears; </pre>
@@ -89,14 +89,14 @@ $ <kbd class="userinput">dazzle -t sgml -d titles.dsl xml.dcl cookbook.xml</kbd>
       public name it was given by its inventor. For the conversion to HTML
       three are needed:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(declare-flow-object-class element
-  "UNREGISTERED::James Clark//Flow Object Class::element")
+<code class="language-dsssl">(<span class="k">declare-flow-object-class</span> <span class="k">element</span>
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::element"</span>)
 
-(declare-flow-object-class empty-element
-  "UNREGISTERED::James Clark//Flow Object Class::empty-element")
+(<span class="k">declare-flow-object-class</span> empty-element
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::empty-element"</span>)
 
-(declare-flow-object-class document-type
-  "UNREGISTERED::James Clark//Flow Object Class::document-type")</code></pre>
+(<span class="k">declare-flow-object-class</span> document-type
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::document-type"</span>)</code></pre>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
@@ -109,17 +109,17 @@ $ <kbd class="userinput">dazzle -t sgml -d titles.dsl xml.dcl cookbook.xml</kbd>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="first-transformation-html-indexterm-6" class="indexterm"></span><code class="literal">empty-element</code></dt>
+<dt class="term"><span id="first-transformation-html-indexterm-6" class="indexterm"></span><code class="literal">empty-<wbr>element</code></dt>
 <dd class="listitem"><p class="para">makes an element that has no content and no end tag, with
             the same two characteristics.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="first-transformation-html-indexterm-7" class="indexterm"></span><code class="literal">document-type</code></dt>
+<dt class="term"><span id="first-transformation-html-indexterm-7" class="indexterm"></span><code class="literal">document<span class="nb">-t</span>ype</code></dt>
 <dd class="listitem"><p class="para">makes a document type declaration, from a
             <span id="first-transformation-html-indexterm-8" class="indexterm"></span><code class="literal">name:</code> and a
-            <span id="first-transformation-html-indexterm-9" class="indexterm"></span><code class="literal">public-id:</code> or a
-            <code class="literal">system-id:</code>.</p>
+            <span id="first-transformation-html-indexterm-9" class="indexterm"></span><code class="literal">public<span class="nb">-i</span>d:</code> or a
+            <code class="literal">system<span class="nb">-i</span>d:</code>.</p>
 </dd>
 </div>
 </dl>
@@ -129,46 +129,46 @@ $ <kbd class="userinput">dazzle -t sgml -d titles.dsl xml.dcl cookbook.xml</kbd>
       <a class="xref" href="stylesheet.html">Chapter 12, “A Complete Stylesheet”</a> and one rule for each element of the
       cookbook. Some of them:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element cookbook
+<code class="language-dsssl">(<span class="k">element</span> cookbook
   (sosofo-append
-    (make document-type
-      name: "html"
-      public-id: "-//W3C//DTD HTML 4.01//EN")
-    (make element gi: "html"
-      (make element gi: "head"
-        (make element gi: "title"
-          (with-mode plain (process-matching-children "title"))))
-      (make element gi: "body"
+    (<span class="k">make</span> document-type
+      <span class="a">name:</span> <span class="s">"html"</span>
+      <span class="a">public-id:</span> <span class="s">"-//W3C//DTD HTML 4.01//EN"</span>)
+    (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"html"</span>
+      (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"head"</span>
+        (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"title"</span>
+          (<span class="k">with-mode</span> plain (process-matching-children <span class="s">"title"</span>))))
+      (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"body"</span>
         (process-children)))))
 
-(element recipe
-  (make element gi: "div"
-    attributes: (list (list "id" (id))
-                      (list "class" (attribute-string "course")))
+(<span class="k">element</span> recipe
+  (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"div"</span>
+    <span class="a">attributes:</span> (list (list <span class="s">"id"</span> (<span class="k">id</span>))
+                      (list <span class="s">"class"</span> (attribute-string <span class="s">"course"</span>)))
     (process-children)))
 
-(element (recipe title)
-  (make element gi: "h2" (process-children)))
+(<span class="k">element</span> (recipe title)
+  (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"h2"</span> (process-children)))
 
-(element note
+(<span class="k">element</span> note
   (sosofo-append
-    (make empty-element gi: "hr")
-    (make element gi: "p"
-      attributes: '(("class" "note"))
+    (<span class="k">make</span> empty-element <span class="a">gi:</span> <span class="s">"hr"</span>)
+    (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"p"</span>
+      <span class="a">attributes:</span> '((<span class="s">"class"</span> <span class="s">"note"</span>))
       (process-children))))
 
-(element em
-  (make element (process-children)))
+(<span class="k">element</span> em
+  (<span class="k">make</span> <span class="k">element</span> (process-children)))
 
-(element see
-  (let ((target (element-with-id (attribute-string "ref"))))
-    (make element gi: "a"
-      attributes: (list (list "href" (string-append "#" (id target))))
-      (with-mode plain (process-node-list (title-of target))))))</code></pre>
+(<span class="k">element</span> see
+  (<span class="k">let</span> ((target (element-with-id (attribute-string <span class="s">"ref"</span>))))
+    (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"a"</span>
+      <span class="a">attributes:</span> (list (list <span class="s">"href"</span> (string-append <span class="s">"#"</span> (<span class="k">id</span> target))))
+      (<span class="k">with-mode</span> plain (process-node-list (title-of target))))))</code></pre>
 <p class="para"><span id="first-transformation-html-indexterm-11" class="indexterm"></span>The rules have the shape of the typesetting rules. Where those
       said <code class="literal">(make paragraph ...)</code>, these say
       <code class="literal">(make element gi: "p" ...)</code>, and
-      <code class="literal">(process-children)</code> stands where the content
+      <code class="literal">(process-<wbr>children)</code> stands where the content
       goes. The <code class="literal">div</code> of a recipe gets its ID and its
       course as attributes, built with <code class="literal">list</code> because the
       values are computed; the note has a constant attribute and writes
@@ -182,37 +182,37 @@ $ <kbd class="userinput">dazzle -t sgml -d titles.dsl xml.dcl cookbook.xml</kbd>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d html.dsl xml.dcl cookbook.xml &#62; cookbook.html</kbd></pre>
 <pre class="programlisting">
-<code class="language-xml">&#60;!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN"&#62;
-&#60;html
-&#62;&#60;head
-&#62;&#60;title
-&#62;Three Things to Cook&#60;/title
-&#62;&#60;/head
-&#62;&#60;body
-&#62;&#60;h1
-&#62;Three Things to Cook&#60;/h1
-&#62;&#60;div
-id="soup"
-class="starter"
-&#62;&#60;h2
-&#62;Tomato Soup&#60;/h2
-&#62;&#60;p
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> html PUBLIC <span class="s">"-//W3C//DTD HTML 4.01//EN"</span>&#62;
+&#60;<span class="t">html</span>
+&#62;&#60;<span class="t">head</span>
+&#62;&#60;<span class="t">title</span>
+&#62;Three Things to Cook&#60;/<span class="t">title</span>
+&#62;&#60;/<span class="t">head</span>
+&#62;&#60;<span class="t">body</span>
+&#62;&#60;<span class="t">h1</span>
+&#62;Three Things to Cook&#60;/<span class="t">h1</span>
+&#62;&#60;<span class="t">div</span>
+<span class="a">id</span>=<span class="s">"soup"</span>
+<span class="a">class</span>=<span class="s">"starter"</span>
+&#62;&#60;<span class="t">h2</span>
+&#62;Tomato Soup&#60;/<span class="t">h2</span>
+&#62;&#60;<span class="t">p</span>
 &#62;A soup for the end of summer, when tomatoes are
-      &#60;em
-&#62;ripe&#60;/em
-&#62; and cheap.&#60;/p
-&#62;&#60;ul
-&#62;&#60;li
-&#62;tomatoes&#60;/li
-...
-&#62;&#60;hr&#62;&#60;p
-class="note"
-&#62;Good with &#60;a
-href="#bread"
-&#62;Flat Bread&#60;/a
-&#62;.&#60;/p
-&#62;&#60;/div
-...</code></pre>
+      &#60;<span class="t">em</span>
+&#62;ripe&#60;/<span class="t">em</span>
+&#62; and cheap.&#60;/<span class="t">p</span>
+&#62;&#60;<span class="t">ul</span>
+&#62;&#60;<span class="t">li</span>
+&#62;tomatoes&#60;/<span class="t">li</span>
+<span class="a">...</span>
+&#62;&#60;<span class="t">hr</span>&#62;&#60;<span class="t">p</span>
+<span class="a">class</span>=<span class="s">"note"</span>
+&#62;Good with &#60;<span class="t">a</span>
+<span class="a">href</span>=<span class="s">"#bread"</span>
+&#62;Flat Bread&#60;/<span class="t">a</span>
+&#62;.&#60;/<span class="t">p</span>
+&#62;&#60;/<span class="t">div</span>
+<span class="a">...</span></code></pre>
 <p class="para">This is correct HTML, and it looks strange: the line ends are
       inside the tags, before the closing angle bracket. The backend does
       this on purpose. A line end between two tags could count as text in
@@ -221,16 +221,16 @@ href="#bread"
       content. A browser shows the page as you expect it. (The backend
       has a name under which it writes every tag in one piece and
       which is made for a page,
-      <code class="option">-t sgml-html</code>;
+      <code class="option"><span class="nb">-t s</span>gml<span class="nb">-h</span>tml</code>;
       <a class="xref" href="transform-backend.html#transform-backend-html">Section 28.5.1</a> says what else it
       does.)</p>
 <p class="para"><span id="first-transformation-html-indexterm-12" class="indexterm"></span>For XML output there is a second name for the backend,
-      <code class="option">-t xml</code>. It writes empty elements the XML
+      <code class="option"><span class="nb">-t x</span>ml</code>. It writes empty elements the XML
       way:</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t xml -d html.dsl xml.dcl cookbook.xml &#62; cookbook.xhtml</kbd></pre>
-<p class="para">In <code class="filename">cookbook.xhtml</code> the rule before a note
-      is <code class="literal">&#60;hr/&#62;</code> where
+<p class="para">In <code class="filename">cookbook<wbr>.xhtml</code> the rule before a note
+      is <code class="literal">&#60;hr<span class="nb">/&#62;</span></code> where
       <code class="filename">cookbook.html</code> has
       <code class="literal">&#60;hr&#62;</code>, and that is the only
       difference between the two files.</p>
@@ -241,17 +241,17 @@ $ <kbd class="userinput">dazzle -t xml -d html.dsl xml.dcl cookbook.xml &#62; co
       for markup there, and the backend sees to it. The stylesheet
       <code class="filename">escape.dsl</code> makes the same text twice, once
       with <code class="literal">literal</code> and once with the fourth class of
-      the backend, <span id="first-transformation-text-indexterm-2" class="indexterm"></span><code class="literal">formatting-instruction</code>:</p>
+      the backend, <span id="first-transformation-text-indexterm-2" class="indexterm"></span><code class="literal">formatting-<wbr>instruction</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define ampersand "&#38;#38;")
-(define less-than "&#38;#60;")
+<code class="language-dsssl">(<span class="k">define</span> ampersand <span class="s">"&#38;#38;"</span>)
+(<span class="k">define</span> less-than <span class="s">"&#38;#60;"</span>)
 
-(element cookbook
-  (make element gi: "p"
-    (literal "Salt " ampersand " pepper, " less-than " 5 g. ")
-    (make formatting-instruction
-      data: (string-append "Salt " ampersand " pepper, "
-                           less-than " 5 g."))))</code></pre>
+(<span class="k">element</span> cookbook
+  (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"p"</span>
+    (literal <span class="s">"Salt "</span> ampersand <span class="s">" pepper, "</span> less-than <span class="s">" 5 g. "</span>)
+    (<span class="k">make</span> formatting-instruction
+      <span class="a">data:</span> (string-append <span class="s">"Salt "</span> ampersand <span class="s">" pepper, "</span>
+                           less-than <span class="s">" 5 g."</span>))))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d escape.dsl xml.dcl cookbook.xml</kbd>
 &#60;p
@@ -260,7 +260,7 @@ $ <kbd class="userinput">dazzle -t sgml -d escape.dsl xml.dcl cookbook.xml</kbd>
 <p class="para">The ampersand and the angle bracket of the
       <code class="literal">literal</code> arrive as character references, as they
       must in a document. Those of the
-      <code class="literal">formatting-instruction</code> arrive as they are: its
+      <code class="literal">formatting-<wbr>instruction</code> arrive as they are: its
       characteristic <span id="first-transformation-text-indexterm-3" class="indexterm"></span><code class="literal">data:</code> is a string that is written
       to the output without any change. (The two definitions at the top
       are the trap of <a class="xref" href="expressions.html#expressions-markup">Section 2.7</a> once more: in
@@ -268,35 +268,35 @@ $ <kbd class="userinput">dazzle -t sgml -d escape.dsl xml.dcl cookbook.xml</kbd>
       numeric references.)</p>
 <p class="para"><span id="first-transformation-text-indexterm-4" class="indexterm"></span>When the result is not a document at all, but plain text or
       program code, everything is written with
-      <code class="literal">formatting-instruction</code>. And such a result
+      <code class="literal">formatting-<wbr>instruction</code>. And such a result
       usually belongs in a file with a name of its own. The fifth class,
       <span id="first-transformation-text-indexterm-5" class="indexterm"></span><code class="literal">entity</code>, writes its content to the file its
-      characteristic <span id="first-transformation-text-indexterm-6" class="indexterm"></span><code class="literal">system-id:</code> names. The stylesheet
+      characteristic <span id="first-transformation-text-indexterm-6" class="indexterm"></span><code class="literal">system<span class="nb">-i</span>d:</code> names. The stylesheet
       <code class="filename">shopping.dsl</code> makes a shopping list of the
       cookbook:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define newline "
-")
+<code class="language-dsssl">(<span class="k">define</span> newline <span class="s">"
+"</span>)
 
-(define (line #!rest strings)
-  (make formatting-instruction
-    data: (string-append (apply string-append strings) newline)))
+(<span class="k">define</span> (line <span class="n">#!rest</span> strings)
+  (<span class="k">make</span> formatting-instruction
+    <span class="a">data:</span> (string-append (apply string-append strings) newline)))
 
-(element cookbook
-  (make entity
-    system-id: "shopping.txt"
-    (line "Shopping for: " (data (title-of (current-node))))
-    (process-matching-children "recipe")))
+(<span class="k">element</span> cookbook
+  (<span class="k">make</span> entity
+    <span class="a">system-id:</span> <span class="s">"shopping.txt"</span>
+    (line <span class="s">"Shopping for: "</span> (data (title-of (current-node))))
+    (process-matching-children <span class="s">"recipe"</span>)))
 
-(element recipe
+(<span class="k">element</span> recipe
   (sosofo-append
     (line)
     (line (data (title-of (current-node)))
-          " (" (or (attribute-string "serves") "?") ")")
-    (process-matching-children "ingredients")))
+          <span class="s">" ("</span> (<span class="k">or</span> (attribute-string <span class="s">"serves"</span>) <span class="s">"?"</span>) <span class="s">")"</span>)
+    (process-matching-children <span class="s">"ingredients"</span>)))
 
-(element item
-  (line "  [ ] " (ingredient (current-node))))</code></pre>
+(<span class="k">element</span> item
+  (line <span class="s">"  [ ] "</span> (ingredient (current-node))))</code></pre>
 <p class="para"><span id="first-transformation-text-indexterm-7" class="indexterm"></span>Two definitions carry every stylesheet of this kind.
       <code class="literal">newline</code> is a string that holds a line end; it is
       written as what it is, a string that begins on one line and ends on
@@ -305,11 +305,11 @@ $ <kbd class="userinput">dazzle -t sgml -d escape.dsl xml.dcl cookbook.xml</kbd>
       <a class="xref" href="definitions.html#definitions-arguments">Section 3.6</a>), appends them and a line
       end, and makes of them a sosofo that writes exactly that. With no
       strings it makes an empty line.</p>
-<p class="para">The rules use <code class="literal">title-of</code> and the procedure
+<p class="para">The rules use <code class="literal">title<span class="nb">-o</span>f</code> and the procedure
       <code class="literal">ingredient</code>, which made one string of an
       ingredient in <a class="xref" href="tree.html#tree-through">Section 7.6</a> and is copied from
       there. They ask the tree for strings with <code class="literal">data</code>
-      and <code class="literal">attribute-string</code>, where a typesetting rule
+      and <code class="literal">attribute-<wbr>string</code>, where a typesetting rule
       would have processed the children: text that is put together from
       strings is easier to control than text that arrives from rules.</p>
 <pre class="screen">
@@ -353,36 +353,36 @@ Poached Pears (2)
       (<a class="xref" href="prototype.html">Chapter 25, “A Prototype, a Model and a Metamodel”</a>).</p>
 <p class="para">The model, <code class="filename">model.xml</code>:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;!DOCTYPE model [
-  &#60;!ELEMENT model (record+)&#62;
-  &#60;!ATTLIST model name CDATA #REQUIRED&#62;
-  &#60;!ELEMENT record (doc?, field+)&#62;
-  &#60;!ATTLIST record name ID #REQUIRED&#62;
-  &#60;!ELEMENT field (doc?)&#62;
-  &#60;!ATTLIST field
-            name     CDATA                    #REQUIRED
-            type     (text|integer|date|ref)  "text"
-            to       IDREF                    #IMPLIED
-            required (yes|no)                 "no"&#62;
-  &#60;!ELEMENT doc (#PCDATA)&#62;
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> model [
+  <span class="d">&#60;!ELEMENT</span> model (record+)&#62;
+  <span class="d">&#60;!ATTLIST</span> model name CDATA <span class="k">#REQUIRED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> record (doc?, field+)&#62;
+  <span class="d">&#60;!ATTLIST</span> record name ID <span class="k">#REQUIRED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> field (doc?)&#62;
+  <span class="d">&#60;!ATTLIST</span> field
+            name     CDATA                    <span class="k">#REQUIRED</span>
+            type     (text|integer|date|ref)  <span class="s">"text"</span>
+            to       IDREF                    <span class="k">#IMPLIED</span>
+            required (yes|no)                 <span class="s">"no"</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> doc (<span class="k">#PCDATA)</span>&#62;
 ]&#62;
-&#60;model name="library"&#62;
-  &#60;record name="author"&#62;
-    &#60;doc&#62;Someone who wrote a book.&#60;/doc&#62;
-    &#60;field name="name" required="yes"/&#62;
-    &#60;field name="born" type="date"/&#62;
-  &#60;/record&#62;
-  &#60;record name="book"&#62;
-    &#60;doc&#62;One title of the library.&#60;/doc&#62;
-    &#60;field name="title" required="yes"/&#62;
-    &#60;field name="author" type="ref" to="author" required="yes"/&#62;
-    &#60;field name="pages" type="integer"/&#62;
-    &#60;field name="bought" type="date"&#62;
-      &#60;doc&#62;The day it came into the library.&#60;/doc&#62;
-    &#60;/field&#62;
-  &#60;/record&#62;
-&#60;/model&#62;</code></pre>
+&#60;<span class="t">model</span> <span class="a">name</span>=<span class="s">"library"</span>&#62;
+  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"author"</span>&#62;
+    &#60;<span class="t">doc</span>&#62;Someone who wrote a book.&#60;/<span class="t">doc</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"name"</span> <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"born"</span> <span class="a">type</span>=<span class="s">"date"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;
+  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"book"</span>&#62;
+    &#60;<span class="t">doc</span>&#62;One title of the library.&#60;/<span class="t">doc</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"title"</span> <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"author"</span> <span class="a">type</span>=<span class="s">"ref"</span> <span class="a">to</span>=<span class="s">"author"</span> <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"pages"</span> <span class="a">type</span>=<span class="s">"integer"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"bought"</span> <span class="a">type</span>=<span class="s">"date"</span>&#62;
+      &#60;<span class="t">doc</span>&#62;The day it came into the library.&#60;/<span class="t">doc</span>&#62;
+    &#60;/<span class="t">field</span>&#62;
+  &#60;/<span class="t">record</span>&#62;
+&#60;/<span class="t">model</span>&#62;</code></pre>
 <p class="para"><span id="first-transformation-model-indexterm-2" class="indexterm"></span>The document type is the design of the generator's input, and
       it does work. A field with a type the generator does not know, or a
       reference (<code class="literal">to</code>, an <code class="literal">IDREF</code>) to a
@@ -397,79 +397,79 @@ Poached Pears (2)
       backend: <span id="first-transformation-model-indexterm-3" class="indexterm"></span><code class="literal">directory</code> makes a directory, and the
       files written inside it are written there.</p>
 <pre class="programlisting">
-<code class="language-dsssl">(declare-flow-object-class formatting-instruction
-  "UNREGISTERED::James Clark//Flow Object Class::formatting-instruction")
+<code class="language-dsssl">(<span class="k">declare-flow-object-class</span> formatting-instruction
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::formatting-instruction"</span>)
 
-(declare-flow-object-class entity
-  "UNREGISTERED::James Clark//Flow Object Class::entity")
+(<span class="k">declare-flow-object-class</span> entity
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::entity"</span>)
 
-(declare-flow-object-class directory
-  "UNREGISTERED::Dazzle//Flow Object Class::directory")</code></pre>
+(<span class="k">declare-flow-object-class</span> directory
+  <span class="s">"UNREGISTERED::Dazzle//Flow Object Class::directory"</span>)</code></pre>
 <p class="para">Then come <code class="literal">newline</code> and
       <code class="literal">line</code> as above, the procedure
       <code class="literal">join</code> from <a class="xref" href="lists.html#lists-recursion">Section 5.4</a>, and
       four procedures that ask the model:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (name-of node)
-  (attribute-string "name" node))
+<code class="language-dsssl">(<span class="k">define</span> (name-of node)
+  (attribute-string <span class="s">"name"</span> node))
 
-(define (fields record)
-  (node-list-&#62;list (select-elements (children record) "field")))
+(<span class="k">define</span> (fields record)
+  (node-list-&#62;list (select-elements (children record) <span class="s">"field"</span>)))
 
-(define (required? field)
-  (equal? (attribute-string "required" field) "yes"))
+(<span class="k">define</span> (required? field)
+  (equal? (attribute-string <span class="s">"required"</span> field) <span class="s">"yes"</span>))
 
-(define (file extension)
+(<span class="k">define</span> (file extension)
   (string-append (name-of (current-node)) extension))</code></pre>
 <p class="para">The rule for the outermost element says which files there are.
       Each file is the model processed in a mode of its own
       (<a class="xref" href="modes.html">Chapter 11, “Modes”</a>): two targets, two sets of rules over the
       same tree.</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element model
-  (make directory
-    path: "generated"
-    (make entity
-      system-id: (file ".sql")
-      (line "-- Generated from the model \"" (name-of (current-node))
-            "\". Do not edit.")
-      (with-mode sql (process-children)))
-    (make entity
-      system-id: (file ".h")
-      (line "/* Generated from the model \"" (name-of (current-node))
-            "\". Do not edit. */")
-      (with-mode c (process-children)))))</code></pre>
+<code class="language-dsssl">(<span class="k">element</span> model
+  (<span class="k">make</span> directory
+    <span class="a">path:</span> <span class="s">"generated"</span>
+    (<span class="k">make</span> entity
+      <span class="a">system-id:</span> (file <span class="s">".sql"</span>)
+      (line <span class="s">"-- Generated from the model \""</span> (name-of (current-node))
+            <span class="s">"\". Do not edit."</span>)
+      (<span class="k">with-mode</span> sql (process-children)))
+    (<span class="k">make</span> entity
+      <span class="a">system-id:</span> (file <span class="s">".h"</span>)
+      (line <span class="s">"/* Generated from the model \""</span> (name-of (current-node))
+            <span class="s">"\". Do not edit. */"</span>)
+      (<span class="k">with-mode</span> c (process-children)))))</code></pre>
 <p class="para">The part for SQL computes the text of a column as a string and
       makes a table of each record:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (sql-type field)
-  (case (attribute-string "type" field)
-    (("text")    "TEXT")
-    (("integer") "INTEGER")
-    (("date")    "DATE")
-    (("ref")     "INTEGER")))
+<code class="language-dsssl">(<span class="k">define</span> (sql-type field)
+  (<span class="k">case</span> (attribute-string <span class="s">"type"</span> field)
+    ((<span class="s">"text"</span>)    <span class="s">"TEXT"</span>)
+    ((<span class="s">"integer"</span>) <span class="s">"INTEGER"</span>)
+    ((<span class="s">"date"</span>)    <span class="s">"DATE"</span>)
+    ((<span class="s">"ref"</span>)     <span class="s">"INTEGER"</span>)))
 
-(define (column field)
+(<span class="k">define</span> (column field)
   (string-append
-    "  " (name-of field) " " (sql-type field)
-    (if (required? field) " NOT NULL" "")
-    (if (attribute-string "to" field)
-        (string-append " REFERENCES " (attribute-string "to" field) "(id)")
-        "")))
+    <span class="s">"  "</span> (name-of field) <span class="s">" "</span> (sql-type field)
+    (<span class="k">if</span> (required? field) <span class="s">" NOT NULL"</span> <span class="s">""</span>)
+    (<span class="k">if</span> (attribute-string <span class="s">"to"</span> field)
+        (string-append <span class="s">" REFERENCES "</span> (attribute-string <span class="s">"to"</span> field) <span class="s">"(id)"</span>)
+        <span class="s">""</span>)))
 
-(mode sql
-  (element record
+(<span class="k">mode</span> sql
+  (<span class="k">element</span> record
     (sosofo-append
       (line)
-      (process-matching-children "doc")
-      (line "CREATE TABLE " (name-of (current-node)) " (")
-      (line (join (cons "  id INTEGER PRIMARY KEY"
+      (process-matching-children <span class="s">"doc"</span>)
+      (line <span class="s">"CREATE TABLE "</span> (name-of (current-node)) <span class="s">" ("</span>)
+      (line (join (cons <span class="s">"  id INTEGER PRIMARY KEY"</span>
                         (map column (fields (current-node))))
-                  (string-append "," newline)))
-      (line ");")))
+                  (string-append <span class="s">","</span> newline)))
+      (line <span class="s">");"</span>)))
 
-  (element doc
-    (line "-- " (data (current-node)))))</code></pre>
+  (<span class="k">element</span> doc
+    (line <span class="s">"-- "</span> (data (current-node)))))</code></pre>
 <p class="para">The columns of a table are separated by commas, with none after
       the last. That is the job of <code class="literal">join</code>:
       <code class="literal">map</code> makes the list of the column texts, the
@@ -481,70 +481,70 @@ Poached Pears (2)
       field ends with its own semicolon, so a rule for
       <code class="literal">field</code> does it:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (c-declaration field)
-  (case (attribute-string "type" field)
-    (("text" "date") (string-append "const char *" (name-of field)))
-    (("integer")     (string-append "long " (name-of field)))
-    (("ref")         (string-append "struct " (attribute-string "to" field)
-                                    " *" (name-of field)))))
+<code class="language-dsssl">(<span class="k">define</span> (c-declaration field)
+  (<span class="k">case</span> (attribute-string <span class="s">"type"</span> field)
+    ((<span class="s">"text"</span> <span class="s">"date"</span>) (string-append <span class="s">"const char *"</span> (name-of field)))
+    ((<span class="s">"integer"</span>)     (string-append <span class="s">"long "</span> (name-of field)))
+    ((<span class="s">"ref"</span>)         (string-append <span class="s">"struct "</span> (attribute-string <span class="s">"to"</span> field)
+                                    <span class="s">" *"</span> (name-of field)))))
 
-(mode c
-  (element record
+(<span class="k">mode</span> c
+  (<span class="k">element</span> record
     (sosofo-append
       (line)
-      (process-matching-children "doc")
-      (line "struct " (name-of (current-node)) " {")
-      (line "    long id;")
-      (process-matching-children "field")
-      (line "};")))
+      (process-matching-children <span class="s">"doc"</span>)
+      (line <span class="s">"struct "</span> (name-of (current-node)) <span class="s">" {"</span>)
+      (line <span class="s">"    long id;"</span>)
+      (process-matching-children <span class="s">"field"</span>)
+      (line <span class="s">"};"</span>)))
 
-  (element field
-    (line "    " (c-declaration (current-node)) ";"
-          (if (required? (current-node)) "" "  /* optional */")))
+  (<span class="k">element</span> field
+    (line <span class="s">"    "</span> (c-declaration (current-node)) <span class="s">";"</span>
+          (<span class="k">if</span> (required? (current-node)) <span class="s">""</span> <span class="s">"  /* optional */"</span>)))
 
-  (element doc
-    (line "/* " (data (current-node)) " */")))</code></pre>
+  (<span class="k">element</span> doc
+    (line <span class="s">"/* "</span> (data (current-node)) <span class="s">" */"</span>)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d generate.dsl xml.dcl model.xml</kbd></pre>
 <p class="para">Again nothing is printed. There is now a directory
       <code class="filename">generated</code> with two files.
-      <code class="filename">generated/library.sql</code>:</p>
+      <code class="filename">generated/<wbr>library.sql</code>:</p>
 <pre class="programlisting">
-<code class="language-sql">-- Generated from the model "library". Do not edit.
+<code class="language-sql"><span class="c">-- Generated from the model "library". Do not edit.</span>
 
--- Someone who wrote a book.
-CREATE TABLE author (
-  id INTEGER PRIMARY KEY,
-  name TEXT NOT NULL,
+<span class="c">-- Someone who wrote a book.</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> author (
+  id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  name TEXT <span class="k">NOT</span> <span class="n">NULL</span>,
   born DATE
 );
 
--- One title of the library.
-CREATE TABLE book (
-  id INTEGER PRIMARY KEY,
-  title TEXT NOT NULL,
-  author INTEGER NOT NULL REFERENCES author(id),
+<span class="c">-- One title of the library.</span>
+<span class="k">CREATE</span> <span class="k">TABLE</span> book (
+  id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  title TEXT <span class="k">NOT</span> <span class="n">NULL</span>,
+  author INTEGER <span class="k">NOT</span> <span class="n">NULL</span> <span class="k">REFERENCES</span> author(id),
   pages INTEGER,
   bought DATE
 );</code></pre>
-<p class="para"><code class="filename">generated/library.h</code>:</p>
+<p class="para"><code class="filename">generated/<wbr>library.h</code>:</p>
 <pre class="programlisting">
-<code class="language-c">/* Generated from the model "library". Do not edit. */
+<code class="language-c"><span class="c">/* Generated from the model "library". Do not edit. */</span>
 
-/* Someone who wrote a book. */
-struct author {
-    long id;
-    const char *name;
-    const char *born;  /* optional */
+<span class="c">/* Someone who wrote a book. */</span>
+<span class="k">struct</span> author {
+    <span class="k">long</span> id;
+    <span class="k">const</span> <span class="k">char</span> *name;
+    <span class="k">const</span> <span class="k">char</span> *born;  <span class="c">/* optional */</span>
 };
 
-/* One title of the library. */
-struct book {
-    long id;
-    const char *title;
-    struct author *author;
-    long pages;  /* optional */
-    const char *bought;  /* optional */
+<span class="c">/* One title of the library. */</span>
+<span class="k">struct</span> book {
+    <span class="k">long</span> id;
+    <span class="k">const</span> <span class="k">char</span> *title;
+    <span class="k">struct</span> author *author;
+    <span class="k">long</span> pages;  <span class="c">/* optional */</span>
+    <span class="k">const</span> <span class="k">char</span> *bought;  <span class="c">/* optional */</span>
 };</code></pre>
 <p class="para">Add a field to the model, run the command, and both files have
       it. Add a third mode, and there is a third file that can never
@@ -596,30 +596,30 @@ struct book {
 <p class="para">1. and 2. The rules of <code class="filename">exercises.dsl</code>, after
       the declarations and the definitions of
       <code class="literal">newline</code>, <code class="literal">line</code> and
-      <code class="literal">title-of</code>:</p>
+      <code class="literal">title<span class="nb">-o</span>f</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element cookbook
+<code class="language-dsssl">(<span class="k">element</span> cookbook
   (sosofo-append
-    (make entity
-      system-id: "titles.txt"
-      (with-mode titles (process-matching-children "recipe")))
-    (make entity
-      system-id: "ingredients.csv"
-      (line "recipe,amount,unit,ingredient")
-      (with-mode csv
+    (<span class="k">make</span> entity
+      <span class="a">system-id:</span> <span class="s">"titles.txt"</span>
+      (<span class="k">with-mode</span> titles (process-matching-children <span class="s">"recipe"</span>)))
+    (<span class="k">make</span> entity
+      <span class="a">system-id:</span> <span class="s">"ingredients.csv"</span>
+      (line <span class="s">"recipe,amount,unit,ingredient"</span>)
+      (<span class="k">with-mode</span> csv
         (process-node-list
-          (select-elements (descendants (current-node)) "item"))))))
+          (select-elements (descendants (current-node)) <span class="s">"item"</span>))))))
 
-(mode titles
-  (element recipe
-    (line (number-&#62;string (child-number)) ". "
+(<span class="k">mode</span> titles
+  (<span class="k">element</span> recipe
+    (line (number-&#62;string (child-number)) <span class="s">". "</span>
           (data (title-of (current-node))))))
 
-(mode csv
-  (element item
-    (line (id (ancestor "recipe")) ","
-          (or (attribute-string "amount") "") ","
-          (or (attribute-string "unit") "") ","
+(<span class="k">mode</span> csv
+  (<span class="k">element</span> item
+    (line (<span class="k">id</span> (ancestor <span class="s">"recipe"</span>)) <span class="s">","</span>
+          (<span class="k">or</span> (attribute-string <span class="s">"amount"</span>) <span class="s">""</span>) <span class="s">","</span>
+          (<span class="k">or</span> (attribute-string <span class="s">"unit"</span>) <span class="s">""</span>) <span class="s">","</span>
           (data (current-node)))))</code></pre>
 <p class="para"><code class="filename">titles.txt</code>:</p>
 <pre class="programlisting">
@@ -646,15 +646,15 @@ pears,500,ml,water</code></pre>
       <code class="literal">doc</code> keeps the text of the descriptions out of
       the output.</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element field
-  (line (attribute-string "name" (parent)) "."
-        (attribute-string "name") ": "
-        (attribute-string "type")
-        (if (equal? (attribute-string "required") "yes")
-            ", required"
-            "")))
+<code class="language-dsssl">(<span class="k">element</span> field
+  (line (attribute-string <span class="s">"name"</span> (parent)) <span class="s">"."</span>
+        (attribute-string <span class="s">"name"</span>) <span class="s">": "</span>
+        (attribute-string <span class="s">"type"</span>)
+        (<span class="k">if</span> (equal? (attribute-string <span class="s">"required"</span>) <span class="s">"yes"</span>)
+            <span class="s">", required"</span>
+            <span class="s">""</span>)))
 
-(element doc (empty-sosofo))</code></pre>
+(<span class="k">element</span> doc (empty-sosofo))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d fields.dsl xml.dcl model.xml</kbd>
 author.name: text, required
@@ -667,7 +667,7 @@ book.bought: date</pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="stylesheet.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 12. A Complete Stylesheet</span></a><a rel="next" class="next" href="typesetting.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part II. Typesetting</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="stylesheet.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 12. A Complete Stylesheet</span></a><a rel="next" class="next" href="typesetting.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part II. Typesetting</span></a></nav>
 </footer>
 </body>
 </html>

@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="reference.html">Part IV. Reference</a></li><li><span aria-current="page">Chapter 33. The Command Line</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="reference.html" title="Part IV. Reference"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.html" title="Part IV. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="specifications.html" title="Chapter 34. Stylesheets as Documents"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="reference.html" title="Part IV. Reference"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.html" title="Part IV. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="specifications.html" title="Chapter 34. Stylesheets as Documents"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="command-line" class="chapter">
@@ -40,7 +40,7 @@
 <li class="section"><a href="command-line.html#command-line-catalogs-declaration"><span class="label">33.7.2. </span>The SGML declaration from a catalog</a></li>
 </ol>
 </li>
-<li class="section"><a href="command-line.html#command-line-search"><span class="label">33.8. </span>Two options to stay away from</a></li>
+<li class="section"><a href="command-line.html#command-line-search"><span class="label">33.8. </span>Search directories and restricted reading</a></li>
 <li class="section"><a href="command-line.html#command-line-include"><span class="label">33.9. </span>Parts of a document type turned on</a></li>
 <li class="section"><a href="command-line.html#command-line-messages"><span class="label">33.10. </span>Messages</a><ol>
 <li class="section"><a href="command-line.html#command-line-warnings"><span class="label">33.10.1. </span>Warnings, and errors turned off</a></li>
@@ -55,19 +55,22 @@
     <b class="command">dazzle</b>: the form of a command, every option, how the
     parser finds the files a document is made of, the environment variables
     that are read, and what the exit status of a run says. Every option was
-    run for this chapter; where one does not do what its name or the
-    program's own help promises, the chapter says what it does.</p>
+    run for this chapter, with what is right and with what is wrong; the
+    rule the program keeps for the second is short. A mistake is said on
+    the standard error output, the status of the run is then not 0, and a
+    command the program could not make sense of reads and writes
+    nothing.</p>
 <p class="para">The examples use a letter, <code class="filename">letter.xml</code>, whose
     document type is named by a public identifier and by a file name:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;!DOCTYPE letter PUBLIC "-//Example//DTD Letter//EN" "letter.dtd"&#62;
-&#60;letter date="2026-03-01"&#62;
-  &#60;to&#62;Ada&#60;/to&#62;
-  &#60;p&#62;The parcel has arrived (&#38;status;).&#60;/p&#62;
-&#60;/letter&#62;</code></pre>
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> letter PUBLIC <span class="s">"-//Example//DTD Letter//EN"</span> <span class="s">"letter.dtd"</span>&#62;
+&#60;<span class="t">letter</span> <span class="a">date</span>=<span class="s">"2026-03-01"</span>&#62;
+  &#60;<span class="t">to</span>&#62;Ada&#60;/<span class="t">to</span>&#62;
+  &#60;<span class="t">p</span>&#62;The parcel has arrived (<span class="e">&#38;status;</span>).&#60;/<span class="t">p</span>&#62;
+&#60;/<span class="t">letter</span>&#62;</code></pre>
 <p class="para">The document type lies in a directory of its own, as
-    <code class="filename">dtd/letter.dtd</code>, where the letter does not look for
+    <code class="filename">dtd<span class="nb">/l</span>etter.dtd</code>, where the letter does not look for
     it. Getting the parser to find it is one of the subjects of this
     chapter.</p>
 <div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
@@ -84,18 +87,18 @@
 
 
 </pre><pre class="programlisting">
-<code class="language-xml">&#60;!ELEMENT letter (to, p+)&#62;
-&#60;!ATTLIST letter
-          date  CDATA  #REQUIRED&#62;
-&#60;!ELEMENT to    (#PCDATA)&#62;
-&#60;!ELEMENT p     (#PCDATA)&#62;
+<code class="language-xml"><span class="d">&#60;!ELEMENT</span> letter (to, p+)&#62;
+<span class="d">&#60;!ATTLIST</span> letter
+          date  CDATA  <span class="k">#REQUIRED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> to    (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> p     (<span class="k">#PCDATA)</span>&#62;
 
-&#60;!-- -i draft on the command line turns this section on --&#62;
-&#60;!ENTITY  % draft "IGNORE"&#62;
+<span class="c">&#60;!-- -i draft on the command line turns this section on --&#62;</span>
+<span class="d">&#60;!ENTITY</span>  % draft <span class="s">"IGNORE"</span>&#62;
 &#60;![%draft;[
 &#60;!ENTITY  status "DRAFT"&#62;
 ]]&#62;
-&#60;!ENTITY  status "final"&#62;</code></pre></div>
+<span class="d">&#60;!ENTITY</span>  status <span class="s">"final"</span>&#62;</code></pre></div>
 <p class="para">Two stylesheets do for all examples: <code class="filename">plain.dsl</code>
     writes the recipient and the paragraphs as lines of text, and
     <code class="filename">page.dsl</code> sets the letter on a page.</p>
@@ -145,15 +148,14 @@ A letter in two files.</pre>
 $ <kbd class="userinput">dazzle -t sgml -c system.cat -d plain.dsl xml.dcl - &#60; letter.xml</kbd>
 To Ada
 The parcel has arrived (final).</pre>
-<p class="para">The program describes its options itself. Seven of them, the
-      engine's own, it calls undocumented; this chapter is the
-      manual it refers to.</p>
+<p class="para">The program describes its options itself: first those of the
+      parser, then the engine's own.</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle --help</kbd>
 Usage: dazzle [OPTION] SYSID...
 Short options need the same arguments as their long forms.
   -b, --encoding=NAME         Use encoding NAME for output.
-  -f, --error-file=FILE       Append error messages to file FILE.
+  -f, --error-file=FILE       Write error messages to file FILE.
   -v, --version               Display the program version.
   -h, --help                  Show this help text.
   -c, --catalog=SYSID         Use catalog SYSID.
@@ -169,13 +171,16 @@ Short options need the same arguments as their long forms.
   -x, --references            Show references in error messages.
   -i, --include=NAME          Define parameter entity NAME as "INCLUDE".
   -w, --warning=TYPE          Enable warning TYPE.
-  -G                          Undocumented option (check the application's manual).
-  -2                          Undocumented option (check the application's manual).
-  -d ARG                      Undocumented option (check the application's manual).
-  -V ARG                      Undocumented option (check the application's manual).
-  -s                          Undocumented option (check the application's manual).
-  -t ARG                      Undocumented option (check the application's manual).
-  -o ARG                      Undocumented option (check the application's manual).</pre>
+  -G                          Debug mode: an error in an expression says where it was called from.
+  -2                          Enable the DSSSL2 forms: begin, set!, more qualifiers of patterns.
+  -d FILE                     Use the DSSSL specification FILE (FILE#ID: the one with that ID).
+  -V DEFINITION               Define a variable: NAME, NAME=STRING or "(define NAME VALUE)".
+  -s                          Strict mode: no character names beyond the standard's.
+  -t TYPE                     Write output of TYPE: fot, rtf, tex, mif, html, sgml, xml, pdf or canvas.
+  -o FILE                     Write the output to FILE.
+      --locations=FILE        With -t pdf, -t canvas: write where the elements with an ID are to FILE.
+      --origins               With -t canvas: say what of the document each line sets.
+      --apart                 With -t canvas: write each page as a line of its own.</pre>
 </section>
 <section id="command-line-options" class="section">
 <h2 class="title"><span class="label">33.2. </span>The options</h2>
@@ -188,57 +193,58 @@ Short options need the same arguments as their long forms.
 </tr>
 </thead>
 <tbody class="tbody">
-<tr class="row"><td class="entry"><code class="option">-d</code>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-d</span></code>
               <var class="replaceable">file</var></td>
 <td class="entry">The stylesheet. With
               <code class="literal">#<var class="replaceable">id</var></code> behind the
               name, the specification of that ID in it
               (<a class="xref" href="command-line.html#command-line-stylesheet">Section 33.3</a>).</td>
 </tr>
-<tr class="row"><td class="entry"><code class="option">-t</code>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-t</span></code>
               <var class="replaceable">type</var></td>
 <td class="entry">The backend
               (<a class="xref" href="command-line.html#command-line-type">Section 33.4</a>). Without it:
               <code class="literal">fot</code>.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="option">-o</code>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-o</span></code>
               <var class="replaceable">file</var></td>
-<td class="entry">The file the backend writes
+<td class="entry">The file the backend writes, in place of the one it
+              would name itself
               (<a class="xref" href="command-line.html#command-line-type">Section 33.4</a>).</td>
 </tr>
-<tr class="row"><td class="entry"><code class="option">-V</code>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-V</span></code>
               <var class="replaceable">definition</var></td>
 <td class="entry">A definition that comes before those of the stylesheet
               (<a class="xref" href="command-line.html#command-line-variables">Section 33.5</a>).</td>
 </tr>
-<tr class="row"><td class="entry"><span id="command-line-options-indexterm-2" class="indexterm"></span><code class="option">-2</code></td>
+<tr class="row"><td class="entry"><span id="command-line-options-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">-2</span></code></td>
 <td class="entry">The forms of the expression language that the engine
               keeps apart as extensions, such as
               <code class="literal">begin</code> and <code class="literal">set!</code>, and
               some qualifiers of patterns
               (<a class="xref" href="conformance.html">Chapter 36, “dazzle and the Standard”</a>).</td>
 </tr>
-<tr class="row"><td class="entry"><code class="option">-G</code></td>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-G</span></code></td>
 <td class="entry">Debugging: an error in an expression is followed by
               the places it was called from
               (<a class="xref" href="command-line.html#command-line-messages">Section 33.10</a>).</td>
 </tr>
-<tr class="row"><td class="entry"><span id="command-line-options-indexterm-3" class="indexterm"></span><code class="option">-s</code></td>
+<tr class="row"><td class="entry"><span id="command-line-options-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">-s</span></code></td>
 <td class="entry">Strictness: the characters the engine knows by name
               beyond the standard, <code class="literal">#\space</code> among them,
               are not known. For checking that a stylesheet does not rely
               on them.</td>
 </tr>
-<tr class="row"><td class="entry"><span id="command-line-options-indexterm-4" class="indexterm"></span><code class="option">--origins</code>,
-              <span id="command-line-options-indexterm-5" class="indexterm"></span><code class="option">--apart</code></td>
-<td class="entry">With <code class="option">-t canvas</code>: what the page
+<tr class="row"><td class="entry"><span id="command-line-options-indexterm-4" class="indexterm"></span><code class="option"><span class="nb">--o</span>rigins</code>,
+              <span id="command-line-options-indexterm-5" class="indexterm"></span><code class="option"><span class="nb">--a</span>part</code></td>
+<td class="entry">With <code class="option"><span class="nb">-t c</span>anvas</code>: what the page
               description says and how it is divided
               (<a class="xref" href="page-description.html#page-description-origins">Section 24.3</a>,
               <a class="xref" href="page-description.html#page-description-apart">Section 24.5</a>).</td>
 </tr>
-<tr class="row"><td class="entry"><span id="command-line-options-indexterm-6" class="indexterm"></span><code class="option">--locations</code>=<var class="replaceable">file</var></td>
-<td class="entry">With <code class="option">-t pdf</code> and
-              <code class="option">-t canvas</code>: a file that says where the
+<tr class="row"><td class="entry"><span id="command-line-options-indexterm-6" class="indexterm"></span><code class="option"><span class="nb">--l</span>ocations</code>=<var class="replaceable">file</var></td>
+<td class="entry">With <code class="option"><span class="nb">-t p</span>df</code> and
+              <code class="option"><span class="nb">-t c</span>anvas</code>: a file that says where the
               elements with an ID begin
               (<a class="xref" href="page-description.html#page-description-locations">Section 24.6</a>).</td>
 </tr>
@@ -256,87 +262,88 @@ Short options need the same arguments as their long forms.
 </tr>
 </thead>
 <tbody class="tbody">
-<tr class="row"><td class="entry"><code class="option">-c</code>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-c</span></code>
               <var class="replaceable">file</var>,
-              <span id="command-line-options-indexterm-7" class="indexterm"></span><code class="option">--catalog</code></td>
+              <span id="command-line-options-indexterm-7" class="indexterm"></span><code class="option"><span class="nb">--c</span>atalog</code></td>
 <td class="entry">A catalog. May be given several times
               (<a class="xref" href="command-line.html#command-line-catalogs">Section 33.7</a>).</td>
 </tr>
-<tr class="row"><td class="entry"><code class="option">-C</code>,
-              <span id="command-line-options-indexterm-8" class="indexterm"></span><code class="option">--catalogs</code></td>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-C</span></code>,
+              <span id="command-line-options-indexterm-8" class="indexterm"></span><code class="option"><span class="nb">--c</span>atalogs</code></td>
 <td class="entry">The file arguments are catalogs, and one of them names
               the document
               (<a class="xref" href="command-line.html#command-line-catalogs">Section 33.7</a>).</td>
 </tr>
-<tr class="row"><td class="entry"><code class="option">-D</code>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-D</span></code>
               <var class="replaceable">directory</var>,
-              <span id="command-line-options-indexterm-9" class="indexterm"></span><code class="option">--directory</code></td>
-<td class="entry">A directory to look for files in
-              (<a class="xref" href="command-line.html#command-line-search">Section 33.8</a>: at present it does
-              harm).</td>
+              <span id="command-line-options-indexterm-9" class="indexterm"></span><code class="option"><span class="nb">--d</span>irectory</code></td>
+<td class="entry">A directory to look for files in when they are not
+              where their name says. May be given several times
+              (<a class="xref" href="command-line.html#command-line-search">Section 33.8</a>).</td>
 </tr>
-<tr class="row"><td class="entry"><code class="option">-i</code>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-i</span></code>
               <var class="replaceable">name</var>,
-              <span id="command-line-options-indexterm-10" class="indexterm"></span><code class="option">--include</code></td>
+              <span id="command-line-options-indexterm-10" class="indexterm"></span><code class="option"><span class="nb">--i</span>nclude</code></td>
 <td class="entry">The parameter entity
               <var class="replaceable">name</var> is
               <code class="literal">INCLUDE</code>
               (<a class="xref" href="command-line.html#command-line-include">Section 33.9</a>).</td>
 </tr>
-<tr class="row"><td class="entry"><code class="option">-w</code>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-w</span></code>
               <var class="replaceable">type</var>,
-              <span id="command-line-options-indexterm-11" class="indexterm"></span><code class="option">--warning</code></td>
+              <span id="command-line-options-indexterm-11" class="indexterm"></span><code class="option"><span class="nb">--w</span>arning</code></td>
 <td class="entry">A kind of warning is turned on, or a kind of error
               off (<a class="xref" href="command-line.html#command-line-messages">Section 33.10</a>).</td>
 </tr>
-<tr class="row"><td class="entry"><code class="option">-E</code>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-E</span></code>
               <var class="replaceable">number</var>,
-              <span id="command-line-options-indexterm-12" class="indexterm"></span><code class="option">--max-errors</code></td>
+              <span id="command-line-options-indexterm-12" class="indexterm"></span><code class="option"><span class="nb">--m</span>ax<span class="nb">-e</span>rrors</code></td>
 <td class="entry">The parser gives up after so many errors. Without it:
               200; 0 is no limit.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="option">-e</code>, <code class="option">-g</code>,
-              <code class="option">-n</code>, <code class="option">-x</code></td>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-e</span></code>, <code class="option"><span class="nb">-g</span></code>,
+              <code class="option"><span class="nb">-n</span></code>, <code class="option"><span class="nb">-x</span></code></td>
 <td class="entry">More in each message about the document: the open
               entities, the open elements, the number of the message, the
               clauses of the SGML standard
               (<a class="xref" href="command-line.html#command-line-messages">Section 33.10</a>).</td>
 </tr>
-<tr class="row"><td class="entry"><code class="option">-f</code>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-f</span></code>
               <var class="replaceable">file</var>,
-              <span id="command-line-options-indexterm-13" class="indexterm"></span><code class="option">--error-file</code></td>
-<td class="entry">The parser's messages about the document go into
-              <var class="replaceable">file</var>
+              <span id="command-line-options-indexterm-13" class="indexterm"></span><code class="option"><span class="nb">--e</span>rror<span class="nb">-f</span>ile</code></td>
+<td class="entry">The messages go into
+              <var class="replaceable">file</var> and not to the standard
+              error output
               (<a class="xref" href="command-line.html#command-line-messages">Section 33.10</a>).</td>
 </tr>
-<tr class="row"><td class="entry"><code class="option">-b</code>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-b</span></code>
               <var class="replaceable">name</var>,
-              <span id="command-line-options-indexterm-14" class="indexterm"></span><code class="option">--encoding</code></td>
+              <span id="command-line-options-indexterm-14" class="indexterm"></span><code class="option"><span class="nb">--e</span>ncoding</code></td>
 <td class="entry">The encoding of the output
               (<a class="xref" href="command-line.html#command-line-encoding">Section 33.11</a>).</td>
 </tr>
-<tr class="row"><td class="entry"><span id="command-line-options-indexterm-15" class="indexterm"></span><code class="option">-a</code>
+<tr class="row"><td class="entry"><span id="command-line-options-indexterm-15" class="indexterm"></span><code class="option"><span class="nb">-a</span></code>
               <var class="replaceable">name</var>,
-              <span id="command-line-options-indexterm-16" class="indexterm"></span><code class="option">-A</code>
+              <span id="command-line-options-indexterm-16" class="indexterm"></span><code class="option"><span class="nb">-A</span></code>
               <var class="replaceable">name</var></td>
 <td class="entry">For SGML documents that use link types or
               architectures: the link type that is active, the
               architecture the document is read by. Handed to the parser;
               of no use with XML.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="option">-R</code>,
-              <span id="command-line-options-indexterm-17" class="indexterm"></span><code class="option">--restricted</code></td>
-<td class="entry">Meant to keep the parser from reading files outside
-              the places it is given. At present it keeps the program from
-              reading any file, its own included
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-R</span></code>,
+              <span id="command-line-options-indexterm-17" class="indexterm"></span><code class="option"><span class="nb">--r</span>estricted</code></td>
+<td class="entry">Only files in the directories named with
+              <code class="option"><span class="nb">-D</span></code>, and below them, are read
               (<a class="xref" href="command-line.html#command-line-search">Section 33.8</a>).</td>
 </tr>
-<tr class="row"><td class="entry"><span id="command-line-options-indexterm-18" class="indexterm"></span><code class="option">-v</code>,
-              <span id="command-line-options-indexterm-19" class="indexterm"></span><code class="option">--version</code></td>
-<td class="entry">The version is written, and the run goes on.</td>
+<tr class="row"><td class="entry"><span id="command-line-options-indexterm-18" class="indexterm"></span><code class="option"><span class="nb">-v</span></code>,
+              <span id="command-line-options-indexterm-19" class="indexterm"></span><code class="option"><span class="nb">--v</span>ersion</code></td>
+<td class="entry">The version is written. With no file named that is
+              all; with one, the run goes on.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="option">-h</code>,
-              <code class="option">--help</code></td>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-h</span></code>,
+              <code class="option"><span class="nb">--h</span>elp</code></td>
 <td class="entry">The list of the last section is written, and the run
               ends.</td>
 </tr>
@@ -345,52 +352,60 @@ Short options need the same arguments as their long forms.
 </div>
 </div>
 <pre class="screen">
+$ <kbd class="userinput">dazzle -v; echo "status $?"</kbd>
+dazzle:I: "dazzle" version "0.2.0"
+status 0</pre>
+<p class="para">The version goes to the standard error output, as a message of
+      the kind <code class="literal">I</code>, for information. A command that
+      names a document as well says its version first and then does its
+      work, which is of use in the record of a build:</p>
+<pre class="screen">
 $ <kbd class="userinput">dazzle -v -t sgml -c system.cat -d plain.dsl xml.dcl letter.xml</kbd>
 dazzle:I: "dazzle" version "0.2.0"
 To Ada
 The parcel has arrived (final).</pre>
-<p class="para">The version goes to the standard error output, as a message of
-      the kind <code class="literal">I</code>, for information.</p>
 </section>
 <section id="command-line-stylesheet" class="section">
 <h2 class="title"><span class="label">33.3. </span>The stylesheet</h2>
-<p class="para"><span id="command-line-stylesheet-indexterm-1" class="indexterm"></span><code class="option">-d</code> names the file of the stylesheet. A file
+<p class="para"><span id="command-line-stylesheet-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">-d</span></code> names the file of the stylesheet. A file
       can hold several specifications; the first is taken, unless the name
       is followed by <code class="literal">#</code> and the ID of another
       (<a class="xref" href="specifications.html">Chapter 34, “Stylesheets as Documents”</a> has the details,
       <a class="xref" href="patterns.html#patterns-choosing">Section 32.3</a> an example). If
-      <code class="option">-d</code> is given twice, the last counts.</p>
-<p class="para">Without <code class="option">-d</code> there is no stylesheet, and the
-      engine says so and does nothing more:</p>
+      <code class="option"><span class="nb">-d</span></code> is given twice, the last counts.</p>
+<p class="para">Without <code class="option"><span class="nb">-d</span></code> there is no stylesheet, and the
+      engine says so and does nothing more. The document is not read
+      either:</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -c system.cat xml.dcl letter.xml; echo "status $?"</kbd>
 dazzle:E: no DSSSL specification: use -d to specify
-status 0</pre>
-<p class="para"><span id="command-line-stylesheet-indexterm-2" class="indexterm"></span>The document is parsed all the same, so the command is a way
-      to validate a document; its status is 1 if the parser found
-      errors.</p>
-<p class="para"><span id="command-line-stylesheet-indexterm-3" class="indexterm"></span>Readers who come from Jade should note two things it did and
+status 1</pre>
+<p class="para"><span id="command-line-stylesheet-indexterm-2" class="indexterm"></span>Readers who come from Jade should note two things it did and
       <b class="command">dazzle</b> does not. A processing instruction in the
       document that names its stylesheet
-      (<code class="literal">&#60;?xml-stylesheet ...?&#62;</code> or
+      (<code class="literal">&#60;?xml<span class="nb">-s</span>tylesheet ...?&#62;</code> or
       <code class="literal">&#60;?dsssl ...?&#62;</code>) is not looked for, and the
       name of the document with <code class="filename">.dsl</code> in place of its
       extension is not tried. The stylesheet is always named on the
       command line.</p>
-<p class="para">One trap is worth a recorded example, because nothing warns of
-      it. A stylesheet file that does not exist is not reported:</p>
+<p class="para">A stylesheet file that does not exist ends the run the same
+      way, before anything is read or written:</p>
 <pre class="screen">
-$ <kbd class="userinput">dazzle -t sgml -c system.cat -d nosuch.dsl xml.dcl letter.xml; echo; echo "status $?"</kbd>
-AdaThe parcel has arrived (final).
-status 0</pre>
-<p class="para">No message, the status 0, and the document processed as if the
-      stylesheet had been empty: its text, by the built-in rule. If a run
-      gives you the bare text of the document, look at the spelling of the
-      name behind <code class="option">-d</code> first.</p>
+$ <kbd class="userinput">dazzle -t sgml -c system.cat -d nosuch.dsl xml.dcl letter.xml; echo "status $?"</kbd>
+dazzle:E: cannot open "nosuch.dsl" (No such file or directory)
+status 1</pre>
+<p class="para">So does a name that is a directory, a file that is there and
+      holds no specification, and a file that has none with the ID asked
+      for (<a class="xref" href="specifications.html#specifications-choice">Section 34.3</a>). What OpenJade does
+      in these cases is to report the file and then process the document
+      with no rules at all, which gives its bare text and the status 0; a
+      build that was written for it and looked at neither the messages
+      nor the output never noticed. Here such a run writes
+      nothing.</p>
 </section>
 <section id="command-line-type" class="section">
 <h2 class="title"><span class="label">33.4. </span>The backend and its file</h2>
-<p class="para"><span id="command-line-type-indexterm-1" class="indexterm"></span><code class="option">-t</code> chooses the backend by one of these
+<p class="para"><span id="command-line-type-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">-t</span></code> chooses the backend by one of these
       names. <a class="xref" href="backends.html">Chapter 35, “The Backends”</a> describes what each
       writes.</p>
 <div class="informaltable">
@@ -440,20 +455,18 @@ status 0</pre>
 </div>
 </div>
 <p class="para">A name may be shortened to any beginning of it, down to its
-      first letter: <code class="option">-t x</code> is <code class="literal">xml</code>. An
-      empty name is <code class="literal">fot</code>.</p>
+      first letter: <code class="option"><span class="nb">-t x</span></code> is <code class="literal">xml</code>.</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t x -c system.cat -d plain.dsl xml.dcl letter.xml</kbd>
 To Ada
 The parcel has arrived (final).</pre>
-<p class="para">A name that is the beginning of none is reported, and then the
-      run goes on with the backend it had, which is
-      <code class="literal">fot</code>. The error has no effect on the
-      status.</p>
+<p class="para">A name that is the beginning of none, an empty one among
+      them, is reported, and the run ends there. Nothing is read and
+      nothing is written:</p>
 <pre class="screen">
-$ <kbd class="userinput">dazzle -t postscript -c system.cat -d page.dsl xml.dcl letter.xml; ls letter.*</kbd>
+$ <kbd class="userinput">dazzle -t postscript -c system.cat -d page.dsl xml.dcl letter.xml; echo "status $?"; ls letter.*</kbd>
 dazzle:E: unknown output type "postscript"
-letter.fot
+status 1
 letter.xml</pre>
 <p class="para">A name may carry options of the backend, each behind a hyphen.
       There are two, both for <code class="literal">sgml</code> and
@@ -463,22 +476,25 @@ letter.xml</pre>
       <code class="literal">html</code>, which does that and writes a result
       that is read as HTML
       (<a class="xref" href="transform-backend.html#transform-backend-html">Section 28.5.1</a>). An option is
-      written in full. One that the backend does not know is passed
-      over without a word: <code class="option">-t sgml-htm</code> is
-      <code class="option">-t sgml</code>.</p>
+      written in full, and one that the backend does not have is an
+      error like a name that is none:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml-htm -c system.cat -d plain.dsl xml.dcl letter.xml; echo "status $?"</kbd>
+dazzle:E: unknown option "htm" of output type "sgml"
+status 1</pre>
 <p class="para"><span id="command-line-type-indexterm-2" class="indexterm"></span>The file a backend writes is named after the last file of the
       command: its name with the extension replaced, if the extension has
       at most four characters, and with the new extension added
       otherwise. The script <code class="filename">names.sh</code> runs each
       backend on the letter and lists what appeared:</p>
 <pre class="programlisting">
-<code class="language-sh">#!/bin/sh
-# names.sh: the file each backend writes when no -o names one.
-for type in fot rtf tex mif html pdf canvas; do
-    dazzle -t $type -c system.cat -d page.dsl xml.dcl letter.xml
-    echo "$type: $(ls | grep '^letter\.' | grep -v '^letter\.xml$' | tr '\n' ' ')"
-    rm -f $(ls | grep '^letter\.' | grep -v '^letter\.xml$')
-done</code></pre>
+<code class="language-sh"><span class="c">#!/bin/sh</span>
+<span class="c"># names.sh: the file each backend writes when no -o names one.</span>
+<span class="k">for</span> type <span class="k">in</span> fot rtf tex mif html pdf canvas; <span class="k">do</span>
+    dazzle -t <span class="e">$type</span> -c system.cat -d page.dsl xml.dcl letter.xml
+    <span class="k">echo</span> <span class="s">"$type: $(ls | grep '^letter\.' | grep -v '^letter\.xml$' | tr '\n' ' ')"</span>
+    rm -f $(ls | grep <span class="s">'^letter\.'</span> | grep -v <span class="s">'^letter\.xml$'</span>)
+<span class="k">done</span></code></pre>
 <pre class="screen">
 $ <kbd class="userinput">sh names.sh</kbd>
 fot: letter.fot 
@@ -499,15 +515,27 @@ canvas: letter.json </pre>
 $ <kbd class="userinput">dazzle -t fot -c system.cat -d page.dsl xml.dcl - &#60; letter.xml; ls *.fot</kbd>
 xml.fot</pre>
 <p class="para"><span id="command-line-type-indexterm-4" class="indexterm"></span>With no file at all the name is
-      <code class="filename">jade-out</code> with the extension.</p>
-<p class="para"><span id="command-line-type-indexterm-5" class="indexterm"></span><code class="option">-o</code> names the file instead. It is not looked at
-      by <code class="literal">sgml</code> and <code class="literal">xml</code>, which write
-      to the standard output whatever it says. A file that cannot be
-      created is reported, and then nothing is processed.</p>
+      <code class="filename">jade<span class="nb">-o</span>ut</code> with the extension.</p>
+<p class="para"><span id="command-line-type-indexterm-5" class="indexterm"></span><code class="option"><span class="nb">-o</span></code> names the file instead. For
+      <code class="literal">sgml</code> and <code class="literal">xml</code> it names a file
+      for what would otherwise go to the standard output (OpenJade does
+      not look at it there); the files a stylesheet makes with
+      <code class="literal">entity</code> are named by the stylesheet as
+      ever.</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -o parcel.txt -c system.cat -d plain.dsl xml.dcl letter.xml; cat parcel.txt</kbd>
+To Ada
+The parcel has arrived (final).</pre>
+<p class="para">A file that cannot be created is reported, and then nothing is
+      processed:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -o nowhere/letter.txt -c system.cat -d plain.dsl xml.dcl letter.xml; echo "status $?"</kbd>
+dazzle:E: cannot open output file "nowhere/letter.txt" (No such file or directory)
+status 1</pre>
 </section>
 <section id="command-line-variables" class="section">
 <h2 class="title"><span class="label">33.5. </span>Definitions from the command line</h2>
-<p class="para"><span id="command-line-variables-indexterm-1" class="indexterm"></span><span id="command-line-variables-indexterm-2" class="indexterm"></span><code class="option">-V</code> makes a definition that takes the place of
+<p class="para"><span id="command-line-variables-indexterm-1" class="indexterm"></span><span id="command-line-variables-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">-V</span></code> makes a definition that takes the place of
       the stylesheet's own definition of the same name. It has three
       forms:</p>
 <div class="informaltable">
@@ -518,13 +546,13 @@ xml.fot</pre>
 </tr>
 </thead>
 <tbody class="tbody">
-<tr class="row"><td class="entry"><code class="literal">-V draft</code></td>
+<tr class="row"><td class="entry"><code class="literal"><span class="nb">-V</span> draft</code></td>
 <td class="entry"><code class="literal">(define draft #t)</code></td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">-V title=Report</code></td>
+<tr class="row"><td class="entry"><code class="literal"><span class="nb">-V</span> title=Report</code></td>
 <td class="entry"><code class="literal">(define title "Report")</code></td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">-V "(define size 12pt)"</code></td>
+<tr class="row"><td class="entry"><code class="literal"><span class="nb">-V</span> "(define size 12pt)"</code></td>
 <td class="entry"><code class="literal">(define size 12pt)</code></td>
 </tr>
 </tbody>
@@ -534,7 +562,7 @@ xml.fot</pre>
 <p class="para">The second form always makes a string, also of what looks like
       a number or a length; the third makes any value.
       <a class="xref" href="organising.html#organising-command-line">Section 23.5</a> shows all three at
-      work, and <a class="xref" href="files.html#files-apart">Section 29.6</a> a switch.</p>
+      work, and <a class="xref" href="files.html#files-apart">Section 29.7</a> a switch.</p>
 </section>
 <section id="command-line-finding" class="section">
 <h2 class="title"><span class="label">33.6. </span>How the parser finds what a document names</h2>
@@ -574,7 +602,7 @@ status 1</pre>
       goes on regardless and ends with the status 1.</p>
 <p class="para">A document can also name a thing by a <dfn class="firstterm">public
       identifier</dfn><span id="command-line-finding-indexterm-3" class="indexterm"></span>, as the letter does with
-      <code class="literal">-//Example//DTD Letter//EN</code>: a name that is
+      <code class="literal"><span class="nb">-//E</span>xample<span class="nb">//D</span>TD Letter<span class="nb">//E</span>N</code>: a name that is
       meant to be the same on every machine, and that says nothing about
       where the thing is. The place where both kinds of names are turned
       into files of this machine is a catalog.</p>
@@ -646,6 +674,13 @@ The parcel has arrived (final).</pre>
               without a file, is in
               <var class="replaceable">file</var>.</td>
 </tr>
+<tr class="row"><td class="entry"><code class="literal">DOCTYPE</code>
+              <var class="replaceable">name</var>
+              <var class="replaceable">file</var></td>
+<td class="entry">The document type <var class="replaceable">name</var>,
+              declared with no identifier, is in
+              <var class="replaceable">file</var>.</td>
+</tr>
 <tr class="row"><td class="entry"><code class="literal">OVERRIDE YES</code>,
               <code class="literal">OVERRIDE NO</code></td>
 <td class="entry">Whether the entries that follow are used also where a
@@ -661,7 +696,7 @@ The parcel has arrived (final).</pre>
 <tr class="row"><td class="entry"><code class="literal">DOCUMENT</code>
               <var class="replaceable">file</var></td>
 <td class="entry">The document, for a command with
-              <code class="option">-C</code>.</td>
+              <code class="option"><span class="nb">-C</span></code>.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">CATALOG</code>
               <var class="replaceable">file</var></td>
@@ -689,37 +724,45 @@ The parcel has arrived (final).</pre>
 $ <kbd class="userinput">dazzle -t sgml -c entity.cat -d plain.dsl xml.dcl signed.xml</kbd>
 To Di
 Yours, the shop</pre>
-<p class="para">Two entries of OpenSP's catalogs are read and not acted on.
-      <code class="literal">DOCTYPE</code>, which would give a file to a document
-      type declared by its name alone, and <code class="literal">DTDDECL</code>,
-      which would choose the SGML declaration by the public identifier of
-      the document type. The catalog
-      <code class="filename">unsupported.cat</code> has both, and neither
-      helps:</p>
-<pre class="programlisting">
-<code>DTDDECL "-//Example//DTD Letter//EN" "xml.dcl"
-DOCTYPE letter "dtd/letter.dtd"</code></pre>
+<p class="para"><code class="literal">DOCTYPE</code> does the same for a document type.
+      <code class="filename">bare.xml</code> begins with
+      <code class="literal">&#60;!DOCTYPE letter SYSTEM&#62;</code>, a name and no
+      word of where its declarations are; the catalog
+      <code class="filename">doctype.cat</code> says
+      <code class="literal">DOCTYPE letter "dtd<span class="nb">/l</span>etter.dtd"</code>:</p>
 <pre class="screen">
-$ <kbd class="userinput">dazzle -t sgml -c unsupported.cat -d plain.dsl xml.dcl bare.xml 2&#62;&#38;1 | head -2</kbd>
-dazzle:bare.xml:2:23:W: cannot generate system identifier for document type "letter"
-dazzle:bare.xml:2:23:E: reference to entity "letter" for which no system identifier could be generated</pre>
+$ <kbd class="userinput">dazzle -t sgml -c doctype.cat -d plain.dsl xml.dcl bare.xml</kbd>
+To Cy
+A document type without an identifier.</pre>
+<p class="para">One entry of OpenSP's catalogs is read and not acted on:
+      <code class="literal">DTDDECL</code>, which would choose the SGML declaration
+      by the public identifier of the document type. The catalog
+      <code class="filename">unsupported.cat</code> has it, and it does not
+      help:</p>
+<pre class="programlisting">
+<code>DTDDECL "-//Example//DTD Letter//EN" "xml.dcl"</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -c unsupported.cat -c system.cat -d plain.dsl letter.xml 2&#62;&#38;1 | head -1</kbd>
 dazzle:dtd/letter.dtd:1:25:E: omitted tag minimization parameter can be omitted only if OMITTAG NO is specified</pre>
-<p class="para">(The second message is what a document type written for XML
-      gets when it is read by the default SGML declaration.)</p>
+<p class="para">(The message is what a document type written for XML gets
+      when it is read by the default SGML declaration.)</p>
 <section id="command-line-catalogs-which" class="section">
 <h3 class="title"><span class="label">33.7.1. </span>Which catalogs are read</h3>
 <p class="para"><span id="command-line-catalogs-which-indexterm-1" class="indexterm"></span>For a run, the parser reads these catalogs, and of two
         entries for the same thing the one it reads first counts:</p>
 <div class="orderedlist">
 <ol type="1">
-<li class="listitem"><p class="para">those named with <span id="command-line-catalogs-which-indexterm-2" class="indexterm"></span><code class="option">-c</code>, in the order of the
-            command line. One that does not exist is an error.</p>
+<li class="listitem"><p class="para">those named with <span id="command-line-catalogs-which-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">-c</span></code>, in the order of the
+            command line. One that does not exist is an error that ends
+            the run before anything is read:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -c nosuch.cat -d plain.dsl xml.dcl letter.xml; echo "status $?"</kbd>
+dazzle:E: cannot open "nosuch.cat" (No such file or directory)
+status 1</pre>
 </li>
 <li class="listitem"><p class="para">a file called <code class="filename">catalog</code> in the
             directory of the document, if there is one. The environment
-            variable <span id="command-line-catalogs-which-indexterm-3" class="indexterm"></span><code class="literal">SP_USE_DOCUMENT_CATALOG</code> with the
+            variable <span id="command-line-catalogs-which-indexterm-3" class="indexterm"></span><code class="literal">SP_USE_<wbr>DOCUMENT_<wbr>CATALOG</code> with the
             value <code class="literal">NO</code> or <code class="literal">0</code> turns
             this off. <span class="quote">“The document”</span> is whatever is being
             parsed: for the stylesheet, which is parsed as a document
@@ -729,7 +772,7 @@ dazzle:dtd/letter.dtd:1:25:E: omitted tag minimization parameter can be omitted 
             file.</p>
 </li>
 <li class="listitem"><p class="para">those named in the environment variable
-            <span id="command-line-catalogs-which-indexterm-4" class="indexterm"></span><code class="literal">SGML_CATALOG_FILES</code>, separated by colons
+            <span id="command-line-catalogs-which-indexterm-4" class="indexterm"></span><code class="literal">SGML_CATALOG_<wbr>FILES</code>, separated by colons
             (on Windows by semicolons).</p>
 </li>
 </ol>
@@ -752,7 +795,7 @@ The parcel has arrived (from the other catalog).</pre>
         own, followed by one that the program brings
         along: the catalog that says where the document type of
         stylesheets is. The program keeps that catalog and the files it
-        names in a directory <code class="filename">.cache/dazzle</code> under the
+        names in a directory <code class="filename">.cache/<wbr>dazzle</code> under the
         home directory of the user, where it writes them the first time
         it runs. Nothing has to be installed beside the program, and
         nothing of it is looked for where the program is
@@ -763,7 +806,7 @@ The parcel has arrived (from the other catalog).</pre>
 <p class="para"><span id="command-line-catalogs-declaration-indexterm-1" class="indexterm"></span><span id="command-line-catalogs-declaration-indexterm-2" class="indexterm"></span><span id="command-line-catalogs-declaration-indexterm-3" class="indexterm"></span><code class="literal">SGMLDECL</code> promises to take
         <code class="filename">xml.dcl</code> off the command line. It does, with
         a condition that follows from the last paragraph. In a catalog
-        given with <span id="command-line-catalogs-declaration-indexterm-4" class="indexterm"></span><code class="option">-c</code> the entry applies to the
+        given with <span id="command-line-catalogs-declaration-indexterm-4" class="indexterm"></span><code class="option"><span class="nb">-c</span></code> the entry applies to the
         stylesheet as well, a stylesheet is not XML, and its document
         type is then read by the wrong declaration:</p>
 <pre class="programlisting">
@@ -818,7 +861,7 @@ dazzle:.../style-sheet.dtd:14:2:E: unknown declaration type "attlist"</pre>
         directory of its own once that directory has such a catalog.
         OpenJade reads its catalogs the same way.</p>
 <p class="para">The other place is a catalog
-        given with <span id="command-line-catalogs-declaration-indexterm-5" class="indexterm"></span><code class="option">-C</code>. That option turns the file
+        given with <span id="command-line-catalogs-declaration-indexterm-5" class="indexterm"></span><code class="option"><span class="nb">-C</span></code>. That option turns the file
         arguments into catalogs, and the document is the one their
         <code class="literal">DOCUMENT</code> entry names:<span id="command-line-catalogs-declaration-indexterm-6" class="indexterm"></span></p>
 <pre class="programlisting">
@@ -832,37 +875,50 @@ The parcel has arrived (final).</pre>
 </section>
 </section>
 <section id="command-line-search" class="section">
-<h2 class="title"><span class="label">33.8. </span>Two options to stay away from</h2>
-<p class="para"><span id="command-line-search-indexterm-1" class="indexterm"></span><code class="option">-D</code> names a directory in which files are looked
+<h2 class="title"><span class="label">33.8. </span>Search directories and restricted reading</h2>
+<p class="para"><span id="command-line-search-indexterm-1" class="indexterm"></span><span id="command-line-search-indexterm-2" class="indexterm"></span><span id="command-line-search-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">-D</span></code> names a directory in which files are looked
       for when they are not where their name says, and the environment
-      variable <span id="command-line-search-indexterm-2" class="indexterm"></span><code class="literal">SGML_SEARCH_PATH</code> names several. It is
-      the obvious cure for the letter's missing document type, and it
-      finds the file. But with it the engine no longer finds the document
-      type of <em class="emphasis">stylesheets</em>, the stylesheet is not
-      read, and the document is processed without one, with the status
-      0:</p>
+      variable <span id="command-line-search-indexterm-4" class="indexterm"></span><code class="literal">SGML_SEARCH_PATH</code> names several,
+      separated like the catalogs of
+      <code class="literal">SGML_CATALOG_<wbr>FILES</code>. A relative name is tried
+      from the directory of the file that says it first, and then in each
+      of these directories in turn. It is the obvious cure for the
+      letter's missing document type:</p>
 <pre class="screen">
-$ <kbd class="userinput">dazzle -t sgml -D dtd -d plain.dsl xml.dcl letter.xml 2&#62;&#38;1 | sed 's|:.*/|:.../|'; echo</kbd>
-dazzle:.../style-sheet.dtd:74:0:E: no system identifier could be generated for meta-DTD for architecture "DSSSL"
-AdaThe parcel has arrived (final).</pre>
-<p class="para">The entity <code class="literal">status</code> came out, so the letter's
-      document type was found; the two lines of
-      <code class="filename">plain.dsl</code> did not, so the stylesheet was not
-      used. Until this is mended, name files through a catalog, which
-      does all that a search directory does.</p>
-<p class="para"><span id="command-line-search-indexterm-3" class="indexterm"></span><code class="option">-R</code>, for restricted reading, is the other. With
-      it no file is read at all:</p>
+$ <kbd class="userinput">dazzle -t sgml -D dtd -d plain.dsl xml.dcl letter.xml</kbd>
+To Ada
+The parcel has arrived (final).</pre>
+<p class="para">A catalog says where one thing is, a search directory where
+      anything may be; for the files of a project, a catalog is the more
+      exact tool, and the one this book uses.</p>
+<p class="para"><span id="command-line-search-indexterm-5" class="indexterm"></span><code class="option"><span class="nb">-R</span></code>, for restricted reading, turns the search
+      directories into a fence: a file is read only if it lies in one of
+      them or below, and a name that is absolute or leads upwards is not
+      followed. It is meant for a program that processes documents it
+      has no reason to trust, which could otherwise name any file of the
+      machine as an entity. Without a directory nothing may be read, not
+      even what the command names:</p>
 <pre class="screen">
-$ <kbd class="userinput">dazzle -R -t sgml -c system.cat -d plain.dsl xml.dcl letter.xml 2&#62;&#38;1 | head -3</kbd>
+$ <kbd class="userinput">dazzle -R -t sgml -c system.cat -d plain.dsl xml.dcl letter.xml; echo "status $?"</kbd>
 dazzle:E: cannot find "system.cat"; tried 
-dazzle:E: cannot find "xml.dcl"; tried 
-dazzle:E: cannot find "letter.xml"; tried </pre>
+dazzle:E: cannot find "plain.dsl"; tried 
+dazzle:E: specification document does not have the DSSSL architecture as a base architecture
+status 1</pre>
+<p class="para">With the directory of the letter named, all of it is
+      found:</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -R -D . -t sgml -c system.cat -d plain.dsl xml.dcl letter.xml</kbd>
+To Ada
+The parcel has arrived (final).</pre>
+<p class="para">The catalog and the document types the program brings along
+      for stylesheets (<a class="xref" href="command-line.html#command-line-catalogs-which">Section 33.7.1</a>)
+      are its own and are read whatever the fence is.</p>
 </section>
 <section id="command-line-include" class="section">
 <h2 class="title"><span class="label">33.9. </span>Parts of a document type turned on</h2>
 <p class="para"><span id="command-line-include-indexterm-1" class="indexterm"></span><span id="command-line-include-indexterm-2" class="indexterm"></span>A document type can hold declarations in marked sections that
       a parameter entity turns on or off, as the letter's does for its
-      entity <code class="literal">status</code>. <span id="command-line-include-indexterm-3" class="indexterm"></span><code class="option">-i</code> with the name
+      entity <code class="literal">status</code>. <span id="command-line-include-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">-i</span></code> with the name
       of the parameter entity declares it as
       <code class="literal">INCLUDE</code> before the document type is read, and
       the declaration in the document type, which says
@@ -871,8 +927,46 @@ dazzle:E: cannot find "letter.xml"; tried </pre>
 $ <kbd class="userinput">dazzle -t sgml -i draft -c system.cat -d plain.dsl xml.dcl letter.xml</kbd>
 To Ada
 The parcel has arrived (DRAFT).</pre>
-<p class="para">The option reaches the document and its document type. It does
-      not reach marked sections in a stylesheet.</p>
+<p class="para">The option reaches the stylesheet too, which is parsed with
+      the options of the command line as the document is. A stylesheet
+      can therefore keep two variants in marked sections of its own and
+      leave the choice to the command. <code class="filename">variants.dsl</code>
+      has two texts for the word that begins the letter:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+&#60;!ENTITY % formal <span class="s">"IGNORE"</span>&#62;
+&#60;![%formal<span class="c">;[</span>
+&#60;!ENTITY greeting <span class="s">"Dear "</span>&#62;
+]]&#62;
+&#60;!ENTITY greeting <span class="s">"To "</span>&#62;
+]&#62;
+
+(<span class="k">declare-flow-object-class</span> formatting-instruction
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::formatting-instruction"</span>)
+
+(<span class="k">define</span> newline <span class="s">"
+"</span>)
+
+(<span class="k">define</span> (line <span class="n">#!rest</span> strings)
+  (<span class="k">make</span> formatting-instruction
+    <span class="a">data:</span> (string-append (apply string-append strings) newline)))
+
+(<span class="k">element</span> letter
+  (sosofo-append
+    (line <span class="s">"&#38;greeting;"</span> (data (select-elements (children (current-node)) <span class="s">"to"</span>)))
+    (process-matching-children <span class="s">"p"</span>)))
+
+(<span class="k">element</span> p
+  (line (data (current-node))))</code></pre>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t sgml -c system.cat -d variants.dsl xml.dcl letter.xml; dazzle -t sgml -i formal -c system.cat -d variants.dsl xml.dcl letter.xml</kbd>
+To Ada
+The parcel has arrived (final).
+Dear Ada
+The parcel has arrived (final).</pre>
+<p class="para">A name given with <code class="option"><span class="nb">-i</span></code> is one name for the
+      document type and for the stylesheet: choose names that do not
+      mean two things.</p>
 </section>
 <section id="command-line-messages" class="section">
 <h2 class="title"><span class="label">33.10. </span>Messages</h2>
@@ -893,16 +987,16 @@ The parcel has arrived (DRAFT).</pre>
 
  10 
 </pre><pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;!DOCTYPE letter SYSTEM "dtd/letter.dtd" [
-  &#60;!ENTITY greeting "&#60;p&#62;Dear &#60;b&#62;reader&#60;/b&#62;,&#60;/p&#62;"&#62;
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> letter SYSTEM <span class="s">"dtd/letter.dtd"</span> [
+  <span class="d">&#60;!ENTITY</span> greeting <span class="s">"&#60;p&#62;Dear &#60;b&#62;reader&#60;/b&#62;,&#60;/p&#62;"</span>&#62;
 ]&#62;
-&#60;letter&#62;
-  &#60;to&#62;Ada&#60;/to&#62;
-  &#38;greeting;
-  &#60;p&#62;One &#60;i&#62;two&#60;/i&#62; three.&#60;/p&#62;
-  &#60;ps&#62;Late.&#60;/ps&#62;
-&#60;/letter&#62;</code></pre></div>
+&#60;<span class="t">letter</span>&#62;
+  &#60;<span class="t">to</span>&#62;Ada&#60;/<span class="t">to</span>&#62;
+  <span class="e">&#38;greeting;</span>
+  &#60;<span class="t">p</span>&#62;One &#60;<span class="t">i</span>&#62;two&#60;/<span class="t">i</span>&#62; three.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">ps</span>&#62;Late.&#60;/<span class="t">ps</span>&#62;
+&#60;/<span class="t">letter</span>&#62;</code></pre></div>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d plain.dsl xml.dcl bad.xml; echo "status $?"</kbd>
 dazzle:bad.xml:5:7:E: required attribute "date" not specified
@@ -913,9 +1007,9 @@ To Ada
 Dear reader,
 One two three.
 status 1</pre>
-<p class="para"><span id="command-line-messages-indexterm-2" class="indexterm"></span><code class="option">-e</code> adds, for a mistake inside an entity, where
+<p class="para"><span id="command-line-messages-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">-e</span></code> adds, for a mistake inside an entity, where
       the entity was referred to, and gives the place of the mistake in
-      the entity's own text. <span id="command-line-messages-indexterm-3" class="indexterm"></span><code class="option">-g</code> adds the elements that
+      the entity's own text. <span id="command-line-messages-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">-g</span></code> adds the elements that
       were open:</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -e -g -t sgml -d plain.dsl xml.dcl bad.xml</kbd>
@@ -927,8 +1021,8 @@ dazzle:bad.xml:8:11:E: element "i" undefined
 dazzle:bad.xml:8:11: open elements: letter p[1] (#PCDATA[1])
 dazzle:bad.xml:9:5:E: element "ps" undefined
 dazzle:bad.xml:9:5: open elements: letter (p[1])</pre>
-<p class="para"><span id="command-line-messages-indexterm-4" class="indexterm"></span><code class="option">-n</code> adds the number of each message and
-      <span id="command-line-messages-indexterm-5" class="indexterm"></span><code class="option">-x</code>, where the parser knows them, the clauses of
+<p class="para"><span id="command-line-messages-indexterm-4" class="indexterm"></span><code class="option"><span class="nb">-n</span></code> adds the number of each message and
+      <span id="command-line-messages-indexterm-5" class="indexterm"></span><code class="option"><span class="nb">-x</span></code>, where the parser knows them, the clauses of
       ISO 8879 that the document offends:</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -n -x -t sgml -d plain.dsl xml.dcl bad.xml</kbd>
@@ -937,7 +1031,7 @@ dazzle:bad.xml:5:7: relevant clauses:  ISO 8879:1986 7.9p4 7.9.1.1p2
 dazzle:bad.xml:7:12:0.76:E: element "b" undefined
 dazzle:bad.xml:8:11:0.76:E: element "i" undefined
 dazzle:bad.xml:9:5:0.76:E: element "ps" undefined</pre>
-<p class="para"><span id="command-line-messages-indexterm-6" class="indexterm"></span><code class="option">-E</code> sets how many errors the parser reports
+<p class="para"><span id="command-line-messages-indexterm-6" class="indexterm"></span><code class="option"><span class="nb">-E</span></code> sets how many errors the parser reports
       before it gives up. What it has not read by then is not in the
       document the stylesheet gets:</p>
 <pre class="screen">
@@ -947,9 +1041,8 @@ dazzle:bad.xml:7:12:E: element "b" undefined
 dazzle:I: maximum number of errors (2) reached; change with -E option
 To Ada
 Dear </pre>
-<p class="para"><span id="command-line-messages-indexterm-7" class="indexterm"></span><code class="option">-f</code> sends the messages into a file. The file
-      is written anew by every run, although the program's help says
-      <span class="quote">“append”</span>.</p>
+<p class="para"><span id="command-line-messages-indexterm-7" class="indexterm"></span><code class="option"><span class="nb">-f</span></code> sends the messages into a file. The file
+      is written anew by every run.</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -f messages.txt -t sgml -d plain.dsl xml.dcl bad.xml; cat messages.txt</kbd>
 To Ada
@@ -959,31 +1052,29 @@ dazzle:bad.xml:5:7:E: required attribute "date" not specified
 dazzle:bad.xml:7:12:E: element "b" undefined
 dazzle:bad.xml:8:11:E: element "i" undefined
 dazzle:bad.xml:9:5:E: element "ps" undefined</pre>
-<p class="para">All four options, and <code class="option">-f</code> too, concern what
-      the <em class="emphasis">parser</em> says about the
+<p class="para">The four options before it concern what the
+      <em class="emphasis">parser</em> says about the
       <em class="emphasis">document</em>. What the engine says about a
       stylesheet is not touched by them: it has no numbers and no open
-      elements, and it goes to the standard error output even with
-      <code class="option">-f</code>. The stylesheet
-      <code class="filename">trace.dsl</code> has a mistake:</p>
+      elements. <code class="option"><span class="nb">-f</span></code> takes both kinds of message. The
+      stylesheet <code class="filename">trace.dsl</code> has a mistake:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (half n)
-  (/ n 2))
+<code class="language-dsssl">(<span class="k">define</span> (half n)
+  (/ n <span class="n">2</span>))
 
-(define (label node)
-  (string-append "p" (half (child-number node))))
+(<span class="k">define</span> (label node)
+  (string-append <span class="s">"p"</span> (half (child-number node))))
 
-(element p
+(<span class="k">element</span> p
   (literal (label (current-node))))</code></pre>
 <pre class="screen">
-$ <kbd class="userinput">dazzle -f sheet.txt -t sgml -c system.cat -d trace.dsl xml.dcl letter.xml; echo; test -s sheet.txt || echo "sheet.txt is empty"</kbd>
-dazzle:trace.dsl:7:2:E: 2nd argument for primitive "string-append" of wrong type: "0.5" not a string
+$ <kbd class="userinput">dazzle -f sheet.txt -t sgml -c system.cat -d trace.dsl xml.dcl letter.xml; echo; cat sheet.txt</kbd>
 AdaThe parcel has arrived (final).
-sheet.txt is empty</pre>
-<p class="para"><span id="command-line-messages-indexterm-8" class="indexterm"></span>For the stylesheet there is <span id="command-line-messages-indexterm-9" class="indexterm"></span><code class="option">-G</code>. An error in
+dazzle:trace.dsl:7:2:E: 2nd argument for primitive "string-append" of wrong type: "0.5" not a string</pre>
+<p class="para"><span id="command-line-messages-indexterm-8" class="indexterm"></span>For the stylesheet there is <span id="command-line-messages-indexterm-9" class="indexterm"></span><code class="option"><span class="nb">-G</span></code>. An error in
       an expression is reported where it happened, here in
       <code class="literal">label</code>, and that is often a procedure called from
-      a dozen rules. With <code class="option">-G</code> the message is followed by
+      a dozen rules. With <code class="option"><span class="nb">-G</span></code> the message is followed by
       the calls that led there, innermost first:</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -G -t sgml -c system.cat -d trace.dsl xml.dcl letter.xml; echo</kbd>
@@ -992,7 +1083,7 @@ dazzle:trace.dsl:10:11:I: called from here
 AdaThe parcel has arrived (final).</pre>
 <section id="command-line-warnings" class="section">
 <h3 class="title"><span class="label">33.10.1. </span>Warnings, and errors turned off</h3>
-<p class="para"><span id="command-line-warnings-indexterm-1" class="indexterm"></span><span id="command-line-warnings-indexterm-2" class="indexterm"></span><code class="option">-w</code> takes the name of a kind of warning and
+<p class="para"><span id="command-line-warnings-indexterm-1" class="indexterm"></span><span id="command-line-warnings-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">-w</span></code> takes the name of a kind of warning and
         turns it on; with <code class="literal">no-</code> before the name it turns
         the kind off. The option may be given several times. The parser
         has some eighty such names, most of them for the fine points of
@@ -1014,7 +1105,7 @@ AdaThe parcel has arrived (final).</pre>
 <td class="entry">an element used in a content model and not
                 declared</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">unused-param</code></td>
+<tr class="row"><td class="entry"><code class="literal">unused-<wbr>param</code></td>
 <td class="entry">a parameter entity declared and not used</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">mixed</code></td>
@@ -1043,7 +1134,7 @@ The parcel has arrived (DRAFT).</pre>
 <p class="para">A warning is a message of the kind <code class="literal">W</code> and
         does not change the status.</p>
 <p class="para"><span id="command-line-warnings-indexterm-3" class="indexterm"></span><span id="command-line-warnings-indexterm-4" class="indexterm"></span>Three names turn <em class="emphasis">errors</em> off, and one of
-        them is of daily use. <code class="literal">no-valid</code> has the parser
+        them is of daily use. <code class="literal">no<span class="nb">-v</span>alid</code> has the parser
         read the document without holding it against its document type:
         elements and attributes that are not declared are taken as they
         come. It is the way to process a document that is well-formed
@@ -1055,16 +1146,15 @@ To Ada
 Dear reader,
 One two three.
 status 0</pre>
-<p class="para">The other two are <code class="literal">no-idref</code>, which accepts
+<p class="para">The other two are <code class="literal">no<span class="nb">-i</span>dref</code>, which accepts
         a reference to an ID no element has, and
-        <code class="literal">no-significant</code>, for peculiar SGML
-        declarations. A name the parser does not know is an error that
-        changes nothing else:</p>
+        <code class="literal">no<span class="nb">-s</span>ignificant</code>, for peculiar SGML
+        declarations. A name the parser does not know is an error, and
+        the run ends with it:</p>
 <pre class="screen">
-$ <kbd class="userinput">dazzle -wloud -t sgml -c system.cat -d plain.dsl xml.dcl letter.xml</kbd>
+$ <kbd class="userinput">dazzle -wloud -t sgml -c system.cat -d plain.dsl xml.dcl letter.xml; echo "status $?"</kbd>
 dazzle:E: unknown warning type "loud"
-To Ada
-The parcel has arrived (final).</pre>
+status 1</pre>
 </section>
 </section>
 <section id="command-line-encoding" class="section">
@@ -1072,23 +1162,23 @@ The parcel has arrived (final).</pre>
 <p class="para"><span id="command-line-encoding-indexterm-1" class="indexterm"></span>The environment variable <span id="command-line-encoding-indexterm-2" class="indexterm"></span><code class="literal">SP_ENCODING</code> names
       the encoding in which every file is read, the document and the
       stylesheet alike, and in which output is written;
-      <span id="command-line-encoding-indexterm-3" class="indexterm"></span><code class="option">-b</code> names another encoding for the output alone.
+      <span id="command-line-encoding-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">-b</span></code> names another encoding for the output alone.
       Without either, a file is a sequence of single bytes.
       <a class="xref" href="transform-backend.html#transform-backend-encoding">Section 28.6</a> shows what that means
       with a document beyond ASCII. The names both accept, in capitals or
       small letters:</p>
 <div class="itemizedlist">
 <ul>
-<li class="listitem"><p class="para"><code class="literal">UTF-8</code>, <code class="literal">UTF-16</code>,
-          <code class="literal">UTF-32</code>, <code class="literal">UCS-2</code>,
-          <code class="literal">UCS-4</code>, <code class="literal">UNICODE</code> (UTF-16
+<li class="listitem"><p class="para"><code class="literal">UTF<span class="nb">-8</span></code>, <code class="literal">UTF<span class="nb">-1</span>6</code>,
+          <code class="literal">UTF<span class="nb">-3</span>2</code>, <code class="literal">UCS<span class="nb">-2</span></code>,
+          <code class="literal">UCS<span class="nb">-4</span></code>, <code class="literal">UNICODE</code> (UTF-16
           with a byte order mark);</p>
 </li>
-<li class="listitem"><p class="para"><code class="literal">ISO-8859-1</code> to
-          <code class="literal">ISO-8859-9</code>, <code class="literal">KOI8-R</code>;</p>
+<li class="listitem"><p class="para"><code class="literal">ISO<span class="nb">-8</span>859<span class="nb">-1</span></code> to
+          <code class="literal">ISO<span class="nb">-8</span>859<span class="nb">-9</span></code>, <code class="literal">KOI8<span class="nb">-R</span></code>;</p>
 </li>
-<li class="listitem"><p class="para"><code class="literal">EUC-JP</code>, <code class="literal">EUC-KR</code>,
-          <code class="literal">EUC-CN</code>, <code class="literal">SJIS</code>,
+<li class="listitem"><p class="para"><code class="literal">EUC<span class="nb">-J</span>P</code>, <code class="literal">EUC<span class="nb">-K</span>R</code>,
+          <code class="literal">EUC<span class="nb">-C</span>N</code>, <code class="literal">SJIS</code>,
           <code class="literal">BIG5</code>, <code class="literal">GB2312</code>;</p>
 </li>
 <li class="listitem"><p class="para"><code class="literal">XML</code>, for <code class="literal">SP_ENCODING</code>:
@@ -1097,13 +1187,12 @@ The parcel has arrived (final).</pre>
 </ul>
 </div>
 <p class="para">Common names that are not among them, such as
-      <code class="literal">latin1</code> or <code class="literal">windows-1252</code>, are
-      reported as unknown, and the run goes on without them:</p>
+      <code class="literal">latin1</code> or <code class="literal">windows<span class="nb">-1</span>252</code>, are
+      not known, and a name that is not known ends the run:</p>
 <pre class="screen">
-$ <kbd class="userinput">dazzle -b klingon -t sgml -c system.cat -d plain.dsl xml.dcl letter.xml</kbd>
+$ <kbd class="userinput">dazzle -b klingon -t sgml -c system.cat -d plain.dsl xml.dcl letter.xml; echo "status $?"</kbd>
 dazzle:E: unknown encoding "klingon"
-To Ada
-The parcel has arrived (final).</pre>
+status 1</pre>
 <p class="para"><span id="command-line-encoding-indexterm-4" class="indexterm"></span>The end of a line is written as a line feed, or as a carriage
       return and a line feed on Windows. The environment variable
       <span id="command-line-encoding-indexterm-5" class="indexterm"></span><code class="literal">SP_LINE_TERM</code> decides it for a run, with the
@@ -1134,26 +1223,26 @@ The parcel has arrived (final).!</pre>
 <td class="entry"><code class="literal">crlf</code> or <code class="literal">lf</code>: how
               a line ends in what is written.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">SGML_CATALOG_FILES</code></td>
+<tr class="row"><td class="entry"><code class="literal">SGML_CATALOG_<wbr>FILES</code></td>
 <td class="entry">Catalogs, read after those of the command line and the
               one beside the document.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">SP_USE_DOCUMENT_CATALOG</code></td>
+<tr class="row"><td class="entry"><code class="literal">SP_USE_<wbr>DOCUMENT_<wbr>CATALOG</code></td>
 <td class="entry"><code class="literal">NO</code> or <code class="literal">0</code>: the
               file <code class="filename">catalog</code> beside the document is
               not read.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">SGML_SEARCH_PATH</code></td>
-<td class="entry">Directories to look for files in; as
-              <code class="option">-D</code>, to be avoided at present
+<td class="entry">Directories to look for files in, as
+              <code class="option"><span class="nb">-D</span></code> names them
               (<a class="xref" href="command-line.html#command-line-search">Section 33.8</a>).</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">DAZZLE_FONTS</code></td>
+<tr class="row"><td class="entry"><code class="literal">DAZZLE_<wbr>FONTS</code></td>
 <td class="entry">The directories the PDF backend looks for fonts in,
               in place of the system's
               (<a class="xref" href="fonts.html#fonts-directories">Section 19.2.1</a>).</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">DAZZLE_HYPHENATION</code></td>
+<tr class="row"><td class="entry"><code class="literal">DAZZLE_<wbr>HYPHENATION</code></td>
 <td class="entry">The directories the PDF backend looks for the
               hyphenation patterns of a language in, separated by
               colons; without it no word is divided by patterns
@@ -1169,90 +1258,109 @@ The parcel has arrived (final).!</pre>
               <code class="literal">USERPROFILE</code></td>
 <td class="entry">Where the program keeps its catalog and the document
               type of stylesheets, under
-              <code class="filename">.cache/dazzle</code>.</td>
+              <code class="filename">.cache/<wbr>dazzle</code>.</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p class="para">The variables <code class="literal">SP_BCTF</code> and
-      <code class="literal">SP_SYSTEM_CHARSET</code>, which OpenSP's own programs
-      read, mean nothing to <b class="command">dazzle</b>.
-      <span id="command-line-environment-indexterm-3" class="indexterm"></span><code class="literal">SP_CHARSET_FIXED</code> should mean nothing either;
-      set it, and a document in UTF-8 that has characters beyond those of
-      ISO 8859-1 is read as single bytes again. Leave it unset.</p>
+<p class="para">The variables <code class="literal">SP_BCTF</code>,
+      <code class="literal">SP_SYSTEM_<wbr>CHARSET</code> and
+      <span id="command-line-environment-indexterm-3" class="indexterm"></span><code class="literal">SP_CHARSET_<wbr>FIXED</code>, which OpenSP's own programs
+      read, mean nothing to <b class="command">dazzle</b>.</p>
 </section>
 <section id="command-line-status" class="section">
 <h2 class="title"><span class="label">33.13. </span>The exit status</h2>
-<p class="para"><span id="command-line-status-indexterm-1" class="indexterm"></span>The exit status of a run is 0 or 1, and what it speaks of
-      depends on the backend. The script
-      <code class="filename">status.sh</code> runs every backend in five
-      situations:</p>
+<p class="para"><span id="command-line-status-indexterm-1" class="indexterm"></span>The exit status of a run is 0 or 1. It is 0 when the program
+      did what the command asked and had no error to report, and 1 after
+      any error, whoever reports it: the parser of the document, the
+      engine of the stylesheet, a backend of a file it could not write.
+      The script <code class="filename">status.sh</code> runs every backend in
+      five situations:</p>
 <pre class="programlisting">
-<code class="language-sh">#!/bin/sh
-# status.sh: the exit status of a run, backend by backend.
-#   sound     a valid document, a stylesheet without errors
-#   invalid   a document its document type does not allow
-#   error     a stylesheet with an error in a rule
-#   missing   a stylesheet file that is not there
-#   absent    a document file that is not there
+<code class="language-sh"><span class="c">#!/bin/sh</span>
+<span class="c"># status.sh: the exit status of a run, backend by backend.</span>
+<span class="c">#   sound     a valid document, a stylesheet without errors</span>
+<span class="c">#   invalid   a document its document type does not allow</span>
+<span class="c">#   error     a stylesheet with an error in a rule</span>
+<span class="c">#   missing   a stylesheet file that is not there</span>
+<span class="c">#   absent    a document file that is not there</span>
 run() {
-    dazzle -t $1 -o out.$1 -d $2 xml.dcl $3 &#62; /dev/null 2&#62;&#38;1
-    echo $?
+    dazzle -t <span class="e">$1</span> -o out.<span class="e">$1</span> -d <span class="e">$2</span> xml.dcl <span class="e">$3</span> &#62; /dev/null <span class="n">2</span>&#62;&#38;<span class="n">1</span>
+    <span class="k">echo</span> $?
 }
-printf '%-8s%-7s%-9s%-7s%-9s%s\n' type sound invalid error missing absent
-for type in fot rtf tex mif html sgml xml pdf canvas; do
-    printf '%-8s%-7s%-9s%-7s%-9s%s\n' $type \
-        $(run $type page.dsl sound.xml) \
-        $(run $type page.dsl bad.xml) \
-        $(run $type broken.dsl sound.xml) \
-        $(run $type nosuch.dsl sound.xml) \
-        $(run $type page.dsl nosuch.xml)
-done
+<span class="k">printf</span> <span class="s">'%-8s%-7s%-9s%-7s%-9s%s\n'</span> type sound invalid error missing absent
+<span class="k">for</span> type <span class="k">in</span> fot rtf tex mif html sgml xml pdf canvas; <span class="k">do</span>
+    <span class="k">printf</span> <span class="s">'%-8s%-7s%-9s%-7s%-9s%s\n'</span> <span class="e">$type</span> \
+        $(run <span class="e">$type</span> page.dsl sound.xml) \
+        $(run <span class="e">$type</span> page.dsl bad.xml) \
+        $(run <span class="e">$type</span> broken.dsl sound.xml) \
+        $(run <span class="e">$type</span> nosuch.dsl sound.xml) \
+        $(run <span class="e">$type</span> page.dsl nosuch.xml)
+<span class="k">done</span>
 rm -f out.*</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">sh status.sh</kbd>
 type    sound  invalid  error  missing  absent
-fot     0      1        0      0        1
-rtf     0      1        0      0        1
-tex     0      1        0      0        1
-mif     0      1        0      0        1
-html    0      1        0      0        1
-sgml    0      1        0      0        1
-xml     0      1        0      0        1
-pdf     0      1        1      0        1
-canvas  0      1        1      0        1</pre>
-<p class="para">Read by columns:</p>
+fot     0      1        1      1        1
+rtf     0      1        1      1        1
+tex     0      1        1      1        1
+mif     0      1        1      1        1
+html    0      1        1      1        1
+sgml    0      1        1      1        1
+xml     0      1        1      1        1
+pdf     0      1        1      1        1
+canvas  0      1        1      1        1</pre>
+<p class="para">Every backend says the same. What differs between the columns
+      is what was written:</p>
 <div class="itemizedlist">
 <ul>
-<li class="listitem"><p class="para">An error of the <em class="emphasis">document</em> (it is not
-          valid, or it is not there) gives 1 with every backend. Output
-          is written all the same.</p>
+<li class="listitem"><p class="para">After an error of the <em class="emphasis">document</em> (it is
+          not valid, or one of its files is not there) the stylesheet is
+          applied to what the parser could read, and the output is
+          written. A parser of SGML goes on after a mistake, and so does
+          everything behind it.</p>
 </li>
-<li class="listitem"><p class="para">An error of the <em class="emphasis">stylesheet</em> gives 1
-          only with the two backends that are
-          <b class="command">dazzle</b>'s own, <code class="literal">pdf</code> and
-          <code class="literal">canvas</code>, which also give 1 for what they
-          cannot set (<a class="xref" href="pages.html#pages-fit">Section 18.6</a>). The backends
-          inherited from Jade keep Jade's rule, by which the status
-          speaks of the document alone. A build that generates code has
-          to look at the messages
-          (<a class="xref" href="patterns.html#patterns-build">Section 32.8</a>).</p>
+<li class="listitem"><p class="para">After an error of the <em class="emphasis">stylesheet</em> the
+          output is written as far as the rules stand: a rule with a
+          mistake is left out, and an element whose rule fails while it
+          runs is processed as if it had none
+          (<a class="xref" href="models.html#models-check">Section 30.5</a>). The status says that the
+          result is not to be trusted.</p>
 </li>
-<li class="listitem"><p class="para">A stylesheet that is not there gives 0 everywhere, and no
-          message (<a class="xref" href="command-line.html#command-line-stylesheet">Section 33.3</a>).</p>
+<li class="listitem"><p class="para">A stylesheet that is not there, or holds no specification,
+          is an error of the <em class="emphasis">command</em>. Nothing is
+          read and nothing written
+          (<a class="xref" href="command-line.html#command-line-stylesheet">Section 33.3</a>).</p>
 </li>
 </ul>
 </div>
-<p class="para">Beside these: an option the program does not know gives 1
-      before anything is read; an unknown backend, an unknown encoding or
-      an unknown kind of warning is reported and does not change the
-      status; <code class="option">--help</code> gives 0.</p>
+<p class="para">The third kind has more members, and they all end a run before
+      it has begun: an option the program does not have; an argument it
+      cannot make sense of, which is an unknown backend or an option of
+      a backend, an unknown encoding or kind of warning, a limit of
+      errors that is no number; a catalog named with
+      <code class="option"><span class="nb">-c</span></code> that is not there; an output file that cannot
+      be created; no <code class="option"><span class="nb">-d</span></code> at all.
+      <code class="option"><span class="nb">--h</span>elp</code> gives 0, and so does <code class="option"><span class="nb">-v</span></code>
+      with no file named.</p>
+<p class="para">A warning does not change the status, and neither does a
+      message for information. A build can therefore rely on the status
+      alone: 0 means that every file was written and that nothing in it
+      comes from a rule that failed.</p>
+<p class="para">OpenJade ends with 0 in more cases, and stylesheets and
+      scripts written for it may have been tested against that. Its
+      status speaks of the document alone: an error of the stylesheet,
+      a stylesheet that is not there, an unknown backend or encoding and
+      a file that cannot be written all leave it at 0, with the message
+      as the only sign. Whoever moves such a build to
+      <b class="command">dazzle</b> will see it stop where it used to go on
+      with a result that was wrong.</p>
 </section>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="reference.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part IV. Reference</span></a><a rel="next" class="next" href="specifications.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 34. Stylesheets as Documents</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="reference.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part IV. Reference</span></a><a rel="next" class="next" href="specifications.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 34. Stylesheets as Documents</span></a></nav>
 </footer>
 </body>
 </html>

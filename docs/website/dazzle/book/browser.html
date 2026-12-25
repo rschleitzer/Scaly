@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="reference.html">Part IV. Reference</a></li><li><span aria-current="page">Chapter 39. The Engine in a Web Page</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="language-server.html" title="Chapter 38. Writing Stylesheets in an Editor"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.html" title="Part IV. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="appendix-procedures.html" title="Appendix A. The Procedures of the Expression Language"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="language-server.html" title="Chapter 38. Writing Stylesheets in an Editor"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.html" title="Part IV. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="appendix-procedures.html" title="Appendix A. The Procedures of the Expression Language"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="browser" class="chapter">
@@ -116,15 +116,15 @@
       archive of a release unpacks into or the one a build wrote, and
       read the files of the examples from the disk. A page does the same with
       <code class="literal">fetch</code>: it compiles a module with
-      <code class="literal">WebAssembly.compileStreaming(fetch('engine.wasm'))</code>
+      <code class="literal">WebAssembly<wbr>.compileStreaming(fetch('engine.wasm'))</code>
       and takes its files from wherever a page has them. Everything
       between those two ends is the same code.</p>
 </section>
 <section id="browser-pages" class="section">
 <h2 class="title"><span class="label">39.2. </span>The two pages</h2>
 <p class="para"><span id="browser-pages-indexterm-1" class="indexterm"></span>dazzle comes with a page for each of its two programs, in the
-      directories <code class="filename">web/onsgmls</code> and
-      <code class="filename">web/dazzle</code> of its sources. Both are single
+      directories <code class="filename">web<span class="nb">/o</span>nsgmls</code> and
+      <code class="filename">web<span class="nb">/d</span>azzle</code> of its sources. Both are single
       files of HTML with their script inside, and both are meant to be
       read as much as used: they are the shortest complete programs that
       drive the modules.</p>
@@ -139,11 +139,11 @@
         file, open files from the disk of the reader, and remove the
         file shown.</p>
 <p class="para">The panel <span class="quote">“Run”</span> has a field for options, such
-        as <code class="option">-wall</code>, a field for variables of the
+        as <code class="option"><span class="nb">-w</span>all</code>, a field for variables of the
         environment, and the button <span class="quote">“Parse”</span>. Beside the
         button the page says what it is doing, and under it the command
         it is about to run, as one would type it:
-        <code class="literal">cd /work &#38;&#38; onsgmls memo.sgm</code>. After a
+        <code class="literal">cd <span class="nb">/w</span>ork &#38;&#38; onsgmls memo.sgm</code>. After a
         run that line of status reads <span class="quote">“exit 0”</span> and the
         time the run took.</p>
 <p class="para">Two panels side by side show the results:
@@ -165,9 +165,9 @@
         pages set”</span> with the times of setting and drawing, and the
         first page stands on the right.</p>
 <p class="para">The command under the button is
-        <code class="literal">dazzle -t canvas -o pages.json -d newsletter.dsl
+        <code class="literal">dazzle <span class="nb">-t</span> canvas <span class="nb">-o</span> pages.json <span class="nb">-d</span> newsletter.dsl
         xml.dcl newsletter.xml</code>, with
-        <code class="literal">DAZZLE_FONTS=/fonts</code> before it and the two
+        <code class="literal">DAZZLE_<wbr>FONTS=<span class="nb">/f</span>onts</code> before it and the two
         variables the page gives the parser so that a document is read
         in the encoding its XML declaration names. The engine writes the
         page description of <a class="xref" href="page-description.html">Chapter 24, “The Page Description”</a> into the
@@ -183,7 +183,7 @@
         them one below the other.</p>
 <p class="para">A font file or a picture opened from the disk becomes a file
         of the page like the others. A font goes into the directory
-        <code class="filename">/fonts</code>, where the engine looks for families
+        <code class="filename"><span class="nb">/f</span>onts</code>, where the engine looks for families
         (<a class="xref" href="fonts.html#fonts-directories">Section 19.2.1</a>); the canvas then draws
         with the same file the engine measured. Without font files the
         engine sets in the standard fonts, and the browser draws them
@@ -203,7 +203,7 @@
 $ <kbd class="userinput">web/onsgmls/build.sh &#38;&#38; python3 -m http.server -d web/onsgmls</kbd>
 $ <kbd class="userinput">web/dazzle/build.sh  &#38;&#38; python3 -m http.server -d web/dazzle</kbd></pre>
 <p class="para">and the page is at
-        <code class="uri">http://localhost:8000/</code>. These two lines are not among
+        <code class="uri">http:<span class="nb">//l</span>ocalhost:8000/</code>. These two lines are not among
         the recorded commands of this book: they take their time to build
         and then serve until they are stopped. What they need
         is in <a class="xref" href="appendix-building.html">Appendix D, “Installing, Building and Testing dazzle”</a>. The two pages
@@ -220,26 +220,26 @@ $ <kbd class="userinput">web/dazzle/build.sh  &#38;&#38; python3 -m http.server 
       <code class="filename">parse.mjs</code> does it for a memo of its
       own:</p>
 <pre class="programlisting">
-<code class="language-javascript">// The parser as a page runs it: one instance, one run.
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
+<code class="language-javascript"><span class="c">// The parser as a page runs it: one instance, one run.</span>
+<span class="k">import</span> { readFileSync } <span class="k">from</span> <span class="s">'node:fs'</span>;
+<span class="k">import</span> { join } <span class="k">from</span> <span class="s">'node:path'</span>;
+<span class="k">import</span> { pathToFileURL } <span class="k">from</span> <span class="s">'node:url'</span>;
 
-const web = process.env.DAZZLE_WEB;
-const { MemoryFiles, Wasi } = await import(pathToFileURL(join(web, 'wasi.mjs')));
-const module = await WebAssembly.compile(readFileSync(join(web, 'onsgmls.wasm')));
+<span class="k">const</span> web = process.env.DAZZLE_WEB;
+<span class="k">const</span> { MemoryFiles, Wasi } = <span class="k">await</span> <span class="k">import</span>(pathToFileURL(join(web, <span class="s">'wasi.mjs'</span>)));
+<span class="k">const</span> module = <span class="k">await</span> WebAssembly.compile(readFileSync(join(web, <span class="s">'onsgmls.wasm'</span>)));
 
-// The files of the page: a document and its document type.
-const files = new MemoryFiles({
-  '/work/memo.sgm': readFileSync('memo.sgm'),
-  '/work/memo.dtd': readFileSync('memo.dtd'),
+<span class="c">// The files of the page: a document and its document type.</span>
+<span class="k">const</span> files = <span class="k">new</span> MemoryFiles({
+  <span class="s">'/work/memo.sgm'</span>: readFileSync(<span class="s">'memo.sgm'</span>),
+  <span class="s">'/work/memo.dtd'</span>: readFileSync(<span class="s">'memo.dtd'</span>),
 });
 
-const wasi = new Wasi({ args: ['onsgmls', 'memo.sgm'], cwd: '/work', files });
-const instance = await WebAssembly.instantiate(module, wasi.imports());
-const status = wasi.start(instance);
+<span class="k">const</span> wasi = <span class="k">new</span> Wasi({ args: [<span class="s">'onsgmls'</span>, <span class="s">'memo.sgm'</span>], cwd: <span class="s">'/work'</span>, files });
+<span class="k">const</span> instance = <span class="k">await</span> WebAssembly.instantiate(module, wasi.imports());
+<span class="k">const</span> status = wasi.start(instance);
 
-console.log('exit', status);
+console.log(<span class="s">'exit'</span>, status);
 console.log(wasi.stdout_text() + wasi.stderr_text());</code></pre>
 <p class="para"><span id="browser-program-indexterm-2" class="indexterm"></span><code class="literal">MemoryFiles</code> is the file system: an object
       from paths to contents, each a string or bytes.
@@ -283,60 +283,60 @@ C</pre>
       <span id="browser-engine-indexterm-2" class="indexterm"></span><code class="literal">Engine</code> of <code class="filename">engine.mjs</code> keeps
       one instance of it. The file <code class="filename">set.mjs</code>:</p>
 <pre class="programlisting">
-<code class="language-javascript">// The engine as a library: one instance, one run after another.
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
+<code class="language-javascript"><span class="c">// The engine as a library: one instance, one run after another.</span>
+<span class="k">import</span> { readFileSync } <span class="k">from</span> <span class="s">'node:fs'</span>;
+<span class="k">import</span> { join } <span class="k">from</span> <span class="s">'node:path'</span>;
+<span class="k">import</span> { pathToFileURL } <span class="k">from</span> <span class="s">'node:url'</span>;
 
-const web = process.env.DAZZLE_WEB;
-const { MemoryFiles } = await import(pathToFileURL(join(web, 'wasi.mjs')));
-const { Engine } = await import(pathToFileURL(join(web, 'engine.mjs')));
-const module = await WebAssembly.compile(readFileSync(join(web, 'engine.wasm')));
+<span class="k">const</span> web = process.env.DAZZLE_WEB;
+<span class="k">const</span> { MemoryFiles } = <span class="k">await</span> <span class="k">import</span>(pathToFileURL(join(web, <span class="s">'wasi.mjs'</span>)));
+<span class="k">const</span> { Engine } = <span class="k">await</span> <span class="k">import</span>(pathToFileURL(join(web, <span class="s">'engine.mjs'</span>)));
+<span class="k">const</span> module = <span class="k">await</span> WebAssembly.compile(readFileSync(join(web, <span class="s">'engine.wasm'</span>)));
 
-// The files of the page. The engine lays its prolog and its catalog under
-// the home directory the first time, so there has to be one.
-const files = new MemoryFiles({
-  '/work/xml.dcl': readFileSync('xml.dcl'),
-  '/work/note.xml': readFileSync('note.xml'),
-  '/work/note.dsl': readFileSync('note.dsl'),
+<span class="c">// The files of the page. The engine lays its prolog and its catalog under</span>
+<span class="c">// the home directory the first time, so there has to be one.</span>
+<span class="k">const</span> files = <span class="k">new</span> MemoryFiles({
+  <span class="s">'/work/xml.dcl'</span>: readFileSync(<span class="s">'xml.dcl'</span>),
+  <span class="s">'/work/note.xml'</span>: readFileSync(<span class="s">'note.xml'</span>),
+  <span class="s">'/work/note.dsl'</span>: readFileSync(<span class="s">'note.dsl'</span>),
 });
-files.dirs.add('/home');
+files.dirs.add(<span class="s">'/home'</span>);
 
-const engine = new Engine(module, {
-  env: { HOME: '/home', DAZZLE_FONTS: '/fonts' },
-  cwd: '/work',
+<span class="k">const</span> engine = <span class="k">new</span> Engine(module, {
+  env: { HOME: <span class="s">'/home'</span>, DAZZLE_FONTS: <span class="s">'/fonts'</span> },
+  cwd: <span class="s">'/work'</span>,
   files,
 });
 
-// The words of a page, in the order they are drawn.
-const words = page =&#62; page.ops.filter(op =&#62; op[0] === 'text').map(op =&#62; op[6]).join(' ');
+<span class="c">// The words of a page, in the order they are drawn.</span>
+<span class="k">const</span> words = page =&#62; page.ops.filter(op =&#62; op[<span class="n">0</span>] === <span class="s">'text'</span>).map(op =&#62; op[<span class="n">6</span>]).join(<span class="s">' '</span>);
 
-// 1. A run: the arguments of the program, without its name.
-const args = ['-t', 'canvas', '-o', 'pages.json', '-d', 'note.dsl', 'xml.dcl', 'note.xml'];
-let run = await engine.run(args);
-let description = JSON.parse(files.text('/work/pages.json'));
-console.log('status', run.status, '-', description.pages.length, 'page');
-console.log(words(description.pages[0]));
+<span class="c">// 1. A run: the arguments of the program, without its name.</span>
+<span class="k">const</span> args = [<span class="s">'-t'</span>, <span class="s">'canvas'</span>, <span class="s">'-o'</span>, <span class="s">'pages.json'</span>, <span class="s">'-d'</span>, <span class="s">'note.dsl'</span>, <span class="s">'xml.dcl'</span>, <span class="s">'note.xml'</span>];
+<span class="k">let</span> run = <span class="k">await</span> engine.run(args);
+<span class="k">let</span> description = JSON.parse(files.text(<span class="s">'/work/pages.json'</span>));
+console.log(<span class="s">'status'</span>, run.status, <span class="s">'-'</span>, description.pages.length, <span class="s">'page'</span>);
+console.log(words(description.pages[<span class="n">0</span>]));
 
-// 2. The document changes, and the same instance sets it again.
-files.write('/work/note.xml', files.text('/work/note.xml').replace('Nothing of it', 'No byte of it'));
-run = await engine.run(args);
-description = JSON.parse(files.text('/work/pages.json'));
-console.log('status', run.status, '-', words(description.pages[0]).split('. ').pop());
+<span class="c">// 2. The document changes, and the same instance sets it again.</span>
+files.write(<span class="s">'/work/note.xml'</span>, files.text(<span class="s">'/work/note.xml'</span>).replace(<span class="s">'Nothing of it'</span>, <span class="s">'No byte of it'</span>));
+run = <span class="k">await</span> engine.run(args);
+description = JSON.parse(files.text(<span class="s">'/work/pages.json'</span>));
+console.log(<span class="s">'status'</span>, run.status, <span class="s">'-'</span>, words(description.pages[<span class="n">0</span>]).split(<span class="s">'. '</span>).pop());
 
-// 3. A mistake in the stylesheet: the messages are the run's.
-const sheet = files.text('/work/note.dsl');
-files.write('/work/note.dsl', sheet.replace("'italic", "'slanted"));
-run = await engine.run(args);
-console.log('status', run.status);
+<span class="c">// 3. A mistake in the stylesheet: the messages are the run's.</span>
+<span class="k">const</span> sheet = files.text(<span class="s">'/work/note.dsl'</span>);
+files.write(<span class="s">'/work/note.dsl'</span>, sheet.replace(<span class="s">"'italic"</span>, <span class="s">"'slanted"</span>));
+run = <span class="k">await</span> engine.run(args);
+console.log(<span class="s">'status'</span>, run.status);
 console.log(run.stderr.trim());
 
-// 4. Another backend, the same instance: a PDF in the memory of the page.
-files.write('/work/note.dsl', sheet);
-run = await engine.run(['-t', 'pdf', '-o', 'note.pdf', '-d', 'note.dsl', 'xml.dcl', 'note.xml']);
-const pdf = files.read('/work/note.pdf');
-console.log('status', run.status, '-', new TextDecoder().decode(pdf.subarray(0, 5)));
-console.log('instances:', engine.instances);</code></pre>
+<span class="c">// 4. Another backend, the same instance: a PDF in the memory of the page.</span>
+files.write(<span class="s">'/work/note.dsl'</span>, sheet);
+run = <span class="k">await</span> engine.run([<span class="s">'-t'</span>, <span class="s">'pdf'</span>, <span class="s">'-o'</span>, <span class="s">'note.pdf'</span>, <span class="s">'-d'</span>, <span class="s">'note.dsl'</span>, <span class="s">'xml.dcl'</span>, <span class="s">'note.xml'</span>]);
+<span class="k">const</span> pdf = files.read(<span class="s">'/work/note.pdf'</span>);
+console.log(<span class="s">'status'</span>, run.status, <span class="s">'-'</span>, <span class="k">new</span> TextDecoder().decode(pdf.subarray(<span class="n">0</span>, <span class="n">5</span>)));
+console.log(<span class="s">'instances:'</span>, engine.instances);</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">node set.mjs</kbd>
 status 0 - 1 page
@@ -426,108 +426,108 @@ instances: 1</pre>
 <p class="para">The examples use a log of fourteen entries on small pages,
       <code class="filename">log.xml</code>, which begins</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;log&#62;
-  &#60;title&#62;Harbour log&#60;/title&#62;
-  &#60;entry&#62;&#60;day&#62;Monday&#60;/day&#62;
-    &#60;p&#62;The tide gauge was read at six and at noon.&#60;/p&#62;&#60;/entry&#62;
-  &#60;entry&#62;&#60;day&#62;Tuesday&#60;/day&#62;
-    &#60;p&#62;Fog until ten, then a light wind from the west.&#60;/p&#62;&#60;/entry&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">log</span>&#62;
+  &#60;<span class="t">title</span>&#62;Harbour log&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">entry</span>&#62;&#60;<span class="t">day</span>&#62;Monday&#60;/<span class="t">day</span>&#62;
+    &#60;<span class="t">p</span>&#62;The tide gauge was read at six and at noon.&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">entry</span>&#62;
+  &#60;<span class="t">entry</span>&#62;&#60;<span class="t">day</span>&#62;Tuesday&#60;/<span class="t">day</span>&#62;
+    &#60;<span class="t">p</span>&#62;Fog until ten, then a light wind from the west.&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">entry</span>&#62;</code></pre>
 <p class="para">and a stylesheet that sets it on three pages, with the title
       of the log at the foot of each. The title gets there as a string
       the stylesheet makes:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (log-title)
-  (data (select-elements (children (current-node)) "title")))
+<code class="language-dsssl">(<span class="k">define</span> (log-title)
+  (data (select-elements (children (current-node)) <span class="s">"title"</span>)))
 
-(element log
-  (make simple-page-sequence
-    page-width: 74mm
-    page-height: 105mm
-    left-margin: 10mm
-    right-margin: 10mm
-    top-margin: 10mm
-    bottom-margin: 12mm
-    font-family-name: "Helvetica"
-    font-size: 9pt
-    line-spacing: 12pt
-    left-footer: (literal (log-title))
-    right-footer: (page-number-sosofo)
+(<span class="k">element</span> log
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">74mm</span>
+    <span class="a">page-height:</span> <span class="n">105mm</span>
+    <span class="a">left-margin:</span> <span class="n">10mm</span>
+    <span class="a">right-margin:</span> <span class="n">10mm</span>
+    <span class="a">top-margin:</span> <span class="n">10mm</span>
+    <span class="a">bottom-margin:</span> <span class="n">12mm</span>
+    <span class="a">font-family-name:</span> <span class="s">"Helvetica"</span>
+    <span class="a">font-size:</span> <span class="n">9pt</span>
+    <span class="a">line-spacing:</span> <span class="n">12pt</span>
+    <span class="a">left-footer:</span> (literal (log-title))
+    <span class="a">right-footer:</span> (page-number-sosofo)
     (process-children)))</code></pre>
 <p class="para">The file <code class="filename">edit.mjs</code> sets the log and edits
       it:</p>
 <pre class="programlisting">
-<code class="language-javascript">// A session: a document that is edited, set again after every change.
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
+<code class="language-javascript"><span class="c">// A session: a document that is edited, set again after every change.</span>
+<span class="k">import</span> { readFileSync } <span class="k">from</span> <span class="s">'node:fs'</span>;
+<span class="k">import</span> { join } <span class="k">from</span> <span class="s">'node:path'</span>;
+<span class="k">import</span> { pathToFileURL } <span class="k">from</span> <span class="s">'node:url'</span>;
 
-const web = process.env.DAZZLE_WEB;
-const { MemoryFiles } = await import(pathToFileURL(join(web, 'wasi.mjs')));
-const { Session } = await import(pathToFileURL(join(web, 'engine.mjs')));
-const module = await WebAssembly.compile(readFileSync(join(web, 'engine.wasm')));
+<span class="k">const</span> web = process.env.DAZZLE_WEB;
+<span class="k">const</span> { MemoryFiles } = <span class="k">await</span> <span class="k">import</span>(pathToFileURL(join(web, <span class="s">'wasi.mjs'</span>)));
+<span class="k">const</span> { Session } = <span class="k">await</span> <span class="k">import</span>(pathToFileURL(join(web, <span class="s">'engine.mjs'</span>)));
+<span class="k">const</span> module = <span class="k">await</span> WebAssembly.compile(readFileSync(join(web, <span class="s">'engine.wasm'</span>)));
 
-const files = new MemoryFiles({
-  '/work/xml.dcl': readFileSync('xml.dcl'),
-  '/work/log.xml': readFileSync('log.xml'),
-  '/work/log.dsl': readFileSync('log.dsl'),
+<span class="k">const</span> files = <span class="k">new</span> MemoryFiles({
+  <span class="s">'/work/xml.dcl'</span>: readFileSync(<span class="s">'xml.dcl'</span>),
+  <span class="s">'/work/log.xml'</span>: readFileSync(<span class="s">'log.xml'</span>),
+  <span class="s">'/work/log.dsl'</span>: readFileSync(<span class="s">'log.dsl'</span>),
 });
-files.dirs.add('/home');
+files.dirs.add(<span class="s">'/home'</span>);
 
-const session = new Session(module, {
-  env: { HOME: '/home', DAZZLE_FONTS: '/fonts' },
-  cwd: '/work',
+<span class="k">const</span> session = <span class="k">new</span> Session(module, {
+  env: { HOME: <span class="s">'/home'</span>, DAZZLE_FONTS: <span class="s">'/fonts'</span> },
+  cwd: <span class="s">'/work'</span>,
   files,
 });
-const args = ['-t', 'canvas', '--origins', '--apart', '-o', 'pages.json',
-              '-d', 'log.dsl', 'xml.dcl', 'log.xml'];
+<span class="k">const</span> args = [<span class="s">'-t'</span>, <span class="s">'canvas'</span>, <span class="s">'--origins'</span>, <span class="s">'--apart'</span>, <span class="s">'-o'</span>, <span class="s">'pages.json'</span>,
+              <span class="s">'-d'</span>, <span class="s">'log.dsl'</span>, <span class="s">'xml.dcl'</span>, <span class="s">'log.xml'</span>];
 
-// which pages an answer says, by their numbers (the first is 0)
-const said = answer =&#62; '[' + answer.changed.map(([number]) =&#62; number).join(' ') + ']';
-// does the page of a number show a word, as the session holds it?
-const shows = (number, word) =&#62; new TextDecoder().decode(session.pages[number]).includes(`"${word}"`);
-// the document, with one text put in the place of another
-const write = (was, now) =&#62; files.write('/work/log.xml', files.text('/work/log.xml').replace(was, now));
+<span class="c">// which pages an answer says, by their numbers (the first is 0)</span>
+<span class="k">const</span> said = answer =&#62; <span class="s">'['</span> + answer.changed.map(([number]) =&#62; number).join(<span class="s">' '</span>) + <span class="s">']'</span>;
+<span class="c">// does the page of a number show a word, as the session holds it?</span>
+<span class="k">const</span> shows = (number, word) =&#62; <span class="k">new</span> TextDecoder().decode(session.pages[number]).includes(<span class="s">`"${word}"`</span>);
+<span class="c">// the document, with one text put in the place of another</span>
+<span class="k">const</span> write = (was, now) =&#62; files.write(<span class="s">'/work/log.xml'</span>, files.text(<span class="s">'/work/log.xml'</span>).replace(was, now));
 
-// 0. Nothing is kept yet: a key cannot be set from it.
-let answer = await session.type(4, 0, 1, 'x');
-console.log('a key before the first setting:', answer.status);
+<span class="c">// 0. Nothing is kept yet: a key cannot be set from it.</span>
+<span class="k">let</span> answer = <span class="k">await</span> session.<span class="k">type</span>(<span class="n">4</span>, <span class="n">0</span>, <span class="n">1</span>, <span class="s">'x'</span>);
+console.log(<span class="s">'a key before the first setting:'</span>, answer.status);
 
-// 1. The first setting says every page; the second, of the same document, none.
-answer = await session.set(args);
-console.log('set:', answer.status, '-', answer.count, 'pages, said', said(answer));
-answer = await session.set(args);
-console.log('set again: said', said(answer), '- stylesheet read', session.prepared, 'time');
+<span class="c">// 1. The first setting says every page; the second, of the same document, none.</span>
+answer = <span class="k">await</span> session.set(args);
+console.log(<span class="s">'set:'</span>, answer.status, <span class="s">'-'</span>, answer.count, <span class="s">'pages, said'</span>, said(answer));
+answer = <span class="k">await</span> session.set(args);
+console.log(<span class="s">'set again: said'</span>, said(answer), <span class="s">'- stylesheet read'</span>, session.prepared, <span class="s">'time'</span>);
 
-// 2. A key. The elements are counted from 0 as they begin: log, title,
-//    entry, day, p ... The paragraph of the first entry is element 4.
-let was = 'The tide gauge was read at six and at noon.';
-let now = 'The tide gauge was read at six and at noon, by lamp.';
+<span class="c">// 2. A key. The elements are counted from 0 as they begin: log, title,</span>
+<span class="c">//    entry, day, p ... The paragraph of the first entry is element 4.</span>
+<span class="k">let</span> was = <span class="s">'The tide gauge was read at six and at noon.'</span>;
+<span class="k">let</span> now = <span class="s">'The tide gauge was read at six and at noon, by lamp.'</span>;
 write(was, now);
-answer = await session.type(4, 0, was.length, now);
-console.log('a key in a paragraph:', answer.status, '- said', said(answer));
+answer = <span class="k">await</span> session.<span class="k">type</span>(<span class="n">4</span>, <span class="n">0</span>, was.length, now);
+console.log(<span class="s">'a key in a paragraph:'</span>, answer.status, <span class="s">'- said'</span>, said(answer));
 
-// 3. A key in the title, element 1. The stylesheet shows the title at the
-//    foot of every page as well, as a string it makes itself.
-was = 'Harbour log';
-now = 'Harbour log, week 12';
+<span class="c">// 3. A key in the title, element 1. The stylesheet shows the title at the</span>
+<span class="c">//    foot of every page as well, as a string it makes itself.</span>
+was = <span class="s">'Harbour log'</span>;
+now = <span class="s">'Harbour log, week 12'</span>;
 write(was, now);
-answer = await session.type(1, 0, was.length, now);
-console.log('a key in the title:', answer.status, '- said', said(answer));
-console.log('the foot of the second page says the week:', shows(1, 'week'));
+answer = <span class="k">await</span> session.<span class="k">type</span>(<span class="n">1</span>, <span class="n">0</span>, was.length, now);
+console.log(<span class="s">'a key in the title:'</span>, answer.status, <span class="s">'- said'</span>, said(answer));
+console.log(<span class="s">'the foot of the second page says the week:'</span>, shows(<span class="n">1</span>, <span class="s">'week'</span>));
 
-// 4. More than text: the paragraph of the second entry, element 7 in the
-//    entry that is element 5, becomes two paragraphs.
-write('Fog until ten, then', 'Fog until ten.&#60;/p&#62;\n    &#60;p&#62;Then');
-answer = await session.change(args, { parent: 5, at: 7, was: 1, now: 2 });
-console.log('a paragraph split:', answer.status, '- said', said(answer),
-            '- shift', JSON.stringify(answer.shift));
-console.log('the changes left something behind:', session.left_behind() &#62; 0);
+<span class="c">// 4. More than text: the paragraph of the second entry, element 7 in the</span>
+<span class="c">//    entry that is element 5, becomes two paragraphs.</span>
+write(<span class="s">'Fog until ten, then'</span>, <span class="s">'Fog until ten.&#60;/p&#62;\n    &#60;p&#62;Then'</span>);
+answer = <span class="k">await</span> session.change(args, { parent: <span class="n">5</span>, at: <span class="n">7</span>, was: <span class="n">1</span>, now: <span class="n">2</span> });
+console.log(<span class="s">'a paragraph split:'</span>, answer.status, <span class="s">'- said'</span>, said(answer),
+            <span class="s">'- shift'</span>, JSON.stringify(answer.shift));
+console.log(<span class="s">'the changes left something behind:'</span>, session.left_behind() &#62; <span class="n">0</span>);
 
-// 5. The whole document again: what the pages are.
-answer = await session.set(args);
-console.log('set:', answer.status, '-', answer.count, 'pages, said', said(answer));
-console.log('the foot of the second page says the week:', shows(1, 'week'));
-console.log('left behind:', session.left_behind(), '- stylesheet read', session.prepared, 'time');</code></pre>
+<span class="c">// 5. The whole document again: what the pages are.</span>
+answer = <span class="k">await</span> session.set(args);
+console.log(<span class="s">'set:'</span>, answer.status, <span class="s">'-'</span>, answer.count, <span class="s">'pages, said'</span>, said(answer));
+console.log(<span class="s">'the foot of the second page says the week:'</span>, shows(<span class="n">1</span>, <span class="s">'week'</span>));
+console.log(<span class="s">'left behind:'</span>, session.left_behind(), <span class="s">'- stylesheet read'</span>, session.prepared, <span class="s">'time'</span>);</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">node edit.mjs</kbd>
 a key before the first setting: whole
@@ -545,11 +545,11 @@ left behind: 0 - stylesheet read 1 time</pre>
 <h3 class="title"><span class="label">39.5.1. </span>The pages one by one</h3>
 <p class="para"><span id="browser-session-pages-indexterm-1" class="indexterm"></span><span id="browser-session-pages-indexterm-2" class="indexterm"></span>A session is given the page description with two options
         more than <a class="xref" href="page-description.html">Chapter 24, “The Page Description”</a> needed for looking
-        at it: <code class="option">--origins</code>, so that a page says which
+        at it: <code class="option"><span class="nb">--o</span>rigins</code>, so that a page says which
         characters of the document its text is and which rule of the
         stylesheet made each of its lines
         (<a class="xref" href="page-description.html#page-description-rules">Section 24.3.5</a>), and
-        <span id="browser-session-pages-indexterm-3" class="indexterm"></span><code class="option">--apart</code>, which writes the description as one
+        <span id="browser-session-pages-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">--a</span>part</code>, which writes the description as one
         line for what the pages share and one line for each page
         (<a class="xref" href="page-description.html#page-description-apart">Section 24.5</a>). Every method that
         sets answers with <code class="literal">head</code>, that first line;
@@ -663,7 +663,7 @@ left behind: 0 - stylesheet read 1 time</pre>
 <section id="browser-drawing" class="section">
 <h2 class="title"><span class="label">39.6. </span>Drawing the pages</h2>
 <p class="para"><span id="browser-drawing-indexterm-1" class="indexterm"></span><span id="browser-drawing-indexterm-2" class="indexterm"></span>The engine's page draws with a module of its own,
-      <code class="filename">pages.mjs</code> in <code class="filename">web/dazzle</code>,
+      <code class="filename">pages.mjs</code> in <code class="filename">web<span class="nb">/d</span>azzle</code>,
       that any page may take. It needs a browser, so it is described
       here and not run. <code class="literal">load_fonts</code> takes a
       description and a function that gives the bytes of a file, and
@@ -696,73 +696,73 @@ left behind: 0 - stylesheet read 1 time</pre>
       <code class="filename">server.mjs</code> opens a stylesheet with two
       mistakes, <code class="filename">draft.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN"&#62;
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
 
-(element note
-  (make simple-page-sequence
-    font-size: 10pt
+(<span class="k">element</span> note
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">font-size:</span> <span class="n">10pt</span>
     (process-children)))
 
-(element title
-  (make paragraf
-    font-weight: 'bold
+(<span class="k">element</span> title
+  (<span class="k">make</span> paragraf
+    <span class="a">font-weight:</span> 'bold
     (process-children)))
 
-(element p
-  (make paragraph
-    space-after: (half 12pt)
+(<span class="k">element</span> p
+  (<span class="k">make</span> paragraph
+    <span class="a">space-after:</span> (half <span class="n">12pt</span>)
     (process-children)))</code></pre>
 <pre class="programlisting">
-<code class="language-javascript">// The language server as a page keeps it: one message at a time.
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
+<code class="language-javascript"><span class="c">// The language server as a page keeps it: one message at a time.</span>
+<span class="k">import</span> { readFileSync } <span class="k">from</span> <span class="s">'node:fs'</span>;
+<span class="k">import</span> { join } <span class="k">from</span> <span class="s">'node:path'</span>;
+<span class="k">import</span> { pathToFileURL } <span class="k">from</span> <span class="s">'node:url'</span>;
 
-const web = process.env.DAZZLE_WEB;
-const { MemoryFiles } = await import(pathToFileURL(join(web, 'wasi.mjs')));
-const { Server } = await import(pathToFileURL(join(web, 'dssslls.mjs')));
-const module = await WebAssembly.compile(readFileSync(join(web, 'dssslls.wasm')));
+<span class="k">const</span> web = process.env.DAZZLE_WEB;
+<span class="k">const</span> { MemoryFiles } = <span class="k">await</span> <span class="k">import</span>(pathToFileURL(join(web, <span class="s">'wasi.mjs'</span>)));
+<span class="k">const</span> { Server } = <span class="k">await</span> <span class="k">import</span>(pathToFileURL(join(web, <span class="s">'dssslls.mjs'</span>)));
+<span class="k">const</span> module = <span class="k">await</span> WebAssembly.compile(readFileSync(join(web, <span class="s">'dssslls.wasm'</span>)));
 
-let text = readFileSync('draft.dsl', 'utf8');
-const files = new MemoryFiles({ '/work/draft.dsl': text });
-files.dirs.add('/home');
-const server = new Server(module, { files, cwd: '/work', env: { HOME: '/home' } });
-const uri = 'file:///work/draft.dsl';
+<span class="k">let</span> text = readFileSync(<span class="s">'draft.dsl'</span>, <span class="s">'utf8'</span>);
+<span class="k">const</span> files = <span class="k">new</span> MemoryFiles({ <span class="s">'/work/draft.dsl'</span>: text });
+files.dirs.add(<span class="s">'/home'</span>);
+<span class="k">const</span> server = <span class="k">new</span> Server(module, { files, cwd: <span class="s">'/work'</span>, env: { HOME: <span class="s">'/home'</span> } });
+<span class="k">const</span> uri = <span class="s">'file:///work/draft.dsl'</span>;
 
-// What the server says without being asked: the problems of a file.
+<span class="c">// What the server says without being asked: the problems of a file.</span>
 server.said = message =&#62; {
-  if (message.method !== 'textDocument/publishDiagnostics') return;
-  console.log('problems:', message.params.diagnostics.length);
-  for (const problem of message.params.diagnostics)
-    console.log(`  line ${problem.range.start.line + 1}: ${problem.message}`);
+  <span class="k">if</span> (message.method !== <span class="s">'textDocument/publishDiagnostics'</span>) <span class="k">return</span>;
+  console.log(<span class="s">'problems:'</span>, message.params.diagnostics.length);
+  <span class="k">for</span> (<span class="k">const</span> problem <span class="k">of</span> message.params.diagnostics)
+    console.log(<span class="s">`  line ${problem.range.start.line + 1}: ${problem.message}`</span>);
 };
 
-// 1. Begun for a folder, and a text opened: the page holds it, not a disk.
-const begun = await server.start('file:///work');
-console.log('commands it names:', (begun.capabilities.executeCommandProvider?.commands ?? []).length);
-await server.open(uri, text);
+<span class="c">// 1. Begun for a folder, and a text opened: the page holds it, not a disk.</span>
+<span class="k">const</span> begun = <span class="k">await</span> server.start(<span class="s">'file:///work'</span>);
+console.log(<span class="s">'commands it names:'</span>, (begun.capabilities.executeCommandProvider?.commands ?? []).length);
+<span class="k">await</span> server.open(uri, text);
 
-// 2. A question: what may stand behind "(make par"?
-const line = text.split('\n').findIndex(l =&#62; l.includes('(make paragraf'));
-const asked = await server.request('textDocument/completion', {
+<span class="c">// 2. A question: what may stand behind "(make par"?</span>
+<span class="k">const</span> line = text.split(<span class="s">'\n'</span>).findIndex(l =&#62; l.includes(<span class="s">'(make paragraf'</span>));
+<span class="k">const</span> asked = <span class="k">await</span> server.request(<span class="s">'textDocument/completion'</span>, {
   textDocument: { uri },
-  position: { line, character: '  (make par'.length },
+  position: { line, character: <span class="s">'  (make par'</span>.length },
 });
-console.log('completions:', asked.items.map(item =&#62; item.label).join(', '));
+console.log(<span class="s">'completions:'</span>, asked.items.map(item =&#62; item.label).join(<span class="s">', '</span>));
 
-// 3. The text changes: the page says so, and the server judges it again.
-text = text.replace('paragraf', 'paragraph');
-await server.change(uri, text, 2);
+<span class="c">// 3. The text changes: the page says so, and the server judges it again.</span>
+text = text.replace(<span class="s">'paragraf'</span>, <span class="s">'paragraph'</span>);
+<span class="k">await</span> server.change(uri, text, <span class="n">2</span>);
 
-// 4. The places of the rules for an element, a question of this server's own.
-const rules = await server.request('dsssl/rules', { textDocument: { uri }, name: 'p' });
-console.log('rules for p: line', rules.map(place =&#62; place.range.start.line + 1).join(', '));
+<span class="c">// 4. The places of the rules for an element, a question of this server's own.</span>
+<span class="k">const</span> rules = <span class="k">await</span> server.request(<span class="s">'dsssl/rules'</span>, { textDocument: { uri }, name: <span class="s">'p'</span> });
+console.log(<span class="s">'rules for p: line'</span>, rules.map(place =&#62; place.range.start.line + <span class="n">1</span>).join(<span class="s">', '</span>));
 
-// 5. What a process does, a page's server refuses.
-try {
-  await server.request('workspace/executeCommand', { command: 'dsssl.check', arguments: [] });
-} catch (refusal) {
-  console.log('dsssl.check:', refusal.message);
+<span class="c">// 5. What a process does, a page's server refuses.</span>
+<span class="k">try</span> {
+  <span class="k">await</span> server.request(<span class="s">'workspace/executeCommand'</span>, { command: <span class="s">'dsssl.check'</span>, arguments: [] });
+} <span class="k">catch</span> (refusal) {
+  console.log(<span class="s">'dsssl.check:'</span>, refusal.message);
 }</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">node server.mjs</kbd>
@@ -796,7 +796,7 @@ dsssl.check: this server starts no engine; its host sets the document itself</pr
           is told to it with <code class="literal">open</code> and
           <code class="literal">change</code>, as an editor tells a server; a file
           that changed in the memory is told with
-          <code class="literal">files_changed</code>.</p>
+          <code class="literal">files_<wbr>changed</code>.</p>
 </li>
 <li class="listitem"><p class="para">A page has no engine to start. The server names no command
           among what it can do, as the first line of the output says,
@@ -811,8 +811,8 @@ dsssl.check: this server starts no engine; its host sets the document itself</pr
 </li>
 </ul>
 </div>
-<p class="para">Besides <code class="literal">dsssl/rules</code>, which the example
-      asks, the server answers <code class="literal">dsssl/files</code> with the
+<p class="para">Besides <code class="literal">dsssl/<wbr>rules</code>, which the example
+      asks, the server answers <code class="literal">dsssl/<wbr>files</code> with the
       files of the specification a file belongs to, the main file first.
       Should the module end by a fault, the next message makes a new
       instance, and <code class="literal">Server</code> tells it first what the
@@ -841,7 +841,7 @@ dsssl.check: this server starts no engine; its host sets the document itself</pr
 </li>
 <li class="listitem"><p class="para">The memory of an instance grows and does not shrink. An
           <code class="literal">Engine</code> made with
-          <code class="literal">recycle_above</code>, a number of bytes, drops an
+          <code class="literal">recycle_<wbr>above</code>, a number of bytes, drops an
           instance that has grown past it after its run, so that one
           large document does not stay with the page.</p>
 </li>
@@ -856,7 +856,7 @@ dsssl.check: this server starts no engine; its host sets the document itself</pr
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="language-server.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 38. Writing Stylesheets in an Editor</span></a><a rel="next" class="next" href="appendix-procedures.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Appendix A. The Procedures of the Expression Language</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="language-server.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 38. Writing Stylesheets in an Editor</span></a><a rel="next" class="next" href="appendix-procedures.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Appendix A. The Procedures of the Expression Language</span></a></nav>
 </footer>
 </body>
 </html>

@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-setup.html">Part III. Setting Up a Document Type</a></li><li><span aria-current="page">Chapter 19. Hints: Tips, Roles and Icons</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="setup.html" title="Chapter 18. What the Editor Needs to Know"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-setup.html" title="Part III. Setting Up a Document Type"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="handles.html" title="Chapter 20. Handles"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="setup.html" title="Chapter 18. What the Editor Needs to Know"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-setup.html" title="Part III. Setting Up a Document Type"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="handles.html" title="Chapter 20. Handles"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="hints" class="chapter">
@@ -65,8 +65,8 @@
 <p class="para"><span id="hints-first-indexterm-1" class="indexterm"></span>Add two lines to <code class="filename">memo.dtd</code>, anywhere among
       its declarations:</p>
 <pre class="programlisting">
-<code>&#60;?ed-version 1?&#62;
-&#60;?ed element="note" tip="Something beside the matter; with type warning: what must not be missed"?&#62;</code></pre>
+<code class="language-xml"><span class="d">&#60;?ed-version</span> <span class="n">1</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"note"</span> <span class="a">tip</span>=<span class="s">"Something beside the matter; with type warning: what must not be missed"</span>?&#62;</code></pre>
 <p class="para">The first says which version of the vocabulary the hints are
       written in. The second is a hint: about the element
       <code class="code">note</code>, and what it gives is a <dfn class="firstterm">tip</dfn>.
@@ -96,8 +96,8 @@ Something beside the matter; with type warning: what must not be missed</pre>
       before the general tip wherever the element is shown in that
       parent:</p>
 <pre class="programlisting">
-<code>&#60;?ed element="item" role="list-item" tip="An item of a list; it holds paragraphs, not text"?&#62;
-&#60;?ed element="item" context="ol" tip="A step: the order matters"?&#62;</code></pre>
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"item"</span> <span class="a">role</span>=<span class="s">"list-item"</span> <span class="a">tip</span>=<span class="s">"An item of a list; it holds paragraphs, not text"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"item"</span> <span class="a">context</span>=<span class="s">"ol"</span> <span class="a">tip</span>=<span class="s">"A step: the order matters"</span>?&#62;</code></pre>
 <p class="para">An <code class="code">item</code> offered in an <code class="code">ol</code> now says
       <span class="quote">“A step: the order matters”</span>; in a <code class="code">ul</code>, and
       anywhere the parent is not known, it says the first line.</p>
@@ -105,9 +105,9 @@ Something beside the matter; with type warning: what must not be missed</pre>
       that takes one of a fixed set. These are written with
       <code class="code">attlist</code> in place of <code class="code">element</code>:</p>
 <pre class="programlisting">
-<code>&#60;?ed attlist="note" attr="type" tip="How much the note matters"?&#62;
-&#60;?ed attlist="note" attr="type" value="remark" tip="May be passed over"?&#62;
-&#60;?ed attlist="note" attr="type" value="warning" tip="Must not be missed"?&#62;</code></pre>
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">attlist</span>=<span class="s">"note"</span> <span class="a">attr</span>=<span class="s">"type"</span> <span class="a">tip</span>=<span class="s">"How much the note matters"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">attlist</span>=<span class="s">"note"</span> <span class="a">attr</span>=<span class="s">"type"</span> <span class="a">value</span>=<span class="s">"remark"</span> <span class="a">tip</span>=<span class="s">"May be passed over"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">attlist</span>=<span class="s">"note"</span> <span class="a">attr</span>=<span class="s">"type"</span> <span class="a">value</span>=<span class="s">"warning"</span> <span class="a">tip</span>=<span class="s">"Must not be missed"</span>?&#62;</code></pre>
 <p class="para">The card of a note shows the first line when the pointer rests
       on the name <code class="code">type</code>, and the list of values reads
       <samp class="computeroutput">remark — May be passed over</samp> and
@@ -120,9 +120,9 @@ Something beside the matter; with type warning: what must not be missed</pre>
       every keyboard, calls bold, or a list, or a heading. The memo has
       three such elements in a line of text:</p>
 <pre class="programlisting">
-<code>&#60;?ed element="em" role="italic" tip="Stress in a sentence"?&#62;
-&#60;?ed element="em" attr="kind" value="strong" role="bold" tip="Set heavy: what must not be missed"?&#62;
-&#60;?ed element="code" role="code" tip="A command, a name of a file"?&#62;</code></pre>
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"em"</span> <span class="a">role</span>=<span class="s">"italic"</span> <span class="a">tip</span>=<span class="s">"Stress in a sentence"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"em"</span> <span class="a">attr</span>=<span class="s">"kind"</span> <span class="a">value</span>=<span class="s">"strong"</span> <span class="a">role</span>=<span class="s">"bold"</span> <span class="a">tip</span>=<span class="s">"Set heavy: what must not be missed"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"code"</span> <span class="a">role</span>=<span class="s">"code"</span> <span class="a">tip</span>=<span class="s">"A command, a name of a file"</span>?&#62;</code></pre>
 <p class="para">The first and the third tell a role by the element alone. The
       second tells it by a value of an attribute: an <code class="code">em</code> is
       bold where its <code class="code">kind</code> is <code class="literal">strong</code>, and
@@ -133,7 +133,7 @@ Something beside the matter; with type warning: what must not be missed</pre>
 <li class="listitem"><p class="para"><span id="hints-roles-inline-indexterm-2" class="indexterm"></span><kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">I</kbd> and
           <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">B</kbd> work. Over the word
           <span class="quote">“Friday”</span>, which is italic in the memo, bold makes
-          <code class="literal">&#60;em&#62;&#60;em kind="strong"&#62;Friday&#60;/em&#62;&#60;/em&#62;</code>:
+          <code class="literal">&#60;em&#62;&#60;em kind="strong"&#62;Friday&#60;<span class="nb">/e</span>m&#62;&#60;<span class="nb">/e</span>m&#62;</code>:
           the two marks are one element here, so they nest, the one
           without the attribute outside, and each can be switched off by
           itself.</p>
@@ -166,13 +166,13 @@ Something beside the matter; with type warning: what must not be missed</pre>
 <p class="para"><span id="hints-roles-block-indexterm-1" class="indexterm"></span>The roles of paragraphs and what is around them are what the
       keys of structure hang on.</p>
 <pre class="programlisting">
-<code>&#60;?ed element="p" role="paragraph"?&#62;
-&#60;?ed element="ul" role="list-unordered" tip="A list whose items have no order"?&#62;
-&#60;?ed element="ol" role="list-ordered" tip="Steps, one after the other"?&#62;
-&#60;?ed element="subject" role="heading" level="1" tip="What the memo is about"?&#62;
-&#60;?ed element="title" context="section" role="heading" level="depth"?&#62;
-&#60;?ed element="pre" role="codeblock" tip="What a terminal shows, its lines kept"?&#62;
-&#60;?ed element="item" role="list-item" tip="An item of a list; it holds paragraphs, not text"?&#62;</code></pre>
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"p"</span> <span class="a">role</span>=<span class="s">"paragraph"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"ul"</span> <span class="a">role</span>=<span class="s">"list-unordered"</span> <span class="a">tip</span>=<span class="s">"A list whose items have no order"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"ol"</span> <span class="a">role</span>=<span class="s">"list-ordered"</span> <span class="a">tip</span>=<span class="s">"Steps, one after the other"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"subject"</span> <span class="a">role</span>=<span class="s">"heading"</span> <span class="a">level</span>=<span class="s">"1"</span> <span class="a">tip</span>=<span class="s">"What the memo is about"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"title"</span> <span class="a">context</span>=<span class="s">"section"</span> <span class="a">role</span>=<span class="s">"heading"</span> <span class="a">level</span>=<span class="s">"depth"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"pre"</span> <span class="a">role</span>=<span class="s">"codeblock"</span> <span class="a">tip</span>=<span class="s">"What a terminal shows, its lines kept"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"item"</span> <span class="a">role</span>=<span class="s">"list-item"</span> <span class="a">tip</span>=<span class="s">"An item of a list; it holds paragraphs, not text"</span>?&#62;</code></pre>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
@@ -189,7 +189,7 @@ Something beside the matter; with type warning: what must not be missed</pre>
             <span class="quote">“Close what you have open …”</span> with the numbered
             list switched on is</p>
 <pre class="programlisting">
-<code>&#60;ol&#62;&#60;item&#62;&#60;p&#62;Close what you have open and run &#60;code&#62;sync&#60;/code&#62; once.&#60;/p&#62;&#60;/item&#62;&#60;/ol&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">ol</span>&#62;&#60;<span class="t">item</span>&#62;&#60;<span class="t">p</span>&#62;Close what you have open and run &#60;<span class="t">code</span>&#62;sync&#60;/<span class="t">code</span>&#62; once.&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">item</span>&#62;&#60;/<span class="t">ol</span>&#62;</code></pre>
 <p class="para">Notice that no hint says whether an item
             <em class="emphasis">is</em> a paragraph or <em class="emphasis">holds</em>
             paragraphs. The editor reads that from the declaration of
@@ -209,7 +209,7 @@ Something beside the matter; with type warning: what must not be missed</pre>
             move a section deeper and less deep, and it knows what
             <kbd class="keycap">Enter</kbd> does in a heading: with the caret
             behind <span class="quote">“Before the”</span> the heading becomes
-            <code class="literal">&#60;title&#62;Before the&#60;/title&#62;&#60;p&#62; move&#60;/p&#62;</code>.</p>
+            <code class="literal">&#60;title&#62;Before the&#60;<span class="nb">/t</span>itle&#62;&#60;p&#62; move&#60;<span class="nb">/p</span>&#62;</code>.</p>
 <p class="para">The <code class="code">subject</code> is a heading without a context:
             no section, but a heading of the first level for a program
             that reads the screen to its user.</p>
@@ -231,36 +231,36 @@ Something beside the matter; with type warning: what must not be missed</pre>
 <h2 class="title"><span class="label">19.5. </span>What the Editor Made of Them</h2>
 <p class="para">All seventeen lines together:</p>
 <pre class="programlisting">
-<code>&#60;?ed-version 1?&#62;
-&#60;?ed element="note" tip="Something beside the matter; with type warning: what must not be missed"?&#62;
-&#60;?ed element="title" tip="The heading of a section"?&#62;
-&#60;?ed element="pre" role="codeblock" tip="What a terminal shows, its lines kept"?&#62;
-&#60;?ed element="item" role="list-item" tip="An item of a list; it holds paragraphs, not text"?&#62;
-&#60;?ed element="item" context="ol" tip="A step: the order matters"?&#62;
-&#60;?ed attlist="note" attr="type" tip="How much the note matters"?&#62;
-&#60;?ed attlist="note" attr="type" value="remark" tip="May be passed over"?&#62;
-&#60;?ed attlist="note" attr="type" value="warning" tip="Must not be missed"?&#62;
-&#60;?ed element="em" role="italic" tip="Stress in a sentence"?&#62;
-&#60;?ed element="em" attr="kind" value="strong" role="bold" tip="Set heavy: what must not be missed"?&#62;
-&#60;?ed element="code" role="code" tip="A command, a name of a file"?&#62;
-&#60;?ed element="p" role="paragraph"?&#62;
-&#60;?ed element="ul" role="list-unordered" tip="A list whose items have no order"?&#62;
-&#60;?ed element="ol" role="list-ordered" tip="Steps, one after the other"?&#62;
-&#60;?ed element="subject" role="heading" level="1" tip="What the memo is about"?&#62;
-&#60;?ed element="title" context="section" role="heading" level="depth"?&#62;</code></pre>
+<code class="language-xml"><span class="d">&#60;?ed-version</span> <span class="n">1</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"note"</span> <span class="a">tip</span>=<span class="s">"Something beside the matter; with type warning: what must not be missed"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"title"</span> <span class="a">tip</span>=<span class="s">"The heading of a section"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"pre"</span> <span class="a">role</span>=<span class="s">"codeblock"</span> <span class="a">tip</span>=<span class="s">"What a terminal shows, its lines kept"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"item"</span> <span class="a">role</span>=<span class="s">"list-item"</span> <span class="a">tip</span>=<span class="s">"An item of a list; it holds paragraphs, not text"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"item"</span> <span class="a">context</span>=<span class="s">"ol"</span> <span class="a">tip</span>=<span class="s">"A step: the order matters"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">attlist</span>=<span class="s">"note"</span> <span class="a">attr</span>=<span class="s">"type"</span> <span class="a">tip</span>=<span class="s">"How much the note matters"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">attlist</span>=<span class="s">"note"</span> <span class="a">attr</span>=<span class="s">"type"</span> <span class="a">value</span>=<span class="s">"remark"</span> <span class="a">tip</span>=<span class="s">"May be passed over"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">attlist</span>=<span class="s">"note"</span> <span class="a">attr</span>=<span class="s">"type"</span> <span class="a">value</span>=<span class="s">"warning"</span> <span class="a">tip</span>=<span class="s">"Must not be missed"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"em"</span> <span class="a">role</span>=<span class="s">"italic"</span> <span class="a">tip</span>=<span class="s">"Stress in a sentence"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"em"</span> <span class="a">attr</span>=<span class="s">"kind"</span> <span class="a">value</span>=<span class="s">"strong"</span> <span class="a">role</span>=<span class="s">"bold"</span> <span class="a">tip</span>=<span class="s">"Set heavy: what must not be missed"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"code"</span> <span class="a">role</span>=<span class="s">"code"</span> <span class="a">tip</span>=<span class="s">"A command, a name of a file"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"p"</span> <span class="a">role</span>=<span class="s">"paragraph"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"ul"</span> <span class="a">role</span>=<span class="s">"list-unordered"</span> <span class="a">tip</span>=<span class="s">"A list whose items have no order"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"ol"</span> <span class="a">role</span>=<span class="s">"list-ordered"</span> <span class="a">tip</span>=<span class="s">"Steps, one after the other"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"subject"</span> <span class="a">role</span>=<span class="s">"heading"</span> <span class="a">level</span>=<span class="s">"1"</span> <span class="a">tip</span>=<span class="s">"What the memo is about"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"title"</span> <span class="a">context</span>=<span class="s">"section"</span> <span class="a">role</span>=<span class="s">"heading"</span> <span class="a">level</span>=<span class="s">"depth"</span>?&#62;</code></pre>
 <p class="para"><span id="hints-made-indexterm-1" class="indexterm"></span>Read with the memo's DTD they give no error, no warning, and
       nothing that is left over, and the handles they make are (written
       here as JSON, a line an entry)</p>
 <pre class="programlisting">
-<code>"marks": { "bold": { "element": "em", "attribute": "kind", "values": ["strong"] },
-           "italic": "em", "code": "code" },
-"paragraph": "p",
-"verbatim": ["pre"],
-"lists": { "bullets": { "list": "ul", "item": "item", "holds": true },
-           "numbers": { "list": "ol", "item": "item", "holds": true } },
-"sections": { "title": "title", "levels": ["section"] },
-"enter": { "title": "p" },
-"roles": { "subject": { "heading": 1 }, "title": { "heading": 2 } }</code></pre>
+<code class="language-json"><span class="s">"marks"</span>: { <span class="s">"bold"</span>: { <span class="s">"element"</span>: <span class="s">"em"</span>, <span class="s">"attribute"</span>: <span class="s">"kind"</span>, <span class="s">"values"</span>: [<span class="s">"strong"</span>] },
+           <span class="s">"italic"</span>: <span class="s">"em"</span>, <span class="s">"code"</span>: <span class="s">"code"</span> },
+<span class="s">"paragraph"</span>: <span class="s">"p"</span>,
+<span class="s">"verbatim"</span>: [<span class="s">"pre"</span>],
+<span class="s">"lists"</span>: { <span class="s">"bullets"</span>: { <span class="s">"list"</span>: <span class="s">"ul"</span>, <span class="s">"item"</span>: <span class="s">"item"</span>, <span class="s">"holds"</span>: <span class="n">true</span> },
+           <span class="s">"numbers"</span>: { <span class="s">"list"</span>: <span class="s">"ol"</span>, <span class="s">"item"</span>: <span class="s">"item"</span>, <span class="s">"holds"</span>: <span class="n">true</span> } },
+<span class="s">"sections"</span>: { <span class="s">"title"</span>: <span class="s">"title"</span>, <span class="s">"levels"</span>: [<span class="s">"section"</span>] },
+<span class="s">"enter"</span>: { <span class="s">"title"</span>: <span class="s">"p"</span> },
+<span class="s">"roles"</span>: { <span class="s">"subject"</span>: { <span class="s">"heading"</span>: <span class="n">1</span> }, <span class="s">"title"</span>: { <span class="s">"heading"</span>: <span class="n">2</span> } }</code></pre>
 <p class="para">These are exactly the entries of a handles file, which the next
       chapter explains one by one. For most document types the hints are
       all the setup there is.</p>
@@ -364,88 +364,88 @@ Enter at the end of the second item: 3 bullets on the page, the caret behind
       text. The vocabulary has a role for each. The example is a
       document type for handbooks:</p>
 <pre class="programlisting">
-<code>&#60;!ELEMENT handbook (front, keywords?, chapter+)&#62;
-&#60;!ELEMENT front (title, subtitle?, author*)&#62;
-&#60;!ELEMENT subtitle (#PCDATA)&#62;
-&#60;!ELEMENT author (#PCDATA)&#62;
-&#60;!ELEMENT keywords (keyword+)&#62;
-&#60;!ELEMENT keyword (#PCDATA)&#62;
-&#60;!ELEMENT chapter (title, (p|ul|ol|terms|note|warning|table)*, section*)&#62;
-&#60;!ATTLIST chapter id ID #IMPLIED&#62;
-&#60;!ELEMENT section (title, (p|ul|ol|terms|note|warning|table)*, section*)&#62;
-&#60;!ATTLIST section id ID #IMPLIED&#62;
-&#60;!ELEMENT title (#PCDATA|em|code|fn)*&#62;
-&#60;!ELEMENT p (#PCDATA|em|code|fn|see|ix)*&#62;
-&#60;!ELEMENT em (#PCDATA)&#62;
-&#60;!ELEMENT code (#PCDATA)&#62;
-&#60;!ELEMENT fn (p+)&#62;
-&#60;!ELEMENT ix (#PCDATA)&#62;
-&#60;!ELEMENT see EMPTY&#62;
-&#60;!ATTLIST see to IDREF #REQUIRED&#62;
-&#60;!ELEMENT ul (item+)&#62;
-&#60;!ELEMENT ol (item+)&#62;
-&#60;!ELEMENT item (p|ul|ol)+&#62;
-&#60;!ELEMENT terms (entry+)&#62;
-&#60;!ELEMENT entry (term+, def)&#62;
-&#60;!ELEMENT term (#PCDATA|em|code)*&#62;
-&#60;!ELEMENT def (p+)&#62;
-&#60;!ELEMENT note (caption?, p+)&#62;
-&#60;!ELEMENT warning (p+)&#62;
-&#60;!ELEMENT table (caption?, grid)&#62;
-&#60;!ATTLIST table id ID #IMPLIED&#62;
-&#60;!ELEMENT grid (col*, head?, body, foot?)&#62;
-&#60;!ATTLIST grid cols CDATA #REQUIRED&#62;
-&#60;!ELEMENT col EMPTY&#62;
-&#60;!ATTLIST col name NMTOKEN #IMPLIED
-              width CDATA #IMPLIED
-              align (left|center|right|justify) #IMPLIED&#62;
-&#60;!ELEMENT head (row+)&#62;
-&#60;!ELEMENT body (row+)&#62;
-&#60;!ELEMENT foot (row+)&#62;
-&#60;!ELEMENT row (cell+)&#62;
-&#60;!ELEMENT cell (#PCDATA|em|code)*&#62;
-&#60;!ATTLIST cell align (left|center|right|justify) #IMPLIED&#62;
-&#60;!ELEMENT caption (#PCDATA|em)*&#62;
-&#60;!ENTITY % ed SYSTEM "handbook.ed"&#62; %ed;</code></pre>
+<code class="language-dtd"><span class="d">&#60;!ELEMENT</span> handbook (front, keywords?, chapter+)&#62;
+<span class="d">&#60;!ELEMENT</span> front (title, subtitle?, author*)&#62;
+<span class="d">&#60;!ELEMENT</span> subtitle (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> author (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> keywords (keyword+)&#62;
+<span class="d">&#60;!ELEMENT</span> keyword (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> chapter (title, (p|ul|ol|terms|note|warning|table)*, section*)&#62;
+<span class="d">&#60;!ATTLIST</span> chapter id ID <span class="k">#IMPLIED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> section (title, (p|ul|ol|terms|note|warning|table)*, section*)&#62;
+<span class="d">&#60;!ATTLIST</span> section id ID <span class="k">#IMPLIED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> title (<span class="k">#PCDATA|em|code|fn)*</span>&#62;
+<span class="d">&#60;!ELEMENT</span> p (<span class="k">#PCDATA|em|code|fn|see|ix)*</span>&#62;
+<span class="d">&#60;!ELEMENT</span> em (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> code (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> fn (p+)&#62;
+<span class="d">&#60;!ELEMENT</span> ix (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> see EMPTY&#62;
+<span class="d">&#60;!ATTLIST</span> see to IDREF <span class="k">#REQUIRED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> ul (item+)&#62;
+<span class="d">&#60;!ELEMENT</span> ol (item+)&#62;
+<span class="d">&#60;!ELEMENT</span> item (p|ul|ol)+&#62;
+<span class="d">&#60;!ELEMENT</span> terms (entry+)&#62;
+<span class="d">&#60;!ELEMENT</span> entry (term+, def)&#62;
+<span class="d">&#60;!ELEMENT</span> term (<span class="k">#PCDATA|em|code)*</span>&#62;
+<span class="d">&#60;!ELEMENT</span> def (p+)&#62;
+<span class="d">&#60;!ELEMENT</span> note (caption?, p+)&#62;
+<span class="d">&#60;!ELEMENT</span> warning (p+)&#62;
+<span class="d">&#60;!ELEMENT</span> table (caption?, grid)&#62;
+<span class="d">&#60;!ATTLIST</span> table id ID <span class="k">#IMPLIED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> grid (col*, head?, body, foot?)&#62;
+<span class="d">&#60;!ATTLIST</span> grid cols CDATA <span class="k">#REQUIRED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> col EMPTY&#62;
+<span class="d">&#60;!ATTLIST</span> col name NMTOKEN <span class="k">#IMPLIED</span>
+              width CDATA <span class="k">#IMPLIED</span>
+              align (left|center|right|justify) <span class="k">#IMPLIED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> head (row+)&#62;
+<span class="d">&#60;!ELEMENT</span> body (row+)&#62;
+<span class="d">&#60;!ELEMENT</span> foot (row+)&#62;
+<span class="d">&#60;!ELEMENT</span> row (cell+)&#62;
+<span class="d">&#60;!ELEMENT</span> cell (<span class="k">#PCDATA|em|code)*</span>&#62;
+<span class="d">&#60;!ATTLIST</span> cell align (left|center|right|justify) <span class="k">#IMPLIED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> caption (<span class="k">#PCDATA|em)*</span>&#62;
+<span class="d">&#60;!ENTITY</span> % ed SYSTEM <span class="s">"handbook.ed"</span>&#62; <span class="e">%ed;</span></code></pre>
 <p class="para">Its last line takes the hints in from a file (<a class="xref" href="hints.html#hints-file">Section 19.9</a>). A handbook begins like this:</p>
 <pre class="programlisting">
-<code>&#60;handbook&#62;
-  &#60;front&#62;
-    &#60;title&#62;The Archive&#60;fn&#62;&#60;p&#62;Second edition.&#60;/p&#62;&#60;/fn&#62;&#60;/title&#62;
-    &#60;subtitle&#62;How it is kept and how it is used&#60;/subtitle&#62;
-    &#60;author&#62;The keepers&#60;/author&#62;
-  &#60;/front&#62;
-  &#60;keywords&#62;
-    &#60;keyword&#62;archive&#60;/keyword&#62;
-    &#60;keyword&#62;upkeep&#60;/keyword&#62;
-  &#60;/keywords&#62;
-  &#60;chapter id="keeping"&#62;
-    &#60;title&#62;Keeping&#60;/title&#62;
-    &#60;p&#62;The archive&#60;ix&#62;store&#60;/ix&#62; is copied every night&#60;fn&#62;&#60;p&#62;On Sundays
-      twice.&#60;/p&#62;&#60;p&#62;The second copy leaves the house.&#60;/p&#62;&#60;/fn&#62;, and
-      &#60;see to="shelves"/&#62; says where a text lies.&#60;/p&#62;
-    &#60;note&#62;
-      &#60;p&#62;Nothing is ever taken away.&#60;/p&#62;
-    &#60;/note&#62;
-    &#60;warning&#62;
-      &#60;p&#62;Do not move a box that is open.&#60;/p&#62;
-    &#60;/warning&#62;
-    &#60;note&#62;
-      &#60;caption&#62;About Sundays&#60;/caption&#62;
-      &#60;p&#62;The shelves are not counted then.&#60;/p&#62;
-    &#60;/note&#62;
-    &#60;section id="shelves"&#62;
-      &#60;title&#62;The shelves&#60;/title&#62;
-      &#60;p&#62;A shelf holds boxes, and &#60;see to="sizes"/&#62; says how many.&#60;/p&#62;
-      &#60;table id="sizes"&#62;
-        &#60;caption&#62;What a shelf holds&#60;/caption&#62;
-        &#60;grid cols="3"&#62;
-          &#60;col name="shelf" width="25mm"/&#62;
-          &#60;col name="boxes" width="1*" align="right"/&#62;
-          &#60;col name="what" width="3*"/&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">handbook</span>&#62;
+  &#60;<span class="t">front</span>&#62;
+    &#60;<span class="t">title</span>&#62;The Archive&#60;<span class="t">fn</span>&#62;&#60;<span class="t">p</span>&#62;Second edition.&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">fn</span>&#62;&#60;/<span class="t">title</span>&#62;
+    &#60;<span class="t">subtitle</span>&#62;How it is kept and how it is used&#60;/<span class="t">subtitle</span>&#62;
+    &#60;<span class="t">author</span>&#62;The keepers&#60;/<span class="t">author</span>&#62;
+  &#60;/<span class="t">front</span>&#62;
+  &#60;<span class="t">keywords</span>&#62;
+    &#60;<span class="t">keyword</span>&#62;archive&#60;/<span class="t">keyword</span>&#62;
+    &#60;<span class="t">keyword</span>&#62;upkeep&#60;/<span class="t">keyword</span>&#62;
+  &#60;/<span class="t">keywords</span>&#62;
+  &#60;<span class="t">chapter</span> <span class="a">id</span>=<span class="s">"keeping"</span>&#62;
+    &#60;<span class="t">title</span>&#62;Keeping&#60;/<span class="t">title</span>&#62;
+    &#60;<span class="t">p</span>&#62;The archive&#60;<span class="t">ix</span>&#62;store&#60;/<span class="t">ix</span>&#62; is copied every night&#60;<span class="t">fn</span>&#62;&#60;<span class="t">p</span>&#62;On Sundays
+      twice.&#60;/<span class="t">p</span>&#62;&#60;<span class="t">p</span>&#62;The second copy leaves the house.&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">fn</span>&#62;, and
+      &#60;<span class="t">see</span> <span class="a">to</span>=<span class="s">"shelves"</span>/&#62; says where a text lies.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">note</span>&#62;
+      &#60;<span class="t">p</span>&#62;Nothing is ever taken away.&#60;/<span class="t">p</span>&#62;
+    &#60;/<span class="t">note</span>&#62;
+    &#60;<span class="t">warning</span>&#62;
+      &#60;<span class="t">p</span>&#62;Do not move a box that is open.&#60;/<span class="t">p</span>&#62;
+    &#60;/<span class="t">warning</span>&#62;
+    &#60;<span class="t">note</span>&#62;
+      &#60;<span class="t">caption</span>&#62;About Sundays&#60;/<span class="t">caption</span>&#62;
+      &#60;<span class="t">p</span>&#62;The shelves are not counted then.&#60;/<span class="t">p</span>&#62;
+    &#60;/<span class="t">note</span>&#62;
+    &#60;<span class="t">section</span> <span class="a">id</span>=<span class="s">"shelves"</span>&#62;
+      &#60;<span class="t">title</span>&#62;The shelves&#60;/<span class="t">title</span>&#62;
+      &#60;<span class="t">p</span>&#62;A shelf holds boxes, and &#60;<span class="t">see</span> <span class="a">to</span>=<span class="s">"sizes"</span>/&#62; says how many.&#60;/<span class="t">p</span>&#62;
+      &#60;<span class="t">table</span> <span class="a">id</span>=<span class="s">"sizes"</span>&#62;
+        &#60;<span class="t">caption</span>&#62;What a shelf holds&#60;/<span class="t">caption</span>&#62;
+        &#60;<span class="t">grid</span> <span class="a">cols</span>=<span class="s">"3"</span>&#62;
+          &#60;<span class="t">col</span> <span class="a">name</span>=<span class="s">"shelf"</span> <span class="a">width</span>=<span class="s">"25mm"</span>/&#62;
+          &#60;<span class="t">col</span> <span class="a">name</span>=<span class="s">"boxes"</span> <span class="a">width</span>=<span class="s">"1*"</span> <span class="a">align</span>=<span class="s">"right"</span>/&#62;
+          &#60;<span class="t">col</span> <span class="a">name</span>=<span class="s">"what"</span> <span class="a">width</span>=<span class="s">"3*"</span>/&#62;</code></pre>
 <p class="para">It goes on with the head, two rows and the foot of the table,
       a list of two terms, and a second chapter of two sections. The
-      directory <code class="filename">book/examples/17-hints/handbook</code>
+      directory <code class="filename">book<span class="nb">/e</span>xamples/<wbr>17-<wbr>hints/<wbr>handbook</code>
       holds the document type, the hints and this document, and no
       stylesheet: the pages spoken of below are set with the stylesheet
       that is made from the document type.</p>
@@ -453,14 +453,14 @@ Enter at the end of the second item: 3 bullets on the page, the caret behind
       marks, the two lists with their item, and the heading of a
       section.</p>
 <pre class="programlisting">
-<code>&#60;?ed-version 1?&#62;
-&#60;?ed element="p" role="paragraph"?&#62;
-&#60;?ed element="em" role="italic"?&#62;
-&#60;?ed element="code" role="code"?&#62;
-&#60;?ed element="ul" role="list-unordered"?&#62;
-&#60;?ed element="ol" role="list-ordered"?&#62;
-&#60;?ed element="item" role="list-item"?&#62;
-&#60;?ed element="title" context="section" role="heading" level="depth"?&#62;</code></pre>
+<code class="language-xml"><span class="d">&#60;?ed-version</span> <span class="n">1</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"p"</span> <span class="a">role</span>=<span class="s">"paragraph"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"em"</span> <span class="a">role</span>=<span class="s">"italic"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"code"</span> <span class="a">role</span>=<span class="s">"code"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"ul"</span> <span class="a">role</span>=<span class="s">"list-unordered"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"ol"</span> <span class="a">role</span>=<span class="s">"list-ordered"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"item"</span> <span class="a">role</span>=<span class="s">"list-item"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"title"</span> <span class="a">context</span>=<span class="s">"section"</span> <span class="a">role</span>=<span class="s">"heading"</span> <span class="a">level</span>=<span class="s">"depth"</span>?&#62;</code></pre>
 <p class="para">Nothing in them says what a <code class="code">chapter</code> is. To the
       editor a chapter is no section: its section commands make and
       move the element the heading is hinted in. And the stylesheet
@@ -468,8 +468,8 @@ Enter at the end of the second item: 3 bullets on the page, the caret behind
 <section id="hints-handbook-line" class="section">
 <h3 class="title"><span class="label">19.7.1. </span>In a Line: A Footnote and a Reference</h3>
 <pre class="programlisting">
-<code>&#60;?ed element="fn" role="footnote" tip="A remark at the foot of the page"?&#62;
-&#60;?ed element="see" role="reference" tip="Names a chapter, a section or a table"?&#62;</code></pre>
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"fn"</span> <span class="a">role</span>=<span class="s">"footnote"</span> <span class="a">tip</span>=<span class="s">"A remark at the foot of the page"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"see"</span> <span class="a">role</span>=<span class="s">"reference"</span> <span class="a">tip</span>=<span class="s">"Names a chapter, a section or a table"</span>?&#62;</code></pre>
 <p class="para"><span id="hints-handbook-line-indexterm-1" class="indexterm"></span><span id="hints-handbook-line-indexterm-2" class="indexterm"></span>A <code class="literal">footnote</code> stands in a line and holds
         what is set at the foot of the page. The role makes no handle,
         because the editor needs no key for a footnote: it is taken from
@@ -505,7 +505,7 @@ the page: "Run archive find with the name.What a shelf holds"</pre>
 <section id="hints-handbook-caption" class="section">
 <h3 class="title"><span class="label">19.7.2. </span>The Title of What Is No Section</h3>
 <pre class="programlisting">
-<code>&#60;?ed element="caption" role="caption" tip="The title of a table or of a remark"?&#62;</code></pre>
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"caption"</span> <span class="a">role</span>=<span class="s">"caption"</span> <span class="a">tip</span>=<span class="s">"The title of a table or of a remark"</span>?&#62;</code></pre>
 <p class="para"><span id="hints-handbook-caption-indexterm-1" class="indexterm"></span>A <code class="literal">caption</code> is the title of a table, of a
         remark, of a figure, of a list: of whatever is no section. The
         editor takes such an element as a paragraph whatever the pages
@@ -519,9 +519,9 @@ Enter in the title of a remark: true &#60;note&#62;&#60;caption&#62;About&#60;/c
 <section id="hints-handbook-terms" class="section">
 <h3 class="title"><span class="label">19.7.3. </span>Terms</h3>
 <pre class="programlisting">
-<code>&#60;?ed element="terms" role="list-terms" tip="Words, each with what it means"?&#62;
-&#60;?ed element="term" role="term"?&#62;
-&#60;?ed element="def" role="definition"?&#62;</code></pre>
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"terms"</span> <span class="a">role</span>=<span class="s">"list-terms"</span> <span class="a">tip</span>=<span class="s">"Words, each with what it means"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"term"</span> <span class="a">role</span>=<span class="s">"term"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"def"</span> <span class="a">role</span>=<span class="s">"definition"</span>?&#62;</code></pre>
 <p class="para"><span id="hints-handbook-terms-indexterm-1" class="indexterm"></span><span id="hints-handbook-terms-indexterm-2" class="indexterm"></span><span id="hints-handbook-terms-indexterm-3" class="indexterm"></span><span id="hints-handbook-terms-indexterm-4" class="indexterm"></span>Three roles make a list of terms: the list, a term, and what
         is said of a term. The element around a term and its definition,
         the handbook's <code class="code">entry</code>, gets no hint. The editor finds
@@ -544,8 +544,8 @@ typed: true &#60;def&#62;&#60;p&#62;The command.&#60;/p&#62;&#60;/def&#62;</pre>
 <section id="hints-handbook-notes" class="section">
 <h3 class="title"><span class="label">19.7.4. </span>Remarks</h3>
 <pre class="programlisting">
-<code>&#60;?ed element="note" role="note" tip="A remark set apart; it may be passed over"?&#62;
-&#60;?ed element="warning" role="note" tip="What must not be missed"?&#62;</code></pre>
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"note"</span> <span class="a">role</span>=<span class="s">"note"</span> <span class="a">tip</span>=<span class="s">"A remark set apart; it may be passed over"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"warning"</span> <span class="a">role</span>=<span class="s">"note"</span> <span class="a">tip</span>=<span class="s">"What must not be missed"</span>?&#62;</code></pre>
 <p class="para"><span id="hints-handbook-notes-indexterm-1" class="indexterm"></span>A <code class="literal">note</code> is a remark set apart from the
         text, and a document type may have several kinds of them. The
         role makes no handle. It is for the page, which sets a remark
@@ -554,12 +554,12 @@ typed: true &#60;def&#62;&#60;p&#62;The command.&#60;/p&#62;&#60;/def&#62;</pre>
 <section id="hints-handbook-table" class="section">
 <h3 class="title"><span class="label">19.7.5. </span>A Table and Its Parts</h3>
 <pre class="programlisting">
-<code>&#60;?ed element="grid" role="table" columns="cols" around="table"?&#62;
-&#60;?ed element="col" role="column" width="width" name="name" align="align"?&#62;
-&#60;?ed element="head" role="table-head"?&#62;
-&#60;?ed element="foot" role="table-foot"?&#62;
-&#60;?ed element="row" role="row"?&#62;
-&#60;?ed element="cell" role="cell" align="align"?&#62;</code></pre>
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"grid"</span> <span class="a">role</span>=<span class="s">"table"</span> <span class="a">columns</span>=<span class="s">"cols"</span> <span class="a">around</span>=<span class="s">"table"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"col"</span> <span class="a">role</span>=<span class="s">"column"</span> <span class="a">width</span>=<span class="s">"width"</span> <span class="a">name</span>=<span class="s">"name"</span> <span class="a">align</span>=<span class="s">"align"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"head"</span> <span class="a">role</span>=<span class="s">"table-head"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"foot"</span> <span class="a">role</span>=<span class="s">"table-foot"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"row"</span> <span class="a">role</span>=<span class="s">"row"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"cell"</span> <span class="a">role</span>=<span class="s">"cell"</span> <span class="a">align</span>=<span class="s">"align"</span>?&#62;</code></pre>
 <p class="para"><span id="hints-handbook-table-indexterm-1" class="indexterm"></span>The three roles every table needs are
         <code class="literal">table</code>, <code class="literal">row</code> and
         <code class="literal">cell</code>. The table is the element that holds
@@ -586,7 +586,7 @@ typed: true &#60;def&#62;&#60;p&#62;The command.&#60;/p&#62;&#60;/def&#62;</pre>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="literal">table-head</code> and <code class="literal">table-foot</code></dt>
+<dt class="term"><code class="literal">table<span class="nb">-h</span>ead</code> and <code class="literal">table<span class="nb">-f</span>oot</code></dt>
 <dd class="listitem"><p class="para"><span id="hints-handbook-table-indexterm-4" class="indexterm"></span><span id="hints-handbook-table-indexterm-5" class="indexterm"></span>The elements that hold the rows of the head and of
               the foot. Of the elements of the table that hold rows, the
               one that is neither is its body, where the rows of a new
@@ -637,9 +637,9 @@ a column behind the first of the table that is there: true &#60;grid cols="4"&#6
 <section id="hints-handbook-about" class="section">
 <h3 class="title"><span class="label">19.7.6. </span>About the Document, and Its Title Page</h3>
 <pre class="programlisting">
-<code>&#60;?ed element="keywords" role="meta" tip="Words the handbook is found by"?&#62;
-&#60;?ed element="ix" role="meta" tip="A word for the index"?&#62;
-&#60;?ed element="front" role="title-page" tip="What stands on the title page"?&#62;</code></pre>
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"keywords"</span> <span class="a">role</span>=<span class="s">"meta"</span> <span class="a">tip</span>=<span class="s">"Words the handbook is found by"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"ix"</span> <span class="a">role</span>=<span class="s">"meta"</span> <span class="a">tip</span>=<span class="s">"A word for the index"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"front"</span> <span class="a">role</span>=<span class="s">"title-page"</span> <span class="a">tip</span>=<span class="s">"What stands on the title page"</span>?&#62;</code></pre>
 <p class="para"><span id="hints-handbook-about-indexterm-1" class="indexterm"></span><code class="literal">meta</code> is for what is said about the
         document and is no part of its text: the words it is found by, a
         word for the index. A stylesheet made from the document type
@@ -673,7 +673,7 @@ typed behind a keyword: true &#60;keyword&#62;upkeep and care&#60;/keyword&#62; 
     &#62; keywords &#62; keyword
 typed behind the text of the index word: true &#60;ix&#62;storeroom&#60;/ix&#62; | in handbook
     &#62; chapter &#62; p &#62; ix</pre>
-<p class="para"><span id="hints-handbook-about-indexterm-2" class="indexterm"></span><span id="hints-handbook-about-indexterm-3" class="indexterm"></span><code class="literal">title-page</code> is the element that holds what
+<p class="para"><span id="hints-handbook-about-indexterm-2" class="indexterm"></span><span id="hints-handbook-about-indexterm-3" class="indexterm"></span><code class="literal">title<span class="nb">-p</span>age</code> is the element that holds what
         stands on a page of its own before the text. It makes no handle
         either. A document type that uses one element for this in
         several places says where it is the title page with a
@@ -868,16 +868,16 @@ the cells of the head and of the first row, from the left edge of the paper:
       left out and reported; the others stay. These lines, added to the
       memo's DTD,</p>
 <pre class="programlisting">
-<code>&#60;?ed element="remark" tip="A remark"?&#62;
-&#60;?ed attlist="note" attr="type" value="danger" tip="Harm is possible"?&#62;
-&#60;?ed element="em" role="heavy"?&#62;
-&#60;?ed element="item" context="p" tip="An item in a paragraph"?&#62;
-&#60;?ed element="code" tip=unquoted?&#62;
-&#60;?ed element="ul" role="list-unordered"?&#62;
-&#60;?ed element="em" role="italic"?&#62;
-&#60;?ed element="code" role="italic"?&#62;
-&#60;?ed element="p" tip="A paragraph"?&#62;
-&#60;?ed element="p" tip="A paragraph, again"?&#62;</code></pre>
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"remark"</span> <span class="a">tip</span>=<span class="s">"A remark"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">attlist</span>=<span class="s">"note"</span> <span class="a">attr</span>=<span class="s">"type"</span> <span class="a">value</span>=<span class="s">"danger"</span> <span class="a">tip</span>=<span class="s">"Harm is possible"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"em"</span> <span class="a">role</span>=<span class="s">"heavy"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"item"</span> <span class="a">context</span>=<span class="s">"p"</span> <span class="a">tip</span>=<span class="s">"An item in a paragraph"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"code"</span> <span class="a">tip</span>=<span class="a">unquoted</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"ul"</span> <span class="a">role</span>=<span class="s">"list-unordered"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"em"</span> <span class="a">role</span>=<span class="s">"italic"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"code"</span> <span class="a">role</span>=<span class="s">"italic"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"p"</span> <span class="a">tip</span>=<span class="s">"A paragraph"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"p"</span> <span class="a">tip</span>=<span class="s">"A paragraph, again"</span>?&#62;</code></pre>
 <p class="para">are answered with six errors</p>
 <pre class="screen">
 &#60;?ed element="remark" tip="A remark"?&#62;: no element "remark" is declared
@@ -900,18 +900,18 @@ the list "ul" takes no element that is a list-item</pre>
       a cell. These lines, read with the handbook's document type in the
       place of its own hints,</p>
 <pre class="programlisting">
-<code>&#60;?ed element="p" role="paragraph" columns="cols"?&#62;
-&#60;?ed element="row" role="row" align="align"?&#62;
-&#60;?ed element="grid" role="table" columns="columns"?&#62;
-&#60;?ed element="grid" role="table" around="chapter"?&#62;
-&#60;?ed element="col" role="column" name="id"?&#62;
-&#60;?ed element="cell" role="column" width="align"?&#62;
-&#60;?ed element="col" role="reference"?&#62;
-&#60;?ed element="table" role="caption"?&#62;
-&#60;?ed element="see" role="footnote"?&#62;
-&#60;?ed element="head" role="table-head"?&#62;
-&#60;?ed element="terms" role="list-terms"?&#62;
-&#60;?ed element="def" role="definition"?&#62;</code></pre>
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"p"</span> <span class="a">role</span>=<span class="s">"paragraph"</span> <span class="a">columns</span>=<span class="s">"cols"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"row"</span> <span class="a">role</span>=<span class="s">"row"</span> <span class="a">align</span>=<span class="s">"align"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"grid"</span> <span class="a">role</span>=<span class="s">"table"</span> <span class="a">columns</span>=<span class="s">"columns"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"grid"</span> <span class="a">role</span>=<span class="s">"table"</span> <span class="a">around</span>=<span class="s">"chapter"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"col"</span> <span class="a">role</span>=<span class="s">"column"</span> <span class="a">name</span>=<span class="s">"id"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"cell"</span> <span class="a">role</span>=<span class="s">"column"</span> <span class="a">width</span>=<span class="s">"align"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"col"</span> <span class="a">role</span>=<span class="s">"reference"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"table"</span> <span class="a">role</span>=<span class="s">"caption"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"see"</span> <span class="a">role</span>=<span class="s">"footnote"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"head"</span> <span class="a">role</span>=<span class="s">"table-head"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"terms"</span> <span class="a">role</span>=<span class="s">"list-terms"</span>?&#62;
+<span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"def"</span> <span class="a">role</span>=<span class="s">"definition"</span>?&#62;</code></pre>
 <p class="para">are answered with</p>
 <pre class="screen">
 &#60;?ed element="p" role="paragraph" columns="cols"?&#62;: columns= is said of a
@@ -954,7 +954,7 @@ list-terms: "terms" -- no element of it holds a term and its definition (the
       processing instructions and nothing else can be taken in as a
       parameter entity, with one line at the end of the DTD:</p>
 <pre class="programlisting">
-<code>&#60;!ENTITY % ed SYSTEM "memo.ed"&#62; %ed;</code></pre>
+<code class="language-dtd"><span class="d">&#60;!ENTITY</span> % ed SYSTEM <span class="s">"memo.ed"</span>&#62; <span class="e">%ed;</span></code></pre>
 <p class="para">This keeps a DTD you do not maintain yourself untouched but for
       that line, and lets the hints be translated or replaced as a file.
       The memo's hints were read this way for this chapter.</p>
@@ -962,8 +962,8 @@ list-terms: "terms" -- no element of it holds a term and its definition (the
       own document type declaration. They are read with the document type
       like the others and hold for that document:</p>
 <pre class="programlisting">
-<code>&#60;!DOCTYPE memo SYSTEM "memo.dtd" [
-  &#60;?ed element="p" tip="A paragraph, said in the subset"?&#62;
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> memo SYSTEM <span class="s">"memo.dtd"</span> [
+  <span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"p"</span> <span class="a">tip</span>=<span class="s">"A paragraph, said in the subset"</span>?&#62;
 ]&#62;</code></pre>
 <p class="para">A processing instruction <code class="literal">ed</code> in the text of a
       document, however, is not a hint.</p>
@@ -979,7 +979,7 @@ list-terms: "terms" -- no element of it holds a term and its definition (the
       document type uses an element for something its role's picture
       would not suggest:</p>
 <pre class="programlisting">
-<code>&#60;?ed element="code" role="code" icon="codeblock"?&#62;</code></pre>
+<code class="language-xml"><span class="d">&#60;?ed</span> <span class="a">element</span>=<span class="s">"code"</span> <span class="a">role</span>=<span class="s">"code"</span> <span class="a">icon</span>=<span class="s">"codeblock"</span>?&#62;</code></pre>
 </section>
 <section id="hints-beyond" class="section">
 <h2 class="title"><span class="label">19.11. </span>What Hints Do Not Say</h2>
@@ -996,7 +996,7 @@ list-terms: "terms" -- no element of it holds a term and its definition (the
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="setup.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 18. What the Editor Needs to Know</span></a><a rel="next" class="next" href="handles.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 20. Handles</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="setup.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 18. What the Editor Needs to Know</span></a><a rel="next" class="next" href="handles.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 20. Handles</span></a></nav>
 </footer>
 </body>
 </html>

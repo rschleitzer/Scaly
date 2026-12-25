@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="transformation.html">Part III. Transformation and Code Generation</a></li><li><span aria-current="page">Chapter 30. Models in XML</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="files.html" title="Chapter 29. Writing Files"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="generators.html" title="Chapter 31. Writing a Generator"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="files.html" title="Chapter 29. Writing Files"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="generators.html" title="Chapter 31. Writing a Generator"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="models" class="chapter">
@@ -83,29 +83,29 @@
       names it in its second line:
       <code class="literal">&#60;!DOCTYPE schema SYSTEM "schema.dtd"&#62;</code>.</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;!-- The document type of schemas: records, their fields, and
-     enumerations. --&#62;
+<code class="language-xml"><span class="c">&#60;!-- The document type of schemas: records, their fields, and
+     enumerations. --&#62;</span>
 
-&#60;!ELEMENT schema (doc?, (enum | record)+)&#62;
-&#60;!ATTLIST schema
-          name     NMTOKEN                        #REQUIRED&#62;
-&#60;!ELEMENT doc    (#PCDATA)&#62;
-&#60;!ELEMENT enum   (doc?, value+)&#62;
-&#60;!ATTLIST enum
-          name     ID                             #REQUIRED&#62;
-&#60;!ELEMENT value  (doc?)&#62;
-&#60;!ATTLIST value
-          name     NMTOKEN                        #REQUIRED&#62;
-&#60;!ELEMENT record (doc?, field+)&#62;
-&#60;!ATTLIST record
-          name     ID                             #REQUIRED&#62;
-&#60;!ELEMENT field  (doc?)&#62;
-&#60;!ATTLIST field
-          name     NMTOKEN                        #REQUIRED
-          type     (text|integer|date|enum|ref)   "text"
-          of       IDREF                          #IMPLIED
-          required (yes|no)                       "no"
-          default  CDATA                          #IMPLIED&#62;</code></pre>
+<span class="d">&#60;!ELEMENT</span> schema (doc?, (enum | record)+)&#62;
+<span class="d">&#60;!ATTLIST</span> schema
+          name     NMTOKEN                        <span class="k">#REQUIRED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> doc    (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> enum   (doc?, value+)&#62;
+<span class="d">&#60;!ATTLIST</span> enum
+          name     ID                             <span class="k">#REQUIRED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> value  (doc?)&#62;
+<span class="d">&#60;!ATTLIST</span> value
+          name     NMTOKEN                        <span class="k">#REQUIRED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> record (doc?, field+)&#62;
+<span class="d">&#60;!ATTLIST</span> record
+          name     ID                             <span class="k">#REQUIRED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> field  (doc?)&#62;
+<span class="d">&#60;!ATTLIST</span> field
+          name     NMTOKEN                        <span class="k">#REQUIRED</span>
+          type     (text|integer|date|enum|ref)   <span class="s">"text"</span>
+          of       IDREF                          <span class="k">#IMPLIED</span>
+          required (yes|no)                       <span class="s">"no"</span>
+          default  CDATA                          <span class="k">#IMPLIED</span>&#62;</code></pre>
 <p class="para"><span id="models-dtd-indexterm-2" class="indexterm"></span>Every line of it is a decision about what a model can say, and
       each kind of declaration gives the parser something to check.</p>
 <div class="variablelist">
@@ -137,7 +137,7 @@
             <code class="literal">of</code> is an <code class="literal">IDREF</code>: its
             value must be one of those names. A stylesheet gets from the
             reference to its target with
-            <code class="literal">element-with-id</code>.</p>
+            <code class="literal">element-<wbr>with<span class="nb">-i</span>d</code>.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -175,24 +175,24 @@
 
 
 </pre><pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;!DOCTYPE schema SYSTEM "schema.dtd"&#62;
-&#60;schema name="shop"&#62;
-  &#60;record name="customer"&#62;
-    &#60;field name="full name" required="yes"/&#62;
-    &#60;field name="born" type="day"/&#62;
-  &#60;/record&#62;
-  &#60;record name="customer"&#62;
-    &#60;field type="ref" of="adress"/&#62;
-    &#60;note&#62;To be discussed.&#60;/note&#62;
-  &#60;/record&#62;
-&#60;/schema&#62;</code></pre></div>
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> schema SYSTEM <span class="s">"schema.dtd"</span>&#62;
+&#60;<span class="t">schema</span> <span class="a">name</span>=<span class="s">"shop"</span>&#62;
+  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"customer"</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"full name"</span> <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"born"</span> <span class="a">type</span>=<span class="s">"day"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;
+  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"customer"</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">type</span>=<span class="s">"ref"</span> <span class="a">of</span>=<span class="s">"adress"</span>/&#62;
+    &#60;<span class="t">note</span>&#62;To be discussed.&#60;/<span class="t">note</span>&#62;
+  &#60;/<span class="t">record</span>&#62;
+&#60;/<span class="t">schema</span>&#62;</code></pre></div>
 <p class="para">To have the parser look at a model and nothing more, run dazzle
       with a stylesheet that makes nothing,
       <code class="filename">nothing.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">;; Makes nothing: a run with it only parses the document.
-(root (empty-sosofo))</code></pre>
+<code class="language-dsssl"><span class="c">;; Makes nothing: a run with it only parses the document.</span>
+(<span class="k">root</span> (empty-sosofo))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d nothing.dsl xml.dcl bad.xml; echo "status $?"</kbd>
 status 1</pre>
@@ -223,53 +223,53 @@ status 0</pre>
 <section id="models-layer" class="section">
 <h2 class="title"><span class="label">30.3. </span>Reading the model through a layer</h2>
 <p class="para"><span id="models-layer-indexterm-1" class="indexterm"></span>A rule that says
-      <code class="literal">(attribute-string "required" field)</code> and compares
+      <code class="literal">(attribute-<wbr>string "required" field)</code> and compares
       the answer with <code class="literal">"yes"</code> knows how the model spells
       a fact. If twenty rules know it, a change to the document type is
       twenty changes. So a generator begins with a small layer of
       procedures that ask the model in the model's own terms, and the
       rules use nothing else. For the shop:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (name-of node)
-  (attribute-string "name" node))
+<code class="language-dsssl">(<span class="k">define</span> (name-of node)
+  (attribute-string <span class="s">"name"</span> node))
 
-(define (doc-of node)
-  (let ((doc (select-elements (children node) "doc")))
-    (if (node-list-empty? doc)
-        #f
+(<span class="k">define</span> (doc-of node)
+  (<span class="k">let</span> ((doc (select-elements (children node) <span class="s">"doc"</span>)))
+    (<span class="k">if</span> (node-list-empty? doc)
+        <span class="n">#f</span>
         (data doc))))
 
-(define (parts name node)
+(<span class="k">define</span> (parts name node)
   (node-list-&#62;list (select-elements (children node) name)))
 
-(define (records schema) (parts "record" schema))
-(define (enums schema)   (parts "enum" schema))
-(define (fields record)  (parts "field" record))
-(define (values-of enum) (parts "value" enum))
+(<span class="k">define</span> (records schema) (parts <span class="s">"record"</span> schema))
+(<span class="k">define</span> (enums schema)   (parts <span class="s">"enum"</span> schema))
+(<span class="k">define</span> (fields record)  (parts <span class="s">"field"</span> record))
+(<span class="k">define</span> (values-of enum) (parts <span class="s">"value"</span> enum))
 
-(define (type-of field)
-  (attribute-string "type" field))
+(<span class="k">define</span> (type-of field)
+  (attribute-string <span class="s">"type"</span> field))
 
-(define (required? field)
-  (equal? (attribute-string "required" field) "yes"))
+(<span class="k">define</span> (required? field)
+  (equal? (attribute-string <span class="s">"required"</span> field) <span class="s">"yes"</span>))
 
-(define (default-of field)
-  (attribute-string "default" field))
+(<span class="k">define</span> (default-of field)
+  (attribute-string <span class="s">"default"</span> field))
 
-(define (target-of field)
-  (let ((of (attribute-string "of" field)))
-    (and of (element-with-id of))))</code></pre>
+(<span class="k">define</span> (target-of field)
+  (<span class="k">let</span> ((of (attribute-string <span class="s">"of"</span> field)))
+    (<span class="k">and</span> of (element-with-id of))))</code></pre>
 <p class="para">Three choices in it are deliberate.</p>
 <p class="para">The procedures that give several things give
       <em class="emphasis">lists</em>, not node lists:
       <code class="literal">parts</code> ends in
-      <code class="literal">node-list-&#62;list</code>. A generator spends its time
+      <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-&#62;</span>list</code>. A generator spends its time
       with <code class="literal">map</code>, <code class="literal">apply</code> and
       procedures like <code class="literal">join</code>, which want lists. The
       conversion is done once, here.</p>
 <p class="para">The procedures that may find nothing give
-      <code class="literal">#f</code>: <code class="literal">doc-of</code> for an element
-      without a description, <code class="literal">target-of</code> for a field that
+      <code class="literal">#f</code>: <code class="literal">doc<span class="nb">-o</span>f</code> for an element
+      without a description, <code class="literal">target<span class="nb">-o</span>f</code> for a field that
       refers to nothing. Their results can then be used as tests
       (<a class="xref" href="decisions.html#decisions-truth">Section 4.2</a>).</p>
 <p class="para">Every procedure takes the node it asks as an argument. None
@@ -280,24 +280,24 @@ status 0</pre>
 <p class="para">On the workbench, with a rule for <code class="literal">schema</code>
       and two names for the first two records:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(name-of (current-node))       ==&#62; "shop"
-(doc-of (current-node))        ==&#62; "The records of a small shop."
+<code class="language-dsssl">(name-of (current-node))       ==&#62; <span class="s">"shop"</span>
+(doc-of (current-node))        ==&#62; <span class="s">"The records of a small shop."</span>
 (map name-of (records (current-node)))
-  ==&#62; ("customer" "purchase_order" "order_line")
-(map name-of (enums (current-node))) ==&#62; ("order_state")
+  ==&#62; (<span class="s">"customer"</span> <span class="s">"purchase_order"</span> <span class="s">"order_line"</span>)
+(map name-of (enums (current-node))) ==&#62; (<span class="s">"order_state"</span>)
 (map name-of (fields (first-record)))
-  ==&#62; ("full_name" "email" "greeting")
-(map type-of (fields (second-record))) ==&#62; ("ref" "enum" "date")
-(map required? (fields (second-record))) ==&#62; (#t #f #t)
-(map default-of (fields (second-record))) ==&#62; (#f "open" #f)
-(doc-of (car (fields (first-record)))) ==&#62; #f
-(map (lambda (field)
-       (let ((target (target-of field)))
-         (and target (string-append (gi target) " " (name-of target)))))
+  ==&#62; (<span class="s">"full_name"</span> <span class="s">"email"</span> <span class="s">"greeting"</span>)
+(map type-of (fields (second-record))) ==&#62; (<span class="s">"ref"</span> <span class="s">"enum"</span> <span class="s">"date"</span>)
+(map required? (fields (second-record))) ==&#62; (<span class="n">#t</span> <span class="n">#f</span> <span class="n">#t</span>)
+(map default-of (fields (second-record))) ==&#62; (<span class="n">#f</span> <span class="s">"open"</span> <span class="n">#f</span>)
+(doc-of (car (fields (first-record)))) ==&#62; <span class="n">#f</span>
+(map (<span class="k">lambda</span> (field)
+       (<span class="k">let</span> ((target (target-of field)))
+         (<span class="k">and</span> target (string-append (gi target) <span class="s">" "</span> (name-of target)))))
      (fields (second-record)))
-  ==&#62; ("record customer" "enum order_state" #f)
+  ==&#62; (<span class="s">"record customer"</span> <span class="s">"enum order_state"</span> <span class="n">#f</span>)
 (map name-of (values-of (car (enums (current-node)))))
-  ==&#62; ("open" "paid" "shipped")</code></pre>
+  ==&#62; (<span class="s">"open"</span> <span class="s">"paid"</span> <span class="s">"shipped"</span>)</code></pre>
 <p class="para">The tenth expression follows the references of the order: its
       first field leads to a record, its second to an enumeration, its
       third to nothing.</p>
@@ -307,41 +307,41 @@ status 0</pre>
 <p class="para"><span id="models-files-indexterm-1" class="indexterm"></span><span id="models-files-indexterm-2" class="indexterm"></span>A model of a few hundred records is not kept in one file. XML
       has what is needed: a part of the document can stand in a file of its
       own, declared as an entity and brought in by a reference. The model
-      <code class="filename">shop-parts.xml</code> has its records in two such
+      <code class="filename">shop<span class="nb">-p</span>arts.xml</code> has its records in two such
       files:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;!DOCTYPE schema SYSTEM "schema.dtd" [
-  &#60;!ENTITY customers SYSTEM "customers.xml"&#62;
-  &#60;!ENTITY orders    SYSTEM "orders.xml"&#62;
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> schema SYSTEM <span class="s">"schema.dtd"</span> [
+  <span class="d">&#60;!ENTITY</span> customers SYSTEM <span class="s">"customers.xml"</span>&#62;
+  <span class="d">&#60;!ENTITY</span> orders    SYSTEM <span class="s">"orders.xml"</span>&#62;
 ]&#62;
-&#60;schema name="shop"&#62;
-  &#60;doc&#62;The records of a small shop.&#60;/doc&#62;
+&#60;<span class="t">schema</span> <span class="a">name</span>=<span class="s">"shop"</span>&#62;
+  &#60;<span class="t">doc</span>&#62;The records of a small shop.&#60;/<span class="t">doc</span>&#62;
 
-  &#60;enum name="order_state"&#62;
-    &#60;doc&#62;How far an order has come.&#60;/doc&#62;
-    &#60;value name="open"/&#62;
-    &#60;value name="paid"/&#62;
-    &#60;value name="shipped"&#62;
-      &#60;doc&#62;Handed to the carrier.&#60;/doc&#62;
-    &#60;/value&#62;
-  &#60;/enum&#62;
+  &#60;<span class="t">enum</span> <span class="a">name</span>=<span class="s">"order_state"</span>&#62;
+    &#60;<span class="t">doc</span>&#62;How far an order has come.&#60;/<span class="t">doc</span>&#62;
+    &#60;<span class="t">value</span> <span class="a">name</span>=<span class="s">"open"</span>/&#62;
+    &#60;<span class="t">value</span> <span class="a">name</span>=<span class="s">"paid"</span>/&#62;
+    &#60;<span class="t">value</span> <span class="a">name</span>=<span class="s">"shipped"</span>&#62;
+      &#60;<span class="t">doc</span>&#62;Handed to the carrier.&#60;/<span class="t">doc</span>&#62;
+    &#60;/<span class="t">value</span>&#62;
+  &#60;/<span class="t">enum</span>&#62;
 
-  &#38;customers;
-  &#38;orders;
-&#60;/schema&#62;</code></pre>
+  <span class="e">&#38;customers;</span>
+  <span class="e">&#38;orders;</span>
+&#60;/<span class="t">schema</span>&#62;</code></pre>
 <p class="para">The file <code class="filename">customers.xml</code> holds the record of
       the customers and nothing else, no declaration and no document
       type:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;record name="customer"&#62;
-  &#60;doc&#62;Someone who buys.&#60;/doc&#62;
-  &#60;field name="full_name" required="yes"/&#62;
-  &#60;field name="email" required="yes"/&#62;
-  &#60;field name="greeting" default='Dear "valued" customer'&#62;
-    &#60;doc&#62;How a letter to the customer begins.&#60;/doc&#62;
-  &#60;/field&#62;
-&#60;/record&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"customer"</span>&#62;
+  &#60;<span class="t">doc</span>&#62;Someone who buys.&#60;/<span class="t">doc</span>&#62;
+  &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"full_name"</span> <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+  &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"email"</span> <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+  &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"greeting"</span> <span class="a">default</span>=<span class="s">'Dear "valued" customer'</span>&#62;
+    &#60;<span class="t">doc</span>&#62;How a letter to the customer begins.&#60;/<span class="t">doc</span>&#62;
+  &#60;/<span class="t">field</span>&#62;
+&#60;/<span class="t">record</span>&#62;</code></pre>
 <p class="para">To the parser, and so to every stylesheet, the model in parts is
       the same document as the model in one piece. The workbench of the
       last section, run on it,</p>
@@ -354,7 +354,7 @@ $ <kbd class="userinput">dazzle -t sgml -d layer.dsl xml.dcl shop-parts.xml</kbd
       reference that leads nowhere whichever file it is in.</p>
 <p class="para">A stylesheet can also read a second, separate document while it
       processes the first (<a class="xref" href="groves.html">Chapter 14, “Groves and Node Lists”</a> describes
-      <span id="models-files-indexterm-3" class="indexterm"></span><code class="literal">sgml-parse</code>). For models this is rarely what one
+      <span id="models-files-indexterm-3" class="indexterm"></span><code class="literal">sgml<span class="nb">-p</span>arse</code>). For models this is rarely what one
       wants. Two documents are two trees, an <code class="literal">IDREF</code>
       cannot lead from one into the other, and the parser checks each
       alone. Parts of one model belong in one document.</p>
@@ -364,25 +364,25 @@ $ <kbd class="userinput">dazzle -t sgml -d layer.dsl xml.dcl shop-parts.xml</kbd
 <p class="para"><span id="models-check-indexterm-1" class="indexterm"></span>The model <code class="filename">wrong.xml</code> is valid. The parser
       has nothing to say about it:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;schema name="shop"&#62;
-  &#60;enum name="order_state"&#62;
-    &#60;value name="open"/&#62;
-    &#60;value name="paid"/&#62;
-  &#60;/enum&#62;
+<code class="language-xml">&#60;<span class="t">schema</span> <span class="a">name</span>=<span class="s">"shop"</span>&#62;
+  &#60;<span class="t">enum</span> <span class="a">name</span>=<span class="s">"order_state"</span>&#62;
+    &#60;<span class="t">value</span> <span class="a">name</span>=<span class="s">"open"</span>/&#62;
+    &#60;<span class="t">value</span> <span class="a">name</span>=<span class="s">"paid"</span>/&#62;
+  &#60;/<span class="t">enum</span>&#62;
 
-  &#60;record name="Customer"&#62;
-    &#60;field name="email" required="yes"/&#62;
-    &#60;field name="email"/&#62;
-    &#60;field name="visits" type="integer" default="none"/&#62;
-  &#60;/record&#62;
+  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"Customer"</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"email"</span> <span class="a">required</span>=<span class="s">"yes"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"email"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"visits"</span> <span class="a">type</span>=<span class="s">"integer"</span> <span class="a">default</span>=<span class="s">"none"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;
 
-  &#60;record name="purchase_order"&#62;
-    &#60;field name="customer" type="ref"/&#62;
-    &#60;field name="state" type="enum" of="Customer"/&#62;
-    &#60;field name="progress" type="enum" of="order_state" default="sent"/&#62;
-    &#60;field name="note" of="order_state"/&#62;
-  &#60;/record&#62;
-&#60;/schema&#62;</code></pre>
+  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"purchase_order"</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"customer"</span> <span class="a">type</span>=<span class="s">"ref"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"state"</span> <span class="a">type</span>=<span class="s">"enum"</span> <span class="a">of</span>=<span class="s">"Customer"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"progress"</span> <span class="a">type</span>=<span class="s">"enum"</span> <span class="a">of</span>=<span class="s">"order_state"</span> <span class="a">default</span>=<span class="s">"sent"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"note"</span> <span class="a">of</span>=<span class="s">"order_state"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;
+&#60;/<span class="t">schema</span>&#62;</code></pre>
 <p class="para">And it is wrong in seven ways. A name has a capital letter,
       which the generators that convert names
       (<a class="xref" href="generators.html">Chapter 31, “Writing a Generator”</a>) do not expect. A record has two
@@ -399,93 +399,93 @@ $ <kbd class="userinput">dazzle -t sgml -d layer.dsl xml.dcl shop-parts.xml</kbd
       begins with <code class="literal">line</code> and the layer of the last
       section, and has three small tools:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (duplicates items)
-  (cond ((null? items) '())
+<code class="language-dsssl">(<span class="k">define</span> (duplicates items)
+  (<span class="k">cond</span> ((null? items) '())
         ((member (car items) (cdr items))
          (cons (car items) (duplicates (cdr items))))
-        (else (duplicates (cdr items)))))
+        (<span class="k">else</span> (duplicates (cdr items)))))
 
-(define (every? good? items)
-  (or (null? items)
-      (and (good? (car items))
+(<span class="k">define</span> (every? good? items)
+  (<span class="k">or</span> (null? items)
+      (<span class="k">and</span> (good? (car items))
            (every? good? (cdr items)))))
 
-(define letters (string-&#62;list "abcdefghijklmnopqrstuvwxyz"))
-(define others  (string-&#62;list "0123456789_"))
+(<span class="k">define</span> letters (string-&#62;list <span class="s">"abcdefghijklmnopqrstuvwxyz"</span>))
+(<span class="k">define</span> others  (string-&#62;list <span class="s">"0123456789_"</span>))
 
-(define (plain-name? name)
-  (let ((characters (string-&#62;list name)))
-    (and (member (car characters) letters)
-         (every? (lambda (c) (or (member c letters) (member c others)))
+(<span class="k">define</span> (plain-name? name)
+  (<span class="k">let</span> ((characters (string-&#62;list name)))
+    (<span class="k">and</span> (member (car characters) letters)
+         (every? (<span class="k">lambda</span> (c) (<span class="k">or</span> (member c letters) (member c others)))
                  characters))))</code></pre>
 <p class="para">Each check is a procedure that takes a node and gives a list of
       sentences, one for each thing that is wrong with it; a sound node
       gives the empty list. Lists are used because they add up: the
       checks of a field are the lists of three procedures appended.</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (check-name node)
-  (if (plain-name? (name-of node))
+<code class="language-dsssl">(<span class="k">define</span> (check-name node)
+  (<span class="k">if</span> (plain-name? (name-of node))
       '()
-      (list (string-append "the name " (name-of node)
-                           " is not in small letters with underscores"))))
+      (list (string-append <span class="s">"the name "</span> (name-of node)
+                           <span class="s">" is not in small letters with underscores"</span>))))
 
-(define (check-target field)
-  (let ((type   (type-of field))
+(<span class="k">define</span> (check-target field)
+  (<span class="k">let</span> ((type   (type-of field))
         (target (target-of field)))
-    (cond ((equal? type "ref")
-           (if (and target (equal? (gi target) "record"))
+    (<span class="k">cond</span> ((equal? type <span class="s">"ref"</span>)
+           (<span class="k">if</span> (<span class="k">and</span> target (equal? (gi target) <span class="s">"record"</span>))
                '()
-               '("a ref needs an \"of\" that names a record")))
-          ((equal? type "enum")
-           (if (and target (equal? (gi target) "enum"))
+               '(<span class="s">"a ref needs an \"of\" that names a record"</span>)))
+          ((equal? type <span class="s">"enum"</span>)
+           (<span class="k">if</span> (<span class="k">and</span> target (equal? (gi target) <span class="s">"enum"</span>))
                '()
-               '("an enum needs an \"of\" that names an enum")))
+               '(<span class="s">"an enum needs an \"of\" that names an enum"</span>)))
           (target
-           (list (string-append "\"of\" means nothing for the type " type)))
-          (else '()))))
+           (list (string-append <span class="s">"\"of\" means nothing for the type "</span> type)))
+          (<span class="k">else</span> '()))))
 
-(define (check-default field)
-  (let ((type    (type-of field))
-        (default (default-of field))
+(<span class="k">define</span> (check-default field)
+  (<span class="k">let</span> ((type    (type-of field))
+        (<span class="k">default</span> (default-of field))
         (target  (target-of field)))
-    (cond ((not default) '())
-          ((and (equal? type "integer") (not (string-&#62;number default)))
-           (list (string-append "the default " default " is not a number")))
-          ((and (equal? type "enum")
+    (<span class="k">cond</span> ((not <span class="k">default</span>) '())
+          ((<span class="k">and</span> (equal? type <span class="s">"integer"</span>) (not (string-&#62;number <span class="k">default</span>)))
+           (list (string-append <span class="s">"the default "</span> <span class="k">default</span> <span class="s">" is not a number"</span>)))
+          ((<span class="k">and</span> (equal? type <span class="s">"enum"</span>)
                 target
-                (equal? (gi target) "enum")
-                (not (member default (map name-of (values-of target)))))
-           (list (string-append "the default " default " is not a value of "
+                (equal? (gi target) <span class="s">"enum"</span>)
+                (not (member <span class="k">default</span> (map name-of (values-of target)))))
+           (list (string-append <span class="s">"the default "</span> <span class="k">default</span> <span class="s">" is not a value of "</span>
                                 (name-of target))))
-          (else '()))))
+          (<span class="k">else</span> '()))))
 
-(define (check-field field)
+(<span class="k">define</span> (check-field field)
   (append (check-name field)
           (check-target field)
           (check-default field)))
 
-(define (check-twice record)
-  (map (lambda (name)
-         (string-append "the field " name " is declared more than once"))
+(<span class="k">define</span> (check-twice record)
+  (map (<span class="k">lambda</span> (name)
+         (string-append <span class="s">"the field "</span> name <span class="s">" is declared more than once"</span>))
        (duplicates (map name-of (fields record)))))</code></pre>
 <p class="para">The rules walk the model and turn the sentences into lines,
       each with the place it is about in front:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (report place sentences)
+<code class="language-dsssl">(<span class="k">define</span> (report place sentences)
   (apply sosofo-append
-         (map (lambda (sentence) (line place ": " sentence))
+         (map (<span class="k">lambda</span> (sentence) (line place <span class="s">": "</span> sentence))
               sentences)))
 
-(element record
+(<span class="k">element</span> record
   (sosofo-append
-    (report (string-append "record " (name-of (current-node)))
+    (report (string-append <span class="s">"record "</span> (name-of (current-node)))
             (append (check-name (current-node))
                     (check-twice (current-node))))
-    (process-matching-children "field")))
+    (process-matching-children <span class="s">"field"</span>)))
 
-(element field
-  (report (string-append "record " (name-of (parent))
-                         ", field " (name-of (current-node)))
+(<span class="k">element</span> field
+  (report (string-append <span class="s">"record "</span> (name-of (parent))
+                         <span class="s">", field "</span> (name-of (current-node)))
           (check-field (current-node))))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d check.dsl xml.dcl wrong.xml</kbd>
@@ -508,12 +508,12 @@ status 0</pre>
       <code class="filename">stop.dsl</code> is a small generator that calls it
       when it meets a reference without a target:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element field
-  (if (and (equal? (attribute-string "type") "ref")
-           (not (attribute-string "of")))
-      (error (string-append "the field " (name-of (current-node))
-                            " refers to nothing"))
-      (line "  field " (name-of (current-node)))))</code></pre>
+<code class="language-dsssl">(<span class="k">element</span> field
+  (<span class="k">if</span> (<span class="k">and</span> (equal? (attribute-string <span class="s">"type"</span>) <span class="s">"ref"</span>)
+           (not (attribute-string <span class="s">"of"</span>)))
+      (error (string-append <span class="s">"the field "</span> (name-of (current-node))
+                            <span class="s">" refers to nothing"</span>))
+      (line <span class="s">"  field "</span> (name-of (current-node)))))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d stop.dsl xml.dcl wrong.xml; echo "status $?"</kbd>
 dazzle:stop.dsl:24:6:E: "the field customer refers to nothing"
@@ -525,7 +525,7 @@ record purchase_order
   field state
   field progress
   field note
-status 0</pre>
+status 1</pre>
 <p class="para"><code class="literal">error</code> does three things, none of which is to
       stop. It writes its message, with the place <em class="emphasis">in the
       stylesheet</em> where it was called, not the place in the
@@ -533,11 +533,10 @@ status 0</pre>
       element is processed as if it had no rule; a field, which has no
       text, then makes nothing: look for
       <code class="literal">customer</code> among the fields of the order. And
-      the run goes on to the end and reports success, with the status 0,
-      as the transformation backend does after any error of a stylesheet
-      (<a class="xref" href="transform-backend.html#transform-backend-limits">Section 28.7</a>). A generator that
-      relied on it would write a header with a field missing and tell the
-      build that all is well.</p>
+      the run goes on to the end. Its status is 1, as after any error of
+      a stylesheet (<a class="xref" href="command-line.html#command-line-status">Section 33.13</a>), so the build
+      is told; but the header with a field missing has been written by
+      then, and whatever else the generator writes after it.</p>
 <p class="para">Hence the division of labour: the checking stylesheet writes
       what is wrong, and the script that runs the generator generates
       only if nothing was written.</p>
@@ -557,7 +556,7 @@ the model has problems</pre>
 <div class="orderedlist">
 <ol type="1">
 <li class="listitem"><p class="para">The values of an enumeration must differ. Write the check,
-          in the style of <code class="literal">check-twice</code>.</p>
+          in the style of <code class="literal">check-<wbr>twice</code>.</p>
 </li>
 <li class="listitem"><p class="para">Write a procedure <code class="literal">referrers</code> that gives,
           for a record, the list of all fields of the schema that refer to
@@ -570,28 +569,28 @@ the model has problems</pre>
 <section id="models-solutions" class="section">
 <h2 class="title"><span class="label">30.7. </span>Solutions</h2>
 <pre class="programlisting">
-<code class="language-dsssl">(define (check-values enum)
-  (map (lambda (name)
-         (string-append "the value " name " is declared more than once"))
+<code class="language-dsssl">(<span class="k">define</span> (check-values enum)
+  (map (<span class="k">lambda</span> (name)
+         (string-append <span class="s">"the value "</span> name <span class="s">" is declared more than once"</span>))
        (duplicates (map name-of (values-of enum)))))
 
-(define (referrers record)
+(<span class="k">define</span> (referrers record)
   (node-list-&#62;list
     (node-list-filter
-      (lambda (field)
-        (equal? (attribute-string "of" field) (name-of record)))
-      (select-elements (descendants (parent record)) "field"))))
+      (<span class="k">lambda</span> (field)
+        (equal? (attribute-string <span class="s">"of"</span> field) (name-of record)))
+      (select-elements (descendants (parent record)) <span class="s">"field"</span>))))
 
-(define (full-name field)
-  (string-append (name-of (parent field)) "." (name-of field)))</code></pre>
+(<span class="k">define</span> (full-name field)
+  (string-append (name-of (parent field)) <span class="s">"."</span> (name-of field)))</code></pre>
 <pre class="programlisting">
-<code class="language-dsssl">(duplicates '("open" "paid" "open" "sent" "paid")) ==&#62; ("open" "paid")
+<code class="language-dsssl">(duplicates '(<span class="s">"open"</span> <span class="s">"paid"</span> <span class="s">"open"</span> <span class="s">"sent"</span> <span class="s">"paid"</span>)) ==&#62; (<span class="s">"open"</span> <span class="s">"paid"</span>)
 (check-values (car (enums (current-node)))) ==&#62; ()
 (map full-name (referrers (car (records (current-node)))))
-  ==&#62; ("purchase_order.customer")
-(map (lambda (record) (length (referrers record)))
+  ==&#62; (<span class="s">"purchase_order.customer"</span>)
+(map (<span class="k">lambda</span> (record) (length (referrers record)))
      (records (current-node)))
-  ==&#62; (1 1 0)</code></pre>
+  ==&#62; (<span class="n">1</span> <span class="n">1</span> <span class="n">0</span>)</code></pre>
 <p class="para"><code class="literal">referrers</code> looks at every field below the
       schema, which it reaches as the parent of the record, and keeps
       those whose <code class="literal">of</code> is the record's name. This is the
@@ -602,7 +601,7 @@ the model has problems</pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="files.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 29. Writing Files</span></a><a rel="next" class="next" href="generators.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 31. Writing a Generator</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="files.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 29. Writing Files</span></a><a rel="next" class="next" href="generators.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 31. Writing a Generator</span></a></nav>
 </footer>
 </body>
 </html>

@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-setup.html">Part III. Setting Up a Document Type</a></li><li><span aria-current="page">Chapter 18. What the Editor Needs to Know</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="part-setup.html" title="Part III. Setting Up a Document Type"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-setup.html" title="Part III. Setting Up a Document Type"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="hints.html" title="Chapter 19. Hints: Tips, Roles and Icons"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="part-setup.html" title="Part III. Setting Up a Document Type"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-setup.html" title="Part III. Setting Up a Document Type"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="hints.html" title="Chapter 19. Hints: Tips, Roles and Icons"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="setup" class="chapter">
@@ -51,57 +51,57 @@
       for memos. Everything said about it was run against the editor as
       it is written here. The DTD:</p>
 <pre class="programlisting">
-<code>&#60;!ELEMENT memo (subject, (p|ul|ol|pre|note|section)*)&#62;
-&#60;!ELEMENT section (title, (p|ul|ol|pre|note|section)*)&#62;
-&#60;!ATTLIST section id ID #IMPLIED&#62;
-&#60;!ELEMENT subject (#PCDATA)&#62;
-&#60;!ELEMENT title (#PCDATA|em|code)*&#62;
-&#60;!ELEMENT p (#PCDATA|em|code|see)*&#62;
-&#60;!ELEMENT em (#PCDATA|em|code)*&#62;
-&#60;!ATTLIST em kind (strong) #IMPLIED&#62;
-&#60;!ELEMENT code (#PCDATA)&#62;
-&#60;!ELEMENT see EMPTY&#62;
-&#60;!ATTLIST see to IDREF #REQUIRED&#62;
-&#60;!ELEMENT ul (item+)&#62;
-&#60;!ELEMENT ol (item+)&#62;
-&#60;!ELEMENT item (p|ul|ol|pre)+&#62;
-&#60;!ELEMENT pre (#PCDATA)&#62;
-&#60;!ELEMENT note (p+)&#62;
-&#60;!ATTLIST note type (remark|warning) "remark"&#62;</code></pre>
+<code class="language-dtd"><span class="d">&#60;!ELEMENT</span> memo (subject, (p|ul|ol|pre|note|section)*)&#62;
+<span class="d">&#60;!ELEMENT</span> section (title, (p|ul|ol|pre|note|section)*)&#62;
+<span class="d">&#60;!ATTLIST</span> section id ID <span class="k">#IMPLIED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> subject (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> title (<span class="k">#PCDATA|em|code)*</span>&#62;
+<span class="d">&#60;!ELEMENT</span> p (<span class="k">#PCDATA|em|code|see)*</span>&#62;
+<span class="d">&#60;!ELEMENT</span> em (<span class="k">#PCDATA|em|code)*</span>&#62;
+<span class="d">&#60;!ATTLIST</span> em kind (strong) <span class="k">#IMPLIED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> code (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> see EMPTY&#62;
+<span class="d">&#60;!ATTLIST</span> see to IDREF <span class="k">#REQUIRED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> ul (item+)&#62;
+<span class="d">&#60;!ELEMENT</span> ol (item+)&#62;
+<span class="d">&#60;!ELEMENT</span> item (p|ul|ol|pre)+&#62;
+<span class="d">&#60;!ELEMENT</span> pre (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> note (p+)&#62;
+<span class="d">&#60;!ATTLIST</span> note type (remark|warning) <span class="s">"remark"</span>&#62;</code></pre>
 <p class="para">A memo has a subject, paragraphs, two kinds of list whose items
       hold paragraphs, text that keeps its lines, notes, and sections in
       sections. In a line it has emphasis, which is strong with an
       attribute, code, and a reference to a section. A document of
       it:</p>
 <pre class="programlisting">
-<code>&#60;?xml version="1.0" encoding="UTF-8"?&#62;
-&#60;!DOCTYPE memo SYSTEM "memo.dtd"&#62;
-&#60;memo&#62;
-  &#60;subject&#62;Moving the archive&#60;/subject&#62;
-  &#60;p&#62;The archive moves to the new machine on &#60;em&#62;Friday&#60;/em&#62;. Nothing is
-    lost, but for an hour &#60;em kind="strong"&#62;nothing can be saved&#60;/em&#62;.&#60;/p&#62;
-  &#60;section id="before"&#62;
-    &#60;title&#62;Before the move&#60;/title&#62;
-    &#60;p&#62;Close what you have open and run &#60;code&#62;sync&#60;/code&#62; once.&#60;/p&#62;
-    &#60;ul&#62;
-      &#60;item&#62;
-        &#60;p&#62;Texts are copied as they are.&#60;/p&#62;
-      &#60;/item&#62;
-      &#60;item&#62;
-        &#60;p&#62;Pictures are copied last.&#60;/p&#62;
-      &#60;/item&#62;
-    &#60;/ul&#62;
-  &#60;/section&#62;
-  &#60;section id="after"&#62;
-    &#60;title&#62;After the move&#60;/title&#62;
-    &#60;p&#62;Open the archive again as &#60;see to="before"/&#62; left it.&#60;/p&#62;
-    &#60;note type="warning"&#62;
-      &#60;p&#62;Do not open it before the hour is over.&#60;/p&#62;
-    &#60;/note&#62;
-    &#60;pre&#62;$ archive open
-ready&#60;/pre&#62;
-  &#60;/section&#62;
-&#60;/memo&#62;</code></pre>
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span> <span class="a">encoding</span>=<span class="s">"UTF-8"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> memo SYSTEM <span class="s">"memo.dtd"</span>&#62;
+&#60;<span class="t">memo</span>&#62;
+  &#60;<span class="t">subject</span>&#62;Moving the archive&#60;/<span class="t">subject</span>&#62;
+  &#60;<span class="t">p</span>&#62;The archive moves to the new machine on &#60;<span class="t">em</span>&#62;Friday&#60;/<span class="t">em</span>&#62;. Nothing is
+    lost, but for an hour &#60;<span class="t">em</span> <span class="a">kind</span>=<span class="s">"strong"</span>&#62;nothing can be saved&#60;/<span class="t">em</span>&#62;.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">section</span> <span class="a">id</span>=<span class="s">"before"</span>&#62;
+    &#60;<span class="t">title</span>&#62;Before the move&#60;/<span class="t">title</span>&#62;
+    &#60;<span class="t">p</span>&#62;Close what you have open and run &#60;<span class="t">code</span>&#62;sync&#60;/<span class="t">code</span>&#62; once.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">ul</span>&#62;
+      &#60;<span class="t">item</span>&#62;
+        &#60;<span class="t">p</span>&#62;Texts are copied as they are.&#60;/<span class="t">p</span>&#62;
+      &#60;/<span class="t">item</span>&#62;
+      &#60;<span class="t">item</span>&#62;
+        &#60;<span class="t">p</span>&#62;Pictures are copied last.&#60;/<span class="t">p</span>&#62;
+      &#60;/<span class="t">item</span>&#62;
+    &#60;/<span class="t">ul</span>&#62;
+  &#60;/<span class="t">section</span>&#62;
+  &#60;<span class="t">section</span> <span class="a">id</span>=<span class="s">"after"</span>&#62;
+    &#60;<span class="t">title</span>&#62;After the move&#60;/<span class="t">title</span>&#62;
+    &#60;<span class="t">p</span>&#62;Open the archive again as &#60;<span class="t">see</span> <span class="a">to</span>=<span class="s">"before"</span>/&#62; left it.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">note</span> <span class="a">type</span>=<span class="s">"warning"</span>&#62;
+      &#60;<span class="t">p</span>&#62;Do not open it before the hour is over.&#60;/<span class="t">p</span>&#62;
+    &#60;/<span class="t">note</span>&#62;
+    &#60;<span class="t">pre</span>&#62;$ archive open
+ready&#60;/<span class="t">pre</span>&#62;
+  &#60;/<span class="t">section</span>&#62;
+&#60;/<span class="t">memo</span>&#62;</code></pre>
 <p class="para">These two files in a directory are all the application needs.
       It reads an XML document without being told how, and the page it
       shows is made by a stylesheet it makes itself.</p>
@@ -234,7 +234,7 @@ these pages are set with a stylesheet made from the document type -- its
           <code class="code">ul</code>, <code class="code">ol</code>, <code class="code">pre</code>,
           <code class="code">note</code> and <code class="code">section</code>, in the order of the
           content model. A <code class="code">note</code> taken there comes in as
-          <code class="literal">&#60;note&#62;&#60;p/&#62;&#60;/note&#62;</code>, with the
+          <code class="literal">&#60;note&#62;&#60;p<span class="nb">/&#62;</span>&#60;<span class="nb">/n</span>ote&#62;</code>, with the
           caret in its paragraph: the least a note must hold.</p>
 </li>
 <li class="listitem"><p class="para">Elements laid over text by their names: <code class="code">code</code>
@@ -373,7 +373,7 @@ these pages are set with a stylesheet made from the document type -- its
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="part-setup.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part III. Setting Up a Document Type</span></a><a rel="next" class="next" href="hints.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 19. Hints: Tips, Roles and Icons</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="part-setup.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part III. Setting Up a Document Type</span></a><a rel="next" class="next" href="hints.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 19. Hints: Tips, Roles and Icons</span></a></nav>
 </footer>
 </body>
 </html>

@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="tutorial.html">Part I. A Tutorial</a></li><li><span aria-current="page">Chapter 5. Lists and Recursion</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="decisions.html" title="Chapter 4. Decisions"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="quantities.html" title="Chapter 6. Quantities, Symbols and Keywords"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="decisions.html" title="Chapter 4. Decisions"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="quantities.html" title="Chapter 6. Quantities, Symbols and Keywords"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="lists" class="chapter">
@@ -53,24 +53,24 @@
       procedure <span id="lists-lists-indexterm-2" class="indexterm"></span><code class="literal">list</code> makes one of its arguments. The
       file <code class="filename">lists.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(list 1 2 3)                   ==&#62; (1 2 3)
-(list "flour" "water" "salt")  ==&#62; ("flour" "water" "salt")
-(list 1 "two" #t)              ==&#62; (1 "two" #t)
+<code class="language-dsssl">(list <span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)                   ==&#62; (<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)
+(list <span class="s">"flour"</span> <span class="s">"water"</span> <span class="s">"salt"</span>)  ==&#62; (<span class="s">"flour"</span> <span class="s">"water"</span> <span class="s">"salt"</span>)
+(list <span class="n">1</span> <span class="s">"two"</span> <span class="n">#t</span>)              ==&#62; (<span class="n">1</span> <span class="s">"two"</span> <span class="n">#t</span>)
 (list)                         ==&#62; ()
-(list (list 1 2) (list 3 4))   ==&#62; ((1 2) (3 4))
-(length (list 1 2 3))          ==&#62; 3
-(list-ref (list "a" "b" "c") 1) ==&#62; "b"
-(append (list 1 2) (list 3) (list 4 5)) ==&#62; (1 2 3 4 5)
-(reverse (list 1 2 3))         ==&#62; (3 2 1)
-(member 2 (list 1 2 3))        ==&#62; (2 3)
-(member 9 (list 1 2 3))        ==&#62; #f</code></pre>
+(list (list <span class="n">1</span> <span class="n">2</span>) (list <span class="n">3</span> <span class="n">4</span>))   ==&#62; ((<span class="n">1</span> <span class="n">2</span>) (<span class="n">3</span> <span class="n">4</span>))
+(length (list <span class="n">1</span> <span class="n">2</span> <span class="n">3</span>))          ==&#62; <span class="n">3</span>
+(list-ref (list <span class="s">"a"</span> <span class="s">"b"</span> <span class="s">"c"</span>) <span class="n">1</span>) ==&#62; <span class="s">"b"</span>
+(append (list <span class="n">1</span> <span class="n">2</span>) (list <span class="n">3</span>) (list <span class="n">4</span> <span class="n">5</span>)) ==&#62; (<span class="n">1</span> <span class="n">2</span> <span class="n">3</span> <span class="n">4</span> <span class="n">5</span>)
+(reverse (list <span class="n">1</span> <span class="n">2</span> <span class="n">3</span>))         ==&#62; (<span class="n">3</span> <span class="n">2</span> <span class="n">1</span>)
+(member <span class="n">2</span> (list <span class="n">1</span> <span class="n">2</span> <span class="n">3</span>))        ==&#62; (<span class="n">2</span> <span class="n">3</span>)
+(member <span class="n">9</span> (list <span class="n">1</span> <span class="n">2</span> <span class="n">3</span>))        ==&#62; <span class="n">#f</span></code></pre>
 <p class="para">The engine shows a list as its members between parentheses,
       separated by spaces. The members may be of any kind and of different
       kinds, and a member may be a list. A list without members is the
       <dfn class="firstterm">empty list</dfn>, shown as
       <code class="literal">()</code>.</p>
 <p class="para"><span id="lists-lists-indexterm-3" class="indexterm"></span><code class="literal">length</code> counts the members,
-      <span id="lists-lists-indexterm-4" class="indexterm"></span><code class="literal">list-ref</code> picks the one at a position (counted from
+      <span id="lists-lists-indexterm-4" class="indexterm"></span><code class="literal">list<span class="nb">-r</span>ef</code> picks the one at a position (counted from
       0, as in strings), <span id="lists-lists-indexterm-5" class="indexterm"></span><code class="literal">append</code> joins lists end to end,
       <span id="lists-lists-indexterm-6" class="indexterm"></span><code class="literal">reverse</code> turns one around.
       <span id="lists-lists-indexterm-7" class="indexterm"></span><code class="literal">member</code> looks for a value: it gives the rest of the
@@ -87,13 +87,13 @@
       apostrophe in front of it. The file
       <code class="filename">quote.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">'(1 2 3)                       ==&#62; (1 2 3)
-'("flour" "water" "salt")      ==&#62; ("flour" "water" "salt")
+<code class="language-dsssl">'(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)                       ==&#62; (<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)
+'(<span class="s">"flour"</span> <span class="s">"water"</span> <span class="s">"salt"</span>)      ==&#62; (<span class="s">"flour"</span> <span class="s">"water"</span> <span class="s">"salt"</span>)
 '()                            ==&#62; ()
-(list 1 (+ 1 1) 3)             ==&#62; (1 2 3)
-'(1 (+ 1 1) 3)                 ==&#62; (1 (+ 1 1) 3)
-(length '(1 (+ 1 1) 3))        ==&#62; 3
-(equal? '(1 2 3) (list 1 2 3)) ==&#62; #t</code></pre>
+(list <span class="n">1</span> (+ <span class="n">1</span> <span class="n">1</span>) <span class="n">3</span>)             ==&#62; (<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)
+'(<span class="n">1</span> (+ <span class="n">1</span> <span class="n">1</span>) <span class="n">3</span>)                 ==&#62; (<span class="n">1</span> (+ <span class="n">1</span> <span class="n">1</span>) <span class="n">3</span>)
+(length '(<span class="n">1</span> (+ <span class="n">1</span> <span class="n">1</span>) <span class="n">3</span>))        ==&#62; <span class="n">3</span>
+(equal? '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>) (list <span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)) ==&#62; <span class="n">#t</span></code></pre>
 <p class="para">The apostrophe is called <dfn class="firstterm">quote</dfn>. It is
       needed because a list written down looks exactly like a procedure
       call: without it, <code class="literal">(1 2 3)</code> would be an attempt to
@@ -117,17 +117,17 @@
 <p class="para"><span id="lists-parts-indexterm-1" class="indexterm"></span>All work on lists rests on three procedures with odd names. The
       file <code class="filename">parts.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(car '(1 2 3))                 ==&#62; 1
-(cdr '(1 2 3))                 ==&#62; (2 3)
-(car (cdr '(1 2 3)))           ==&#62; 2
-(cdr '(3))                     ==&#62; ()
-(null? '())                    ==&#62; #t
-(null? '(3))                   ==&#62; #f
-(cons 1 '(2 3))                ==&#62; (1 2 3)
-(cons 3 '())                   ==&#62; (3)
-(cons 1 (cons 2 (cons 3 '()))) ==&#62; (1 2 3)
-(cons '(1 2) '(3 4))           ==&#62; ((1 2) 3 4)
-(cons 1 2)                     ==&#62; (1 . 2)</code></pre>
+<code class="language-dsssl">(car '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>))                 ==&#62; <span class="n">1</span>
+(cdr '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>))                 ==&#62; (<span class="n">2</span> <span class="n">3</span>)
+(car (cdr '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)))           ==&#62; <span class="n">2</span>
+(cdr '(<span class="n">3</span>))                     ==&#62; ()
+(null? '())                    ==&#62; <span class="n">#t</span>
+(null? '(<span class="n">3</span>))                   ==&#62; <span class="n">#f</span>
+(cons <span class="n">1</span> '(<span class="n">2</span> <span class="n">3</span>))                ==&#62; (<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)
+(cons <span class="n">3</span> '())                   ==&#62; (<span class="n">3</span>)
+(cons <span class="n">1</span> (cons <span class="n">2</span> (cons <span class="n">3</span> '()))) ==&#62; (<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)
+(cons '(<span class="n">1</span> <span class="n">2</span>) '(<span class="n">3</span> <span class="n">4</span>))           ==&#62; ((<span class="n">1</span> <span class="n">2</span>) <span class="n">3</span> <span class="n">4</span>)
+(cons <span class="n">1</span> <span class="n">2</span>)                     ==&#62; (<span class="n">1</span> . <span class="n">2</span>)</code></pre>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
@@ -192,9 +192,9 @@
 <p class="para">Those two sentences are complete; there is nothing else to say
       about sums. They are also a program:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (sum numbers)
-  (if (null? numbers)
-      0
+<code class="language-dsssl">(<span class="k">define</span> (sum numbers)
+  (<span class="k">if</span> (null? numbers)
+      <span class="n">0</span>
       (+ (car numbers) (sum (cdr numbers)))))</code></pre>
 <p class="para">The definition of <code class="literal">sum</code> uses
       <code class="literal">sum</code>. That is called
@@ -209,8 +209,8 @@
 <p class="para">Every recursion over a list has this shape, and you can write it
       down before you know what the procedure is to compute:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (<var class="replaceable">name</var> items)
-  (if (null? items)
+<code class="language-dsssl">(<span class="k">define</span> (<var class="replaceable">name</var> items)
+  (<span class="k">if</span> (null? items)
       <var class="replaceable">the answer for the empty list</var>
       ... (car items) ... (<var class="replaceable">name</var> (cdr items)) ...))</code></pre>
 <p class="para">Two questions fill it in. What is the answer for the empty
@@ -219,26 +219,26 @@
       file <code class="filename">recursion.dsl</code> has four more procedures
       made this way:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (count items)
-  (if (null? items)
-      0
-      (+ 1 (count (cdr items)))))
+<code class="language-dsssl">(<span class="k">define</span> (count items)
+  (<span class="k">if</span> (null? items)
+      <span class="n">0</span>
+      (+ <span class="n">1</span> (count (cdr items)))))
 
-(define (count-up from to)
-  (if (&#62; from to)
+(<span class="k">define</span> (count-up from to)
+  (<span class="k">if</span> (&#62; from to)
       '()
-      (cons from (count-up (+ from 1) to))))
+      (cons from (count-up (+ from <span class="n">1</span>) to))))
 
-(define (squares numbers)
-  (if (null? numbers)
+(<span class="k">define</span> (squares numbers)
+  (<span class="k">if</span> (null? numbers)
       '()
       (cons (* (car numbers) (car numbers))
             (squares (cdr numbers)))))
 
-(define (join strings separator)
-  (cond ((null? strings) "")
+(<span class="k">define</span> (join strings separator)
+  (<span class="k">cond</span> ((null? strings) <span class="s">""</span>)
         ((null? (cdr strings)) (car strings))
-        (else (string-append (car strings)
+        (<span class="k">else</span> (string-append (car strings)
                              separator
                              (join (cdr strings) separator)))))</code></pre>
 <p class="para"><span id="lists-recursion-indexterm-3" class="indexterm"></span><code class="literal">count</code> is <code class="literal">length</code> written by
@@ -251,24 +251,24 @@
       because a separator belongs between two strings and not after the
       last; it is a procedure a stylesheet that generates text cannot do
       without, and <a class="xref" href="first-transformation.html">Chapter 13, “A First Transformation”</a> uses it.</p>
-<p class="para">Recursion need not run over a list. <code class="literal">count-up</code>
+<p class="para">Recursion need not run over a list. <code class="literal">count<span class="nb">-u</span>p</code>
       makes one, by counting:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (count-up from to)
-  (if (&#62; from to)
+<code class="language-dsssl">(<span class="k">define</span> (count-up from to)
+  (<span class="k">if</span> (&#62; from to)
       '()
-      (cons from (count-up (+ from 1) to))))</code></pre>
+      (cons from (count-up (+ from <span class="n">1</span>) to))))</code></pre>
 <pre class="programlisting">
-<code class="language-dsssl">(sum '(1 2 3))                 ==&#62; 6
-(sum '())                      ==&#62; 0
-(count '("a" "b" "c" "d"))     ==&#62; 4
-(squares '(1 2 3 4))           ==&#62; (1 4 9 16)
-(join '("flour" "water" "salt") ", ") ==&#62; "flour, water, salt"
-(join '("flour") ", ")         ==&#62; "flour"
-(join '() ", ")                ==&#62; ""
-(count-up 1 10)                ==&#62; (1 2 3 4 5 6 7 8 9 10)
-(sum (count-up 1 100))         ==&#62; 5050
-(sum (count-up 1 100000))      ==&#62; 5000050000</code></pre>
+<code class="language-dsssl">(sum '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>))                 ==&#62; <span class="n">6</span>
+(sum '())                      ==&#62; <span class="n">0</span>
+(count '(<span class="s">"a"</span> <span class="s">"b"</span> <span class="s">"c"</span> <span class="s">"d"</span>))     ==&#62; <span class="n">4</span>
+(squares '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span> <span class="n">4</span>))           ==&#62; (<span class="n">1</span> <span class="n">4</span> <span class="n">9</span> <span class="n">16</span>)
+(join '(<span class="s">"flour"</span> <span class="s">"water"</span> <span class="s">"salt"</span>) <span class="s">", "</span>) ==&#62; <span class="s">"flour, water, salt"</span>
+(join '(<span class="s">"flour"</span>) <span class="s">", "</span>)         ==&#62; <span class="s">"flour"</span>
+(join '() <span class="s">", "</span>)                ==&#62; <span class="s">""</span>
+(count-up <span class="n">1</span> <span class="n">10</span>)                ==&#62; (<span class="n">1</span> <span class="n">2</span> <span class="n">3</span> <span class="n">4</span> <span class="n">5</span> <span class="n">6</span> <span class="n">7</span> <span class="n">8</span> <span class="n">9</span> <span class="n">10</span>)
+(sum (count-up <span class="n">1</span> <span class="n">100</span>))         ==&#62; <span class="n">5050</span>
+(sum (count-up <span class="n">1</span> <span class="n">100000</span>))      ==&#62; <span class="n">5000050000</span></code></pre>
 <p class="para">The last line is there to show that the depth of a recursion
       is no worry: a hundred thousand calls waiting for each other are
       nothing to the engine.</p>
@@ -283,20 +283,20 @@
       (<a class="xref" href="definitions.html#definitions-lambda">Section 3.4</a>). The file
       <code class="filename">map.dsl</code> defines</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (square x) (* x x))
+<code class="language-dsssl">(<span class="k">define</span> (square x) (* x x))
 
-(define (shout s) (string-append s "!"))</code></pre>
+(<span class="k">define</span> (shout s) (string-append s <span class="s">"!"</span>))</code></pre>
 <p class="para">and tries:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(map square '(1 2 3 4))        ==&#62; (1 4 9 16)
-(map shout '("stir" "bake" "eat")) ==&#62; ("stir!" "bake!" "eat!")
-(map string-length '("flour" "water" "salt")) ==&#62; (5 5 4)
-(map (lambda (n) (* n 1.5)) '(2 4 6)) ==&#62; (3 6 9)
-(map + '(1 2 3) '(10 20 30))   ==&#62; (11 22 33)
-(apply + '(1 2 3))             ==&#62; 6
-(apply max '(3 9 4))           ==&#62; 9
-(apply string-append '("a" "b" "c")) ==&#62; "abc"
-(apply string-append (map shout '("stir" "bake"))) ==&#62; "stir!bake!"</code></pre>
+<code class="language-dsssl">(map square '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span> <span class="n">4</span>))        ==&#62; (<span class="n">1</span> <span class="n">4</span> <span class="n">9</span> <span class="n">16</span>)
+(map shout '(<span class="s">"stir"</span> <span class="s">"bake"</span> <span class="s">"eat"</span>)) ==&#62; (<span class="s">"stir!"</span> <span class="s">"bake!"</span> <span class="s">"eat!"</span>)
+(map string-length '(<span class="s">"flour"</span> <span class="s">"water"</span> <span class="s">"salt"</span>)) ==&#62; (<span class="n">5</span> <span class="n">5</span> <span class="n">4</span>)
+(map (<span class="k">lambda</span> (n) (* n <span class="n">1.5</span>)) '(<span class="n">2</span> <span class="n">4</span> <span class="n">6</span>)) ==&#62; (<span class="n">3</span> <span class="n">6</span> <span class="n">9</span>)
+(map + '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>) '(<span class="n">10</span> <span class="n">20</span> <span class="n">30</span>))   ==&#62; (<span class="n">11</span> <span class="n">22</span> <span class="n">33</span>)
+(apply + '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>))             ==&#62; <span class="n">6</span>
+(apply max '(<span class="n">3</span> <span class="n">9</span> <span class="n">4</span>))           ==&#62; <span class="n">9</span>
+(apply string-append '(<span class="s">"a"</span> <span class="s">"b"</span> <span class="s">"c"</span>)) ==&#62; <span class="s">"abc"</span>
+(apply string-append (map shout '(<span class="s">"stir"</span> <span class="s">"bake"</span>))) ==&#62; <span class="s">"stir!bake!"</span></code></pre>
 <p class="para">With <code class="literal">map</code>, <code class="literal">squares</code> is
       <code class="literal">(map square numbers)</code> and nothing more. Given
       several lists, <code class="literal">map</code> calls the procedure with one
@@ -326,11 +326,11 @@
       is used. It is a <span id="lists-loop-indexterm-2" class="indexterm"></span><code class="literal">let</code> with a name before the
       list of local names:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (sum-to n)
-  (let loop ((i 1) (total 0))
-    (if (&#62; i n)
+<code class="language-dsssl">(<span class="k">define</span> (sum-to n)
+  (<span class="k">let</span> loop ((i <span class="n">1</span>) (total <span class="n">0</span>))
+    (<span class="k">if</span> (&#62; i n)
         total
-        (loop (+ i 1) (+ total i)))))</code></pre>
+        (loop (+ i <span class="n">1</span>) (+ total i)))))</code></pre>
 <p class="para">Read it like this. The <code class="literal">let</code> defines a local
       procedure, here called <code class="literal">loop</code> (the name is yours to
       choose, and this one is the custom), with the parameters
@@ -347,22 +347,22 @@
       <code class="filename">loop.dsl</code> goes through a list in this style and
       builds another on the way:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (backwards items)
-  (let loop ((rest items) (done '()))
-    (if (null? rest)
+<code class="language-dsssl">(<span class="k">define</span> (backwards items)
+  (<span class="k">let</span> loop ((rest items) (done '()))
+    (<span class="k">if</span> (null? rest)
         done
         (loop (cdr rest) (cons (car rest) done)))))</code></pre>
 <pre class="programlisting">
-<code class="language-dsssl">(sum-to 10)                    ==&#62; 55
-(sum-to 100)                   ==&#62; 5050
-(backwards '(1 2 3))           ==&#62; (3 2 1)</code></pre>
+<code class="language-dsssl">(sum-to <span class="n">10</span>)                    ==&#62; <span class="n">55</span>
+(sum-to <span class="n">100</span>)                   ==&#62; <span class="n">5050</span>
+(backwards '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>))           ==&#62; (<span class="n">3</span> <span class="n">2</span> <span class="n">1</span>)</code></pre>
 <p class="para">Now go back to the workbench at the top of any of the example
       files. <code class="literal">try</code> takes its arguments as one list
       (<code class="literal">#!rest</code>), and goes through it with a named
       <code class="literal">let</code>: if nothing is left, it is done; otherwise it
       reports the first value and goes on with the rest. What it is done
       <em class="emphasis">with</em>, the
-      <code class="literal">(empty-sosofo)</code>, is explained in
+      <code class="literal">(empty-<wbr>sosofo)</code>, is explained in
       <a class="xref" href="rules.html">Chapter 8, “Construction Rules”</a>.</p>
 </section>
 <section id="lists-tables" class="section">
@@ -375,23 +375,23 @@
       <a class="xref" href="decisions.html#decisions-cond">Section 4.3</a> did with a
       <code class="literal">case</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define unit-names
-  '(("g"  "gram")
-    ("kg" "kilogram")
-    ("ml" "millilitre")))
+<code class="language-dsssl">(<span class="k">define</span> unit-names
+  '((<span class="s">"g"</span>  <span class="s">"gram"</span>)
+    (<span class="s">"kg"</span> <span class="s">"kilogram"</span>)
+    (<span class="s">"ml"</span> <span class="s">"millilitre"</span>)))
 
-(define (unit-name abbreviation)
-  (let ((entry (assoc abbreviation unit-names)))
-    (if entry
+(<span class="k">define</span> (unit-name abbreviation)
+  (<span class="k">let</span> ((entry (assoc abbreviation unit-names)))
+    (<span class="k">if</span> entry
         (car (cdr entry))
         abbreviation)))</code></pre>
 <pre class="programlisting">
-<code class="language-dsssl">(assoc "kg" unit-names)        ==&#62; ("kg" "kilogram")
-(assoc "cup" unit-names)       ==&#62; #f
-(unit-name "kg")               ==&#62; "kilogram"
-(unit-name "cup")              ==&#62; "cup"
-(map unit-name '("g" "ml" "pinch")) ==&#62; ("gram" "millilitre" "pinch")</code></pre>
-<p class="para"><code class="literal">unit-name</code> shows two things from the last
+<code class="language-dsssl">(assoc <span class="s">"kg"</span> unit-names)        ==&#62; (<span class="s">"kg"</span> <span class="s">"kilogram"</span>)
+(assoc <span class="s">"cup"</span> unit-names)       ==&#62; <span class="n">#f</span>
+(unit-name <span class="s">"kg"</span>)               ==&#62; <span class="s">"kilogram"</span>
+(unit-name <span class="s">"cup"</span>)              ==&#62; <span class="s">"cup"</span>
+(map unit-name '(<span class="s">"g"</span> <span class="s">"ml"</span> <span class="s">"pinch"</span>)) ==&#62; (<span class="s">"gram"</span> <span class="s">"millilitre"</span> <span class="s">"pinch"</span>)</code></pre>
+<p class="para"><code class="literal">unit<span class="nb">-n</span>ame</code> shows two things from the last
       chapters working together: the local name
       <code class="literal">entry</code>, so that the table is searched once, and the
       result of <code class="literal">assoc</code> used as a test. A table has one
@@ -429,39 +429,39 @@
 <section id="lists-solutions" class="section">
 <h2 class="title"><span class="label">5.9. </span>Solutions</h2>
 <pre class="programlisting">
-<code class="language-dsssl">(define (product numbers)
-  (if (null? numbers)
-      1
+<code class="language-dsssl">(<span class="k">define</span> (product numbers)
+  (<span class="k">if</span> (null? numbers)
+      <span class="n">1</span>
       (* (car numbers) (product (cdr numbers)))))
 
-(define (longest strings)
+(<span class="k">define</span> (longest strings)
   (apply max (map string-length strings)))
 
-(define (keep wanted? items)
-  (cond ((null? items) '())
+(<span class="k">define</span> (keep wanted? items)
+  (<span class="k">cond</span> ((null? items) '())
         ((wanted? (car items))
          (cons (car items) (keep wanted? (cdr items))))
-        (else (keep wanted? (cdr items)))))
+        (<span class="k">else</span> (keep wanted? (cdr items)))))
 
-(define (repeat s times)
-  (if (= times 0)
-      ""
-      (string-append s (repeat s (- times 1)))))
+(<span class="k">define</span> (repeat s times)
+  (<span class="k">if</span> (= times <span class="n">0</span>)
+      <span class="s">""</span>
+      (string-append s (repeat s (- times <span class="n">1</span>)))))
 
-(define (numbered strings)
-  (let loop ((rest strings) (n 1))
-    (if (null? rest)
+(<span class="k">define</span> (numbered strings)
+  (<span class="k">let</span> loop ((rest strings) (n <span class="n">1</span>))
+    (<span class="k">if</span> (null? rest)
         '()
-        (cons (string-append (number-&#62;string n) ". " (car rest))
-              (loop (cdr rest) (+ n 1))))))</code></pre>
+        (cons (string-append (number-&#62;string n) <span class="s">". "</span> (car rest))
+              (loop (cdr rest) (+ n <span class="n">1</span>))))))</code></pre>
 <pre class="programlisting">
-<code class="language-dsssl">(product '(1 2 3 4 5))         ==&#62; 120
-(longest '("flour" "water" "salt")) ==&#62; 5
-(keep even? '(1 2 3 4 5 6))    ==&#62; (2 4 6)
-(keep (lambda (s) (&#62; (string-length s) 4)) '("flour" "water" "salt"))
-  ==&#62; ("flour" "water")
-(repeat "ab" 3)                ==&#62; "ababab"
-(numbered '("Chop" "Fry" "Serve")) ==&#62; ("1. Chop" "2. Fry" "3. Serve")</code></pre>
+<code class="language-dsssl">(product '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span> <span class="n">4</span> <span class="n">5</span>))         ==&#62; <span class="n">120</span>
+(longest '(<span class="s">"flour"</span> <span class="s">"water"</span> <span class="s">"salt"</span>)) ==&#62; <span class="n">5</span>
+(keep even? '(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span> <span class="n">4</span> <span class="n">5</span> <span class="n">6</span>))    ==&#62; (<span class="n">2</span> <span class="n">4</span> <span class="n">6</span>)
+(keep (<span class="k">lambda</span> (s) (&#62; (string-length s) <span class="n">4</span>)) '(<span class="s">"flour"</span> <span class="s">"water"</span> <span class="s">"salt"</span>))
+  ==&#62; (<span class="s">"flour"</span> <span class="s">"water"</span>)
+(repeat <span class="s">"ab"</span> <span class="n">3</span>)                ==&#62; <span class="s">"ababab"</span>
+(numbered '(<span class="s">"Chop"</span> <span class="s">"Fry"</span> <span class="s">"Serve"</span>)) ==&#62; (<span class="s">"1. Chop"</span> <span class="s">"2. Fry"</span> <span class="s">"3. Serve"</span>)</code></pre>
 <p class="para">The product of the empty list is 1, the number that changes
       nothing when multiplied with, as 0 changes nothing when added.
       <code class="literal">numbered</code> uses its <code class="literal">loop</code> in the
@@ -472,7 +472,7 @@
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="decisions.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 4. Decisions</span></a><a rel="next" class="next" href="quantities.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 6. Quantities, Symbols and Keywords</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="decisions.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 4. Decisions</span></a><a rel="next" class="next" href="quantities.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 6. Quantities, Symbols and Keywords</span></a></nav>
 </footer>
 </body>
 </html>

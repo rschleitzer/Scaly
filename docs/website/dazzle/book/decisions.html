@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="tutorial.html">Part I. A Tutorial</a></li><li><span aria-current="page">Chapter 4. Decisions</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="definitions.html" title="Chapter 3. Names and Procedures"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="lists.html" title="Chapter 5. Lists and Recursion"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="definitions.html" title="Chapter 3. Names and Procedures"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="lists.html" title="Chapter 5. Lists and Recursion"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="decisions" class="chapter">
@@ -48,29 +48,29 @@
 <section id="decisions-if" class="section">
 <h2 class="title"><span class="label">4.1. </span><code class="literal">if</code>: one of two values</h2>
 <pre class="programlisting">
-<code class="language-dsssl">(if <var class="replaceable">test</var> <var class="replaceable">then</var> <var class="replaceable">else</var>)</code></pre>
+<code class="language-dsssl">(<span class="k">if</span> <var class="replaceable">test</var> <var class="replaceable">then</var> <var class="replaceable">else</var>)</code></pre>
 <p class="para"><span id="decisions-if-indexterm-1" class="indexterm"></span>An <span id="decisions-if-indexterm-2" class="indexterm"></span><code class="literal">if</code> has three parts. The test is evaluated
       first. If it is true, the value of the whole is the value of the
       second part; if not, the value of the third. The file
       <code class="filename">if.dsl</code> defines two procedures that
       decide,</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (page-side n)
-  (if (even? n) "left" "right"))
+<code class="language-dsssl">(<span class="k">define</span> (page-side n)
+  (<span class="k">if</span> (even? n) <span class="s">"left"</span> <span class="s">"right"</span>))
 
-(define (plural n word)
-  (if (= n 1)
-      (string-append "1 " word)
-      (string-append (number-&#62;string n) " " word "s")))</code></pre>
+(<span class="k">define</span> (plural n word)
+  (<span class="k">if</span> (= n <span class="n">1</span>)
+      (string-append <span class="s">"1 "</span> word)
+      (string-append (number-&#62;string n) <span class="s">" "</span> word <span class="s">"s"</span>)))</code></pre>
 <p class="para">and tries them:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(if (&#60; 1 2) "yes" "no")        ==&#62; "yes"
-(if (&#62; 1 2) "yes" "no")        ==&#62; "no"
-(page-side 7)                  ==&#62; "right"
-(page-side 8)                  ==&#62; "left"
-(plural 1 "page")              ==&#62; "1 page"
-(plural 12 "page")             ==&#62; "12 pages"
-(+ 100 (if (even? 7) 10 20))   ==&#62; 120</code></pre>
+<code class="language-dsssl">(<span class="k">if</span> (&#60; <span class="n">1</span> <span class="n">2</span>) <span class="s">"yes"</span> <span class="s">"no"</span>)        ==&#62; <span class="s">"yes"</span>
+(<span class="k">if</span> (&#62; <span class="n">1</span> <span class="n">2</span>) <span class="s">"yes"</span> <span class="s">"no"</span>)        ==&#62; <span class="s">"no"</span>
+(page-side <span class="n">7</span>)                  ==&#62; <span class="s">"right"</span>
+(page-side <span class="n">8</span>)                  ==&#62; <span class="s">"left"</span>
+(plural <span class="n">1</span> <span class="s">"page"</span>)              ==&#62; <span class="s">"1 page"</span>
+(plural <span class="n">12</span> <span class="s">"page"</span>)             ==&#62; <span class="s">"12 pages"</span>
+(+ <span class="n">100</span> (<span class="k">if</span> (even? <span class="n">7</span>) <span class="n">10</span> <span class="n">20</span>))   ==&#62; <span class="n">120</span></code></pre>
 <p class="para">If you know the <code class="literal">if</code> statement of other
       languages, notice what is different. This <code class="literal">if</code> is an
       expression. It does not choose which of two actions is carried out;
@@ -95,19 +95,19 @@
       <em class="emphasis">every other value</em> is true. The file
       <code class="filename">truth.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(if #f "true" "false")         ==&#62; "false"
-(if #t "true" "false")         ==&#62; "true"
-(if 0 "true" "false")          ==&#62; "true"
-(if "" "true" "false")         ==&#62; "true"
-(if "no" "true" "false")       ==&#62; "true"
-(if (string-&#62;number "12") "a number" "not a number") ==&#62; "a number"
-(if (string-&#62;number "twelve") "a number" "not a number")
-  ==&#62; "not a number"</code></pre>
+<code class="language-dsssl">(<span class="k">if</span> <span class="n">#f</span> <span class="s">"true"</span> <span class="s">"false"</span>)         ==&#62; <span class="s">"false"</span>
+(<span class="k">if</span> <span class="n">#t</span> <span class="s">"true"</span> <span class="s">"false"</span>)         ==&#62; <span class="s">"true"</span>
+(<span class="k">if</span> <span class="n">0</span> <span class="s">"true"</span> <span class="s">"false"</span>)          ==&#62; <span class="s">"true"</span>
+(<span class="k">if</span> <span class="s">""</span> <span class="s">"true"</span> <span class="s">"false"</span>)         ==&#62; <span class="s">"true"</span>
+(<span class="k">if</span> <span class="s">"no"</span> <span class="s">"true"</span> <span class="s">"false"</span>)       ==&#62; <span class="s">"true"</span>
+(<span class="k">if</span> (string-&#62;number <span class="s">"12"</span>) <span class="s">"a number"</span> <span class="s">"not a number"</span>) ==&#62; <span class="s">"a number"</span>
+(<span class="k">if</span> (string-&#62;number <span class="s">"twelve"</span>) <span class="s">"a number"</span> <span class="s">"not a number"</span>)
+  ==&#62; <span class="s">"not a number"</span></code></pre>
 <p class="para">The number 0 is true. The empty string is true. This is unlike
       C, Python or JavaScript, and it is a rule to learn by heart, because
       the language is built on it: many procedures give
       <code class="literal">#f</code> to say <span class="quote">“there is none”</span> and a
-      useful value otherwise. <span id="decisions-truth-indexterm-3" class="indexterm"></span><code class="literal">string-&#62;number</code> is one. It
+      useful value otherwise. <span id="decisions-truth-indexterm-3" class="indexterm"></span><code class="literal">string<span class="nb">-&#62;</span>number</code> is one. It
       gives the number a string spells, or <code class="literal">#f</code> if the
       string spells none, and so its result can be used as a test, as the
       last two lines do. The procedure that reads an attribute of an
@@ -123,10 +123,10 @@
       unreadable. <span id="decisions-cond-indexterm-2" class="indexterm"></span><code class="literal">cond</code> lists tests with their
       values:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(cond (<var class="replaceable">test</var> <var class="replaceable">expression</var>)
+<code class="language-dsssl">(<span class="k">cond</span> (<var class="replaceable">test</var> <var class="replaceable">expression</var>)
       (<var class="replaceable">test</var> <var class="replaceable">expression</var>)
       ...
-      (else <var class="replaceable">expression</var>))</code></pre>
+      (<span class="k">else</span> <var class="replaceable">expression</var>))</code></pre>
 <p class="para">The tests are tried from the top. The first one that is true
       decides: its expression is evaluated, and that is the value of the
       <code class="literal">cond</code>. The clause that begins with
@@ -134,58 +134,58 @@
 <p class="para"><span id="decisions-cond-indexterm-3" class="indexterm"></span><code class="literal">case</code> is for the common situation in which
       one value is compared with constants:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(case <var class="replaceable">expression</var>
+<code class="language-dsssl">(<span class="k">case</span> <var class="replaceable">expression</var>
   ((<var class="replaceable">constant</var> ...) <var class="replaceable">expression</var>)
   ...
-  (else <var class="replaceable">expression</var>))</code></pre>
+  (<span class="k">else</span> <var class="replaceable">expression</var>))</code></pre>
 <p class="para">The value of the first expression is looked for among the
       constants of each clause in turn. The constants of a clause stand in
       parentheses, even when there is only one.</p>
 <p class="para">The file <code class="filename">cond.dsl</code> defines two procedures
       with each:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (size n)
-  (cond ((&#60; n 10)  "small")
-        ((&#60; n 100) "medium")
-        (else      "large")))
+<code class="language-dsssl">(<span class="k">define</span> (size n)
+  (<span class="k">cond</span> ((&#60; n <span class="n">10</span>)  <span class="s">"small"</span>)
+        ((&#60; n <span class="n">100</span>) <span class="s">"medium"</span>)
+        (<span class="k">else</span>      <span class="s">"large"</span>)))
 
-(define (sign n)
-  (cond ((&#60; n 0) -1)
-        ((= n 0) 0)
-        (else 1)))
+(<span class="k">define</span> (sign n)
+  (<span class="k">cond</span> ((&#60; n <span class="n">0</span>) <span class="n">-1</span>)
+        ((= n <span class="n">0</span>) <span class="n">0</span>)
+        (<span class="k">else</span> <span class="n">1</span>)))
 
-(define (heading-size level)
-  (case level
-    ((1)   24)
-    ((2)   18)
-    ((3 4) 14)
-    (else  12)))
+(<span class="k">define</span> (heading-size level)
+  (<span class="k">case</span> level
+    ((<span class="n">1</span>)   <span class="n">24</span>)
+    ((<span class="n">2</span>)   <span class="n">18</span>)
+    ((<span class="n">3</span> <span class="n">4</span>) <span class="n">14</span>)
+    (<span class="k">else</span>  <span class="n">12</span>)))
 
-(define (unit-name abbreviation)
-  (case abbreviation
-    (("g")  "gram")
-    (("kg") "kilogram")
-    (("ml") "millilitre")
-    (else   abbreviation)))</code></pre>
+(<span class="k">define</span> (unit-name abbreviation)
+  (<span class="k">case</span> abbreviation
+    ((<span class="s">"g"</span>)  <span class="s">"gram"</span>)
+    ((<span class="s">"kg"</span>) <span class="s">"kilogram"</span>)
+    ((<span class="s">"ml"</span>) <span class="s">"millilitre"</span>)
+    (<span class="k">else</span>   abbreviation)))</code></pre>
 <pre class="programlisting">
-<code class="language-dsssl">(size 7)                       ==&#62; "small"
-(size 70)                      ==&#62; "medium"
-(size 700)                     ==&#62; "large"
-(sign -5)                      ==&#62; -1
-(heading-size 1)               ==&#62; 24
-(heading-size 4)               ==&#62; 14
-(heading-size 9)               ==&#62; 12
-(unit-name "kg")               ==&#62; "kilogram"
-(unit-name "cup")              ==&#62; "cup"</code></pre>
+<code class="language-dsssl">(size <span class="n">7</span>)                       ==&#62; <span class="s">"small"</span>
+(size <span class="n">70</span>)                      ==&#62; <span class="s">"medium"</span>
+(size <span class="n">700</span>)                     ==&#62; <span class="s">"large"</span>
+(sign <span class="n">-5</span>)                      ==&#62; <span class="n">-1</span>
+(heading-size <span class="n">1</span>)               ==&#62; <span class="n">24</span>
+(heading-size <span class="n">4</span>)               ==&#62; <span class="n">14</span>
+(heading-size <span class="n">9</span>)               ==&#62; <span class="n">12</span>
+(unit-name <span class="s">"kg"</span>)               ==&#62; <span class="s">"kilogram"</span>
+(unit-name <span class="s">"cup"</span>)              ==&#62; <span class="s">"cup"</span></code></pre>
 <p class="para">In <code class="literal">size</code> the order of the clauses does the
       work: the second test is reached only by numbers that are not below
-      10, so it need not say so. In <code class="literal">heading-size</code> the
-      levels 3 and 4 share a clause. <code class="literal">unit-name</code> compares
+      10, so it need not say so. In <code class="literal">heading<span class="nb">-s</span>ize</code> the
+      levels 3 and 4 share a clause. <code class="literal">unit<span class="nb">-n</span>ame</code> compares
       strings and, in its <code class="literal">else</code>, gives back what it was
       given.</p>
 <p class="para">What if no clause fits and there is no
       <code class="literal">else</code>? The stylesheet
-      <code class="filename">no-clause.dsl</code> has a <code class="literal">size</code>
+      <code class="filename">no<span class="nb">-c</span>lause.dsl</code> has a <code class="literal">size</code>
       without the last clause and asks it for the size of 700:</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d no-clause.dsl xml.dcl empty.xml</kbd>
@@ -220,22 +220,22 @@ dazzle:no-clause.dsl:4:3:E: no clause in cond expression matched</pre>
 </div>
 <p class="para">The file <code class="filename">andor.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (title-or-default title)
-  (or title "Untitled"))
+<code class="language-dsssl">(<span class="k">define</span> (title-or-default title)
+  (<span class="k">or</span> title <span class="s">"Untitled"</span>))
 
-(define (safe-ratio a b)
-  (and (not (= b 0))
+(<span class="k">define</span> (safe-ratio a b)
+  (<span class="k">and</span> (not (= b <span class="n">0</span>))
        (/ a b)))</code></pre>
 <pre class="programlisting">
-<code class="language-dsssl">(and 1 2 3)                    ==&#62; 3
-(and 1 #f 3)                   ==&#62; #f
-(or #f 2 3)                    ==&#62; 2
-(or #f #f)                     ==&#62; #f
-(title-or-default "Tomato Soup") ==&#62; "Tomato Soup"
-(title-or-default #f)          ==&#62; "Untitled"
-(safe-ratio 10 4)              ==&#62; 2.5
-(safe-ratio 10 0)              ==&#62; #f
-(or (string-&#62;number "x12") 0)  ==&#62; 0</code></pre>
+<code class="language-dsssl">(<span class="k">and</span> <span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)                    ==&#62; <span class="n">3</span>
+(<span class="k">and</span> <span class="n">1</span> <span class="n">#f</span> <span class="n">3</span>)                   ==&#62; <span class="n">#f</span>
+(<span class="k">or</span> <span class="n">#f</span> <span class="n">2</span> <span class="n">3</span>)                    ==&#62; <span class="n">2</span>
+(<span class="k">or</span> <span class="n">#f</span> <span class="n">#f</span>)                     ==&#62; <span class="n">#f</span>
+(title-or-default <span class="s">"Tomato Soup"</span>) ==&#62; <span class="s">"Tomato Soup"</span>
+(title-or-default <span class="n">#f</span>)          ==&#62; <span class="s">"Untitled"</span>
+(safe-ratio <span class="n">10</span> <span class="n">4</span>)              ==&#62; <span class="n">2.5</span>
+(safe-ratio <span class="n">10</span> <span class="n">0</span>)              ==&#62; <span class="n">#f</span>
+(<span class="k">or</span> (string-&#62;number <span class="s">"x12"</span>) <span class="n">0</span>)  ==&#62; <span class="n">0</span></code></pre>
 <p class="para">Two idioms come out of this, and stylesheets are full of them.
       <code class="literal">(or <var class="replaceable">value</var>
       <var class="replaceable">default</var>)</code> reads
@@ -246,7 +246,7 @@ dazzle:no-clause.dsl:4:3:E: no clause in cond expression matched</pre>
       but only if the condition holds”</span>; because
       <code class="literal">and</code> stops early, the value is not even computed
       when the condition fails, which is what keeps
-      <code class="literal">safe-ratio</code> from dividing by zero.</p>
+      <code class="literal">safe<span class="nb">-r</span>atio</code> from dividing by zero.</p>
 </section>
 <section id="decisions-exercises" class="section">
 <h2 class="title"><span class="label">4.5. </span>Exercises</h2>
@@ -261,17 +261,17 @@ dazzle:no-clause.dsl:4:3:E: no clause in cond expression matched</pre>
 <li class="listitem"><p class="para">A year is a leap year if it can be divided by 4, except that
           the years that can be divided by 100 are not, except that those
           that can be divided by 400 are after all. Define the predicate
-          <code class="literal">leap-year?</code> with <code class="literal">and</code>,
+          <code class="literal">leap<span class="nb">-y</span>ear?</code> with <code class="literal">and</code>,
           <code class="literal">or</code> and <code class="literal">not</code>, and no
           <code class="literal">if</code>.</p>
 </li>
 <li class="listitem"><p class="para">A recipe is marked as <code class="literal">"starter"</code>,
           <code class="literal">"main"</code> or <code class="literal">"dessert"</code>.
-          Define <code class="literal">course-name</code>, which gives a heading for
+          Define <code class="literal">course<span class="nb">-n</span>ame</code>, which gives a heading for
           each of the three and <code class="literal">"Other things"</code> for
           anything else.</p>
 </li>
-<li class="listitem"><p class="para">Define <code class="literal">number-or-zero</code>, which gives the
+<li class="listitem"><p class="para">Define <code class="literal">number-<wbr>or<span class="nb">-z</span>ero</code>, which gives the
           number a string spells, and 0 if it spells none.</p>
 </li>
 </ol>
@@ -281,41 +281,41 @@ dazzle:no-clause.dsl:4:3:E: no clause in cond expression matched</pre>
 <h2 class="title"><span class="label">4.6. </span>Solutions</h2>
 <p class="para">The definitions of <code class="filename">exercises.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (absolute n)
-  (if (&#60; n 0) (- n) n))
+<code class="language-dsssl">(<span class="k">define</span> (absolute n)
+  (<span class="k">if</span> (&#60; n <span class="n">0</span>) (- n) n))
 
-(define (largest a b c)
-  (cond ((and (&#62;= a b) (&#62;= a c)) a)
+(<span class="k">define</span> (largest a b c)
+  (<span class="k">cond</span> ((<span class="k">and</span> (&#62;= a b) (&#62;= a c)) a)
         ((&#62;= b c) b)
-        (else c)))
+        (<span class="k">else</span> c)))
 
-(define (leap-year? year)
-  (or (= (remainder year 400) 0)
-      (and (= (remainder year 4) 0)
-           (not (= (remainder year 100) 0)))))
+(<span class="k">define</span> (leap-year? year)
+  (<span class="k">or</span> (= (remainder year <span class="n">400</span>) <span class="n">0</span>)
+      (<span class="k">and</span> (= (remainder year <span class="n">4</span>) <span class="n">0</span>)
+           (not (= (remainder year <span class="n">100</span>) <span class="n">0</span>)))))
 
-(define (course-name course)
-  (case course
-    (("starter") "To begin with")
-    (("main")    "Main courses")
-    (("dessert") "To finish")
-    (else        "Other things")))
+(<span class="k">define</span> (course-name course)
+  (<span class="k">case</span> course
+    ((<span class="s">"starter"</span>) <span class="s">"To begin with"</span>)
+    ((<span class="s">"main"</span>)    <span class="s">"Main courses"</span>)
+    ((<span class="s">"dessert"</span>) <span class="s">"To finish"</span>)
+    (<span class="k">else</span>        <span class="s">"Other things"</span>)))
 
-(define (number-or-zero s)
-  (or (string-&#62;number s) 0))</code></pre>
+(<span class="k">define</span> (number-or-zero s)
+  (<span class="k">or</span> (string-&#62;number s) <span class="n">0</span>))</code></pre>
 <pre class="programlisting">
-<code class="language-dsssl">(absolute -12)                 ==&#62; 12
-(absolute 12)                  ==&#62; 12
-(largest 3 9 4)                ==&#62; 9
-(largest 9 9 1)                ==&#62; 9
-(leap-year? 1900)              ==&#62; #f
-(leap-year? 2000)              ==&#62; #t
-(leap-year? 2024)              ==&#62; #t
-(course-name "dessert")        ==&#62; "To finish"
-(course-name "snack")          ==&#62; "Other things"
-(number-or-zero "250")         ==&#62; 250
-(number-or-zero "a pinch")     ==&#62; 0</code></pre>
-<p class="para"><code class="literal">leap-year?</code> needs no <code class="literal">if</code>
+<code class="language-dsssl">(absolute <span class="n">-12</span>)                 ==&#62; <span class="n">12</span>
+(absolute <span class="n">12</span>)                  ==&#62; <span class="n">12</span>
+(largest <span class="n">3</span> <span class="n">9</span> <span class="n">4</span>)                ==&#62; <span class="n">9</span>
+(largest <span class="n">9</span> <span class="n">9</span> <span class="n">1</span>)                ==&#62; <span class="n">9</span>
+(leap-year? <span class="n">1900</span>)              ==&#62; <span class="n">#f</span>
+(leap-year? <span class="n">2000</span>)              ==&#62; <span class="n">#t</span>
+(leap-year? <span class="n">2024</span>)              ==&#62; <span class="n">#t</span>
+(course-name <span class="s">"dessert"</span>)        ==&#62; <span class="s">"To finish"</span>
+(course-name <span class="s">"snack"</span>)          ==&#62; <span class="s">"Other things"</span>
+(number-or-zero <span class="s">"250"</span>)         ==&#62; <span class="n">250</span>
+(number-or-zero <span class="s">"a pinch"</span>)     ==&#62; <span class="n">0</span></code></pre>
+<p class="para"><code class="literal">leap<span class="nb">-y</span>ear?</code> needs no <code class="literal">if</code>
       because its answer <em class="emphasis">is</em> the truth value of the
       condition. Writing
       <code class="literal">(if <var class="replaceable">condition</var> #t #f)</code> is
@@ -330,7 +330,7 @@ dazzle:no-clause.dsl:4:3:E: no clause in cond expression matched</pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="definitions.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 3. Names and Procedures</span></a><a rel="next" class="next" href="lists.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 5. Lists and Recursion</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="definitions.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 3. Names and Procedures</span></a><a rel="next" class="next" href="lists.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 5. Lists and Recursion</span></a></nav>
 </footer>
 </body>
 </html>

@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="transformation.html">Part III. Transformation and Code Generation</a></li><li><span aria-current="page">Chapter 28. The Transformation Backend</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="extending.html" title="Chapter 27. Extending the Model"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="files.html" title="Chapter 29. Writing Files"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="extending.html" title="Chapter 27. Extending the Model"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="files.html" title="Chapter 29. Writing Files"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="transform-backend" class="chapter">
@@ -52,7 +52,7 @@
     where the backend does not do what one would wish.</p>
 <section id="transform-backend-names" class="section">
 <h2 class="title"><span class="label">28.1. </span>One backend, five names</h2>
-<p class="para">The backend is chosen with <span id="transform-backend-names-indexterm-1" class="indexterm"></span><code class="option">-t</code> and one of five
+<p class="para">The backend is chosen with <span id="transform-backend-names-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">-t</span></code> and one of five
       names:</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
@@ -63,27 +63,27 @@
 </tr>
 </thead>
 <tbody class="tbody">
-<tr class="row"><td class="entry"><code class="option">-t sgml</code></td>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-t s</span>gml</code></td>
 <td class="entry"><code class="literal">&#60;br&#62;</code>,
               <code class="literal">&#60;?x&#62;</code>; references by number</td>
 <td class="entry">yes</td>
 </tr>
-<tr class="row"><td class="entry"><code class="option">-t sgml-raw</code></td>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-t s</span>gml<span class="nb">-r</span>aw</code></td>
 <td class="entry">the same</td>
 <td class="entry">no</td>
 </tr>
-<tr class="row"><td class="entry"><code class="option">-t sgml-html</code></td>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-t s</span>gml<span class="nb">-h</span>tml</code></td>
 <td class="entry">the same</td>
 <td class="entry">no; and a line end at the edge of an element's
               content is written as a line end
               (<a class="xref" href="transform-backend.html#transform-backend-html">Section 28.5.1</a>)</td>
 </tr>
-<tr class="row"><td class="entry"><code class="option">-t xml</code></td>
-<td class="entry"><code class="literal">&#60;br/&#62;</code>,
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-t x</span>ml</code></td>
+<td class="entry"><code class="literal">&#60;br<span class="nb">/&#62;</span></code>,
               <code class="literal">&#60;?x?&#62;</code>; references by name</td>
 <td class="entry">yes</td>
 </tr>
-<tr class="row"><td class="entry"><code class="option">-t xml-raw</code></td>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-t x</span>ml<span class="nb">-r</span>aw</code></td>
 <td class="entry">the same</td>
 <td class="entry">no</td>
 </tr>
@@ -94,102 +94,106 @@
 <p class="para">The first four are Jade's. The fifth is dazzle's, for a
       result that is read as HTML. All five write to the standard
       output. The option
-      <span id="transform-backend-names-indexterm-2" class="indexterm"></span><code class="option">-o</code> has no effect on them; a result goes into a file
+      <span id="transform-backend-names-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">-o</span></code> has no effect on them; a result goes into a file
       by the shell's <code class="literal">&#62;</code>, or by the flow object
       <code class="literal">entity</code>, which <a class="xref" href="files.html">Chapter 29, “Writing Files”</a> is about.
       Messages go to the standard error output as always.</p>
 <p class="para">The examples of this chapter work on a small memo,
       <code class="filename">memo.xml</code>:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;!DOCTYPE memo [
-  &#60;!ELEMENT memo  (subject, p+)&#62;
-  &#60;!ATTLIST memo
-            date    CDATA           #REQUIRED
-            status  (draft|final)   "draft"&#62;
-  &#60;!ELEMENT subject (#PCDATA)&#62;
-  &#60;!ELEMENT p     (#PCDATA | b | br)*&#62;
-  &#60;!ATTLIST p
-            id      ID              #IMPLIED
-            remark  CDATA           #IMPLIED&#62;
-  &#60;!ELEMENT b     (#PCDATA)&#62;
-  &#60;!ELEMENT br    EMPTY&#62;
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> memo [
+  <span class="d">&#60;!ELEMENT</span> memo  (subject, p+)&#62;
+  <span class="d">&#60;!ATTLIST</span> memo
+            date    CDATA           <span class="k">#REQUIRED</span>
+            status  (draft|final)   <span class="s">"draft"</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> subject (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> p     (<span class="k">#PCDATA</span> | b | br)*&#62;
+  <span class="d">&#60;!ATTLIST</span> p
+            id      ID              <span class="k">#IMPLIED</span>
+            remark  CDATA           <span class="k">#IMPLIED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> b     (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> br    EMPTY&#62;
 ]&#62;
-&#60;memo date="2026-03-01"&#62;
-  &#60;subject&#62;Fish &#38;amp; chips&#60;/subject&#62;
-  &#60;p id="first" remark='he said "no"'&#62;Friday is fish &#38;amp; chips day.&#60;br/&#62;Come
-    &#60;b&#62;early&#60;/b&#62;: fewer than 5 &#38;lt; tables are free.&#60;/p&#62;
-  &#60;p&#62;That is all.&#60;/p&#62;
-&#60;/memo&#62;</code></pre>
+&#60;<span class="t">memo</span> <span class="a">date</span>=<span class="s">"2026-03-01"</span>&#62;
+  &#60;<span class="t">subject</span>&#62;Fish <span class="e">&#38;amp;</span> chips&#60;/<span class="t">subject</span>&#62;
+  &#60;<span class="t">p</span> <span class="a">id</span>=<span class="s">"first"</span> <span class="a">remark</span>=<span class="s">'he said "no"'</span>&#62;Friday is fish <span class="e">&#38;amp;</span> chips day.&#60;<span class="t">br</span>/&#62;Come
+    &#60;<span class="t">b</span>&#62;early&#60;/<span class="t">b</span>&#62;: fewer than 5 <span class="e">&#38;lt;</span> tables are free.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">p</span>&#62;That is all.&#60;/<span class="t">p</span>&#62;
+&#60;/<span class="t">memo</span>&#62;</code></pre>
 </section>
 <section id="transform-backend-classes" class="section">
 <h2 class="title"><span class="label">28.2. </span>The flow object classes</h2>
-<p class="para">The backend has eight classes of its own. None of them is in the
+<p class="para">The backend has nine classes of its own. None of them is in the
       standard, so each has to be declared with its public identifier
-      before it is used. These are all eight declarations; a stylesheet
+      before it is used. These are all nine declarations; a stylesheet
       needs those of the classes it uses.</p>
 <pre class="programlisting">
-<code class="language-dsssl">(declare-flow-object-class element
-  "UNREGISTERED::James Clark//Flow Object Class::element")
+<code class="language-dsssl">(<span class="k">declare-flow-object-class</span> <span class="k">element</span>
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::element"</span>)
 
-(declare-flow-object-class empty-element
-  "UNREGISTERED::James Clark//Flow Object Class::empty-element")
+(<span class="k">declare-flow-object-class</span> empty-element
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::empty-element"</span>)
 
-(declare-flow-object-class document-type
-  "UNREGISTERED::James Clark//Flow Object Class::document-type")
+(<span class="k">declare-flow-object-class</span> document-type
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::document-type"</span>)
 
-(declare-flow-object-class processing-instruction
-  "UNREGISTERED::James Clark//Flow Object Class::processing-instruction")
+(<span class="k">declare-flow-object-class</span> processing-instruction
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::processing-instruction"</span>)
 
-(declare-flow-object-class entity-ref
-  "UNREGISTERED::James Clark//Flow Object Class::entity-ref")
+(<span class="k">declare-flow-object-class</span> entity-ref
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::entity-ref"</span>)
 
-(declare-flow-object-class formatting-instruction
-  "UNREGISTERED::James Clark//Flow Object Class::formatting-instruction")
+(<span class="k">declare-flow-object-class</span> formatting-instruction
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::formatting-instruction"</span>)
 
-(declare-flow-object-class entity
-  "UNREGISTERED::James Clark//Flow Object Class::entity")
+(<span class="k">declare-flow-object-class</span> entity
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::entity"</span>)
 
-(declare-flow-object-class directory
-  "UNREGISTERED::Dazzle//Flow Object Class::directory")</code></pre>
+(<span class="k">declare-flow-object-class</span> directory
+  <span class="s">"UNREGISTERED::Dazzle//Flow Object Class::directory"</span>)
+
+(<span class="k">declare-flow-object-class</span> file-copy
+  <span class="s">"UNREGISTERED::Dazzle//Flow Object Class::file-copy"</span>)</code></pre>
 <p class="para">Seven carry the name of James Clark, who added them to his engine
-      Jade. The eighth, <span id="transform-backend-classes-indexterm-1" class="indexterm"></span><code class="literal">directory</code>, is dazzle's.</p>
+      Jade. The other two, <span id="transform-backend-classes-indexterm-1" class="indexterm"></span><code class="literal">directory</code> and
+      <span id="transform-backend-classes-indexterm-2" class="indexterm"></span><code class="literal">file<span class="nb">-c</span>opy</code>, are dazzle's.</p>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
-<dt class="term"><span id="transform-backend-classes-indexterm-2" class="indexterm"></span><code class="literal">element</code></dt>
+<dt class="term"><span id="transform-backend-classes-indexterm-3" class="indexterm"></span><code class="literal">element</code></dt>
 <dd class="listitem"><p class="para">A start tag, the content, an end tag.
-            <span id="transform-backend-classes-indexterm-3" class="indexterm"></span><code class="literal">gi:</code> is the name, a string; without it the
+            <span id="transform-backend-classes-indexterm-4" class="indexterm"></span><code class="literal">gi:</code> is the name, a string; without it the
             name is that of the current node.
-            <span id="transform-backend-classes-indexterm-4" class="indexterm"></span><code class="literal">attributes:</code> is a list of lists of two
+            <span id="transform-backend-classes-indexterm-5" class="indexterm"></span><code class="literal">attributes:</code> is a list of lists of two
             strings, a name and a value; without it there are none.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="transform-backend-classes-indexterm-5" class="indexterm"></span><code class="literal">empty-element</code></dt>
+<dt class="term"><span id="transform-backend-classes-indexterm-6" class="indexterm"></span><code class="literal">empty-<wbr>element</code></dt>
 <dd class="listitem"><p class="para">A tag without content and without an end tag, with the same
             two characteristics. It takes no content.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="transform-backend-classes-indexterm-6" class="indexterm"></span><code class="literal">processing-instruction</code></dt>
-<dd class="listitem"><p class="para">A processing instruction. <span id="transform-backend-classes-indexterm-7" class="indexterm"></span><code class="literal">data:</code> is the
+<dt class="term"><span id="transform-backend-classes-indexterm-7" class="indexterm"></span><code class="literal">processing-<wbr>instruction</code></dt>
+<dd class="listitem"><p class="para">A processing instruction. <span id="transform-backend-classes-indexterm-8" class="indexterm"></span><code class="literal">data:</code> is the
             string between <code class="literal">&#60;?</code> and the end.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="transform-backend-classes-indexterm-8" class="indexterm"></span><code class="literal">document-type</code></dt>
+<dt class="term"><span id="transform-backend-classes-indexterm-9" class="indexterm"></span><code class="literal">document<span class="nb">-t</span>ype</code></dt>
 <dd class="listitem"><p class="para">A document type declaration, followed by a line end.
-            <span id="transform-backend-classes-indexterm-9" class="indexterm"></span><code class="literal">name:</code> is the name of the
+            <span id="transform-backend-classes-indexterm-10" class="indexterm"></span><code class="literal">name:</code> is the name of the
             document element; the engine does not insist on it, and
             writes a declaration nothing can read if it is missing.
-            <span id="transform-backend-classes-indexterm-10" class="indexterm"></span><code class="literal">public-id:</code> and
-            <span id="transform-backend-classes-indexterm-11" class="indexterm"></span><code class="literal">system-id:</code> are written if they are
+            <span id="transform-backend-classes-indexterm-11" class="indexterm"></span><code class="literal">public<span class="nb">-i</span>d:</code> and
+            <span id="transform-backend-classes-indexterm-12" class="indexterm"></span><code class="literal">system<span class="nb">-i</span>d:</code> are written if they are
             given.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="transform-backend-classes-indexterm-12" class="indexterm"></span><code class="literal">entity-ref</code></dt>
+<dt class="term"><span id="transform-backend-classes-indexterm-13" class="indexterm"></span><code class="literal">entity<span class="nb">-r</span>ef</code></dt>
 <dd class="listitem"><p class="para">A reference to the entity
             <code class="literal">name:</code>. Nothing declares the entity; that is
             the business of the document type the result is meant
@@ -197,23 +201,31 @@
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="transform-backend-classes-indexterm-13" class="indexterm"></span><code class="literal">formatting-instruction</code></dt>
+<dt class="term"><span id="transform-backend-classes-indexterm-14" class="indexterm"></span><code class="literal">formatting-<wbr>instruction</code></dt>
 <dd class="listitem"><p class="para">The string <code class="literal">data:</code>, written without any
             change.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="transform-backend-classes-indexterm-14" class="indexterm"></span><code class="literal">entity</code></dt>
+<dt class="term"><span id="transform-backend-classes-indexterm-15" class="indexterm"></span><code class="literal">entity</code></dt>
 <dd class="listitem"><p class="para">Its content is written to the file
-            <code class="literal">system-id:</code> and not to where the flow
+            <code class="literal">system<span class="nb">-i</span>d:</code> and not to where the flow
             object stands.</p>
 </dd>
 </div>
 <div class="varlistentry">
 <dt class="term"><code class="literal">directory</code></dt>
-<dd class="listitem"><p class="para">The directory <span id="transform-backend-classes-indexterm-15" class="indexterm"></span><code class="literal">path:</code> is made if it is not
+<dd class="listitem"><p class="para">The directory <span id="transform-backend-classes-indexterm-16" class="indexterm"></span><code class="literal">path:</code> is made if it is not
             there, and the files of the <code class="literal">entity</code> flow
             objects in its content are written into it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">file<span class="nb">-c</span>opy</code></dt>
+<dd class="listitem"><p class="para">The file <code class="literal">source:</code> is laid beside the
+            output under the name <code class="literal">system<span class="nb">-i</span>d:</code>, byte
+            for byte. It takes no content and writes nothing where it
+            stands (<a class="xref" href="files.html#files-beside">Section 29.5</a>).</p>
 </dd>
 </div>
 </dl>
@@ -221,24 +233,24 @@
 <p class="para">The stylesheet <code class="filename">classes.dsl</code> uses the first
       five in one rule:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element memo
+<code class="language-dsssl">(<span class="k">element</span> memo
   (sosofo-append
-    (make processing-instruction
-      data: "xml-stylesheet href=\"note.css\"")
-    (make document-type
-      name: "note"
-      system-id: "note.dtd")
-    (make element
-      gi: "note"
-      attributes: (list (list "on" (attribute-string "date")))
-      (process-matching-children "subject")
-      (make empty-element
-        gi: "mark"
-        attributes: '(("kind" "end")))
-      (make entity-ref name: "signature"))))
+    (<span class="k">make</span> processing-instruction
+      <span class="a">data:</span> <span class="s">"xml-stylesheet href=\"note.css\""</span>)
+    (<span class="k">make</span> document-type
+      <span class="a">name:</span> <span class="s">"note"</span>
+      <span class="a">system-id:</span> <span class="s">"note.dtd"</span>)
+    (<span class="k">make</span> <span class="k">element</span>
+      <span class="a">gi:</span> <span class="s">"note"</span>
+      <span class="a">attributes:</span> (list (list <span class="s">"on"</span> (attribute-string <span class="s">"date"</span>)))
+      (process-matching-children <span class="s">"subject"</span>)
+      (<span class="k">make</span> empty-element
+        <span class="a">gi:</span> <span class="s">"mark"</span>
+        <span class="a">attributes:</span> '((<span class="s">"kind"</span> <span class="s">"end"</span>)))
+      (<span class="k">make</span> entity-ref <span class="a">name:</span> <span class="s">"signature"</span>))))
 
-(element subject
-  (make element gi: "title" (process-children)))</code></pre>
+(<span class="k">element</span> subject
+  (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"title"</span> (process-children)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d classes.dsl xml.dcl memo.xml</kbd>
 &#60;?xml-stylesheet href="note.css"&#62;&#60;!DOCTYPE note SYSTEM "note.dtd"&#62;
@@ -259,38 +271,38 @@ on="2026-03-01"
 &#62;&#60;mark
 kind="end"/&#62;&#38;signature;&#60;/note
 &#62;</pre>
-<p class="para"><span id="transform-backend-classes-indexterm-16" class="indexterm"></span>The two results differ in three places: how the processing
+<p class="para"><span id="transform-backend-classes-indexterm-17" class="indexterm"></span>The two results differ in three places: how the processing
       instruction ends, how the ampersand of the title is written, and how
       the empty element ends. Everything else about the two names of the
       backend is the same.</p>
 <p class="para">Besides its own classes the backend knows text: what
       <code class="literal">literal</code> makes, and the characters of the document
-      that arrive through <code class="literal">(process-children)</code>. The
+      that arrive through <code class="literal">(process-<wbr>children)</code>. The
       classes of the typesetting backends mean nothing to it. A stylesheet
       that makes paragraphs and page sequences is not refused; the flow
       objects are passed over and their content is written as if they were
       not there. The stylesheet <code class="filename">pages.dsl</code> makes a page
       sequence and a bold paragraph:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element memo
-  (make simple-page-sequence
-    font-size: 12pt
+<code class="language-dsssl">(<span class="k">element</span> memo
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">font-size:</span> <span class="n">12pt</span>
     (process-children)))
 
-(element subject
-  (make paragraph
-    font-weight: 'bold
-    (literal "[")
+(<span class="k">element</span> subject
+  (<span class="k">make</span> paragraph
+    <span class="a">font-weight:</span> 'bold
+    (literal <span class="s">"["</span>)
     (process-children)
-    (literal "]")))
+    (literal <span class="s">"]"</span>)))
 
-(element p (empty-sosofo))</code></pre>
+(<span class="k">element</span> p (empty-sosofo))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d pages.dsl xml.dcl memo.xml</kbd>
 [Fish &#38;#38; chips]</pre>
 <p class="para">This is why the workbench of the tutorial could run under this
       backend, and why a typesetting stylesheet run with
-      <code class="option">-t sgml</code> by mistake prints the text of the document
+      <code class="option"><span class="nb">-t s</span>gml</code> by mistake prints the text of the document
       and no error.</p>
 </section>
 <section id="transform-backend-copy" class="section">
@@ -301,35 +313,35 @@ $ <kbd class="userinput">dazzle -t sgml -d pages.dsl xml.dcl memo.xml</kbd>
       <code class="filename">copy.dsl</code> is one rule and two
       procedures:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (attributes-of node)
-  (let loop ((names (named-node-list-names (attributes node))))
-    (cond ((null? names) '())
+<code class="language-dsssl">(<span class="k">define</span> (attributes-of node)
+  (<span class="k">let</span> loop ((names (named-node-list-names (attributes node))))
+    (<span class="k">cond</span> ((null? names) '())
           ((attribute-string (car names) node)
            (cons (list (car names) (attribute-string (car names) node))
                  (loop (cdr names))))
-          (else (loop (cdr names))))))
+          (<span class="k">else</span> (loop (cdr names))))))
 
-(define (empty? node)
+(<span class="k">define</span> (empty? node)
   (node-property 'must-omit-end-tag? node))
 
-(default
-  (if (empty? (current-node))
-      (make empty-element
-        attributes: (attributes-of (current-node)))
-      (make element
-        attributes: (attributes-of (current-node))
+(<span class="k">default</span>
+  (<span class="k">if</span> (empty? (current-node))
+      (<span class="k">make</span> empty-element
+        <span class="a">attributes:</span> (attributes-of (current-node)))
+      (<span class="k">make</span> <span class="k">element</span>
+        <span class="a">attributes:</span> (attributes-of (current-node))
         (process-children))))</code></pre>
 <p class="para">The <code class="literal">default</code> rule makes, for every element, an
       element of the same name (no <code class="literal">gi:</code>) with the same
       attributes and whatever its children make.</p>
-<p class="para"><span id="transform-backend-copy-indexterm-3" class="indexterm"></span><code class="literal">attributes-of</code> builds the list that
+<p class="para"><span id="transform-backend-copy-indexterm-3" class="indexterm"></span><code class="literal">attributes<span class="nb">-o</span>f</code> builds the list that
       <code class="literal">attributes:</code> wants. The attributes of a node are
       a node list, <code class="literal">(attributes node)</code>, of a kind that
       can be asked for the names of its members:
-      <span id="transform-backend-copy-indexterm-4" class="indexterm"></span><code class="literal">named-node-list-names</code> gives them as a list of
+      <span id="transform-backend-copy-indexterm-4" class="indexterm"></span><code class="literal">named-<wbr>node-<wbr>list-<wbr>names</code> gives them as a list of
       strings. The procedure goes through the names and keeps, with its
       value, each attribute for which
-      <code class="literal">attribute-string</code> gives one; an attribute the
+      <code class="literal">attribute-<wbr>string</code> gives one; an attribute the
       document type declares as optional and the document does not set has
       none, and is left out.</p>
 <p class="para"><span id="transform-backend-copy-indexterm-5" class="indexterm"></span><code class="literal">empty?</code> asks the node whether its document
@@ -362,7 +374,7 @@ remark='he said "no"'
       (<a class="xref" href="tree.html#tree-attributes">Section 7.3</a>). The white space between the
       elements of the memo, which the parser knows not to be text, is
       gone. What is text is all there, to the character.</p>
-<p class="para">With <code class="option">-t xml-raw</code> the same result has its tags on
+<p class="para">With <code class="option"><span class="nb">-t x</span>ml<span class="nb">-r</span>aw</code> the same result has its tags on
       one line each:</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t xml-raw -d copy.dsl xml.dcl memo.xml</kbd>
@@ -374,42 +386,42 @@ $ <kbd class="userinput">dazzle -t xml-raw -d copy.dsl xml.dcl memo.xml</kbd>
       stylesheet <code class="filename">rename.dsl</code> turns the memo into
       another vocabulary:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (without name attributes)
-  (cond ((null? attributes) '())
+<code class="language-dsssl">(<span class="k">define</span> (without name attributes)
+  (<span class="k">cond</span> ((null? attributes) '())
         ((equal? (car (car attributes)) name)
          (without name (cdr attributes)))
-        (else (cons (car attributes)
+        (<span class="k">else</span> (cons (car attributes)
                     (without name (cdr attributes))))))
 
-(default
-  (make element
-    attributes: (attributes-of (current-node))
+(<span class="k">default</span>
+  (<span class="k">make</span> <span class="k">element</span>
+    <span class="a">attributes:</span> (attributes-of (current-node))
     (process-children)))
 
-(element memo
-  (make element gi: "article"
-    attributes: (cons '("version" "2")
+(<span class="k">element</span> memo
+  (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"article"</span>
+    <span class="a">attributes:</span> (cons '(<span class="s">"version"</span> <span class="s">"2"</span>)
                       (attributes-of (current-node)))
     (process-children)))
 
-(element subject
-  (make element gi: "title" (process-children)))
+(<span class="k">element</span> subject
+  (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"title"</span> (process-children)))
 
-(element p
-  (make element gi: "para"
-    attributes: (without "remark" (attributes-of (current-node)))
+(<span class="k">element</span> p
+  (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"para"</span>
+    <span class="a">attributes:</span> (without <span class="s">"remark"</span> (attributes-of (current-node)))
     (process-children)))
 
-(element b
-  (make element gi: "emphasis"
-    attributes: '(("role" "strong"))
+(<span class="k">element</span> b
+  (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"emphasis"</span>
+    <span class="a">attributes:</span> '((<span class="s">"role"</span> <span class="s">"strong"</span>))
     (process-children)))
 
-(element br
-  (make empty-element gi: "break"))
+(<span class="k">element</span> br
+  (<span class="k">make</span> empty-element <span class="a">gi:</span> <span class="s">"break"</span>))
 
-(element br
-  (make empty-element gi: "break"))</code></pre>
+(<span class="k">element</span> br
+  (<span class="k">make</span> empty-element <span class="a">gi:</span> <span class="s">"break"</span>))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t xml-raw -d rename.dsl xml.dcl memo.xml</kbd>
 &#60;article version="2" date="2026-03-01" status="draft"&#62;&#60;title&#62;Fish &#38;amp; chips&#60;/title&#62;&#60;para id="first"&#62;Friday is fish &#38;amp; chips day.&#60;break/&#62;Come
@@ -426,26 +438,26 @@ $ <kbd class="userinput">dazzle -t xml-raw -d rename.dsl xml.dcl memo.xml</kbd>
       reading the result gets the same data back. The stylesheet
       <code class="filename">escape.dsl</code> writes seven strings, each once as
       an attribute value and once as content, and a
-      <span id="transform-backend-escaping-indexterm-2" class="indexterm"></span><code class="literal">formatting-instruction</code> at the end:</p>
+      <span id="transform-backend-escaping-indexterm-2" class="indexterm"></span><code class="literal">formatting-<wbr>instruction</code> at the end:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (probe name string)
+<code class="language-dsssl">(<span class="k">define</span> (probe name string)
   (sosofo-append
-    (make element gi: name
-      attributes: (list (list "value" string))
+    (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> name
+      <span class="a">attributes:</span> (list (list <span class="s">"value"</span> string))
       (literal string))
-    (make formatting-instruction data: newline)))
+    (<span class="k">make</span> formatting-instruction <span class="a">data:</span> newline)))
 
-(element memo
+(<span class="k">element</span> memo
   (sosofo-append
-    (probe "plain"       "tea and cake")
-    (probe "ampersand"   "tea &#38;#38; cake")
-    (probe "angles"      "1 &#38;#60; 2 &#62; 0")
-    (probe "double"      "say \"yes\"")
-    (probe "single"      "it's")
-    (probe "both"        "it's \"yes\"")
-    (probe "everything"  "&#38;#60;a href=\"x\"&#62;it's R&#38;#38;D&#38;#60;/a&#62;")
-    (make formatting-instruction
-      data: "&#38;#60;!-- written as it is: &#38;#60; &#38;#38; &#62; --&#62;")))</code></pre>
+    (probe <span class="s">"plain"</span>       <span class="s">"tea and cake"</span>)
+    (probe <span class="s">"ampersand"</span>   <span class="s">"tea &#38;#38; cake"</span>)
+    (probe <span class="s">"angles"</span>      <span class="s">"1 &#38;#60; 2 &#62; 0"</span>)
+    (probe <span class="s">"double"</span>      <span class="s">"say \"yes\""</span>)
+    (probe <span class="s">"single"</span>      <span class="s">"it's"</span>)
+    (probe <span class="s">"both"</span>        <span class="s">"it's \"yes\""</span>)
+    (probe <span class="s">"everything"</span>  <span class="s">"&#38;#60;a href=\"x\"&#62;it's R&#38;#38;D&#38;#60;/a&#62;"</span>)
+    (<span class="k">make</span> formatting-instruction
+      <span class="a">data:</span> <span class="s">"&#38;#60;!-- written as it is: &#38;#60; &#38;#38; &#62; --&#62;"</span>)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml-raw -d escape.dsl xml.dcl memo.xml</kbd>
 &#60;plain value="tea and cake"&#62;tea and cake&#60;/plain&#62;
@@ -471,8 +483,8 @@ $ <kbd class="userinput">dazzle -t xml-raw -d escape.dsl xml.dcl memo.xml</kbd>
 <ul>
 <li class="listitem"><p class="para">In content, <code class="literal">&#38;</code>,
           <code class="literal">&#60;</code> and <code class="literal">&#62;</code> are written
-          as references: by number under <code class="option">-t sgml</code>, by
-          name under <code class="option">-t xml</code>. Quotation marks are left
+          as references: by number under <code class="option"><span class="nb">-t s</span>gml</code>, by
+          name under <code class="option"><span class="nb">-t x</span>ml</code>. Quotation marks are left
           alone.</p>
 </li>
 <li class="listitem"><p class="para">An attribute value is put between double quotation marks.
@@ -484,7 +496,7 @@ $ <kbd class="userinput">dazzle -t xml-raw -d escape.dsl xml.dcl memo.xml</kbd>
 <li class="listitem"><p class="para">In an attribute value, <code class="literal">&#60;</code> and
           <code class="literal">&#62;</code> are written as they are.</p>
 </li>
-<li class="listitem"><p class="para">The data of a <code class="literal">formatting-instruction</code> is
+<li class="listitem"><p class="para">The data of a <code class="literal">formatting-<wbr>instruction</code> is
           not looked at.</p>
 </li>
 </ul>
@@ -495,57 +507,57 @@ $ <kbd class="userinput">dazzle -t xml-raw -d escape.dsl xml.dcl memo.xml</kbd>
       the second result are not well-formed XML. The backend has always
       done this; it is a thing to know. If the attribute values of your
       result can contain a <code class="literal">&#60;</code>, the tag has to be
-      written by a <code class="literal">formatting-instruction</code>, with a
+      written by a <code class="literal">formatting-<wbr>instruction</code>, with a
       procedure of your own that replaces the character
       (<a class="xref" href="generators.html">Chapter 31, “Writing a Generator”</a> has such procedures).</p>
 </section>
 <section id="transform-backend-lines" class="section">
 <h2 class="title"><span class="label">28.5. </span>Line ends</h2>
 <p class="para"><span id="transform-backend-lines-indexterm-1" class="indexterm"></span>The backend never adds a line end to content. Without
-      <code class="literal">-raw</code> it breaks its lines inside tags: after the
+      <code class="literal"><span class="nb">-r</span>aw</code> it breaks its lines inside tags: after the
       name of an element, after each attribute, and before the
       <code class="literal">&#62;</code> of an end tag. With
-      <code class="literal">-raw</code>, and with <code class="literal">-html</code>, it
+      <code class="literal"><span class="nb">-r</span>aw</code>, and with <code class="literal"><span class="nb">-h</span>tml</code>, it
       writes no line end of its own at all, save
       the one after a document type declaration. In both cases the line
       ends that are in the text of the document stay where they are, as
       the one after <span class="quote">“Come”</span> does in the results above.</p>
 <p class="para">A result that is to be read by people needs line ends between
       its elements, and the stylesheet has to make them, with a
-      <code class="literal">formatting-instruction</code> whose data is a line end.
+      <code class="literal">formatting-<wbr>instruction</code> whose data is a line end.
       The stylesheet <code class="filename">exercises.dsl</code> turns the memo
       into HTML this way; <code class="literal">break</code> is the line end:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define newline "
-")
+<code class="language-dsssl">(<span class="k">define</span> newline <span class="s">"
+"</span>)
 
-(define (break)
-  (make formatting-instruction data: newline))
+(<span class="k">define</span> (break)
+  (<span class="k">make</span> formatting-instruction <span class="a">data:</span> newline))
 
-(element memo
+(<span class="k">element</span> memo
   (sosofo-append
-    (make document-type
-      name: "html"
-      public-id: "-//W3C//DTD HTML 4.01//EN")
-    (make element gi: "html"
+    (<span class="k">make</span> document-type
+      <span class="a">name:</span> <span class="s">"html"</span>
+      <span class="a">public-id:</span> <span class="s">"-//W3C//DTD HTML 4.01//EN"</span>)
+    (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"html"</span>
       (break)
-      (make element gi: "body"
-        attributes: (list (list "class" (attribute-string "status")))
+      (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"body"</span>
+        <span class="a">attributes:</span> (list (list <span class="s">"class"</span> (attribute-string <span class="s">"status"</span>)))
         (break)
         (process-children))
       (break))
     (break)))
 
-(element subject
+(<span class="k">element</span> subject
   (sosofo-append
-    (make element gi: "h1" (process-children))
+    (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"h1"</span> (process-children))
     (break)))
 
-(element p
+(<span class="k">element</span> p
   (sosofo-append
-    (make element gi: "p"
-      attributes: (if (id)
-                      (list (list "id" (id)))
+    (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"p"</span>
+      <span class="a">attributes:</span> (<span class="k">if</span> (<span class="k">id</span>)
+                      (list (list <span class="s">"id"</span> (<span class="k">id</span>)))
                       '())
       (process-children))
     (break)))</code></pre>
@@ -576,17 +588,17 @@ $ <kbd class="userinput">dazzle -t sgml-raw -d exercises.dsl xml.dcl memo.xml</k
         <code class="filename">log.xml</code>, whose first entry and whose
         signals begin on a line of their own:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;log&#62;
-  &#60;title&#62;Harbour log&#60;/title&#62;
-  &#60;entry&#62;
-    The &#60;ship&#62;Mary Ann&#60;/ship&#62; came in at high water.
-  &#60;/entry&#62;
-  &#60;signals&#62;
+<code class="language-xml">&#60;<span class="t">log</span>&#62;
+  &#60;<span class="t">title</span>&#62;Harbour log&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">entry</span>&#62;
+    The &#60;<span class="t">ship</span>&#62;Mary Ann&#60;/<span class="t">ship</span>&#62; came in at high water.
+  &#60;/<span class="t">entry</span>&#62;
+  &#60;<span class="t">signals</span>&#62;
 red    over white
 white  over red
-&#60;/signals&#62;
-  &#60;entry&#62;Fog until noon.&#60;/entry&#62;
-&#60;/log&#62;</code></pre>
+&#60;/<span class="t">signals</span>&#62;
+  &#60;<span class="t">entry</span>&#62;Fog until noon.&#60;/<span class="t">entry</span>&#62;
+&#60;/<span class="t">log</span>&#62;</code></pre>
 <p class="para">In an XML document the line end behind
         <code class="literal">&#60;entry&#62;</code> is text of the entry like the
         four spaces after it. The stylesheet
@@ -594,21 +606,21 @@ white  over red
         rule for each element and the line ends of the last
         example:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (block name)
+<code class="language-dsssl">(<span class="k">define</span> (block name)
   (sosofo-append
-    (make element gi: name (process-children))
+    (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> name (process-children))
     (break)))
 
-(element log
+(<span class="k">element</span> log
   (sosofo-append
-    (make element gi: "body"
+    (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"body"</span>
       (break)
       (process-children))
     (break)))
 
-(element entry (block "p"))
+(<span class="k">element</span> entry (block <span class="s">"p"</span>))
 
-(element signals (block "pre"))</code></pre>
+(<span class="k">element</span> signals (block <span class="s">"pre"</span>))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml-raw -d web.dsl xml.dcl log.xml</kbd>
 &#60;body&#62;
@@ -635,8 +647,8 @@ white  over red
         there all the same, in a <code class="literal">pre</code> and for a
         program that reads the text of the page, searches it or
         copies from it.</p>
-<p class="para"><code class="option">-t sgml-html</code> is for such a result. It is
-        <code class="option">-t sgml-raw</code> with this one difference, that a
+<p class="para"><code class="option"><span class="nb">-t s</span>gml<span class="nb">-h</span>tml</code> is for such a result. It is
+        <code class="option"><span class="nb">-t s</span>gml<span class="nb">-r</span>aw</code> with this one difference, that a
         line end in these two places is written as the line end it
         is:</p>
 <pre class="screen">
@@ -656,13 +668,13 @@ white  over red
         and the <code class="literal">pre</code> with a line end that HTML drops
         after that start tag, so that the signals begin with their
         first line. Nothing else differs between the two results, and
-        what <code class="option">-t sgml</code> and
-        <code class="option">-t sgml-raw</code> write is what Jade wrote: a
+        what <code class="option"><span class="nb">-t s</span>gml</code> and
+        <code class="option"><span class="nb">-t s</span>gml<span class="nb">-r</span>aw</code> write is what Jade wrote: a
         stylesheet written for them writes the same bytes as ever. The
         option is taken behind <code class="literal">xml</code> as well,
-        <code class="option">-t xml-html</code>, for a page written as XML. An
+        <code class="option"><span class="nb">-t x</span>ml<span class="nb">-h</span>tml</code>, for a page written as XML. An
         engine older than the option does not know it and says
-        nothing; it writes as <code class="option">-t sgml</code> does, and the
+        nothing; it writes as <code class="option"><span class="nb">-t s</span>gml</code> does, and the
         line ends inside the tags tell.</p>
 </section>
 </section>
@@ -679,9 +691,9 @@ white  over red
       each; the stylesheet <code class="filename">unicode.dsl</code> copies the
       word and counts its characters:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element word
-  (make element
-    attributes: (list (list "characters"
+<code class="language-dsssl">(<span class="k">element</span> word
+  (<span class="k">make</span> <span class="k">element</span>
+    <span class="a">attributes:</span> (list (list <span class="s">"characters"</span>
                             (number-&#62;string
                               (string-length (data (current-node))))))
     (process-children)))</code></pre>
@@ -700,37 +712,37 @@ dazzle:unicode.xml:5:10:E: non SGML character number 130
 $ <kbd class="userinput">SP_ENCODING=utf-8 dazzle -t xml-raw -d unicode.dsl xml.dcl unicode.xml</kbd>
 &#60;word characters="2"&#62;中€&#60;/word&#62;</pre>
 <p class="para">Two characters. With the value <code class="literal">XML</code> in place
-      of <code class="literal">utf-8</code> the parser reads each file in the
+      of <code class="literal">utf<span class="nb">-8</span></code> the parser reads each file in the
       encoding its XML declaration states, which is the right setting for
       documents from several sources.</p>
 <p class="para"><span id="transform-backend-encoding-indexterm-3" class="indexterm"></span>The result is written in the encoding of
       <code class="literal">SP_ENCODING</code> too, unless the option
-      <span id="transform-backend-encoding-indexterm-4" class="indexterm"></span><code class="option">-b</code> names another. A character the encoding of the
+      <span id="transform-backend-encoding-indexterm-4" class="indexterm"></span><code class="option"><span class="nb">-b</span></code> names another. A character the encoding of the
       output does not have is written as a numeric reference:</p>
 <pre class="screen">
 $ <kbd class="userinput">SP_ENCODING=utf-8 dazzle -b iso-8859-1 -t xml-raw -d unicode.dsl xml.dcl unicode.xml</kbd>
 &#60;word characters="2"&#62;&#38;#20013;&#38;#8364;&#60;/word&#62;</pre>
 <p class="para">That is right for a document, and wrong for anything written
-      with <code class="literal">formatting-instruction</code> for a reader that
+      with <code class="literal">formatting-<wbr>instruction</code> for a reader that
       knows no such references. For generated program code, set
-      <code class="literal">SP_ENCODING=utf-8</code>, keep the model in UTF-8, and
-      leave <code class="option">-b</code> alone. The same goes for the stylesheet
+      <code class="literal">SP_ENCODING=utf<span class="nb">-8</span></code>, keep the model in UTF-8, and
+      leave <code class="option"><span class="nb">-b</span></code> alone. The same goes for the stylesheet
       itself: it is read in the same encoding as the document.</p>
 <p class="para"><span id="transform-backend-encoding-indexterm-5" class="indexterm"></span>The backend writes no XML declaration. Where the result needs
-      one, a <code class="literal">formatting-instruction</code> writes it, with a
+      one, a <code class="literal">formatting-<wbr>instruction</code> writes it, with a
       line end behind it; a
-      <code class="literal">processing-instruction</code> would not do, since it is
+      <code class="literal">processing-<wbr>instruction</code> would not do, since it is
       not followed by one. From the stylesheet
       <code class="filename">declaration.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element memo
+<code class="language-dsssl">(<span class="k">element</span> memo
   (sosofo-append
-    (make formatting-instruction
-      data: (string-append
-              "&#38;#60;?xml version=\"1.0\" encoding=\"UTF-8\"?&#62;" newline))
-    (make element gi: "note"
-      (process-matching-children "subject"))
-    (make formatting-instruction data: newline)))</code></pre>
+    (<span class="k">make</span> formatting-instruction
+      <span class="a">data:</span> (string-append
+              <span class="s">"&#38;#60;?xml version=\"1.0\" encoding=\"UTF-8\"?&#62;"</span> newline))
+    (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"note"</span>
+      (process-matching-children <span class="s">"subject"</span>))
+    (<span class="k">make</span> formatting-instruction <span class="a">data:</span> newline)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">SP_ENCODING=utf-8 dazzle -t xml-raw -d declaration.dsl xml.dcl memo.xml</kbd>
 &#60;?xml version="1.0" encoding="UTF-8"?&#62;
@@ -756,19 +768,20 @@ $ <kbd class="userinput">SP_ENCODING=utf-8 dazzle -t xml-raw -d declaration.dsl 
           <a class="xref" href="transform-backend.html#transform-backend-lines">Section 28.5</a>).</p>
 </li>
 <li class="listitem"><p class="para">It knows nothing of HTML beyond the line ends of
-          <code class="option">-t sgml-html</code>. The text of a
+          <code class="option"><span class="nb">-t s</span>gml<span class="nb">-h</span>tml</code>. The text of a
           <code class="literal">script</code> or a <code class="literal">style</code> is
           written with references like any other text; what must
           arrive there as it is, is written by a
-          <code class="literal">formatting-instruction</code>.</p>
+          <code class="literal">formatting-<wbr>instruction</code>.</p>
 </li>
 <li class="listitem"><p class="para"><span id="transform-backend-limits-indexterm-2" class="indexterm"></span>It does not declare namespaces. A prefixed name is a name
           like any other to it, and the attribute that declares the
           prefix is an attribute you write.</p>
 </li>
-<li class="listitem"><p class="para">An error in a rule does not stop it and does not change the
-          exit status of the program; the element concerned is processed
-          by the built-in rule and the run goes on.
+<li class="listitem"><p class="para">An error in a rule does not stop it; the element concerned
+          is processed by the built-in rule and the run goes on to its
+          end, where the exit status of the program is 1. What was
+          written until then, and after, is there.
           <a class="xref" href="models.html">Chapter 30, “Models in XML”</a> takes this up where it matters, in
           generators.<span id="transform-backend-limits-indexterm-3" class="indexterm"></span></p>
 </li>
@@ -778,7 +791,7 @@ $ <kbd class="userinput">SP_ENCODING=utf-8 dazzle -t xml-raw -d declaration.dsl 
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="extending.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 27. Extending the Model</span></a><a rel="next" class="next" href="files.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 29. Writing Files</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="extending.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 27. Extending the Model</span></a><a rel="next" class="next" href="files.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 29. Writing Files</span></a></nav>
 </footer>
 </body>
 </html>

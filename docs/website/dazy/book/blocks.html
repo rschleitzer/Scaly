@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-editing.html">Part I. Editing on the Page</a></li><li><span aria-current="page">Chapter 7. Paragraphs, Lists, Sections, Terms and Tables</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="structure.html" title="Chapter 6. The Structure: Between Elements, and the Tree"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="links.html" title="Chapter 8. References and Links"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="structure.html" title="Chapter 6. The Structure: Between Elements, and the Tree"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="links.html" title="Chapter 8. References and Links"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="blocks" class="chapter">
@@ -164,18 +164,18 @@
       the selection touches becomes an item of an
       <code class="code">itemizedlist</code>:</p>
 <pre class="programlisting">
-<code>&#60;para&#62;Unpack the archive.&#60;/para&#62;
-&#60;para&#62;Run the installer.&#60;/para&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">para</span>&#62;Unpack the archive.&#60;/<span class="t">para</span>&#62;
+&#60;<span class="t">para</span>&#62;Run the installer.&#60;/<span class="t">para</span>&#62;</code></pre>
 <p class="para">becomes</p>
 <pre class="programlisting">
-<code>&#60;itemizedlist&#62;
-  &#60;listitem&#62;
-    &#60;para&#62;Unpack the archive.&#60;/para&#62;
-  &#60;/listitem&#62;
-  &#60;listitem&#62;
-    &#60;para&#62;Run the installer.&#60;/para&#62;
-  &#60;/listitem&#62;
-&#60;/itemizedlist&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">itemizedlist</span>&#62;
+  &#60;<span class="t">listitem</span>&#62;
+    &#60;<span class="t">para</span>&#62;Unpack the archive.&#60;/<span class="t">para</span>&#62;
+  &#60;/<span class="t">listitem</span>&#62;
+  &#60;<span class="t">listitem</span>&#62;
+    &#60;<span class="t">para</span>&#62;Run the installer.&#60;/<span class="t">para</span>&#62;
+  &#60;/<span class="t">listitem</span>&#62;
+&#60;/<span class="t">itemizedlist</span>&#62;</code></pre>
 <p class="para">The paragraphs keep their name; an item comes around each and
       the list around all of them. They become <em class="emphasis">one</em>
       list, also together with a list of the same kind that stands
@@ -312,14 +312,14 @@
       <code class="code">term</code> of an entry, and an empty paragraph comes in
       under it for the explanation:</p>
 <pre class="programlisting">
-<code>&#60;variablelist&#62;
-  &#60;varlistentry&#62;
-    &#60;term&#62;port&#60;/term&#62;
-    &#60;listitem&#62;
-      &#60;para&#62;&#60;/para&#62;
-    &#60;/listitem&#62;
-  &#60;/varlistentry&#62;
-&#60;/variablelist&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">variablelist</span>&#62;
+  &#60;<span class="t">varlistentry</span>&#62;
+    &#60;<span class="t">term</span>&#62;port&#60;/<span class="t">term</span>&#62;
+    &#60;<span class="t">listitem</span>&#62;
+      &#60;<span class="t">para</span>&#62;&#60;/<span class="t">para</span>&#62;
+    &#60;/<span class="t">listitem</span>&#62;
+  &#60;/<span class="t">varlistentry</span>&#62;
+&#60;/<span class="t">variablelist</span>&#62;</code></pre>
 <p class="para">Press <kbd class="keycap">Enter</kbd> in the term to go on to the
       explanation, and type it. For the next term press
       <span class="guibutton">varlistentry</span> again: with the caret in an
@@ -336,14 +336,14 @@
       empty cells and the caret in the first. It is a CALS
       table,<sup class="footnote-call"><a id="blocks-tables-footnote-1-call" href="blocks.html#blocks-tables-footnote-1" role="doc-noteref">1</a></sup> as DocBook has them, with everything such a table needs:</p>
 <pre class="programlisting">
-<code>&#60;informaltable&#62;
-  &#60;tgroup cols="3"&#62;
-    &#60;tbody&#62;
-      &#60;row&#62;&#60;entry/&#62;&#60;entry/&#62;&#60;entry/&#62;&#60;/row&#62;
-      &#60;row&#62;&#60;entry/&#62;&#60;entry/&#62;&#60;entry/&#62;&#60;/row&#62;
-    &#60;/tbody&#62;
-  &#60;/tgroup&#62;
-&#60;/informaltable&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">informaltable</span>&#62;
+  &#60;<span class="t">tgroup</span> <span class="a">cols</span>=<span class="s">"3"</span>&#62;
+    &#60;<span class="t">tbody</span>&#62;
+      &#60;<span class="t">row</span>&#62;&#60;<span class="t">entry</span>/&#62;&#60;<span class="t">entry</span>/&#62;&#60;<span class="t">entry</span>/&#62;&#60;/<span class="t">row</span>&#62;
+      &#60;<span class="t">row</span>&#62;&#60;<span class="t">entry</span>/&#62;&#60;<span class="t">entry</span>/&#62;&#60;<span class="t">entry</span>/&#62;&#60;/<span class="t">row</span>&#62;
+    &#60;/<span class="t">tbody</span>&#62;
+  &#60;/<span class="t">tgroup</span>&#62;
+&#60;/<span class="t">informaltable</span>&#62;</code></pre>
 <p class="para">If the document takes no table where the paragraph stands (the
       paragraph is in a place that holds paragraphs only), the table
       comes in behind what holds the paragraph. If nothing follows the
@@ -554,7 +554,7 @@
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="structure.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 6. The Structure: Between Elements, and the Tree</span></a><a rel="next" class="next" href="links.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 8. References and Links</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="structure.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 6. The Structure: Between Elements, and the Tree</span></a><a rel="next" class="next" href="links.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 8. References and Links</span></a></nav>
 </footer>
 </body>
 </html>

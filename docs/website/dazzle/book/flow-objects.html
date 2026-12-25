@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="typesetting.html">Part II. Typesetting</a></li><li><span aria-current="page">Chapter 16. Flow Objects</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="processing.html" title="Chapter 15. Rules and the Processing Model"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="paragraphs.html" title="Chapter 17. Paragraphs and Lines"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="processing.html" title="Chapter 15. Rules and the Processing Model"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="paragraphs.html" title="Chapter 17. Paragraphs and Lines"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="flow-objects" class="chapter">
@@ -82,8 +82,8 @@
             are displayed, and so are display groups and tables.
             Displayed flow objects have the characteristics of
             <a class="xref" href="characteristics.html#characteristics-own">Section 9.2</a>:
-            <code class="literal">space-before:</code> and
-            <code class="literal">space-after:</code>, the keeps and the
+            <code class="literal">space-<wbr>before:</code> and
+            <code class="literal">space-<wbr>after:</code>, the keeps and the
             breaks.</p>
 </dd>
 </div>
@@ -104,7 +104,7 @@
       no place of its own, and its content is placed as if the sequence
       were not there, with the characteristics the sequence gave it.</p>
 <p class="para"><span id="flow-objects-kinds-indexterm-5" class="indexterm"></span>The surest way to see which flow objects a stylesheet made is
-      the backend that writes them down, <code class="option">-t fot</code>
+      the backend that writes them down, <code class="option"><span class="nb">-t f</span>ot</code>
       (<a class="xref" href="first-run.html#first-run-fot">Section 1.5</a>). Whenever a page is not what you
       expected, look there first: it shows the classes, their nesting and
       every characteristic that was given.</p>
@@ -114,44 +114,44 @@
 <p class="para">The document <code class="filename">specimen.xml</code> has a little of
       everything:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;!DOCTYPE specimen [
-  &#60;!ELEMENT specimen (title, (para | warning | entry | address)+)&#62;
-  &#60;!ELEMENT title    (#PCDATA)&#62;
-  &#60;!ELEMENT para     (#PCDATA | b | u | s | a)*&#62;
-  &#60;!ELEMENT warning  (para+)&#62;
-  &#60;!ATTLIST warning
-            id       ID     #REQUIRED&#62;
-  &#60;!ELEMENT entry    (#PCDATA)&#62;
-  &#60;!ATTLIST entry
-            price    CDATA  #REQUIRED&#62;
-  &#60;!ELEMENT address  (line+)&#62;
-  &#60;!ELEMENT line     (#PCDATA)&#62;
-  &#60;!ELEMENT b        (#PCDATA)&#62;
-  &#60;!ELEMENT u        (#PCDATA)&#62;
-  &#60;!ELEMENT s        (#PCDATA)&#62;
-  &#60;!ELEMENT a        (#PCDATA)&#62;
-  &#60;!ATTLIST a
-            to       IDREF  #REQUIRED&#62;
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> specimen [
+  <span class="d">&#60;!ELEMENT</span> specimen (title, (para | warning | entry | address)+)&#62;
+  <span class="d">&#60;!ELEMENT</span> title    (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> para     (<span class="k">#PCDATA</span> | b | u | s | a)*&#62;
+  <span class="d">&#60;!ELEMENT</span> warning  (para+)&#62;
+  <span class="d">&#60;!ATTLIST</span> warning
+            id       ID     <span class="k">#REQUIRED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> entry    (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ATTLIST</span> entry
+            price    CDATA  <span class="k">#REQUIRED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> address  (line+)&#62;
+  <span class="d">&#60;!ELEMENT</span> line     (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> b        (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> u        (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> s        (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> a        (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ATTLIST</span> a
+            to       IDREF  <span class="k">#REQUIRED</span>&#62;
 ]&#62;
-&#60;specimen&#62;
-  &#60;title&#62;A Specimen&#60;/title&#62;
-  &#60;para&#62;Running text with a &#60;b&#62;strong&#60;/b&#62; word, an &#60;u&#62;underlined&#60;/u&#62;
-    one and a &#60;s&#62;struck&#60;/s&#62; one. Before you go on, read
-    &#60;a to="hot"&#62;the warning&#60;/a&#62;.&#60;/para&#62;
-  &#60;entry price="4.50"&#62;Soup of the day&#60;/entry&#62;
-  &#60;entry price="12.00"&#62;Bread, cheese and pears&#60;/entry&#62;
-  &#60;warning id="hot"&#62;
-    &#60;para&#62;The pan is hot.&#60;/para&#62;
-    &#60;para&#62;The handle is hot too.&#60;/para&#62;
-  &#60;/warning&#62;
-  &#60;address&#62;
-    &#60;line&#62;The Kitchen Press&#60;/line&#62;
-    &#60;line&#62;12 Orchard Lane&#60;/line&#62;
-    &#60;line&#62;Appleby&#60;/line&#62;
-  &#60;/address&#62;
-  &#60;para&#62;A last paragraph after the address.&#60;/para&#62;
-&#60;/specimen&#62;</code></pre>
+&#60;<span class="t">specimen</span>&#62;
+  &#60;<span class="t">title</span>&#62;A Specimen&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">para</span>&#62;Running text with a &#60;<span class="t">b</span>&#62;strong&#60;/<span class="t">b</span>&#62; word, an &#60;<span class="t">u</span>&#62;underlined&#60;/<span class="t">u</span>&#62;
+    one and a &#60;<span class="t">s</span>&#62;struck&#60;/<span class="t">s</span>&#62; one. Before you go on, read
+    &#60;<span class="t">a</span> <span class="a">to</span>=<span class="s">"hot"</span>&#62;the warning&#60;/<span class="t">a</span>&#62;.&#60;/<span class="t">para</span>&#62;
+  &#60;<span class="t">entry</span> <span class="a">price</span>=<span class="s">"4.50"</span>&#62;Soup of the day&#60;/<span class="t">entry</span>&#62;
+  &#60;<span class="t">entry</span> <span class="a">price</span>=<span class="s">"12.00"</span>&#62;Bread, cheese and pears&#60;/<span class="t">entry</span>&#62;
+  &#60;<span class="t">warning</span> <span class="a">id</span>=<span class="s">"hot"</span>&#62;
+    &#60;<span class="t">para</span>&#62;The pan is hot.&#60;/<span class="t">para</span>&#62;
+    &#60;<span class="t">para</span>&#62;The handle is hot too.&#60;/<span class="t">para</span>&#62;
+  &#60;/<span class="t">warning</span>&#62;
+  &#60;<span class="t">address</span>&#62;
+    &#60;<span class="t">line</span>&#62;The Kitchen Press&#60;/<span class="t">line</span>&#62;
+    &#60;<span class="t">line</span>&#62;12 Orchard Lane&#60;/<span class="t">line</span>&#62;
+    &#60;<span class="t">line</span>&#62;Appleby&#60;/<span class="t">line</span>&#62;
+  &#60;/<span class="t">address</span>&#62;
+  &#60;<span class="t">para</span>&#62;A last paragraph after the address.&#60;/<span class="t">para</span>&#62;
+&#60;/<span class="t">specimen</span>&#62;</code></pre>
 <p class="para">The stylesheet <code class="filename">specimen.dsl</code> sets it on one
       small page. Its rules are shown below, group by group.</p>
 <pre class="screen">
@@ -168,65 +168,65 @@ $ <kbd class="userinput">dazzle -t pdf -o specimen.pdf -d specimen.dsl xml.dcl s
 <section id="flow-objects-specimen-pages" class="section">
 <h3 class="title"><span class="label">16.2.1. </span>The page sequence</h3>
 <pre class="programlisting">
-<code class="language-dsssl">(element specimen
-  (make simple-page-sequence
-    page-width: 148mm
-    page-height: 105mm
-    left-margin: 15mm
-    right-margin: 15mm
-    top-margin: 12mm
-    bottom-margin: 12mm
-    font-size: 11pt
-    line-spacing: 14pt
+<code class="language-dsssl">(<span class="k">element</span> specimen
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">148mm</span>
+    <span class="a">page-height:</span> <span class="n">105mm</span>
+    <span class="a">left-margin:</span> <span class="n">15mm</span>
+    <span class="a">right-margin:</span> <span class="n">15mm</span>
+    <span class="a">top-margin:</span> <span class="n">12mm</span>
+    <span class="a">bottom-margin:</span> <span class="n">12mm</span>
+    <span class="a">font-size:</span> <span class="n">11pt</span>
+    <span class="a">line-spacing:</span> <span class="n">14pt</span>
     (process-children)))</code></pre>
-<p class="para">A <code class="literal">simple-page-sequence</code> makes pages of one
+<p class="para">A <code class="literal">simple-<wbr>page-<wbr>sequence</code> makes pages of one
         format, one after the other, as many as its content needs, with a
         header and a footer if it is given them
         (<a class="xref" href="stylesheet.html#stylesheet-pages">Section 12.3</a>). Its content is displayed
         flow objects. For pages that differ from each other, for several
         columns and for areas that are filled from different parts of the
-        content there are the classes <code class="literal">page-sequence</code>
-        and <code class="literal">column-set-sequence</code>; they and all
+        content there are the classes <code class="literal">page<span class="nb">-s</span>equence</code>
+        and <code class="literal">column-<wbr>set-<wbr>sequence</code>; they and all
         characteristics of pages are the subject of
         <a class="xref" href="pages.html">Chapter 18, “Pages”</a>.</p>
 </section>
 <section id="flow-objects-specimen-displayed" class="section">
 <h3 class="title"><span class="label">16.2.2. </span>Displayed: paragraph, display group, rule</h3>
 <pre class="programlisting">
-<code class="language-dsssl">(element title
+<code class="language-dsssl">(<span class="k">element</span> title
   (sosofo-append
-    (make paragraph
-      font-size: 16pt
-      line-spacing: 20pt
-      font-weight: 'bold
+    (<span class="k">make</span> paragraph
+      <span class="a">font-size:</span> <span class="n">16pt</span>
+      <span class="a">line-spacing:</span> <span class="n">20pt</span>
+      <span class="a">font-weight:</span> 'bold
       (process-children))
-    (make rule
-      orientation: 'horizontal
-      line-thickness: 1pt
-      space-before: 2pt
-      space-after: 8pt)))
+    (<span class="k">make</span> rule
+      <span class="a">orientation:</span> 'horizontal
+      <span class="a">line-thickness:</span> <span class="n">1pt</span>
+      <span class="a">space-before:</span> <span class="n">2pt</span>
+      <span class="a">space-after:</span> <span class="n">8pt</span>)))
 
-(element para
-  (make paragraph
-    space-after: 6pt
+(<span class="k">element</span> para
+  (<span class="k">make</span> paragraph
+    <span class="a">space-after:</span> <span class="n">6pt</span>
     (process-children)))
 
-(element warning
-  (make display-group
-    space-before: 8pt
-    space-after: 8pt
-    start-indent: 10mm
-    background-color: (color rgb 0.9 0.9 0.9)
-    (make paragraph
-      font-weight: 'bold
-      (literal "Warning"))
+(<span class="k">element</span> warning
+  (<span class="k">make</span> display-group
+    <span class="a">space-before:</span> <span class="n">8pt</span>
+    <span class="a">space-after:</span> <span class="n">8pt</span>
+    <span class="a">start-indent:</span> <span class="n">10mm</span>
+    <span class="a">background-color:</span> (color rgb <span class="n">0.9</span> <span class="n">0.9</span> <span class="n">0.9</span>)
+    (<span class="k">make</span> paragraph
+      <span class="a">font-weight:</span> 'bold
+      (literal <span class="s">"Warning"</span>))
     (process-children)))</code></pre>
 <p class="para"><span id="flow-objects-specimen-displayed-indexterm-1" class="indexterm"></span>The <code class="literal">paragraph</code> is the class that breaks
         inlined content into lines. Nearly all text of a document is in
         one. <a class="xref" href="paragraphs.html">Chapter 17, “Paragraphs and Lines”</a> has its characteristics: indents,
         quadding, the spacing of lines, hyphenation, and what keeps lines
         and paragraphs together.</p>
-<p class="para"><span id="flow-objects-specimen-displayed-indexterm-2" class="indexterm"></span>A <span id="flow-objects-specimen-displayed-indexterm-3" class="indexterm"></span><code class="literal">display-group</code> holds displayed flow
+<p class="para"><span id="flow-objects-specimen-displayed-indexterm-2" class="indexterm"></span>A <span id="flow-objects-specimen-displayed-indexterm-3" class="indexterm"></span><code class="literal">display-<wbr>group</code> holds displayed flow
         objects together. It makes nothing visible itself. It is there to
         carry what belongs to several paragraphs at once: space before the
         first and after the last, a break or a keep for the group as a
@@ -237,7 +237,7 @@ $ <kbd class="userinput">dazzle -t pdf -o specimen.pdf -d specimen.dsl xml.dcl s
         has space after it, the ground is interrupted.</p>
 <p class="para">A <span id="flow-objects-specimen-displayed-indexterm-4" class="indexterm"></span><code class="literal">rule</code> with the orientation
         <code class="literal">'horizontal</code> is a displayed line across the
-        area, with <span id="flow-objects-specimen-displayed-indexterm-5" class="indexterm"></span><code class="literal">line-thickness:</code>,
+        area, with <span id="flow-objects-specimen-displayed-indexterm-5" class="indexterm"></span><code class="literal">line<span class="nb">-t</span>hickness:</code>,
         <span id="flow-objects-specimen-displayed-indexterm-6" class="indexterm"></span><code class="literal">length:</code> if it is not to span the whole width,
         indents and space like a paragraph, and
         <code class="literal">color:</code>.</p>
@@ -245,45 +245,45 @@ $ <kbd class="userinput">dazzle -t pdf -o specimen.pdf -d specimen.dsl xml.dcl s
 <section id="flow-objects-specimen-inlined" class="section">
 <h3 class="title"><span class="label">16.2.3. </span>Inlined: sequence, score, link</h3>
 <pre class="programlisting">
-<code class="language-dsssl">(element b
-  (make sequence
-    font-weight: 'bold
+<code class="language-dsssl">(<span class="k">element</span> b
+  (<span class="k">make</span> sequence
+    <span class="a">font-weight:</span> 'bold
     (process-children)))
 
-(element u
-  (make score
-    type: 'after
+(<span class="k">element</span> u
+  (<span class="k">make</span> score
+    <span class="a">type:</span> 'after
     (process-children)))
 
-(element specimen
-  (make simple-page-sequence
-    page-width: 148mm
-    page-height: 105mm
-    left-margin: 15mm
-    right-margin: 15mm
-    top-margin: 12mm
-    bottom-margin: 12mm
-    font-size: 11pt
-    line-spacing: 14pt
+(<span class="k">element</span> specimen
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">148mm</span>
+    <span class="a">page-height:</span> <span class="n">105mm</span>
+    <span class="a">left-margin:</span> <span class="n">15mm</span>
+    <span class="a">right-margin:</span> <span class="n">15mm</span>
+    <span class="a">top-margin:</span> <span class="n">12mm</span>
+    <span class="a">bottom-margin:</span> <span class="n">12mm</span>
+    <span class="a">font-size:</span> <span class="n">11pt</span>
+    <span class="a">line-spacing:</span> <span class="n">14pt</span>
     (process-children)))
 
-(element s
-  (make score
-    type: 'through
+(<span class="k">element</span> s
+  (<span class="k">make</span> score
+    <span class="a">type:</span> 'through
     (process-children)))
 
-(element a
-  (make link
-    destination: (node-list-address
-                   (element-with-id (attribute-string "to")))
-    (make sequence
-      color: (color rgb 0 0 0.7)
+(<span class="k">element</span> a
+  (<span class="k">make</span> link
+    <span class="a">destination:</span> (node-list-address
+                   (element-with-id (attribute-string <span class="s">"to"</span>)))
+    (<span class="k">make</span> sequence
+      <span class="a">color:</span> (color rgb <span class="n">0</span> <span class="n">0</span> <span class="n">0.7</span>)
       (process-children))))
 
-(element address
-  (make paragraph
-    space-after: 6pt
-    start-indent: 10mm
+(<span class="k">element</span> address
+  (<span class="k">make</span> paragraph
+    <span class="a">space-after:</span> <span class="n">6pt</span>
+    <span class="a">start-indent:</span> <span class="n">10mm</span>
     (process-children)))</code></pre>
 <p class="para"><span id="flow-objects-specimen-inlined-indexterm-1" class="indexterm"></span>A <code class="literal">sequence</code> changes inherited
         characteristics for its content and nothing else. It is the flow
@@ -296,7 +296,7 @@ $ <kbd class="userinput">dazzle -t pdf -o specimen.pdf -d specimen.dsl xml.dcl s
         its words and over a line break.</p>
 <p class="para">A <span id="flow-objects-specimen-inlined-indexterm-4" class="indexterm"></span><code class="literal">link</code> makes its content a place to click
         in the PDF. Its characteristic <code class="literal">destination:</code> is
-        an address, and <code class="literal">node-list-address</code> makes the
+        an address, and <code class="literal">node<span class="nb">-l</span>ist-<wbr>address</code> makes the
         address of a node: the link goes to where that node's own flow
         objects begin, here to the warning. A link looks like nothing. The
         stylesheet gives the reader a sign, here by a sequence with a
@@ -305,41 +305,41 @@ $ <kbd class="userinput">dazzle -t pdf -o specimen.pdf -d specimen.dsl xml.dcl s
 <section id="flow-objects-specimen-lines" class="section">
 <h3 class="title"><span class="label">16.2.4. </span>Lines with parts: leader, line field, paragraph break</h3>
 <pre class="programlisting">
-<code class="language-dsssl">(element entry
-  (make paragraph
+<code class="language-dsssl">(<span class="k">element</span> entry
+  (<span class="k">make</span> paragraph
     (process-children)
-    (make leader (literal " ."))
-    (make line-field
-      field-width: 15mm
-      field-align: 'end
-      (literal (attribute-string "price")))))
+    (<span class="k">make</span> leader (literal <span class="s">" ."</span>))
+    (<span class="k">make</span> line-field
+      <span class="a">field-width:</span> <span class="n">15mm</span>
+      <span class="a">field-align:</span> 'end
+      (literal (attribute-string <span class="s">"price"</span>)))))
 
-(element address
-  (make paragraph
-    space-after: 6pt
-    start-indent: 10mm
+(<span class="k">element</span> address
+  (<span class="k">make</span> paragraph
+    <span class="a">space-after:</span> <span class="n">6pt</span>
+    <span class="a">start-indent:</span> <span class="n">10mm</span>
     (process-children)))
 
-(element line
+(<span class="k">element</span> line
   (sosofo-append
     (process-children)
-    (if (last-sibling?)
+    (<span class="k">if</span> (last-sibling?)
         (empty-sosofo)
-        (make paragraph-break))))</code></pre>
+        (<span class="k">make</span> paragraph-break))))</code></pre>
 <p class="para">A <span id="flow-objects-specimen-lines-indexterm-1" class="indexterm"></span><code class="literal">leader</code> fills what is left of its line
         with copies of its content. The copies of all lines stand in the
         same columns of the page, so the dots of the two entries are
         exactly under each other although the texts before them differ in
         length.</p>
-<p class="para">A <span id="flow-objects-specimen-lines-indexterm-2" class="indexterm"></span><code class="literal">line-field</code> is a stretch of a line with a
-        fixed width, <span id="flow-objects-specimen-lines-indexterm-3" class="indexterm"></span><code class="literal">field-width:</code>, in which its content
+<p class="para">A <span id="flow-objects-specimen-lines-indexterm-2" class="indexterm"></span><code class="literal">line<span class="nb">-f</span>ield</code> is a stretch of a line with a
+        fixed width, <span id="flow-objects-specimen-lines-indexterm-3" class="indexterm"></span><code class="literal">field-<wbr>width:</code>, in which its content
         is put at the start, in the middle or at the end
-        (<span id="flow-objects-specimen-lines-indexterm-4" class="indexterm"></span><code class="literal">field-align:</code>). The prices are in fields of the
+        (<span id="flow-objects-specimen-lines-indexterm-4" class="indexterm"></span><code class="literal">field-<wbr>align:</code>). The prices are in fields of the
         same width, set at the end, which is what puts their last digits
         under each other. The same class with the content at the start
         makes the number or the bullet of a list item, as in
         <a class="xref" href="stylesheet.html#stylesheet-recipe">Section 12.5</a>.</p>
-<p class="para"><span id="flow-objects-specimen-lines-indexterm-5" class="indexterm"></span>A <span id="flow-objects-specimen-lines-indexterm-6" class="indexterm"></span><code class="literal">paragraph-break</code> is atomic. It ends a
+<p class="para"><span id="flow-objects-specimen-lines-indexterm-5" class="indexterm"></span>A <span id="flow-objects-specimen-lines-indexterm-6" class="indexterm"></span><code class="literal">paragraph-<wbr>break</code> is atomic. It ends a
         line inside a paragraph without ending the paragraph, so the three
         lines of the address are one paragraph with one space after it and
         are kept or broken as one. The flow object tree shows how the
@@ -347,16 +347,16 @@ $ <kbd class="userinput">dazzle -t pdf -o specimen.pdf -d specimen.dsl xml.dcl s
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t fot -o specimen.fot -d specimen.dsl xml.dcl specimen.xml</kbd></pre>
 <pre class="programlisting">
-<code class="language-xml">&#60;paragraph&#62;
-&#60;a name="7"/&#62;
-&#60;text&#62;Soup of the day&#60;/text&#62;
-&#60;leader&#62;
-&#60;text&#62; .&#60;/text&#62;
-&#60;/leader&#62;
-&#60;line-field field-width="42.52pt" field-align="end"&#62;
-&#60;text&#62;4.50&#60;/text&#62;
-&#60;/line-field&#62;
-&#60;/paragraph&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"7"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Soup of the day&#60;/<span class="t">text</span>&#62;
+&#60;<span class="t">leader</span>&#62;
+&#60;<span class="t">text</span>&#62; .&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">leader</span>&#62;
+&#60;<span class="t">line-field</span> <span class="a">field-width</span>=<span class="s">"42.52pt"</span> <span class="a">field-align</span>=<span class="s">"end"</span>&#62;
+&#60;<span class="t">text</span>&#62;4.50&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">line-field</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;</code></pre>
 </section>
 </section>
 <section id="flow-objects-inline" class="section">
@@ -366,9 +366,9 @@ $ <kbd class="userinput">dazzle -t fot -o specimen.fot -d specimen.dsl xml.dcl s
       <code class="literal">sample</code>, which makes a paragraph of its
       arguments:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (sample #!rest content)
-  (make paragraph
-    space-after: 8pt
+<code class="language-dsssl">(<span class="k">define</span> (sample <span class="n">#!rest</span> content)
+  (<span class="k">make</span> paragraph
+    <span class="a">space-after:</span> <span class="n">8pt</span>
     (apply sosofo-append content)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t pdf -o inline.pdf -d inline.dsl xml.dcl empty.xml</kbd></pre>
@@ -376,19 +376,19 @@ $ <kbd class="userinput">dazzle -t pdf -o inline.pdf -d inline.dsl xml.dcl empty
 <h3 class="title"><span class="label">16.3.1. </span>Rules in a line and across it</h3>
 <pre class="programlisting">
 <code class="language-dsssl">    (sample
-      (literal "A rule along the line [")
-      (make rule
-        orientation: 'escapement
-        length: 20mm
-        line-thickness: 2pt)
-      (literal "] and it goes on."))
+      (literal <span class="s">"A rule along the line ["</span>)
+      (<span class="k">make</span> rule
+        <span class="a">orientation:</span> 'escapement
+        <span class="a">length:</span> <span class="n">20mm</span>
+        <span class="a">line-thickness:</span> <span class="n">2pt</span>)
+      (literal <span class="s">"] and it goes on."</span>))
 
     (sample
-      (literal "A rule across the page [")
-      (make rule
-        orientation: 'horizontal
-        length: 40mm)
-      (literal "] and it goes on."))</code></pre>
+      (literal <span class="s">"A rule across the page ["</span>)
+      (<span class="k">make</span> rule
+        <span class="a">orientation:</span> 'horizontal
+        <span class="a">length:</span> <span class="n">40mm</span>)
+      (literal <span class="s">"] and it goes on."</span>))</code></pre>
 <p class="para"><span id="flow-objects-inline-rules-indexterm-1" class="indexterm"></span><span id="flow-objects-inline-rules-indexterm-2" class="indexterm"></span>With the orientation <code class="literal">'escapement</code> a rule is
         inlined: the first sample has a thick line of 20 millimetres
         between its brackets, on the baseline, and the text goes on behind
@@ -402,31 +402,31 @@ $ <kbd class="userinput">dazzle -t pdf -o inline.pdf -d inline.dsl xml.dcl empty
 <h3 class="title"><span class="label">16.3.2. </span>Fields and scores</h3>
 <pre class="programlisting">
 <code class="language-dsssl">    (sample
-      (literal "Fields: [")
-      (make line-field
-        field-width: 20mm
-        (literal "left"))
-      (literal "] [")
-      (make line-field
-        field-width: 20mm
-        field-align: 'center
-        (literal "mid"))
-      (literal "] [")
-      (make line-field
-        field-width: 20mm
-        field-align: 'end
-        (literal "right"))
-      (literal "]"))
+      (literal <span class="s">"Fields: ["</span>)
+      (<span class="k">make</span> line-field
+        <span class="a">field-width:</span> <span class="n">20mm</span>
+        (literal <span class="s">"left"</span>))
+      (literal <span class="s">"] ["</span>)
+      (<span class="k">make</span> line-field
+        <span class="a">field-width:</span> <span class="n">20mm</span>
+        <span class="a">field-align:</span> 'center
+        (literal <span class="s">"mid"</span>))
+      (literal <span class="s">"] ["</span>)
+      (<span class="k">make</span> line-field
+        <span class="a">field-width:</span> <span class="n">20mm</span>
+        <span class="a">field-align:</span> 'end
+        (literal <span class="s">"right"</span>))
+      (literal <span class="s">"]"</span>))
 
     (sample
-      (literal "Scores: ")
-      (make score type: 'before (literal "over"))
-      (literal " ")
-      (make score type: 'through (literal "through"))
-      (literal " ")
-      (make score type: 'after (literal "under"))
-      (literal " ")
-      (make score type: 4pt (literal "at four points")))</code></pre>
+      (literal <span class="s">"Scores: "</span>)
+      (<span class="k">make</span> score <span class="a">type:</span> 'before (literal <span class="s">"over"</span>))
+      (literal <span class="s">" "</span>)
+      (<span class="k">make</span> score <span class="a">type:</span> 'through (literal <span class="s">"through"</span>))
+      (literal <span class="s">" "</span>)
+      (<span class="k">make</span> score <span class="a">type:</span> 'after (literal <span class="s">"under"</span>))
+      (literal <span class="s">" "</span>)
+      (<span class="k">make</span> score <span class="a">type:</span> <span class="n">4pt</span> (literal <span class="s">"at four points"</span>)))</code></pre>
 <p class="para">The three fields of the third sample are equally wide, with
         their words at the left, in the middle and at the right of the
         space between the brackets. The fourth sample has a line over the
@@ -439,27 +439,27 @@ $ <kbd class="userinput">dazzle -t pdf -o inline.pdf -d inline.dsl xml.dcl empty
 <h3 class="title"><span class="label">16.3.3. </span>Raised and lowered text, single characters, leaders</h3>
 <pre class="programlisting">
 <code class="language-dsssl">    (sample
-      (literal "Raised")
-      (make sequence
-        font-size: 7pt
-        position-point-shift: 4pt
-        (literal "up"))
-      (literal " and lowered")
-      (make sequence
-        font-size: 7pt
-        position-point-shift: -2pt
-        (literal "down"))
-      (literal ", and one character: [")
-      (make character char: #\x)
-      (literal "]."))
+      (literal <span class="s">"Raised"</span>)
+      (<span class="k">make</span> sequence
+        <span class="a">font-size:</span> <span class="n">7pt</span>
+        <span class="a">position-point-shift:</span> <span class="n">4pt</span>
+        (literal <span class="s">"up"</span>))
+      (literal <span class="s">" and lowered"</span>)
+      (<span class="k">make</span> sequence
+        <span class="a">font-size:</span> <span class="n">7pt</span>
+        <span class="a">position-point-shift:</span> <span class="n">-2pt</span>
+        (literal <span class="s">"down"</span>))
+      (literal <span class="s">", and one character: ["</span>)
+      (<span class="k">make</span> character <span class="a">char:</span> <span class="n">#\x</span>)
+      (literal <span class="s">"]."</span>))
 
     (sample
-      (literal "Chapter One")
-      (make leader (literal "-"))
-      (literal "page 1"))))</code></pre>
-<p class="para"><span id="flow-objects-inline-shift-indexterm-1" class="indexterm"></span><span id="flow-objects-inline-shift-indexterm-2" class="indexterm"></span>The characteristic <span id="flow-objects-inline-shift-indexterm-3" class="indexterm"></span><code class="literal">position-point-shift:</code>
+      (literal <span class="s">"Chapter One"</span>)
+      (<span class="k">make</span> leader (literal <span class="s">"-"</span>))
+      (literal <span class="s">"page 1"</span>))))</code></pre>
+<p class="para"><span id="flow-objects-inline-shift-indexterm-1" class="indexterm"></span><span id="flow-objects-inline-shift-indexterm-2" class="indexterm"></span>The characteristic <span id="flow-objects-inline-shift-indexterm-3" class="indexterm"></span><code class="literal">position-<wbr>point-<wbr>shift:</code>
         moves inlined content up, or down if it is negative. With a
-        smaller <code class="literal">font-size:</code> that is a superscript and a
+        smaller <code class="literal">font<span class="nb">-s</span>ize:</code> that is a superscript and a
         subscript, and the fifth sample shows both.</p>
 <p class="para">A <span id="flow-objects-inline-shift-indexterm-4" class="indexterm"></span><code class="literal">character</code> flow object is one character.
         The engine makes one for every character of the document
@@ -479,24 +479,24 @@ $ <kbd class="userinput">dazzle -t pdf -o inline.pdf -d inline.dsl xml.dcl empty
 <div class="varlistentry">
 <dt class="term">Tables</dt>
 <dd class="listitem"><p class="para"><code class="literal">table</code>,
-            <code class="literal">table-part</code>,
-            <code class="literal">table-column</code>,
-            <code class="literal">table-row</code>,
-            <code class="literal">table-cell</code> and
-            <code class="literal">table-border</code>: a table is displayed, and
+            <code class="literal">table<span class="nb">-p</span>art</code>,
+            <code class="literal">table-<wbr>column</code>,
+            <code class="literal">table<span class="nb">-r</span>ow</code>,
+            <code class="literal">table<span class="nb">-c</span>ell</code> and
+            <code class="literal">table-<wbr>border</code>: a table is displayed, and
             everything about it is in <a class="xref" href="tables.html">Chapter 20, “Tables”</a>.</p>
 </dd>
 </div>
 <div class="varlistentry">
 <dt class="term">Pictures</dt>
-<dd class="listitem"><p class="para"><code class="literal">external-graphic</code> is an atomic flow
+<dd class="listitem"><p class="para"><code class="literal">external-<wbr>graphic</code> is an atomic flow
             object that sets a picture from a file, inlined or displayed:
             <a class="xref" href="graphics.html">Chapter 22, “Graphics and Mathematics”</a>.</p>
 </dd>
 </div>
 <div class="varlistentry">
 <dt class="term">Areas of a fixed size</dt>
-<dd class="listitem"><p class="para"><code class="literal">included-container-area</code> is an area with
+<dd class="listitem"><p class="para"><code class="literal">included-<wbr>container<span class="nb">-a</span>rea</code> is an area with
             a width and a height of its own, in which its content is set
             as on a small page.</p>
 </dd>
@@ -518,11 +518,11 @@ $ <kbd class="userinput">dazzle -t pdf -o inline.pdf -d inline.dsl xml.dcl empty
 </div>
 <div class="varlistentry">
 <dt class="term">Formulas</dt>
-<dd class="listitem"><p class="para"><code class="literal">math-sequence</code> and the classes that go
+<dd class="listitem"><p class="para"><code class="literal">math<span class="nb">-s</span>equence</code> and the classes that go
             into one (<code class="literal">fraction</code>,
             <code class="literal">script</code>, <code class="literal">radical</code>,
             <code class="literal">fence</code>, <code class="literal">mark</code>,
-            <code class="literal">math-operator</code>,
+            <code class="literal">math<span class="nb">-o</span>perator</code>,
             <code class="literal">grid</code>) set mathematics.
             <a class="xref" href="graphics.html#graphics-math">Section 22.4</a> shows what the backend makes
             of them.</p>
@@ -541,32 +541,32 @@ $ <kbd class="userinput">dazzle -t pdf -o inline.pdf -d inline.dsl xml.dcl empty
       twice:</p>
 <pre class="programlisting">
 <code class="language-dsssl">    (sample
-      (literal "Press ")
-      (make box
-        box-type: 'border
-        line-thickness: 1pt
-        (literal "Enter"))
-      (literal " to go on."))
+      (literal <span class="s">"Press "</span>)
+      (<span class="k">make</span> box
+        <span class="a">box-type:</span> 'border
+        <span class="a">line-thickness:</span> <span class="n">1pt</span>
+        (literal <span class="s">"Enter"</span>))
+      (literal <span class="s">" to go on."</span>))
 
-    (make box
-      display?: #t
-      box-type: 'border
-      line-thickness: 1pt
-      (sample (literal "A paragraph in a displayed box.")))
+    (<span class="k">make</span> box
+      <span class="a">display?:</span> <span class="n">#t</span>
+      <span class="a">box-type:</span> 'border
+      <span class="a">line-thickness:</span> <span class="n">1pt</span>
+      (sample (literal <span class="s">"A paragraph in a displayed box."</span>)))
 
-    (make sideline
-      (sample (literal "A paragraph with a sideline.")))
+    (<span class="k">make</span> sideline
+      (sample (literal <span class="s">"A paragraph with a sideline."</span>)))
 
-    (make side-by-side
-      (make side-by-side-item
-        (sample (literal "The left of two.")))
-      (make side-by-side-item
-        (sample (literal "The right of two."))))
+    (<span class="k">make</span> side-by-side
+      (<span class="k">make</span> side-by-side-item
+        (sample (literal <span class="s">"The left of two."</span>)))
+      (<span class="k">make</span> side-by-side-item
+        (sample (literal <span class="s">"The right of two."</span>))))
 
     (sample
-      (literal "A line with a note ")
-      (make marginalia (literal "for the margin"))
-      (literal " in it."))))
+      (literal <span class="s">"A line with a note "</span>)
+      (<span class="k">make</span> marginalia (literal <span class="s">"for the margin"</span>))
+      (literal <span class="s">" in it."</span>))))
 </code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t pdf -o plain.pdf -d plain.dsl xml.dcl empty.xml</kbd></pre>
@@ -584,7 +584,7 @@ $ <kbd class="userinput">dazzle -t pdf -o plain.pdf -d plain.dsl xml.dcl empty.x
 <li class="listitem"><p class="para">A <span id="flow-objects-plain-indexterm-4" class="indexterm"></span><code class="literal">sideline</code> is set as its content, without
           the line at its side.</p>
 </li>
-<li class="listitem"><p class="para">The items of a <span id="flow-objects-plain-indexterm-5" class="indexterm"></span><code class="literal">side-by-side</code> are set one
+<li class="listitem"><p class="para">The items of a <span id="flow-objects-plain-indexterm-5" class="indexterm"></span><code class="literal">side<span class="nb">-b</span>y<span class="nb">-s</span>ide</code> are set one
           below the other.</p>
 </li>
 <li class="listitem"><p class="para">The content of a <span id="flow-objects-plain-indexterm-6" class="indexterm"></span><code class="literal">marginalia</code> stays in its
@@ -594,7 +594,7 @@ $ <kbd class="userinput">dazzle -t pdf -o plain.pdf -d plain.dsl xml.dcl empty.x
 </div>
 <p class="para">What these classes are wanted for can mostly be had from the
       classes that are drawn. A ground behind words in a line is
-      <code class="literal">background-color:</code>, as in the warning of the
+      <code class="literal">background-<wbr>color:</code>, as in the warning of the
       specimen; a line above and below is a pair of rules; and two things
       side by side are two cells of a row
       (<a class="xref" href="tables.html">Chapter 20, “Tables”</a>).</p>
@@ -612,11 +612,11 @@ $ <kbd class="userinput">dazzle -t pdf -o plain.pdf -d plain.dsl xml.dcl empty.x
 <section id="flow-objects-misfit-nopage" class="section">
 <h3 class="title"><span class="label">16.6.1. </span>Nothing around it</h3>
 <pre class="programlisting">
-<code class="language-dsssl">(root
+<code class="language-dsssl">(<span class="k">root</span>
   (sosofo-append
-    (make paragraph
-      (literal "A paragraph with no page sequence around it."))
-    (literal "And text with no paragraph around it.")))</code></pre>
+    (<span class="k">make</span> paragraph
+      (literal <span class="s">"A paragraph with no page sequence around it."</span>))
+    (literal <span class="s">"And text with no paragraph around it."</span>)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t pdf -o nopage.pdf -d nopage.dsl xml.dcl empty.xml</kbd></pre>
 <p class="para">A paragraph with no page sequence around it, and text with no
@@ -630,22 +630,22 @@ $ <kbd class="userinput">dazzle -t pdf -o nopage.pdf -d nopage.dsl xml.dcl empty
 <h3 class="title"><span class="label">16.6.2. </span>A displayed object in a line, a page sequence in a page
         sequence</h3>
 <pre class="programlisting">
-<code class="language-dsssl">(root
-  (make simple-page-sequence
-    page-width: 148mm
-    page-height: 105mm
-    (make paragraph
-      (literal "The outer paragraph begins, ")
-      (make paragraph
-        (literal "an inner paragraph stands in it,"))
-      (literal " and the outer paragraph goes on."))
-    (make simple-page-sequence
-      page-width: 105mm
-      page-height: 148mm
-      (make paragraph
-        (literal "A page sequence in a page sequence.")))
-    (make paragraph
-      (literal "The outer page sequence goes on."))))</code></pre>
+<code class="language-dsssl">(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">148mm</span>
+    <span class="a">page-height:</span> <span class="n">105mm</span>
+    (<span class="k">make</span> paragraph
+      (literal <span class="s">"The outer paragraph begins, "</span>)
+      (<span class="k">make</span> paragraph
+        (literal <span class="s">"an inner paragraph stands in it,"</span>))
+      (literal <span class="s">" and the outer paragraph goes on."</span>))
+    (<span class="k">make</span> simple-page-sequence
+      <span class="a">page-width:</span> <span class="n">105mm</span>
+      <span class="a">page-height:</span> <span class="n">148mm</span>
+      (<span class="k">make</span> paragraph
+        (literal <span class="s">"A page sequence in a page sequence."</span>)))
+    (<span class="k">make</span> paragraph
+      (literal <span class="s">"The outer page sequence goes on."</span>))))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t pdf -o nested.pdf -d nested.dsl xml.dcl empty.xml</kbd></pre>
 <p class="para"><span id="flow-objects-misfit-nested-indexterm-1" class="indexterm"></span>The file has three pages. On the first, the outer paragraph
@@ -666,11 +666,11 @@ $ <kbd class="userinput">dazzle -t pdf -o nested.pdf -d nested.dsl xml.dcl empty
 <h3 class="title"><span class="label">16.6.3. </span>What is reported</h3>
 <p class="para">A part of a table without its table is an error:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(root
-  (make simple-page-sequence
-    (make table-cell
-      (make paragraph
-        (literal "A cell without a table.")))))</code></pre>
+<code class="language-dsssl">(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence
+    (<span class="k">make</span> table-cell
+      (<span class="k">make</span> paragraph
+        (literal <span class="s">"A cell without a table."</span>)))))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t pdf -o cell.pdf -d cell.dsl xml.dcl empty.xml</kbd>
 dazzle:E: table-cell flow object not inside a table</pre>
@@ -688,15 +688,15 @@ dazzle:E: table-cell flow object not inside a table</pre>
  10 
 
 </pre><pre class="programlisting">
-<code class="language-dsssl">(root
-  (make simple-page-sequence
-    (make paragraf
-      (literal "A class that does not exist."))
-    (make paragraph
-      colour: "red"
-      (literal "A characteristic that does not exist."))
-    (make rule
-      (literal "An atomic flow object with content."))))</code></pre></div>
+<code class="language-dsssl">(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence
+    (<span class="k">make</span> paragraf
+      (literal <span class="s">"A class that does not exist."</span>))
+    (<span class="k">make</span> paragraph
+      <span class="a">colour:</span> <span class="s">"red"</span>
+      (literal <span class="s">"A characteristic that does not exist."</span>))
+    (<span class="k">make</span> rule
+      (literal <span class="s">"An atomic flow object with content."</span>))))</code></pre></div>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t pdf -o wrong.pdf -d wrong.dsl xml.dcl empty.xml</kbd>
 dazzle:wrong.dsl:10:5:E: content expression cannot be specified in make expression for atomic flow object class "rule"
@@ -723,12 +723,12 @@ dazzle:wrong.dsl:5:5:E: "paragraf" is not the name of any flow object class</pre
 </tr>
 </thead>
 <tbody class="tbody">
-<tr class="row"><td class="entry"><code class="literal">simple-page-sequence</code></td>
+<tr class="row"><td class="entry"><code class="literal">simple-<wbr>page-<wbr>sequence</code></td>
 <td class="entry">at the top</td>
 <td class="entry">pages of one format, with header and footer</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">page-sequence</code>,
-              <code class="literal">column-set-sequence</code></td>
+<tr class="row"><td class="entry"><code class="literal">page<span class="nb">-s</span>equence</code>,
+              <code class="literal">column-<wbr>set-<wbr>sequence</code></td>
 <td class="entry">at the top; displayed</td>
 <td class="entry">pages by page models; columns</td>
 </tr>
@@ -736,7 +736,7 @@ dazzle:wrong.dsl:5:5:E: "paragraf" is not the name of any flow object class</pre
 <td class="entry">displayed</td>
 <td class="entry">lines of its inlined content</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">display-group</code></td>
+<tr class="row"><td class="entry"><code class="literal">display-<wbr>group</code></td>
 <td class="entry">displayed</td>
 <td class="entry">nothing; holds displayed objects together</td>
 </tr>
@@ -749,8 +749,8 @@ dazzle:wrong.dsl:5:5:E: "paragraf" is not the name of any flow object class</pre
               <code class="literal">orientation:</code></td>
 <td class="entry">a line</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">external-graphic</code>,
-              <code class="literal">included-container-area</code></td>
+<tr class="row"><td class="entry"><code class="literal">external-<wbr>graphic</code>,
+              <code class="literal">included-<wbr>container<span class="nb">-a</span>rea</code></td>
 <td class="entry">inlined, or displayed with
               <code class="literal">display?: #t</code></td>
 <td class="entry">a picture; an area of a fixed size</td>
@@ -767,7 +767,7 @@ dazzle:wrong.dsl:5:5:E: "paragraf" is not the name of any flow object class</pre
 <td class="entry">inlined</td>
 <td class="entry">a line under, through or over its content</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">line-field</code></td>
+<tr class="row"><td class="entry"><code class="literal">line<span class="nb">-f</span>ield</code></td>
 <td class="entry">inlined</td>
 <td class="entry">a stretch of a fixed width</td>
 </tr>
@@ -779,11 +779,11 @@ dazzle:wrong.dsl:5:5:E: "paragraf" is not the name of any flow object class</pre
 <td class="entry">inlined</td>
 <td class="entry">a place to click that goes to a node</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">paragraph-break</code></td>
+<tr class="row"><td class="entry"><code class="literal">paragraph-<wbr>break</code></td>
 <td class="entry">inlined</td>
 <td class="entry">the end of a line within a paragraph</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">math-sequence</code> and its parts</td>
+<tr class="row"><td class="entry"><code class="literal">math<span class="nb">-s</span>equence</code> and its parts</td>
 <td class="entry">inlined</td>
 <td class="entry">a formula</td>
 </tr>
@@ -794,7 +794,7 @@ dazzle:wrong.dsl:5:5:E: "paragraf" is not the name of any flow object class</pre
               inlined: its content only</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">sideline</code>,
-              <code class="literal">side-by-side</code>,
+              <code class="literal">side<span class="nb">-b</span>y<span class="nb">-s</span>ide</code>,
               <code class="literal">marginalia</code></td>
 <td class="entry">as their content</td>
 <td class="entry">their content only</td>
@@ -807,7 +807,7 @@ dazzle:wrong.dsl:5:5:E: "paragraf" is not the name of any flow object class</pre
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="processing.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 15. Rules and the Processing Model</span></a><a rel="next" class="next" href="paragraphs.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 17. Paragraphs and Lines</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="processing.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 15. Rules and the Processing Model</span></a><a rel="next" class="next" href="paragraphs.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 17. Paragraphs and Lines</span></a></nav>
 </footer>
 </body>
 </html>

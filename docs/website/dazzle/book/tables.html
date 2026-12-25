@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="typesetting.html">Part II. Typesetting</a></li><li><span aria-current="page">Chapter 20. Tables</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="fonts.html" title="Chapter 19. Fonts and Characters"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="numbering.html" title="Chapter 21. Numbering, Cross-References and Contents"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="fonts.html" title="Chapter 19. Fonts and Characters"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="numbering.html" title="Chapter 21. Numbering, Cross-References and Contents"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="tables" class="chapter">
@@ -66,22 +66,22 @@
 <td class="entry">the whole: a displayed flow object, as a paragraph is,
               with space before and after it</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">table-part</code></td>
+<tr class="row"><td class="entry"><code class="literal">table<span class="nb">-p</span>art</code></td>
 <td class="entry">a stretch of rows with a header and a footer of its
               own; a table that needs neither can do without it</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">table-column</code></td>
+<tr class="row"><td class="entry"><code class="literal">table-<wbr>column</code></td>
 <td class="entry">nothing visible: it says how wide a column is, and what
               the cells of the column inherit</td>
 </tr>
-<tr class="row"><td class="entry"><span id="tables-objects-indexterm-2" class="indexterm"></span><code class="literal">table-row</code></td>
+<tr class="row"><td class="entry"><span id="tables-objects-indexterm-2" class="indexterm"></span><code class="literal">table<span class="nb">-r</span>ow</code></td>
 <td class="entry">one row of cells</td>
 </tr>
-<tr class="row"><td class="entry"><span id="tables-objects-indexterm-3" class="indexterm"></span><code class="literal">table-cell</code></td>
+<tr class="row"><td class="entry"><span id="tables-objects-indexterm-3" class="indexterm"></span><code class="literal">table<span class="nb">-c</span>ell</code></td>
 <td class="entry">one cell; its content is displayed flow objects,
               usually paragraphs</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">table-border</code></td>
+<tr class="row"><td class="entry"><code class="literal">table-<wbr>border</code></td>
 <td class="entry">a line around the table or along an edge of a cell; it
               is never content, only the value of a characteristic</td>
 </tr>
@@ -104,86 +104,86 @@
       a width and an alignment, an optional heading and an optional foot,
       rows, and cells that may reach across columns or down rows.</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;!DOCTYPE leaflet [
-  &#60;!ELEMENT leaflet (title, (para | table)+)&#62;
-  &#60;!ELEMENT title   (#PCDATA)&#62;
-  &#60;!ELEMENT para    (#PCDATA)&#62;
-  &#60;!ELEMENT table   (col+, head?, row+, foot?)&#62;
-  &#60;!ELEMENT col     EMPTY&#62;
-  &#60;!ATTLIST col
-            width   CDATA               #REQUIRED
-            align   (start|center|end)  "start"&#62;
-  &#60;!ELEMENT head    (row+)&#62;
-  &#60;!ELEMENT foot    (row+)&#62;
-  &#60;!ELEMENT row     (cell+)&#62;
-  &#60;!ELEMENT cell    (#PCDATA)&#62;
-  &#60;!ATTLIST cell
-            across  CDATA               "1"
-            down    CDATA               "1"
-            column  CDATA               #IMPLIED&#62;
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> leaflet [
+  <span class="d">&#60;!ELEMENT</span> leaflet (title, (para | table)+)&#62;
+  <span class="d">&#60;!ELEMENT</span> title   (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> para    (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> table   (col+, head?, row+, foot?)&#62;
+  <span class="d">&#60;!ELEMENT</span> col     EMPTY&#62;
+  <span class="d">&#60;!ATTLIST</span> col
+            width   CDATA               <span class="k">#REQUIRED</span>
+            align   (start|center|end)  <span class="s">"start"</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> head    (row+)&#62;
+  <span class="d">&#60;!ELEMENT</span> foot    (row+)&#62;
+  <span class="d">&#60;!ELEMENT</span> row     (cell+)&#62;
+  <span class="d">&#60;!ELEMENT</span> cell    (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ATTLIST</span> cell
+            across  CDATA               <span class="s">"1"</span>
+            down    CDATA               <span class="s">"1"</span>
+            column  CDATA               <span class="k">#IMPLIED</span>&#62;
 ]&#62;
-&#60;leaflet&#62;
-  &#60;title&#62;The Kitchen Garden&#60;/title&#62;
+&#60;<span class="t">leaflet</span>&#62;
+  &#60;<span class="t">title</span>&#62;The Kitchen Garden&#60;/<span class="t">title</span>&#62;
 
-  &#60;para&#62;What goes into which bed this year.&#60;/para&#62;
-  &#60;table&#62;
-    &#60;col width="26mm"/&#62;
-    &#60;col width="34mm"/&#62;
-    &#60;col width="34mm"/&#62;
-    &#60;head&#62;
-      &#60;row&#62;&#60;cell&#62;Bed&#60;/cell&#62;&#60;cell&#62;Spring&#60;/cell&#62;&#60;cell&#62;Summer&#60;/cell&#62;&#60;/row&#62;
-    &#60;/head&#62;
-    &#60;row&#62;&#60;cell down="2"&#62;By the wall&#60;/cell&#62;
-         &#60;cell&#62;Peas&#60;/cell&#62;&#60;cell&#62;Lettuce&#60;/cell&#62;&#60;/row&#62;
-    &#60;row&#62;&#60;cell column="2" across="2"&#62;Broad beans, all season&#60;/cell&#62;&#60;/row&#62;
-    &#60;row&#62;&#60;cell&#62;By the gate&#60;/cell&#62;
-         &#60;cell&#62;Radishes&#60;/cell&#62;&#60;cell&#62;Leeks&#60;/cell&#62;&#60;/row&#62;
-  &#60;/table&#62;
+  &#60;<span class="t">para</span>&#62;What goes into which bed this year.&#60;/<span class="t">para</span>&#62;
+  &#60;<span class="t">table</span>&#62;
+    &#60;<span class="t">col</span> <span class="a">width</span>=<span class="s">"26mm"</span>/&#62;
+    &#60;<span class="t">col</span> <span class="a">width</span>=<span class="s">"34mm"</span>/&#62;
+    &#60;<span class="t">col</span> <span class="a">width</span>=<span class="s">"34mm"</span>/&#62;
+    &#60;<span class="t">head</span>&#62;
+      &#60;<span class="t">row</span>&#62;&#60;<span class="t">cell</span>&#62;Bed&#60;/<span class="t">cell</span>&#62;&#60;<span class="t">cell</span>&#62;Spring&#60;/<span class="t">cell</span>&#62;&#60;<span class="t">cell</span>&#62;Summer&#60;/<span class="t">cell</span>&#62;&#60;/<span class="t">row</span>&#62;
+    &#60;/<span class="t">head</span>&#62;
+    &#60;<span class="t">row</span>&#62;&#60;<span class="t">cell</span> <span class="a">down</span>=<span class="s">"2"</span>&#62;By the wall&#60;/<span class="t">cell</span>&#62;
+         &#60;<span class="t">cell</span>&#62;Peas&#60;/<span class="t">cell</span>&#62;&#60;<span class="t">cell</span>&#62;Lettuce&#60;/<span class="t">cell</span>&#62;&#60;/<span class="t">row</span>&#62;
+    &#60;<span class="t">row</span>&#62;&#60;<span class="t">cell</span> <span class="a">column</span>=<span class="s">"2"</span> <span class="a">across</span>=<span class="s">"2"</span>&#62;Broad beans, all season&#60;/<span class="t">cell</span>&#62;&#60;/<span class="t">row</span>&#62;
+    &#60;<span class="t">row</span>&#62;&#60;<span class="t">cell</span>&#62;By the gate&#60;/<span class="t">cell</span>&#62;
+         &#60;<span class="t">cell</span>&#62;Radishes&#60;/<span class="t">cell</span>&#62;&#60;<span class="t">cell</span>&#62;Leeks&#60;/<span class="t">cell</span>&#62;&#60;/<span class="t">row</span>&#62;
+  &#60;/<span class="t">table</span>&#62;
 
-  &#60;para&#62;What to sow, and when.&#60;/para&#62;
-  &#60;table&#62;
-    &#60;col width="28mm"/&#62;
-    &#60;col width="18mm" align="center"/&#62;
-    &#60;col width="22mm" align="center"/&#62;
-    &#60;col width="1*"/&#62;
-    &#60;head&#62;
-      &#60;row&#62;&#60;cell&#62;Plant&#60;/cell&#62;&#60;cell&#62;Sow&#60;/cell&#62;&#60;cell&#62;Harvest&#60;/cell&#62;
-           &#60;cell&#62;Remarks&#60;/cell&#62;&#60;/row&#62;
-    &#60;/head&#62;
-    &#60;row&#62;&#60;cell&#62;Broad beans&#60;/cell&#62;&#60;cell&#62;March&#60;/cell&#62;&#60;cell&#62;July&#60;/cell&#62;
-         &#60;cell&#62;Stand the cold; sow as soon as the soil can be
-           worked.&#60;/cell&#62;&#60;/row&#62;
+  &#60;<span class="t">para</span>&#62;What to sow, and when.&#60;/<span class="t">para</span>&#62;
+  &#60;<span class="t">table</span>&#62;
+    &#60;<span class="t">col</span> <span class="a">width</span>=<span class="s">"28mm"</span>/&#62;
+    &#60;<span class="t">col</span> <span class="a">width</span>=<span class="s">"18mm"</span> <span class="a">align</span>=<span class="s">"center"</span>/&#62;
+    &#60;<span class="t">col</span> <span class="a">width</span>=<span class="s">"22mm"</span> <span class="a">align</span>=<span class="s">"center"</span>/&#62;
+    &#60;<span class="t">col</span> <span class="a">width</span>=<span class="s">"1*"</span>/&#62;
+    &#60;<span class="t">head</span>&#62;
+      &#60;<span class="t">row</span>&#62;&#60;<span class="t">cell</span>&#62;Plant&#60;/<span class="t">cell</span>&#62;&#60;<span class="t">cell</span>&#62;Sow&#60;/<span class="t">cell</span>&#62;&#60;<span class="t">cell</span>&#62;Harvest&#60;/<span class="t">cell</span>&#62;
+           &#60;<span class="t">cell</span>&#62;Remarks&#60;/<span class="t">cell</span>&#62;&#60;/<span class="t">row</span>&#62;
+    &#60;/<span class="t">head</span>&#62;
+    &#60;<span class="t">row</span>&#62;&#60;<span class="t">cell</span>&#62;Broad beans&#60;/<span class="t">cell</span>&#62;&#60;<span class="t">cell</span>&#62;March&#60;/<span class="t">cell</span>&#62;&#60;<span class="t">cell</span>&#62;July&#60;/<span class="t">cell</span>&#62;
+         &#60;<span class="t">cell</span>&#62;Stand the cold; sow as soon as the soil can be
+           worked.&#60;/<span class="t">cell</span>&#62;&#60;/<span class="t">row</span>&#62;
     ...
-    &#60;row&#62;&#60;cell&#62;Garlic&#60;/cell&#62;&#60;cell&#62;October&#60;/cell&#62;&#60;cell&#62;July&#60;/cell&#62;
-         &#60;cell&#62;Plant the cloves a hand apart.&#60;/cell&#62;&#60;/row&#62;
-    &#60;foot&#62;
-      &#60;row&#62;&#60;cell across="4"&#62;Months are for a mild climate.&#60;/cell&#62;&#60;/row&#62;
-    &#60;/foot&#62;
-  &#60;/table&#62;
+    &#60;<span class="t">row</span>&#62;&#60;<span class="t">cell</span>&#62;Garlic&#60;/<span class="t">cell</span>&#62;&#60;<span class="t">cell</span>&#62;October&#60;/<span class="t">cell</span>&#62;&#60;<span class="t">cell</span>&#62;July&#60;/<span class="t">cell</span>&#62;
+         &#60;<span class="t">cell</span>&#62;Plant the cloves a hand apart.&#60;/<span class="t">cell</span>&#62;&#60;/<span class="t">row</span>&#62;
+    &#60;<span class="t">foot</span>&#62;
+      &#60;<span class="t">row</span>&#62;&#60;<span class="t">cell</span> <span class="a">across</span>=<span class="s">"4"</span>&#62;Months are for a mild climate.&#60;/<span class="t">cell</span>&#62;&#60;/<span class="t">row</span>&#62;
+    &#60;/<span class="t">foot</span>&#62;
+  &#60;/<span class="t">table</span>&#62;
 
-  &#60;para&#62;Where winters are hard, wait two weeks with everything.&#60;/para&#62;
-&#60;/leaflet&#62;</code></pre>
+  &#60;<span class="t">para</span>&#62;Where winters are hard, wait two weeks with everything.&#60;/<span class="t">para</span>&#62;
+&#60;/<span class="t">leaflet</span>&#62;</code></pre>
 <p class="para">The first stylesheet, <code class="filename">plain.dsl</code>, makes the
       least of it that is a table. After rules for the page, the title and
       the paragraphs, of the kind the tutorial wrote many times, it has
       these four:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element table
-  (make table
+<code class="language-dsssl">(<span class="k">element</span> table
+  (<span class="k">make</span> table
     (process-children)))
 
-(element col
-  (make table-column
-    width: 30mm))
+(<span class="k">element</span> col
+  (<span class="k">make</span> table-column
+    <span class="a">width:</span> <span class="n">30mm</span>))
 
-(element row
-  (make table-row
+(<span class="k">element</span> row
+  (<span class="k">make</span> table-row
     (process-children)))
 
-(element cell
-  (make table-cell
-    (make paragraph
+(<span class="k">element</span> cell
+  (<span class="k">make</span> table-cell
+    (<span class="k">make</span> paragraph
       (process-children))))</code></pre>
 <p class="para">Each element of the model becomes the flow object of the same
       name; every column is 30 mm wide, whatever the document says; and the
@@ -194,31 +194,31 @@
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t fot -o plain.fot -d plain.dsl xml.dcl garden.xml</kbd></pre>
 <pre class="programlisting">
-<code class="language-xml">&#60;table&#62;
-&#60;table.before-row-border border-present="false"/&#62;
-&#60;table.after-row-border border-present="false"/&#62;
-&#60;table.before-column-border border-present="false"/&#62;
-&#60;table.after-column-border border-present="false"/&#62;
-&#60;table-column column-number="1" width="85.039pt"/&#62;
-&#60;table-column column-number="2" width="85.039pt"/&#62;
-&#60;table-column column-number="3" width="85.039pt"/&#62;
-&#60;table-row&#62;
-&#60;sequence&#62;
-&#60;sequence&#62;
-&#60;table-cell column-number="1"&#62;
-&#60;table-cell.before-row-border border-present="false"/&#62;
-&#60;table-cell.after-row-border border-present="false"/&#62;
-&#60;table-cell.before-column-border border-present="false"/&#62;
-&#60;table-cell.after-column-border border-present="false"/&#62;
-&#60;paragraph&#62;
-&#60;a name="7"/&#62;
-&#60;a name="8"/&#62;
-&#60;a name="9"/&#62;
-&#60;text&#62;Bed&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;/table-cell&#62;
-&#60;/sequence&#62;
-&#60;/sequence&#62;
+<code class="language-xml">&#60;<span class="t">table</span>&#62;
+&#60;<span class="t">table.before-row-border</span> <span class="a">border-present</span>=<span class="s">"false"</span>/&#62;
+&#60;<span class="t">table.after-row-border</span> <span class="a">border-present</span>=<span class="s">"false"</span>/&#62;
+&#60;<span class="t">table.before-column-border</span> <span class="a">border-present</span>=<span class="s">"false"</span>/&#62;
+&#60;<span class="t">table.after-column-border</span> <span class="a">border-present</span>=<span class="s">"false"</span>/&#62;
+&#60;<span class="t">table-column</span> <span class="a">column-number</span>=<span class="s">"1"</span> <span class="a">width</span>=<span class="s">"85.039pt"</span>/&#62;
+&#60;<span class="t">table-column</span> <span class="a">column-number</span>=<span class="s">"2"</span> <span class="a">width</span>=<span class="s">"85.039pt"</span>/&#62;
+&#60;<span class="t">table-column</span> <span class="a">column-number</span>=<span class="s">"3"</span> <span class="a">width</span>=<span class="s">"85.039pt"</span>/&#62;
+&#60;<span class="t">table-row</span>&#62;
+&#60;<span class="t">sequence</span>&#62;
+&#60;<span class="t">sequence</span>&#62;
+&#60;<span class="t">table-cell</span> <span class="a">column-number</span>=<span class="s">"1"</span>&#62;
+&#60;<span class="t">table-cell.before-row-border</span> <span class="a">border-present</span>=<span class="s">"false"</span>/&#62;
+&#60;<span class="t">table-cell.after-row-border</span> <span class="a">border-present</span>=<span class="s">"false"</span>/&#62;
+&#60;<span class="t">table-cell.before-column-border</span> <span class="a">border-present</span>=<span class="s">"false"</span>/&#62;
+&#60;<span class="t">table-cell.after-column-border</span> <span class="a">border-present</span>=<span class="s">"false"</span>/&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"7"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"8"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"9"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Bed&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;/<span class="t">table-cell</span>&#62;
+&#60;/<span class="t">sequence</span>&#62;
+&#60;/<span class="t">sequence</span>&#62;
 ...</code></pre>
 <p class="para">The flow object tree of a table is long, and it pays to know
       what is in it. A <code class="literal">table</code> begins with its four
@@ -244,25 +244,25 @@ $ <kbd class="userinput">dazzle -t pdf -o plain.pdf -d plain.dsl xml.dcl garden.
 <section id="tables-columns" class="section">
 <h2 class="title"><span class="label">20.3. </span>Columns</h2>
 <p class="para"><span id="tables-columns-indexterm-1" class="indexterm"></span><span id="tables-columns-indexterm-2" class="indexterm"></span>The width of a column is the characteristic
-      <span id="tables-columns-indexterm-3" class="indexterm"></span><code class="literal">width:</code> of its <span id="tables-columns-indexterm-4" class="indexterm"></span><code class="literal">table-column</code>. It
+      <span id="tables-columns-indexterm-3" class="indexterm"></span><code class="literal">width:</code> of its <span id="tables-columns-indexterm-4" class="indexterm"></span><code class="literal">table-<wbr>column</code>. It
       is a length, or a share of what is left when the columns with a
-      length have taken theirs: <span id="tables-columns-indexterm-5" class="indexterm"></span><code class="literal">(table-unit 1)</code> is one
-      share, <code class="literal">(table-unit 2)</code> two. The document writes a
+      length have taken theirs: <span id="tables-columns-indexterm-5" class="indexterm"></span><code class="literal">(table<span class="nb">-u</span>nit 1)</code> is one
+      share, <code class="literal">(table<span class="nb">-u</span>nit 2)</code> two. The document writes a
       width as <code class="literal">28mm</code> or as <code class="literal">1*</code>, and the
       stylesheet <code class="filename">columns.dsl</code> has a procedure that makes
       the one or the other of such a string:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (width-of col)
-  (let* ((text (attribute-string "width" col))
+<code class="language-dsssl">(<span class="k">define</span> (width-of col)
+  (<span class="k">let*</span> ((text (attribute-string <span class="s">"width"</span> col))
          (end  (string-length text)))
-    (if (equal? (substring text (- end 1) end) "*")
-        (table-unit (string-&#62;number (substring text 0 (- end 1))))
-        (* (string-&#62;number (substring text 0 (- end 2))) 1mm))))
+    (<span class="k">if</span> (equal? (substring text (- end <span class="n">1</span>) end) <span class="s">"*"</span>)
+        (table-unit (string-&#62;number (substring text <span class="n">0</span> (- end <span class="n">1</span>))))
+        (* (string-&#62;number (substring text <span class="n">0</span> (- end <span class="n">2</span>))) <span class="n">1mm</span>))))
 
-(element col
-  (make table-column
-    width: (width-of (current-node))
-    quadding: (string-&#62;symbol (attribute-string "align"))))</code></pre>
+(<span class="k">element</span> col
+  (<span class="k">make</span> table-column
+    <span class="a">width:</span> (width-of (current-node))
+    <span class="a">quadding:</span> (string-&#62;symbol (attribute-string <span class="s">"align"</span>))))</code></pre>
 <p class="para">The string is taken apart with <code class="literal">substring</code>: if
       its last character is an asterisk, what stands before it is the number
       of shares; if not, the last two characters are taken to be
@@ -273,7 +273,7 @@ $ <kbd class="userinput">dazzle -t pdf -o plain.pdf -d plain.dsl xml.dcl garden.
 <p class="para"><span id="tables-columns-indexterm-6" class="indexterm"></span>The rule for <code class="literal">col</code> sets a second characteristic,
       and this one is not the column's own. <span id="tables-columns-indexterm-7" class="indexterm"></span><code class="literal">quadding:</code> is
       an inherited characteristic of paragraphs. Set on a
-      <code class="literal">table-column</code>, it is inherited by the cells of that
+      <code class="literal">table-<wbr>column</code>, it is inherited by the cells of that
       column, although the cells are not inside the column in any tree: the
       column stands before the rows, and the cells are in the rows. This is
       the one place where inheritance does not follow the tree of flow
@@ -281,16 +281,16 @@ $ <kbd class="userinput">dazzle -t pdf -o plain.pdf -d plain.dsl xml.dcl garden.
       <code class="literal">start</code>, <code class="literal">center</code> and
       <code class="literal">end</code>, which are the very symbols
       <code class="literal">quadding:</code> takes, so
-      <code class="literal">string-&#62;symbol</code> is all the translation there
+      <code class="literal">string<span class="nb">-&#62;</span>symbol</code> is all the translation there
       is.</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;table-column column-number="1" width="73.701pt" quadding="start"/&#62;
-&#60;table-column column-number="2" width="96.378pt" quadding="start"/&#62;
-&#60;table-column column-number="3" width="96.378pt" quadding="start"/&#62;
-&#60;table-row&#62;
-&#60;sequence quadding="start"&#62;
-&#60;sequence&#62;
-&#60;table-cell column-number="1"&#62;
+<code class="language-xml">&#60;<span class="t">table-column</span> <span class="a">column-number</span>=<span class="s">"1"</span> <span class="a">width</span>=<span class="s">"73.701pt"</span> <span class="a">quadding</span>=<span class="s">"start"</span>/&#62;
+&#60;<span class="t">table-column</span> <span class="a">column-number</span>=<span class="s">"2"</span> <span class="a">width</span>=<span class="s">"96.378pt"</span> <span class="a">quadding</span>=<span class="s">"start"</span>/&#62;
+&#60;<span class="t">table-column</span> <span class="a">column-number</span>=<span class="s">"3"</span> <span class="a">width</span>=<span class="s">"96.378pt"</span> <span class="a">quadding</span>=<span class="s">"start"</span>/&#62;
+&#60;<span class="t">table-row</span>&#62;
+&#60;<span class="t">sequence</span> <span class="a">quadding</span>=<span class="s">"start"</span>&#62;
+&#60;<span class="t">sequence</span>&#62;
+&#60;<span class="t">table-cell</span> <span class="a">column-number</span>=<span class="s">"1"</span>&#62;
 ...</code></pre>
 <p class="para">The columns have their widths in points now, and the first
       <code class="literal">sequence</code> around a cell carries the
@@ -300,15 +300,15 @@ $ <kbd class="userinput">dazzle -t pdf -o plain.pdf -d plain.dsl xml.dcl garden.
       remarks need two lines only where they are long. The months of the
       two middle columns stand centred.</p>
 <p class="para">Three more things about widths, in brief. A table whose
-      stylesheet makes no <code class="literal">table-column</code> at all gets
+      stylesheet makes no <code class="literal">table-<wbr>column</code> at all gets
       columns of equal width, as many as its rows have cells. A table
       is as wide as the text around it unless it has only columns with
       lengths, as the first table of the leaflet has; then it is as wide as
       they are together. And the characteristic
-      <span id="tables-columns-indexterm-8" class="indexterm"></span><code class="literal">table-width:</code> of the <code class="literal">table</code> gives
+      <span id="tables-columns-indexterm-8" class="indexterm"></span><code class="literal">table-<wbr>width:</code> of the <code class="literal">table</code> gives
       it a width outright; a table that is narrower than the text stands at
       the start of the line, or in the middle of it with
-      <code class="literal">display-alignment: 'center</code>.</p>
+      <code class="literal">display-<wbr>alignment: 'center</code>.</p>
 </section>
 <section id="tables-cells" class="section">
 <h2 class="title"><span class="label">20.4. </span>Margins, borders and backgrounds</h2>
@@ -316,59 +316,59 @@ $ <kbd class="userinput">dazzle -t pdf -o plain.pdf -d plain.dsl xml.dcl garden.
       touches the edge of its cell never. The stylesheet
       <code class="filename">borders.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define shade
-  (color (color-space "ISO/IEC 10179:1996//Color-Space Family::Device RGB")
-         0.85 0.9 0.85))
+<code class="language-dsssl">(<span class="k">define</span> shade
+  (color (color-space <span class="s">"ISO/IEC 10179:1996//Color-Space Family::Device RGB"</span>)
+         <span class="n">0.85</span> <span class="n">0.9</span> <span class="n">0.85</span>))
 
-(element table
-  (make table
-    table-border: (make table-border line-thickness: 1pt)
+(<span class="k">element</span> table
+  (<span class="k">make</span> table
+    <span class="a">table-border:</span> (<span class="k">make</span> table-border <span class="a">line-thickness:</span> <span class="n">1pt</span>)
     (process-children)))
 
-(element (head row)
-  (make table-row
-    font-weight: 'bold
+(<span class="k">element</span> (head row)
+  (<span class="k">make</span> table-row
+    <span class="a">font-weight:</span> 'bold
     (process-children)))
 
-(element cell
-  (let ((heading? (have-ancestor? "head")))
-    (make table-cell
-      cell-before-row-margin: 2pt
-      cell-after-row-margin: 2pt
-      cell-before-column-margin: 3pt
-      cell-after-column-margin: 3pt
-      cell-after-row-border: (make table-border line-thickness: 0.3pt)
-      cell-after-column-border: (if (last-sibling?)
-                                    #f
-                                    (make table-border line-thickness: 0.3pt))
-      cell-background?: heading?
-      background-color: (if heading? shade #f)
-      (make paragraph
+(<span class="k">element</span> cell
+  (<span class="k">let</span> ((heading? (have-ancestor? <span class="s">"head"</span>)))
+    (<span class="k">make</span> table-cell
+      <span class="a">cell-before-row-margin:</span> <span class="n">2pt</span>
+      <span class="a">cell-after-row-margin:</span> <span class="n">2pt</span>
+      <span class="a">cell-before-column-margin:</span> <span class="n">3pt</span>
+      <span class="a">cell-after-column-margin:</span> <span class="n">3pt</span>
+      <span class="a">cell-after-row-border:</span> (<span class="k">make</span> table-border <span class="a">line-thickness:</span> <span class="n">0.3pt</span>)
+      <span class="a">cell-after-column-border:</span> (<span class="k">if</span> (last-sibling?)
+                                    <span class="n">#f</span>
+                                    (<span class="k">make</span> table-border <span class="a">line-thickness:</span> <span class="n">0.3pt</span>))
+      <span class="a">cell-background?:</span> heading?
+      <span class="a">background-color:</span> (<span class="k">if</span> heading? shade <span class="n">#f</span>)
+      (<span class="k">make</span> paragraph
         (process-children)))))</code></pre>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
 <dt class="term"><span id="tables-cells-indexterm-9" class="indexterm"></span>Margins</dt>
-<dd class="listitem"><p class="para">The four <code class="literal">cell-...-margin:</code> characteristics
+<dd class="listitem"><p class="para">The four <code class="literal">cell<span class="nb">-.</span>..<span class="nb">-m</span>argin:</code> characteristics
             keep the content of a cell away from its edges. The names do
             not say <span class="quote">“top”</span> and <span class="quote">“left”</span>. They say
             where the edge lies in the order of the table:
-            <code class="literal">before-row</code> is the edge towards the row
-            before, the top; <code class="literal">after-row</code> the bottom;
-            <code class="literal">before-column</code> the edge towards the column
+            <code class="literal">before<span class="nb">-r</span>ow</code> is the edge towards the row
+            before, the top; <code class="literal">after<span class="nb">-r</span>ow</code> the bottom;
+            <code class="literal">before-<wbr>column</code> the edge towards the column
             before, the left in a text that runs from left to right;
-            <code class="literal">after-column</code> the right.</p>
+            <code class="literal">after-<wbr>column</code> the right.</p>
 </dd>
 </div>
 <div class="varlistentry">
 <dt class="term"><span id="tables-cells-indexterm-10" class="indexterm"></span>Borders</dt>
-<dd class="listitem"><p class="para"><span id="tables-cells-indexterm-11" class="indexterm"></span><code class="literal">table-border:</code> is the line around the
+<dd class="listitem"><p class="para"><span id="tables-cells-indexterm-11" class="indexterm"></span><code class="literal">table-<wbr>border:</code> is the line around the
             whole table. A cell has four borders of its own, named like
-            its margins: <span id="tables-cells-indexterm-12" class="indexterm"></span><code class="literal">cell-before-row-border:</code> and
+            its margins: <span id="tables-cells-indexterm-12" class="indexterm"></span><code class="literal">cell<span class="nb">-b</span>efore-<wbr>row-<wbr>border:</code> and
             its three kin. The value of each is <code class="literal">#f</code> for
             no line, <code class="literal">#t</code> for a plain line, or a
-            <span id="tables-cells-indexterm-13" class="indexterm"></span><code class="literal">table-border</code> flow object made on the spot,
-            with a <code class="literal">line-thickness:</code> and, if wanted, a
+            <span id="tables-cells-indexterm-13" class="indexterm"></span><code class="literal">table-<wbr>border</code> flow object made on the spot,
+            with a <code class="literal">line<span class="nb">-t</span>hickness:</code> and, if wanted, a
             <code class="literal">color:</code> of its own. Here every cell draws a
             thin line below itself and, unless it is the last of its row, at
             its right; the lines above the first row and at the left of the
@@ -378,10 +378,10 @@ $ <kbd class="userinput">dazzle -t pdf -o plain.pdf -d plain.dsl xml.dcl garden.
 <div class="varlistentry">
 <dt class="term"><span id="tables-cells-indexterm-14" class="indexterm"></span>Backgrounds</dt>
 <dd class="listitem"><p class="para">A cell is filled with its
-            <span id="tables-cells-indexterm-15" class="indexterm"></span><code class="literal">background-color:</code> if
-            <span id="tables-cells-indexterm-16" class="indexterm"></span><code class="literal">cell-background?:</code> is true. Both are set
+            <span id="tables-cells-indexterm-15" class="indexterm"></span><code class="literal">background-<wbr>color:</code> if
+            <span id="tables-cells-indexterm-16" class="indexterm"></span><code class="literal">cell<span class="nb">-b</span>ackground?:</code> is true. Both are set
             together here, and for a reason:
-            <code class="literal">background-color:</code> is inherited, and a
+            <code class="literal">background-<wbr>color:</code> is inherited, and a
             paragraph paints its lines on the background colour it
             inherits. Were the colour set for every cell and only the
             switch for the headings, the text of all the other cells would
@@ -390,7 +390,7 @@ $ <kbd class="userinput">dazzle -t pdf -o plain.pdf -d plain.dsl xml.dcl garden.
 </div>
 <div class="varlistentry">
 <dt class="term">Rows</dt>
-<dd class="listitem"><p class="para">A <span id="tables-cells-indexterm-17" class="indexterm"></span><code class="literal">table-row</code> has no lines or margins. But
+<dd class="listitem"><p class="para">A <span id="tables-cells-indexterm-17" class="indexterm"></span><code class="literal">table<span class="nb">-r</span>ow</code> has no lines or margins. But
             what it sets of inherited characteristics, its cells inherit;
             the rule for a row of the heading makes its cells bold that
             way.</p>
@@ -399,21 +399,21 @@ $ <kbd class="userinput">dazzle -t pdf -o plain.pdf -d plain.dsl xml.dcl garden.
 </dl>
 </div>
 <pre class="programlisting">
-<code class="language-xml">&#60;table-row&#62;
-&#60;sequence quadding="start"&#62;
-&#60;sequence font-weight="bold"&#62;
-&#60;table-cell column-number="1" ...&#62;
-&#60;table-cell.before-row-border border-present="false"/&#62;
-&#60;table-cell.after-row-border line-thickness=".3pt"/&#62;
-&#60;table-cell.before-column-border border-present="false"/&#62;
-&#60;table-cell.after-column-border line-thickness=".3pt"/&#62;
-&#60;paragraph&#62;
-&#60;a name="7"/&#62;
-&#60;a name="8"/&#62;
-&#60;a name="9"/&#62;
-&#60;text&#62;Bed&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;/table-cell&#62;
+<code class="language-xml">&#60;<span class="t">table-row</span>&#62;
+&#60;<span class="t">sequence</span> <span class="a">quadding</span>=<span class="s">"start"</span>&#62;
+&#60;<span class="t">sequence</span> <span class="a">font-weight</span>=<span class="s">"bold"</span>&#62;
+&#60;<span class="t">table-cell</span> <span class="a">column-number</span>=<span class="s">"1"</span> <span class="a">...</span>&#62;
+&#60;<span class="t">table-cell.before-row-border</span> <span class="a">border-present</span>=<span class="s">"false"</span>/&#62;
+&#60;<span class="t">table-cell.after-row-border</span> <span class="a">line-thickness</span>=<span class="s">".3pt"</span>/&#62;
+&#60;<span class="t">table-cell.before-column-border</span> <span class="a">border-present</span>=<span class="s">"false"</span>/&#62;
+&#60;<span class="t">table-cell.after-column-border</span> <span class="a">line-thickness</span>=<span class="s">".3pt"</span>/&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"7"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"8"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"9"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Bed&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;/<span class="t">table-cell</span>&#62;
 ...</code></pre>
 <p class="para">The second <code class="literal">sequence</code> around a cell is the
       row's: it carries the weight of the font. On the page both tables
@@ -425,14 +425,14 @@ $ <kbd class="userinput">dazzle -t pdf -o plain.pdf -d plain.dsl xml.dcl garden.
 <section id="tables-spans" class="section">
 <h2 class="title"><span class="label">20.5. </span>Cells that span</h2>
 <p class="para"><span id="tables-spans-indexterm-1" class="indexterm"></span>A cell reaches across several columns with
-      <span id="tables-spans-indexterm-2" class="indexterm"></span><code class="literal">n-columns-spanned:</code> and down several rows with
-      <span id="tables-spans-indexterm-3" class="indexterm"></span><code class="literal">n-rows-spanned:</code>. The document has both: the bed by
+      <span id="tables-spans-indexterm-2" class="indexterm"></span><code class="literal">n<span class="nb">-c</span>olumns-<wbr>spanned:</code> and down several rows with
+      <span id="tables-spans-indexterm-3" class="indexterm"></span><code class="literal">n<span class="nb">-r</span>ows-<wbr>spanned:</code>. The document has both: the bed by
       the wall is one cell for two rows, and the broad beans take both
       seasons.</p>
 <pre class="programlisting">
-<code class="language-xml">    &#60;row&#62;&#60;cell down="2"&#62;By the wall&#60;/cell&#62;
-         &#60;cell&#62;Peas&#60;/cell&#62;&#60;cell&#62;Lettuce&#60;/cell&#62;&#60;/row&#62;
-    &#60;row&#62;&#60;cell column="2" across="2"&#62;Broad beans, all season&#60;/cell&#62;&#60;/row&#62;</code></pre>
+<code class="language-xml">    &#60;<span class="t">row</span>&#62;&#60;<span class="t">cell</span> <span class="a">down</span>=<span class="s">"2"</span>&#62;By the wall&#60;/<span class="t">cell</span>&#62;
+         &#60;<span class="t">cell</span>&#62;Peas&#60;/<span class="t">cell</span>&#62;&#60;<span class="t">cell</span>&#62;Lettuce&#60;/<span class="t">cell</span>&#62;&#60;/<span class="t">row</span>&#62;
+    &#60;<span class="t">row</span>&#62;&#60;<span class="t">cell</span> <span class="a">column</span>=<span class="s">"2"</span> <span class="a">across</span>=<span class="s">"2"</span>&#62;Broad beans, all season&#60;/<span class="t">cell</span>&#62;&#60;/<span class="t">row</span>&#62;</code></pre>
 <p class="para">The second of these rows shows the one thing about tables that
       the engine does not do for you. A cell that says nothing stands in the
       column after the cell before it, and the first cell of a row in the
@@ -440,21 +440,21 @@ $ <kbd class="userinput">dazzle -t pdf -o plain.pdf -d plain.dsl xml.dcl garden.
       is not taken into account, and the standard is explicit about it:
       where an earlier row has cells that span more than one row, the cells
       of the rows below <em class="emphasis">shall</em> say where they stand,
-      with the characteristic <span id="tables-spans-indexterm-4" class="indexterm"></span><code class="literal">column-number:</code>. So the
+      with the characteristic <span id="tables-spans-indexterm-4" class="indexterm"></span><code class="literal">column-<wbr>number:</code>. So the
       document type lets a cell name its column, and the stylesheet
       <code class="filename">spans.dsl</code> computes the column of every
       cell:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (number-of name node)
+<code class="language-dsssl">(<span class="k">define</span> (number-of name node)
   (string-&#62;number (attribute-string name node)))
 
-(define (column-of cell)
-  (let ((named  (attribute-string "column" cell))
+(<span class="k">define</span> (column-of cell)
+  (<span class="k">let</span> ((named  (attribute-string <span class="s">"column"</span> cell))
         (before (ipreced cell)))
-    (cond (named (string-&#62;number named))
-          ((node-list-empty? before) 1)
-          (else (+ (column-of before) (number-of "across" before))))))</code></pre>
-<p class="para"><code class="literal">column-of</code> is a recursion along a row, from a
+    (<span class="k">cond</span> (named (string-&#62;number named))
+          ((node-list-empty? before) <span class="n">1</span>)
+          (<span class="k">else</span> (+ (column-of before) (number-of <span class="s">"across"</span> before))))))</code></pre>
+<p class="para"><code class="literal">column<span class="nb">-o</span>f</code> is a recursion along a row, from a
       cell back to the first. The column of a cell is the one the document
       names; failing that, if no cell stands before it, the first; and
       otherwise the column of the cell before it plus the number of
@@ -462,27 +462,27 @@ $ <kbd class="userinput">dazzle -t pdf -o plain.pdf -d plain.dsl xml.dcl garden.
       immediately before a node among its siblings, or the empty node
       list.</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define thin
-  (make table-border line-thickness: 0.3pt))
+<code class="language-dsssl">(<span class="k">define</span> thin
+  (<span class="k">make</span> table-border <span class="a">line-thickness:</span> <span class="n">0.3pt</span>))
 
-(element cell
-  (let ((heading? (have-ancestor? "head")))
-    (make table-cell
-      column-number: (column-of (current-node))
-      n-columns-spanned: (number-of "across" (current-node))
-      n-rows-spanned: (number-of "down" (current-node))
-      cell-row-alignment: 'center
-      cell-before-row-margin: 2pt
-      cell-after-row-margin: 2pt
-      cell-before-column-margin: 3pt
-      cell-after-column-margin: 3pt
-      cell-before-row-border: thin
-      cell-after-row-border: thin
-      cell-before-column-border: thin
-      cell-after-column-border: thin
-      cell-background?: heading?
-      background-color: (if heading? shade #f)
-      (make paragraph
+(<span class="k">element</span> cell
+  (<span class="k">let</span> ((heading? (have-ancestor? <span class="s">"head"</span>)))
+    (<span class="k">make</span> table-cell
+      <span class="a">column-number:</span> (column-of (current-node))
+      <span class="a">n-columns-spanned:</span> (number-of <span class="s">"across"</span> (current-node))
+      <span class="a">n-rows-spanned:</span> (number-of <span class="s">"down"</span> (current-node))
+      <span class="a">cell-row-alignment:</span> 'center
+      <span class="a">cell-before-row-margin:</span> <span class="n">2pt</span>
+      <span class="a">cell-after-row-margin:</span> <span class="n">2pt</span>
+      <span class="a">cell-before-column-margin:</span> <span class="n">3pt</span>
+      <span class="a">cell-after-column-margin:</span> <span class="n">3pt</span>
+      <span class="a">cell-before-row-border:</span> thin
+      <span class="a">cell-after-row-border:</span> thin
+      <span class="a">cell-before-column-border:</span> thin
+      <span class="a">cell-after-column-border:</span> thin
+      <span class="a">cell-background?:</span> heading?
+      <span class="a">background-color:</span> (<span class="k">if</span> heading? shade <span class="n">#f</span>)
+      (<span class="k">make</span> paragraph
         (process-children)))))</code></pre>
 <p class="para"><span id="tables-spans-indexterm-5" class="indexterm"></span>The rule for a cell now tells the engine the column and the two
       spans of every cell. (The attributes <code class="literal">across</code> and
@@ -492,13 +492,13 @@ $ <kbd class="userinput">dazzle -t pdf -o plain.pdf -d plain.dsl xml.dcl garden.
       its row when it is the last child of its <code class="literal">row</code>; a
       border is a value, and <code class="literal">thin</code> gives the one that is
       used four times a name. And it sets
-      <span id="tables-spans-indexterm-6" class="indexterm"></span><code class="literal">cell-row-alignment:</code>, which says where the content
+      <span id="tables-spans-indexterm-6" class="indexterm"></span><code class="literal">cell<span class="nb">-r</span>ow-<wbr>alignment:</code>, which says where the content
       of a cell stands when the row is taller than the content:
       <code class="literal">'start</code>, <code class="literal">'center</code> or
       <code class="literal">'end</code>.</p>
 <p class="para">The cells of the flow object tree carry so many characteristics
       by now that their lines are hard to read. Written without
-      <code class="option">-o</code>, the tree goes to <code class="filename">garden.fot</code>,
+      <code class="option"><span class="nb">-o</span></code>, the tree goes to <code class="filename">garden.fot</code>,
       and <b class="command">grep</b> picks out the cells that span:</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t fot -d spans.dsl xml.dcl garden.xml; grep -o 'number="." n-[^ ]*' garden.fot</kbd>
@@ -525,29 +525,29 @@ number="1" n-columns-spanned="4"</samp></pre>
       two only where no page would hold it
       (<a class="xref" href="tables.html#tables-pages">Section 20.7</a>). So that the reader of the second page knows what
       the columns are, the heading should stand there again, and that is
-      what a <span id="tables-parts-indexterm-4" class="indexterm"></span><code class="literal">table-part</code> is for. The stylesheet
+      what a <span id="tables-parts-indexterm-4" class="indexterm"></span><code class="literal">table<span class="nb">-p</span>art</code> is for. The stylesheet
       <code class="filename">leaflet.dsl</code> is <code class="filename">spans.dsl</code>
       on pages only 105 mm high, with these rules changed or added:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element table
-  (make table
-    table-border: (make table-border line-thickness: 1pt)
-    space-after: 4pt
-    (make table-part
+<code class="language-dsssl">(<span class="k">element</span> table
+  (<span class="k">make</span> table
+    <span class="a">table-border:</span> (<span class="k">make</span> table-border <span class="a">line-thickness:</span> <span class="n">1pt</span>)
+    <span class="a">space-after:</span> <span class="n">4pt</span>
+    (<span class="k">make</span> table-part
       (process-children))))
 
-(element (head row)
-  (make table-row
-    label: 'header
-    font-weight: 'bold
+(<span class="k">element</span> (head row)
+  (<span class="k">make</span> table-row
+    <span class="a">label:</span> 'header
+    <span class="a">font-weight:</span> 'bold
     (process-children)))
 
-(element (foot row)
-  (make table-row
-    label: 'footer
-    font-posture: 'italic
+(<span class="k">element</span> (foot row)
+  (<span class="k">make</span> table-row
+    <span class="a">label:</span> 'footer
+    <span class="a">font-posture:</span> 'italic
     (process-children)))</code></pre>
-<p class="para"><span id="tables-parts-indexterm-5" class="indexterm"></span>A <code class="literal">table-part</code> has three places for rows: its
+<p class="para"><span id="tables-parts-indexterm-5" class="indexterm"></span>A <code class="literal">table<span class="nb">-p</span>art</code> has three places for rows: its
       header, its footer, and what the standard calls its principal port,
       the body. A row goes to the header or the footer by saying so:
       <code class="literal">label: 'header</code>, <code class="literal">label: 'footer</code>.
@@ -557,24 +557,24 @@ number="1" n-columns-spanned="4"</samp></pre>
       one. The rows without a label are the body. In the flow object tree
       the three places are elements of their own:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;table-part&#62;
-&#60;table-part.principal&#62;
-&#60;table-column column-number="1" width="73.701pt" quadding="start"/&#62;
-&#60;table-column column-number="2" width="96.378pt" quadding="start"/&#62;
-&#60;table-column column-number="3" width="96.378pt" quadding="start"/&#62;
-&#60;table-row&#62;
+<code class="language-xml">&#60;<span class="t">table-part</span>&#62;
+&#60;<span class="t">table-part.principal</span>&#62;
+&#60;<span class="t">table-column</span> <span class="a">column-number</span>=<span class="s">"1"</span> <span class="a">width</span>=<span class="s">"73.701pt"</span> <span class="a">quadding</span>=<span class="s">"start"</span>/&#62;
+&#60;<span class="t">table-column</span> <span class="a">column-number</span>=<span class="s">"2"</span> <span class="a">width</span>=<span class="s">"96.378pt"</span> <span class="a">quadding</span>=<span class="s">"start"</span>/&#62;
+&#60;<span class="t">table-column</span> <span class="a">column-number</span>=<span class="s">"3"</span> <span class="a">width</span>=<span class="s">"96.378pt"</span> <span class="a">quadding</span>=<span class="s">"start"</span>/&#62;
+&#60;<span class="t">table-row</span>&#62;
 ...
-&#60;/table-part.principal&#62;
-&#60;table-part.header&#62;
-&#60;table-row&#62;
+&#60;/<span class="t">table-part.principal</span>&#62;
+&#60;<span class="t">table-part.header</span>&#62;
+&#60;<span class="t">table-row</span>&#62;
 ...
-&#60;/table-part.header&#62;
-&#60;table-part.footer&#62;
-&#60;/table-part.footer&#62;
-&#60;/table-part&#62;
-&#60;/table&#62;</code></pre>
+&#60;/<span class="t">table-part.header</span>&#62;
+&#60;<span class="t">table-part.footer</span>&#62;
+&#60;/<span class="t">table-part.footer</span>&#62;
+&#60;/<span class="t">table-part</span>&#62;
+&#60;/<span class="t">table</span>&#62;</code></pre>
 <p class="para">Notice that the columns are now made inside the
-      <code class="literal">table-part</code>. Widths reach the cells from columns
+      <code class="literal">table<span class="nb">-p</span>art</code>. Widths reach the cells from columns
       made directly in the <code class="literal">table</code> too; what a column
       hands down to its cells, here the alignment, reaches only the cells
       of the table part the column stands in.</p>
@@ -637,51 +637,51 @@ line 42 93 to 377 93 of 1000</pre>
       begins, and the rest under the heading on the next page. The
       document <code class="filename">stores.xml</code> has such a row:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;stores&#62;
-  &#60;head&#62;&#60;name&#62;Store&#60;/name&#62;&#60;note&#62;&#60;p&#62;What to know of it&#60;/p&#62;&#60;/note&#62;&#60;/head&#62;
-  &#60;item&#62;&#60;name&#62;Lamp oil&#60;/name&#62;
-    &#60;note&#62;&#60;p&#62;Forty gallons, in the cellar of the tower.&#60;/p&#62;&#60;/note&#62;&#60;/item&#62;
-  &#60;item&#62;&#60;name&#62;Wicks&#60;/name&#62;
-    &#60;note&#62;&#60;p&#62;Trim one every evening before the lamp is lit.&#60;/p&#62;
-      &#60;p&#62;Change it when it has burnt down to a finger's breadth.&#60;/p&#62;
-      &#60;p&#62;The spare ones hang dry in the lamp room, never in the
-        cellar.&#60;/p&#62;
-      &#60;p&#62;Order new ones in March, with the oil.&#60;/p&#62;
-      &#60;p&#62;A wick that smokes is cut too long or stands too high.&#60;/p&#62;
-      &#60;p&#62;Keep the scissors with the wicks and use them for nothing
-        else.&#60;/p&#62;&#60;/note&#62;&#60;/item&#62;
-  &#60;item&#62;&#60;name&#62;Glass&#60;/name&#62;
-    &#60;note&#62;&#60;p&#62;Ask for Lighthousekeeperslampglasscylinder at the
-      chandler's.&#60;/p&#62;&#60;/note&#62;&#60;/item&#62;
-&#60;/stores&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">stores</span>&#62;
+  &#60;<span class="t">head</span>&#62;&#60;<span class="t">name</span>&#62;Store&#60;/<span class="t">name</span>&#62;&#60;<span class="t">note</span>&#62;&#60;<span class="t">p</span>&#62;What to know of it&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">note</span>&#62;&#60;/<span class="t">head</span>&#62;
+  &#60;<span class="t">item</span>&#62;&#60;<span class="t">name</span>&#62;Lamp oil&#60;/<span class="t">name</span>&#62;
+    &#60;<span class="t">note</span>&#62;&#60;<span class="t">p</span>&#62;Forty gallons, in the cellar of the tower.&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">note</span>&#62;&#60;/<span class="t">item</span>&#62;
+  &#60;<span class="t">item</span>&#62;&#60;<span class="t">name</span>&#62;Wicks&#60;/<span class="t">name</span>&#62;
+    &#60;<span class="t">note</span>&#62;&#60;<span class="t">p</span>&#62;Trim one every evening before the lamp is lit.&#60;/<span class="t">p</span>&#62;
+      &#60;<span class="t">p</span>&#62;Change it when it has burnt down to a finger's breadth.&#60;/<span class="t">p</span>&#62;
+      &#60;<span class="t">p</span>&#62;The spare ones hang dry in the lamp room, never in the
+        cellar.&#60;/<span class="t">p</span>&#62;
+      &#60;<span class="t">p</span>&#62;Order new ones in March, with the oil.&#60;/<span class="t">p</span>&#62;
+      &#60;<span class="t">p</span>&#62;A wick that smokes is cut too long or stands too high.&#60;/<span class="t">p</span>&#62;
+      &#60;<span class="t">p</span>&#62;Keep the scissors with the wicks and use them for nothing
+        else.&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">note</span>&#62;&#60;/<span class="t">item</span>&#62;
+  &#60;<span class="t">item</span>&#62;&#60;<span class="t">name</span>&#62;Glass&#60;/<span class="t">name</span>&#62;
+    &#60;<span class="t">note</span>&#62;&#60;<span class="t">p</span>&#62;Ask for Lighthousekeeperslampglasscylinder at the
+      chandler's.&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">note</span>&#62;&#60;/<span class="t">item</span>&#62;
+&#60;/<span class="t">stores</span>&#62;</code></pre>
 <p class="para">and <code class="filename">parts.dsl</code> sets it on pages that
       hold ten lines, in a table with a frame of 1.5 points and a
       heading:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element stores
-  (make simple-page-sequence
-    page-width: 90mm
-    page-height: 55mm
-    left-margin: 10mm
-    right-margin: 10mm
-    top-margin: 8mm
-    bottom-margin: 8mm
-    font-size: 9pt
-    line-spacing: 11pt
-    (make table
-      before-row-border: thick
-      after-row-border: thick
-      before-column-border: thick
-      after-column-border: thick
-      (make table-column column-number: 1 width: 20mm)
-      (make table-column column-number: 2 width: 50mm)
-      (make table-part
+<code class="language-dsssl">(<span class="k">element</span> stores
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">90mm</span>
+    <span class="a">page-height:</span> <span class="n">55mm</span>
+    <span class="a">left-margin:</span> <span class="n">10mm</span>
+    <span class="a">right-margin:</span> <span class="n">10mm</span>
+    <span class="a">top-margin:</span> <span class="n">8mm</span>
+    <span class="a">bottom-margin:</span> <span class="n">8mm</span>
+    <span class="a">font-size:</span> <span class="n">9pt</span>
+    <span class="a">line-spacing:</span> <span class="n">11pt</span>
+    (<span class="k">make</span> table
+      <span class="a">before-row-border:</span> thick
+      <span class="a">after-row-border:</span> thick
+      <span class="a">before-column-border:</span> thick
+      <span class="a">after-column-border:</span> thick
+      (<span class="k">make</span> table-column <span class="a">column-number:</span> <span class="n">1</span> <span class="a">width:</span> <span class="n">20mm</span>)
+      (<span class="k">make</span> table-column <span class="a">column-number:</span> <span class="n">2</span> <span class="a">width:</span> <span class="n">50mm</span>)
+      (<span class="k">make</span> table-part
         (process-children)))))
 
-(element head
-  (make table-row
-    label: 'header
-    font-weight: 'bold
+(<span class="k">element</span> head
+  (<span class="k">make</span> table-row
+    <span class="a">label:</span> 'header
+    <span class="a">font-weight:</span> 'bold
     (process-children)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o parts.json -d parts.dsl xml.dcl stores.xml &#38;&#38; sh lines.sh parts.json | grep -v "^line"</kbd>
@@ -729,24 +729,24 @@ line 28 121 to 226 121 of 1500</pre>
       and a table of one row with seven duties in its second
       cell:</p>
 <pre class="programlisting">
-<code class="language-xml">  &#60;p&#62;Nothing in them is changed without the board.&#60;/p&#62;
-  &#60;title&#62;Standing orders&#60;/title&#62;
-  &#60;watch&#62;&#60;name&#62;Night&#60;/name&#62;
-    &#60;duty&#62;&#60;p&#62;Light the lamp at sunset.&#60;/p&#62;
-      &#60;p&#62;Wind the clockwork every four hours.&#60;/p&#62;
-      &#60;p&#62;Note the weather at midnight.&#60;/p&#62;
+<code class="language-xml">  &#60;<span class="t">p</span>&#62;Nothing in them is changed without the board.&#60;/<span class="t">p</span>&#62;
+  &#60;<span class="t">title</span>&#62;Standing orders&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">watch</span>&#62;&#60;<span class="t">name</span>&#62;Night&#60;/<span class="t">name</span>&#62;
+    &#60;<span class="t">duty</span>&#62;&#60;<span class="t">p</span>&#62;Light the lamp at sunset.&#60;/<span class="t">p</span>&#62;
+      &#60;<span class="t">p</span>&#62;Wind the clockwork every four hours.&#60;/<span class="t">p</span>&#62;
+      &#60;<span class="t">p</span>&#62;Note the weather at midnight.&#60;/<span class="t">p</span>&#62;
       ...</code></pre>
 <p class="para">In <code class="filename">kept.dsl</code> the title says that it stays
       with what follows, and the number of lines a page holds is a
       definition, so that the command line can change it
       (<a class="xref" href="organising.html#organising-command-line">Section 23.5</a>):</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define page-lines 10)
+<code class="language-dsssl">(<span class="k">define</span> page-lines <span class="n">10</span>)
 
-(element title
-  (make paragraph
-    font-weight: 'bold
-    keep-with-next?: #t
+(<span class="k">element</span> title
+  (<span class="k">make</span> paragraph
+    <span class="a">font-weight:</span> 'bold
+    <span class="a">keep-with-next?:</span> <span class="n">#t</span>
     (process-children)))</code></pre>
 <p class="para">On pages of ten lines the title would be the sixth line of
       the first page. The row needs eight lines; four are left, and a
@@ -835,13 +835,13 @@ page
 <tbody class="tbody">
 <tr class="row"><td class="entry">a table</td>
 <td class="entry">a <code class="literal">table</code> with its border, and a
-              <code class="literal">table-part</code> if rows are to be
+              <code class="literal">table<span class="nb">-p</span>art</code> if rows are to be
               repeated</td>
 </tr>
 <tr class="row"><td class="entry">the widths and alignments of the columns</td>
-<td class="entry">a <code class="literal">table-column</code> for each, with
+<td class="entry">a <code class="literal">table-<wbr>column</code> for each, with
               <code class="literal">width:</code> as a length or a
-              <code class="literal">table-unit</code>, and the inherited
+              <code class="literal">table<span class="nb">-u</span>nit</code>, and the inherited
               characteristics the cells of the column are to have</td>
 </tr>
 <tr class="row"><td class="entry">which rows are heading and foot</td>
@@ -849,9 +849,9 @@ page
               <code class="literal">label: 'footer</code> on their rows</td>
 </tr>
 <tr class="row"><td class="entry">how far a cell reaches</td>
-<td class="entry"><code class="literal">n-columns-spanned:</code>,
-              <code class="literal">n-rows-spanned:</code>, and the
-              <code class="literal">column-number:</code> of the cells that a
+<td class="entry"><code class="literal">n<span class="nb">-c</span>olumns-<wbr>spanned:</code>,
+              <code class="literal">n<span class="nb">-r</span>ows-<wbr>spanned:</code>, and the
+              <code class="literal">column-<wbr>number:</code> of the cells that a
               reaching cell displaces</td>
 </tr>
 <tr class="row"><td class="entry">where there are lines</td>
@@ -872,7 +872,7 @@ page
       <code class="literal">c</code>”</span>, needs a procedure that turns a name
       into a number, which is a search among the column elements of the
       table. A model that leaves out the columns under a cell that reaches
-      down needs a larger version of <code class="literal">column-of</code>, one that
+      down needs a larger version of <code class="literal">column<span class="nb">-o</span>f</code>, one that
       looks at the rows above. Both are exercises in the node lists of
       <a class="xref" href="tree.html">Chapter 7, “The Document as a Tree”</a> and nothing new about tables.</p>
 <p class="para">Not every cell of the result has to be a cell of the document. A
@@ -887,7 +887,7 @@ page
 <ol type="1">
 <li class="listitem"><p class="para">Take out the lines between the cells and give every second
           row of the body a background instead. The number of a row among
-          its siblings is the <code class="literal">child-number</code> of the
+          its siblings is the <code class="literal">child-<wbr>number</code> of the
           parent of a cell.</p>
 </li>
 <li class="listitem"><p class="para">Number the rows: put a narrow column before the columns of
@@ -904,54 +904,54 @@ page
 <p class="para">The stylesheet <code class="filename">exercises.dsl</code> does both. For
       the stripes, the rule for a cell decides by the row it is in:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element cell
-  (let ((striped? (and (have-ancestor? "table")
-                       (not (have-ancestor? "head"))
+<code class="language-dsssl">(<span class="k">element</span> cell
+  (<span class="k">let</span> ((striped? (<span class="k">and</span> (have-ancestor? <span class="s">"table"</span>)
+                       (not (have-ancestor? <span class="s">"head"</span>))
                        (even? (child-number (parent))))))
-    (make table-cell
-      cell-before-row-margin: 2pt
-      cell-after-row-margin: 2pt
-      cell-before-column-margin: 3pt
-      cell-after-column-margin: 3pt
-      cell-background?: striped?
-      background-color: (if striped? shade #f)
-      (make paragraph
+    (<span class="k">make</span> table-cell
+      <span class="a">cell-before-row-margin:</span> <span class="n">2pt</span>
+      <span class="a">cell-after-row-margin:</span> <span class="n">2pt</span>
+      <span class="a">cell-before-column-margin:</span> <span class="n">3pt</span>
+      <span class="a">cell-after-column-margin:</span> <span class="n">3pt</span>
+      <span class="a">cell-background?:</span> striped?
+      <span class="a">background-color:</span> (<span class="k">if</span> striped? shade <span class="n">#f</span>)
+      (<span class="k">make</span> paragraph
         (process-children)))))</code></pre>
 <p class="para">For the numbers, the rule for the table makes a column before
       those of the document, and the rules for rows make the cell that
       goes into it:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element table
-  (make table
-    table-border: (make table-border line-thickness: 1pt)
-    (make table-column
-      width: 8mm
-      quadding: 'end)
+<code class="language-dsssl">(<span class="k">element</span> table
+  (<span class="k">make</span> table
+    <span class="a">table-border:</span> (<span class="k">make</span> table-border <span class="a">line-thickness:</span> <span class="n">1pt</span>)
+    (<span class="k">make</span> table-column
+      <span class="a">width:</span> <span class="n">8mm</span>
+      <span class="a">quadding:</span> 'end)
     (process-children)))
 
-(define (plain-cell content)
-  (make table-cell
-    cell-before-row-margin: 2pt
-    cell-after-row-margin: 2pt
-    cell-before-column-margin: 3pt
-    cell-after-column-margin: 3pt
+(<span class="k">define</span> (plain-cell content)
+  (<span class="k">make</span> table-cell
+    <span class="a">cell-before-row-margin:</span> <span class="n">2pt</span>
+    <span class="a">cell-after-row-margin:</span> <span class="n">2pt</span>
+    <span class="a">cell-before-column-margin:</span> <span class="n">3pt</span>
+    <span class="a">cell-after-column-margin:</span> <span class="n">3pt</span>
     content))
 
-(element row
-  (make table-row
+(<span class="k">element</span> row
+  (<span class="k">make</span> table-row
     (plain-cell
-      (make paragraph
-        (literal (number-&#62;string (child-number)) ".")))
+      (<span class="k">make</span> paragraph
+        (literal (number-&#62;string (child-number)) <span class="s">"."</span>)))
     (process-children)))
 
-(element (head row)
-  (make table-row
-    font-weight: 'bold
+(<span class="k">element</span> (head row)
+  (<span class="k">make</span> table-row
+    <span class="a">font-weight:</span> 'bold
     (plain-cell (empty-sosofo))
     (process-children)))
 
-(element (foot row)
-  (make table-row
+(<span class="k">element</span> (foot row)
+  (<span class="k">make</span> table-row
     (plain-cell (empty-sosofo))
     (process-children)))</code></pre>
 <p class="para">The cells of the document move one column to the right without
@@ -974,7 +974,7 @@ page
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="fonts.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 19. Fonts and Characters</span></a><a rel="next" class="next" href="numbering.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 21. Numbering, Cross-References and Contents</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="fonts.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 19. Fonts and Characters</span></a><a rel="next" class="next" href="numbering.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 21. Numbering, Cross-References and Contents</span></a></nav>
 </footer>
 </body>
 </html>

@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><span aria-current="page">Appendix E. From Jade to dazzle</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="appendix-building.html" title="Appendix D. Installing, Building and Testing dazzle"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The dazzle Book"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="index-index.html" title="Index"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="appendix-building.html" title="Appendix D. Installing, Building and Testing dazzle"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The dazzle Book"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="index-index.html" title="Index"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="appendix-heritage" class="appendix">
@@ -97,13 +97,13 @@
           them (<a class="xref" href="command-line.html">Chapter 33, “The Command Line”</a>). A script written for
           <b class="command">openjade</b> runs with the name of the program
           changed, as long as it names its stylesheet with
-          <code class="option">-d</code>; on Windows file names are taken as that
+          <code class="option"><span class="nb">-d</span></code>; on Windows file names are taken as that
           system writes them, as the original built for Windows took
           them.</p>
 </li>
 <li class="listitem"><p class="para"><em class="emphasis">Catalogs and the search for files.</em>
-          <code class="option">-c</code>, <code class="option">-D</code>, the environment
-          variables <code class="literal">SGML_CATALOG_FILES</code> and
+          <code class="option"><span class="nb">-c</span></code>, <code class="option"><span class="nb">-D</span></code>, the environment
+          variables <code class="literal">SGML_CATALOG_<wbr>FILES</code> and
           <code class="literal">SGML_SEARCH_PATH</code>, and the catalog files
           themselves work as they did.</p>
 </li>
@@ -159,7 +159,7 @@
 </div>
 <div class="varlistentry">
 <dt class="term">PDF</dt>
-<dd class="listitem"><p class="para"><code class="option">-t pdf</code> and <code class="option">-t canvas</code>
+<dd class="listitem"><p class="para"><code class="option"><span class="nb">-t p</span>df</code> and <code class="option"><span class="nb">-t c</span>anvas</code>
             are new, and with them the flow objects that only they set:
             page sequences by page models, column set sequences,
             included container areas, mathematics. The backend also
@@ -170,31 +170,48 @@
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term">The exit status under the new backend</dt>
-<dd class="listitem"><p class="para">A run that sets pages ends with the status 1 after any
-            error. The backends from Jade keep Jade's rule, that the
-            status speaks of the document and not of the stylesheet
-            (<a class="xref" href="backends.html#backends-pdf-works">Section 35.4.1</a>).</p>
+<dt class="term">The exit status</dt>
+<dd class="listitem"><p class="para">A run ends with the status 1 after any error, with every
+            backend: an error of the stylesheet counts as one of the
+            document does. Jade's status speaks of the document alone,
+            and a generator whose rule failed reports success there
+            (<a class="xref" href="command-line.html#command-line-status">Section 33.13</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A command that is wrong is refused</dt>
+<dd class="listitem"><p class="para">OpenJade reports a stylesheet file that is not there, a
+            backend, an encoding or a kind of warning it does not know,
+            and then goes on: with no rules, with the backend
+            <code class="literal">fot</code>, without the encoding. Here each of
+            them ends the run before anything is read or written. Three
+            things the original's command line promises and does not do
+            are done: <code class="option"><span class="nb">-o</span></code> names the file for
+            <code class="option"><span class="nb">-t s</span>gml</code> and <code class="option"><span class="nb">-t x</span>ml</code> too,
+            <code class="option"><span class="nb">-f</span></code> takes the messages about the stylesheet
+            with those about the document, and <code class="option"><span class="nb">-v</span></code> with
+            no file named says the version and ends
+            (<a class="xref" href="command-line.html">Chapter 33, “The Command Line”</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
 <dt class="term">The stylesheet must be named</dt>
 <dd class="listitem"><p class="para">OpenJade's documentation describes two ways to do
-            without <code class="option">-d</code>: a processing instruction in the
+            without <code class="option"><span class="nb">-d</span></code>: a processing instruction in the
             document that names the stylesheet, and failing that a file
             named like the document with the ending
             <code class="filename">.dsl</code>. The engine this book was written
-            with takes neither. Without <code class="option">-d</code> it parses
-            the document, says <span class="quote">“no DSSSL specification: use -d to
-            specify”</span>, and writes nothing.</p>
+            with takes neither. Without <code class="option"><span class="nb">-d</span></code> it says
+            <span class="quote">“no DSSSL specification: use -d to specify”</span>,
+            and reads and writes nothing.</p>
 </dd>
 </div>
 <div class="varlistentry">
 <dt class="term">Two small things that are missing</dt>
 <dd class="listitem"><p class="para">The option of the RTF backend for an old word
-            processor, <code class="option">-t rtf-95</code>, is refused
+            processor, <code class="option"><span class="nb">-t r</span>tf<span class="nb">-9</span>5</code>, is refused
             (<a class="xref" href="backends.html#backends-choosing">Section 35.1</a>). And a
-            <code class="literal">formatting-instruction</code> is written by the
+            <code class="literal">formatting-<wbr>instruction</code> is written by the
             transformation backend alone, where in Jade the TeX and the
             HTML backend wrote it as well
             (<a class="xref" href="extensions.html#extensions-transformation">Section 37.3</a>).</p>
@@ -209,10 +226,10 @@
 </div>
 <div class="varlistentry">
 <dt class="term">One name more for the transformation backend</dt>
-<dd class="listitem"><p class="para"><code class="option">-t sgml-html</code>, for a result that is
+<dd class="listitem"><p class="para"><code class="option"><span class="nb">-t s</span>gml<span class="nb">-h</span>tml</code>, for a result that is
             read as HTML
             (<a class="xref" href="transform-backend.html#transform-backend-html">Section 28.5.1</a>). What
-            <code class="option">-t sgml</code>, <code class="option">-t xml</code> and
+            <code class="option"><span class="nb">-t s</span>gml</code>, <code class="option"><span class="nb">-t x</span>ml</code> and
             their <code class="literal">raw</code> forms write is what it
             was.</p>
 </dd>
@@ -281,7 +298,7 @@
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="appendix-building.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Appendix D. Installing, Building and Testing dazzle</span></a><a rel="next" class="next" href="index-index.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Index</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="appendix-building.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Appendix D. Installing, Building and Testing dazzle</span></a><a rel="next" class="next" href="index-index.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Index</span></a></nav>
 </footer>
 </body>
 </html>

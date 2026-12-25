@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-editing.html">Part I. Editing on the Page</a></li><li><span aria-current="page">Chapter 4. Marks and Elements in a Line</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="caret.html" title="Chapter 3. The Caret, Typing and Selecting"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="elements.html" title="Chapter 5. The Path, the Cards and the Catalogue"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="caret.html" title="Chapter 3. The Caret, Typing and Selecting"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="elements.html" title="Chapter 5. The Path, the Cards and the Catalogue"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="inline" class="chapter">
@@ -188,7 +188,7 @@
       the paragraph. Caret, button and path show at once how what you type
       next will be set, because the place it will stand in is there:</p>
 <pre class="programlisting">
-<code>&#60;emphasis role="strong"&#62;refer&#60;/emphasis&#62;X&#60;emphasis role="strong"&#62;ence&#60;/emphasis&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">emphasis</span> <span class="a">role</span>=<span class="s">"strong"</span>&#62;refer&#60;/<span class="t">emphasis</span>&#62;X&#60;<span class="t">emphasis</span> <span class="a">role</span>=<span class="s">"strong"</span>&#62;ence&#60;/<span class="t">emphasis</span>&#62;</code></pre>
 <p class="para">Here the bold icon was switched off in the middle of a bold
       word and an X typed. The X and the parting are one thing to
       undo.</p>
@@ -212,7 +212,7 @@
 <p class="para">What <span class="quote">“bold”</span> means is the document type's affair.
       DocBook has no element for it; it has</p>
 <pre class="programlisting">
-<code>&#60;emphasis role="strong"&#62;must not&#60;/emphasis&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">emphasis</span> <span class="a">role</span>=<span class="s">"strong"</span>&#62;must not&#60;/<span class="t">emphasis</span>&#62;</code></pre>
 <p class="para">and that is what the bold icon and
       <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">B</kbd> write. A text that is
       already marked <code class="code">role="bold"</code> counts as bold too.</p>
@@ -221,7 +221,7 @@
       <code class="code">emphasis</code> lies in the other, the one without the role
       outside, whichever you pressed first.</p>
 <pre class="programlisting">
-<code>&#60;emphasis&#62;&#60;emphasis role="strong"&#62;reference&#60;/emphasis&#62;&#60;/emphasis&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">emphasis</span>&#62;&#60;<span class="t">emphasis</span> <span class="a">role</span>=<span class="s">"strong"</span>&#62;reference&#60;/<span class="t">emphasis</span>&#62;&#60;/<span class="t">emphasis</span>&#62;</code></pre>
 <p class="para">Each of the two is switched on and off by itself, with its key
       or its icon, with a selection and without one. In text that is both
       the caret is slanted and heavy; switch bold off in the middle of
@@ -314,7 +314,7 @@ not done: the stylesheet does not set the document so -- ...</pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="caret.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 3. The Caret, Typing and Selecting</span></a><a rel="next" class="next" href="elements.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 5. The Path, the Cards and the Catalogue</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="caret.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 3. The Caret, Typing and Selecting</span></a><a rel="next" class="next" href="elements.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 5. The Path, the Cards and the Catalogue</span></a></nav>
 </footer>
 </body>
 </html>

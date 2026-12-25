@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="transformation.html">Part III. Transformation and Code Generation</a></li><li><span aria-current="page">Chapter 27. Extending the Model</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="template.html" title="Chapter 26. From a Template to a Generator"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="transform-backend.html" title="Chapter 28. The Transformation Backend"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="template.html" title="Chapter 26. From a Template to a Generator"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="transform-backend.html" title="Chapter 28. The Transformation Backend"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="extending" class="chapter">
@@ -63,21 +63,21 @@
     argument and no longer makes the directory, which the generator
     does:</p>
 <pre class="programlisting">
-<code># try.sh GENERATOR MODEL: generate from the model with the generator in
-# that directory, and say which files are not what the reference has
+<code class="language-sh"><span class="c"># try.sh GENERATOR MODEL: generate from the model with the generator in</span>
+<span class="c"># that directory, and say which files are not what the reference has</span>
 rm -rf shop.generated
-dazzle -t sgml -d $1/generate.dsl xml.dcl $2
-diff -r -q shop shop.generated &#38;&#38; echo "No difference."</code></pre>
+dazzle -t sgml -d <span class="e">$1</span>/generate.dsl xml.dcl <span class="e">$2</span>
+diff -r -q shop shop.generated &#38;&#38; <span class="k">echo</span> <span class="s">"No difference."</span></code></pre>
 <section id="extending-model" class="section">
 <h2 class="title"><span class="label">27.1. </span>A new record and new types</h2>
 <p class="para"><span id="extending-model-indexterm-1" class="indexterm"></span>The change begins where the knowledge is: in the model. An
       order has the day it was placed on and whether it is paid. The
       model <code class="filename">m1.xml</code> has a third record:</p>
 <pre class="programlisting">
-<code class="language-xml">  &#60;record name="Order"&#62;
-    &#60;field name="placed_on" type="date"/&#62;
-    &#60;field name="paid" type="bool"/&#62;
-  &#60;/record&#62;</code></pre>
+<code class="language-xml">  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"Order"</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"placed_on"</span> <span class="a">type</span>=<span class="s">"date"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"paid"</span> <span class="a">type</span>=<span class="s">"bool"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;</code></pre>
 <p class="para">The metamodel of <a class="xref" href="prototype.html#prototype-metamodel">Section 25.5</a> takes
       it as it stands, since the type of a field is any text.</p>
 <pre class="screen">
@@ -102,25 +102,25 @@ Files shop/index.html and shop.generated/index.html differ</pre>
       <code class="filename">m2.xml</code> the declaration of the attribute
       reads</p>
 <pre class="programlisting">
-<code class="language-xml">  &#60;!ATTLIST field
-            name CDATA #REQUIRED
-            type (str|int|bool|date) "str"&#62;</code></pre>
+<code class="language-xml">  <span class="d">&#60;!ATTLIST</span> field
+            name CDATA <span class="k">#REQUIRED</span>
+            type (str|int|bool|date) <span class="s">"str"</span>&#62;</code></pre>
 <p class="para"><span id="extending-types-indexterm-2" class="indexterm"></span>The words in parentheses are all the values the attribute
       can have. The string behind them takes the place of
       <code class="literal">#REQUIRED</code>: it is the value of the attribute
       where a field does not write one. Most fields are text, and so
       the model gets shorter:</p>
 <pre class="programlisting">
-<code class="language-xml">  &#60;record name="Customer"&#62;
-    &#60;field name="full_name"/&#62;
-    &#60;field name="email"/&#62;
-  &#60;/record&#62;
-  &#60;record name="Article"&#62;
-    &#60;field name="title"/&#62;
-    &#60;field name="price_cents" type="int"/&#62;
-  &#60;/record&#62;</code></pre>
+<code class="language-xml">  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"Customer"</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"full_name"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"email"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;
+  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"Article"</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"title"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"price_cents"</span> <span class="a">type</span>=<span class="s">"int"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;</code></pre>
 <p class="para">From here on the parser reports a type that does not exist,
-      and says which ones do. <code class="filename">m2-wrong.xml</code> has
+      and says which ones do. <code class="filename">m2<span class="nb">-w</span>rong.xml</code> has
       <code class="literal">float</code> for the price:</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d nothing.dsl xml.dcl m2-wrong.xml; echo "status $?"</kbd>
@@ -145,7 +145,7 @@ class Order:
 <p class="para">The same three lines, though the customer's fields have no
       <code class="literal">type</code> any more. The parser hands a default
       value to the stylesheet as if it had been written:
-      <code class="literal">attribute-string</code> gives
+      <code class="literal">attribute-<wbr>string</code> gives
       <code class="literal">"str"</code> for them. The second part of the
       command shows the new file, generated for a record nobody wrote
       a class for.</p>
@@ -164,14 +164,14 @@ NameError: name 'date' is not defined</pre>
       model happened to use the words of the target language. A type
       of the model is a word of the model. What it becomes in the
       generated code is a decision, and the place where the generator
-      takes it is the helper <code class="literal">type-of</code>. The decision
-      here: a date is kept as text. <code class="filename">g1/utilities.dsl</code>
+      takes it is the helper <code class="literal">type<span class="nb">-o</span>f</code>. The decision
+      here: a date is kept as text. <code class="filename">g1<span class="nb">/u</span>tilities.dsl</code>
       has</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (type-of node)
-  (if (string=? (attribute-string "type" node) "date")
-      "str"
-      (attribute-string "type" node)))</code></pre>
+<code class="language-dsssl">(<span class="k">define</span> (type-of node)
+  (<span class="k">if</span> (string=? (attribute-string <span class="s">"type"</span> node) <span class="s">"date"</span>)
+      <span class="s">"str"</span>
+      (attribute-string <span class="s">"type"</span> node)))</code></pre>
 <p class="para">Two things of the language are new in the generator.
       <code class="literal">if</code> has three parts: a test, the expression
       that is the value when the test is true, and the expression that
@@ -203,9 +203,9 @@ Order(placed_on=None, paid=None)</pre>
       from the command line that
       <a class="xref" href="template.html#template-directory">Section 26.14</a> ended with:</p>
 <pre class="programlisting">
-<code># real.sh GENERATOR MODEL: generate into the directory itself, not beside it
-dazzle -t sgml -V '(define generated-extension "")' \
-  -d $1/generate.dsl xml.dcl $2</code></pre>
+<code class="language-sh"><span class="c"># real.sh GENERATOR MODEL: generate into the directory itself, not beside it</span>
+dazzle -t sgml -V <span class="s">'(define generated-extension "")'</span> \
+  -d <span class="e">$1</span>/generate.dsl xml.dcl <span class="e">$2</span></code></pre>
 <pre class="screen">
 $ <kbd class="userinput">sh real.sh g1 m2.xml &#38;&#38; sh try.sh g1 m2.xml</kbd>
 No difference.</pre>
@@ -227,28 +227,28 @@ No difference.</pre>
       reference, until it runs. The order gets a field whose type is
       another record, <code class="filename">Order.py</code>:</p>
 <pre class="programlisting">
-<code># A record of shop. Do not edit.
-from dataclasses import dataclass
-from Customer import Customer
+<code class="language-python"><span class="c"># A record of shop. Do not edit.</span>
+<span class="k">from</span> dataclasses <span class="k">import</span> dataclass
+<span class="k">from</span> Customer <span class="k">import</span> Customer
 
 
 @dataclass
-class Order:
-    customer: Customer = None
-    placed_on: str = None
-    paid: bool = None</code></pre>
+<span class="k">class</span> Order:
+    customer: Customer = <span class="n">None</span>
+    placed_on: str = <span class="n">None</span>
+    paid: bool = <span class="n">None</span></code></pre>
 <p class="para">and the customer a list of its orders,
       <code class="filename">Customer.py</code>:</p>
 <pre class="programlisting">
-<code># A record of shop. Do not edit.
-from dataclasses import dataclass, field
+<code class="language-python"><span class="c"># A record of shop. Do not edit.</span>
+<span class="k">from</span> dataclasses <span class="k">import</span> dataclass, field
 
 
 @dataclass
-class Customer:
-    full_name: str = None
-    email: str = None
-    orders: list["Order"] = field(default_factory=list)</code></pre>
+<span class="k">class</span> Customer:
+    full_name: str = <span class="n">None</span>
+    email: str = <span class="n">None</span>
+    orders: list[<span class="s">"Order"</span>] = field(default_factory=list)</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">cp hand/Order.py hand/Customer.py shop/ &#38;&#38; cd shop &#38;&#38; sh show.sh</kbd>
 The generated code of shop runs.
@@ -285,15 +285,15 @@ Order(customer=None, placed_on=None, paid=None)</pre>
       have none, and the record gets an identifier, required
       (<code class="filename">m3.xml</code>):</p>
 <pre class="programlisting">
-<code class="language-xml">  &#60;!ELEMENT record (field+)&#62;
-  &#60;!ATTLIST record
-            id   ID    #REQUIRED
-            name CDATA #REQUIRED&#62;
-  &#60;!ELEMENT field  EMPTY&#62;
-  &#60;!ATTLIST field
-            name CDATA #REQUIRED
-            type (str|int|bool|date|ref) "str"
-            of   IDREF #IMPLIED&#62;</code></pre>
+<code class="language-xml">  <span class="d">&#60;!ELEMENT</span> record (field+)&#62;
+  <span class="d">&#60;!ATTLIST</span> record
+            id   ID    <span class="k">#REQUIRED</span>
+            name CDATA <span class="k">#REQUIRED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> field  EMPTY&#62;
+  <span class="d">&#60;!ATTLIST</span> field
+            name CDATA <span class="k">#REQUIRED</span>
+            type (str|int|bool|date|ref) <span class="s">"str"</span>
+            of   IDREF <span class="k">#IMPLIED</span>&#62;</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d nothing.dsl xml.dcl m3.xml; echo "status $?"</kbd>
 dazzle:m3.xml:17:25:E: required attribute "id" not specified
@@ -321,48 +321,48 @@ status 1</pre>
       one it need not have. The whole metamodel, in
       <code class="filename">m4.xml</code>:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;!DOCTYPE schema [
-  &#60;!ELEMENT schema (record+)&#62;
-  &#60;!ATTLIST schema
-            name CDATA #REQUIRED&#62;
-  &#60;!ELEMENT record (field+, list*)&#62;
-  &#60;!ATTLIST record
-            id   ID    #REQUIRED
-            name CDATA #REQUIRED&#62;
-  &#60;!ELEMENT field  EMPTY&#62;
-  &#60;!ATTLIST field
-            id   ID    #IMPLIED
-            name CDATA #REQUIRED
-            type (str|int|bool|date|ref) "str"
-            of   IDREF #IMPLIED&#62;
-  &#60;!ELEMENT list   EMPTY&#62;
-  &#60;!ATTLIST list
-            name CDATA #REQUIRED
-            of   IDREF #REQUIRED&#62;
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> schema [
+  <span class="d">&#60;!ELEMENT</span> schema (record+)&#62;
+  <span class="d">&#60;!ATTLIST</span> schema
+            name CDATA <span class="k">#REQUIRED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> record (field+, list*)&#62;
+  <span class="d">&#60;!ATTLIST</span> record
+            id   ID    <span class="k">#REQUIRED</span>
+            name CDATA <span class="k">#REQUIRED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> field  EMPTY&#62;
+  <span class="d">&#60;!ATTLIST</span> field
+            id   ID    <span class="k">#IMPLIED</span>
+            name CDATA <span class="k">#REQUIRED</span>
+            type (str|int|bool|date|ref) <span class="s">"str"</span>
+            of   IDREF <span class="k">#IMPLIED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> list   EMPTY&#62;
+  <span class="d">&#60;!ATTLIST</span> list
+            name CDATA <span class="k">#REQUIRED</span>
+            of   IDREF <span class="k">#REQUIRED</span>&#62;
 ]&#62;</code></pre>
 <p class="para">The content of a record has changed: its fields, then its
       lists, of which there may be none. And the model:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;schema name="shop"&#62;
-  &#60;record id="customer" name="Customer"&#62;
-    &#60;field name="full_name"/&#62;
-    &#60;field name="email"/&#62;
-    &#60;list name="orders" of="order.customer"/&#62;
-  &#60;/record&#62;
-  &#60;record id="article" name="Article"&#62;
-    &#60;field name="title"/&#62;
-    &#60;field name="price_cents" type="int"/&#62;
-  &#60;/record&#62;
-  &#60;record id="order" name="Order"&#62;
-    &#60;field id="order.customer" name="customer" type="ref"
-           of="customer"/&#62;
-    &#60;field name="placed_on" type="date"/&#62;
-    &#60;field name="paid" type="bool"/&#62;
-  &#60;/record&#62;
-&#60;/schema&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">schema</span> <span class="a">name</span>=<span class="s">"shop"</span>&#62;
+  &#60;<span class="t">record</span> <span class="a">id</span>=<span class="s">"customer"</span> <span class="a">name</span>=<span class="s">"Customer"</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"full_name"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"email"</span>/&#62;
+    &#60;<span class="t">list</span> <span class="a">name</span>=<span class="s">"orders"</span> <span class="a">of</span>=<span class="s">"order.customer"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;
+  &#60;<span class="t">record</span> <span class="a">id</span>=<span class="s">"article"</span> <span class="a">name</span>=<span class="s">"Article"</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"title"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"price_cents"</span> <span class="a">type</span>=<span class="s">"int"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;
+  &#60;<span class="t">record</span> <span class="a">id</span>=<span class="s">"order"</span> <span class="a">name</span>=<span class="s">"Order"</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">id</span>=<span class="s">"order.customer"</span> <span class="a">name</span>=<span class="s">"customer"</span> <span class="a">type</span>=<span class="s">"ref"</span>
+           <span class="a">of</span>=<span class="s">"customer"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"placed_on"</span> <span class="a">type</span>=<span class="s">"date"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"paid"</span> <span class="a">type</span>=<span class="s">"bool"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;
+&#60;/<span class="t">schema</span>&#62;</code></pre>
 <p class="para">A reference that leads nowhere is the parser's to find, like
       a type that does not exist. In
-      <code class="filename">m4-wrong.xml</code> the order is placed by a
+      <code class="filename">m4<span class="nb">-w</span>rong.xml</code> the order is placed by a
       <code class="literal">costumer</code>:</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d nothing.dsl xml.dcl m4-wrong.xml; echo "status $?"</kbd>
@@ -380,16 +380,16 @@ Only in shop: Customer.py
 Files shop/Order.py and shop.generated/Order.py differ</pre>
 <p class="para">The message names line 18 of
       <code class="filename">utilities.dsl</code>, the comparison in
-      <code class="literal">type-of</code>, and says that its first argument was
+      <code class="literal">type<span class="nb">-o</span>f</code>, and says that its first argument was
       <code class="literal">#f</code> and no string.
-      <code class="literal">attribute-string</code> gives
+      <code class="literal">attribute-<wbr>string</code> gives
       <code class="literal">#f</code> for an attribute a node does not have.
       Every field has a type since the metamodel gives it one; a list
-      has none. So <code class="literal">type-of</code> was called for a list,
+      has none. So <code class="literal">type<span class="nb">-o</span>f</code> was called for a list,
       and the only caller is the loop over the fields of a record,
       which is this:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (apply-to-fields proc)
+<code class="language-dsssl">(<span class="k">define</span> (apply-to-fields proc)
   (apply
     string-append
     (map
@@ -402,18 +402,18 @@ Files shop/Order.py and shop.generated/Order.py differ</pre>
       written at all, because the string that was to be its content
       could not be computed.</p>
 <p class="para">The helper has to do what its name says.
-      <code class="literal">select-elements</code> takes a node list and a name
+      <code class="literal">select-<wbr>elements</code> takes a node list and a name
       and gives the nodes of the list that are elements of that name
       (<a class="xref" href="tree.html#tree-nodes">Section 7.2</a>). In
-      <code class="filename">g2/utilities.dsl</code>:</p>
+      <code class="filename">g2<span class="nb">/u</span>tilities.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (apply-to-fields proc)
+<code class="language-dsssl">(<span class="k">define</span> (apply-to-fields proc)
   (apply
     string-append
     (map
       proc
       (node-list-&#62;list
-        (select-elements (children (current-node)) "field")))))</code></pre>
+        (select-elements (children (current-node)) <span class="s">"field"</span>)))))</code></pre>
 </section>
 <section id="extending-swallowed" class="section">
 <h2 class="title"><span class="label">27.8. </span>A filter that swallows</h2>
@@ -439,7 +439,7 @@ Files shop/index.html and shop.generated/index.html differ
       (<a class="xref" href="template.html#template-quotes">Section 26.10</a>).
       <code class="filename">check.dsl</code> and
       <code class="filename">page.dsl</code> used
-      <code class="literal">apply-to-fields</code> to go over the records of the
+      <code class="literal">apply-<wbr>to-<wbr>fields</code> to go over the records of the
       schema, which worked as long as it went over all children, and
       now it looks for fields among the children of the schema and
       finds none.</p>
@@ -459,15 +459,15 @@ list/record.dsl:13:8
 list/page.dsl:14:8</pre>
 <p class="para">Four uses, three of them in modules that have no fields.
       They get a helper with the right name, a copy of the first with
-      another word in it (<code class="filename">g3/utilities.dsl</code>):</p>
+      another word in it (<code class="filename">g3<span class="nb">/u</span>tilities.dsl</code>):</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (apply-to-records proc)
+<code class="language-dsssl">(<span class="k">define</span> (apply-to-records proc)
   (apply
     string-append
     (map
       proc
       (node-list-&#62;list
-        (select-elements (children (current-node)) "record")))))</code></pre>
+        (select-elements (children (current-node)) <span class="s">"record"</span>)))))</code></pre>
 <p class="para">and <code class="filename">check.dsl</code> and
       <code class="filename">page.dsl</code> call it.</p>
 <pre class="screen">
@@ -489,17 +489,17 @@ Files shop/Order.py and shop.generated/Order.py differ
 <h2 class="title"><span class="label">27.9. </span>The type of a reference</h2>
 <p class="para">The type of the field came out as <code class="literal">ref</code>,
       the word of the model, and should be the name of the record the
-      field refers to. <code class="literal">type-of</code> gets a third case,
+      field refers to. <code class="literal">type<span class="nb">-o</span>f</code> gets a third case,
       and it is tidied first, since it asks for the attribute at two
       places already. <code class="literal">let</code> gives a value a name for
       the expressions inside it
       (<a class="xref" href="definitions.html#definitions-let">Section 3.5</a>).
-      <code class="filename">g4/utilities.dsl</code>:</p>
+      <code class="filename">g4<span class="nb">/u</span>tilities.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (type-of node)
-  (let ((type (attribute-string "type" node)))
-    (if (string=? type "date")
-        "str"
+<code class="language-dsssl">(<span class="k">define</span> (type-of node)
+  (<span class="k">let</span> ((type (attribute-string <span class="s">"type"</span> node)))
+    (<span class="k">if</span> (string=? type <span class="s">"date"</span>)
+        <span class="s">"str"</span>
         type)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">sh try.sh g4 m4.xml</kbd>
@@ -511,21 +511,21 @@ Files shop/Order.py and shop.generated/Order.py differ</pre>
       would be hard to read at four. <code class="literal">case</code> compares
       one value with constants, clause by clause, and its last clause
       is for everything else (<a class="xref" href="decisions.html#decisions-cond">Section 4.3</a>).
-      <code class="filename">g5/utilities.dsl</code>:</p>
+      <code class="filename">g5<span class="nb">/u</span>tilities.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (name-of-link node)
+<code class="language-dsssl">(<span class="k">define</span> (name-of-link node)
   (name-of
     (element-with-id
-      (attribute-string "of" node))))
+      (attribute-string <span class="s">"of"</span> node))))
 
-(define (type-of node)
-  (let ((type (attribute-string "type" node)))
-    (case type
-      (("date") "str")
-      (("ref") (name-of-link node))
-      (else type))))</code></pre>
+(<span class="k">define</span> (type-of node)
+  (<span class="k">let</span> ((type (attribute-string <span class="s">"type"</span> node)))
+    (<span class="k">case</span> type
+      ((<span class="s">"date"</span>) <span class="s">"str"</span>)
+      ((<span class="s">"ref"</span>) (name-of-link node))
+      (<span class="k">else</span> type))))</code></pre>
 <p class="para">The helper above it goes from a reference to what is
-      referred to: <code class="literal">element-with-id</code> gives the element
+      referred to: <code class="literal">element-<wbr>with<span class="nb">-i</span>d</code> gives the element
       of the document that has the identifier
       (<a class="xref" href="tree.html#tree-search">Section 7.4</a>), and the name of that record is
       the type that was wanted. The forms came in the order in which
@@ -546,61 +546,61 @@ Files shop/Order.py and shop.generated/Order.py differ
       That would be a third helper of six lines that differs from the
       other two in one of them. Two copies were tolerable. Before the
       third, what they share is taken out
-      (<code class="filename">g6/utilities.dsl</code>):</p>
+      (<code class="filename">g6<span class="nb">/u</span>tilities.dsl</code>):</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (apply-to nodelist proc)
+<code class="language-dsssl">(<span class="k">define</span> (apply-to nodelist proc)
   (apply
     string-append
     (map
       proc
       (node-list-&#62;list nodelist))))
 
-(define (apply-to-fields proc)
+(<span class="k">define</span> (apply-to-fields proc)
   (apply-to
-    (select-elements (children (current-node)) "field")
+    (select-elements (children (current-node)) <span class="s">"field"</span>)
     proc))
 
-(define (apply-to-records proc)
+(<span class="k">define</span> (apply-to-records proc)
   (apply-to
-    (select-elements (children (current-node)) "record")
+    (select-elements (children (current-node)) <span class="s">"record"</span>)
     proc))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">sh try.sh g6 m4.xml</kbd>
 Files shop/Customer.py and shop.generated/Customer.py differ
 Files shop/Order.py and shop.generated/Order.py differ</pre>
-<p class="para">Nothing changed. <code class="literal">apply-to</code> is the
+<p class="para">Nothing changed. <code class="literal">apply<span class="nb">-t</span>o</code> is the
       machinery, once: a node list and a procedure, and the strings
       the procedure makes of the nodes, joined. Each of the others
       says which nodes and nothing more, and the new one is as short
-      (<code class="filename">g7/utilities.dsl</code>):</p>
+      (<code class="filename">g7<span class="nb">/u</span>tilities.dsl</code>):</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (ref-field? node)
-  (string=? "ref" (attribute-string "type" node)))
+<code class="language-dsssl">(<span class="k">define</span> (ref-field? node)
+  (string=? <span class="s">"ref"</span> (attribute-string <span class="s">"type"</span> node)))
 
-(define (apply-to-ref-fields proc)
+(<span class="k">define</span> (apply-to-ref-fields proc)
   (apply-to
     (node-list-filter
       ref-field?
-      (select-elements (children (current-node)) "field"))
+      (select-elements (children (current-node)) <span class="s">"field"</span>))
     proc))</code></pre>
-<p class="para"><code class="literal">node-list-filter</code> takes a procedure and a
+<p class="para"><code class="literal">node<span class="nb">-l</span>ist-<wbr>filter</code> takes a procedure and a
       node list and keeps the nodes for which the procedure gives a
       true value (<a class="xref" href="tree.html#tree-through">Section 7.6</a>); it is for what
-      <code class="literal">select-elements</code> cannot say, a choice by
+      <code class="literal">select-<wbr>elements</code> cannot say, a choice by
       something other than the name. With it the template of a record
       gets its second loop, where the lines stand in the file
-      (<code class="filename">g7/record.dsl</code>):</p>
+      (<code class="filename">g7<span class="nb">/r</span>ecord.dsl</code>):</p>
 <pre class="programlisting">
 <code class="language-dsssl">    (string-append
-"# A record of "(name-of (parent (current-node)))". Do not edit.
+<span class="s">"# A record of "</span>(name-of (parent (current-node)))<span class="s">". Do not edit.
 from dataclasses import dataclass
-"     (apply-to-ref-fields (lambda (node) (string-append
-"from "(name-of-link node)" import "(name-of-link node)"
-"     )))
-"
+"</span>     (apply-to-ref-fields (<span class="k">lambda</span> (node) (string-append
+<span class="s">"from "</span>(name-of-link node)<span class="s">" import "</span>(name-of-link node)<span class="s">"
+"</span>     )))
+<span class="s">"
 
 @dataclass
-class "(name-of (current-node))":</code></pre>
+class "</span>(name-of (current-node))<span class="s">":</span></code></pre>
 <pre class="screen">
 $ <kbd class="userinput">sh try.sh g7 m4.xml</kbd>
 Files shop/Customer.py and shop.generated/Customer.py differ</pre>
@@ -612,18 +612,18 @@ Files shop/Customer.py and shop.generated/Customer.py differ</pre>
 <h2 class="title"><span class="label">27.11. </span>The lists</h2>
 <p class="para">The customer lacks two things. The line for its list is
       another loop, with a helper
-      <code class="literal">apply-to-lists</code> that is three lines now. In
+      <code class="literal">apply-<wbr>to-<wbr>lists</code> that is three lines now. In
       the template it begins as a copy of the line written by hand,
       with the name of the list from the model, a backslash before
       each quotation mark, and <code class="literal">Order</code> still fixed
-      (<code class="filename">g8/record.dsl</code>):</p>
+      (<code class="filename">g8<span class="nb">/r</span>ecord.dsl</code>):</p>
 <pre class="programlisting">
-<code class="language-dsssl">"     (apply-to-fields (lambda (node) (string-append
-"    "(name-of node)": "(type-of node)" = None
-"     )))
+<code class="language-dsssl"><span class="s">"     (apply-to-fields (lambda (node) (string-append
+"</span>    <span class="s">"(name-of node)"</span>: <span class="s">"(type-of node)"</span> = None
+<span class="s">"     )))
       (apply-to-lists (lambda (node) (string-append
-"    "(name-of node)": list[\"Order\"] = field(default_factory=list)
-"     )))</code></pre>
+"</span>    <span class="s">"(name-of node)"</span>: list[\<span class="s">"Order\"] = field(default_factory=list)
+"</span>     )))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">sh try.sh g8 m4.xml; diff shop/Customer.py shop.generated/Customer.py</kbd>
 Files shop/Customer.py and shop.generated/Customer.py differ
@@ -635,34 +635,34 @@ Files shop/Customer.py and shop.generated/Customer.py differ
       that imports from the library. Two cuts finish the template.
       <code class="filename">record.dsl</code> beside the model:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (record-file)
+<code class="language-dsssl">(<span class="k">define</span> (record-file)
   (create-file
     (string-append
       (name-of (current-node))
-      ".py")
+      <span class="s">".py"</span>)
     (string-append
-"# A record of "(name-of (parent (current-node)))". Do not edit.
-from dataclasses import dataclass"
-      (if (has-lists? (current-node)) ", field" "")
-"
-"     (apply-to-ref-fields (lambda (node) (string-append
-"from "(name-of-link node)" import "(name-of-link node)"
-"     )))
-"
+<span class="s">"# A record of "</span>(name-of (parent (current-node)))<span class="s">". Do not edit.
+from dataclasses import dataclass"</span>
+      (<span class="k">if</span> (has-lists? (current-node)) <span class="s">", field"</span> <span class="s">""</span>)
+<span class="s">"
+"</span>     (apply-to-ref-fields (<span class="k">lambda</span> (node) (string-append
+<span class="s">"from "</span>(name-of-link node)<span class="s">" import "</span>(name-of-link node)<span class="s">"
+"</span>     )))
+<span class="s">"
 
 @dataclass
-class "(name-of (current-node))":
-"     (apply-to-fields (lambda (node) (string-append
-"    "(name-of node)": "(type-of node)" = None
-"     )))
-      (apply-to-lists (lambda (node)
-        (let ((record (parent
+class "</span>(name-of (current-node))<span class="s">":
+"</span>     (apply-to-fields (<span class="k">lambda</span> (node) (string-append
+<span class="s">"    "</span>(name-of node)<span class="s">": "</span>(type-of node)<span class="s">" = None
+"</span>     )))
+      (apply-to-lists (<span class="k">lambda</span> (node)
+        (<span class="k">let</span> ((record (parent
                         (element-with-id
-                          (attribute-string "of" node)))))
+                          (attribute-string <span class="s">"of"</span> node)))))
           (string-append
-"    "(name-of node)": list[\""(name-of record)"\"]"
-" = field(default_factory=list)
-"     ))))
+<span class="s">"    "</span>(name-of node)<span class="s">": list[\""</span>(name-of record)<span class="s">"\"]"</span>
+<span class="s">" = field(default_factory=list)
+"</span>     ))))
 )))</code></pre>
 <p class="para"><span id="extending-lists-indexterm-1" class="indexterm"></span>The first cut is in the second line of the template. The
       word <code class="literal">field</code> is to stand there for a record
@@ -672,12 +672,12 @@ class "(name-of (current-node))":
       with the piece as one value and the empty string as the other.
       The test is a helper in <code class="filename">utilities.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (has-lists? node)
-  (not (node-list-empty? (select-elements (children node) "list"))))</code></pre>
+<code class="language-dsssl">(<span class="k">define</span> (has-lists? node)
+  (not (node-list-empty? (select-elements (children node) <span class="s">"list"</span>))))</code></pre>
 <p class="para">The second cut replaces <code class="literal">Order</code>. The list
       refers to a field, and what is wanted is the name of the record
       that field is in: from the reference to the element with
-      <code class="literal">element-with-id</code>, from the field to its record
+      <code class="literal">element-<wbr>with<span class="nb">-i</span>d</code>, from the field to its record
       with <code class="literal">parent</code>. The record is given a name with
       <code class="literal">let</code>, so that the template line reads as what
       it writes. That line had grown longer than a line of the
@@ -706,60 +706,60 @@ No difference.</pre>
       <code class="filename">utilities.dsl</code>, without the declarations of
       the three classes at its top:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (create-file filename content)
-  (make entity
-    system-id: filename
-    (make formatting-instruction
-      data: content)))
+<code class="language-dsssl">(<span class="k">define</span> (create-file filename content)
+  (<span class="k">make</span> entity
+    <span class="a">system-id:</span> filename
+    (<span class="k">make</span> formatting-instruction
+      <span class="a">data:</span> content)))
 
-(define (name-of node)
-  (attribute-string "name" node))
+(<span class="k">define</span> (name-of node)
+  (attribute-string <span class="s">"name"</span> node))
 
-(define (name-of-link node)
+(<span class="k">define</span> (name-of-link node)
   (name-of
     (element-with-id
-      (attribute-string "of" node))))
+      (attribute-string <span class="s">"of"</span> node))))
 
-(define (type-of node)
-  (let ((type (attribute-string "type" node)))
-    (case type
-      (("date") "str")
-      (("ref") (name-of-link node))
-      (else type))))
+(<span class="k">define</span> (type-of node)
+  (<span class="k">let</span> ((type (attribute-string <span class="s">"type"</span> node)))
+    (<span class="k">case</span> type
+      ((<span class="s">"date"</span>) <span class="s">"str"</span>)
+      ((<span class="s">"ref"</span>) (name-of-link node))
+      (<span class="k">else</span> type))))
 
-(define (apply-to nodelist proc)
+(<span class="k">define</span> (apply-to nodelist proc)
   (apply
     string-append
     (map
       proc
       (node-list-&#62;list nodelist))))
 
-(define (apply-to-fields proc)
+(<span class="k">define</span> (apply-to-fields proc)
   (apply-to
-    (select-elements (children (current-node)) "field")
+    (select-elements (children (current-node)) <span class="s">"field"</span>)
     proc))
 
-(define (apply-to-records proc)
+(<span class="k">define</span> (apply-to-records proc)
   (apply-to
-    (select-elements (children (current-node)) "record")
+    (select-elements (children (current-node)) <span class="s">"record"</span>)
     proc))
 
-(define (apply-to-lists proc)
+(<span class="k">define</span> (apply-to-lists proc)
   (apply-to
-    (select-elements (children (current-node)) "list")
+    (select-elements (children (current-node)) <span class="s">"list"</span>)
     proc))
 
-(define (has-lists? node)
-  (not (node-list-empty? (select-elements (children node) "list"))))
+(<span class="k">define</span> (has-lists? node)
+  (not (node-list-empty? (select-elements (children node) <span class="s">"list"</span>))))
 
-(define (ref-field? node)
-  (string=? "ref" (attribute-string "type" node)))
+(<span class="k">define</span> (ref-field? node)
+  (string=? <span class="s">"ref"</span> (attribute-string <span class="s">"type"</span> node)))
 
-(define (apply-to-ref-fields proc)
+(<span class="k">define</span> (apply-to-ref-fields proc)
   (apply-to
     (node-list-filter
       ref-field?
-      (select-elements (children (current-node)) "field"))
+      (select-elements (children (current-node)) <span class="s">"field"</span>))
     proc))</code></pre>
 <p class="para">Some fifty lines, and each of them was written because a run or
       a comparison asked for it. Read as a list, they are also what
@@ -803,7 +803,7 @@ No difference.</pre>
       tutorial passed quickly, and what a generator needs when it is
       no longer small.
       <a class="xref" href="transform-backend.html">Chapter 28, “The Transformation Backend”</a> is the reference of the
-      backend that <code class="literal">create-file</code> hides.
+      backend that <code class="literal">create<span class="nb">-f</span>ile</code> hides.
       <a class="xref" href="files.html">Chapter 29, “Writing Files”</a> is about trees of directories, files
       that are no longer generated, and generated code beside code
       written by hand. <a class="xref" href="models.html">Chapter 30, “Models in XML”</a> designs the
@@ -829,7 +829,7 @@ No difference.</pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="template.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 26. From a Template to a Generator</span></a><a rel="next" class="next" href="transform-backend.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 28. The Transformation Backend</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="template.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 26. From a Template to a Generator</span></a><a rel="next" class="next" href="transform-backend.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 28. The Transformation Backend</span></a></nav>
 </footer>
 </body>
 </html>

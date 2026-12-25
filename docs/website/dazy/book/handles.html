@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-setup.html">Part III. Setting Up a Document Type</a></li><li><span aria-current="page">Chapter 20. Handles</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="hints.html" title="Chapter 19. Hints: Tips, Roles and Icons"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-setup.html" title="Part III. Setting Up a Document Type"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="stylesheet.html" title="Chapter 21. What a Stylesheet Must Do"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="hints.html" title="Chapter 19. Hints: Tips, Roles and Icons"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-setup.html" title="Part III. Setting Up a Document Type"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="stylesheet.html" title="Chapter 21. What a Stylesheet Must Do"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="handles" class="chapter">
@@ -56,13 +56,13 @@
       <code class="filename">dazy.json</code> needs only what its hints do not
       say:</p>
 <pre class="programlisting">
-<code>{
-  "bar": "elements",
-  "enter": { "subject": "p" },
-  "references": { "element": "see", "attribute": "to" },
-  "atomic": ["see"],
-  "locked": ["subject"],
-  "spelling": { "language": ["xml:lang"], "skip": ["code", "pre"], "ignore": ["capitals"] }
+<code class="language-json">{
+  <span class="s">"bar"</span>: <span class="s">"elements"</span>,
+  <span class="s">"enter"</span>: { <span class="s">"subject"</span>: <span class="s">"p"</span> },
+  <span class="s">"references"</span>: { <span class="s">"element"</span>: <span class="s">"see"</span>, <span class="s">"attribute"</span>: <span class="s">"to"</span> },
+  <span class="s">"atomic"</span>: [<span class="s">"see"</span>],
+  <span class="s">"locked"</span>: [<span class="s">"subject"</span>],
+  <span class="s">"spelling"</span>: { <span class="s">"language"</span>: [<span class="s">"xml:lang"</span>], <span class="s">"skip"</span>: [<span class="s">"code"</span>, <span class="s">"pre"</span>], <span class="s">"ignore"</span>: [<span class="s">"capitals"</span>] }
 }</code></pre>
 <p class="para"><span id="handles-file-indexterm-3" class="indexterm"></span>The application lays the handles made of the hints
       <em class="emphasis">under</em> this file. Five entries are combined name
@@ -78,13 +78,13 @@
 <ul>
 <li class="listitem"><p class="para"><kbd class="keycap">Enter</kbd> in the subject begins the first
           paragraph: behind <span class="quote">“Moving the”</span> it makes
-          <code class="literal">&#60;subject&#62;Moving the&#60;/subject&#62;&#60;p&#62; archive&#60;/p&#62;</code>.</p>
+          <code class="literal">&#60;subject&#62;Moving the&#60;<span class="nb">/s</span>ubject&#62;&#60;p&#62; archive&#60;<span class="nb">/p</span>&#62;</code>.</p>
 </li>
 <li class="listitem"><p class="para">The bar has a list of the IDs of the document,
           <samp class="computeroutput">before (section)</samp> and
           <samp class="computeroutput">after (section)</samp>. Choosing the
           second behind <span class="quote">“once.”</span> brings in
-          <code class="literal">&#60;see to="after"/&#62;</code>.</p>
+          <code class="literal">&#60;see to="after"<span class="nb">/&#62;</span></code>.</p>
 </li>
 <li class="listitem"><p class="para">Typing into the subject is refused: <span class="quote">“this is not to
           be changed”</span>.</p>
@@ -131,7 +131,7 @@
             <kbd class="userinput">$ </kbd> typed behind
             <span class="quote">“ready”</span> leave
             <code class="literal">&#60;pre&#62;$ archive open</code>,
-            <code class="literal">ready</code>, <code class="literal">$ &#60;/pre&#62;</code>
+            <code class="literal">ready</code>, <code class="literal">$ &#60;<span class="nb">/p</span>re&#62;</code>
             on three lines.</p>
 </dd>
 </div>
@@ -177,9 +177,9 @@
             also what the clipboard carries in and out.</p>
 <p class="para"><span id="handles-marks-indexterm-3" class="indexterm"></span>A mark may be told by a value of an attribute:</p>
 <pre class="programlisting">
-<code>"marks": {
-  "italic": "em",
-  "bold": { "element": "em", "attribute": "kind", "values": ["strong"] }
+<code class="language-json"><span class="s">"marks"</span>: {
+  <span class="s">"italic"</span>: <span class="s">"em"</span>,
+  <span class="s">"bold"</span>: { <span class="s">"element"</span>: <span class="s">"em"</span>, <span class="s">"attribute"</span>: <span class="s">"kind"</span>, <span class="s">"values"</span>: [<span class="s">"strong"</span>] }
 }</code></pre>
 <p class="para">The first value is the one written; all of them are
             recognised. The mark that is the element alone is then the
@@ -204,13 +204,13 @@
             colour. Each is an element and the attributes that are its
             value.</p>
 <pre class="programlisting">
-<code>"values": {
-  "size": { "element": "span", "attributes": ["size"] },
-  "colour": { "element": "span", "attributes": ["red", "green", "blue"] }
+<code class="language-json"><span class="s">"values"</span>: {
+  <span class="s">"size"</span>: { <span class="s">"element"</span>: <span class="s">"span"</span>, <span class="s">"attributes"</span>: [<span class="s">"size"</span>] },
+  <span class="s">"colour"</span>: { <span class="s">"element"</span>: <span class="s">"span"</span>, <span class="s">"attributes"</span>: [<span class="s">"red"</span>, <span class="s">"green"</span>, <span class="s">"blue"</span>] }
 }</code></pre>
 <p class="para">The size 14 over the word <span class="quote">“two”</span> of
-            <code class="literal">&#60;p&#62;one two three&#60;/p&#62;</code> makes
-            <code class="literal">&#60;span size="14"&#62;two&#60;/span&#62;</code>; the
+            <code class="literal">&#60;p&#62;one two three&#60;<span class="nb">/p</span>&#62;</code> makes
+            <code class="literal">&#60;span size="14"&#62;two&#60;<span class="nb">/s</span>pan&#62;</code>; the
             colour 1, 0, 0 over the same word adds its three attributes
             to the same element; the size taken away leaves the element
             with the colour, and the colour taken away too, the element
@@ -225,9 +225,9 @@
             button for every value; with <code class="literal">steps</code> it has
             two, further in and further out.</p>
 <pre class="programlisting">
-<code>"attributes": {
-  "align": { "attribute": "align", "values": ["left", "center", "right"] },
-  "indent": { "attribute": "indent", "steps": ["1", "2", "3"] }
+<code class="language-json"><span class="s">"attributes"</span>: {
+  <span class="s">"align"</span>: { <span class="s">"attribute"</span>: <span class="s">"align"</span>, <span class="s">"values"</span>: [<span class="s">"left"</span>, <span class="s">"center"</span>, <span class="s">"right"</span>] },
+  <span class="s">"indent"</span>: { <span class="s">"attribute"</span>: <span class="s">"indent"</span>, <span class="s">"steps"</span>: [<span class="s">"1"</span>, <span class="s">"2"</span>, <span class="s">"3"</span>] }
 }</code></pre>
 <p class="para">The attribute is set on every paragraph the selection
             touches. A step back from the first value takes the attribute
@@ -250,19 +250,19 @@
             <code class="literal">bullets</code> and <code class="literal">numbers</code>
             (the names the clipboard knows) or any other.</p>
 <pre class="programlisting">
-<code>"lists": {
-  "bullets": { "list": "ul", "item": "li" },
-  "numbers": { "list": "ol", "item": "li" }
+<code class="language-json"><span class="s">"lists"</span>: {
+  <span class="s">"bullets"</span>: { <span class="s">"list"</span>: <span class="s">"ul"</span>, <span class="s">"item"</span>: <span class="s">"li"</span> },
+  <span class="s">"numbers"</span>: { <span class="s">"list"</span>: <span class="s">"ol"</span>, <span class="s">"item"</span>: <span class="s">"li"</span> }
 }</code></pre>
 <p class="para">Here an item <em class="emphasis">is</em> a paragraph with
-            another name: the paragraph <code class="literal">&#60;p&#62;…&#60;/p&#62;</code>
-            becomes <code class="literal">&#60;ul&#62;&#60;li&#62;…&#60;/li&#62;&#60;/ul&#62;</code>.
+            another name: the paragraph <code class="literal">&#60;p&#62;…&#60;<span class="nb">/p</span>&#62;</code>
+            becomes <code class="literal">&#60;ul&#62;&#60;li&#62;…&#60;<span class="nb">/l</span>i&#62;&#60;<span class="nb">/u</span>l&#62;</code>.
             Where an item <em class="emphasis">holds</em> paragraphs, say
             so:</p>
 <pre class="programlisting">
-<code>"lists": {
-  "bullets": { "list": "ul", "item": "item", "holds": true },
-  "numbers": { "list": "ol", "item": "item", "holds": true }
+<code class="language-json"><span class="s">"lists"</span>: {
+  <span class="s">"bullets"</span>: { <span class="s">"list"</span>: <span class="s">"ul"</span>, <span class="s">"item"</span>: <span class="s">"item"</span>, <span class="s">"holds"</span>: <span class="n">true</span> },
+  <span class="s">"numbers"</span>: { <span class="s">"list"</span>: <span class="s">"ol"</span>, <span class="s">"item"</span>: <span class="s">"item"</span>, <span class="s">"holds"</span>: <span class="n">true</span> }
 }</code></pre>
 <p class="para">Then the paragraph keeps its name and the item comes
             around it, and <kbd class="keycap">Tab</kbd> and
@@ -277,8 +277,8 @@
             sections that stand in sections of their own name; both
             kinds as two lists.</p>
 <pre class="programlisting">
-<code>"sections": { "title": "title", "levels": ["section"] }
-"sections": { "title": "title", "levels": [["sect1", "sect2", "sect3", "sect4", "sect5"], ["section"]] }</code></pre>
+<code class="language-json"><span class="s">"sections"</span>: { <span class="s">"title"</span>: <span class="s">"title"</span>, <span class="s">"levels"</span>: [<span class="s">"section"</span>] }
+<span class="s">"sections"</span>: { <span class="s">"title"</span>: <span class="s">"title"</span>, <span class="s">"levels"</span>: [[<span class="s">"sect1"</span>, <span class="s">"sect2"</span>, <span class="s">"sect3"</span>, <span class="s">"sect4"</span>, <span class="s">"sect5"</span>], [<span class="s">"section"</span>]] }</code></pre>
 <p class="para">The section command makes the paragraph of the caret the
             heading of a new section on the level of the section the caret
             is in: that one ends before the paragraph, and what followed
@@ -300,8 +300,8 @@
 <dd class="listitem"><p class="para">A list of terms: the list, its entry, the term, and the
             element that holds what is said of the term.</p>
 <pre class="programlisting">
-<code>"entries": { "list": "variablelist", "entry": "varlistentry", "term": "term", "item": "listitem" }</code></pre>
-<p class="para">The roles <code class="literal">list-terms</code>,
+<code class="language-json"><span class="s">"entries"</span>: { <span class="s">"list"</span>: <span class="s">"variablelist"</span>, <span class="s">"entry"</span>: <span class="s">"varlistentry"</span>, <span class="s">"term"</span>: <span class="s">"term"</span>, <span class="s">"item"</span>: <span class="s">"listitem"</span> }</code></pre>
+<p class="para">The roles <code class="literal">list<span class="nb">-t</span>erms</code>,
             <code class="literal">term</code> and <code class="literal">definition</code>
             make this entry; the editor finds the element around a term
             and its definition itself (<a class="xref" href="hints.html#hints-handbook-terms">Section 19.7.3</a>).</p>
@@ -313,16 +313,16 @@
             and optionally the attribute that switches its
             borders:</p>
 <pre class="programlisting">
-<code>"table": { "table": "table", "row": "row", "cell": "cell",
-           "border": { "attribute": "border", "on": "yes" } }</code></pre>
+<code class="language-json"><span class="s">"table"</span>: { <span class="s">"table"</span>: <span class="s">"table"</span>, <span class="s">"row"</span>: <span class="s">"row"</span>, <span class="s">"cell"</span>: <span class="s">"cell"</span>,
+           <span class="s">"border"</span>: { <span class="s">"attribute"</span>: <span class="s">"border"</span>, <span class="s">"on"</span>: <span class="s">"yes"</span> } }</code></pre>
 <p class="para">A table as CALS has it is the same with more around
             it:</p>
 <pre class="programlisting">
-<code>"table": {
-  "table": "tgroup", "row": "row", "cell": "entry",
-  "around": "informaltable", "body": "tbody",
-  "columns": "cols", "column": "colspec", "column_name": "colname",
-  "paragraphs": true
+<code class="language-json"><span class="s">"table"</span>: {
+  <span class="s">"table"</span>: <span class="s">"tgroup"</span>, <span class="s">"row"</span>: <span class="s">"row"</span>, <span class="s">"cell"</span>: <span class="s">"entry"</span>,
+  <span class="s">"around"</span>: <span class="s">"informaltable"</span>, <span class="s">"body"</span>: <span class="s">"tbody"</span>,
+  <span class="s">"columns"</span>: <span class="s">"cols"</span>, <span class="s">"column"</span>: <span class="s">"colspec"</span>, <span class="s">"column_name"</span>: <span class="s">"colname"</span>,
+  <span class="s">"paragraphs"</span>: <span class="n">true</span>
 }</code></pre>
 <p class="para"><code class="literal">around</code> is the element the table stands
             in, <code class="literal">body</code> the element its rows stand in,
@@ -334,10 +334,10 @@
             makes. A new table of two rows and three columns comes in
             as (on one line in the file)</p>
 <pre class="programlisting">
-<code>&#60;informaltable&#62;&#60;tgroup cols="3"&#62;&#60;tbody&#62;
-&#60;row&#62;&#60;entry/&#62;&#60;entry/&#62;&#60;entry/&#62;&#60;/row&#62;
-&#60;row&#62;&#60;entry/&#62;&#60;entry/&#62;&#60;entry/&#62;&#60;/row&#62;
-&#60;/tbody&#62;&#60;/tgroup&#62;&#60;/informaltable&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">informaltable</span>&#62;&#60;<span class="t">tgroup</span> <span class="a">cols</span>=<span class="s">"3"</span>&#62;&#60;<span class="t">tbody</span>&#62;
+&#60;<span class="t">row</span>&#62;&#60;<span class="t">entry</span>/&#62;&#60;<span class="t">entry</span>/&#62;&#60;<span class="t">entry</span>/&#62;&#60;/<span class="t">row</span>&#62;
+&#60;<span class="t">row</span>&#62;&#60;<span class="t">entry</span>/&#62;&#60;<span class="t">entry</span>/&#62;&#60;<span class="t">entry</span>/&#62;&#60;/<span class="t">row</span>&#62;
+&#60;/<span class="t">tbody</span>&#62;&#60;/<span class="t">tgroup</span>&#62;&#60;/<span class="t">informaltable</span>&#62;</code></pre>
 <p class="para">and a column added counts <code class="literal">cols</code> up to
             4. All of it can be said by hints: the roles of a table and
             its parts, with <code class="code">columns</code> and <code class="code">around</code>
@@ -390,7 +390,7 @@
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="literal">"unless_shown": ["indexterm"]</code><span id="handles-whole-indexterm-8" class="indexterm"></span></dt>
+<dt class="term"><code class="literal">"unless_<wbr>shown": ["indexterm"]</code><span id="handles-whole-indexterm-8" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para"><span id="handles-whole-indexterm-9" class="indexterm"></span>Names among <code class="literal">atomic</code> that are a whole
             only while the pages show nothing of them where they stand.
             A stylesheet may leave an element out there, as an index
@@ -401,7 +401,7 @@
             goes as a whole (<a class="xref" href="parameters.html#parameters-hidden">Section 15.4.1</a>). Text
             set only in a mode, as an index sets its terms, does not
             count as shown where the element stands. A page of your own
-            asks the same with <code class="code">whole_unless_shown(names)</code> of
+            asks the same with <code class="code">whole_<wbr>unless_<wbr>shown(names)</code> of
             the editor; one that does not ask has the rules it was
             given. A hint with the role <code class="literal">meta</code> for an
             element that can stand in a line of text names it here and
@@ -418,10 +418,10 @@
 <section id="handles-spelling" class="section">
 <h2 class="title"><span class="label">20.6. </span>Spelling</h2>
 <pre class="programlisting">
-<code>"spelling": {
-  "language": ["xml:lang"],
-  "skip": ["code", "pre"],
-  "ignore": ["capitals", "mixed"]
+<code class="language-json"><span class="s">"spelling"</span>: {
+  <span class="s">"language"</span>: [<span class="s">"xml:lang"</span>],
+  <span class="s">"skip"</span>: [<span class="s">"code"</span>, <span class="s">"pre"</span>],
+  <span class="s">"ignore"</span>: [<span class="s">"capitals"</span>, <span class="s">"mixed"</span>]
 }</code></pre>
 <div class="variablelist">
 <dl>
@@ -457,7 +457,7 @@
 <section id="handles-screen" class="section">
 <h2 class="title"><span class="label">20.7. </span>For Who Reads the Screen</h2>
 <pre class="programlisting">
-<code>"roles": { "subject": { "heading": 1 }, "title": { "heading": 2 } }</code></pre>
+<code class="language-json"><span class="s">"roles"</span>: { <span class="s">"subject"</span>: { <span class="s">"heading"</span>: <span class="n">1</span> }, <span class="s">"title"</span>: { <span class="s">"heading"</span>: <span class="n">2</span> } }</code></pre>
 <p class="para"><span id="handles-screen-indexterm-1" class="indexterm"></span>What elements are that the pages do not say of themselves. The
       editor writes the text of every page beside its picture for
       programs that read the screen to their user, as paragraphs, lists
@@ -540,7 +540,7 @@
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="hints.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 19. Hints: Tips, Roles and Icons</span></a><a rel="next" class="next" href="stylesheet.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 21. What a Stylesheet Must Do</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="hints.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 19. Hints: Tips, Roles and Icons</span></a><a rel="next" class="next" href="stylesheet.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 21. What a Stylesheet Must Do</span></a></nav>
 </footer>
 </body>
 </html>

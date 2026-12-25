@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><span aria-current="page">Appendix C. The Local Program</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="hints-reference.html" title="Appendix B. The Hints: A Reference"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The dazy Book"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="not-here.html" title="Appendix D. What Is Not Here"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="hints-reference.html" title="Appendix B. The Hints: A Reference"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The dazy Book"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="not-here.html" title="Appendix D. What Is Not Here"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="program" class="appendix">
@@ -81,19 +81,19 @@
 </thead>
 <tbody class="tbody">
 <tr class="row"><td class="entry">macOS on Apple silicon, on Intel</td>
-<td class="entry"><code class="literal">darwin-arm64</code>, <code class="literal">darwin-x86_64</code></td>
+<td class="entry"><code class="literal">darwin-<wbr>arm64</code>, <code class="literal">darwin-<wbr>x86_64</code></td>
 <td class="entry">macOS 13 and newer</td>
 </tr>
 <tr class="row"><td class="entry">Linux on x86-64, on arm64</td>
-<td class="entry"><code class="literal">linux-x86_64</code>, <code class="literal">linux-aarch64</code></td>
+<td class="entry"><code class="literal">linux-<wbr>x86_64</code>, <code class="literal">linux-<wbr>aarch64</code></td>
 <td class="entry">a system with glibc 2.34 or newer: RHEL 9, Debian 12, Ubuntu 22.04 and what came after</td>
 </tr>
 <tr class="row"><td class="entry">Windows on x64</td>
-<td class="entry"><code class="literal">windows-x86_64</code></td>
+<td class="entry"><code class="literal">windows-<wbr>x86_64</code></td>
 <td class="entry">Windows 10 and newer</td>
 </tr>
 <tr class="row"><td class="entry">Windows on arm64</td>
-<td class="entry"><code class="literal">windows-arm64</code></td>
+<td class="entry"><code class="literal">windows-<wbr>arm64</code></td>
 <td class="entry">Windows 11</td>
 </tr>
 </tbody>
@@ -101,7 +101,7 @@
 </div>
 </div>
 <p class="para"><span id="program-install-systems-indexterm-1" class="indexterm"></span>An archive is named
-        <code class="filename">dazy-<var class="replaceable">day</var>-<var class="replaceable">commit</var>-<var class="replaceable">system</var>.tar.gz</code>
+        <code class="filename">dazy-<var class="replaceable">day</var>-<wbr><var class="replaceable">commit</var>-<wbr><var class="replaceable">system</var><wbr>.tar.gz</code>
         (<code class="filename">.zip</code> for Windows), after the day and the
         commit of the release, and has a file of the same name ending in
         <code class="filename">.sha256</code> beside it. A release may come out
@@ -135,7 +135,7 @@
         in your home directory (on Windows
         <code class="filename">%USERPROFILE%\.dazy</code>): in
         <code class="filename">app</code> the archive as it unpacks, which is the
-        program <b class="command">dazy-serve</b>, the page with the engine
+        program <b class="command">dazy<span class="nb">-s</span>erve</b>, the page with the engine
         and the outfit for DocBook, the licences and a file
         <code class="filename">VERSION</code>; in <code class="filename">bin</code> the
         command <b class="command">dazy</b>
@@ -175,7 +175,7 @@ dazy 2026-01-31-0123abc, a stand-in for a release (SYSTEM)</pre>
 <p class="para">An archive of a release has the licences in
         <code class="filename">app</code> as well, and its
         <code class="filename">VERSION</code> names the day and the commit of the
-        release; <kbd class="userinput">dazy --version</kbd> says its first
+        release; <kbd class="userinput">dazy <span class="nb">--v</span>ersion</kbd> says its first
         line.</p>
 <p class="para"><span id="program-install-does-indexterm-2" class="indexterm"></span>Three variables of the environment change what the script
         does.</p>
@@ -247,7 +247,7 @@ $ home/.dazy/bin/dazy --version
 dazy 2026-01-31-0123abc, a stand-in for a release (SYSTEM)</pre>
 <p class="para"><span id="program-install-newer-indexterm-3" class="indexterm"></span><span id="program-install-newer-indexterm-4" class="indexterm"></span>To remove the program, give the script the word
         <kbd class="userinput">uninstall</kbd> (the line that installs, ending
-        in <kbd class="userinput">| sh -s -- uninstall</kbd>); on Windows set
+        in <kbd class="userinput">| sh <span class="nb">-s</span> <span class="nb">--</span> uninstall</kbd>); on Windows set
         <code class="code">DAZY_UNINSTALL</code> to <code class="literal">1</code> before the
         line that installs; or remove the directory by hand. What the
         program kept for you, the directories opened last, lies
@@ -315,14 +315,14 @@ dazy 2026-02-28-4567def, a stand-in for a release (SYSTEM)</pre>
         that installs, run
         again once the archive was handed in, takes the newest. And
         the program can be built, on any day (<a class="xref" href="program.html#program-build">Section C.2</a>). On Windows the script says the
-        same error, and <code class="code">$env:DAZY_VERSION</code> names the
+        same error, and <code class="code">$env:DAZY_<wbr>VERSION</code> names the
         release.</p>
 </section>
 <section id="program-install-hand" class="section">
 <h3 class="title"><span class="label">C.1.5. </span>By Hand, and Not Signed</h3>
 <p class="para"><span id="program-install-hand-indexterm-1" class="indexterm"></span>The archives can be fetched without the script, from the
         releases of the repository
-        (<code class="uri">https://github.com/rschleitzer/dazy/releases</code>).
+        (<code class="uri">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer/<wbr>dazy/<wbr>releases</code>).
         Compare the archive with its <code class="filename">.sha256</code>,
         unpack it anywhere, and start
         <kbd class="userinput">dazy <var class="replaceable">directory</var></kbd>
@@ -336,10 +336,10 @@ dazy 2026-02-28-4567def, a stand-in for a release (SYSTEM)</pre>
         fetch is not marked as come from the web. An archive fetched
         with a browser is marked. macOS then refuses to start the
         program in it until the mark is taken off
-        (<kbd class="userinput">xattr -dr com.apple.quarantine <var class="replaceable">the unpacked directory</var></kbd>),
+        (<kbd class="userinput">xattr <span class="nb">-d</span>r com.apple<wbr>.quarantine <var class="replaceable">the unpacked directory</var></kbd>),
         and Windows shows a warning before the first start, which lets
         you go on, or you take the mark off the archive with
-        <b class="command">Unblock-File</b> before unpacking it. A scanner
+        <b class="command">Unblock<span class="nb">-F</span>ile</b> before unpacking it. A scanner
         may hold back a program it has never seen. Whoever would rather
         not trust a program built elsewhere builds it.</p>
 </section>
@@ -349,11 +349,11 @@ dazy 2026-02-28-4567def, a stand-in for a release (SYSTEM)</pre>
         a stand-in archive, on one machine. That every archive of a
         release installs and works on its system is not shown here; it
         is held by the workflow that makes a release, in the repository
-        (<code class="filename">.github/workflows/release.yml</code>): six
+        (<code class="filename">.github/<wbr>workflows/<wbr>release.yml</code>): six
         machines that have built nothing, one of each system, install
         what was built, with <code class="filename">install.sh</code> or
         <code class="filename">install.ps1</code>, and run
-        <code class="filename">tests/fresh.mjs</code> under node, which goes from
+        <code class="filename">tests/<wbr>fresh.mjs</code> under node, which goes from
         the installed command to a book begun in an empty directory, a
         sentence typed into it and saved, and its PDF written. An
         archive hangs on a release only when its own machine has proved
@@ -380,9 +380,9 @@ app/build.sh <var class="replaceable">directory</var></kbd></pre>
       sets it), and a script named <b class="command">dazy</b> that starts
       the program with its page. Put that directory on your
       <code class="code">PATH</code>, or call <b class="command">dazy</b> by its
-      path. <kbd class="userinput">app/build.sh --program <var class="replaceable">directory</var></kbd>
+      path. <kbd class="userinput">app<span class="nb">/b</span>uild.sh <span class="nb">--p</span>rogram <var class="replaceable">directory</var></kbd>
       builds the program and its starter alone,
-      <kbd class="userinput">app/build.sh --page <var class="replaceable">directory</var></kbd>
+      <kbd class="userinput">app<span class="nb">/b</span>uild.sh <span class="nb">--p</span>age <var class="replaceable">directory</var></kbd>
       the page alone: the page is WebAssembly and JavaScript, the same
       for every system, and only the program is built for each.</p>
 <p class="para"><span id="program-build-indexterm-2" class="indexterm"></span>The build needs these things on the machine.</p>
@@ -396,22 +396,22 @@ app/build.sh <var class="replaceable">directory</var></kbd></pre>
             argument, or in the environment variable
             <code class="code">SCALY</code>. Version 0.2.38 or newer. The program
             has a few lines of C for what each system answers its own
-            way (the package <code class="filename">packages/dazyhost</code>),
+            way (the package <code class="filename">packages/<wbr>dazyhost</code>),
             so a C compiler is needed beside it.</p>
 </dd>
 </div>
 <div class="varlistentry">
 <dt class="term">The source of dazzle</dt>
 <dd class="listitem"><p class="para"><span id="program-build-indexterm-3" class="indexterm"></span>The typesetting engine, checked out beside the source of
-            dazy, at the commit the file <code class="filename">tools/pins</code>
+            dazy, at the commit the file <code class="filename">tools<span class="nb">/p</span>ins</code>
             of dazy names or a newer one. Two things are
             taken from it. The parser: after cloning dazy, make
-            <code class="filename">packages/opensp</code> a symbolic link to
-            <code class="filename">packages/opensp</code> of that checkout;
+            <code class="filename">packages/<wbr>opensp</code> a symbolic link to
+            <code class="filename">packages/<wbr>opensp</code> of that checkout;
             without it nothing builds. And the engine for the page, which
             the script builds from the same checkout; if you have built
             it already (dazzle's
-            <b class="command">web/build.sh dazzle <var class="replaceable">directory</var></b>),
+            <b class="command">web<span class="nb">/b</span>uild.s<span class="nb">h d</span>azzle <var class="replaceable">directory</var></b>),
             name that directory in <code class="code">DAZZLE_WEB</code> and it is
             copied instead. The same checkout gives the language server
             for DSSSL, with which the application shows a stylesheet
@@ -419,7 +419,7 @@ app/build.sh <var class="replaceable">directory</var></kbd></pre>
             script builds it where that dazzle has one (in a directory
             named in
             <code class="code">DAZZLE_WEB</code> it is dazzle's
-            <b class="command">web/build.sh dssslls <var class="replaceable">directory</var></b>).
+            <b class="command">web<span class="nb">/b</span>uild.s<span class="nb">h d</span>ssslls <var class="replaceable">directory</var></b>).
             Without it the application has no button for the
             stylesheet, and everything else is as it was.</p>
 </dd>
@@ -429,7 +429,7 @@ app/build.sh <var class="replaceable">directory</var></kbd></pre>
 <dd class="listitem"><p class="para">The C compiler for WebAssembly that both libraries of the
             page are built with: its directory in
             <code class="code">WASI_SDK</code>, or installed as
-            <code class="filename">~/opt/wasi-sdk-<var class="replaceable">version</var></code>.</p>
+            <code class="filename">~<span class="nb">/o</span>pt<span class="nb">/w</span>asi-<wbr>sdk-<wbr><var class="replaceable">version</var></code>.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -447,15 +447,15 @@ app/build.sh <var class="replaceable">directory</var></kbd></pre>
       only to use the result.</p>
 <p class="para">Two scripts of the source are for whoever writes a book and
       builds nothing. They need python3 alone and are not in what is
-      installed: <code class="filename">docbook/outfit.py</code>, which lays the
+      installed: <code class="filename">docbook/<wbr>outfit.py</code>, which lays the
       outfit for DocBook into a directory (<a class="xref" href="outfit.html#outfit-copy-script">Section 13.2.1</a>), and
-      <code class="filename">tools/index.py</code>, which measures the index of
+      <code class="filename">tools/<wbr>index.py</code>, which measures the index of
       a book in a terminal (<a class="xref" href="indexing.html#indexing-terminal">Section 11.6</a>).</p>
 <p class="para">What a release holds is made by
-      <code class="filename">tools/release.sh</code>, on the system it runs on:
+      <code class="filename">tools/<wbr>release.sh</code>, on the system it runs on:
       the page, the program for that system, the archive packed, unpacked
       again and tested as it was unpacked. It builds with dazzle and the
-      package for PDF at the commits <code class="filename">tools/pins</code>
+      package for PDF at the commits <code class="filename">tools<span class="nb">/p</span>ins</code>
       names and stops at others, so that every archive of a release is
       built from the same sources; the file <code class="filename">VERSION</code>
       in an archive says them.</p>
@@ -465,7 +465,7 @@ app/build.sh <var class="replaceable">directory</var></kbd></pre>
         machines. One of them, a Linux machine, builds what is the same
         for every system: the page, the archive with the editor for a
         web page of your own
-        (<code class="filename">dazy-<var class="replaceable">day</var>-<var class="replaceable">commit</var>-web.zip</code>),
+        (<code class="filename">dazy-<var class="replaceable">day</var>-<wbr><var class="replaceable">commit</var>-<wbr>web.zip</code>),
         this book as a PDF, and after the release the pages to try the
         editor on. Six machines build the program for their system and
         lay that one page beside it, and six more, which have built
@@ -520,7 +520,7 @@ app/build.sh <var class="replaceable">directory</var></kbd></pre>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="option">--port</code><span id="program-arguments-indexterm-3" class="indexterm"></span> <var class="replaceable">n</var></dt>
+<dt class="term"><code class="option"><span class="nb">--p</span>ort</code><span id="program-arguments-indexterm-3" class="indexterm"></span> <var class="replaceable">n</var></dt>
 <dd class="listitem"><p class="para">Listen on this port. Without the option the system
             chooses a free one. A program given a port of its own stands
             alone: it neither hands its directory to a program that
@@ -529,36 +529,36 @@ app/build.sh <var class="replaceable">directory</var></kbd></pre>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="option">--fonts</code><span id="program-arguments-indexterm-4" class="indexterm"></span> <var class="replaceable">directory</var></dt>
+<dt class="term"><code class="option"><span class="nb">--f</span>onts</code><span id="program-arguments-indexterm-4" class="indexterm"></span> <var class="replaceable">directory</var></dt>
 <dd class="listitem"><p class="para"><span id="program-arguments-indexterm-5" class="indexterm"></span>Take the font files of this directory in place of those
             that lie where the system keeps its fonts. May be given more
             than once.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="option">--no-fonts</code><span id="program-arguments-indexterm-6" class="indexterm"></span></dt>
+<dt class="term"><code class="option"><span class="nb">--n</span>o<span class="nb">-f</span>onts</code><span id="program-arguments-indexterm-6" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">Hand out no font files. The pages are set with the
             standard fonts.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="option">--dictionary</code><span id="program-arguments-indexterm-7" class="indexterm"></span>
+<dt class="term"><code class="option"><span class="nb">--d</span>ictionary</code><span id="program-arguments-indexterm-7" class="indexterm"></span>
           <var class="replaceable">language</var>=<var class="replaceable">path</var></dt>
 <dd class="listitem"><p class="para"><span id="program-arguments-indexterm-8" class="indexterm"></span>A spelling dictionary for a language:
             <var class="replaceable">path</var> without its endings, so that
-            <code class="literal">de=/dictionaries/de_DE</code> reads
-            <code class="filename">/dictionaries/de_DE.aff</code> and
-            <code class="filename">/dictionaries/de_DE.dic</code>. May be given
+            <code class="literal">de=<span class="nb">/d</span>ictionaries<span class="nb">/d</span>e_DE</code> reads
+            <code class="filename"><span class="nb">/d</span>ictionaries/<wbr>de_<wbr>DE.aff</code> and
+            <code class="filename"><span class="nb">/d</span>ictionaries/<wbr>de_<wbr>DE.dic</code>. May be given
             more than once; the first is the dictionary for text that
             says no language.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="option">--hyphenation</code><span id="program-arguments-indexterm-9" class="indexterm"></span>
+<dt class="term"><code class="option"><span class="nb">--h</span>yphenation</code><span id="program-arguments-indexterm-9" class="indexterm"></span>
           <var class="replaceable">directory</var></dt>
 <dd class="listitem"><p class="para">A directory of patterns words are parted by at the end
             of a line, where the stylesheet asks for it:
-            <code class="filename">hyph-<var class="replaceable">language</var>.pat.txt</code>
+            <code class="filename">hyph-<var class="replaceable">language</var><wbr>.pat.txt</code>
             and the <code class="filename">.hyp.txt</code> beside it, as the
             engine reads them from the command line (<a class="xref" href="parameters.html#parameters-hyphenation">Section 15.11</a>). May be given more than
             once; of two files of one name the directory named first has
@@ -571,7 +571,7 @@ app/build.sh <var class="replaceable">directory</var></kbd></pre>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
-<dt class="term"><code class="option">--version</code></dt>
+<dt class="term"><code class="option"><span class="nb">--v</span>ersion</code></dt>
 <dd class="listitem"><p class="para"><span id="program-arguments-indexterm-10" class="indexterm"></span>Say what this program is, and end: the first line of the
             file <code class="filename">VERSION</code> beside it, which an archive
             of a release has, or that it was built from its
@@ -579,7 +579,7 @@ app/build.sh <var class="replaceable">directory</var></kbd></pre>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="option">--page</code> <var class="replaceable">directory</var></dt>
+<dt class="term"><code class="option"><span class="nb">--p</span>age</code> <var class="replaceable">directory</var></dt>
 <dd class="listitem"><p class="para">The files of the page. Without the option the program
             takes the directory <code class="filename">page</code> beside
             itself, so it is needed only where the two were
@@ -588,8 +588,8 @@ app/build.sh <var class="replaceable">directory</var></kbd></pre>
 </div>
 </dl>
 </div>
-<p class="para">The program itself is <b class="command">dazy-serve</b>
-      (<code class="filename">dazy-serve.exe</code> on Windows);
+<p class="para">The program itself is <b class="command">dazy<span class="nb">-s</span>erve</b>
+      (<code class="filename">dazy<span class="nb">-s</span>erve.exe</code> on Windows);
       <b class="command">dazy</b> is a starter of a few lines that calls it
       with its page (<code class="filename">dazy.cmd</code> on Windows), and
       takes the same arguments.</p>
@@ -599,9 +599,9 @@ app/build.sh <var class="replaceable">directory</var></kbd></pre>
 <samp class="computeroutput">dazy: http://127.0.0.1:52117/</samp></pre>
 <section id="program-running" class="section">
 <h3 class="title"><span class="label">C.3.1. </span>When a Program Already Runs</h3>
-<p class="para"><span id="program-running-indexterm-1" class="indexterm"></span>A program started without <code class="option">--port</code> writes
+<p class="para"><span id="program-running-indexterm-1" class="indexterm"></span>A program started without <code class="option"><span class="nb">--p</span>ort</code> writes
         down, for you alone to read, where it listens. A later
-        <b class="command">dazy</b>, also without <code class="option">--port</code>,
+        <b class="command">dazy</b>, also without <code class="option"><span class="nb">--p</span>ort</code>,
         finds it. Given a directory, it hands the directory to the
         running program, prints that directory's address there, and
         ends. Given none, it prints the address of the running program's
@@ -613,7 +613,7 @@ app/build.sh <var class="replaceable">directory</var></kbd></pre>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
-<dt class="term"><code class="filename">.dazy/settings.json</code> in an open
+<dt class="term"><code class="filename">.dazy<span class="nb">/s</span>ettings.json</code> in an open
           directory</dt>
 <dd class="listitem"><p class="para"><span id="program-files-indexterm-1" class="indexterm"></span><span id="program-files-indexterm-2" class="indexterm"></span>What the directory is opened with:
             <code class="literal">document</code>, <code class="literal">stylesheet</code>,
@@ -640,7 +640,7 @@ app/build.sh <var class="replaceable">directory</var></kbd></pre>
 <dt class="term"><code class="filename">settings.json</code> in your configuration
           directory</dt>
 <dd class="listitem"><p class="para"><span id="program-files-indexterm-5" class="indexterm"></span><span id="program-files-indexterm-6" class="indexterm"></span>Your own settings, read by the program:
-            <code class="literal">{"dictionaries": {"de": "/path/to/de_DE"}, "hyphenation": ["/path/to/patterns"]}</code>
+            <code class="literal">{"dictionaries": {"de": "<span class="nb">/p</span>ath<span class="nb">/t</span>o<span class="nb">/d</span>e_DE"}, "hyphenation": ["<span class="nb">/p</span>ath<span class="nb">/t</span>o/<wbr>patterns"]}</code>
             names dictionaries of the machine and directories of
             patterns, each behind those named at the start;
             <code class="literal">"hyphenation"</code> may also be one path. The
@@ -648,7 +648,7 @@ app/build.sh <var class="replaceable">directory</var></kbd></pre>
             <code class="filename">dazy</code> under <code class="code">XDG_CONFIG_HOME</code>
             where that is set; else on Windows
             <code class="filename">%APPDATA%\dazy</code>, and on macOS and Linux
-            <code class="filename">~/.config/dazy</code>.</p>
+            <code class="filename">~<span class="nb">/.</span>config<span class="nb">/d</span>azy</code>.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -662,13 +662,13 @@ app/build.sh <var class="replaceable">directory</var></kbd></pre>
 <div class="varlistentry">
 <dt class="term">The fonts of the machine</dt>
 <dd class="listitem"><p class="para"><span id="program-files-indexterm-8" class="indexterm"></span>Read, never written, from where each system keeps them.
-            On macOS: <code class="filename">/System/Library/Fonts</code>,
-            <code class="filename">/Library/Fonts</code> and
-            <code class="filename">~/Library/Fonts</code>. On Linux:
-            <code class="filename">/usr/share/fonts</code>,
-            <code class="filename">/usr/local/share/fonts</code>,
-            <code class="filename">~/.fonts</code> and
-            <code class="filename">~/.local/share/fonts</code>. On Windows:
+            On macOS: <code class="filename"><span class="nb">/S</span>ystem/<wbr>Library/<wbr>Fonts</code>,
+            <code class="filename"><span class="nb">/L</span>ibrary/<wbr>Fonts</code> and
+            <code class="filename">~<span class="nb">/L</span>ibrary/<wbr>Fonts</code>. On Linux:
+            <code class="filename"><span class="nb">/u</span>sr<span class="nb">/s</span>hare/<wbr>fonts</code>,
+            <code class="filename"><span class="nb">/u</span>sr<span class="nb">/l</span>ocal/<wbr>share/<wbr>fonts</code>,
+            <code class="filename">~<span class="nb">/.</span>fonts</code> and
+            <code class="filename">~<span class="nb">/.</span>local/<wbr>share/<wbr>fonts</code>. On Windows:
             <code class="filename">Fonts</code> under <code class="code">%WINDIR%</code> and
             <code class="filename">Microsoft\Windows\Fonts</code> under
             <code class="code">%LOCALAPPDATA%</code>, where fonts installed for one
@@ -781,7 +781,7 @@ app/build.sh <var class="replaceable">directory</var></kbd></pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="hints-reference.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Appendix B. The Hints: A Reference</span></a><a rel="next" class="next" href="not-here.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Appendix D. What Is Not Here</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="hints-reference.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Appendix B. The Hints: A Reference</span></a><a rel="next" class="next" href="not-here.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Appendix D. What Is Not Here</span></a></nav>
 </footer>
 </body>
 </html>

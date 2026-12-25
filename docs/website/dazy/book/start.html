@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-editing.html">Part I. Editing on the Page</a></li><li><span aria-current="page">Chapter 2. Starting the Application</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="intro.html" title="Chapter 1. The Page Is the Document"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="caret.html" title="Chapter 3. The Caret, Typing and Selecting"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="intro.html" title="Chapter 1. The Page Is the Document"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="caret.html" title="Chapter 3. The Caret, Typing and Selecting"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="start" class="chapter">
@@ -87,17 +87,17 @@ manual/
     window.png</pre>
 <p class="para">with a <code class="filename">manual.xml</code> that begins</p>
 <pre class="programlisting">
-<code>&#60;?xml version="1.0" encoding="UTF-8"?&#62;
-&#60;!DOCTYPE book PUBLIC "-//dazy//DTD DocBook V5.2.1-Based Variant dazy V1.0//EN"
-  "docbook/dazy.dtd" [
-  &#60;!ENTITY install SYSTEM "chapters/install.xml"&#62;
-  &#60;!ENTITY usage SYSTEM "chapters/usage.xml"&#62;
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span> <span class="a">encoding</span>=<span class="s">"UTF-8"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> book PUBLIC <span class="s">"-//dazy//DTD DocBook V5.2.1-Based Variant dazy V1.0//EN"</span>
+  <span class="s">"docbook/dazy.dtd"</span> [
+  <span class="d">&#60;!ENTITY</span> install SYSTEM <span class="s">"chapters/install.xml"</span>&#62;
+  <span class="d">&#60;!ENTITY</span> usage SYSTEM <span class="s">"chapters/usage.xml"</span>&#62;
 ]&#62;
-&#60;book xmlns="http://docbook.org/ns/docbook" version="5.2"&#62;
-  &#60;title&#62;The Manual&#60;/title&#62;
-  &#38;install;
-  &#38;usage;
-&#60;/book&#62;</code></pre>
+&#60;<span class="t">book</span> <span class="a">xmlns</span>=<span class="s">"http://docbook.org/ns/docbook"</span> <span class="a">version</span>=<span class="s">"5.2"</span>&#62;
+  &#60;<span class="t">title</span>&#62;The Manual&#60;/<span class="t">title</span>&#62;
+  <span class="e">&#38;install;</span>
+  <span class="e">&#38;usage;</span>
+&#60;/<span class="t">book</span>&#62;</code></pre>
 <p class="para">The directory <code class="filename">docbook/</code> is the book's copy
       of the outfit for DocBook: the document type, the stylesheets and
       what else a DocBook document is read and set with. <a class="xref" href="outfit.html">Chapter 13</a> says what is in it and how a directory gets
@@ -118,7 +118,7 @@ $ <kbd class="userinput">curl -fsSL https://raw.githubusercontent.com/rschleitze
       page of this book is wide, it is broken: the sign ¬ stands at the
       end of what was broken, and the rest follows in the next line,
       further in. The sign is not typed, and no line end is typed
-      there. What you type is <kbd class="userinput">curl -fsSL</kbd>, a
+      there. What you type is <kbd class="userinput">curl <span class="nb">-f</span>sSL</kbd>, a
       blank, and the address with what follows it (<a class="xref" href="parameters.html#parameters-wrapped">Section 15.6.2</a>).</p>
 <p class="para">On Windows, in PowerShell:</p>
 <pre class="screen">
@@ -127,12 +127,12 @@ $ <kbd class="userinput">curl -fsSL https://raw.githubusercontent.com/rschleitze
       against the checksum published beside it, starts the program once
       to see that it runs, and puts everything into one directory of
       yours: <code class="filename">.dazy</code> in your home directory, with the
-      command at <code class="filename">~/.dazy/bin/dazy</code> (on Windows
+      command at <code class="filename">~<span class="nb">/.</span>dazy<span class="nb">/b</span>in<span class="nb">/d</span>azy</code> (on Windows
       <code class="filename">%USERPROFILE%\.dazy\bin\dazy.cmd</code>). It changes
       nothing outside that directory. The line that puts
       <b class="command">dazy</b> on your <code class="code">PATH</code> it says and does
       not write; this book writes <b class="command">dazy</b> as if you had
-      added it. <kbd class="userinput">dazy --version</kbd> says which release
+      added it. <kbd class="userinput">dazy <span class="nb">--v</span>ersion</kbd> says which release
       is installed, and the line that installed it, run again, takes a
       newer one. <a class="xref" href="program.html#program-install">Section C.1</a> has the rest: the
       systems there is an archive for, how the program is removed again,
@@ -150,7 +150,7 @@ $ <kbd class="userinput">dazy mybook</kbd></pre>
 <p class="para">The page finds the directory empty and offers to begin a book
       in it (<a class="xref" href="outfit.html#outfit-copy-application">Section 13.2.2</a>).</p>
 <p class="para">To look at the editor before installing anything, open
-      <code class="uri">https://rschleitzer.github.io/dazy/</code> in a browser: a
+      <code class="uri">https:<span class="nb">//</span><wbr>rschleitzer<wbr>.github<wbr>.io<span class="nb">/d</span>azy/</code> in a browser: a
       letter and a small book in DocBook, each edited on its pages. Those
       pages read no file of your machine and save nothing; the
       application does both.</p>
@@ -442,13 +442,13 @@ what was changed here is not saved:  [save, then go]  [go without saving]  [stay
 <section id="start-settings" class="section">
 <h2 class="title"><span class="label">2.7. </span>What a Directory Says of Itself</h2>
 <p class="para"><span id="start-settings-indexterm-1" class="indexterm"></span><span id="start-settings-indexterm-2" class="indexterm"></span>A directory keeps what it needs to be opened in a small file of
-      its own, <code class="filename">.dazy/settings.json</code>. It names up to
+      its own, <code class="filename">.dazy<span class="nb">/s</span>ettings.json</code>. It names up to
       three things, each a path from the directory:</p>
 <pre class="programlisting">
-<code>{
-  "document": "manual.xml",
-  "stylesheet": "house.dsl",
-  "declaration": "xml.dcl"
+<code class="language-json">{
+  <span class="s">"document"</span>: <span class="s">"manual.xml"</span>,
+  <span class="s">"stylesheet"</span>: <span class="s">"house.dsl"</span>,
+  <span class="s">"declaration"</span>: <span class="s">"xml.dcl"</span>
 }</code></pre>
 <p class="para">The program reads it every time the directory is opened and
       writes it when you choose a stylesheet on the page, or keep the one
@@ -473,7 +473,7 @@ what was changed here is not saved:  [save, then go]  [go without saving]  [stay
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="intro.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 1. The Page Is the Document</span></a><a rel="next" class="next" href="caret.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 3. The Caret, Typing and Selecting</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="intro.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 1. The Page Is the Document</span></a><a rel="next" class="next" href="caret.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 3. The Caret, Typing and Selecting</span></a></nav>
 </footer>
 </body>
 </html>

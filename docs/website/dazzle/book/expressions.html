@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="tutorial.html">Part I. A Tutorial</a></li><li><span aria-current="page">Chapter 2. Expressions</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="first-run.html" title="Chapter 1. A First Run"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="definitions.html" title="Chapter 3. Names and Procedures"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="first-run.html" title="Chapter 1. A First Run"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="definitions.html" title="Chapter 3. Names and Procedures"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="expressions" class="chapter">
@@ -59,11 +59,11 @@
 <p class="para">The document, <code class="filename">empty.xml</code>, is one empty
       element:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;!DOCTYPE empty [
-  &#60;!ELEMENT empty EMPTY&#62;
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> empty [
+  <span class="d">&#60;!ELEMENT</span> empty EMPTY&#62;
 ]&#62;
-&#60;empty/&#62;</code></pre>
+&#60;<span class="t">empty</span>/&#62;</code></pre>
 <p class="para">The stylesheet, <code class="filename">first.dsl</code>:</p>
 <div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
   1 
@@ -82,21 +82,21 @@
 
  15 
 </pre><pre class="programlisting">
-<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN"&#62;
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
 
-;; The workbench: (try ...) reports the value of each of its arguments.
-(define debug
-  (external-procedure "UNREGISTERED::James Clark//Procedure::debug"))
-(define (try #!rest values)
-  (let loop ((rest values))
-    (if (null? rest)
+<span class="c">;; The workbench: (try ...) reports the value of each of its arguments.</span>
+(<span class="k">define</span> debug
+  (external-procedure <span class="s">"UNREGISTERED::James Clark//Procedure::debug"</span>))
+(<span class="k">define</span> (try <span class="n">#!rest</span> values)
+  (<span class="k">let</span> loop ((rest values))
+    (<span class="k">if</span> (null? rest)
         (empty-sosofo)
-        (let ((shown (debug (car rest))))
+        (<span class="k">let</span> ((shown (debug (car rest))))
           (loop (cdr rest))))))
 
-(root
+(<span class="k">root</span>
   (try
-    (+ 1 2)))</code></pre></div>
+    (+ <span class="n">1</span> <span class="n">2</span>)))</code></pre></div>
 <p class="para">The part that matters is at the end. <code class="literal">root</code>
       begins the rule for the document as a whole, which is the first rule
       the engine looks for. <code class="literal">try</code> is the workbench: it
@@ -112,7 +112,7 @@
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d first.dsl xml.dcl empty.xml</kbd>
 dazzle:first.dsl:10:21:I: debug "3"</pre>
-<p class="para">The backend this time is <code class="option">-t sgml</code>, the one that
+<p class="para">The backend this time is <code class="option"><span class="nb">-t s</span>gml</code>, the one that
       writes text to the standard output; the workbench makes nothing, so
       nothing is written there. What we see is a message. It has the form of
       the error messages of <a class="xref" href="first-run.html#first-run-errors">Section 1.7</a>, with
@@ -124,7 +124,7 @@ dazzle:first.dsl:10:21:I: debug "3"</pre>
       expressions of a workbench file one to a line, and behind each one,
       after an arrow, the value the engine reported for it:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(+ 1 2)                        ==&#62; 3</code></pre>
+<code class="language-dsssl">(+ <span class="n">1</span> <span class="n">2</span>)                        ==&#62; <span class="n">3</span></code></pre>
 <p class="para"><span id="expressions-workbench-indexterm-3" class="indexterm"></span>Every such line in this book was produced by running the file
       named beside it. The files are in the directory
       <code class="filename">examples</code> that comes with the book, one
@@ -151,16 +151,16 @@ dazzle:first.dsl:10:21:I: debug "3"</pre>
       and no doubt about what belongs to what: the parentheses say it. Here
       is the file <code class="filename">arithmetic.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(+ 1 2)                        ==&#62; 3
-(- 10 3)                       ==&#62; 7
-(* 4 5)                        ==&#62; 20
-(/ 20 4)                       ==&#62; 5
-(+ 1 2 3 4)                    ==&#62; 10
-(* 2 3 4)                      ==&#62; 24
-(- 5)                          ==&#62; -5
-(* 2 (+ 3 4))                  ==&#62; 14
-(+ (* 2 3) (* 4 5))            ==&#62; 26
-(/ (+ 10 20 30) 3)             ==&#62; 20</code></pre>
+<code class="language-dsssl">(+ <span class="n">1</span> <span class="n">2</span>)                        ==&#62; <span class="n">3</span>
+(- <span class="n">10</span> <span class="n">3</span>)                       ==&#62; <span class="n">7</span>
+(* <span class="n">4</span> <span class="n">5</span>)                        ==&#62; <span class="n">20</span>
+(/ <span class="n">20</span> <span class="n">4</span>)                       ==&#62; <span class="n">5</span>
+(+ <span class="n">1</span> <span class="n">2</span> <span class="n">3</span> <span class="n">4</span>)                    ==&#62; <span class="n">10</span>
+(* <span class="n">2</span> <span class="n">3</span> <span class="n">4</span>)                      ==&#62; <span class="n">24</span>
+(- <span class="n">5</span>)                          ==&#62; <span class="n">-5</span>
+(* <span class="n">2</span> (+ <span class="n">3</span> <span class="n">4</span>))                  ==&#62; <span class="n">14</span>
+(+ (* <span class="n">2</span> <span class="n">3</span>) (* <span class="n">4</span> <span class="n">5</span>))            ==&#62; <span class="n">26</span>
+(/ (+ <span class="n">10</span> <span class="n">20</span> <span class="n">30</span>) <span class="n">3</span>)             ==&#62; <span class="n">20</span></code></pre>
 <p class="para">Three things are worth a second look.</p>
 <p class="para">A procedure can take more than two arguments where that makes
       sense: <code class="literal">(+ 1 2 3 4)</code> adds four numbers.</p>
@@ -190,25 +190,25 @@ dazzle:first.dsl:10:21:I: debug "3"</pre>
 <p class="para"><span id="expressions-numbers-indexterm-1" class="indexterm"></span>Numbers are whole numbers or numbers with a fraction, written as
       one expects. The file <code class="filename">numbers.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">42                             ==&#62; 42
--7                             ==&#62; -7
-3.25                           ==&#62; 3.25
-.5                             ==&#62; 0.5
-1e3                            ==&#62; 1000
-(/ 7 2)                        ==&#62; 3.5
-(/ 6 3)                        ==&#62; 2
-(/ 1 3)                        ==&#62; 0.333333
-(* 4 2.5)                      ==&#62; 10
-(+ 0.1 0.2)                    ==&#62; 0.3
-(quotient 7 2)                 ==&#62; 3
-(remainder 7 2)                ==&#62; 1
-(max 3 8 5)                    ==&#62; 8
-(min 3 8 5)                    ==&#62; 3
-(abs -4)                       ==&#62; 4
-(round 2.4)                    ==&#62; 2
-(floor 2.7)                    ==&#62; 2
-(ceiling 2.2)                  ==&#62; 3
-(expt 2 10)                    ==&#62; 1024</code></pre>
+<code class="language-dsssl"><span class="n">42</span>                             ==&#62; <span class="n">42</span>
+<span class="n">-7</span>                             ==&#62; <span class="n">-7</span>
+<span class="n">3.25</span>                           ==&#62; <span class="n">3.25</span>
+<span class="n">.5</span>                             ==&#62; <span class="n">0.5</span>
+<span class="n">1e3</span>                            ==&#62; <span class="n">1000</span>
+(/ <span class="n">7</span> <span class="n">2</span>)                        ==&#62; <span class="n">3.5</span>
+(/ <span class="n">6</span> <span class="n">3</span>)                        ==&#62; <span class="n">2</span>
+(/ <span class="n">1</span> <span class="n">3</span>)                        ==&#62; <span class="n">0.333333</span>
+(* <span class="n">4</span> <span class="n">2.5</span>)                      ==&#62; <span class="n">10</span>
+(+ <span class="n">0.1</span> <span class="n">0.2</span>)                    ==&#62; <span class="n">0.3</span>
+(quotient <span class="n">7</span> <span class="n">2</span>)                 ==&#62; <span class="n">3</span>
+(remainder <span class="n">7</span> <span class="n">2</span>)                ==&#62; <span class="n">1</span>
+(max <span class="n">3</span> <span class="n">8</span> <span class="n">5</span>)                    ==&#62; <span class="n">8</span>
+(min <span class="n">3</span> <span class="n">8</span> <span class="n">5</span>)                    ==&#62; <span class="n">3</span>
+(abs <span class="n">-4</span>)                       ==&#62; <span class="n">4</span>
+(round <span class="n">2.4</span>)                    ==&#62; <span class="n">2</span>
+(floor <span class="n">2.7</span>)                    ==&#62; <span class="n">2</span>
+(ceiling <span class="n">2.2</span>)                  ==&#62; <span class="n">3</span>
+(expt <span class="n">2</span> <span class="n">10</span>)                    ==&#62; <span class="n">1024</span></code></pre>
 <p class="para">A number written down is an expression too, and its value is
       itself.</p>
 <p class="para">Division with <span id="expressions-numbers-indexterm-2" class="indexterm"></span><code class="literal">/</code> gives the true quotient:
@@ -232,21 +232,21 @@ dazzle:first.dsl:10:21:I: debug "3"</pre>
       between double quotation marks. The file
       <code class="filename">strings.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">"hello"                        ==&#62; "hello"
-(string-append "type" "setting") ==&#62; "typesetting"
-(string-append "a" "b" "c")    ==&#62; "abc"
-(string-length "hello")        ==&#62; 5
-(substring "typesetting" 4 7)  ==&#62; "set"
-(substring "typesetting" 0 4)  ==&#62; "type"
-(string-length "")             ==&#62; 0
-"She said \"no\"."             ==&#62; "She said \"no\"."
-(number-&#62;string 42)            ==&#62; "42"
-(number-&#62;string 3.5)           ==&#62; "3.5"
-(string-&#62;number "42")          ==&#62; 42
-(string-append "Page " (number-&#62;string (+ 1 2))) ==&#62; "Page 3"</code></pre>
-<p class="para"><span id="expressions-strings-indexterm-2" class="indexterm"></span><code class="literal">string-append</code> joins strings end to end, and is
+<code class="language-dsssl"><span class="s">"hello"</span>                        ==&#62; <span class="s">"hello"</span>
+(string-append <span class="s">"type"</span> <span class="s">"setting"</span>) ==&#62; <span class="s">"typesetting"</span>
+(string-append <span class="s">"a"</span> <span class="s">"b"</span> <span class="s">"c"</span>)    ==&#62; <span class="s">"abc"</span>
+(string-length <span class="s">"hello"</span>)        ==&#62; <span class="n">5</span>
+(substring <span class="s">"typesetting"</span> <span class="n">4</span> <span class="n">7</span>)  ==&#62; <span class="s">"set"</span>
+(substring <span class="s">"typesetting"</span> <span class="n">0</span> <span class="n">4</span>)  ==&#62; <span class="s">"type"</span>
+(string-length <span class="s">""</span>)             ==&#62; <span class="n">0</span>
+<span class="s">"She said \"no\"."</span>             ==&#62; <span class="s">"She said \"no\"."</span>
+(number-&#62;string <span class="n">42</span>)            ==&#62; <span class="s">"42"</span>
+(number-&#62;string <span class="n">3.5</span>)           ==&#62; <span class="s">"3.5"</span>
+(string-&#62;number <span class="s">"42"</span>)          ==&#62; <span class="n">42</span>
+(string-append <span class="s">"Page "</span> (number-&#62;string (+ <span class="n">1</span> <span class="n">2</span>))) ==&#62; <span class="s">"Page 3"</span></code></pre>
+<p class="para"><span id="expressions-strings-indexterm-2" class="indexterm"></span><code class="literal">string-<wbr>append</code> joins strings end to end, and is
       the procedure a stylesheet calls more often than any other.
-      <span id="expressions-strings-indexterm-3" class="indexterm"></span><code class="literal">string-length</code> counts characters.
+      <span id="expressions-strings-indexterm-3" class="indexterm"></span><code class="literal">string-<wbr>length</code> counts characters.
       <span id="expressions-strings-indexterm-4" class="indexterm"></span><code class="literal">substring</code> cuts a piece out; its two numbers are the
       position where the piece begins and the position before which it ends,
       and positions are counted from 0. So
@@ -257,10 +257,10 @@ dazzle:first.dsl:10:21:I: debug "3"</pre>
       <code class="literal">\\</code>. The engine shows a string the way you would
       write it, with the quotation marks around it and the backslashes in
       it.</p>
-<p class="para"><span id="expressions-strings-indexterm-6" class="indexterm"></span>Names such as <code class="literal">string-append</code> and
-      <span id="expressions-strings-indexterm-7" class="indexterm"></span><code class="literal">number-&#62;string</code> show how DSSSL names things: in
+<p class="para"><span id="expressions-strings-indexterm-6" class="indexterm"></span>Names such as <code class="literal">string-<wbr>append</code> and
+      <span id="expressions-strings-indexterm-7" class="indexterm"></span><code class="literal">number<span class="nb">-&#62;</span>string</code> show how DSSSL names things: in
       lower case, with hyphens between the words, and with
-      <code class="literal">-&#62;</code> in the name of a procedure that converts one
+      <code class="literal"><span class="nb">-&#62;</span></code> in the name of a procedure that converts one
       kind of value to another. Almost any character may be part of a name;
       that is why spaces around names matter. <code class="literal">(+ 1 2)</code> is
       a call of <code class="literal">+</code>; in <code class="literal">(+1 2)</code> the
@@ -268,22 +268,22 @@ dazzle:first.dsl:10:21:I: debug "3"</pre>
       refuses it.</p>
 <p class="para"><span id="expressions-strings-indexterm-8" class="indexterm"></span>A number is not a string, and the engine does not turn one into
       the other on its own. The stylesheet
-      <code class="filename">wrong-type.dsl</code> tries to append a number to a
+      <code class="filename">wrong-<wbr>type.dsl</code> tries to append a number to a
       string:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(root
-  (literal (string-append "Page " (+ 1 2))))</code></pre>
+<code class="language-dsssl">(<span class="k">root</span>
+  (literal (string-append <span class="s">"Page "</span> (+ <span class="n">1</span> <span class="n">2</span>))))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d wrong-type.dsl xml.dcl empty.xml</kbd>
 dazzle:wrong-type.dsl:4:11:E: 2nd argument for primitive "string-append" of wrong type: "3" not a string</pre>
 <p class="para">The message names the procedure, the argument, and what was
       wrong with it. Messages of this kind are the ones you will see most
-      while you learn. The cure here is <code class="literal">number-&#62;string</code>,
+      while you learn. The cure here is <code class="literal">number<span class="nb">-&#62;</span>string</code>,
       as in the last line of the list above and in
       <code class="filename">literal.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(root
-  (literal (string-append "Page " (number-&#62;string (+ 1 2)))))</code></pre>
+<code class="language-dsssl">(<span class="k">root</span>
+  (literal (string-append <span class="s">"Page "</span> (number-&#62;string (+ <span class="n">1</span> <span class="n">2</span>)))))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d literal.dsl xml.dcl empty.xml</kbd>
 Page 3</pre>
@@ -299,28 +299,28 @@ Page 3</pre>
       Comparisons produce them. The file
       <code class="filename">booleans.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">#t                             ==&#62; #t
-#f                             ==&#62; #f
-(&#60; 1 2)                        ==&#62; #t
-(&#62; 1 2)                        ==&#62; #f
-(&#60;= 3 3)                       ==&#62; #t
-(= 3 3.0)                      ==&#62; #t
-(&#60; 1 2 3)                      ==&#62; #t
-(&#60; 1 3 2)                      ==&#62; #f
-(string=? "apple" "apple")     ==&#62; #t
-(string=? "apple" "Apple")     ==&#62; #f
-(equal? "apple" "apple")       ==&#62; #t
-(equal? 3 3)                   ==&#62; #t
-(not #t)                       ==&#62; #f
-(not (&#60; 1 2))                  ==&#62; #f
-(and (&#60; 1 2) (&#60; 2 3))          ==&#62; #t
-(and (&#60; 1 2) (&#62; 2 3))          ==&#62; #f
-(or (&#62; 1 2) (&#60; 2 3))           ==&#62; #t
-(number? 42)                   ==&#62; #t
-(number? "42")                 ==&#62; #f
-(string? "42")                 ==&#62; #t
-(even? 10)                     ==&#62; #t
-(zero? 0)                      ==&#62; #t</code></pre>
+<code class="language-dsssl"><span class="n">#t</span>                             ==&#62; <span class="n">#t</span>
+<span class="n">#f</span>                             ==&#62; <span class="n">#f</span>
+(&#60; <span class="n">1</span> <span class="n">2</span>)                        ==&#62; <span class="n">#t</span>
+(&#62; <span class="n">1</span> <span class="n">2</span>)                        ==&#62; <span class="n">#f</span>
+(&#60;= <span class="n">3</span> <span class="n">3</span>)                       ==&#62; <span class="n">#t</span>
+(= <span class="n">3</span> <span class="n">3.0</span>)                      ==&#62; <span class="n">#t</span>
+(&#60; <span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)                      ==&#62; <span class="n">#t</span>
+(&#60; <span class="n">1</span> <span class="n">3</span> <span class="n">2</span>)                      ==&#62; <span class="n">#f</span>
+(string=? <span class="s">"apple"</span> <span class="s">"apple"</span>)     ==&#62; <span class="n">#t</span>
+(string=? <span class="s">"apple"</span> <span class="s">"Apple"</span>)     ==&#62; <span class="n">#f</span>
+(equal? <span class="s">"apple"</span> <span class="s">"apple"</span>)       ==&#62; <span class="n">#t</span>
+(equal? <span class="n">3</span> <span class="n">3</span>)                   ==&#62; <span class="n">#t</span>
+(not <span class="n">#t</span>)                       ==&#62; <span class="n">#f</span>
+(not (&#60; <span class="n">1</span> <span class="n">2</span>))                  ==&#62; <span class="n">#f</span>
+(<span class="k">and</span> (&#60; <span class="n">1</span> <span class="n">2</span>) (&#60; <span class="n">2</span> <span class="n">3</span>))          ==&#62; <span class="n">#t</span>
+(<span class="k">and</span> (&#60; <span class="n">1</span> <span class="n">2</span>) (&#62; <span class="n">2</span> <span class="n">3</span>))          ==&#62; <span class="n">#f</span>
+(<span class="k">or</span> (&#62; <span class="n">1</span> <span class="n">2</span>) (&#60; <span class="n">2</span> <span class="n">3</span>))           ==&#62; <span class="n">#t</span>
+(number? <span class="n">42</span>)                   ==&#62; <span class="n">#t</span>
+(number? <span class="s">"42"</span>)                 ==&#62; <span class="n">#f</span>
+(string? <span class="s">"42"</span>)                 ==&#62; <span class="n">#t</span>
+(even? <span class="n">10</span>)                     ==&#62; <span class="n">#t</span>
+(zero? <span class="n">0</span>)                      ==&#62; <span class="n">#t</span></code></pre>
 <p class="para">The comparisons of numbers are <span id="expressions-booleans-indexterm-8" class="indexterm"></span><code class="literal">=</code>,
       <code class="literal">&#60;</code>, <code class="literal">&#62;</code>,
       <code class="literal">&#60;=</code> and <code class="literal">&#62;=</code>. Like
@@ -374,8 +374,8 @@ Page 3</pre>
       The stylesheet <code class="filename">markup.dsl</code> runs into
       both:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(root
-  (literal (string-append "&#60;b&#62;" "R&#38;D")))</code></pre>
+<code class="language-dsssl">(<span class="k">root</span>
+  (literal (string-append <span class="s">"&#60;b&#62;"</span> <span class="s">"R&#38;D"</span>)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d markup.dsl xml.dcl empty.xml</kbd>
 dazzle:markup.dsl:4:29:E: element "B" undefined
@@ -392,18 +392,18 @@ R</pre>
       is the <samp class="computeroutput">R</samp> in the last line, the
       output of the stylesheet.</p>
 <p class="para"><span id="expressions-markup-indexterm-3" class="indexterm"></span>There are two ways out, both in
-      <code class="filename">markup-right.dsl</code>. One is to write the two
+      <code class="filename">markup-<wbr>right.dsl</code>. One is to write the two
       characters as the numeric character references
       <code class="literal">&#38;#60;</code> and <code class="literal">&#38;#38;</code>. The
       other is to enclose the code in a CDATA section, in which the parser
       recognizes no markup:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(root
+<code class="language-dsssl">(<span class="k">root</span>
   (try
-    (string-append "&#38;#60;b&#62;" "R&#38;#38;D")
-    &#60;![CDATA[(string-append "&#60;b&#62;" "R&#38;D")]]&#62;
-    (&#60; 1 2)
-    (&#60;= 1 2)))</code></pre>
+    (string-append <span class="s">"&#38;#60;b&#62;"</span> <span class="s">"R&#38;#38;D"</span>)
+    &#60;![CDATA[(string-append <span class="s">"&#60;b&#62;"</span> <span class="s">"R&#38;D"</span>)]]&#62;
+    (&#60; <span class="n">1</span> <span class="n">2</span>)
+    (&#60;= <span class="n">1</span> <span class="n">2</span>)))</code></pre>
 <p class="para">Both strings come out as <code class="literal">"&#60;b&#62;R&#38;D"</code>.
       The names <code class="literal">&#38;lt;</code> and
       <code class="literal">&#38;amp;</code>, which XML always has, are not defined in
@@ -453,21 +453,21 @@ R</pre>
 <p class="para">The file <code class="filename">exercises.dsl</code> has them all, in the
       order of the exercises; the fourth takes two lines.</p>
 <pre class="programlisting">
-<code class="language-dsssl">(* 60 60 24)                   ==&#62; 86400
-(/ (+ 17 21 22) 3)             ==&#62; 20
-(remainder 1000 7)             ==&#62; 6
-(string-append "dazzle" " " "book") ==&#62; "dazzle book"
-(string-length (string-append "dazzle" " " "book")) ==&#62; 11
-(substring "stylesheet" 5 10)  ==&#62; "sheet"
-(and (&#62;= 15 10) (&#60;= 15 20))    ==&#62; #t
-(string-append (number-&#62;string (* 7 6)) " pages") ==&#62; "42 pages"</code></pre>
+<code class="language-dsssl">(* <span class="n">60</span> <span class="n">60</span> <span class="n">24</span>)                   ==&#62; <span class="n">86400</span>
+(/ (+ <span class="n">17</span> <span class="n">21</span> <span class="n">22</span>) <span class="n">3</span>)             ==&#62; <span class="n">20</span>
+(remainder <span class="n">1000</span> <span class="n">7</span>)             ==&#62; <span class="n">6</span>
+(string-append <span class="s">"dazzle"</span> <span class="s">" "</span> <span class="s">"book"</span>) ==&#62; <span class="s">"dazzle book"</span>
+(string-length (string-append <span class="s">"dazzle"</span> <span class="s">" "</span> <span class="s">"book"</span>)) ==&#62; <span class="n">11</span>
+(substring <span class="s">"stylesheet"</span> <span class="n">5</span> <span class="n">10</span>)  ==&#62; <span class="s">"sheet"</span>
+(<span class="k">and</span> (&#62;= <span class="n">15</span> <span class="n">10</span>) (&#60;= <span class="n">15</span> <span class="n">20</span>))    ==&#62; <span class="n">#t</span>
+(string-append (number-&#62;string (* <span class="n">7</span> <span class="n">6</span>)) <span class="s">" pages"</span>) ==&#62; <span class="s">"42 pages"</span></code></pre>
 <p class="para">For the sixth, <code class="literal">(&#60;= 10 15 20)</code> says the same
       in one comparison.</p>
 </section>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="first-run.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 1. A First Run</span></a><a rel="next" class="next" href="definitions.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 3. Names and Procedures</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="first-run.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 1. A First Run</span></a><a rel="next" class="next" href="definitions.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 3. Names and Procedures</span></a></nav>
 </footer>
 </body>
 </html>

@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-setup.html">Part III. Setting Up a Document Type</a></li><li><span aria-current="page">Chapter 21. What a Stylesheet Must Do</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="handles.html" title="Chapter 20. Handles"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-setup.html" title="Part III. Setting Up a Document Type"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-embedding.html" title="Part IV. The Editor in a Page of Your Own"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="handles.html" title="Chapter 20. Handles"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-setup.html" title="Part III. Setting Up a Document Type"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-embedding.html" title="Part IV. The Editor in a Page of Your Own"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="stylesheet" class="chapter">
@@ -153,12 +153,12 @@ what it defines first:
       role and was set by what it holds, gets a rule written out, as the
       comment in the stylesheet says:</p>
 <pre class="programlisting">
-<code>(define %text-size% 12pt)
+<code class="language-dsssl">(<span class="k">define</span> %text-size% <span class="n">12pt</span>)
 
-(element note
-  (make display-group
-    start-indent: (+ (inherited-start-indent) 8mm)
-    font-posture: 'italic
+(<span class="k">element</span> note
+  (<span class="k">make</span> display-group
+    <span class="a">start-indent:</span> (+ (inherited-start-indent) <span class="n">8mm</span>)
+    <span class="a">font-posture:</span> 'italic
     (process-children)))</code></pre>
 <pre class="screen">
 as it was made: "Moving the archive" 15.75 pt, 25 mm from the left; "Before
@@ -370,7 +370,7 @@ typed into a cell of the head: "Boxes held" on page 3, "Boxes held" on page 4</p
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
-<dt class="term"><code class="code">%heading-numbers%</code><span id="stylesheet-parameters-indexterm-3" class="indexterm"></span></dt>
+<dt class="term"><code class="code">%heading-<wbr>numbers%</code><span id="stylesheet-parameters-indexterm-3" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">Whether the headings of sections have their numbers
               before them. Without them the contents and the
               references have none either.</p>
@@ -381,7 +381,7 @@ typed into a cell of the head: "Boxes held" on page 3, "Boxes held" on page 4</p
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="code">%contents-depth%</code>, <code class="code">%contents-from%</code>, <code class="code">%contents-title%</code><span id="stylesheet-parameters-indexterm-4" class="indexterm"></span><span id="stylesheet-parameters-indexterm-5" class="indexterm"></span><span id="stylesheet-parameters-indexterm-6" class="indexterm"></span></dt>
+<dt class="term"><code class="code">%contents-<wbr>depth%</code>, <code class="code">%contents<span class="nb">-f</span>rom%</code>, <code class="code">%contents-<wbr>title%</code><span id="stylesheet-parameters-indexterm-4" class="indexterm"></span><span id="stylesheet-parameters-indexterm-5" class="indexterm"></span><span id="stylesheet-parameters-indexterm-6" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">How deep the contents go, 0 for none; how many lines
               they must have to be made at all; and the word over them.
               The handbook has two chapters and four sections. With a
@@ -432,7 +432,7 @@ typed into a cell of the head: "Boxes held" on page 3, "Boxes held" on page 4</p
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="code">%show-meta%</code><span id="stylesheet-parameters-indexterm-8" class="indexterm"></span></dt>
+<dt class="term"><code class="code">%show<span class="nb">-m</span>eta%</code><span id="stylesheet-parameters-indexterm-8" class="indexterm"></span></dt>
 <dd class="listitem"><p class="para">Whether what is said about the document is shown.
               Usually it is left out. Switched on, each such element is
               set where it stands, by what it holds, and has its place
@@ -471,14 +471,14 @@ typed into a cell of the head: "Boxes held" on page 3, "Boxes held" on page 4</p
 </div>
 <div class="varlistentry">
 <dt class="term">The lengths<span id="stylesheet-parameters-indexterm-11" class="indexterm"></span><span id="stylesheet-parameters-indexterm-12" class="indexterm"></span><span id="stylesheet-parameters-indexterm-13" class="indexterm"></span><span id="stylesheet-parameters-indexterm-14" class="indexterm"></span><span id="stylesheet-parameters-indexterm-15" class="indexterm"></span><span id="stylesheet-parameters-indexterm-16" class="indexterm"></span></dt>
-<dd class="listitem"><p class="para"><code class="code">%contents-indent%</code> is how far a line of
+<dd class="listitem"><p class="para"><code class="code">%contents-<wbr>indent%</code> is how far a line of
               the contents stands in for each level,
-              <code class="code">%item-indent%</code> how far an item stands in from
+              <code class="code">%item<span class="nb">-i</span>ndent%</code> how far an item stands in from
               its list and a footnote from its number,
-              <code class="code">%term-indent%</code> what is said of a term,
-              <code class="code">%note-indent%</code> a remark from both sides.
-              <code class="code">%footnote-size%</code> is the size of the text at
-              the foot of the page, <code class="code">%cell-margin%</code> the room
+              <code class="code">%term<span class="nb">-i</span>ndent%</code> what is said of a term,
+              <code class="code">%note<span class="nb">-i</span>ndent%</code> a remark from both sides.
+              <code class="code">%footnote<span class="nb">-s</span>ize%</code> is the size of the text at
+              the foot of the page, <code class="code">%cell<span class="nb">-m</span>argin%</code> the room
               between the text of a cell and its lines. A stylesheet
               has only those its rules need.</p>
 </dd>
@@ -598,7 +598,7 @@ a rule in a comment or in a string is none: ["motto"]
 a rule for the element in a context is one: []
 a stylesheet with a default rule lacks nothing: null</pre>
 <p class="para"><span id="stylesheet-type-indexterm-3" class="indexterm"></span>A page of your own has both from
-      <code class="filename">plain.mjs</code>: <code class="code">plain_of(core)</code> makes
+      <code class="filename">plain.mjs</code>: <code class="code">plain_<wbr>of(core)</code> makes
       the stylesheet for the document type a core has open, and
       <code class="code">unruled(text, names)</code> says which of the names have no
       rule in the text of a stylesheet. The application's lines are its
@@ -675,61 +675,61 @@ a stylesheet with a default rule lacks nothing: null</pre>
       the element becomes on the page. This one sets a memo on a small
       page:</p>
 <pre class="programlisting">
-<code>&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN"&#62;
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
 &#60;style-sheet&#62;
 &#60;style-specification&#62;
 &#60;style-specification-body&#62;
-;; A page for memos: every element sets its text once.
-(define (title-of nd) (select-elements (children nd) "title"))
-(define (depth nd) (if (equal? (gi (parent nd)) "section") (+ 1 (depth (parent nd))) 1))
+<span class="c">;; A page for memos: every element sets its text once.</span>
+(<span class="k">define</span> (title-of nd) (select-elements (children nd) <span class="s">"title"</span>))
+(<span class="k">define</span> (depth nd) (<span class="k">if</span> (equal? (gi (parent nd)) <span class="s">"section"</span>) (+ <span class="n">1</span> (depth (parent nd))) <span class="n">1</span>))
 
-(element memo
-  (make simple-page-sequence
-    page-width: 120mm page-height: 150mm
-    left-margin: 14mm right-margin: 14mm top-margin: 14mm bottom-margin: 14mm
-    header-margin: 6mm footer-margin: 6mm
-    font-family-name: "Helvetica" font-size: 10pt line-spacing: 13pt
-    right-footer: (make sequence font-size: 8pt (page-number-sosofo))
+(<span class="k">element</span> memo
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">120mm</span> <span class="a">page-height:</span> <span class="n">150mm</span>
+    <span class="a">left-margin:</span> <span class="n">14mm</span> <span class="a">right-margin:</span> <span class="n">14mm</span> <span class="a">top-margin:</span> <span class="n">14mm</span> <span class="a">bottom-margin:</span> <span class="n">14mm</span>
+    <span class="a">header-margin:</span> <span class="n">6mm</span> <span class="a">footer-margin:</span> <span class="n">6mm</span>
+    <span class="a">font-family-name:</span> <span class="s">"Helvetica"</span> <span class="a">font-size:</span> <span class="n">10pt</span> <span class="a">line-spacing:</span> <span class="n">13pt</span>
+    <span class="a">right-footer:</span> (<span class="k">make</span> sequence <span class="a">font-size:</span> <span class="n">8pt</span> (page-number-sosofo))
     (process-children)))
-(element subject
-  (make paragraph font-size: 16pt line-spacing: 20pt font-weight: 'bold space-after: 8pt
+(<span class="k">element</span> subject
+  (<span class="k">make</span> paragraph <span class="a">font-size:</span> <span class="n">16pt</span> <span class="a">line-spacing:</span> <span class="n">20pt</span> <span class="a">font-weight:</span> 'bold <span class="a">space-after:</span> <span class="n">8pt</span>
     (process-children)))
-(element section (make display-group space-before: 6pt (process-children)))
-(element title
-  (make paragraph font-weight: 'bold keep-with-next?: #t space-after: 3pt
-    font-size: (if (&#62; (depth (parent (current-node))) 1) 10pt 12pt)
+(<span class="k">element</span> section (<span class="k">make</span> display-group <span class="a">space-before:</span> <span class="n">6pt</span> (process-children)))
+(<span class="k">element</span> title
+  (<span class="k">make</span> paragraph <span class="a">font-weight:</span> 'bold <span class="a">keep-with-next?:</span> <span class="n">#t</span> <span class="a">space-after:</span> <span class="n">3pt</span>
+    <span class="a">font-size:</span> (<span class="k">if</span> (&#62; (depth (parent (current-node))) <span class="n">1</span>) <span class="n">10pt</span> <span class="n">12pt</span>)
     (process-children)))
-(element p (make paragraph space-after: 4pt (process-children)))
-(element em
-  (if (equal? (attribute-string "kind") "strong")
-      (make sequence font-weight: 'bold (process-children))
-      (make sequence font-posture: 'italic (process-children))))
-(element code (make sequence font-family-name: "Courier" (process-children)))
-(element see
-  (make link destination: (node-list-address (element-with-id (attribute-string "to")))
-    (make sequence font-posture: 'italic
-      (literal (data (title-of (element-with-id (attribute-string "to"))))))))
-(element ul (make display-group space-after: 2pt (process-children)))
-(element ol (make display-group space-after: 2pt (process-children)))
-(element item
-  (make display-group start-indent: (+ (inherited-start-indent) 6mm) (process-children)))
-(element (item p)
-  (make paragraph space-after: 2pt
-    first-line-start-indent: (if (first-sibling? (current-node)) -4mm 0mm)
-    (if (first-sibling? (current-node))
-        (literal (if (equal? (gi (parent (parent (current-node)))) "ol")
-                     (string-append (number-&#62;string (child-number (parent (current-node)))) ". ")
-                     "\U-2022; "))
+(<span class="k">element</span> p (<span class="k">make</span> paragraph <span class="a">space-after:</span> <span class="n">4pt</span> (process-children)))
+(<span class="k">element</span> em
+  (<span class="k">if</span> (equal? (attribute-string <span class="s">"kind"</span>) <span class="s">"strong"</span>)
+      (<span class="k">make</span> sequence <span class="a">font-weight:</span> 'bold (process-children))
+      (<span class="k">make</span> sequence <span class="a">font-posture:</span> 'italic (process-children))))
+(<span class="k">element</span> code (<span class="k">make</span> sequence <span class="a">font-family-name:</span> <span class="s">"Courier"</span> (process-children)))
+(<span class="k">element</span> see
+  (<span class="k">make</span> link <span class="a">destination:</span> (node-list-address (element-with-id (attribute-string <span class="s">"to"</span>)))
+    (<span class="k">make</span> sequence <span class="a">font-posture:</span> 'italic
+      (literal (data (title-of (element-with-id (attribute-string <span class="s">"to"</span>))))))))
+(<span class="k">element</span> ul (<span class="k">make</span> display-group <span class="a">space-after:</span> <span class="n">2pt</span> (process-children)))
+(<span class="k">element</span> ol (<span class="k">make</span> display-group <span class="a">space-after:</span> <span class="n">2pt</span> (process-children)))
+(<span class="k">element</span> item
+  (<span class="k">make</span> display-group <span class="a">start-indent:</span> (+ (inherited-start-indent) <span class="n">6mm</span>) (process-children)))
+(<span class="k">element</span> (item p)
+  (<span class="k">make</span> paragraph <span class="a">space-after:</span> <span class="n">2pt</span>
+    <span class="a">first-line-start-indent:</span> (<span class="k">if</span> (first-sibling? (current-node)) <span class="n">-4mm</span> <span class="n">0mm</span>)
+    (<span class="k">if</span> (first-sibling? (current-node))
+        (literal (<span class="k">if</span> (equal? (gi (parent (parent (current-node)))) <span class="s">"ol"</span>)
+                     (string-append (number-&#62;string (child-number (parent (current-node)))) <span class="s">". "</span>)
+                     <span class="s">"\U-2022; "</span>))
         (empty-sosofo))
     (process-children)))
-(element pre
-  (make paragraph font-family-name: "Courier" font-size: 9pt line-spacing: 11pt
-    lines: 'asis input-whitespace-treatment: 'preserve space-after: 4pt
+(<span class="k">element</span> pre
+  (<span class="k">make</span> paragraph <span class="a">font-family-name:</span> <span class="s">"Courier"</span> <span class="a">font-size:</span> <span class="n">9pt</span> <span class="a">line-spacing:</span> <span class="n">11pt</span>
+    <span class="a">lines:</span> 'asis <span class="a">input-whitespace-treatment:</span> 'preserve <span class="a">space-after:</span> <span class="n">4pt</span>
     (process-children)))
-(element note
-  (make display-group start-indent: (+ (inherited-start-indent) 6mm) space-after: 4pt
-    (make paragraph font-weight: 'bold font-size: 8pt
-      (literal (if (equal? (attribute-string "type") "warning") "WARNING" "REMARK")))
+(<span class="k">element</span> note
+  (<span class="k">make</span> display-group <span class="a">start-indent:</span> (+ (inherited-start-indent) <span class="n">6mm</span>) <span class="a">space-after:</span> <span class="n">4pt</span>
+    (<span class="k">make</span> paragraph <span class="a">font-weight:</span> 'bold <span class="a">font-size:</span> <span class="n">8pt</span>
+      (literal (<span class="k">if</span> (equal? (attribute-string <span class="s">"type"</span>) <span class="s">"warning"</span>) <span class="s">"WARNING"</span> <span class="s">"REMARK"</span>)))
     (process-children)))
 &#60;/style-specification-body&#62;
 &#60;/style-specification&#62;
@@ -754,10 +754,10 @@ a stylesheet with a default rule lacks nothing: null</pre>
             from such an offset on. The subject of the memo is this
             line:</p>
 <pre class="programlisting">
-<code>[39685, 39685, 144928, 20000, 56373,
- [[39685, 56000, 1, 0, 6, 1, 0], [95685, 4448, -1, 0, 1, 1, 6], [100133, 24000, 2, 0, 3, 1, 7],
-  [124133, 4448, -1, 0, 1, 1, 10], [128581, 56032, 3, 0, 7, 1, 11]],
- 1]</code></pre>
+<code class="language-json">[<span class="n">39685</span>, <span class="n">39685</span>, <span class="n">144928</span>, <span class="n">20000</span>, <span class="n">56373</span>,
+ [[<span class="n">39685</span>, <span class="n">56000</span>, <span class="n">1</span>, <span class="n">0</span>, <span class="n">6</span>, <span class="n">1</span>, <span class="n">0</span>], [<span class="n">95685</span>, <span class="n">4448</span>, -<span class="n">1</span>, <span class="n">0</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">6</span>], [<span class="n">100133</span>, <span class="n">24000</span>, <span class="n">2</span>, <span class="n">0</span>, <span class="n">3</span>, <span class="n">1</span>, <span class="n">7</span>],
+  [<span class="n">124133</span>, <span class="n">4448</span>, -<span class="n">1</span>, <span class="n">0</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">10</span>], [<span class="n">128581</span>, <span class="n">56032</span>, <span class="n">3</span>, <span class="n">0</span>, <span class="n">7</span>, <span class="n">1</span>, <span class="n">11</span>]],
+ <span class="n">1</span>]</code></pre>
 <p class="para">Lengths are thousandths of a point from the top left
             corner of the page. The line begins 39.685 points from the
             left and from the top, its content is 144.928 points wide and
@@ -778,7 +778,7 @@ a stylesheet with a default rule lacks nothing: null</pre>
             also says how the element sets its text. The first
             <code class="code">em</code> of the memo:</p>
 <pre class="programlisting">
-<code>[3, 230325, 67685, 0, 2, 1, 10000, 78615, 1]</code></pre>
+<code class="language-json">[<span class="n">3</span>, <span class="n">230325</span>, <span class="n">67685</span>, <span class="n">0</span>, <span class="n">2</span>, <span class="n">1</span>, <span class="n">10000</span>, <span class="n">78615</span>, <span class="n">1</span>]</code></pre>
 <p class="para">Element 3 begins at that point, no paragraph was made for
             it, it stands in line 2 of the page, and its text is set 10
             points high on a baseline at 78.615 points and slanted (the
@@ -790,7 +790,7 @@ a stylesheet with a default rule lacks nothing: null</pre>
 <dd class="listitem"><p class="para">Every area the stylesheet made a link, with where it
             leads:</p>
 <pre class="programlisting">
-<code>["link", 159195, 182685, 73370, 13000, "#before"]</code></pre>
+<code class="language-json">[<span class="s">"link"</span>, <span class="n">159195</span>, <span class="n">182685</span>, <span class="n">73370</span>, <span class="n">13000</span>, <span class="s">"#before"</span>]</code></pre>
 </dd>
 </div>
 </dl>
@@ -801,7 +801,7 @@ a stylesheet with a default rule lacks nothing: null</pre>
       knows what a paragraph is. From the marks it knows where an element
       is that has no character yet. Nothing else is asked of the
       stylesheet, and all of it follows from rules that set the content
-      of elements with <code class="code">(process-children)</code>.</p>
+      of elements with <code class="code">(process-<wbr>children)</code>.</p>
 </section>
 <section id="stylesheet-paragraphs" class="section">
 <h2 class="title"><span class="label">21.7. </span>Paragraphs</h2>
@@ -822,15 +822,15 @@ a stylesheet with a default rule lacks nothing: null</pre>
 <dd class="listitem"><p class="para"><span id="stylesheet-paragraphs-indexterm-2" class="indexterm"></span>The heading of a section is often made by the rule of the
             section, which puts a number before the title:</p>
 <pre class="programlisting">
-<code>(element section
-  (make display-group space-before: 6pt
-    (make paragraph font-weight: 'bold keep-with-next?: #t space-after: 3pt
-      font-size: (if (&#62; (depth (current-node)) 1) 10pt 12pt)
-      (literal (number-&#62;string (child-number (current-node))) ". ")
-      (with-mode heading (process-node-list (title-of (current-node)))))
+<code class="language-dsssl">(<span class="k">element</span> section
+  (<span class="k">make</span> display-group <span class="a">space-before:</span> <span class="n">6pt</span>
+    (<span class="k">make</span> paragraph <span class="a">font-weight:</span> 'bold <span class="a">keep-with-next?:</span> <span class="n">#t</span> <span class="a">space-after:</span> <span class="n">3pt</span>
+      <span class="a">font-size:</span> (<span class="k">if</span> (&#62; (depth (current-node)) <span class="n">1</span>) <span class="n">10pt</span> <span class="n">12pt</span>)
+      (literal (number-&#62;string (child-number (current-node))) <span class="s">". "</span>)
+      (<span class="k">with-mode</span> heading (process-node-list (title-of (current-node)))))
     (process-children)))
-(mode heading (element title (process-children)))
-(element title (empty-sosofo))</code></pre>
+(<span class="k">mode</span> heading (<span class="k">element</span> title (process-children)))
+(<span class="k">element</span> title (empty-sosofo))</code></pre>
 <p class="para">The paragraph is made in the rule of
             <code class="code">section</code>, and the rule of <code class="code">title</code>
             itself makes nothing. The engine reports the line as a
@@ -838,10 +838,10 @@ a stylesheet with a default rule lacks nothing: null</pre>
             element, where the seventh is −1), and its runs say which of
             its text is the title's:</p>
 <pre class="programlisting">
-<code>[39685, 99685, 107364, 13000, 110201,
- [[39685, 10008, 26, 0, 2, -1, 0], [49693, 3336, -1, 0, 1, -1, 0],
-  [53029, 38004, 27, 0, 6, 6, 0, 1], … ],
- -1, 0, 6]</code></pre>
+<code class="language-json">[<span class="n">39685</span>, <span class="n">99685</span>, <span class="n">107364</span>, <span class="n">13000</span>, <span class="n">110201</span>,
+ [[<span class="n">39685</span>, <span class="n">10008</span>, <span class="n">26</span>, <span class="n">0</span>, <span class="n">2</span>, -<span class="n">1</span>, <span class="n">0</span>], [<span class="n">49693</span>, <span class="n">3336</span>, -<span class="n">1</span>, <span class="n">0</span>, <span class="n">1</span>, -<span class="n">1</span>, <span class="n">0</span>],
+  [<span class="n">53029</span>, <span class="n">38004</span>, <span class="n">27</span>, <span class="n">0</span>, <span class="n">6</span>, <span class="n">6</span>, <span class="n">0</span>, <span class="n">1</span>], … ],
+ -<span class="n">1</span>, <span class="n">0</span>, <span class="n">6</span>]</code></pre>
 <p class="para">The heading is clicked into, typed into and split by
             <kbd class="keycap">Enter</kbd> as before, and while the title is
             empty the caret stands in the heading's line (<a class="xref" href="stylesheet.html#stylesheet-empty">Section 21.8</a>).</p>
@@ -905,11 +905,11 @@ a stylesheet with a default rule lacks nothing: null</pre>
           unless the stylesheet gives it one. A rule can set an empty
           cell with a space that is not broken at:</p>
 <pre class="programlisting">
-<code>(element cell
-  (make table-cell
-    (make paragraph
-      (if (node-list-empty? (children (current-node)))
-          (literal "\U-00A0;")
+<code class="language-dsssl">(<span class="k">element</span> cell
+  (<span class="k">make</span> table-cell
+    (<span class="k">make</span> paragraph
+      (<span class="k">if</span> (node-list-empty? (children (current-node)))
+          (literal <span class="s">"\U-00A0;"</span>)
           (process-children)))))</code></pre>
 <p class="para">Remember that what a stylesheet makes of an element without
           content may be another thing than what it makes of one with
@@ -928,7 +928,7 @@ a stylesheet with a default rule lacks nothing: null</pre>
       engine reports it as runs of no element (−1 where the element
       stands). The line of the memo's first item begins</p>
 <pre class="programlisting">
-<code>[[45354, 3500, 38, 0, 1, -1, 0], [48854, 2780, -1, 0, 1, -1, 0], [51634, 24450, 39, 0, 5, 11, 0], …</code></pre>
+<code class="language-json">[[<span class="n">45354</span>, <span class="n">3500</span>, <span class="n">38</span>, <span class="n">0</span>, <span class="n">1</span>, -<span class="n">1</span>, <span class="n">0</span>], [<span class="n">48854</span>, <span class="n">2780</span>, -<span class="n">1</span>, <span class="n">0</span>, <span class="n">1</span>, -<span class="n">1</span>, <span class="n">0</span>], [<span class="n">51634</span>, <span class="n">24450</span>, <span class="n">39</span>, <span class="n">0</span>, <span class="n">5</span>, <span class="n">11</span>, <span class="n">0</span>], …</code></pre>
 <p class="para">a bullet and a space of no element, then five characters of
       element 11. The caret never stands in such text, and it cannot be
       selected or typed over. A click on it goes to the nearest place of
@@ -949,25 +949,25 @@ a stylesheet with a default rule lacks nothing: null</pre>
       the head of every page and lists the sections before the first of
       them:</p>
 <pre class="programlisting">
-<code>(element memo
-  (make simple-page-sequence
-    page-width: 120mm page-height: 150mm
-    left-margin: 14mm right-margin: 14mm top-margin: 14mm bottom-margin: 14mm
-    header-margin: 6mm footer-margin: 6mm
-    font-family-name: "Helvetica" font-size: 10pt line-spacing: 13pt
-    right-footer: (make sequence font-size: 8pt (page-number-sosofo))
-    left-header: (make sequence font-size: 8pt
-                   (with-mode again (process-node-list (select-elements (children (current-node)) "subject"))))
-    (process-node-list (select-elements (children (current-node)) "subject"))
-    (with-mode contents (process-node-list (select-elements (children (current-node)) "section")))
+<code class="language-dsssl">(<span class="k">element</span> memo
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">120mm</span> <span class="a">page-height:</span> <span class="n">150mm</span>
+    <span class="a">left-margin:</span> <span class="n">14mm</span> <span class="a">right-margin:</span> <span class="n">14mm</span> <span class="a">top-margin:</span> <span class="n">14mm</span> <span class="a">bottom-margin:</span> <span class="n">14mm</span>
+    <span class="a">header-margin:</span> <span class="n">6mm</span> <span class="a">footer-margin:</span> <span class="n">6mm</span>
+    <span class="a">font-family-name:</span> <span class="s">"Helvetica"</span> <span class="a">font-size:</span> <span class="n">10pt</span> <span class="a">line-spacing:</span> <span class="n">13pt</span>
+    <span class="a">right-footer:</span> (<span class="k">make</span> sequence <span class="a">font-size:</span> <span class="n">8pt</span> (page-number-sosofo))
+    <span class="a">left-header:</span> (<span class="k">make</span> sequence <span class="a">font-size:</span> <span class="n">8pt</span>
+                   (<span class="k">with-mode</span> again (process-node-list (select-elements (children (current-node)) <span class="s">"subject"</span>))))
+    (process-node-list (select-elements (children (current-node)) <span class="s">"subject"</span>))
+    (<span class="k">with-mode</span> contents (process-node-list (select-elements (children (current-node)) <span class="s">"section"</span>)))
     (process-node-list (node-list-rest (children (current-node))))))
-(mode again (element subject (process-children)) (element title (process-children)))
-(mode contents
-  (element section
-    (make paragraph start-indent: 6mm
-      (make link destination: (node-list-address (current-node))
-        (with-mode again (process-node-list (title-of (current-node))))
-        (literal " \U-2026; ")
+(<span class="k">mode</span> again (<span class="k">element</span> subject (process-children)) (<span class="k">element</span> title (process-children)))
+(<span class="k">mode</span> contents
+  (<span class="k">element</span> section
+    (<span class="k">make</span> paragraph <span class="a">start-indent:</span> <span class="n">6mm</span>
+      (<span class="k">make</span> link <span class="a">destination:</span> (node-list-address (current-node))
+        (<span class="k">with-mode</span> again (process-node-list (title-of (current-node))))
+        (literal <span class="s">" \U-2026; "</span>)
         (current-node-page-number-sosofo)))))</code></pre>
 <p class="para">The first lines of the page are now (what each says; the
       element its paragraph was made for; whether the line is set
@@ -1002,10 +1002,10 @@ a stylesheet with a default rule lacks nothing: null</pre>
       document gives the editor an area to follow. The memo's reference
       does:</p>
 <pre class="programlisting">
-<code>(element see
-  (make link destination: (node-list-address (element-with-id (attribute-string "to")))
-    (make sequence font-posture: 'italic
-      (literal (data (title-of (element-with-id (attribute-string "to"))))))))</code></pre>
+<code class="language-dsssl">(<span class="k">element</span> see
+  (<span class="k">make</span> link <span class="a">destination:</span> (node-list-address (element-with-id (attribute-string <span class="s">"to"</span>)))
+    (<span class="k">make</span> sequence <span class="a">font-posture:</span> 'italic
+      (literal (data (title-of (element-with-id (attribute-string <span class="s">"to"</span>))))))))</code></pre>
 <p class="para">and so do the lines of the list of sections above. The engine
       names the destination by the ID of the element, or by its index
       where it has none. In the application a click with the command key
@@ -1028,7 +1028,7 @@ a stylesheet with a default rule lacks nothing: null</pre>
       still shows the lines as the stylesheet sets them, but
       <kbd class="keycap">Enter</kbd> makes a second element.</p>
 <p class="para"><span id="stylesheet-lines-indexterm-1" class="indexterm"></span>For a break within an ordinary paragraph the stylesheet has a
-      rule that makes a <code class="code">paragraph-break</code> for some element;
+      rule that makes a <code class="code">paragraph-<wbr>break</code> for some element;
       which element that is, the handles say
       (<code class="literal">line_break</code>).</p>
 </section>
@@ -1039,7 +1039,7 @@ a stylesheet with a default rule lacks nothing: null</pre>
       The engine then sets nothing. If the memo's stylesheet had the
       rule</p>
 <pre class="programlisting">
-<code>(element (item pre) (error "this stylesheet sets no listing in an item"))</code></pre>
+<code class="language-dsssl">(<span class="k">element</span> (item pre) (error <span class="s">"this stylesheet sets no listing in an item"</span>))</code></pre>
 <p class="para">and an author took a <code class="code">pre</code> from the catalogue behind
       the paragraph of an item, which the DTD allows, the engine would
       answer</p>
@@ -1079,7 +1079,11 @@ dazzle:memo.dsl:25:12:E: "paragraf" is not the name of any flow object class</pr
           sections, with what the engine kept of everything else.</p>
 </li>
 <li class="listitem"><p class="para">When the hand rests, the whole document is set. The
-          application waits seven tenths of a second.</p>
+          application waits by what that setting costs, for a key that
+          meets it waits for it: seven tenths of a second where the
+          setting takes no more, in a long book the time of four
+          settings where only text was typed and of two where an
+          element came or went, ten seconds at most.</p>
 </li>
 </ul>
 </div>
@@ -1128,7 +1132,7 @@ dazzle:memo.dsl:25:12:E: "paragraf" is not the name of any flow object class</pr
 <ul>
 <li class="listitem"><p class="para"><span id="stylesheet-not-indexterm-1" class="indexterm"></span>It does not hide what the stylesheet does not show. An
           element whose rule makes nothing, an
-          <code class="code">(empty-sosofo)</code>, is in the tree and in the path,
+          <code class="code">(empty-<wbr>sosofo)</code>, is in the tree and in the path,
           its text is found by searching, and the arrow keys step into
           it; the caret then shows where the element would begin, and
           what is typed changes the document without a trace on the
@@ -1155,7 +1159,7 @@ dazzle:memo.dsl:25:12:E: "paragraf" is not the name of any flow object class</pr
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="handles.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 20. Handles</span></a><a rel="next" class="next" href="part-embedding.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part IV. The Editor in a Page of Your Own</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="handles.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 20. Handles</span></a><a rel="next" class="next" href="part-embedding.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part IV. The Editor in a Page of Your Own</span></a></nav>
 </footer>
 </body>
 </html>

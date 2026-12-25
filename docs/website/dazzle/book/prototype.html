@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="transformation.html">Part III. Transformation and Code Generation</a></li><li><span aria-current="page">Chapter 25. A Prototype, a Model and a Metamodel</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="template.html" title="Chapter 26. From a Template to a Generator"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="transformation.html" title="Part III. Transformation and Code Generation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="template.html" title="Chapter 26. From a Template to a Generator"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="prototype" class="chapter">
@@ -84,49 +84,49 @@
       <code class="filename">shop</code> has two records, each a file of its
       own. <code class="filename">Customer.py</code>:</p>
 <pre class="programlisting">
-<code># A record of shop. Do not edit.
-from dataclasses import dataclass
+<code class="language-python"><span class="c"># A record of shop. Do not edit.</span>
+<span class="k">from</span> dataclasses <span class="k">import</span> dataclass
 
 
 @dataclass
-class Customer:
-    full_name: str = None
-    email: str = None</code></pre>
+<span class="k">class</span> Customer:
+    full_name: str = <span class="n">None</span>
+    email: str = <span class="n">None</span></code></pre>
 <p class="para">and <code class="filename">Article.py</code>:</p>
 <pre class="programlisting">
-<code># A record of shop. Do not edit.
-from dataclasses import dataclass
+<code class="language-python"><span class="c"># A record of shop. Do not edit.</span>
+<span class="k">from</span> dataclasses <span class="k">import</span> dataclass
 
 
 @dataclass
-class Article:
-    title: str = None
-    price_cents: int = None</code></pre>
+<span class="k">class</span> Article:
+    title: str = <span class="n">None</span>
+    price_cents: int = <span class="n">None</span></code></pre>
 <p class="para">The file <code class="filename">check.py</code> makes one of each and
       shows it:</p>
 <pre class="programlisting">
-<code># Makes one of every record of shop and shows it.
-from Customer import Customer
-from Article import Article
+<code class="language-python"><span class="c"># Makes one of every record of shop and shows it.</span>
+<span class="k">from</span> Customer <span class="k">import</span> Customer
+<span class="k">from</span> Article <span class="k">import</span> Article
 
-print("The records of shop:\n")
+print(<span class="s">"The records of shop:\n"</span>)
 print(Customer())
 print(Article())</code></pre>
 <p class="para">and <code class="filename">index.html</code> is the page:</p>
 <pre class="programlisting">
-<code>&#60;!DOCTYPE html&#62;
-&#60;html lang="en"&#62;
-&#60;head&#62;
-&#60;title&#62;shop&#60;/title&#62;
-&#60;/head&#62;
-&#60;body&#62;
-&#60;h1&#62;The records of shop&#60;/h1&#62;
-&#60;ul&#62;
-&#60;li&#62;Customer&#60;/li&#62;
-&#60;li&#62;Article&#60;/li&#62;
-&#60;/ul&#62;
-&#60;/body&#62;
-&#60;/html&#62;</code></pre>
+<code class="language-html"><span class="d">&#60;!DOCTYPE</span> html&#62;
+&#60;<span class="t">html</span> <span class="a">lang</span>=<span class="s">"en"</span>&#62;
+&#60;<span class="t">head</span>&#62;
+&#60;<span class="t">title</span>&#62;shop&#60;/<span class="t">title</span>&#62;
+&#60;/<span class="t">head</span>&#62;
+&#60;<span class="t">body</span>&#62;
+&#60;<span class="t">h1</span>&#62;The records of shop&#60;/<span class="t">h1</span>&#62;
+&#60;<span class="t">ul</span>&#62;
+&#60;<span class="t">li</span>&#62;Customer&#60;/<span class="t">li</span>&#62;
+&#60;<span class="t">li</span>&#62;Article&#60;/<span class="t">li</span>&#62;
+&#60;/<span class="t">ul</span>&#62;
+&#60;/<span class="t">body</span>&#62;
+&#60;/<span class="t">html</span>&#62;</code></pre>
 <p class="para">The prototype is tried out like any program written by
       hand:</p>
 <pre class="screen">
@@ -202,17 +202,17 @@ Article(title=None, price_cents=None)</pre>
  10 
 
 </pre><pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;schema name="shop"&#62;
-  &#60;record name="Customer"&#62;
-    &#60;field name="full_name" type="str"/&#62;
-    &#60;field name="email" type="str"/&#62;
-  &#60;/record&#62;
-  &#60;record name="Article"&#62;
-    &#60;field name="title" type="str"/&#62;
-    &#60;field name="price_cents" type="int"/&#62;
-  &#60;/record&#62;
-&#60;/schema&#62;</code></pre></div>
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+&#60;<span class="t">schema</span> <span class="a">name</span>=<span class="s">"shop"</span>&#62;
+  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"Customer"</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"full_name"</span> <span class="a">type</span>=<span class="s">"str"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"email"</span> <span class="a">type</span>=<span class="s">"str"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;
+  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"Article"</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"title"</span> <span class="a">type</span>=<span class="s">"str"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"price_cents"</span> <span class="a">type</span>=<span class="s">"int"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;
+&#60;/<span class="t">schema</span>&#62;</code></pre></div>
 <p class="para">The element at the top has the name of the whole as an
       attribute, because another program may be generated with the same
       generator one day, or this one renamed. In it is one element for
@@ -232,10 +232,10 @@ Article(title=None, price_cents=None)</pre>
       missing. The stylesheet <code class="filename">nothing.dsl</code> makes
       nothing, so that a run with it only parses:</p>
 <pre class="programlisting">
-<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN"&#62;
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
 
-;; Makes nothing: a run with it only parses the document.
-(root (empty-sosofo))</code></pre>
+<span class="c">;; Makes nothing: a run with it only parses the document.</span>
+(<span class="k">root</span> (empty-sosofo))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d nothing.dsl xml.dcl model.xml</kbd>
 dazzle:model.xml:2:0:E: prolog can't be omitted unless CONCUR NO and LINK EXPLICIT NO and either IMPLYDEF ELEMENT YES or IMPLYDEF DOCTYPE YES
@@ -259,11 +259,11 @@ dazzle:model.xml:2:0:E: no document type declaration; will parse without validat
       least one: a model of nothing is more likely a mistake than a
       wish.</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;!DOCTYPE schema [
-  &#60;!ELEMENT schema (record+)&#62;
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> schema [
+  <span class="d">&#60;!ELEMENT</span> schema (record+)&#62;
 ]&#62;
-&#60;schema name="shop"&#62;</code></pre>
+&#60;<span class="t">schema</span> <span class="a">name</span>=<span class="s">"shop"</span>&#62;</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d nothing.dsl xml.dcl step1.xml</kbd>
 dazzle:step1.xml:5:13:E: there is no attribute "name"
@@ -284,8 +284,8 @@ dazzle:step1.xml:12:41:E: element "field" undefined</pre>
       <code class="literal">#REQUIRED</code> says a schema without a name is an
       error.</p>
 <pre class="programlisting">
-<code class="language-xml">  &#60;!ATTLIST schema
-            name CDATA #REQUIRED&#62;</code></pre>
+<code class="language-xml">  <span class="d">&#60;!ATTLIST</span> schema
+            name CDATA <span class="k">#REQUIRED</span>&#62;</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d nothing.dsl xml.dcl step2.xml</kbd>
 dazzle:step2.xml:8:15:E: there is no attribute "name"
@@ -295,9 +295,9 @@ dazzle:step2.xml:9:16:E: there is no attribute "name"
 <p class="para">The list begins a line later. The third step declares the
       record: it has fields, at least one, and a name.</p>
 <pre class="programlisting">
-<code class="language-xml">  &#60;!ELEMENT record (field+)&#62;
-  &#60;!ATTLIST record
-            name CDATA #REQUIRED&#62;</code></pre>
+<code class="language-xml">  <span class="d">&#60;!ELEMENT</span> record (field+)&#62;
+  <span class="d">&#60;!ATTLIST</span> record
+            name CDATA <span class="k">#REQUIRED</span>&#62;</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d nothing.dsl xml.dcl step3.xml</kbd>
 dazzle:step3.xml:12:16:E: there is no attribute "name"
@@ -310,10 +310,10 @@ dazzle:step3.xml:17:41:E: element "field" undefined</pre>
       declaration says with <code class="literal">EMPTY</code>, and two
       attributes, both required:</p>
 <pre class="programlisting">
-<code class="language-xml">  &#60;!ELEMENT field  EMPTY&#62;
-  &#60;!ATTLIST field
-            name CDATA #REQUIRED
-            type CDATA #REQUIRED&#62;</code></pre>
+<code class="language-xml">  <span class="d">&#60;!ELEMENT</span> field  EMPTY&#62;
+  <span class="d">&#60;!ATTLIST</span> field
+            name CDATA <span class="k">#REQUIRED</span>
+            type CDATA <span class="k">#REQUIRED</span>&#62;</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d nothing.dsl xml.dcl shop.xml; echo "status $?"</kbd>
 status 0</pre>
@@ -321,29 +321,29 @@ status 0</pre>
       <code class="filename">shop.xml</code>, is a valid document of a type that
       did not exist an hour ago:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;!DOCTYPE schema [
-  &#60;!ELEMENT schema (record+)&#62;
-  &#60;!ATTLIST schema
-            name CDATA #REQUIRED&#62;
-  &#60;!ELEMENT record (field+)&#62;
-  &#60;!ATTLIST record
-            name CDATA #REQUIRED&#62;
-  &#60;!ELEMENT field  EMPTY&#62;
-  &#60;!ATTLIST field
-            name CDATA #REQUIRED
-            type CDATA #REQUIRED&#62;
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> schema [
+  <span class="d">&#60;!ELEMENT</span> schema (record+)&#62;
+  <span class="d">&#60;!ATTLIST</span> schema
+            name CDATA <span class="k">#REQUIRED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> record (field+)&#62;
+  <span class="d">&#60;!ATTLIST</span> record
+            name CDATA <span class="k">#REQUIRED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> field  EMPTY&#62;
+  <span class="d">&#60;!ATTLIST</span> field
+            name CDATA <span class="k">#REQUIRED</span>
+            type CDATA <span class="k">#REQUIRED</span>&#62;
 ]&#62;
-&#60;schema name="shop"&#62;
-  &#60;record name="Customer"&#62;
-    &#60;field name="full_name" type="str"/&#62;
-    &#60;field name="email" type="str"/&#62;
-  &#60;/record&#62;
-  &#60;record name="Article"&#62;
-    &#60;field name="title" type="str"/&#62;
-    &#60;field name="price_cents" type="int"/&#62;
-  &#60;/record&#62;
-&#60;/schema&#62;</code></pre>
+&#60;<span class="t">schema</span> <span class="a">name</span>=<span class="s">"shop"</span>&#62;
+  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"Customer"</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"full_name"</span> <span class="a">type</span>=<span class="s">"str"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"email"</span> <span class="a">type</span>=<span class="s">"str"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;
+  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"Article"</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"title"</span> <span class="a">type</span>=<span class="s">"str"</span>/&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"price_cents"</span> <span class="a">type</span>=<span class="s">"int"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;
+&#60;/<span class="t">schema</span>&#62;</code></pre>
 <p class="para">The type of a field is declared as any text for now. That is
       less than could be said, and it is left so on purpose: the
       metamodel says what the two records needed, and it grows when a
@@ -359,12 +359,12 @@ status 0</pre>
       misspelled element, and a record that is announced and has no
       fields yet.</p>
 <pre class="programlisting">
-<code class="language-xml">  &#60;record name="Article"&#62;
-    &#60;field name="title" type="str"/&#62;
-    &#60;feild name="price_cents"/&#62;
-  &#60;/record&#62;
-  &#60;record name="Supplier"/&#62;
-&#60;/schema&#62;</code></pre>
+<code class="language-xml">  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"Article"</span>&#62;
+    &#60;<span class="t">field</span> <span class="a">name</span>=<span class="s">"title"</span> <span class="a">type</span>=<span class="s">"str"</span>/&#62;
+    &#60;<span class="t">feild</span> <span class="a">name</span>=<span class="s">"price_cents"</span>/&#62;
+  &#60;/<span class="t">record</span>&#62;
+  &#60;<span class="t">record</span> <span class="a">name</span>=<span class="s">"Supplier"</span>/&#62;
+&#60;/<span class="t">schema</span>&#62;</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d nothing.dsl xml.dcl slips.xml; echo "status $?"</kbd>
 dazzle:slips.xml:21:16:E: there is no attribute "name"
@@ -400,7 +400,7 @@ status 1</pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="transformation.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part III. Transformation and Code Generation</span></a><a rel="next" class="next" href="template.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 26. From a Template to a Generator</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="transformation.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part III. Transformation and Code Generation</span></a><a rel="next" class="next" href="template.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 26. From a Template to a Generator</span></a></nav>
 </footer>
 </body>
 </html>

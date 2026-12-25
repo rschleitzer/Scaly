@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="typesetting.html">Part II. Typesetting</a></li><li><span aria-current="page">Chapter 18. Pages</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="paragraphs.html" title="Chapter 17. Paragraphs and Lines"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="fonts.html" title="Chapter 19. Fonts and Characters"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="paragraphs.html" title="Chapter 17. Paragraphs and Lines"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="fonts.html" title="Chapter 19. Fonts and Characters"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="pages" class="chapter">
@@ -44,9 +44,9 @@
 </ol>
 </nav>
 <p class="para"><span id="pages-indexterm-1" class="indexterm"></span>What a page is, and how a stylesheet says it. The language has two
-    flow object classes for pages. <code class="literal">simple-page-sequence</code>
+    flow object classes for pages. <code class="literal">simple-<wbr>page-<wbr>sequence</code>
     describes a page with a handful of lengths and is enough for most
-    documents; <code class="literal">page-sequence</code> takes its pages from
+    documents; <code class="literal">page<span class="nb">-s</span>equence</code> takes its pages from
     <dfn class="firstterm">page models</dfn>, which place any number of regions
     on a page and say what flows into each. This chapter treats both, then
     columns, areas of a fixed size, and what the engine says when
@@ -55,50 +55,50 @@
     the almanac of a small harbour: a title, a preface of two paragraphs,
     and three chapters of paragraphs and short notes. Its beginning:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;!DOCTYPE almanac [
-  &#60;!ELEMENT almanac (title, preface, chapter+)&#62;
-  &#60;!ELEMENT preface (p+)&#62;
-  &#60;!ELEMENT chapter (title, (p | note)+)&#62;
-  &#60;!ELEMENT title   (#PCDATA)&#62;
-  &#60;!ELEMENT p       (#PCDATA)&#62;
-  &#60;!ELEMENT note    (#PCDATA)&#62;
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> almanac [
+  <span class="d">&#60;!ELEMENT</span> almanac (title, preface, chapter+)&#62;
+  <span class="d">&#60;!ELEMENT</span> preface (p+)&#62;
+  <span class="d">&#60;!ELEMENT</span> chapter (title, (p | note)+)&#62;
+  <span class="d">&#60;!ELEMENT</span> title   (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> p       (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> note    (<span class="k">#PCDATA)</span>&#62;
 ]&#62;
-&#60;almanac&#62;
-  &#60;title&#62;The Harbour Almanac&#60;/title&#62;
-  &#60;preface&#62;
-    &#60;p&#62;This almanac is kept in the harbour office and is written for
+&#60;<span class="t">almanac</span>&#62;
+  &#60;<span class="t">title</span>&#62;The Harbour Almanac&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">preface</span>&#62;
+    &#60;<span class="t">p</span>&#62;This almanac is kept in the harbour office and is written for
       the people who work on the water: the crews of the fishing boats,
       the pilots, and the men who look after the mole and the lights.
       It says what they have to know about this harbour and nothing
-      that is true of every harbour.&#60;/p&#62;</code></pre>
+      that is true of every harbour.&#60;/<span class="t">p</span>&#62;</code></pre>
 <section id="pages-simple" class="section">
 <h2 class="title"><span class="label">18.1. </span>The simple page</h2>
-<p class="para"><span id="pages-simple-indexterm-1" class="indexterm"></span>A <span id="pages-simple-indexterm-2" class="indexterm"></span><code class="literal">simple-page-sequence</code> has a page of one
+<p class="para"><span id="pages-simple-indexterm-1" class="indexterm"></span>A <span id="pages-simple-indexterm-2" class="indexterm"></span><code class="literal">simple-<wbr>page-<wbr>sequence</code> has a page of one
       column, with a line above the text and a line below it. The
       stylesheet <code class="filename">simple.dsl</code> uses everything it
       has:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element almanac
-  (make simple-page-sequence
-    page-width: 105mm
-    page-height: 148mm
-    left-margin: 15mm
-    right-margin: 12mm
-    top-margin: 20mm
-    bottom-margin: 18mm
-    header-margin: 10mm
-    footer-margin: 8mm
-    font-size: 9pt
-    line-spacing: 12pt
-    left-header: (literal "The Harbour Almanac")
-    right-header: (make sequence
-                    font-posture: 'italic
-                    (literal "Edition of this winter"))
-    center-footer: (make sequence
-                     (literal "- ")
+<code class="language-dsssl">(<span class="k">element</span> almanac
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">105mm</span>
+    <span class="a">page-height:</span> <span class="n">148mm</span>
+    <span class="a">left-margin:</span> <span class="n">15mm</span>
+    <span class="a">right-margin:</span> <span class="n">12mm</span>
+    <span class="a">top-margin:</span> <span class="n">20mm</span>
+    <span class="a">bottom-margin:</span> <span class="n">18mm</span>
+    <span class="a">header-margin:</span> <span class="n">10mm</span>
+    <span class="a">footer-margin:</span> <span class="n">8mm</span>
+    <span class="a">font-size:</span> <span class="n">9pt</span>
+    <span class="a">line-spacing:</span> <span class="n">12pt</span>
+    <span class="a">left-header:</span> (literal <span class="s">"The Harbour Almanac"</span>)
+    <span class="a">right-header:</span> (<span class="k">make</span> sequence
+                    <span class="a">font-posture:</span> 'italic
+                    (literal <span class="s">"Edition of this winter"</span>))
+    <span class="a">center-footer:</span> (<span class="k">make</span> sequence
+                     (literal <span class="s">"- "</span>)
                      (page-number-sosofo)
-                     (literal " -"))
+                     (literal <span class="s">" -"</span>))
     (process-children)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t pdf -o simple.pdf -d simple.dsl xml.dcl almanac.xml</kbd></pre>
@@ -110,29 +110,29 @@ $ <kbd class="userinput">dazzle -t pdf -o simple.pdf -d simple.dsl xml.dcl alman
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
-<dt class="term"><span id="pages-simple-indexterm-3" class="indexterm"></span><code class="literal">page-width:</code>,
-          <span id="pages-simple-indexterm-4" class="indexterm"></span><code class="literal">page-height:</code></dt>
+<dt class="term"><span id="pages-simple-indexterm-3" class="indexterm"></span><code class="literal">page<span class="nb">-w</span>idth:</code>,
+          <span id="pages-simple-indexterm-4" class="indexterm"></span><code class="literal">page<span class="nb">-h</span>eight:</code></dt>
 <dd class="listitem"><p class="para"><span id="pages-simple-indexterm-5" class="indexterm"></span>the size of the paper. Where a stylesheet says nothing,
             the page is A4, 210 by 297 millimetres.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="pages-simple-indexterm-6" class="indexterm"></span><code class="literal">left-margin:</code>,
-          <span id="pages-simple-indexterm-7" class="indexterm"></span><code class="literal">right-margin:</code>,
-          <span id="pages-simple-indexterm-8" class="indexterm"></span><code class="literal">top-margin:</code>,
-          <span id="pages-simple-indexterm-9" class="indexterm"></span><code class="literal">bottom-margin:</code></dt>
+<dt class="term"><span id="pages-simple-indexterm-6" class="indexterm"></span><code class="literal">left<span class="nb">-m</span>argin:</code>,
+          <span id="pages-simple-indexterm-7" class="indexterm"></span><code class="literal">right-<wbr>margin:</code>,
+          <span id="pages-simple-indexterm-8" class="indexterm"></span><code class="literal">top<span class="nb">-m</span>argin:</code>,
+          <span id="pages-simple-indexterm-9" class="indexterm"></span><code class="literal">bottom-<wbr>margin:</code></dt>
 <dd class="listitem"><p class="para"><span id="pages-simple-indexterm-10" class="indexterm"></span>the distances of the text from the four edges; one inch
             each where nothing is said. The start indent of a paragraph
             counts from the left margin.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="pages-simple-indexterm-11" class="indexterm"></span><code class="literal">left-header:</code>,
-          <span id="pages-simple-indexterm-12" class="indexterm"></span><code class="literal">center-header:</code>,
-          <span id="pages-simple-indexterm-13" class="indexterm"></span><code class="literal">right-header:</code>,
-          <span id="pages-simple-indexterm-14" class="indexterm"></span><code class="literal">left-footer:</code>,
-          <span id="pages-simple-indexterm-15" class="indexterm"></span><code class="literal">center-footer:</code>,
-          <span id="pages-simple-indexterm-16" class="indexterm"></span><code class="literal">right-footer:</code></dt>
+<dt class="term"><span id="pages-simple-indexterm-11" class="indexterm"></span><code class="literal">left<span class="nb">-h</span>eader:</code>,
+          <span id="pages-simple-indexterm-12" class="indexterm"></span><code class="literal">center-<wbr>header:</code>,
+          <span id="pages-simple-indexterm-13" class="indexterm"></span><code class="literal">right-<wbr>header:</code>,
+          <span id="pages-simple-indexterm-14" class="indexterm"></span><code class="literal">left<span class="nb">-f</span>ooter:</code>,
+          <span id="pages-simple-indexterm-15" class="indexterm"></span><code class="literal">center-<wbr>footer:</code>,
+          <span id="pages-simple-indexterm-16" class="indexterm"></span><code class="literal">right-<wbr>footer:</code></dt>
 <dd class="listitem"><p class="para"><span id="pages-simple-indexterm-17" class="indexterm"></span>six places for a sosofo that is set again on every page:
             at the left margin, in the middle, and at the right margin,
             above the text and below it. The value is usually a
@@ -141,8 +141,8 @@ $ <kbd class="userinput">dazzle -t pdf -o simple.pdf -d simple.dsl xml.dcl alman
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="pages-simple-indexterm-18" class="indexterm"></span><code class="literal">header-margin:</code>,
-          <span id="pages-simple-indexterm-19" class="indexterm"></span><code class="literal">footer-margin:</code></dt>
+<dt class="term"><span id="pages-simple-indexterm-18" class="indexterm"></span><code class="literal">header-<wbr>margin:</code>,
+          <span id="pages-simple-indexterm-19" class="indexterm"></span><code class="literal">footer-<wbr>margin:</code></dt>
 <dd class="listitem"><p class="para">the distance of the header from the top edge of the page,
             measured to the top of its line, and of the footer from the
             bottom edge, measured to the foot of its line. Without them
@@ -155,7 +155,7 @@ $ <kbd class="userinput">dazzle -t pdf -o simple.pdf -d simple.dsl xml.dcl alman
 <p class="para">Headers and footers are set in the font the page sequence
       says, here 9 points, unless their sosofo says otherwise, as the
       right header does.</p>
-<p class="para"><code class="literal">(page-number-sosofo)</code> stands for the number of
+<p class="para"><code class="literal">(page<span class="nb">-n</span>umber-<wbr>sosofo)</code> stands for the number of
       the page it is set on. It can be used wherever a sosofo can, also in
       the text, but a header or a footer is its place.</p>
 </section>
@@ -172,27 +172,27 @@ $ <kbd class="userinput">dazzle -t pdf -o simple.pdf -d simple.dsl xml.dcl alman
       before it uses them. This is the head of
       <code class="filename">numbered.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(declare-characteristic page-number-format
-  "UNREGISTERED::James Clark//Characteristic::page-number-format"
-  "1")
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> page-number-format
+  <span class="s">"UNREGISTERED::James Clark//Characteristic::page-number-format"</span>
+  <span class="s">"1"</span>)
 
-(declare-characteristic page-number-restart?
-  "UNREGISTERED::James Clark//Characteristic::page-number-restart?"
-  #f)
+(<span class="k">declare-characteristic</span> page-number-restart?
+  <span class="s">"UNREGISTERED::James Clark//Characteristic::page-number-restart?"</span>
+  <span class="n">#f</span>)
 
-(define if-first-page
+(<span class="k">define</span> if-first-page
   (external-procedure
-    "UNREGISTERED::James Clark//Procedure::if-first-page"))
+    <span class="s">"UNREGISTERED::James Clark//Procedure::if-first-page"</span>))
 
-(define if-front-page
+(<span class="k">define</span> if-front-page
   (external-procedure
-    "UNREGISTERED::James Clark//Procedure::if-front-page"))</code></pre>
+    <span class="s">"UNREGISTERED::James Clark//Procedure::if-front-page"</span>))</code></pre>
 <p class="para">The characteristics belong to
-      <code class="literal">simple-page-sequence</code>.</p>
+      <code class="literal">simple-<wbr>page-<wbr>sequence</code>.</p>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
-<dt class="term"><span id="pages-numbers-indexterm-4" class="indexterm"></span><code class="literal">page-number-format:</code></dt>
+<dt class="term"><span id="pages-numbers-indexterm-4" class="indexterm"></span><code class="literal">page<span class="nb">-n</span>umber-<wbr>format:</code></dt>
 <dd class="listitem"><p class="para"><span id="pages-numbers-indexterm-5" class="indexterm"></span>a string of one character: <code class="literal">"1"</code> for
             Arabic numerals, <code class="literal">"i"</code> and
             <code class="literal">"I"</code> for small and capital Roman ones,
@@ -201,7 +201,7 @@ $ <kbd class="userinput">dazzle -t pdf -o simple.pdf -d simple.dsl xml.dcl alman
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="pages-numbers-indexterm-6" class="indexterm"></span><code class="literal">page-number-restart?:</code></dt>
+<dt class="term"><span id="pages-numbers-indexterm-6" class="indexterm"></span><code class="literal">page<span class="nb">-n</span>umber-<wbr>restart?:</code></dt>
 <dd class="listitem"><p class="para"><span id="pages-numbers-indexterm-7" class="indexterm"></span>with <code class="literal">#t</code>, the first page of the sequence
             has the number 1. A sequence that does not say so goes on
             where the sequence before it ended.</p>
@@ -211,43 +211,43 @@ $ <kbd class="userinput">dazzle -t pdf -o simple.pdf -d simple.dsl xml.dcl alman
 </div>
 <p class="para"><span id="pages-numbers-indexterm-8" class="indexterm"></span>The two procedures choose between two sosofos by the page they
       are set on, and are meant for headers and footers.
-      <code class="literal">(if-first-page <var class="replaceable">first</var>
+      <code class="literal">(if<span class="nb">-f</span>irst<span class="nb">-p</span>age <var class="replaceable">first</var>
       <var class="replaceable">other</var>)</code> is its first argument on
       the first page of a sequence and its second on all others.
-      <code class="literal">(if-front-page <var class="replaceable">front</var>
+      <code class="literal">(if<span class="nb">-f</span>ront<span class="nb">-p</span>age <var class="replaceable">front</var>
       <var class="replaceable">back</var>)</code> is its first argument on
       a page with an odd number, the front of a sheet printed on both
       sides, and its second on one with an even number.</p>
 <p class="para">The rest of the stylesheet has a procedure for a page sequence,
       called twice:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (pages format content)
-  (make simple-page-sequence
-    page-width: 105mm
-    page-height: 90mm
-    left-margin: 15mm
-    right-margin: 12mm
-    top-margin: 20mm
-    bottom-margin: 18mm
-    font-size: 9pt
-    line-spacing: 12pt
-    page-number-format: format
-    page-number-restart?: #t
-    center-header: (if-first-page
+<code class="language-dsssl">(<span class="k">define</span> (pages format content)
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">105mm</span>
+    <span class="a">page-height:</span> <span class="n">90mm</span>
+    <span class="a">left-margin:</span> <span class="n">15mm</span>
+    <span class="a">right-margin:</span> <span class="n">12mm</span>
+    <span class="a">top-margin:</span> <span class="n">20mm</span>
+    <span class="a">bottom-margin:</span> <span class="n">18mm</span>
+    <span class="a">font-size:</span> <span class="n">9pt</span>
+    <span class="a">line-spacing:</span> <span class="n">12pt</span>
+    <span class="a">page-number-format:</span> format
+    <span class="a">page-number-restart?:</span> <span class="n">#t</span>
+    <span class="a">center-header:</span> (if-first-page
                      (empty-sosofo)
-                     (literal "The Harbour Almanac"))
-    left-footer: (if-front-page
+                     (literal <span class="s">"The Harbour Almanac"</span>))
+    <span class="a">left-footer:</span> (if-front-page
                    (empty-sosofo)
                    (page-number-sosofo))
-    right-footer: (if-front-page
+    <span class="a">right-footer:</span> (if-front-page
                     (page-number-sosofo)
                     (empty-sosofo))
     content))
 
-(element almanac
+(<span class="k">element</span> almanac
   (sosofo-append
-    (pages "i" (process-matching-children "title" "preface"))
-    (pages "1" (process-matching-children "chapter"))))</code></pre>
+    (pages <span class="s">"i"</span> (process-matching-children <span class="s">"title"</span> <span class="s">"preface"</span>))
+    (pages <span class="s">"1"</span> (process-matching-children <span class="s">"chapter"</span>))))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t pdf -o numbered.pdf -d numbered.dsl xml.dcl almanac.xml</kbd></pre>
 <p class="para">The pages are small, 105 by 90 millimetres, so that the preface
@@ -263,13 +263,13 @@ $ <kbd class="userinput">dazzle -t pdf -o numbered.pdf -d numbered.dsl xml.dcl a
       <code class="filename">chapters.dsl</code> makes the sequences so, and
       only the first chapter begins the numbers anew:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element almanac
+<code class="language-dsssl">(<span class="k">element</span> almanac
   (sosofo-append
-    (pages "i" #f (process-matching-children "title" "preface"))
-    (process-matching-children "chapter")))
+    (pages <span class="s">"i"</span> <span class="n">#f</span> (process-matching-children <span class="s">"title"</span> <span class="s">"preface"</span>))
+    (process-matching-children <span class="s">"chapter"</span>)))
 
-(element chapter
-  (pages "1" (= (child-number) 1) (process-children)))</code></pre>
+(<span class="k">element</span> chapter
+  (pages <span class="s">"1"</span> (= (child-number) <span class="n">1</span>) (process-children)))</code></pre>
 <p class="para">Its procedure <code class="literal">pages</code> takes the format, the
       restart and the content, and puts the number into the middle of
       the foot. The script <code class="filename">lines.sh</code>
@@ -311,64 +311,64 @@ page
       more than one, or one whose first page differs from the others in
       more than a header, is described by a <dfn class="firstterm">page
       model</dfn><span id="pages-models-indexterm-1" class="indexterm"></span> and set by the flow object class
-      <span id="pages-models-indexterm-2" class="indexterm"></span><code class="literal">page-sequence</code>. A page model is defined at the top
-      level of a stylesheet with <span id="pages-models-indexterm-3" class="indexterm"></span><code class="literal">define-page-model</code>.
+      <span id="pages-models-indexterm-2" class="indexterm"></span><code class="literal">page<span class="nb">-s</span>equence</code>. A page model is defined at the top
+      level of a stylesheet with <span id="pages-models-indexterm-3" class="indexterm"></span><code class="literal">define-<wbr>page-<wbr>model</code>.
       The stylesheet <code class="filename">model.dsl</code> has two of
       them:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define-page-model opening
-  (width 105mm)
-  (height 148mm)
+<code class="language-dsssl">(<span class="k">define-page-model</span> opening
+  (width <span class="n">105mm</span>)
+  (height <span class="n">148mm</span>)
   (region
-    (x-origin 15mm) (y-origin 118mm)
-    (width 78mm) (height 14mm)
+    (x-origin <span class="n">15mm</span>) (y-origin <span class="n">118mm</span>)
+    (width <span class="n">78mm</span>) (height <span class="n">14mm</span>)
     (flow heading))
   (region
-    (x-origin 67mm) (y-origin 18mm)
-    (width 26mm) (height 90mm)
+    (x-origin <span class="n">67mm</span>) (y-origin <span class="n">18mm</span>)
+    (width <span class="n">26mm</span>) (height <span class="n">90mm</span>)
     (flow about))
   (region
-    (x-origin 15mm) (y-origin 18mm)
-    (width 46mm) (height 90mm)
+    (x-origin <span class="n">15mm</span>) (y-origin <span class="n">18mm</span>)
+    (width <span class="n">46mm</span>) (height <span class="n">90mm</span>)
     (footer
-      (height 6mm)
+      (height <span class="n">6mm</span>)
       (contents-alignment 'end)
-      (generate (make paragraph
-                  font-size: 7pt
-                  line-spacing: 9pt
+      (generate (<span class="k">make</span> paragraph
+                  <span class="a">font-size:</span> <span class="n">7pt</span>
+                  <span class="a">line-spacing:</span> <span class="n">9pt</span>
                   (page-number-sosofo)))))
   (decorate
     (decoration-area
-      (make rule
-        orientation: 'escapement
-        length: 78mm
-        line-thickness: 1pt)
-      placement-point-x: 15mm
-      placement-point-y: 113mm)))
+      (<span class="k">make</span> rule
+        <span class="a">orientation:</span> 'escapement
+        <span class="a">length:</span> <span class="n">78mm</span>
+        <span class="a">line-thickness:</span> <span class="n">1pt</span>)
+      <span class="a">placement-point-x:</span> <span class="n">15mm</span>
+      <span class="a">placement-point-y:</span> <span class="n">113mm</span>)))
 
-(define-page-model following
-  (width 105mm)
-  (height 148mm)
+(<span class="k">define-page-model</span> following
+  (width <span class="n">105mm</span>)
+  (height <span class="n">148mm</span>)
   (region
-    (x-origin 15mm) (y-origin 18mm)
-    (width 78mm) (height 115mm)
+    (x-origin <span class="n">15mm</span>) (y-origin <span class="n">18mm</span>)
+    (width <span class="n">78mm</span>) (height <span class="n">115mm</span>)
     (header
-      (height 8mm)
-      (generate (make paragraph
-                  font-size: 7pt
-                  line-spacing: 9pt
-                  (literal "The Harbour Almanac")
-                  (make leader (literal " "))
+      (height <span class="n">8mm</span>)
+      (generate (<span class="k">make</span> paragraph
+                  <span class="a">font-size:</span> <span class="n">7pt</span>
+                  <span class="a">line-spacing:</span> <span class="n">9pt</span>
+                  (literal <span class="s">"The Harbour Almanac"</span>)
+                  (<span class="k">make</span> leader (literal <span class="s">" "</span>))
                   (page-of-pages))))))</code></pre>
 <p class="para">A model says the <code class="literal">width</code> and the
       <code class="literal">height</code> of its page and lists its regions. A
       <span id="pages-models-indexterm-4" class="indexterm"></span><code class="literal">region</code> is a rectangle on the page:
-      <code class="literal">x-origin</code> and <code class="literal">y-origin</code> are the
+      <code class="literal">x<span class="nb">-o</span>rigin</code> and <code class="literal">y<span class="nb">-o</span>rigin</code> are the
       distances of its lower left corner from the lower left corner of
       the page, and <code class="literal">width</code> and
       <code class="literal">height</code> its size. Note the direction: the standard
       measures a page upwards from its foot, and a region with a
-      <code class="literal">y-origin</code> of 118 mm and a height of 14 mm on a
+      <code class="literal">y<span class="nb">-o</span>rigin</code> of 118 mm and a height of 14 mm on a
       page of 148 mm lies 16 mm below the top edge.</p>
 <p class="para">The forms within a model are written in parentheses without a
       colon: a model is not a flow object, and <code class="literal">width</code>
@@ -383,32 +383,32 @@ page
         so do the engine's messages. A flow object is sent to a named
         port with <span id="pages-ports-indexterm-4" class="indexterm"></span><code class="literal">label:</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element almanac
-  (make page-sequence
-    initial-page-models: (list opening)
-    repeat-page-models: (list following)
-    font-size: 9pt
-    line-spacing: 12pt
+<code class="language-dsssl">(<span class="k">element</span> almanac
+  (<span class="k">make</span> page-sequence
+    <span class="a">initial-page-models:</span> (list opening)
+    <span class="a">repeat-page-models:</span> (list following)
+    <span class="a">font-size:</span> <span class="n">9pt</span>
+    <span class="a">line-spacing:</span> <span class="n">12pt</span>
     (process-children)))
 
-(element (almanac title)
-  (make paragraph
-    label: 'heading
-    font-size: 16pt
-    line-spacing: 20pt
-    font-weight: 'bold
+(<span class="k">element</span> (almanac title)
+  (<span class="k">make</span> paragraph
+    <span class="a">label:</span> 'heading
+    <span class="a">font-size:</span> <span class="n">16pt</span>
+    <span class="a">line-spacing:</span> <span class="n">20pt</span>
+    <span class="a">font-weight:</span> 'bold
     (process-children)))
 
-(element (preface p)
-  (make paragraph
-    label: 'about
-    font-size: 7pt
-    line-spacing: 9pt
-    space-after: 4pt
+(<span class="k">element</span> (preface p)
+  (<span class="k">make</span> paragraph
+    <span class="a">label:</span> 'about
+    <span class="a">font-size:</span> <span class="n">7pt</span>
+    <span class="a">line-spacing:</span> <span class="n">9pt</span>
+    <span class="a">space-after:</span> <span class="n">4pt</span>
     (process-children)))</code></pre>
-<p class="para"><span id="pages-ports-indexterm-5" class="indexterm"></span><span id="pages-ports-indexterm-6" class="indexterm"></span><code class="literal">initial-page-models:</code> is a list of models
+<p class="para"><span id="pages-ports-indexterm-5" class="indexterm"></span><span id="pages-ports-indexterm-6" class="indexterm"></span><code class="literal">initial-<wbr>page-<wbr>models:</code> is a list of models
         for the first pages of the sequence, one page each, and
-        <span id="pages-ports-indexterm-7" class="indexterm"></span><code class="literal">repeat-page-models:</code> a list for all pages after
+        <span id="pages-ports-indexterm-7" class="indexterm"></span><code class="literal">repeat-<wbr>page-<wbr>models:</code> a list for all pages after
         them, taken in turn and begun again when it is used up. Here the
         first page is made by <code class="literal">opening</code> and every
         further one by <code class="literal">following</code>.</p>
@@ -441,7 +441,7 @@ $ <kbd class="userinput">dazzle -t pdf -o model.pdf -d model.dsl xml.dcl almanac
         which is taken from the height of the region at its top or at its
         foot, and a sosofo that it <span id="pages-generated-indexterm-3" class="indexterm"></span><code class="literal">generate</code>s on every
         page made by the model. A
-        <code class="literal">contents-alignment</code> of
+        <code class="literal">contents-<wbr>alignment</code> of
         <code class="literal">'start</code>, <code class="literal">'center</code> or
         <code class="literal">'end</code> says where in its height the content
         stands: the page number of the opening page has
@@ -449,40 +449,40 @@ $ <kbd class="userinput">dazzle -t pdf -o model.pdf -d model.dsl xml.dcl almanac
         region.</p>
 <p class="para">What a model generates is made before the pages exist, and
         the number of a page is not known then.
-        <code class="literal">(page-number-sosofo)</code> hides this. A header that
+        <code class="literal">(page<span class="nb">-n</span>umber-<wbr>sosofo)</code> hides this. A header that
         wants to compute with the number, or wants the number of pages of
         the whole document, uses an <dfn class="firstterm">indirect
         sosofo</dfn><span id="pages-generated-indexterm-4" class="indexterm"></span>, which is a procedure the engine calls when
         the pages are known:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (page-of-pages)
+<code class="language-dsssl">(<span class="k">define</span> (page-of-pages)
   (general-indirect-sosofo
-    (lambda (page pages)
+    (<span class="k">lambda</span> (page pages)
       (literal (number-&#62;string page)
-               " of "
+               <span class="s">" of "</span>
                (number-&#62;string pages)))
     (page-number)
     (total-node-page-numbers (current-node))))</code></pre>
-<p class="para"><span id="pages-generated-indexterm-5" class="indexterm"></span><span id="pages-generated-indexterm-6" class="indexterm"></span><code class="literal">general-indirect-sosofo</code> takes a procedure
+<p class="para"><span id="pages-generated-indexterm-5" class="indexterm"></span><span id="pages-generated-indexterm-6" class="indexterm"></span><code class="literal">general-<wbr>indirect-<wbr>sosofo</code> takes a procedure
         and one argument for each of its parameters.
-        <span id="pages-generated-indexterm-7" class="indexterm"></span><code class="literal">(page-number)</code> stands for the number of the
-        page, and <code class="literal">(total-node-page-numbers
+        <span id="pages-generated-indexterm-7" class="indexterm"></span><code class="literal">(page<span class="nb">-n</span>umber)</code> stands for the number of the
+        page, and <code class="literal">(total-<wbr>node-<wbr>page-<wbr>numbers
         <var class="replaceable">node</var>)</code> for the number of pages
         the document has; the engine supports it for the document and its
         outermost element only, and supports indirect sosofos only in
         what a page model generates.</p>
 <p class="para"><span id="pages-generated-indexterm-8" class="indexterm"></span><span id="pages-generated-indexterm-9" class="indexterm"></span><code class="literal">decorate</code> puts something on the page that is
         no part of any stream: a rule, a word, a picture. A
-        <span id="pages-generated-indexterm-10" class="indexterm"></span><code class="literal">decoration-area</code> is a sosofo that makes
+        <span id="pages-generated-indexterm-10" class="indexterm"></span><code class="literal">decoration<span class="nb">-a</span>rea</code> is a sosofo that makes
         <em class="emphasis">one</em> thing of the kind that can stand in a
         line, and a point where it is put,
-        <span id="pages-generated-indexterm-11" class="indexterm"></span><code class="literal">placement-point-x:</code> and
-        <span id="pages-generated-indexterm-12" class="indexterm"></span><code class="literal">placement-point-y:</code>, again measured from the
+        <span id="pages-generated-indexterm-11" class="indexterm"></span><code class="literal">placement-<wbr>point<span class="nb">-x</span>:</code> and
+        <span id="pages-generated-indexterm-12" class="indexterm"></span><code class="literal">placement-<wbr>point<span class="nb">-y</span>:</code>, again measured from the
         lower left corner. For text that point is the left end of its
         baseline. A <code class="literal">decorate</code> written in a region is
         measured from the corner of that region. Within the two
-        expressions, <span id="pages-generated-indexterm-13" class="indexterm"></span><code class="literal">(decorated-area-width)</code> and
-        <span id="pages-generated-indexterm-14" class="indexterm"></span><code class="literal">(decorated-area-height)</code> give the size of the
+        expressions, <span id="pages-generated-indexterm-13" class="indexterm"></span><code class="literal">(decorated-<wbr>area-<wbr>width)</code> and
+        <span id="pages-generated-indexterm-14" class="indexterm"></span><code class="literal">(decorated-<wbr>area-<wbr>height)</code> give the size of the
         page or region that is being decorated, so that a point can be
         said from its right or upper edge.</p>
 </section>
@@ -490,25 +490,25 @@ $ <kbd class="userinput">dazzle -t pdf -o model.pdf -d model.dsl xml.dcl almanac
 <section id="pages-columns" class="section">
 <h2 class="title"><span class="label">18.4. </span>Columns</h2>
 <p class="para"><span id="pages-columns-indexterm-1" class="indexterm"></span><span id="pages-columns-indexterm-2" class="indexterm"></span><span id="ix.pages-columns.1" class="indexterm"></span>Text in columns is made by a flow object of its own,
-      <span id="pages-columns-indexterm-4" class="indexterm"></span><code class="literal">column-set-sequence</code>, which stands inside a page
+      <span id="pages-columns-indexterm-4" class="indexterm"></span><code class="literal">column-<wbr>set-<wbr>sequence</code>, which stands inside a page
       sequence of either kind and takes its columns from a
       <dfn class="firstterm">column set model</dfn><span id="pages-columns-indexterm-5" class="indexterm"></span>. From
       <code class="filename">columns.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define-column-set-model two
+<code class="language-dsssl">(<span class="k">define-column-set-model</span> two
   (column-subset
-    (balance? #t)
-    (column (x-origin 0mm) (width 56mm))
-    (column (x-origin 62mm) (width 56mm))))
+    (balance? <span class="n">#t</span>)
+    (column (x-origin <span class="n">0mm</span>) (width <span class="n">56mm</span>))
+    (column (x-origin <span class="n">62mm</span>) (width <span class="n">56mm</span>))))
 
-(element chapter
+(<span class="k">element</span> chapter
   (sosofo-append
-    (process-matching-children "title")
-    (make column-set-sequence
-      column-set-model: two
-      (process-matching-children "p" "note"))))</code></pre>
+    (process-matching-children <span class="s">"title"</span>)
+    (<span class="k">make</span> column-set-sequence
+      <span class="a">column-set-model:</span> two
+      (process-matching-children <span class="s">"p"</span> <span class="s">"note"</span>))))</code></pre>
 <p class="para">A <code class="literal">column</code> has an
-      <code class="literal">x-origin</code>, counted from the left edge of the text,
+      <code class="literal">x<span class="nb">-o</span>rigin</code>, counted from the left edge of the text,
       and a <code class="literal">width</code>. The page sequence of this
       stylesheet is a simple one with a page of 148 by 105 millimetres
       and a measure of 118; two columns of 56 leave a gutter of 6. The
@@ -524,7 +524,7 @@ $ <kbd class="userinput">dazzle -t pdf -o columns.pdf -d columns.dsl xml.dcl alm
       same height; this is the work of <code class="literal">(balance? #t)</code>.
       Below them the title of the next chapter follows across the measure,
       and a new column set begins under it.</p>
-<p class="para">A paragraph with <code class="literal">break-before: 'column</code> begins
+<p class="para">A paragraph with <code class="literal">break-<wbr>before: 'column</code> begins
       the next column. A column set cannot stand inside another, nor in a
       table cell, a header or a footer.</p>
 <p class="para">There are two shorter ways to columns, neither of them the
@@ -533,32 +533,32 @@ $ <kbd class="userinput">dazzle -t pdf -o columns.pdf -d columns.dsl xml.dcl alm
       takes too. Like the two for page numbers they are declared before
       they are used; from <code class="filename">two.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(declare-characteristic page-n-columns
-  "UNREGISTERED::James Clark//Characteristic::page-n-columns"
-  1)
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> page-n-columns
+  <span class="s">"UNREGISTERED::James Clark//Characteristic::page-n-columns"</span>
+  <span class="n">1</span>)
 
-(declare-characteristic page-column-sep
-  "UNREGISTERED::James Clark//Characteristic::page-column-sep"
-  36pt)
+(<span class="k">declare-characteristic</span> page-column-sep
+  <span class="s">"UNREGISTERED::James Clark//Characteristic::page-column-sep"</span>
+  <span class="n">36pt</span>)
 
-(declare-characteristic page-balance-columns?
-  "UNREGISTERED::James Clark//Characteristic::page-balance-columns?"
-  #f)</code></pre>
+(<span class="k">declare-characteristic</span> page-balance-columns?
+  <span class="s">"UNREGISTERED::James Clark//Characteristic::page-balance-columns?"</span>
+  <span class="n">#f</span>)</code></pre>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
-<dt class="term"><span id="pages-columns-indexterm-7" class="indexterm"></span><code class="literal">page-n-columns:</code></dt>
+<dt class="term"><span id="pages-columns-indexterm-7" class="indexterm"></span><code class="literal">page<span class="nb">-n</span>-<wbr>columns:</code></dt>
 <dd class="listitem"><p class="para">the number of columns. They are of one width and
             together fill the measure.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="pages-columns-indexterm-8" class="indexterm"></span><code class="literal">page-column-sep:</code></dt>
+<dt class="term"><span id="pages-columns-indexterm-8" class="indexterm"></span><code class="literal">page<span class="nb">-c</span>olumn<span class="nb">-s</span>ep:</code></dt>
 <dd class="listitem"><p class="para">the space between two columns.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="pages-columns-indexterm-9" class="indexterm"></span><code class="literal">page-balance-columns?:</code></dt>
+<dt class="term"><span id="pages-columns-indexterm-9" class="indexterm"></span><code class="literal">page<span class="nb">-b</span>alance-<wbr>columns?:</code></dt>
 <dd class="listitem"><p class="para">with <code class="literal">#t</code>, the columns of the last
             page of the sequence end at about the same height.</p>
 </dd>
@@ -569,9 +569,9 @@ $ <kbd class="userinput">dazzle -t pdf -o columns.pdf -d columns.dsl xml.dcl alm
       <code class="filename">chapters.dsl</code> on wider pages, with a header
       and with</p>
 <pre class="programlisting">
-<code class="language-dsssl">    page-n-columns: 2
-    page-column-sep: 6mm
-    page-balance-columns?: #t</code></pre>
+<code class="language-dsssl">    <span class="a">page-n-columns:</span> <span class="n">2</span>
+    <span class="a">page-column-sep:</span> <span class="n">6mm</span>
+    <span class="a">page-balance-columns?:</span> <span class="n">#t</span></code></pre>
 <p class="para">in the procedure that makes a page sequence. Its last
       chapter:</p>
 <pre class="screen">
@@ -623,15 +623,15 @@ page
       of the chapter too. A title across the measure with columns
       under it is the standard's way from the beginning of this
       section, or the second short way, which is dazzle's own: the
-      characteristics <code class="literal">column-set</code> and
-      <code class="literal">balance-columns?</code> make a column set of a
+      characteristics <code class="literal">column<span class="nb">-s</span>et</code> and
+      <code class="literal">balance-<wbr>columns?</code> make a column set of a
       display group without a model, anywhere in a sequence of one
       column (<a class="xref" href="extensions.html#extensions-own-columns">Section 37.5.1</a>).<span id="pages-columns-indexterm-11" class="indexterm"></span></p>
 </section>
 <section id="pages-areas" class="section">
 <h2 class="title"><span class="label">18.5. </span>Areas of a fixed size</h2>
 <p class="para"><span id="pages-areas-indexterm-1" class="indexterm"></span>Everything so far is as high as its content. An
-      <span id="pages-areas-indexterm-2" class="indexterm"></span><code class="literal">included-container-area</code> is not: it has a
+      <span id="pages-areas-indexterm-2" class="indexterm"></span><code class="literal">included-<wbr>container<span class="nb">-a</span>rea</code> is not: it has a
       <span id="pages-areas-indexterm-3" class="indexterm"></span><code class="literal">width:</code> and a <span id="pages-areas-indexterm-4" class="indexterm"></span><code class="literal">height:</code>, and its
       content is set into that rectangle. With
       <code class="literal">display?: #t</code> it stands between paragraphs;
@@ -639,56 +639,56 @@ page
       sets the six notes of the almanac into six areas, with a thin rule
       before each to make them visible:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (card alignment content)
-  (make included-container-area
-    display?: #t
-    width: 50mm
-    height: 15mm
-    contents-alignment: alignment
+<code class="language-dsssl">(<span class="k">define</span> (card alignment content)
+  (<span class="k">make</span> included-container-area
+    <span class="a">display?:</span> <span class="n">#t</span>
+    <span class="a">width:</span> <span class="n">50mm</span>
+    <span class="a">height:</span> <span class="n">15mm</span>
+    <span class="a">contents-alignment:</span> alignment
     content))
 
-(element note
-  (let ((text (make paragraph
+(<span class="k">element</span> note
+  (<span class="k">let</span> ((text (<span class="k">make</span> paragraph
                 (process-children))))
     (sosofo-append
       (thin-rule)
-      (case (element-number)
-        ((1) (card 'start text))
-        ((2) (card 'center text))
-        ((3) (card 'end text))
-        ((4) (make included-container-area
-               display?: #t
-               width: 12mm
-               height: 35mm
-               contents-rotation: 90
+      (<span class="k">case</span> (element-number)
+        ((<span class="n">1</span>) (card 'start text))
+        ((<span class="n">2</span>) (card 'center text))
+        ((<span class="n">3</span>) (card 'end text))
+        ((<span class="n">4</span>) (<span class="k">make</span> included-container-area
+               <span class="a">display?:</span> <span class="n">#t</span>
+               <span class="a">width:</span> <span class="n">12mm</span>
+               <span class="a">height:</span> <span class="n">35mm</span>
+               <span class="a">contents-rotation:</span> <span class="n">90</span>
                text))
-        ((5) (make included-container-area
-               display?: #t
-               width: 50mm
-               height: 15mm
-               scale: 0.5
+        ((<span class="n">5</span>) (<span class="k">make</span> included-container-area
+               <span class="a">display?:</span> <span class="n">#t</span>
+               <span class="a">width:</span> <span class="n">50mm</span>
+               <span class="a">height:</span> <span class="n">15mm</span>
+               <span class="a">scale:</span> <span class="n">0.5</span>
                text))
-        (else (make included-container-area
-                display?: #t
-                width: 25mm
-                height: 24pt
-                overflow-action: 'truncate
+        (<span class="k">else</span> (<span class="k">make</span> included-container-area
+                <span class="a">display?:</span> <span class="n">#t</span>
+                <span class="a">width:</span> <span class="n">25mm</span>
+                <span class="a">height:</span> <span class="n">24pt</span>
+                <span class="a">overflow-action:</span> 'truncate
                 text))))))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t pdf -o areas.pdf -d areas.dsl xml.dcl almanac.xml</kbd></pre>
 <p class="para"><span id="pages-areas-indexterm-5" class="indexterm"></span>The page shows the first three notes each in a band 15 mm high:
       the first at the top of its band, the second in the middle, the
       third at the foot, standing on the rule that begins the next. This
-      is <span id="pages-areas-indexterm-6" class="indexterm"></span><code class="literal">contents-alignment:</code>. The fourth note is
+      is <span id="pages-areas-indexterm-6" class="indexterm"></span><code class="literal">contents-<wbr>alignment:</code>. The fourth note is
       turned: its line runs up the page along the left margin, from the
-      foot of an area 35 mm high. <span id="pages-areas-indexterm-7" class="indexterm"></span><code class="literal">contents-rotation:</code>
+      foot of an area 35 mm high. <span id="pages-areas-indexterm-7" class="indexterm"></span><code class="literal">contents-<wbr>rotation:</code>
       takes 0, 90, 180 or 270 degrees, counted anticlockwise. The fifth
       is set at half its size by <span id="pages-areas-indexterm-8" class="indexterm"></span><code class="literal">scale:</code>, which takes a
       number, or a list of two for the width and the height. The sixth
       has three lines in the document and an area 24 points high; two
       lines are to be seen, and the third is cut off.</p>
 <p class="para">What happens to content that is higher than its area is said by
-      <span id="pages-areas-indexterm-9" class="indexterm"></span><code class="literal">overflow-action:</code>.</p>
+      <span id="pages-areas-indexterm-9" class="indexterm"></span><code class="literal">overflow-<wbr>action:</code>.</p>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
@@ -712,8 +712,8 @@ $ <kbd class="userinput">dazzle -t pdf -o areas.pdf -d areas.dsl xml.dcl almanac
 </dl>
 </div>
 <p class="para">An area is also what a decoration is made of when it is to be
-      more than a line: the sosofo of a <span id="pages-areas-indexterm-10" class="indexterm"></span><code class="literal">decoration-area</code>
-      may be an <code class="literal">included-container-area</code> without
+      more than a line: the sosofo of a <span id="pages-areas-indexterm-10" class="indexterm"></span><code class="literal">decoration<span class="nb">-a</span>rea</code>
+      may be an <code class="literal">included-<wbr>container<span class="nb">-a</span>rea</code> without
       <code class="literal">display?:</code>, with paragraphs in it, turned or
       scaled if need be. A line of small print up the edge of every page
       is made so.</p>
@@ -724,19 +724,19 @@ $ <kbd class="userinput">dazzle -t pdf -o areas.pdf -d areas.dsl xml.dcl almanac
       the pages as well as it can, writes the file, says what was wrong,
       and ends with the exit code 1. The stylesheet
       <code class="filename">overflow.dsl</code> has an area with
-      <code class="literal">overflow-action: 'error</code> and three lines in room
+      <code class="literal">overflow-<wbr>action: 'error</code> and three lines in room
       for one:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element almanac
-  (make simple-page-sequence
-    (make included-container-area
-      display?: #t
-      width: 30mm
-      height: 20pt
-      overflow-action: 'error
-      (make paragraph (literal "one"))
-      (make paragraph (literal "two"))
-      (make paragraph (literal "three")))))</code></pre>
+<code class="language-dsssl">(<span class="k">element</span> almanac
+  (<span class="k">make</span> simple-page-sequence
+    (<span class="k">make</span> included-container-area
+      <span class="a">display?:</span> <span class="n">#t</span>
+      <span class="a">width:</span> <span class="n">30mm</span>
+      <span class="a">height:</span> <span class="n">20pt</span>
+      <span class="a">overflow-action:</span> 'error
+      (<span class="k">make</span> paragraph (literal <span class="s">"one"</span>))
+      (<span class="k">make</span> paragraph (literal <span class="s">"two"</span>))
+      (<span class="k">make</span> paragraph (literal <span class="s">"three"</span>)))))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t pdf -o overflow.pdf -d overflow.dsl xml.dcl almanac.xml; echo "status $?"</kbd>
 dazzle:E: page 1: the content of an included-container-area is higher than the area: 36.0 pt in 20.0 pt, the area 85.0 pt wide, its top left corner 72.0 pt from the left and 72.0 pt from the top of the page
@@ -746,28 +746,28 @@ status 1</pre>
       stylesheet to point to, since the fault is in the layout and was
       found long after the rules had been evaluated.</p>
 <p class="para">The other thing that may go wrong is a stream without a place.
-      In <code class="filename">left-over.dsl</code> the opening page has a region
+      In <code class="filename">left<span class="nb">-o</span>ver.dsl</code> the opening page has a region
       of 20 mm for the stream <code class="literal">about</code>, the following
       pages have none, and the two paragraphs of the preface need
       more:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define-page-model opening
-  (width 105mm)
-  (height 148mm)
+<code class="language-dsssl">(<span class="k">define-page-model</span> opening
+  (width <span class="n">105mm</span>)
+  (height <span class="n">148mm</span>)
   (region
-    (x-origin 15mm) (y-origin 110mm)
-    (width 78mm) (height 20mm)
+    (x-origin <span class="n">15mm</span>) (y-origin <span class="n">110mm</span>)
+    (width <span class="n">78mm</span>) (height <span class="n">20mm</span>)
     (flow about))
   (region
-    (x-origin 15mm) (y-origin 18mm)
-    (width 78mm) (height 85mm)))
+    (x-origin <span class="n">15mm</span>) (y-origin <span class="n">18mm</span>)
+    (width <span class="n">78mm</span>) (height <span class="n">85mm</span>)))
 
-(define-page-model following
-  (width 105mm)
-  (height 148mm)
+(<span class="k">define-page-model</span> following
+  (width <span class="n">105mm</span>)
+  (height <span class="n">148mm</span>)
   (region
-    (x-origin 15mm) (y-origin 18mm)
-    (width 78mm) (height 112mm)))</code></pre>
+    (x-origin <span class="n">15mm</span>) (y-origin <span class="n">18mm</span>)
+    (width <span class="n">78mm</span>) (height <span class="n">112mm</span>)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t pdf -o left-over.pdf -d left-over.dsl xml.dcl almanac.xml; echo "status $?"</kbd>
 dazzle:E: the content of port about is not all set: after page 1 no region of the page models takes it
@@ -798,7 +798,7 @@ status 1</pre>
 </li>
 <li class="listitem"><p class="para">A document has three simple page sequences of two pages
           each. The second says
-          <code class="literal">page-number-restart?: #t</code>, the others do not.
+          <code class="literal">page<span class="nb">-n</span>umber-<wbr>restart?: #t</code>, the others do not.
           What are the six page numbers?</p>
 </li>
 </ol>
@@ -807,45 +807,45 @@ status 1</pre>
 <section id="pages-solutions" class="section">
 <h2 class="title"><span class="label">18.8. </span>Solutions</h2>
 <p class="para">1. Two models taken in turn, from
-      <code class="filename">exercise-1.dsl</code>:</p>
+      <code class="filename">exercise<span class="nb">-1</span>.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define-page-model right-hand
-  (width 105mm)
-  (height 148mm)
+<code class="language-dsssl">(<span class="k">define-page-model</span> right-hand
+  (width <span class="n">105mm</span>)
+  (height <span class="n">148mm</span>)
   (region
-    (x-origin 20mm) (y-origin 18mm)
-    (width 75mm) (height 112mm)))
+    (x-origin <span class="n">20mm</span>) (y-origin <span class="n">18mm</span>)
+    (width <span class="n">75mm</span>) (height <span class="n">112mm</span>)))
 
-(define-page-model left-hand
-  (width 105mm)
-  (height 148mm)
+(<span class="k">define-page-model</span> left-hand
+  (width <span class="n">105mm</span>)
+  (height <span class="n">148mm</span>)
   (region
-    (x-origin 10mm) (y-origin 18mm)
-    (width 75mm) (height 112mm)))
+    (x-origin <span class="n">10mm</span>) (y-origin <span class="n">18mm</span>)
+    (width <span class="n">75mm</span>) (height <span class="n">112mm</span>)))
 
-(element almanac
-  (make page-sequence
-    repeat-page-models: (list right-hand left-hand)
-    font-size: 9pt
-    line-spacing: 12pt
+(<span class="k">element</span> almanac
+  (<span class="k">make</span> page-sequence
+    <span class="a">repeat-page-models:</span> (list right-hand left-hand)
+    <span class="a">font-size:</span> <span class="n">9pt</span>
+    <span class="a">line-spacing:</span> <span class="n">12pt</span>
     (process-children)))</code></pre>
-<p class="para"><span id="pages-solutions-indexterm-1" class="indexterm"></span>A sequence needs no <span id="pages-solutions-indexterm-2" class="indexterm"></span><code class="literal">initial-page-models:</code>;
+<p class="para"><span id="pages-solutions-indexterm-1" class="indexterm"></span>A sequence needs no <span id="pages-solutions-indexterm-2" class="indexterm"></span><code class="literal">initial-<wbr>page-<wbr>models:</code>;
       without it the first page is made by the first of the repeated
       models. In the PDF the text begins 20 mm from the left edge on the
       first, third and fifth page and 10 mm on the second and
       fourth.</p>
 <p class="para">2. One model with two regions for the principal stream, from
-      <code class="filename">exercise-2.dsl</code>:</p>
+      <code class="filename">exercise<span class="nb">-2</span>.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define-page-model two-up
-  (width 148mm)
-  (height 105mm)
+<code class="language-dsssl">(<span class="k">define-page-model</span> two-up
+  (width <span class="n">148mm</span>)
+  (height <span class="n">105mm</span>)
   (region
-    (x-origin 15mm) (y-origin 15mm)
-    (width 56mm) (height 75mm))
+    (x-origin <span class="n">15mm</span>) (y-origin <span class="n">15mm</span>)
+    (width <span class="n">56mm</span>) (height <span class="n">75mm</span>))
   (region
-    (x-origin 77mm) (y-origin 15mm)
-    (width 56mm) (height 75mm)))</code></pre>
+    (x-origin <span class="n">77mm</span>) (y-origin <span class="n">15mm</span>)
+    (width <span class="n">56mm</span>) (height <span class="n">75mm</span>)))</code></pre>
 <p class="para">The regions are filled in the order in which they are written,
       the left one first. Compared with a column set this has no
       balancing, and a title cannot run across both columns; but the two
@@ -856,7 +856,7 @@ status 1</pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="paragraphs.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 17. Paragraphs and Lines</span></a><a rel="next" class="next" href="fonts.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 19. Fonts and Characters</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="paragraphs.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 17. Paragraphs and Lines</span></a><a rel="next" class="next" href="fonts.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 19. Fonts and Characters</span></a></nav>
 </footer>
 </body>
 </html>

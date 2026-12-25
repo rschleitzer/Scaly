@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-editing.html">Part I. Editing on the Page</a></li><li><span aria-current="page">Chapter 8. References and Links</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="blocks.html" title="Chapter 7. Paragraphs, Lists, Sections, Terms and Tables"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="find-spell.html" title="Chapter 9. Finding, Replacing and Spelling"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="blocks.html" title="Chapter 7. Paragraphs, Lists, Sections, Terms and Tables"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-editing.html" title="Part I. Editing on the Page"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="find-spell.html" title="Chapter 9. Finding, Replacing and Spelling"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="links" class="chapter">
@@ -58,8 +58,8 @@
       path to open its card, choose <code class="code">xml:id</code> in the list
       <span class="guilabel">an attribute …</span>, and type the ID:</p>
 <pre class="programlisting">
-<code>&#60;section xml:id="install"&#62;
-  &#60;title&#62;Installing&#60;/title&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">section</span> <span class="a">xml:id</span>=<span class="s">"install"</span>&#62;
+  &#60;<span class="t">title</span>&#62;Installing&#60;/<span class="t">title</span>&#62;</code></pre>
 <p class="para">The document type keeps IDs apart. A second element with the
       same ID is refused, and the card says so.</p>
 </section>
@@ -79,7 +79,7 @@ install-unpack (section)</pre>
       section for example. If something was selected, the reference takes
       its place.</p>
 <pre class="programlisting">
-<code>&#60;para&#62;Unpack the archive as &#60;xref linkend="install-unpack"/&#62; describes.&#60;/para&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">para</span>&#62;Unpack the archive as &#60;<span class="t">xref</span> <span class="a">linkend</span>=<span class="s">"install-unpack"</span>/&#62; describes.&#60;/<span class="t">para</span>&#62;</code></pre>
 <section id="links-xref-whole" class="section">
 <h3 class="title"><span class="label">8.2.1. </span>A Reference Is One Thing</h3>
 <p class="para"><span id="links-xref-whole-indexterm-1" class="indexterm"></span><span id="links-xref-whole-indexterm-2" class="indexterm"></span>The text of a reference is not in the document; the stylesheet
@@ -129,7 +129,7 @@ install-unpack (section)</pre>
       <code class="code">linkend</code>, again as a list of IDs. Choose one and press
       <span class="guibutton">insert</span>.</p>
 <pre class="programlisting">
-<code>&#60;para&#62;First &#60;link linkend="install"&#62;install the program&#60;/link&#62;.&#60;/para&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">para</span>&#62;First &#60;<span class="t">link</span> <span class="a">linkend</span>=<span class="s">"install"</span>&#62;install the program&#60;/<span class="t">link</span>&#62;.&#60;/<span class="t">para</span>&#62;</code></pre>
 <p class="para"><span id="links-link-indexterm-2" class="indexterm"></span>An <code class="code">olink</code>, a reference into another document, is
       asked for <code class="code">targetdoc</code>, <code class="code">targetptr</code> and
       <code class="code">localinfo</code> in the same way.</p>
@@ -139,7 +139,7 @@ install-unpack (section)</pre>
         <code class="code">xlink:href</code>, most often on a <code class="code">uri</code> or a
         <code class="code">link</code>:</p>
 <pre class="programlisting">
-<code>&#60;uri xlink:href="https://example.org/manual"&#62;the manual&#60;/uri&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">uri</span> <span class="a">xlink:href</span>=<span class="s">"https://example.org/manual"</span>&#62;the manual&#60;/<span class="t">uri</span>&#62;</code></pre>
 <p class="para">Lay the element over the words, click it with the other
         button, and set <code class="code">xlink:href</code> in its card.</p>
 <p class="para">A link of a web page put in from the clipboard arrives as a
@@ -226,7 +226,7 @@ install-unpack (section)</pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="blocks.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 7. Paragraphs, Lists, Sections, Terms and Tables</span></a><a rel="next" class="next" href="find-spell.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 9. Finding, Replacing and Spelling</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="blocks.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 7. Paragraphs, Lists, Sections, Terms and Tables</span></a><a rel="next" class="next" href="find-spell.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 9. Finding, Replacing and Spelling</span></a></nav>
 </footer>
 </body>
 </html>

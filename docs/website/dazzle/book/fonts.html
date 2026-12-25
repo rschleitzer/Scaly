@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="typesetting.html">Part II. Typesetting</a></li><li><span aria-current="page">Chapter 19. Fonts and Characters</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="pages.html" title="Chapter 18. Pages"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="tables.html" title="Chapter 20. Tables"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="pages.html" title="Chapter 18. Pages"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="tables.html" title="Chapter 20. Tables"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="fonts" class="chapter">
@@ -60,7 +60,7 @@
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
-<dt class="term"><span id="fonts-asking-indexterm-2" class="indexterm"></span><code class="literal">font-family-name:</code></dt>
+<dt class="term"><span id="fonts-asking-indexterm-2" class="indexterm"></span><code class="literal">font<span class="nb">-f</span>amily<span class="nb">-n</span>ame:</code></dt>
 <dd class="listitem"><p class="para">a string, the name of the family as the font itself gives
             it: <code class="literal">"Times New Roman"</code>,
             <code class="literal">"Noto Sans"</code>. Capital and small letters are
@@ -68,16 +68,16 @@
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="fonts-asking-indexterm-3" class="indexterm"></span><code class="literal">font-weight:</code></dt>
+<dt class="term"><span id="fonts-asking-indexterm-3" class="indexterm"></span><code class="literal">font<span class="nb">-w</span>eight:</code></dt>
 <dd class="listitem"><p class="para">a symbol. The standard has nine weights from
-            <code class="literal">'ultra-light</code> to
-            <code class="literal">'ultra-bold</code>; a family on disk has two.
-            <code class="literal">'semi-bold</code> and everything heavier takes the
+            <code class="literal">'ultra-<wbr>light</code> to
+            <code class="literal">'ultra<span class="nb">-b</span>old</code>; a family on disk has two.
+            <code class="literal">'semi<span class="nb">-b</span>old</code> and everything heavier takes the
             bold font, everything else the regular one.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><span id="fonts-asking-indexterm-4" class="indexterm"></span><code class="literal">font-posture:</code></dt>
+<dt class="term"><span id="fonts-asking-indexterm-4" class="indexterm"></span><code class="literal">font<span class="nb">-p</span>osture:</code></dt>
 <dd class="listitem"><p class="para">a symbol. <code class="literal">'italic</code> and
             <code class="literal">'oblique</code> take the italic font,
             <code class="literal">'upright</code> and every other value the upright
@@ -85,7 +85,7 @@
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="literal">font-size:</code></dt>
+<dt class="term"><code class="literal">font<span class="nb">-s</span>ize:</code></dt>
 <dd class="listitem"><p class="para">a length.</p>
 </dd>
 </div>
@@ -94,38 +94,38 @@
 <p class="para">A family is thus four fonts: regular, bold, italic and bold
       italic. The examples of this chapter that are to give the same result
       on every machine are run without any font files, which is what an
-      empty <code class="literal">DAZZLE_FONTS</code> does
+      empty <code class="literal">DAZZLE_<wbr>FONTS</code> does
       (<a class="xref" href="fonts.html#fonts-standard">Section 19.5</a>), and written as a page description,
       in which every word names its font by a number
       (<a class="xref" href="page-description.html">Chapter 24, “The Page Description”</a>). A script of one line,
       <code class="filename">used.sh</code>, cuts that description apart at its
       brackets and prints the number and the word:</p>
 <pre class="programlisting">
-<code># used.sh FILE: the number of the font and the text of every text
-# operation of a page description
-tr '[' '\n' &#60; "$1" | grep '^"text"' | cut -d, -f4,7</code></pre>
+<code class="language-sh"><span class="c"># used.sh FILE: the number of the font and the text of every text</span>
+<span class="c"># operation of a page description</span>
+tr <span class="s">'['</span> <span class="s">'\n'</span> &#60; <span class="s">"$1"</span> | grep <span class="s">'^"text"'</span> | cut -d, -f4,<span class="n">7</span></code></pre>
 <p class="para">The numbers 0 to 3 are Helvetica, 4 to 7 Times and 8 to 11
       Courier, each in the order regular, bold, italic, bold italic.
       The stylesheet <code class="filename">styles.dsl</code> sets eight words in
       eight combinations of weight and posture:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (sample weight posture word)
-  (make paragraph
-    font-family-name: "Times"
-    font-weight: weight
-    font-posture: posture
+<code class="language-dsssl">(<span class="k">define</span> (sample weight posture word)
+  (<span class="k">make</span> paragraph
+    <span class="a">font-family-name:</span> <span class="s">"Times"</span>
+    <span class="a">font-weight:</span> weight
+    <span class="a">font-posture:</span> posture
     (literal word)))
 
-(root
-  (make simple-page-sequence
-    (sample 'light 'upright "light")
-    (sample 'medium 'upright "medium")
-    (sample 'semi-bold 'upright "semibold")
-    (sample 'bold 'upright "bold")
-    (sample 'ultra-bold 'upright "ultrabold")
-    (sample 'medium 'oblique "oblique")
-    (sample 'medium 'italic "italic")
-    (sample 'bold 'italic "bolditalic")))</code></pre>
+(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence
+    (sample 'light 'upright <span class="s">"light"</span>)
+    (sample 'medium 'upright <span class="s">"medium"</span>)
+    (sample 'semi-bold 'upright <span class="s">"semibold"</span>)
+    (sample 'bold 'upright <span class="s">"bold"</span>)
+    (sample 'ultra-bold 'upright <span class="s">"ultrabold"</span>)
+    (sample 'medium 'oblique <span class="s">"oblique"</span>)
+    (sample 'medium 'italic <span class="s">"italic"</span>)
+    (sample 'bold 'italic <span class="s">"bolditalic"</span>)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o styles.json -d styles.dsl xml.dcl families.xml &#38;&#38; sh used.sh styles.json</kbd>
 4,"light"
@@ -145,14 +145,14 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o styles.json -d styles
       sorts them into below those:</p>
 <div class="itemizedlist">
 <ul>
-<li class="listitem"><p class="para"><code class="filename">/System/Library/Fonts</code>,
-          <code class="filename">/Library/Fonts</code> and
-          <code class="filename">Library/Fonts</code> in the home directory;</p>
+<li class="listitem"><p class="para"><code class="filename"><span class="nb">/S</span>ystem/<wbr>Library/<wbr>Fonts</code>,
+          <code class="filename"><span class="nb">/L</span>ibrary/<wbr>Fonts</code> and
+          <code class="filename">Library/<wbr>Fonts</code> in the home directory;</p>
 </li>
-<li class="listitem"><p class="para"><code class="filename">/usr/share/fonts</code>,
-          <code class="filename">/usr/local/share/fonts</code>, and
+<li class="listitem"><p class="para"><code class="filename"><span class="nb">/u</span>sr<span class="nb">/s</span>hare/<wbr>fonts</code>,
+          <code class="filename"><span class="nb">/u</span>sr<span class="nb">/l</span>ocal/<wbr>share/<wbr>fonts</code>, and
           <code class="filename">.fonts</code> and
-          <code class="filename">.local/share/fonts</code> in the home
+          <code class="filename">.local/<wbr>share/<wbr>fonts</code> in the home
           directory;</p>
 </li>
 <li class="listitem"><p class="para"><code class="filename">Fonts</code> in the directory the environment
@@ -175,10 +175,10 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o styles.json -d styles
       dazzle.</p>
 <section id="fonts-directories" class="section">
 <h3 class="title"><span class="label">19.2.1. </span>Fonts of one's own</h3>
-<p class="para"><span id="fonts-directories-indexterm-1" class="indexterm"></span>The environment variable <span id="fonts-directories-indexterm-2" class="indexterm"></span><code class="literal">DAZZLE_FONTS</code>
+<p class="para"><span id="fonts-directories-indexterm-1" class="indexterm"></span>The environment variable <span id="fonts-directories-indexterm-2" class="indexterm"></span><code class="literal">DAZZLE_<wbr>FONTS</code>
         replaces the directories of the system by a list of others,
         separated by colons, as in
-        <code class="literal">DAZZLE_FONTS=/srv/fonts:fonts</code>. With it the
+        <code class="literal">DAZZLE_<wbr>FONTS=<span class="nb">/s</span>rv/<wbr>fonts:<wbr>fonts</code>. With it the
         engine sees the fonts in these directories and below them and no
         others, which is how a build is made to depend on the fonts of a
         project and not on those of the machine it happens to run
@@ -242,9 +242,9 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o styles.json -d styles
       family names, and the stylesheet <code class="filename">families.dsl</code>
       sets each name in the family it names:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element family
-  (make paragraph
-    font-family-name: (data (current-node))
+<code class="language-dsssl">(<span class="k">element</span> family
+  (<span class="k">make</span> paragraph
+    <span class="a">font-family-name:</span> (data (current-node))
     (process-children)))</code></pre>
 <p class="para">Without font files, every one of them ends at a standard font,
       and the numbers show the kind the engine took it for:</p>
@@ -268,24 +268,24 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o families.json -d fami
 </section>
 <section id="fonts-initial" class="section">
 <h2 class="title"><span class="label">19.4. </span>The font nobody named</h2>
-<p class="para"><span id="fonts-initial-indexterm-1" class="indexterm"></span>The initial value of <span id="fonts-initial-indexterm-2" class="indexterm"></span><code class="literal">font-family-name:</code> is
-      <code class="literal">"iso-serif"</code>
+<p class="para"><span id="fonts-initial-indexterm-1" class="indexterm"></span>The initial value of <span id="fonts-initial-indexterm-2" class="indexterm"></span><code class="literal">font<span class="nb">-f</span>amily<span class="nb">-n</span>ame:</code> is
+      <code class="literal">"iso<span class="nb">-s</span>erif"</code>
       (<a class="xref" href="characteristics.html#characteristics-initial">Section 9.5</a>), a name of the standard
       for <span class="quote">“some serif face”</span>. One would expect a document
       whose stylesheet names no family to be set in Times. It is not, and
       the reason is an inconsistency in the engine that is better known
       than discovered:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(root
-  (make simple-page-sequence
-    (make paragraph
-      (literal "unnamed"))
-    (make paragraph
-      font-family-name: (inherited-font-family-name)
-      (literal "inherited"))
-    (make paragraph
-      font-family-name: "iso-serif"
-      (literal "named"))))</code></pre>
+<code class="language-dsssl">(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence
+    (<span class="k">make</span> paragraph
+      (literal <span class="s">"unnamed"</span>))
+    (<span class="k">make</span> paragraph
+      <span class="a">font-family-name:</span> (inherited-font-family-name)
+      (literal <span class="s">"inherited"</span>))
+    (<span class="k">make</span> paragraph
+      <span class="a">font-family-name:</span> <span class="s">"iso-serif"</span>
+      (literal <span class="s">"named"</span>))))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o initial.json -d initial.dsl xml.dcl families.xml &#38;&#38; sh used.sh initial.json</kbd>
 0,"unnamed"
@@ -312,7 +312,7 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o initial.json -d initi
       not have.</p>
 <p class="para">They make small files that are the same on every machine. The
       PDF of a few lines in a standard font is under two thousand bytes;
-      nothing is embedded. With <span id="fonts-standard-indexterm-2" class="indexterm"></span><code class="literal">DAZZLE_FONTS</code> set to
+      nothing is embedded. With <span id="fonts-standard-indexterm-2" class="indexterm"></span><code class="literal">DAZZLE_<wbr>FONTS</code> set to
       nothing the engine sees no font files at all and sets everything in
       them. The tests of the engine are run that way, and so are the
       examples of this book wherever the output is kept.</p>
@@ -332,37 +332,37 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o initial.json -d initi
       a word in Greek and one in Cyrillic, and two characters given by
       their numbers:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;signs&#62;
-  &#60;sign&#62;Café, 5 € — “all day”&#60;/sign&#62;
-  &#60;sign&#62;Καφενείο&#60;/sign&#62;
-  &#60;sign&#62;Кафе&#60;/sign&#62;
-  &#60;sign&#62;By number: &#38;#8364; &#38;#x3A9;&#60;/sign&#62;
-&#60;/signs&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">signs</span>&#62;
+  &#60;<span class="t">sign</span>&#62;Café, 5 € — “all day”&#60;/<span class="t">sign</span>&#62;
+  &#60;<span class="t">sign</span>&#62;Καφενείο&#60;/<span class="t">sign</span>&#62;
+  &#60;<span class="t">sign</span>&#62;Кафе&#60;/<span class="t">sign</span>&#62;
+  &#60;<span class="t">sign</span>&#62;By number: <span class="e">&#38;#8364;</span> <span class="e">&#38;#x3A9;</span>&#60;/<span class="t">sign</span>&#62;
+&#60;/<span class="t">signs</span>&#62;</code></pre>
 <pre class="programlisting">
-<code class="language-dsssl">(element signs
-  (make simple-page-sequence
-    page-width: 105mm
-    page-height: 60mm
-    left-margin: 10mm
-    right-margin: 10mm
-    top-margin: 10mm
-    bottom-margin: 10mm
-    font-family-name: "Times New Roman"
-    font-size: 12pt
-    line-spacing: 16pt
+<code class="language-dsssl">(<span class="k">element</span> signs
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">105mm</span>
+    <span class="a">page-height:</span> <span class="n">60mm</span>
+    <span class="a">left-margin:</span> <span class="n">10mm</span>
+    <span class="a">right-margin:</span> <span class="n">10mm</span>
+    <span class="a">top-margin:</span> <span class="n">10mm</span>
+    <span class="a">bottom-margin:</span> <span class="n">10mm</span>
+    <span class="a">font-family-name:</span> <span class="s">"Times New Roman"</span>
+    <span class="a">font-size:</span> <span class="n">12pt</span>
+    <span class="a">line-spacing:</span> <span class="n">16pt</span>
     (process-children)
-    (make paragraph
-      (literal "From the stylesheet: "
-               (string #\U-20AC)
-               " &#38;#8364; "
-               (string #\U-03A9)))))
+    (<span class="k">make</span> paragraph
+      (literal <span class="s">"From the stylesheet: "</span>
+               (string <span class="n">#\U-20AC</span>)
+               <span class="s">" &#38;#8364; "</span>
+               (string <span class="n">#\U-03A9</span>)))))
 
-(element sign
-  (make paragraph
+(<span class="k">element</span> sign
+  (<span class="k">make</span> paragraph
     (process-children)))</code></pre>
 <p class="para"><span id="fonts-characters-indexterm-1" class="indexterm"></span>The stylesheet adds a line of its own. In a stylesheet a
       character that the keyboard does not have is written by its number
-      in Unicode, as <code class="literal">#\U-20AC</code> in an expression or, the
+      in Unicode, as <code class="literal">#\U<span class="nb">-2</span>0AC</code> in an expression or, the
       stylesheet being an SGML document, as the reference
       <code class="literal">&#38;#8364;</code> anywhere.</p>
 <pre class="screen">
@@ -440,16 +440,16 @@ $ <kbd class="userinput">SP_ENCODING=utf-8 dazzle -t pdf -o signs.pdf -d signs.d
       initial value is <code class="literal">#f</code>. From
       <code class="filename">kern.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(root
-  (make simple-page-sequence
-    font-family-name: "Arial"
-    font-size: 20pt
-    line-spacing: 24pt
-    (make paragraph
-      (literal "AVATAR To Ty"))
-    (make paragraph
-      kern?: #t
-      (literal "AVATAR To Ty"))))</code></pre>
+<code class="language-dsssl">(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">font-family-name:</span> <span class="s">"Arial"</span>
+    <span class="a">font-size:</span> <span class="n">20pt</span>
+    <span class="a">line-spacing:</span> <span class="n">24pt</span>
+    (<span class="k">make</span> paragraph
+      (literal <span class="s">"AVATAR To Ty"</span>))
+    (<span class="k">make</span> paragraph
+      <span class="a">kern?:</span> <span class="n">#t</span>
+      (literal <span class="s">"AVATAR To Ty"</span>))))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t pdf -o kern.pdf -d kern.dsl xml.dcl families.xml</kbd></pre>
 <p class="para">On the page the second line is visibly shorter than the first,
@@ -506,12 +506,12 @@ $ <kbd class="userinput">DAZZLE_FONTS= dazzle -t canvas -o guess.json -d familie
       holds the same words. The DejaVu fonts, the third choice, are wider,
       and with them the lines break elsewhere. Where even that is too
       uncertain, the fonts go into the project and
-      <code class="literal">DAZZLE_FONTS</code> names their directory.<span id="fonts-solutions-indexterm-2" class="indexterm"></span></p>
+      <code class="literal">DAZZLE_<wbr>FONTS</code> names their directory.<span id="fonts-solutions-indexterm-2" class="indexterm"></span></p>
 </section>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="pages.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 18. Pages</span></a><a rel="next" class="next" href="tables.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 20. Tables</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="pages.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 18. Pages</span></a><a rel="next" class="next" href="tables.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 20. Tables</span></a></nav>
 </footer>
 </body>
 </html>

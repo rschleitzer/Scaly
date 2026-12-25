@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="tutorial.html">Part I. A Tutorial</a></li><li><span aria-current="page">Chapter 6. Quantities, Symbols and Keywords</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="lists.html" title="Chapter 5. Lists and Recursion"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="tree.html" title="Chapter 7. The Document as a Tree"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="lists.html" title="Chapter 5. Lists and Recursion"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="tutorial.html" title="Part I. A Tutorial"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="tree.html" title="Chapter 7. The Document as a Tree"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="quantities" class="chapter">
@@ -56,13 +56,13 @@
       unit directly behind it. The file
       <code class="filename">lengths.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">12pt                           ==&#62; 12pt
-0.5pt                          ==&#62; 0.5pt
-1in                            ==&#62; 72pt
-1pica                          ==&#62; 12pt
-1cm                            ==&#62; 28.3465pt1
-10mm                           ==&#62; 28.3465pt1
-2.54cm                         ==&#62; 72pt1</code></pre>
+<code class="language-dsssl"><span class="n">12pt</span>                           ==&#62; <span class="n">12pt</span>
+<span class="n">0.5pt</span>                          ==&#62; <span class="n">0.5pt</span>
+<span class="n">1in</span>                            ==&#62; <span class="n">72pt</span>
+<span class="n">1pica</span>                          ==&#62; <span class="n">12pt</span>
+<span class="n">1cm</span>                            ==&#62; <span class="n">28.3465pt1</span>
+<span class="n">10mm</span>                           ==&#62; <span class="n">28.3465pt1</span>
+<span class="n">2.54cm</span>                         ==&#62; <span class="n">72pt1</span></code></pre>
 <p class="para"><span id="quantities-lengths-indexterm-2" class="indexterm"></span>The units the language knows are these:</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
@@ -113,19 +113,19 @@
       and it keeps track of the units. The file
       <code class="filename">arithmetic.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(+ 1in 12pt)                   ==&#62; 84pt
-(- 1in 12pt)                   ==&#62; 60pt
-(* 2 12pt)                     ==&#62; 24pt
-(/ 1in 2)                      ==&#62; 36pt
-(* 1.5 10pt)                   ==&#62; 15pt1
-(- 210mm 50mm)                 ==&#62; 453.543pt1
-(max 10pt 1pica)               ==&#62; 12pt
-(&#60; 1cm 1in)                    ==&#62; #t
-(= 1in 72pt)                   ==&#62; #t
-(/ 1in 1pt)                    ==&#62; 72
-(/ 210mm 1in)                  ==&#62; 8.26772
-(/ (- 210mm 50mm) 1mm)         ==&#62; 160
-(* 2cm 3cm)                    ==&#62; 4821.13pt2</code></pre>
+<code class="language-dsssl">(+ <span class="n">1in</span> <span class="n">12pt</span>)                   ==&#62; <span class="n">84pt</span>
+(- <span class="n">1in</span> <span class="n">12pt</span>)                   ==&#62; <span class="n">60pt</span>
+(* <span class="n">2</span> <span class="n">12pt</span>)                     ==&#62; <span class="n">24pt</span>
+(/ <span class="n">1in</span> <span class="n">2</span>)                      ==&#62; <span class="n">36pt</span>
+(* <span class="n">1.5</span> <span class="n">10pt</span>)                   ==&#62; <span class="n">15pt1</span>
+(- <span class="n">210mm</span> <span class="n">50mm</span>)                 ==&#62; <span class="n">453.543pt1</span>
+(max <span class="n">10pt</span> <span class="n">1pica</span>)               ==&#62; <span class="n">12pt</span>
+(&#60; <span class="n">1cm</span> <span class="n">1in</span>)                    ==&#62; <span class="n">#t</span>
+(= <span class="n">1in</span> <span class="n">72pt</span>)                   ==&#62; <span class="n">#t</span>
+(/ <span class="n">1in</span> <span class="n">1pt</span>)                    ==&#62; <span class="n">72</span>
+(/ <span class="n">210mm</span> <span class="n">1in</span>)                  ==&#62; <span class="n">8.26772</span>
+(/ (- <span class="n">210mm</span> <span class="n">50mm</span>) <span class="n">1mm</span>)         ==&#62; <span class="n">160</span>
+(* <span class="n">2cm</span> <span class="n">3cm</span>)                    ==&#62; <span class="n">4821.13pt2</span></code></pre>
 <p class="para">The rules are those of physics.</p>
 <div class="itemizedlist">
 <ul>
@@ -150,8 +150,8 @@
 <p class="para">What the rules forbid is the classic mistake. The stylesheet
       <code class="filename">mixed.dsl</code> adds a length and a number:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(root
-  (literal (number-&#62;string (debug (+ 12pt 2)))))</code></pre>
+<code class="language-dsssl">(<span class="k">root</span>
+  (literal (number-&#62;string (debug (+ <span class="n">12pt</span> <span class="n">2</span>)))))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d mixed.dsl xml.dcl empty.xml</kbd>
 dazzle:mixed.dsl:7:34:E: incompatible dimensions</pre>
@@ -163,26 +163,26 @@ dazzle:mixed.dsl:7:34:E: incompatible dimensions</pre>
       meant. The file <code class="filename">own.dsl</code> shows the predicates and
       a few definitions of the kind every stylesheet begins with:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define-unit px (/ 1in 96))
+<code class="language-dsssl">(<span class="k">define-unit</span> px (/ <span class="n">1in</span> <span class="n">96</span>))
 
-(define %page-width%  210mm)
-(define %margin%      25mm)
-(define %text-width%  (- %page-width% (* 2 %margin%)))
+(<span class="k">define</span> %page-width%  <span class="n">210mm</span>)
+(<span class="k">define</span> %margin%      <span class="n">25mm</span>)
+(<span class="k">define</span> %text-width%  (- %page-width% (* <span class="n">2</span> %margin%)))
 
-(define (in-mm length)
-  (string-append (number-&#62;string (/ length 1mm)) " mm"))</code></pre>
+(<span class="k">define</span> (in-mm length)
+  (string-append (number-&#62;string (/ length <span class="n">1mm</span>)) <span class="s">" mm"</span>))</code></pre>
 <pre class="programlisting">
-<code class="language-dsssl">96px                           ==&#62; 72pt
-10px                           ==&#62; 7.5pt
-%text-width%                   ==&#62; 453.543pt1
-(/ %text-width% 1mm)           ==&#62; 160
-(in-mm %text-width%)           ==&#62; "160 mm"
-(in-mm 1in)                    ==&#62; "25.4 mm"
-(quantity? 12pt)               ==&#62; #t
-(number? 12pt)                 ==&#62; #f
-(quantity? 12)                 ==&#62; #t
-(number? 12)                   ==&#62; #t</code></pre>
-<p class="para"><span id="quantities-arithmetic-indexterm-3" class="indexterm"></span><code class="literal">define-unit</code> declares a unit of your own in
+<code class="language-dsssl"><span class="n">96px</span>                           ==&#62; <span class="n">72pt</span>
+<span class="n">10px</span>                           ==&#62; <span class="n">7.5pt</span>
+%text-width%                   ==&#62; <span class="n">453.543pt1</span>
+(/ %text-width% <span class="n">1mm</span>)           ==&#62; <span class="n">160</span>
+(in-mm %text-width%)           ==&#62; <span class="s">"160 mm"</span>
+(in-mm <span class="n">1in</span>)                    ==&#62; <span class="s">"25.4 mm"</span>
+(quantity? <span class="n">12pt</span>)               ==&#62; <span class="n">#t</span>
+(number? <span class="n">12pt</span>)                 ==&#62; <span class="n">#f</span>
+(quantity? <span class="n">12</span>)                 ==&#62; <span class="n">#t</span>
+(number? <span class="n">12</span>)                   ==&#62; <span class="n">#t</span></code></pre>
+<p class="para"><span id="quantities-arithmetic-indexterm-3" class="indexterm"></span><code class="literal">define<span class="nb">-u</span>nit</code> declares a unit of your own in
       terms of a quantity; here a pixel is the 96th part of an inch, as web
       browsers have it. Like a definition it stands at the top of the
       stylesheet.</p>
@@ -190,8 +190,8 @@ dazzle:mixed.dsl:7:34:E: incompatible dimensions</pre>
       signs are a custom of stylesheet writers for the values that are
       meant to be changed by whoever adapts the stylesheet: the measures of
       the page, the fonts, the switches.</p>
-<p class="para"><span id="quantities-arithmetic-indexterm-5" class="indexterm"></span><code class="literal">in-mm</code> makes a string of a length, by turning it
-      into a number first. <span id="quantities-arithmetic-indexterm-6" class="indexterm"></span><code class="literal">number-&#62;string</code> takes numbers
+<p class="para"><span id="quantities-arithmetic-indexterm-5" class="indexterm"></span><code class="literal">in<span class="nb">-m</span>m</code> makes a string of a length, by turning it
+      into a number first. <span id="quantities-arithmetic-indexterm-6" class="indexterm"></span><code class="literal">number<span class="nb">-&#62;</span>string</code> takes numbers
       only; a length has to be divided by a unit before it can be
       shown.</p>
 <p class="para">The last four lines say how the kinds relate: every number is a
@@ -208,32 +208,32 @@ dazzle:mixed.dsl:7:34:E: incompatible dimensions</pre>
       <a class="xref" href="first-run.html">Chapter 1, “A First Run”</a>. The file
       <code class="filename">symbols.dsl</code> defines</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (opposite side)
-  (case side
+<code class="language-dsssl">(<span class="k">define</span> (opposite side)
+  (<span class="k">case</span> side
     ((left)  'right)
     ((right) 'left)
-    (else    side)))</code></pre>
+    (<span class="k">else</span>    side)))</code></pre>
 <p class="para">and tries:</p>
 <pre class="programlisting">
 <code class="language-dsssl">'italic                        ==&#62; italic
-(symbol? 'italic)              ==&#62; #t
-(symbol? "italic")             ==&#62; #f
-(equal? 'bold 'bold)           ==&#62; #t
-(equal? 'bold 'Bold)           ==&#62; #f
-(symbol-&#62;string 'bold)         ==&#62; "bold"
-(string-&#62;symbol "bold")        ==&#62; bold
+(symbol? 'italic)              ==&#62; <span class="n">#t</span>
+(symbol? <span class="s">"italic"</span>)             ==&#62; <span class="n">#f</span>
+(equal? 'bold 'bold)           ==&#62; <span class="n">#t</span>
+(equal? 'bold 'Bold)           ==&#62; <span class="n">#f</span>
+(symbol-&#62;string 'bold)         ==&#62; <span class="s">"bold"</span>
+(string-&#62;symbol <span class="s">"bold"</span>)        ==&#62; bold
 '(start center end)            ==&#62; (start center end)
 (opposite 'left)               ==&#62; right
 (opposite 'top)                ==&#62; top
-(if (even? 7) 'left 'right)    ==&#62; right</code></pre>
+(<span class="k">if</span> (even? <span class="n">7</span>) 'left 'right)    ==&#62; right</code></pre>
 <p class="para">The quote is the one of <a class="xref" href="lists.html#lists-quote">Section 5.2</a>, and it
       does here what it does there: it keeps the engine from evaluating
       what follows. A name without a quote is looked up, as
-      <code class="literal">page-width</code> was in
+      <code class="literal">page<span class="nb">-w</span>idth</code> was in
       <a class="xref" href="definitions.html">Chapter 3, “Names and Procedures”</a>; a name with a quote is taken as a
       value. Forgetting it is the most common slip of all. The stylesheet
       <code class="filename">unquoted.dsl</code> asks for
-      <code class="literal">font-posture: italic</code>:</p>
+      <code class="literal">font<span class="nb">-p</span>osture: italic</code>:</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t fot -o unquoted.fot -d unquoted.dsl xml.dcl empty.xml</kbd>
 dazzle:unquoted.dsl:5:18:E: reference to undefined variable "italic"</pre>
@@ -257,16 +257,16 @@ dazzle:unquoted.dsl:5:18:E: reference to undefined variable "italic"</pre>
 <section id="quantities-keywords" class="section">
 <h2 class="title"><span class="label">6.4. </span>Keywords</h2>
 <p class="para">The third kind of name has a colon at its end:
-      <code class="literal">font-size:</code>. It is a
+      <code class="literal">font<span class="nb">-s</span>ize:</code>. It is a
       <dfn class="firstterm">keyword</dfn><span id="quantities-keywords-indexterm-1" class="indexterm"></span>, and its one purpose is to say which
       argument the value after it is. The file
       <code class="filename">keywords.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">font-size:                     ==&#62; font-size:
-(keyword? font-size:)          ==&#62; #t
-(keyword? 'font-size)          ==&#62; #f
-(keyword-&#62;string font-size:)   ==&#62; "font-size"
-(string-&#62;keyword "space-before") ==&#62; space-before:</code></pre>
+<code class="language-dsssl"><span class="a">font-size:</span>                     ==&#62; <span class="a">font-size:</span>
+(keyword? <span class="a">font-size:</span>)          ==&#62; <span class="n">#t</span>
+(keyword? 'font-size)          ==&#62; <span class="n">#f</span>
+(keyword-&#62;string <span class="a">font-size:</span>)   ==&#62; <span class="s">"font-size"</span>
+(string-&#62;keyword <span class="s">"space-before"</span>) ==&#62; <span class="a">space-before:</span></code></pre>
 <p class="para">A keyword needs no quote; like a number it is its own value.
       You have seen keywords in two places. A procedure defined with
       <code class="literal">#!key</code> is called with them
@@ -274,9 +274,9 @@ dazzle:unquoted.dsl:5:18:E: reference to undefined variable "italic"</pre>
       <code class="literal">make</code> uses them to say which property of a flow
       object a value is for:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(make paragraph
-  font-size: 18pt
-  font-posture: 'italic
+<code class="language-dsssl">(<span class="k">make</span> paragraph
+  <span class="a">font-size:</span> <span class="n">18pt</span>
+  <span class="a">font-posture:</span> 'italic
   (process-children))</code></pre>
 <p class="para">This one expression has the three kinds of name side by side. It
       pays to be able to tell them apart at a glance:</p>
@@ -290,8 +290,8 @@ dazzle:unquoted.dsl:5:18:E: reference to undefined variable "italic"</pre>
 </thead>
 <tbody class="tbody">
 <tr class="row"><td class="entry"><code class="literal">paragraph</code>,
-              <code class="literal">process-children</code>,
-              <code class="literal">page-width</code></td>
+              <code class="literal">process-<wbr>children</code>,
+              <code class="literal">page<span class="nb">-w</span>idth</code></td>
 <td class="entry">name</td>
 <td class="entry">whatever it was defined as: here a class of flow
               objects, a procedure, a length</td>
@@ -300,7 +300,7 @@ dazzle:unquoted.dsl:5:18:E: reference to undefined variable "italic"</pre>
 <td class="entry">symbol</td>
 <td class="entry">itself: one of a set of choices</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">font-size:</code></td>
+<tr class="row"><td class="entry"><code class="literal">font<span class="nb">-s</span>ize:</code></td>
 <td class="entry">keyword</td>
 <td class="entry">that the next value is the argument of this
               name</td>
@@ -316,24 +316,24 @@ dazzle:unquoted.dsl:5:18:E: reference to undefined variable "italic"</pre>
       value too. It is written with <code class="literal">#\</code> before it. The
       file <code class="filename">characters.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">#\a                            ==&#62; #\a
-#\A                            ==&#62; #\A
-#\space                        ==&#62; #\ 
-(char? #\a)                    ==&#62; #t
-(string-ref "hello" 1)         ==&#62; #\e
-(string #\o #\k)               ==&#62; "ok"
-(string-&#62;list "abc")           ==&#62; (#\a #\b #\c)
-(list-&#62;string (list #\x #\y))  ==&#62; "xy"
-(char=? #\a #\a)               ==&#62; #t</code></pre>
+<code class="language-dsssl"><span class="n">#\a</span>                            ==&#62; <span class="n">#\a</span>
+<span class="n">#\A</span>                            ==&#62; <span class="n">#\A</span>
+<span class="n">#\space</span>                        ==&#62; <span class="n">#\</span> 
+(char? <span class="n">#\a</span>)                    ==&#62; <span class="n">#t</span>
+(string-ref <span class="s">"hello"</span> <span class="n">1</span>)         ==&#62; <span class="n">#\e</span>
+(string <span class="n">#\o</span> <span class="n">#\k</span>)               ==&#62; <span class="s">"ok"</span>
+(string-&#62;list <span class="s">"abc"</span>)           ==&#62; (<span class="n">#\a</span> <span class="n">#\b</span> <span class="n">#\c</span>)
+(list-&#62;string (list <span class="n">#\x</span> <span class="n">#\y</span>))  ==&#62; <span class="s">"xy"</span>
+(char=? <span class="n">#\a</span> <span class="n">#\a</span>)               ==&#62; <span class="n">#t</span></code></pre>
 <p class="para">Characters that cannot be seen have names, such as
       <code class="literal">#\space</code> (which the engine shows as it is, so the
       third line of the list ends in a space).
-      <span id="quantities-characters-indexterm-2" class="indexterm"></span><code class="literal">string-&#62;list</code> takes a string apart into its
+      <span id="quantities-characters-indexterm-2" class="indexterm"></span><code class="literal">string<span class="nb">-&#62;</span>list</code> takes a string apart into its
       characters, and with that a string can be gone through like any list;
-      <span id="quantities-characters-indexterm-3" class="indexterm"></span><code class="literal">list-&#62;string</code> and <span id="quantities-characters-indexterm-4" class="indexterm"></span><code class="literal">string</code> put
+      <span id="quantities-characters-indexterm-3" class="indexterm"></span><code class="literal">list<span class="nb">-&#62;</span>string</code> and <span id="quantities-characters-indexterm-4" class="indexterm"></span><code class="literal">string</code> put
       characters together again. Stylesheets that typeset seldom look at
       single characters. Those that generate program code do it all the
-      time, to turn <code class="literal">page-width</code> into
+      time, to turn <code class="literal">page<span class="nb">-w</span>idth</code> into
       <code class="literal">PageWidth</code>, and
       <a class="xref" href="generators.html">Chapter 31, “Writing a Generator”</a> returns to it.</p>
 </section>
@@ -372,7 +372,7 @@ dazzle:unquoted.dsl:5:18:E: reference to undefined variable "italic"</pre>
 <td class="entry"><span id="quantities-kinds-indexterm-7" class="indexterm"></span><code class="literal">symbol?</code></td>
 </tr>
 <tr class="row"><td class="entry">keyword</td>
-<td class="entry"><code class="literal">font-size:</code></td>
+<td class="entry"><code class="literal">font<span class="nb">-s</span>ize:</code></td>
 <td class="entry"><span id="quantities-kinds-indexterm-8" class="indexterm"></span><code class="literal">keyword?</code></td>
 </tr>
 <tr class="row"><td class="entry">character</td>
@@ -402,7 +402,7 @@ dazzle:unquoted.dsl:5:18:E: reference to undefined variable "italic"</pre>
 <h2 class="title"><span class="label">6.7. </span>Exercises</h2>
 <div class="orderedlist">
 <ol type="1">
-<li class="listitem"><p class="para">Define <code class="literal">text-width</code> as in the exercises of
+<li class="listitem"><p class="para">Define <code class="literal">text<span class="nb">-w</span>idth</code> as in the exercises of
           <a class="xref" href="definitions.html">Chapter 3, “Names and Procedures”</a>, and call it with lengths this
           time: a page of 210 mm with margins of 25 mm. How many
           millimetres wide is the text?</p>
@@ -411,7 +411,7 @@ dazzle:unquoted.dsl:5:18:E: reference to undefined variable "italic"</pre>
           <code class="literal">leading</code> (the printer's word for it), and try
           it with 10 and 11 points.</p>
 </li>
-<li class="listitem"><p class="para">Define <code class="literal">in-points</code>, which gives a string
+<li class="listitem"><p class="para">Define <code class="literal">in<span class="nb">-p</span>oints</code>, which gives a string
           such as <code class="literal">"72pt"</code> for a length.</p>
 </li>
 <li class="listitem"><p class="para">A document says how a paragraph is to be set with one of the
@@ -419,7 +419,7 @@ dazzle:unquoted.dsl:5:18:E: reference to undefined variable "italic"</pre>
           <code class="literal">"centre"</code>. The engine wants one of the symbols
           <code class="literal">'start</code>, <code class="literal">'end</code>,
           <code class="literal">'center</code> and <code class="literal">'justify</code>.
-          Define <code class="literal">quadding-of</code>, which translates, with
+          Define <code class="literal">quadding<span class="nb">-o</span>f</code>, which translates, with
           <code class="literal">'justify</code> for any other word.</p>
 </li>
 <li class="listitem"><p class="para">Define <code class="literal">spell</code>, which gives the list of
@@ -431,35 +431,35 @@ dazzle:unquoted.dsl:5:18:E: reference to undefined variable "italic"</pre>
 <section id="quantities-solutions" class="section">
 <h2 class="title"><span class="label">6.8. </span>Solutions</h2>
 <pre class="programlisting">
-<code class="language-dsssl">(define (text-width page-width margin)
-  (- page-width (* 2 margin)))
+<code class="language-dsssl">(<span class="k">define</span> (text-width page-width margin)
+  (- page-width (* <span class="n">2</span> margin)))
 
-(define (leading font-size)
-  (* 1.2 font-size))
+(<span class="k">define</span> (leading font-size)
+  (* <span class="n">1.2</span> font-size))
 
-(define (in-points length)
-  (string-append (number-&#62;string (/ length 1pt)) "pt"))
+(<span class="k">define</span> (in-points length)
+  (string-append (number-&#62;string (/ length <span class="n">1pt</span>)) <span class="s">"pt"</span>))
 
-(define (quadding-of word)
-  (case word
-    (("left")   'start)
-    (("right")  'end)
-    (("centre") 'center)
-    (else       'justify)))
+(<span class="k">define</span> (quadding-of word)
+  (<span class="k">case</span> word
+    ((<span class="s">"left"</span>)   'start)
+    ((<span class="s">"right"</span>)  'end)
+    ((<span class="s">"centre"</span>) 'center)
+    (<span class="k">else</span>       'justify)))
 
-(define (spell word)
+(<span class="k">define</span> (spell word)
   (map string (string-&#62;list word)))</code></pre>
 <pre class="programlisting">
-<code class="language-dsssl">(text-width 210mm 25mm)        ==&#62; 453.543pt1
-(/ (text-width 210mm 25mm) 1mm) ==&#62; 160
-(leading 10pt)                 ==&#62; 12pt1
-(leading 11pt)                 ==&#62; 13.2pt1
-(in-points 1in)                ==&#62; "72pt"
-(in-points 1pica)              ==&#62; "12pt"
-(quadding-of "centre")         ==&#62; center
-(quadding-of "anything")       ==&#62; justify
-(spell "pan")                  ==&#62; ("p" "a" "n")</code></pre>
-<p class="para">In <code class="literal">quadding-of</code> the constants of the
+<code class="language-dsssl">(text-width <span class="n">210mm</span> <span class="n">25mm</span>)        ==&#62; <span class="n">453.543pt1</span>
+(/ (text-width <span class="n">210mm</span> <span class="n">25mm</span>) <span class="n">1mm</span>) ==&#62; <span class="n">160</span>
+(leading <span class="n">10pt</span>)                 ==&#62; <span class="n">12pt1</span>
+(leading <span class="n">11pt</span>)                 ==&#62; <span class="n">13.2pt1</span>
+(in-points <span class="n">1in</span>)                ==&#62; <span class="s">"72pt"</span>
+(in-points <span class="n">1pica</span>)              ==&#62; <span class="s">"12pt"</span>
+(quadding-of <span class="s">"centre"</span>)         ==&#62; center
+(quadding-of <span class="s">"anything"</span>)       ==&#62; justify
+(spell <span class="s">"pan"</span>)                  ==&#62; (<span class="s">"p"</span> <span class="s">"a"</span> <span class="s">"n"</span>)</code></pre>
+<p class="para">In <code class="literal">quadding<span class="nb">-o</span>f</code> the constants of the
       <code class="literal">case</code> are strings and its values are symbols; the
       values are expressions and need their quotes. In
       <code class="literal">spell</code>, <code class="literal">string</code> is handed to
@@ -469,7 +469,7 @@ dazzle:unquoted.dsl:5:18:E: reference to undefined variable "italic"</pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="lists.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 5. Lists and Recursion</span></a><a rel="next" class="next" href="tree.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 7. The Document as a Tree</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="lists.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 5. Lists and Recursion</span></a><a rel="next" class="next" href="tree.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 7. The Document as a Tree</span></a></nav>
 </footer>
 </body>
 </html>

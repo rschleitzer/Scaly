@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazy Book</a></li><li><a href="part-embedding.html">Part IV. The Editor in a Page of Your Own</a></li><li><span aria-current="page">Chapter 22. The Pieces</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="part-embedding.html" title="Part IV. The Editor in a Page of Your Own"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-embedding.html" title="Part IV. The Editor in a Page of Your Own"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="editor-api.html" title="Chapter 23. The Editor Without a Screen"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="part-embedding.html" title="Part IV. The Editor in a Page of Your Own"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-embedding.html" title="Part IV. The Editor in a Page of Your Own"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazy Book"><span class="way">Start</span></a><a rel="next" class="next" href="editor-api.html" title="Chapter 23. The Editor Without a Screen"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="pieces" class="chapter">
@@ -147,7 +147,7 @@
 <kbd class="userinput">web/build.sh dazzle <var class="replaceable">directory</var></kbd></pre>
 <p class="para">writes <code class="filename">engine.wasm</code> and
       <code class="filename">engine.mjs</code>; <code class="filename">pages.mjs</code> lies
-      in dazzle's <code class="filename">web/dazzle</code>. The view and the panels
+      in dazzle's <code class="filename">web<span class="nb">/d</span>azzle</code>. The view and the panels
       are plain files in dazy's <code class="filename">web</code>, copied as they
       are.</p>
 <p class="para">One script does all of it and adds a sample page:</p>
@@ -157,7 +157,7 @@
 <p class="para">A page must come over HTTP; a browser loads no module from a
       file. Any server of static files will do, as long as it sends
       <code class="filename">.wasm</code> files as
-      <code class="literal">application/wasm</code>.</p>
+      <code class="literal">application<span class="nb">/w</span>asm</code>.</p>
 </section>
 <section id="pieces-files" class="section">
 <h2 class="title"><span class="label">22.3. </span>The Files of a Document</h2>
@@ -184,10 +184,10 @@
 </ul>
 </div>
 <p class="para">The examples put everything into one directory
-      <code class="filename">/work</code> and make that the working directory of
+      <code class="filename"><span class="nb">/w</span>ork</code> and make that the working directory of
       both libraries, so that names are resolved as they are on a disk.
       The editor writes the document it wants set into that directory
-      under the name <code class="filename">dazy-document.xml</code>, and the
+      under the name <code class="filename">dazy<span class="nb">-d</span>ocument.xml</code>, and the
       engine writes its answer beside it; choose another directory with
       the option <code class="code">work</code> if that is in your way.</p>
 </section>
@@ -197,12 +197,12 @@
       HTML gives the view an element to fill, and the style sheet says
       how the few things the view makes look:</p>
 <pre class="programlisting">
-<code>&#60;!doctype html&#62;
-&#60;html lang="en"&#62;
-&#60;head&#62;
-&#60;meta charset="utf-8"&#62;
-&#60;title&#62;A memo&#60;/title&#62;
-&#60;style&#62;
+<code class="language-html"><span class="d">&#60;!doctype</span> html&#62;
+&#60;<span class="t">html</span> <span class="a">lang</span>=<span class="s">"en"</span>&#62;
+&#60;<span class="t">head</span>&#62;
+&#60;<span class="t">meta</span> <span class="a">charset</span>=<span class="s">"utf-8"</span>&#62;
+&#60;<span class="t">title</span>&#62;A memo&#60;/<span class="t">title</span>&#62;
+&#60;<span class="t">style</span>&#62;
   body { margin: 0; background: #e9e9ec; font: 14px system-ui, sans-serif; }
   #said { padding: 8px 16px; min-height: 1.2em; }
   #pages { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 16px; }
@@ -211,58 +211,58 @@
   .dazy-focused .dazy-caret { visibility: visible; }
   .dazy-selection { position: absolute; background: rgba(50, 110, 240, .28); pointer-events: none; }
   .dazy-input { position: absolute; width: 1px; padding: 0; border: 0; margin: 0; opacity: 0; resize: none; overflow: hidden; pointer-events: none; }
-&#60;/style&#62;
-&#60;/head&#62;
-&#60;body&#62;
-&#60;div id="said"&#62;loading&#60;/div&#62;
-&#60;div id="pages"&#62;&#60;/div&#62;
-&#60;script type="module" src="page.mjs"&#62;&#60;/script&#62;
-&#60;/body&#62;
-&#60;/html&#62;</code></pre>
+&#60;/<span class="t">style</span>&#62;
+&#60;/<span class="t">head</span>&#62;
+&#60;<span class="t">body</span>&#62;
+&#60;<span class="t">div</span> <span class="a">id</span>=<span class="s">"said"</span>&#62;loading&#60;/<span class="t">div</span>&#62;
+&#60;<span class="t">div</span> <span class="a">id</span>=<span class="s">"pages"</span>&#62;&#60;/<span class="t">div</span>&#62;
+&#60;<span class="t">script</span> <span class="a">type</span>=<span class="s">"module"</span> <span class="a">src</span>=<span class="s">"page.mjs"</span>&#62;&#60;/<span class="t">script</span>&#62;
+&#60;/<span class="t">body</span>&#62;
+&#60;/<span class="t">html</span>&#62;</code></pre>
 <p class="para">The module:</p>
 <pre class="programlisting">
-<code>import { MemoryFiles } from './wasi.mjs';
-import { Core } from './core.mjs';
-import { Engine } from './engine.mjs';
-import { Editor, prolog_of } from './editor.mjs';
-import { View } from './view.mjs';
+<code class="language-javascript"><span class="k">import</span> { MemoryFiles } <span class="k">from</span> <span class="s">'./wasi.mjs'</span>;
+<span class="k">import</span> { Core } <span class="k">from</span> <span class="s">'./core.mjs'</span>;
+<span class="k">import</span> { Engine } <span class="k">from</span> <span class="s">'./engine.mjs'</span>;
+<span class="k">import</span> { Editor, prolog_of } <span class="k">from</span> <span class="s">'./editor.mjs'</span>;
+<span class="k">import</span> { View } <span class="k">from</span> <span class="s">'./view.mjs'</span>;
 
-const said = document.getElementById('said');
+<span class="k">const</span> said = document.getElementById(<span class="s">'said'</span>);
 
-// the files of the document, in memory: what the two libraries read
-const files = {};
-for (const name of ['xml.dcl', 'memo.dtd', 'memo.xml', 'memo.dsl']) {
-  const answer = await fetch('memo/' + name);
-  if (!answer.ok) throw new Error(`${name}: ${answer.status}`);
-  files['/work/' + name] = new Uint8Array(await answer.arrayBuffer());
+<span class="c">// the files of the document, in memory: what the two libraries read</span>
+<span class="k">const</span> files = {};
+<span class="k">for</span> (<span class="k">const</span> name <span class="k">of</span> [<span class="s">'xml.dcl'</span>, <span class="s">'memo.dtd'</span>, <span class="s">'memo.xml'</span>, <span class="s">'memo.dsl'</span>]) {
+  <span class="k">const</span> answer = <span class="k">await</span> fetch(<span class="s">'memo/'</span> + name);
+  <span class="k">if</span> (!answer.ok) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">`${name}: ${answer.status}`</span>);
+  files[<span class="s">'/work/'</span> + name] = <span class="k">new</span> Uint8Array(<span class="k">await</span> answer.arrayBuffer());
 }
 
-// the core holds the document, the engine sets it
-const core = new Core(await WebAssembly.compileStreaming(fetch('core.wasm')),
-  { cwd: '/work', files: new MemoryFiles(files) });
-const engine = new Engine(await WebAssembly.compileStreaming(fetch('engine.wasm')),
-  { env: { DAZZLE_FONTS: '', SP_CHARSET_FIXED: 'YES', SP_ENCODING: 'XML' }, cwd: '/work', files: new MemoryFiles(files) });
+<span class="c">// the core holds the document, the engine sets it</span>
+<span class="k">const</span> core = <span class="k">new</span> Core(<span class="k">await</span> WebAssembly.compileStreaming(fetch(<span class="s">'core.wasm'</span>)),
+  { cwd: <span class="s">'/work'</span>, files: <span class="k">new</span> MemoryFiles(files) });
+<span class="k">const</span> engine = <span class="k">new</span> Engine(<span class="k">await</span> WebAssembly.compileStreaming(fetch(<span class="s">'engine.wasm'</span>)),
+  { env: { DAZZLE_FONTS: <span class="s">''</span>, SP_CHARSET_FIXED: <span class="s">'YES'</span>, SP_ENCODING: <span class="s">'XML'</span> }, cwd: <span class="s">'/work'</span>, files: <span class="k">new</span> MemoryFiles(files) });
 
-// the editor: the two, the stylesheet, and what a key means
-const text = new TextDecoder().decode(files['/work/memo.xml']);
-const editor = new Editor({
-  core, engine, prolog: prolog_of(text), stylesheet: 'memo.dsl', declaration: 'xml.dcl',
-  paragraph: 'p',
-  marks: { italic: 'em', bold: { element: 'em', attribute: 'kind', values: ['strong'] } },
+<span class="c">// the editor: the two, the stylesheet, and what a key means</span>
+<span class="k">const</span> text = <span class="k">new</span> TextDecoder().decode(files[<span class="s">'/work/memo.xml'</span>]);
+<span class="k">const</span> editor = <span class="k">new</span> Editor({
+  core, engine, prolog: prolog_of(text), stylesheet: <span class="s">'memo.dsl'</span>, declaration: <span class="s">'xml.dcl'</span>,
+  paragraph: <span class="s">'p'</span>,
+  marks: { italic: <span class="s">'em'</span>, bold: { element: <span class="s">'em'</span>, attribute: <span class="s">'kind'</span>, values: [<span class="s">'strong'</span>] } },
 });
-const opened = await editor.open('memo.xml');
-if (opened.status !== 0) throw new Error(`memo.xml is not opened (${opened.status})\n${opened.messages}`);
+<span class="k">const</span> opened = <span class="k">await</span> editor.open(<span class="s">'memo.xml'</span>);
+<span class="k">if</span> (opened.status !== <span class="n">0</span>) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">`memo.xml is not opened (${opened.status})\n${opened.messages}`</span>);
 
-// the view: pages, caret, keys and pointer
-const view = new View(editor, document.getElementById('pages'), { label: 'Memo' });
-await view.refresh();
-view.on_change = async () =&#62; {
-  said.textContent = (await editor.path()).map(step =&#62; step.name).join(' &#62; ');
+<span class="c">// the view: pages, caret, keys and pointer</span>
+<span class="k">const</span> view = <span class="k">new</span> View(editor, document.getElementById(<span class="s">'pages'</span>), { label: <span class="s">'Memo'</span> });
+<span class="k">await</span> view.refresh();
+view.on_change = <span class="k">async</span> () =&#62; {
+  said.textContent = (<span class="k">await</span> editor.path()).map(step =&#62; step.name).join(<span class="s">' &#62; '</span>);
 };
-view.on_refused = () =&#62; { said.textContent = 'the document type does not take that here'; };
-await view.on_change();
+view.on_refused = () =&#62; { said.textContent = <span class="s">'the document type does not take that here'</span>; };
+<span class="k">await</span> view.on_change();
 
-// for a look from the console
+<span class="c">// for a look from the console</span>
 globalThis.dazy = { core, engine, editor, view };</code></pre>
 <p class="para">That is a complete editor for memos. Served and opened, the
       page shows the memo as its stylesheet sets it. A click puts the
@@ -281,10 +281,10 @@ globalThis.dazy = { core, engine, editor, view };</code></pre>
 <div class="varlistentry">
 <dt class="term">The environment of the engine</dt>
 <dd class="listitem"><p class="para"><span id="pieces-page-indexterm-2" class="indexterm"></span><span id="pieces-page-indexterm-3" class="indexterm"></span><code class="literal">SP_ENCODING: 'XML'</code> and
-            <code class="literal">SP_CHARSET_FIXED: 'YES'</code> tell the parser in
+            <code class="literal">SP_CHARSET_<wbr>FIXED: 'YES'</code> tell the parser in
             the engine that the characters of a document are Unicode and
             that a file is encoded as XML says it is.
-            <code class="literal">DAZZLE_FONTS: ''</code> says that there are no
+            <code class="literal">DAZZLE_<wbr>FONTS: ''</code> says that there are no
             directories of font files, so the engine sets with the
             standard fonts (Helvetica, Times, Courier), which have no
             file, and the canvas draws with what the browser has under
@@ -305,19 +305,19 @@ globalThis.dazy = { core, engine, editor, view };</code></pre>
 <div class="varlistentry">
 <dt class="term">The style sheet of the page</dt>
 <dd class="listitem"><p class="para">The view makes elements with classes and leaves their
-            looks to you. <code class="literal">dazy-page</code> is the frame of a
+            looks to you. <code class="literal">dazy<span class="nb">-p</span>age</code> is the frame of a
             page, which must be positioned, since caret and selection are
-            placed in it; <code class="literal">dazy-caret</code> the caret, which
+            placed in it; <code class="literal">dazy<span class="nb">-c</span>aret</code> the caret, which
             the example shows only while the container has
-            <code class="literal">dazy-focused</code>;
-            <code class="literal">dazy-selection</code> a box of the selection;
-            <code class="literal">dazy-input</code> the text area, which must stay
+            <code class="literal">dazy<span class="nb">-f</span>ocused</code>;
+            <code class="literal">dazy<span class="nb">-s</span>election</code> a box of the selection;
+            <code class="literal">dazy<span class="nb">-i</span>nput</code> the text area, which must stay
             in the page and out of sight. Further classes appear with
-            what uses them: <code class="literal">dazy-gap</code>,
-            <code class="literal">dazy-gap-line</code> and
-            <code class="literal">dazy-gap-tags</code> for the caret between
-            elements, <code class="literal">dazy-misspelled</code> under a word,
-            <code class="literal">dazy-extent</code> around an element pointed
+            what uses them: <code class="literal">dazy<span class="nb">-g</span>ap</code>,
+            <code class="literal">dazy<span class="nb">-g</span>ap<span class="nb">-l</span>ine</code> and
+            <code class="literal">dazy<span class="nb">-g</span>ap<span class="nb">-t</span>ags</code> for the caret between
+            elements, <code class="literal">dazy<span class="nb">-m</span>isspelled</code> under a word,
+            <code class="literal">dazy<span class="nb">-e</span>xtent</code> around an element pointed
             at.</p>
 </dd>
 </div>
@@ -344,16 +344,17 @@ globalThis.dazy = { core, engine, editor, view };</code></pre>
       is more than text set with what the engine kept (<a class="xref" href="stylesheet.html#stylesheet-keys">Section 21.14</a>).</p>
 <p class="para"><span id="pieces-engines-indexterm-3" class="indexterm"></span><span id="pieces-engines-indexterm-4" class="indexterm"></span>The price is one duty. After keys set from the pages kept, the
       pages may be behind in what the stylesheet makes elsewhere of the
-      new text, and the editor says so in <code class="code">editor.loose</code>. The
+      new text, and the editor says so in <code class="code">editor<wbr>.loose</code>. The
       page decides when the hand rests and then calls
-      <code class="code">editor.settle()</code>, which sets the whole document if it
-      is loose. The second page below waits seven tenths of a second, as
-      the application does.</p>
+      <code class="code">editor<wbr>.settle()</code>, which sets the whole document if it
+      is loose. The second page below waits seven tenths of a second; the
+      application waits longer in a long book, by what a setting of it
+      costs.</p>
 <p class="para">A setting of a long book takes most of a second, and a page
       that runs the engine itself does not answer in that time. The
       application therefore runs its engine in a worker, behind an object
       of its own that has the methods of a <code class="code">Session</code> (<code class="filename">beside.mjs</code>
-      and <code class="filename">engine-worker.mjs</code> in its page). They are
+      and <code class="filename">engine-<wbr>worker.mjs</code> in its page). They are
       part of the application, not of the modules in
       <code class="filename">web</code>, but they show the whole of what the
       editor asks of an engine: <code class="code">files</code> with
@@ -369,65 +370,65 @@ globalThis.dazy = { core, engine, editor, view };</code></pre>
       <code class="literal">path</code>, before the pages; the module
       becomes:</p>
 <pre class="programlisting">
-<code>import { MemoryFiles } from './wasi.mjs';
-import { Core, ATOMIC } from './core.mjs';
-import { Session } from './engine.mjs';
-import { Editor, prolog_of } from './editor.mjs';
-import { View } from './view.mjs';
-import { hints_of } from './hints.mjs';
-import { bar } from './bar.mjs';
-import { path_bar } from './path.mjs';
+<code class="language-javascript"><span class="k">import</span> { MemoryFiles } <span class="k">from</span> <span class="s">'./wasi.mjs'</span>;
+<span class="k">import</span> { Core, ATOMIC } <span class="k">from</span> <span class="s">'./core.mjs'</span>;
+<span class="k">import</span> { Session } <span class="k">from</span> <span class="s">'./engine.mjs'</span>;
+<span class="k">import</span> { Editor, prolog_of } <span class="k">from</span> <span class="s">'./editor.mjs'</span>;
+<span class="k">import</span> { View } <span class="k">from</span> <span class="s">'./view.mjs'</span>;
+<span class="k">import</span> { hints_of } <span class="k">from</span> <span class="s">'./hints.mjs'</span>;
+<span class="k">import</span> { bar } <span class="k">from</span> <span class="s">'./bar.mjs'</span>;
+<span class="k">import</span> { path_bar } <span class="k">from</span> <span class="s">'./path.mjs'</span>;
 
-const said = document.getElementById('said');
-const files = {};
-for (const name of ['xml.dcl', 'memo.dtd', 'memo.ed', 'memo.xml', 'memo.dsl']) {
-  const answer = await fetch('hinted/' + name);
-  if (!answer.ok) throw new Error(`${name}: ${answer.status}`);
-  files['/work/' + name] = new Uint8Array(await answer.arrayBuffer());
+<span class="k">const</span> said = document.getElementById(<span class="s">'said'</span>);
+<span class="k">const</span> files = {};
+<span class="k">for</span> (<span class="k">const</span> name <span class="k">of</span> [<span class="s">'xml.dcl'</span>, <span class="s">'memo.dtd'</span>, <span class="s">'memo.ed'</span>, <span class="s">'memo.xml'</span>, <span class="s">'memo.dsl'</span>]) {
+  <span class="k">const</span> answer = <span class="k">await</span> fetch(<span class="s">'hinted/'</span> + name);
+  <span class="k">if</span> (!answer.ok) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">`${name}: ${answer.status}`</span>);
+  files[<span class="s">'/work/'</span> + name] = <span class="k">new</span> Uint8Array(<span class="k">await</span> answer.arrayBuffer());
 }
-const core = new Core(await WebAssembly.compileStreaming(fetch('core.wasm')),
-  { cwd: '/work', files: new MemoryFiles(files) });
-// an engine that keeps what it made: a key is set from its pages
-const engine = new Session(await WebAssembly.compileStreaming(fetch('engine.wasm')),
-  { env: { DAZZLE_FONTS: '', SP_CHARSET_FIXED: 'YES', SP_ENCODING: 'XML' }, cwd: '/work', files: new MemoryFiles(files) });
+<span class="k">const</span> core = <span class="k">new</span> Core(<span class="k">await</span> WebAssembly.compileStreaming(fetch(<span class="s">'core.wasm'</span>)),
+  { cwd: <span class="s">'/work'</span>, files: <span class="k">new</span> MemoryFiles(files) });
+<span class="c">// an engine that keeps what it made: a key is set from its pages</span>
+<span class="k">const</span> engine = <span class="k">new</span> Session(<span class="k">await</span> WebAssembly.compileStreaming(fetch(<span class="s">'engine.wasm'</span>)),
+  { env: { DAZZLE_FONTS: <span class="s">''</span>, SP_CHARSET_FIXED: <span class="s">'YES'</span>, SP_ENCODING: <span class="s">'XML'</span> }, cwd: <span class="s">'/work'</span>, files: <span class="k">new</span> MemoryFiles(files) });
 
-// the hints of the document type are known after a parse: the document
-// is opened once for them, and the editor opens it again
-if ((await core.open('memo.xml', { declaration: 'xml.dcl' })).status !== 0) throw new Error('memo.xml is not opened');
-const hints = await hints_of(core);
-for (const line of [...hints.errors, ...hints.warnings]) console.warn('hint: ' + line);
-const handles = { ...hints.handles, references: { element: 'see', attribute: 'to' } };
+<span class="c">// the hints of the document type are known after a parse: the document</span>
+<span class="c">// is opened once for them, and the editor opens it again</span>
+<span class="k">if</span> ((<span class="k">await</span> core.open(<span class="s">'memo.xml'</span>, { declaration: <span class="s">'xml.dcl'</span> })).status !== <span class="n">0</span>) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">'memo.xml is not opened'</span>);
+<span class="k">const</span> hints = <span class="k">await</span> hints_of(core);
+<span class="k">for</span> (<span class="k">const</span> line <span class="k">of</span> [...hints.errors, ...hints.warnings]) console.warn(<span class="s">'hint: '</span> + line);
+<span class="k">const</span> handles = { ...hints.handles, references: { element: <span class="s">'see'</span>, attribute: <span class="s">'to'</span> } };
 
-const text = new TextDecoder().decode(files['/work/memo.xml']);
-const editor = new Editor({ core, engine, prolog: prolog_of(text), stylesheet: 'memo.dsl', declaration: 'xml.dcl', ...handles });
-const opened = await editor.open('memo.xml');
-if (opened.status !== 0) throw new Error(`memo.xml is not opened (${opened.status})\n${opened.messages}`);
-// a reference comes and goes as a whole
-await core.protect(ATOMIC, 'see');
+<span class="k">const</span> text = <span class="k">new</span> TextDecoder().decode(files[<span class="s">'/work/memo.xml'</span>]);
+<span class="k">const</span> editor = <span class="k">new</span> Editor({ core, engine, prolog: prolog_of(text), stylesheet: <span class="s">'memo.dsl'</span>, declaration: <span class="s">'xml.dcl'</span>, ...handles });
+<span class="k">const</span> opened = <span class="k">await</span> editor.open(<span class="s">'memo.xml'</span>);
+<span class="k">if</span> (opened.status !== <span class="n">0</span>) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">`memo.xml is not opened (${opened.status})\n${opened.messages}`</span>);
+<span class="c">// a reference comes and goes as a whole</span>
+<span class="k">await</span> core.protect(ATOMIC, <span class="s">'see'</span>);
 
-const view = new View(editor, document.getElementById('pages'), { label: 'Memo', roles: handles.roles });
-await view.refresh();
+<span class="k">const</span> view = <span class="k">new</span> View(editor, document.getElementById(<span class="s">'pages'</span>), { label: <span class="s">'Memo'</span>, roles: handles.roles });
+<span class="k">await</span> view.refresh();
 
-// whoever shows what the selection has is told after every command
-const told = [];
-let why = '', resting = 0;
-view.on_change = async () =&#62; {
-  for (const tell of told) await tell();
+<span class="c">// whoever shows what the selection has is told after every command</span>
+<span class="k">const</span> told = [];
+<span class="k">let</span> why = <span class="s">''</span>, resting = <span class="n">0</span>;
+view.on_change = <span class="k">async</span> () =&#62; {
+  <span class="k">for</span> (<span class="k">const</span> tell <span class="k">of</span> told) <span class="k">await</span> tell();
   said.textContent = why;
-  why = '';
-  // when the hand rests, the whole document is set
+  why = <span class="s">''</span>;
+  <span class="c">// when the hand rests, the whole document is set</span>
   clearTimeout(resting);
-  if (editor.loose) resting = setTimeout(() =&#62; { if (editor.loose &#38;&#38; view.waiting === 0) view.run(() =&#62; editor.settle()); }, 700);
+  <span class="k">if</span> (editor.loose) resting = setTimeout(() =&#62; { <span class="k">if</span> (editor.loose &#38;&#38; view.waiting === <span class="n">0</span>) view.run(() =&#62; editor.settle()); }, <span class="n">700</span>);
 };
 view.on_refused = ({ missed }) =&#62; {
-  why = missed &#38;&#38; missed.how === 'element' ? `not done: no ${missed.name} there` : 'not done';
+  why = missed &#38;&#38; missed.how === <span class="s">'element'</span> ? <span class="s">`not done: no ${missed.name} there`</span> : <span class="s">'not done'</span>;
 };
-view.on_unset = ({ messages }) =&#62; { why = 'not done: the stylesheet does not set that -- ' + messages.split('\n')[0]; };
-view.links = true;
+view.on_unset = ({ messages }) =&#62; { why = <span class="s">'not done: the stylesheet does not set that -- '</span> + messages.split(<span class="s">'\n'</span>)[<span class="n">0</span>]; };
+view.links = <span class="n">true</span>;
 
-bar(document.getElementById('bar'), editor, view, handles, told);
-path_bar(document.getElementById('path'), editor, view, told);
-await view.on_change();
+bar(document.getElementById(<span class="s">'bar'</span>), editor, view, handles, told);
+path_bar(document.getElementById(<span class="s">'path'</span>), editor, view, told);
+<span class="k">await</span> view.on_change();
 
 globalThis.dazy = { core, engine, editor, view };</code></pre>
 <p class="para">The bar now has the buttons <span class="guibutton">undo</span>,
@@ -439,7 +440,7 @@ globalThis.dazy = { core, engine, editor, view };</code></pre>
       the two arrows of an item: one for every handle. Under it the path
       names the elements the caret is in, with
       <span class="guibutton">insert …</span> for the catalogue. A button is
-      marked as pressed (<code class="literal">aria-pressed</code>, for your style
+      marked as pressed (<code class="literal">aria<span class="nb">-p</span>ressed</code>, for your style
       sheet) where the selection has its mark, and gives the keys back to
       the text.</p>
 <p class="para">Some points of this module come back in the next
@@ -470,14 +471,14 @@ globalThis.dazy = { core, engine, editor, view };</code></pre>
 <section id="pieces-larger" class="section">
 <h2 class="title"><span class="label">22.7. </span>Two Larger Examples</h2>
 <p class="para">The source has two pages to read after these.</p>
-<p class="para">The sample page, <code class="filename">web/app</code>, is what
-      <b class="command">web/app/build.sh</b> serves: a letter with a small
+<p class="para">The sample page, <code class="filename">web<span class="nb">/a</span>pp</code>, is what
+      <b class="command">web<span class="nb">/a</span>pp/<wbr>build.sh</b> serves: a letter with a small
       document type of its own, the bar of the handles, the path, the
       tree, a panel of attributes, the source with the caret's element
       marked, finding, the menu of a word, and fields that are filled
       through a line of input. It is some two hundred lines and uses
       only what a page of your own would use.</p>
-<p class="para"><span id="pieces-larger-indexterm-1" class="indexterm"></span>The application's page, <code class="filename">app/page/local.mjs</code>,
+<p class="para"><span id="pieces-larger-indexterm-1" class="indexterm"></span>The application's page, <code class="filename">app<span class="nb">/p</span>age/<wbr>local.mjs</code>,
       is the editor of the first part of this book: the same modules,
       with the engine in a worker, the fonts of the machine, the files of
       a directory read and written through its local program, and
@@ -501,7 +502,7 @@ globalThis.dazy = { core, engine, editor, view };</code></pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="part-embedding.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part IV. The Editor in a Page of Your Own</span></a><a rel="next" class="next" href="editor-api.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 23. The Editor Without a Screen</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="part-embedding.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part IV. The Editor in a Page of Your Own</span></a><a rel="next" class="next" href="editor-api.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 23. The Editor Without a Screen</span></a></nav>
 </footer>
 </body>
 </html>

@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="typesetting.html">Part II. Typesetting</a></li><li><span aria-current="page">Chapter 23. Organising a Stylesheet</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="graphics.html" title="Chapter 22. Graphics and Mathematics"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="page-description.html" title="Chapter 24. The Page Description"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="graphics.html" title="Chapter 22. Graphics and Mathematics"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="typesetting.html" title="Part II. Typesetting"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="page-description.html" title="Chapter 24. The Page Description"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="organising" class="chapter">
@@ -60,64 +60,64 @@
       one body of rules and definitions.
       <a class="xref" href="stylesheet.html#stylesheet-layer">Section 12.8</a> wrote the markup out for the
       first time. In full, a stylesheet is an element
-      <span id="organising-form-indexterm-2" class="indexterm"></span><code class="literal">style-sheet</code> that holds one or more
+      <span id="organising-form-indexterm-2" class="indexterm"></span><code class="literal">style-<wbr>sheet</code> that holds one or more
       <dfn class="firstterm">specifications</dfn><span id="organising-form-indexterm-3" class="indexterm"></span>, each an element
-      <span id="organising-form-indexterm-4" class="indexterm"></span><code class="literal">style-specification</code> with an ID and a
-      <span id="organising-form-indexterm-5" class="indexterm"></span><code class="literal">style-specification-body</code>, which holds what was
+      <span id="organising-form-indexterm-4" class="indexterm"></span><code class="literal">style-<wbr>specification</code> with an ID and a
+      <span id="organising-form-indexterm-5" class="indexterm"></span><code class="literal">style-<wbr>specification<span class="nb">-b</span>ody</code>, which holds what was
       the whole file until now.</p>
 <p class="para">The example of this chapter is the house stylesheet of an
       imagined office for its reports. A report is a small thing:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;!DOCTYPE report [
-  &#60;!ELEMENT report  (title, section+)&#62;
-  &#60;!ELEMENT title   (#PCDATA)&#62;
-  &#60;!ELEMENT section (title, (para | note)+)&#62;
-  &#60;!ELEMENT para    (#PCDATA | em)*&#62;
-  &#60;!ELEMENT note    (para+)&#62;
-  &#60;!ELEMENT em      (#PCDATA)&#62;
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> report [
+  <span class="d">&#60;!ELEMENT</span> report  (title, section+)&#62;
+  <span class="d">&#60;!ELEMENT</span> title   (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> section (title, (para | note)+)&#62;
+  <span class="d">&#60;!ELEMENT</span> para    (<span class="k">#PCDATA</span> | em)*&#62;
+  <span class="d">&#60;!ELEMENT</span> note    (para+)&#62;
+  <span class="d">&#60;!ELEMENT</span> em      (<span class="k">#PCDATA)</span>&#62;
 ]&#62;
-&#60;report&#62;
-  &#60;title&#62;The Orchard in Winter&#60;/title&#62;
-  &#60;section&#62;
-    &#60;title&#62;Pruning&#60;/title&#62;
-    &#60;para&#62;Prune apple and pear trees while they are
-      &#60;em&#62;dormant&#60;/em&#62;, on a dry day, and take out what is dead,
-      what is crossing and what grows into the middle.&#60;/para&#62;
-    &#60;note&#62;
-      &#60;para&#62;Plums and cherries are &#60;em&#62;not&#60;/em&#62; pruned in
-        winter.&#60;/para&#62;
-    &#60;/note&#62;
-  &#60;/section&#62;
-  &#60;section&#62;
-    &#60;title&#62;Storing&#60;/title&#62;
-    &#60;para&#62;Look through the stored apples once a week and take out
-      every one that has begun to rot.&#60;/para&#62;
-  &#60;/section&#62;
-&#60;/report&#62;</code></pre>
+&#60;<span class="t">report</span>&#62;
+  &#60;<span class="t">title</span>&#62;The Orchard in Winter&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">section</span>&#62;
+    &#60;<span class="t">title</span>&#62;Pruning&#60;/<span class="t">title</span>&#62;
+    &#60;<span class="t">para</span>&#62;Prune apple and pear trees while they are
+      &#60;<span class="t">em</span>&#62;dormant&#60;/<span class="t">em</span>&#62;, on a dry day, and take out what is dead,
+      what is crossing and what grows into the middle.&#60;/<span class="t">para</span>&#62;
+    &#60;<span class="t">note</span>&#62;
+      &#60;<span class="t">para</span>&#62;Plums and cherries are &#60;<span class="t">em</span>&#62;not&#60;/<span class="t">em</span>&#62; pruned in
+        winter.&#60;/<span class="t">para</span>&#62;
+    &#60;/<span class="t">note</span>&#62;
+  &#60;/<span class="t">section</span>&#62;
+  &#60;<span class="t">section</span>&#62;
+    &#60;<span class="t">title</span>&#62;Storing&#60;/<span class="t">title</span>&#62;
+    &#60;<span class="t">para</span>&#62;Look through the stored apples once a week and take out
+      every one that has begun to rot.&#60;/<span class="t">para</span>&#62;
+  &#60;/<span class="t">section</span>&#62;
+&#60;/<span class="t">report</span>&#62;</code></pre>
 <p class="para">And this is <code class="filename">report.dsl</code>, all of it:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" [
-  &#60;!ENTITY parameters SYSTEM "parameters.scm"&#62;
-  &#60;!ENTITY blocks     SYSTEM "blocks.scm"&#62;
-  &#60;!ENTITY inlines    SYSTEM "inlines.scm"&#62;
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+  <span class="d">&#60;!ENTITY</span> parameters SYSTEM <span class="s">"parameters.scm"</span>&#62;
+  <span class="d">&#60;!ENTITY</span> blocks     SYSTEM <span class="s">"blocks.scm"</span>&#62;
+  <span class="d">&#60;!ENTITY</span> inlines    SYSTEM <span class="s">"inlines.scm"</span>&#62;
 ]&#62;
-&#60;style-sheet&#62;
+&#60;<span class="t">style-sheet</span>&#62;
 
-&#60;style-specification id="print" use="common"&#62;
-&#60;style-specification-body&#62;
+&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"print"</span> <span class="a">use</span>=<span class="s">"common"</span>&#62;
+&#60;<span class="t">style-specification-body</span>&#62;
 
 ;; The house stylesheet for reports: pages.
 
-&#38;parameters;
-&#38;blocks;
-&#38;inlines;
+<span class="e">&#38;parameters;</span>
+<span class="e">&#38;blocks;</span>
+<span class="e">&#38;inlines;</span>
 
-&#60;/style-specification-body&#62;
-&#60;/style-specification&#62;
+&#60;/<span class="t">style-specification-body</span>&#62;
+&#60;/<span class="t">style-specification</span>&#62;
 
-&#60;style-specification id="outline" use="common"&#62;
-&#60;style-specification-body&#62;
+&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"outline"</span> <span class="a">use</span>=<span class="s">"common"</span>&#62;
+&#60;<span class="t">style-specification-body</span>&#62;
 
 ;; The headings of a report as lines of text, for -t sgml.
 
@@ -138,11 +138,11 @@
                          (section-title (current-node))
                          newline)))
 
-&#60;/style-specification-body&#62;
-&#60;/style-specification&#62;
+&#60;/<span class="t">style-specification-body</span>&#62;
+&#60;/<span class="t">style-specification</span>&#62;
 
-&#60;style-specification id="common"&#62;
-&#60;style-specification-body&#62;
+&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"common"</span>&#62;
+&#60;<span class="t">style-specification-body</span>&#62;
 
 ;; What every specification of this file needs.
 
@@ -156,10 +156,10 @@
 (define (section-title section)
   (data (node-list-first (children section))))
 
-&#60;/style-specification-body&#62;
-&#60;/style-specification&#62;
+&#60;/<span class="t">style-specification-body</span>&#62;
+&#60;/<span class="t">style-specification</span>&#62;
 
-&#60;/style-sheet&#62;</code></pre>
+&#60;/<span class="t">style-sheet</span>&#62;</code></pre>
 <p class="para">It has three specifications. <code class="literal">print</code> sets
       pages. <code class="literal">outline</code> writes the headings of a report as
       lines of text, for the transformation backend. Both say
@@ -172,13 +172,13 @@
 $ <kbd class="userinput">dazzle -t sgml -d report.dsl#outline xml.dcl report.xml</kbd>
 1. Pruning
 2. Storing</pre>
-<p class="para">An ID that the file does not have is an error, and the document
-      is then processed with no stylesheet at all, by the built-in rules.
-      The ID is shown in capitals because the names of a stylesheet's
-      markup are not case-sensitive:</p>
+<p class="para">An ID that the file does not have is an error, and the run
+      ends with it. The ID is shown in capitals because the names of a
+      stylesheet's markup are not case-sensitive:</p>
 <pre class="screen">
-$ <kbd class="userinput">dazzle -t sgml -d report.dsl#index xml.dcl report.xml</kbd>
-dazzle:E: no style-specification or external-specification with ID "INDEX"</pre>
+$ <kbd class="userinput">dazzle -t sgml -d report.dsl#index xml.dcl report.xml; echo "status $?"</kbd>
+dazzle:E: no style-specification or external-specification with ID "INDEX"
+status 1</pre>
 <p class="para">Several specifications in one file are the way to keep things
       together that belong together: the print form of a document type and
       its form for the screen, or the stylesheet of a book and that of its
@@ -199,24 +199,24 @@ dazzle:E: no style-specification or external-specification with ID "INDEX"</pre>
       The traps of <a class="xref" href="expressions.html">Chapter 2, “Expressions”</a> are the same in them:
       <code class="literal">&#60;</code> and <code class="literal">&#38;</code> before a letter
       are markup. And a part is no stylesheet by itself; it has no
-      declaration and cannot be given to <code class="option">-d</code>. The files
+      declaration and cannot be given to <code class="option"><span class="nb">-d</span></code>. The files
       here are therefore named <code class="filename">.scm</code> and not
       <code class="filename">.dsl</code>.</p>
 <p class="para">Messages name the part and the line in it. The stylesheet
       <code class="filename">parts.dsl</code> has one part with a mistake:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" [
-  &#60;!ENTITY faulty SYSTEM "faulty.scm"&#62;
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+  <span class="d">&#60;!ENTITY</span> faulty SYSTEM <span class="s">"faulty.scm"</span>&#62;
 ]&#62;
 
 (root (greeting))
 
-&#38;faulty;</code></pre>
+<span class="e">&#38;faulty;</span></code></pre>
 <pre class="programlisting">
-<code class="language-dsssl">;; A part with a mistake in its fourth line.
+<code class="language-dsssl"><span class="c">;; A part with a mistake in its fourth line.</span>
 
-(define (greeting)
-  (literal "Good morning" 5))</code></pre>
+(<span class="k">define</span> (greeting)
+  (literal <span class="s">"Good morning"</span> <span class="n">5</span>))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d parts.dsl xml.dcl empty.xml</kbd>
 dazzle:faulty.scm:4:2:E: 2nd argument for primitive "literal" of wrong type: "5" not a string</pre>
@@ -232,7 +232,7 @@ dazzle:faulty.scm:4:2:E: 2nd argument for primitive "literal" of wrong type: "5"
       <code class="literal">common</code> has. The attribute may name several
       specifications, and a used specification may use others in turn. A
       name in <span id="organising-use-indexterm-3" class="indexterm"></span><code class="literal">use</code> is the ID of a specification in the
-      same file, or of an <span id="organising-use-indexterm-4" class="indexterm"></span><code class="literal">external-specification</code>, which
+      same file, or of an <span id="organising-use-indexterm-4" class="indexterm"></span><code class="literal">external-<wbr>specification</code>, which
       stands for a specification in another file: its attribute
       <code class="literal">document</code> names an entity declared as that file,
       and <span id="organising-use-indexterm-5" class="indexterm"></span><code class="literal">specid</code> the ID wanted there; without
@@ -274,51 +274,51 @@ dazzle:faulty.scm:4:2:E: 2nd argument for primitive "literal" of wrong type: "5"
 
 
 </pre><pre class="programlisting">
-<code class="language-xml">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" [
-  &#60;!ENTITY shelf SYSTEM "shelf.dsl" CDATA DSSSL&#62;
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+  <span class="d">&#60;!ENTITY</span> shelf SYSTEM <span class="s">"shelf.dsl"</span> CDATA DSSSL&#62;
 ]&#62;
-&#60;style-sheet&#62;
+&#60;<span class="t">style-sheet</span>&#62;
 
-&#60;style-specification id="top" use="middle extra"&#62;
-&#60;style-specification-body&#62;
+&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"top"</span> <span class="a">use</span>=<span class="s">"middle extra"</span>&#62;
+&#60;<span class="t">style-specification-body</span>&#62;
 (define who "top")
 
 (root
   (let ((shown (debug (list who a b c (asks-who)))))
     (empty-sosofo)))
-&#60;/style-specification-body&#62;
-&#60;/style-specification&#62;
+&#60;/<span class="t">style-specification-body</span>&#62;
+&#60;/<span class="t">style-specification</span>&#62;
 
-&#60;style-specification id="middle" use="shelf"&#62;
-&#60;style-specification-body&#62;
+&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"middle"</span> <span class="a">use</span>=<span class="s">"shelf"</span>&#62;
+&#60;<span class="t">style-specification-body</span>&#62;
 (define who "middle")
 (define a "a from middle")
-&#60;/style-specification-body&#62;
-&#60;/style-specification&#62;
+&#60;/<span class="t">style-specification-body</span>&#62;
+&#60;/<span class="t">style-specification</span>&#62;
 
-&#60;style-specification id="extra"&#62;
-&#60;style-specification-body&#62;
+&#60;<span class="t">style-specification</span> <span class="a">id</span>=<span class="s">"extra"</span>&#62;
+&#60;<span class="t">style-specification-body</span>&#62;
 (define a "a from extra")
 (define b "b from extra")
-&#60;/style-specification-body&#62;
-&#60;/style-specification&#62;
+&#60;/<span class="t">style-specification-body</span>&#62;
+&#60;/<span class="t">style-specification</span>&#62;
 
-&#60;external-specification id="shelf" document="shelf"&#62;
+&#60;<span class="t">external-specification</span> <span class="a">id</span>=<span class="s">"shelf"</span> <span class="a">document</span>=<span class="s">"shelf"</span>&#62;
 
-&#60;/style-sheet&#62;</code></pre></div>
+&#60;/<span class="t">style-sheet</span>&#62;</code></pre></div>
 <p class="para">The file <code class="filename">shelf.dsl</code>, which it uses from
       outside:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define debug
-  (external-procedure "UNREGISTERED::James Clark//Procedure::debug"))
+<code class="language-dsssl">(<span class="k">define</span> debug
+  (external-procedure <span class="s">"UNREGISTERED::James Clark//Procedure::debug"</span>))
 
-(define who "shelf")
-(define a "a from shelf")
-(define b "b from shelf")
-(define c "c from shelf")
+(<span class="k">define</span> who <span class="s">"shelf"</span>)
+(<span class="k">define</span> a <span class="s">"a from shelf"</span>)
+(<span class="k">define</span> b <span class="s">"b from shelf"</span>)
+(<span class="k">define</span> c <span class="s">"c from shelf"</span>)
 
-(define (asks-who)
-  (string-append "shelf.dsl sees " who))</code></pre>
+(<span class="k">define</span> (asks-who)
+  (string-append <span class="s">"shelf.dsl sees "</span> who))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d order.dsl xml.dcl empty.xml</kbd>
 dazzle:order.dsl:11:15:I: debug "("top" "a from middle" "b from shelf" "c from shelf" "shelf.dsl sees top")"</pre>
@@ -334,7 +334,7 @@ dazzle:order.dsl:11:15:I: debug "("top" "a from middle" "b from shelf" "c from s
       <code class="literal">middle</code> brought along, before
       <code class="literal">extra</code> is asked.</p>
 <p class="para">The last value of the list is the important one. The procedure
-      <code class="literal">asks-who</code> is defined in
+      <code class="literal">asks<span class="nb">-w</span>ho</code> is defined in
       <code class="filename">shelf.dsl</code>, beside a definition of
       <code class="literal">who</code>, and yet it sees the <code class="literal">who</code>
       of <code class="literal">top</code>. A name has one definition in the whole
@@ -344,7 +344,7 @@ dazzle:order.dsl:11:15:I: debug "("top" "a from middle" "b from shelf" "c from s
       its rules and procedures work with the new value.</p>
 <p class="para"><span id="organising-use-indexterm-6" class="indexterm"></span>Rules are ranked the same way, after their patterns: of two
       rules with equally specific patterns, the one from the earlier
-      specification is taken, and <code class="literal">next-match</code> in it
+      specification is taken, and <code class="literal">next<span class="nb">-m</span>atch</code> in it
       gives the other (<a class="xref" href="processing.html#processing-next">Section 15.5</a>).</p>
 <p class="para"><span id="organising-use-indexterm-7" class="indexterm"></span>Within one specification, the engine calls it a part, a name
       can be defined once only. The stylesheet
@@ -364,20 +364,20 @@ dazzle:clash.dsl:10:15:I: debug ""A4""</pre>
 <p class="para"><span id="organising-parameters-indexterm-1" class="indexterm"></span>The part <code class="filename">parameters.scm</code> holds what a user
       of the house stylesheet is meant to change, and nothing else:</p>
 <pre class="programlisting">
-<code class="language-dsssl">;; Parameters: what a user of the stylesheet is meant to change.
+<code class="language-dsssl"><span class="c">;; Parameters: what a user of the stylesheet is meant to change.</span>
 
-(define %page-width%   148mm)
-(define %page-height%  105mm)
-(define %margin%       15mm)
+(<span class="k">define</span> %page-width%   <span class="n">148mm</span>)
+(<span class="k">define</span> %page-height%  <span class="n">105mm</span>)
+(<span class="k">define</span> %margin%       <span class="n">15mm</span>)
 
-(define %body-size%    10pt)
-(define %line-factor%  1.3)
-(define %title-factor% 1.6)
+(<span class="k">define</span> %body-size%    <span class="n">10pt</span>)
+(<span class="k">define</span> %line-factor%  <span class="n">1.3</span>)
+(<span class="k">define</span> %title-factor% <span class="n">1.6</span>)
 
-(define %note-indent%  8mm)
+(<span class="k">define</span> %note-indent%  <span class="n">8mm</span>)
 
-;; Set from the command line: -V draft
-(define draft #f)</code></pre>
+<span class="c">;; Set from the command line: -V draft</span>
+(<span class="k">define</span> draft <span class="n">#f</span>)</code></pre>
 <p class="para"><a class="xref" href="stylesheet.html#stylesheet-parameters">Section 12.2</a> gave the reasons for
       parameters. In a stylesheet of some size three habits are worth
       adding.</p>
@@ -393,7 +393,7 @@ dazzle:clash.dsl:10:15:I: debug ""A4""</pre>
           question mark inside the signs.</p>
 </li>
 <li class="listitem"><p class="para">Let the rules compute, and the parameters state. The house
-          stylesheet has one size, <code class="literal">%body-size%</code>, and
+          stylesheet has one size, <code class="literal">%body<span class="nb">-s</span>ize%</code>, and
           factors; the size of the title, the line spacing and the space
           around headings follow from them in the rules. A user who sets
           the size to 12 points gets a page that still fits
@@ -408,27 +408,27 @@ dazzle:clash.dsl:10:15:I: debug ""A4""</pre>
       <code class="filename">blocks.scm</code> writes the names of procedures that
       give a sosofo between dollar signs,</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define ($heading$ size content)
-  (make paragraph
-    use: heading-style
-    keep-with-next?: #t
-    font-size: size
-    line-spacing: (line-spacing-for size)
-    space-before: size
-    space-after: (/ size 2)
+<code class="language-dsssl">(<span class="k">define</span> ($heading$ size content)
+  (<span class="k">make</span> paragraph
+    <span class="a">use:</span> heading-style
+    <span class="a">keep-with-next?:</span> <span class="n">#t</span>
+    <span class="a">font-size:</span> size
+    <span class="a">line-spacing:</span> (line-spacing-for size)
+    <span class="a">space-before:</span> size
+    <span class="a">space-after:</span> (/ size <span class="n">2</span>)
     content))
 
-(define ($note-label$)
-  (literal "Note: "))</code></pre>
+(<span class="k">define</span> ($note-label$)
+  (literal <span class="s">"Note: "</span>))</code></pre>
 <p class="para">and the rule for the paragraph of a note calls
-      <code class="literal">($note-label$)</code> where it could have written the
+      <code class="literal">($note<span class="nb">-l</span>abel$)</code> where it could have written the
       literal. That makes the label a thing with a name, which can be
       defined again; a string buried in a rule can only be changed by
       replacing the rule.</p>
 </section>
 <section id="organising-command-line" class="section">
 <h2 class="title"><span class="label">23.5. </span>From the command line</h2>
-<p class="para"><span id="organising-command-line-indexterm-1" class="indexterm"></span>The option <span id="organising-command-line-indexterm-2" class="indexterm"></span><code class="option">-V</code> defines a name for one run. It
+<p class="para"><span id="organising-command-line-indexterm-1" class="indexterm"></span>The option <span id="organising-command-line-indexterm-2" class="indexterm"></span><code class="option"><span class="nb">-V</span></code> defines a name for one run. It
       has three forms. The stylesheet <code class="filename">flags.dsl</code>
       defines four names and shows their values:</p>
 <div class="listing numbered"><pre class="line-numbers" aria-hidden="true">
@@ -444,16 +444,16 @@ dazzle:clash.dsl:10:15:I: debug ""A4""</pre>
 
 
 </pre><pre class="programlisting">
-<code class="language-dsssl">(define debug
-  (external-procedure "UNREGISTERED::James Clark//Procedure::debug"))
+<code class="language-dsssl">(<span class="k">define</span> debug
+  (external-procedure <span class="s">"UNREGISTERED::James Clark//Procedure::debug"</span>))
 
-(define draft  #f)
-(define paper  "A4")
-(define copies 1)
-(define size   10pt)
+(<span class="k">define</span> draft  <span class="n">#f</span>)
+(<span class="k">define</span> paper  <span class="s">"A4"</span>)
+(<span class="k">define</span> copies <span class="n">1</span>)
+(<span class="k">define</span> size   <span class="n">10pt</span>)
 
-(root
-  (let ((shown (debug (list draft paper copies size))))
+(<span class="k">root</span>
+  (<span class="k">let</span> ((shown (debug (list draft paper copies size))))
     (empty-sosofo)))</code></pre></div>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d flags.dsl xml.dcl empty.xml</kbd>
@@ -472,16 +472,16 @@ dazzle:flags.dsl:12:15:I: debug "(#f "A4" 3 12pt)"</pre>
 </tr>
 </thead>
 <tbody class="tbody">
-<tr class="row"><td class="entry"><code class="option">-V</code>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-V</span></code>
               <var class="replaceable">name</var></td>
 <td class="entry">the name as <code class="literal">#t</code></td>
 </tr>
-<tr class="row"><td class="entry"><code class="option">-V</code>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-V</span></code>
               <var class="replaceable">name</var>=<var class="replaceable">text</var></td>
 <td class="entry">the name as the string
               <var class="replaceable">text</var></td>
 </tr>
-<tr class="row"><td class="entry"><code class="option">-V</code>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-V</span></code>
               "(define <var class="replaceable">name</var>
               <var class="replaceable">expression</var>)"</td>
 <td class="entry">the name as the value of the expression</td>
@@ -500,7 +500,7 @@ dazzle:flags.dsl:12:15:I: debug "(#f "A4" 3 12pt)"</pre>
       that the shell passes it as one argument. The first form is made for
       switches. Define the switch as <code class="literal">#f</code> in the
       stylesheet, as <code class="filename">parameters.scm</code> does with
-      <code class="literal">draft</code>, and a run with <code class="option">-V draft</code>
+      <code class="literal">draft</code>, and a run with <code class="option"><span class="nb">-V d</span>raft</code>
       turns it on:</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -V draft -t pdf -o draft.pdf -d report.dsl xml.dcl report.xml</kbd></pre>
@@ -516,12 +516,12 @@ $ <kbd class="userinput">dazzle -V "(define %number-sections?% #f)" -t sgml -d r
 Pruning
 Storing</pre>
 <p class="para">The engine does not check that a name given to
-      <code class="option">-V</code> is used anywhere. A misspelt
-      <code class="option">-V darft</code> is a run without the switch and without a
+      <code class="option"><span class="nb">-V</span></code> is used anywhere. A misspelt
+      <code class="option"><span class="nb">-V d</span>arft</code> is a run without the switch and without a
       message.</p>
 <aside class="note" role="note">
 <p class="title">Note</p>
-<p class="para">The option <span id="organising-command-line-indexterm-3" class="indexterm"></span><code class="option">-i</code> is not for the stylesheet. It
+<p class="para">The option <span id="organising-command-line-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">-i</span></code> is not for the stylesheet. It
         belongs to the parser and turns on marked sections in the
         document type of the document that is set; a marked section in a
         stylesheet is not reached by it.</p>
@@ -539,7 +539,7 @@ Storing</pre>
 <dd class="listitem"><p class="para">names a set of inherited characteristics
             (<a class="xref" href="characteristics.html#characteristics-style">Section 9.4</a>). Use one for the
             look that several flow objects share:
-            <code class="literal">heading-style</code> below is what makes a
+            <code class="literal">heading-<wbr>style</code> below is what makes a
             heading look like a heading, whatever its size. A style
             cannot hold characteristics that are not inherited, and it
             makes no flow object.</p>
@@ -566,26 +566,26 @@ Storing</pre>
 </dl>
 </div>
 <pre class="programlisting">
-<code class="language-dsssl">(define heading-style
-  (style
-    font-weight: 'bold
-    quadding: 'start))
+<code class="language-dsssl">(<span class="k">define</span> heading-style
+  (<span class="k">style</span>
+    <span class="a">font-weight:</span> 'bold
+    <span class="a">quadding:</span> 'start))
 
-(define ($heading$ size content)
-  (make paragraph
-    use: heading-style
-    keep-with-next?: #t
-    font-size: size
-    line-spacing: (line-spacing-for size)
-    space-before: size
-    space-after: (/ size 2)
+(<span class="k">define</span> ($heading$ size content)
+  (<span class="k">make</span> paragraph
+    <span class="a">use:</span> heading-style
+    <span class="a">keep-with-next?:</span> <span class="n">#t</span>
+    <span class="a">font-size:</span> size
+    <span class="a">line-spacing:</span> (line-spacing-for size)
+    <span class="a">space-before:</span> size
+    <span class="a">space-after:</span> (/ size <span class="n">2</span>)
     content))
 
-(element (report title)
+(<span class="k">element</span> (report title)
   ($heading$ (* %body-size% %title-factor%)
              (process-children)))
 
-(element (section title)
+(<span class="k">element</span> (section title)
   ($heading$ %body-size%
              (sosofo-append
                (literal (section-label (parent (current-node))))
@@ -610,7 +610,7 @@ Storing</pre>
         asked questions, and these are the ways to an answer.</p>
 <div class="orderedlist">
 <ol type="1">
-<li class="listitem"><p class="para">Start at the file that is given to <code class="option">-d</code>.
+<li class="listitem"><p class="para">Start at the file that is given to <code class="option"><span class="nb">-d</span></code>.
             Its declaration lists the parts, and their names say where
             things are.</p>
 </li>
@@ -628,7 +628,7 @@ Storing</pre>
             stylesheet's convention is, a procedure to look up.</p>
 </li>
 <li class="listitem"><p class="para">When the rules do not tell, ask the engine. The flow
-            object tree of <code class="option">-t fot</code>
+            object tree of <code class="option"><span class="nb">-t f</span>ot</code>
             (<a class="xref" href="first-run.html#first-run-fot">Section 1.5</a>) shows what was made for a
             small test document, with every characteristic, and
             <code class="literal">debug</code> in a rule of your own shows any
@@ -639,18 +639,18 @@ Storing</pre>
 <p class="para">Here is where that leads for the notes of a report, in
         <code class="filename">blocks.scm</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define ($note-label$)
-  (literal "Note: "))
+<code class="language-dsssl">(<span class="k">define</span> ($note-label$)
+  (literal <span class="s">"Note: "</span>))
 
-(element note
-  (make display-group
-    start-indent: %note-indent%
+(<span class="k">element</span> note
+  (<span class="k">make</span> display-group
+    <span class="a">start-indent:</span> %note-indent%
     (process-children)))
 
-(element (note para)
-  (make paragraph
-    space-after: (/ %body-size% 2)
-    (if (first-sibling?)
+(<span class="k">element</span> (note para)
+  (<span class="k">make</span> paragraph
+    <span class="a">space-after:</span> (/ %body-size% <span class="n">2</span>)
+    (<span class="k">if</span> (first-sibling?)
         ($note-label$)
         (empty-sosofo))
     (process-children)))</code></pre>
@@ -672,12 +672,12 @@ $ <kbd class="userinput">dazzle -t pdf -o report.pdf -d report.dsl xml.dcl repor
         <code class="filename">mine.dsl</code> makes one change of each kind there
         is:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN" [
-  &#60;!ENTITY house SYSTEM "report.dsl" CDATA DSSSL&#62;
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+  <span class="d">&#60;!ENTITY</span> house SYSTEM <span class="s">"report.dsl"</span> CDATA DSSSL&#62;
 ]&#62;
-&#60;style-sheet&#62;
-&#60;style-specification use="house"&#62;
-&#60;style-specification-body&#62;
+&#60;<span class="t">style-sheet</span>&#62;
+&#60;<span class="t">style-specification</span> <span class="a">use</span>=<span class="s">"house"</span>&#62;
+&#60;<span class="t">style-specification-body</span>&#62;
 
 ;; Reports as we want them: the house stylesheet, with changes.
 
@@ -706,10 +706,10 @@ $ <kbd class="userinput">dazzle -t pdf -o report.pdf -d report.dsl xml.dcl repor
       space-after: 3pt)
     (next-match)))
 
-&#60;/style-specification-body&#62;
-&#60;/style-specification&#62;
-&#60;external-specification id="house" document="house" specid="print"&#62;
-&#60;/style-sheet&#62;</code></pre>
+&#60;/<span class="t">style-specification-body</span>&#62;
+&#60;/<span class="t">style-specification</span>&#62;
+&#60;<span class="t">external-specification</span> <span class="a">id</span>=<span class="s">"house"</span> <span class="a">document</span>=<span class="s">"house"</span> <span class="a">specid</span>=<span class="s">"print"</span>&#62;
+&#60;/<span class="t">style-sheet</span>&#62;</code></pre>
 <div class="orderedlist">
 <ol type="1">
 <li class="listitem"><p class="para">Parameters are defined again. This is the change the
@@ -728,7 +728,7 @@ $ <kbd class="userinput">dazzle -t pdf -o report.pdf -d report.dsl xml.dcl repor
 </li>
 <li class="listitem"><p class="para">A rule gets something put around it. The layer's rule
             makes what it wants to add and calls
-            <span id="organising-large-adapting-indexterm-2" class="indexterm"></span><code class="literal">next-match</code> for the rest, which is the
+            <span id="organising-large-adapting-indexterm-2" class="indexterm"></span><code class="literal">next<span class="nb">-m</span>atch</code> for the rest, which is the
             original's rule, whatever that does today or
             tomorrow.</p>
 </li>
@@ -743,7 +743,7 @@ $ <kbd class="userinput">dazzle -t pdf -o mine.pdf -d mine.dsl xml.dcl report.xm
         <code class="filename">report.dsl</code> and its parts was touched.</p>
 <p class="para">The order of preference is from the least to the most
         intrusive: a parameter if there is one, a procedure if the
-        stylesheet offers one, <code class="literal">next-match</code> around a
+        stylesheet offers one, <code class="literal">next<span class="nb">-m</span>atch</code> around a
         rule if that is enough, and a replaced rule last. And the command
         line still has the last word, over the layer as over the
         original:</p>
@@ -781,27 +781,27 @@ $ <kbd class="userinput">dazzle -V draft -V "(define %body-size% 8pt)" -t pdf -o
 <p class="para">1. and 2. The body of
       <code class="filename">exercises.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define %margin% 10mm)
-(define %note-indent% 0mm)
+<code class="language-dsssl">(<span class="k">define</span> %margin% <span class="n">10mm</span>)
+(<span class="k">define</span> %note-indent% <span class="n">0mm</span>)
 
-(define ($note-label$)
+(<span class="k">define</span> ($note-label$)
   (empty-sosofo))
 
-(element note
-  (make display-group
-    font-posture: 'italic
+(<span class="k">element</span> note
+  (<span class="k">make</span> display-group
+    <span class="a">font-posture:</span> 'italic
     (next-match)))
 
-(element (note para em)
-  (make sequence
-    font-posture: 'upright
+(<span class="k">element</span> (note para em)
+  (<span class="k">make</span> sequence
+    <span class="a">font-posture:</span> 'upright
     (process-children)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t pdf -o exercises.pdf -d exercises.dsl xml.dcl report.xml</kbd></pre>
 <p class="para">The page has the text nearer to the edges, and the note at the
       margin, in italics, with no label and with its
       <span class="quote">“not”</span> upright. The display group around
-      <code class="literal">next-match</code> changes an inherited characteristic
+      <code class="literal">next<span class="nb">-m</span>atch</code> changes an inherited characteristic
       for everything the original's rule makes. The rule for the
       emphasised word has a chain of three names, and a longer chain is
       more specific than the one name of the original's rule
@@ -814,7 +814,7 @@ $ <kbd class="userinput">dazzle -t pdf -o exercises.pdf -d exercises.dsl xml.dcl
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="graphics.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 22. Graphics and Mathematics</span></a><a rel="next" class="next" href="page-description.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 24. The Page Description</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="graphics.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 22. Graphics and Mathematics</span></a><a rel="next" class="next" href="page-description.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 24. The Page Description</span></a></nav>
 </footer>
 </body>
 </html>

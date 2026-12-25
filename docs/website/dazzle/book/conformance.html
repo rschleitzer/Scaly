@@ -21,7 +21,7 @@
 <a class="skip" href="#text">Skip to the text</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle Book</a></li><li><a href="reference.html">Part IV. Reference</a></li><li><span aria-current="page">Chapter 36. dazzle and the Standard</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.html">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="backends.html" title="Chapter 35. The Backends"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.html" title="Part IV. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="extensions.html" title="Chapter 37. Extensions"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="backends.html" title="Chapter 35. The Backends"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.html" title="Part IV. Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle Book"><span class="way">Start</span></a><a rel="next" class="next" href="extensions.html" title="Chapter 37. Extensions"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 </header>
 <main id="text">
 <section id="conformance" class="chapter">
@@ -32,7 +32,7 @@
 <li class="section"><a href="conformance.html#conformance-summary"><span class="label">36.1. </span>The short answer</a></li>
 <li class="section"><a href="conformance.html#conformance-specifications"><span class="label">36.2. </span>Clause 7: specifications</a></li>
 <li class="section"><a href="conformance.html#conformance-expressions"><span class="label">36.3. </span>Clause 8: the expression language</a><ol>
-<li class="section"><a href="conformance.html#conformance-expressions-two"><span class="label">36.3.1. </span>What the option <code class="option">-2</code> adds</a></li>
+<li class="section"><a href="conformance.html#conformance-expressions-two"><span class="label">36.3.1. </span>What the option <code class="option"><span class="nb">-2</span></code> adds</a></li>
 <li class="section"><a href="conformance.html#conformance-expressions-asking"><span class="label">36.3.2. </span>Asking the engine</a></li>
 </ol>
 </li>
@@ -91,7 +91,7 @@
 <td class="entry"><code class="literal">#!key</code> in the arguments of a
               procedure.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">multi-process</code></td>
+<tr class="row"><td class="entry"><code class="literal">multi-<wbr>process</code></td>
 <td class="entry">yes</td>
 <td class="entry">A node may be processed any number of times, in modes
               (<a class="xref" href="modes.html">Chapter 11, “Modes”</a>).</td>
@@ -108,43 +108,43 @@
 <td class="entry">None of their procedures exists.</td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">charset</code>,
-              <code class="literal">combine-char</code></td>
+              <code class="literal">combine<span class="nb">-c</span>har</code></td>
 <td class="entry">partly</td>
 <td class="entry">Four of the declarations for characters are honoured
               (<a class="xref" href="conformance.html#conformance-specifications">Section 36.2</a>);
               combinations of characters are not.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">actual-characteristic</code></td>
+<tr class="row"><td class="entry"><code class="literal">actual-<wbr>characteristic</code></td>
 <td class="entry">yes</td>
 <td class="entry">An <code class="literal">actual-</code> procedure for every
               inherited characteristic.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">cross-reference</code></td>
+<tr class="row"><td class="entry"><code class="literal">cross-<wbr>reference</code></td>
 <td class="entry">yes</td>
-<td class="entry"><code class="literal">process-element-with-id</code>
+<td class="entry"><code class="literal">process-<wbr>element-<wbr>with<span class="nb">-i</span>d</code>
               (<a class="xref" href="numbering.html#numbering-references">Section 21.4</a>).</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">general-indirect</code></td>
+<tr class="row"><td class="entry"><code class="literal">general-<wbr>indirect</code></td>
 <td class="entry">yes</td>
 <td class="entry">In what a page model generates
               (<a class="xref" href="pages.html#pages-generated">Section 18.3.2</a>).</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">simple-page</code>,
+<tr class="row"><td class="entry"><code class="literal">simple<span class="nb">-p</span>age</code>,
               <code class="literal">page</code></td>
 <td class="entry">yes</td>
 <td class="entry">Both kinds of page sequence
               (<a class="xref" href="pages.html">Chapter 18, “Pages”</a>).</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">multi-column</code></td>
+<tr class="row"><td class="entry"><code class="literal">multi-<wbr>column</code></td>
 <td class="entry">yes</td>
 <td class="entry">Column sets with a model, balanced or not
               (<a class="xref" href="pages.html#pages-columns">Section 18.4</a>).</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">nested-column-set</code></td>
+<tr class="row"><td class="entry"><code class="literal">nested-<wbr>column<span class="nb">-s</span>et</code></td>
 <td class="entry">no</td>
 <td class="entry">A column set cannot stand inside another.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">included-container</code></td>
+<tr class="row"><td class="entry"><code class="literal">included-<wbr>container</code></td>
 <td class="entry">yes</td>
 <td class="entry"><a class="xref" href="pages.html#pages-areas">Section 18.5</a>.</td>
 </tr>
@@ -152,7 +152,7 @@
 <td class="entry">yes</td>
 <td class="entry"><a class="xref" href="tables.html">Chapter 20, “Tables”</a>.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">table-auto-width</code></td>
+<tr class="row"><td class="entry"><code class="literal">table-<wbr>auto-<wbr>width</code></td>
 <td class="entry">no</td>
 <td class="entry">A column is as wide as it is told to be
               (<a class="xref" href="tables.html#tables-columns">Section 20.3</a>); no width is worked out
@@ -166,17 +166,17 @@
 <tr class="row"><td class="entry"><code class="literal">online</code></td>
 <td class="entry">partly</td>
 <td class="entry"><code class="literal">link</code> is set. The content of
-              <span id="conformance-summary-indexterm-2" class="indexterm"></span><code class="literal">multi-mode</code> is set as if the flow object
+              <span id="conformance-summary-indexterm-2" class="indexterm"></span><code class="literal">multi<span class="nb">-m</span>ode</code> is set as if the flow object
               were not there, <code class="literal">marginalia</code> stays in its
               line, and <code class="literal">scroll</code> is for the HTML
               backend; under the PDF backend it is set on pages, as a
               display group.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">side-by-side</code>,
+<tr class="row"><td class="entry"><code class="literal">side<span class="nb">-b</span>y<span class="nb">-s</span>ide</code>,
               <code class="literal">sideline</code>,
-              <code class="literal">aligned-column</code>,
-              <code class="literal">glyph-annotation</code>,
-              <code class="literal">emphasizing-mark</code></td>
+              <code class="literal">aligned-<wbr>column</code>,
+              <code class="literal">glyph-<wbr>annotation</code>,
+              <code class="literal">emphasizing<span class="nb">-m</span>ark</code></td>
 <td class="entry">read</td>
 <td class="entry">The content is set; the items are not side by side, no
               line is drawn beside, nothing is aligned, annotated or
@@ -185,18 +185,18 @@
 <tr class="row"><td class="entry"><code class="literal">bidi</code>,
               <code class="literal">vertical</code></td>
 <td class="entry">read</td>
-<td class="entry"><span id="conformance-summary-indexterm-3" class="indexterm"></span><code class="literal">writing-mode:</code> and
-              <code class="literal">embedded-text</code> change nothing on the
+<td class="entry"><span id="conformance-summary-indexterm-3" class="indexterm"></span><code class="literal">writing<span class="nb">-m</span>ode:</code> and
+              <code class="literal">embedded<span class="nb">-t</span>ext</code> change nothing on the
               page: text runs from left to right.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">inline-note</code></td>
+<tr class="row"><td class="entry"><code class="literal">inline<span class="nb">-n</span>ote</code></td>
 <td class="entry">no</td>
 <td class="entry">The one class of the standard the engine does not
               know.</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">font-info</code></td>
+<tr class="row"><td class="entry"><code class="literal">font<span class="nb">-i</span>nfo</code></td>
 <td class="entry">no</td>
-<td class="entry">There is no <code class="literal">font-property</code>.</td>
+<td class="entry">There is no <code class="literal">font<span class="nb">-p</span>roperty</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -221,35 +221,35 @@
               <code class="literal">use</code>, external specifications</td>
 <td class="entry">yes</td>
 <td class="entry">For style specifications. A
-              <code class="literal">transformation-specification</code> is not
+              <code class="literal">transformation-<wbr>specification</code> is not
               read.</td>
 </tr>
 <tr class="row"><td class="entry">7.1.1 <code class="literal">features</code>, 7.1.2
-              <code class="literal">sgml-grove-plan</code></td>
+              <code class="literal">sgml<span class="nb">-g</span>rove<span class="nb">-p</span>lan</code></td>
 <td class="entry">no</td>
 <td class="entry">Passed over with the warning <span class="quote">“unsupported
               declaration will be ignored”</span>. The grove always has
               the same plan
               (<a class="xref" href="conformance.html#conformance-groves">Section 36.4</a>).</td>
 </tr>
-<tr class="row"><td class="entry">7.1.3 <code class="literal">char-repertoire</code></td>
+<tr class="row"><td class="entry">7.1.3 <code class="literal">char<span class="nb">-r</span>epertoire</code></td>
 <td class="entry">one</td>
 <td class="entry">The engine has one repertoire, Unicode, built in.
               Another is named in vain, as the example shows.</td>
 </tr>
-<tr class="row"><td class="entry">7.1.4 <code class="literal">standard-chars</code>, 7.1.8
-              <code class="literal">map-sdata-entity</code>, 7.1.9
-              <code class="literal">add-separator-chars</code>, 7.1.10
-              <code class="literal">add-name-chars</code></td>
+<tr class="row"><td class="entry">7.1.4 <code class="literal">standard-<wbr>chars</code>, 7.1.8
+              <code class="literal">map<span class="nb">-s</span>data-<wbr>entity</code>, 7.1.9
+              <code class="literal">add<span class="nb">-s</span>eparator-<wbr>chars</code>, 7.1.10
+              <code class="literal">add<span class="nb">-n</span>ame-<wbr>chars</code></td>
 <td class="entry">yes</td>
 <td class="entry">A stylesheet gives a character a name of its own, maps
               an SDATA entity to a character, and adds to the characters
               of names and of white space.</td>
 </tr>
-<tr class="row"><td class="entry">7.1.5 <code class="literal">other-chars</code>, 7.1.6
-              <code class="literal">baseset-encoding</code>, 7.1.7
-              <code class="literal">literal-described-char</code>, 7.1.11
-              <code class="literal">combine-char</code></td>
+<tr class="row"><td class="entry">7.1.5 <code class="literal">other-<wbr>chars</code>, 7.1.6
+              <code class="literal">baseset-<wbr>encoding</code>, 7.1.7
+              <code class="literal">literal-<wbr>described<span class="nb">-c</span>har</code>, 7.1.11
+              <code class="literal">combine<span class="nb">-c</span>har</code></td>
 <td class="entry">no</td>
 <td class="entry">Ignored like <code class="literal">features</code>.</td>
 </tr>
@@ -285,12 +285,12 @@
 
 
 </pre><pre class="programlisting">
-<code class="language-xml">&#60;!DOCTYPE style-sheet PUBLIC "-//James Clark//DTD DSSSL Style Sheet//EN"&#62;
-&#60;style-sheet&#62;
-&#60;style-specification&#62;
-&#60;char-repertoire name="UNREGISTERED::Example//Character Repertoire::Mine"&#62;
-&#60;standard-chars&#62;smiley 9786&#60;/standard-chars&#62;
-&#60;style-specification-body&#62;
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+&#60;<span class="t">style-sheet</span>&#62;
+&#60;<span class="t">style-specification</span>&#62;
+&#60;<span class="t">char-repertoire</span> <span class="a">name</span>=<span class="s">"UNREGISTERED::Example//Character Repertoire::Mine"</span>&#62;
+&#60;<span class="t">standard-chars</span>&#62;smiley 9786&#60;/<span class="t">standard-chars</span>&#62;
+&#60;<span class="t">style-specification-body</span>&#62;
 
 (define debug
   (external-procedure "UNREGISTERED::James Clark//Procedure::debug"))
@@ -299,15 +299,15 @@
   (let ((seen (debug (equal? #\smiley #\U-263A))))
     (empty-sosofo)))
 
-&#60;/style-specification-body&#62;
-&#60;/style-specification&#62;
-&#60;/style-sheet&#62;</code></pre></div>
+&#60;/<span class="t">style-specification-body</span>&#62;
+&#60;/<span class="t">style-specification</span>&#62;
+&#60;/<span class="t">style-sheet</span>&#62;</code></pre></div>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d declarations.dsl xml.dcl empty.xml</kbd>
 dazzle:W: unsupported character repertoire "UNREGISTERED::Example//Character Repertoire::Mine" will be ignored
 dazzle:declarations.dsl:12:14:I: debug "#t"</pre>
 <p class="para">The repertoire is ignored with a warning; the name is known, and
-      is the same character as <code class="literal">#\U-263A</code>.</p>
+      is the same character as <code class="literal">#\U<span class="nb">-2</span>63A</code>.</p>
 </section>
 <section id="conformance-expressions" class="section">
 <h2 class="title"><span class="label">36.3. </span>Clause 8: the expression language</h2>
@@ -373,19 +373,19 @@ dazzle:declarations.dsl:12:14:I: debug "#t"</pre>
 <td class="entry">Case conversion and the comparisons that order need a
               language the stylesheet defines
               (<a class="xref" href="generators.html#generators-language">Section 31.3</a>).
-              <code class="literal">char-property</code> answers the properties of
+              <code class="literal">char<span class="nb">-p</span>roperty</code> answers the properties of
               clause 12.6.11.1 and those a stylesheet declares.</td>
 </tr>
 <tr class="row"><td class="entry">8.5.9, 8.5.10 Strings, procedures</td>
 <td class="entry">yes</td>
-<td class="entry"><code class="literal">external-procedure</code> gives
+<td class="entry"><code class="literal">external-<wbr>procedure</code> gives
               <code class="literal">#f</code> for an identifier the engine does not
               know.</td>
 </tr>
 <tr class="row"><td class="entry">8.5.11 Date and time</td>
 <td class="entry">yes</td>
 <td class="entry"><code class="literal">time</code>,
-              <code class="literal">time-&#62;string</code> and the four
+              <code class="literal">time<span class="nb">-&#62;</span>string</code> and the four
               comparisons.</td>
 </tr>
 <tr class="row"><td class="entry">8.5.12 <code class="literal">error</code></td>
@@ -399,23 +399,23 @@ dazzle:declarations.dsl:12:14:I: debug "#t"</pre>
 </div>
 <p class="para">The forms of the full language, each on the workbench:</p>
 <pre class="programlisting">
-<code class="language-dsssl">((lambda (a #!optional (b 2) #!rest more) (list a b more)) 1)
-  ==&#62; (1 2 ())
-((lambda (a #!key (unit "pt")) (list a unit)) 3 unit: "mm") ==&#62; (3 "mm")
-(let loop ((i 0) (sum 0))
-  (if (&#62; i 4) sum (loop (+ i 1) (+ sum i))))
-  ==&#62; 10
-(letrec ((even? (lambda (n) (if (= n 0) #t (odd? (- n 1)))))
-         (odd?  (lambda (n) (if (= n 0) #f (even? (- n 1))))))
-  (even? 10))
-  ==&#62; #t
-`(1 ,(+ 1 1) ,@(list 3 4))     ==&#62; (1 2 3 4)
-(case "two" (("one") 1) (("two") 2) (else 0)) ==&#62; 2
-(cond ((&#62; 1 2) 'greater) (else 'not-greater)) ==&#62; not-greater
-(and 1 2 3)                    ==&#62; 3
-(or #f 2)                      ==&#62; 2</code></pre>
+<code class="language-dsssl">((<span class="k">lambda</span> (a <span class="n">#!optional</span> (b <span class="n">2</span>) <span class="n">#!rest</span> more) (list a b more)) <span class="n">1</span>)
+  ==&#62; (<span class="n">1</span> <span class="n">2</span> ())
+((<span class="k">lambda</span> (a <span class="n">#!key</span> (unit <span class="s">"pt"</span>)) (list a unit)) <span class="n">3</span> <span class="a">unit:</span> <span class="s">"mm"</span>) ==&#62; (<span class="n">3</span> <span class="s">"mm"</span>)
+(<span class="k">let</span> loop ((i <span class="n">0</span>) (sum <span class="n">0</span>))
+  (<span class="k">if</span> (&#62; i <span class="n">4</span>) sum (loop (+ i <span class="n">1</span>) (+ sum i))))
+  ==&#62; <span class="n">10</span>
+(<span class="k">letrec</span> ((even? (<span class="k">lambda</span> (n) (<span class="k">if</span> (= n <span class="n">0</span>) <span class="n">#t</span> (odd? (- n <span class="n">1</span>)))))
+         (odd?  (<span class="k">lambda</span> (n) (<span class="k">if</span> (= n <span class="n">0</span>) <span class="n">#f</span> (even? (- n <span class="n">1</span>))))))
+  (even? <span class="n">10</span>))
+  ==&#62; <span class="n">#t</span>
+`(<span class="n">1</span> ,(+ <span class="n">1</span> <span class="n">1</span>) ,@(list <span class="n">3</span> <span class="n">4</span>))     ==&#62; (<span class="n">1</span> <span class="n">2</span> <span class="n">3</span> <span class="n">4</span>)
+(<span class="k">case</span> <span class="s">"two"</span> ((<span class="s">"one"</span>) <span class="n">1</span>) ((<span class="s">"two"</span>) <span class="n">2</span>) (<span class="k">else</span> <span class="n">0</span>)) ==&#62; <span class="n">2</span>
+(<span class="k">cond</span> ((&#62; <span class="n">1</span> <span class="n">2</span>) 'greater) (<span class="k">else</span> 'not-greater)) ==&#62; not-greater
+(<span class="k">and</span> <span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)                    ==&#62; <span class="n">3</span>
+(<span class="k">or</span> <span class="n">#f</span> <span class="n">2</span>)                      ==&#62; <span class="n">2</span></code></pre>
 <section id="conformance-expressions-two" class="section">
-<h3 class="title"><span class="label">36.3.1. </span>What the option <code class="option">-2</code> adds</h3>
+<h3 class="title"><span class="label">36.3.1. </span>What the option <code class="option"><span class="nb">-2</span></code> adds</h3>
 <p class="para"><span id="conformance-expressions-two-indexterm-1" class="indexterm"></span><span id="conformance-expressions-two-indexterm-2" class="indexterm"></span><span id="conformance-expressions-two-indexterm-3" class="indexterm"></span>The expression language has no assignment, no sequence of
         expressions and no vectors: it is a language without side
         effects, on purpose. Jade got an option that adds some of them
@@ -441,30 +441,30 @@ dazzle:full.dsl:15:5:E: reference to undefined variable "begin"</pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -2 -t sgml -d full.dsl xml.dcl empty.xml</kbd></pre>
 <pre class="programlisting">
-<code class="language-dsssl">(begin 1 2)                    ==&#62; 2
-(let ((count 1)) (begin (set! count (+ count 1)) count)) ==&#62; 2
-(vector 1 2 3)                 ==&#62; #(1 2 3)
-(vector-ref (vector 1 2 3) 1)  ==&#62; 2
-(make-vector 2 0)              ==&#62; #(0 0)
-(vector-&#62;list (list-&#62;vector (list 1 2))) ==&#62; (1 2)
-(eqv? "a" "a")                 ==&#62; #t
-(memv 2 (list 1 2 3))          ==&#62; (2 3)
-(call-with-current-continuation (lambda (return) (+ 1 (return 7))))
-  ==&#62; 7
-(quantity-&#62;string 2pt)         ==&#62; "2pt"
-(if #f 1)                      ==&#62; #f</code></pre>
+<code class="language-dsssl">(begin <span class="n">1</span> <span class="n">2</span>)                    ==&#62; <span class="n">2</span>
+(<span class="k">let</span> ((count <span class="n">1</span>)) (begin (set! count (+ count <span class="n">1</span>)) count)) ==&#62; <span class="n">2</span>
+(vector <span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)                 ==&#62; <span class="n">#</span>(<span class="n">1</span> <span class="n">2</span> <span class="n">3</span>)
+(vector-ref (vector <span class="n">1</span> <span class="n">2</span> <span class="n">3</span>) <span class="n">1</span>)  ==&#62; <span class="n">2</span>
+(make-vector <span class="n">2</span> <span class="n">0</span>)              ==&#62; <span class="n">#</span>(<span class="n">0</span> <span class="n">0</span>)
+(vector-&#62;list (list-&#62;vector (list <span class="n">1</span> <span class="n">2</span>))) ==&#62; (<span class="n">1</span> <span class="n">2</span>)
+(eqv? <span class="s">"a"</span> <span class="s">"a"</span>)                 ==&#62; <span class="n">#t</span>
+(memv <span class="n">2</span> (list <span class="n">1</span> <span class="n">2</span> <span class="n">3</span>))          ==&#62; (<span class="n">2</span> <span class="n">3</span>)
+(call-with-current-continuation (<span class="k">lambda</span> (return) (+ <span class="n">1</span> (return <span class="n">7</span>))))
+  ==&#62; <span class="n">7</span>
+(quantity-&#62;string <span class="n">2pt</span>)         ==&#62; <span class="s">"2pt"</span>
+(<span class="k">if</span> <span class="n">#f</span> <span class="n">1</span>)                      ==&#62; <span class="n">#f</span></code></pre>
 <p class="para">In full, the option adds: <span id="conformance-expressions-two-indexterm-4" class="indexterm"></span><code class="literal">begin</code>, and
         several expressions in a body or a clause, of which the last
         gives the value; <span id="conformance-expressions-two-indexterm-5" class="indexterm"></span><code class="literal">set!</code> for a variable bound in
         a procedure or a <code class="literal">let</code>, not for one defined at
         the top level; vectors, written <code class="literal">#(1 2 3)</code>,
-        with <span id="conformance-expressions-two-indexterm-6" class="indexterm"></span><code class="literal">vector</code>, <code class="literal">make-vector</code>,
-        <code class="literal">vector?</code>, <code class="literal">vector-ref</code>,
-        <code class="literal">vector-set!</code>, <code class="literal">vector-fill!</code>
+        with <span id="conformance-expressions-two-indexterm-6" class="indexterm"></span><code class="literal">vector</code>, <code class="literal">make<span class="nb">-v</span>ector</code>,
+        <code class="literal">vector?</code>, <code class="literal">vector<span class="nb">-r</span>ef</code>,
+        <code class="literal">vector<span class="nb">-s</span>et!</code>, <code class="literal">vector<span class="nb">-f</span>ill!</code>
         and the conversions to and from lists;
         <code class="literal">eqv?</code> and <code class="literal">memv</code>;
-        <span id="conformance-expressions-two-indexterm-7" class="indexterm"></span><code class="literal">call-with-current-continuation</code>, for leaving a
-        computation early; <code class="literal">quantity-&#62;string</code>; and the
+        <span id="conformance-expressions-two-indexterm-7" class="indexterm"></span><code class="literal">call<span class="nb">-w</span>ith-<wbr>current-<wbr>continuation</code>, for leaving a
+        computation early; <code class="literal">quantity<span class="nb">-&#62;</span>string</code>; and the
         unit <code class="literal">pc</code> beside <code class="literal">pica</code>. It
         also changes how rules and characteristics are read
         (<a class="xref" href="conformance.html#conformance-style">Section 36.7</a>).</p>
@@ -475,14 +475,14 @@ $ <kbd class="userinput">dazzle -2 -t sgml -d full.dsl xml.dcl empty.xml</kbd></
         missing, one of the two missing compositions, and three things
         Scheme has and neither the standard nor the option:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(root
+<code class="language-dsssl">(<span class="k">root</span>
   (try
-    (cond (1 =&#62; (lambda (x) (+ x 1))) (else 0))
-    (let ((x 1)) (define y 2) (+ x y))
-    (caaddr (list 1 2 (list 3)))
-    (vector-length (vector 1 2))
-    (for-each (lambda (x) x) (list 1 2))
-    (delay 1)))</code></pre>
+    (<span class="k">cond</span> (<span class="n">1</span> =&#62; (<span class="k">lambda</span> (x) (+ x <span class="n">1</span>))) (<span class="k">else</span> <span class="n">0</span>))
+    (<span class="k">let</span> ((x <span class="n">1</span>)) (<span class="k">define</span> y <span class="n">2</span>) (+ x y))
+    (caaddr (list <span class="n">1</span> <span class="n">2</span> (list <span class="n">3</span>)))
+    (vector-length (vector <span class="n">1</span> <span class="n">2</span>))
+    (for-each (<span class="k">lambda</span> (x) x) (list <span class="n">1</span> <span class="n">2</span>))
+    (delay <span class="n">1</span>)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -2 -t sgml -d never.dsl xml.dcl empty.xml</kbd>
 dazzle:never.dsl:15:13:E: syntactic keyword "=&#62;" used as variable
@@ -501,29 +501,29 @@ dazzle:never.dsl:15:13:E: reference to undefined variable "=&#62;"</pre>
 </section>
 <section id="conformance-expressions-asking" class="section">
 <h3 class="title"><span class="label">36.3.2. </span>Asking the engine</h3>
-<p class="para">Every procedure of the standard has a public identifier, and
-        <span id="conformance-expressions-asking-indexterm-1" class="indexterm"></span><code class="literal">external-procedure</code> gives the procedure for an
+<p class="para"><span id="conformance-expressions-asking-indexterm-1" class="indexterm"></span>Every procedure of the standard has a public identifier, and
+        <span id="conformance-expressions-asking-indexterm-2" class="indexterm"></span><code class="literal">external-<wbr>procedure</code> gives the procedure for an
         identifier, or <code class="literal">#f</code>. That makes a question a
         stylesheet can ask of the engine it runs on:</p>
 <pre class="programlisting">
-<code class="language-dsssl">;; Is a procedure of the standard built into the engine?
-(define (built-in? name)
-  (if (external-procedure
-        (string-append "ISO/IEC 10179:1996//Procedure::" name))
-      #t
-      #f))</code></pre>
+<code class="language-dsssl"><span class="c">;; Is a procedure of the standard built into the engine?</span>
+(<span class="k">define</span> (built-in? name)
+  (<span class="k">if</span> (external-procedure
+        (string-append <span class="s">"ISO/IEC 10179:1996//Procedure::"</span> name))
+      <span class="n">#t</span>
+      <span class="n">#f</span>))</code></pre>
 <pre class="programlisting">
-<code class="language-dsssl">(built-in? "car")              ==&#62; #t
-(built-in? "node-list-first")  ==&#62; #t
-(built-in? "node-list-filter") ==&#62; #f
-(map built-in? (list "time" "sgml-parse" "general-indirect-sosofo"))
-  ==&#62; (#t #t #t)
-(map built-in? (list "groveloc" "word-parse" "regexp?" "transform-grove"))
-  ==&#62; (#f #f #f #f)
-(map built-in? (list "sync" "font-property" "footnote-number"))
-  ==&#62; (#f #f #f)</code></pre>
-<p class="para"><span id="conformance-expressions-asking-indexterm-2" class="indexterm"></span>The answer is about procedures built into the engine.
-        <code class="literal">node-list-filter</code> is there all the same: it is
+<code class="language-dsssl">(built-in? <span class="s">"car"</span>)              ==&#62; <span class="n">#t</span>
+(built-in? <span class="s">"node-list-first"</span>)  ==&#62; <span class="n">#t</span>
+(built-in? <span class="s">"node-list-filter"</span>) ==&#62; <span class="n">#f</span>
+(map built-in? (list <span class="s">"time"</span> <span class="s">"sgml-parse"</span> <span class="s">"general-indirect-sosofo"</span>))
+  ==&#62; (<span class="n">#t</span> <span class="n">#t</span> <span class="n">#t</span>)
+(map built-in? (list <span class="s">"groveloc"</span> <span class="s">"word-parse"</span> <span class="s">"regexp?"</span> <span class="s">"transform-grove"</span>))
+  ==&#62; (<span class="n">#f</span> <span class="n">#f</span> <span class="n">#f</span> <span class="n">#f</span>)
+(map built-in? (list <span class="s">"sync"</span> <span class="s">"font-property"</span> <span class="s">"footnote-number"</span>))
+  ==&#62; (<span class="n">#f</span> <span class="n">#f</span> <span class="n">#f</span>)</code></pre>
+<p class="para"><span id="conformance-expressions-asking-indexterm-3" class="indexterm"></span>The answer is about procedures built into the engine.
+        <code class="literal">node<span class="nb">-l</span>ist-<wbr>filter</code> is there all the same: it is
         one of some ninety procedures the engine defines in the language
         itself, in a prolog it reads before every stylesheet
         (<a class="xref" href="specifications.html">Chapter 34, “Stylesheets as Documents”</a>), and those have no
@@ -531,6 +531,50 @@ dazzle:never.dsl:15:13:E: reference to undefined variable "=&#62;"</pre>
         sections that follow. <a class="xref" href="language-server.html">Chapter 38, “Writing Stylesheets in an Editor”</a> shows
         the fuller way to the same knowledge: the language server prints
         everything the engine knows of the language.</p>
+<p class="para">A flow object class cannot be asked for that way. An engine
+        takes the declaration of a class it has never heard of without
+        a word, and complains only at the <code class="literal">make</code>
+        (<a class="xref" href="extensions.html#extensions-door">Section 37.1</a>). dazzle therefore has a
+        procedure for the question,
+        <span id="conformance-expressions-asking-indexterm-4" class="indexterm"></span><code class="literal">flow<span class="nb">-o</span>bject-<wbr>class?</code>, itself an external
+        procedure: given the public identifier of a class, it says
+        whether the engine has it under the backend of the run. An
+        engine without the procedure answers <code class="literal">#f</code> to
+        <code class="literal">external-<wbr>procedure</code>, and the
+        <code class="literal">or</code> below then puts a procedure in its place
+        that says no to everything:</p>
+<pre class="programlisting">
+<code class="language-dsssl"><span class="c">;; Has the engine a flow object class, under the backend of this run?</span>
+<span class="c">;; An engine without the procedure that says so has none of the classes</span>
+<span class="c">;; one would ask it about.</span>
+(<span class="k">define</span> class-known?
+  (<span class="k">or</span> (external-procedure
+        <span class="s">"UNREGISTERED::Dazzle//Procedure::flow-object-class?"</span>)
+      (<span class="k">lambda</span> (identifier) <span class="n">#f</span>)))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(class-known? <span class="s">"ISO/IEC 10179:1996//Flow Object Class::paragraph"</span>) ==&#62; <span class="n">#t</span>
+(class-known? <span class="s">"UNREGISTERED::Dazzle//Flow Object Class::directory"</span>)
+  ==&#62; <span class="n">#t</span>
+(class-known? <span class="s">"UNREGISTERED::Dazzle//Flow Object Class::file-copy"</span>)
+  ==&#62; <span class="n">#t</span>
+(class-known? <span class="s">"UNREGISTERED::Dazzle//Flow Object Class::hologram"</span>)
+  ==&#62; <span class="n">#f</span></code></pre>
+<p class="para">That was the transformation backend. A class of the
+        standard is asked for by the standard's identifier and needs no
+        declaration. The answer follows the backend, as the declaration
+        would: for the flow object tree, <code class="literal">directory</code>
+        is an unknown class, while <code class="literal">file<span class="nb">-c</span>opy</code> is
+        known everywhere and does nothing there
+        (<a class="xref" href="files.html#files-beside">Section 29.5</a>).</p>
+<pre class="screen">
+$ <kbd class="userinput">dazzle -t fot -o /dev/null -d asking.dsl xml.dcl empty.xml</kbd>
+dazzle:asking.dsl:10:21:I: debug "#t"
+dazzle:asking.dsl:10:21:I: debug "#f"
+dazzle:asking.dsl:10:21:I: debug "#t"
+dazzle:asking.dsl:10:21:I: debug "#f"</pre>
+<p class="para">A stylesheet that is to run with older engines keeps the
+        answer in a variable and makes the flow object only where it is
+        true.</p>
 </section>
 </section>
 <section id="conformance-groves" class="section">
@@ -543,77 +587,77 @@ dazzle:never.dsl:15:13:E: reference to undefined variable "=&#62;"</pre>
       entities and notations it declares. The classes of nodes, on the
       sample document of this chapter:</p>
 <pre class="programlisting">
-<code class="language-xml">&#60;?xml version="1.0"?&#62;
-&#60;!DOCTYPE doc [
-  &#60;!ELEMENT doc   (title, sec+)&#62;
-  &#60;!ATTLIST doc   lang CDATA "en"&#62;
-  &#60;!ELEMENT title (#PCDATA)&#62;
-  &#60;!ELEMENT sec   (title, p+)&#62;
-  &#60;!ATTLIST sec   id   ID    #IMPLIED&#62;
-  &#60;!ELEMENT p     (#PCDATA | em | ref)*&#62;
-  &#60;!ATTLIST p     kind (plain|note) "plain"&#62;
-  &#60;!ELEMENT em    (#PCDATA)&#62;
-  &#60;!ELEMENT ref   EMPTY&#62;
-  &#60;!ATTLIST ref   to   IDREF #REQUIRED&#62;
-  &#60;!NOTATION gif  SYSTEM "image/gif"&#62;
-  &#60;!ENTITY logo   SYSTEM "logo.gif" NDATA gif&#62;
-  &#60;!ENTITY motto  "Set by dazzle"&#62;
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> doc [
+  <span class="d">&#60;!ELEMENT</span> doc   (title, sec+)&#62;
+  <span class="d">&#60;!ATTLIST</span> doc   lang CDATA <span class="s">"en"</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> title (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> sec   (title, p+)&#62;
+  <span class="d">&#60;!ATTLIST</span> sec   id   ID    <span class="k">#IMPLIED</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> p     (<span class="k">#PCDATA</span> | em | ref)*&#62;
+  <span class="d">&#60;!ATTLIST</span> p     kind (plain|note) <span class="s">"plain"</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> em    (<span class="k">#PCDATA)</span>&#62;
+  <span class="d">&#60;!ELEMENT</span> ref   EMPTY&#62;
+  <span class="d">&#60;!ATTLIST</span> ref   to   IDREF <span class="k">#REQUIRED</span>&#62;
+  <span class="d">&#60;!NOTATION</span> gif  SYSTEM <span class="s">"image/gif"</span>&#62;
+  <span class="d">&#60;!ENTITY</span> logo   SYSTEM <span class="s">"logo.gif"</span> NDATA gif&#62;
+  <span class="d">&#60;!ENTITY</span> motto  <span class="s">"Set by dazzle"</span>&#62;
 ]&#62;
-&#60;doc&#62;
-  &#60;title&#62;Conformance&#60;/title&#62;
-  &#60;sec id="one"&#62;
-    &#60;title&#62;One&#60;/title&#62;
-    &#60;p&#62;First &#60;em&#62;paragraph&#60;/em&#62;.&#60;/p&#62;
-    &#60;p kind="note"&#62;&#38;motto;&#60;/p&#62;
-  &#60;/sec&#62;
-  &#60;sec id="two"&#62;
-    &#60;title&#62;Two&#60;/title&#62;
-    &#60;p&#62;See &#60;ref to="one"/&#62;.&#60;/p&#62;
-  &#60;/sec&#62;
-&#60;/doc&#62;</code></pre>
+&#60;<span class="t">doc</span>&#62;
+  &#60;<span class="t">title</span>&#62;Conformance&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">sec</span> <span class="a">id</span>=<span class="s">"one"</span>&#62;
+    &#60;<span class="t">title</span>&#62;One&#60;/<span class="t">title</span>&#62;
+    &#60;<span class="t">p</span>&#62;First &#60;<span class="t">em</span>&#62;paragraph&#60;/<span class="t">em</span>&#62;.&#60;/<span class="t">p</span>&#62;
+    &#60;<span class="t">p</span> <span class="a">kind</span>=<span class="s">"note"</span>&#62;<span class="e">&#38;motto;</span>&#60;/<span class="t">p</span>&#62;
+  &#60;/<span class="t">sec</span>&#62;
+  &#60;<span class="t">sec</span> <span class="a">id</span>=<span class="s">"two"</span>&#62;
+    &#60;<span class="t">title</span>&#62;Two&#60;/<span class="t">title</span>&#62;
+    &#60;<span class="t">p</span>&#62;See &#60;<span class="t">ref</span> <span class="a">to</span>=<span class="s">"one"</span>/&#62;.&#60;/<span class="t">p</span>&#62;
+  &#60;/<span class="t">sec</span>&#62;
+&#60;/<span class="t">doc</span>&#62;</code></pre>
 <pre class="programlisting">
-<code class="language-dsssl">;; The sample document, by hand.
-(define (doc)   (node-property 'document-element (current-node)))
-(define (sec1)  (node-list-first (select-elements (children (doc)) "sec")))
-(define (p1)    (node-list-first (select-elements (children (sec1)) "p")))
-(define (class node) (node-property 'class-name node))
-(define (classes nl) (map class (node-list-&#62;list nl)))
+<code class="language-dsssl"><span class="c">;; The sample document, by hand.</span>
+(<span class="k">define</span> (doc)   (node-property 'document-element (current-node)))
+(<span class="k">define</span> (sec1)  (node-list-first (select-elements (children (doc)) <span class="s">"sec"</span>)))
+(<span class="k">define</span> (p1)    (node-list-first (select-elements (children (sec1)) <span class="s">"p"</span>)))
+(<span class="k">define</span> (class node) (node-property 'class-name node))
+(<span class="k">define</span> (classes nl) (map class (node-list-&#62;list nl)))
 
-;; Its document type and what that declares.
-(define (dtd)   (node-property 'governing-doctype (current-node)))
-(define (element-type name)
+<span class="c">;; Its document type and what that declares.</span>
+(<span class="k">define</span> (dtd)   (node-property 'governing-doctype (current-node)))
+(<span class="k">define</span> (element-type name)
   (named-node name (node-property 'element-types (dtd))))
-(define (entity name)
+(<span class="k">define</span> (entity name)
   (named-node name (node-property 'general-entities (dtd))))</code></pre>
 <pre class="programlisting">
 <code class="language-dsssl">(class (current-node))         ==&#62; sgml-document
 (classes (node-property 'prolog (current-node))) ==&#62; (pi)
-(class (doc))                  ==&#62; element
+(class (doc))                  ==&#62; <span class="k">element</span>
 (classes (children (p1)))
-  ==&#62; (data-char data-char data-char data-char data-char data-char element data-char)
+  ==&#62; (data-char data-char data-char data-char data-char data-char <span class="k">element</span> data-char)
 (classes (attributes (p1)))    ==&#62; (attribute-assignment)
 (classes (node-property 'value (node-list-first (attributes (p1)))))
   ==&#62; (attribute-value-token)
 (class (dtd))                  ==&#62; document-type
-(class (element-type "sec"))   ==&#62; element-type
-(class (node-property 'model-group (element-type "sec")))
+(class (element-type <span class="s">"sec"</span>))   ==&#62; element-type
+(class (node-property 'model-group (element-type <span class="s">"sec"</span>)))
   ==&#62; model-group
 (classes (node-property 'content-tokens
-                        (node-property 'model-group (element-type "sec"))))
+                        (node-property 'model-group (element-type <span class="s">"sec"</span>))))
   ==&#62; (element-token element-token)
-(classes (node-property 'attribute-defs (element-type "p")))
+(classes (node-property 'attribute-defs (element-type <span class="s">"p"</span>)))
   ==&#62; (attribute-def)
-(class (entity "logo"))        ==&#62; entity
-(class (node-property 'external-id (entity "logo"))) ==&#62; external-id
-(class (node-property 'notation (entity "logo"))) ==&#62; notation
+(class (entity <span class="s">"logo"</span>))        ==&#62; entity
+(class (node-property 'external-id (entity <span class="s">"logo"</span>))) ==&#62; external-id
+(class (node-property 'notation (entity <span class="s">"logo"</span>))) ==&#62; notation
 (class (node-property 'sgml-constants (current-node)))
   ==&#62; sgml-constants
 (node-property 'subnode-property-names (doc)) ==&#62; (attributes content)
 (node-property 'children-property-name (doc)) ==&#62; content
 (node-property 'origin-to-subnode-rel-property-name (p1)) ==&#62; content</code></pre>
 <p class="para"><span id="conformance-groves-indexterm-2" class="indexterm"></span>Beside these there are the classes <code class="literal">sdata</code>,
-      <code class="literal">pcdata-token</code>, <code class="literal">default-entity</code>,
-      <code class="literal">external-data</code> and
+      <code class="literal">pcdata-<wbr>token</code>, <code class="literal">default-<wbr>entity</code>,
+      <code class="literal">external<span class="nb">-d</span>ata</code> and
       <code class="literal">subdocument</code>, which this document has no node
       of.</p>
 <div class="informaltable">
@@ -632,25 +676,25 @@ dazzle:never.dsl:15:13:E: reference to undefined variable "=&#62;"</pre>
 </tr>
 <tr class="row"><td class="entry">9.4 Intrinsic properties</td>
 <td class="entry">yes</td>
-<td class="entry"><code class="literal">class-name</code>,
-              <code class="literal">grove-root</code>, <code class="literal">parent</code>,
-              <code class="literal">origin</code>, <code class="literal">tree-root</code> and
+<td class="entry"><code class="literal">class<span class="nb">-n</span>ame</code>,
+              <code class="literal">grove<span class="nb">-r</span>oot</code>, <code class="literal">parent</code>,
+              <code class="literal">origin</code>, <code class="literal">tree<span class="nb">-r</span>oot</code> and
               the six that say how a class is made up, the last three of
               the listing among them.</td>
 </tr>
 <tr class="row"><td class="entry">9.5 Auxiliary groves</td>
 <td class="entry">partly</td>
-<td class="entry"><code class="literal">sgml-parse</code> makes a second grove of
+<td class="entry"><code class="literal">sgml<span class="nb">-p</span>arse</code> makes a second grove of
               a second document (<a class="xref" href="groves.html#groves-second">Section 14.8</a>). There
               are no groves of other kinds.</td>
 </tr>
 <tr class="row"><td class="entry">9.6 The SGML property set</td>
 <td class="entry">mostly</td>
 <td class="entry">What a class has is asked of it with
-              <code class="literal">all-property-names</code>
+              <code class="literal">all<span class="nb">-p</span>roperty-<wbr>names</code>
               (<a class="xref" href="groves.html#groves-properties">Section 14.2</a>). The SGML
               declaration is one node,
-              <code class="literal">sgml-constants</code>, without properties;
+              <code class="literal">sgml<span class="nb">-c</span>onstants</code>, without properties;
               marked sections, comments and the entities a text came
               through are not nodes.</td>
 </tr>
@@ -677,11 +721,11 @@ dazzle:never.dsl:15:13:E: reference to undefined variable "=&#62;"</pre>
 <tbody class="tbody">
 <tr class="row"><td class="entry">10.1 Primitive procedures: the current node, node
               lists, named node lists,
-              <code class="literal">node-list-error</code>,
-              <code class="literal">node-property</code>,
-              <code class="literal">sgml-parse</code></td>
+              <code class="literal">node<span class="nb">-l</span>ist-<wbr>error</code>,
+              <code class="literal">node<span class="nb">-p</span>roperty</code>,
+              <code class="literal">sgml<span class="nb">-p</span>arse</code></td>
 <td class="entry">yes</td>
-<td class="entry"><code class="literal">node-property</code> takes
+<td class="entry"><code class="literal">node<span class="nb">-p</span>roperty</code> takes
               <code class="literal">default:</code> and
               <code class="literal">null:</code>.</td>
 </tr>
@@ -692,10 +736,10 @@ dazzle:never.dsl:15:13:E: reference to undefined variable "=&#62;"</pre>
 <tr class="row"><td class="entry">10.2.2 List operations</td>
 <td class="entry">yes</td>
 <td class="entry">With the four forms
-              <code class="literal">there-exists?</code>,
-              <code class="literal">for-all?</code>,
-              <code class="literal">select-each</code> and
-              <code class="literal">union-for-each</code>. Some are slow on long
+              <code class="literal">there-<wbr>exists?</code>,
+              <code class="literal">for<span class="nb">-a</span>ll?</code>,
+              <code class="literal">select<span class="nb">-e</span>ach</code> and
+              <code class="literal">union-<wbr>for<span class="nb">-e</span>ach</code>. Some are slow on long
               lists (<a class="xref" href="groves.html#groves-cost">Section 14.9</a>).</td>
 </tr>
 <tr class="row"><td class="entry">10.2.3 Generic property operations</td>
@@ -727,91 +771,91 @@ dazzle:never.dsl:15:13:E: reference to undefined variable "=&#62;"</pre>
       the sample document, with its first paragraph as
       <code class="literal">(p1)</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(names (children (doc)))       ==&#62; ("title" "sec" "sec")
-(names (ancestors (p1)))       ==&#62; ("doc" "sec")
-(names (follow (p1)))          ==&#62; ("p")
-(names (select-elements (descendants (doc)) '(sec p))) ==&#62; ("p" "p" "p")
-(names (select-elements (descendants (doc)) '(p (kind "note"))))
-  ==&#62; ("p")
-(match-element? '(sec p) (p1)) ==&#62; #t
-(gi (element-with-id "two"))   ==&#62; "sec"
-(child-number (p1))            ==&#62; 1
-(element-number (p1))          ==&#62; 1
-(ancestor-child-number "sec" (p1)) ==&#62; 1
-(hierarchical-number-recursive "sec" (p1)) ==&#62; (1)
-(element-number-list '("sec" "p") (p1)) ==&#62; (1 1)
-(first-sibling? (p1))          ==&#62; #t
-(absolute-first-sibling? (p1)) ==&#62; #f
-(have-ancestor? '("doc" "sec") (p1)) ==&#62; #t
-(attribute-string "kind" (p1)) ==&#62; "plain"
-(inherited-attribute-string "lang" (p1)) ==&#62; "en"
-(inherited-element-attribute-string "sec" "id" (p1)) ==&#62; "one"
-(entity-system-id "logo")      ==&#62; "logo.gif"
-(entity-type "logo")           ==&#62; ndata
-(entity-notation "logo")       ==&#62; "gif"
-(entity-text "motto")          ==&#62; "Set by dazzle"
-(notation-system-id "gif")     ==&#62; "image/gif"
-(names (node-list-reverse (children (doc)))) ==&#62; ("sec" "sec" "title")
+<code class="language-dsssl">(names (children (doc)))       ==&#62; (<span class="s">"title"</span> <span class="s">"sec"</span> <span class="s">"sec"</span>)
+(names (ancestors (p1)))       ==&#62; (<span class="s">"doc"</span> <span class="s">"sec"</span>)
+(names (follow (p1)))          ==&#62; (<span class="s">"p"</span>)
+(names (select-elements (descendants (doc)) '(sec p))) ==&#62; (<span class="s">"p"</span> <span class="s">"p"</span> <span class="s">"p"</span>)
+(names (select-elements (descendants (doc)) '(p (kind <span class="s">"note"</span>))))
+  ==&#62; (<span class="s">"p"</span>)
+(match-element? '(sec p) (p1)) ==&#62; <span class="n">#t</span>
+(gi (element-with-id <span class="s">"two"</span>))   ==&#62; <span class="s">"sec"</span>
+(child-number (p1))            ==&#62; <span class="n">1</span>
+(element-number (p1))          ==&#62; <span class="n">1</span>
+(ancestor-child-number <span class="s">"sec"</span> (p1)) ==&#62; <span class="n">1</span>
+(hierarchical-number-recursive <span class="s">"sec"</span> (p1)) ==&#62; (<span class="n">1</span>)
+(element-number-list '(<span class="s">"sec"</span> <span class="s">"p"</span>) (p1)) ==&#62; (<span class="n">1</span> <span class="n">1</span>)
+(first-sibling? (p1))          ==&#62; <span class="n">#t</span>
+(absolute-first-sibling? (p1)) ==&#62; <span class="n">#f</span>
+(have-ancestor? '(<span class="s">"doc"</span> <span class="s">"sec"</span>) (p1)) ==&#62; <span class="n">#t</span>
+(attribute-string <span class="s">"kind"</span> (p1)) ==&#62; <span class="s">"plain"</span>
+(inherited-attribute-string <span class="s">"lang"</span> (p1)) ==&#62; <span class="s">"en"</span>
+(inherited-element-attribute-string <span class="s">"sec"</span> <span class="s">"id"</span> (p1)) ==&#62; <span class="s">"one"</span>
+(entity-system-id <span class="s">"logo"</span>)      ==&#62; <span class="s">"logo.gif"</span>
+(entity-type <span class="s">"logo"</span>)           ==&#62; ndata
+(entity-notation <span class="s">"logo"</span>)       ==&#62; <span class="s">"gif"</span>
+(entity-text <span class="s">"motto"</span>)          ==&#62; <span class="s">"Set by dazzle"</span>
+(notation-system-id <span class="s">"gif"</span>)     ==&#62; <span class="s">"image/gif"</span>
+(names (node-list-reverse (children (doc)))) ==&#62; (<span class="s">"sec"</span> <span class="s">"sec"</span> <span class="s">"title"</span>)
 (names (node-list-difference (children (doc)) (sec1)))
-  ==&#62; ("title" "sec")
-(names (sort-in-tree-order (node-list (p1) (sec1)))) ==&#62; ("sec" "p")
-(names (select-by-class (children (p1)) 'element)) ==&#62; ("em")
-(names (select-by-null-property (children (doc)) 'id)) ==&#62; ("title")</code></pre>
+  ==&#62; (<span class="s">"title"</span> <span class="s">"sec"</span>)
+(names (sort-in-tree-order (node-list (p1) (sec1)))) ==&#62; (<span class="s">"sec"</span> <span class="s">"p"</span>)
+(names (select-by-class (children (p1)) '<span class="k">element</span>)) ==&#62; (<span class="s">"em"</span>)
+(names (select-by-null-property (children (doc)) '<span class="k">id</span>)) ==&#62; (<span class="s">"title"</span>)</code></pre>
 <p class="para">And the procedures of the prolog that the earlier chapters had
       no use for:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(define (doc)  (node-property 'document-element (current-node)))
-(define (sections) (select-elements (children (doc)) "sec"))
-(define (ref)  (select-elements (descendants (doc)) "ref"))
-(define (names nl) (map gi (node-list-&#62;list nl)))</code></pre>
+<code class="language-dsssl">(<span class="k">define</span> (doc)  (node-property 'document-element (current-node)))
+(<span class="k">define</span> (sections) (select-elements (children (doc)) <span class="s">"sec"</span>))
+(<span class="k">define</span> (ref)  (select-elements (descendants (doc)) <span class="s">"ref"</span>))
+(<span class="k">define</span> (names nl) (map gi (node-list-&#62;list nl)))</code></pre>
 <pre class="programlisting">
 <code class="language-dsssl">(names (select-by-property (children (doc)) 'gi
-                           (lambda (name) (equal? name "sec"))))
-  ==&#62; ("sec" "sec")
-(names (q-element '(sec title) (sections))) ==&#62; ("title" "title")
-(names (q-class 'element (node-list-first (sections))))
-  ==&#62; ("sec" "title" "p" "em" "p")
-(names (node-list-property 'parent (sections))) ==&#62; ("doc" "doc")
-(names (referent (node-property 'value (attributes (ref))))) ==&#62; ("sec")
-(node-list-every? (lambda (node) (equal? (gi node) "sec")) (sections))
-  ==&#62; #t
-(node-list-reduce (sections) (lambda (count node) (+ count 1)) 0) ==&#62; 2
-(names (grove-root-path (ref))) ==&#62; (#f "doc" "sec" "p")
-(property-lookup 'id (node-list-first (sections))
-                 (lambda (value) value)
-                 (lambda () 'none))
-  ==&#62; "one"</code></pre>
-<p class="para"><span id="conformance-query-indexterm-3" class="indexterm"></span><code class="literal">select-by-property</code> takes a procedure as its
+                           (<span class="k">lambda</span> (name) (equal? name <span class="s">"sec"</span>))))
+  ==&#62; (<span class="s">"sec"</span> <span class="s">"sec"</span>)
+(names (q-element '(sec title) (sections))) ==&#62; (<span class="s">"title"</span> <span class="s">"title"</span>)
+(names (q-class '<span class="k">element</span> (node-list-first (sections))))
+  ==&#62; (<span class="s">"sec"</span> <span class="s">"title"</span> <span class="s">"p"</span> <span class="s">"em"</span> <span class="s">"p"</span>)
+(names (node-list-property 'parent (sections))) ==&#62; (<span class="s">"doc"</span> <span class="s">"doc"</span>)
+(names (referent (node-property 'value (attributes (ref))))) ==&#62; (<span class="s">"sec"</span>)
+(node-list-every? (<span class="k">lambda</span> (node) (equal? (gi node) <span class="s">"sec"</span>)) (sections))
+  ==&#62; <span class="n">#t</span>
+(node-list-reduce (sections) (<span class="k">lambda</span> (count node) (+ count <span class="n">1</span>)) <span class="n">0</span>) ==&#62; <span class="n">2</span>
+(names (grove-root-path (ref))) ==&#62; (<span class="n">#f</span> <span class="s">"doc"</span> <span class="s">"sec"</span> <span class="s">"p"</span>)
+(property-lookup '<span class="k">id</span> (node-list-first (sections))
+                 (<span class="k">lambda</span> (value) value)
+                 (<span class="k">lambda</span> () 'none))
+  ==&#62; <span class="s">"one"</span></code></pre>
+<p class="para"><span id="conformance-query-indexterm-3" class="indexterm"></span><code class="literal">select-<wbr>by-<wbr>property</code> takes a procedure as its
       third argument, which is applied to the value of the property; a
       value in its place is the error <span class="quote">“call of non-function
-      object”</span>. <span id="conformance-query-indexterm-4" class="indexterm"></span><code class="literal">grove-root-path</code> gives the nodes
+      object”</span>. <span id="conformance-query-indexterm-4" class="indexterm"></span><code class="literal">grove-<wbr>root<span class="nb">-p</span>ath</code> gives the nodes
       from the root of the grove down to the parent, and the first of
       them, the document, has no name.</p>
 <p class="para">One thing does not work. The prolog defines
       <span id="conformance-query-indexterm-5" class="indexterm"></span><code class="literal">subgrove</code>, all nodes below a node, by going
       through every property of a node that holds nodes. From an element
       that is fine. The root of the grove has a property
-      <code class="literal">default-entity</code> that has no value unless the
+      <code class="literal">default-<wbr>entity</code> that has no value unless the
       document type declares a default entity, and there the walk stops.
       With it fail the procedures defined by it when they begin at the
-      root: <span id="conformance-query-indexterm-6" class="indexterm"></span><code class="literal">grove-before?</code> always, and
-      <span id="conformance-query-indexterm-7" class="indexterm"></span><code class="literal">q-element</code>, <span id="conformance-query-indexterm-8" class="indexterm"></span><code class="literal">q-class</code> and
-      <span id="conformance-query-indexterm-9" class="indexterm"></span><code class="literal">q-sdata</code> when they are called without a node
+      root: <span id="conformance-query-indexterm-6" class="indexterm"></span><code class="literal">grove-<wbr>before?</code> always, and
+      <span id="conformance-query-indexterm-7" class="indexterm"></span><code class="literal">q<span class="nb">-e</span>lement</code>, <span id="conformance-query-indexterm-8" class="indexterm"></span><code class="literal">q<span class="nb">-c</span>lass</code> and
+      <span id="conformance-query-indexterm-9" class="indexterm"></span><code class="literal">q<span class="nb">-s</span>data</code> when they are called without a node
       list where the root is the current node. From the stylesheet
       <code class="filename">subgrove.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(mode below
-  (root (shown (node-list-length (q-element "p" (doc))))))
+<code class="language-dsssl">(<span class="k">mode</span> below
+  (<span class="k">root</span> (shown (node-list-length (q-element <span class="s">"p"</span> (doc))))))
 
-(mode above
-  (root (shown (node-list-length (q-element "p")))))
+(<span class="k">mode</span> above
+  (<span class="k">root</span> (shown (node-list-length (q-element <span class="s">"p"</span>)))))
 
-(mode order
-  (root (shown (grove-before? (node-list-first (sections))
+(<span class="k">mode</span> order
+  (<span class="k">root</span> (shown (grove-before? (node-list-first (sections))
                               (node-list-last (sections))))))
 
-(mode in-tree
-  (root (shown (tree-before? (node-list-first (sections))
+(<span class="k">mode</span> in-tree
+  (<span class="k">root</span> (shown (tree-before? (node-list-first (sections))
                              (node-list-last (sections))))))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d subgrove.dsl xml.dcl sample.xml</kbd>
@@ -825,8 +869,8 @@ dazzle:subgrove.dsl:11:14:I: debug "#t"</pre>
       <span class="quote">“below the root”</span>, with an error; the first section is
       <em class="emphasis">not</em> before the last in the order of the grove,
       with the same error; and it is before it in the order of the tree.
-      Give <code class="literal">q-element</code> a node list, and compare places
-      with <code class="literal">tree-before?</code>.</p>
+      Give <code class="literal">q<span class="nb">-e</span>lement</code> a node list, and compare places
+      with <code class="literal">tree<span class="nb">-b</span>efore?</code>.</p>
 </section>
 <section id="conformance-transformation" class="section">
 <h2 class="title"><span class="label">36.6. </span>Clause 11: the transformation language</h2>
@@ -834,10 +878,10 @@ dazzle:subgrove.dsl:11:14:I: debug "#t"</pre>
       as a set of associations, each from a query to the nodes it makes
       in a new grove, and ends in a generator that writes the new grove
       as an SGML document. dazzle has none of it: no
-      <code class="literal">transformation-specification</code> is read, an
+      <code class="literal">transformation-<wbr>specification</code> is read, an
       association is an <span class="quote">“unknown top level form”</span>, and the
-      procedures of the clause, from <code class="literal">create-root</code> to
-      <code class="literal">transform-grove</code>, do not exist. Jade did not
+      procedures of the clause, from <code class="literal">create<span class="nb">-r</span>oot</code> to
+      <code class="literal">transform-<wbr>grove</code>, do not exist. Jade did not
       have them either.</p>
 <p class="para">What stands in for the language is older than dazzle and
       comes from Jade: the style language itself, with a backend whose
@@ -866,24 +910,24 @@ dazzle:subgrove.dsl:11:14:I: debug "#t"</pre>
               all of them in a <code class="literal">mode</code>. No
               <code class="literal">query</code> rule. A pattern is a path of
               names with attributes; its other qualifiers need
-              <code class="option">-2</code>
+              <code class="option"><span class="nb">-2</span></code>
               (<a class="xref" href="processing.html#processing-patterns">Section 15.2</a>).</td>
 </tr>
 <tr class="row"><td class="entry">12.4.3 Sosofos</td>
 <td class="entry">yes</td>
 <td class="entry"><code class="literal">make</code> with
               <code class="literal">use:</code>, <code class="literal">label:</code> and
-              <span id="conformance-style-indexterm-1" class="indexterm"></span><code class="literal">content-map:</code>; the procedures that
-              process nodes; <code class="literal">sosofo-label</code> and
-              <code class="literal">sosofo-discard-labeled</code>;
-              <code class="literal">next-match</code>.</td>
+              <span id="conformance-style-indexterm-1" class="indexterm"></span><code class="literal">content<span class="nb">-m</span>ap:</code>; the procedures that
+              process nodes; <code class="literal">sosofo-<wbr>label</code> and
+              <code class="literal">sosofo-<wbr>discard-<wbr>labeled</code>;
+              <code class="literal">next<span class="nb">-m</span>atch</code>.</td>
 </tr>
 <tr class="row"><td class="entry">12.4.5, 12.4.6 Styles and characteristics</td>
 <td class="entry">yes</td>
 <td class="entry"><code class="literal">style</code>,
-              <code class="literal">merge-style</code>,
-              <code class="literal">declare-initial-value</code>,
-              <code class="literal">declare-characteristic</code>, and an
+              <code class="literal">merge-<wbr>style</code>,
+              <code class="literal">declare-<wbr>initial-<wbr>value</code>,
+              <code class="literal">declare-<wbr>characteristic</code>, and an
               <code class="literal">inherited-</code> and an
               <code class="literal">actual-</code> procedure for each inherited
               characteristic.</td>
@@ -891,46 +935,46 @@ dazzle:subgrove.dsl:11:14:I: debug "#t"</pre>
 <tr class="row"><td class="entry">12.4.7 Synchronisation</td>
 <td class="entry">no</td>
 <td class="entry">No <span id="conformance-style-indexterm-2" class="indexterm"></span><code class="literal">sync</code>, no
-              <span id="conformance-style-indexterm-3" class="indexterm"></span><code class="literal">side-sync</code>.</td>
+              <span id="conformance-style-indexterm-3" class="indexterm"></span><code class="literal">side<span class="nb">-s</span>ync</code>.</td>
 </tr>
 <tr class="row"><td class="entry">12.5.1 Generated text: indirect sosofos, layout
               numbering, reference values</td>
 <td class="entry">partly</td>
-<td class="entry"><code class="literal">general-indirect-sosofo</code> and
-              <code class="literal">number-indirect-sosofo</code> with
-              <code class="literal">page-number</code> and
-              <code class="literal">total-node-page-numbers</code>, in what a page
-              model generates; <code class="literal">page-number-sosofo</code>
-              anywhere. No <span id="conformance-style-indexterm-4" class="indexterm"></span><code class="literal">asis-indirect-sosofo</code>, no
-              <span id="conformance-style-indexterm-5" class="indexterm"></span><code class="literal">footnote-number</code> (a stylesheet numbers
+<td class="entry"><code class="literal">general-<wbr>indirect-<wbr>sosofo</code> and
+              <code class="literal">number-<wbr>indirect-<wbr>sosofo</code> with
+              <code class="literal">page<span class="nb">-n</span>umber</code> and
+              <code class="literal">total-<wbr>node-<wbr>page-<wbr>numbers</code>, in what a page
+              model generates; <code class="literal">page<span class="nb">-n</span>umber-<wbr>sosofo</code>
+              anywhere. No <span id="conformance-style-indexterm-4" class="indexterm"></span><code class="literal">asis<span class="nb">-i</span>ndirect-<wbr>sosofo</code>, no
+              <span id="conformance-style-indexterm-5" class="indexterm"></span><code class="literal">footnote-<wbr>number</code> (a stylesheet numbers
               its footnotes itself),
-              <span id="conformance-style-indexterm-6" class="indexterm"></span><code class="literal">category-page-number</code> or
-              <span id="conformance-style-indexterm-7" class="indexterm"></span><code class="literal">page-number-in-node</code>. A
-              <span id="conformance-style-indexterm-8" class="indexterm"></span><code class="literal">declare-reference-value-type</code> is read
+              <span id="conformance-style-indexterm-6" class="indexterm"></span><code class="literal">category-<wbr>page-<wbr>number</code> or
+              <span id="conformance-style-indexterm-7" class="indexterm"></span><code class="literal">page<span class="nb">-n</span>umber-<wbr>in<span class="nb">-n</span>ode</code>. A
+              <span id="conformance-style-indexterm-8" class="indexterm"></span><code class="literal">declare-<wbr>reference-<wbr>value<span class="nb">-t</span>ype</code> is read
               and nothing follows from it: the procedures that would ask
               for a reference value are missing.</td>
 </tr>
 <tr class="row"><td class="entry">12.5.2 to 12.5.4 Length specifications, decoration
               areas, spaces</td>
 <td class="entry">yes</td>
-<td class="entry"><code class="literal">display-size</code>,
-              <code class="literal">table-unit</code>,
-              <code class="literal">decoration-area</code>,
-              <code class="literal">display-space</code>,
-              <code class="literal">inline-space</code>.</td>
+<td class="entry"><code class="literal">display<span class="nb">-s</span>ize</code>,
+              <code class="literal">table<span class="nb">-u</span>nit</code>,
+              <code class="literal">decoration<span class="nb">-a</span>rea</code>,
+              <code class="literal">display-<wbr>space</code>,
+              <code class="literal">inline-<wbr>space</code>.</td>
 </tr>
 <tr class="row"><td class="entry">12.5.5 to 12.5.7 Glyph identifiers, substitution
               tables, font information</td>
 <td class="entry">partly</td>
 <td class="entry">The values can be made, and the characteristics that
               take them are read; the PDF backend does not use them. No
-              <span id="conformance-style-indexterm-9" class="indexterm"></span><code class="literal">font-property</code>.</td>
+              <span id="conformance-style-indexterm-9" class="indexterm"></span><code class="literal">font<span class="nb">-p</span>roperty</code>.</td>
 </tr>
 <tr class="row"><td class="entry">12.5.8 Addresses</td>
 <td class="entry">yes, but</td>
 <td class="entry">All six can be made; which of them lead somewhere in a
               PDF is in <a class="xref" href="numbering.html#numbering-addresses">Section 21.5</a>.
-              <span id="conformance-style-indexterm-10" class="indexterm"></span><code class="literal">address-visited?</code> is always
+              <span id="conformance-style-indexterm-10" class="indexterm"></span><code class="literal">address-<wbr>visited?</code> is always
               false.</td>
 </tr>
 <tr class="row"><td class="entry">12.5.9 Colour</td>
@@ -941,7 +985,7 @@ dazzle:subgrove.dsl:11:14:I: debug "#t"</pre>
 <tr class="row"><td class="entry">12.6 Flow object classes</td>
 <td class="entry">46 of 47</td>
 <td class="entry">All but
-              <span id="conformance-style-indexterm-12" class="indexterm"></span><code class="literal">multi-line-inline-note</code>.
+              <span id="conformance-style-indexterm-12" class="indexterm"></span><code class="literal">multi-<wbr>line-<wbr>inline<span class="nb">-n</span>ote</code>.
               <a class="xref" href="flow-objects.html">Chapter 16, “Flow Objects”</a> says what the PDF backend
               sets of each, <a class="xref" href="backends.html">Chapter 35, “The Backends”</a> what the others
               do.</td>
@@ -949,23 +993,23 @@ dazzle:subgrove.dsl:11:14:I: debug "#t"</pre>
 <tr class="row"><td class="entry">12.6.4.1, 12.6.5.1 Page models and column set
               models</td>
 <td class="entry">yes</td>
-<td class="entry"><code class="literal">define-page-model</code> and
-              <code class="literal">define-column-set-model</code>, with what
+<td class="entry"><code class="literal">define-<wbr>page-<wbr>model</code> and
+              <code class="literal">define-<wbr>column-<wbr>set-<wbr>model</code>, with what
               <a class="xref" href="pages.html#pages-models">Section 18.3</a> lists; a part of a model
               the backend does not set is reported as <span class="quote">“not
               supported in the page model”</span>. The zones of a
               column for footnotes and floats are such a part: the
               footnotes the PDF backend sets are those of an extension
-              class, <code class="literal">page-footnote</code>, and not the
+              class, <code class="literal">page<span class="nb">-f</span>ootnote</code>, and not the
               standard's
               (<a class="xref" href="extensions.html#extensions-footnotes">Section 37.6</a>).</td>
 </tr>
 <tr class="row"><td class="entry">12.6.11.1 Character properties</td>
 <td class="entry">yes</td>
-<td class="entry"><code class="literal">declare-char-property</code>,
-              <code class="literal">add-char-properties</code>,
-              <code class="literal">declare-char-characteristic+property</code>.
-              <span id="conformance-style-indexterm-13" class="indexterm"></span><code class="literal">char-script-case</code> is a stub that can be
+<td class="entry"><code class="literal">declare-<wbr>char-<wbr>property</code>,
+              <code class="literal">add<span class="nb">-c</span>har-<wbr>properties</code>,
+              <code class="literal">declare-<wbr>char-<wbr>characteristic+property</code>.
+              <span id="conformance-style-indexterm-13" class="indexterm"></span><code class="literal">char<span class="nb">-s</span>cript<span class="nb">-c</span>ase</code> is a stub that can be
               called only in the value of a characteristic.</td>
 </tr>
 </tbody>
@@ -974,57 +1018,57 @@ dazzle:subgrove.dsl:11:14:I: debug "#t"</pre>
 </div>
 <p class="para">Values of the data types of clause 12.5:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(color? (color (color-space "ISO/IEC 10179:1996//Color-Space Family::Device RGB") 1 0 0))
-  ==&#62; #t
-(color? (color (color-space "ISO/IEC 10179:1996//Color-Space Family::Device Gray") .5))
-  ==&#62; #t
-(color? (color (color-space "ISO/IEC 10179:1996//Color-Space Family::Device CMYK") 0 0 0 1))
-  ==&#62; #t
-(color? (color (color-space "ISO/IEC 10179:1996//Color-Space Family::Device KX") .5 0))
-  ==&#62; #t
-(color? (color (color-space "ISO/IEC 10179:1996//Color-Space Family::CIE Based ABC"
-                            white-point: (list 0.9505 1 1.089))
-               .5 .5 .5))
-  ==&#62; #t
-(display-space? (display-space 6pt min: 4pt max: 9pt)) ==&#62; #t
-(inline-space? (inline-space 2pt)) ==&#62; #t
-(address? (idref-address "one")) ==&#62; #t
-(glyph-id? (glyph-id "ISO/IEC 10036/RA//Glyphs::1")) ==&#62; #t
-(char-property 'script #\a)    ==&#62; "ISO/IEC 10179::1996//Script::Latin"
-(style? (merge-style (style font-size: 12pt) (style font-weight: 'bold)))
-  ==&#62; #t
-(sosofo? (sosofo-label (literal "a") 'aside)) ==&#62; #t</code></pre>
+<code class="language-dsssl">(color? (color (color-space <span class="s">"ISO/IEC 10179:1996//Color-Space Family::Device RGB"</span>) <span class="n">1</span> <span class="n">0</span> <span class="n">0</span>))
+  ==&#62; <span class="n">#t</span>
+(color? (color (color-space <span class="s">"ISO/IEC 10179:1996//Color-Space Family::Device Gray"</span>) <span class="n">.5</span>))
+  ==&#62; <span class="n">#t</span>
+(color? (color (color-space <span class="s">"ISO/IEC 10179:1996//Color-Space Family::Device CMYK"</span>) <span class="n">0</span> <span class="n">0</span> <span class="n">0</span> <span class="n">1</span>))
+  ==&#62; <span class="n">#t</span>
+(color? (color (color-space <span class="s">"ISO/IEC 10179:1996//Color-Space Family::Device KX"</span>) <span class="n">.5</span> <span class="n">0</span>))
+  ==&#62; <span class="n">#t</span>
+(color? (color (color-space <span class="s">"ISO/IEC 10179:1996//Color-Space Family::CIE Based ABC"</span>
+                            <span class="a">white-point:</span> (list <span class="n">0.9505</span> <span class="n">1</span> <span class="n">1.089</span>))
+               <span class="n">.5</span> <span class="n">.5</span> <span class="n">.5</span>))
+  ==&#62; <span class="n">#t</span>
+(display-space? (display-space <span class="n">6pt</span> <span class="a">min:</span> <span class="n">4pt</span> <span class="a">max:</span> <span class="n">9pt</span>)) ==&#62; <span class="n">#t</span>
+(inline-space? (inline-space <span class="n">2pt</span>)) ==&#62; <span class="n">#t</span>
+(address? (idref-address <span class="s">"one"</span>)) ==&#62; <span class="n">#t</span>
+(glyph-id? (glyph-id <span class="s">"ISO/IEC 10036/RA//Glyphs::1"</span>)) ==&#62; <span class="n">#t</span>
+(char-property 'script <span class="n">#\a</span>)    ==&#62; <span class="s">"ISO/IEC 10179::1996//Script::Latin"</span>
+(style? (merge-style (<span class="k">style</span> <span class="a">font-size:</span> <span class="n">12pt</span>) (<span class="k">style</span> <span class="a">font-weight:</span> 'bold)))
+  ==&#62; <span class="n">#t</span>
+(sosofo? (sosofo-label (literal <span class="s">"a"</span>) 'aside)) ==&#62; <span class="n">#t</span></code></pre>
 <section id="conformance-style-rules" class="section">
 <h3 class="title"><span class="label">36.7.1. </span>Rules</h3>
 <p class="para"><span id="conformance-style-rules-indexterm-1" class="indexterm"></span><span id="conformance-style-rules-indexterm-2" class="indexterm"></span>The stylesheet <code class="filename">rules.dsl</code> has four forms
         the engine does not read as it stands, between rules it
         does:</p>
 <pre class="programlisting">
-<code class="language-dsssl">;; 1. A query rule: in the standard, in no mode of the engine.
-(query (select-elements (descendants (current-node)) "em")
-  (text "[query]"))
+<code class="language-dsssl"><span class="c">;; 1. A query rule: in the standard, in no mode of the engine.</span>
+(<span class="k">query</span> (select-elements (descendants (current-node)) <span class="s">"em"</span>)
+  (text <span class="s">"[query]"</span>))
 
-(element p
+(<span class="k">element</span> p
   (process-children-trim))
 
-;; 2. One rule for several patterns.
+<span class="c">;; 2. One rule for several patterns.</span>
 (or-element (title em)
-  (text "[title or em]"))
+  (text <span class="s">"[title or em]"</span>))
 
-;; 3. A qualifier of a pattern beyond an attribute.
-(element (p position: first-of-type)
+<span class="c">;; 3. A qualifier of a pattern beyond an attribute.</span>
+(<span class="k">element</span> (p <span class="a">position:</span> first-of-type)
   (sosofo-append
-    (text "[first p: ")
+    (text <span class="s">"[first p: "</span>)
     (process-children-trim)
-    (text "]")))
+    (text <span class="s">"]"</span>)))
 
-;; 4. A flow object class made of others.
-(declare-flow-object-macro bracketed ((open "&#60;") #!contents content)
-  (sosofo-append (text open) content (text "&#62;")))
+<span class="c">;; 4. A flow object class made of others.</span>
+(declare-flow-object-macro bracketed ((open <span class="s">"&#60;"</span>) <span class="n">#!contents</span> content)
+  (sosofo-append (text open) content (text <span class="s">"&#62;"</span>)))
 
-(element ref
-  (make bracketed open: "&#60;&#60;"
-    (text (attribute-string "to"))))</code></pre>
+(<span class="k">element</span> ref
+  (<span class="k">make</span> bracketed <span class="a">open:</span> <span class="s">"&#60;&#60;"</span>
+    (text (attribute-string <span class="s">"to"</span>))))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t sgml -d rules.dsl xml.dcl sample.xml</kbd>
 dazzle:rules.dsl:11:1:E: unknown top level form "query"
@@ -1033,7 +1077,7 @@ dazzle:rules.dsl:22:9:E: "position:" cannot occur in a pattern
 dazzle:rules.dsl:29:1:E: unknown top level form "declare-flow-object-macro"
 dazzle:rules.dsl:33:3:E: "bracketed" is not the name of any flow object class
 ConformanceOneFirst paragraph.Set by dazzleTwoSee one.</pre>
-<p class="para">With <span id="conformance-style-rules-indexterm-3" class="indexterm"></span><code class="option">-2</code> three of the four are read:</p>
+<p class="para">With <span id="conformance-style-rules-indexterm-3" class="indexterm"></span><code class="option"><span class="nb">-2</span></code> three of the four are read:</p>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -2 -t sgml -d rules.dsl xml.dcl sample.xml</kbd>
 dazzle:rules.dsl:11:1:E: unknown top level form "query"
@@ -1051,19 +1095,19 @@ dazzle:rules.dsl:11:1:E: unknown top level form "query"
         qualifiers; <code class="literal">bracketed</code> is a procedure of its
         own that writes a name before the content:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element (sec id: two)
-  (bracketed "the section two"))
+<code class="language-dsssl">(<span class="k">element</span> (sec <span class="a">id:</span> two)
+  (bracketed <span class="s">"the section two"</span>))
 
-(element (sec children: (title p p))
-  (bracketed "a section of two paragraphs"))
+(<span class="k">element</span> (sec <span class="a">children:</span> (title p p))
+  (bracketed <span class="s">"a section of two paragraphs"</span>))
 
-(element (p position: last-of-type)
-  (bracketed "last p"))
+(<span class="k">element</span> (p <span class="a">position:</span> last-of-type)
+  (bracketed <span class="s">"last p"</span>))
 
-(element (em only: of-type)
-  (bracketed "the only em"))
+(<span class="k">element</span> (em <span class="a">only:</span> of-type)
+  (bracketed <span class="s">"the only em"</span>))
 
-(element (#t priority: -1)
+(<span class="k">element</span> (<span class="n">#t</span> <span class="a">priority:</span> <span class="n">-1</span>)
   (bracketed (gi)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -2 -t sgml -d qualifiers.dsl xml.dcl sample.xml</kbd>
@@ -1075,31 +1119,31 @@ $ <kbd class="userinput">dazzle -2 -t sgml -d qualifiers.dsl xml.dcl sample.xml<
         rule takes. The qualifiers <code class="literal">class:</code>,
         <code class="literal">attributes:</code> and
         <code class="literal">importance:</code> are read as well, and so are the forms
-        <span id="conformance-style-rules-indexterm-5" class="indexterm"></span><code class="literal">declare-class-attribute</code> and
-        <span id="conformance-style-rules-indexterm-6" class="indexterm"></span><code class="literal">declare-id-attribute</code> that belong to them;
+        <span id="conformance-style-rules-indexterm-5" class="indexterm"></span><code class="literal">declare-<wbr>class-<wbr>attribute</code> and
+        <span id="conformance-style-rules-indexterm-6" class="indexterm"></span><code class="literal">declare-<wbr>id-<wbr>attribute</code> that belong to them;
         they were not tried beyond that for this chapter.</p>
 <p class="para"><span id="conformance-style-rules-indexterm-7" class="indexterm"></span>And with the option a rule may be a style instead of a
         sosofo. It is then laid around what the element's other rule
         makes. From <code class="filename">styled.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element title
-  font-weight: 'bold)
+<code class="language-dsssl">(<span class="k">element</span> title
+  <span class="a">font-weight:</span> 'bold)
 
-(element title
-  (make paragraph
+(<span class="k">element</span> title
+  (<span class="k">make</span> paragraph
     (process-children)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -2 -t fot -o styled.fot -d styled.dsl xml.dcl sample.xml</kbd></pre>
 <pre class="programlisting">
-<code class="language-xml">&#60;simple-page-sequence&#62;
-&#60;sequence font-weight="bold"&#62;
-&#60;paragraph&#62;
-&#60;a name="0"/&#62;
-&#60;a name="1"/&#62;
-&#60;text&#62;Conformance&#60;/text&#62;
-&#60;/paragraph&#62;
-&#60;/sequence&#62;
-&#60;/simple-page-sequence&#62;</code></pre>
+<code class="language-xml">&#60;<span class="t">simple-page-sequence</span>&#62;
+&#60;<span class="t">sequence</span> <span class="a">font-weight</span>=<span class="s">"bold"</span>&#62;
+&#60;<span class="t">paragraph</span>&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"0"</span>/&#62;
+&#60;<span class="t">a</span> <span class="a">name</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">text</span>&#62;Conformance&#60;/<span class="t">text</span>&#62;
+&#60;/<span class="t">paragraph</span>&#62;
+&#60;/<span class="t">sequence</span>&#62;
+&#60;/<span class="t">simple-page-sequence</span>&#62;</code></pre>
 </section>
 <section id="conformance-style-checks" class="section">
 <h3 class="title"><span class="label">36.7.2. </span>What is checked</h3>
@@ -1141,37 +1185,37 @@ $ <kbd class="userinput">dazzle -2 -t fot -o styled.fot -d styled.dsl xml.dcl sa
 
 
 </pre><pre class="programlisting">
-<code class="language-dsssl">;; What the engine checks of a flow object, and what it does not.
+<code class="language-dsssl"><span class="c">;; What the engine checks of a flow object, and what it does not.</span>
 
-(element doc
-  (make simple-page-sequence
+(<span class="k">element</span> doc
+  (<span class="k">make</span> simple-page-sequence
     (process-children)))
 
-;; A symbol of another characteristic: taken.
-(element title
-  (make paragraph
-    quadding: 'bold
+<span class="c">;; A symbol of another characteristic: taken.</span>
+(<span class="k">element</span> title
+  (<span class="k">make</span> paragraph
+    <span class="a">quadding:</span> 'bold
     (process-children)))
 
-(element sec
+(<span class="k">element</span> sec
   (process-children))
 
-;; A symbol of no characteristic, a characteristic the class has not,
-;; and a class the engine has not: each is reported.
-(element p
-  (make paragraph
-    quadding: 'leftish
-    page-n-columns: 2
+<span class="c">;; A symbol of no characteristic, a characteristic the class has not,</span>
+<span class="c">;; and a class the engine has not: each is reported.</span>
+(<span class="k">element</span> p
+  (<span class="k">make</span> paragraph
+    <span class="a">quadding:</span> 'leftish
+    <span class="a">page-n-columns:</span> <span class="n">2</span>
     (process-children)))
 
-(element em
-  (make multi-line-inline-note
+(<span class="k">element</span> em
+  (<span class="k">make</span> multi-line-inline-note
     (process-children)))
 
-;; A flow object where it cannot stand: a cell without a table.
-(element ref
-  (make table-cell
-    (literal "there")))</code></pre></div>
+<span class="c">;; A flow object where it cannot stand: a cell without a table.</span>
+(<span class="k">element</span> ref
+  (<span class="k">make</span> table-cell
+    (literal <span class="s">"there"</span>)))</code></pre></div>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t fot -o checks.fot -d checks.dsl xml.dcl sample.xml; grep -c "quadding=\"bold\"" checks.fot</kbd>
 dazzle:checks.dsl:27:3:E: "multi-line-inline-note" is not the name of any flow object class
@@ -1191,16 +1235,16 @@ dazzle:E: table-cell flow object not inside a table
         hardly at all. <a class="xref" href="language-server.html">Chapter 38, “Writing Stylesheets in an Editor”</a> describes a
         program that says more of it, and says it while the stylesheet
         is written.</p>
-<p class="para">With <code class="option">-2</code> the engine is more lenient still. A
+<p class="para">With <code class="option"><span class="nb">-2</span></code> the engine is more lenient still. A
         characteristic then takes a string where it wants a length or a
         truth value, and a name that ends in a question mark may be
         written without it. From
         <code class="filename">lenient.dsl</code>:</p>
 <pre class="programlisting">
-<code class="language-dsssl">(element title
-  (make paragraph
-    font-size: "14pt"
-    keep-with-next: "yes"
+<code class="language-dsssl">(<span class="k">element</span> title
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> <span class="s">"14pt"</span>
+    <span class="a">keep-with-next:</span> <span class="s">"yes"</span>
     (process-children)))</code></pre>
 <pre class="screen">
 $ <kbd class="userinput">dazzle -t fot -o lenient.fot -d lenient.dsl xml.dcl sample.xml; grep -c "font-size=\"14pt\"" lenient.fot</kbd>
@@ -1230,7 +1274,7 @@ $ <kbd class="userinput">dazzle -2 -t fot -o lenient.fot -d lenient.dsl xml.dcl 
 </li>
 <li class="listitem"><p class="para">The predefined names of characters, and the mapping of the
           common SDATA entities to characters, are more than the standard
-          gives. The option <code class="option">-s</code> takes them away, for
+          gives. The option <code class="option"><span class="nb">-s</span></code> takes them away, for
           testing whether a stylesheet relies on them
           (<a class="xref" href="command-line.html">Chapter 33, “The Command Line”</a>).</p>
 </li>
@@ -1258,7 +1302,7 @@ $ <kbd class="userinput">dazzle -2 -t fot -o lenient.fot -d lenient.dsl xml.dcl 
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="backends.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 35. The Backends</span></a><a rel="next" class="next" href="extensions.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 37. Extensions</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="backends.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 35. The Backends</span></a><a rel="next" class="next" href="extensions.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 37. Extensions</span></a></nav>
 </footer>
 </body>
 </html>
