@@ -75,7 +75,7 @@
             <tr><td>Windows 11 on arm64</td><td><code>…-windows-arm64.zip</code></td></tr>
         </table>
         </div>
-        <p class="muted">Each is 3.1 to 3.3 MB. The programs for macOS are built for macOS 13 and run by the release's tests on macOS 26 and 15. Elsewhere dazy is built from its sources.</p>
+        <p class="muted">Each is 3.2 to 3.4 MB. The programs for macOS are built for macOS 13 and run by the release's tests on macOS 26 and 15. Elsewhere dazy is built from its sources.</p>
     </section>
 
     <section aria-labelledby="does">
@@ -119,7 +119,10 @@
 
     <section aria-labelledby="options">
         <p class="section-label" id="options">Starting it</p>
-        <pre class="code"><code>dazy [--port n] [--fonts &lt;directory&gt;]... [--no-fonts]\n     [--dictionary &lt;language&gt;=&lt;path without .aff and .dic&gt;]...\n     [--hyphenation &lt;directory of patterns&gt;]...\n     [&lt;directory&gt; [document [stylesheet [declaration]]]]</code></pre>
+        <pre class="code"><code>dazy [--port n] [--fonts &lt;directory&gt;]... [--no-fonts]
+     [--dictionary &lt;language&gt;=&lt;path without .aff and .dic&gt;]...
+     [--hyphenation &lt;directory of patterns&gt;]...
+     [&lt;directory&gt; [document [stylesheet [declaration]]]]</code></pre>
         <p>Started without a directory it shows what there is to open. Dictionaries are files in hunspell's format, and hyphenation patterns files as TeX has them; neither comes with dazy, because each has a licence of its own.</p>
     </section>
 
@@ -127,7 +130,9 @@
         <p class="section-label" id="hand">By hand, and from the sources</p>
         <p>The archives hang on the <a href="https://github.com/rschleitzer/dazy/releases/latest">releases</a>, a <code>.sha256</code> beside each. Unpack the one of your system and start <code>dazy &lt;directory&gt;</code> in it. A release also holds the editor for a page of your own (<a href="../embed/">the web archive</a>) and The dazy Book as a PDF.</p>
         <p>Whoever would rather not run a program built elsewhere builds it, with an installed <a href="../../download/">Scaly</a>, a wasi-sdk and python3:</p>
-        <pre class="code"><code>git clone https://github.com/rschleitzer/dazzle.git &amp;&amp; git clone https://github.com/rschleitzer/dazy.git\nln -s ../../dazzle/packages/opensp dazy/packages/opensp\ncd dazy &amp;&amp; app/build.sh &lt;dir&gt;          # then: &lt;dir&gt;/dazy &lt;directory&gt;</code></pre>
+        <pre class="code"><code>git clone https://github.com/rschleitzer/dazzle.git &amp;&amp; git clone https://github.com/rschleitzer/dazy.git
+ln -s ../../dazzle/packages/opensp dazy/packages/opensp
+cd dazy &amp;&amp; app/build.sh &lt;dir&gt;          # then: &lt;dir&gt;/dazy &lt;directory&gt;</code></pre>
     </section>
 </div>
 </main>

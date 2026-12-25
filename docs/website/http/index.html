@@ -50,6 +50,8 @@
         ul.plain { list-style: none; }
         ul.plain li { padding-left: 20px; position: relative; margin-bottom: 8px; }
         ul.plain li::before { content: "–"; position: absolute; left: 0; color: var(--text-muted); }
+        /* the face for code has no weight below 400: a lead set light asks for none */
+        .lead code { font-weight: 400; }
         ul.plain code, p code {
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.8125rem;
@@ -142,7 +144,7 @@ serve(app, 8080)</pre>
         <li>There is no template engine, so the entry does not run the fortunes profile.</li>
         <li>gRPC is framed by the package and the protobuf fields are read and written by number: there is no code generator for <code>.proto</code> files.</li>
         <li>Compression is gzip alone, at level 1 (nginx's default); no Brotli.</li>
-        <li>The build is profile-guided: an instrumented build, a training run under the request shapes of the profiles, then the final build with that profile. That is the <a href="../lang/tutorial.htm#tut-production">production build</a> the documentation describes, and <code>SCALY_PGO=0</code> builds without it.</li>
+        <li>The build is profile-guided: an instrumented build, a training run under the request shapes of the profiles, then the final build with that profile. That is the <a href="../lang/tools.htm#tut-production">production build</a> the documentation describes, and <code>SCALY_PGO=0</code> builds without it.</li>
         <li>On macOS and Windows the same code runs over kqueue and I/O completion ports, with one acceptor handing connections to the schedulers; a listener per scheduler is Linux only.</li>
     </ul>
 

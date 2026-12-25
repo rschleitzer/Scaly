@@ -7,6 +7,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- scaly.io's two faces, from the portal (docs/website/fonts); where they are not
+     served, the system's -->
+<link rel="stylesheet" href="../fonts/fonts.css">
 <style>
   :root {
     --bg: #fbfbfa; --panel: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #dcdcde;
@@ -22,7 +25,7 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
-         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+         font: 15px/1.5 'DM Sans', system-ui, -apple-system, "Segoe UI", sans-serif; }
   header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 12px 16px;
            border-bottom: 1px solid var(--line); background: var(--panel); }
   header h1 { font-size: 18px; margin: 0; display: flex; align-items: center; gap: 8px; }
@@ -47,7 +50,9 @@
   .lesson .body { flex: 1; }
   .lesson .prose p { margin: 0 0 12px; }
   .lesson a { color: var(--accent); }
-  code, pre, textarea { font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  code, pre, textarea { font: 13px/1.45 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+  /* `>=` and `->` as they are written */
+  code, pre, textarea, #notes { font-variant-ligatures: none; }
   .lesson code { background: var(--code); padding: 1px 4px; border-radius: 4px; }
   .lesson pre { background: var(--code); padding: 10px; border-radius: 6px; overflow: auto; margin: 0 0 12px; }
   .nav { display: flex; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
@@ -70,7 +75,7 @@
   .editwrap.noted { grid-template-columns: minmax(0, 1fr) minmax(7em, 32%); }
   #notes { display: none; position: relative; overflow: hidden; border: 1px solid var(--line); border-left: 0;
            border-radius: 0 6px 6px 0; background: var(--panel); color: var(--muted);
-           font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+           font: 13px/1.45 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
   .editwrap.noted #notes { display: block; }
   .editwrap.noted #editor { border-radius: 6px 0 0 6px; }
   #notes .rows { position: absolute; left: 0; right: 0; top: 0; padding: 11px 8px; }
@@ -115,7 +120,7 @@
   /* a step's experiment: a race over the cores, or the sizes against the card */
   #experimentbox[hidden] { display: none; }
   #experimentchart { width: 100%; max-width: 560px; height: auto; display: block; }
-  #experimentchart text { fill: var(--muted); font-size: 11px; font-family: system-ui, sans-serif; }
+  #experimentchart text { fill: var(--muted); font-size: 11px; font-family: 'DM Sans', system-ui, sans-serif; }
   #experimentchart .axis { stroke: var(--line); }
   #experimentchart .grid { stroke: var(--line); opacity: .5; }
   #experimentchart .ideal { stroke: var(--muted); stroke-dasharray: 4 4; fill: none; }
@@ -161,7 +166,7 @@
   <span class="spacer"></span>
   <nav>
     <a href="https://scaly.io/scaly/">Scaly</a>
-    <a href="mandelbrot/">Mandelbrot</a>
+    <a href="fractals/" data-t="fractals">Fractals</a>
     <a href="index.html" data-t="repl">The REPL</a>
     <a href="https://scaly.io/lang/" data-t="spec">The specification</a>
   </nav>
@@ -238,7 +243,7 @@ const $ = id => document.getElementById(id);
 const LANGS = ['en', 'de'];
 const TEXT = {
   en: {
-    repl: 'The REPL', spec: 'The specification', loading: 'Loading the playground…',
+    repl: 'The REPL', fractals: 'Fractals', spec: 'The specification', loading: 'Loading the playground…',
     back: '‹ Back', next: 'Next ›', toRepl: 'The REPL ›', run: 'Run', stop: 'Stop', reset: 'Reset',
     one: 'On one core', all: 'On all cores', card: 'On the graphics card', auto: 'Where it pays',
     hint: 'Change the program and run it again — Ctrl+Enter or ⌘+Enter runs it. Beside the code: the value each line bound, in a loop its last one and how it went. The compiler and the program run in this browser tab.',
@@ -272,7 +277,7 @@ const TEXT = {
     key: { compile: 'compiling the kernel (once)', there: 'to the card and back', compute: 'the card computing', read: 'reading and checking the results', cpu: 'the processor' },
   },
   de: {
-    repl: 'Die REPL', spec: 'Die Spezifikation', loading: 'Der Playground lädt…',
+    repl: 'Die REPL', fractals: 'Fraktale', spec: 'Die Spezifikation', loading: 'Der Playground lädt…',
     back: '‹ Zurück', next: 'Weiter ›', toRepl: 'Zur REPL ›', run: 'Ausführen', stop: 'Anhalten', reset: 'Zurücksetzen',
     one: 'Auf einem Kern', all: 'Auf allen Kernen', card: 'Auf der Grafikkarte', auto: 'Wo es sich lohnt',
     hint: 'Ändere das Programm und lass es noch einmal laufen — Strg+Enter oder ⌘+Enter führt es aus. Neben dem Code: der Wert, den jede Zeile gebunden hat, in einer Schleife ihr letzter und wie er sich entwickelt hat. Der Compiler und das Programm laufen in diesem Browser-Tab.',

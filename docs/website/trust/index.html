@@ -216,8 +216,8 @@ trust/check-gcc.sh              <span class="comment"># that, in an AlmaLinux 9.
 
     <div class="section-label">The programs, too</div>
     <p>The seed is what the sources say; the programs the installer hands out are what the seed makes. Each archive is made again, byte for byte, from three things published with it: the <strong>commit</strong>, the <strong>profile</strong> its compiler was optimised with, and the <strong>tools</strong> it was made with. Beside every archive in the downloads lies its <code>.buildinfo</code> — the commit, the versions of LLVM, the C compiler, the linker and the system's SDK or packages, and the SHA-256 of the profile and of every file in the archive — and the profile itself.</p>
-    <pre class="steps">tools/verify-archive.sh 0.2.36            <span class="comment"># this machine's archive: fetch, rebuild, compare</span>
-tools/verify-archive.sh 0.2.36 linux-x86_64  <span class="comment"># a Linux one, rebuilt in its AlmaLinux 9.8 container</span></pre>
+    <pre class="steps">tools/verify-archive.sh 0.2.38            <span class="comment"># this machine's archive: fetch, rebuild, compare</span>
+tools/verify-archive.sh 0.2.38 linux-x86_64  <span class="comment"># a Linux one, rebuilt in its AlmaLinux 9.8 container</span></pre>
     <p>It checks out the commit, rebuilds the archive from the seed with that profile, and says <code>SAME</code> or which files differ, and which of the tools were not the ones the archive was made with. The profile is an input like the seed: made by a training run of the compiler, it steers which functions are put in line and where code is laid out, never what a program does. Made twice it is not the same file — the training counts the probes of a table keyed by addresses — so it is not made again but taken.</p>
     <p>An archive is the same bytes only where the tools are: a Mac rebuilds a Mac archive with the Xcode and the Homebrew LLVM its buildinfo names, a Linux archive is made in a container whose image and packages are fixed and named, a Windows archive with the LLVM release and the Visual Studio its buildinfo names.</p>
 

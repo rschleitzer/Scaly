@@ -160,6 +160,14 @@
             border-radius: 4px;
         }
 
+        /* code is set in the portal's own face: a browser's rule for the
+           element would take the machine's monospace font */
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-ligatures: none;
+        }
+        .project-desc code { font-size: 0.875em; }
+
         .install-label {
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.7rem;
@@ -188,6 +196,7 @@
             min-width: 0;
             overflow-x: auto;
             white-space: nowrap;
+            font-size: inherit;
         }
 
         .install-cmd .prompt {
@@ -396,7 +405,7 @@
                     </div>
                     <p class="project-desc">Document typesetting and transformation at dazzling speed — on macOS, Windows and Linux, and even in the browser, with WebAssembly, as you type. Try it right here!</p>
                 </a>
-                <a href="play/dazzle/" class="project-tag" style="text-decoration: none;">Try it right here</a>
+                <a href="dazzle/" class="project-tag" style="text-decoration: none;">Set a page right here</a>
                 <a href="dazzle/vscode/" class="project-tag" style="text-decoration: none;">A language server for DSSSL</a>
                 <a href="dazzle/book/" class="project-tag" style="text-decoration: none;">The dazzle Book</a>
                 <a href="https://github.com/rschleitzer/dazzle" class="project-tag" style="text-decoration: none;">GitHub</a>

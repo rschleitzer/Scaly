@@ -75,7 +75,7 @@
             <tr><td>Windows 11 on arm64</td><td><code>…-windows-arm64.zip</code></td></tr>
         </table>
         </div>
-        <p class="muted">Each is 3.1 to 3.5 MB.</p>
+        <p class="muted">Each is 2.9 to 3.3 MB.</p>
     </section>
 
     <section aria-labelledby="does">
@@ -84,7 +84,10 @@
             <li>It takes the archive of the newest release for the machine it runs on, holds it against the SHA-256 published beside it, and starts the engine once to see that it runs here. Only then does it lay the files out. A run that fails leaves what was installed before as it was.</li>
             <li>It asks for no password and no administrator rights and writes nothing outside your home directory. The download itself is unpacked inside <code>.dazzle</code>.</li>
         </ul>
-        <pre class="code"><code>~/.dazzle/bin/dazzle  onsgmls  dssslls     <span class="c">the programs</span>\n~/.dazzle/xml.dcl                          <span class="c">the SGML declaration for XML</span>\n~/.dazzle/dsssl/                           <span class="c">the catalog and the DTDs that read a stylesheet</span>\n~/.dazzle/LICENSE  VERSION  README.txt</code></pre>
+        <pre class="code"><code>~/.dazzle/bin/dazzle  onsgmls  dssslls     <span class="c">the programs</span>
+~/.dazzle/xml.dcl                          <span class="c">the SGML declaration for XML</span>
+~/.dazzle/dsssl/                           <span class="c">the catalog and the DTDs that read a stylesheet</span>
+~/.dazzle/LICENSE  VERSION  README.txt</code></pre>
         <p class="muted">On Windows: <code>%USERPROFILE%\.dazzle</code>.</p>
         <div class="scroll">
         <table class="plain">
@@ -123,7 +126,7 @@
     <section aria-labelledby="more">
         <p class="section-label" id="more">What else a release holds</p>
         <ul class="plain">
-            <li><code>dsssl-&lt;version&gt;-&lt;target&gt;.vsix</code>: the <a href="../vscode/">extension for Visual Studio Code</a>, with the language server and the engine of one system in it.</li>
+            <li><code>dsssl-&lt;version&gt;-&lt;target&gt;.vsix</code>: the <a href="../vscode/">extension for Visual Studio Code</a>, with the language server and the engine of one system in it. This site hands the same packages out under names that stay.</li>
             <li><code>dazzle-&lt;day&gt;-&lt;commit&gt;-web.tar.gz</code>: the programs as WebAssembly, with the modules that keep them <a href="../web/">in a web page</a>.</li>
             <li><code>dazzle-book-&lt;day&gt;-&lt;commit&gt;.pdf</code>: <a href="../book/">The dazzle Book</a>, set by the engine of that release.</li>
             <li><code>SHA256SUMS</code> over all of it. Nothing is published unless every archive was proved on a second machine of its system, with the installation script and the archive alone.</li>
@@ -133,7 +136,8 @@
     <section aria-labelledby="scaly">
         <p class="section-label" id="scaly">With Scaly, and from the sources</p>
         <p>For a system no archive is made for, with <a href="../../download/">Scaly installed</a> and <code>git</code> at hand:</p>
-        <pre class="code"><code>scaly install github.com/rschleitzer/dazzle dazzle 0.1.2     <span class="c"># the program dazzle</span>\nscaly install github.com/rschleitzer/dazzle opensp 0.1.0     <span class="c"># the program onsgmls</span></code></pre>
+        <pre class="code"><code>scaly install github.com/rschleitzer/dazzle dazzle 0.1.2     <span class="c"># the program dazzle</span>
+scaly install github.com/rschleitzer/dazzle opensp 0.1.0     <span class="c"># the program onsgmls</span></code></pre>
         <p>It fetches the package and what it uses, builds its program and puts it beside <code>scaly</code> on the <code>PATH</code>. From a checkout, the three programs are three lines of <code>scaly build</code>: the <a href="https://github.com/rschleitzer/dazzle#build">README</a> has them.</p>
     </section>
 </div>

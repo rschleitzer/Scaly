@@ -111,6 +111,8 @@ h2 { font-size: 1.375rem; font-weight: 500; letter-spacing: -0.015em; line-heigh
 h3 { font-size: 1.0625rem; font-weight: 500; margin: 28px 0 6px; }
 .lead { font-size: 1.1875rem; color: var(--text-muted); font-weight: 300; max-width: 640px; }
 .lead strong { color: var(--text); font-weight: 400; }
+/* the face for code has no weight below 400: a lead set light asks for none */
+.lead code { font-weight: 400; }
 p + p { margin-top: 12px; }
 .muted { color: var(--text-muted); font-size: 0.9375rem; }
 .section-label {

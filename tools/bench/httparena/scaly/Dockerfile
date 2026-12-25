@@ -2,7 +2,7 @@
 # the released Scaly toolchain (the installer at a pinned version, ready-made
 # programs -- no LLVM to build) as one whole-program module, optimised with a
 # profile and for the CPU of the machine that builds it (the production build
-# of https://scaly.io/lang/tutorial.htm#tut-production).
+# of https://scaly.io/lang/tools.htm#tut-production).
 #
 #   --target pgo-train   the instrumented arena and its training client;
 #                        build.sh runs the training between the two builds

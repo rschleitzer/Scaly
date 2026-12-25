@@ -67,7 +67,7 @@ if [ ! -x "$DAZZLE" ]; then
   echo "web/repl/build.sh: no DSSSL engine at $DAZZLE for the tour -- run ./mkp with the dazzle checkout beside this one" >&2
   exit 3
 fi
-# in docs/, as docs/html.sh runs it (the catalog there), the file moved out
+# in docs/ (the catalog there names the declaration that reads XML), the file moved out
 (cd "$TREE/docs" && rm -f tour-steps.htm && SP_ENCODING=utf-8 "$DAZZLE" -t sgml -d dsssl/scaly-tour.dsl scaly-spec.xml)
 mv "$TREE/docs/tour-steps.htm" "$OUT/tour-steps.htm"
 for doc in scaly-playground.xml scaly-playground.de.xml; do

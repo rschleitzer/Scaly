@@ -158,7 +158,10 @@ CREATE TABLE book (
         <p class="section-label" id="docbook">DocBook</p>
         <h2>A book, with nothing else installed</h2>
         <p>The outfit for DocBook is a directory of files that print with dazzle alone: a document type for DocBook 5.2.1, the SGML declaration for XML, and DSSSL stylesheets written for this engine, 6,800 lines where the DocBook DSSSL Stylesheets 1.79 have 21,600. It is <a href="../../dazy/docbook/#outfit">dazy's</a>, and a book keeps a copy of it beside its text.</p>
-        <pre class="code"><code>git clone https://github.com/rschleitzer/dazy.git\npython3 dazy/docbook/outfit.py mybook/docbook    <span class="c"># lays the outfit, and says how a document names it</span>\ncd mybook                                        <span class="c"># beside a book.xml of yours</span>\nSP_ENCODING=utf-8 dazzle -t pdf -o book.pdf -d docbook/dsssl/dazy.dsl docbook/xml.dcl book.xml</code></pre>
+        <pre class="code"><code>git clone https://github.com/rschleitzer/dazy.git
+python3 dazy/docbook/outfit.py mybook/docbook    <span class="c"># lays the outfit, and says how a document names it</span>
+cd mybook                                        <span class="c"># beside a book.xml of yours</span>
+SP_ENCODING=utf-8 dazzle -t pdf -o book.pdf -d docbook/dsssl/dazy.dsl docbook/xml.dcl book.xml</code></pre>
         <p>Title pages, contents with their pages, numbered chapters and sections, cross references, footnotes at the foot of the page, tables, listings with numbered lines, MathML, a glossary, a bibliography, an index in two columns, links and an outline in the PDF. The dazzle Book and The dazy Book are set this way. The print stylesheets of 1.79 set as well: the engine is the one they were written for.</p>
         <p class="muted">Whoever would rather type into the page than into XML: <a href="../../dazy/docbook/">a book in dazy</a> is the same files.</p>
     </section>
@@ -169,7 +172,7 @@ CREATE TABLE book (
         <table class="plain">
             <tr><th>Option</th><th>What is written</th></tr>
             <tr><td><code>-t pdf</code></td><td>pages as PDF. In this engine only; the original has no such backend.</td></tr>
-            <tr><td><code>-t sgml</code>, <code>-t sgml-raw</code></td><td>the transformation: SGML, XML, or any text, in the files the stylesheet names</td></tr>
+            <tr><td><code>-t sgml</code>, <code>-t sgml-raw</code>, <code>-t sgml-html</code></td><td>the transformation: SGML, XML, or any text, in the files the stylesheet names. The third is for pages of HTML, and in this engine only: a line end right behind a start tag is written as the line end it is.</td></tr>
             <tr><td><code>-t rtf</code>, <code>-t tex</code>, <code>-t mif</code>, <code>-t html</code></td><td>the formats of the original's other backends</td></tr>
             <tr><td><code>-t fot</code></td><td>the flow object tree: what the rules made, before any backend sets it</td></tr>
             <tr><td><code>-t canvas</code></td><td>the pages the PDF backend sets, as a description <a href="../web/">a web page draws</a></td></tr>

@@ -114,7 +114,9 @@ await view.on_change();</code></pre>
     <section aria-labelledby="build">
         <p class="section-label" id="build">From the sources</p>
         <p>With an installed <a href="../../scaly/">Scaly</a> and a wasi-sdk, one script builds the core, takes the engine from a checkout of dazzle, and adds a sample page:</p>
-        <pre class="code"><code>git clone https://github.com/rschleitzer/dazzle.git &amp;&amp; git clone https://github.com/rschleitzer/dazy.git\nln -s ../../dazzle/packages/opensp dazy/packages/opensp\ncd dazy &amp;&amp; web/app/build.sh &lt;dir&gt;</code></pre>
+        <pre class="code"><code>git clone https://github.com/rschleitzer/dazzle.git &amp;&amp; git clone https://github.com/rschleitzer/dazy.git
+ln -s ../../dazzle/packages/opensp dazy/packages/opensp
+cd dazy &amp;&amp; web/app/build.sh &lt;dir&gt;</code></pre>
         <p class="muted">A page must come over HTTP, from any server of static files that sends <code>.wasm</code> as <code>application/wasm</code>.</p>
     </section>
 

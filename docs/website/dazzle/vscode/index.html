@@ -10,6 +10,14 @@
     <meta name="description" content="dssslls, a language server for DSSSL stylesheets, with an extension for Visual Studio Code: problems as you type, completion, definitions, renaming, indentation and fixes, from what the engine itself says of its language.">
     <link rel="stylesheet" href="../../fonts/fonts.css">
     <link rel="stylesheet" href="../site.css">
+    <style>
+        html.os-mac:not(.all-systems) [data-system="linux"],
+        html.os-linux:not(.all-systems) [data-system="mac"] { display: none; }
+        /* a line of two commands is read whole: it breaks behind the first */
+        .install .install-text { white-space: normal; }
+        .install .install-text .part { white-space: nowrap; }
+        .install + p { margin-top: 16px; }
+    </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the text</a>
@@ -36,23 +44,81 @@
 
     <section aria-labelledby="install">
         <p class="section-label" id="install">Visual Studio Code</p>
-        <p>A release has the extension as a package for each of the six systems, with that system's language server and engine in it. It works without the network and runs nothing it did not come with. Take the file of your system from the <a href="https://github.com/rschleitzer/dazzle/releases/latest">newest release</a> and install it:</p>
-        <div class="install-cmd">
-            <code class="install-text"><span class="prompt">$ </span>code --install-extension dsssl-0.1.0-darwin-arm64.vsix</code>
-            <button class="copy-btn" type="button" aria-label="Copy the command" data-copy="code --install-extension dsssl-0.1.0-darwin-arm64.vsix"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+        <p>The extension is a package for each of six systems, with that system's language server and engine in it: once installed it needs no network and runs nothing it did not come with. It is not in the Marketplace. It is fetched from this site and installed from its file, one line for both:</p>
+        <div class="install">
+            <div data-os="posix">
+            <div data-system="mac">
+                <p class="install-label">macOS on Apple silicon</p>
+                <div class="install-cmd">
+                    <code class="install-text"><span class="part"><span class="prompt">$ </span>curl -fLO https://scaly.io/downloads/dsssl-vscode-darwin-arm64.vsix &amp;&amp;</span> <span class="part">code --install-extension dsssl-vscode-darwin-arm64.vsix</span></code>
+                    <button class="copy-btn" type="button" aria-label="Copy the line for macOS on Apple silicon" data-copy="curl -fLO https://scaly.io/downloads/dsssl-vscode-darwin-arm64.vsix &amp;&amp; code --install-extension dsssl-vscode-darwin-arm64.vsix"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+                </div>
+            </div>
+            <div data-system="mac">
+                <p class="install-label">macOS on Intel</p>
+                <div class="install-cmd">
+                    <code class="install-text"><span class="part"><span class="prompt">$ </span>curl -fLO https://scaly.io/downloads/dsssl-vscode-darwin-x64.vsix &amp;&amp;</span> <span class="part">code --install-extension dsssl-vscode-darwin-x64.vsix</span></code>
+                    <button class="copy-btn" type="button" aria-label="Copy the line for macOS on Intel" data-copy="curl -fLO https://scaly.io/downloads/dsssl-vscode-darwin-x64.vsix &amp;&amp; code --install-extension dsssl-vscode-darwin-x64.vsix"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+                </div>
+            </div>
+            <div data-system="linux">
+                <p class="install-label">Linux on x86-64</p>
+                <div class="install-cmd">
+                    <code class="install-text"><span class="part"><span class="prompt">$ </span>curl -fLO https://scaly.io/downloads/dsssl-vscode-linux-x64.vsix &amp;&amp;</span> <span class="part">code --install-extension dsssl-vscode-linux-x64.vsix</span></code>
+                    <button class="copy-btn" type="button" aria-label="Copy the line for Linux on x86-64" data-copy="curl -fLO https://scaly.io/downloads/dsssl-vscode-linux-x64.vsix &amp;&amp; code --install-extension dsssl-vscode-linux-x64.vsix"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+                </div>
+            </div>
+            <div data-system="linux">
+                <p class="install-label">Linux on arm64</p>
+                <div class="install-cmd">
+                    <code class="install-text"><span class="part"><span class="prompt">$ </span>curl -fLO https://scaly.io/downloads/dsssl-vscode-linux-arm64.vsix &amp;&amp;</span> <span class="part">code --install-extension dsssl-vscode-linux-arm64.vsix</span></code>
+                    <button class="copy-btn" type="button" aria-label="Copy the line for Linux on arm64" data-copy="curl -fLO https://scaly.io/downloads/dsssl-vscode-linux-arm64.vsix &amp;&amp; code --install-extension dsssl-vscode-linux-arm64.vsix"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+                </div>
+            </div>
+            </div>
+            <div data-os="windows">
+            <div data-system="windows">
+                <p class="install-label">Windows on x64, in PowerShell</p>
+                <div class="install-cmd">
+                    <code class="install-text"><span class="part"><span class="prompt">&gt; </span>iwr https://scaly.io/downloads/dsssl-vscode-win32-x64.vsix -OutFile dsssl-vscode-win32-x64.vsix;</span> <span class="part">code --install-extension dsssl-vscode-win32-x64.vsix</span></code>
+                    <button class="copy-btn" type="button" aria-label="Copy the line for Windows on x64" data-copy="iwr https://scaly.io/downloads/dsssl-vscode-win32-x64.vsix -OutFile dsssl-vscode-win32-x64.vsix; code --install-extension dsssl-vscode-win32-x64.vsix"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+                </div>
+            </div>
+            <div data-system="windows">
+                <p class="install-label">Windows on arm64, in PowerShell</p>
+                <div class="install-cmd">
+                    <code class="install-text"><span class="part"><span class="prompt">&gt; </span>iwr https://scaly.io/downloads/dsssl-vscode-win32-arm64.vsix -OutFile dsssl-vscode-win32-arm64.vsix;</span> <span class="part">code --install-extension dsssl-vscode-win32-arm64.vsix</span></code>
+                    <button class="copy-btn" type="button" aria-label="Copy the line for Windows on arm64" data-copy="iwr https://scaly.io/downloads/dsssl-vscode-win32-arm64.vsix -OutFile dsssl-vscode-win32-arm64.vsix; code --install-extension dsssl-vscode-win32-arm64.vsix"><svg class="icon-clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></button>
+                </div>
+            </div>
+            </div>
+            <p class="foot">Which of the two is yours: <code>uname -m</code> says <code>arm64</code> or <code>aarch64</code> on the one and <code>x86_64</code> on the other; in PowerShell <code>$env:PROCESSOR_ARCHITECTURE</code> says <code>ARM64</code> or <code>AMD64</code>. The programs in the package are not signed. <button type="button" class="linklike other-systems">The other systems</button> · <a href="../install/#not">What that means</a></p>
         </div>
+        <p>Where a terminal has no <code>code</code>, Visual Studio Code installs the command from its command palette (“Shell Command: Install 'code' command in PATH”), or takes the file itself: “Extensions: Install from VSIX…”. Then open a folder with a stylesheet, a file ending in <code>.dsl</code>.</p>
+
+        <h3 id="packages">Which package is for whom</h3>
         <div class="scroll">
-        <table class="plain" style="margin-top:14px">
-            <tr><th>System</th><th>File of the release</th></tr>
-            <tr><td>macOS on Apple silicon</td><td><code>dsssl-0.1.0-darwin-arm64.vsix</code></td></tr>
-            <tr><td>macOS on Intel</td><td><code>dsssl-0.1.0-darwin-x64.vsix</code></td></tr>
-            <tr><td>Linux on x86-64</td><td><code>dsssl-0.1.0-linux-x64.vsix</code></td></tr>
-            <tr><td>Linux on arm64</td><td><code>dsssl-0.1.0-linux-arm64.vsix</code></td></tr>
-            <tr><td>Windows on x64</td><td><code>dsssl-0.1.0-win32-x64.vsix</code></td></tr>
-            <tr><td>Windows on arm64</td><td><code>dsssl-0.1.0-win32-arm64.vsix</code></td></tr>
+        <table class="plain">
+            <tr><th>Package</th><th>For</th></tr>
+            <tr><td><a href="../../downloads/dsssl-vscode-darwin-arm64.vsix"><code>dsssl-vscode-darwin-arm64.vsix</code></a></td><td>A Mac with Apple silicon</td></tr>
+            <tr><td><a href="../../downloads/dsssl-vscode-darwin-x64.vsix"><code>dsssl-vscode-darwin-x64.vsix</code></a></td><td>A Mac with an Intel processor</td></tr>
+            <tr><td><a href="../../downloads/dsssl-vscode-linux-x64.vsix"><code>dsssl-vscode-linux-x64.vsix</code></a></td><td>Linux on x86-64</td></tr>
+            <tr><td><a href="../../downloads/dsssl-vscode-linux-arm64.vsix"><code>dsssl-vscode-linux-arm64.vsix</code></a></td><td>Linux on arm64</td></tr>
+            <tr><td><a href="../../downloads/dsssl-vscode-win32-x64.vsix"><code>dsssl-vscode-win32-x64.vsix</code></a></td><td>Windows on x64</td></tr>
+            <tr><td><a href="../../downloads/dsssl-vscode-win32-arm64.vsix"><code>dsssl-vscode-win32-arm64.vsix</code></a></td><td>Windows on arm64</td></tr>
+            <tr><td><a href="../../downloads/dsssl-vscode.vsix"><code>dsssl-vscode.vsix</code></a></td><td>Any other system, or programs of your own: the extension without a program, 0.5 MB. It starts the <code>dssslls</code> and the <code>dazzle</code> on the PATH, or those the settings <code>dsssl.server</code> and <code>dsssl.engine</code> name.</td></tr>
         </table>
         </div>
-        <p class="muted">Each is about 3 MB. The extension is not in the Marketplace. For another editor the server is in the archive of the programs, <code>~/.dazzle/bin/dssslls</code> after the <a href="../install/">installer</a>: any editor that speaks the Language Server Protocol starts it, and it reads and writes its standard input and output.</p>
+        <p class="muted">Each of the six is about 3 MB. <a href="../../downloads/dsssl-vscode.txt"><code>dsssl-vscode.txt</code></a> says which release of dazzle they are, with the SHA-256 of each.<span id="vsix-release"></span> A package of a system starts the programs it brought along unless the settings name others.</p>
+
+        <h3 id="update">Updating</h3>
+        <p>Nothing updates it by itself: Visual Studio Code looks for newer versions only of what came from its Marketplace, and an extension installed from a file stays as it is. To update, run the line above again: it fetches the package as it is now and installs it over the one you have. Then reload the window. The names of the files here stay the same from release to release, so the line does too.</p>
+
+        <h3 id="release">From the release instead</h3>
+        <p>The same seven packages are attached to each release of dazzle on GitHub, there under the names <code>dsssl-&lt;version&gt;-&lt;target&gt;.vsix</code> and <code>dsssl-&lt;version&gt;.vsix</code>, with a <code>SHA256SUMS</code> over all files of the release: <a href="https://github.com/rschleitzer/dazzle/releases/latest">the newest release</a>. Those here are held against it before they are published.</p>
+
+        <h3 id="other-editors">Another editor</h3>
+        <p>The server is in the archive of the programs, <code>~/.dazzle/bin/dssslls</code> after the <a href="../install/">installer</a>: any editor that speaks the Language Server Protocol starts it, and it reads and writes its standard input and output.</p>
     </section>
 
     <section aria-labelledby="does">
@@ -76,7 +142,7 @@
         <div class="facts">
             <div class="fact"><b>17 ms</b><span>to read and judge the DocBook print stylesheets, 109 files and 1.6 MB. A key in the largest file is answered with that file's problems in 12 ms.</span></div>
             <div class="fact"><b>2990</b><span>pairs of a flow object class and a keyword, each asked of the server and of the engine in its tests.</span></div>
-            <div class="fact"><b>363</b><span>stylesheets of the book's examples: no error from the server where the engine has none.</span></div>
+            <div class="fact"><b>366</b><span>stylesheets of the book's examples: no error from the server where the engine has none.</span></div>
         </div>
         <p class="facts-note">Measured on an Apple M1 Pro. <code>dssslls --knowledge</code> prints all the server knows of the language as JSON; the reference appendices of the book are made from it by a script.</p>
     </section>
@@ -114,5 +180,22 @@
 </footer>
 
 <script src="../site.js"></script>
+<script>
+// Of the lines of macOS and Linux, those of the system the reader sits at
+// (site.js knows Windows from the others and shows all at a click); and
+// which release the packages here are, by the file published with them.
+(function () {
+  var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+  var ua = navigator.userAgent || '';
+  if (!/Android|iPhone|iPad|iPod/i.test(ua)) {
+    if (/Mac/i.test(platform)) document.documentElement.classList.add('os-mac');
+    else if (/Linux|X11|CrOS/i.test(platform + ' ' + ua)) document.documentElement.classList.add('os-linux');
+  }
+  fetch('../../downloads/dsssl-vscode.txt').then(function (answer) { return answer.ok ? answer.text() : ''; }).then(function (text) {
+    var release = /^release\s+([0-9A-Za-z._-]+)/m.exec(text);
+    if (release) document.getElementById('vsix-release').textContent = ' Those here are of dazzle ' + release[1] + '.';
+  }, function () { });
+})();
+</script>
 </body>
 </html>

@@ -164,6 +164,8 @@ aside.sidebar.tryit {
 }
 aside.sidebar.tryit::before {
   content: '\25B6\FE0E  Try it';
+  /* the triangle is a sign the text face has not: the code face draws it */
+  font-family: 'DM Sans', 'JetBrains Mono', sans-serif;
   display: block;
   margin: 0 0 0.3rem;
   color: var(--link);

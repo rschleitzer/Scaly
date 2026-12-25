@@ -178,7 +178,7 @@
             <span class="live-said" role="status" aria-live="polite">dazzle -t pdf -d notice.dsl xml.dcl notice.xml</span>
             <span><span class="if-can">Change the stylesheet or the document and the page is set again, in this tab: the engine is 3.9 MB of WebAssembly, under 0.9 MB as it travels, fetched when you ask.</span>
                 <span class="if-still">The page the engine sets of these two files, by the command this line begins with.</span>
-                <a href="../play/dazzle/" data-if-there hidden>A page with files, fonts and options of your own.</a></span>
+                <a href="../play/dazzle/" data-if-there hidden>A plain page to try a stylesheet of your own, with files, fonts and options.</a></span>
         </div>
     </div>
 </div>
@@ -220,7 +220,7 @@
             <a class="way" href="vscode/">
                 <div class="way-name">Write stylesheets with a language server <span class="arrow" aria-hidden="true">→</span></div>
                 <p>Problems as you type, completion of classes and characteristics, definitions, renaming, indentation. An extension for Visual Studio Code brings the server and the engine along.</p>
-                <div class="path">code --install-extension dsssl-0.1.0-&lt;system&gt;.vsix</div>
+                <div class="path">code --install-extension dsssl-vscode-&lt;system&gt;.vsix</div>
             </a>
             <a class="way" href="dsssl/#docbook">
                 <div class="way-name">DocBook, with nothing else <span class="arrow" aria-hidden="true">→</span></div>
@@ -296,7 +296,7 @@
         <p class="section-label" id="book">The book</p>
         <h2>The dazzle Book</h2>
         <p>552 pages, a first draft, in four parts. A tutorial that assumes no Scheme, from a first run through expressions, lists, the document as a tree, construction rules and modes to a complete stylesheet, each chapter with exercises and their solutions. Typesetting with the engine as it is. Transformation and code generation, with a generator built in steps that are each run. And the reference: the command line, the backends, the engine against the standard clause by clause, the language server.</p>
-        <p>Every command the book shows lies in the repository with what the engine gave, and a script runs them all again and compares: 363 stylesheets. The book is itself a DocBook document, set by the engine.</p>
+        <p>Every command the book shows lies in the repository with what the engine gave, and a script runs them all again and compares: 366 stylesheets. The book is itself a DocBook document, set by the engine.</p>
         <p><a class="tag" href="book/">Read it here</a><a class="tag" href="book/dazzle-book.pdf">The book as PDF</a><a class="tag" href="book/index-index.html">Its index</a></p>
     </section>
 
@@ -306,7 +306,7 @@
             <li>The PDF backend is, in its README's word, rudimentary: enough to set a book with the DocBook print stylesheets, with page models and containers beyond that, and not more. No floats, and no foot for each column of a column set.</li>
             <li>The engine carries no hyphenation patterns. It reads those you lay beside it, in the form of TeX's <code>hyph-utf8</code>; without one for a language its words stay whole.</li>
             <li>A stylesheet that makes much garbage costs more memory than in the original: the port keeps what a run allocates until the run ends.</li>
-            <li>The language server does not know the types of values, and the extension is not in the Marketplace: it is a file of the release.</li>
+            <li>The language server does not know the types of values, and the extension is not in the Marketplace: it is a file, fetched <a href="vscode/">from this site</a> or from a release.</li>
             <li>The programs are not signed. Nobody but the repository vouches for them.</li>
             <li>The book is a first draft.</li>
         </ul>

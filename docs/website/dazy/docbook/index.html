@@ -111,7 +111,7 @@
         <p>They set a book, an article, or any element by itself: title pages, contents with their pages, lists of figures and tables, chapters and sections numbered, cross references that say what they refer to, footnotes at the foot of their page, admonitions, CALS and HTML tables, listings with numbered lines and callouts, pictures, MathML, a glossary, a bibliography, and an index made of the index terms of the text, in two columns. In the PDF: links, and the outline. The words the stylesheets write are English or German, by <code>xml:lang</code>.</p>
         <div class="facts" style="margin-top:18px">
             <div class="fact"><b>412</b><span>elements, each with a rule of its own. Nothing the document type takes is refused.</span></div>
-            <div class="fact"><b>185</b><span>parameters. 142 of the 157 of the DocBook DSSSL Stylesheets 1.79 are among them, under their names.</span></div>
+            <div class="fact"><b>190</b><span>parameters. 142 of the 157 of the DocBook DSSSL Stylesheets 1.79 are among them, under their names.</span></div>
             <div class="fact"><b>0.17 s</b><span>for a book of 130 pages, where the engine takes 0.43 s with the stylesheets of 1.79.</span></div>
         </div>
         <p class="facts-note">6,800 lines with two languages, where 1.79 has 21,600 without its 38. The book <a href="../book/parameters.html">lists every parameter</a>.</p>
@@ -146,7 +146,7 @@
         <p class="section-label" id="web">Print and web from one source</p>
         <h2>The same book as pages for a browser</h2>
         <p>A second stylesheet of the outfit, <code>html.dsl</code>, makes of the document a directory of pages: HTML5, one style sheet, and no script a page needs to be read. The numbers, the labels, the contents, what a reference says and the order of the index are worked out by the same files that set the PDF.</p>
-        <pre class="code"><code>mkdir site &amp;&amp; cd site\nSP_ENCODING=utf-8 dazzle -t sgml-html -d ../docbook/dsssl/html.dsl ../docbook/xml.dcl ../book.xml</code></pre>
+        <pre class="code"><code>SP_ENCODING=utf-8 dazzle -t sgml-html -V '(define %html-dir% "site")' -d docbook/dsssl/html.dsl docbook/xml.dcl book.xml</code></pre>
         <ul class="plain">
             <li><strong>A page for each part, chapter and appendix</strong>, named by the <code>xml:id</code> of its element, so an address stays what it is while the text elsewhere changes. Every address in the pages is relative: they are read from a file system and under any path of a server.</li>
             <li><strong>The index as a page</strong>, filed exactly as the printed one is, each place a link to the term itself.</li>
@@ -159,7 +159,7 @@
             <figcaption><a href="../book/parameters.html">A chapter of The dazy Book</a> as these stylesheets write it, with four letters typed into its search. The two books on this site are set this way.</figcaption>
         </figure>
         <p class="muted">Not here, in HTML: a search of the whole text, colours for the words of a listing, pages in more than one directory. Pictures are named where the document names them and not copied beside the pages.</p>
-        <p class="muted">The stylesheets for HTML are in the outfit since its version 8. They want a dazzle of 2026-12-25 or newer, which knows the output option <code>-t sgml-html</code>.</p>
+        <p class="muted">The stylesheets for HTML are in the outfit since its version 8. They want a dazzle of 2026-12-25 or newer, which knows the output option <code>-t sgml-html</code>. The engine is started beside the book and told the directory of the pages (<code>%html-dir%</code>): so it knows the way from a page to a picture the book names.</p>
     </section>
 
     <section aria-labelledby="index">

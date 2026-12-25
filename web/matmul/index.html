@@ -7,6 +7,9 @@
 <meta name="description" content="Z = XW, one number after the other: row i of X runs along column j of W, two products and their sum make z with ij. An animation for Machine Learning with Scaly.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
+<!-- scaly.io's two faces, from the portal (docs/website/fonts); where they are not
+     served, the system's -->
+<link rel="stylesheet" href="../../fonts/fonts.css">
 <style>
   @font-face {
     font-family: 'Latin Modern Math';
@@ -29,7 +32,7 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
-         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+         font: 15px/1.5 'DM Sans', system-ui, -apple-system, "Segoe UI", sans-serif; }
   header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; padding: 12px 16px;
            border-bottom: 1px solid var(--line); background: var(--panel); }
   header h1 { font-size: 18px; margin: 0; }
@@ -44,7 +47,7 @@
   svg { width: min(520px, 100%); height: auto; display: block; }
   svg rect.cell { stroke: var(--border); stroke-width: 1; transition: fill .25s; }
   svg text { fill: var(--ink); }
-  svg text.number { font: 22px ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums;
+  svg text.number { font: 22px 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums;
                     text-anchor: middle; dominant-baseline: central; transition: opacity .25s; }
   svg text.name { font-family: 'Latin Modern Math', 'STIX Two Math', 'Cambria Math', serif; font-size: 40px; text-anchor: middle; }
   svg text.index { font-family: 'Latin Modern Math', 'STIX Two Math', 'Cambria Math', serif; font-size: 20px;

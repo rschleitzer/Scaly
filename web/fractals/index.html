@@ -7,6 +7,9 @@
 <meta name="description" content="One Scaly program in the browser draws sixteen fractals, in the plane and in space, on one core, on all of them and on the graphics card.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
+<!-- scaly.io's two faces, from the portal (docs/website/fonts); where they are not
+     served, the system's -->
+<link rel="stylesheet" href="../../fonts/fonts.css">
 <style>
   :root {
     --bg: #fbfbfa; --panel: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #dcdcde;
@@ -22,7 +25,7 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
-         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+         font: 15px/1.5 'DM Sans', system-ui, -apple-system, "Segoe UI", sans-serif; }
   header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; padding: 12px 16px;
            border-bottom: 1px solid var(--line); background: var(--panel); }
   header h1 { font-size: 18px; margin: 0; }
@@ -35,7 +38,8 @@
   section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; min-width: 0; }
   h2 { font-size: 15px; margin: 0 0 8px; }
   p { margin: 0 0 10px; }
-  code, pre { font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  code, pre { font: 13px/1.45 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+  code, pre, textarea { font-variant-ligatures: none; }  /* `>=` and `->` as they are written */
   p code { background: var(--code); padding: 1px 4px; border-radius: 4px; }
   .picture { display: flex; flex-direction: column; gap: 8px; }
   .choose { display: flex; gap: 10px; align-items: center; }
@@ -70,7 +74,7 @@
   .same { color: var(--ok); }
   .differs { color: var(--muted); }
   #chart { width: 100%; height: auto; display: block; }
-  #chart text { font: 11px system-ui, sans-serif; fill: var(--muted); }
+  #chart text { font: 11px 'DM Sans', system-ui, sans-serif; fill: var(--muted); }
   #chart .axis { stroke: var(--line); }
   #chart .ideal { stroke: var(--muted); stroke-dasharray: 4 4; fill: none; }
   #chart .measured { stroke: var(--accent); fill: none; stroke-width: 2; }
@@ -79,7 +83,7 @@
   #chart .cardtext { fill: var(--card); }
   .code { display: flex; flex-direction: column; gap: 8px; }
   #editor { width: 100%; min-height: 22em; padding: 10px; border: 1px solid var(--line); border-radius: 6px;
-            background: var(--code); color: var(--ink); font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+            background: var(--code); color: var(--ink); font: 13px/1.45 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
             tab-size: 4; white-space: pre; overflow: auto; resize: vertical; }
   .toolbar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
   .toolbar button { text-align: center; }

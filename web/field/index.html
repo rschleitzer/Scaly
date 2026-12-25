@@ -7,6 +7,9 @@
 <meta name="description" content="A small neural network, written in Scaly and running in the page, learns to tell two kinds of points apart, and you watch it learn: every neuron's answer over the plane, the weights, the loss, live.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
+<!-- scaly.io's two faces, from the portal (docs/website/fonts); where they are not
+     served, the system's -->
+<link rel="stylesheet" href="../../fonts/fonts.css">
 <style>
   :root {
     --bg: #fbfbfa; --panel: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #dcdcde;
@@ -24,7 +27,7 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
-         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+         font: 15px/1.5 'DM Sans', system-ui, -apple-system, "Segoe UI", sans-serif; }
   header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; padding: 12px 16px;
            border-bottom: 1px solid var(--line); background: var(--panel); }
   header h1 { font-size: 18px; margin: 0; }
@@ -36,7 +39,8 @@
   section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; min-width: 0; }
   h2 { font-size: 13px; margin: 0 0 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
   p { margin: 0 0 10px; }
-  code, pre { font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  code, pre { font: 13px/1.45 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+  code, pre, textarea { font-variant-ligatures: none; }  /* `>=` and `->` as they are written */
   p code { background: var(--code); padding: 1px 4px; border-radius: 4px; }
   button { font: inherit; font-size: 14px; padding: 7px 12px; border-radius: 6px; cursor: pointer;
            border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
@@ -52,7 +56,7 @@
   #speed { width: 90px; }
   #speedSays { color: var(--muted); min-width: 9.5em; }
   .controls .group { display: flex; gap: 8px; align-items: center; }
-  #steps { font: 600 22px/1 ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; min-width: 6ch; }
+  #steps { font: 600 22px/1 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; min-width: 6ch; }
   .stepsLabel { font-size: 12px; color: var(--muted); }
   #status { font-size: 14px; color: var(--muted); }
   #status.bad { color: var(--bad); }
@@ -76,7 +80,7 @@
   .cell { position: relative; display: flex; align-items: center; gap: 6px; }
   .cell canvas { width: 44px; height: 44px; border-radius: 4px; border: 1px solid var(--line); display: block; background: var(--zero); }
   .input .cell { cursor: pointer; }
-  .input .cell span { font-size: 13px; width: 3.2em; text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .input .cell span { font-size: 13px; width: 3.2em; text-align: right; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
   .input .cell.off canvas { opacity: .25; }
   .input .cell.off span { color: var(--muted); text-decoration: line-through; }
   .cell canvas:hover { outline: 2px solid var(--accent); }

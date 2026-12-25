@@ -7,6 +7,9 @@
 <meta name="description" content="One Scaly program renders a room by path tracing with a plain for loop, and copies of it started as helpers take over stretches of its work where that pays; kill one, and the others go on. The picture comes out the same, bit for bit.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
+<!-- scaly.io's two faces, from the portal (docs/website/fonts); where they are not
+     served, the system's -->
+<link rel="stylesheet" href="../../fonts/fonts.css">
 <style>
   :root {
     --bg: #fbfbfa; --panel: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #dcdcde;
@@ -22,7 +25,7 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
-         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+         font: 15px/1.5 'DM Sans', system-ui, -apple-system, "Segoe UI", sans-serif; }
   header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; padding: 12px 16px;
            border-bottom: 1px solid var(--line); background: var(--panel); }
   header h1 { font-size: 18px; margin: 0; }
@@ -34,7 +37,8 @@
   section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; min-width: 0; }
   h2 { font-size: 15px; margin: 0 0 8px; }
   p { margin: 0 0 10px; }
-  code, pre { font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  code, pre { font: 13px/1.45 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+  code, pre, textarea { font-variant-ligatures: none; }  /* `>=` and `->` as they are written */
   p code { background: var(--code); padding: 1px 4px; border-radius: 4px; }
   .picture { display: flex; flex-direction: column; gap: 8px; }
   /* the picture at its own resolution, one point a pixel of the screen
@@ -63,7 +67,7 @@
   #verdict { font-size: 14px; min-height: 1.5em; }
   #verdict.same { color: var(--ok); }
   #machine { display: block; width: 100%; max-width: 560px; height: auto; }
-  #machine text { font: 11px system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
+  #machine text { font: 11px 'DM Sans', system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
   #machine text.muted { fill: var(--muted); }
   #verdict.differs { color: var(--bad); }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }

@@ -44,6 +44,6 @@ module. [`build.sh`](build.sh) makes it profile-guided — an instrumented
 build, a training run under the request shapes of the profiles (against a
 Postgres seeded as the board's sidecar, for async-db), the final
 build with that profile and `-mcpu=native` — which is the
-[production build](https://scaly.io/lang/tutorial.htm#tut-production) the
+[production build](https://scaly.io/lang/tools.htm#tut-production) the
 documentation describes. `SCALY_PGO=0 ./build.sh` builds with `--release`
 alone.

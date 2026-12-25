@@ -24,6 +24,14 @@
 # /play/ the pages are sent cross-origin isolated, which costs nothing for
 # files of one origin. docs/deploy.sh leaves play/ out of its sync.
 #
+# The start page goes up with three things laid over it here (the python
+# below): the portal's two faces from /fonts/ and its colours; a line that
+# leads to dazy's pages on the portal; and the commit and the day it was
+# built from, which tools/site.sh asks git for and cannot learn in an
+# export. A start page whose text has changed so that one of the pieces
+# finds no place stops the script. letter/ and book/ are the editor's own
+# pages and stay as the application has them, in the system's faces.
+#
 #   web/repl/deploy-dazy.sh             build and upload
 #   web/repl/deploy-dazy.sh --build <dir>   build into <dir> and upload nothing
 set -eu
@@ -55,7 +63,43 @@ ulimit -s 65520 2>/dev/null || true
 for f in index.html letter/index.html letter/core.wasm letter/engine.wasm letter/core.mjs letter/engine.mjs letter/editor.mjs letter/view.mjs letter/bar.mjs letter/pages.mjs letter/wasi.mjs book/index.html; do
   [ -f "$OUT/$f" ] || { echo "web/repl/deploy-dazy.sh: the built pages have no $f" >&2; exit 1; }
 done
-echo "web/repl/deploy-dazy.sh: built from dazy $commit ($(find "$OUT" -type f | wc -l | tr -d ' ') files)"
+
+# the start page dressed: each piece goes in at a place that is in it exactly once
+day="$(git -C "$DAZY_REPO" log -1 --format=%cd --date=format:%Y-%m-%d)"
+python3 - "$OUT/index.html" "$commit" "$day" <<'DRESSED'
+import sys
+path, commit, day = sys.argv[1:4]
+page = open(path, encoding='utf-8').read()
+
+def at(place, text, before=False, instead=False):
+    global page
+    if page.count(place) != 1:
+        sys.exit('web/repl/deploy-dazy.sh: the start page of the dazy checkout has %d times, not once: %s' % (page.count(place), place))
+    page = page.replace(place, text if instead else text + place if before else place + text)
+
+# the portal's faces, before the page's own style
+at('<style>\n', '<link rel="stylesheet" href="../../fonts/fonts.css">\n', before=True)
+# ... and its colours, behind the page's own rules
+at('</style>\n', '''  /* scaly.io's faces and colours over the page's own */
+  html { background: #fafaf9; }
+  body { color: #1c1917; font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif; }
+  .lead, .note, footer { color: #6b645f; }
+  a, .tries strong { color: #047857; }
+  .tries a { border-color: #e7e5e4; box-shadow: 0 1px 2px rgba(28, 25, 23, .06), 0 4px 16px rgba(28, 25, 23, .06); }
+  .tries a:hover, .tries a:focus { border-color: #059669; }
+  pre { border-color: #e7e5e4; }
+  pre, code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-ligatures: none; }
+''', before=True)
+# where dazy is told of on the portal
+at('<div class="tries">\n', '''<p>On scaly.io: <a href="../../dazy/">what dazy is and how it is installed</a>, <a href="../../dazy/docbook/">a book in DocBook</a>,
+<a href="../../dazy/book/">The dazy Book</a>.</p>
+
+''', before=True)
+# what an export of the commit cannot say of itself
+at('built from the commit unknown of an unknown day.', 'built from the commit %s of %s.' % (commit, day), instead=True)
+open(path, 'w', encoding='utf-8').write(page)
+DRESSED
+echo "web/repl/deploy-dazy.sh: built from dazy $commit of $day ($(find "$OUT" -type f | wc -l | tr -d ' ') files)"
 if [ "${1:-}" = --build ]; then exit 0; fi
 
 type_of() {

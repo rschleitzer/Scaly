@@ -7,6 +7,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- scaly.io's two faces, from the portal (docs/website/fonts); where they are not
+     served, the system's -->
+<link rel="stylesheet" href="../fonts/fonts.css">
 <style>
   :root {
     --bg: #fbfbfa; --panel: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #dcdcde;
@@ -22,7 +25,7 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
-         font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+         font: 15px/1.45 'DM Sans', system-ui, -apple-system, "Segoe UI", sans-serif; }
   main { max-width: 1000px; margin: 0 auto; padding: 24px 16px 48px; }
   h1 { font-size: 22px; margin: 0; }
   .top { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; margin: 0 0 4px; }
@@ -34,7 +37,7 @@
   .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 6px;
-          padding: 3px 8px; cursor: pointer; font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+          padding: 3px 8px; cursor: pointer; font: 12px 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
   .chip:disabled { opacity: .5; cursor: default; }
   button { font: inherit; font-size: 14px; padding: 5px 12px; border-radius: 6px; cursor: pointer;
            border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
@@ -45,19 +48,21 @@
   #status.bad { color: var(--bad); }
   #term { background: var(--code); border-radius: 6px; padding: 10px; height: 60vh; min-height: 260px;
           overflow: auto; cursor: text; }
-  #out { margin: 0; font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+  #out { margin: 0; font: 13px/1.45 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
          white-space: pre-wrap; overflow-wrap: anywhere; }
   #out .in { color: var(--accent); }
   .err { color: var(--bad); }
   .note { color: var(--muted); font-style: italic; }
   .prompt { display: flex; align-items: baseline; }
-  #tail { margin: 0; flex: none; font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+  #tail { margin: 0; flex: none; font: 13px/1.45 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
           white-space: pre; }
   #line { flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: transparent;
-          color: var(--accent); font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+          color: var(--accent); font: 13px/1.45 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
   #line:disabled { opacity: .4; }
   .hint { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
-  code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  code { font: 13px 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+  /* `>=` and `->` as they are written */
+  code, .chip, #out, #tail, #line { font-variant-ligatures: none; }
 </style>
 </head>
 <body>
@@ -74,7 +79,7 @@
   Each entry is compiled to a WebAssembly module and loaded into the REPL's own memory, so what an
   entry binds is there for the next one. Nothing leaves the page. New to Scaly? Start in
   the <a href="playground.html">Scaly Playground</a>, watch one loop run on one core, on all of them and on the
-  graphics card in the <a href="mandelbrot/">Mandelbrot showcase</a>, or read <a href="https://scaly.io/scaly/">about the language</a>.</p>
+  graphics card in the <a href="fractals/">fractals showcase</a>, or read <a href="https://scaly.io/scaly/">about the language</a>.</p>
 
   <section>
     <div class="row">
@@ -114,7 +119,7 @@ const TEXT = {
   Each entry is compiled to a WebAssembly module and loaded into the REPL's own memory, so what an
   entry binds is there for the next one. Nothing leaves the page. New to Scaly? Start in
   the <a href="playground.html">Scaly Playground</a>, watch one loop run on one core, on all of them and on the
-  graphics card in the <a href="mandelbrot/">Mandelbrot showcase</a>, or read <a href="https://scaly.io/scaly/">about the language</a>.`,
+  graphics card in the <a href="fractals/">fractals showcase</a>, or read <a href="https://scaly.io/scaly/">about the language</a>.`,
     hint: `Enter sends a line; an open brace continues the entry on the next one. Up and down
     walk the lines sent before. <code>:help</code> lists the REPL's commands.`,
     restart: 'Restart', clear: 'Clear', input: 'Input to the REPL',
@@ -129,7 +134,7 @@ const TEXT = {
     lead: `Der Scaly-Compiler und LLVM, nach WebAssembly übersetzt, laufen in diesem Browser-Tab.
   Jede Eingabe wird zu einem WebAssembly-Modul übersetzt und in den Speicher der REPL geladen: Was eine
   Eingabe bindet, ist für die nächste da. Nichts verlässt die Seite. Neu bei Scaly? Fang im
-  <a href="playground.html">Scaly Playground</a> an, sieh im <a href="mandelbrot/">Mandelbrot-Showcase</a> zu, wie
+  <a href="playground.html">Scaly Playground</a> an, sieh bei den <a href="fractals/">Fraktalen</a> zu, wie
   eine Schleife auf einem Kern, auf allen und auf der Grafikkarte läuft, oder lies
   <a href="https://scaly.io/scaly/">über die Sprache</a> (englisch).`,
     hint: `Enter schickt eine Zeile ab; eine offene geschweifte Klammer setzt die Eingabe in der nächsten

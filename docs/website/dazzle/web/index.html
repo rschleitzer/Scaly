@@ -100,7 +100,8 @@ files.write('/work/doc.xml', split);
     <section aria-labelledby="build">
         <p class="section-label" id="build">From the sources</p>
         <p>Building the modules takes a <a href="https://github.com/WebAssembly/wasi-sdk">wasi-sdk</a>, whose clang compiles the C the programs use, and an installed <a href="../../download/">Scaly</a>. The repository has two pages of its own, one for the parser and one for the engine:</p>
-        <pre class="code"><code>web/onsgmls/build.sh &amp;&amp; python3 -m http.server -d web/onsgmls\nweb/dazzle/build.sh  &amp;&amp; python3 -m http.server -d web/dazzle</code></pre>
+        <pre class="code"><code>web/onsgmls/build.sh &amp;&amp; python3 -m http.server -d web/onsgmls
+web/dazzle/build.sh  &amp;&amp; python3 -m http.server -d web/dazzle</code></pre>
         <p class="muted">A page must come over HTTP: a browser loads no module from a file.</p>
     </section>
 
