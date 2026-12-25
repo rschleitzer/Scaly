@@ -64,8 +64,10 @@
 
 /* ------------------------------------------------- the bar over the text */
 
-/* the way back to the site, before the line that says where a page is */
-.page-top a.portal { flex: 0 0 auto; margin-right: -0.4rem; text-decoration: none; }
+/* the way back to the site, before the line that says where a page is
+   (the page has it at the end of its head, where the stylesheets have a
+   place for what is a book's own: it is put first in the row here) */
+.page-top a.portal { order: -1; flex: 0 0 auto; margin-right: -0.4rem; text-decoration: none; }
 .page-top a.portal:hover { text-decoration: underline; }
 .page-top a.portal::after { content: '/'; display: inline-block; margin-left: 0.35rem; color: var(--muted); }
 

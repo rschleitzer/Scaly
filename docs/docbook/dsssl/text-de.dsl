@@ -100,5 +100,6 @@
     ("html-search-titles" "In \U-00DC;berschriften")
     ("html-search-none" "Nichts gefunden")
     ("html-search-more" "mehr im Index")
+    ("html-search-more-book" "mehr in diesem Buch")
     ("html-search-results" "Ergebnisse")
     ("xref-missing" "???")))

@@ -21,11 +21,11 @@
 <body class="page appendix">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<a class="portal" href="../">scaly.io</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><span aria-current="page">Appendix C. Bootstrap History and the Seed</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="stdlib.htm" title="Appendix B. Standard Library and Packages"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The Scaly Programming Language"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="appendix-heritage.htm" title="Appendix D. On the Shoulders of Giants"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="stdlib.htm" title="Appendix B. Standard Library and Packages"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The Scaly Programming Language"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="appendix-heritage.htm" title="Appendix D. On the Shoulders of Giants"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 <nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
 </header>
 <main id="text">
 <section id="appendix-bootstrap" class="appendix">
@@ -39,33 +39,33 @@
     single seed covers every 64-bit little-endian target, Windows included,
     and the release workflow builds the programs from it natively on macOS,
     Linux and Windows, on both x86-64 and AArch64.</p>
-<p class="para">The seed is refreshed by <code class="filename">tools/seed.sh</code>: it
+<p class="para">The seed is refreshed by <code class="filename">tools/<wbr>seed.sh</code>: it
     bootstraps a compiler from the committed seed, re-emits the compiler
     sources with it, and verifies the <em class="emphasis">fixed point</em> — the
     seed must reproduce itself byte-identically — before
-    <code class="filename">tools/install-seed.sh</code> installs the new files. Textual
+    <code class="filename">tools/<wbr>install-<wbr>seed.sh</code> installs the new files. Textual
     IR is diffable and auditable, which is why Scaly ships it instead of opaque
     per-platform binaries. See <code class="filename">RELEASING.md</code> in the
     repository for the full seed-distribution checklist.</p>
 <p class="para">Historically, the self-hosted compiler was bootstrapped from a
     reference implementation written in C++. That C++ stage-0 compiler was retired in
     July 2026, once the seed became self-sufficient: its sources are frozen
-    under <code class="filename">retired/scalyc0/</code> as a historical reference, it
+    under <code class="filename">retired/<wbr>scalyc0/</code> as a historical reference, it
     has no build, and it cannot parse the current language. Today's build
     needs no C++ toolchain; C++ comes back only as a check on the seed.</p>
 <p class="para"><span id="appendix-bootstrap-indexterm-4" class="indexterm"></span><span id="appendix-bootstrap-indexterm-5" class="indexterm"></span><span id="appendix-bootstrap-indexterm-6" class="indexterm"></span>A compiler that compiles itself could carry something its sources do
     not say and hand it on through every seed — Ken Thompson's
     <em class="emphasis">Reflections on Trusting Trust</em>. So the repository also
     holds the compiler as C++, under <code class="filename">trust/</code>, written by
-    the compiler's second back end (<code class="literal">scalyc --emit-cpp</code>) from
+    the compiler's second back end (<code class="literal">scalyc <span class="nb">--e</span>mit<span class="nb">-c</span>pp</code>) from
     the same plan the LLVM back end reads, and written again whenever the seed
-    is. <code class="filename">trust/check.sh</code> builds a compiler from that C++
+    is. <code class="filename">trust/<wbr>check.sh</code> builds a compiler from that C++
     with a C++ compiler of your choice, lets it emit the seed, and compares
     the result with <code class="filename">seed/</code> byte for byte; if they agree,
     the seed is what the sources say. This is David A. Wheeler's
     <em class="emphasis">diverse double-compiling</em>. The release workflow runs the
     check with GCC, in a container without clang, before it builds anything;
-    <code class="filename">trust/README.md</code> says what the check proves and what
+    <code class="filename">trust/<wbr>README.md</code> says what the check proves and what
     stays trusted (the C++ compiler, libLLVM 21, the runtime's few C and
     assembly files, and the C++ itself).</p>
 <p class="para">Hosts with a different data model (32-bit or big-endian) are not
@@ -75,7 +75,7 @@
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="stdlib.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Appendix B. Standard Library and Packages</span></a><a rel="next" class="next" href="appendix-heritage.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Appendix D. On the Shoulders of Giants</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="stdlib.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Appendix B. Standard Library and Packages</span></a><a rel="next" class="next" href="appendix-heritage.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Appendix D. On the Shoulders of Giants</span></a></nav>
 </footer>
 </body>
 </html>

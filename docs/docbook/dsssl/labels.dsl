@@ -90,6 +90,14 @@
         (element-number nd)
         (cadr (element-number-list (list (gi in) (gi nd)) nd)))))
 
+;; The number of a part: among the parts of its book -- in a set of
+;; books every book begins at I, as its chapters begin at 1 --, through
+;; the document where it stands in no book.
+(define (part-number nd)
+  (if (inside? nd '("book"))
+      (cadr (element-number-list (list "book" "part") nd))
+      (element-number nd)))
+
 ;; The number of a chapter: through its book, parts not counted. Of an
 ;; appendix: among those that stand with it.
 (define (chapter-number nd)
@@ -138,7 +146,7 @@
            (if %chapter-autolabel% (number->string (chapter-number nd)) #f))
           ((equal? g "appendix")
            (if %chapter-autolabel% (format-number (appendix-number nd) "A") #f))
-          ((equal? g "part") (format-number (element-number nd) "I"))
+          ((equal? g "part") (format-number (part-number nd) "I"))
           ((member g %sections%)
            (if (numbered-section? nd) (section-label nd) #f))
           ((member g '("figure" "table" "example"))

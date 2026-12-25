@@ -235,7 +235,7 @@
 (element refname
   (sosofo-append
     (literal (if (equal? (gi (previous-element (current-node))) "refname") ", " ""))
-    (el "code" (process-children))))
+    (el "code" (line-children))))
 
 (element refpurpose
   (el "span" (literal " \U-2014; ") (process-children)))
@@ -258,7 +258,7 @@
     (cond ((starts-with? g "mml:") (mathml))
           ((member g %empty-elements%) (place-only))
           ((or (member g %html-line-always%) (set-in-line? nd))
-           (in-line (process-children)))
+           (in-line (line-children)))
           ((member g %text-elements%)
            (if (text-only? nd)
                (elb "p" (process-children))

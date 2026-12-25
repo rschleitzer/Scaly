@@ -1,12 +1,15 @@
 window.dazyIndex = {
-words: {index: "Index", titles: "In titles", none: "Nothing found", more: "more in the index", see: "see", seealso: "see also", results: "results"},
+words: {index: "Index", titles: "In titles", none: "Nothing found", more: "more in the index", moreBook: "more in this book", see: "see", seealso: "see also", results: "results"},
 letters: ["0","1","2","3","4","5","6","7","8","9","aAàÀáÁâÂãÃäÄåÅāĀ","bB","cCçÇćĆčČ","dDďĎ","eEèÈéÉêÊëËēĒęĘ","fF","gG","hH","iIìÌíÍîÎïÏ","jJ","kK","lLłŁ","mM","nNñÑńŃ","oOòÒóÓôÔõÕöÖøØōŌ","pP","qQ","rRřŘ","sSśŚšŠß","tTťŤ","uUùÙúÚûÛüÜūŪ","vV","wW","xX","yYýÝÿŸ","zZźŹżŻžŽ"],
 signs: "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~",
 byLetters: true,
 kinds: "i.foreignphrase i.wordasword cite.citetitle i.lineannotation sub.subscript sup.superscript abbr.abbrev abbr.acronym samp.computeroutput kbd.userinput kbd.keycap var.parameter var.replaceable var.nonterminal b.command code.code code.literal code.classname code.constant code.filename code.function code.methodname code.option code.prompt code.varname code.uri code.envar code.errorcode code.errorname code.exceptionname code.interfacename code.package code.property code.returnvalue code.symbol code.systemitem code.token code.type code.markup code.enumname code.enumidentifier code.enumvalue code.macroname code.templatename code.typedefname code.unionname code.buildtarget code.initializer code.modifier code.keycode code.keysym code.template code.specializedtemplate code.tag code.email code.lhs code.rhs code.command",
 index: ["index-index.htm","index-index.htm#index-entry-"],
-most: [12,8],
+most: [12,8,3],
+wrap: ["-_/:",".",5,"-/","computeroutput userinput parameter nonterminal command code literal classname constant filename function methodname option prompt varname uri envar errorcode errorname exceptionname interfacename package property returnvalue symbol systemitem token type markup enumname enumidentifier enumvalue macroname templatename typedefname unionname buildtarget initializer modifier keycode keysym template specializedtemplate tag email lhs rhs command"],
+title: "Machine Learning with Scaly",
 books: [],
+bookPages: [],
 entries: [
 ["# (on the caller's page)",[["Where the Numbers Live","matrices.htm#matrices-memory-indexterm-3"],["Values That Remember Where They Came From","tape.htm#tape-values-indexterm-15"]],[],[],[],[0,1,16]],
 ["activation function",[["How Wrong","field.htm#field-loss-indexterm-3",null,1],["Hidden Layers","field.htm#field-hidden-indexterm-6"],["The Field","field.htm#field-field-indexterm-3"],["Another Activation","tape.htm#tape-relu-indexterm-2"]],[],[],[]],

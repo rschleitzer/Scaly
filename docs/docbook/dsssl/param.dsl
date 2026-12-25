@@ -193,6 +193,14 @@
 ;; "-t") is never parted and goes to the next line whole.
 (define %name-wrap-min% 5)
 
+;; Does an option with its argument written in it ("-t pdf") stay in one
+;; line, and a command with a blank in it: is no line ended at a blank
+;; of an option or a command, unless the thing is wider than its line?
+;; The pages of HTML do it. The printed page asks the engine for it
+;; (inhibit-line-breaks?:), which no dazzle does yet: there a line may
+;; still end at such a blank.
+(define %name-keep-blanks% #t)
+
 ;; The sign at the end of a line that ends in a name by force -- the
 ;; name is wider than its line, and has no place a line may end at
 ;; there --: it says that the name goes on in the next line. The not
@@ -607,6 +615,14 @@
 
 ;; Are the columns of an index of one height on its last page?
 (define %index-balance-columns% #t)
+
+;; Does an index that stands in a flow of pages -- in a book set as one
+;; flow (%component-pages% #f), in an article -- begin a page? The
+;; engine keeps a heading with the block behind it and not with columns
+;; that begin behind it: without the new page the heading of an index
+;; may stand alone at the foot of a page, its columns on the next. (An
+;; index with pages of its own begins one in any case.)
+(define %index-new-page% #t)
 
 ;; Is the word of an entry of the index said again where its lines go on,
 ;; on the next page? Only in an index of one column (%index-columns% 1):

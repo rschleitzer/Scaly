@@ -55,8 +55,16 @@
         (literal (heading-prefix nd))
         (title-again nd)
         (make leader font-weight: 'medium (literal " ."))
-        (literal " ")
+        (before-page)
         (page-of nd)))))
+
+;; What stands between the dots of a line and its page number: a space
+;; no line is broken at. A title that fills its line had the number
+;; alone at the left of the next one; so the number is never parted
+;; from the dots, which take it to the right edge of whatever line it
+;; stands in.
+(define (before-page)
+  (literal "\U-00A0;"))
 
 ;; The number of the page a node begins on.
 (define (page-of nd)
@@ -106,7 +114,7 @@
           (literal (number-prefix nd))
           (title-again nd)
           (make leader (literal " ."))
-          (literal " ")
+          (before-page)
           (page-of nd))))))
 
 ;; A toc, a lot written into the document: the document's own entries are

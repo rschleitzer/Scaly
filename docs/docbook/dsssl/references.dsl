@@ -11,8 +11,11 @@
 ;; What an xref says, without the link: where it is shown again -- in a
 ;; title in the contents -- it is text.
 (define (xref-text)
-  (let ((to (target-of (attr "linkend")))
-        (end (target-of (attr "endterm"))))
+  (reference-said (target-of (attr "linkend"))))
+
+;; ... to an element given: an xref's linkend, the target of an olink.
+(define (reference-said to)
+  (let ((end (target-of (attr "endterm"))))
     (cond ((node-list-empty? to) (literal (gentext "xref-missing")))
           ((attr-text "xreflabel" to) (literal (attr-text "xreflabel" to)))
           ((not (node-list-empty? end))
@@ -85,6 +88,53 @@
                      (else (let ((page (reference-page to #f)))
                              (if page page (empty-sosofo))))))))
           (else (loop (+ i 1) from out)))))
+
+;; The element another element leads to by an attribute of its own:
+;; whatever names a linkend, to that; a nonterminal, to the production
+;; that defines it (def: the ID of the production, as it is or behind a
+;; number sign). An empty list where it leads nowhere.
+(define (referred #!optional (nd (current-node)))
+  (let ((to (target-of (attr "linkend" nd))))
+    (if (and (node-list-empty? to) (equal? (gi nd) "nonterminal"))
+        (let ((def (attr-text "def" nd)))
+          (target-of (if (and def (starts-with? def "#"))
+                         (substring def 1 (string-length def))
+                         def)))
+        to)))
+
+;; The element an olink leads to, where it is one of THIS document: a
+;; set of books is one document, and a book of it is named by its ID
+;; (targetdoc), a place by its own (targetptr). With targetdoc the
+;; place is looked for in that book alone; a targetdoc that is no ID of
+;; this document names another document, and nothing here. An empty
+;; list for what is not found: there is no database of other documents.
+(define (olink-target #!optional (nd (current-node)))
+  (let* ((doc (attr-text "targetdoc" nd))
+         (ptr (attr-text "targetptr" nd))
+         (home (target-of doc))
+         (to (target-of ptr)))
+    (cond ((and doc (node-list-empty? home)) (empty-node-list))
+          ((not ptr) home)
+          ((node-list-empty? to) to)
+          ((not doc) to)
+          ((node-list=? to home) to)
+          (else
+           (let loop ((p (parent to)))
+             (cond ((node-list-empty? p) (empty-node-list))
+                   ((node-list=? p home) to)
+                   (else (loop (parent p)))))))))
+
+;; What an olink without text and without a target here says: the
+;; document and the place it names.
+(define (olink-said #!optional (nd (current-node)))
+  (let ((doc (attr-text "targetdoc" nd))
+        (ptr (attr-text "targetptr" nd))
+        (href (attr-text "xlink:href" nd)))
+    (cond ((and doc ptr) (string-append doc ": " ptr))
+          (doc doc)
+          (ptr ptr)
+          (href href)
+          (else (gentext "xref-missing")))))
 
 ;; The same where a text is shown AGAIN (a title in the contents, the text
 ;; of a term in a reference): the label alone, or the word for the

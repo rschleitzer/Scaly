@@ -304,7 +304,7 @@
         <term>Lambdas and delegates</term>
         <listitem><para><indexterm><primary>Scheme and Lisp</primary></indexterm>The anonymous function is Alonzo Church's lambda
           calculus (1930s) and Lisp's <literal>LAMBDA</literal>; the
-          backslash as the nearest ASCII character to λ is Haskell's.
+          backslash as the nearest ASCII character to <literal>λ</literal> is Haskell's.
           <literal>delegate</literal> for the named type of a function value
           together with what it captured is C#'s.</para></listitem>
       </varlistentry>

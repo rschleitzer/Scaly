@@ -16,6 +16,7 @@
 <!ENTITY html-book     SYSTEM "html-book.dsl">
 <!ENTITY html-blocks   SYSTEM "html-blocks.dsl">
 <!ENTITY html-verbatim SYSTEM "html-verbatim.dsl">
+<!ENTITY html-code     SYSTEM "html-code.dsl">
 <!ENTITY html-tables   SYSTEM "html-tables.dsl">
 <!ENTITY html-inlines  SYSTEM "html-inlines.dsl">
 <!ENTITY html-media    SYSTEM "html-media.dsl">
@@ -77,6 +78,8 @@
   "UNREGISTERED::James Clark//Flow Object Class::formatting-instruction")
 (declare-flow-object-class directory
   "UNREGISTERED::Dazzle//Flow Object Class::directory")
+(declare-flow-object-class file-copy
+  "UNREGISTERED::Dazzle//Flow Object Class::file-copy")
 
 ;; The texts of the two files the stylesheet writes beside the pages.
 (define %html-css-text% "&dazy.css;")
@@ -99,6 +102,7 @@
 &html-book;
 &html-blocks;
 &html-verbatim;
+&html-code;
 &html-tables;
 &html-inlines;
 &html-media;

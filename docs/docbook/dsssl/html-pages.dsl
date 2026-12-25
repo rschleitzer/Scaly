@@ -14,20 +14,25 @@
 ;; The page of an element: a file of its own, with what is given as its
 ;; text.
 (define (html-page nd content)
-  (make entity
-    system-id: (page-file nd)
-    (make document-type name: "html")
-    (hb "html" (list (list "lang" (page-language nd)))
-      (line-end)
-      (page-head nd)
-      (hb "body" (list (list "class" (string-append "page " (gi nd))))
-        (line-end)
-        (page-top nd)
-        (hb "main" (list (list "id" (main-id nd)))
-          (line-end)
-          content
-          (page-notes nd))
-        (page-foot nd)))))
+  (let ((file (make entity
+                system-id: (page-file nd)
+                (make document-type name: "html")
+                (hb "html" (list (list "lang" (page-language nd)))
+                  (line-end)
+                  (page-head nd)
+                  (hb "body" (list (list "class" (string-append "page " (gi nd))))
+                    (line-end)
+                    (page-top nd)
+                    (hb "main" (list (list "id" (main-id nd)))
+                      (line-end)
+                      content
+                      (page-notes nd))
+                    (page-foot nd))))))
+    ;; (a book of a set in the directory of its own: its pages are
+    ;; written inside this, and lie there with it)
+    (if (book-dir? nd)
+        (make directory path: (dir-of nd) file)
+        file)))
 
 ;; What an element makes: a page of its own where it has one -- the
 ;; element of the document has its page from the root rule --, else what
@@ -59,25 +64,51 @@
                      (string-append " \U-2013; " (bare-title-text top)))))
       (void "meta" '(("name" "generator") ("content" "dazy stylesheets for DocBook, dazzle")))
       (line-end)
-      (if %html-css-file%
-          (style-link %html-css-file%)
-          (empty-sosofo))
-      (let loop ((rest %html-css-more%) (out (empty-sosofo)))
-        (if (null? rest)
-            out
-            (loop (cdr rest) (sosofo-append out (style-link (car rest))))))
+      (page-styles nd)
       (related "home" top nd)
       (related "up" (if (top-element? nd) (empty-node-list) (parent nd)) nd)
       (related "prev" (previous-page nd) nd)
       (related "next" (next-page nd) nd)
-      (related "index" (index-page top) nd)
-      (if (search? top)
-          (script-named %html-search-script%)
+      (if (and (node-list-empty? (next-page nd)) (index-generated? top) (not (one-page? top)))
+          (sosofo-append
+            (void "link" (list (list "rel" "next")
+                               (list "href" (shared-address (generated-index-address top) nd))
+                               (list "title" (gentext "index" nd))))
+            (line-end))
           (empty-sosofo))
-      (let loop ((rest %html-script-more%) (out (empty-sosofo)))
-        (if (null? rest)
-            out
-            (loop (cdr rest) (sosofo-append out (script-named (car rest)))))))))
+      (let ((index (index-address top nd)))
+        (if (and index (not (node-list=? (index-page top) nd)))
+            (sosofo-append
+              (void "link" (list (list "rel" "index") (list "href" index)
+                                 (list "title" (if (node-list-empty? (index-page top))
+                                                   (gentext "index" nd)
+                                                   (title-text (index-page top))))))
+              (line-end))
+            (empty-sosofo)))
+      (page-scripts nd top))))
+
+;; The style sheets a page names: the one the stylesheets write, in the
+;; directory of the pages, and those of one's own behind it.
+(define (page-styles nd)
+  (sosofo-append
+    (if %html-css-file%
+        (style-link (shared-address %html-css-file% nd))
+        (empty-sosofo))
+    (let loop ((rest %html-css-more%) (out (empty-sosofo)))
+      (if (null? rest)
+          out
+          (loop (cdr rest) (sosofo-append out (style-link (shared-address (car rest) nd))))))))
+
+;; ... and the scripts: that of the search, and those of one's own.
+(define (page-scripts nd top)
+  (sosofo-append
+    (if (search? top)
+        (script-named (shared-address %html-search-script% nd))
+        (empty-sosofo))
+    (let loop ((rest %html-script-more%) (out (empty-sosofo)))
+      (if (null? rest)
+          out
+          (loop (cdr rest) (sosofo-append out (script-named (shared-address (car rest) nd))))))))
 
 (define (style-link address)
   (sosofo-append
@@ -94,7 +125,7 @@
       (empty-sosofo)
       (sosofo-append
         (void "link" (list (list "rel" how)
-                           (list "href" (address-of to))
+                           (list "href" (address-of to nd))
                            (list "title" (title-text to))))
         (line-end))))
 
@@ -110,7 +141,8 @@
         (literal (gentext "html-skip" nd)))
       (if %html-trail% (trail nd) (empty-sosofo))
       (if (search? top) (search-box nd top) (empty-sosofo))
-      (steps nd #f))))
+      (steps nd #f)
+      ($html-page-top$ nd))))
 
 ;; The pages a page stands in, from the first down to itself.
 (define (trail nd)
@@ -122,7 +154,7 @@
             (loop (node-list-rest above)
                   (sosofo-append out
                     (h "li" '()
-                      (h "a" (list (list "href" (address-of (node-list-first above))))
+                      (h "a" (list (list "href" (address-of (node-list-first above) nd)))
                         (short-line (node-list-first above))))))))
       (h "li" '()
         (h "span" '(("aria-current" "page")) (short-line nd))))))
@@ -152,9 +184,9 @@
   (let ((before (previous-page nd))
         (behind (next-page nd))
         (top (document-element nd)))
-    (if (and (node-list-empty? before) (node-list-empty? behind))
+    (if (and (node-list-empty? before) (node-list-empty? behind) (not (index-generated? top)))
         (empty-sosofo)
-        (hb "nav" (list (list "class" (if foot? "steps foot" "steps"))
+        (hb "nav" (list (list "class" (if foot? "page-steps foot" "page-steps"))
                         (list "aria-label" (gentext "html-pages" nd)))
           (step "prev" before nd foot? "\U-2190;" "html-previous")
           (if (or foot? (top-element? nd))
@@ -164,7 +196,18 @@
                 (if (node-list=? (parent nd) top)
                     (empty-sosofo)
                     (step "home" top nd #f #f "html-home"))))
-          (step "next" behind nd foot? "\U-2192;" "html-next")))))
+          (if (and (node-list-empty? behind) (index-generated? top) (not (one-page? top)))
+              (h "a" (list (list "rel" "next")
+                           (list "class" "next")
+                           (list "href" (shared-address (generated-index-address top) nd))
+                           (list "title" (if foot? #f (gentext "index" nd))))
+                (h "span" '(("class" "way"))
+                  (literal (gentext "html-next" nd))
+                  (h "span" '(("class" "arrow") ("aria-hidden" "true")) (literal " \U-2192;")))
+                (if foot?
+                    (h "span" '(("class" "to")) (literal (gentext "index" nd)))
+                    (empty-sosofo)))
+              (step "next" behind nd foot? "\U-2192;" "html-next"))))))
 
 ;; One of them: an arrow, the word, and at the foot the title of the page
 ;; it leads to. A place without a link where there is no such page, so
@@ -174,7 +217,7 @@
       (h "span" (list (list "class" how)))
       (h "a" (list (list "rel" how)
                    (list "class" how)
-                   (list "href" (address-of to))
+                   (list "href" (address-of to nd))
                    (list "title" (if titled? #f (title-text to))))
         (h "span" '(("class" "way"))
           (if (and arrow (not (equal? how "next")))
@@ -307,14 +350,23 @@
 
 ;; The document: the page of its element, with every page under it
 ;; written where it is met, and the files that lie beside the pages --
-;; the style sheet, the script of the search and what it searches.
+;; the style sheet, the script of the search and what it searches, and
+;; the pictures the document shows (html-media.dsl).
 (root
   (let ((top (node-property 'document-element (current-node) default: (empty-node-list))))
     (if (node-list-empty? top)
         (empty-sosofo)
         (in-directory %html-dir%
           (sosofo-append
-            (html-page top (process-node-list top))
+            (html-page top
+              (sosofo-append
+                (process-node-list top)
+                (if (and (index-generated? top) (one-page? top))
+                    (generated-index-section top)
+                    (empty-sosofo))))
+            (if (and (index-generated? top) (not (one-page? top)))
+                (generated-index-page top)
+                (empty-sosofo))
             (if %html-css-file%
                 (make entity
                   system-id: %html-css-file%
@@ -326,6 +378,7 @@
                     system-id: %html-search-script%
                     (make formatting-instruction data: %html-script-text%))
                   (make entity
-                    system-id: %html-search-data%
+                    system-id: (suffixed %html-search-data%)
                     (search-data top)))
-                (empty-sosofo)))))))
+                (empty-sosofo))
+            (media-copies top))))))

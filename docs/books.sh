@@ -177,7 +177,7 @@ own() {
 # in the names of its files
 pages() {
   dir="$1"; doc="$2"; suffix="${3:-}"
-  ( cd "$dir" && "$DAZZLE" -t sgml-html ${suffix:+-V "(define %book-suffix% \"$suffix\")"} \
+  ( cd "$dir" && "$DAZZLE" -t sgml-html ${suffix:+-V "(define %html-name-suffix% \"$suffix\")"} \
       -d "$OWN_HTML" "$HERE/docbook/xml.dcl" "$HERE/$doc" ) \
     || { echo "books.sh: the engine did not set $doc as HTML (has it -t sgml-html?)"; return 1; }
   for f in "index$suffix.html" "index-index$suffix.htm" dazy.css dazy-search.js "dazy-index$suffix.js"; do

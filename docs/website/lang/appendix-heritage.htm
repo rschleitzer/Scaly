@@ -21,11 +21,11 @@
 <body class="page appendix">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<a class="portal" href="../">scaly.io</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><span aria-current="page">Appendix D. On the Shoulders of Giants</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="appendix-bootstrap.htm" title="Appendix C. Bootstrap History and the Seed"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The Scaly Programming Language"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="index-index.htm" title="Index"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="appendix-bootstrap.htm" title="Appendix C. Bootstrap History and the Seed"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The Scaly Programming Language"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="index-index.htm" title="Index"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 <nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
 </header>
 <main id="text">
 <section id="appendix-heritage" class="appendix">
@@ -72,7 +72,7 @@
 <div class="varlistentry">
 <dt class="term">Block comments <code class="literal">;* … *;</code></dt>
 <dd class="listitem"><p class="para">The bracketing pair with an asterisk is PL/I's
-          <code class="literal">/* … */</code> (1964), which B and C made universal.
+          <code class="literal"><span class="nb">/*</span> … */</code> (1964), which B and C made universal.
           Scaly keeps the shape and exchanges the slash for its own comment
           sign.</p>
 </dd>
@@ -373,7 +373,7 @@
 <dt class="term">Lambdas and delegates</dt>
 <dd class="listitem"><p class="para"><span id="heritage-types-indexterm-17" class="indexterm"></span>The anonymous function is Alonzo Church's lambda
           calculus (1930s) and Lisp's <code class="literal">LAMBDA</code>; the
-          backslash as the nearest ASCII character to λ is Haskell's.
+          backslash as the nearest ASCII character to <code class="literal">λ</code> is Haskell's.
           <code class="literal">delegate</code> for the named type of a function value
           together with what it captured is C#'s.</p>
 </dd>
@@ -417,7 +417,7 @@
       a refusal when a value would outlive its region. That check is escape
       analysis — the analysis Java and Go compilers use to decide what may
       live on the stack — turned from an optimization into a rule.</p>
-<p class="para">The pattern <code class="literal">0xDD</code> that <code class="literal">SCALY_POISON</code>
+<p class="para">The pattern <code class="literal">0xDD</code> that <code class="literal">SCALY_<wbr>POISON</code>
       <span id="heritage-memory-indexterm-4" class="indexterm"></span>writes over released memory is the one Microsoft's debug heap writes
       over freed blocks.</p>
 </section>
@@ -662,7 +662,7 @@
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="appendix-bootstrap.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Appendix C. Bootstrap History and the Seed</span></a><a rel="next" class="next" href="index-index.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Index</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="appendix-bootstrap.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Appendix C. Bootstrap History and the Seed</span></a><a rel="next" class="next" href="index-index.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Index</span></a></nav>
 </footer>
 </body>
 </html>

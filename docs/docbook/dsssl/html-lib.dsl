@@ -221,11 +221,19 @@
            (and (> %html-section-page-depth% 0)
                 (<= (section-level nd) %html-section-page-depth%)
                 (not (named? (parent nd) '("set" "book" "part" "reference")))
+                (not (and %html-first-section-stays% (first-section? nd)))
                 (page? (parent nd))))
           ((member g %html-page-elements%)
            (and (named? (parent nd) '("set" "book" "part" "reference"))
                 (page? (parent nd))))
           (else #f))))
+
+;; Is this the first section of what it stands in?
+(define (first-section? nd)
+  (let loop ((nl (node-list-reverse (preced nd))))
+    (cond ((node-list-empty? nl) #t)
+          ((member (gi (node-list-first nl)) %html-section-names%) #f)
+          (else (loop (node-list-rest nl))))))
 
 ;; The element whose page a node is on.
 (define (page-of-node nd)
@@ -234,20 +242,49 @@
           ((node-list-empty? (parent n)) n)
           (else (loop (parent n))))))
 
-;; The name of a page: that of the first page is a parameter, every
-;; other has the name of its element -- and where that is the first
-;; page's, the element's own name behind it ("index-index" for an index
-;; with the ID "index").
+;; The name of a page: that of the first page is a parameter, and so is
+;; that of a book that has a directory of its own, the first page there;
+;; every other has the name of its element -- and where that is the
+;; first page's, the element's own name behind it ("index-index" for an
+;; index with the ID "index").
 (define (page-name nd)
-  (if (top-element? nd)
+  (if (or (top-element? nd) (book-dir? nd))
       %html-root-name%
       (let ((name (name-of nd)))
         (if (equal? (in-small name) (in-small %html-root-name%))
             (string-append name "-" (gi nd))
             name))))
 
+;; The file of a page: its name -- in small letters where those are
+;; asked for --, what stands before the ending of every name
+;; (%html-name-suffix%), and the ending: that of the first page where it
+;; has one of its own. (A stylesheet of one's own that names its pages
+;; otherwise defines this again: every address is made with it.)
 (define (page-file nd)
-  (string-append (page-name nd) %html-ext%))
+  (file-of (page-name nd) (or (top-element? nd) (book-dir? nd))))
+
+(define (file-of name first?)
+  (string-append (file-name name)
+                 %html-name-suffix%
+                 (if (and first? %html-root-ext%) %html-root-ext% %html-ext%)))
+
+;; A name as the name of a file or of a directory: in small letters
+;; where those are asked for (%html-small-names%).
+(define (file-name name)
+  (if %html-small-names% (in-small name) name))
+
+;; The name of a file all pages of ONE document share, as it is written
+;; (the file of the search): with %html-name-suffix% before its ending
+;; -- "dazy-index.de.js" --, so that two documents in one directory have
+;; each their own.
+(define (suffixed file)
+  (if (equal? %html-name-suffix% "")
+      file
+      (let loop ((i (- (string-length file) 1)))
+        (cond ((< i 0) (string-append file %html-name-suffix%))
+              ((equal? (string-ref file i) #\.)
+               (string-append (substring file 0 i) %html-name-suffix% (substring file i (string-length file))))
+              (else (loop (- i 1)))))))
 
 ;; A text in small letters, as far as the letters are those of the
 ;; names of files that differ only by them on some systems.
@@ -260,16 +297,72 @@
                    (else (loop (cdr rest))))))
          (string->list s))))
 
-;; The address that leads to an element, from any page: the file of its
-;; page, and behind a number sign its name where it is not the page's
-;; own element. All pages lie in one directory, so an address is the
-;; same wherever it is said, on a disk and under any path of a server.
-(define (address-of to)
+;; ------------------------------------------------------------ directories
+
+;; Is this a book that has a directory of its own: a book of a set, where
+;; the books of a set have (%html-book-dirs%) and the set is not one page?
+(define (book-dir? nd)
+  (and %html-book-dirs%
+       (equal? (gi nd) "book")
+       (equal? (gi (parent nd)) "set")
+       (page? nd)))
+
+;; The directory the page of a node lies in, under the directory of the
+;; pages: the name of its book where that has one, "" for the directory
+;; of the pages itself. (Only a set has more than one.)
+(define (dir-of nd)
+  (if (and %html-book-dirs% (gi nd) (equal? (gi (document-element nd)) "set"))
+      (let loop ((n nd))
+        (cond ((or (node-list-empty? n) (not (gi n))) "")
+              ((book-dir? n) (file-name (name-of n)))
+              (else (loop (parent n)))))
+      ""))
+
+;; The way from one directory of the pages to another, as the beginning
+;; of an address: "", "tides/", "../", "../tides/".
+(define (way from to)
+  (cond ((equal? from to) "")
+        ((equal? from "") (string-append to "/"))
+        ((equal? to "") "../")
+        (else (string-append "../" to "/"))))
+
+;; The way from the page of a node up to the directory of the pages,
+;; where the files lie that all pages share.
+(define (way-up #!optional (nd (current-node)))
+  (way (dir-of nd) ""))
+
+;; Is this an address of its own -- one with a scheme ("https://..."),
+;; one from the top of a host ("/fig/a.png"), a fragment --, which is
+;; said as it is wherever a page lies?
+(define (own-address? address)
+  (or (starts-with? address "/")
+      (starts-with? address "#")
+      (let loop ((i 0))
+        (cond ((= i (string-length address)) #f)
+              ((equal? (string-ref address i) #\:) #t)
+              ((equal? (string-ref address i) #\/) #f)
+              (else (loop (+ i 1)))))))
+
+;; The address of a file that lies in the directory of the pages -- the
+;; style sheet, a script, a picture --, from the page of a node.
+(define (shared-address address #!optional (nd (current-node)))
+  (if (own-address? address)
+      address
+      (string-append (way-up nd) address)))
+
+;; The address that leads to an element, from the page that is written
+;; (`from`: a node on it, the current one where none is given): the file
+;; of its page -- with the way to its directory where that is another --,
+;; and behind a number sign its name where it is not the page's own
+;; element. Every address is relative, so it is the same on a disk and
+;; under any path of a server.
+(define (address-of to #!optional (from (current-node)))
   (let* ((shown (named-node (shown-node to)))
-         (page (page-of-node shown)))
+         (page (page-of-node shown))
+         (file (string-append (way (dir-of from) (dir-of page)) (page-file page))))
     (if (node-list=? page shown)
-        (page-file page)
-        (string-append (page-file page) "#" (name-of shown)))))
+        file
+        (string-append file "#" (name-of shown)))))
 
 ;; The element a link to a node leads to: the node, or -- where the node
 ;; is nothing on any page -- the nearest element around it that is

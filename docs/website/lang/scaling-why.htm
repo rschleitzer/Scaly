@@ -21,11 +21,11 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<a class="portal" href="../">scaly.io</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><a href="scaling.htm">Part II. Scaling</a></li><li><span aria-current="page">Chapter 3. Why Scaly Can Scale</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="scaling.htm" title="Part II. Scaling"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="scaling.htm" title="Part II. Scaling"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="scaling-loops.htm" title="Chapter 4. Loops on All Cores"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="scaling.htm" title="Part II. Scaling"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="scaling.htm" title="Part II. Scaling"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="scaling-loops.htm" title="Chapter 4. Loops on All Cores"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 <nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
 </header>
 <main id="text">
 <section id="scaling-why" class="chapter">
@@ -104,7 +104,7 @@ task-plan: squares.scaly:6:1: parallel
 task-plan: squares.scaly:10:1: parallel
 $ SCALY_WORKERS=1 scaly run squares.scaly
 sum of squares below 1000: 332833500</pre>
-<p class="para"><code class="option">--task-plan</code> <span id="scaling-why-functions-indexterm-3" class="indexterm"></span>shows the compiler's decision for each
+<p class="para"><code class="option"><span class="nb">--t</span>ask<span class="nb">-p</span>lan</code> <span id="scaling-why-functions-indexterm-3" class="indexterm"></span>shows the compiler's decision for each
       <code class="code">for</code> of the file: both loops run in parallel. The first
       writes to <code class="code">squares</code>, which the loop did not make — but each
       round only to the slot its own <code class="code">i</code> names, so no two rounds
@@ -149,7 +149,7 @@ round 1
 round 2</pre>
 <p class="para">None of this is an error. A loop the compiler cannot prove
       independent runs one round after the other, as written, and the program
-      means the same either way; <code class="option">--task-plan</code> is the only
+      means the same either way; <code class="option"><span class="nb">--t</span>ask<span class="nb">-p</span>lan</code> is the only
       place where the difference shows.</p>
 </section>
 <section id="scaling-why-regions" class="section">
@@ -174,10 +174,10 @@ round 2</pre>
 <h2 class="title"><span class="label">3.5. </span>The Same Program on One Core</h2>
 <p class="para"><span id="scaling-why-same-indexterm-1" class="indexterm"></span>Because a loop runs in parallel only where its rounds cannot see
       each other, a program prints the same whether it runs on one core or
-      on all of them. The environment variable <code class="envar">SCALY_WORKERS</code>
+      on all of them. The environment variable <code class="envar">SCALY_<wbr>WORKERS</code>
       <span id="scaling-why-same-indexterm-2" class="indexterm"></span>caps how many cores a program uses; with
-      <kbd class="userinput">SCALY_WORKERS=1</kbd> it runs every loop on one, as
-      the last command of <code class="filename">squares.scaly</code> did — which is
+      <kbd class="userinput">SCALY_<wbr>WORKERS=1</kbd> it runs every loop on one, as
+      the last command of <code class="filename">squares<wbr>.scaly</code> did — which is
       also how you measure what the other cores bring.</p>
 <p class="para">Every program of this part is checked that way: what it prints
       with every core and with one is the output printed beside it.</p>
@@ -185,7 +185,7 @@ round 2</pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="scaling.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part II. Scaling</span></a><a rel="next" class="next" href="scaling-loops.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 4. Loops on All Cores</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="scaling.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part II. Scaling</span></a><a rel="next" class="next" href="scaling-loops.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 4. Loops on All Cores</span></a></nav>
 </footer>
 </body>
 </html>

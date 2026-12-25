@@ -21,11 +21,11 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<a class="portal" href="../">scaly.io</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><a href="scaling.htm">Part II. Scaling</a></li><li><span aria-current="page">Chapter 6. Lanes</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="scaling-forks.htm" title="Chapter 5. Recursion That Forks"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="scaling.htm" title="Part II. Scaling"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="scaling-connections.htm" title="Chapter 7. Many Connections"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="scaling-forks.htm" title="Chapter 5. Recursion That Forks"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="scaling.htm" title="Part II. Scaling"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="scaling-connections.htm" title="Chapter 7. Many Connections"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 <nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
 </header>
 <main id="text">
 <section id="scaling-lanes" class="chapter">
@@ -116,7 +116,7 @@ sum 10, largest 4</pre>
 </section>
 <section id="scaling-lanes-memory" class="section">
 <h2 class="title"><span class="label">6.3. </span>Lanes from Memory</h2>
-<p class="para"><code class="code">f64x4.load(xs, i)</code> <span id="scaling-lanes-memory-indexterm-1" class="indexterm"></span><span id="scaling-lanes-memory-indexterm-2" class="indexterm"></span><span id="scaling-lanes-memory-indexterm-3" class="indexterm"></span>reads the elements
+<p class="para"><code class="code">f64x4<wbr>.load(xs, i)</code> <span id="scaling-lanes-memory-indexterm-1" class="indexterm"></span><span id="scaling-lanes-memory-indexterm-2" class="indexterm"></span><span id="scaling-lanes-memory-indexterm-3" class="indexterm"></span>reads the elements
       <code class="code">xs[i]</code> to <code class="code">xs[i + 3]</code> of a
       <code class="code">Slice</code>, <code class="code">Vector</code> or <code class="code">Array</code> as one
       vector, and <code class="code">v.store(ys, i)</code> writes them. Each checks once
@@ -266,7 +266,7 @@ mandelbrot 2000: 1588053 points inside</pre>
       same plain <code class="code">for</code> as before, and it still runs on every
       core: a vector is a value like a number, and <code class="code">count8</code> is a
       function like <code class="code">row_count</code> was. Built with
-      <kbd class="userinput">scaly build --release</kbd> and <code class="code">n</code> at
+      <kbd class="userinput">scaly build <span class="nb">--r</span>elease</kbd> and <code class="code">n</code> at
       8000, the scalar program took 4.1 seconds on one core and 0.54 on
       all ten; this one takes 0.76 on one core and 0.11 on all ten — the
       lanes bring five times, the cores another seven, together
@@ -310,8 +310,8 @@ task-plan: double.scaly:7:1: blocked: SIMD store</pre>
       program is compiled for, and without being told, the compiler
       compiles for a generic one of the target's family: on x86-64 that
       means no AVX, even where the machine has it.
-      <kbd class="userinput">scaly build --release -mcpu=native</kbd> compiles
-      for the machine at hand (or <code class="option">-mcpu=</code> with a
+      <kbd class="userinput">scaly build <span class="nb">--r</span>elease <span class="nb">-m</span>cpu=native</kbd> compiles
+      for the machine at hand (or <code class="option"><span class="nb">-m</span>cpu=</code> with a
       processor's name, for another one). On the laptop of these
       measurements it changed nothing: its vector registers are as wide as
       the generic ones.</p>
@@ -319,7 +319,7 @@ task-plan: double.scaly:7:1: blocked: SIMD store</pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="scaling-forks.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 5. Recursion That Forks</span></a><a rel="next" class="next" href="scaling-connections.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 7. Many Connections</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="scaling-forks.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 5. Recursion That Forks</span></a><a rel="next" class="next" href="scaling-connections.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 7. Many Connections</span></a></nav>
 </footer>
 </body>
 </html>

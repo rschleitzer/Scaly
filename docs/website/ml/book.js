@@ -137,8 +137,14 @@
     const code = pre.querySelector('code') || pre;
     // a listing begun on the line after its tag keeps no empty first line
     const text = code.textContent.replace(/^[\r\n]+/, '').replace(/\s+$/, '');
-    code.textContent = text;
-    if (listing && looks_like_scaly(text)) highlight(code);
+    // A listing that says its language is coloured by the stylesheets
+    // (spans in it), and one may hold marks of the document: such a listing
+    // is left as it was written -- no listing is coloured twice. Any other
+    // is its text, and coloured here where it reads as Scaly.
+    if (code.children.length === 0) {
+      code.textContent = text;
+      if (listing && looks_like_scaly(text)) highlight(code);
+    }
     const tools = document.createElement('div');
     tools.className = 'tools';
     const copy = tool(say.copy, async () => {
@@ -264,7 +270,7 @@
     if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')) return;
     const way = e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : null;
-    const link = way && document.querySelector('.page-top .steps a.' + way);
+    const link = way && document.querySelector('.page-top .page-steps a.' + way);
     if (link) location.href = link.href;
   });
 })();

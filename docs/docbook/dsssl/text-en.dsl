@@ -104,5 +104,6 @@
     ("html-search-titles" "In titles")
     ("html-search-none" "Nothing found")
     ("html-search-more" "more in the index")
+    ("html-search-more-book" "more in this book")
     ("html-search-results" "results")
     ("xref-missing" "???")))

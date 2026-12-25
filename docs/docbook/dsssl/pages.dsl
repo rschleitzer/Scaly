@@ -275,7 +275,10 @@
       (make display-group
         space-before: (* 2 %block-sep%)
         space-after: %block-sep%
-        break-before: (if (and %refentry-new-page% (equal? (gi nd) "refentry")) 'page #f)
+        break-before: (if (or (and %refentry-new-page% (equal? (gi nd) "refentry"))
+                              (and %index-new-page% (named? nd '("index" "setindex"))))
+                          'page
+                          #f)
         keep: (if (and %refentry-keep% (equal? (gi nd) "refentry")) 'page #f)
         content)))
 

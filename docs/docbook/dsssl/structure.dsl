@@ -311,6 +311,25 @@
           ((member (gi nd) '("table" "informaltable")) #f)
           (else (loop (parent nd))))))
 
+;; ------------------------------------------------------------------ names
+
+;; The characters of a name a line may end behind, and those it may end
+;; before (%name-wrap%, %name-wrap-after%, %name-wrap-before%): "" where
+;; a name is a word like another.
+(define (name-after)
+  (if (and %name-wrap% (string? %name-wrap-after%)) %name-wrap-after% ""))
+
+(define (name-before)
+  (if (and %name-wrap% (string? %name-wrap-before%)) %name-wrap-before% ""))
+
+;; The elements that are ONE thing to a reader with the blanks in them,
+;; and stay in one line (%name-keep-blanks%): an option with its
+;; argument, a command with what it is given.
+(define %bound-names% '("option" "command"))
+
+(define (name-bound? #!optional (nd (current-node)))
+  (if (and %name-keep-blanks% (member (gi nd) %bound-names%)) #t #f))
+
 ;; ---------------------------------------------------------------- pictures
 
 ;; The file an imagedata names, with the default extension where its name

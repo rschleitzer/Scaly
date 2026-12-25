@@ -21,11 +21,11 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<a class="portal" href="../">scaly.io</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><a href="scaling.htm">Part II. Scaling</a></li><li><span aria-current="page">Chapter 4. Loops on All Cores</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="scaling-why.htm" title="Chapter 3. Why Scaly Can Scale"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="scaling.htm" title="Part II. Scaling"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="scaling-forks.htm" title="Chapter 5. Recursion That Forks"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="scaling-why.htm" title="Chapter 3. Why Scaly Can Scale"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="scaling.htm" title="Part II. Scaling"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="scaling-forks.htm" title="Chapter 5. Recursion That Forks"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 <nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
 </header>
 <main id="text">
 <section id="scaling-loops" class="chapter">
@@ -104,9 +104,9 @@ mandelbrot 2000: 1588053 points inside</pre>
       compiler knows how to split as well. The <code class="code">while</code> loops
       inside <code class="code">row_count</code> run as written: only a <code class="code">for</code>
       is ever handed to the cores.</p>
-<p class="para">Built with <kbd class="userinput">scaly build --release</kbd> and
+<p class="para">Built with <kbd class="userinput">scaly build <span class="nb">--r</span>elease</kbd> and
       <code class="code">n</code> at 8000, the program took 4.1 seconds with
-      <kbd class="userinput">SCALY_WORKERS=1</kbd> and 0.54 seconds without, on
+      <kbd class="userinput">SCALY_<wbr>WORKERS=1</kbd> and 0.54 seconds without, on
       a laptop with eight performance cores and two efficiency cores:
       7.5 times as fast, from the same source.</p>
 </section>
@@ -144,7 +144,7 @@ mandelbrot 2000: 1588053 points inside</pre>
 </li>
 </ul>
 </div>
-<p class="para">The first loop of <code class="filename">mandelbrot.scaly</code> does the
+<p class="para">The first loop of <code class="filename">mandelbrot<wbr>.scaly</code> does the
       first, second and fourth of them, the second loop the fifth.</p>
 </section>
 <section id="scaling-loops-order" class="section">
@@ -205,7 +205,7 @@ task-plan: order.scaly:13:1: blocked: writes loop-external first</pre>
       <code class="code">for</code>.</p>
 <p class="para">A loop that keeps its order is not an error and gets no warning:
       it was written to run in order, and it does. When a loop should run
-      on all cores, <code class="option">--task-plan</code> names what stands in the
+      on all cores, <code class="option"><span class="nb">--t</span>ask<span class="nb">-p</span>lan</code> names what stands in the
       way, and the fix is usually to give each round its own slot: the
       cubes into a <code class="code">Vector</code> of six with <code class="code">put</code>, as the
       counts of the rows above.</p>
@@ -328,13 +328,13 @@ task-plan: captions.scaly:6:1: parallel</pre>
 <p class="para">That is why the squares of the previous chapter and the cubes
       above print instantly either way, and why the rows of the Mandelbrot
       set run on every core. The pool has as many workers as the machine
-      has cores, or as many as <code class="envar">SCALY_WORKERS</code> says; with one,
+      has cores, or as many as <code class="envar">SCALY_<wbr>WORKERS</code> says; with one,
       every loop runs in order, and the program prints the same.</p>
 </section>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="scaling-why.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 3. Why Scaly Can Scale</span></a><a rel="next" class="next" href="scaling-forks.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 5. Recursion That Forks</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="scaling-why.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 3. Why Scaly Can Scale</span></a><a rel="next" class="next" href="scaling-forks.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 5. Recursion That Forks</span></a></nav>
 </footer>
 </body>
 </html>

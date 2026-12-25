@@ -21,11 +21,11 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<a class="portal" href="../">scaly.io</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><a href="first-steps.htm">Part I. First Steps</a></li><li><span aria-current="page">Chapter 2. Tutorial</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="introduction.htm" title="Chapter 1. Introduction"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="first-steps.htm" title="Part I. First Steps"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="scaling.htm" title="Part II. Scaling"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="introduction.htm" title="Chapter 1. Introduction"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="first-steps.htm" title="Part I. First Steps"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="scaling.htm" title="Part II. Scaling"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 <nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
 </header>
 <main id="text">
 <section id="tutorial" class="chapter">
@@ -78,10 +78,10 @@
 <section id="tut-getting-started" class="section">
 <h2 class="title"><span class="label">2.1. </span>Getting Started</h2>
 <p class="para"><span id="tut-getting-started-indexterm-1" class="indexterm"></span>To try Scaly before installing anything, a browser is enough. The
-      tour at <a href="https://scaly.io/play/tour.html"><code class="uri">scaly.io/play/tour.html</code></a>
+      tour at <a href="https://scaly.io/play/tour.html"><code class="uri">scaly<wbr>.io/<wbr>play/<wbr>tour.html</code></a>
       runs the programs of <a class="xref" href="tutorial.htm#tut-tour">Section 2.4</a> step by step, and you
       can change them; the REPL at
-      <a href="https://scaly.io/play/"><code class="uri">scaly.io/play</code></a> is the
+      <a href="https://scaly.io/play/"><code class="uri">scaly<wbr>.io<span class="nb">/p</span>lay</code></a> is the
       interactive session of <a class="xref" href="tutorial.htm#tut-repl">Section 2.1.3</a>. The compiler runs in
       the browser tab itself: nothing is sent anywhere.</p>
 <section id="tut-install" class="section">
@@ -94,7 +94,7 @@
         that downloads something with a warning, <span class="quote">“Possible Malware,
         Paste Blocked”</span> — this one too. Choose <span class="guibutton">Paste
         Anyway</span>; the script it runs can be read first at
-        <a href="https://scaly.io/install.sh"><code class="uri">scaly.io/install.sh</code></a>.</p>
+        <a href="https://scaly.io/install.sh"><code class="uri">scaly<wbr>.io/<wbr>install.sh</code></a>.</p>
 <p class="para"><span id="tut-install-indexterm-2" class="indexterm"></span>On Windows, in PowerShell (<a class="xref" href="tutorial.htm#tut-windows">Section 2.3</a> goes
         through the installation there step by step, and through working with
         VS Code and Visual Studio):</p>
@@ -105,7 +105,7 @@
         tool you will use most, <b class="command">scalyc</b>, the compiler by
         itself, and <b class="command">scalyls</b>, the language server your
         editor talks to. Everything else it installed lives in
-        <code class="filename">~/.scaly</code>. <a class="xref" href="tools.htm#tools-install">Section A.1</a> has
+        <code class="filename">~<span class="nb">/.</span>scaly</code>. <a class="xref" href="tools.htm#tools-install">Section A.1</a> has
         the details: which systems get Scaly ready to run, what the others
         need, how to ask for a particular version, and how to remove it
         again.</p>
@@ -114,7 +114,7 @@
 <h3 class="title"><span class="label">2.1.2. </span>Hello, World!</h3>
 <p class="para"><span id="tut-hello-indexterm-1" class="indexterm"></span><span id="tut-hello-indexterm-2" class="indexterm"></span>A Scaly program is just a file of statements — there is no
         <code class="code">main</code> function to declare and nothing to import. Put this
-        single line in a file called <code class="filename">hello.scaly</code>:</p>
+        single line in a file called <code class="filename">hello<wbr>.scaly</code>:</p>
 <pre class="programlisting">
 <code>print "Hello, World!"</code></pre>
 <p class="para">Run it:</p>
@@ -129,13 +129,13 @@ Hello, World!</pre>
 <pre class="programlisting">
 <code>scaly build hello.scaly -o hello
 ./hello</code></pre>
-<p class="para">Add <code class="option">--release</code> <span id="tut-hello-indexterm-5" class="indexterm"></span>for the optimised build: the whole
+<p class="para">Add <code class="option"><span class="nb">--r</span>elease</code> <span id="tut-hello-indexterm-5" class="indexterm"></span>for the optimised build: the whole
         program — your code, the standard library and every package it uses —
         is optimised as one piece.</p>
 <p class="para"><kbd class="userinput">scaly new hello</kbd> <span id="tut-hello-indexterm-6" class="indexterm"></span><span id="tut-hello-indexterm-7" class="indexterm"></span><span id="tut-hello-indexterm-8" class="indexterm"></span>writes such a start for
         you: a directory <code class="filename">hello</code> with
-        <code class="filename">hello.scaly</code> in it — a function, a test for it
-        (<kbd class="userinput">scaly test hello.scaly</kbd> runs every function
+        <code class="filename">hello<wbr>.scaly</code> in it — a function, a test for it
+        (<kbd class="userinput">scaly test hello<wbr>.scaly</kbd> runs every function
         whose name begins with <code class="literal">test</code>) and the line that
         prints.</p>
 <p class="para">That is the whole edit-compile-run loop. Everything that follows is
@@ -177,12 +177,12 @@ scaly&#62; :quit</pre>
 <p class="para">If you do not have VS Code yet, download it from
       <code class="literal">code.visualstudio.com</code>
       (installers for macOS and Linux; on Ubuntu,
-      <kbd class="userinput">sudo snap install code --classic</kbd> also works).</p>
+      <kbd class="userinput">sudo snap install code <span class="nb">--c</span>lassic</kbd> also works).</p>
 <section id="tut-vscode-extension" class="section">
 <h3 class="title"><span class="label">2.2.1. </span>Installing the Scaly Extension</h3>
 <p class="para"><span id="tut-vscode-extension-indexterm-1" class="indexterm"></span>The Scaly extension is distributed as a <code class="filename">.vsix</code>
         package on scaly.io. Download
-        <a href="https://scaly.io/downloads/scaly-vscode.vsix"><code class="uri">scaly.io/downloads/scaly-vscode.vsix</code></a>,
+        <a href="https://scaly.io/downloads/scaly-vscode.vsix"><code class="uri">scaly<wbr>.io/<wbr>downloads/<wbr>scaly-<wbr>vscode.vsix</code></a>,
         then install it from within VS Code: open the
         <span class="guilabel">Extensions</span> view, click the
         <span class="guibutton">···</span> menu in its title bar, choose
@@ -194,11 +194,11 @@ scaly&#62; :quit</pre>
         you installed the toolchain, restart it (not just the window) so its
         process picks up the updated <code class="envar">PATH</code>. <span id="tut-vscode-extension-indexterm-2" class="indexterm"></span><span id="tut-vscode-extension-indexterm-3" class="indexterm"></span>Should the server
         binary live somewhere unusual, point the
-        <code class="code">scaly.server.path</code> setting at it.</p>
+        <code class="code">scaly<wbr>.server.path</code> setting at it.</p>
 </section>
 <section id="tut-vscode-lsp" class="section">
 <h3 class="title"><span class="label">2.2.2. </span>What the Language Server Gives You</h3>
-<p class="para">Open any folder, create a file <code class="filename">double.scaly</code>,
+<p class="para">Open any folder, create a file <code class="filename">double<wbr>.scaly</code>,
         and type a small program:</p>
 <pre class="programlisting">
 <code>function double(n: int) returns int
@@ -264,15 +264,15 @@ if d = 42
 <code>mkdir -p .github
 curl -fsSL https://scaly.io/AGENTS.md -o .github/copilot-instructions.md</code></pre>
 <p class="para"><span id="tut-vscode-ai-indexterm-2" class="indexterm"></span>GitHub Copilot reads
-        <code class="filename">.github/copilot-instructions.md</code> with every chat
+        <code class="filename">.github/<wbr>copilot-<wbr>instructions.md</code> with every chat
         request in this folder. Other assistants read the same text under the
         name <code class="filename">AGENTS.md</code> at the folder's root.</p>
 <p class="para">Open the <span class="guimenu">Chat</span> view, set its mode to
         <span class="guilabel">Agent</span>, and say what you want — say, <span class="quote">“Write
         a Scaly program that counts the words of the files named on its
         command line, with a test for the counting function.”</span> In agent
-        mode Copilot writes the files, runs <b class="command">scaly run</b> and
-        <b class="command">scaly test</b> in the terminal, and reads the errors
+        mode Copilot writes the files, runs <b class="command">scal<span class="nb">y r</span>un</b> and
+        <b class="command">scal<span class="nb">y t</span>est</b> in the terminal, and reads the errors
         the language server reports in the <span class="guilabel">Problems</span>
         panel. Scaly's messages name the line and usually the fix, and
         Copilot corrects itself from them. Let it run the program and the
@@ -294,7 +294,7 @@ curl -fsSL https://scaly.io/AGENTS.md -o .github/copilot-instructions.md</code><
 </div>
 <div class="varlistentry">
 <dt class="term"><span class="guimenuitem">scaly: build</span></dt>
-<dd class="listitem"><p class="para"><kbd class="userinput">scaly build -g</kbd>: the program,
+<dd class="listitem"><p class="para"><kbd class="userinput">scaly build <span class="nb">-g</span></kbd>: the program,
             with debug information, beside the file.
             <kbd class="keycap">⇧</kbd><kbd class="keycap">⌘</kbd><kbd class="keycap">B</kbd>
             (<kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">Shift</kbd>+<kbd class="keycap">B</kbd>)
@@ -313,22 +313,22 @@ curl -fsSL https://scaly.io/AGENTS.md -o .github/copilot-instructions.md</code><
         a click away from its line. To change a task — another output, an
         argument —, choose <span class="guimenu">Terminal</span> &#62;
         <span class="guimenuitem">Configure Tasks…</span> and pick it: VS Code
-        writes it into <code class="filename">.vscode/tasks.json</code>, where it can
+        writes it into <code class="filename">.vscode/<wbr>tasks.json</code>, where it can
         be edited.</p>
 </section>
 <section id="tut-vscode-launch" class="section">
 <h3 class="title"><span class="label">2.2.5. </span>Starting the Debugger</h3>
 <p class="para"><span id="tut-vscode-launch-indexterm-1" class="indexterm"></span>Debugging needs nothing more. The extension drives
-        <b class="command">lldb-dap</b>, the debugger that comes with Apple's
+        <b class="command">lldb<span class="nb">-d</span>ap</b>, the debugger that comes with Apple's
         Command Line Tools (the installer fetches them where they are
         missing), with Xcode, and with LLVM — on Ubuntu,
-        <kbd class="userinput">sudo apt install lldb-21</kbd>. Open a
+        <kbd class="userinput">sudo apt install lldb<span class="nb">-2</span>1</kbd>. Open a
         <code class="filename">.scaly</code> file and press <kbd class="keycap">F5</kbd>: the
         extension builds it with debug information and starts it under the
-        debugger. <span id="tut-vscode-launch-indexterm-2" class="indexterm"></span>Should <b class="command">lldb-dap</b> live somewhere unusual,
-        point the <code class="code">scaly.debugAdapter.path</code> setting at it.</p>
+        debugger. <span id="tut-vscode-launch-indexterm-2" class="indexterm"></span>Should <b class="command">lldb<span class="nb">-d</span>ap</b> live somewhere unusual,
+        point the <code class="code">scaly<wbr>.debugAdapter.path</code> setting at it.</p>
 <p class="para"><span id="tut-vscode-launch-indexterm-3" class="indexterm"></span>For a configuration of your own — arguments, an environment,
-        another program — you write a <code class="filename">.vscode/launch.json</code>,
+        another program — you write a <code class="filename">.vscode/<wbr>launch.json</code>,
         and that needs a folder open (<span class="guimenu">File</span> &#62;
         <span class="guimenuitem">Open Folder…</span>), not just a file. Open the
         <span class="guilabel">Run and Debug</span> view: the icon with the play
@@ -408,7 +408,7 @@ else
 </ul>
 </div>
 <p class="para">Breakpoints, stepping, and variable inspection <span id="tut-vscode-debug-indexterm-1" class="indexterm"></span><span id="tut-vscode-debug-indexterm-2" class="indexterm"></span>all rely on the
-        <code class="option">-g</code> debug information; without it the program still runs,
+        <code class="option"><span class="nb">-g</span></code> debug information; without it the program still runs,
         but the debugger has no source lines to stop on.</p>
 </section>
 <section id="tut-vscode-callstack" class="section">
@@ -417,7 +417,7 @@ else
         <kbd class="keycap">F10</kbd> (<span class="guimenuitem">Step Over</span>) runs a call as
         a single step; <kbd class="keycap">F11</kbd> (<span class="guimenuitem">Step Into</span>)
         descends into the called function so you can watch it run. Put this
-        program in <code class="filename">rectangle.scaly</code> in your workspace
+        program in <code class="filename">rectangle<wbr>.scaly</code> in your workspace
         folder — it factors the area calculation out into a function:</p>
 <pre class="programlisting">
 <code>function area(w: int, h: int) returns int
@@ -457,7 +457,7 @@ else
 </section>
 <section id="tut-vscode-args" class="section">
 <h3 class="title"><span class="label">2.2.9. </span>Arguments and the Environment</h3>
-<p class="para">Put this program in <code class="filename">greet.scaly</code> in your
+<p class="para">Put this program in <code class="filename">greet<wbr>.scaly</code> in your
         workspace folder. It greets everyone named on its command line, with
         the greeting the environment variable <code class="envar">GREETING</code> holds,
         and <span class="quote">“Hello”</span> where there is none:</p>
@@ -469,21 +469,21 @@ for name in os.arguments()
     print "`greeting`, `name`!"</code></pre>
 <p class="para"><code class="code">os.arguments()</code> <span id="tut-vscode-args-indexterm-1" class="indexterm"></span><span id="tut-vscode-args-indexterm-2" class="indexterm"></span><span id="tut-vscode-args-indexterm-3" class="indexterm"></span>answers the arguments the program
         was started with, its own name left out;
-        <code class="code">os.environment_variable</code> reads a variable of the
+        <code class="code">os.environment_<wbr>variable</code> reads a variable of the
         environment, and is empty where it is not set. In a terminal:</p>
 <pre class="screen">
 $ GREETING=Hi scaly run greet.scaly Ada Grace
 Hi, Ada!
 Hi, Grace!</pre>
 <p class="para"><span id="tut-vscode-args-indexterm-4" class="indexterm"></span><span id="tut-vscode-args-indexterm-5" class="indexterm"></span>Under the debugger, the arguments and the environment come from
-        <code class="filename">.vscode/launch.json</code> (<a class="xref" href="tutorial.htm#tut-vscode-launch">Section 2.2.5</a> says how to create one). A
+        <code class="filename">.vscode/<wbr>launch.json</code> (<a class="xref" href="tutorial.htm#tut-vscode-launch">Section 2.2.5</a> says how to create one). A
         <code class="filename">launch.json</code> may hold several configurations; the
         drop-down at the top of the <span class="guilabel">Run and Debug</span> view
         chooses the one <kbd class="keycap">F5</kbd> starts. Here the first builds
-        <code class="filename">greet.scaly</code> and runs it with two arguments, a
+        <code class="filename">greet<wbr>.scaly</code> and runs it with two arguments, a
         variable in its environment and the workspace folder as its working
         directory; the second debugs a program that is already built — with
-        <kbd class="userinput">scaly build -g</kbd>, or there are no line tables for
+        <kbd class="userinput">scaly build <span class="nb">-g</span></kbd>, or there are no line tables for
         a breakpoint to bind to:</p>
 <pre class="programlisting">
 <code>{
@@ -579,7 +579,7 @@ Hi, Grace!</pre>
               Scaly.</p>
 </li>
 <li class="listitem"><p class="para">Download the Scaly extension,
-              <a href="https://scaly.io/downloads/scaly-vscode.vsix"><code class="uri">scaly.io/downloads/scaly-vscode.vsix</code></a>.</p>
+              <a href="https://scaly.io/downloads/scaly-vscode.vsix"><code class="uri">scaly<wbr>.io/<wbr>downloads/<wbr>scaly-<wbr>vscode.vsix</code></a>.</p>
 </li>
 <li class="listitem"><p class="para">Start VS Code and open the <span class="guilabel">Extensions</span>
               view: the icon with the four squares in the Activity Bar on the
@@ -587,14 +587,14 @@ Hi, Grace!</pre>
               <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">Shift</kbd>+<kbd class="keycap">X</kbd>.
               Click the <span class="guibutton">···</span> menu in the view's title
               bar, choose <span class="guimenuitem">Install from VSIX…</span>, and
-              pick <code class="filename">scaly-vscode.vsix</code> from your
+              pick <code class="filename">scaly-<wbr>vscode.vsix</code> from your
               <code class="filename">Downloads</code> folder.</p>
 </li>
-<li class="listitem"><p class="para">In the same view, type <kbd class="userinput">C/C++</kbd> into the
+<li class="listitem"><p class="para">In the same view, type <kbd class="userinput">C<span class="nb">/C</span>++</kbd> into the
               search box at the top. Choose the extension named
               <span class="guilabel">C/C++</span> whose publisher is
               <span class="guilabel">Microsoft</span> (its identifier is
-              <code class="literal">ms-vscode.cpptools</code>) and click
+              <code class="literal">ms<span class="nb">-v</span>scode<wbr>.cpptools</code>) and click
               <span class="guibutton">Install</span>; it brings the debugger. If you
               skip this step, the first
               <kbd class="keycap">F5</kbd> asks for it with a button
@@ -604,8 +604,8 @@ Hi, Grace!</pre>
 </div>
 <p class="para"><span id="tut-windows-vscode-extension-indexterm-4" class="indexterm"></span><span id="tut-windows-vscode-extension-indexterm-5" class="indexterm"></span><span id="tut-windows-vscode-extension-indexterm-6" class="indexterm"></span>The Scaly extension launches <b class="command">scalyls</b> and
           <b class="command">scaly</b> from your <code class="envar">PATH</code>; should they
-          live somewhere unusual, point the <code class="code">scaly.server.path</code> and
-          <code class="code">scaly.tool.path</code> settings at them.</p>
+          live somewhere unusual, point the <code class="code">scaly<wbr>.server.path</code> and
+          <code class="code">scaly<wbr>.tool.path</code> settings at them.</p>
 </section>
 <section id="tut-windows-vscode-lsp" class="section">
 <h4 class="title"><span class="label">2.3.1.2. </span>Checking the Language Server</h4>
@@ -615,7 +615,7 @@ Hi, Grace!</pre>
               <span class="guimenu">File</span> &#62; <span class="guimenuitem">Open
               Folder…</span>, go to <code class="filename">Documents</code>,
               click <span class="guibutton">New folder</span>, name it
-              <kbd class="userinput">scaly-tutorial</kbd>, double-click it so that
+              <kbd class="userinput">scaly-<wbr>tutorial</kbd>, double-click it so that
               the dialog shows its (still empty) inside, and click
               <span class="guibutton">Select Folder</span>.</p>
 </li>
@@ -630,7 +630,7 @@ Hi, Grace!</pre>
 <li class="listitem"><p class="para">Choose <span class="guimenu">File</span> &#62;
               <span class="guimenuitem">New File…</span>, save it right away
               (<kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">S</kbd>) as
-              <code class="filename">double.scaly</code> in that folder, and type:</p>
+              <code class="filename">double<wbr>.scaly</code> in that folder, and type:</p>
 <pre class="programlisting">
 <code>function double(n: int) returns int
     n * 2
@@ -674,7 +674,7 @@ irm https://scaly.io/AGENTS.md -OutFile .github\copilot-instructions.md</code></
 </section>
 <section id="tut-windows-vscode-tasks" class="section">
 <h4 class="title"><span class="label">2.3.1.3. </span>Run, Build and Test</h4>
-<p class="para"><span id="tut-windows-vscode-tasks-indexterm-1" class="indexterm"></span>With <code class="filename">double.scaly</code> in the editor, choose
+<p class="para"><span id="tut-windows-vscode-tasks-indexterm-1" class="indexterm"></span>With <code class="filename">double<wbr>.scaly</code> in the editor, choose
           <span class="guimenu">Terminal</span> &#62; <span class="guimenuitem">Run Task…</span>,
           then <span class="guilabel">scaly</span>. Three tasks are offered:</p>
 <div class="variablelist">
@@ -688,7 +688,7 @@ irm https://scaly.io/AGENTS.md -OutFile .github\copilot-instructions.md</code></
 </div>
 <div class="varlistentry">
 <dt class="term"><span class="guimenuitem">scaly: build</span></dt>
-<dd class="listitem"><p class="para"><kbd class="userinput">scaly build -g</kbd>: writes
+<dd class="listitem"><p class="para"><kbd class="userinput">scaly build <span class="nb">-g</span></kbd>: writes
               <code class="filename">double.exe</code>, the program, and
               <code class="filename">double.pdb</code>, its debug information,
               beside the file.
@@ -721,7 +721,7 @@ irm https://scaly.io/AGENTS.md -OutFile .github\copilot-instructions.md</code></
 <div class="orderedlist">
 <ol type="1">
 <li class="listitem"><p class="para">Create <code class="filename">area.scaly</code> in the folder, as
-              <code class="filename">double.scaly</code> above, with this
+              <code class="filename">double<wbr>.scaly</code> above, with this
               program:</p>
 <pre class="programlisting">
 <code>var width 8
@@ -774,7 +774,7 @@ else
 <h4 class="title"><span class="label">2.3.1.5. </span>Stepping into Functions and the Call Stack</h4>
 <div class="orderedlist">
 <ol type="1">
-<li class="listitem"><p class="para">Create <code class="filename">rectangle.scaly</code> in the folder,
+<li class="listitem"><p class="para">Create <code class="filename">rectangle<wbr>.scaly</code> in the folder,
               with the area calculation in a function:</p>
 <pre class="programlisting">
 <code>function area(w: int, h: int) returns int
@@ -824,8 +824,8 @@ else
           <code class="filename">.vscode\launch.json</code>.</p>
 <div class="orderedlist">
 <ol type="1">
-<li class="listitem"><p class="para">Create <code class="filename">greet.scaly</code> in the folder, as
-              <code class="filename">double.scaly</code> above, with this program. It
+<li class="listitem"><p class="para">Create <code class="filename">greet<wbr>.scaly</code> in the folder, as
+              <code class="filename">double<wbr>.scaly</code> above, with this program. It
               greets everyone named on its command line, with the greeting the
               environment variable <code class="envar">GREETING</code> holds, and
               <span class="quote">“Hello”</span> where there is none:</p>
@@ -837,7 +837,7 @@ for name in os.arguments()
     print "`greeting`, `name`!"</code></pre>
 <p class="para"><code class="code">os.arguments()</code> answers the arguments the program
               was started with, its own name left out;
-              <code class="code">os.environment_variable</code> reads a variable of the
+              <code class="code">os.environment_<wbr>variable</code> reads a variable of the
               environment, and is empty where it is not set.</p>
 </li>
 <li class="listitem"><p class="para">Open the <span class="guilabel">Run and Debug</span> view: the icon
@@ -874,7 +874,7 @@ for name in os.arguments()
     ]
 }</code></pre>
 <p class="para">The first configuration builds
-              <code class="filename">greet.scaly</code> and runs it with two arguments,
+              <code class="filename">greet<wbr>.scaly</code> and runs it with two arguments,
               a variable in its environment and the folder as its working
               directory. The second is what <kbd class="keycap">F5</kbd> did so far:
               it builds and debugs the file in the editor.</p>
@@ -883,7 +883,7 @@ for name in os.arguments()
               in the drop-down at the top of the <span class="guilabel">Run and
               Debug</span> view.</p>
 </li>
-<li class="listitem"><p class="para">Open <code class="filename">greet.scaly</code>, set a breakpoint on
+<li class="listitem"><p class="para">Open <code class="filename">greet<wbr>.scaly</code>, set a breakpoint on
               the <code class="code">print</code> line and press <kbd class="keycap">F5</kbd>. The
               program stops there; the <span class="guilabel">Variables</span> pane
               shows <code class="code">name</code> as
@@ -899,9 +899,9 @@ for name in os.arguments()
 </ol>
 </div>
 <p class="para">A configuration may also debug a program built beforehand:
-          <code class="code">"program": "${workspaceFolder}/greet.exe"</code> in place of
+          <code class="code">"program": "${workspaceFolder}<span class="nb">/g</span>reet.exe"</code> in place of
           <code class="code">source</code> runs it as it is (built with
-          <code class="option">-g</code>, or there is nothing for a breakpoint to bind
+          <code class="option"><span class="nb">-g</span></code>, or there is nothing for a breakpoint to bind
           to).</p>
 </section>
 <section id="tut-windows-vscode-limits" class="section">
@@ -946,7 +946,7 @@ for name in os.arguments()
 <div class="orderedlist">
 <ol type="1">
 <li class="listitem"><p class="para">Download Visual Studio 2026 from
-              <a href="https://visualstudio.microsoft.com"><code class="uri">visualstudio.microsoft.com</code></a>;
+              <a href="https://visualstudio.microsoft.com"><code class="uri">visualstudio<wbr>.microsoft.com</code></a>;
               the free Community edition will do. Run the installer. If Visual
               Studio 2026 is installed already, start the <span class="application">Visual
               Studio Installer</span> from the Start menu instead and
@@ -983,13 +983,13 @@ for name in os.arguments()
               in place. Close PowerShell.</p>
 </li>
 <li class="listitem"><p class="para">Download the Scaly extension,
-              <a href="https://scaly.io/downloads/scaly-visualstudio.vsix"><code class="uri">scaly.io/downloads/scaly-visualstudio.vsix</code></a>.
+              <a href="https://scaly.io/downloads/scaly-visualstudio.vsix"><code class="uri">scaly<wbr>.io/<wbr>downloads/<wbr>scaly-<wbr>visualstudio.vsix</code></a>.
               If the browser warns that the file is not commonly downloaded,
               choose to keep it.</p>
 </li>
 <li class="listitem"><p class="para">Close every Visual Studio window. Then open your
               <code class="filename">Downloads</code> folder and double-click
-              <code class="filename">scaly-visualstudio.vsix</code>. The
+              <code class="filename">scaly-<wbr>visualstudio.vsix</code>. The
               <span class="application">VSIX Installer</span> opens and names your
               Visual Studio. Click <span class="guibutton">Install</span>. It
               mentions that the extension carries no digital signature; that
@@ -1015,11 +1015,11 @@ for name in os.arguments()
               <span class="guimenuitem">Open</span> &#62;
               <span class="guimenuitem">Folder…</span> instead. Go to
               <code class="filename">Documents</code>. If there is no
-              <code class="filename">scaly-tutorial</code> yet from
+              <code class="filename">scaly-<wbr>tutorial</code> yet from
               <a class="xref" href="tutorial.htm#tut-windows-vscode">Section 2.3.1</a>, click
               <span class="guibutton">New folder</span> and name it
-              <kbd class="userinput">scaly-tutorial</kbd>. Double-click
-              <code class="filename">scaly-tutorial</code>, so that the dialog shows
+              <kbd class="userinput">scaly-<wbr>tutorial</kbd>. Double-click
+              <code class="filename">scaly-<wbr>tutorial</code>, so that the dialog shows
               its inside, and click <span class="guibutton">Select Folder</span>.</p>
 </li>
 <li class="listitem"><p class="para">The <span class="guilabel">Solution Explorer</span> lists the
@@ -1028,12 +1028,12 @@ for name in os.arguments()
               Explorer</span>, or press
               <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">Alt</kbd>+<kbd class="keycap">L</kbd>.</p>
 </li>
-<li class="listitem"><p class="para">If <code class="filename">double.scaly</code> is there already, from
+<li class="listitem"><p class="para">If <code class="filename">double<wbr>.scaly</code> is there already, from
               <a class="xref" href="tutorial.htm#tut-windows-vscode-lsp">Section 2.3.1.2</a>, double-click it.
               Otherwise, right-click the folder at the top of the
               <span class="guilabel">Solution Explorer</span>, choose
               <span class="guimenuitem">Add</span> &#62; <span class="guimenuitem">New
-              File…</span>, name it <kbd class="userinput">double.scaly</kbd>,
+              File…</span>, name it <kbd class="userinput">double<wbr>.scaly</kbd>,
               type this program, and save it with
               <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">S</kbd>:</p>
 <pre class="programlisting">
@@ -1077,7 +1077,7 @@ if d = 42
 <h4 class="title"><span class="label">2.3.2.3. </span>Building and Running</h4>
 <div class="orderedlist">
 <ol type="1">
-<li class="listitem"><p class="para"><span id="tut-windows-vs-build-indexterm-1" class="indexterm"></span>Right-click <code class="filename">double.scaly</code> in the
+<li class="listitem"><p class="para"><span id="tut-windows-vs-build-indexterm-1" class="indexterm"></span>Right-click <code class="filename">double<wbr>.scaly</code> in the
               <span class="guilabel">Solution Explorer</span> and choose
               <span class="guimenuitem">Build</span>. The
               <span class="guilabel">Output</span> window (<span class="guimenu">View</span>
@@ -1087,7 +1087,7 @@ if d = 42
               <code class="filename">double.pdb</code>, its debug information, appear
               beside the source.</p>
 </li>
-<li class="listitem"><p class="para">With <code class="filename">double.scaly</code> in the editor, press
+<li class="listitem"><p class="para">With <code class="filename">double<wbr>.scaly</code> in the editor, press
               <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">F5</kbd>. Visual Studio builds
               the file and runs the program without the debugger, in a
               console window of its own, which prints
@@ -1107,7 +1107,7 @@ if d = 42
 <li class="listitem"><p class="para">If <code class="filename">area.scaly</code> is there already, from
               <a class="xref" href="tutorial.htm#tut-windows-vscode-debug">Section 2.3.1.4</a>, double-click it.
               Otherwise, add it to the folder as you added
-              <code class="filename">double.scaly</code>, with this program:</p>
+              <code class="filename">double<wbr>.scaly</code>, with this program:</p>
 <pre class="programlisting">
 <code>var width 8
 var height 5
@@ -1156,7 +1156,7 @@ else
 <h4 class="title"><span class="label">2.3.2.5. </span>Stepping into Functions and the Call Stack</h4>
 <div class="orderedlist">
 <ol type="1">
-<li class="listitem"><p class="para">Add <code class="filename">rectangle.scaly</code> to the folder,
+<li class="listitem"><p class="para">Add <code class="filename">rectangle<wbr>.scaly</code> to the folder,
               with the area calculation in a function:</p>
 <pre class="programlisting">
 <code>function area(w: int, h: int) returns int
@@ -1185,8 +1185,8 @@ else
               (<span class="guimenu">Debug</span> &#62; <span class="guimenuitem">Windows</span>
               &#62; <span class="guimenuitem">Call Stack</span>, or
               <kbd class="keycap">Ctrl</kbd>+<kbd class="keycap">Alt</kbd>+<kbd class="keycap">C</kbd>)
-              lists <samp class="computeroutput">rectangle.exe!area</samp> on top
-              and <samp class="computeroutput">rectangle.exe!main</samp> below it.
+              lists <samp class="computeroutput">rectangle<wbr>.exe!area</samp> on top
+              and <samp class="computeroutput">rectangle<wbr>.exe!main</samp> below it.
               Double-click <code class="code">main</code>: <span class="guilabel">Locals</span> shows
               <code class="code">width</code> and <code class="code">height</code>. Double-click
               <code class="code">area</code>: it shows <code class="code">w</code>, <code class="code">h</code> and
@@ -1203,7 +1203,7 @@ else
 <h4 class="title"><span class="label">2.3.2.6. </span>Arguments and the Environment</h4>
 <div class="orderedlist">
 <ol type="1">
-<li class="listitem"><p class="para">Add <code class="filename">greet.scaly</code> to the folder. It
+<li class="listitem"><p class="para">Add <code class="filename">greet<wbr>.scaly</code> to the folder. It
               greets everyone named on its command line, with the greeting
               that the environment variable <code class="envar">GREETING</code> holds, or
               <span class="quote">“Hello”</span> if it is not set:</p>
@@ -1215,10 +1215,10 @@ for name in os.arguments()
     print "`greeting`, `name`!"</code></pre>
 <p class="para"><code class="code">os.arguments()</code> answers the arguments the program
               was started with, its own name left out.
-              <code class="code">os.environment_variable</code> reads a variable of the
+              <code class="code">os.environment_<wbr>variable</code> reads a variable of the
               environment and is empty if the variable is not set.</p>
 </li>
-<li class="listitem"><p class="para">Right-click <code class="filename">greet.scaly</code>, <span id="tut-windows-vs-args-indexterm-1" class="indexterm"></span>in the
+<li class="listitem"><p class="para">Right-click <code class="filename">greet<wbr>.scaly</code>, <span id="tut-windows-vs-args-indexterm-1" class="indexterm"></span>in the
               <span class="guilabel">Solution Explorer</span> or in the editor, and
               choose <span class="guimenuitem">Scaly Launch Settings…</span>. In the
               dialog, type <kbd class="userinput">Ada Grace</kbd> under
@@ -1314,7 +1314,7 @@ function test_wrong() returns int
               <span class="guilabel">Target</span> setting under
               <span class="guimenu">Tools</span> &#62; <span class="guimenuitem">Options</span>
               &#62; <span class="guimenuitem">Scaly</span> builds for x64 instead:
-              <kbd class="userinput">x86_64-pc-windows-msvc</kbd>. Windows runs such
+              <kbd class="userinput">x86_64-<wbr>pc-<wbr>windows<span class="nb">-m</span>svc</kbd>. Windows runs such
               a program, and Visual Studio debugs it, under emulation.</p>
 </li>
 </ul>
@@ -1332,7 +1332,7 @@ function test_wrong() returns int
 <pre class="programlisting">
 <code>print "Hello from Scaly"</code></pre>
 <p class="para spec-only"><span id="tut-tour-indexterm-2" class="indexterm"></span>The same tour runs in the browser, step by step:
-      <a href="https://scaly.io/play/tour.html"><code class="uri">scaly.io/play/tour.html</code></a>.
+      <a href="https://scaly.io/play/tour.html"><code class="uri">scaly<wbr>.io/<wbr>play/<wbr>tour.html</code></a>.
       There every program of this section stands in an editor with a
       <span class="guibutton">Run</span> button — change it, run it again, try what
       happens when you break it; <span class="guibutton">Reset</span> brings the
@@ -1369,8 +1369,8 @@ if result = 23
 else
     print "unexpected"</code></pre>
 <p class="para">Parentheses group explicitly, and <span id="tut-operators-indexterm-3" class="indexterm"></span>an operator written where a value
-        is expected acts as a prefix (<code class="code">-x</code>, <code class="code">not done</code>,
-        <code class="code">a - -2</code>). <span id="tut-operators-indexterm-4" class="indexterm"></span>A call takes its arguments before the operators
+        is expected acts as a prefix (<code class="code"><span class="nb">-x</span></code>, <code class="code">not done</code>,
+        <code class="code">a - <span class="nb">-2</span></code>). <span id="tut-operators-indexterm-4" class="indexterm"></span>A call takes its arguments before the operators
         around it combine, and a call without parentheses takes exactly one
         argument: <code class="code">print "hi"</code> is <code class="code">print("hi")</code>, but an
         argument that is itself a call takes its parentheses,
@@ -1504,7 +1504,7 @@ print "`or_zero(Option.Some(7))` and `or_zero(Option.None)`"</code></pre>
 <h3 class="title"><span class="label">2.4.8. </span>Modules and Imports</h3>
 <p class="para"><span id="tut-modules-indexterm-1" class="indexterm"></span><span id="tut-modules-indexterm-2" class="indexterm"></span>Split a program across files with <code class="code">module</code>: the
         statement <code class="code">module shapes</code> loads the sibling file
-        <code class="filename">shapes.scaly</code>. <span id="tut-modules-indexterm-3" class="indexterm"></span>A type defined there stays hidden
+        <code class="filename">shapes<wbr>.scaly</code>. <span id="tut-modules-indexterm-3" class="indexterm"></span>A type defined there stays hidden
         until the using file imports it with <code class="code">use</code>:</p>
 <pre class="programlisting fragment">
 <code>; shapes.scaly
@@ -1564,7 +1564,7 @@ choose result
             print "unexpected quotient"
     else
         print "cannot divide by zero"</code></pre>
-<p class="para">Put both pieces in <code class="filename">divide.scaly</code>, then build and
+<p class="para">Put both pieces in <code class="filename">divide<wbr>.scaly</code>, then build and
       run it:</p>
 <pre class="programlisting">
 <code>scaly build divide.scaly -o divide
@@ -1583,7 +1583,7 @@ choose result
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="introduction.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 1. Introduction</span></a><a rel="next" class="next" href="scaling.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part II. Scaling</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="introduction.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 1. Introduction</span></a><a rel="next" class="next" href="scaling.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part II. Scaling</span></a></nav>
 </footer>
 </body>
 </html>

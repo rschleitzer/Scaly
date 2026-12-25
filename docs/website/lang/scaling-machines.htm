@@ -21,11 +21,11 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<a class="portal" href="../">scaly.io</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><a href="scaling.htm">Part II. Scaling</a></li><li><span aria-current="page">Chapter 9. More Than One Machine</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="scaling-gpu.htm" title="Chapter 8. The Graphics Card"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="scaling.htm" title="Part II. Scaling"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="reference.htm" title="Part III. Language Reference"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="scaling-gpu.htm" title="Chapter 8. The Graphics Card"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="scaling.htm" title="Part II. Scaling"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="reference.htm" title="Part III. Language Reference"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 <nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
 </header>
 <main id="text">
 <section id="scaling-machines" class="chapter">
@@ -106,17 +106,17 @@ $ ./primes --scaly-helper=once &#38;
 $ ./primes --scaly-helper=once &#38;
 $ SCALY_CLUSTER=on ./primes
 216816 primes below 3000000</pre>
-<p class="para">Built with <code class="code">--cluster</code>, <span id="scaling-machines-for-indexterm-1" class="indexterm"></span><span id="scaling-machines-for-indexterm-2" class="indexterm"></span>every <code class="code">for</code> whose
+<p class="para">Built with <code class="code"><span class="nb">--c</span>luster</code>, <span id="scaling-machines-for-indexterm-1" class="indexterm"></span><span id="scaling-machines-for-indexterm-2" class="indexterm"></span>every <code class="code">for</code> whose
       rounds can travel is described to the runtime — which part of the
       program runs a round, and what it reads and writes. Started with
-      <code class="code">--scaly-helper</code>, <span id="scaling-machines-for-indexterm-3" class="indexterm"></span><span id="scaling-machines-for-indexterm-4" class="indexterm"></span>the same program does not run its main:
+      <code class="code"><span class="nb">--s</span>caly-<wbr>helper</code>, <span id="scaling-machines-for-indexterm-3" class="indexterm"></span><span id="scaling-machines-for-indexterm-4" class="indexterm"></span>the same program does not run its main:
       it announces itself on the local network and waits for rounds.
       Started as it is, it is the coordinator, and where one of its loops
       is heavy enough it looks for helpers of its own build, hands each a
       stretch of rounds, runs stretches itself, and gives a helper that
       sends one back the next. What the rounds put comes back into the
       coordinator's vector; inside a stretch a helper uses its own cores,
-      so the inner <code class="code">for</code> of <code class="code">count_primes</code> runs
+      so the inner <code class="code">for</code> of <code class="code">count_<wbr>primes</code> runs
       there as it would here.</p>
 <p class="para">Rounds travel where what they read and write can: numbers and
       records of numbers, vectors, slices and arrays of them read whole,
@@ -143,10 +143,10 @@ $ SCALY_CLUSTER=on ./primes
       it a quarter sooner, and what their stretches took teaches the next
       offer. Here the helpers share the cores of one machine and gain
       nothing — the runtime would find that out and keep the loop at home —,
-      so the transcript sends it anyway: <code class="code">SCALY_CLUSTER=on</code>
+      so the transcript sends it anyway: <code class="code">SCALY_<wbr>CLUSTER=on</code>
       sends every loop that can travel, <code class="code">off</code> none, and
-      <code class="code">SCALY_CLUSTER_TRACE=1</code> shows each stretch and each
-      decision. <code class="code">--scaly-helper=once</code> ends a helper when its
+      <code class="code">SCALY_<wbr>CLUSTER_<wbr>TRACE=1</code> shows each stretch and each
+      decision. <code class="code"><span class="nb">--s</span>caly-<wbr>helper=once</code> ends a helper when its
       coordinator lets go; without it a helper serves one coordinator after
       the other until it is stopped.</p>
 <p class="para"><span id="scaling-machines-for-indexterm-8" class="indexterm"></span><span id="scaling-machines-for-indexterm-9" class="indexterm"></span><span id="scaling-machines-for-indexterm-10" class="indexterm"></span>A coordinator finds its helpers by asking on a multicast group of
@@ -154,9 +154,9 @@ $ SCALY_CLUSTER=on ./primes
       two seconds. Where a network passes no multicast to a machine — a
       virtual machine behind a bridge often hears nothing — the helpers
       are named instead: a helper started with
-      <code class="code">SCALY_CLUSTER_PORT=47801</code> listens on that port, and a
+      <code class="code">SCALY_<wbr>CLUSTER_<wbr>PORT=47801</code> listens on that port, and a
       coordinator started with
-      <code class="code">SCALY_CLUSTER_HELPERS=192.168.1.20:47801,192.168.1.21:47801</code>
+      <code class="code">SCALY_<wbr>CLUSTER_<wbr>HELPERS=192.168.1.20:47801,192.168.1.21:47801</code>
       takes exactly those and does not search.</p>
 <p class="para">A helper that goes — its connection closed, or silent past the
       heartbeat — gives its stretch back, and another runs it; with none
@@ -278,9 +278,9 @@ $ ./primes
       machines the workers name the coordinator's host instead of
       <code class="code">localhost</code>, and every node is given the cluster's key
       (below, <a class="xref" href="scaling-machines.htm#scaling-machines-failure">Section 9.7</a>).
-      <code class="code">Cluster.connect</code> <span id="scaling-machines-nodes-indexterm-3" class="indexterm"></span><span id="scaling-machines-nodes-indexterm-4" class="indexterm"></span>keeps trying for as long as its last
+      <code class="code">Cluster<wbr>.connect</code> <span id="scaling-machines-nodes-indexterm-3" class="indexterm"></span><span id="scaling-machines-nodes-indexterm-4" class="indexterm"></span>keeps trying for as long as its last
       argument says, in milliseconds, because a worker may start before
-      the coordinator listens; <code class="code">Cluster.accept</code> waits for the
+      the coordinator listens; <code class="code">Cluster<wbr>.accept</code> waits for the
       next node to connect. Either answers the connection to the other
       node, or <code class="code">null</code>.</p>
 <p class="para">A <code class="code">Remote[T]</code> <span id="scaling-machines-nodes-indexterm-5" class="indexterm"></span><span id="scaling-machines-nodes-indexterm-6" class="indexterm"></span><span id="scaling-machines-nodes-indexterm-7" class="indexterm"></span>is a channel to that node for messages
@@ -288,7 +288,7 @@ $ ./primes
       shares and 2 for the counts. <code class="code">send</code> hands a message over
       and returns at once; <code class="code">receive</code> waits for the next one and
       answers it, or <code class="code">null</code> when the other node has said goodbye
-      or is gone. <code class="code">Cluster.disconnect</code> says goodbye. The
+      or is gone. <code class="code">Cluster<wbr>.disconnect</code> says goodbye. The
       coordinator first sends every share and only then collects, so the
       three workers count at the same time — and each of them counts its
       share with the plain <code class="code">for</code> of
@@ -297,7 +297,7 @@ $ ./primes
 </section>
 <section id="scaling-machines-messages" class="section">
 <h2 class="title"><span class="label">9.4. </span>A Message Is a Region</h2>
-<p class="para"><code class="code">counts.send(Count(n, "…"))</code> builds the
+<p class="para"><code class="code">counts<wbr>.send(Count(n, "…"))</code> builds the
       <code class="code">Count</code> <span id="scaling-machines-messages-indexterm-1" class="indexterm"></span><span id="scaling-machines-messages-indexterm-2" class="indexterm"></span>— the record and the string in it — on a page of
       its own, and the send ships that page and releases it. What is sent
       is gone from the sender; nothing on the other side can point back
@@ -378,7 +378,7 @@ print "`bits`"</code></pre>
       <code class="code">x.mul_add(y, z)</code>, <code class="code">x * y + z</code> <span id="scaling-machines-bits-indexterm-3" class="indexterm"></span><span id="scaling-machines-bits-indexterm-4" class="indexterm"></span>with one
       rounding where the processor has a fused multiply-add — an arm64
       processor always, an x86_64 one from Haswell on, in a build for
-      <code class="code">-mcpu=x86-64-v3</code> or <code class="code">-mcpu=native</code> on such a
+      <code class="code"><span class="nb">-m</span>cpu=x86<span class="nb">-6</span>4<span class="nb">-v</span>3</code> or <code class="code"><span class="nb">-m</span>cpu=native</code> on such a
       machine — and with two where it has not: a build for the generic
       x86_64, and WebAssembly. The functions above use it, so they come
       in two flavours from one source. With the fused operation they
@@ -435,8 +435,8 @@ relaxed for i in n
       without a key stays on one machine: a node listens on the loopback
       only and refuses a peer from anywhere else. Across machines every
       node holds the same key — in the environment as
-      <code class="code">SCALY_CLUSTER_KEY</code>, or in the file
-      <code class="code">~/.scaly/cluster.key</code> — and proves it when it connects,
+      <code class="code">SCALY_<wbr>CLUSTER_KEY</code>, or in the file
+      <code class="code">~<span class="nb">/.</span>scaly/<wbr>cluster.key</code> — and proves it when it connects,
       by an HMAC over a challenge of the other side; a node with another
       key, or none, is refused. One limit is named: the key keeps
       strangers out, it does not hide what the nodes say to each other.
@@ -447,7 +447,7 @@ relaxed for i in n
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="scaling-gpu.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 8. The Graphics Card</span></a><a rel="next" class="next" href="reference.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part III. Language Reference</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="scaling-gpu.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 8. The Graphics Card</span></a><a rel="next" class="next" href="reference.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part III. Language Reference</span></a></nav>
 </footer>
 </body>
 </html>

@@ -28,7 +28,9 @@ They ask the engine for what a book is set with -- blocks kept on a page,
 frames and shades, columns, pages counted through the chapters, a page said
 once in a line of the index, words parted by the patterns of a language, a
 long name broken at its own places --
-and a dazzle of 2026-12-24 or newer does it (the names: one of 2026-12-25). An older one sets the same
+and a dazzle of 2026-12-24 or newer does it (the names: one of
+2026-12-25; the pictures copied beside the pages of HTML: one that has
+the flow object `file-copy`). An older one sets the same
 documents without a word and without those: what it does then is said with
 each below, and under "With an older engine".
 
@@ -90,9 +92,10 @@ The files of HTML alone, read by `html.dsl`:
 | `html-book.dsl` | sets, books, parts, components, sections and their headings; title matter; the contents of a book and of a page |
 | `html-blocks.dsl` | paragraphs, admonitions, formal objects, quotations, index terms; lists, procedures, questions, glossaries |
 | `html-verbatim.dsl` | listings, line numbers, callouts |
+| `html-code.dsl` | the words of a listing in colours: how each language is read |
 | `html-tables.dsl` | CALS tables as tables of HTML; tables in the HTML model passed on |
 | `html-inlines.dsl` | what stands in a line; links and cross references |
-| `html-media.dsl` | pictures, video and audio; equations; MathML passed on |
+| `html-media.dsl` | pictures, video and audio, and their copies beside the pages; equations; MathML passed on |
 | `html-index.dsl` | the index page made of the index terms; the box of the search and the file it reads |
 | `html-more.dsl` | synopses, messages, bibliographies, reference pages; the `default` rule |
 | `dazy.css` | the look of the pages: the style sheet the stylesheets write beside them |
@@ -127,6 +130,26 @@ Three things can be said again: a parameter (`param.dsl` lists them), a
 procedure (each file says what its procedures make), and a rule. For one
 run a parameter is given on the command line: `-V "(define %two-side% #t)"`.
 
+Some procedures are there to be said again -- **places for what is one's
+own**, called where a book usually wants something more, so that the rule
+around the place need not be copied and a later version of the outfit
+still reaches the pages. They stand among the parameters, with a `$`
+before and behind their names:
+
+| procedure | is handed | and gives |
+| --- | --- | --- |
+| `($admon-graphic$)`, `($admon-graphic-width$)` | the admonition | the file of its picture, and how wide it is (print and HTML) |
+| `($linenumber-space$)` | -- | what stands between the number of a line and the line |
+| `($html-under-title$)` | the set, book or article | what stands under its title matter on its first page of HTML, above the contents (a line that leads to the PDF) |
+| `($html-page-top$)` | the element of the page | what stands at the head of every page of HTML, behind the way to the pages around it (a link, a button) |
+| `($html-picture$)` | the `imagedata`, the address of its file from the page, the text that stands for it, its width and height as the value of a `style` | the picture in the page: an `img` as it comes, an `object` for a drawing that loads a font of its own |
+
+Other names a stylesheet over the outfit is known to say again, and which
+therefore keep what they take: `label-of` (an element: its label),
+`page?` (an element: has it a page of HTML of its own), `page-file` (an
+element: the name of its page's file), `page-top` (an element: the head
+of its page), `division` (the rule of a set and a book).
+
 ## How the rules are made, and why
 
 They are made for a page that is edited.
@@ -153,7 +176,13 @@ They are made for a page that is edited.
   line, a paragraph, or a group of what it holds.
 - **Numbers come from where an element stands**, never from a walk over the
   document: the number of a chapter, of a section in its section, of a
-  figure in its chapter.
+  figure in its chapter. A part counts within its book as a chapter
+  does: in a set of books every book begins at Part I.
+- **The page number of a line of the contents stays with its dots**: a
+  title that fills its measure does not put the number alone at the left
+  of the next line -- its last word goes there, with the dots and the
+  number at the right edge (a space no line is broken at; the lists of
+  figures and tables the same).
 - **A table and an example have their titles where the document has
   them**, over them; a figure has its title under it, as a caption
   (`%figure-title-after%`, `%table-title-after%`, `%example-title-after%`).
@@ -268,7 +297,12 @@ They are made for a page that is edited.
   its lines, so the heading goes across the page), an index written out in
   the document as one made of the terms. The columns are of one height on
   its last page (`%index-balance-columns%`), and the first heading has no
-  room over it: both columns begin at one height under the title. In an
+  room over it: both columns begin at one height under the title. An
+  index that stands in a flow of pages -- a book set as one flow
+  (`%component-pages%` `#f`), an article -- begins a page
+  (`%index-new-page%`): the engine keeps a heading with the block behind
+  it and not with columns that begin there, and the heading stood alone
+  at the foot of a page. In an
   index of
   ONE column the word of an entry can be said again where its lines go on,
   on the next page (`%index-repeat-primary%`): the entry is a table then
@@ -385,6 +419,16 @@ They are made for a page that is edited.
   short lines; at 4, 77 and 324 lines with pieces of four letters
   (`%page-`), 3 and 5 short lines; at 6, 50 and 253 lines, 5 and 10 short
   ones, and `tools/` is no piece any more.
+- **An option with its argument is asked to stay in one line**
+  (`%name-keep-blanks%`): `<option>-t pdf</option>`, and a `command`
+  with a blank in it, are one thing to a reader, and a line that ends
+  at the blank parts them. The stylesheets say the standard's
+  characteristic for it in the sequence of such a name
+  (`inhibit-line-breaks?:`) -- the text stays the document's, so a
+  space no line is broken at cannot be written in its place. NO dazzle
+  does anything with that characteristic yet: on the printed page a
+  line may still end at such a blank (see "What is not here"). The
+  pages of HTML hold the blank themselves.
 - **A command in a line of the index is a name like the others**: heavy
   in the text, in the index it is in the typewriter face -- heavy there is
   the page that defines, and a heavy word beside it would read as one
@@ -411,7 +455,12 @@ They are made for a page that is edited.
   letters, however short the piece (`ed-`), and one wider than its line
   is parted where the line ends without a sign. And one that knows the
   three but not the places of last resort breaks a short name behind its
-  hyphen (`line-` and `height`) whatever `%name-wrap-min%` says.
+  hyphen (`line-` and `height`) whatever `%name-wrap-min%` says. And
+  an engine that cannot lay a file beside what it writes (before the
+  flow object `file-copy`, a dazzle of 2026-12-25) copies no picture
+  beside the pages of HTML: the stylesheets ask it first, say nothing,
+  and the pages address each picture where the document has it, as
+  with `%html-copy-media%` `#f`.
 - **The files are ASCII.** Other characters are written by their numbers
   (`\U-2014;`), and so are a less-than sign before `!`, `?`, `/` or a
   letter and an ampersand before a letter, in strings too: the files are
@@ -426,20 +475,36 @@ sheet, no script a page needs to be read.
 
 The engine is started beside the document, as for the PDF, and the pages
 are written into `%html-dir%` under it, which is made (without it: where
-the engine is started); nothing is written to the standard output. So
-started, a picture the document names from where it lies (`plan.svg`,
-`fig/plan.svg`) is found from the pages: its address is the way back up
-from `%html-dir%` and then what the document says (`../plan.svg`). Started
-elsewhere -- in the directory of the pages, with the document one above
--- the stylesheets cannot know that way, and the address is what the
-document says, which leads nowhere from there: `%html-media-base%` says it
-then (`"../"`). A `%html-dir%` that begins with a slash is a path from the
-top of the file system and is taken as it is; its pages need
-`%html-media-base%` for the same reason. The output option
-is `-t sgml-html`, which a dazzle of 2026-12-25 or newer has: with
-`-t sgml` or `-t sgml-raw` a line end that stands right behind a start tag
-is written as a character reference, and a page would have a carriage
-return at the head of every paragraph that begins on a line of its own.
+the engine is started); nothing is written to the standard output. A
+`%html-dir%` that begins with a slash is a path from the top of the file
+system and is taken as it is. The output option is `-t sgml-html`, which
+a dazzle of 2026-12-25 or newer has: with `-t sgml` or `-t sgml-raw` a
+line end that stands right behind a start tag is written as a character
+reference, and a page would have a carriage return at the head of every
+paragraph that begins on a line of its own.
+
+**The directory holds all a reader needs.** The pictures, films and
+sounds the pages show are copied into it, byte for byte, each under the
+path the document names it by -- `fig/plan.svg` of the document is
+`fig/plan.svg` under the pages, a picture named from outside the
+document's directory (`../shared/logo.png`) lies there without the
+steps up (`shared/logo.png`), and all of them in a directory of their
+own where one is named (`%html-media-dir%`). So the directory can be
+moved, packed or sent to a server as it is. A stylesheet cannot read a
+file: it asks the engine, with a flow object dazzle has for it
+(`file-copy`), which reads from where the engine is started -- beside
+the document, where the document's own paths lead. A picture named twice
+is copied once; one of several objects that is not shown (the PDF beside
+the PNG) is not copied; one with an address of its own (`https://...`)
+is left where it is; and a picture that is NOT THERE is said by the
+engine, once, by its name, with the pages written all the same (the
+engine's exit status then says that something failed). Without that --
+`%html-copy-media%` `#f`, `%html-media-base%` said, or an engine that
+has no `file-copy` -- nothing is copied and a page addresses a picture
+where the document has it: the way back up from `%html-dir%` and then
+what the document says (`../plan.svg`), or what `%html-media-base%`
+says before it (the way from the pages to the document's directory, or
+an address on a server).
 
 **What is a page.** A book is its first page -- title matter, what the
 back of its title page has, the contents -- and a page for each part,
@@ -448,7 +513,16 @@ page (`%html-page-elements%`); sections have pages of their own down to a
 depth (`%html-section-page-depth%`, 0: none); a set is a first page that
 names its books, and theirs; an article is one page; any other element set
 by itself is one page. `%html-one-page%` makes one page of whatever the
-document is. All pages lie in ONE directory.
+document is. The pages of a document lie in ONE directory -- but those of
+a set of books: each book has a directory of its own under that of the
+set, named after the book (`%html-book-dirs%`), with the book's first
+page as `index.html` there and its chapters beside it; the pages of the
+set itself, the style sheet, the scripts and the pictures lie above them,
+and every address goes the way between (`../dazy.css`,
+`../tides/moon.html#spring`). Where sections have pages of their own,
+the first section of a chapter can stay on the chapter's page
+(`%html-first-section-stays%`), which is then more than a heading and a
+list.
 
 **Names.** A page is named by the `xml:id` of its element. An element
 without one is named after the nearest element with an ID around it and
@@ -459,8 +533,31 @@ added or taken away before it INSIDE that element moves it. Index terms
 and footnotes are counted through the element with the ID
 (`tides-indexterm-4`). The same names are the `id`s of the places links
 lead to. The first page is `index.html` (`%html-root-name%`,
-`%html-ext%`). Every address the pages say is relative: they are read
-from a file system and under any path of a server.
+`%html-ext%`; `%html-root-ext%` where the first page ends otherwise than
+the others, `index.html` beside `moon.htm`), and the names of the files
+and of the books' directories are in small letters where that is asked
+for (`%html-small-names%`; the `id`s in a page stay as they are written).
+Every address the pages say is relative: they are read from a file system
+and under any path of a server.
+
+**Two books in one directory** -- the same book in two languages -- are
+told apart by what stands before the ending of every name
+(`%html-name-suffix%` `".de"`: `moon.de.html` beside `moon.html`,
+`index.de.html`, the index page, and the file of the search
+`dazy-index.de.js`): each has its pages, its index and its search, and
+they share the style sheet and the script. Each is set by a run of its
+own into the same directory.
+
+**Links.** A `link`, an `xref` and whatever names a `linkend` lead to the
+element, on whatever page and in whatever directory it lies; a
+`nonterminal` leads to the production its `def` names (the ID, with a
+number sign before it or without), on the printed pages too. An `olink`
+leads into another book of the same set: `targetdoc` is the ID of the
+book and `targetptr` the ID of the place in it (or `targetptr` alone;
+`targetdoc` alone leads to the book), and the link says its own text or
+what a reference to the place says. One that names a document that is
+not part of this one is what it names, and no link -- there is no
+database of other documents; the printed pages do the same.
 
 **Around the text.** Every page has, over its text, the pages it stands
 in from the first one down (`%html-trail%`), the box of the search, and
@@ -468,7 +565,12 @@ the way to the page before it, above it, the first one and the next one;
 the same four as `link` elements in its head; the contents of its own
 sections (`%html-page-toc-depth%`); at its foot the page before and
 behind by their titles (`%html-foot-steps%`). A link at the very top
-skips all of it.
+skips all of it. The way to the pages around a page is `nav.page-steps`
+in the page and in the style sheet -- `steps` alone is the class of the
+list of a procedure's steps (a style sheet of one's own written for
+version 9 of the outfit, where the navigation was `nav.steps`, says the
+new name). What stands around the text has no class that an element of
+the document gets.
 
 **What an element becomes.** The element of HTML that means it --
 `section`, `article`, `aside` for an admonition and a sidebar, `figure`
@@ -490,12 +592,52 @@ of a table stands under the table. A listing with line numbers or with
 the marks of callouts has them in a column beside it, outside what is
 selected and copied. A CALS table is in a box of its own that scrolls
 where the table is wider than the text; a table in the HTML model is
-passed on. A picture is named by its address as the document says it,
-found from where the pages lie (`%html-media-base%`), with the text of
-its `textobject` or `alt` as its `alt`; a `mediaobject` without a picture
-a browser shows is its text. MathML is written as MathML, which browsers
+passed on. A picture is an `img` whose file lies with the pages (above),
+with the text of its `textobject` or `alt` as its `alt`; a `mediaobject`
+without a picture a browser shows is its text. MathML is written as MathML, which browsers
 set (`%html-mathml%`). `%show-comments%`, `%show-annotations%` and
 `%show-indexterms%` mean what they mean on the pages.
+
+**The words of a listing in colours.** A `programlisting` that says its
+language (`language="dsssl"`) has its comments, strings, keywords and
+numbers -- of markup its tags, attributes and references, what opens a
+declaration or a processing instruction, and in those the
+pseudo-attributes of an instruction (`<?ed element="note"?>`), the
+strings of a declaration and its words behind a number sign
+(`#PCDATA`) -- each in a `span` with a class of one letter, and the style sheet
+gives each its colour, light and dark, legible on the listing's ground
+(`%html-code-colors%`). The stylesheets read DSSSL and Scheme, XML,
+HTML and SGML, the shell, Python, JavaScript and TypeScript, JSON, C and
+its kin, Scaly, SQL, CSS (`%html-code-languages%` in `html-code.dsl`: a
+line for each, a stylesheet of one's own adds one); they know no
+grammar, only what begins a comment, what quotes a string and which
+words are the language's. The text is cut into pieces and not changed:
+a page read without its elements has the listing character for
+character. A listing without a language, or in one that has no line,
+is its text, with `language-...` as the class of its `code`. THE
+PRINTED PAGES HAVE NO COLOURS: there the text of a listing is the
+document's where it stands -- it is edited there --, and a stylesheet
+that cut it into coloured pieces would write it anew as its own.
+
+**A long name ends its line where the printed page ends it.** What the
+typewriter face sets, a `command` and an address written out have a
+`wbr` -- the leave to end a line, and nothing else -- at each place the
+rule of the pages gives them: behind `-`, `_`, `/`, `:`
+(`%name-wrap-after%`), before a point (`%name-wrap-before%`), between
+letters or digits, not between two digits, with five letters or digits
+of the word on either side (`%name-wrap-min%`); `%name-wrap%` `#f`: none.
+A browser ends a line behind EVERY hyphen by itself, that of `-t` and
+of `line-height` too: where the rule gives no place behind a hyphen or
+a slash, the character is held together with the one behind it, so a
+short name goes to the next line whole. A blank in an `option` or a
+`command` is held to what stands beside it the same way: `-t pdf` stays
+in one line (`%name-keep-blanks%`). Nothing is put INTO a name: what is
+copied from a page is the name. Titles, the lines of the contents and
+of the index, and what the box of the search shows have the same
+places; a listing has none. What a browser cannot say: a name that is
+still wider than its line -- in a narrow cell -- is broken where the
+line ends, with no sign that it goes on, and a place with fewer letters
+on a side is not taken first.
 
 **The look.** `dazy.css` is written beside the pages
 (`%html-css-file%`): a column of text of a readable measure in the fonts
@@ -503,13 +645,14 @@ of the reader's system, light or dark as the system is
 (`prefers-color-scheme`), the contents of a page beside the text where
 the window is wide and under its heading where it is not, one column on a
 narrow screen, the place a link led to marked (`:target`), listings and
-tables that scroll in their own box, a long name in a line broken where
-its line ends -- no page is wider than a phone's screen (390 px) for a
-name, and a table is not wider than its page for the names in its cells
---, and rules for paper. Nothing is
+tables that scroll in their own box, a long name that no place serves
+broken where its line ends -- no page is wider than a phone's screen
+(390 px) for a name, and a table is not wider than its page for the
+names in its cells --, and rules for paper. Nothing is
 fetched from anywhere. A style sheet of one's own is named in addition or
 instead (`%html-css-more%`, `%html-css-file%` `#f`), a script with
-`%html-script-more%`.
+`%html-script-more%` -- by its address from the directory of the pages:
+a page in the directory of a book says the way up before it.
 
 **The index, and the search.** A document with an `index` (or
 `setindex`) has it as a page made of its index terms, filed exactly as the
@@ -522,6 +665,13 @@ place. What marks a term up is the element of HTML it is in the text -- an
 identifier `code`, a key `kbd`, with the DocBook name as the class --, in
 the line of the index and in what the search shows; terms are merged by
 their text alone, as on the pages.
+
+A document that has index terms and NO `index` element has no index
+page as it comes, as the printed pages have no index then. Named
+(`%html-generated-index%` `"genindex"`), the page is made: every term of
+the document filed on it, the last page of the document -- the page
+before it leads on to it, every page names it as its index --, and in a
+document of one page its last section.
 
 Every page has a box that searches that index (`%html-search%`): the
 first letters typed show at once the entries that match, with the lines
@@ -544,6 +694,17 @@ document without index terms has the box for its titles alone, and none
 with that switched off. The keys: `/` goes to the box, the arrows through
 what is shown, Enter to the place, Escape closes; it is a combobox to a
 screen reader, and says how much was found.
+
+**In a set of books** the file of the search is one for the set, and
+the box of a page knows the book it is a page of. What was found in the
+book that is read stands first -- its entries with their places in that
+book, its titles --, as in a book by itself; what was found in each
+other book stands behind it under that book's title, which leads to the
+book: three entries and three titles of each at most
+(`%html-search-other-books%`), and how many there are more. So the
+titles of a large book do not bury what the reader's own book has, and
+a line says its book by where it stands. On a page of the set itself
+every book stands under its title.
 
 The entries are in a file the stylesheets write beside the pages
 (`%html-search-data%`): a script that sets one variable, read when the
@@ -586,7 +747,7 @@ it did.
   `%smaller-size-factor%` `%footnote-size-factor%` `%verbatim-size-factor%`
   `%ss-size-factor%` `%ss-shift-factor%` `%default-quadding%`
   `%hyphenation%` `%name-wrap%` `%name-wrap-after%` `%name-wrap-before%`
-  `%name-wrap-min%` `%name-wrap-char%`
+  `%name-wrap-min%` `%name-wrap-char%` `%name-keep-blanks%`
 - *spacing and indents:* `%para-sep%` `%block-sep%` `%para-indent%`
   `%para-indent-firstpara%` `%body-start-indent%`
   `%blockquote-start-indent%` `%blockquote-end-indent%`
@@ -685,7 +846,7 @@ with a colon stays with what it announces (`%lead-in-colon%`).
 | a long line of a listing runs over the margin | `%verbatim-wrap%` (`#t`: it is broken), `%verbatim-wrap-char%`, `%verbatim-wrap-indent%` |
 | no index is made (a script makes one of the HTML) | `%index-file-by-letters%`, for the index made of the index terms |
 | the pages begin anew at the first chapter, always | `%page-numbers-begin-with-text%` (`#t`: i, ii before the text, then 1, 2, 3 through the chapters) |
-| the index in two columns, always | `%index-columns%`, `%index-column-sep%`, `%index-balance-columns%`, `%index-repeat-primary%` |
+| the index in two columns, always | `%index-columns%`, `%index-column-sep%`, `%index-balance-columns%`, `%index-repeat-primary%`, `%index-new-page%` |
 | a paragraph kept with the formula behind it | `%lead-in-colon%`, `%lead-in-max-length%`: with a listing, a list, a figure, a table, an example too |
 | a listing divided wherever the page ends | `%verbatim-min-lines%`, `%verbatim-keep-lines%` |
 | `%shade-verbatim%` of the HTML stylesheets | `%shade-verbatim%` for pages, with `%shade-verbatim-color-rgb%` |
@@ -701,7 +862,7 @@ with a colon stays with what it announces (`%lead-in-colon%`).
 | `formal-object-float` | the engine has no floats |
 | `%callout-default-col%` | the marks of the areas stand in a column of their own beside the listing, not in its lines |
 | `($table-element-list$)` | a table is made of what the document has, by the rules for its parts |
-| `%olink-outline-ext%` | an `olink` is not resolved: there is no database of other documents |
+| `%olink-outline-ext%` | an `olink` leads into another book of the same set and nowhere else: there is no database of other documents |
 | `biblio-citation-check` | a stylesheet for a page that is edited does not complain of a citation without an entry |
 | `image-library` `image-library-filename` | nothing in the print stylesheets of 1.79 uses them either |
 | `admon-graphic-default-extension` | one name for it: `%admon-graphics-extension%` |
@@ -710,14 +871,20 @@ with a colon stays with what it announces (`%lead-in-colon%`).
 **Of HTML alone** (`html-param.dsl`):
 
 - *pages:* `%html-one-page%` `%html-page-elements%`
-  `%html-section-page-depth%` `%html-root-name%` `%html-ext%`
-  `%html-dir%` `%html-media-base%`
+  `%html-section-page-depth%` `%html-first-section-stays%`
+  `%html-book-dirs%` `%html-small-names%` `%html-root-name%`
+  `%html-ext%` `%html-root-ext%` `%html-name-suffix%` `%html-dir%`
+- *pictures:* `%html-copy-media%` `%html-media-dir%` `%html-media-base%`
 - *around the text:* `%html-page-toc-depth%` `%html-trail%`
   `%html-foot-steps%` `%html-foot-text%`
+- *places for what is one's own:* `($html-under-title$)`
+  `($html-page-top$)` `($html-picture$)`
 - *the look:* `%html-css-file%` `%html-css-more%` `%html-script-more%`
+  `%html-code-colors%`
 - *the index and the search:* `%html-search%` `%html-search-titles%`
   `%html-search-script%` `%html-search-data%` `%html-search-entries%`
-  `%html-search-titles-shown%` `%html-index-places%`
+  `%html-search-titles-shown%` `%html-search-other-books%`
+  `%html-generated-index%` `%html-index-places%`
 - *mathematics:* `%html-mathml%`
 
 HTML reads of `param.dsl` what means the same there: the numbering and
@@ -726,31 +893,42 @@ the labels, what a title page has and in which order
 titles (`%generate-book-toc%`, `%toc-section-depth%`,
 `%generate-book-lot-list%`), where a title stands (`%figure-title-after%`
 ...), the numbers of lines (`%linenumber-mod%`, `%linenumber-length%`),
-how the index is filed (`%index-file-by-letters%`), the switches for what
-is in a document for whoever writes it, `%default-language%`. A margin, a
+how the index is filed (`%index-file-by-letters%`), where a line may end
+in a long name (`%name-wrap%` and its parameters, `%name-keep-blanks%`),
+the switches for what is in a document for whoever writes it,
+`%default-language%`. A margin, a
 font, a size, a colour, what stays on one page: those are the pages', and
 in HTML the style sheet says them.
 
 ## What is not here
 
-- **In HTML:** the pages of a document in more than one directory; a
-  search of the whole TEXT (the box searches the index and the titles);
-  an index page for a document that has index terms and no `index`
-  element (the box finds them all the same); `olink` resolved; colours
-  for the words of a listing (`language` is the class `language-...` of
-  its `code`, for a script of one's own); the pictures copied beside the
-  pages (they are addressed where they lie); a page number in a
-  reference; the pages of 1.79's HTML stylesheets by their names
-  (`chunk`, `html-manifest`, `%stylesheet%`: none of their parameters is
-  taken over).
-- **What the engine does not do yet**: floats (a figure stands where it
+- **In HTML:** a search of the whole TEXT (the box searches the index
+  and the titles: the text of a book is a file ten times the size and
+  another ranking); the pages of a document OTHER than a set in more
+  than one directory; a page number in a reference; a sign at the end
+  of a line that ends in a name by force, and a place with fewer
+  letters taken before that (a browser has neither); colours for a
+  listing in a language the stylesheets have no line for, and a
+  language read by its grammar (a string that goes over lines is one
+  only in a language of parentheses and in markup); a line of the
+  contents for the index page that is made; the pages of 1.79's HTML
+  stylesheets by their names (`chunk`, `html-manifest`, `%stylesheet%`:
+  none of their parameters is taken over).
+- **What the engine does not do yet**: an option kept in one line with
+  its argument (`inhibit-line-breaks?:` is said for an `option` and a
+  `command` and nothing is done with it: a line of the printed page may
+  end at the blank of `-t pdf`), colours for the words of a listing on
+  the printed page (a stylesheet cannot colour a text that stays the
+  document's), floats (a figure stands where it
   is written, and is not divided), margins that change sides on a page
   printed on both, a table taken from one column to the next (in columns
   a table that is divided goes on on the next page), a matrix
   (`mml:mtable` is set in a row), the degree of a root in the hook of its
   sign.
-- **`olink` resolved** (an `olink` is its content, or its `targetptr`), and
-  the named styles of `xrefstyle` (only `select:` and `template:`).
+- **`olink` into another document** (it leads into a book of the same
+  set; any other is its content, or the document and the place it
+  names), and the named styles of `xrefstyle` (only `select:` and
+  `template:`).
 - **An index of anything but the alphabet the stylesheet knows.** The
   letters of the Latin alphabet with their marks are in their order; a
   term in another script is filed behind them, under its first letter, in
@@ -806,7 +984,8 @@ written out and a command are names too, none runs over the edge, the
 line of a long name in the index is broken behind its hyphens, a listing
 is broken where its line ends, and each of the five parameters defined
 otherwise; a command in the typewriter face in the index and heavy in
-the text, `code` and `literal` alike there; words parted
+the text, `code` and `literal` alike there; an `olink` into a book of
+the same set as a link that says what a reference says; words parted
 in a paragraph and a phrase that say the language a pattern file written
 by the test is for, and nowhere else; `stoppers.xml` is valid and full of what
 a stylesheet may stumble over. The files themselves are held to be ASCII
@@ -835,11 +1014,30 @@ and it holds the index page to the SAME order `more.py` holds the printed
 index to, filed by letters and with the signs first, and identifiers
 marked up in index terms to be `code` and `kbd` in the index and marked
 in the file of the search (`more.py` holds the typewriter face of the
-printed index), a command to be `code` there and `b` in the text, and the
-address of a picture that lies beside the document to lead to it from
-the pages in every way the engine is started (with `%html-dir%`, without,
-in the directory of the pages with `%html-media-base%`, with a
-`%html-dir%` from the top of the file system). `sheets/narrow.mjs` opens
+printed index), a command to be `code` there and `b` in the text. Of what
+came later it asks: a set of two books in directories of their own --
+what all pages share named above them, the pages around a page found
+from one directory into the other, a reference and an `olink` leading
+across, the same set in one directory and as one page --; a long name
+with a `wbr` at each place of the printed page and at no other, a short
+one held together, an option with its argument, an element in a name,
+an address, a listing with nothing put in, the three parameters defined
+otherwise; listings in six languages with each kind of word in its
+class, one without a language and one in an unknown one without, an
+element in a listing, and the text of each character for character
+what it is without colours; an index page made for a document without
+an index, filed as the page of an index element, the last page and in
+an article the last section; and the pictures -- with an engine that
+can copy (with another it says so, by name, and asks where a page
+addresses a picture then): a bitmap of every byte there is, a drawing,
+a film, in directories, one named twice, one from outside the
+document's directory, each copy its file byte for byte, the one for
+print beside the one a browser shows not copied, one that is not there
+said once with the pages written, the directory moved and every page
+read again, the pages written beside the document with the picture
+left as it is, and each parameter of the copying. Every document is
+set with the engine started beside it and told the directory, as a
+reader of this file would. `sheets/narrow.mjs` opens
 the pages of a document full of long names -- in a title, a paragraph, a
 list, the cells of a table, a footnote, the index -- and those of
 `core.xml` and `more.xml` in a Chrome without a window, 390 px wide
@@ -848,8 +1046,10 @@ table wider than its page. `sheets/search.mjs`
 runs the script of the search under node (skipped by name without one)
 against the files the stylesheets wrote: the folding, the order of what
 is found, an entry found by a line under it, a sign typed, what an entry
-refers to, the titles, a set, and every place leading to an `id` of a
-page. `html-param.dsl` is held as `param.dsl` is, and the style sheet and
+refers to, the titles, a set, every place leading to an `id` of a
+page; what was found in a set book by book, the book that is read
+first; and every name of the pages laid by the script with the places
+the pages gave it. `html-param.dsl` is held as `param.dsl` is, and the style sheet and
 the script to be what a string of a stylesheet can hold.
 
 `names.dsl` is made anew when the document type changes:

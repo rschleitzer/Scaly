@@ -21,11 +21,11 @@
 <body class="page appendix">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<a class="portal" href="../">scaly.io</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><span aria-current="page">Appendix B. Standard Library and Packages</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="tools.htm" title="Appendix A. The Tools"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The Scaly Programming Language"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="appendix-bootstrap.htm" title="Appendix C. Bootstrap History and the Seed"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="tools.htm" title="Appendix A. The Tools"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The Scaly Programming Language"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="appendix-bootstrap.htm" title="Appendix C. Bootstrap History and the Seed"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 <nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
 </header>
 <main id="text">
 <section id="stdlib" class="appendix">
@@ -41,12 +41,12 @@
 <h2 class="title"><span class="label">B.1. </span>The Standard Library</h2>
 <p class="para"><span id="stdlib-overview-indexterm-1" class="indexterm"></span><span id="stdlib-overview-indexterm-2" class="indexterm"></span>The standard library is the package <code class="literal">scaly</code>. Every
       program sees all of it without a <code class="literal">use</code> — it is the
-      prelude — unless it is compiled with <code class="literal">--no-prelude</code>.
+      prelude — unless it is compiled with <code class="literal"><span class="nb">--n</span>o<span class="nb">-p</span>relude</code>.
       Its modules:</p>
 <div class="variablelist">
 <dl>
 <div class="varlistentry">
-<dt class="term"><code class="literal">scaly.memory</code></dt>
+<dt class="term"><code class="literal">scaly<wbr>.memory</code></dt>
 <dd class="listitem"><p class="para"><span id="stdlib-overview-indexterm-3" class="indexterm"></span><span id="stdlib-overview-indexterm-4" class="indexterm"></span>The region runtime: pages, regions, the frame pages
           the compiler gives every routine that allocates, and the traps a
           program raises on a bounds violation, a null unwrap or a lack of
@@ -54,7 +54,7 @@
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="literal">scaly.containers</code></dt>
+<dt class="term"><code class="literal">scaly<wbr>.containers</code></dt>
 <dd class="listitem"><p class="para"><code class="literal">String</code> and
           <code class="literal">StringBuilder</code>; <code class="literal">Slice[T]</code>, <span id="stdlib-overview-indexterm-5" class="indexterm"></span><span id="stdlib-overview-indexterm-6" class="indexterm"></span><span id="stdlib-overview-indexterm-7" class="indexterm"></span><span id="stdlib-overview-indexterm-8" class="indexterm"></span><span id="stdlib-overview-indexterm-9" class="indexterm"></span><span id="stdlib-overview-indexterm-10" class="indexterm"></span><span id="stdlib-overview-indexterm-11" class="indexterm"></span><span id="stdlib-overview-indexterm-12" class="indexterm"></span><span id="stdlib-overview-indexterm-13" class="indexterm"></span><span id="stdlib-overview-indexterm-14" class="indexterm"></span><span id="stdlib-overview-indexterm-15" class="indexterm"></span><span id="stdlib-overview-indexterm-16" class="indexterm"></span><span id="stdlib-overview-indexterm-17" class="indexterm"></span>the
           borrowed view that never owns; <code class="literal">Vector[T]</code> of a
@@ -69,7 +69,7 @@
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="literal">scaly.fiber</code></dt>
+<dt class="term"><code class="literal">scaly<wbr>.fiber</code></dt>
 <dd class="listitem"><p class="para"><span id="stdlib-overview-indexterm-18" class="indexterm"></span><span id="stdlib-overview-indexterm-19" class="indexterm"></span>Fibers, the scheduler and the evented I/O beneath
           the operating-system module, the task pool a self-scaling
           <code class="literal">for</code> runs on, threads and channels.</p>
@@ -83,21 +83,21 @@
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="literal">scaly.cluster</code></dt>
+<dt class="term"><code class="literal">scaly<wbr>.cluster</code></dt>
 <dd class="listitem"><p class="para"><span id="stdlib-overview-indexterm-21" class="indexterm"></span>Channels between processes over TCP: a region sent
           to another node moves with its whole object graph.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="literal">scaly.tensor</code></dt>
+<dt class="term"><code class="literal">scaly<wbr>.tensor</code></dt>
 <dd class="listitem"><p class="para"><span id="stdlib-overview-indexterm-22" class="indexterm"></span>A tape for reverse-mode differentiation — matrix
           products, activations, attention, the optimizers — living in one
           region per tape.</p>
 </dd>
 </div>
 <div class="varlistentry">
-<dt class="term"><code class="literal">scaly.operation</code> and
-          <code class="literal">scaly.logic</code></dt>
+<dt class="term"><code class="literal">scaly<wbr>.operation</code> and
+          <code class="literal">scaly<wbr>.logic</code></dt>
 <dd class="listitem"><p class="para"><span id="stdlib-overview-indexterm-23" class="indexterm"></span><span id="stdlib-overview-indexterm-24" class="indexterm"></span>The protocol that gives the operators their binding
           strength (<a class="xref" href="expressions.htm">Chapter 14</a>), generated from the levels
           of the grammar, and <code class="literal">and</code> and
@@ -161,7 +161,7 @@
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="tools.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Appendix A. The Tools</span></a><a rel="next" class="next" href="appendix-bootstrap.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Appendix C. Bootstrap History and the Seed</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="tools.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Appendix A. The Tools</span></a><a rel="next" class="next" href="appendix-bootstrap.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Appendix C. Bootstrap History and the Seed</span></a></nav>
 </footer>
 </body>
 </html>

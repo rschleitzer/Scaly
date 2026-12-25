@@ -1,8 +1,14 @@
 ;; html-media.dsl -- pictures, films, sounds and mathematics in HTML.
 ;;
 ;; Of the objects of a mediaobject the first picture a browser shows is
-;; the img of the page, by the address the document says: the files
-;; themselves are not touched, and lie where the pages find them
+;; the img of the page. Its file is copied beside the pages, under the
+;; path the document names it by, and every other file the pages show
+;; with it -- a film, a sound, the picture of an admonition --, so that
+;; the directory of the pages holds all a reader needs
+;; (%html-copy-media%). A stylesheet cannot read a file: it asks the
+;; engine, with a flow object the engine has for it (file-copy), and
+;; asks first whether the engine has that -- with one that has not, the
+;; files are not touched and a page says where they lie
 ;; (%html-media-base%). What the document says in the place of a picture
 ;; -- its alt, the phrase of a textobject -- is the img's alt. A film or
 ;; a sound is a video or an audio; a mediaobject with nothing of the
@@ -17,19 +23,27 @@
   (let ((file (picture-file data)))
     (and file (member (extension-of file) %html-picture-extensions%) #t)))
 
+;; Can the engine lay a file beside the pages? The standard's way to
+;; ask: an external procedure the engine has not is #f.
+(define %flow-class-known%
+  (external-procedure "UNREGISTERED::Dazzle//Procedure::flow-object-class?"))
+
+;; Are the files the pages show copied beside them?
+(define %copies-media%
+  (if (and %html-copy-media% (not %html-media-base%) %flow-class-known%)
+      (apply %flow-class-known% (list "UNREGISTERED::Dazzle//Flow Object Class::file-copy"))
+      #f))
+
 ;; The address of a file as a page says it: as the document says it
 ;; where that is an address of its own ("https://...", "/fig/a.png", a
-;; fragment); else from where the pages lie.
+;; fragment); else the place of its copy under the pages; else, where
+;; nothing is copied, from where the pages lie to where the document
+;; names it. Each from the page of the current node: one in the
+;; directory of a book says the way up first.
 (define (media-address file)
-  (if (or (starts-with? file "/")
-          (starts-with? file "#")
-          (let loop ((i 0))
-            (cond ((= i (string-length file)) #f)
-                  ((equal? (string-ref file i) #\:) #t)
-                  ((equal? (string-ref file i) #\/) #f)
-                  (else (loop (+ i 1))))))
-      file
-      (string-append (media-base) file)))
+  (cond ((own-address? file) file)
+        (%copies-media% (shared-address (media-place file)))
+        (else (shared-address (string-append (media-base) file)))))
 
 (define (media-base)
   (cond (%html-media-base% %html-media-base%)
@@ -37,6 +51,86 @@
          (let loop ((parts (path-parts %html-dir%)) (out ""))
            (if (null? parts) out (loop (cdr parts) (string-append out "../")))))
         (else "")))
+
+;; Where the copy of a file lies under the directory of the pages: under
+;; the path the document says, without steps up or on the spot, and in
+;; %html-media-dir% where that is one.
+(define (media-place file)
+  (let ((path (joined (let loop ((parts (path-parts file)) (out '()))
+                        (cond ((null? parts) (reverse out))
+                              ((member (car parts) '("." "..")) (loop (cdr parts) out))
+                              (else (loop (cdr parts) (cons (car parts) out)))))
+                      "/")))
+    (if %html-media-dir%
+        (string-append %html-media-dir% "/" path)
+        path)))
+
+;; What a mediaobject shows of its data: its picture; else its film;
+;; else its sound. An empty list where it has none of them.
+(define (shown-data media)
+  (let ((data (picture-of media)))
+    (if (node-list-empty? data)
+        (let ((video (select-elements (descendants media) "videodata")))
+          (if (node-list-empty? video)
+              (let ((audio (select-elements (descendants media) "audiodata")))
+                (if (node-list-empty? audio) audio (node-list-first audio)))
+              (node-list-first video)))
+        data)))
+
+;; The file a piece of data names: of a picture with the default
+;; extension where it has none (structure.dsl).
+(define (data-file data)
+  (if (equal? (gi data) "imagedata")
+      (picture-file data)
+      (attr-text "fileref" data)))
+
+;; The files the pages show, as the document names them, each once:
+;; what every mediaobject shows, a picture that stands in none, and the
+;; pictures of the admonitions where they have some.
+(define (media-files top)
+  (let* ((all (descendants top))
+         (add (lambda (file out)
+                (if (or (not file) (own-address? file) (member file out)) out (cons file out))))
+         (shown (let loop ((nl (node-list (select-elements all "mediaobject")
+                                          (select-elements all "inlinemediaobject")))
+                           (out '()))
+                  (if (node-list-empty? nl)
+                      out
+                      (loop (node-list-rest nl)
+                            (let ((data (shown-data (node-list-first nl))))
+                              (if (node-list-empty? data) out (add (data-file data) out)))))))
+         (bare (let loop ((nl (select-elements all "imagedata")) (out shown))
+                 (if (node-list-empty? nl)
+                     out
+                     (loop (node-list-rest nl)
+                           (if (node-list-empty? (media-of (node-list-first nl)))
+                               (add (picture-file (node-list-first nl)) out)
+                               out))))))
+    (reverse
+      (if %admon-graphics%
+          (let kinds ((names %admonitions%) (out bare))
+            (if (null? names)
+                out
+                (kinds (cdr names)
+                       (let ((found (select-elements all (car names))))
+                         (if (node-list-empty? found)
+                             out
+                             (add ($admon-graphic$ (node-list-first found)) out))))))
+          bare))))
+
+;; The copies: for each of those files what the engine is asked for --
+;; read from where it is started, written under the directory of the
+;; pages. A file that is not there is said by the engine, and the pages
+;; are written all the same.
+(define (media-copies top)
+  (if %copies-media%
+      (let loop ((files (media-files top)) (out (empty-sosofo)))
+        (if (null? files)
+            out
+            (loop (cdr files)
+                  (sosofo-append out
+                    (make file-copy source: (car files) system-id: (media-place (car files)))))))
+      (empty-sosofo)))
 
 ;; What stands for a picture where it is not seen: the alt of its
 ;; mediaobject, else the phrase of a textobject, else nothing.
@@ -63,15 +157,17 @@
          (depth (let ((d (css-length (attr "depth" nd))))
                   (if d d (css-length (attr "contentdepth" nd))))))
     (if file
-        (void "img" (list (list "id" (attr-text "xml:id" nd))
-                          (list "src" (media-address file))
-                          (list "alt" (alt-of (media-of nd)))
-                          (list "style" (styles (if width (string-append "width: " width) #f)
-                                                (if depth (string-append "height: " depth) #f)))))
+        ;; (what the picture is on the page is a procedure a stylesheet
+        ;; of one's own may define again: html-param.dsl)
+        ($html-picture$ nd
+                        (media-address file)
+                        (alt-of (media-of nd))
+                        (styles (if width (string-append "width: " width) #f)
+                                (if depth (string-append "height: " depth) #f)))
         (empty-sosofo))))
 
 (define (played name data)
-  (let ((file (if (node-list-empty? data) #f (attr-text "fileref" data))))
+  (let ((file (attr-text "fileref" data)))
     (if file
         (h name (list (list "controls" "controls") (list "src" (media-address file))))
         (empty-sosofo))))
@@ -79,13 +175,11 @@
 ;; What a mediaobject shows: its picture; else its film or its sound;
 ;; else the text that stands for them.
 (define (media-shown nd)
-  (let ((data (picture-of nd))
-        (video (select-elements (descendants nd) "videodata"))
-        (audio (select-elements (descendants nd) "audiodata")))
-    (cond ((not (node-list-empty? data)) (process-node-list (object-of data)))
-          ((not (node-list-empty? video)) (played "video" (node-list-first video)))
-          ((not (node-list-empty? audio)) (played "audio" (node-list-first audio)))
-          (else (process-node-list (children-in nd '("textobject")))))))
+  (let ((data (shown-data nd)))
+    (cond ((node-list-empty? data) (process-node-list (children-in nd '("textobject"))))
+          ((equal? (gi data) "imagedata") (process-node-list (object-of data)))
+          ((equal? (gi data) "videodata") (played "video" data))
+          (else (played "audio" data)))))
 
 (element mediaobject
   (let* ((nd (current-node))

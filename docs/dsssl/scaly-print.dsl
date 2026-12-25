@@ -14,9 +14,8 @@
     engine.) A stylesheet over dazy.dsl: here is only what these books
     want otherwise: one flow of chapters under their numbers, their text
     face, their green, the box that sends a
-    reader to a page, a picture beside a formula, a nonterminal of the
-    grammar as a link to its production. Everything else, the index at
-    the back of each book included, is dazy.dsl's.
+    reader to a page, a picture beside a formula. Everything else, the
+    index at the back of each book included, is dazy.dsl's.
 -->
 <style-sheet>
 <style-specification use="dazy">
@@ -116,17 +115,6 @@
         space-before: %para-sep%
         space-after: %para-sep%
         (process-node-list (object-of (picture-of (current-node)))))))
-
-;; A nonterminal of the grammar leads to the production that defines it
-;; (def: the xml:id of the production), on paper as on the pages.
-(element (rhs nonterminal)
-  (let ((to (target-of (attr "def")))
-        (name (make sequence
-                font-posture: 'italic
-                (process-children))))
-    (if (node-list-empty? to)
-        name
-        (link-to-node to name))))
 
 </style-specification-body>
 </style-specification>

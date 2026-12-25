@@ -21,11 +21,11 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<a class="portal" href="../">scaly.io</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><a href="scaling.htm">Part II. Scaling</a></li><li><span aria-current="page">Chapter 7. Many Connections</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="scaling-lanes.htm" title="Chapter 6. Lanes"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="scaling.htm" title="Part II. Scaling"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="scaling-gpu.htm" title="Chapter 8. The Graphics Card"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="scaling-lanes.htm" title="Chapter 6. Lanes"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="scaling.htm" title="Part II. Scaling"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="scaling-gpu.htm" title="Chapter 8. The Graphics Card"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 <nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
 </header>
 <main id="text">
 <section id="scaling-connections" class="chapter">
@@ -85,12 +85,12 @@ procedure hello(req: ref[Request], mutable res: ref[Response])
 var app Router.create(Page.allocate_page())
 app.get("/hello/{name}", &#38;hello)
 serve(app, 8080)</code></pre>
-<p class="para">Run, it answers <kbd class="userinput">curl localhost:8080/hello/book</kbd>
+<p class="para">Run, it answers <kbd class="userinput">curl localhost:<wbr>8080/<wbr>hello<span class="nb">/b</span>ook</kbd>
       with <samp class="computeroutput">hello, book</samp>, and goes on serving
       until it is stopped. The program the book
       checks is one that stops by itself: a server that answers each
       request after a pause, and a hundred clients in the same program that
-      ask at once. <span id="scaling-connections-server-indexterm-3" class="indexterm"></span>The handler sleeps with <code class="code">Scheduler.sleep</code>,
+      ask at once. <span id="scaling-connections-server-indexterm-3" class="indexterm"></span>The handler sleeps with <code class="code">Scheduler<wbr>.sleep</code>,
       which parks its task, not a thread; each client is a task too, on a
       scheduler of the program's own, and counts how many clients are
       waiting for an answer at the same moment:</p>
@@ -161,7 +161,7 @@ $ scaly run waits.scaly
 100 of 100 answered, at most 100 waiting at once
 $ SCALY_WORKERS=1 scaly run waits.scaly
 100 of 100 answered, at most 100 waiting at once</pre>
-<p class="para"><code class="code">TcpListener.listen(0)</code> <span id="scaling-connections-server-indexterm-4" class="indexterm"></span><span id="scaling-connections-server-indexterm-5" class="indexterm"></span>takes a free port on the local
+<p class="para"><code class="code">TcpListener<wbr>.listen(0)</code> <span id="scaling-connections-server-indexterm-4" class="indexterm"></span><span id="scaling-connections-server-indexterm-5" class="indexterm"></span>takes a free port on the local
       machine, and <code class="code">start</code> serves it on threads of its own and
       returns at once, where <code class="code">serve</code> would not return;
       <code class="code">shutdown</code> and <code class="code">wait</code> end it. The router and the
@@ -170,7 +170,7 @@ $ SCALY_WORKERS=1 scaly run waits.scaly
       router and the scheduler.</p>
 <p class="para">All hundred clients waited at the same time, with all cores and
       with one: a hundred requests that take a tenth of a second each were
-      answered, built with <kbd class="userinput">scaly build --release</kbd>,
+      answered, built with <kbd class="userinput">scaly build <span class="nb">--r</span>elease</kbd>,
       after 0.11 seconds. A thousand clients took 0.15 seconds: the server
       held a thousand parked tasks, not a thousand threads.</p>
 </section>
@@ -206,7 +206,7 @@ $ SCALY_WORKERS=1 scaly run waits.scaly
 <h2 class="title"><span class="label">7.4. </span>One Scheduler per Core</h2>
 <p class="para"><span id="scaling-connections-cores-indexterm-1" class="indexterm"></span><span id="scaling-connections-cores-indexterm-2" class="indexterm"></span><span id="scaling-connections-cores-indexterm-3" class="indexterm"></span>A scheduler runs on one thread, and one thread uses one core.
       <code class="code">serve</code> and <code class="code">start</code> therefore run one scheduler
-      per core — as many as <code class="envar">SCALY_WORKERS</code> allows — and the
+      per core — as many as <code class="envar">SCALY_<wbr>WORKERS</code> allows — and the
       connections are spread over them. On Linux each scheduler has a
       listener of its own on the same port, and the kernel hands each new
       connection to one of them; on macOS and Windows one scheduler accepts
@@ -240,7 +240,7 @@ $ SCALY_WORKERS=1 scaly run waits.scaly
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="scaling-lanes.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 6. Lanes</span></a><a rel="next" class="next" href="scaling-gpu.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 8. The Graphics Card</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="scaling-lanes.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 6. Lanes</span></a><a rel="next" class="next" href="scaling-gpu.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 8. The Graphics Card</span></a></nav>
 </footer>
 </body>
 </html>

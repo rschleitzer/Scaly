@@ -55,6 +55,48 @@
                    (if (node-list-empty? in) (loop (node-list-rest nl)) in)))
                 (else (loop (node-list-rest nl))))))))
 
+;; Is an index page MADE for this document: it has index terms that are
+;; filed, no index or setindex of its own, and the parameter names the
+;; page (%html-generated-index%)?
+(define (index-generated? top)
+  (and %html-generated-index%
+       (indexed? top)
+       (node-list-empty? (index-page top))
+       #t))
+
+;; Is the document one page? (The index that is made is its last
+;; section then, and a page of its own else.)
+(define (one-page? top)
+  (node-list-empty? (next-page top)))
+
+;; The name the index that is made has on its page, and the address
+;; that leads to it from the directory of the pages.
+(define (generated-index-name)
+  (free-name %html-generated-index%))
+
+(define (generated-index-address top)
+  (if (one-page? top)
+      (string-append (page-file top) "#" (generated-index-name))
+      (file-of %html-generated-index% #f)))
+
+;; Is this element an index of the document's own?
+(define (index-element? nd)
+  (if (member (gi nd) '("index" "setindex")) #t #f))
+
+;; What the names of the entries and letters of an index begin with:
+;; the name of the index -- of the one that is made (said of the element
+;; of the document), its own.
+(define (index-name index)
+  (if (index-element? index) (name-of index) (generated-index-name)))
+
+;; The address of the index a page leads to, from that page: of the
+;; document's own, else of the one that is made; #f where there is none.
+(define (index-address top nd)
+  (let ((index (index-page top)))
+    (cond ((not (node-list-empty? index)) (address-of index nd))
+          ((index-generated? top) (shared-address (generated-index-address top) nd))
+          (else #f))))
+
 ;; The entries of a scope, each a tree of what is filed under it:
 ;;
 ;;   (term part own under)
@@ -194,10 +236,10 @@
 ;; The name an entry of the index has on its page: the name of the index
 ;; and the number of the entry among its entries.
 (define (entry-name index n)
-  (string-append (name-of index) "-entry-" (number->string n)))
+  (string-append (index-name index) "-entry-" (number->string n)))
 
 (define (letter-name index head)
-  (string-append (name-of index) "-"
+  (string-append (index-name index) "-"
                  (cond ((equal? head "") "symbols")
                        ((equal? head "0") "numbers")
                        (else head))))
@@ -225,9 +267,13 @@
           (else (loop (cdr rest) (cons (tree-head (car rest)) out))))))
 
 ;; The index of this element, made of the index terms: a line of the
-;; letters to jump by, and under each letter its entries.
-(define (index-made index)
-  (let* ((trees (index-trees (index-scope index) (attr-text "type" index)))
+;; letters to jump by, and under each letter its entries. (Of an index
+;; of the document's own; of the document itself, where the index is
+;; made for it: every term of it, the letters `level` deep.)
+(define (index-made index #!optional (level (+ 1 (heading-level-of index))))
+  (let* ((trees (if (index-element? index)
+                    (index-trees (index-scope index) (attr-text "type" index))
+                    (index-trees index #f)))
          (heads (heads-of trees)))
     (if (null? trees)
         (empty-sosofo)
@@ -254,8 +300,7 @@
                            (+ n count)
                            (sosofo-append out
                              (hb "div" '(("class" "index-letter"))
-                               (hb (string-append "h" (number->string (let ((level (+ 1 (heading-level-of index))))
-                                                                        (if (> level 6) 6 level))))
+                               (hb (string-append "h" (number->string (if (> level 6) 6 level)))
                                    (list (list "id" (letter-name index head)))
                                  (literal (letter-word index head)))
                                (hb "ul" '(("class" "index-entries"))
@@ -305,7 +350,7 @@
 ;; term; in the index of a set the book before it.
 (define (place-link place index)
   (let* ((to (car place))
-         (book (if (equal? (gi index) "setindex") (book-of to) #f))
+         (book (if (member (gi index) '("setindex" "set")) (book-of to) #f))
          (link (h "a" (list (list "href" (address-of to)))
                  (if book
                      (sosofo-append
@@ -350,14 +395,107 @@
 ;; has no index --, and that is what it stays without scripts; the
 ;; script of the search (%html-search-script%) makes the box of it.
 (define (search-box nd top)
-  (let ((index (index-page top)))
+  (let ((index (index-page top))
+        (address (index-address top nd))
+        (book (book-of nd)))
     (hb "div" (list (list "class" "search")
-                    (list "data-source" %html-search-data%)
+                    (list "data-source" (shared-address (suffixed %html-search-data%) nd))
+                    ;; (the book the page is of, in a set: what is found
+                    ;; in it stands first)
+                    (list "data-book" (if book (book-number nd (books-of top)) #f))
                     (list "data-label" (gentext (if (indexed? top) "html-search-index" "html-search") nd)))
-      (h "a" (list (list "href" (address-of (if (node-list-empty? index) top index))))
-        (literal (if (node-list-empty? index)
-                     (gentext "contents" nd)
-                     (bare-title-text index)))))))
+      (h "a" (list (list "href" (if address address (address-of top nd))))
+        (literal (cond ((not address) (gentext "contents" nd))
+                       ((node-list-empty? index) (gentext "index" nd))
+                       (else (bare-title-text index))))))))
+
+;; The books of a set, in their order -- those of a set in it among
+;; them; an empty list in any other document. (Found among the children
+;; of sets: a walk through all that a set holds, for every page, costs
+;; more than the pages.)
+(define (books-of top)
+  (if (equal? (gi top) "set")
+      (let loop ((nl (children top)) (out (empty-node-list)))
+        (cond ((node-list-empty? nl) out)
+              ((equal? (gi (node-list-first nl)) "book")
+               (loop (node-list-rest nl) (node-list out (node-list-first nl))))
+              ((equal? (gi (node-list-first nl)) "set")
+               (loop (node-list-rest nl) (node-list out (books-of (node-list-first nl)))))
+              (else (loop (node-list-rest nl) out))))
+      (empty-node-list)))
+
+;; ----------------------------------------------- the index that is made
+
+;; The index made for a document that has none: as the last section of
+;; a document of one page ...
+(define (generated-index-section top)
+  (hb "section" (list (list "class" "index generated") (list "id" (generated-index-name)))
+    (line-end)
+    (hb "h2" '(("class" "title")) (literal (gentext "index" top)))
+    (index-made top 3)))
+
+;; ... and else as a page of its own behind the last one, in the
+;; directory of the pages: with what stands around the text of every
+;; page, the way back to the last page and up to the first.
+(define (generated-index-page top)
+  (let ((word (gentext "index" top))
+        (last (last-page-in top)))
+    (make entity
+      system-id: (file-of %html-generated-index% #f)
+      (make document-type name: "html")
+      (hb "html" (list (list "lang" (page-language top)))
+        (line-end)
+        (hb "head" '()
+          (line-end)
+          (void "meta" '(("charset" "utf-8")))
+          (line-end)
+          (void "meta" '(("name" "viewport") ("content" "width=device-width, initial-scale=1")))
+          (line-end)
+          (hb "title" '() (literal word " \U-2013; " (bare-title-text top)))
+          (void "meta" '(("name" "generator") ("content" "dazy stylesheets for DocBook, dazzle")))
+          (line-end)
+          (page-styles top)
+          (void "link" (list (list "rel" "home") (list "href" (address-of top top)) (list "title" (title-text top))))
+          (line-end)
+          (void "link" (list (list "rel" "prev") (list "href" (address-of last top)) (list "title" (title-text last))))
+          (line-end)
+          (page-scripts top top))
+        (hb "body" '(("class" "page index"))
+          (line-end)
+          (hb "header" '(("class" "page-top"))
+            (line-end)
+            (hb "a" (list (list "class" "skip") (list "href" (string-append "#" (main-id top))))
+              (literal (gentext "html-skip" top)))
+            (if %html-trail%
+                (hb "nav" (list (list "class" "trail") (list "aria-label" (gentext "html-trail" top)))
+                  (h "ol" '()
+                    (h "li" '() (h "a" (list (list "href" (address-of top top))) (short-line top)))
+                    (h "li" '() (h "span" '(("aria-current" "page")) (literal word)))))
+                (empty-sosofo))
+            (if (search? top) (search-box top top) (empty-sosofo))
+            (hb "nav" (list (list "class" "page-steps") (list "aria-label" (gentext "html-pages" top)))
+              (step "prev" last top #f "\U-2190;" "html-previous")
+              (step "up" top top #f "\U-2191;" "html-up")
+              (step "next" (empty-node-list) top #f "\U-2192;" "html-next"))
+            ($html-page-top$ top))
+          (hb "main" (list (list "id" (main-id top)))
+            (line-end)
+            (hb "section" (list (list "class" "index generated") (list "id" (generated-index-name)))
+              (line-end)
+              (hb "h1" '(("class" "title")) (literal word))
+              (index-made top 2)))
+          (if (or %html-foot-steps% %html-foot-text%)
+              (hb "footer" '(("class" "page-foot"))
+                (line-end)
+                (if %html-foot-steps%
+                    (hb "nav" (list (list "class" "page-steps foot") (list "aria-label" (gentext "html-pages" top)))
+                      (step "prev" last top #t "\U-2190;" "html-previous")
+                      (step "next" (empty-node-list) top #t "\U-2192;" "html-next"))
+                    (empty-sosofo))
+                (if %html-foot-text%
+                    (hb "p" '(("class" "foot-text")) (literal %html-foot-text%))
+                    (empty-sosofo)))
+              (empty-sosofo)))))))
 
 ;; ------------------------------------------------------------- the data
 
@@ -392,9 +530,7 @@
          (trees (if (indexed? top)
                     (index-trees top #f)
                     '()))
-         (books (if (equal? (gi top) "set")
-                    (select-elements (descendants top) "book")
-                    (empty-node-list))))
+         (books (books-of top)))
     (sosofo-append
       (script-text "window.dazyIndex = {")
       (line-end)
@@ -404,6 +540,7 @@
         ", titles: " (script-string (gentext "html-search-titles" top))
         ", none: " (script-string (gentext "html-search-none" top))
         ", more: " (script-string (gentext "html-search-more" top))
+        ", moreBook: " (script-string (gentext "html-search-more-book" top))
         ", see: " (script-string (gentext "index-see" top))
         ", seealso: " (script-string (gentext "index-seealso" top))
         ", results: " (script-string (gentext "html-search-results" top))
@@ -427,16 +564,49 @@
       (line-end)
       (script-text
         "index: "
-        (if (and (not (node-list-empty? index))
-                 (index-made? index)
-                 (node-list=? (index-scope index) top)
-                 (not (attr-text "type" index)))
-            (script-strings (list (address-of index)
-                                  (string-append (page-file (page-of-node index)) "#" (name-of index) "-entry-")))
+        (cond ((and (not (node-list-empty? index))
+                    (index-made? index)
+                    (node-list=? (index-scope index) top)
+                    (not (attr-text "type" index)))
+               (script-strings (list (address-of index)
+                                     (string-append (way "" (dir-of index)) (page-file (page-of-node index))
+                                                    "#" (name-of index) "-entry-"))))
+              ((index-generated? top)
+               (script-strings (list (generated-index-address top)
+                                     (string-append (if (one-page? top)
+                                                        (page-file top)
+                                                        (generated-index-address top))
+                                                    "#" (generated-index-name) "-entry-"))))
+              (else "null"))
+        ",")
+      (line-end)
+      (script-text "most: [" (number->string %html-search-entries%) "," (number->string %html-search-titles-shown%)
+                   "," (number->string %html-search-other-books%) "],")
+      (line-end)
+      ;; (how a name is broken where its line ends: the characters a
+      ;; line may end behind and before, the letters on either side, the
+      ;; characters a browser ends a line behind by itself, and the
+      ;; elements that are names)
+      (script-text
+        "wrap: "
+        (if %name-wrap%
+            (string-append
+              "["
+              (script-string (name-after)) ","
+              (script-string (name-before)) ","
+              (number->string (if %name-wrap-min% %name-wrap-min% 0)) ","
+              (script-string (list->string %html-name-held%)) ","
+              (script-string
+                (joined (let loop ((rest (append (map car %html-line-names%) '("command"))) (out '()))
+                          (cond ((null? rest) (reverse out))
+                                ((name-kind? (car rest)) (loop (cdr rest) (cons (car rest) out)))
+                                (else (loop (cdr rest) out))))
+                        " "))
+              "]")
             "null")
         ",")
       (line-end)
-      (script-text "most: [" (number->string %html-search-entries%) "," (number->string %html-search-titles-shown%) "],")
+      (script-text "title: " (script-string (bare-title-text top)) ",")
       (line-end)
       (script-text
         "books: "
@@ -444,6 +614,15 @@
                           (if (node-list-empty? nl)
                               (reverse out)
                               (loop (node-list-rest nl) (cons (bare-title-text (node-list-first nl)) out)))))
+        ",")
+      (line-end)
+      ;; (and where the first page of each book lies)
+      (script-text
+        "bookPages: "
+        (script-strings (let loop ((nl books) (out '()))
+                          (if (node-list-empty? nl)
+                              (reverse out)
+                              (loop (node-list-rest nl) (cons (address-of (node-list-first nl)) out)))))
         ",")
       (line-end)
       (script-text "entries: [")

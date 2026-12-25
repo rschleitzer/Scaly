@@ -21,11 +21,11 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<a class="portal" href="../">scaly.io</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><a href="reference.htm">Part III. Language Reference</a></li><li><span aria-current="page">Chapter 16. Modules and Packages</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="controlflow.htm" title="Chapter 15. Control Flow"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.htm" title="Part III. Language Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="tools.htm" title="Appendix A. The Tools"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="controlflow.htm" title="Chapter 15. Control Flow"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.htm" title="Part III. Language Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="tools.htm" title="Appendix A. The Tools"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 <nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
 </header>
 <main id="text">
 <section id="modules" class="chapter">
@@ -76,7 +76,7 @@
 <h2 class="title"><span class="label">16.2. </span>Modules</h2>
 <p class="para"><span id="mod-module-indexterm-1" class="indexterm"></span><span id="mod-module-indexterm-2" class="indexterm"></span>Every source file is a module. The statement
       <code class="code">module shapes</code> loads the file
-      <code class="filename">shapes.scaly</code> from the directory of the file that
+      <code class="filename">shapes<wbr>.scaly</code> from the directory of the file that
       declares it and makes it part of the program:</p>
 <pre class="programlisting">
 <code>; shapes.scaly
@@ -95,9 +95,9 @@ if b.area() = 12
     print "area is 12"</code></pre>
 <p class="para">A module may declare child modules of its own. Those live in a
       directory named after the parent module: if
-      <code class="filename">compiler.scaly</code> declares
+      <code class="filename">compiler<wbr>.scaly</code> declares
       <code class="code">module lexer</code>, the child is loaded from
-      <code class="filename">compiler/lexer.scaly</code>. This mirrors how the standard
+      <code class="filename">compiler/<wbr>lexer<wbr>.scaly</code>. This mirrors how the standard
       library and the compiler themselves are laid out.</p>
 <p class="para"><span id="mod-module-indexterm-3" class="indexterm"></span>Top-level statements of a loaded module are ignored — only its
       definitions become part of the program. Programs have top-level
@@ -106,16 +106,16 @@ if b.area() = 12
 <section id="mod-package" class="section">
 <h2 class="title"><span class="label">16.3. </span>Packages</h2>
 <p class="para"><span id="mod-package-indexterm-1" class="indexterm"></span>A package is a source distribution. Its version is encoded in its
-      filesystem path — <code class="filename">packages/scaly/0.2.1/</code> — and that
+      filesystem path — <code class="filename">packages/<wbr>scaly<span class="nb">/0</span>.2.1/</code> — and that
       path is the single source of truth; there is no separate version
       manifest. The statement</p>
 <pre class="programlisting">
 <code>package scaly 0.2.0</code></pre>
 <p class="para"><span id="mod-package-indexterm-2" class="indexterm"></span><span id="mod-package-indexterm-3" class="indexterm"></span><span id="mod-package-indexterm-4" class="indexterm"></span>declares a dependency on that package. A package is looked for
       among the packages of the installation,
-      <code class="filename">$SCALY_HOME/packages/</code> (the installed programs set
+      <code class="filename">$SCALY_<wbr>HOME/<wbr>packages/</code> (the installed programs set
       <code class="envar">SCALY_HOME</code> themselves), and then among the project's own,
-      <code class="filename">./packages/</code> under the directory the compiler runs
+      <code class="filename">.<span class="nb">/p</span>ackages/</code> under the directory the compiler runs
       in. So a project brings the packages the installation does not have by
       putting them beside its sources, and it cannot put a package of its own
       in front of an installed one of the same name. Without
@@ -141,7 +141,7 @@ if b.area() = 12
       declares both lines, and two lines of a package that brings C or
       assembly files. Each line has its own state — a cache or a counter
       kept in a package's global exists once per line — and what builds
-      this way is not raised, so <b class="command">scaly publish</b> says when
+      this way is not raised, so <b class="command">scal<span class="nb">y p</span>ublish</b> says when
       a newer line of a dependency exists. Nothing else decides: there is no lock file and no
       solver, the versions follow from the declarations alone, and adding a
       dependency can raise a version but never lower one. A package's root
@@ -151,7 +151,7 @@ if b.area() = 12
 <p class="para">The standard library package <code class="code">scaly</code> <span id="mod-package-indexterm-6" class="indexterm"></span><span id="mod-package-indexterm-7" class="indexterm"></span>is the implicit
       <em class="emphasis">prelude</em>: every program depends on it automatically,
       and its types are visible everywhere without any <code class="code">use</code>
-      statement. Pass <code class="option">--no-prelude</code> to compile without it, for
+      statement. Pass <code class="option"><span class="nb">--n</span>o<span class="nb">-p</span>relude</code> to compile without it, for
       bare-metal or embedded targets. See <a class="xref" href="stdlib.htm">Appendix B</a> for
       what the standard library provides.</p>
 <p class="para"><span id="mod-package-indexterm-8" class="indexterm"></span><span id="mod-package-indexterm-9" class="indexterm"></span>With it come the routines <code class="code">print</code> and
@@ -166,26 +166,26 @@ if b.area() = 12
 <pre class="programlisting">
 <code>package json 0.1.3 "github.com/someone/json"</code></pre>
 <p class="para">The source is a git repository that holds the package at
-        <code class="filename">packages/json/0.1.3/</code> — the layout a project's
+        <code class="filename">packages/<wbr>json<span class="nb">/0</span>.1.3/</code> — the layout a project's
         own packages have. One repository serves every version it has
         published (<a class="xref" href="modules.htm#mod-package-versions">Section 16.3.3</a>).
-        <code class="literal">"github.com/someone/json"</code> stands for
-        <code class="literal">https://github.com/someone/json.git</code>; an address
+        <code class="literal">"github<wbr>.com/<wbr>someone<span class="nb">/j</span>son"</code> stands for
+        <code class="literal">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>someone/<wbr>json.git</code>; an address
         with a scheme, a <code class="literal">user@host:path</code> address and a local
         path are taken as they are, and whatever git needs to reach a private
         repository is git's business. A version is required where a source is
         given.</p>
-<p class="para"><b class="command">scaly run</b>, <b class="command">scaly test</b> and
-        <b class="command">scaly build</b> fetch what a program declares before
+<p class="para"><b class="command">scal<span class="nb">y r</span>un</b>, <b class="command">scal<span class="nb">y t</span>est</b> and
+        <b class="command">scal<span class="nb">y b</span>uild</b> fetch what a program declares before
         they compile it, and what the fetched packages declare in their turn;
         <b class="command">scalyc</b> never reaches the network and says which
         commands do. This needs <b class="command">git</b> on the
         <code class="envar">PATH</code>. <span id="mod-package-source-indexterm-2" class="indexterm"></span>A fetched package is kept under
-        <code class="filename">~/.scaly/packages/</code>
-        (<code class="envar">SCALY_PACKAGES</code> names another place), by source, name
+        <code class="filename">~<span class="nb">/.</span>scaly/<wbr>packages/</code>
+        (<code class="envar">SCALY_<wbr>PACKAGES</code> names another place), by source, name
         and version, with its files read-only; nothing is written into the
         project. It is the third place a package is looked for, after the
-        installation and the project's <code class="filename">./packages/</code> — so
+        installation and the project's <code class="filename">.<span class="nb">/p</span>ackages/</code> — so
         copying a package there is how a project keeps its own copy, and
         editing that copy is how it patches a dependency.</p>
 <p class="para">A version the package's record names is taken from the commit
@@ -229,8 +229,8 @@ if b.area() = 12
 <section id="mod-package-cache" class="section">
 <h3 class="title"><span class="label">16.3.2. </span>The cache</h3>
 <p class="para"><span id="mod-package-cache-indexterm-1" class="indexterm"></span><span id="mod-package-cache-indexterm-2" class="indexterm"></span>A package is compiled once. The first program that uses it has
-        it compiled into the cache, <code class="filename">~/.scaly/cache</code>
-        (<code class="envar">SCALY_CACHE</code> names another place); every later build
+        it compiled into the cache, <code class="filename">~<span class="nb">/.</span>scaly/<wbr>cache</code>
+        (<code class="envar">SCALY_<wbr>CACHE</code> names another place); every later build
         links what lies there. Beside the compiled package lies its
         <em class="emphasis">interface</em> <span id="mod-package-cache-indexterm-3" class="indexterm"></span>— the package as a caller sees it,
         every declaration and no body — and that is what the compiler reads
@@ -242,8 +242,8 @@ if b.area() = 12
         asked for — a changed package or a new compiler leaves the files of
         the state before. <kbd class="userinput">scaly clean</kbd> <span id="mod-package-cache-indexterm-4" class="indexterm"></span><span id="mod-package-cache-indexterm-5" class="indexterm"></span>empties the
         cache; what is needed is made again by the next build. The packages
-        that were fetched (<code class="filename">~/.scaly/packages</code>) and the
-        programs that were installed (<code class="filename">~/.scaly/bin</code>) are
+        that were fetched (<code class="filename">~<span class="nb">/.</span>scaly/<wbr>packages</code>) and the
+        programs that were installed (<code class="filename">~<span class="nb">/.</span>scaly<span class="nb">/b</span>in</code>) are
         not the cache and stay.</p>
 </section>
 <section id="mod-package-versions" class="section">
@@ -251,19 +251,19 @@ if b.area() = 12
 <p class="para"><span id="ix.pkgver" class="indexterm"></span>The rules of a package's versions are few, and the tool checks
         them.</p>
 <p class="para"><em class="emphasis">A version is a directory.</em>
-        <code class="filename">packages/json/0.1.3/</code> is version 0.1.3 of
+        <code class="filename">packages/<wbr>json<span class="nb">/0</span>.1.3/</code> is version 0.1.3 of
         <code class="code">json</code>, and the next version is another directory beside
         it. There are no tags, no registry and no manifest.</p>
 <p class="para"><em class="emphasis">Published is what the package's record names.</em>
         <span id="mod-package-versions-indexterm-2" class="indexterm"></span><span id="mod-package-versions-indexterm-3" class="indexterm"></span>Beside its version directories a package keeps the file
-        <code class="filename">packages/json/published</code>, a line for each
+        <code class="filename">packages/<wbr>json/<wbr>published</code>, a line for each
         published version:</p>
 <pre class="programlisting">
 <code>0.1.2 8c1f0e…  5d2a97…
 0.1.3 b41c77…  0e93ab…</code></pre>
 <p class="para">The version, the commit its directory lay at when it was
         published, and the git tree of that directory.
-        <b class="command">scaly publish</b> writes the lines; nobody else needs
+        <b class="command">scal<span class="nb">y p</span>ublish</b> writes the lines; nobody else needs
         to. A version directory <em class="emphasis">without</em> a line is a
         version being written: it may change from commit to commit, on the
         default branch too, and a program that declares it gets it as it
@@ -334,7 +334,7 @@ if b.area() = 12
 scaly publish</code></pre>
 <p class="para">Both run at the root of the package's repository and speak with
         the remote <code class="literal">origin</code> (another remote, an address or a
-        path may follow). <kbd class="userinput">scaly publish --check</kbd>
+        path may follow). <kbd class="userinput">scaly publish <span class="nb">--c</span>heck</kbd>
         <span id="mod-package-versions-indexterm-4" class="indexterm"></span><span id="mod-package-versions-indexterm-5" class="indexterm"></span>changes nothing: it says whether every published version is still
         what its line names, whether the remote's record is still all here,
         and whether every new version's number says what it changed. A
@@ -357,7 +357,7 @@ scaly publish</code></pre>
         committed, and both commits are pushed. From then on the version is
         fixed.</p>
 <p class="para">Making the next version of a package is therefore: give
-        <code class="filename">packages/json/0.1.3/</code> the number the change
+        <code class="filename">packages/<wbr>json<span class="nb">/0</span>.1.3/</code> the number the change
         takes, work and commit there as long as it takes, and
         <kbd class="userinput">scaly publish</kbd> when it is done. The directory
         may be copied, and then both versions lie side by side; it may as
@@ -380,7 +380,7 @@ scaly publish</code></pre>
         line there that is not lower. So the declarations need not follow
         when a package they name begins its next version: a program that
         says <code class="code">package json 0.1.3</code> builds against a tree or an
-        installation that has <code class="filename">packages/json/0.1.4/</code>
+        installation that has <code class="filename">packages/<wbr>json<span class="nb">/0</span>.1.4/</code>
         alone. A version of another line never stands in, and neither does a
         lower one.<span id="mod-package-versions-indexterm-8" class="indexterm"></span></p>
 </section>
@@ -388,7 +388,7 @@ scaly publish</code></pre>
 <h3 class="title"><span class="label">16.3.4. </span>Starting a package</h3>
 <pre class="programlisting">
 <code>scaly new shapes --lib</code></pre>
-<p class="para">creates <code class="filename">shapes/packages/shapes/0.1.0/shapes.scaly</code>:
+<p class="para">creates <code class="filename">shapes/<wbr>packages/<wbr>shapes/<wbr>0.1.0/<wbr>shapes<wbr>.scaly</code>:
         <span id="mod-package-new-indexterm-1" class="indexterm"></span><span id="mod-package-new-indexterm-2" class="indexterm"></span><span id="mod-package-new-indexterm-3" class="indexterm"></span>a package with one function and its test. Its root file declares the
         packages it uses — the standard library too, which only a program gets
         without saying so:</p>
@@ -407,7 +407,7 @@ define shapes
         0
     }
 }</code></pre>
-<p class="para"><kbd class="userinput">scaly test packages/shapes/0.1.0/shapes.scaly</kbd>
+<p class="para"><kbd class="userinput">scaly test packages/<wbr>shapes/<wbr>0.1.0/<wbr>shapes<wbr>.scaly</kbd>
         runs its tests. A program in the directory that holds
         <code class="filename">packages/</code> uses it with
         <code class="code">package shapes 0.1.0</code>; once the directory is a git
@@ -442,14 +442,14 @@ print(shapes.greeting("world"))</code></pre>
 scaly install github.com/someone/shapes shapes 0.1.0 shapes_check</code></pre>
 <p class="para"><span id="mod-package-programs-indexterm-4" class="indexterm"></span><span id="mod-package-programs-indexterm-5" class="indexterm"></span>fetches the package from that repository, builds its programs —
         all of them, or the one named — optimised as
-        <kbd class="userinput">scaly build --release</kbd> does, and puts them
+        <kbd class="userinput">scaly build <span class="nb">--r</span>elease</kbd> does, and puts them
         beside <b class="command">scaly</b> itself, in
-        <code class="filename">~/.scaly/bin</code> (<code class="envar">SCALY_BIN</code> names
+        <code class="filename">~<span class="nb">/.</span>scaly<span class="nb">/b</span>in</code> (<code class="envar">SCALY_BIN</code> names
         another place). A package without <code class="filename">programs/</code> <span id="mod-package-programs-indexterm-6" class="indexterm"></span>is a
-        library, and <b class="command">scaly install</b> says so.</p>
+        library, and <b class="command">scal<span class="nb">y i</span>nstall</b> says so.</p>
 <p class="para"><kbd class="userinput">scaly install</kbd> <span id="mod-package-programs-indexterm-7" class="indexterm"></span>without arguments lists what
         it has installed — program, package, version and source —, and
-        <kbd class="userinput">scaly uninstall shapes_check</kbd> removes one of
+        <kbd class="userinput">scaly uninstall shapes_<wbr>check</kbd> removes one of
         those. It goes by its own record and removes nothing else of that
         directory.</p>
 </section>
@@ -475,7 +475,7 @@ scaly install github.com/someone/shapes shapes 0.1.0 shapes_check</code></pre>
 </li>
 <li class="listitem"><p class="para">The namespace of a <em class="emphasis">declared child module</em>.
             <span id="mod-use-default-indexterm-1" class="indexterm"></span>When a file declares <code class="code">module geometry</code> and
-            <code class="filename">geometry.scaly</code> defines a namespace of the
+            <code class="filename">geometry<wbr>.scaly</code> defines a namespace of the
             same name, that namespace is visible in the declaring file, so its
             members can be reached qualified:</p>
 <pre class="programlisting">
@@ -505,7 +505,7 @@ let a geometry.unit_area()   ; qualified access, no use needed</code></pre>
 <code>use myprog.shapes.Box            ; Box from module shapes of program myprog
 use scalyc.compiler.Modeler      ; Modeler from package scalyc</code></pre>
 <p class="para">A module that is named after the single type it defines — the
-        file <code class="filename">Modeler.scaly</code> defining
+        file <code class="filename">Modeler<wbr>.scaly</code> defining
         <code class="code">Modeler</code> — is addressed once, as the path spells it; the
         module and the type do not appear as two separate path segments.</p>
 </section>
@@ -535,9 +535,9 @@ if b.area() = 12
 <code>myprog.scaly:3:7: error: function not found: Box - defined in
     myprog.shapes but not visible here; add: use myprog.shapes.Box</code></pre>
 <p class="para"><span id="mod-use-diagnostic-indexterm-1" class="indexterm"></span><span id="mod-use-diagnostic-indexterm-2" class="indexterm"></span>Two compiler flags support working with visibility:
-        <code class="option">--no-use-vis</code> disables enforcement entirely (every
+        <code class="option"><span class="nb">--n</span>o<span class="nb">-u</span>se<span class="nb">-v</span>is</code> disables enforcement entirely (every
         type in the program is visible everywhere, the pre-visibility
-        behavior), and <code class="option">--use-vis</code> prints an advisory report of
+        behavior), and <code class="option"><span class="nb">--u</span>se<span class="nb">-v</span>is</code> prints an advisory report of
         every reference that strict visibility would reject — useful when
         migrating an existing codebase, to collect the needed
         <code class="code">use</code> lines before turning enforcement on.</p>
@@ -546,7 +546,7 @@ if b.area() = 12
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="controlflow.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 15. Control Flow</span></a><a rel="next" class="next" href="tools.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Appendix A. The Tools</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="controlflow.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 15. Control Flow</span></a><a rel="next" class="next" href="tools.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Appendix A. The Tools</span></a></nav>
 </footer>
 </body>
 </html>

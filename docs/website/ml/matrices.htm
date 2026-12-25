@@ -21,11 +21,11 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<a class="portal" href="../">scaly.io</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">Machine Learning with Scaly</a></li><li><span aria-current="page">Chapter 3. Many Points at Once</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="field.htm" title="Chapter 2. A First Model"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="Machine Learning with Scaly"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="tape.htm" title="Chapter 4. The Tape"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="field.htm" title="Chapter 2. A First Model"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="Machine Learning with Scaly"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="tape.htm" title="Chapter 4. The Tape"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 <nav class="elsewhere" aria-label="Elsewhere"><a href="matrices.de.htm" class="language">Deutsch</a><a href="scaly-ml.pdf">PDF</a><a href="../play/">The playground</a><a href="../lang/">The language</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
 </header>
 <main id="text">
 <section id="matrices" class="chapter">
@@ -272,8 +272,8 @@ function zeros(rows: int, cols: int) returns Matrix
 <section id="matrices-fast" class="section">
 <h2 class="title"><span class="label">3.4. </span>Fast</h2>
 <p class="para"><span id="matrices-fast-indexterm-1" class="indexterm"></span>That leaves the question of how fast all this is. For our circle
-      it is hardly worth asking: built with <b class="command">scaly build
-      --release</b>, the program takes a hundredth of a second for its
+      it is hardly worth asking: built with <b class="command">scal<span class="nb">y b</span>uil<span class="nb">d
+      --r</span>elease</b>, the program takes a hundredth of a second for its
       500 learning steps. With images it is another matter; <span id="matrices-fast-indexterm-2" class="indexterm"></span>the handwritten
       digits of MNIST are 60,000 images of 784 points each. <span id="matrices-fast-indexterm-3" class="indexterm"></span><span id="matrices-fast-indexterm-4" class="indexterm"></span>How the time
       grows with the size shows in the matrix product on its own, <span class="inlineequation"><math><mi>C</mi><mo>=</mo><mi>A</mi><mi>B</mi></math></span> for
@@ -383,7 +383,7 @@ function zeros(rows: int, cols: int) returns Matrix
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="field.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 2. A First Model</span></a><a rel="next" class="next" href="tape.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 4. The Tape</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="field.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 2. A First Model</span></a><a rel="next" class="next" href="tape.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 4. The Tape</span></a></nav>
 </footer>
 </body>
 </html>

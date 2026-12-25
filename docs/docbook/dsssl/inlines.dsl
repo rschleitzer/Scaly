@@ -26,12 +26,8 @@
 ;; that does not know the three characteristics takes them without a
 ;; word and sets a name as a word. In a listing the lines are kept, and
 ;; nothing of this holds.
-(define (name-after)
-  (if (and %name-wrap% (string? %name-wrap-after%)) %name-wrap-after% ""))
-
-(define (name-before)
-  (if (and %name-wrap% (string? %name-wrap-before%)) %name-wrap-before% ""))
-
+;; (name-after and name-before, the characters as the parameters say
+;; them, are in structure.dsl: HTML asks them too)
 ;; (asked in the value of the characteristic, with what it inherits)
 (define (name-least inherited)
   (if (and %name-wrap% %name-wrap-min%) %name-wrap-min% inherited))
@@ -47,6 +43,14 @@
 (define (in-index-term?)
   (inside? (current-node) '("indexterm" "indexentry")))
 
+;; An option with its argument written in it ("-t pdf") and a command
+;; with a blank in it are ONE thing to a reader, and are asked to stay
+;; in one line (%name-keep-blanks%): the standard's characteristic for
+;; it is said in the sequence of the name. (The engine takes it and does
+;; not do it yet: until it does, a line may end at such a blank on the
+;; printed page. The pages of HTML hold the blank themselves.)
+;; (name-bound?, which says whether the current element is such a one,
+;; is in structure.dsl)
 ;; In the typewriter face, as large as it looks beside the text face.
 (define (mono)
   (linked
@@ -58,6 +62,7 @@
       hyphenation-remain-char-count: (name-least (inherited-hyphenation-remain-char-count))
       hyphenation-push-char-count: (name-least (inherited-hyphenation-push-char-count))
       word-wrap-char: (name-sign)
+      inhibit-line-breaks?: (name-bound?)
       (process-children))))
 
 (define (mono-italic)
@@ -71,6 +76,7 @@
       hyphenation-remain-char-count: (name-least (inherited-hyphenation-remain-char-count))
       hyphenation-push-char-count: (name-least (inherited-hyphenation-push-char-count))
       word-wrap-char: (name-sign)
+      inhibit-line-breaks?: (name-bound?)
       (process-children))))
 
 (define (mono-bold)
@@ -84,6 +90,7 @@
       hyphenation-remain-char-count: (name-least (inherited-hyphenation-remain-char-count))
       hyphenation-push-char-count: (name-least (inherited-hyphenation-push-char-count))
       word-wrap-char: (name-sign)
+      inhibit-line-breaks?: (name-bound?)
       (process-children))))
 
 ;; In a listing the size is the listing's.
@@ -102,6 +109,7 @@
       hyphenation-remain-char-count: (name-least (inherited-hyphenation-remain-char-count))
       hyphenation-push-char-count: (name-least (inherited-hyphenation-push-char-count))
       word-wrap-char: (name-sign)
+      inhibit-line-breaks?: (name-bound?)
       (process-children))))
 
 (define (gui)

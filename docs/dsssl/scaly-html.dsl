@@ -15,26 +15,38 @@
     it). A stylesheet over html.dsl: a page for each part, chapter and
     appendix, the contents on the first one, the index of the book as a
     page, a box on every page that searches it. Here is only what these
-    books want otherwise: the names of their files, which are the
-    addresses the site has had for them; the portal's look and the
-    script of the listings beside the stylesheets' own; the way to the
-    PDF, the other language and the rest of the site; a drawing as an
-    object; a nonterminal of the grammar as a link to its production.
+    books want otherwise, each said where the outfit has a parameter or
+    a place for it and no rule of the outfit written again: the names of
+    their files, which are the addresses the site has had for them; the
+    portal's look and the script of the listings beside the stylesheets'
+    own; the way to the PDF, the other language and the rest of the
+    site; a drawing as an object.
 -->
 <style-sheet>
 <style-specification use="html">
 <style-specification-body>
 
-;; ------------------------------------------------------------- parameters
+;; ------------------------------------------------------------- the files
 
-;; What the names of a book's files carry for its language: nothing in
-;; English. The German book is set with ".de" (docs/books.sh says so on
-;; the command line), and so both languages of a book stand in one
-;; directory: field.htm and field.de.htm, index.html and index.de.html.
-(define %book-suffix% "")
+;; The addresses the site has had for these books stay: a chapter is
+;; its xml:id and .htm, the first page index.html.
+(define %html-ext% ".htm")
+(define %html-root-ext% ".html")
 
-;; The file the box of the search reads, one for each language.
-(define %html-search-data% (string-append "dazy-index" %book-suffix% ".js"))
+;; The German book is set with ".de" here (docs/books.sh says so on the
+;; command line), and so both languages of a book stand in one
+;; directory: field.htm and field.de.htm, index.html and index.de.html,
+;; dazy-index.js and dazy-index.de.js.
+(define %html-name-suffix% "")
+
+;; The pictures of a book are laid beside its pages by docs/books.sh,
+;; which has them drawn by their programs (docs/figures.py) into the
+;; directory of the pages: there is none beside the document for the
+;; engine to copy, and a page names a picture as the document does
+;; (fig/tanh.png).
+(define %html-copy-media% #f)
+
+;; ------------------------------------------------- the look, the scripts
 
 ;; Behind dazy.css, which the stylesheets write: the two faces of the
 ;; site, which the site serves itself (website/fonts), and the books'
@@ -44,17 +56,15 @@
 ;; Behind the script of the search: the words of the language
 ;; (book/words.js), the listings that run (runnable.js, which
 ;; docs/runnable.py writes) and what the pages do with both
-;; (book/book.js): a listing coloured, copied, run in the page.
+;; (book/book.js): a listing coloured, copied, run in the page. The
+;; colours of Scaly are that script's: the listings of these books say
+;; no language, so the stylesheets colour none of them, and the script
+;; has the words of the language as ./mkp generates them from its
+;; grammar. (A listing that does say a language is coloured by the
+;; stylesheets, and the script leaves it as they made it.)
 (define %html-script-more% '("words.js" "runnable.js" "book.js"))
 
-;; ------------------------------------------------------------- the files
-
-;; The addresses the site has had for these books stay: a chapter is
-;; its xml:id and .htm, the first page index.html.
-(define (page-file nd)
-  (if (top-element? nd)
-      (string-append %html-root-name% %book-suffix% ".html")
-      (string-append (page-name nd) %book-suffix% ".htm")))
+;; ---------------------------------------------------- what a book is
 
 ;; A book is known by the xml:id of its element, and its PDF is named
 ;; by it: scaly-spec.pdf, scaly-ml.pdf, scaly-ml.de.pdf.
@@ -63,21 +73,18 @@
     (if id id "book")))
 
 (define (book-pdf nd)
-  (string-append (book-id nd) %book-suffix% ".pdf"))
+  (string-append (book-id nd) %html-name-suffix% ".pdf"))
 
 ;; Has the book another language beside it? Machine Learning with Scaly
 ;; has, English and German.
 (define (two-languages? nd)
   (equal? (book-id nd) "scaly-ml"))
 
-;; The same page in the other language.
+;; The same page in the other language: its name with the other suffix.
 (define (other-language-file nd)
-  (if (top-element? nd)
-      (string-append %html-root-name% (other-suffix) ".html")
-      (string-append (page-name nd) (other-suffix) ".htm")))
-
-(define (other-suffix)
-  (if (equal? %book-suffix% "") ".de" ""))
+  (string-append (page-name nd)
+                 (if (equal? %html-name-suffix% "") ".de" "")
+                 (if (top-element? nd) %html-root-ext% %html-ext%)))
 
 ;; --------------------------------------------- the words of these pages
 
@@ -95,8 +102,8 @@
 ;; ------------------------------------------------- around the text
 
 ;; Where a book leads to beside its own pages: its other language, its
-;; PDF, the pages to try things on, the source, the site. A list of
-;; (text address).
+;; PDF, the pages to try things on, the source. A list of (text address
+;; class).
 (define (elsewhere nd)
   (append
     (if (two-languages? nd)
@@ -109,31 +116,22 @@
         (list (list "Tour" "../play/tour.html" #f)))
     (list (list "GitHub" "https://github.com/rschleitzer/Scaly" #f))))
 
-(define (elsewhere-links nd)
-  (hb "nav" (list (list "class" "elsewhere") (list "aria-label" (scaly-word "Elsewhere" nd)))
-    (let loop ((rest (elsewhere nd)) (out (empty-sosofo)))
-      (if (null? rest)
-          out
-          (loop (cdr rest)
-                (sosofo-append out
-                  (h "a" (list (list "href" (cadr (car rest)))
-                               (list "class" (car (cdr (cdr (car rest))))))
-                    (literal (car (car rest))))))))))
-
-;; Over the text of a page, as html-pages.dsl has it, and two things
-;; more: before the line of the pages the way back to the site, behind
-;; the steps the links that lead out of the book.
-(define (page-top nd)
-  (let ((top (document-element nd)))
-    (hb "header" '(("class" "page-top"))
-      (line-end)
-      (hb "a" (list (list "class" "skip") (list "href" (string-append "#" (main-id nd))))
-        (literal (gentext "html-skip" nd)))
-      (hb "a" '(("class" "portal") ("href" "../")) (literal "scaly.io"))
-      (if %html-trail% (trail nd) (empty-sosofo))
-      (if (search? top) (search-box nd top) (empty-sosofo))
-      (steps nd #f)
-      (elsewhere-links nd))))
+;; At the head of every page, behind the way to the pages around it (the
+;; outfit's place for it): the links that lead out of the book, and the
+;; way back to the site, which the style sheet puts first in the row,
+;; before the line that says where the page is.
+(define ($html-page-top$ nd)
+  (sosofo-append
+    (hb "nav" (list (list "class" "elsewhere") (list "aria-label" (scaly-word "Elsewhere" nd)))
+      (let loop ((rest (elsewhere nd)) (out (empty-sosofo)))
+        (if (null? rest)
+            out
+            (loop (cdr rest)
+                  (sosofo-append out
+                    (h "a" (list (list "href" (cadr (car rest)))
+                                 (list "class" (car (cdr (cdr (car rest))))))
+                      (literal (car (car rest)))))))))
+    (hb "a" '(("class" "portal") ("href" "../")) (literal "scaly.io"))))
 
 ;; ------------------------------------------------------- the first page
 
@@ -145,78 +143,49 @@
         (loop (next-page page))
         page)))
 
-;; A book, as html-book.dsl has it, and under its title matter the
-;; ways into it: the first chapter, the PDF, and for the language the
-;; tour in the browser.
-(define (division)
-  (let* ((nd (current-node))
-         (body (children-except nd %division-front%)))
-    (in-page nd
-      (elb "section"
-        (line-end)
-        (if (titlepage-wanted? nd)
-            (titlepage nd)
-            (process-node-list (chosen (titlepage-candidates nd) '("title" "subtitle"))))
-        (if (top-element? nd) (book-actions nd) (empty-sosofo))
-        (if (contents-wanted? nd)
-            (contents nd)
-            (page-contents nd))
-        (lists-of-titles nd)
-        (process-node-list body)))))
-
 (define (action class address text)
   (h "a" (list (list "class" class) (list "href" address)) (literal text)))
 
-(define (book-actions nd)
+;; Under the title matter of a book, above its contents (the outfit's
+;; place for it): the ways into it -- the first chapter, the PDF, for
+;; the language the tour in the browser, for a book in two languages the
+;; other one.
+(define ($html-under-title$ nd)
   (let ((first (first-reading nd)))
-    (hb "p" '(("class" "actions"))
-      (if (node-list-empty? first)
-          (empty-sosofo)
-          (action "button primary" (address-of first) (scaly-word "Start reading" nd)))
-      (if (two-languages? nd)
-          (empty-sosofo)
-          (action "button" "../play/tour.html" "Take the tour in the browser"))
-      (action "button" (book-pdf nd) (scaly-word "The PDF" nd))
-      (if (two-languages? nd)
-          (action "button" (other-language-file nd) (scaly-word "other-language" nd))
-          (empty-sosofo)))))
+    (if (top-element? nd)
+        (hb "p" '(("class" "actions"))
+          (if (node-list-empty? first)
+              (empty-sosofo)
+              (action "button primary" (address-of first) (scaly-word "Start reading" nd)))
+          (if (two-languages? nd)
+              (empty-sosofo)
+              (action "button" "../play/tour.html" "Take the tour in the browser"))
+          (action "button" (book-pdf nd) (scaly-word "The PDF" nd))
+          (if (two-languages? nd)
+              (action "button" (other-language-file nd) (scaly-word "other-language" nd))
+              (empty-sosofo)))
+        (empty-sosofo))))
 
-;; ----------------------------------------------------------------- rules
+;; -------------------------------------------------------------- pictures
 
-;; A picture, as html-media.dsl has it, but a drawing (SVG) is an object
-;; and no img: only an object may load the formula font its letters ask
-;; for (fonts/ beside the pages). Its alt is its label and its content.
-(element imagedata
-  (let* ((nd (current-node))
-         (file (picture-file nd))
-         (width (let ((w (css-length (attr "width" nd))))
-                  (if w w (css-length (attr "contentwidth" nd)))))
-         (depth (let ((d (css-length (attr "depth" nd))))
-                  (if d d (css-length (attr "contentdepth" nd)))))
-         (sized (styles (if width (string-append "width: " width) #f)
-                        (if depth (string-append "height: " depth) #f))))
-    (cond ((not file) (empty-sosofo))
-          ((member (extension-of file) '("svg" "SVG"))
-           (h "object" (list (list "id" (attr-text "xml:id" nd))
-                             (list "type" "image/svg+xml")
-                             (list "data" (media-address file))
-                             (list "role" "img")
-                             (list "aria-label" (alt-of (media-of nd)))
-                             (list "style" sized))
-             (literal (alt-of (media-of nd)))))
-          (else
-           (void "img" (list (list "id" (attr-text "xml:id" nd))
-                             (list "src" (media-address file))
-                             (list "alt" (alt-of (media-of nd)))
-                             (list "style" sized)))))))
-
-;; A nonterminal of the grammar leads to the production that defines it
-;; (def: the xml:id of the production).
-(element nonterminal
-  (let ((to (target-of (attr "def"))))
-    (if (node-list-empty? to)
-        (in-line (process-children))
-        (link-to-node to (el (line-name-of (current-node)) (process-children))))))
+;; A picture in the page (the outfit's place for it): a drawing (SVG) is
+;; an object and no img -- only an object may load the formula font its
+;; letters ask for (fonts/ beside the pages) --, with what stands for it
+;; as its label and its content; any other picture the img the outfit
+;; makes of it.
+(define ($html-picture$ nd address alt sizes)
+  (if (member (extension-of address) '("svg" "SVG"))
+      (h "object" (list (list "id" (attr-text "xml:id" nd))
+                        (list "type" "image/svg+xml")
+                        (list "data" address)
+                        (list "role" "img")
+                        (list "aria-label" alt)
+                        (list "style" sizes))
+        (literal alt))
+      (void "img" (list (list "id" (attr-text "xml:id" nd))
+                        (list "src" address)
+                        (list "alt" alt)
+                        (list "style" sizes)))))
 
 </style-specification-body>
 </style-specification>

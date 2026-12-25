@@ -21,11 +21,11 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Zum Text</a>
-<a class="portal" href="../">scaly.io</a>
 <nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.de.html">Maschinelles Lernen mit Scaly</a></li><li><span aria-current="page">Kapitel 2. Ein erstes Modell</span></li></ol></nav>
 <div class="search" data-source="dazy-index.de.js" data-label="Im Index suchen"><a href="index-index.de.htm">Stichwortverzeichnis</a></div>
-<nav class="steps" aria-label="Seiten"><a rel="prev" class="prev" href="why.de.htm" title="Kapitel 1. Warum ohne Python"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="index.de.html" title="Maschinelles Lernen mit Scaly"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="next" class="next" href="matrices.de.htm" title="Kapitel 3. Viele Punkte auf einmal"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="why.de.htm" title="Kapitel 1. Warum ohne Python"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="index.de.html" title="Maschinelles Lernen mit Scaly"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="next" class="next" href="matrices.de.htm" title="Kapitel 3. Viele Punkte auf einmal"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 <nav class="elsewhere" aria-label="Anderswo"><a href="field.htm" class="language">English</a><a href="scaly-ml.de.pdf">PDF</a><a href="../play/">Der Playground</a><a href="../lang/">Die Sprache</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
 </header>
 <main id="text">
 <section id="field" class="chapter">
@@ -55,7 +55,7 @@
       und <span class="inlineequation"><math><mi>y</mi></math></span>, jeweils von -6 bis +6. In diese Ebene setzen
       wir Punkte zweier Sorten: orange und blau. In den Programmen wird die
       Sorte eines Punkts durch eine Zahl dargestellt: <code class="literal">1</code>
-      für orange und <code class="literal">-1</code> für blau.</p>
+      für orange und <code class="literal"><span class="nb">-1</span></code> für blau.</p>
 <p class="para"><span id="field-points-indexterm-1" class="indexterm"></span>Ein <em class="emphasis">Modell</em> ist eine Funktion, die aus den
       Koordinaten <span class="inlineequation"><math><mi>x</mi></math></span> und <span class="inlineequation"><math><mi>y</mi></math></span> eines Orts
       in dieser Ebene eine Vermutung über die Sorte eines Punkts an diesem
@@ -657,7 +657,7 @@
 <section id="field-program" class="section">
 <h2 class="title"><span class="label">2.10. </span>Das Programm des Spielfelds</h2>
 <p class="para"><span id="field-program-indexterm-1" class="indexterm"></span><span id="field-program-indexterm-2" class="indexterm"></span><span id="field-program-indexterm-3" class="indexterm"></span>Hinter der Seite steht ein einziges Scaly-Programm,
-      <code class="filename">field.scaly</code>, für WebAssembly gebaut. Es ist das
+      <code class="filename">field<wbr>.scaly</code>, für WebAssembly gebaut. Es ist das
       Programm der <a class="link" href="../play/model/#model=hidden&#38;lang=de">Seite mit dem Netz für XOR</a>,
       erwachsen geworden: <span id="field-program-indexterm-4" class="indexterm"></span>alles, was die Seite einstellen lässt, und die
       Backpropagation, die <code class="literal">network_step</code> für ein Netz
@@ -683,7 +683,7 @@
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="why.de.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 1. Warum ohne Python</span></a><a rel="next" class="next" href="matrices.de.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 3. Viele Punkte auf einmal</span></a></nav>
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="why.de.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 1. Warum ohne Python</span></a><a rel="next" class="next" href="matrices.de.htm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 3. Viele Punkte auf einmal</span></a></nav>
 </footer>
 </body>
 </html>

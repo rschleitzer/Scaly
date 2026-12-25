@@ -113,6 +113,7 @@
         (if (titlepage-wanted? nd)
             (titlepage nd)
             (process-node-list (chosen (titlepage-candidates nd) '("title" "subtitle"))))
+        ($html-under-title$ nd)
         (if (contents-wanted? nd)
             (contents nd)
             (page-contents nd))
@@ -177,6 +178,7 @@
                  (if (titlepage-wanted? nd)
                      (titlepage nd)
                      (process-node-list (chosen (titlepage-candidates nd) '("title" "subtitle"))))
+                 ($html-under-title$ nd)
                  (if (contents-wanted? nd) (contents nd) (page-contents nd))))
               (else
                (sosofo-append

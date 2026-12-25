@@ -48,7 +48,7 @@ else
     mkdir "$TMP/ml"
     for book in scaly-ml.xml: scaly-ml.de.xml:.de; do
       suffix=${book#*:}; book=${book%%:*}
-      if ! (cd "$TMP/ml" && SP_ENCODING=utf-8 "$DAZZLE" -t sgml-html ${suffix:+-V "(define %book-suffix% \"$suffix\")"} \
+      if ! (cd "$TMP/ml" && SP_ENCODING=utf-8 "$DAZZLE" -t sgml-html ${suffix:+-V "(define %html-name-suffix% \"$suffix\")"} \
               -d "$ROOT/docs/dsssl/scaly-html.dsl" "$ROOT/docs/docbook/xml.dcl" "$ROOT/docs/$book" 2> "$TMP/$book.err") \
          || [ -s "$TMP/$book.err" ]; then
         echo "mlbook: the pages of $book do not set"; head -5 "$TMP/$book.err"; rc=1

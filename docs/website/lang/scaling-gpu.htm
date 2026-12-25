@@ -21,11 +21,11 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<a class="portal" href="../">scaly.io</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><a href="scaling.htm">Part II. Scaling</a></li><li><span aria-current="page">Chapter 8. The Graphics Card</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="scaling-connections.htm" title="Chapter 7. Many Connections"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="scaling.htm" title="Part II. Scaling"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="scaling-machines.htm" title="Chapter 9. More Than One Machine"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="scaling-connections.htm" title="Chapter 7. Many Connections"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="scaling.htm" title="Part II. Scaling"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="scaling-machines.htm" title="Chapter 9. More Than One Machine"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 <nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
 </header>
 <main id="text">
 <section id="scaling-gpu" class="chapter">
@@ -107,12 +107,12 @@ $ SCALY_GPU=on ./mandelbrot
 mandelbrot 2000: 1588044 points inside
 $ SCALY_GPU=off ./mandelbrot
 mandelbrot 2000: 1588044 points inside</pre>
-<p class="para"><code class="option">--gpu-plan</code> <span id="scaling-gpu-overview-indexterm-5" class="indexterm"></span><span id="scaling-gpu-overview-indexterm-6" class="indexterm"></span>says for every parallel
+<p class="para"><code class="option"><span class="nb">--g</span>pu<span class="nb">-p</span>lan</code> <span id="scaling-gpu-overview-indexterm-5" class="indexterm"></span><span id="scaling-gpu-overview-indexterm-6" class="indexterm"></span>says for every parallel
       <code class="code">for</code> whether a card could run it: the loop over the rows
       is a <dfn class="firstterm">kernel</dfn> — a routine a card runs once
       per round —, with the vector it writes, the values it reads from
       around it, and the functions it calls. A program built with
-      <code class="option">--gpu</code> <span id="scaling-gpu-overview-indexterm-7" class="indexterm"></span>carries each of its kernels along, and decides
+      <code class="option"><span class="nb">--g</span>pu</code> <span id="scaling-gpu-overview-indexterm-7" class="indexterm"></span>carries each of its kernels along, and decides
       while it runs, loop by loop, whether the card or the processor's
       cores compute it (<a class="xref" href="scaling-gpu.htm#scaling-gpu-where">Section 8.4</a>).
       <code class="envar">SCALY_GPU</code> <span id="scaling-gpu-overview-indexterm-8" class="indexterm"></span>takes the decision away from it:
@@ -125,14 +125,14 @@ mandelbrot 2000: 1588044 points inside</pre>
       earlier than a <code class="code">double</code>, and on the edge of the set that
       moves nine points to the other side —, but it is the count of
       <em class="emphasis">this</em> program wherever it runs.</p>
-<p class="para">Built with <kbd class="userinput">scaly build --release --gpu</kbd> and
+<p class="para">Built with <kbd class="userinput">scaly build <span class="nb">--r</span>elease <span class="nb">--g</span>pu</kbd> and
       <code class="code">n</code> at 8000, the program took 4.0 seconds on one core,
       0.52 on all ten, and 0.06 where the card counted the rows — 0.02
       of them for the rows themselves.</p>
 <p class="para"><span id="scaling-gpu-overview-indexterm-9" class="indexterm"></span><span id="scaling-gpu-overview-indexterm-10" class="indexterm"></span>The card is reached through Metal, on a Mac, and — for the
       loops that allow it — through WebGPU
       (<a class="xref" href="scaling-gpu.htm#scaling-gpu-numbers">Section 8.5</a>). On a system without either,
-      <code class="option">--gpu</code> builds the program without its kernels, and
+      <code class="option"><span class="nb">--g</span>pu</code> builds the program without its kernels, and
       it runs on the processor's cores as it always did.</p>
 </section>
 <section id="scaling-gpu-kernel" class="section">
@@ -170,7 +170,7 @@ mandelbrot 2000: 1588044 points inside</pre>
       <code class="code">if</code>, <code class="code">while</code> and <code class="code">for</code>, a
       <code class="code">break</code> out of an inner loop. A loop that is no kernel is
       not an error. It runs on the cores, and
-      <code class="option">--gpu-plan</code> names what kept it from the card:</p>
+      <code class="option"><span class="nb">--g</span>pu<span class="nb">-p</span>lan</code> names what kept it from the card:</p>
 <pre class="programlisting">
 <code>function scaled(v: i32, k: i32) returns i32
     v * k + 1
@@ -290,7 +290,7 @@ gpu-plan: kernels.scaly:30:1: kernel (metal, webgpu): reduces sum; in out</pre>
       a translation, but comes back again and again, is tried on the card
       once the work it has brought adds up to one: from then on it is
       measured like any other, and goes where it is faster.</p>
-<p class="para"><code class="envar">SCALY_GPU_REPORT</code> <span id="scaling-gpu-where-indexterm-3" class="indexterm"></span>makes a program say at its end
+<p class="para"><code class="envar">SCALY_<wbr>GPU_<wbr>REPORT</code> <span id="scaling-gpu-where-indexterm-3" class="indexterm"></span>makes a program say at its end
       where each loop went. The program of this chapter with its 2000
       rows, and then with 8000:</p>
 <pre class="screen sample">
@@ -312,7 +312,7 @@ mandelbrot 8000: 25402925 points inside</pre>
       is not in the report at all: nobody asked about it.</p>
 <p class="para">How much there is to lose shows a loop of eight rounds that a
       program runs three thousand times. Left alone, it never leaves its
-      core. Forced to the card with <kbd class="userinput">SCALY_GPU=on</kbd>
+      core. Forced to the card with <kbd class="userinput">SCALY_<wbr>GPU=on</kbd>
       it took 0.57 seconds for what the core does in a blink — three
       thousand journeys of two tenths of a millisecond each.
       <kbd class="userinput">on</kbd> is for finding out what the card does
@@ -324,7 +324,7 @@ mandelbrot 8000: 25402925 points inside</pre>
       <span class="quote">“Many Cores, and the Card”</span> races a loop over one, two,
       four and all cores and the card, draws from what size on the card
       wins
-      (<a href="https://scaly.io/play/playground.html#25"><code class="uri">scaly.io/play/playground.html#25</code></a>),
+      (<a href="https://scaly.io/play/playground.html#25"><code class="uri">scaly<wbr>.io/<wbr>play/<wbr>playground<wbr>.html#25</code></a>),
       shows where the time of a run on the card goes, and what
       <code class="code">f32</code> costs against <code class="code">f64</code>.</p>
 </section>
@@ -398,25 +398,25 @@ gpu-plan: relaxed.scaly:9:9: kernel (metal, webgpu): out loose; calls half</pre>
       rows are a kernel for Metal as they stand, and would be one for
       WebGPU if the loop were relaxed. Counted there, the 2000 rows came
       to 1588048 points, four more than everywhere else.</p>
-<p class="para">A program built with <code class="option">--gpu</code> <span id="scaling-gpu-numbers-indexterm-7" class="indexterm"></span><span id="scaling-gpu-numbers-indexterm-8" class="indexterm"></span><span id="scaling-gpu-numbers-indexterm-9" class="indexterm"></span><span id="scaling-gpu-numbers-indexterm-10" class="indexterm"></span>carries a kernel in
+<p class="para">A program built with <code class="option"><span class="nb">--g</span>pu</code> <span id="scaling-gpu-numbers-indexterm-7" class="indexterm"></span><span id="scaling-gpu-numbers-indexterm-8" class="indexterm"></span><span id="scaling-gpu-numbers-indexterm-9" class="indexterm"></span><span id="scaling-gpu-numbers-indexterm-10" class="indexterm"></span>carries a kernel in
       both languages where both may run it, Metal's and WebGPU's, and
       uses Metal unless told otherwise.
-      <kbd class="userinput">SCALY_GPU_BACKEND=webgpu</kbd> sends the loops that
+      <kbd class="userinput">SCALY_<wbr>GPU_<wbr>BACKEND=webgpu</kbd> sends the loops that
       have a kernel for WebGPU there instead — through wgpu-native,
       the library that also sits under browsers, which the program opens
       when it first needs it and does without where it is not installed
       — and leaves the others on the processor. Whole numbers come
       back from that card exactly as from any other; a call takes two to
       three times as long as one through Metal.
-      <code class="option">--gpu-msl</code> and <code class="option">--gpu-wgsl</code> print
+      <code class="option"><span class="nb">--g</span>pu<span class="nb">-m</span>sl</code> and <code class="option"><span class="nb">--g</span>pu<span class="nb">-w</span>gsl</code> print
       the kernels as the compiler writes them.</p>
 <p class="para"><span id="scaling-gpu-numbers-indexterm-11" class="indexterm"></span><span id="scaling-gpu-numbers-indexterm-12" class="indexterm"></span><span id="scaling-gpu-numbers-indexterm-13" class="indexterm"></span>A browser is the other place with such a card. Built with
-      <kbd class="userinput">scaly build --target wasm32-wasip1 --gpu</kbd>, a
+      <kbd class="userinput">scaly build <span class="nb">--t</span>arget wasm32-<wbr>wasip1 <span class="nb">--g</span>pu</kbd>, a
       program carries its kernels for WebGPU alone and asks the page it
       runs in for the card; a page that has none to give — or the
       command line — answers no, and every loop stays on the
       processor. The standard library brings the page's side along
-      (<code class="filename">web/gpu-host.mjs</code> beside the WASI host): the
+      (<code class="filename">web<span class="nb">/g</span>pu-<wbr>host.mjs</code> beside the WASI host): the
       program runs in a worker, the card belongs to a second one, and the
       loop waits for its rounds exactly as it does natively. The decision
       is the same too, taken where the processor has measured a round. A
@@ -427,7 +427,7 @@ gpu-plan: relaxed.scaly:9:9: kernel (metal, webgpu): out loose; calls half</pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="scaling-connections.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 7. Many Connections</span></a><a rel="next" class="next" href="scaling-machines.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 9. More Than One Machine</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="scaling-connections.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 7. Many Connections</span></a><a rel="next" class="next" href="scaling-machines.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 9. More Than One Machine</span></a></nav>
 </footer>
 </body>
 </html>

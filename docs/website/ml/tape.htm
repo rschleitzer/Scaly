@@ -21,11 +21,11 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<a class="portal" href="../">scaly.io</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">Machine Learning with Scaly</a></li><li><span aria-current="page">Chapter 4. The Tape</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="matrices.htm" title="Chapter 3. Many Points at Once"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="Machine Learning with Scaly"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="digits.htm" title="Chapter 5. Digits"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="matrices.htm" title="Chapter 3. Many Points at Once"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="Machine Learning with Scaly"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="digits.htm" title="Chapter 5. Digits"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 <nav class="elsewhere" aria-label="Elsewhere"><a href="tape.de.htm" class="language">Deutsch</a><a href="scaly-ml.pdf">PDF</a><a href="../play/">The playground</a><a href="../lang/">The language</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
 </header>
 <main id="text">
 <section id="tape" class="chapter">
@@ -295,7 +295,7 @@ procedure backward(mutable loss: Value)
 <p class="para"><span id="tape-same-indexterm-3" class="indexterm"></span><span id="tape-same-indexterm-4" class="indexterm"></span><span id="tape-same-indexterm-5" class="indexterm"></span><span id="tape-same-indexterm-6" class="indexterm"></span>The tape is not free. It makes a second matrix for every value,
       and it also forms derivatives nobody needs, the ones by the points.
       For 50,000 learning steps it takes 1.65 seconds instead of 1.02, both
-      built with <b class="command">scaly build --release</b>, on the same M1 Pro.
+      built with <b class="command">scal<span class="nb">y b</span>uil<span class="nb">d --r</span>elease</b>, on the same M1 Pro.
       Memory does not grow all the same: at most 2.06 MB, for 500 steps as
       for 50,000, because the entries go with the page of
       <code class="literal">step</code>.</p>
@@ -360,7 +360,7 @@ procedure backward(mutable loss: Value)
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="matrices.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 3. Many Points at Once</span></a><a rel="next" class="next" href="digits.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 5. Digits</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="matrices.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 3. Many Points at Once</span></a><a rel="next" class="next" href="digits.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 5. Digits</span></a></nav>
 </footer>
 </body>
 </html>

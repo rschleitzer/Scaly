@@ -21,11 +21,11 @@
 <body class="page chapter">
 <header class="page-top">
 <a class="skip" href="#text">Skip to the text</a>
-<a class="portal" href="../">scaly.io</a>
 <nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The Scaly Programming Language</a></li><li><a href="reference.htm">Part III. Language Reference</a></li><li><span aria-current="page">Chapter 14. Expressions</span></li></ol></nav>
 <div class="search" data-source="dazy-index.js" data-label="Search the index"><a href="index-index.htm">Index</a></div>
-<nav class="steps" aria-label="Pages"><a rel="prev" class="prev" href="definitions.htm" title="Chapter 13. Definitions"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.htm" title="Part III. Language Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="controlflow.htm" title="Chapter 15. Control Flow"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="definitions.htm" title="Chapter 13. Definitions"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="reference.htm" title="Part III. Language Reference"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The Scaly Programming Language"><span class="way">Start</span></a><a rel="next" class="next" href="controlflow.htm" title="Chapter 15. Control Flow"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
 <nav class="elsewhere" aria-label="Elsewhere"><a href="scaly-spec.pdf">PDF</a><a href="../play/tour.html">Tour</a><a href="https://github.com/rschleitzer/Scaly">GitHub</a></nav>
+<a class="portal" href="../">scaly.io</a>
 </header>
 <main id="text">
 <section id="expressions" class="chapter">
@@ -122,7 +122,7 @@
 <tbody class="tbody">
 <tr class="row"><td class="entry">none, a prefix, or one waiting for its operand</td>
 <td class="entry">an operator name</td>
-<td class="entry"><span id="expr-overview-indexterm-4" class="indexterm"></span>a prefix: it takes the next value (<code class="literal">-x</code>, <code class="literal">a - -2</code>, <code class="literal">not not a</code>)</td>
+<td class="entry"><span id="expr-overview-indexterm-4" class="indexterm"></span>a prefix: it takes the next value (<code class="literal"><span class="nb">-x</span></code>, <code class="literal">a - <span class="nb">-2</span></code>, <code class="literal">not not a</code>)</td>
 </tr>
 <tr class="row"><td class="entry">a value</td>
 <td class="entry">an operator its type declares</td>
@@ -134,7 +134,7 @@
 </tr>
 <tr class="row"><td class="entry">a function</td>
 <td class="entry">one other value</td>
-<td class="entry">the call with that one argument (<code class="literal">print "hi"</code>, <code class="literal">twice -5</code>)</td>
+<td class="entry">the call with that one argument (<code class="literal">print "hi"</code>, <code class="literal">twice <span class="nb">-5</span></code>)</td>
 </tr>
 <tr class="row"><td class="entry">a type</td>
 <td class="entry">a tuple</td>
@@ -231,8 +231,8 @@
 <td class="entry"><code class="literal">0
         </code></td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">-7</code></td>
-<td class="entry"><code class="literal">-7
+<tr class="row"><td class="entry"><code class="literal"><span class="nb">-7</span></code></td>
+<td class="entry"><code class="literal"><span class="nb">-7</span>
 
     </code></td>
 </tr>
@@ -357,7 +357,7 @@
 <p class="para">An operation is a sequence of things: values, names, operator names, tuples in parentheses, vector literals in brackets and blocks in braces, each perhaps followed by a member access with a dot. The compiler reads the sequence from left to right and holds one current value; the TYPE of that value says what the next thing means. A tuple after a function is the call, a tuple after a type the construction, a vector literal after a value the indexing, an operator name after a value one of the operators its type declares. Parentheses, brackets, braces and the dot are what structure a sequence, and nothing else does. An operation ends with a colon, a line break, or anything that is not part of it.</p>
 <section id="tests-PREFIX-FUNCTIONS" class="section">
 <h3 class="title"><span class="label">14.3.1. </span>Prefix Operators</h3>
-<p class="para">Where a value is expected an operator name is a prefix: it takes the next value as its operand. A value is expected at the start of an operation, after an operator, after a function, and after another prefix, so <code class="literal">a - -2</code> subtracts minus two, <code class="literal">twice -5</code> is <code class="literal">twice(-5)</code>, and <code class="literal">not not a</code> reads as written. An <code class="literal">=</code> at the start of an operation does nothing, so <code class="literal">let a = 42</code> reads as <code class="literal">let a 42</code>.</p>
+<p class="para">Where a value is expected an operator name is a prefix: it takes the next value as its operand. A value is expected at the start of an operation, after an operator, after a function, and after another prefix, so <code class="literal">a - <span class="nb">-2</span></code> subtracts minus two, <code class="literal">twice <span class="nb">-5</span></code> is <code class="literal">twice(<span class="nb">-5</span>)</code>, and <code class="literal">not not a</code> reads as written. An <code class="literal">=</code> at the start of an operation does nothing, so <code class="literal">let a = 42</code> reads as <code class="literal">let a 42</code>.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
 <colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
@@ -367,11 +367,11 @@
 </tr>
 </thead>
 <tbody class="tbody">
-<tr class="row"><td class="entry"><code class="literal">-7</code></td>
-<td class="entry"><code class="literal">-7
+<tr class="row"><td class="entry"><code class="literal"><span class="nb">-7</span></code></td>
+<td class="entry"><code class="literal"><span class="nb">-7</span>
         </code></td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">-(-3)</code></td>
+<tr class="row"><td class="entry"><code class="literal"><span class="nb">-(</span><span class="nb">-3</span>)</code></td>
 <td class="entry"><code class="literal">3
         </code></td>
 </tr>
@@ -379,11 +379,11 @@
 <td class="entry"><code class="literal">3
         </code></td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">10 - -2</code></td>
+<tr class="row"><td class="entry"><code class="literal">10 - <span class="nb">-2</span></code></td>
 <td class="entry"><code class="literal">12
         </code></td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">- -2</code></td>
+<tr class="row"><td class="entry"><code class="literal">- <span class="nb">-2</span></code></td>
 <td class="entry"><code class="literal">2
         </code></td>
 </tr>
@@ -396,7 +396,7 @@
     n * 2
 twice -5</code></pre>
 </td>
-<td class="entry"><code class="literal">-10
+<td class="entry"><code class="literal"><span class="nb">-1</span>0
         </code></td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">= 6 * 7</code></td>
@@ -514,7 +514,7 @@ twice 21</code></pre>
 </thead>
 <tbody class="tbody">
 <tr class="row"><td class="entry"><code class="literal">5 * (- 2)</code></td>
-<td class="entry"><code class="literal">-10
+<td class="entry"><code class="literal"><span class="nb">-1</span>0
         </code></td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">2 * (3 + 4)</code></td>
@@ -1412,7 +1412,7 @@ choose Option[int].Some(42): when v: Some: v else 0</code></pre>
 <code>define Option[T] union: (Some: T, None)
 choose Option[int].None: when v: Some: v else -1</code></pre>
 </td>
-<td class="entry"><code class="literal">-1
+<td class="entry"><code class="literal"><span class="nb">-1</span>
 </code></td>
 </tr>
 </tbody>
@@ -1491,7 +1491,7 @@ if Result.Error(33) is Ok : 1 else 0</code></pre>
 </section>
 </main>
 <footer class="page-foot">
-<nav class="steps foot" aria-label="Pages"><a rel="prev" class="prev" href="definitions.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 13. Definitions</span></a><a rel="next" class="next" href="controlflow.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 15. Control Flow</span></a></nav>
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="definitions.htm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 13. Definitions</span></a><a rel="next" class="next" href="controlflow.htm"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 15. Control Flow</span></a></nav>
 </footer>
 </body>
 </html>

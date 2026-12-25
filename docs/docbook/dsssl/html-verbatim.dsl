@@ -7,7 +7,8 @@
 ;; empty line. (HTML drops one line end right behind the start of a pre:
 ;; the stylesheet writes one there, so what follows is the document's.)
 ;; A line longer than the page is wide is not broken: the listing scrolls
-;; in its own box, which is the style sheet's doing.
+;; in its own box, which is the style sheet's doing. The words of a
+;; listing that says its language are in colours (html-code.dsl).
 ;;
 ;; Numbers and marks stand in columns of their own beside the listing,
 ;; as on the printed page: a pre of numbers before it, a pre of marks
@@ -19,11 +20,14 @@
          (numbers? (numbered? nd))
          (marks? (not (node-list-empty? areas)))
          (language (attr-text "language" nd))
+         (colours (if code? (code-language nd) #f))
          (text (h "pre" (own-attributes nd classes)
                  (line-end)
                  (if code?
                      (h "code" (list (list "class" (if language (string-append "language-" language) #f)))
-                       (process-children))
+                       (if colours
+                           (code-children nd colours)
+                           (process-children)))
                      (process-children)))))
     (if (or numbers? marks?)
         (hb "div" (list (list "class" (string-append "listing"

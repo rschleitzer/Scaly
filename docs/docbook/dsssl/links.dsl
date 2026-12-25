@@ -47,15 +47,16 @@
     content))
 
 ;; The content of an element with the link its attributes ask for around
-;; it: xlink:href leads to an address, linkend to an element. Neither:
-;; the content alone.
+;; it: xlink:href leads to an address, linkend to an element, the def of
+;; a nonterminal to its production (references.dsl, referred). None of
+;; them: the content alone.
 (define (linked content)
   (let ((nd (current-node)))
     (in-language-line
       (let ((href (attr-text "xlink:href" nd)))
         (if href
             (link-to-address href content)
-            (let ((to (target-of (attr "linkend" nd))))
+            (let ((to (referred nd)))
               (if (node-list-empty? to)
                   content
                   (link-to-node to content))))))))
@@ -92,22 +93,25 @@
                    (process-children)))))
           (else (make sequence (process-children))))))
 
-;; A link into another document: its own text, or the place it names.
+;; A link into another document. Where that is a book of the same set
+;; -- a part of this document -- it leads to the place it names
+;; (references.dsl, olink-target), with its own text or with what a
+;; reference to the place says. Any other is its own text, or the
+;; document and the place it names: there is no database of other
+;; documents.
 (element olink
-  (let ((href (attr-text "xlink:href")))
-    (if (empty-element? (current-node))
-        (make sequence
-          font-posture: 'italic
-          (literal (let ((doc (attr-text "targetdoc"))
-                         (ptr (attr-text "targetptr")))
-                     (cond ((and doc ptr) (string-append doc ": " ptr))
-                           (doc doc)
-                           (ptr ptr)
-                           (href href)
-                           (else (gentext "xref-missing"))))))
-        (if href
-            (link-to-address href (process-children))
-            (make sequence (process-children))))))
+  (let ((href (attr-text "xlink:href"))
+        (to (olink-target))
+        (empty? (empty-element? (current-node))))
+    (cond ((not (node-list-empty? to))
+           (link-to-node to
+             (link-look (if empty? (reference-said to) (process-children)))))
+          (empty?
+           (make sequence
+             font-posture: 'italic
+             (literal (olink-said))))
+          (href (link-to-address href (process-children)))
+          (else (make sequence (process-children))))))
 
 ;; ------------------------------------------------------------------- xref
 
