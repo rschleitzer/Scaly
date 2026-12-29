@@ -68,17 +68,18 @@
 <li class="section"><a href="dev-testing.htm#dev-testing-must-truth"><span class="label">4.16.5. </span>A Fixture Carries Its Own Truth</a></li>
 <li class="section"><a href="dev-testing.htm#dev-testing-must-status"><span class="label">4.16.6. </span>A Runner's Status Is Its Verdict</a></li>
 <li class="section"><a href="dev-testing.htm#dev-testing-must-captured"><span class="label">4.16.7. </span>A Program's Output Is Captured, Then Filtered</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-own"><span class="label">4.16.8. </span>Every Fixture Has Files of Its Own</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-warm"><span class="label">4.16.9. </span>One Build Runs Alone before the Builds Side by Side</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-limit"><span class="label">4.16.10. </span>A Program That May Wait Forever Runs under a Time Limit</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-alone"><span class="label">4.16.11. </span>A Verdict That Follows Measured Time Runs Alone</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-retry"><span class="label">4.16.12. </span>A Failure Is Not Run Again</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-pin"><span class="label">4.16.13. </span>A Count Measured against the Machine's Headers Is Pinned for Each System</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-poison"><span class="label">4.16.14. </span>A Package's Programs Run under Poison</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-report"><span class="label">4.16.15. </span>A Report Is Pinned Whole, Decision by Decision, and by What It Must Not Say</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-generated"><span class="label">4.16.16. </span>A Literate Test Is Changed in Its Document</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-phase1"><span class="label">4.16.17. </span>Nothing Else Bootstraps While Phase 1 Runs</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-stack"><span class="label">4.16.18. </span>A Large Compile Gets a Large Stack</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-bytes"><span class="label">4.16.8. </span>A Check of Bytes Reads Numbers, and Nothing Is Filtered before It</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-own"><span class="label">4.16.9. </span>Every Fixture Has Files of Its Own</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-warm"><span class="label">4.16.10. </span>One Build Runs Alone before the Builds Side by Side</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-limit"><span class="label">4.16.11. </span>A Program That May Wait Forever Runs under a Time Limit</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-alone"><span class="label">4.16.12. </span>A Verdict That Follows Measured Time Runs Alone</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-retry"><span class="label">4.16.13. </span>A Failure Is Not Run Again</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-pin"><span class="label">4.16.14. </span>A Count Measured against the Machine's Headers Is Pinned for Each System</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-poison"><span class="label">4.16.15. </span>A Package's Programs Run under Poison</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-report"><span class="label">4.16.16. </span>A Report Is Pinned Whole, Decision by Decision, and by What It Must Not Say</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-generated"><span class="label">4.16.17. </span>A Literate Test Is Changed in Its Document</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-phase1"><span class="label">4.16.18. </span>Nothing Else Bootstraps While Phase 1 Runs</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-stack"><span class="label">4.16.19. </span>A Large Compile Gets a Large Stack</a></li>
 </ol>
 </li>
 </ol>
@@ -1010,7 +1011,7 @@ status 4</pre>
       too: <code class="filename">tests/<wbr>math/<wbr>run.sh</code> compiles its program
       with the compiler under poison. And the suites of the packages run
       every program they built under it
-      (<a class="xref" href="dev-testing.htm#dev-testing-must-poison">Section 4.16.14</a>).</p>
+      (<a class="xref" href="dev-testing.htm#dev-testing-must-poison">Section 4.16.15</a>).</p>
 </section>
 <section id="dev-testing-platform" class="section">
 <h2 class="title"><span class="label">4.11. </span><code class="filename">tests/<wbr>platform.sh</code></h2>
@@ -1132,7 +1133,7 @@ status 4</pre>
 </li>
 <li class="listitem"><p class="para">The suites whose programs speak a protocol — http, tls, h3,
           pg, redis — run each under a time limit
-          (<a class="xref" href="dev-testing.htm#dev-testing-must-limit">Section 4.16.10</a>).</p>
+          (<a class="xref" href="dev-testing.htm#dev-testing-must-limit">Section 4.16.11</a>).</p>
 </li>
 </ul>
 </div>
@@ -1296,7 +1297,7 @@ status 4</pre>
           it belongs into the reference: a <code class="tag">test</code> in the
           document of its chapter under <code class="filename">tests/</code>;
           then <code class="filename">mkp</code>
-          (<a class="xref" href="dev-testing.htm#dev-testing-must-generated">Section 4.16.16</a>).</p>
+          (<a class="xref" href="dev-testing.htm#dev-testing-must-generated">Section 4.16.17</a>).</p>
 </li>
 <li class="listitem"><p class="para">Something the compiler or the runtime did wrong: a program
           in <code class="filename">tests/<wbr>regress/</code> that fails before the
@@ -1479,8 +1480,30 @@ status 4</pre>
         and a program that crashed after printing the right line
         passes.</p>
 </section>
+<section id="dev-testing-must-bytes" class="section">
+<h3 class="title"><span class="label">4.16.8. </span>A Check of Bytes Reads Numbers, and Nothing Is Filtered before It</h3>
+<p class="para"><span id="dev-testing-must-bytes-indexterm-1" class="indexterm"></span>Where a script looks at the bytes of a file, it has them
+        printed as hexadecimal numbers and takes out the blanks between
+        them: <code class="literal">od <span class="nb">-A</span>n <span class="nb">-t</span>x1</code>, as
+        <code class="filename">tests/<wbr>target/<wbr>run.sh</code> and
+        <code class="filename">tools/<wbr>repro.sh</code> do. The characters
+        <code class="literal">od <span class="nb">-c</span></code> prints are no such form. Which bytes
+        make one character follows the locale: the two bytes of an
+        <code class="literal">ü</code> are one letter in a locale of UTF-8 on
+        macOS and two octal numbers in the locale <code class="literal">C</code>.
+        The same file then gives two texts, and the check fails on a
+        machine where nothing is wrong.</p>
+<p class="para">Two files that must be the same bytes are compared with
+        <b class="command">cmp</b>, as they are. A filter in front of a
+        comparison has decided that what it takes out does not matter.
+        For the carriage returns of a program's output that is right
+        (<a class="xref" href="dev-testing.htm#dev-testing-must-captured">Section 4.16.7</a>); where the bytes
+        themselves are what is claimed, the filter hides the very
+        difference the check is there for. No test holds this rule; a
+        new check is read for it.</p>
+</section>
 <section id="dev-testing-must-own" class="section">
-<h3 class="title"><span class="label">4.16.8. </span>Every Fixture Has Files of Its Own</h3>
+<h3 class="title"><span class="label">4.16.9. </span>Every Fixture Has Files of Its Own</h3>
 <p class="para"><span id="dev-testing-must-own-indexterm-1" class="indexterm"></span>Fixtures
         run side by side, so nothing two of them write may have one
         name. A fixture's program is named after the fixture
@@ -1499,7 +1522,7 @@ status 4</pre>
         the same thing turns a correct answer into a failed test.</p>
 </section>
 <section id="dev-testing-must-warm" class="section">
-<h3 class="title"><span class="label">4.16.9. </span>One Build Runs Alone before the Builds Side by Side</h3>
+<h3 class="title"><span class="label">4.16.10. </span>One Build Runs Alone before the Builds Side by Side</h3>
 <p class="para">The tool compiles the runtime into the build cache at its
         first build. A runner that starts its fixtures in parallel with
         an empty cache would have every one of them compile the runtime
@@ -1509,7 +1532,7 @@ status 4</pre>
         throw the program away.</p>
 </section>
 <section id="dev-testing-must-limit" class="section">
-<h3 class="title"><span class="label">4.16.10. </span>A Program That May Wait Forever Runs under a Time Limit</h3>
+<h3 class="title"><span class="label">4.16.11. </span>A Program That May Wait Forever Runs under a Time Limit</h3>
 <p class="para"><span id="dev-testing-must-limit-indexterm-1" class="indexterm"></span>A
         test of a protocol that loses a frame does not fail; both sides
         wait. So the runners of the packages that speak one, the literate
@@ -1526,7 +1549,7 @@ status 4</pre>
         like a fault of the thing tested.</p>
 </section>
 <section id="dev-testing-must-alone" class="section">
-<h3 class="title"><span class="label">4.16.11. </span>A Verdict That Follows Measured Time Runs Alone</h3>
+<h3 class="title"><span class="label">4.16.12. </span>A Verdict That Follows Measured Time Runs Alone</h3>
 <p class="para">The runtime decides from measured time whether work is worth
         handing to another core, and some fixtures count those decisions;
         the cluster's programs wait a bounded time for a peer. Beside
@@ -1540,7 +1563,7 @@ status 4</pre>
         the bar.</p>
 </section>
 <section id="dev-testing-must-retry" class="section">
-<h3 class="title"><span class="label">4.16.12. </span>A Failure Is Not Run Again</h3>
+<h3 class="title"><span class="label">4.16.13. </span>A Failure Is Not Run Again</h3>
 <p class="para"><span id="dev-testing-must-retry-indexterm-1" class="indexterm"></span>No
         runner runs a failed fixture a second time, and none keeps a list
         of failures to pass over. A fixture that fails now and then is
@@ -1553,7 +1576,7 @@ status 4</pre>
         as skipped.</p>
 </section>
 <section id="dev-testing-must-pin" class="section">
-<h3 class="title"><span class="label">4.16.13. </span>A Count Measured against the Machine's Headers Is Pinned for Each System</h3>
+<h3 class="title"><span class="label">4.16.14. </span>A Count Measured against the Machine's Headers Is Pinned for Each System</h3>
 <p class="para"><span id="dev-testing-must-pin-indexterm-1" class="indexterm"></span>The
         ABI gate compares the tree's <code class="code">extern</code> declarations
         with the C headers of the machine it runs on, and those differ
@@ -1568,7 +1591,7 @@ status 4</pre>
         headers to read, the comparison of widths is skipped by name.</p>
 </section>
 <section id="dev-testing-must-poison" class="section">
-<h3 class="title"><span class="label">4.16.14. </span>A Package's Programs Run under Poison</h3>
+<h3 class="title"><span class="label">4.16.15. </span>A Package's Programs Run under Poison</h3>
 <p class="para"><span id="dev-testing-must-poison-indexterm-1" class="indexterm"></span>A
         program that reads a page it gave back prints the right line
         nearly every time. A run without poison that passes proves
@@ -1583,7 +1606,7 @@ status 4</pre>
         the variable in the line that starts the program.</p>
 </section>
 <section id="dev-testing-must-report" class="section">
-<h3 class="title"><span class="label">4.16.15. </span>A Report Is Pinned Whole, Decision by Decision, and by What It Must Not Say</h3>
+<h3 class="title"><span class="label">4.16.16. </span>A Report Is Pinned Whole, Decision by Decision, and by What It Must Not Say</h3>
 <p class="para">A gate that compares only the whole report says "differs"
         for a changed word and for a changed decision alike, and a gate
         with only positive checks passes when the report lists
@@ -1592,7 +1615,7 @@ status 4</pre>
         class in a report gets all three in the same change.</p>
 </section>
 <section id="dev-testing-must-generated" class="section">
-<h3 class="title"><span class="label">4.16.16. </span>A Literate Test Is Changed in Its Document</h3>
+<h3 class="title"><span class="label">4.16.17. </span>A Literate Test Is Changed in Its Document</h3>
 <p class="para"><span id="dev-testing-must-generated-indexterm-1" class="indexterm"></span>The
         programs of <code class="filename">tests/<wbr>selfhosted/</code> and the
         files <code class="filename made">docs<span class="nb">/s</span>caly/<wbr>generated<span class="nb">-*</span>.xml</code>
@@ -1609,7 +1632,7 @@ status 4</pre>
         removed by hand.</p>
 </section>
 <section id="dev-testing-must-phase1" class="section">
-<h3 class="title"><span class="label">4.16.17. </span>Nothing Else Bootstraps While Phase 1 Runs</h3>
+<h3 class="title"><span class="label">4.16.18. </span>Nothing Else Bootstraps While Phase 1 Runs</h3>
 <p class="para"><span id="dev-testing-must-phase1-indexterm-1" class="indexterm"></span>The
         bootstrap, the seed and the build write files of fixed names
         under <code class="filename made"><span class="nb">/t</span>mp</code>: the stages
@@ -1625,7 +1648,7 @@ status 4</pre>
         machine; nothing enforces it.</p>
 </section>
 <section id="dev-testing-must-stack" class="section">
-<h3 class="title"><span class="label">4.16.18. </span>A Large Compile Gets a Large Stack</h3>
+<h3 class="title"><span class="label">4.16.19. </span>A Large Compile Gets a Large Stack</h3>
 <p class="para">The planner recurses once for every level of nesting in the
         source, and the compiler the bootstrap leaves is built without
         optimisation, so its frames are large. The runners that compile

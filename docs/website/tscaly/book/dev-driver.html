@@ -1426,7 +1426,7 @@ python3 tests/casedriver.py                    <span class="c"># every scenario<
         (<code class="methodname">DriverProgram<wbr>.run_<wbr>check_pool</code> does
         that for the tables of a file's lists and line starts), or it
         is one of the cells
-        <a class="xref" href="dev-checker.html#dev-checker-shared-cells">Section 8.10.11</a> speaks of.</p>
+        <a class="xref" href="dev-checker.html#dev-checker-shared-cells">Section 8.10.17</a> speaks of.</p>
 <p class="para">Held by hand: the two commands of
         <a class="xref" href="dev-driver.html#dev-driver-check">Section 10.7</a>, on a program large enough
         to give every checker work.</p>
@@ -1473,7 +1473,7 @@ python3 tests/casedriver.py                    <span class="c"># every scenario<
         the lock would block holding it, with every worker waiting for
         the lock. And the loader's lock is not the lock the lazy
         tables of the trees use (<code class="function">enter_<wbr>shared</code>,
-        <a class="xref" href="dev-checker.html#dev-checker-enter-shared">Section 8.10.12</a>): the resolution
+        <a class="xref" href="dev-checker.html#dev-checker-enter-shared">Section 8.10.18</a>): the resolution
         under it reaches a routine that takes that one, which nobody
         may take twice. The order is always the loader's lock first
         and the shared one inside it.</p>

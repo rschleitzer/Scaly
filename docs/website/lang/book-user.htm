@@ -207,39 +207,54 @@
 <li class="section"><a href="pitfalls.htm#pitfalls-signs"><span class="label">13.1. </span>Signs, Operators and Lines</a><ol>
 <li class="section"><a href="pitfalls.htm#pitfalls-assign"><span class="label">13.1.1. </span><code class="code">=</code> Compares, <code class="code">:=</code> Assigns</a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-not"><span class="label">13.1.2. </span>Negation Is <code class="code">not</code>, and <code class="code">!</code> Is Something Else</a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-caret"><span class="label">13.1.3. </span><code class="code">^</code> Is No Operator: Exclusive Or Is the Word <code class="code">xor</code></a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-compare-bits"><span class="label">13.1.4. </span>A Comparison Binds Tighter Than <code class="code">xor</code>, <code class="code">&#38;</code> and <code class="code">|</code></a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-as"><span class="label">13.1.5. </span><code class="code">as</code> Casts Everything That Stands Before It</a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-mixed"><span class="label">13.1.6. </span>An Integer Does Not Become a Floating-Point Number by Itself</a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-unsigned"><span class="label">13.1.7. </span>A Length Is Unsigned: One Less Than Nothing Is Very Much</a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-nan"><span class="label">13.1.8. </span><code class="code">&#60;&#62;</code> Does Not Find a NaN</a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-indent"><span class="label">13.1.9. </span>Indentation Is Not a Block</a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-brace"><span class="label">13.1.10. </span>A Block Begins on a Line of Its Own</a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-separator"><span class="label">13.1.11. </span>A Condition and Its Statement Are Parted by a Line Break or a Colon</a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-names"><span class="label">13.1.12. </span>Some Words Are Taken, and No Name Begins with an Underscore</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-not-number"><span class="label">13.1.3. </span>A Number Is Taken as a Condition, and <code class="code">not</code> Turns Its Bits</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-caret"><span class="label">13.1.4. </span><code class="code">^</code> Is No Operator: Exclusive Or Is the Word <code class="code">xor</code></a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-compare-bits"><span class="label">13.1.5. </span>A Comparison Binds Tighter Than <code class="code">xor</code>, <code class="code">&#38;</code> and <code class="code">|</code></a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-as"><span class="label">13.1.6. </span><code class="code">as</code> Casts Everything That Stands Before It</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-mixed"><span class="label">13.1.7. </span>An Integer Does Not Become a Floating-Point Number by Itself</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-narrowed"><span class="label">13.1.8. </span>A Construction and the Value of a Constant Cut a Number Without a Word</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-shift"><span class="label">13.1.9. </span>A Shift Has the Width of Its Left Side</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-unsigned"><span class="label">13.1.10. </span>A Length Is Unsigned: One Less Than Nothing Is Very Much</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-nan"><span class="label">13.1.11. </span><code class="code">&#60;&#62;</code> Does Not Find a NaN</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-indent"><span class="label">13.1.12. </span>Indentation Is Not a Block</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-brace"><span class="label">13.1.13. </span>A Block Begins on a Line of Its Own</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-separator"><span class="label">13.1.14. </span>A Condition and Its Statement Are Parted by a Line Break or a Colon</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-names"><span class="label">13.1.15. </span>Some Words Are Taken, and No Name Begins with an Underscore</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-one-letter"><span class="label">13.1.16. </span>No Type Is Named with One Capital Letter</a></li>
 </ol>
 </li>
 <li class="section"><a href="pitfalls.htm#pitfalls-calls"><span class="label">13.2. </span>Calls and Operands</a><ol>
 <li class="section"><a href="pitfalls.htm#pitfalls-one-thing"><span class="label">13.2.1. </span>A Call Without Parentheses Takes Exactly One Plain Thing</a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-print"><span class="label">13.2.2. </span><code class="code">print</code> Takes a Text</a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-method-tuple"><span class="label">13.2.3. </span>A Method Is Called with Its Tuple, and a String's Length Is a Method</a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-generic"><span class="label">13.2.4. </span>A Generic Type Is Constructed with Its Arguments</a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-let"><span class="label">13.2.5. </span>A <code class="code">let</code> and a Parameter Are Not Assigned To</a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-copy"><span class="label">13.2.6. </span>A Record Bound to a New Name Is a Copy</a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-when-copy"><span class="label">13.2.7. </span>The Binding of a <code class="code">when</code> Is a Copy, Too</a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-return"><span class="label">13.2.8. </span>A Value in the Middle of a Body Answers Nothing</a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-mutable"><span class="label">13.2.9. </span>What Is Written Is Marked, Twice</a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-pure"><span class="label">13.2.10. </span>A Function Cannot Print, and Reads Nothing That Changes</a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-order"><span class="label">13.2.11. </span>Definitions Come First, and a Routine Does Not See the Program's Bindings</a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-if-value"><span class="label">13.2.12. </span>An <code class="code">if</code> Used as a Value Has Both Branches, of One Type</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-condition-call"><span class="label">13.2.4. </span>A Function's Name as a Condition Is Not Its Call</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-generic"><span class="label">13.2.5. </span>A Generic Type Is Constructed with Its Arguments</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-generic-named"><span class="label">13.2.6. </span>A Generic Function in a Namespace Is Called by Its Bare Name</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-generic-mixed"><span class="label">13.2.7. </span>The Arguments of a Generic Function Are of One Type, and Nobody Checks</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-let"><span class="label">13.2.8. </span>A <code class="code">let</code> and a Parameter Are Not Assigned To</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-copy"><span class="label">13.2.9. </span>A Record Bound to a New Name Is a Copy</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-when-copy"><span class="label">13.2.10. </span>The Binding of a <code class="code">when</code> Is a Copy, Too</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-else"><span class="label">13.2.11. </span>Nobody Asks for the Missing <code class="code">else</code></a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-closure-record"><span class="label">13.2.12. </span>A Closure Gets a Name Before It Goes into a Record</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-return"><span class="label">13.2.13. </span>A Value in the Middle of a Body Answers Nothing</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-mutable"><span class="label">13.2.14. </span>What Is Written Is Marked, Twice</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-pure"><span class="label">13.2.15. </span>A Function Cannot Print, and Reads Nothing That Changes</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-order"><span class="label">13.2.16. </span>Definitions Come First, and a Routine Does Not See the Program's Bindings</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-if-value"><span class="label">13.2.17. </span>An <code class="code">if</code> Used as a Value Has Both Branches, of One Type</a></li>
 </ol>
 </li>
 <li class="section"><a href="pitfalls.htm#pitfalls-lifetimes"><span class="label">13.3. </span>Where a Value Lives</a><ol>
 <li class="section"><a href="pitfalls.htm#pitfalls-spellings"><span class="label">13.3.1. </span>Three Spellings: a Value, a Reference, a Reference That May Be Nothing</a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-ref-address"><span class="label">13.3.2. </span>A Reference Is Taken with <code class="code">&#38;</code></a></li>
 <li class="section"><a href="pitfalls.htm#pitfalls-ref-star"><span class="label">13.3.3. </span>A Reference Reads and Writes as What It Refers To</a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-ref-null"><span class="label">13.3.4. </span>Only <code class="code">ref[T]?</code> Can Be Nothing — and It Is Tested Before It Is Read</a></li>
-<li class="section"><a href="pitfalls.htm#pitfalls-escape"><span class="label">13.3.5. </span>What a Routine Builds Does Not Outlive It by Itself</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-ref-number"><span class="label">13.3.4. </span>Some Places Take the Address of a Reference, Not Its Value</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-ref-let"><span class="label">13.3.5. </span>Assigning to a <code class="code">let</code> Reference Changes the Object</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-ref-null"><span class="label">13.3.6. </span>Only <code class="code">ref[T]?</code> Can Be Nothing — and It Is Tested Before It Is Read</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-null-value"><span class="label">13.3.7. </span>A Bare <code class="code">null</code> Is Taken Where a Value Is Meant</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-ref-slot"><span class="label">13.3.8. </span>A Slot for a Reference Is Read in Two Steps</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-address-number"><span class="label">13.3.9. </span>A Number Has an Address Only in a <code class="code">var</code></a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-other-type"><span class="label">13.3.10. </span>An Object Is Not Written Through a Pointer of Another Type</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-escape"><span class="label">13.3.11. </span>What a Routine Builds Does Not Outlive It by Itself</a></li>
 </ol>
 </li>
 <li class="section"><a href="pitfalls.htm#pitfalls-strings"><span class="label">13.4. </span>Strings</a><ol>
@@ -259,6 +274,7 @@
 </li>
 <li class="section"><a href="pitfalls.htm#pitfalls-modules"><span class="label">13.6. </span>Modules</a><ol>
 <li class="section"><a href="pitfalls.htm#pitfalls-use"><span class="label">13.6.1. </span>A Type of Another Module Needs Its <code class="code">use</code>, and the Path Begins with the Program</a></li>
+<li class="section"><a href="pitfalls.htm#pitfalls-module-order"><span class="label">13.6.2. </span>A Module with Constants Is Declared Before the Modules That Read Them</a></li>
 </ol>
 </li>
 <li class="section"><a href="pitfalls.htm#pitfalls-loops"><span class="label">13.7. </span>Loops That Scale</a><ol>
@@ -369,17 +385,19 @@
 <li class="chapter"><a href="definitions.htm"><span class="label">Chapter 18. </span>Definitions</a><ol>
 <li class="section"><a href="definitions.htm#def-overview"><span class="label">18.1. </span>Overview</a></li>
 <li class="section"><a href="definitions.htm#def-functions-operators"><span class="label">18.2. </span>Functions, Procedures, and Operators</a></li>
-<li class="section"><a href="definitions.htm#def-extern"><span class="label">18.3. </span>Routines of C and for C</a><ol>
-<li class="section"><a href="definitions.htm#def-library"><span class="label">18.3.1. </span>A library</a></li>
+<li class="section"><a href="definitions.htm#def-globals"><span class="label">18.3. </span>Constants and Globals</a></li>
+<li class="section"><a href="definitions.htm#def-namespaces"><span class="label">18.4. </span>Namespaces</a></li>
+<li class="section"><a href="definitions.htm#def-extern"><span class="label">18.5. </span>Routines of C and for C</a><ol>
+<li class="section"><a href="definitions.htm#def-library"><span class="label">18.5.1. </span>A library</a></li>
 </ol>
 </li>
-<li class="section"><a href="definitions.htm#category-DEFINITIONS"><span class="label">18.4. </span>Definitions</a><ol>
-<li class="section"><a href="definitions.htm#tests-STRUCTURE-DEFINITIONS"><span class="label">18.4.1. </span>Structure Definitions</a></li>
-<li class="section"><a href="definitions.htm#tests-UNION-DEFINITIONS"><span class="label">18.4.2. </span>Union Definitions</a></li>
-<li class="section"><a href="definitions.htm#tests-FUNCTION-NAMES"><span class="label">18.4.3. </span>Function Names</a></li>
-<li class="section"><a href="definitions.htm#tests-EXTERN-ROUTINES"><span class="label">18.4.4. </span>Routines of C and for C</a></li>
-<li class="section"><a href="definitions.htm#tests-OPERATOR-DEFINITIONS"><span class="label">18.4.5. </span>Operator Definitions</a></li>
-<li class="section"><a href="definitions.htm#tests-LAZY-PARAMETERS"><span class="label">18.4.6. </span>Lazy Parameters</a></li>
+<li class="section"><a href="definitions.htm#category-DEFINITIONS"><span class="label">18.6. </span>Definitions</a><ol>
+<li class="section"><a href="definitions.htm#tests-STRUCTURE-DEFINITIONS"><span class="label">18.6.1. </span>Structure Definitions</a></li>
+<li class="section"><a href="definitions.htm#tests-UNION-DEFINITIONS"><span class="label">18.6.2. </span>Union Definitions</a></li>
+<li class="section"><a href="definitions.htm#tests-FUNCTION-NAMES"><span class="label">18.6.3. </span>Function Names</a></li>
+<li class="section"><a href="definitions.htm#tests-EXTERN-ROUTINES"><span class="label">18.6.4. </span>Routines of C and for C</a></li>
+<li class="section"><a href="definitions.htm#tests-OPERATOR-DEFINITIONS"><span class="label">18.6.5. </span>Operator Definitions</a></li>
+<li class="section"><a href="definitions.htm#tests-LAZY-PARAMETERS"><span class="label">18.6.6. </span>Lazy Parameters</a></li>
 </ol>
 </li>
 </ol>

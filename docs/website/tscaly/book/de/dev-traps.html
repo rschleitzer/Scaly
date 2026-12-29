@@ -36,17 +36,18 @@
 <li class="section"><a href="dev-traps.html#dev-traps-reserved"><span class="label">6.2.1. </span>Ein Name der Referenz kann ein Wort von Scaly sein, und die Meldung sagt es nicht</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-prelude"><span class="label">6.2.2. </span>Ein Typ, der heißt wie einer der Standardbibliothek, bringt die Bibliothek zum Scheitern, nicht die Datei</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-trailing-comma"><span class="label">6.2.3. </span>Ein konstantes Array über mehrere Zeilen endet mit einem Komma</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-choose-arm"><span class="label">6.2.4. </span>Ein choose ohne den passenden Zweig tut nichts, und nichts verlangt den Zweig</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-bare-function"><span class="label">6.2.5. </span>Eine Routine, die bloß beim Namen genannt wird, ohne ihre Klammern, ist kein Aufruf, und ein if darauf führt keinen der beiden Zweige aus</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-record-arity"><span class="label">6.2.6. </span>Ein Record, der einen Wert zu viel bekommt, nimmt ihn ohne ein Wort</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-unwrap"><span class="label">6.2.7. </span>Ein Auspacken ist die Behauptung, dass der Wert da ist, und geprüft wird sie erst zur Laufzeit</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-put"><span class="label">6.2.8. </span>Ein put hinter das Ende beendet das Programm</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-clone"><span class="label">6.2.9. </span>Ein Klon kopiert die Liste, an die er anhängen wird</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-one-predicate"><span class="label">6.2.10. </span>Eine Funktion der Referenz hat eine einzige Portierung, und diese wird gesucht, bevor man sie schreibt</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-door"><span class="label">6.2.11. </span>Eine Tabelle wird durch die Routine gelesen, durch die auch die Referenz sie liest</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-bool-switch"><span class="label">6.2.12. </span>Ein switch von Go über Bedingungen ist eine Kette, die bei der ersten wahren anhält, Nebenwirkungen eingeschlossen</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-comments"><span class="label">6.2.13. </span>Wo ein Kommentar und der Code sich widersprechen, hat der Code recht</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-probe"><span class="label">6.2.14. </span>Ein Satz über die Sprache wird ausprobiert, bevor man ihn glaubt</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-string-table"><span class="label">6.2.4. </span>Ein konstantes Array enthält ganze Zahlen; eine Tabelle von Zeichenketten ist eine Funktion</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-choose-arm"><span class="label">6.2.5. </span>Ein choose ohne den passenden Zweig tut nichts, und nichts verlangt den Zweig</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-bare-function"><span class="label">6.2.6. </span>Eine Routine, die bloß beim Namen genannt wird, ohne ihre Klammern, ist kein Aufruf, und ein if darauf führt keinen der beiden Zweige aus</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-record-arity"><span class="label">6.2.7. </span>Ein Record, der einen Wert zu viel bekommt, nimmt ihn ohne ein Wort</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-unwrap"><span class="label">6.2.8. </span>Ein Auspacken ist die Behauptung, dass der Wert da ist, und geprüft wird sie erst zur Laufzeit</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-put"><span class="label">6.2.9. </span>Ein put hinter das Ende beendet das Programm</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-clone"><span class="label">6.2.10. </span>Ein Klon kopiert die Liste, an die er anhängen wird</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-one-predicate"><span class="label">6.2.11. </span>Eine Funktion der Referenz hat eine einzige Portierung, und diese wird gesucht, bevor man sie schreibt</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-door"><span class="label">6.2.12. </span>Eine Tabelle wird durch die Routine gelesen, durch die auch die Referenz sie liest</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-bool-switch"><span class="label">6.2.13. </span>Ein switch von Go über Bedingungen ist eine Kette, die bei der ersten wahren anhält, Nebenwirkungen eingeschlossen</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-comments"><span class="label">6.2.14. </span>Wo ein Kommentar und der Code sich widersprechen, hat der Code recht</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-probe"><span class="label">6.2.15. </span>Ein Satz über die Sprache wird ausprobiert, bevor man ihn glaubt</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-traps.html#dev-traps-refused"><span class="label">6.3. </span>Was der Compiler ausdrücklich ablehnt</a></li>
@@ -237,8 +238,32 @@ comma.scaly:3:14: expected ']'</pre>
         <code class="filename">packages/<wbr>tscaly/<wbr>tools/</code> schreiben das Komma, und
         ein neuer Generator muss es auch.</p>
 </section>
+<section id="dev-traps-string-table" class="section">
+<h3 class="title"><span class="label">6.2.4. </span>Ein konstantes Array enthält ganze Zahlen; eine Tabelle von Zeichenketten ist eine Funktion</h3>
+<p class="para"><span id="dev-traps-string-table-indexterm-1" class="indexterm"></span>Go
+        schreibt eine Tabelle von Texten als Slice- oder Map-Literal. Das
+        konstante Array, das so aussieht, wird abgelehnt:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> LIBS: String[] [<span class="s">"es2015"</span>, <span class="s">"es2017"</span>]</code></pre>
+<pre class="screen">
+string-table.scaly:1:1: error: const array element 1 of LIBS does not fold to an integer constant (an expression of integer literals and constants, one element per comma)</pre>
+<p class="para">Ein Element eines konstanten Arrays ist eine ganze Zahl, die
+        der Compiler ausrechnet. Die Tabellen von Texten sind in der
+        Portierung deshalb Funktionen: eine Kette von Vergleichen oder von
+        Abfragen einer Zahl, jede mit ihrem <code class="code">return</code> –
+        <code class="function">get_identifier_<wbr>token</code> von einem Wort zu seiner
+        Art, <code class="methodname">DiagnosticMessages<wbr>.text_of</code> von einem
+        Code zu seiner Meldung,
+        <code class="methodname">Scanner<wbr>.token_<wbr>to_<wbr>string</code> von einer Art zu
+        ihrem Text. Die meisten schreibt ein Generator
+        (<a class="xref" href="dev-base.html#dev-base-tables">Abschnitt 7.2</a>). Die Kette wird nicht der
+        Ordnung halber sortiert: Wo die Referenz die erste Zeile nimmt, die
+        passt, wie in
+        <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>FeatureMap<wbr>.scaly</code>,
+        gehört die Reihenfolge der Zeilen zur Antwort.</p>
+</section>
 <section id="dev-traps-choose-arm" class="section">
-<h3 class="title"><span class="label">6.2.4. </span>Ein choose ohne den passenden Zweig tut nichts, und nichts verlangt den Zweig</h3>
+<h3 class="title"><span class="label">6.2.5. </span>Ein choose ohne den passenden Zweig tut nichts, und nichts verlangt den Zweig</h3>
 <p class="para"><span id="dev-traps-choose-arm-indexterm-1" class="indexterm"></span>Ein <code class="code">choose</code>, das als Anweisung verwendet
         wird, muss weder jeden Zweig seiner Union nennen noch ein
         <code class="code">else</code> haben. Bei einem Wert, dessen Zweig nicht genannt
@@ -272,7 +297,7 @@ comma.scaly:3:14: expected ']'</pre>
         später als Abweichung.</p>
 </section>
 <section id="dev-traps-bare-function" class="section">
-<h3 class="title"><span class="label">6.2.5. </span>Eine Routine, die bloß beim Namen genannt wird, ohne ihre Klammern, ist kein Aufruf, und ein if darauf führt keinen der beiden Zweige aus</h3>
+<h3 class="title"><span class="label">6.2.6. </span>Eine Routine, die bloß beim Namen genannt wird, ohne ihre Klammern, ist kein Aufruf, und ein if darauf führt keinen der beiden Zweige aus</h3>
 <p class="para"><span id="dev-traps-bare-function-indexterm-1" class="indexterm"></span>Methoden ohne Parameter werden in Go mit leeren Klammern
         aufgerufen. Eine Portierung, die sie aus Gewohnheit weglässt – etwa
         weil hier aus einem Feld der Referenz eine Routine geworden ist –,
@@ -321,7 +346,7 @@ n is 0</pre>
         darauf hinweist.</p>
 </section>
 <section id="dev-traps-record-arity" class="section">
-<h3 class="title"><span class="label">6.2.6. </span>Ein Record, der einen Wert zu viel bekommt, nimmt ihn ohne ein Wort</h3>
+<h3 class="title"><span class="label">6.2.7. </span>Ein Record, der einen Wert zu viel bekommt, nimmt ihn ohne ein Wort</h3>
 <p class="para"><span id="dev-traps-record-arity-indexterm-1" class="indexterm"></span>Ein Record wird aus den Werten seiner Felder in deren
         Reihenfolge konstruiert, und sind es zu wenige, wird mit dem
         Nullwert aufgefüllt (<a class="xref" href="dev-port.html#dev-port-zero">Abschnitt 4.3.8</a>). Zu viele
@@ -343,7 +368,7 @@ n is 0</pre>
         Hand abgezählt.</p>
 </section>
 <section id="dev-traps-unwrap" class="section">
-<h3 class="title"><span class="label">6.2.7. </span>Ein Auspacken ist die Behauptung, dass der Wert da ist, und geprüft wird sie erst zur Laufzeit</h3>
+<h3 class="title"><span class="label">6.2.8. </span>Ein Auspacken ist die Behauptung, dass der Wert da ist, und geprüft wird sie erst zur Laufzeit</h3>
 <p class="para"><span id="dev-traps-unwrap-indexterm-1" class="indexterm"></span><span id="dev-traps-unwrap-indexterm-2" class="indexterm"></span>Der Compiler lehnt es ab, wenn eine optionale Referenz
         übergeben wird, wo eine vorhandene deklariert ist
         (<samp class="computeroutput">no 'first' takes (Option[ref[P]]) - declared:
@@ -369,7 +394,7 @@ Scaly: null unwrapped as ref in main</pre>
         zuvor die Anzahl der Typargumente geprüft hat. Wer die aufgerufene
         Funktion ohne die Abfrage des Aufrufers portiert, macht aus der
         Zusicherung ein Programmende dieser Art – oder der Art von
-        <a class="xref" href="dev-traps.html#dev-traps-put">Abschnitt 6.2.8</a>, wenn die Garantie einem Index galt
+        <a class="xref" href="dev-traps.html#dev-traps-put">Abschnitt 6.2.9</a>, wenn die Garantie einem Index galt
         –, und zwar bei der ersten Eingabe mit zu vielen Typargumenten. Eine
         Zusicherung der Referenz wird als Vertrag ihrer Aufrufer gelesen,
         und die Portierung einer aufgerufenen Funktion wird nicht
@@ -377,7 +402,7 @@ Scaly: null unwrapped as ref in main</pre>
         ist.</p>
 </section>
 <section id="dev-traps-put" class="section">
-<h3 class="title"><span class="label">6.2.8. </span>Ein put hinter das Ende beendet das Programm</h3>
+<h3 class="title"><span class="label">6.2.9. </span>Ein put hinter das Ende beendet das Programm</h3>
 <p class="para"><span id="dev-traps-put-indexterm-1" class="indexterm"></span>In Go führt <code class="code">s[i] = v</code> jenseits der Länge zur
         Panik; <code class="code">append</code> lässt das Slice wachsen. Beim
         <code class="classname">Array</code> der Standardbibliothek ist es ebenso:
@@ -397,10 +422,10 @@ Array.put: index out of bounds (index 3, length 1)</pre>
         bedeutet ein Lesen hinter dem Ende, das auch in Go zur Panik geführt
         hätte, und ist in der Regel ein Zeichen dafür, dass eine Absicherung des
         Aufrufers in der Referenz nicht portiert wurde
-        (<a class="xref" href="dev-traps.html#dev-traps-unwrap">Abschnitt 6.2.7</a>).</p>
+        (<a class="xref" href="dev-traps.html#dev-traps-unwrap">Abschnitt 6.2.8</a>).</p>
 </section>
 <section id="dev-traps-clone" class="section">
-<h3 class="title"><span class="label">6.2.9. </span>Ein Klon kopiert die Liste, an die er anhängen wird</h3>
+<h3 class="title"><span class="label">6.2.10. </span>Ein Klon kopiert die Liste, an die er anhängen wird</h3>
 <p class="para"><span id="dev-traps-clone-indexterm-1" class="indexterm"></span>Die Referenz klont ein Symbol mit einer Zeile, die nach
         gemeinsamer Nutzung aussieht
         (<code class="filename made">internal/<wbr>checker/<wbr>checker.go</code>):</p>
@@ -428,7 +453,7 @@ result.Declarations = symbol.Declarations[<span class="n">0</span>:len(symbol.De
         geschrieben, was den Einheiten gemeinsam ist.</p>
 </section>
 <section id="dev-traps-one-predicate" class="section">
-<h3 class="title"><span class="label">6.2.10. </span>Eine Funktion der Referenz hat eine einzige Portierung, und diese wird gesucht, bevor man sie schreibt</h3>
+<h3 class="title"><span class="label">6.2.11. </span>Eine Funktion der Referenz hat eine einzige Portierung, und diese wird gesucht, bevor man sie schreibt</h3>
 <p class="para"><span id="dev-traps-one-predicate-indexterm-1" class="indexterm"></span>Zwei Routinen mit demselben Namen und derselben
         Parameterliste in einem einzigen Record lehnt der Compiler ab. Zwei
         in zwei Records lehnt er nicht ab: <code class="code">ast.IsImportCall</code>
@@ -448,7 +473,7 @@ result.Declarations = symbol.Declarations[<span class="n">0</span>:len(symbol.De
         <code class="methodname">AstNode<wbr>.is_<wbr>import_call</code> aufruft.</p>
 </section>
 <section id="dev-traps-door" class="section">
-<h3 class="title"><span class="label">6.2.11. </span>Eine Tabelle wird durch die Routine gelesen, durch die auch die Referenz sie liest</h3>
+<h3 class="title"><span class="label">6.2.12. </span>Eine Tabelle wird durch die Routine gelesen, durch die auch die Referenz sie liest</h3>
 <p class="para"><span id="dev-traps-door-indexterm-1" class="indexterm"></span>Die Referenz hat die Member eines Symbols zweimal:
         als rohe Tabelle <code class="code">symbol<wbr>.Members</code>, die der Binder füllt,
         und als <code class="code">c.getMembersOfSymbol(symbol)</code>, das hinzufügt,
@@ -470,7 +495,7 @@ result.Declarations = symbol.Declarations[<span class="n">0</span>:len(symbol.De
         durchgesehen.</p>
 </section>
 <section id="dev-traps-bool-switch" class="section">
-<h3 class="title"><span class="label">6.2.12. </span>Ein switch von Go über Bedingungen ist eine Kette, die bei der ersten wahren anhält, Nebenwirkungen eingeschlossen</h3>
+<h3 class="title"><span class="label">6.2.13. </span>Ein switch von Go über Bedingungen ist eine Kette, die bei der ersten wahren anhält, Nebenwirkungen eingeschlossen</h3>
 <p class="para"><span id="dev-traps-bool-switch-indexterm-1" class="indexterm"></span>Zwischen den drei Arten der
         <code class="code">for</code>-Anweisung entscheidet die Referenz mit einem
         switch, dessen Fälle Ausdrücke sind, die Token verbrauchen
@@ -496,7 +521,7 @@ result.Declarations = symbol.Declarations[<span class="n">0</span>:len(symbol.De
         es dort.</p>
 </section>
 <section id="dev-traps-comments" class="section">
-<h3 class="title"><span class="label">6.2.13. </span>Wo ein Kommentar und der Code sich widersprechen, hat der Code recht</h3>
+<h3 class="title"><span class="label">6.2.14. </span>Wo ein Kommentar und der Code sich widersprechen, hat der Code recht</h3>
 <p class="para"><span id="dev-traps-comments-indexterm-1" class="indexterm"></span>Die Quellen sind ausführlich kommentiert, und die
         Kommentare entstanden, während die Portierung wuchs. Manche sagen,
         was bei einem früheren Stand richtig war: Der Kopf von
@@ -519,7 +544,7 @@ result.Declarations = symbol.Declarations[<span class="n">0</span>:len(symbol.De
         gelesen.</p>
 </section>
 <section id="dev-traps-probe" class="section">
-<h3 class="title"><span class="label">6.2.14. </span>Ein Satz über die Sprache wird ausprobiert, bevor man ihn glaubt</h3>
+<h3 class="title"><span class="label">6.2.15. </span>Ein Satz über die Sprache wird ausprobiert, bevor man ihn glaubt</h3>
 <p class="para"><span id="dev-traps-probe-indexterm-1" class="indexterm"></span>Scaly ähnelt mehreren Sprachen und ist keine von ihnen:
         Was man von Go, C++ oder Swift her erwartet, ist oft genug richtig,
         dass man sich darauf verlässt, aber nicht immer. Ob die Sprache eine
@@ -594,8 +619,12 @@ result.Declarations = symbol.Declarations[<span class="n">0</span>:len(symbol.De
           geschrieben; der erste Rumpf bleibt, und jeder Aufruf erreicht
           ihn). Das gilt innerhalb einer Datei und innerhalb eines Records
           (<samp class="computeroutput">function answer of Box is written
-          twice</samp>); zu mehreren Records siehe
-          <a class="xref" href="dev-traps.html#dev-traps-one-predicate">Abschnitt 6.2.10</a>.</p>
+          twice</samp>), wo auch eine Methode und eine Funktion
+          ohne <code class="code">this</code> ein solches Paar sind
+          (<samp class="computeroutput">static answer of Box has the name and the
+          parameter list of a method of the same
+          concept</samp>); zu mehreren Records siehe
+          <a class="xref" href="dev-traps.html#dev-traps-one-predicate">Abschnitt 6.2.11</a>.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -603,7 +632,7 @@ result.Declarations = symbol.Declarations[<span class="n">0</span>:len(symbol.De
 <dd class="listitem"><p class="para"><samp class="computeroutput">'ready' is a method and stands
           here without its tuple - a call takes it:
           'ready()'</samp>. Ein bloßer Name wird nicht abgelehnt
-          (<a class="xref" href="dev-traps.html#dev-traps-bare-function">Abschnitt 6.2.5</a>).</p>
+          (<a class="xref" href="dev-traps.html#dev-traps-bare-function">Abschnitt 6.2.6</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">

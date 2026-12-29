@@ -73,7 +73,9 @@
 <li class="section"><a href="dev-cli.htm#dev-cli-test-names"><span class="label">11.7.12. </span>Eine Funktion, die wie ein Test heißt und keinen Parameter hat, fehlt in jeder Objektdatei eines Pakets, die ein Build erzeugt</a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-home-wins"><span class="label">11.7.13. </span>Ein Programm findet seine Installation neben sich, und eine gesetzte Variable geht vor</a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-windows-line"><span class="label">11.7.14. </span>Ein Flag der Linkzeile wird zweimal geschrieben, und eine Zeile mit Anführungszeichen bekommt auf einem Host mit Windows ein weiteres Paar</a></li>
-<li class="section"><a href="dev-cli.htm#dev-cli-plain-input"><span class="label">11.7.15. </span>Eine Eingabe, die kein Terminal ist, wird gelesen, wie sie kommt, und schreibt keinen Verlauf</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-one-program"><span class="label">11.7.15. </span><code class="envar">SCALY_CC</code> nennt ein einziges Programm, einen C-Compiler, mit einem Pfad ohne Leerzeichen</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-repl-keeps"><span class="label">11.7.16. </span>Was eine Eingabe der Sitzung gebunden hat, bleibt gültig, wenn die Eingabe zu Ende ist</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-plain-input"><span class="label">11.7.17. </span>Eine Eingabe, die kein Terminal ist, wird gelesen, wie sie kommt, und schreibt keinen Verlauf</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-cli.htm#dev-cli-tests"><span class="label">11.8. </span>Die Suite</a></li>
@@ -1554,8 +1556,74 @@ test test_greeting ... ok
         sie dort läuft; auf den anderen Systemen wird der Teil namentlich
         übersprungen.</p>
 </section>
+<section id="dev-cli-one-program" class="section">
+<h3 class="title"><span class="label">11.7.15. </span><code class="envar">SCALY_CC</code> nennt ein einziges Programm, einen C-Compiler, mit einem Pfad ohne Leerzeichen</h3>
+<p class="para"><span id="dev-cli-one-program-indexterm-1" class="indexterm"></span>Was in der Variablen steht, oder ersatzweise in
+        <code class="envar">CC</code>, kommt in zweierlei Zeilen, und die behandeln es
+        verschieden. Beim Kompilieren einer C-Datei eines Pakets
+        (<code class="function">tool.native_<wbr>objects</code>) steht es in
+        Anführungszeichen, als ein Wort; beim Linken
+        (<code class="function">cli.run</code>) nicht. Mit Flags hinter dem Namen
+        gelingt das Linken, und die erste C-Datei, die nicht im Cache liegt,
+        beendet den Build, weil die Shell ein Programm sucht, in dessen Namen
+        die Flags stehen. Mit einem Leerzeichen im Pfad werden die C-Dateien
+        kompiliert, und das Linken scheitert. Flags kommen deshalb in ein
+        kleines Skript, und die Variable nennt dieses Skript, wie in
+        <code class="filename">tools/<wbr>make-<wbr>bindist.sh</code>:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="k">printf</span> <span class="s">'#!/bin/sh\nexec clang -Wl,-dead_strip "$@"\n'</span> &#62; cc
+chmod <span class="n">755</span> cc
+SCALY_CC=<span class="e">$PWD</span>/cc scaly build program.scaly</code></pre>
+<p class="para">Unter Windows führt <b class="command">cmd.exe</b> die Zeile aus und
+        startet kein Shell-Skript;
+        <code class="filename">tools/<wbr>make-<wbr>bindist-<wbr>windows.sh</code> übergibt eine Datei
+        mit der Endung <code class="literal">.cmd</code>. Und das Programm ist
+        <b class="command">clang</b>, nicht <b class="command">clang++</b>: Es
+        kompiliert auch die C-Dateien der Standardbibliothek, und als C++
+        gelesen lässt sich
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>panic.c</code> nicht
+        kompilieren. Den Unterschied zwischen den beiden Zeilen sichert kein
+        Test.</p>
+</section>
+<section id="dev-cli-repl-keeps" class="section">
+<h3 class="title"><span class="label">11.7.16. </span>Was eine Eingabe der Sitzung gebunden hat, bleibt gültig, wenn die Eingabe zu Ende ist</h3>
+<p class="para"><span id="dev-cli-repl-keeps-indexterm-1" class="indexterm"></span>Eine spätere Eingabe erreicht einen Wert über seine Speicherzelle, und
+        drei Dinge halten am Leben, was sie dort findet. Keines davon darf
+        freigegeben werden, wenn eine Eingabe endet:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">die Seite des Frames der Eingabe; auf ihr liegt, was
+          die Eingabe angelegt hat, zum Beispiel die Bytes eines
+          <code class="classname">String</code>
+          (<code class="property">EmitterConfig<wbr>.keep_<wbr>main_<wbr>frame</code>);</p>
+</li>
+<li class="listitem"><p class="para">die Speicherzelle; sie liegt auf einer eigenen Seite
+          der Eingabe, die deren Schlussteil anlegt
+          (<code class="function">Page.allocate_page</code>), und nicht in Speicher von
+          <code class="function">malloc</code>: Ein <code class="classname">Array</code> oder
+          ein <code class="classname">StringBuilder</code>, das in einer späteren
+          Eingabe wächst, findet seine Seite über die eigene
+          Adresse;</p>
+</li>
+<li class="listitem"><p class="para">der Code der Eingabe mit seinen Konstanten: Der JIT
+          einer Eingabe wird nicht abgebaut
+          (<code class="function">Emitter<wbr>.jit_run</code>), denn ein Wert kann eine
+          Adresse darin sein, wie ein <code class="code">pointer[const_char]</code> auf ein
+          Literal.</p>
+</li>
+</ul>
+</div>
+<p class="para">Der Preis ist Speicher, der mit jeder Eingabe wächst, bis die
+        Sitzung endet. Der Teil <code class="literal">repl</code> von
+        <code class="filename">tests/<wbr>tool/<wbr>run.sh</code> sichert die ersten beiden: In
+        <code class="filename">tests/<wbr>tool/<wbr>repl<wbr>.session</code>, ausgeführt mit gesetztem
+        <code class="envar">SCALY_<wbr>POISON</code>, füllt eine spätere Eingabe ein
+        <code class="classname">Array</code>, das eine frühere gebunden hat, und ein
+        <code class="classname">String</code> wird nach der Eingabe gezeigt, die ihn
+        angelegt hat. Das dritte sichert kein Test.</p>
+</section>
 <section id="dev-cli-plain-input" class="section">
-<h3 class="title"><span class="label">11.7.15. </span>Eine Eingabe, die kein Terminal ist, wird gelesen, wie sie kommt, und schreibt keinen Verlauf</h3>
+<h3 class="title"><span class="label">11.7.17. </span>Eine Eingabe, die kein Terminal ist, wird gelesen, wie sie kommt, und schreibt keinen Verlauf</h3>
 <p class="para">Die Suite steuert die Sitzung durch eine Pipe und vergleicht die
         Ausgabe der Sitzung Byte für Byte;
         <code class="function">lineedit<wbr>.read_<wbr>plain</code> muss deshalb frei bleiben

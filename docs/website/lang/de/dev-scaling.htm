@@ -68,19 +68,22 @@
 <li class="section"><a href="dev-scaling.htm#dev-scaling-must-ncpu"><span class="label">9.11.10. </span><code class="methodname">TaskPool.ncpu</code> liefert in einem Worker 1</a></li>
 <li class="section"><a href="dev-scaling.htm#dev-scaling-must-mangled"><span class="label">9.11.11. </span>Eine Routine, die der Emitter mit ihrem kodierten Namen nennt, behält ihre Signatur</a></li>
 <li class="section"><a href="dev-scaling.htm#dev-scaling-must-tls-internal"><span class="label">9.11.12. </span>Die globalen Variablen einer Schleifenstelle, die zu einem Thread gehören, haben interne Linkage, nie private</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-wake"><span class="label">9.11.13. </span>Ein Worker, den ein Byte geweckt hat, findet einen Eintrag, und eine Gruppe wird nicht geschlossen, solange noch jemand fertig wird</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-twice"><span class="label">9.11.14. </span>Was der Karte oder Helfern angeboten wird, läuft vielleicht zweimal</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-last-verdict"><span class="label">9.11.15. </span>Was die Einstufung einer Schleife ergeben hat, wird übernommen, bevor eine andere Schleife eingestuft wird</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-reason-cache"><span class="label">9.11.16. </span>Der Grund einer blockierten Schleife kann vom Build-Cache abhängen</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-pays-twice"><span class="label">9.11.17. </span>Ob sich die Karte lohnt, steht an zwei Stellen</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-exact"><span class="label">9.11.18. </span>Ein Kernel drückt genau das aus, was der Prozessor berechnet, oder er wird nicht geschrieben</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-host-links"><span class="label">9.11.19. </span>Der Host der Karte nennt beim Linken kein Framework</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-in-compiler"><span class="label">9.11.20. </span>Code, der im Compiler läuft, behält seine Schleifen auf dem Prozessor und auf dem eigenen Rechner</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-preamble"><span class="label">9.11.21. </span>Die ersten drei Wörter einer Verbindung ändern sich nie</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-helper-main"><span class="label">9.11.22. </span><code class="function">scaly_<wbr>helper_main</code> nimmt keinen Parameter entgegen und wird im eigenen Code des Programms genannt</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-keep-sets"><span class="label">9.11.23. </span>Der Koordinator und ein Helfer bewahren dieselben Puffer auf, ohne zu fragen</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-first-object"><span class="label">9.11.24. </span>Eine Nachricht ist das erste Objekt auf ihrer Speicherseite</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-alone"><span class="label">9.11.25. </span>Eine Prüfung, die von gemessener Zeit abhängt, läuft allein</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-atomic"><span class="label">9.11.13. </span>In eine Speicherzelle mit <code class="code">shared atomic</code> schreiben nur die atomaren Operationen</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-wake"><span class="label">9.11.14. </span>Ein Worker, den ein Byte geweckt hat, findet einen Eintrag, und eine Gruppe wird nicht geschlossen, solange noch jemand fertig wird</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-guard"><span class="label">9.11.15. </span>Die Schutzseite eines Fiber-Stacks bleibt, wo sie ist</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-twice"><span class="label">9.11.16. </span>Was der Karte oder Helfern angeboten wird, läuft vielleicht zweimal</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-last-verdict"><span class="label">9.11.17. </span>Was die Einstufung einer Schleife ergeben hat, wird übernommen, bevor eine andere Schleife eingestuft wird</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-reason-cache"><span class="label">9.11.18. </span>Der Grund einer blockierten Schleife kann vom Build-Cache abhängen</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-pays-twice"><span class="label">9.11.19. </span>Ob sich die Karte lohnt, steht an zwei Stellen</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-exact"><span class="label">9.11.20. </span>Ein Kernel drückt genau das aus, was der Prozessor berechnet, oder er wird nicht geschrieben</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-host-links"><span class="label">9.11.21. </span>Der Host der Karte nennt beim Linken kein Framework</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-in-compiler"><span class="label">9.11.22. </span>Code, der im Compiler läuft, behält seine Schleifen auf dem Prozessor und auf dem eigenen Rechner</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-preamble"><span class="label">9.11.23. </span>Die ersten drei Wörter einer Verbindung ändern sich nie</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-helper-main"><span class="label">9.11.24. </span><code class="function">scaly_<wbr>helper_main</code> nimmt keinen Parameter entgegen und wird im eigenen Code des Programms genannt</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-keep-sets"><span class="label">9.11.25. </span>Der Koordinator und ein Helfer bewahren dieselben Puffer auf, ohne zu fragen</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-first-object"><span class="label">9.11.26. </span>Eine Nachricht ist das erste Objekt auf ihrer Speicherseite</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-late-frame"><span class="label">9.11.27. </span>Das Laufzeitsystem sendet in keinen Kanal, den ein anderer Thread geschlossen haben kann</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-alone"><span class="label">9.11.28. </span>Eine Prüfung, die von gemessener Zeit abhängt, läuft allein</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-scaling.htm#dev-scaling-tests"><span class="label">9.12. </span>Die Suiten</a></li>
@@ -958,7 +961,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         Seiten führen ein <code class="classname">KeepSet</code> von Puffern unter
         einem Schlüssel, der aus ihrem Inhalt berechnet wird
         (<code class="function">content_key</code>), aufgebaut nach ein und derselben
-        Regel (<a class="xref" href="dev-scaling.htm#dev-scaling-must-keep-sets">Abschnitt 9.11.23</a>). Der Helfer findet
+        Regel (<a class="xref" href="dev-scaling.htm#dev-scaling-must-keep-sets">Abschnitt 9.11.25</a>). Der Helfer findet
         die Schleife anhand ihres Hashs, führt die Task-Funktion für die Portion
         auf seinen eigenen Kernen aus
         (<code class="methodname">Cluster<wbr>.run_job</code>) und antwortet mit einem
@@ -1319,8 +1322,39 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         anlegt. Der Fehler zeigt sich nur auf diesem System, und dort sichert
         die Regel jedes Testprogramm mit einer parallelen Schleife.</p>
 </section>
+<section id="dev-scaling-must-atomic" class="section">
+<h3 class="title"><span class="label">9.11.13. </span>In eine Speicherzelle mit <code class="code">shared atomic</code> schreiben nur die atomaren Operationen</h3>
+<p class="para"><span id="dev-scaling-must-atomic-indexterm-1" class="indexterm"></span>Eine globale Variable mit <code class="code">mutable</code> ist eine Speicherzelle je
+        Thread. Eine mit <code class="code">shared</code> ist eine einzige für den
+        Prozess, und wer sie deklariert, steht für die Wettläufe ein:
+        Geschrieben wird sie, solange es nur einen Thread gibt, oder mit den
+        Operationen <code class="function">scaly_<wbr>atomic_<wbr>store_u64</code>,
+        <code class="function">scaly_<wbr>atomic_<wbr>add_u64</code>,
+        <code class="function">scaly_<wbr>atomic_<wbr>cas_u64</code> und ihren Verwandten, die
+        der Emitter in Befehle umsetzt
+        (<code class="methodname">Emitter<wbr>.emit_<wbr>atomic_call</code>). Bei
+        <code class="code">shared atomic</code> wacht der Compiler darüber: Die Zählung
+        der Schreibzugriffe lehnt ein gewöhnliches Ablegen ab, mit
+        <code class="literal">writes atomic global counter other than through scaly_<wbr>atomic_*</code>
+        (schreibt eine atomare globale Variable anders als über die atomaren
+        Operationen), denn es stünde im Wettlauf mit jeder atomaren
+        Operation auf dieser Zelle. Dafür muss keine Signatur die Zelle als
+        geschrieben nennen. Eine <code class="literal">function</code> darf sie nicht
+        einmal lesen, wie jede globale Variable, die sich ändern
+        kann.</p>
+<p class="para">Die Operationen nehmen eine Adresse, und
+        <code class="literal">&#38;counter</code> ist nur dann die Adresse der
+        globalen Variablen, wenn sie einen ganzzahligen Typ hat. Bei jeder
+        anderen reicht der Emitter den geladenen Wert weiter, und der
+        Compiler meldet nichts: Eine Speicherzelle für diese Operationen ist
+        ein <code class="literal">u64</code>.
+        <code class="filename">tests/<wbr>regress/<wbr>atomic_<wbr>global_<wbr>address<wbr>.scaly</code>
+        sichert die Adresse und dass keine Angabe in der Signatur nötig ist,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>purity_<wbr>atomic_<wbr>plain_<wbr>write<wbr>.scaly</code>
+        die Ablehnung.</p>
+</section>
 <section id="dev-scaling-must-wake" class="section">
-<h3 class="title"><span class="label">9.11.13. </span>Ein Worker, den ein Byte geweckt hat, findet einen Eintrag, und eine Gruppe wird nicht geschlossen, solange noch jemand fertig wird</h3>
+<h3 class="title"><span class="label">9.11.14. </span>Ein Worker, den ein Byte geweckt hat, findet einen Eintrag, und eine Gruppe wird nicht geschlossen, solange noch jemand fertig wird</h3>
 <p class="para">Der Pool und die Gruppe wecken über Pipes, und richtig bleibt das
         nur durch die Reihenfolge dreier Schritte.
         <code class="methodname">TaskPool<wbr>.submit</code> zählt den Eintrag zuerst in
@@ -1337,8 +1371,44 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         schlimmer noch, schon wieder vergeben wurde. Die zweite Hälfte sichert
         <code class="filename">tests/<wbr>fiber/<wbr>taskgroup_<wbr>dispose<wbr>.scaly</code>.</p>
 </section>
+<section id="dev-scaling-must-guard" class="section">
+<h3 class="title"><span class="label">9.11.15. </span>Die Schutzseite eines Fiber-Stacks bleibt, wo sie ist</h3>
+<p class="para"><span id="dev-scaling-must-guard-indexterm-1" class="indexterm"></span>Die Schutzseite ist die unterste Seite des Stacks, und zwei Stellen
+        verlassen sich darauf. <code class="function">fiber_<wbr>guard_hit</code>
+        entscheidet anhand der Basis des Stacks, ob ein Zugriffsfehler ein
+        Überlauf ist. Und der Pool der Stacks führt seine Liste in den
+        Stacks selbst: Der Eintrag eines Stacks, der auf seinen nächsten
+        Fiber wartet, besteht aus zwei Wörtern unmittelbar über der
+        Schutzseite (<code class="methodname">Fiber<wbr>.dispose</code> schreibt sie,
+        <code class="methodname">Fiber<wbr>.take_<wbr>pooled_<wbr>stack</code> liest sie). Eine
+        Schutzseite, die um eine Seite nach oben rückt, liegt auf diesem
+        Eintrag, und jeder Fiber, der endet, läuft hinein – während ein
+        Test, der nur den Überlauf prüft, weiterhin gelingt.</p>
+<p class="para"><span id="dev-scaling-must-guard-indexterm-2" class="indexterm"></span>Unter Windows wird die Seite mit <code class="code">PAGE_GUARD</code> geschützt und
+        nicht, wie es das Gegenstück für POSIX nahelegt, mit
+        <code class="code">PAGE_NOACCESS</code>. Das System baut den Datensatz der
+        Ausnahme auf eben dem Stack auf, der gerade zu Ende ging; die erste
+        Berührung einer Seite mit <code class="code">PAGE_GUARD</code> hebt den Schutz
+        auf, und so ist Platz dafür da, während eine unzugängliche Seite den
+        Prozess beenden würde, bevor ein Handler läuft. Dem Handler bleibt
+        der Rest dieser Seite, einige hundert Bytes, und er ruft nichts auf,
+        was mehr braucht. Passt der Datensatz nicht hinein, so reicht er in
+        einen Streifen unter der Schutzseite, den das
+        <code class="function">mmap</code> aus
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>win32/<wbr>posixcompat_<wbr>windows.c</code>
+        unter jeder Zuordnung reserviert; dort liegt der Streifen und nicht
+        in <code class="function">scaly_<wbr>stack_<wbr>guard</code>, damit sich keine Adresse
+        ändert, die Scaly berechnet. Die Kommentare an beiden Stellen werden
+        gelesen, bevor eine davon angerührt wird.
+        <code class="filename">tests/<wbr>fiber/<wbr>guard_<wbr>overflow<wbr>.scaly</code> sichert die
+        Meldung und den Status,
+        <code class="filename">tests/<wbr>fiber/<wbr>guard_<wbr>overflow_<wbr>sweep<wbr>.scaly</code>
+        verschiebt mit einem Argument die Stelle, an der der Stack in die
+        Schutzseite eintritt, und
+        <code class="filename">tests/<wbr>fiber/<wbr>pool<wbr>.scaly</code> sichert den Pool.</p>
+</section>
 <section id="dev-scaling-must-twice" class="section">
-<h3 class="title"><span class="label">9.11.14. </span>Was der Karte oder Helfern angeboten wird, läuft vielleicht zweimal</h3>
+<h3 class="title"><span class="label">9.11.16. </span>Was der Karte oder Helfern angeboten wird, läuft vielleicht zweimal</h3>
 <p class="para">Die Karte wird gefragt, nachdem der Prozessor die ersten Runden
         ausgeführt hat, und sie führt diese Runden noch einmal aus. Eine
         Portion, die ein Helfer übernommen und nicht zu Ende gebracht hat,
@@ -1360,7 +1430,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         (<code class="filename">tests/<wbr>cluster/<wbr>faults<wbr>.scaly</code>).</p>
 </section>
 <section id="dev-scaling-must-last-verdict" class="section">
-<h3 class="title"><span class="label">9.11.15. </span>Was die Einstufung einer Schleife ergeben hat, wird übernommen, bevor eine andere Schleife eingestuft wird</h3>
+<h3 class="title"><span class="label">9.11.17. </span>Was die Einstufung einer Schleife ergeben hat, wird übernommen, bevor eine andere Schleife eingestuft wird</h3>
 <p class="para">Der Emitter hat einen einzigen <code class="classname">TaskPlanner</code>,
         und dessen Zustand ist der der zuletzt eingestuften Schleife. Nach
         <code class="function">promote_for</code> braucht der Emitter mehr von diesem
@@ -1388,7 +1458,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         <code class="filename">tests/<wbr>gpu/<wbr>nested<wbr>.scaly</code>.</p>
 </section>
 <section id="dev-scaling-must-reason-cache" class="section">
-<h3 class="title"><span class="label">9.11.16. </span>Der Grund einer blockierten Schleife kann vom Build-Cache abhängen</h3>
+<h3 class="title"><span class="label">9.11.18. </span>Der Grund einer blockierten Schleife kann vom Build-Cache abhängen</h3>
 <p class="para">Die Entscheidung hängt nicht von ihm ab, der Wortlaut schon. Eine
         Prozedur eines anderen Pakets steht ohne ihren Rumpf im Plan, und dass
         sie nichts außerhalb erreicht, sagt nur die erzeugte Schnittstelle des
@@ -1408,7 +1478,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         Cache, der leer beginnt.</p>
 </section>
 <section id="dev-scaling-must-pays-twice" class="section">
-<h3 class="title"><span class="label">9.11.17. </span>Ob sich die Karte lohnt, steht an zwei Stellen</h3>
+<h3 class="title"><span class="label">9.11.19. </span>Ob sich die Karte lohnt, steht an zwei Stellen</h3>
 <p class="para">Der native Host entscheidet in <code class="function">gpu_pays</code> in
         <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>gpu/<wbr>gpu_<wbr>darwin.c</code>. Ein
         Programm in einer Seite kann das nicht aufrufen; sein Host,
@@ -1439,7 +1509,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         schickt.</p>
 </section>
 <section id="dev-scaling-must-exact" class="section">
-<h3 class="title"><span class="label">9.11.18. </span>Ein Kernel drückt genau das aus, was der Prozessor berechnet, oder er wird nicht geschrieben</h3>
+<h3 class="title"><span class="label">9.11.20. </span>Ein Kernel drückt genau das aus, was der Prozessor berechnet, oder er wird nicht geschrieben</h3>
 <p class="para"><code class="classname">GpuMsl</code> kennt keinen Fall, der nur ungefähr
         stimmt. Ein Wert wird nur erweitert oder umgedeutet, wenn der Code des
         Prozessors dasselbe tut; Arithmetik mit Vorzeichen wird ohne Vorzeichen
@@ -1462,7 +1532,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         <code class="filename">tests/<wbr>gpu/<wbr>refused<wbr>.scaly</code>.</p>
 </section>
 <section id="dev-scaling-must-host-links" class="section">
-<h3 class="title"><span class="label">9.11.19. </span>Der Host der Karte nennt beim Linken kein Framework</h3>
+<h3 class="title"><span class="label">9.11.21. </span>Der Host der Karte nennt beim Linken kein Framework</h3>
 <p class="para"><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>gpu/<wbr>gpu_<wbr>darwin.c</code>
         ist reines C und öffnet Metal und das Laufzeitsystem von Objective-C,
         wenn der erste Kernel läuft. Seine Objektdatei liegt im
@@ -1477,7 +1547,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         ist.</p>
 </section>
 <section id="dev-scaling-must-in-compiler" class="section">
-<h3 class="title"><span class="label">9.11.20. </span>Code, der im Compiler läuft, behält seine Schleifen auf dem Prozessor und auf dem eigenen Rechner</h3>
+<h3 class="title"><span class="label">9.11.22. </span>Code, der im Compiler läuft, behält seine Schleifen auf dem Prozessor und auf dem eigenen Rechner</h3>
 <p class="para">Der Host der Karte wird in ein Programm gelinkt, nicht in den
         Compiler. Code, den der Compiler in seinem eigenen Prozess ausführt –
         <code class="option"><span class="nb">--r</span>un</code>, <code class="option"><span class="nb">--j</span>it</code>, die Tests von
@@ -1492,7 +1562,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         <code class="filename">tests/<wbr>gpu/<wbr>run.sh</code>.</p>
 </section>
 <section id="dev-scaling-must-preamble" class="section">
-<h3 class="title"><span class="label">9.11.21. </span>Die ersten drei Wörter einer Verbindung ändern sich nie</h3>
+<h3 class="title"><span class="label">9.11.23. </span>Die ersten drei Wörter einer Verbindung ändern sich nie</h3>
 <p class="para">Magische Zahl, Version des Protokolls, Stempel: Jeder Build, den es
         je gab, muss diese drei von jedem anderen lesen können. Denn sie sind
         dazu da, dass zwei Builds, die nicht zusammenpassen, einander sauber
@@ -1506,7 +1576,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         <code class="filename">tests/<wbr>cluster/<wbr>stamp_<wbr>b<wbr>.scaly</code>).</p>
 </section>
 <section id="dev-scaling-must-helper-main" class="section">
-<h3 class="title"><span class="label">9.11.22. </span><code class="function">scaly_<wbr>helper_main</code> nimmt keinen Parameter entgegen und wird im eigenen Code des Programms genannt</h3>
+<h3 class="title"><span class="label">9.11.24. </span><code class="function">scaly_<wbr>helper_main</code> nimmt keinen Parameter entgegen und wird im eigenen Code des Programms genannt</h3>
 <p class="para">Der Emitter nennt den Einstieg des Helfers mit dem kodierten Namen
         einer Routine ohne Parameter, also darf sie keinen bekommen. Und die
         Referenz darauf wird in der Funktion <code class="function">main</code> des
@@ -1520,7 +1590,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         <code class="filename">tests/<wbr>cluster/<wbr>helpers<wbr>.scaly</code>.</p>
 </section>
 <section id="dev-scaling-must-keep-sets" class="section">
-<h3 class="title"><span class="label">9.11.23. </span>Der Koordinator und ein Helfer bewahren dieselben Puffer auf, ohne zu fragen</h3>
+<h3 class="title"><span class="label">9.11.25. </span>Der Koordinator und ein Helfer bewahren dieselben Puffer auf, ohne zu fragen</h3>
 <p class="para">Ein Puffer, den die Runden lesen, wird einmal gesendet und danach
         nur noch genannt. Der Koordinator fragt einen Helfer nie, was dieser
         hat; er führt für jeden Helfer eine eigene Menge, die aus denselben
@@ -1540,7 +1610,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         Grenze der Anzahl hinaus.</p>
 </section>
 <section id="dev-scaling-must-first-object" class="section">
-<h3 class="title"><span class="label">9.11.24. </span>Eine Nachricht ist das erste Objekt auf ihrer Speicherseite</h3>
+<h3 class="title"><span class="label">9.11.26. </span>Eine Nachricht ist das erste Objekt auf ihrer Speicherseite</h3>
 <p class="para"><code class="methodname">Cluster.send</code> sendet die Region der
         Speicherseite, auf der die Nachricht liegt. Ein
         <code class="classname">ClusterJob</code> oder ein
@@ -1553,8 +1623,30 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         (<a class="xref" href="scaling-machines.htm#scaling-machines-messages">Abschnitt 9.4, „Eine Nachricht ist eine Region“ im Buch <cite>Benutzerhandbuch</cite></a>); im Laufzeitsystem sorgt
         nichts außer dieser Reihenfolge dafür.</p>
 </section>
+<section id="dev-scaling-must-late-frame" class="section">
+<h3 class="title"><span class="label">9.11.27. </span>Das Laufzeitsystem sendet in keinen Kanal, den ein anderer Thread geschlossen haben kann</h3>
+<p class="para"><span id="dev-scaling-must-late-frame-indexterm-1" class="indexterm"></span>Das Senden in einen geschlossenen Kanal beendet ein Programm, denn es ist
+        ein Fehler dessen, der den Kanal hält. Hält ihn das Laufzeitsystem,
+        so ist es keiner: Ein Frame kann ankommen, nachdem diese Seite die
+        Verbindung geschlossen hat, denn die andere kann davon nichts
+        wissen, bevor die Verabschiedung sie erreicht.
+        <code class="methodname">Cluster<wbr>.dispatch</code> liefert einen Frame
+        deshalb unter der Sperre seiner Gegenstelle aus, und nur, solange
+        sie lebt; sonst wird die Nachricht verworfen, wie eine, die an eine
+        ausgefallene Gegenstelle gesendet wird.
+        <code class="methodname">Cluster<wbr>.teardown</code> nimmt dieselbe Sperre, um
+        die Gegenstelle als tot zu vermerken, bevor es die Kanäle schließt.
+        Entweder steht die Nachricht vor dem Schließen in der Warteschlange,
+        und der Empfänger findet sie, oder sie wird verworfen; das Senden
+        kann unter der Sperre nicht warten, denn der Kanal eines Knotens hat
+        keine Obergrenze. Neuer Code des Laufzeitsystems, der aus einem
+        eigenen Thread ausliefert, hält sich an dieselbe Reihenfolge.
+        <code class="filename">tests/<wbr>cluster/<wbr>lateframe<wbr>.scaly</code> sichert das, mit
+        einer Seite, die mitten in einem Strom schließt,
+        zweihundertmal.</p>
+</section>
 <section id="dev-scaling-must-alone" class="section">
-<h3 class="title"><span class="label">9.11.25. </span>Eine Prüfung, die von gemessener Zeit abhängt, läuft allein</h3>
+<h3 class="title"><span class="label">9.11.28. </span>Eine Prüfung, die von gemessener Zeit abhängt, läuft allein</h3>
 <p class="para">Ob sich eine Schleife gegabelt hat, wie oft der Pool Arbeit bekam,
         ob ein Aufruf gestohlen wurde, ob eine schwere Schleife an die Helfer
         ging: All das richtet sich nach der Uhr, und ein Kern, den ein anderer

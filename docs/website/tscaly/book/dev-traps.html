@@ -36,17 +36,18 @@
 <li class="section"><a href="dev-traps.html#dev-traps-reserved"><span class="label">6.2.1. </span>A name of the reference may be a word of Scaly, and the message does not say so</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-prelude"><span class="label">6.2.2. </span>A type named like one of the standard library's breaks the library, not the file</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-trailing-comma"><span class="label">6.2.3. </span>A constant array on several lines ends with a comma</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-choose-arm"><span class="label">6.2.4. </span>A choose without the arm does nothing, and nothing asks for the arm</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-bare-function"><span class="label">6.2.5. </span>A routine named bare, without its parentheses, is not a call, and an if on it runs neither branch</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-record-arity"><span class="label">6.2.6. </span>A record given one value too many takes it without a word</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-unwrap"><span class="label">6.2.7. </span>An unwrap is a claim that the value is there, checked when it runs</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-put"><span class="label">6.2.8. </span>A put past the end ends the program</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-clone"><span class="label">6.2.9. </span>A clone copies the list it will append to</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-one-predicate"><span class="label">6.2.10. </span>A function of the reference has one port, and the port is looked for before it is written</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-door"><span class="label">6.2.11. </span>A table is read through the routine the reference reads it through</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-bool-switch"><span class="label">6.2.12. </span>A Go switch over conditions is a chain that stops at the first true one, side effects included</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-comments"><span class="label">6.2.13. </span>Where a comment and the code differ, the code is right</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-probe"><span class="label">6.2.14. </span>A sentence about the language is tried before it is believed</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-string-table"><span class="label">6.2.4. </span>A constant array holds integers; a table of strings is a function</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-choose-arm"><span class="label">6.2.5. </span>A choose without the arm does nothing, and nothing asks for the arm</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-bare-function"><span class="label">6.2.6. </span>A routine named bare, without its parentheses, is not a call, and an if on it runs neither branch</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-record-arity"><span class="label">6.2.7. </span>A record given one value too many takes it without a word</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-unwrap"><span class="label">6.2.8. </span>An unwrap is a claim that the value is there, checked when it runs</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-put"><span class="label">6.2.9. </span>A put past the end ends the program</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-clone"><span class="label">6.2.10. </span>A clone copies the list it will append to</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-one-predicate"><span class="label">6.2.11. </span>A function of the reference has one port, and the port is looked for before it is written</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-door"><span class="label">6.2.12. </span>A table is read through the routine the reference reads it through</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-bool-switch"><span class="label">6.2.13. </span>A Go switch over conditions is a chain that stops at the first true one, side effects included</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-comments"><span class="label">6.2.14. </span>Where a comment and the code differ, the code is right</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-probe"><span class="label">6.2.15. </span>A sentence about the language is tried before it is believed</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-traps.html#dev-traps-refused"><span class="label">6.3. </span>What the Compiler Refuses by Name</a></li>
@@ -228,8 +229,32 @@ comma.scaly:3:14: expected ']'</pre>
         <code class="filename">packages/<wbr>tscaly/<wbr>tools/</code> write the comma,
         and a new generator must.</p>
 </section>
+<section id="dev-traps-string-table" class="section">
+<h3 class="title"><span class="label">6.2.4. </span>A constant array holds integers; a table of strings is a function</h3>
+<p class="para"><span id="dev-traps-string-table-indexterm-1" class="indexterm"></span>Go
+        writes a table of texts as a slice or a map literal. The
+        constant array that looks like it is refused:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> LIBS: String[] [<span class="s">"es2015"</span>, <span class="s">"es2017"</span>]</code></pre>
+<pre class="screen">
+string-table.scaly:1:1: error: const array element 1 of LIBS does not fold to an integer constant (an expression of integer literals and constants, one element per comma)</pre>
+<p class="para">An element of a constant array is an integer that the
+        compiler works out. The port's tables of texts are therefore
+        functions: a chain of comparisons, or of tests of a number,
+        each with its <code class="code">return</code> --
+        <code class="function">get_identifier_<wbr>token</code> from a word to its
+        kind, <code class="methodname">DiagnosticMessages<wbr>.text_of</code> from
+        a code to its message,
+        <code class="methodname">Scanner<wbr>.token_<wbr>to_<wbr>string</code> from a kind
+        to its text. Most of them are written by a generator
+        (<a class="xref" href="dev-base.html#dev-base-tables">Section 7.2</a>). The chain is not sorted
+        for looks: where the reference takes the first row that fits,
+        as in
+        <code class="filename">packages/<wbr>tsbase/<wbr>0.1.0/<wbr>tsbase/<wbr>FeatureMap<wbr>.scaly</code>,
+        the order of the rows is part of the answer.</p>
+</section>
 <section id="dev-traps-choose-arm" class="section">
-<h3 class="title"><span class="label">6.2.4. </span>A choose without the arm does nothing, and nothing asks for the arm</h3>
+<h3 class="title"><span class="label">6.2.5. </span>A choose without the arm does nothing, and nothing asks for the arm</h3>
 <p class="para"><span id="dev-traps-choose-arm-indexterm-1" class="indexterm"></span>A <code class="code">choose</code> used as a statement need not name
         every arm of its union and need not have an
         <code class="code">else</code>. For a value whose arm is not named it does
@@ -261,7 +286,7 @@ comma.scaly:3:14: expected ']'</pre>
         difference three passes later.</p>
 </section>
 <section id="dev-traps-bare-function" class="section">
-<h3 class="title"><span class="label">6.2.5. </span>A routine named bare, without its parentheses, is not a call, and an if on it runs neither branch</h3>
+<h3 class="title"><span class="label">6.2.6. </span>A routine named bare, without its parentheses, is not a call, and an if on it runs neither branch</h3>
 <p class="para"><span id="dev-traps-bare-function-indexterm-1" class="indexterm"></span>Go's methods without parameters are called with empty
         parentheses, and a port that drops them by habit -- a field in
         the reference became a routine here, say -- writes the name
@@ -305,7 +330,7 @@ n is 0</pre>
         does.</p>
 </section>
 <section id="dev-traps-record-arity" class="section">
-<h3 class="title"><span class="label">6.2.6. </span>A record given one value too many takes it without a word</h3>
+<h3 class="title"><span class="label">6.2.7. </span>A record given one value too many takes it without a word</h3>
 <p class="para"><span id="dev-traps-record-arity-indexterm-1" class="indexterm"></span>A record is constructed from its fields' values in
         order, and too few are filled up with zero
         (<a class="xref" href="dev-port.html#dev-port-zero">Section 4.3.8</a>). Too many are not
@@ -326,7 +351,7 @@ n is 0</pre>
         <b class="command">grep</b> and counted by hand.</p>
 </section>
 <section id="dev-traps-unwrap" class="section">
-<h3 class="title"><span class="label">6.2.7. </span>An unwrap is a claim that the value is there, checked when it runs</h3>
+<h3 class="title"><span class="label">6.2.8. </span>An unwrap is a claim that the value is there, checked when it runs</h3>
 <p class="para"><span id="dev-traps-unwrap-indexterm-1" class="indexterm"></span><span id="dev-traps-unwrap-indexterm-2" class="indexterm"></span>An optional reference handed where a present one is
         declared is refused by the compiler
         (<samp class="computeroutput">no 'first' takes (Option[ref[P]]) - declared:
@@ -350,7 +375,7 @@ Scaly: null unwrapped as ref in main</pre>
         <code class="code">checkTypeArguments</code> holds because the function's
         caller tested the arity first. Porting the callee without the caller's test turns the assertion
         into an exit of this kind, or of the kind of
-        <a class="xref" href="dev-traps.html#dev-traps-put">Section 6.2.8</a> where the guarantee was about
+        <a class="xref" href="dev-traps.html#dev-traps-put">Section 6.2.9</a> where the guarantee was about
         an index, on the first input that has too many
         type arguments. An
         assertion of the reference is read as its callers' contract,
@@ -358,7 +383,7 @@ Scaly: null unwrapped as ref in main</pre>
         its caller is.</p>
 </section>
 <section id="dev-traps-put" class="section">
-<h3 class="title"><span class="label">6.2.8. </span>A put past the end ends the program</h3>
+<h3 class="title"><span class="label">6.2.9. </span>A put past the end ends the program</h3>
 <p class="para"><span id="dev-traps-put-indexterm-1" class="indexterm"></span>Go's <code class="code">s[i] = v</code> panics past the length;
         <code class="code">append</code> grows. The standard library's
         <code class="classname">Array</code> is the same:
@@ -377,10 +402,10 @@ Array.put: index out of bounds (index 3, length 1)</pre>
         is a read past the end, which in Go would have been a panic as
         well, and is as a rule a sign that a guard of the reference's
         caller was not ported
-        (<a class="xref" href="dev-traps.html#dev-traps-unwrap">Section 6.2.7</a>).</p>
+        (<a class="xref" href="dev-traps.html#dev-traps-unwrap">Section 6.2.8</a>).</p>
 </section>
 <section id="dev-traps-clone" class="section">
-<h3 class="title"><span class="label">6.2.9. </span>A clone copies the list it will append to</h3>
+<h3 class="title"><span class="label">6.2.10. </span>A clone copies the list it will append to</h3>
 <p class="para"><span id="dev-traps-clone-indexterm-1" class="indexterm"></span>The reference clones a symbol with one line that looks
         like sharing
         (<code class="filename made">internal/<wbr>checker/<wbr>checker.go</code>):</p>
@@ -406,7 +431,7 @@ result.Declarations = symbol.Declarations[<span class="n">0</span>:len(symbol.De
         units was written.</p>
 </section>
 <section id="dev-traps-one-predicate" class="section">
-<h3 class="title"><span class="label">6.2.10. </span>A function of the reference has one port, and the port is looked for before it is written</h3>
+<h3 class="title"><span class="label">6.2.11. </span>A function of the reference has one port, and the port is looked for before it is written</h3>
 <p class="para"><span id="dev-traps-one-predicate-indexterm-1" class="indexterm"></span>Two routines of one name and one parameter list in one
         record are refused by the compiler. Two in two records are
         not: <code class="code">ast.IsImportCall</code> can be written as a routine
@@ -425,7 +450,7 @@ result.Declarations = symbol.Declarations[<span class="n">0</span>:len(symbol.De
         <code class="methodname">AstNode<wbr>.is_<wbr>import_call</code>.</p>
 </section>
 <section id="dev-traps-door" class="section">
-<h3 class="title"><span class="label">6.2.11. </span>A table is read through the routine the reference reads it through</h3>
+<h3 class="title"><span class="label">6.2.12. </span>A table is read through the routine the reference reads it through</h3>
 <p class="para"><span id="dev-traps-door-indexterm-1" class="indexterm"></span>The reference has a symbol's members twice: the raw table
         <code class="code">symbol<wbr>.Members</code>, which the binder fills, and
         <code class="code">c.getMembersOfSymbol(symbol)</code>, which adds what the
@@ -445,7 +470,7 @@ result.Declarations = symbol.Declarations[<span class="n">0</span>:len(symbol.De
         table is read again.</p>
 </section>
 <section id="dev-traps-bool-switch" class="section">
-<h3 class="title"><span class="label">6.2.12. </span>A Go switch over conditions is a chain that stops at the first true one, side effects included</h3>
+<h3 class="title"><span class="label">6.2.13. </span>A Go switch over conditions is a chain that stops at the first true one, side effects included</h3>
 <p class="para"><span id="dev-traps-bool-switch-indexterm-1" class="indexterm"></span>The reference decides between the three kinds of
         <code class="code">for</code> statement with a switch whose cases are
         expressions that consume tokens
@@ -471,7 +496,7 @@ result.Declarations = symbol.Declarations[<span class="n">0</span>:len(symbol.De
         it there.</p>
 </section>
 <section id="dev-traps-comments" class="section">
-<h3 class="title"><span class="label">6.2.13. </span>Where a comment and the code differ, the code is right</h3>
+<h3 class="title"><span class="label">6.2.14. </span>Where a comment and the code differ, the code is right</h3>
 <p class="para"><span id="dev-traps-comments-indexterm-1" class="indexterm"></span>The sources are commented at length, and the comments were
         written while the port grew. Some say what was true of an
         earlier state: the head of
@@ -493,7 +518,7 @@ result.Declarations = symbol.Declarations[<span class="n">0</span>:len(symbol.De
         reference is read at the place.</p>
 </section>
 <section id="dev-traps-probe" class="section">
-<h3 class="title"><span class="label">6.2.14. </span>A sentence about the language is tried before it is believed</h3>
+<h3 class="title"><span class="label">6.2.15. </span>A sentence about the language is tried before it is believed</h3>
 <p class="para"><span id="dev-traps-probe-indexterm-1" class="indexterm"></span>Scaly resembles several languages and is none of them:
         what a reader expects from Go, C++ or Swift is right often
         enough to be trusted, and not always.
@@ -561,9 +586,13 @@ result.Declarations = symbol.Declarations[<span class="n">0</span>:len(symbol.De
           symbol, the first body is kept and every call reaches
           it</samp>. Within one file, and within one record
           (<samp class="computeroutput">function answer of Box is written
-          twice</samp>); across
+          twice</samp>), where a method and a function
+          without <code class="code">this</code> are such a pair too
+          (<samp class="computeroutput">static answer of Box has the name and the
+          parameter list of a method of the same
+          concept</samp>); across
           records see
-          <a class="xref" href="dev-traps.html#dev-traps-one-predicate">Section 6.2.10</a>.</p>
+          <a class="xref" href="dev-traps.html#dev-traps-one-predicate">Section 6.2.11</a>.</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -571,7 +600,7 @@ result.Declarations = symbol.Declarations[<span class="n">0</span>:len(symbol.De
 <dd class="listitem"><p class="para"><samp class="computeroutput">'ready' is a method and stands
           here without its tuple - a call takes it:
           'ready()'</samp>. A bare name is not refused
-          (<a class="xref" href="dev-traps.html#dev-traps-bare-function">Section 6.2.5</a>).</p>
+          (<a class="xref" href="dev-traps.html#dev-traps-bare-function">Section 6.2.6</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">

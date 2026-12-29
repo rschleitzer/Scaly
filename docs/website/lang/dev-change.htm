@@ -41,18 +41,20 @@
 <li class="section"><a href="dev-change.htm#dev-change-ci"><span class="label">20.3.1. </span>A Push Proves Nothing</a></li>
 <li class="section"><a href="dev-change.htm#dev-change-systems"><span class="label">20.3.2. </span>A Change Owes the Bar Where It Can Go Wrong</a></li>
 <li class="section"><a href="dev-change.htm#dev-change-seed"><span class="label">20.3.3. </span>A Change to the Compiler Is Done When Its Seed Is Committed</a></li>
-<li class="section"><a href="dev-change.htm#dev-change-skipped"><span class="label">20.3.4. </span>A Suite That Skipped Is Not a Suite That Passed</a></li>
-<li class="section"><a href="dev-change.htm#dev-change-reads"><span class="label">20.3.5. </span>A Suite Reads the Tree and Writes Elsewhere</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-emission"><span class="label">20.3.4. </span>A Change to the Compiler Is Held Against What It Emitted Before, on More Programs Than the Seed</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-skipped"><span class="label">20.3.5. </span>A Suite That Skipped Is Not a Suite That Passed</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-reads"><span class="label">20.3.6. </span>A Suite Reads the Tree and Writes Elsewhere</a></li>
 </ol>
 </li>
-<li class="section"><a href="dev-change.htm#dev-change-public"><span class="label">20.4. </span>The Tree Is Public</a></li>
-<li class="section"><a href="dev-change.htm#dev-change-licences"><span class="label">20.5. </span>What May Come Into This Tree</a><ol>
-<li class="section"><a href="dev-change.htm#dev-change-licences-code"><span class="label">20.5.1. </span>No Code From a Repository Under Another Licence</a></li>
-<li class="section"><a href="dev-change.htm#dev-change-licences-third"><span class="label">20.5.2. </span>What Is Linked Into the Programs Is Named With Its Licence</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-pointers"><span class="label">20.4. </span>A <code class="code">pointer[T]</code> Stands at the Border to C and in a Buffer, All Else Is a Reference</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-public"><span class="label">20.5. </span>The Tree Is Public</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-licences"><span class="label">20.6. </span>What May Come Into This Tree</a><ol>
+<li class="section"><a href="dev-change.htm#dev-change-licences-code"><span class="label">20.6.1. </span>No Code From a Repository Under Another Licence</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-licences-third"><span class="label">20.6.2. </span>What Is Linked Into the Programs Is Named With Its Licence</a></li>
 </ol>
 </li>
-<li class="section"><a href="dev-change.htm#dev-change-records"><span class="label">20.6. </span>The Two Records at the Root</a></li>
-<li class="section"><a href="dev-change.htm#dev-change-commit"><span class="label">20.7. </span>What a Commit Says</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-records"><span class="label">20.7. </span>The Two Records at the Root</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-commit"><span class="label">20.8. </span>What a Commit Says</a></li>
 </ol>
 </nav>
 <p class="para"><span id="dev-change-indexterm-1" class="indexterm"></span>The chapters before this one say how each piece of Scaly is
@@ -275,7 +277,7 @@ published: json 0.2.0 is published and differs here:
               them); such a
               suite is skipped by name without the library or the server
               it needs, and then the change is not held
-              (<a class="xref" href="dev-change.htm#dev-change-skipped">Section 20.3.4</a>). A published
+              (<a class="xref" href="dev-change.htm#dev-change-skipped">Section 20.3.5</a>). A published
               version: the next version first
               (<a class="xref" href="dev-change.htm#dev-change-published">Section 20.2</a>)</td>
 </tr>
@@ -418,8 +420,46 @@ published: json 0.2.0 is published and differs here:
         changes, each with its seed. The reasons, and everything else
         about the seed, are in <a class="xref" href="dev-seed.htm">Chapter 3</a>.</p>
 </section>
+<section id="dev-change-emission" class="section">
+<h3 class="title"><span class="label">20.3.4. </span>A Change to the Compiler Is Held Against What It Emitted Before, on More Programs Than the Seed</h3>
+<p class="para"><span id="dev-change-emission-indexterm-1" class="indexterm"></span>The seed shows what a change does to the sources of the seed,
+        and those do not use everything the compiler can plan. The
+        programs that are written in Scaly outside this tree, a
+        typesetting engine with its parser and the TypeScript compiler
+        among them, meet the rest. So a change to the planner or the
+        emitter is also held against the IR of their root files: each is
+        emitted by the compiler from before and by the changed one, and
+        the two files are compared. The compiler from before is made
+        first, before a line is changed: in a second work tree of git at
+        the last good commit, <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code>
+        builds it from the seed that lies there.</p>
+<p class="para">A change that is meant to be emission-neutral gives equal
+        files, and <b class="command">cmp</b> decides. A change that renames
+        symbols, as every change of a <code class="code">pointer</code> parameter to
+        a <code class="code">ref</code> does, cannot, and there
+        <code class="filename">tools/<wbr>opcheck.py</code> helps: it compares two IR
+        files routine by routine by the sequence of their operation
+        codes, and pairs a symbol only one file has with one of the
+        other that has the same sequence. Its limits are to be known. It
+        reads the operation codes alone and sees neither the type of an
+        operand nor the number of a field; where those could have moved,
+        the text of the routines is compared. It is the <em class="emphasis">set</em>
+        of symbols that must agree and not their number, and its list of
+        renames is read: a routine that came to take the caller's page,
+        or no longer takes it, shows there or in what is left over.</p>
+<pre class="programlisting">
+<code class="language-sh">tools/opcheck.py before.ll after.ll P4Page=R4Page</code></pre>
+<p class="para">The last argument is a rename that is expected: the code of
+        a pointer to a page gives way to that of a reference to one.
+        Without it the tool expects any <code class="code">P</code> that became an
+        <code class="code">R</code>. Its status is 0 only if no routine differs, every
+        rename is expected and nothing is left over. No
+        step of the bar makes this comparison; the bar runs the suites
+        of those programs where they lie beside the tree, and that they
+        pass says less than equal files do.</p>
+</section>
 <section id="dev-change-skipped" class="section">
-<h3 class="title"><span class="label">20.3.4. </span>A Suite That Skipped Is Not a Suite That Passed</h3>
+<h3 class="title"><span class="label">20.3.5. </span>A Suite That Skipped Is Not a Suite That Passed</h3>
 <p class="para"><span id="dev-change-skipped-indexterm-1" class="indexterm"></span>Many steps of the bar need something a machine may not have:
         the checkout of another project beside this one, a database
         server, a library, node, a graphics card. Each says so by name
@@ -430,7 +470,7 @@ published: json 0.2.0 is published and differs here:
         suite.</p>
 </section>
 <section id="dev-change-reads" class="section">
-<h3 class="title"><span class="label">20.3.5. </span>A Suite Reads the Tree and Writes Elsewhere</h3>
+<h3 class="title"><span class="label">20.3.6. </span>A Suite Reads the Tree and Writes Elsewhere</h3>
 <p class="para">The lanes of the bar run at once, over one tree. A suite
         that must generate something does it in a scratch directory and
         compares there, as
@@ -446,8 +486,68 @@ published: json 0.2.0 is published and differs here:
         (<a class="xref" href="dev-testing.htm">Chapter 4</a>).</p>
 </section>
 </section>
+<section id="dev-change-pointers" class="section">
+<h2 class="title"><span class="label">20.4. </span>A <code class="code">pointer[T]</code> Stands at the Border to C and in a Buffer, All Else Is a Reference</h2>
+<p class="para"><span id="dev-change-pointers-indexterm-1" class="indexterm"></span>A <code class="code">pointer[T]</code> may always be null, may be stepped and
+      says nothing about either; a <code class="code">ref[T]</code> is certain to
+      refer to something, and the compiler holds everyone to it. In the
+      sources of the tree a pointer therefore belongs in three places
+      only: in an <code class="code">extern</code> declaration; for a value on its
+      way to one, or that came from one, as what
+      <code class="function">malloc</code> gave and <code class="function">free</code>
+      takes; and for arithmetic in a buffer, in the memory of the
+      runtime and in the containers. The third is no ground for a
+      pointer anywhere else. What is left has these spellings:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="code">ref[T]</code> for an object that is there,
+          <code class="code">ref[T]?</code> for one that may not be, also in a
+          container: <code class="code">Array[ref[X]?]</code>;</p>
+</li>
+<li class="listitem"><p class="para"><code class="code">ref[T]</code> for a value the routine fills for its
+          caller, and <code class="code">ref[ref[X]?]</code> where what it fills is
+          itself a reference
+          (<a class="xref" href="dev-planner.htm#dev-planner-must-through">Section 7.11.9</a>);</p>
+</li>
+<li class="listitem"><p class="para"><code class="code">ref[Page]</code> for a page, and
+          <code class="code">Slice[T]</code> for a buffer with its length.</p>
+</li>
+</ul>
+</div>
+<p class="para">Whether a reference may be nothing follows what it fills. A
+      parameter that is stored into a field is optional if the field is,
+      and the field is if anything that is put there can be null. A
+      parameter that is only handed on to an optional one is optional
+      itself. The unwrapping cast <code class="code">x as ref[T]</code> stands where
+      the thing is dereferenced and nowhere above it: before writing one
+      at a call, the parameter is read, and if it is an option, the cast
+      is the fault, because it ends the program for a null the routine
+      was made to take. A routine that begins with
+      <code class="code">if p = null</code> and a <code class="code">return</code> can take the
+      optional form without another change to its body. In a port the
+      original decides: a C++ <code class="code">const T&#38;</code> cannot be null, a
+      <code class="code">T*</code> can.</p>
+<p class="para">Two things go wrong easily when a pointer becomes a
+      reference. An <code class="code">extern</code> line is left as it is, because
+      <code class="code">pointer</code> and <code class="code">ref</code> are one type to LLVM:
+      neither a call nor <code class="filename">tests/<wbr>abi/<wbr>run.sh</code>, which
+      compares widths and shapes, would say that the change was wrong.
+      And <code class="code">p[i]</code> means two things. On a
+      <code class="code">pointer[Array[X]]</code> it is the <code class="code">i</code>th
+      <code class="classname">Array</code> behind the address, on a
+      <code class="code">ref[Array[X]]</code> the <code class="code">i</code>th element of the
+      array, and both compile. A cast is a declaration too: after
+      <code class="code">let d page.allocate(n, a) as pointer[Array[X]]</code> the
+      name is of the first kind, although no type is written beside
+      it.</p>
+<p class="para">No suite holds these rules. <code class="option"><span class="nb">--p</span>ointer-<wbr>report</code>
+      lists every pointer of a root by the kind of its use, and four
+      of its classes are hazards, a pointer that reaches a parameter
+      declared as a reference among them
+      (<a class="xref" href="dev-memory.htm">Chapter 8</a>).</p>
+</section>
 <section id="dev-change-public" class="section">
-<h2 class="title"><span class="label">20.4. </span>The Tree Is Public</h2>
+<h2 class="title"><span class="label">20.5. </span>The Tree Is Public</h2>
 <p class="para"><span id="dev-change-public-indexterm-1" class="indexterm"></span>Everything in the repository is read by strangers, and is
       written for them.</p>
 <div class="itemizedlist">
@@ -495,7 +595,7 @@ published: json 0.2.0 is published and differs here:
       them.</p>
 </section>
 <section id="dev-change-licences" class="section">
-<h2 class="title"><span class="label">20.5. </span>What May Come Into This Tree</h2>
+<h2 class="title"><span class="label">20.6. </span>What May Come Into This Tree</h2>
 <p class="para"><span id="dev-change-licences-indexterm-1" class="indexterm"></span><span id="dev-change-licences-indexterm-2" class="indexterm"></span>Scaly is under the MIT licence,
       <code class="filename">LICENSE</code> at the root: the compiler, the tool,
       the language server, the standard package and the packages beside
@@ -505,7 +605,7 @@ published: json 0.2.0 is published and differs here:
       tree, and must be able to rely on its being under that one
       licence.</p>
 <section id="dev-change-licences-code" class="section">
-<h3 class="title"><span class="label">20.5.1. </span>No Code From a Repository Under Another Licence</h3>
+<h3 class="title"><span class="label">20.6.1. </span>No Code From a Repository Under Another Licence</h3>
 <p class="para">No code is copied into this tree from a work under a licence
         other than its own, and that includes the other projects written
         in Scaly. Two of them are ports and carry the licence of the
@@ -529,7 +629,7 @@ published: json 0.2.0 is published and differs here:
         built with Scaly, and its licence allows what they take.</p>
 </section>
 <section id="dev-change-licences-third" class="section">
-<h3 class="title"><span class="label">20.5.2. </span>What Is Linked Into the Programs Is Named With Its Licence</h3>
+<h3 class="title"><span class="label">20.6.2. </span>What Is Linked Into the Programs Is Named With Its Licence</h3>
 <p class="para"><span id="dev-change-licences-third-indexterm-1" class="indexterm"></span>The three programs that are handed out contain code of other
         projects, linked in: LLVM above all.
         <code class="filename">THIRD-<wbr>PARTY-<wbr>LICENSES.txt</code> names each, says
@@ -556,7 +656,7 @@ published: json 0.2.0 is published and differs here:
 </section>
 </section>
 <section id="dev-change-records" class="section">
-<h2 class="title"><span class="label">20.6. </span>The Two Records at the Root</h2>
+<h2 class="title"><span class="label">20.7. </span>The Two Records at the Root</h2>
 <p class="para"><span id="dev-change-records-indexterm-1" class="indexterm"></span><span id="dev-change-records-indexterm-2" class="indexterm"></span><code class="filename">README.md</code> is what a visitor of the
       repository reads first: what Scaly is, how it is installed and on
       which systems there are ready-made programs, the first commands, a
@@ -581,7 +681,7 @@ published: json 0.2.0 is published and differs here:
       Scaly runs on is looked for in all of them.</p>
 </section>
 <section id="dev-change-commit" class="section">
-<h2 class="title"><span class="label">20.7. </span>What a Commit Says</h2>
+<h2 class="title"><span class="label">20.8. </span>What a Commit Says</h2>
 <p class="para"><span id="dev-change-commit-indexterm-1" class="indexterm"></span>A commit message here is its subject, one line. It says what is true of
       Scaly since this commit, or names the thing that was done, in as
       few words as that takes; fifty characters are the measure, and

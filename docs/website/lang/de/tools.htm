@@ -183,7 +183,7 @@
           Programm, das andere Programme in seinem eigenen Prozess ausführt.
           <code class="option"><span class="nb">--l</span>ibrary</code> baut statt eines Programms eine
           Bibliothek: die Routinen, die die Datei exportiert, für einen Host,
-          der sie aufruft (<a class="xref" href="definitions.htm#def-library">Abschnitt 18.3.1</a>; für
+          der sie aufruft (<a class="xref" href="definitions.htm#def-library">Abschnitt 18.5.1</a>; für
           <code class="literal">wasm32-<wbr>wasip1</code>). Was auf
           <kbd class="userinput">build</kbd> folgt, wird so gelesen, wie
           <b class="command">scalyc</b> seine Kommandozeile liest; deshalb werden
@@ -516,6 +516,12 @@ scaly uninstall dazzle      ; remove one of them</code></pre>
           genannten Compiler. Ein Programm für WebAssembly bauen Sie, indem Sie
           hier den C-Compiler eines WASI SDK nennen
           (<a class="xref" href="playground.htm">Kapitel 12</a>).</p>
+<p class="para">Der Wert ist ein einziges Programm, ein Compiler für C und
+          nicht für C++ (<b class="command">clang</b>, nicht
+          <b class="command">clang++</b>), mit einem Namen oder Pfad ohne
+          Leerzeichen und ohne Flags dahinter. Brauchen Sie Flags, so nennen
+          Sie hier ein kleines Skript, das den Compiler mit ihnen aufruft
+          (<a class="xref" href="dev-cli.htm#dev-cli-one-program">Abschnitt 11.7.15, „<code class="envar">SCALY_CC</code> nennt ein einziges Programm, einen C-Compiler, mit einem Pfad ohne Leerzeichen“ im Buch <cite>Entwicklerhandbuch</cite></a> zeigt eines).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -523,7 +529,7 @@ scaly uninstall dazzle      ; remove one of them</code></pre>
 <dd class="listitem"><p class="para"><span id="tools-environment-indexterm-8" class="indexterm"></span><span id="tools-environment-indexterm-9" class="indexterm"></span>Verzeichnisse, durch <code class="literal">:</code> oder
           <code class="literal">;</code> getrennt, in denen eine C-Bibliothek zuerst
           gesucht wird, die eine Datei hinter <code class="code">extern</code> nennt
-          (<a class="xref" href="definitions.htm#def-extern">Abschnitt 18.3</a>). Danach kommen die Verzeichnisse von
+          (<a class="xref" href="definitions.htm#def-extern">Abschnitt 18.5</a>). Danach kommen die Verzeichnisse von
           Homebrew, wenn es welche gibt; eine Bibliothek, die weder hier noch
           dort gefunden wird, bleibt der eigenen Suche des Linkers
           überlassen.</p>

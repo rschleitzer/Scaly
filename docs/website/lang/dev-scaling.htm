@@ -68,19 +68,22 @@
 <li class="section"><a href="dev-scaling.htm#dev-scaling-must-ncpu"><span class="label">9.11.10. </span><code class="methodname">TaskPool.ncpu</code> Answers 1 on a Worker</a></li>
 <li class="section"><a href="dev-scaling.htm#dev-scaling-must-mangled"><span class="label">9.11.11. </span>A Routine the Emitter Names by Its Mangled Name Keeps Its Signature</a></li>
 <li class="section"><a href="dev-scaling.htm#dev-scaling-must-tls-internal"><span class="label">9.11.12. </span>The Globals of a Site That Belong to a Thread Have Internal Linkage, Never Private</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-wake"><span class="label">9.11.13. </span>A Worker Woken by a Byte Finds an Item, and a Group Is Not Closed Under a Finisher</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-twice"><span class="label">9.11.14. </span>What Is Offered to the Card or to Helpers May Run Twice</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-last-verdict"><span class="label">9.11.15. </span>What the Classifier Found for a Loop Is Taken Before Another Loop Is Classified</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-reason-cache"><span class="label">9.11.16. </span>The Reason of a Blocked Loop May Depend on the Build Cache</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-pays-twice"><span class="label">9.11.17. </span>Whether the Card Pays Is Said Twice</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-exact"><span class="label">9.11.18. </span>A Kernel Says Exactly What the Processor Computes, or It Is Not Written</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-host-links"><span class="label">9.11.19. </span>The Card's Host Names No Framework When It Is Linked</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-in-compiler"><span class="label">9.11.20. </span>Code That Runs Inside the Compiler Keeps Its Loops on the Processor and at Home</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-preamble"><span class="label">9.11.21. </span>The First Three Words of a Connection Never Change</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-helper-main"><span class="label">9.11.22. </span><code class="function">scaly_<wbr>helper_main</code> Takes No Parameter, and Is Named in the Program's Own Code</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-keep-sets"><span class="label">9.11.23. </span>The Coordinator and a Helper Keep the Same Buffers Without Asking</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-first-object"><span class="label">9.11.24. </span>A Message Is the First Object on Its Page</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-alone"><span class="label">9.11.25. </span>A Check That Follows Measured Time Runs Alone</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-atomic"><span class="label">9.11.13. </span>A <code class="code">shared atomic</code> Cell Is Written by the Atomic Operations Alone</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-wake"><span class="label">9.11.14. </span>A Worker Woken by a Byte Finds an Item, and a Group Is Not Closed Under a Finisher</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-guard"><span class="label">9.11.15. </span>The Guard Page of a Fiber's Stack Stays Where It Is</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-twice"><span class="label">9.11.16. </span>What Is Offered to the Card or to Helpers May Run Twice</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-last-verdict"><span class="label">9.11.17. </span>What the Classifier Found for a Loop Is Taken Before Another Loop Is Classified</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-reason-cache"><span class="label">9.11.18. </span>The Reason of a Blocked Loop May Depend on the Build Cache</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-pays-twice"><span class="label">9.11.19. </span>Whether the Card Pays Is Said Twice</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-exact"><span class="label">9.11.20. </span>A Kernel Says Exactly What the Processor Computes, or It Is Not Written</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-host-links"><span class="label">9.11.21. </span>The Card's Host Names No Framework When It Is Linked</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-in-compiler"><span class="label">9.11.22. </span>Code That Runs Inside the Compiler Keeps Its Loops on the Processor and at Home</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-preamble"><span class="label">9.11.23. </span>The First Three Words of a Connection Never Change</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-helper-main"><span class="label">9.11.24. </span><code class="function">scaly_<wbr>helper_main</code> Takes No Parameter, and Is Named in the Program's Own Code</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-keep-sets"><span class="label">9.11.25. </span>The Coordinator and a Helper Keep the Same Buffers Without Asking</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-first-object"><span class="label">9.11.26. </span>A Message Is the First Object on Its Page</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-late-frame"><span class="label">9.11.27. </span>The Run Time Sends Into No Channel That Another Thread May Have Closed</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-alone"><span class="label">9.11.28. </span>A Check That Follows Measured Time Runs Alone</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-scaling.htm#dev-scaling-tests"><span class="label">9.12. </span>The Suites</a></li>
@@ -921,7 +924,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         it yet. Both sides keep a <code class="classname">KeepSet</code> of
         buffers by a key computed from their content
         (<code class="function">content_key</code>), built by one rule
-        (<a class="xref" href="dev-scaling.htm#dev-scaling-must-keep-sets">Section 9.11.23</a>). The helper
+        (<a class="xref" href="dev-scaling.htm#dev-scaling-must-keep-sets">Section 9.11.25</a>). The helper
         finds the loop by its hash, runs the task function over the
         stretch on its own cores (<code class="methodname">Cluster<wbr>.run_job</code>),
         and answers a <code class="classname">ClusterResult</code> with the
@@ -1274,8 +1277,36 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         emitter makes for a thread. It shows only on that system, where
         any fixture with a parallel loop holds it.</p>
 </section>
+<section id="dev-scaling-must-atomic" class="section">
+<h3 class="title"><span class="label">9.11.13. </span>A <code class="code">shared atomic</code> Cell Is Written by the Atomic Operations Alone</h3>
+<p class="para"><span id="dev-scaling-must-atomic-indexterm-1" class="indexterm"></span>A <code class="code">mutable</code> global is one cell for each thread. A
+        <code class="code">shared</code> one is one for the process, and whoever declares
+        it answers for the races: it is written while there is only one
+        thread, or with the operations
+        <code class="function">scaly_<wbr>atomic_<wbr>store_u64</code>,
+        <code class="function">scaly_<wbr>atomic_<wbr>add_u64</code>,
+        <code class="function">scaly_<wbr>atomic_<wbr>cas_u64</code> and their kin, which the
+        emitter turns into instructions
+        (<code class="methodname">Emitter<wbr>.emit_<wbr>atomic_call</code>). With
+        <code class="code">shared atomic</code> the compiler watches over that: the write
+        census refuses a plain store with
+        <code class="literal">writes atomic global counter other than through scaly_<wbr>atomic_*</code>,
+        because it would race every atomic operation on the cell. In return
+        no signature has to name the cell as written. A
+        <code class="literal">function</code> may not even read it, as with every
+        global that can change.</p>
+<p class="para">The operations take an address, and
+        <code class="literal">&#38;counter</code> is the address of the global only
+        where its type is an integer. For any other global the emitter hands
+        on the value it loaded, and the compiler says nothing: a cell for
+        these operations is a <code class="literal">u64</code>.
+        <code class="filename">tests/<wbr>regress/<wbr>atomic_<wbr>global_<wbr>address<wbr>.scaly</code> holds
+        the address and that no clause is needed,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>purity_<wbr>atomic_<wbr>plain_<wbr>write<wbr>.scaly</code>
+        the refusal.</p>
+</section>
 <section id="dev-scaling-must-wake" class="section">
-<h3 class="title"><span class="label">9.11.13. </span>A Worker Woken by a Byte Finds an Item, and a Group Is Not Closed Under a Finisher</h3>
+<h3 class="title"><span class="label">9.11.14. </span>A Worker Woken by a Byte Finds an Item, and a Group Is Not Closed Under a Finisher</h3>
 <p class="para">The pool and the group wake through pipes, and the order of
         three steps is what keeps them right.
         <code class="methodname">TaskPool<wbr>.submit</code> first counts the item
@@ -1293,8 +1324,40 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         <code class="filename">tests/<wbr>fiber/<wbr>taskgroup_<wbr>dispose<wbr>.scaly</code> holds
         the second half.</p>
 </section>
+<section id="dev-scaling-must-guard" class="section">
+<h3 class="title"><span class="label">9.11.15. </span>The Guard Page of a Fiber's Stack Stays Where It Is</h3>
+<p class="para"><span id="dev-scaling-must-guard-indexterm-1" class="indexterm"></span>The guard page is the lowest page of the stack, and two sides count on that.
+        <code class="function">fiber_<wbr>guard_hit</code> decides by the stack's base
+        whether a fault is an overflow. And the pool of stacks keeps its
+        list in the stacks themselves: the entry of a stack that waits for
+        its next fiber is two words right above the guard page
+        (<code class="methodname">Fiber<wbr>.dispose</code> writes them,
+        <code class="methodname">Fiber<wbr>.take_<wbr>pooled_<wbr>stack</code> reads them). A
+        guard moved up by a page lies on that entry, and every fiber that
+        ends runs into it — while a test of the overflow alone still
+        passes.</p>
+<p class="para"><span id="dev-scaling-must-guard-indexterm-2" class="indexterm"></span>On Windows the page is guarded with <code class="code">PAGE_GUARD</code> and not, as the
+        POSIX side would suggest, with <code class="code">PAGE_NOACCESS</code>. The
+        system builds the record of the exception on the stack that just ran
+        out; the first touch of a <code class="code">PAGE_GUARD</code> page takes the
+        guard off, so there is room for it, where an inaccessible page would
+        end the process before any handler ran. The handler has what is left
+        of that page, a few hundred bytes, and calls nothing that needs
+        more. Where the record does not fit, it runs into a band below the
+        guard page, which the <code class="function">mmap</code> of
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>win32/<wbr>posixcompat_<wbr>windows.c</code>
+        reserves under every mapping; the band is there, and not in
+        <code class="function">scaly_<wbr>stack_<wbr>guard</code>, so that no address changes
+        that Scaly computes. The comments at both places are read before
+        either is touched.
+        <code class="filename">tests/<wbr>fiber/<wbr>guard_<wbr>overflow<wbr>.scaly</code> holds the
+        message and the status,
+        <code class="filename">tests/<wbr>fiber/<wbr>guard_<wbr>overflow_<wbr>sweep<wbr>.scaly</code> with an
+        argument moves the place where the stack enters the guard page, and
+        <code class="filename">tests/<wbr>fiber/<wbr>pool<wbr>.scaly</code> holds the pool.</p>
+</section>
 <section id="dev-scaling-must-twice" class="section">
-<h3 class="title"><span class="label">9.11.14. </span>What Is Offered to the Card or to Helpers May Run Twice</h3>
+<h3 class="title"><span class="label">9.11.16. </span>What Is Offered to the Card or to Helpers May Run Twice</h3>
 <p class="para">The card is asked after the processor has run the first
         rounds, and it runs them again. A stretch a helper took and did
         not finish is run by another helper or here. A card whose run
@@ -1314,7 +1377,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         (<code class="filename">tests/<wbr>cluster/<wbr>faults<wbr>.scaly</code>).</p>
 </section>
 <section id="dev-scaling-must-last-verdict" class="section">
-<h3 class="title"><span class="label">9.11.15. </span>What the Classifier Found for a Loop Is Taken Before Another Loop Is Classified</h3>
+<h3 class="title"><span class="label">9.11.17. </span>What the Classifier Found for a Loop Is Taken Before Another Loop Is Classified</h3>
 <p class="para">The emitter has one <code class="classname">TaskPlanner</code>, and
         its state is that of the loop it classified last. After
         <code class="function">promote_for</code> the emitter needs more of that
@@ -1341,7 +1404,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         inside loops.</p>
 </section>
 <section id="dev-scaling-must-reason-cache" class="section">
-<h3 class="title"><span class="label">9.11.16. </span>The Reason of a Blocked Loop May Depend on the Build Cache</h3>
+<h3 class="title"><span class="label">9.11.18. </span>The Reason of a Blocked Loop May Depend on the Build Cache</h3>
 <p class="para">The decision does not, the words do. A procedure of another
         package stands in the plan without its body, and that it
         reaches nothing outside is said only by the package's generated
@@ -1361,7 +1424,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         own, which starts empty.</p>
 </section>
 <section id="dev-scaling-must-pays-twice" class="section">
-<h3 class="title"><span class="label">9.11.17. </span>Whether the Card Pays Is Said Twice</h3>
+<h3 class="title"><span class="label">9.11.19. </span>Whether the Card Pays Is Said Twice</h3>
 <p class="para">The native host decides in <code class="function">gpu_pays</code>
         of
         <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>gpu/<wbr>gpu_<wbr>darwin.c</code>.
@@ -1390,7 +1453,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         page's gate sends a heavy loop to the card at all.</p>
 </section>
 <section id="dev-scaling-must-exact" class="section">
-<h3 class="title"><span class="label">9.11.18. </span>A Kernel Says Exactly What the Processor Computes, or It Is Not Written</h3>
+<h3 class="title"><span class="label">9.11.20. </span>A Kernel Says Exactly What the Processor Computes, or It Is Not Written</h3>
 <p class="para"><code class="classname">GpuMsl</code> has no approximate case. A
         value is widened or reinterpreted only where the processor's
         code does the same; signed arithmetic is written unsigned,
@@ -1413,7 +1476,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         that is refused.</p>
 </section>
 <section id="dev-scaling-must-host-links" class="section">
-<h3 class="title"><span class="label">9.11.19. </span>The Card's Host Names No Framework When It Is Linked</h3>
+<h3 class="title"><span class="label">9.11.21. </span>The Card's Host Names No Framework When It Is Linked</h3>
 <p class="para"><code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>gpu/<wbr>gpu_<wbr>darwin.c</code>
         is plain C and opens Metal and the Objective-C run time when
         the first kernel runs. Its object is in the run time's archive,
@@ -1427,7 +1490,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         installed.</p>
 </section>
 <section id="dev-scaling-must-in-compiler" class="section">
-<h3 class="title"><span class="label">9.11.20. </span>Code That Runs Inside the Compiler Keeps Its Loops on the Processor and at Home</h3>
+<h3 class="title"><span class="label">9.11.22. </span>Code That Runs Inside the Compiler Keeps Its Loops on the Processor and at Home</h3>
 <p class="para">The host of the card is linked into a
         program, not into the compiler. Code the compiler runs in its
         own process — <code class="option"><span class="nb">--r</span>un</code>, <code class="option"><span class="nb">--j</span>it</code>,
@@ -1442,7 +1505,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         emitter asks the card at all.</p>
 </section>
 <section id="dev-scaling-must-preamble" class="section">
-<h3 class="title"><span class="label">9.11.21. </span>The First Three Words of a Connection Never Change</h3>
+<h3 class="title"><span class="label">9.11.23. </span>The First Three Words of a Connection Never Change</h3>
 <p class="para">Magic number, version of the protocol, stamp: every build
         that ever was must be able to read these three from every
         other, because their purpose is that two builds that do not
@@ -1456,7 +1519,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         <code class="filename">tests/<wbr>cluster/<wbr>stamp_<wbr>b<wbr>.scaly</code>).</p>
 </section>
 <section id="dev-scaling-must-helper-main" class="section">
-<h3 class="title"><span class="label">9.11.22. </span><code class="function">scaly_<wbr>helper_main</code> Takes No Parameter, and Is Named in the Program's Own Code</h3>
+<h3 class="title"><span class="label">9.11.24. </span><code class="function">scaly_<wbr>helper_main</code> Takes No Parameter, and Is Named in the Program's Own Code</h3>
 <p class="para">The emitter names the helper's entry by the mangled name of
         a routine without parameters, so it must not get one. And the
         reference to it is emitted into the program's
@@ -1470,7 +1533,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         statements.</p>
 </section>
 <section id="dev-scaling-must-keep-sets" class="section">
-<h3 class="title"><span class="label">9.11.23. </span>The Coordinator and a Helper Keep the Same Buffers Without Asking</h3>
+<h3 class="title"><span class="label">9.11.25. </span>The Coordinator and a Helper Keep the Same Buffers Without Asking</h3>
 <p class="para">A buffer the rounds read is sent once and named
         afterwards. The coordinator never asks a helper what it has; it
         keeps, for each helper, a set of its own that is built from the
@@ -1488,7 +1551,7 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         second past the limit of the count.</p>
 </section>
 <section id="dev-scaling-must-first-object" class="section">
-<h3 class="title"><span class="label">9.11.24. </span>A Message Is the First Object on Its Page</h3>
+<h3 class="title"><span class="label">9.11.26. </span>A Message Is the First Object on Its Page</h3>
 <p class="para"><code class="methodname">Cluster.send</code> sends the region of
         the page the message lies on. A <code class="classname">ClusterJob</code>
         or a <code class="classname">ClusterResult</code> is therefore made
@@ -1500,8 +1563,27 @@ kernel void k(constant uint* U [[buffer(0)]], device atomic_uint* FLT [[buffer(1
         (<a class="xref" href="scaling-machines.htm#scaling-machines-messages">Section 9.4, “A Message Is a Region” in <cite>User's Guide</cite></a>); inside the run
         time nothing enforces it but this order.</p>
 </section>
+<section id="dev-scaling-must-late-frame" class="section">
+<h3 class="title"><span class="label">9.11.27. </span>The Run Time Sends Into No Channel That Another Thread May Have Closed</h3>
+<p class="para"><span id="dev-scaling-must-late-frame-indexterm-1" class="indexterm"></span>A send into a closed channel ends a program, because it is a mistake of
+        whoever holds the channel. Where the holder is the run time, it is
+        none: a frame may arrive after this side has closed the connection,
+        since the other side cannot know of it before the goodbye reaches
+        it. So <code class="methodname">Cluster<wbr>.dispatch</code> delivers a frame
+        under the lock of its peer and only while the peer is alive; else
+        the message is dropped, as one sent to a peer that is gone.
+        <code class="methodname">Cluster<wbr>.teardown</code> takes the same lock to
+        mark the peer dead before it closes the channels. Either the message
+        is queued before the close, and the receiver finds it, or it is
+        dropped; the send cannot wait under the lock, because the channel of
+        a node has no limit. New code of the run time that delivers from a
+        thread of its own keeps to the same order.
+        <code class="filename">tests/<wbr>cluster/<wbr>lateframe<wbr>.scaly</code> holds it, with
+        one side that closes in the middle of a stream, two hundred
+        times.</p>
+</section>
 <section id="dev-scaling-must-alone" class="section">
-<h3 class="title"><span class="label">9.11.25. </span>A Check That Follows Measured Time Runs Alone</h3>
+<h3 class="title"><span class="label">9.11.28. </span>A Check That Follows Measured Time Runs Alone</h3>
 <p class="para">Whether a loop forked, how often the pool was given work,
         whether a call was stolen, whether a heavy loop went to the
         helpers: these follow the clock, and a core shared with another

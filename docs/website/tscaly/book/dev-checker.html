@@ -44,18 +44,25 @@
 <li class="section"><a href="dev-checker.html#dev-checker-said"><span class="label">8.10.1. </span>What Is Not Ported Stops and Says So; It Never Answers</a></li>
 <li class="section"><a href="dev-checker.html#dev-checker-binder-stops"><span class="label">8.10.2. </span>The Binder Stops Walking at Its First Stop</a></li>
 <li class="section"><a href="dev-checker.html#dev-checker-goes-on"><span class="label">8.10.3. </span>The Checker Goes On After a Stop, and a Caller Asks the Mark</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-bind-order"><span class="label">8.10.4. </span>Children Are Bound in the Reference's Order, Which Is Not Always the Tree's</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-unreachable"><span class="label">8.10.5. </span>One Flow Node Carries the Unreachable Flag, and the Test Is the Flag</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-symbol-id"><span class="label">8.10.6. </span>A Symbol's Id Is Drawn on the First Ask, Never When the Symbol Is Made</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-interned"><span class="label">8.10.7. </span>Types Are Compared by Address, So Every Producer Goes Through Its Table</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-fresh-flags"><span class="label">8.10.8. </span>A New Type Has No Resolved Members, Whatever Flags Its Maker Passes</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-write-back"><span class="label">8.10.9. </span>A Payload Read Out of a Type Is a Copy: Change It and Write the Arm Back</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-own-tables"><span class="label">8.10.10. </span>What a Checker Learns About a Node or a Symbol It Keeps in Its Own Tables</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-shared-cells"><span class="label">8.10.11. </span>An Option All Checkers Read Is a Shared Cell, Set Before Any Checker Runs</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-enter-shared"><span class="label">8.10.12. </span>A Write to What Every Checker Shares Goes Under the One Lock, Which Is Not Reentrant</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-sorted"><span class="label">8.10.13. </span>The Diagnostics of a File Are Sorted Before They Are Answered</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-append"><span class="label">8.10.14. </span>Every Diagnostic of the Checker Is Appended Through the Same Two Procedures</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-owned-text"><span class="label">8.10.15. </span>A Name Kept in a Table of the Checker Is Copied Onto the Checker's Page</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-deferred"><span class="label">8.10.4. </span>A Check Put Off Is a Call and an Arm, Written in One Change</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-bind-order"><span class="label">8.10.5. </span>Children Are Bound in the Reference's Order, Which Is Not Always the Tree's</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-unreachable"><span class="label">8.10.6. </span>One Flow Node Carries the Unreachable Flag, and the Test Is the Flag</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-symbol-id"><span class="label">8.10.7. </span>A Symbol's Id Is Drawn on the First Ask, Never When the Symbol Is Made</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-interned"><span class="label">8.10.8. </span>Types Are Compared by Address, So Every Producer Goes Through Its Table</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-memo-end"><span class="label">8.10.9. </span>A Memo Is Marked as Filled Where the Reference Fills It, Which Is Mostly at the End</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-fresh-flags"><span class="label">8.10.10. </span>A New Type Has No Resolved Members, Whatever Flags Its Maker Passes</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-write-back"><span class="label">8.10.11. </span>A Payload Read Out of a Type Is a Copy: Change It and Write the Arm Back</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-tuple-target"><span class="label">8.10.12. </span>What a Tuple Is Made of Is Asked of Its Target</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-ternary"><span class="label">8.10.13. </span>The Reference's Ternary Is a bool Here, and What Was Only Assumed Is Counted</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-relation-cache"><span class="label">8.10.14. </span>A Row of the Relation's Cache Says Also What the Comparison Reported on the Side</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-own-tables"><span class="label">8.10.15. </span>What a Checker Learns About a Node or a Symbol It Keeps in Its Own Tables</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-file-binder"><span class="label">8.10.16. </span>A Question About a Node's File Goes to That File's Binder</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-shared-cells"><span class="label">8.10.17. </span>An Option All Checkers Read Is a Shared Cell, Set Before Any Checker Runs</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-enter-shared"><span class="label">8.10.18. </span>A Write to What Every Checker Shares Goes Under the One Lock, Which Is Not Reentrant</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-sorted"><span class="label">8.10.19. </span>The Diagnostics of a File Are Sorted Before They Are Answered</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-append"><span class="label">8.10.20. </span>Every Diagnostic of the Checker Is Appended Through the Same Two Procedures</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-arguments"><span class="label">8.10.21. </span>Every Argument of a Message Is Made, at Its Place and in Its Order</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-owned-text"><span class="label">8.10.22. </span>A Name Kept in a Table of the Checker Is Copied Onto the Checker's Page</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-checker.html#dev-checker-tests"><span class="label">8.11. </span>The Tests</a></li>
@@ -129,7 +136,7 @@
             <code class="property">parent</code>, <code class="property">export_<wbr>symbol</code>
             and <code class="property">flags</code>. Three fields are numbers:
             <code class="property">id</code>, drawn on the first ask
-            (<a class="xref" href="dev-checker.html#dev-checker-symbol-id">Section 8.10.6</a>),
+            (<a class="xref" href="dev-checker.html#dev-checker-symbol-id">Section 8.10.7</a>),
             <code class="property">check_<wbr>flags</code>, which only the checker
             writes, and <code class="property">link_ordinal</code>, by which a
             checker finds what it knows about the symbol
@@ -158,7 +165,7 @@
 <p class="para"><span id="dev-checker-binder-indexterm-4" class="indexterm"></span>One
       <code class="classname">Binder</code> binds one file and is then only read,
       but for a stop that a later question to it may still record
-      (<a class="xref" href="dev-checker.html#dev-checker-enter-shared">Section 8.10.12</a>).
+      (<a class="xref" href="dev-checker.html#dev-checker-enter-shared">Section 8.10.18</a>).
       <code class="methodname">Binder<wbr>.bind_<wbr>source_file</code> takes the page to
       allocate on, the file's node, its text, its name and whether it is
       an external module, and answers the binder; it is allocated on the
@@ -193,7 +200,7 @@
       and puts the registers back. Children are taken one after the
       other with <code class="methodname">AstNode<wbr>.child_at</code>
       (<a class="xref" href="dev-base.html#dev-base-walk">Section 7.4.1</a>) unless the reference binds them
-      in another order (<a class="xref" href="dev-checker.html#dev-checker-bind-order">Section 8.10.4</a>).</p>
+      in another order (<a class="xref" href="dev-checker.html#dev-checker-bind-order">Section 8.10.5</a>).</p>
 <p class="para"><span id="dev-checker-binder-indexterm-6" class="indexterm"></span>A
       declaration goes through
       <code class="function">declare_<wbr>symbol_<wbr>and_<wbr>add_<wbr>to_<wbr>symbol_<wbr>table</code>, which
@@ -766,12 +773,28 @@ f 79 107 109 3 -1 -1 -1</pre>
             made by <code class="function">new_type</code>, an intrinsic one by
             <code class="function">new_intrinsic_type</code>, and types are
             compared by address everywhere
-            (<a class="xref" href="dev-checker.html#dev-checker-interned">Section 8.10.7</a>).</p>
+            (<a class="xref" href="dev-checker.html#dev-checker-interned">Section 8.10.8</a>).</p>
+<p class="para"><span id="dev-checker-records-indexterm-3" class="indexterm"></span>An
+            alias has two forms. A routine that makes a type takes it
+            as one parameter, a reference to the record
+            <code class="classname">TypeAlias</code> with a symbol and its type
+            arguments, as the reference's routines do; on the type it
+            is the two slots, and
+            <code class="methodname">Checker<wbr>.set_<wbr>type_<wbr>alias</code> writes the
+            one into the other where the reference assigns
+            <code class="code">t.alias = alias</code>. The alias belongs to the key
+            of the tables of unions, intersections and indexed access
+            types
+            (<code class="methodname">Checker<wbr>.type_<wbr>alias_<wbr>matches</code>):
+            <code class="code">type A = string | number</code> and a bare
+            <code class="code">string | number</code> have the same constituents
+            and are two types, because one prints as
+            <code class="literal">A</code>.</p>
 </dd>
 </div>
 <div class="varlistentry">
 <dt class="term">The tables of interned types</dt>
-<dd class="listitem"><p class="para"><span id="dev-checker-records-indexterm-3" class="indexterm"></span>A
+<dd class="listitem"><p class="para"><span id="dev-checker-records-indexterm-4" class="indexterm"></span>A
             literal type exists once for its value: the string literal
             types are the array <code class="property">string_<wbr>literal_<wbr>types</code>
             with an index of open addressing over the hash of the text
@@ -793,7 +816,7 @@ f 79 107 109 3 -1 -1 -1</pre>
 </div>
 <div class="varlistentry">
 <dt class="term">What is known about a symbol</dt>
-<dd class="listitem"><p class="para"><span id="dev-checker-records-indexterm-4" class="indexterm"></span><span id="dev-checker-records-indexterm-5" class="indexterm"></span>The
+<dd class="listitem"><p class="para"><span id="dev-checker-records-indexterm-5" class="indexterm"></span><span id="dev-checker-records-indexterm-6" class="indexterm"></span>The
             reference keeps a map from a symbol to a record of links
             for each family of questions. The most used of them, the
             type of the symbol as a value, is here a flat array:
@@ -819,7 +842,7 @@ f 79 107 109 3 -1 -1 -1</pre>
 </div>
 <div class="varlistentry">
 <dt class="term">What is known about a node</dt>
-<dd class="listitem"><p class="para"><span id="dev-checker-records-indexterm-6" class="indexterm"></span>Four
+<dd class="listitem"><p class="para"><span id="dev-checker-records-indexterm-7" class="indexterm"></span>Four
             tables are keyed by a node:
             <code class="property">type_node_<wbr>links</code> (the type a type node
             resolved to), <code class="property">node_links</code> (the flags of
@@ -848,7 +871,7 @@ f 79 107 109 3 -1 -1 -1</pre>
 </div>
 <div class="varlistentry">
 <dt class="term">A signature</dt>
-<dd class="listitem"><p class="para"><span id="dev-checker-records-indexterm-7" class="indexterm"></span><code class="classname">Signature</code>
+<dd class="listitem"><p class="para"><span id="dev-checker-records-indexterm-8" class="indexterm"></span><code class="classname">Signature</code>
             holds its <code class="property">declaration</code>, its
             <code class="property">type_parameters</code> and
             <code class="property">parameters</code>, the
@@ -862,7 +885,7 @@ f 79 107 109 3 -1 -1 -1</pre>
 </div>
 <div class="varlistentry">
 <dt class="term">A mapper</dt>
-<dd class="listitem"><p class="para"><span id="dev-checker-records-indexterm-8" class="indexterm"></span>The
+<dd class="listitem"><p class="para"><span id="dev-checker-records-indexterm-9" class="indexterm"></span>The
             reference's <code class="code">TypeMapper</code> is an interface with
             one implementation for each way of mapping type parameters
             to types. Here it is the union
@@ -938,16 +961,27 @@ f 79 107 109 3 -1 -1 -1</pre>
       spot: <code class="function">type_arg</code> prints a type,
       <code class="function">symbol_arg</code> a symbol's name,
       <code class="function">arg_text</code> makes one of a piece of text.</p>
+<p class="para">Where the reference puts a message of its own over what the
+      relation reports, the code of the diagnostic is that of the
+      outer message. A routine that starts such a comparison hands the
+      code down as <code class="varname">head_code</code>
+      (<code class="function">check_<wbr>type_<wbr>related_to_ex</code>), or the code is
+      written over afterwards
+      (<code class="methodname">DiagnosticList<wbr>.recode_at</code>). A head that
+      the reference passes and the port leaves out is not a missing
+      diagnostic but one with a wrong code: 2322, a type that is not
+      assignable to a type, where the reference says 2345, an argument
+      that is not assignable to a parameter.</p>
 <p class="para"><code class="function">error_<wbr>on_node</code> reports nothing on a node
       of a library (<code class="function">node_is_<wbr>in_lib</code>): the reference
       files such a diagnostic under the library's file, which the
       yardsticks do not ask for.
       While the type printer is at work inside the making of a message,
       a diagnostic made at the second level of that nesting is discarded
-      (<a class="xref" href="dev-checker.html#dev-checker-append">Section 8.10.14</a>).</p>
+      (<a class="xref" href="dev-checker.html#dev-checker-append">Section 8.10.20</a>).</p>
 <p class="para"><code class="methodname">Checker<wbr>.get_<wbr>diagnostics</code> checks the
       selected file with <code class="function">check_<wbr>source_file</code> and then
-      sorts the list (<a class="xref" href="dev-checker.html#dev-checker-sorted">Section 8.10.13</a>). The dump
+      sorts the list (<a class="xref" href="dev-checker.html#dev-checker-sorted">Section 8.10.19</a>). The dump
       prints each diagnostic as a line <code class="literal">C</code> with
       position, end and code; the driver takes the list and writes the
       messages (<a class="xref" href="dev-driver.html">Chapter 10</a>).</p>
@@ -1075,8 +1109,8 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
       them read the same trees, symbols and flow graphs, which are
       not written any more once the files are bound, but for the few
       things made on the first ask
-      (<a class="xref" href="dev-checker.html#dev-checker-own-tables">Section 8.10.10</a>,
-      <a class="xref" href="dev-checker.html#dev-checker-enter-shared">Section 8.10.12</a>); each has its own page,
+      (<a class="xref" href="dev-checker.html#dev-checker-own-tables">Section 8.10.15</a>,
+      <a class="xref" href="dev-checker.html#dev-checker-enter-shared">Section 8.10.18</a>); each has its own page,
       its own types and its own link tables. The pool is off in every
       yardstick program and on where a driver turns it on
       (<code class="function">enable_<wbr>checker_pool</code>, as
@@ -1091,9 +1125,9 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
       files (<code class="methodname">DriverProgram<wbr>.pool_size</code>). How memory is divided among them, and what makes
       it safe, is in <a class="xref" href="dev-memory.html">Chapter 5</a>; the rules the
       checker's own code keeps for it are
-      <a class="xref" href="dev-checker.html#dev-checker-own-tables">Section 8.10.10</a>,
-      <a class="xref" href="dev-checker.html#dev-checker-shared-cells">Section 8.10.11</a> and
-      <a class="xref" href="dev-checker.html#dev-checker-enter-shared">Section 8.10.12</a>.</p>
+      <a class="xref" href="dev-checker.html#dev-checker-own-tables">Section 8.10.15</a>,
+      <a class="xref" href="dev-checker.html#dev-checker-shared-cells">Section 8.10.17</a> and
+      <a class="xref" href="dev-checker.html#dev-checker-enter-shared">Section 8.10.18</a>.</p>
 </section>
 <section id="dev-checker-must" class="section">
 <h2 class="title"><span class="label">8.10. </span>What Must Hold</h2>
@@ -1178,8 +1212,30 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         if it meant "there is none", and may then report what the
         reference does not.</p>
 </section>
+<section id="dev-checker-deferred" class="section">
+<h3 class="title"><span class="label">8.10.4. </span>A Check Put Off Is a Call and an Arm, Written in One Change</h3>
+<p class="para"><span id="dev-checker-deferred-indexterm-1" class="indexterm"></span>The
+        reference puts some checks off until the statements of the file
+        are done, the body of a function expression among them. A call
+        of <code class="function">check_<wbr>node_<wbr>deferred</code> puts the node into
+        the list <code class="property">deferred_<wbr>nodes</code>, and
+        <code class="function">check_<wbr>deferred_<wbr>node_<wbr>worker</code> later does for
+        each kind what is to be done. Nothing but the list connects the
+        two. A call for a kind that has no arm there compiles and runs,
+        and the node is never checked: no stop, no message, only a
+        diagnostic that is missing. So whoever ports a call of the
+        reference's <code class="code">checkNodeDeferred</code> writes, or finds, the
+        arm of that kind in the same change.</p>
+<p class="para">The list holds a node once, as the reference's ordered set
+        does. <code class="function">check_<wbr>deferred_<wbr>nodes</code> walks it while
+        it grows, and a check that puts its own node off again would
+        otherwise never come to an end. Held by the checker yardstick,
+        where a unit has something to report in such a node;
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>diagcheck.sh</code> cannot
+        see it, since it does not find what is missing.</p>
+</section>
 <section id="dev-checker-bind-order" class="section">
-<h3 class="title"><span class="label">8.10.4. </span>Children Are Bound in the Reference's Order, Which Is Not Always the Tree's</h3>
+<h3 class="title"><span class="label">8.10.5. </span>Children Are Bound in the Reference's Order, Which Is Not Always the Tree's</h3>
 <p class="para"><span id="dev-checker-bind-order-indexterm-1" class="indexterm"></span>The
         order in which the binder visits nodes decides the order in
         which symbols are made and diagnostics are reported, and both
@@ -1205,7 +1261,7 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         walk meets it.</p>
 </section>
 <section id="dev-checker-unreachable" class="section">
-<h3 class="title"><span class="label">8.10.5. </span>One Flow Node Carries the Unreachable Flag, and the Test Is the Flag</h3>
+<h3 class="title"><span class="label">8.10.6. </span>One Flow Node Carries the Unreachable Flag, and the Test Is the Flag</h3>
 <p class="para"><span id="dev-checker-unreachable-indexterm-1" class="indexterm"></span>A
         binder makes one node with
         <code class="constant">FlowFlagsUnreachable</code>, its
@@ -1231,7 +1287,7 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         slots and flags.</p>
 </section>
 <section id="dev-checker-symbol-id" class="section">
-<h3 class="title"><span class="label">8.10.6. </span>A Symbol's Id Is Drawn on the First Ask, Never When the Symbol Is Made</h3>
+<h3 class="title"><span class="label">8.10.7. </span>A Symbol's Id Is Drawn on the First Ask, Never When the Symbol Is Made</h3>
 <p class="para"><span id="dev-checker-symbol-id-indexterm-1" class="indexterm"></span>The
         reference numbers a symbol the first time somebody asks for its
         id, from one counter of the process, and a symbol nobody asks
@@ -1249,11 +1305,11 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
 <p class="para">The <code class="property">link_ordinal</code> is another number and
         is not to be used in its place: it is given at creation, is
         never printed, and exists only as an index
-        (<a class="xref" href="dev-checker.html#dev-checker-own-tables">Section 8.10.10</a>). Held by the binder
+        (<a class="xref" href="dev-checker.html#dev-checker-own-tables">Section 8.10.15</a>). Held by the binder
         yardstick, which compares the names of the symbols.</p>
 </section>
 <section id="dev-checker-interned" class="section">
-<h3 class="title"><span class="label">8.10.7. </span>Types Are Compared by Address, So Every Producer Goes Through Its Table</h3>
+<h3 class="title"><span class="label">8.10.8. </span>Types Are Compared by Address, So Every Producer Goes Through Its Table</h3>
 <p class="para"><span id="dev-checker-interned-indexterm-1" class="indexterm"></span>Two
         types are the same type if they are the same object. Whether a
         union already contains a type, whether a literal type is the
@@ -1288,8 +1344,38 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
 <p class="para">Held by the checker yardstick through the names of types
         and the diagnostics that follow from a failed identity.</p>
 </section>
+<section id="dev-checker-memo-end" class="section">
+<h3 class="title"><span class="label">8.10.9. </span>A Memo Is Marked as Filled Where the Reference Fills It, Which Is Mostly at the End</h3>
+<p class="para"><span id="dev-checker-memo-end-indexterm-1" class="indexterm"></span>The
+        reference keeps an answer in a slot, and nil in the slot means
+        that nobody has asked yet; where "there is none" is an answer
+        too, it keeps a value of its own for that. The port has a flag
+        beside the slot, as <code class="property">effects_<wbr>computed</code> and
+        <code class="property">type_predicate_<wbr>computed</code> are, and the flag
+        says "asked and answered". It is written with the answer, after
+        the last call that computes it. Set at the beginning, it looks
+        like a useful guard against asking in a circle and is one the
+        reference does not have: a question that comes back to itself
+        would be told "there is none", where the reference computes on,
+        meets the circle in its stack of resolutions and reports it, the
+        type alias that refers to itself (2456) for one. A computation
+        of this kind that stopped sets no flag at all.</p>
+<p class="para">Where the reference itself writes first, the port does too.
+        <code class="methodname">Checker<wbr>.get_<wbr>type_<wbr>predicate_<wbr>of_<wbr>signature</code>
+        marks the slot before it infers a predicate from a body, because
+        the reference puts <code class="code">noTypePredicate</code> there, to "avoid
+        infinite loop", and takes the mark away again if the inference
+        stops;
+        <code class="methodname">Checker<wbr>.compute_<wbr>enum_<wbr>member_<wbr>values</code>
+        begins with its flag, as the reference does. In which of the two
+        ways a slot is filled is read from the reference, arm by arm.
+        Held by the checker yardstick in the second stage: with the two
+        flags named above set at the beginning, a unit of
+        <code class="filename made">controlFlowFunctionLikeCircular1.ts</code>
+        loses its 2456.</p>
+</section>
 <section id="dev-checker-fresh-flags" class="section">
-<h3 class="title"><span class="label">8.10.8. </span>A New Type Has No Resolved Members, Whatever Flags Its Maker Passes</h3>
+<h3 class="title"><span class="label">8.10.10. </span>A New Type Has No Resolved Members, Whatever Flags Its Maker Passes</h3>
 <p class="para"><code class="function">new_type</code> clears three object flags from
         what it is given:
         <code class="constant">ObjectFlagsMembersResolved</code>,
@@ -1307,7 +1393,7 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         build the record itself.</p>
 </section>
 <section id="dev-checker-write-back" class="section">
-<h3 class="title"><span class="label">8.10.9. </span>A Payload Read Out of a Type Is a Copy: Change It and Write the Arm Back</h3>
+<h3 class="title"><span class="label">8.10.11. </span>A Payload Read Out of a Type Is a Copy: Change It and Write the Arm Back</h3>
 <p class="para"><span id="dev-checker-write-back-indexterm-1" class="indexterm"></span>The
         reference holds a pointer to a type's payload and assigns to a
         field of it. Here a <code class="code">when</code> that binds an arm of
@@ -1336,8 +1422,126 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         or <code class="classname">UnionTypeData</code> is written directly
         through it.</p>
 </section>
+<section id="dev-checker-tuple-target" class="section">
+<h3 class="title"><span class="label">8.10.12. </span>What a Tuple Is Made of Is Asked of Its Target</h3>
+<p class="para"><span id="dev-checker-tuple-target-indexterm-1" class="indexterm"></span><span id="dev-checker-tuple-target-indexterm-2" class="indexterm"></span>A
+        tuple type such as <code class="literal">[string, number]</code> is a
+        type reference: the types of its elements are its arguments, and how
+        many there are, which are optional, whether it is read-only
+        stands in its target. The reference writes
+        <code class="code">t.TargetTupleType()</code>, which goes there. The port
+        takes that step in the open, with
+        <code class="methodname">Checker<wbr>.target_of</code>, and asks the target:
+        <code class="function">tuple_<wbr>element_<wbr>infos_of</code>,
+        <code class="function">tuple_<wbr>combined_<wbr>flags_of</code>,
+        <code class="function">tuple_<wbr>fixed_<wbr>length_of</code>,
+        <code class="function">tuple_<wbr>readonly_of</code>. Each of these looks
+        first whether it was given a tuple's target, and otherwise
+        answers null, no flags, 0 or false. So asking the type reference
+        <code class="varname">t</code> itself is no error anybody sees: the
+        answers are those of a tuple without elements, and the type made
+        from them has the wrong arity
+        (<code class="methodname">Checker<wbr>.pad_<wbr>tuple_type</code> has the example
+        in its comment).</p>
+<p class="para">For the types of the elements it is the other way round:
+        <code class="methodname">Checker<wbr>.get_<wbr>element_<wbr>types</code> takes the
+        type reference. It answers null for a stop and also for the empty
+        tuple, which has no arguments; after
+        <code class="function">unported_mark</code> has been compared
+        (<a class="xref" href="dev-checker.html#dev-checker-goes-on">Section 8.10.3</a>), a null is the empty
+        list and is gone on with.
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>emptylist.py</code> lists
+        the places where such a null is tested. Held by the checker
+        yardstick, which prints the types.</p>
+</section>
+<section id="dev-checker-ternary" class="section">
+<h3 class="title"><span class="label">8.10.13. </span>The Reference's Ternary Is a bool Here, and What Was Only Assumed Is Counted</h3>
+<p class="para"><span id="dev-checker-ternary-indexterm-1" class="indexterm"></span><span id="dev-checker-ternary-indexterm-2" class="indexterm"></span>The
+        reference's comparisons answer one of four values: false, true,
+        maybe -- true if a comparison that is still running comes out
+        true -- and unknown, where a variance is still being measured.
+        Nearly every place that reads the answer asks only whether it is
+        false, so the port's relation answers a <code class="code">bool</code>. What
+        a <code class="code">bool</code> loses is counted:
+        <code class="function">recursive_<wbr>type_<wbr>related_to</code> counts
+        <code class="property">rel_maybe_hits</code> up where it assumes
+        something, and <code class="property">rel_unknown_hits</code> stands for
+        the unknown. A result was definite if neither counter moved
+        while it was computed. Where the reference asks
+        <code class="code">== TernaryTrue</code> of a relation, the port compares
+        both counters before and after the call, as the arm for a target
+        <code class="literal">keyof T</code> does; a plain <code class="code">if</code> there
+        takes a constraint that refers to itself for a proof. In two
+        places the port is not that exact: where the relation gives up
+        after ten levels of one conditional type, it answers true and
+        counts nothing, and the reference answers maybe. No unit of the
+        corpus shows that difference.</p>
+<p class="para">And where the third value is the algorithm, it stays a
+        value.
+        <code class="methodname">Checker<wbr>.discriminate_<wbr>type_<wbr>by_<wbr>discriminable_<wbr>items</code>
+        keeps a number for each constituent of a union,
+        <code class="constant">DiscriminateFalse</code>,
+        <code class="constant">DiscriminateMaybe</code> or
+        <code class="constant">DiscriminateTrue</code>. A constituent whose
+        property does not match becomes a maybe; when all have been
+        asked, the maybes become false if some constituent matched, and
+        true again if none did. With a <code class="code">bool</code> a property that
+        fits no constituent would exclude them all; the routine then
+        answers the whole union, and what the other properties had
+        decided is lost.</p>
+<p class="para">The checker yardstick prints neither a ternary nor a counter.
+        It holds both rules indirectly, through the types and the
+        diagnostics that follow, in units of the second stage:
+        <code class="filename made">recursiveTypeRelations.ts</code> differs
+        when the arm for <code class="literal">keyof T</code> does not compare the
+        counters, and
+        <code class="filename made">unionErrorMessageOnMatchingDiscriminant.ts</code>
+        when the maybe of a constituent is a false.</p>
+</section>
+<section id="dev-checker-relation-cache" class="section">
+<h3 class="title"><span class="label">8.10.14. </span>A Row of the Relation's Cache Says Also What the Comparison Reported on the Side</h3>
+<p class="para"><span id="dev-checker-relation-cache-indexterm-1" class="indexterm"></span><span id="dev-checker-relation-cache-indexterm-2" class="indexterm"></span>The
+        result of comparing two structured types is kept in a row
+        (<code class="function">rel_result_set</code>), and
+        <code class="function">recursive_<wbr>type_<wbr>related_to</code> asks for the row
+        first. A comparison answers not only yes or no: while it runs it
+        sets bits in <code class="property">reliability_<wbr>flags</code>, by which
+        the measurement of a type parameter's variance learns that its
+        result cannot be measured or cannot be relied on. A comparison
+        answered from the cache does not run, so the row carries the
+        bits
+        (<code class="constant">RelationComparisonResultReportsUnmeasurable</code>,
+        <code class="constant">RelationComparisonResultReportsUnreliable</code>)
+        and a hit sets them again. Anything else a comparison is made to
+        report on the side needs its place in the row too; without it
+        the answer depends on whether the same two types were compared
+        before.</p>
+<p class="para">Which rows are written is the reference's rule as well. A
+        failure is written at once. A success that rests on an assumption
+        (<a class="xref" href="dev-checker.html#dev-checker-ternary">Section 8.10.13</a>) is written only when a
+        comparison above it turns out definitely true or the outermost
+        one has succeeded, together with all that were waiting; if the
+        outermost one met a variance still being measured, none of them
+        is written. A cached failure is not used while a message is
+        being built, because the comparison is what builds it; the
+        exception is a failure that came of too deep or too large a
+        comparison, whose message is reported again from the row. The cache
+        is on while variances are measured, as in the reference. A row
+        that the reference does not write is wrong there: a later
+        question is answered from it, where the reference compares
+        anew, with another result.</p>
+<p class="para">The checker yardstick prints no rows. It shows a fault here
+        only indirectly, by a diagnostic too many or too few, in units of
+        the second stage:
+        <code class="filename made">varianceMeasurement.ts</code> loses one
+        when a success that met an unfinished measurement is written, and
+        <code class="filename made">varianceRepeatedlyPropegatesWithUnreliableFlag.ts</code>
+        gets one too many when a hit does not set the bits again. No unit shows that a row
+        is missing: where a success writes its own row and not those that
+        were waiting, all units come out the same.</p>
+</section>
 <section id="dev-checker-own-tables" class="section">
-<h3 class="title"><span class="label">8.10.10. </span>What a Checker Learns About a Node or a Symbol It Keeps in Its Own Tables</h3>
+<h3 class="title"><span class="label">8.10.15. </span>What a Checker Learns About a Node or a Symbol It Keeps in Its Own Tables</h3>
 <p class="para"><span id="dev-checker-own-tables-indexterm-1" class="indexterm"></span>Trees
         and the binder's symbols are shared by all checkers of a
         program. A checker writes none of what it finds onto them: the
@@ -1364,8 +1568,36 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         the two answers are the same bytes while the rule is kept
         (<a class="xref" href="dev-memory.html">Chapter 5</a>).</p>
 </section>
+<section id="dev-checker-file-binder" class="section">
+<h3 class="title"><span class="label">8.10.16. </span>A Question About a Node's File Goes to That File's Binder</h3>
+<p class="para"><span id="dev-checker-file-binder-indexterm-1" class="indexterm"></span>A
+        <code class="classname">Binder</code> belongs to one file. It answers
+        whether the file is a module and whether it is a declaration
+        file, and it reads the file's text: where a token begins, which
+        span an error gets, what a piece of the source says. The
+        checker's own binder, the field <code class="property">b</code>, is that
+        of the file it is checking, and a node it looks at may lie in
+        another file or in a library. The question then goes to
+        <code class="function">binder_<wbr>of_node</code>, which looks the binder up
+        by the node's file. A loop over the files of a program takes
+        file and binder by one index,
+        <code class="methodname">ProgramFiles<wbr>.file_at</code> and
+        <code class="methodname">ProgramFiles<wbr>.binder_at</code>, and hands the
+        binder on, as <code class="function">merge_<wbr>file_<wbr>globals</code> and
+        <code class="function">collect_<wbr>module_<wbr>augmentations</code> are handed
+        theirs.</p>
+<p class="para">The wrong binder answers too. It says of a script that it is
+        a module, because the file being checked is one, and a
+        <code class="literal">declare module</code> of that script is then merged
+        as an augmentation; or it reads the text of one file at the
+        positions of another. The checker yardstick shows the mistake
+        only towards the library, because it checks one file beside it.
+        Between the files of a program the rule is held by the
+        comparisons of whole cases, where a case has several files
+        (<a class="xref" href="dev-testing.html#dev-testing-cases">Section 3.11</a>).</p>
+</section>
 <section id="dev-checker-shared-cells" class="section">
-<h3 class="title"><span class="label">8.10.11. </span>An Option All Checkers Read Is a Shared Cell, Set Before Any Checker Runs</h3>
+<h3 class="title"><span class="label">8.10.17. </span>An Option All Checkers Read Is a Shared Cell, Set Before Any Checker Runs</h3>
 <p class="para">The cells <code class="literal">checker_...</code> are declared
         <code class="code">shared</code>. A <code class="code">mutable</code> cell of a module is
         a cell of the thread: a checker on a second thread would read
@@ -1381,7 +1613,7 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         <code class="methodname">DriverProgram<wbr>.apply_<wbr>checker_<wbr>options</code>.</p>
 </section>
 <section id="dev-checker-enter-shared" class="section">
-<h3 class="title"><span class="label">8.10.12. </span>A Write to What Every Checker Shares Goes Under the One Lock, Which Is Not Reentrant</h3>
+<h3 class="title"><span class="label">8.10.18. </span>A Write to What Every Checker Shares Goes Under the One Lock, Which Is Not Reentrant</h3>
 <p class="para"><span id="dev-checker-enter-shared-indexterm-1" class="indexterm"></span>Checking
         does write to shared state in a few rare places: a module
         resolution fills the lazy caches of
@@ -1402,7 +1634,7 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         or to the lock, one of the two.</p>
 </section>
 <section id="dev-checker-sorted" class="section">
-<h3 class="title"><span class="label">8.10.13. </span>The Diagnostics of a File Are Sorted Before They Are Answered</h3>
+<h3 class="title"><span class="label">8.10.19. </span>The Diagnostics of a File Are Sorted Before They Are Answered</h3>
 <p class="para"><span id="dev-checker-sorted-indexterm-1" class="indexterm"></span><code class="methodname">Checker<wbr>.get_<wbr>diagnostics</code>
         ends with <code class="function">sort_by_<wbr>position</code> on the list. The
         checker finds diagnostics in the order of its walk, with the
@@ -1421,7 +1653,7 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         order, which a list in the order of discovery fails.</p>
 </section>
 <section id="dev-checker-append" class="section">
-<h3 class="title"><span class="label">8.10.14. </span>Every Diagnostic of the Checker Is Appended Through the Same Two Procedures</h3>
+<h3 class="title"><span class="label">8.10.20. </span>Every Diagnostic of the Checker Is Appended Through the Same Two Procedures</h3>
 <p class="para">All reporters end in
         <code class="function">add_diagnostic_<wbr>direct_with</code> or
         <code class="function">add_diagnostic_<wbr>at_<wbr>node_with</code>, and nothing
@@ -1436,8 +1668,43 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         reference drops and file a diagnostic of another file under the
         one being checked.</p>
 </section>
+<section id="dev-checker-arguments" class="section">
+<h3 class="title"><span class="label">8.10.21. </span>Every Argument of a Message Is Made, at Its Place and in Its Order</h3>
+<p class="para"><span id="dev-checker-arguments-indexterm-1" class="indexterm"></span><span id="dev-checker-arguments-indexterm-2" class="indexterm"></span>The
+        names of the types in a message look like decoration, and a
+        yardstick that compares position, end and code does not see
+        them. Making them is work of the checker, though: the
+        reference's <code class="code">TypeToString</code> resolves the members of
+        an anonymous type and the return types of its methods, and when
+        that happens in the middle of another question, it is where
+        <code class="function">push_type_<wbr>resolution</code> meets the question
+        again and a circle is reported, a function whose return type
+        depends on itself (7023) for one. A port that leaves the
+        argument out computes to the end and says nothing.</p>
+<p class="para">So what the reference passes to a message is made here at
+        the same place and in the same order: with
+        <code class="function">type_arg</code> and
+        <code class="function">symbol_arg</code> where the text is kept, and with
+        <code class="function">name_type_<wbr>for_<wbr>message</code>, which prints the
+        type and throws the text away, where the port has no use for it.
+        <code class="methodname">Checker<wbr>.report_<wbr>nonexistent_<wbr>property</code>
+        does both: for a union it first names the constituent that lacks
+        the property, a line of the reference's chain that the port does
+        not keep, and then the type of its own message.
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>msgpending.py</code> lists
+        the places that report a message with placeholders and pass no
+        argument in that line.</p>
+<p class="para">The checker yardstick shows an argument that was not made only
+        indirectly, by the diagnostic of the circle that is then missing.
+        The second stage has units for the arguments that are kept
+        (<code class="filename made">accessorInferredReturnTypeErrorInReturnStatement.ts</code>
+        is one). For the calls of
+        <code class="function">name_type_<wbr>for_<wbr>message</code> it has none: without
+        them all units come out the same, so no test holds that
+        part.</p>
+</section>
 <section id="dev-checker-owned-text" class="section">
-<h3 class="title"><span class="label">8.10.15. </span>A Name Kept in a Table of the Checker Is Copied Onto the Checker's Page</h3>
+<h3 class="title"><span class="label">8.10.22. </span>A Name Kept in a Table of the Checker Is Copied Onto the Checker's Page</h3>
 <p class="para">A symbol's name and a literal type's text are slices: a
         pointer and a length, with no say over how long the bytes live.
         The binder may borrow them, because the source text lives as

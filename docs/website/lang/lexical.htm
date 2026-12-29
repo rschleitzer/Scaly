@@ -217,11 +217,11 @@ if x = 43                 ; tests if x equals 43
         vs <code class="literal">if (x == 42)</code>).</p>
 <aside class="note" role="note">
 <p class="title">Note</p>
-<p class="para">Because <code class="literal">=</code> is just an operator like any other, the
-          standard library could define a unary <code class="literal">=</code> operator
-          that returns its argument unchanged. This would allow the syntax
-          <code class="literal">let x = 42</code> to parse as <code class="literal">let x (= 42)</code>,
-          for those who prefer traditional declaration style.</p>
+<p class="para">Because <code class="literal">=</code> is just an operator like any other, it
+          can stand in front of a value as a prefix. At the start of an
+          operation it does nothing: <code class="literal">let x = 42</code> is read as
+          <code class="literal">let x (= 42)</code> and binds 42, for those who prefer traditional declaration
+          style.</p>
 </aside>
 </section>
 </section>

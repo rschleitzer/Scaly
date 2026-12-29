@@ -416,11 +416,11 @@ cmp packages/scalyc/<span class="n">0</span>.<span class="n">2</span>.<span clas
           hexadezimal – oder eines von <code class="literal">0B0</code> und
           <code class="literal">0B1</code>, die der Lexer als boolesches Literal
           einliest (die Wörter <code class="code">true</code> und <code class="code">false</code> sind
-          hier Bezeichner). Die Nutzlast ist der Typ
+          hier Bezeichner). Die Nutzdaten sind vom Typ
           <code class="classname">Literal</code> aus der erzeugten Datei
           <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Syntax<wbr>.scaly</code>,
           den der Lexer benutzt, statt einen eigenen zu deklarieren. Sie
-          enthält den <em class="emphasis">Text</em> einer Zeichenkette oder
+          enthalten den <em class="emphasis">Text</em> einer Zeichenkette oder
           einer Zahl: Der Lexer prüft die Escape-Sequenzen einer
           Zeichenkette und wandelt nichts um.</p>
 </dd>
@@ -1049,7 +1049,7 @@ private.scaly:1:9: expected Export</pre>
         Satzzeichen geschrieben. Stünde dort das Trennzeichen, würden der Name
         in einer Zeile und Name und Typ in der nächsten als ein einziger
         annotierter Name gelesen. So geschah es in einer Union, deren Varianten
-        je in einer eigenen Zeile stehen: Eine Variante ohne Nutzlast nahm die
+        je in einer eigenen Zeile stehen: Eine Variante ohne Nutzdaten nahm die
         folgende Variante als ihren Typ, und jede Variante dahinter war um eine
         verschoben, ohne dass ein Fehler gemeldet wurde.</p>
 <p class="para">Das sichern <code class="filename">tests/<wbr>regress/<wbr>union_<wbr>unit_<wbr>variant_<wbr>line_<wbr>feed<wbr>.scaly</code>

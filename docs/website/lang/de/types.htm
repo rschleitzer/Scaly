@@ -229,8 +229,8 @@ let x 42             ; x is int
       Operation mit solchen Werten – behält ihren genauen Wert, bis sie auf
       den Typ trifft, als der sie verwendet wird, und in diesen Typ muss sie
       dann passen. Eine Konstante, die nicht passt, ist ein Fehler beim
-      Kompilieren; nie wird ihr Wert auf die Breite des Typs
-      gekürzt:</p>
+      Kompilieren; ihr Wert wird nicht auf die Breite des Typs gekürzt (die
+      Ausnahme steht in <a class="xref" href="pitfalls.htm#pitfalls-narrowed">Abschnitt 13.1.8</a>):</p>
 <pre class="programlisting">
 <code>
 let a: u8 200 + 55   ; 255
@@ -302,6 +302,17 @@ define Node[T]
     next: pointer[Node[T]]    ; raw pointer for linked structure
 )
       </code></pre>
+<p class="para">Ein Zeiger macht Schritte, eine Referenz nicht:
+        <code class="literal">p[1]</code> ist bei einem
+        <code class="literal">pointer[Array[int]]</code> das Array, das im Speicher
+        hinter dem ersten liegt, und niemand prüft, ob dort eines ist; bei
+        einer <code class="literal">ref[Array[int]]</code> ist es das Element des
+        Arrays mit dem Index 1. Einen Puffer einer C-Routine, dessen Länge
+        bekannt ist, behandeln Sie besser als Sicht,
+        <code class="literal">Slice[int](n, p)</code>; sie prüft ihren Index, und ihr
+        gehört nichts. Legen Sie über solchem Speicher keinen
+        <code class="literal">Vector</code> an: Ein Vektor steht für Elemente, die
+        ihm selbst gehören.</p>
 </section>
 <section id="types-option" class="section">
 <h3 class="title"><span class="label">16.7.2. </span>Werte, die null sein dürfen</h3>
@@ -319,7 +330,7 @@ choose o
     else
         print "empty"
       </code></pre>
-<p class="para">Bei vielen Elementtypen optimiert der Compiler
+<p class="para">Bei einer Referenz oder einem Zeiger optimiert der Compiler
         <code class="literal">Option[T]</code> zu einem einfachen Zeiger, der null sein
         darf – die Kennung kostet dann keinen Speicher (siehe
         <a class="xref" href="types.htm#types-unions-optimization">Abschnitt 16.12.4</a>).</p>
@@ -436,6 +447,31 @@ define Point
 let p1 Point(10, 20)    ; implicit constructor
 let p2 Point(5)         ; convenience init - Point(5, 5)
       </code></pre>
+<p class="para">Die Anzahl der Werte entscheidet. Nimmt ein
+        <code class="literal">init</code> ebenso viele Werte, wie der Typ Felder hat,
+        geht eine Konstruktion mit so vielen Werten an dieses
+        <code class="literal">init</code> und nicht an den impliziten Konstruktor;
+        Werte, die nicht zu seinen Parametern passen, werden
+        abgelehnt:</p>
+<pre class="programlisting">
+<code>
+define Span(first: int, last: int)
+{
+    init(first: int, count: size_t)
+    {
+        this.first := first
+        this.last := first + (count as int) - 1
+    }
+}
+
+let s Span(10, 5)
+print "from `s.first` to `s.last`"    ; from 10 to 14
+      </code></pre>
+<p class="para">Sehen Sie sich also die Konstruktionen eines Typs an, bevor Sie
+        einem <code class="literal">init</code> einen Parameter hinzufügen oder
+        nehmen. Eines, das nur jedem Feld in der Reihenfolge der Felder etwas
+        zuweist, tut nichts, was der implizite Konstruktor nicht auch tut:
+        Lassen Sie es weg.</p>
 </section>
 <section id="types-constructors-this" class="section">
 <h3 class="title"><span class="label">16.9.3. </span>Das Präfix <code class="literal">this</code></h3>
@@ -668,8 +704,12 @@ try let v read_thing(false)
         print "other error"
       </code></pre>
 <p class="para">Decken die <code class="literal">when</code>-Zweige nicht alle Varianten des
-        Fehlers ab, ist eine <code class="literal">else</code>-Klausel
-        erforderlich.</p>
+        Fehlers ab, schreiben Sie eine <code class="literal">else</code>-Klausel. Der
+        Compiler verlangt sie nicht, und ein Fehler, den kein Zweig nennt,
+        führt dann den letzten Zweig aus
+        (<a class="xref" href="pitfalls.htm#pitfalls-else">Abschnitt 13.2.11</a>). Verlässt ein Zweig die Routine
+        nicht, läuft sie ohne einen Wert in der Bindung weiter
+        (<a class="xref" href="failures.htm#failures-catch-care">Abschnitt 14.3.1</a>).</p>
 </section>
 <section id="types-errors-propagate" class="section">
 <h3 class="title"><span class="label">16.11.4. </span>Fehler weiterwerfen</h3>
@@ -727,8 +767,8 @@ throw ParseError.InvalidSyntax(String#("expected `n`"))</code></pre>
 <section id="types-unions" class="section">
 <h2 class="title"><span class="label">16.12. </span>Union-Typen</h2>
 <p class="para"><span id="types-unions-indexterm-1" class="indexterm"></span>Ein Union-Typ (auch Summentyp oder Union mit Kennung genannt) kann eine
-      von mehreren Varianten enthalten. Jede Variante kann eine
-      Nutzlast eines einzigen Typs tragen (für mehrere Felder nehmen Sie eine
+      von mehreren Varianten enthalten. Jede Variante kann
+      Nutzdaten eines einzigen Typs tragen (für mehrere Felder nehmen Sie eine
       Struktur):</p>
 <pre class="programlisting">
 <code>
@@ -742,6 +782,19 @@ define Shape union
 )
 
 let s Shape.Circle(5.0)
+    </code></pre>
+<p class="para">Eine Variante darf ohne ihre Union stehen, wenn nur eine
+      sichtbare Union eine Variante dieses Namens hat oder wenn der
+      erwartete Typ sagt, welche Union gemeint ist. Sonst ist der bloße
+      Name unbekannt:</p>
+<pre class="programlisting">
+<code>
+define Shade union(Red, Blue)
+define Mood union(Calm, Blue)
+
+let m Calm             ; only one union has it
+let s: Shade Blue      ; the declared type says which
+let t Mood.Blue        ; the union is named
     </code></pre>
 <section id="types-unions-layout" class="section">
 <h3 class="title"><span class="label">16.12.1. </span>Anordnung im Speicher</h3>
@@ -760,7 +813,7 @@ Shape = { tag: u8, data: [size of largest variant] }
 <p class="para">Varianten unterscheiden Sie mit
         <code class="literal">choose</code>-<code class="literal">when</code>. <span id="types-unions-choose-indexterm-1" class="indexterm"></span><span id="types-unions-choose-indexterm-2" class="indexterm"></span><span id="types-unions-choose-indexterm-3" class="indexterm"></span>Jede
         <code class="literal">when</code>-Klausel nennt eine Bindung, dann die Variante,
-        dann das Ergebnis; an den Namen der Bindung wird die Nutzlast der
+        dann das Ergebnis; an den Namen der Bindung werden die Nutzdaten der
         Variante gebunden:</p>
 <pre class="programlisting">
 <code>
@@ -768,8 +821,11 @@ choose s
     when r: Circle: r * r * 3.14
     when b: Box: b.width * b.height
     else 0.0</code></pre>
-<p class="para">Sind nicht alle Varianten abgedeckt, ist eine
-        <code class="literal">else</code>-Klausel erforderlich.</p>
+<p class="para">Sind nicht alle Varianten abgedeckt, schreiben Sie eine
+        <code class="literal">else</code>-Klausel. Der Compiler verlangt sie nicht,
+        und ein <code class="literal">choose</code>, das als Wert dient, hat dann für
+        die ausgelassene Variante keinen
+        (<a class="xref" href="pitfalls.htm#pitfalls-else">Abschnitt 13.2.11</a>).</p>
 </section>
 <section id="types-unions-option" class="section">
 <h3 class="title"><span class="label">16.12.3. </span>Der Typ Option</h3>
@@ -791,18 +847,20 @@ choose o
 </section>
 <section id="types-unions-optimization" class="section">
 <h3 class="title"><span class="label">16.12.4. </span>Optimierung von Option</h3>
-<p class="para"><span id="types-unions-optimization-indexterm-1" class="indexterm"></span>Bei Typen, die keine Zeiger sind, wird <code class="literal">Option[T]</code>
-        zu einem Zeiger optimiert:</p>
+<p class="para"><span id="types-unions-optimization-indexterm-1" class="indexterm"></span>Ist <code class="literal">T</code> eine Referenz oder ein Zeiger, ist <code class="literal">Option[T]</code>
+        diese Adresse selbst, ohne Kennung:</p>
 <div class="itemizedlist">
 <ul>
 <li class="listitem"><p class="para"><code class="literal">None</code> = Nullzeiger</p>
 </li>
-<li class="listitem"><p class="para"><code class="literal">Some(value)</code> = Zeiger auf den Wert</p>
+<li class="listitem"><p class="para"><code class="literal">Some(value)</code> = die Referenz oder der Zeiger</p>
 </li>
 </ul>
 </div>
-<p class="para">Ist T selbst ein Zeiger, führt diese Optimierung zu einem Zeiger
-        auf einen weiteren Zeiger, der seinerseits null sein kann.</p>
+<p class="para">Ein <code class="literal">Some</code>, das einen Nullzeiger bekommt, ist
+        also ein <code class="literal">None</code>. Ein optionaler Wert jedes anderen
+        Typs ist eine Union wie die anderen: Der Wert steht in ihr, hinter
+        der Kennung.</p>
 </section>
 </section>
 <section id="types-generics" class="section">

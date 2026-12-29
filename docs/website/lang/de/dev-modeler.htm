@@ -339,6 +339,17 @@
           die das Programm ausführen wird
           (<code class="filename">tests/<wbr>regress/<wbr>init_<wbr>field_<wbr>defaults<wbr>.scaly</code>).</p>
 </li>
+<li class="listitem"><p class="para"><span id="dev-modeler-walk-indexterm-5" class="indexterm"></span>Eckige Klammern in einem Ausdruck werden als
+          Vektorliteral aus Operanden gelesen; dass sie die Argumente eines
+          generischen Typs sind, stellt erst der Planner fest. Damit sich
+          <code class="code">Array[ref[Leaf]?]()</code> schreiben lässt, hat die Syntax
+          <code class="classname">Element</code> ein optionales <code class="code">?</code>, und
+          <code class="function">handle_<wbr>vector</code> schreibt ein solches Element
+          als <code class="code">Option[ref[Leaf]]</code>
+          (<code class="function">wrap_row_<wbr>in_<wbr>option</code>). Der Planner sieht, was
+          er sähe, stünde das im Quelltext
+          (<code class="filename">tests/<wbr>regress/<wbr>generic_<wbr>arg_<wbr>optional<wbr>.scaly</code>).</p>
+</li>
 <li class="listitem"><p class="para">Eine Zuweisung in einer Bedingung oder einem Ausdruck wird
           hier abgelehnt (<code class="function">refuse_<wbr>assignment</code>), ebenso
           eine Zerlegung an einer Stelle, an der ihr keine Anweisung folgen
@@ -1096,7 +1107,7 @@ wrong.scaly:2:1: error: unknown use path: wrong.nowhere.Box</pre>
         Nachschlagen gescheitert ist, und eine solche Stelle kommt bei
         einem verborgenen Konzept ebenso zum Zug wie bei einem fehlenden.
         Hält eine von ihnen den Namen eines verborgenen Records für die
-        Variante einer Union, deren Nutzlast diesen Typ hat, und kehrt sie
+        Variante einer Union, deren Nutzdaten diesen Typ haben, und kehrt sie
         vor der Meldung zurück, so lässt sich das Programm ohne ein Wort
         kompilieren und konstruiert das Falsche. Ein Ausweichweg hinter
         einem gescheiterten Nachschlagen stellt nur seine eigene, eng
@@ -1111,7 +1122,7 @@ wrong.scaly:2:1: error: unknown use path: wrong.nowhere.Box</pre>
         (verborgen, mit dem Hinweis) und
         <code class="filename">tests/<wbr>regress/<wbr>use_<wbr>vis_<wbr>glob<wbr>.scaly</code> (ein Glob);
         <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>variant_<wbr>vis_<wbr>hidden<wbr>.scaly</code>
-        (die Nutzlast der Variante);
+        (die Nutzdaten der Variante);
         <code class="filename">tests/<wbr>regress/<wbr>member_<wbr>of_<wbr>unused_<wbr>type<wbr>.scaly</code> (ein
         Member über einen Wert);
         <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>glob_<wbr>ambiguity<wbr>.scaly</code> und

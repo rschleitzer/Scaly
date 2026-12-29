@@ -224,17 +224,18 @@
 <li class="section"><a href="dev-traps.html#dev-traps-reserved"><span class="label">6.2.1. </span>Ein Name der Referenz kann ein Wort von Scaly sein, und die Meldung sagt es nicht</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-prelude"><span class="label">6.2.2. </span>Ein Typ, der heißt wie einer der Standardbibliothek, bringt die Bibliothek zum Scheitern, nicht die Datei</a></li>
 <li class="section"><a href="dev-traps.html#dev-traps-trailing-comma"><span class="label">6.2.3. </span>Ein konstantes Array über mehrere Zeilen endet mit einem Komma</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-choose-arm"><span class="label">6.2.4. </span>Ein choose ohne den passenden Zweig tut nichts, und nichts verlangt den Zweig</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-bare-function"><span class="label">6.2.5. </span>Eine Routine, die bloß beim Namen genannt wird, ohne ihre Klammern, ist kein Aufruf, und ein if darauf führt keinen der beiden Zweige aus</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-record-arity"><span class="label">6.2.6. </span>Ein Record, der einen Wert zu viel bekommt, nimmt ihn ohne ein Wort</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-unwrap"><span class="label">6.2.7. </span>Ein Auspacken ist die Behauptung, dass der Wert da ist, und geprüft wird sie erst zur Laufzeit</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-put"><span class="label">6.2.8. </span>Ein put hinter das Ende beendet das Programm</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-clone"><span class="label">6.2.9. </span>Ein Klon kopiert die Liste, an die er anhängen wird</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-one-predicate"><span class="label">6.2.10. </span>Eine Funktion der Referenz hat eine einzige Portierung, und diese wird gesucht, bevor man sie schreibt</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-door"><span class="label">6.2.11. </span>Eine Tabelle wird durch die Routine gelesen, durch die auch die Referenz sie liest</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-bool-switch"><span class="label">6.2.12. </span>Ein switch von Go über Bedingungen ist eine Kette, die bei der ersten wahren anhält, Nebenwirkungen eingeschlossen</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-comments"><span class="label">6.2.13. </span>Wo ein Kommentar und der Code sich widersprechen, hat der Code recht</a></li>
-<li class="section"><a href="dev-traps.html#dev-traps-probe"><span class="label">6.2.14. </span>Ein Satz über die Sprache wird ausprobiert, bevor man ihn glaubt</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-string-table"><span class="label">6.2.4. </span>Ein konstantes Array enthält ganze Zahlen; eine Tabelle von Zeichenketten ist eine Funktion</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-choose-arm"><span class="label">6.2.5. </span>Ein choose ohne den passenden Zweig tut nichts, und nichts verlangt den Zweig</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-bare-function"><span class="label">6.2.6. </span>Eine Routine, die bloß beim Namen genannt wird, ohne ihre Klammern, ist kein Aufruf, und ein if darauf führt keinen der beiden Zweige aus</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-record-arity"><span class="label">6.2.7. </span>Ein Record, der einen Wert zu viel bekommt, nimmt ihn ohne ein Wort</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-unwrap"><span class="label">6.2.8. </span>Ein Auspacken ist die Behauptung, dass der Wert da ist, und geprüft wird sie erst zur Laufzeit</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-put"><span class="label">6.2.9. </span>Ein put hinter das Ende beendet das Programm</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-clone"><span class="label">6.2.10. </span>Ein Klon kopiert die Liste, an die er anhängen wird</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-one-predicate"><span class="label">6.2.11. </span>Eine Funktion der Referenz hat eine einzige Portierung, und diese wird gesucht, bevor man sie schreibt</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-door"><span class="label">6.2.12. </span>Eine Tabelle wird durch die Routine gelesen, durch die auch die Referenz sie liest</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-bool-switch"><span class="label">6.2.13. </span>Ein switch von Go über Bedingungen ist eine Kette, die bei der ersten wahren anhält, Nebenwirkungen eingeschlossen</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-comments"><span class="label">6.2.14. </span>Wo ein Kommentar und der Code sich widersprechen, hat der Code recht</a></li>
+<li class="section"><a href="dev-traps.html#dev-traps-probe"><span class="label">6.2.15. </span>Ein Satz über die Sprache wird ausprobiert, bevor man ihn glaubt</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-traps.html#dev-traps-refused"><span class="label">6.3. </span>Was der Compiler ausdrücklich ablehnt</a></li>
@@ -273,13 +274,15 @@
 <li class="section"><a href="dev-base.html#dev-base-arms"><span class="label">7.8.11. </span>Ein neuer Zweig kommt ans Ende von <code class="classname">NodeData</code>, und ein großer ist eine Referenz</a></li>
 <li class="section"><a href="dev-base.html#dev-base-copy"><span class="label">7.8.12. </span>Ein als Wert kopierter Knoten teilt sich mit dem Original, worauf sein Zweig und seine Extras zeigen</a></li>
 <li class="section"><a href="dev-base.html#dev-base-new-node"><span class="label">7.8.13. </span><code class="methodname">Parser<wbr>.new_node</code> schreibt jedes Feld eines Knotens</a></li>
-<li class="section"><a href="dev-base.html#dev-base-optional"><span class="label">7.8.14. </span>Ob ein Fach leer sein darf, wird in der Referenz nachgelesen</a></li>
-<li class="section"><a href="dev-base.html#dev-base-lookahead"><span class="label">7.8.15. </span>Eine Vorausschau ist eine Methode, die sich die Stelle merkt, scannt und zurückgeht</a></li>
-<li class="section"><a href="dev-base.html#dev-base-rewind"><span class="label">7.8.16. </span>Ein Zurücksetzen stellt wieder her, was das der Referenz wiederherstellt, und sonst nichts</a></li>
-<li class="section"><a href="dev-base.html#dev-base-unanswerable"><span class="label">7.8.17. </span>Eine Frage, die die Portierung nicht beantworten kann, wird nicht mit Nein beantwortet</a></li>
-<li class="section"><a href="dev-base.html#dev-base-lazy-jsdoc"><span class="label">7.8.18. </span>Später geparstes JSDoc beginnt mit den Flags eines frischen Parsers, fragt zuerst die Tabelle und hält die Sperre</a></li>
-<li class="section"><a href="dev-base.html#dev-base-dup"><span class="label">7.8.19. </span>Keine zwei Funktionen eines Typs haben denselben Namen und dieselben Parameter</a></li>
-<li class="section"><a href="dev-base.html#dev-base-one-stream"><span class="label">7.8.20. </span>Ein Dump ist EIN Text, einmal geschrieben, über einen einzigen Strom</a></li>
+<li class="section"><a href="dev-base.html#dev-base-finished"><span class="label">7.8.14. </span>Wie ein Knoten abgeschlossen wird, gehört zu dem, was er ist</a></li>
+<li class="section"><a href="dev-base.html#dev-base-emit-only"><span class="label">7.8.15. </span>Was an einem Knoten nur der Emit liest, hebt der Parser trotzdem auf</a></li>
+<li class="section"><a href="dev-base.html#dev-base-optional"><span class="label">7.8.16. </span>Ob ein Fach leer sein darf, wird in der Referenz nachgelesen</a></li>
+<li class="section"><a href="dev-base.html#dev-base-lookahead"><span class="label">7.8.17. </span>Eine Vorausschau ist eine Methode, die sich die Stelle merkt, scannt und zurückgeht</a></li>
+<li class="section"><a href="dev-base.html#dev-base-rewind"><span class="label">7.8.18. </span>Ein Zurücksetzen stellt wieder her, was das der Referenz wiederherstellt, und sonst nichts</a></li>
+<li class="section"><a href="dev-base.html#dev-base-unanswerable"><span class="label">7.8.19. </span>Eine Frage, die die Portierung nicht beantworten kann, wird nicht mit Nein beantwortet</a></li>
+<li class="section"><a href="dev-base.html#dev-base-lazy-jsdoc"><span class="label">7.8.20. </span>Später geparstes JSDoc beginnt mit den Flags eines frischen Parsers, fragt zuerst die Tabelle und hält die Sperre</a></li>
+<li class="section"><a href="dev-base.html#dev-base-dup"><span class="label">7.8.21. </span>Keine zwei Funktionen eines Typs haben denselben Namen und dieselben Parameter</a></li>
+<li class="section"><a href="dev-base.html#dev-base-one-stream"><span class="label">7.8.22. </span>Ein Dump ist EIN Text, einmal geschrieben, über einen einzigen Strom</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-base.html#dev-base-tests"><span class="label">7.9. </span>Die Tests</a></li>
@@ -299,18 +302,25 @@
 <li class="section"><a href="dev-checker.html#dev-checker-said"><span class="label">8.10.1. </span>Was nicht portiert ist, hält an und sagt es; es antwortet nie</a></li>
 <li class="section"><a href="dev-checker.html#dev-checker-binder-stops"><span class="label">8.10.2. </span>Der Binder beendet seinen Durchlauf beim ersten Stopp</a></li>
 <li class="section"><a href="dev-checker.html#dev-checker-goes-on"><span class="label">8.10.3. </span>Der Checker macht nach einem Stopp weiter, und ein Aufrufer fragt die Marke</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-bind-order"><span class="label">8.10.4. </span>Kinder werden in der Reihenfolge der Referenz gebunden, die nicht immer die des Baums ist</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-unreachable"><span class="label">8.10.5. </span>Nur ein Flussknoten trägt das Flag für Unerreichbarkeit, und geprüft wird das Flag</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-symbol-id"><span class="label">8.10.6. </span>Die ID eines Symbols wird bei der ersten Frage gezogen, nie beim Anlegen des Symbols</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-interned"><span class="label">8.10.7. </span>Typen werden nach ihrer Adresse verglichen, also geht jeder Erzeuger durch seine Tabelle</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-fresh-flags"><span class="label">8.10.8. </span>Ein neuer Typ hat keine aufgelösten Member, welche Flags ihm auch mitgegeben werden</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-write-back"><span class="label">8.10.9. </span>Aus einem Typ gelesene Nutzdaten sind eine Kopie: Geändert wird die Kopie, zurückgeschrieben der ganze Zweig</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-own-tables"><span class="label">8.10.10. </span>Was ein Checker über einen Knoten oder ein Symbol erfährt, hält er in seinen eigenen Tabellen</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-shared-cells"><span class="label">8.10.11. </span>Eine Option, die alle Checker lesen, ist eine gemeinsame Speicherzelle und wird belegt, bevor ein Checker läuft</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-enter-shared"><span class="label">8.10.12. </span>Wer etwas schreibt, was allen Checkern gemeinsam ist, tut es unter der einen Sperre, und die ist nicht wiedereintrittsfähig</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-sorted"><span class="label">8.10.13. </span>Die Diagnosen einer Datei werden sortiert, bevor der Checker mit ihnen antwortet</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-append"><span class="label">8.10.14. </span>Jede Diagnose des Checkers wird durch dieselben zwei Prozeduren angehängt</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-owned-text"><span class="label">8.10.15. </span>Ein Name, der in einer Tabelle des Checkers bleibt, wird auf die Speicherseite des Checkers kopiert</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-deferred"><span class="label">8.10.4. </span>Eine aufgeschobene Prüfung ist ein Aufruf und ein Zweig, geschrieben in einer einzigen Änderung</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-bind-order"><span class="label">8.10.5. </span>Kinder werden in der Reihenfolge der Referenz gebunden, die nicht immer die des Baums ist</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-unreachable"><span class="label">8.10.6. </span>Nur ein Flussknoten trägt das Flag für Unerreichbarkeit, und geprüft wird das Flag</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-symbol-id"><span class="label">8.10.7. </span>Die ID eines Symbols wird bei der ersten Frage gezogen, nie beim Anlegen des Symbols</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-interned"><span class="label">8.10.8. </span>Typen werden nach ihrer Adresse verglichen, also geht jeder Erzeuger durch seine Tabelle</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-memo-end"><span class="label">8.10.9. </span>Ein Memo gilt als gefüllt, wo die Referenz es füllt, und das ist meist am Ende</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-fresh-flags"><span class="label">8.10.10. </span>Ein neuer Typ hat keine aufgelösten Member, welche Flags ihm auch mitgegeben werden</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-write-back"><span class="label">8.10.11. </span>Aus einem Typ gelesene Nutzdaten sind eine Kopie: Geändert wird die Kopie, zurückgeschrieben der ganze Zweig</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-tuple-target"><span class="label">8.10.12. </span>Woraus ein Tupel besteht, wird sein Ziel gefragt</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-ternary"><span class="label">8.10.13. </span>Der Ternary der Referenz ist hier ein bool, und was nur angenommen wurde, wird gezählt</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-relation-cache"><span class="label">8.10.14. </span>Eine Zeile im Cache der Relation sagt auch, was der Vergleich nebenbei gemeldet hat</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-own-tables"><span class="label">8.10.15. </span>Was ein Checker über einen Knoten oder ein Symbol erfährt, hält er in seinen eigenen Tabellen</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-file-binder"><span class="label">8.10.16. </span>Eine Frage zur Datei eines Knotens geht an den Binder dieser Datei</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-shared-cells"><span class="label">8.10.17. </span>Eine Option, die alle Checker lesen, ist eine gemeinsame Speicherzelle und wird belegt, bevor ein Checker läuft</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-enter-shared"><span class="label">8.10.18. </span>Wer etwas schreibt, was allen Checkern gemeinsam ist, tut es unter der einen Sperre, und die ist nicht wiedereintrittsfähig</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-sorted"><span class="label">8.10.19. </span>Die Diagnosen einer Datei werden sortiert, bevor der Checker mit ihnen antwortet</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-append"><span class="label">8.10.20. </span>Jede Diagnose des Checkers wird durch dieselben zwei Prozeduren angehängt</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-arguments"><span class="label">8.10.21. </span>Jedes Argument einer Meldung wird gebildet, an seiner Stelle und in seiner Reihenfolge</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-owned-text"><span class="label">8.10.22. </span>Ein Name, der in einer Tabelle des Checkers bleibt, wird auf die Speicherseite des Checkers kopiert</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-checker.html#dev-checker-tests"><span class="label">8.11. </span>Die Tests</a></li>

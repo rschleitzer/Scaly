@@ -59,6 +59,7 @@
 <li class="section"><a href="dev-lsp.htm#dev-lsp-must-messages"><span class="label">14.8.14. </span>A Quick Fix Is Read off the Planner's Message</a></li>
 <li class="section"><a href="dev-lsp.htm#dev-lsp-must-version"><span class="label">14.8.15. </span>The Server Says the Version of Its Package's Directory</a></li>
 <li class="section"><a href="dev-lsp.htm#dev-lsp-must-stdout"><span class="label">14.8.16. </span>The Standard Output Carries Frames and Nothing Else</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-restart"><span class="label">14.8.17. </span>A Server That Runs Stays the Program It Was Started As</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-lsp.htm#dev-lsp-tests"><span class="label">14.9. </span>The Suite <code class="filename">tests<span class="nb">/l</span>sp/</code></a></li>
@@ -1175,6 +1176,30 @@ scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning work
         and
         <code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>symbols<wbr>.scaly</code>
         say what fails with the shorter forms.</p>
+</section>
+<section id="dev-lsp-must-restart" class="section">
+<h3 class="title"><span class="label">14.8.17. </span>A Server That Runs Stays the Program It Was Started As</h3>
+<p class="para"><span id="dev-lsp-must-restart-indexterm-1" class="indexterm"></span>An editor starts the server once and keeps it, for days if
+        nobody closes the editor. A build puts a new
+        <code class="filename made">scalyls</code> in the place of the old
+        one, and the process that runs goes on as the old. So whoever
+        built the compiler or the server starts the server again before
+        looking at an answer, in Visual Studio Code with the command
+        <span class="guimenuitem">Scaly: Restart Language Server</span>.</p>
+<p class="para">Otherwise the answers are those of the old compiler, and
+        they look like any other: a diagnostic the sources no longer
+        give, a definition found by the rule that was just changed. On
+        macOS the mixture is possible too, because the worker is started
+        from the path the server's program lies at
+        (<code class="function">scaly_<wbr>proc_<wbr>spawn_self</code>): one that is started
+        after the build is the new program under the old server. On
+        Linux the system no longer names a valid path for a program
+        whose file was replaced, and no new worker starts. The
+        version the server gives does not tell them apart; it is the
+        package's (<a class="xref" href="dev-lsp.htm#dev-lsp-must-version">Section 14.8.15</a>) and stays the
+        same from one build to the next. No test holds this. A decision
+        that rests on an answer of the server is checked in the
+        source.</p>
 </section>
 </section>
 <section id="dev-lsp-tests" class="section">

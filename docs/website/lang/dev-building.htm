@@ -57,10 +57,12 @@
 <li class="section"><a href="dev-building.htm#dev-building-lm-last"><span class="label">2.12.8. </span>The Mathematics Library Stands Last on a Link</a></li>
 <li class="section"><a href="dev-building.htm#dev-building-from-root"><span class="label">2.12.9. </span>A Compiler of the Tree Runs at the Root of the Tree, and <code class="envar">SCALY_HOME</code> Is Not Exported</a></li>
 <li class="section"><a href="dev-building.htm#dev-building-engine-named"><span class="label">2.12.10. </span>Only the Engine the Committed Files Came from Generates</a></li>
-<li class="section"><a href="dev-building.htm#dev-building-no-objects-in-tree"><span class="label">2.12.11. </span>No Ready-Made Native Object Lies in the Source Tree</a></li>
-<li class="section"><a href="dev-building.htm#dev-building-stack"><span class="label">2.12.12. </span>The Compiler Is Compiled with a Stack of 64 MB</a></li>
-<li class="section"><a href="dev-building.htm#dev-building-windows-lto"><span class="label">2.12.13. </span>On Windows the Seed Is Linked as One Module, Optimised at the Link</a></li>
-<li class="section"><a href="dev-building.htm#dev-building-windows-names"><span class="label">2.12.14. </span>A Script Appends to <code class="envar">LIB</code> and <code class="envar">INCLUDE</code>, and Gives a Native Program No Argument That Begins with a Slash</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-build-twice"><span class="label">2.12.11. </span>After a Change of the Language, a Failed Engine Build Means: Build Again</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-no-objects-in-tree"><span class="label">2.12.12. </span>No Ready-Made Native Object Lies in the Source Tree</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-stack"><span class="label">2.12.13. </span>The Compiler Is Compiled with a Stack of 64 MB</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-windows-lto"><span class="label">2.12.14. </span>On Windows the Seed Is Linked as One Module, Optimised at the Link</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-windows-names"><span class="label">2.12.15. </span>A Script Appends to <code class="envar">LIB</code> and <code class="envar">INCLUDE</code>, and Gives a Native Program No Argument That Begins with a Slash</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-windows-exe"><span class="label">2.12.16. </span>In Git Bash a Script Beside a Program Does Not Have the Program's Name Without <code class="literal">.exe</code></a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-building.htm#dev-building-tests"><span class="label">2.13. </span>What Holds the Build</a></li>
@@ -479,7 +481,7 @@ mkp: skipping codegen — no DSSSL engine (the committed generated files stay va
       <code class="literal">libLLVM</code>. No stage is optimised; a stage
       compiler is slower than
       <code class="filename made">scalyc/<wbr>build/<wbr>scalyc</code> and needs
-      more stack (<a class="xref" href="dev-building.htm#dev-building-stack">Section 2.12.12</a>).</p>
+      more stack (<a class="xref" href="dev-building.htm#dev-building-stack">Section 2.12.13</a>).</p>
 <p class="para"><b class="command">tools/<wbr>bootstrap.s<span class="nb">h --s</span>tage1</b> ends when
       stage 1 and its runtime archive are there. It removes stage 2,
       so that no suite takes a compiler that is older than the
@@ -663,7 +665,7 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
       tool's <code class="methodname">tool.select_<wbr>native</code>; and
       <code class="methodname">tool.native_<wbr>objects</code> links an object it
       finds in that directory as it is instead of compiling the
-      source (<a class="xref" href="dev-building.htm#dev-building-no-objects-in-tree">Section 2.12.11</a>).</p>
+      source (<a class="xref" href="dev-building.htm#dev-building-no-objects-in-tree">Section 2.12.12</a>).</p>
 </section>
 <section id="dev-building-install" class="section">
 <h2 class="title"><span class="label">2.9. </span>A Checkout on the <code class="envar">PATH</code>: <code class="filename">tools/<wbr>install.sh</code></h2>
@@ -768,7 +770,7 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
             the machine says it is; the directories of the libraries
             and headers of the newest toolset and SDK, appended to
             <code class="envar">LIB</code> and <code class="envar">INCLUDE</code>
-            (<a class="xref" href="dev-building.htm#dev-building-windows-names">Section 2.12.14</a>); the
+            (<a class="xref" href="dev-building.htm#dev-building-windows-names">Section 2.12.15</a>); the
             directory <code class="filename">tools<span class="nb">/w</span>in/</code> at the end of
             the <code class="envar">PATH</code>; a Python that runs. It sets
             <code class="envar">SCALY_COFF</code> to 1 and
@@ -799,7 +801,7 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
             <b class="command">clan<span class="nb">g -f</span>lto=full</b> into an object of
             bitcode, and the linker joins, optimises and generates
             the code
-            (<a class="xref" href="dev-building.htm#dev-building-windows-lto">Section 2.12.13</a>).</p>
+            (<a class="xref" href="dev-building.htm#dev-building-windows-lto">Section 2.12.14</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -810,7 +812,7 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
             (<code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>win32/<wbr>utf8.res</code>),
             the option that makes two links of the same input the
             same bytes, and a stack of 64 MB for the program
-            (<a class="xref" href="dev-building.htm#dev-building-stack">Section 2.12.12</a>). With
+            (<a class="xref" href="dev-building.htm#dev-building-stack">Section 2.12.13</a>). With
             <code class="option"><span class="nb">--r</span>untime</code> it adds the runtime archive;
             with <code class="option"><span class="nb">--l</span>lvm</code> the library of the C API,
             and copies its DLL beside the program, so that the DLL
@@ -906,7 +908,7 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
         it.</p>
 <p class="para">The same holds on Windows for the seed's files, where it
         costs the compiler its own entry
-        (<a class="xref" href="dev-building.htm#dev-building-windows-lto">Section 2.12.13</a>).</p>
+        (<a class="xref" href="dev-building.htm#dev-building-windows-lto">Section 2.12.14</a>).</p>
 </section>
 <section id="dev-building-archive-flags" class="section">
 <h3 class="title"><span class="label">2.12.3. </span>The Runtime Archive Is Compiled with <code class="option"><span class="nb">--n</span>o<span class="nb">-p</span>relude</code> and <code class="option"><span class="nb">--n</span>o<span class="nb">-t</span>ests</code></h3>
@@ -1079,8 +1081,30 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
         file byte for byte
         (<a class="xref" href="dev-overview.htm#dev-overview-generated-edit">Section 1.6.1</a>).</p>
 </section>
+<section id="dev-building-build-twice" class="section">
+<h3 class="title"><span class="label">2.12.11. </span>After a Change of the Language, a Failed Engine Build Means: Build Again</h3>
+<p class="para"><span id="dev-building-build-twice-indexterm-1" class="indexterm"></span><span id="dev-building-build-twice-indexterm-2" class="indexterm"></span><code class="filename">build.sh</code> runs
+        <code class="filename">mkp</code> before it builds the compiler, and
+        <code class="filename">mkp</code> builds the engine with the compiler
+        that lies at
+        <code class="filename made">scalyc/<wbr>build/<wbr>scalyc</code>: the one
+        the build before left. When the tree has come to use
+        something new in the language since then, after a merge for
+        example, that old compiler meets the new standard package and
+        reports errors in it. The script says
+        <code class="literal">mkp: engine build FAILED</code>, shows the end of
+        <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/m</span>kp-<wbr>dazzle-<wbr>build.log</code> and
+        goes on with what it has
+        (<a class="xref" href="dev-building.htm#dev-building-mkp">Section 2.5</a>); then the new compiler is
+        built from the seed.</p>
+<p class="para">That is no fault of the engine or of the tree, and nothing
+        is lost, since the generated files that are committed are
+        valid. A second <b class="command">.<span class="nb">/b</span>uild.sh</b> finds the new
+        compiler in its place and builds the engine. Only a build that
+        fails again is a fault. No test holds this.</p>
+</section>
 <section id="dev-building-no-objects-in-tree" class="section">
-<h3 class="title"><span class="label">2.12.11. </span>No Ready-Made Native Object Lies in the Source Tree</h3>
+<h3 class="title"><span class="label">2.12.12. </span>No Ready-Made Native Object Lies in the Source Tree</h3>
 <p class="para"><span id="dev-building-no-objects-in-tree-indexterm-1" class="indexterm"></span>The directories
         <code class="filename made">_native/</code> exist only in what
         is handed out. The tool links an object it finds there in
@@ -1096,7 +1120,7 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
         object that was compiled.</p>
 </section>
 <section id="dev-building-stack" class="section">
-<h3 class="title"><span class="label">2.12.12. </span>The Compiler Is Compiled with a Stack of 64 MB</h3>
+<h3 class="title"><span class="label">2.12.13. </span>The Compiler Is Compiled with a Stack of 64 MB</h3>
 <p class="para"><span id="dev-building-stack-indexterm-1" class="indexterm"></span><span id="dev-building-stack-indexterm-2" class="indexterm"></span>The planner calls itself once for every level a
         construct is nested in, and a long chain of
         <code class="literal">else if</code> is a level for each of its arms.
@@ -1145,7 +1169,7 @@ scalyc: nesting too deep in tests/regress/xfail_nesting_too_deep.scaly at byte o
         are linked through it there.</p>
 </section>
 <section id="dev-building-windows-lto" class="section">
-<h3 class="title"><span class="label">2.12.13. </span>On Windows the Seed Is Linked as One Module, Optimised at the Link</h3>
+<h3 class="title"><span class="label">2.12.14. </span>On Windows the Seed Is Linked as One Module, Optimised at the Link</h3>
 <p class="para"><span id="dev-building-windows-lto-indexterm-1" class="indexterm"></span>The files of the seed are not compiled into objects one
         by one and linked for Windows. The reason the scripts give:
         one text of the seed serves
@@ -1167,7 +1191,7 @@ scalyc: nesting too deep in tests/regress/xfail_nesting_too_deep.scaly at byte o
         it is a symbol the linker wants defined.</p>
 </section>
 <section id="dev-building-windows-names" class="section">
-<h3 class="title"><span class="label">2.12.14. </span>A Script Appends to <code class="envar">LIB</code> and <code class="envar">INCLUDE</code>, and Gives a Native Program No Argument That Begins with a Slash</h3>
+<h3 class="title"><span class="label">2.12.15. </span>A Script Appends to <code class="envar">LIB</code> and <code class="envar">INCLUDE</code>, and Gives a Native Program No Argument That Begins with a Slash</h3>
 <p class="para"><span id="dev-building-windows-names-indexterm-1" class="indexterm"></span><span id="dev-building-windows-names-indexterm-2" class="indexterm"></span>Two rules for whoever writes a script that runs in Git
         Bash.</p>
 <p class="para">The variables <code class="envar">LIB</code>,
@@ -1192,6 +1216,22 @@ scalyc: nesting too deep in tests/regress/xfail_nesting_too_deep.scaly at byte o
         (<code class="option"><span class="nb">-s</span>tack:</code>, not the form with the slash),
         as <code class="filename">tools/<wbr>win-<wbr>link.sh</code> does
         throughout.</p>
+</section>
+<section id="dev-building-windows-exe" class="section">
+<h3 class="title"><span class="label">2.12.16. </span>In Git Bash a Script Beside a Program Does Not Have the Program's Name Without <code class="literal">.exe</code></h3>
+<p class="para"><span id="dev-building-windows-exe-indexterm-1" class="indexterm"></span>Git Bash takes a path without an extension for the
+        <code class="literal">.exe</code> of that name where there is one, and
+        does so for writing too. A script that links
+        <code class="filename made">tool.exe</code> and then writes a
+        small shell script to <code class="filename made">tool</code>
+        to start it writes that text into the program it has just
+        linked, and what is left calls itself.</p>
+<p class="para">The two therefore get different names. The script with
+        which dazzle builds its command for its suites
+        (<code class="literal">tests/<wbr>dazzle/<wbr>build-<wbr>cli.sh</code> there) links
+        <code class="filename made">dazzle-<wbr>native.exe</code> beside a
+        script <code class="filename made">dazzle</code>. No test here
+        holds the rule.</p>
 </section>
 </section>
 <section id="dev-building-tests" class="section">

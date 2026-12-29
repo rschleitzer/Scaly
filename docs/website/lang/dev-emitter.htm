@@ -51,6 +51,7 @@
 <li class="section"><a href="dev-emitter.htm#dev-emitter-optimisation"><span class="label">10.4.1. </span>Optimisation and the Processor</a></li>
 <li class="section"><a href="dev-emitter.htm#dev-emitter-output-parts"><span class="label">10.4.2. </span>A Large Package Object Is Generated in Parts</a></li>
 <li class="section"><a href="dev-emitter.htm#dev-emitter-link"><span class="label">10.4.3. </span>The Link</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-phases"><span class="label">10.4.4. </span>Where the Time of a Compilation Goes</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-emitter.htm#dev-emitter-jit"><span class="label">10.5. </span>Running Without Writing: the JIT</a><ol>
@@ -85,17 +86,18 @@
 <li class="section"><a href="dev-emitter.htm#dev-emitter-must-templates"><span class="label">10.10.9. </span>The Routines of a Generic Template Get a Stub, Never a Body</a></li>
 <li class="section"><a href="dev-emitter.htm#dev-emitter-must-symbols"><span class="label">10.10.10. </span>A Symbol Written Out in the Emitter Freezes the Routine It Names</a></li>
 <li class="section"><a href="dev-emitter.htm#dev-emitter-must-layouts"><span class="label">10.10.11. </span>A Layout the Emitter Spells Out Is the Standard Library's</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-main"><span class="label">10.10.12. </span>A main Without a Result Answers 0</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-no-tests"><span class="label">10.10.13. </span>--no-tests Leaves Out Only a Function That Takes Nothing</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-operands"><span class="label">10.10.14. </span>An Operation Asks Its Operands What They Are</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-dominate"><span class="label">10.10.15. </span>A Value That Leaves an Arm Dominates the Place Where the Arms Meet</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-release"><span class="label">10.10.16. </span>The Frame Is Released After the Result Is Read</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-catch"><span class="label">10.10.17. </span>A Catch Point Is Installed Before What It Guards</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-jit-stubs"><span class="label">10.10.18. </span>The JIT Gives a Body Only to What Nobody Defines</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-slot"><span class="label">10.10.19. </span>A Variable of the Debug Information Stands at a Slot of Its Own, and Says Whether the Slot Holds an Address</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-names"><span class="label">10.10.20. </span>Every Instance of a Generic Has a Name of Its Own in the Debug Information</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-gated"><span class="label">10.10.21. </span>Without -g a Module Has No Debug Metadata, and -g Changes No Code</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-cpp"><span class="label">10.10.22. </span>The C++ Says What the IR Says</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-field-order"><span class="label">10.10.12. </span>The Fields of a Record Stay in the Order They Are Declared</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-main"><span class="label">10.10.13. </span>A main Without a Result Answers 0</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-no-tests"><span class="label">10.10.14. </span>--no-tests Leaves Out Only a Function That Takes Nothing</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-operands"><span class="label">10.10.15. </span>An Operation Asks Its Operands What They Are</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-dominate"><span class="label">10.10.16. </span>A Value That Leaves an Arm Dominates the Place Where the Arms Meet</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-release"><span class="label">10.10.17. </span>The Frame Is Released After the Result Is Read</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-catch"><span class="label">10.10.18. </span>A Catch Point Is Installed Before What It Guards</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-jit-stubs"><span class="label">10.10.19. </span>The JIT Gives a Body Only to What Nobody Defines</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-slot"><span class="label">10.10.20. </span>A Variable of the Debug Information Stands at a Slot of Its Own, and Says Whether the Slot Holds an Address</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-names"><span class="label">10.10.21. </span>Every Instance of a Generic Has a Name of Its Own in the Debug Information</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-gated"><span class="label">10.10.22. </span>Without -g a Module Has No Debug Metadata, and -g Changes No Code</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-cpp"><span class="label">10.10.23. </span>The C++ Says What the IR Says</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-emitter.htm#dev-emitter-tests"><span class="label">10.11. </span>What Holds the Emitter</a></li>
@@ -398,7 +400,7 @@ entry:
         and <code class="code">f64</code> are LLVM's two floating-point types; a
         SIMD type is a vector of its element. Signedness is no
         property of an LLVM integer: the operation asks for it
-        (<a class="xref" href="dev-emitter.htm#dev-emitter-must-operands">Section 10.10.14</a>).</p>
+        (<a class="xref" href="dev-emitter.htm#dev-emitter-must-operands">Section 10.10.15</a>).</p>
 <p class="para">A record is a named struct, its fields in the order they
         are declared, named by the record's symbol
         (<code class="code">%_Z5Point = type { i64, i64 }</code>). A union is a
@@ -574,7 +576,7 @@ declare i32 @abs(i32)</pre>
           page is made where something is allocated on it; every
           way out of the routine releases it
           (<a class="xref" href="dev-memory.htm">Chapter 8</a>,
-          <a class="xref" href="dev-emitter.htm#dev-emitter-must-release">Section 10.10.16</a>).</p>
+          <a class="xref" href="dev-emitter.htm#dev-emitter-must-release">Section 10.10.17</a>).</p>
 </li>
 <li class="listitem"><p class="para">A <code class="code">return f(...)</code> written inside
           <code class="code">f</code> becomes a jump to the head of the body
@@ -586,7 +588,19 @@ declare i32 @abs(i32)</pre>
           recursion written in this style must not need an option
           to stay within its stack. The loop keeps the routine's
           one frame, so what its rounds allocate stays until the
-          routine really returns.</p>
+          routine really returns. The call need not be written
+          with <code class="code">return</code>: where it is the value the body
+          ends with, or the last value of a block or of an arm,
+          <code class="function">Planner<wbr>.self_<wbr>tail_<wbr>to_<wbr>return</code> has
+          already made the <code class="code">return</code> of it in the plan.
+          An argument that cannot be handed to the next round ends
+          the compilation with status 20, since a parameter left
+          at its old value could keep the loop going for ever.
+          The jump is held by
+          <code class="filename">tests/<wbr>regress/<wbr>tail_<wbr>self_<wbr>call<wbr>.scaly</code>
+          and
+          <code class="filename">tests/<wbr>regress/<wbr>tail_<wbr>self_<wbr>call_<wbr>implicit<wbr>.scaly</code>,
+          the status by no test.</p>
 </li>
 </ul>
 </div>
@@ -694,7 +708,7 @@ entry:
       on standard error and by ending the process itself:
       <code class="function">refuse_<wbr>target</code> with status 2,
       <code class="function">refuse_<wbr>broken_join</code>
-      (<a class="xref" href="dev-emitter.htm#dev-emitter-must-dominate">Section 10.10.15</a>) with 14. The
+      (<a class="xref" href="dev-emitter.htm#dev-emitter-must-dominate">Section 10.10.16</a>) with 14. The
       statuses of the stages
       before are in <a class="xref" href="dev-planner.htm">Chapter 7</a>.</p>
 <section id="dev-emitter-optimisation" class="section">
@@ -854,6 +868,34 @@ entry:
         the object and only points to it, and the object is the
         scratch file that is about to be removed.</p>
 </section>
+<section id="dev-emitter-phases" class="section">
+<h3 class="title"><span class="label">10.4.4. </span>Where the Time of a Compilation Goes</h3>
+<p class="para"><span id="dev-emitter-phases-indexterm-1" class="indexterm"></span><span id="dev-emitter-phases-indexterm-2" class="indexterm"></span>With
+        <code class="envar">SCALYC_<wbr>PHASE_<wbr>TIMES</code> set, to any value, the
+        compiler writes a line to standard error at each of its
+        marks: the word <code class="literal">phase</code>, the mark's name
+        and the time of a clock in nanoseconds. The time says
+        nothing by itself; the difference between two lines is
+        what the work between them took. A mark inside a loop
+        writes its line in every round.</p>
+<p class="para">The letter a name begins with orders the marks:
+        <code class="literal">A</code> to <code class="literal">D</code> are the
+        planner's (<code class="function">Planner<wbr>.phase_mark</code>), from
+        <code class="literal">A0<span class="nb">-p</span>lan-<wbr>start</code> to
+        <code class="literal">D3<span class="nb">-m</span>oves-<wbr>and-<wbr>use-<wbr>paths</code>;
+        <code class="literal">E</code> is the purity check and the emission,
+        which ends with <code class="literal">E2<span class="nb">-e</span>mitted</code>; and
+        <code class="literal">F</code> is what LLVM does with the module, in
+        <code class="function">write_<wbr>object_<wbr>to_file</code>:
+        <code class="literal">F0<span class="nb">-o</span>pt-<wbr>start</code>,
+        <code class="literal">F1<span class="nb">-o</span>ptimised</code> and
+        <code class="literal">F2<span class="nb">-o</span>bject-<wbr>written</code>. With
+        <code class="option"><span class="nb">-S</span></code> no object is written and the last mark
+        is <code class="literal">E2<span class="nb">-e</span>mitted</code>; under
+        <code class="option"><span class="nb">--j</span>it</code> it is
+        <code class="literal">E1<span class="nb">-p</span>urity<span class="nb">-g</span>ate</code>. The link has no mark. No
+        test holds the names.</p>
+</section>
 </section>
 <section id="dev-emitter-jit" class="section">
 <h2 class="title"><span class="label">10.5. </span>Running Without Writing: the JIT</h2>
@@ -875,7 +917,7 @@ entry:
         defined nowhere in this run and ends the process with
         status 25 (<code class="function">emit_jit_<wbr>missing</code>). C
         functions keep their declarations
-        (<a class="xref" href="dev-emitter.htm#dev-emitter-must-jit-stubs">Section 10.10.18</a>).</p>
+        (<a class="xref" href="dev-emitter.htm#dev-emitter-must-jit-stubs">Section 10.10.19</a>).</p>
 </li>
 <li class="listitem"><p class="para"><code class="function">jit_clear_<wbr>thread_<wbr>locals</code>
         takes the thread-local mark off every global the module
@@ -1375,9 +1417,9 @@ $ grep -E '^!(0|1) ' hello-gwin.ll
 </div>
 <p class="para">The three rules that are easy to break without any
       message are under "What Must Hold":
-      <a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-slot">Section 10.10.19</a>,
-      <a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-names">Section 10.10.20</a> and
-      <a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-gated">Section 10.10.21</a>.</p>
+      <a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-slot">Section 10.10.20</a>,
+      <a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-names">Section 10.10.21</a> and
+      <a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-gated">Section 10.10.22</a>.</p>
 <section id="dev-emitter-debug-views" class="section">
 <h3 class="title"><span class="label">10.8.1. </span>The Views of the Standard Library's Types</h3>
 <p class="para"><span id="dev-emitter-debug-views-indexterm-1" class="indexterm"></span><span id="dev-emitter-debug-views-indexterm-2" class="indexterm"></span>The debug information describes the containers as they
@@ -1408,7 +1450,7 @@ $ grep -E '^!(0|1) ' hello-gwin.ll
         debugger shows the views without a setting.</p>
 <p class="para">Both match types by their names, which is one reason
         the names are a rule
-        (<a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-names">Section 10.10.20</a>). How the
+        (<a class="xref" href="dev-emitter.htm#dev-emitter-must-debug-names">Section 10.10.21</a>). How the
         editors start a debugger with them is in
         <a class="xref" href="dev-editors.htm">Chapter 15</a>.</p>
 </section>
@@ -1811,8 +1853,45 @@ $ grep -E '^!(0|1) ' hello-gwin.ll
 <p class="para">Held, for <code class="classname">StringBuilder</code>, by
         <code class="filename">tests/<wbr>regress/<wbr>stringbuilder_<wbr>field<wbr>.scaly</code>.</p>
 </section>
+<section id="dev-emitter-must-field-order" class="section">
+<h3 class="title"><span class="label">10.10.12. </span>The Fields of a Record Stay in the Order They Are Declared</h3>
+<p class="para"><span id="dev-emitter-must-field-order-indexterm-1" class="indexterm"></span>The emitter lays a record out as its definition says and
+        moves no field, also where the order leaves a hole: a
+        <code class="code">bool</code> between two <code class="code">int</code>s takes
+        eight bytes, because the <code class="code">int</code> behind it is
+        aligned to eight. The order is an agreement with whoever
+        else reads the record.
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>panic.c</code>
+        fills the record of a refused resource,
+        <code class="classname">ResourceExhaustedFault</code>, through a
+        struct of C with the same two fields. An emitter that
+        sorted fields by their size would give one record two
+        layouts, and nothing would report it.</p>
+<p class="para"><span id="dev-emitter-must-field-order-indexterm-2" class="indexterm"></span>So a record that exists in large numbers is packed in the
+        source: the fields of eight bytes first, the single bytes
+        last. <code class="filename">tools/<wbr>layout-<wbr>report.py</code> reads
+        the text <code class="option"><span class="nb">-S</span></code> writes and lists the records
+        whose fields would take less room sorted by their
+        alignment. For a program with a record
+        <code class="classname made">Row</code> of a
+        <code class="code">bool</code>, an <code class="code">int</code>, a
+        <code class="code">bool</code> and an <code class="code">int</code>:</p>
+<pre class="programlisting">
+<code class="language-sh">scalyc -S -o holes.ll holes.scaly
+python3 tools/layout-report.py holes.ll</code></pre>
+<pre class="screen">
+save   now    packed flds  record
+8      32     24     4     %_Z3Row
+
+records with a hole: 1 of 4; bytes saved per instance, summed: 8</pre>
+<p class="para">What is saved is saved per instance: a hole in a
+        record there is one of is not worth a change. No test
+        holds the order as such;
+        <code class="filename">tests/<wbr>fiber/<wbr>resource_<wbr>caught<wbr>.scaly</code>
+        reads what the C file filled.</p>
+</section>
 <section id="dev-emitter-must-main" class="section">
-<h3 class="title"><span class="label">10.10.12. </span>A main Without a Result Answers 0</h3>
+<h3 class="title"><span class="label">10.10.13. </span>A main Without a Result Answers 0</h3>
 <p class="para">The program's own <code class="code">main</code>, written as a
         routine without a result, is declared to LLVM as
         returning <code class="code">i32</code>
@@ -1831,7 +1910,7 @@ $ grep -E '^!(0|1) ' hello-gwin.ll
         which asks for the status 0.</p>
 </section>
 <section id="dev-emitter-must-no-tests" class="section">
-<h3 class="title"><span class="label">10.10.13. </span>--no-tests Leaves Out Only a Function That Takes Nothing</h3>
+<h3 class="title"><span class="label">10.10.14. </span>--no-tests Leaves Out Only a Function That Takes Nothing</h3>
 <p class="para">With <code class="property">skip_tests</code>,
         <code class="function">Emitter<wbr>.is_<wbr>test_<wbr>function</code> leaves out a
         function named <code class="code">test</code> or beginning with
@@ -1847,7 +1926,7 @@ $ grep -E '^!(0|1) ' hello-gwin.ll
         with the option.</p>
 </section>
 <section id="dev-emitter-must-operands" class="section">
-<h3 class="title"><span class="label">10.10.14. </span>An Operation Asks Its Operands What They Are</h3>
+<h3 class="title"><span class="label">10.10.15. </span>An Operation Asks Its Operands What They Are</h3>
 <p class="para">Whether an operation is on integers or on
         floating-point numbers, how wide it is and whether it is
         signed is read from the operands: their LLVM types and the
@@ -1873,7 +1952,7 @@ $ grep -E '^!(0|1) ' hello-gwin.ll
         <code class="filename">tests/<wbr>regress/<wbr>cast_<wbr>unsigned_<wbr>float<wbr>.scaly</code>.</p>
 </section>
 <section id="dev-emitter-must-dominate" class="section">
-<h3 class="title"><span class="label">10.10.15. </span>A Value That Leaves an Arm Dominates the Place Where the Arms Meet</h3>
+<h3 class="title"><span class="label">10.10.16. </span>A Value That Leaves an Arm Dominates the Place Where the Arms Meet</h3>
 <p class="para">The value of an <code class="code">if</code>, a
         <code class="code">match</code>, a <code class="code">choose</code> or a
         <code class="code">try</code> is taken into the merge only from a
@@ -1903,7 +1982,7 @@ $ grep -E '^!(0|1) ' hello-gwin.ll
         <code class="filename">tests/<wbr>regress/<wbr>value_<wbr>arms_<wbr>settle<wbr>.scaly</code>.</p>
 </section>
 <section id="dev-emitter-must-release" class="section">
-<h3 class="title"><span class="label">10.10.16. </span>The Frame Is Released After the Result Is Read</h3>
+<h3 class="title"><span class="label">10.10.17. </span>The Frame Is Released After the Result Is Read</h3>
 <p class="para"><code class="function">emit_release_<wbr>before_<wbr>return</code> places
         the release of the routine's frame directly in front of
         the return instruction, behind everything that reads the
@@ -1921,7 +2000,7 @@ $ grep -E '^!(0|1) ' hello-gwin.ll
         which is run under <code class="envar">SCALY_<wbr>POISON</code>.</p>
 </section>
 <section id="dev-emitter-must-catch" class="section">
-<h3 class="title"><span class="label">10.10.17. </span>A Catch Point Is Installed Before What It Guards</h3>
+<h3 class="title"><span class="label">10.10.18. </span>A Catch Point Is Installed Before What It Guards</h3>
 <p class="para"><span id="dev-emitter-must-catch-indexterm-1" class="indexterm"></span><code class="function">emit_try_<wbr>panic_<wbr>catch</code> emits the
         push of the catch point and the <code class="code">setjmp</code> before
         the guarded operation is emitted, and the function called
@@ -1948,7 +2027,7 @@ $ grep -E '^!(0|1) ' hello-gwin.ll
         jump.</p>
 </section>
 <section id="dev-emitter-must-jit-stubs" class="section">
-<h3 class="title"><span class="label">10.10.18. </span>The JIT Gives a Body Only to What Nobody Defines</h3>
+<h3 class="title"><span class="label">10.10.19. </span>The JIT Gives a Body Only to What Nobody Defines</h3>
 <p class="para"><code class="function">emit_jit_<wbr>stubs</code> gives a body to a
         declared function whose name is a Scaly symbol only if
         <code class="function">dlsym</code> does not find it in the
@@ -1974,7 +2053,7 @@ $ grep -E '^!(0|1) ' hello-gwin.ll
         the stub's line and the status 25.</p>
 </section>
 <section id="dev-emitter-must-debug-slot" class="section">
-<h3 class="title"><span class="label">10.10.19. </span>A Variable of the Debug Information Stands at a Slot of Its Own, and Says Whether the Slot Holds an Address</h3>
+<h3 class="title"><span class="label">10.10.20. </span>A Variable of the Debug Information Stands at a Slot of Its Own, and Says Whether the Slot Holds an Address</h3>
 <p class="para"><code class="function">debug_<wbr>declare_<wbr>value</code> spills the
         value of a <code class="code">let</code>, a parameter or a loop
         variable into a slot made with
@@ -2002,7 +2081,7 @@ $ grep -E '^!(0|1) ' hello-gwin.ll
         read.</p>
 </section>
 <section id="dev-emitter-must-debug-names" class="section">
-<h3 class="title"><span class="label">10.10.20. </span>Every Instance of a Generic Has a Name of Its Own in the Debug Information</h3>
+<h3 class="title"><span class="label">10.10.21. </span>Every Instance of a Generic Has a Name of Its Own in the Debug Information</h3>
 <p class="para"><code class="function">di_display_name</code> names a type by
         its readable form with its arguments,
         <code class="code">Vector[int]</code>, and falls back to the type's
@@ -2031,7 +2110,7 @@ $ grep -E '^!(0|1) ' hello-gwin.ll
         (a record of the same name in two definitions).</p>
 </section>
 <section id="dev-emitter-must-debug-gated" class="section">
-<h3 class="title"><span class="label">10.10.21. </span>Without -g a Module Has No Debug Metadata, and -g Changes No Code</h3>
+<h3 class="title"><span class="label">10.10.22. </span>Without -g a Module Has No Debug Metadata, and -g Changes No Code</h3>
 <p class="para">Nothing of the debug information is built unless
         <code class="property">emit_debug_info</code> is set, and what
         is only read under <code class="option"><span class="nb">-g</span></code> stays apart from
@@ -2051,7 +2130,7 @@ $ grep -E '^!(0|1) ' hello-gwin.ll
         none of four marks of debug information.</p>
 </section>
 <section id="dev-emitter-must-cpp" class="section">
-<h3 class="title"><span class="label">10.10.22. </span>The C++ Says What the IR Says</h3>
+<h3 class="title"><span class="label">10.10.23. </span>The C++ Says What the IR Says</h3>
 <p class="para">A change to how the LLVM emitter evaluates, widens,
         lays out or passes something is a change to
         <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>CppEmitter<wbr>.scaly</code>

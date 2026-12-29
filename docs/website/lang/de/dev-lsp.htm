@@ -59,6 +59,7 @@
 <li class="section"><a href="dev-lsp.htm#dev-lsp-must-messages"><span class="label">14.8.14. </span>Eine Schnellkorrektur wird von der Meldung des Planners abgelesen</a></li>
 <li class="section"><a href="dev-lsp.htm#dev-lsp-must-version"><span class="label">14.8.15. </span>Der Server nennt die Version, nach der das Verzeichnis seines Pakets heißt</a></li>
 <li class="section"><a href="dev-lsp.htm#dev-lsp-must-stdout"><span class="label">14.8.16. </span>In der Standardausgabe stehen Frames und sonst nichts</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-restart"><span class="label">14.8.17. </span>Ein laufender Server bleibt das Programm, als das er gestartet wurde</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-lsp.htm#dev-lsp-tests"><span class="label">14.9. </span>Die Suite <code class="filename">tests<span class="nb">/l</span>sp/</code></a></li>
@@ -1246,6 +1247,30 @@ scalyls: request 'd' exceeded its 1 ms budget - answering empty, respawning work
         <code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>server<wbr>.scaly</code> und
         <code class="filename">packages/<wbr>scalyls/<wbr>0.2.1/<wbr>scalyls/<wbr>symbols<wbr>.scaly</code>
         sagen, was bei den kürzeren Formen schiefgeht.</p>
+</section>
+<section id="dev-lsp-must-restart" class="section">
+<h3 class="title"><span class="label">14.8.17. </span>Ein laufender Server bleibt das Programm, als das er gestartet wurde</h3>
+<p class="para"><span id="dev-lsp-must-restart-indexterm-1" class="indexterm"></span>Ein Editor startet den Server einmal und behält ihn, tagelang, wenn
+        niemand den Editor schließt. Ein Build legt ein neues
+        <code class="filename made">scalyls</code> an die Stelle des alten, und
+        der laufende Prozess führt weiter das alte aus. Wer den Compiler oder
+        den Server gebaut hat, startet den Server deshalb neu, bevor er sich
+        eine Antwort ansieht, in Visual Studio Code mit dem Befehl
+        <span class="guimenuitem">Scaly: Restart Language Server</span>
+        (Sprachserver neu starten).</p>
+<p class="para">Sonst sind die Antworten die des alten Compilers, und sie sehen
+        aus wie jede andere: eine Diagnose, die es nach den Quellen nicht mehr
+        gibt, eine Definition, gefunden nach der Regel, die gerade geändert
+        wurde. Unter macOS ist auch eine Mischung möglich, denn der Worker wird
+        unter dem Pfad gestartet, an dem das Programm des Servers liegt
+        (<code class="function">scaly_<wbr>proc_<wbr>spawn_self</code>): Einer, der nach dem
+        Build gestartet wird, ist das neue Programm unter dem alten Server.
+        Unter Linux nennt das System für ein Programm, dessen Datei ersetzt
+        wurde, keinen gültigen Pfad mehr, und kein neuer Worker startet. An der Version, die der Server nennt, ist das nicht zu
+        erkennen; sie ist die des Pakets
+        (<a class="xref" href="dev-lsp.htm#dev-lsp-must-version">Abschnitt 14.8.15</a>) und bleibt von einem Build
+        zum nächsten gleich. Kein Test sichert das. Hängt eine Entscheidung an
+        einer Antwort des Servers, so wird sie an der Quelle geprüft.</p>
 </section>
 </section>
 <section id="dev-lsp-tests" class="section">

@@ -57,10 +57,12 @@
 <li class="section"><a href="dev-building.htm#dev-building-lm-last"><span class="label">2.12.8. </span>Die Mathematikbibliothek steht beim Linken zuletzt</a></li>
 <li class="section"><a href="dev-building.htm#dev-building-from-root"><span class="label">2.12.9. </span>Ein Compiler des Quellbaums läuft in der Wurzel des Quellbaums, und <code class="envar">SCALY_HOME</code> wird nicht exportiert</a></li>
 <li class="section"><a href="dev-building.htm#dev-building-engine-named"><span class="label">2.12.10. </span>Nur die Satzmaschine, von der die Dateien im Repository stammen, erzeugt sie</a></li>
-<li class="section"><a href="dev-building.htm#dev-building-no-objects-in-tree"><span class="label">2.12.11. </span>Im Quellbaum liegt keine fertige native Objektdatei</a></li>
-<li class="section"><a href="dev-building.htm#dev-building-stack"><span class="label">2.12.12. </span>Der Compiler wird mit einem Stack von 64 MB kompiliert</a></li>
-<li class="section"><a href="dev-building.htm#dev-building-windows-lto"><span class="label">2.12.13. </span>Unter Windows wird der Seed als ein Modul gelinkt und beim Linken optimiert</a></li>
-<li class="section"><a href="dev-building.htm#dev-building-windows-names"><span class="label">2.12.14. </span>Ein Skript hängt an <code class="envar">LIB</code> und <code class="envar">INCLUDE</code> an und übergibt einem nativen Programm kein Argument, das mit einem Schrägstrich beginnt</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-build-twice"><span class="label">2.12.11. </span>Scheitert nach einer Änderung der Sprache der Build der Satzmaschine, so wird noch einmal gebaut</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-no-objects-in-tree"><span class="label">2.12.12. </span>Im Quellbaum liegt keine fertige native Objektdatei</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-stack"><span class="label">2.12.13. </span>Der Compiler wird mit einem Stack von 64 MB kompiliert</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-windows-lto"><span class="label">2.12.14. </span>Unter Windows wird der Seed als ein Modul gelinkt und beim Linken optimiert</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-windows-names"><span class="label">2.12.15. </span>Ein Skript hängt an <code class="envar">LIB</code> und <code class="envar">INCLUDE</code> an und übergibt einem nativen Programm kein Argument, das mit einem Schrägstrich beginnt</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-windows-exe"><span class="label">2.12.16. </span>In Git Bash heißt ein Skript neben einem Programm nicht wie das Programm ohne <code class="literal">.exe</code></a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-building.htm#dev-building-tests"><span class="label">2.13. </span>Was den Build sichert</a></li>
@@ -492,7 +494,7 @@ mkp: skipping codegen — no DSSSL engine (the committed generated files stay va
       <code class="literal">libLLVM</code> gelinkt. Keine Stufe wird optimiert; der
       Compiler einer Stufe ist langsamer als
       <code class="filename made">scalyc/<wbr>build/<wbr>scalyc</code> und braucht
-      mehr Stack (<a class="xref" href="dev-building.htm#dev-building-stack">Abschnitt 2.12.12</a>).</p>
+      mehr Stack (<a class="xref" href="dev-building.htm#dev-building-stack">Abschnitt 2.12.13</a>).</p>
 <p class="para"><b class="command">tools/<wbr>bootstrap.s<span class="nb">h --s</span>tage1</b> endet, wenn
       Stufe 1 und ihr Laufzeitarchiv vorhanden sind. Es entfernt Stufe 2,
       damit keine Suite einen Compiler nimmt, der älter ist als die
@@ -681,7 +683,7 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
       <code class="methodname">tool.native_<wbr>objects</code> linkt eine
       Objektdatei, die es in jenem Verzeichnis findet, so wie sie ist,
       statt die Quelldatei zu kompilieren
-      (<a class="xref" href="dev-building.htm#dev-building-no-objects-in-tree">Abschnitt 2.12.11</a>).</p>
+      (<a class="xref" href="dev-building.htm#dev-building-no-objects-in-tree">Abschnitt 2.12.12</a>).</p>
 </section>
 <section id="dev-building-install" class="section">
 <h2 class="title"><span class="label">2.9. </span>Eine Arbeitskopie im <code class="envar">PATH</code>: <code class="filename">tools/<wbr>install.sh</code></h2>
@@ -792,7 +794,7 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
             sich ausgibt; die Verzeichnisse der Bibliotheken und Header
             des neuesten Toolsets und SDK, angehängt an
             <code class="envar">LIB</code> und <code class="envar">INCLUDE</code>
-            (<a class="xref" href="dev-building.htm#dev-building-windows-names">Abschnitt 2.12.14</a>); das
+            (<a class="xref" href="dev-building.htm#dev-building-windows-names">Abschnitt 2.12.15</a>); das
             Verzeichnis <code class="filename">tools<span class="nb">/w</span>in/</code> am Ende des
             <code class="envar">PATH</code>; ein Python, das startet. Es setzt
             <code class="envar">SCALY_COFF</code> auf 1 und <code class="envar">SCALY_EXE</code>
@@ -824,7 +826,7 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
             <b class="command">clan<span class="nb">g -f</span>lto=full</b> zu einer Objektdatei aus
             Bitcode kompiliert, und der Linker verbindet sie, optimiert
             und erzeugt den Code
-            (<a class="xref" href="dev-building.htm#dev-building-windows-lto">Abschnitt 2.12.13</a>).</p>
+            (<a class="xref" href="dev-building.htm#dev-building-windows-lto">Abschnitt 2.12.14</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -836,7 +838,7 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
             (<code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>win32/<wbr>utf8.res</code>),
             die Option, durch die zweimaliges Linken derselben Eingabe
             dieselben Bytes ergibt, und ein Stack von 64 MB für das
-            Programm (<a class="xref" href="dev-building.htm#dev-building-stack">Abschnitt 2.12.12</a>). Mit
+            Programm (<a class="xref" href="dev-building.htm#dev-building-stack">Abschnitt 2.12.13</a>). Mit
             <code class="option"><span class="nb">--r</span>untime</code> fügt es das Laufzeitarchiv hinzu;
             mit <code class="option"><span class="nb">--l</span>lvm</code> die Bibliothek der C-API, deren
             DLL es neben das Programm kopiert, damit die DLL geladen
@@ -936,7 +938,7 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
         wird.</p>
 <p class="para">Dasselbe gilt unter Windows für die Dateien des Seeds, wo es
         den Compiler seinen eigenen Eintrittspunkt kostet
-        (<a class="xref" href="dev-building.htm#dev-building-windows-lto">Abschnitt 2.12.13</a>).</p>
+        (<a class="xref" href="dev-building.htm#dev-building-windows-lto">Abschnitt 2.12.14</a>).</p>
 </section>
 <section id="dev-building-archive-flags" class="section">
 <h3 class="title"><span class="label">2.12.3. </span>Das Laufzeitarchiv wird mit <code class="option"><span class="nb">--n</span>o<span class="nb">-p</span>relude</code> und <code class="option"><span class="nb">--n</span>o<span class="nb">-t</span>ests</code> kompiliert</h3>
@@ -1116,8 +1118,31 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
         Satzmaschine jede Datei im Repository Byte für Byte wiedergibt
         (<a class="xref" href="dev-overview.htm#dev-overview-generated-edit">Abschnitt 1.6.1</a>).</p>
 </section>
+<section id="dev-building-build-twice" class="section">
+<h3 class="title"><span class="label">2.12.11. </span>Scheitert nach einer Änderung der Sprache der Build der Satzmaschine, so wird noch einmal gebaut</h3>
+<p class="para"><span id="dev-building-build-twice-indexterm-1" class="indexterm"></span><span id="dev-building-build-twice-indexterm-2" class="indexterm"></span><code class="filename">build.sh</code> führt <code class="filename">mkp</code>
+        aus, bevor es den Compiler baut, und <code class="filename">mkp</code>
+        baut die Satzmaschine mit dem Compiler, der unter
+        <code class="filename made">scalyc/<wbr>build/<wbr>scalyc</code> liegt: mit
+        dem, den der vorige Build hinterlassen hat. Benutzt der
+        Quellbaum seither etwas Neues in der Sprache, zum Beispiel nach
+        einem Merge, so trifft dieser alte Compiler auf das neue
+        Standardpaket und meldet Fehler darin. Das Skript meldet
+        <code class="literal">mkp: engine build FAILED</code> (Build der
+        Satzmaschine gescheitert), zeigt das Ende von
+        <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/m</span>kp-<wbr>dazzle-<wbr>build.log</code> und
+        macht mit dem weiter, was es hat
+        (<a class="xref" href="dev-building.htm#dev-building-mkp">Abschnitt 2.5</a>); danach wird der neue
+        Compiler aus dem Seed gebaut.</p>
+<p class="para">Das ist kein Fehler der Satzmaschine oder des Quellbaums, und
+        verloren ist nichts, denn die erzeugten Dateien im Repository
+        sind gültig. Ein zweites <b class="command">.<span class="nb">/b</span>uild.sh</b> findet den
+        neuen Compiler an seinem Platz und baut die Satzmaschine. Erst
+        ein Build, der wieder scheitert, ist ein Fehler. Kein Test
+        sichert das.</p>
+</section>
 <section id="dev-building-no-objects-in-tree" class="section">
-<h3 class="title"><span class="label">2.12.11. </span>Im Quellbaum liegt keine fertige native Objektdatei</h3>
+<h3 class="title"><span class="label">2.12.12. </span>Im Quellbaum liegt keine fertige native Objektdatei</h3>
 <p class="para"><span id="dev-building-no-objects-in-tree-indexterm-1" class="indexterm"></span>Die Verzeichnisse
         <code class="filename made">_native/</code> gibt es nur in dem, was
         ausgeliefert wird. Das Werkzeug linkt eine Objektdatei, die es
@@ -1134,7 +1159,7 @@ rm -f /tmp/libscaly.a; ar rcs /tmp/libscaly.a /tmp/libscaly.o /tmp/fcontext.o /t
         native Objektdatei, die kompiliert wurde.</p>
 </section>
 <section id="dev-building-stack" class="section">
-<h3 class="title"><span class="label">2.12.12. </span>Der Compiler wird mit einem Stack von 64 MB kompiliert</h3>
+<h3 class="title"><span class="label">2.12.13. </span>Der Compiler wird mit einem Stack von 64 MB kompiliert</h3>
 <p class="para"><span id="dev-building-stack-indexterm-1" class="indexterm"></span><span id="dev-building-stack-indexterm-2" class="indexterm"></span>Der Planner ruft sich für jede Ebene, in die ein Konstrukt
         verschachtelt ist, einmal selbst auf, und in einer langen
         Kette von <code class="literal">else if</code> ist jeder Zweig eine Ebene.
@@ -1185,7 +1210,7 @@ scalyc: nesting too deep in tests/regress/xfail_nesting_too_deep.scaly at byte o
         dort mit diesem Skript gelinkt.</p>
 </section>
 <section id="dev-building-windows-lto" class="section">
-<h3 class="title"><span class="label">2.12.13. </span>Unter Windows wird der Seed als ein Modul gelinkt und beim Linken optimiert</h3>
+<h3 class="title"><span class="label">2.12.14. </span>Unter Windows wird der Seed als ein Modul gelinkt und beim Linken optimiert</h3>
 <p class="para"><span id="dev-building-windows-lto-indexterm-1" class="indexterm"></span>Für Windows werden die Dateien des Seeds nicht einzeln zu
         Objektdateien kompiliert und dann gelinkt. Den Grund nennen die
         Skripte: Ein einziger Text des Seeds dient allen Zielplattformen,
@@ -1209,7 +1234,7 @@ scalyc: nesting too deep in tests/regress/xfail_nesting_too_deep.scaly at byte o
         Linker verlangt.</p>
 </section>
 <section id="dev-building-windows-names" class="section">
-<h3 class="title"><span class="label">2.12.14. </span>Ein Skript hängt an <code class="envar">LIB</code> und <code class="envar">INCLUDE</code> an und übergibt einem nativen Programm kein Argument, das mit einem Schrägstrich beginnt</h3>
+<h3 class="title"><span class="label">2.12.15. </span>Ein Skript hängt an <code class="envar">LIB</code> und <code class="envar">INCLUDE</code> an und übergibt einem nativen Programm kein Argument, das mit einem Schrägstrich beginnt</h3>
 <p class="para"><span id="dev-building-windows-names-indexterm-1" class="indexterm"></span><span id="dev-building-windows-names-indexterm-2" class="indexterm"></span>Zwei Regeln für alle, die ein Skript schreiben, das in Git
         Bash läuft.</p>
 <p class="para">Die Variablen <code class="envar">LIB</code>, <code class="envar">INCLUDE</code>,
@@ -1234,6 +1259,23 @@ scalyc: nesting too deep in tests/regress/xfail_nesting_too_deep.scaly at byte o
         Bindestrich geschrieben (<code class="option"><span class="nb">-s</span>tack:</code>, nicht die Form
         mit dem Schrägstrich), wie
         <code class="filename">tools/<wbr>win-<wbr>link.sh</code> es durchweg tut.</p>
+</section>
+<section id="dev-building-windows-exe" class="section">
+<h3 class="title"><span class="label">2.12.16. </span>In Git Bash heißt ein Skript neben einem Programm nicht wie das Programm ohne <code class="literal">.exe</code></h3>
+<p class="para"><span id="dev-building-windows-exe-indexterm-1" class="indexterm"></span>Git Bash hält einen Pfad ohne Endung für die Datei dieses Namens
+        mit <code class="literal">.exe</code>, wenn es eine gibt, und zwar auch
+        beim Schreiben. Ein Skript, das
+        <code class="filename made">tool.exe</code> linkt und danach ein
+        kleines Shell-Skript nach <code class="filename made">tool</code>
+        schreibt, um das Programm zu starten, schreibt diesen Text in das
+        Programm, das es gerade gelinkt hat, und was übrig bleibt, ruft
+        sich selbst auf.</p>
+<p class="para">Die beiden bekommen deshalb verschiedene Namen. Das Skript, mit
+        dem dazzle sein Kommando für seine Suiten baut
+        (<code class="literal">tests/<wbr>dazzle/<wbr>build-<wbr>cli.sh</code> dort), linkt
+        <code class="filename made">dazzle-<wbr>native.exe</code> neben ein
+        Skript <code class="filename made">dazzle</code>. Hier sichert kein
+        Test die Regel.</p>
 </section>
 </section>
 <section id="dev-building-tests" class="section">

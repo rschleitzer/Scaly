@@ -152,6 +152,16 @@
       no unit of the corpus reaches costs nothing and stays where
       the reference has code the port has not: it is the record
       that the port knows about that code.</p>
+<p class="para">A stop also hides what lies behind it. When it is taken out,
+      some of the units that stopped there fail, and not always by the
+      fault of the change: they are compared for the first time, and a
+      difference somewhere else in the port can now be seen in them.
+      The new failures are therefore sorted by where their cause lies.
+      Those inside the change are mended with it; an older fault is
+      the next piece of work, or a stop of its own at its place, and
+      never a line in
+      <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>accepted.txt</code>
+      (<a class="xref" href="dev-testing.html#dev-testing-accepted">Section 3.16.4</a>).</p>
 <p class="para">A stop carries a note, the comment over it, that says why
       the code is not there: which function is missing, or why the
       branch cannot be reached yet. Such a note is an argument, and

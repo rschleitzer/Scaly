@@ -68,17 +68,18 @@
 <li class="section"><a href="dev-testing.htm#dev-testing-must-truth"><span class="label">4.16.5. </span>Ein Testprogramm trägt seine Wahrheit in sich</a></li>
 <li class="section"><a href="dev-testing.htm#dev-testing-must-status"><span class="label">4.16.6. </span>Der Status eines Testskripts ist sein Ergebnis</a></li>
 <li class="section"><a href="dev-testing.htm#dev-testing-must-captured"><span class="label">4.16.7. </span>Die Ausgabe eines Programms wird erst aufgefangen, dann gefiltert</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-own"><span class="label">4.16.8. </span>Jedes Testprogramm hat eigene Dateien</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-warm"><span class="label">4.16.9. </span>Ein Build läuft allein, bevor die Builds nebeneinander laufen</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-limit"><span class="label">4.16.10. </span>Ein Programm, das ewig warten kann, läuft unter einem Zeitlimit</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-alone"><span class="label">4.16.11. </span>Ein Ergebnis, das von gemessener Zeit abhängt, wird allein ermittelt</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-retry"><span class="label">4.16.12. </span>Was fehlschlägt, wird nicht noch einmal ausgeführt</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-pin"><span class="label">4.16.13. </span>Eine Anzahl, die an den Headern des Rechners gemessen wird, ist für jedes System festgelegt</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-poison"><span class="label">4.16.14. </span>Die Programme eines Pakets laufen im Poison-Modus</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-report"><span class="label">4.16.15. </span>Ein Bericht ist als Ganzes festgelegt, Entscheidung für Entscheidung, und durch das, was er nicht sagen darf</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-generated"><span class="label">4.16.16. </span>Ein literater Test wird in seinem Dokument geändert</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-phase1"><span class="label">4.16.17. </span>Solange Phase 1 läuft, führt nichts anderes einen Bootstrap aus</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-stack"><span class="label">4.16.18. </span>Ein großer Kompiliervorgang bekommt einen großen Stack</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-bytes"><span class="label">4.16.8. </span>Eine Prüfung von Bytes liest Zahlen, und vor ihr wird nichts gefiltert</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-own"><span class="label">4.16.9. </span>Jedes Testprogramm hat eigene Dateien</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-warm"><span class="label">4.16.10. </span>Ein Build läuft allein, bevor die Builds nebeneinander laufen</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-limit"><span class="label">4.16.11. </span>Ein Programm, das ewig warten kann, läuft unter einem Zeitlimit</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-alone"><span class="label">4.16.12. </span>Ein Ergebnis, das von gemessener Zeit abhängt, wird allein ermittelt</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-retry"><span class="label">4.16.13. </span>Was fehlschlägt, wird nicht noch einmal ausgeführt</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-pin"><span class="label">4.16.14. </span>Eine Anzahl, die an den Headern des Rechners gemessen wird, ist für jedes System festgelegt</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-poison"><span class="label">4.16.15. </span>Die Programme eines Pakets laufen im Poison-Modus</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-report"><span class="label">4.16.16. </span>Ein Bericht ist als Ganzes festgelegt, Entscheidung für Entscheidung, und durch das, was er nicht sagen darf</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-generated"><span class="label">4.16.17. </span>Ein literater Test wird in seinem Dokument geändert</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-phase1"><span class="label">4.16.18. </span>Solange Phase 1 läuft, führt nichts anderes einen Bootstrap aus</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-stack"><span class="label">4.16.19. </span>Ein großer Kompiliervorgang bekommt einen großen Stack</a></li>
 </ol>
 </li>
 </ol>
@@ -1062,7 +1063,7 @@ status 4</pre>
       <code class="filename">tests/<wbr>math/<wbr>run.sh</code> kompiliert sein Programm mit dem
       Compiler im Poison-Modus. Und die Suiten der Pakete führen jedes
       Programm, das sie gebaut haben, in diesem Modus aus
-      (<a class="xref" href="dev-testing.htm#dev-testing-must-poison">Abschnitt 4.16.14</a>).</p>
+      (<a class="xref" href="dev-testing.htm#dev-testing-must-poison">Abschnitt 4.16.15</a>).</p>
 </section>
 <section id="dev-testing-platform" class="section">
 <h2 class="title"><span class="label">4.11. </span><code class="filename">tests/<wbr>platform.sh</code></h2>
@@ -1188,7 +1189,7 @@ status 4</pre>
 </li>
 <li class="listitem"><p class="para">Die Suiten, deren Programme ein Protokoll sprechen – http, tls,
           h3, pg, redis –, führen jedes unter einem Zeitlimit aus
-          (<a class="xref" href="dev-testing.htm#dev-testing-must-limit">Abschnitt 4.16.10</a>).</p>
+          (<a class="xref" href="dev-testing.htm#dev-testing-must-limit">Abschnitt 4.16.11</a>).</p>
 </li>
 </ul>
 </div>
@@ -1362,7 +1363,7 @@ status 4</pre>
           wenn das in die Referenz gehört: ein <code class="tag">test</code> im Dokument
           seines Kapitels unter <code class="filename">tests/</code>; danach
           <code class="filename">mkp</code>
-          (<a class="xref" href="dev-testing.htm#dev-testing-must-generated">Abschnitt 4.16.16</a>).</p>
+          (<a class="xref" href="dev-testing.htm#dev-testing-must-generated">Abschnitt 4.16.17</a>).</p>
 </li>
 <li class="listitem"><p class="para">Etwas, was der Compiler oder das Laufzeitsystem falsch gemacht
           hat: ein Programm in <code class="filename">tests/<wbr>regress/</code>, das vor
@@ -1551,8 +1552,32 @@ status 4</pre>
         und ein Programm, das abgestürzt ist, nachdem es die richtige Zeile
         ausgegeben hat, gilt als bestanden.</p>
 </section>
+<section id="dev-testing-must-bytes" class="section">
+<h3 class="title"><span class="label">4.16.8. </span>Eine Prüfung von Bytes liest Zahlen, und vor ihr wird nichts gefiltert</h3>
+<p class="para"><span id="dev-testing-must-bytes-indexterm-1" class="indexterm"></span>Sieht sich ein Skript die Bytes einer Datei an, so lässt es sie als
+        hexadezimale Zahlen ausgeben und entfernt die Leerzeichen
+        dazwischen: <code class="literal">od <span class="nb">-A</span>n <span class="nb">-t</span>x1</code>, wie in
+        <code class="filename">tests/<wbr>target/<wbr>run.sh</code> und
+        <code class="filename">tools/<wbr>repro.sh</code>. Die Zeichen, die
+        <code class="literal">od <span class="nb">-c</span></code> ausgibt, taugen dafür nicht. Welche Bytes
+        ein Zeichen bilden, richtet sich nach der Locale: Die zwei Bytes
+        eines <code class="literal">ü</code> sind unter macOS in einer Locale mit
+        UTF-8 ein Buchstabe und in der Locale <code class="literal">C</code> zwei
+        oktale Zahlen. Dieselbe Datei ergibt dann zwei Texte, und die
+        Prüfung scheitert auf einem Rechner, auf dem nichts falsch
+        ist.</p>
+<p class="para">Zwei Dateien, die Byte für Byte gleich sein müssen, werden mit
+        <b class="command">cmp</b> verglichen, so wie sie sind. Ein Filter vor
+        einem Vergleich hat schon entschieden, dass es auf das, was er
+        entfernt, nicht ankommt. Bei den Wagenrückläufen in der Ausgabe
+        eines Programms ist das richtig
+        (<a class="xref" href="dev-testing.htm#dev-testing-must-captured">Abschnitt 4.16.7</a>); geht es um die Bytes
+        selbst, so verdeckt der Filter genau den Unterschied, den die
+        Prüfung finden soll. Kein Test sichert diese Regel; eine neue
+        Prüfung wird daraufhin durchgelesen.</p>
+</section>
 <section id="dev-testing-must-own" class="section">
-<h3 class="title"><span class="label">4.16.8. </span>Jedes Testprogramm hat eigene Dateien</h3>
+<h3 class="title"><span class="label">4.16.9. </span>Jedes Testprogramm hat eigene Dateien</h3>
 <p class="para"><span id="dev-testing-must-own-indexterm-1" class="indexterm"></span>Testprogramme
         laufen nebeneinander; deshalb dürfen zwei von ihnen nichts unter
         demselben Namen schreiben. Das gebaute Programm heißt nach seinem
@@ -1574,7 +1599,7 @@ status 4</pre>
         fehlgeschlagenen Test.</p>
 </section>
 <section id="dev-testing-must-warm" class="section">
-<h3 class="title"><span class="label">4.16.9. </span>Ein Build läuft allein, bevor die Builds nebeneinander laufen</h3>
+<h3 class="title"><span class="label">4.16.10. </span>Ein Build läuft allein, bevor die Builds nebeneinander laufen</h3>
 <p class="para">Das Werkzeug kompiliert das Laufzeitsystem bei seinem ersten
         Build in den Build-Cache. Startete ein Testskript seine Testprogramme
         mit einem leeren Cache parallel, so würde jedes von ihnen zugleich
@@ -1585,7 +1610,7 @@ status 4</pre>
         Programm weg.</p>
 </section>
 <section id="dev-testing-must-limit" class="section">
-<h3 class="title"><span class="label">4.16.10. </span>Ein Programm, das ewig warten kann, läuft unter einem Zeitlimit</h3>
+<h3 class="title"><span class="label">4.16.11. </span>Ein Programm, das ewig warten kann, läuft unter einem Zeitlimit</h3>
 <p class="para"><span id="dev-testing-must-limit-indexterm-1" class="indexterm"></span>Ein
         Test eines Protokolls, bei dem ein Frame verloren geht, schlägt nicht
         fehl; beide Seiten warten. Deshalb starten die Testskripte der
@@ -1603,7 +1628,7 @@ status 4</pre>
         liest sich wie ein Fehler der getesteten Sache.</p>
 </section>
 <section id="dev-testing-must-alone" class="section">
-<h3 class="title"><span class="label">4.16.11. </span>Ein Ergebnis, das von gemessener Zeit abhängt, wird allein ermittelt</h3>
+<h3 class="title"><span class="label">4.16.12. </span>Ein Ergebnis, das von gemessener Zeit abhängt, wird allein ermittelt</h3>
 <p class="para">Das Laufzeitsystem entscheidet nach gemessener Zeit, ob es sich
         lohnt, Arbeit an einen anderen Kern zu übergeben, und manche
         Testprogramme zählen diese Entscheidungen; die Programme der Suite
@@ -1619,7 +1644,7 @@ status 4</pre>
         schlägt in der Messlatte hin und wieder fehl.</p>
 </section>
 <section id="dev-testing-must-retry" class="section">
-<h3 class="title"><span class="label">4.16.12. </span>Was fehlschlägt, wird nicht noch einmal ausgeführt</h3>
+<h3 class="title"><span class="label">4.16.13. </span>Was fehlschlägt, wird nicht noch einmal ausgeführt</h3>
 <p class="para"><span id="dev-testing-must-retry-indexterm-1" class="indexterm"></span>Kein
         Testskript führt ein fehlgeschlagenes Testprogramm ein zweites Mal
         aus, und keines führt eine Liste von Fehlschlägen, die zu übergehen
@@ -1633,7 +1658,7 @@ status 4</pre>
         jedes mit seinem Grund, und sie werden als übersprungen gezählt.</p>
 </section>
 <section id="dev-testing-must-pin" class="section">
-<h3 class="title"><span class="label">4.16.13. </span>Eine Anzahl, die an den Headern des Rechners gemessen wird, ist für jedes System festgelegt</h3>
+<h3 class="title"><span class="label">4.16.14. </span>Eine Anzahl, die an den Headern des Rechners gemessen wird, ist für jedes System festgelegt</h3>
 <p class="para"><span id="dev-testing-must-pin-indexterm-1" class="indexterm"></span>Die
         ABI-Kontrolle vergleicht die <code class="code">extern</code>-Deklarationen des
         Quellbaums mit den C-Headern des Rechners, auf dem sie läuft, und
@@ -1650,7 +1675,7 @@ status 4</pre>
         lesen gibt, wird der Vergleich der Breiten namentlich übersprungen.</p>
 </section>
 <section id="dev-testing-must-poison" class="section">
-<h3 class="title"><span class="label">4.16.14. </span>Die Programme eines Pakets laufen im Poison-Modus</h3>
+<h3 class="title"><span class="label">4.16.15. </span>Die Programme eines Pakets laufen im Poison-Modus</h3>
 <p class="para"><span id="dev-testing-must-poison-indexterm-1" class="indexterm"></span>Ein
         Programm, das eine Speicherseite liest, die es zurückgegeben hat,
         gibt fast jedes Mal die richtige Zeile aus. Ein bestandener Lauf ohne
@@ -1666,7 +1691,7 @@ status 4</pre>
         behält die Variable in der Zeile, die das Programm startet.</p>
 </section>
 <section id="dev-testing-must-report" class="section">
-<h3 class="title"><span class="label">4.16.15. </span>Ein Bericht ist als Ganzes festgelegt, Entscheidung für Entscheidung, und durch das, was er nicht sagen darf</h3>
+<h3 class="title"><span class="label">4.16.16. </span>Ein Bericht ist als Ganzes festgelegt, Entscheidung für Entscheidung, und durch das, was er nicht sagen darf</h3>
 <p class="para">Eine Kontrolle, die nur den ganzen Bericht vergleicht, meldet
         „weicht ab“ bei einem geänderten Wort ebenso wie bei einer geänderten
         Entscheidung, und eine Kontrolle, die nur positive Prüfungen hat, ist
@@ -1676,7 +1701,7 @@ status 4</pre>
         Änderung.</p>
 </section>
 <section id="dev-testing-must-generated" class="section">
-<h3 class="title"><span class="label">4.16.16. </span>Ein literater Test wird in seinem Dokument geändert</h3>
+<h3 class="title"><span class="label">4.16.17. </span>Ein literater Test wird in seinem Dokument geändert</h3>
 <p class="para"><span id="dev-testing-must-generated-indexterm-1" class="indexterm"></span>Die
         Programme von <code class="filename">tests/<wbr>selfhosted/</code> und die Dateien
         <code class="filename made">docs<span class="nb">/s</span>caly/<wbr>generated<span class="nb">-*</span>.xml</code> schreibt
@@ -1694,7 +1719,7 @@ status 4</pre>
         Datei von Hand entfernt ist.</p>
 </section>
 <section id="dev-testing-must-phase1" class="section">
-<h3 class="title"><span class="label">4.16.17. </span>Solange Phase 1 läuft, führt nichts anderes einen Bootstrap aus</h3>
+<h3 class="title"><span class="label">4.16.18. </span>Solange Phase 1 läuft, führt nichts anderes einen Bootstrap aus</h3>
 <p class="para"><span id="dev-testing-must-phase1-indexterm-1" class="indexterm"></span>Der
         Bootstrap, der Seed und der Build schreiben Dateien mit festen Namen
         unter <code class="filename made"><span class="nb">/t</span>mp</code>: die Stufen
@@ -1711,7 +1736,7 @@ status 4</pre>
         nichts erzwingt das.</p>
 </section>
 <section id="dev-testing-must-stack" class="section">
-<h3 class="title"><span class="label">4.16.18. </span>Ein großer Kompiliervorgang bekommt einen großen Stack</h3>
+<h3 class="title"><span class="label">4.16.19. </span>Ein großer Kompiliervorgang bekommt einen großen Stack</h3>
 <p class="para">Der Planner ruft sich für jede Verschachtelungsebene im Quelltext
         einmal selbst auf, und der Compiler, den der Bootstrap hinterlässt,
         ist ohne Optimierung gebaut; seine Stackframes sind also groß. Die

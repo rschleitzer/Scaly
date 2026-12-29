@@ -94,10 +94,12 @@
 <li class="section"><a href="dev-building.htm#dev-building-lm-last"><span class="label">2.12.8. </span>The Mathematics Library Stands Last on a Link</a></li>
 <li class="section"><a href="dev-building.htm#dev-building-from-root"><span class="label">2.12.9. </span>A Compiler of the Tree Runs at the Root of the Tree, and <code class="envar">SCALY_HOME</code> Is Not Exported</a></li>
 <li class="section"><a href="dev-building.htm#dev-building-engine-named"><span class="label">2.12.10. </span>Only the Engine the Committed Files Came from Generates</a></li>
-<li class="section"><a href="dev-building.htm#dev-building-no-objects-in-tree"><span class="label">2.12.11. </span>No Ready-Made Native Object Lies in the Source Tree</a></li>
-<li class="section"><a href="dev-building.htm#dev-building-stack"><span class="label">2.12.12. </span>The Compiler Is Compiled with a Stack of 64 MB</a></li>
-<li class="section"><a href="dev-building.htm#dev-building-windows-lto"><span class="label">2.12.13. </span>On Windows the Seed Is Linked as One Module, Optimised at the Link</a></li>
-<li class="section"><a href="dev-building.htm#dev-building-windows-names"><span class="label">2.12.14. </span>A Script Appends to <code class="envar">LIB</code> and <code class="envar">INCLUDE</code>, and Gives a Native Program No Argument That Begins with a Slash</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-build-twice"><span class="label">2.12.11. </span>After a Change of the Language, a Failed Engine Build Means: Build Again</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-no-objects-in-tree"><span class="label">2.12.12. </span>No Ready-Made Native Object Lies in the Source Tree</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-stack"><span class="label">2.12.13. </span>The Compiler Is Compiled with a Stack of 64 MB</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-windows-lto"><span class="label">2.12.14. </span>On Windows the Seed Is Linked as One Module, Optimised at the Link</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-windows-names"><span class="label">2.12.15. </span>A Script Appends to <code class="envar">LIB</code> and <code class="envar">INCLUDE</code>, and Gives a Native Program No Argument That Begins with a Slash</a></li>
+<li class="section"><a href="dev-building.htm#dev-building-windows-exe"><span class="label">2.12.16. </span>In Git Bash a Script Beside a Program Does Not Have the Program's Name Without <code class="literal">.exe</code></a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-building.htm#dev-building-tests"><span class="label">2.13. </span>What Holds the Build</a></li>
@@ -117,13 +119,14 @@
 <li class="section"><a href="dev-seed.htm#dev-seed-must-learns"><span class="label">3.8.3. </span>The Seed Learns a Feature before the Tree Uses It</a></li>
 <li class="section"><a href="dev-seed.htm#dev-seed-must-target"><span class="label">3.8.4. </span>The Seed Is Emitted for a Named Target, in the Target-Neutral Form</a></li>
 <li class="section"><a href="dev-seed.htm#dev-seed-must-arbiter"><span class="label">3.8.5. </span><code class="filename">tools/<wbr>seed.sh</code> Decides the Fixed Point, Not <code class="filename">tools/<wbr>cycle.sh</code></a></li>
-<li class="section"><a href="dev-seed.htm#dev-seed-must-stale"><span class="label">3.8.6. </span>A Stage That Was Not Built Is Not There to Be Tested</a></li>
-<li class="section"><a href="dev-seed.htm#dev-seed-must-archive"><span class="label">3.8.7. </span>Each Stage Links against a Runtime Archive Its Own Compiler Built</a></li>
-<li class="section"><a href="dev-seed.htm#dev-seed-must-native"><span class="label">3.8.8. </span>A Native Object the Programs Gain Is Added to Every Link of Them</a></li>
-<li class="section"><a href="dev-seed.htm#dev-seed-must-interfaces"><span class="label">3.8.9. </span>The Language Server's Files Are Emitted with the Packages' Interfaces in the Cache</a></li>
-<li class="section"><a href="dev-seed.htm#dev-seed-must-scratch"><span class="label">3.8.10. </span><code class="filename">tools/<wbr>seed.sh</code> Writes into a Scratch Directory, and the Manifest Names Seven Files</a></li>
-<li class="section"><a href="dev-seed.htm#dev-seed-must-generated"><span class="label">3.8.11. </span>Nothing under <code class="filename">seed/</code> and No C++ under <code class="filename">trust/</code> Is Written by Hand</a></li>
-<li class="section"><a href="dev-seed.htm#dev-seed-must-llvm"><span class="label">3.8.12. </span>The Major Version of libLLVM Is the Seed's</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-guard"><span class="label">3.8.6. </span>A New Guard in the Emitter Is Tried with <code class="filename">tools/<wbr>cycle.sh</code></a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-stale"><span class="label">3.8.7. </span>A Stage That Was Not Built Is Not There to Be Tested</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-archive"><span class="label">3.8.8. </span>Each Stage Links against a Runtime Archive Its Own Compiler Built</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-native"><span class="label">3.8.9. </span>A Native Object the Programs Gain Is Added to Every Link of Them</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-interfaces"><span class="label">3.8.10. </span>The Language Server's Files Are Emitted with the Packages' Interfaces in the Cache</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-scratch"><span class="label">3.8.11. </span><code class="filename">tools/<wbr>seed.sh</code> Writes into a Scratch Directory, and the Manifest Names Seven Files</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-generated"><span class="label">3.8.12. </span>Nothing under <code class="filename">seed/</code> and No C++ under <code class="filename">trust/</code> Is Written by Hand</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-llvm"><span class="label">3.8.13. </span>The Major Version of libLLVM Is the Seed's</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-seed.htm#dev-seed-tests"><span class="label">3.9. </span>What Holds It</a></li>
@@ -163,17 +166,18 @@
 <li class="section"><a href="dev-testing.htm#dev-testing-must-truth"><span class="label">4.16.5. </span>A Fixture Carries Its Own Truth</a></li>
 <li class="section"><a href="dev-testing.htm#dev-testing-must-status"><span class="label">4.16.6. </span>A Runner's Status Is Its Verdict</a></li>
 <li class="section"><a href="dev-testing.htm#dev-testing-must-captured"><span class="label">4.16.7. </span>A Program's Output Is Captured, Then Filtered</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-own"><span class="label">4.16.8. </span>Every Fixture Has Files of Its Own</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-warm"><span class="label">4.16.9. </span>One Build Runs Alone before the Builds Side by Side</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-limit"><span class="label">4.16.10. </span>A Program That May Wait Forever Runs under a Time Limit</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-alone"><span class="label">4.16.11. </span>A Verdict That Follows Measured Time Runs Alone</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-retry"><span class="label">4.16.12. </span>A Failure Is Not Run Again</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-pin"><span class="label">4.16.13. </span>A Count Measured against the Machine's Headers Is Pinned for Each System</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-poison"><span class="label">4.16.14. </span>A Package's Programs Run under Poison</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-report"><span class="label">4.16.15. </span>A Report Is Pinned Whole, Decision by Decision, and by What It Must Not Say</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-generated"><span class="label">4.16.16. </span>A Literate Test Is Changed in Its Document</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-phase1"><span class="label">4.16.17. </span>Nothing Else Bootstraps While Phase 1 Runs</a></li>
-<li class="section"><a href="dev-testing.htm#dev-testing-must-stack"><span class="label">4.16.18. </span>A Large Compile Gets a Large Stack</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-bytes"><span class="label">4.16.8. </span>A Check of Bytes Reads Numbers, and Nothing Is Filtered before It</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-own"><span class="label">4.16.9. </span>Every Fixture Has Files of Its Own</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-warm"><span class="label">4.16.10. </span>One Build Runs Alone before the Builds Side by Side</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-limit"><span class="label">4.16.11. </span>A Program That May Wait Forever Runs under a Time Limit</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-alone"><span class="label">4.16.12. </span>A Verdict That Follows Measured Time Runs Alone</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-retry"><span class="label">4.16.13. </span>A Failure Is Not Run Again</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-pin"><span class="label">4.16.14. </span>A Count Measured against the Machine's Headers Is Pinned for Each System</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-poison"><span class="label">4.16.15. </span>A Package's Programs Run under Poison</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-report"><span class="label">4.16.16. </span>A Report Is Pinned Whole, Decision by Decision, and by What It Must Not Say</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-generated"><span class="label">4.16.17. </span>A Literate Test Is Changed in Its Document</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-phase1"><span class="label">4.16.18. </span>Nothing Else Bootstraps While Phase 1 Runs</a></li>
+<li class="section"><a href="dev-testing.htm#dev-testing-must-stack"><span class="label">4.16.19. </span>A Large Compile Gets a Large Stack</a></li>
 </ol>
 </li>
 </ol>
@@ -279,17 +283,27 @@
 <li class="section"><a href="dev-planner.htm#dev-planner-must-refusal"><span class="label">7.11.5. </span>A Sequence the Driver Refuses Is Reported and Read by Nothing Else</a></li>
 <li class="section"><a href="dev-planner.htm#dev-planner-must-levels"><span class="label">7.11.6. </span>The Binding Strength of an Operator Is Written Once, in the Grammar</a></li>
 <li class="section"><a href="dev-planner.htm#dev-planner-must-operator"><span class="label">7.11.7. </span>An Operator a Record Does Not Declare Is Reported, Not Done on Its Address</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-method"><span class="label">7.11.8. </span>A Method of a Value Is Not Looked Up Among the Free Functions</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-arguments"><span class="label">7.11.9. </span>The Arguments Are Held Against the Routine Even Where Nothing Was to Choose</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-widening"><span class="label">7.11.10. </span>An Integer Argument Takes the Overload That Does Not Narrow It</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-explicit"><span class="label">7.11.11. </span>A Type Parameter Nothing Infers Is Bound From the Written List, and Never Left Unbound</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-instance"><span class="label">7.11.12. </span>An Instance a Match Names Is Planned</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-template"><span class="label">7.11.13. </span>A Template Judges What It Can and Leaves What Hangs on a Type Parameter</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-file"><span class="label">7.11.14. </span>A Diagnostic Carries the File Its Offset Counts In</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-symbol"><span class="label">7.11.15. </span>One Symbol Has One Declaration</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-members"><span class="label">7.11.16. </span>What Registration Judges It Judges Once, at the First Registration</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-lazy"><span class="label">7.11.17. </span>A Routine With a Lazy Parameter Is Never Planned on Its Own</a></li>
-<li class="section"><a href="dev-planner.htm#dev-planner-must-nesting"><span class="label">7.11.18. </span>Deep Nesting Ends in a Message, Not in a Crash</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-option"><span class="label">7.11.8. </span>An Optional Reference Is Known by Its Shape, Not by the Name <code class="code">ref</code></a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-through"><span class="label">7.11.9. </span>A Reference Is Read Where Its Value Is Wanted, and an Assignment Goes Through It</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-address"><span class="label">7.11.10. </span>The Type of <code class="code">&#38;x</code> Says What the Emitter Hands Back</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-reference"><span class="label">7.11.11. </span>What a Reference or a View Cannot Do Is Refused, Not Done on Its Address</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-target"><span class="label">7.11.12. </span>An Assignment That Would Reach No Memory Is Reported</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-method"><span class="label">7.11.13. </span>A Method of a Value Is Not Looked Up Among the Free Functions</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-arguments"><span class="label">7.11.14. </span>The Arguments Are Held Against the Routine Even Where Nothing Was to Choose</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-construction"><span class="label">7.11.15. </span>A Construction by Position Is Compared With the Fields, One by One</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-widening"><span class="label">7.11.16. </span>An Integer Argument Takes the Overload That Does Not Narrow It</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-explicit"><span class="label">7.11.17. </span>A Type Parameter Nothing Infers Is Bound From the Written List, and Never Left Unbound</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-instance"><span class="label">7.11.18. </span>An Instance a Match Names Is Planned</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-template"><span class="label">7.11.19. </span>A Template Judges What It Can and Leaves What Hangs on a Type Parameter</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-file"><span class="label">7.11.20. </span>A Diagnostic Carries the File Its Offset Counts In</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-symbol"><span class="label">7.11.21. </span>One Symbol Has One Declaration</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-identity"><span class="label">7.11.22. </span>A Planned Type Has Its Symbol From the Moment It Is Made</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-global"><span class="label">7.11.23. </span>A Global Is Registered Under Its Bare Name, and the Package Decides Which One Is Meant</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-order"><span class="label">7.11.24. </span>A Global Is Planned Where the Walk Meets It, and Not Before</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-constant"><span class="label">7.11.25. </span>What a Global Begins With Folds Exactly, or It Is Refused</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-members"><span class="label">7.11.26. </span>What Registration Judges It Judges Once, at the First Registration</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-lazy"><span class="label">7.11.27. </span>A Routine With a Lazy Parameter Is Never Planned on Its Own</a></li>
+<li class="section"><a href="dev-planner.htm#dev-planner-must-nesting"><span class="label">7.11.28. </span>Deep Nesting Ends in a Message, Not in a Crash</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-planner.htm#dev-planner-tests"><span class="label">7.12. </span>The Tests That Hold the Pass</a></li>
@@ -326,12 +340,19 @@
 <li class="section"><a href="dev-memory.htm#dev-memory-must-received"><span class="label">8.3.7. </span>A Received Region That Fails While It Is Built Goes Back Through Its Table</a></li>
 <li class="section"><a href="dev-memory.htm#dev-memory-must-poison-routes"><span class="label">8.3.8. </span>Every Way a Page Goes Back Overwrites It Under Poison</a></li>
 <li class="section"><a href="dev-memory.htm#dev-memory-must-poison-proof"><span class="label">8.3.9. </span>A Fault of Lifetime Is Proved, and Its Mending, Under Poison</a></li>
-<li class="section"><a href="dev-memory.htm#dev-memory-must-gaps"><span class="label">8.3.10. </span>What the Page Rules Cannot Read Keeps the Page</a></li>
-<li class="section"><a href="dev-memory.htm#dev-memory-must-cast"><span class="label">8.3.11. </span>A Cast Does Not Answer for the Value Under It</a></li>
-<li class="section"><a href="dev-memory.htm#dev-memory-must-implicit"><span class="label">8.3.12. </span>The Caller's Page Is Never a Parameter, and Main Has None</a></li>
-<li class="section"><a href="dev-memory.htm#dev-memory-must-resident"><span class="label">8.3.13. </span>A Type That Asks for the Page of Its Own Address Is Never Built on the Stack</a></li>
-<li class="section"><a href="dev-memory.htm#dev-memory-must-interface"><span class="label">8.3.14. </span>An Interface Says of Memory What the Sources Say</a></li>
-<li class="section"><a href="dev-memory.htm#dev-memory-must-escape-pairs"><span class="label">8.3.15. </span>A Rule of the Escape Check Has a Program It Refuses and One It Accepts</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-loop-slot"><span class="label">8.3.10. </span>A Named Page Is Not Dropped Because the Address Stays in the Routine</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-gaps"><span class="label">8.3.11. </span>What the Page Rules Cannot Read Keeps the Page</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-view-source"><span class="label">8.3.12. </span>What a Returned View Shows Is Built Where the View Goes</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-parts"><span class="label">8.3.13. </span>A Copy Takes the Header Along, Not the Parts</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-construct"><span class="label">8.3.14. </span>An Object That Outlives Its Routine Is Constructed on Its Page</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-cast"><span class="label">8.3.15. </span>A Cast Does Not Answer for the Value Under It</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-aliasing"><span class="label">8.3.16. </span>A Live Record Is Written Only as Its Own Type</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-implicit"><span class="label">8.3.17. </span>The Caller's Page Is Never a Parameter, and Main Has None</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-resident"><span class="label">8.3.18. </span>A Type That Asks for the Page of Its Own Address Is Never Built on the Stack</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-copying-add"><span class="label">8.3.19. </span>Whether <code class="literal">add</code> Keeps Its Argument Is a Question to the Element Type</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-extern-writes"><span class="label">8.3.20. </span>A New Binding of C Is a Procedure That Marks What It Writes</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-interface"><span class="label">8.3.21. </span>An Interface Says of Memory What the Sources Say</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-escape-pairs"><span class="label">8.3.22. </span>A Rule of the Escape Check Has a Program It Refuses and One It Accepts</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-memory.htm#dev-memory-tests"><span class="label">8.4. </span>The Tests</a></li>
@@ -371,19 +392,22 @@
 <li class="section"><a href="dev-scaling.htm#dev-scaling-must-ncpu"><span class="label">9.11.10. </span><code class="methodname">TaskPool.ncpu</code> Answers 1 on a Worker</a></li>
 <li class="section"><a href="dev-scaling.htm#dev-scaling-must-mangled"><span class="label">9.11.11. </span>A Routine the Emitter Names by Its Mangled Name Keeps Its Signature</a></li>
 <li class="section"><a href="dev-scaling.htm#dev-scaling-must-tls-internal"><span class="label">9.11.12. </span>The Globals of a Site That Belong to a Thread Have Internal Linkage, Never Private</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-wake"><span class="label">9.11.13. </span>A Worker Woken by a Byte Finds an Item, and a Group Is Not Closed Under a Finisher</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-twice"><span class="label">9.11.14. </span>What Is Offered to the Card or to Helpers May Run Twice</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-last-verdict"><span class="label">9.11.15. </span>What the Classifier Found for a Loop Is Taken Before Another Loop Is Classified</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-reason-cache"><span class="label">9.11.16. </span>The Reason of a Blocked Loop May Depend on the Build Cache</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-pays-twice"><span class="label">9.11.17. </span>Whether the Card Pays Is Said Twice</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-exact"><span class="label">9.11.18. </span>A Kernel Says Exactly What the Processor Computes, or It Is Not Written</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-host-links"><span class="label">9.11.19. </span>The Card's Host Names No Framework When It Is Linked</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-in-compiler"><span class="label">9.11.20. </span>Code That Runs Inside the Compiler Keeps Its Loops on the Processor and at Home</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-preamble"><span class="label">9.11.21. </span>The First Three Words of a Connection Never Change</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-helper-main"><span class="label">9.11.22. </span><code class="function">scaly_<wbr>helper_main</code> Takes No Parameter, and Is Named in the Program's Own Code</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-keep-sets"><span class="label">9.11.23. </span>The Coordinator and a Helper Keep the Same Buffers Without Asking</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-first-object"><span class="label">9.11.24. </span>A Message Is the First Object on Its Page</a></li>
-<li class="section"><a href="dev-scaling.htm#dev-scaling-must-alone"><span class="label">9.11.25. </span>A Check That Follows Measured Time Runs Alone</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-atomic"><span class="label">9.11.13. </span>A <code class="code">shared atomic</code> Cell Is Written by the Atomic Operations Alone</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-wake"><span class="label">9.11.14. </span>A Worker Woken by a Byte Finds an Item, and a Group Is Not Closed Under a Finisher</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-guard"><span class="label">9.11.15. </span>The Guard Page of a Fiber's Stack Stays Where It Is</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-twice"><span class="label">9.11.16. </span>What Is Offered to the Card or to Helpers May Run Twice</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-last-verdict"><span class="label">9.11.17. </span>What the Classifier Found for a Loop Is Taken Before Another Loop Is Classified</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-reason-cache"><span class="label">9.11.18. </span>The Reason of a Blocked Loop May Depend on the Build Cache</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-pays-twice"><span class="label">9.11.19. </span>Whether the Card Pays Is Said Twice</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-exact"><span class="label">9.11.20. </span>A Kernel Says Exactly What the Processor Computes, or It Is Not Written</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-host-links"><span class="label">9.11.21. </span>The Card's Host Names No Framework When It Is Linked</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-in-compiler"><span class="label">9.11.22. </span>Code That Runs Inside the Compiler Keeps Its Loops on the Processor and at Home</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-preamble"><span class="label">9.11.23. </span>The First Three Words of a Connection Never Change</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-helper-main"><span class="label">9.11.24. </span><code class="function">scaly_<wbr>helper_main</code> Takes No Parameter, and Is Named in the Program's Own Code</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-keep-sets"><span class="label">9.11.25. </span>The Coordinator and a Helper Keep the Same Buffers Without Asking</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-first-object"><span class="label">9.11.26. </span>A Message Is the First Object on Its Page</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-late-frame"><span class="label">9.11.27. </span>The Run Time Sends Into No Channel That Another Thread May Have Closed</a></li>
+<li class="section"><a href="dev-scaling.htm#dev-scaling-must-alone"><span class="label">9.11.28. </span>A Check That Follows Measured Time Runs Alone</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-scaling.htm#dev-scaling-tests"><span class="label">9.12. </span>The Suites</a></li>
@@ -406,6 +430,7 @@
 <li class="section"><a href="dev-emitter.htm#dev-emitter-optimisation"><span class="label">10.4.1. </span>Optimisation and the Processor</a></li>
 <li class="section"><a href="dev-emitter.htm#dev-emitter-output-parts"><span class="label">10.4.2. </span>A Large Package Object Is Generated in Parts</a></li>
 <li class="section"><a href="dev-emitter.htm#dev-emitter-link"><span class="label">10.4.3. </span>The Link</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-phases"><span class="label">10.4.4. </span>Where the Time of a Compilation Goes</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-emitter.htm#dev-emitter-jit"><span class="label">10.5. </span>Running Without Writing: the JIT</a><ol>
@@ -440,17 +465,18 @@
 <li class="section"><a href="dev-emitter.htm#dev-emitter-must-templates"><span class="label">10.10.9. </span>The Routines of a Generic Template Get a Stub, Never a Body</a></li>
 <li class="section"><a href="dev-emitter.htm#dev-emitter-must-symbols"><span class="label">10.10.10. </span>A Symbol Written Out in the Emitter Freezes the Routine It Names</a></li>
 <li class="section"><a href="dev-emitter.htm#dev-emitter-must-layouts"><span class="label">10.10.11. </span>A Layout the Emitter Spells Out Is the Standard Library's</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-main"><span class="label">10.10.12. </span>A main Without a Result Answers 0</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-no-tests"><span class="label">10.10.13. </span>--no-tests Leaves Out Only a Function That Takes Nothing</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-operands"><span class="label">10.10.14. </span>An Operation Asks Its Operands What They Are</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-dominate"><span class="label">10.10.15. </span>A Value That Leaves an Arm Dominates the Place Where the Arms Meet</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-release"><span class="label">10.10.16. </span>The Frame Is Released After the Result Is Read</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-catch"><span class="label">10.10.17. </span>A Catch Point Is Installed Before What It Guards</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-jit-stubs"><span class="label">10.10.18. </span>The JIT Gives a Body Only to What Nobody Defines</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-slot"><span class="label">10.10.19. </span>A Variable of the Debug Information Stands at a Slot of Its Own, and Says Whether the Slot Holds an Address</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-names"><span class="label">10.10.20. </span>Every Instance of a Generic Has a Name of Its Own in the Debug Information</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-gated"><span class="label">10.10.21. </span>Without -g a Module Has No Debug Metadata, and -g Changes No Code</a></li>
-<li class="section"><a href="dev-emitter.htm#dev-emitter-must-cpp"><span class="label">10.10.22. </span>The C++ Says What the IR Says</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-field-order"><span class="label">10.10.12. </span>The Fields of a Record Stay in the Order They Are Declared</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-main"><span class="label">10.10.13. </span>A main Without a Result Answers 0</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-no-tests"><span class="label">10.10.14. </span>--no-tests Leaves Out Only a Function That Takes Nothing</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-operands"><span class="label">10.10.15. </span>An Operation Asks Its Operands What They Are</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-dominate"><span class="label">10.10.16. </span>A Value That Leaves an Arm Dominates the Place Where the Arms Meet</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-release"><span class="label">10.10.17. </span>The Frame Is Released After the Result Is Read</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-catch"><span class="label">10.10.18. </span>A Catch Point Is Installed Before What It Guards</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-jit-stubs"><span class="label">10.10.19. </span>The JIT Gives a Body Only to What Nobody Defines</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-slot"><span class="label">10.10.20. </span>A Variable of the Debug Information Stands at a Slot of Its Own, and Says Whether the Slot Holds an Address</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-names"><span class="label">10.10.21. </span>Every Instance of a Generic Has a Name of Its Own in the Debug Information</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-debug-gated"><span class="label">10.10.22. </span>Without -g a Module Has No Debug Metadata, and -g Changes No Code</a></li>
+<li class="section"><a href="dev-emitter.htm#dev-emitter-must-cpp"><span class="label">10.10.23. </span>The C++ Says What the IR Says</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-emitter.htm#dev-emitter-tests"><span class="label">10.11. </span>What Holds the Emitter</a></li>
@@ -495,7 +521,9 @@
 <li class="section"><a href="dev-cli.htm#dev-cli-test-names"><span class="label">11.7.12. </span>A function named like a test and taking nothing is left out of every package object of a build</a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-home-wins"><span class="label">11.7.13. </span>A program finds its installation beside itself, and a home that is set wins</a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-windows-line"><span class="label">11.7.14. </span>A flag of the link line is written twice, and a quoted line takes a pair of quotes on a Windows host</a></li>
-<li class="section"><a href="dev-cli.htm#dev-cli-plain-input"><span class="label">11.7.15. </span>Input that is no terminal is read as it comes, and writes no history</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-one-program"><span class="label">11.7.15. </span><code class="envar">SCALY_CC</code> names one program, a compiler of C, by a path without a blank</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-repl-keeps"><span class="label">11.7.16. </span>What an entry of the session bound stays valid when the entry has ended</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-plain-input"><span class="label">11.7.17. </span>Input that is no terminal is read as it comes, and writes no history</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-cli.htm#dev-cli-tests"><span class="label">11.8. </span>The Suite</a></li>
@@ -523,21 +551,28 @@
 </ol>
 </li>
 <li class="section"><a href="dev-runtime.htm#dev-runtime-must"><span class="label">12.5. </span>What Must Hold</a><ol>
-<li class="section"><a href="dev-runtime.htm#dev-runtime-must-order"><span class="label">12.5.1. </span>A Kind of Failure Has the Same Place in <code class="filename">runtime<wbr>.scaly</code> and in <code class="filename">panic.c</code></a></li>
-<li class="section"><a href="dev-runtime.htm#dev-runtime-must-mangled"><span class="label">12.5.2. </span>A Helper Whose Mangled Name the Emitter Writes Keeps Its Parameters</a></li>
-<li class="section"><a href="dev-runtime.htm#dev-runtime-must-count"><span class="label">12.5.3. </span>A Helper Counts, Then Jumps, Then Speaks, Then Exits</a></li>
-<li class="section"><a href="dev-runtime.htm#dev-runtime-must-scalars"><span class="label">12.5.4. </span>What a Failure Carries Is Two Numbers and a Static String</a></li>
-<li class="section"><a href="dev-runtime.htm#dev-runtime-must-frees"><span class="label">12.5.5. </span>A Jump Gives Back Root Pages and Nothing Else</a></li>
-<li class="section"><a href="dev-runtime.htm#dev-runtime-must-setjmp"><span class="label">12.5.6. </span>The <code class="code">setjmp</code> of a <code class="code">try</code> Stands in the Catcher's Frame, Before the Work, and Returns Twice</a></li>
-<li class="section"><a href="dev-runtime.htm#dev-runtime-must-jit"><span class="label">12.5.7. </span><code class="filename">panic.c</code> Is Linked Into the Compiler Itself</a></li>
-<li class="section"><a href="dev-runtime.htm#dev-runtime-must-long"><span class="label">12.5.8. </span>No <code class="code">long</code> Crosses Between Scaly and C</a></li>
-<li class="section"><a href="dev-runtime.htm#dev-runtime-must-system"><span class="label">12.5.9. </span>A Scaly File of the Package Names Nothing That Only One System Has</a></li>
-<li class="section"><a href="dev-runtime.htm#dev-runtime-must-status"><span class="label">12.5.10. </span>One Condition Has One Status, and a New One Takes a Status Nothing Else Has</a></li>
-<li class="section"><a href="dev-runtime.htm#dev-runtime-must-chain"><span class="label">12.5.11. </span>The Chain of Catch Points Goes With the Fiber at Every Crossing</a></li>
-<li class="section"><a href="dev-runtime.htm#dev-runtime-must-fired"><span class="label">12.5.12. </span>A Check Has a Fixture That Makes It Fail</a></li>
-<li class="section"><a href="dev-runtime.htm#dev-runtime-must-throwing"><span class="label">12.5.13. </span>A <code class="code">try</code> Over a Call That Throws Is No Catch Point</a></li>
-<li class="section"><a href="dev-runtime.htm#dev-runtime-must-unnamed"><span class="label">12.5.14. </span>A Kind No Arm Names Is Dropped Where There Is No <code class="code">else</code></a></li>
-<li class="section"><a href="dev-runtime.htm#dev-runtime-must-arm"><span class="label">12.5.15. </span>A Failure Inside an Arm Is Not Caught by Its Own <code class="code">try</code></a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-slice"><span class="label">12.5.1. </span>A Borrowed View Is a <code class="classname">Slice</code>, Never a <code class="classname">Vector</code></a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-empty-slice"><span class="label">12.5.2. </span>An Empty <code class="code">Slice[T]()</code> in a Local Costs the Routine a Page</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-instances"><span class="label">12.5.3. </span>A Member of a Container Has to Compile for Every Instance</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-order"><span class="label">12.5.4. </span>A Kind of Failure Has the Same Place in <code class="filename">runtime<wbr>.scaly</code> and in <code class="filename">panic.c</code></a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-mangled"><span class="label">12.5.5. </span>A Helper Whose Mangled Name the Emitter Writes Keeps Its Parameters</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-count"><span class="label">12.5.6. </span>A Helper Counts, Then Jumps, Then Speaks, Then Exits</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-scalars"><span class="label">12.5.7. </span>What a Failure Carries Is Two Numbers and a Static String</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-size"><span class="label">12.5.8. </span>A Size Is Printed with <code class="function">scaly_<wbr>eputu</code></a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-length"><span class="label">12.5.9. </span>The Loop That Reads a String's Length Stays Written Out in Each Reader</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-frees"><span class="label">12.5.10. </span>A Jump Gives Back Root Pages and Nothing Else</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-setjmp"><span class="label">12.5.11. </span>The <code class="code">setjmp</code> of a <code class="code">try</code> Stands in the Catcher's Frame, Before the Work, and Returns Twice</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-jit"><span class="label">12.5.12. </span><code class="filename">panic.c</code> Is Linked Into the Compiler Itself</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-long"><span class="label">12.5.13. </span>No <code class="code">long</code> Crosses Between Scaly and C</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-system"><span class="label">12.5.14. </span>A Scaly File of the Package Names Nothing That Only One System Has</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-twin"><span class="label">12.5.15. </span>A Windows Twin Owes the Behaviour, Not Only the Name</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-errno"><span class="label">12.5.16. </span><code class="function">scaly_<wbr>eio_<wbr>errno</code> Answers <code class="code">errno</code> on Every System</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-status"><span class="label">12.5.17. </span>One Condition Has One Status, and a New One Takes a Status Nothing Else Has</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-chain"><span class="label">12.5.18. </span>The Chain of Catch Points Goes With the Fiber at Every Crossing</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-fired"><span class="label">12.5.19. </span>A Check Has a Fixture That Makes It Fail</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-throwing"><span class="label">12.5.20. </span>A <code class="code">try</code> Over a Call That Throws Is No Catch Point</a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-unnamed"><span class="label">12.5.21. </span>A Kind No Arm Names Is Dropped Where There Is No <code class="code">else</code></a></li>
+<li class="section"><a href="dev-runtime.htm#dev-runtime-must-arm"><span class="label">12.5.22. </span>A Failure Inside an Arm Is Not Caught by Its Own <code class="code">try</code></a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-runtime.htm#dev-runtime-tests"><span class="label">12.6. </span>The Tests That Hold It</a></li>
@@ -611,6 +646,7 @@
 <li class="section"><a href="dev-lsp.htm#dev-lsp-must-messages"><span class="label">14.8.14. </span>A Quick Fix Is Read off the Planner's Message</a></li>
 <li class="section"><a href="dev-lsp.htm#dev-lsp-must-version"><span class="label">14.8.15. </span>The Server Says the Version of Its Package's Directory</a></li>
 <li class="section"><a href="dev-lsp.htm#dev-lsp-must-stdout"><span class="label">14.8.16. </span>The Standard Output Carries Frames and Nothing Else</a></li>
+<li class="section"><a href="dev-lsp.htm#dev-lsp-must-restart"><span class="label">14.8.17. </span>A Server That Runs Stays the Program It Was Started As</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-lsp.htm#dev-lsp-tests"><span class="label">14.9. </span>The Suite <code class="filename">tests<span class="nb">/l</span>sp/</code></a></li>
@@ -705,6 +741,7 @@
 <li class="section"><a href="dev-web.htm#dev-web-must-one-text"><span class="label">16.8.14. </span>The Tour Is the Book's Text, and Every Listing of It Runs</a></li>
 <li class="section"><a href="dev-web.htm#dev-web-must-step-keys"><span class="label">16.8.15. </span>A Step Is Known by Its Section's ID and Its Place in It</a></li>
 <li class="section"><a href="dev-web.htm#dev-web-must-two-lists"><span class="label">16.8.16. </span>A File the Page Needs Is Named Twice</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-fast-calls"><span class="label">16.8.17. </span>Under node's Own WASI, V8's Fast Calls Are Off</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-web.htm#dev-web-tests"><span class="label">16.9. </span>Which Tests Hold It</a></li>
@@ -820,18 +857,20 @@
 <li class="section"><a href="dev-change.htm#dev-change-ci"><span class="label">20.3.1. </span>A Push Proves Nothing</a></li>
 <li class="section"><a href="dev-change.htm#dev-change-systems"><span class="label">20.3.2. </span>A Change Owes the Bar Where It Can Go Wrong</a></li>
 <li class="section"><a href="dev-change.htm#dev-change-seed"><span class="label">20.3.3. </span>A Change to the Compiler Is Done When Its Seed Is Committed</a></li>
-<li class="section"><a href="dev-change.htm#dev-change-skipped"><span class="label">20.3.4. </span>A Suite That Skipped Is Not a Suite That Passed</a></li>
-<li class="section"><a href="dev-change.htm#dev-change-reads"><span class="label">20.3.5. </span>A Suite Reads the Tree and Writes Elsewhere</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-emission"><span class="label">20.3.4. </span>A Change to the Compiler Is Held Against What It Emitted Before, on More Programs Than the Seed</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-skipped"><span class="label">20.3.5. </span>A Suite That Skipped Is Not a Suite That Passed</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-reads"><span class="label">20.3.6. </span>A Suite Reads the Tree and Writes Elsewhere</a></li>
 </ol>
 </li>
-<li class="section"><a href="dev-change.htm#dev-change-public"><span class="label">20.4. </span>The Tree Is Public</a></li>
-<li class="section"><a href="dev-change.htm#dev-change-licences"><span class="label">20.5. </span>What May Come Into This Tree</a><ol>
-<li class="section"><a href="dev-change.htm#dev-change-licences-code"><span class="label">20.5.1. </span>No Code From a Repository Under Another Licence</a></li>
-<li class="section"><a href="dev-change.htm#dev-change-licences-third"><span class="label">20.5.2. </span>What Is Linked Into the Programs Is Named With Its Licence</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-pointers"><span class="label">20.4. </span>A <code class="code">pointer[T]</code> Stands at the Border to C and in a Buffer, All Else Is a Reference</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-public"><span class="label">20.5. </span>The Tree Is Public</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-licences"><span class="label">20.6. </span>What May Come Into This Tree</a><ol>
+<li class="section"><a href="dev-change.htm#dev-change-licences-code"><span class="label">20.6.1. </span>No Code From a Repository Under Another Licence</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-licences-third"><span class="label">20.6.2. </span>What Is Linked Into the Programs Is Named With Its Licence</a></li>
 </ol>
 </li>
-<li class="section"><a href="dev-change.htm#dev-change-records"><span class="label">20.6. </span>The Two Records at the Root</a></li>
-<li class="section"><a href="dev-change.htm#dev-change-commit"><span class="label">20.7. </span>What a Commit Says</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-records"><span class="label">20.7. </span>The Two Records at the Root</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-commit"><span class="label">20.8. </span>What a Commit Says</a></li>
 </ol>
 </li>
 </ol>

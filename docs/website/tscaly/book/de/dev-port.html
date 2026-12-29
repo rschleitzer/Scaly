@@ -588,7 +588,7 @@ result.add(signature)
 result.put(splice_index <span class="k">as</span> size_t, signature)</code></pre>
 <p class="para">Das Anhängen kommt zuerst, weil <code class="methodname">put</code>
         seinen Index prüft und eine Zuweisung hinter dem Ende das Programm
-        beendet (<a class="xref" href="dev-traps.html#dev-traps-put">Abschnitt 6.2.8</a>). Die Schleife zählt
+        beendet (<a class="xref" href="dev-traps.html#dev-traps-put">Abschnitt 6.2.9</a>). Die Schleife zählt
         abwärts, weil sie aufwärts ein einziges Element über den ganzen
         hinteren Teil kopieren würde. Wo die Referenz ihre Liste der
         Diagnosen kürzt, <code class="code">s = s[:n]</code>, führt die Portierung
@@ -598,6 +598,23 @@ result.put(splice_index <span class="k">as</span> size_t, signature)</code></pre
         <code class="classname">DiagnosticList</code>, deren
         <code class="methodname">truncate</code> eine einzige Zuweisung ist); ganz
         geleert wird ein Array mit <code class="methodname">clear</code>.</p>
+<p class="para">Ein Slice von Go trägt seine eigene Länge, ein
+        <code class="classname">Array</code> ist ein einziges Objekt mit einer
+        einzigen Länge. Nach <code class="code">b := append(a, x)</code> ist
+        <code class="code">len(a)</code> in der Referenz, was es war; hat eine Routine
+        der Portierung an das Array angehängt, das ihr übergeben wurde,
+        stehen beide Namen für die längere Liste. Was die Referenz nach
+        einem Anhängen den alten Namen fragt, wird hier deshalb vorher
+        gefragt. <code class="code">getDeclaredTypeOfClassOrInterface</code> liest
+        <code class="code">len(outerTypeParameters)</code> hinter dem Aufruf, der die
+        eigenen Typparameter der Klasse anhängt;
+        <code class="methodname">Checker<wbr>.append_<wbr>type_<wbr>parameters</code> hängt an
+        Ort und Stelle an, also nimmt die Portierung
+        <code class="varname">outer_<wbr>count</code> vor diesem Aufruf. Danach genommen,
+        zählt der Wert die eigenen Parameter der Klasse mit, und für sie
+        selbst bleibt keiner übrig. Wo die alte Liste selbst noch einmal
+        gelesen wird, wird sie zuerst kopiert
+        (<a class="xref" href="dev-traps.html#dev-traps-clone">Abschnitt 6.2.10</a>).</p>
 </section>
 <section id="dev-port-maps" class="section">
 <h3 class="title"><span class="label">4.3.7. </span>Eine Map ist eine von drei eigenen Tabellen der Portierung, gewählt nach ihrem Schlüssel</h3>
@@ -751,6 +768,18 @@ result.put(splice_index <span class="k">as</span> size_t, signature)</code></pre
         <samp class="computeroutput">Scaly: null unwrapped as ref</samp> (null
         als Referenz ausgepackt), und zwar bei der ersten Eingabe, in der
         das Kind fehlt.</p>
+<p class="para">Wo die Markierung und der Code der Referenz einander
+        widersprechen, entscheidet der Code. <code class="code">QuestionDotToken</code>
+        in <code class="code">TaggedTemplateExpression</code> der Referenz hat keine
+        Markierung, und ihr Parser übergibt nil bei jedem Template ohne
+        <code class="literal">?.</code>; in
+        <code class="classname">TaggedTemplateData</code> ist das Feld optional.
+        Bei einem Feld ohne Markierung sieht man deshalb dort nach, wo die
+        Referenz den Knoten anlegt. Das Fragezeichen am Ergebnis einer
+        Routine der Portierung beweist weder das eine noch das andere: Die
+        meisten Routinen des Parsers, die mit einem Knoten antworten,
+        haben es, weil sie mit null antworten, wo das Parsen an etwas
+        nicht Portiertem angehalten hat.</p>
 </section>
 <section id="dev-port-constants" class="section">
 <h3 class="title"><span class="label">4.3.10. </span>Eine Konstante der Referenz ist ein define in einer Tabelle, die die Reihenfolge der Referenz beibehält, und wird mit ihrem Namen verwendet</h3>

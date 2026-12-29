@@ -59,13 +59,15 @@
 <li class="section"><a href="dev-base.html#dev-base-arms"><span class="label">7.8.11. </span>Ein neuer Zweig kommt ans Ende von <code class="classname">NodeData</code>, und ein großer ist eine Referenz</a></li>
 <li class="section"><a href="dev-base.html#dev-base-copy"><span class="label">7.8.12. </span>Ein als Wert kopierter Knoten teilt sich mit dem Original, worauf sein Zweig und seine Extras zeigen</a></li>
 <li class="section"><a href="dev-base.html#dev-base-new-node"><span class="label">7.8.13. </span><code class="methodname">Parser<wbr>.new_node</code> schreibt jedes Feld eines Knotens</a></li>
-<li class="section"><a href="dev-base.html#dev-base-optional"><span class="label">7.8.14. </span>Ob ein Fach leer sein darf, wird in der Referenz nachgelesen</a></li>
-<li class="section"><a href="dev-base.html#dev-base-lookahead"><span class="label">7.8.15. </span>Eine Vorausschau ist eine Methode, die sich die Stelle merkt, scannt und zurückgeht</a></li>
-<li class="section"><a href="dev-base.html#dev-base-rewind"><span class="label">7.8.16. </span>Ein Zurücksetzen stellt wieder her, was das der Referenz wiederherstellt, und sonst nichts</a></li>
-<li class="section"><a href="dev-base.html#dev-base-unanswerable"><span class="label">7.8.17. </span>Eine Frage, die die Portierung nicht beantworten kann, wird nicht mit Nein beantwortet</a></li>
-<li class="section"><a href="dev-base.html#dev-base-lazy-jsdoc"><span class="label">7.8.18. </span>Später geparstes JSDoc beginnt mit den Flags eines frischen Parsers, fragt zuerst die Tabelle und hält die Sperre</a></li>
-<li class="section"><a href="dev-base.html#dev-base-dup"><span class="label">7.8.19. </span>Keine zwei Funktionen eines Typs haben denselben Namen und dieselben Parameter</a></li>
-<li class="section"><a href="dev-base.html#dev-base-one-stream"><span class="label">7.8.20. </span>Ein Dump ist EIN Text, einmal geschrieben, über einen einzigen Strom</a></li>
+<li class="section"><a href="dev-base.html#dev-base-finished"><span class="label">7.8.14. </span>Wie ein Knoten abgeschlossen wird, gehört zu dem, was er ist</a></li>
+<li class="section"><a href="dev-base.html#dev-base-emit-only"><span class="label">7.8.15. </span>Was an einem Knoten nur der Emit liest, hebt der Parser trotzdem auf</a></li>
+<li class="section"><a href="dev-base.html#dev-base-optional"><span class="label">7.8.16. </span>Ob ein Fach leer sein darf, wird in der Referenz nachgelesen</a></li>
+<li class="section"><a href="dev-base.html#dev-base-lookahead"><span class="label">7.8.17. </span>Eine Vorausschau ist eine Methode, die sich die Stelle merkt, scannt und zurückgeht</a></li>
+<li class="section"><a href="dev-base.html#dev-base-rewind"><span class="label">7.8.18. </span>Ein Zurücksetzen stellt wieder her, was das der Referenz wiederherstellt, und sonst nichts</a></li>
+<li class="section"><a href="dev-base.html#dev-base-unanswerable"><span class="label">7.8.19. </span>Eine Frage, die die Portierung nicht beantworten kann, wird nicht mit Nein beantwortet</a></li>
+<li class="section"><a href="dev-base.html#dev-base-lazy-jsdoc"><span class="label">7.8.20. </span>Später geparstes JSDoc beginnt mit den Flags eines frischen Parsers, fragt zuerst die Tabelle und hält die Sperre</a></li>
+<li class="section"><a href="dev-base.html#dev-base-dup"><span class="label">7.8.21. </span>Keine zwei Funktionen eines Typs haben denselben Namen und dieselben Parameter</a></li>
+<li class="section"><a href="dev-base.html#dev-base-one-stream"><span class="label">7.8.22. </span>Ein Dump ist EIN Text, einmal geschrieben, über einen einzigen Strom</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-base.html#dev-base-tests"><span class="label">7.9. </span>Die Tests</a></li>
@@ -781,7 +783,7 @@ wrote packages/tsbase/0.1.0/tsbase/DiagnosticCodes.scaly (1446 codes, from 2154 
             Knoten der Datei; über drei weitere Argumente gibt die
             Methode Stelle, Kennung und Detail dessen zurück, was
             nicht portiert war
-            (<a class="xref" href="dev-base.html#dev-base-unanswerable">Abschnitt 7.8.17</a>).
+            (<a class="xref" href="dev-base.html#dev-base-unanswerable">Abschnitt 7.8.19</a>).
             <code class="methodname">Parser<wbr>.parse_ex</code> tut dasselbe und
             antwortet mit dem Parser, für einen Aufrufer, der ihn danach
             noch mehr fragen will (den JSDoc eines Knotens, die
@@ -893,7 +895,7 @@ wrote packages/tsbase/0.1.0/tsbase/DiagnosticCodes.scaly (1446 codes, from 2154 
             Typargumente, die auch ein Vergleich sein können –, besteht
             aus denselben drei Schritten mit einem längeren Mittelteil,
             und was dabei gemeldet wurde, verschwindet mit ihm
-            (<a class="xref" href="dev-base.html#dev-base-rewind">Abschnitt 7.8.16</a>).</p>
+            (<a class="xref" href="dev-base.html#dev-base-rewind">Abschnitt 7.8.18</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -932,7 +934,7 @@ wrote packages/tsbase/0.1.0/tsbase/DiagnosticCodes.scaly (1446 codes, from 2154 
 <p class="para">Eine sechste Stelle von anderer Art,
             <code class="methodname">Parser<wbr>.unanswerable_bool</code>, wird mit
             Absicht getrennt geführt
-            (<a class="xref" href="dev-base.html#dev-base-unanswerable">Abschnitt 7.8.17</a>).</p>
+            (<a class="xref" href="dev-base.html#dev-base-unanswerable">Abschnitt 7.8.19</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -1463,8 +1465,69 @@ genunicodecase: Unicode 17.0.0, 1488 ToLower pairs, 2994 SimpleFold pairs
         Referenz auf ein Symbol, ein Checker als eine schon vergebene
         Nummer.</p>
 </section>
+<section id="dev-base-finished" class="section">
+<h3 class="title"><span class="label">7.8.14. </span>Wie ein Knoten abgeschlossen wird, gehört zu dem, was er ist</h3>
+<p class="para"><span id="dev-base-finished-indexterm-1" class="indexterm"></span><span id="dev-base-finished-indexterm-2" class="indexterm"></span><code class="methodname">Parser<wbr>.finish_node</code> schreibt
+        nicht nur das Ende eines Knotens: Die Methode fügt den Flags des
+        Knotens die Kontext-Flags dieses Augenblicks hinzu, übernimmt
+        <code class="constant">NodeFlagsThisNodeHasError</code> aus der
+        Diagnoseliste und trägt den Knoten bei seinen Kindern als
+        Elternknoten ein. Wer eine Routine portiert, behält deshalb die
+        Stelle bei, an der die Referenz den Knoten abschließt, und nicht
+        nur, was sie sichert und wiederherstellt.
+        <code class="code">doInContext</code> der Referenz stellt die Flags wieder
+        her, bevor es zurückkehrt; darum wird in
+        <code class="methodname">Parser<wbr>.parse_<wbr>decorator</code> auch
+        <code class="property">context_<wbr>flags</code> wiederhergestellt, bevor
+        <code class="methodname">Parser<wbr>.finish_node</code> aufgerufen wird. Die
+        Knoten des Ausdrucks haben
+        <code class="constant">NodeFlagsDecoratorContext</code>, der Dekorator
+        selbst hat es nicht.</p>
+<p class="para">Ein Knoten, den die Referenz mit ihrer Fabrik anlegt und
+        dessen <code class="code">Loc</code> sie zuweist, wird überhaupt nicht
+        abgeschlossen und hat keines dieser Flags. Ein solcher Knoten ist
+        das Komma zwischen zwei JSX-Elementen, die ohne gemeinsames
+        Elternelement nebeneinanderstehen: Die Portierung legt es mit
+        <code class="methodname">Parser<wbr>.new_node</code> an und weist die beiden
+        Positionen zu. Ebenso unterscheidet sich, was der Reparser
+        anlegt. <code class="methodname">Parser<wbr>.finish_<wbr>reparsed_node</code> weist
+        die Flags zu, statt welche hinzuzufügen, und
+        <code class="constant">NodeFlagsReparsed</code> ist darunter;
+        <code class="methodname">Parser<wbr>.add_<wbr>deep_<wbr>clone_<wbr>reparse</code> setzt
+        dieses Flag an der Wurzel eines Klons und an keinem Knoten darunter;
+        eine Liste von Modifizierern hat keine Wurzel, also setzt
+        <code class="methodname">Parser<wbr>.clone_<wbr>modifier_list</code> es nirgends.
+        Wer einen Knoten mit der Routine abschließt, die gerade zur Hand
+        ist, bekommt einen Baum mit den richtigen Arten und Positionen
+        und einem Bit zu viel oder zu wenig. Das sichert der Maßstab des
+        Parsers, dessen Dump die Flags jedes Knotens ausgibt.</p>
+</section>
+<section id="dev-base-emit-only" class="section">
+<h3 class="title"><span class="label">7.8.15. </span>Was an einem Knoten nur der Emit liest, hebt der Parser trotzdem auf</h3>
+<p class="para"><span id="dev-base-emit-only-indexterm-1" class="indexterm"></span><span id="dev-base-emit-only-indexterm-2" class="indexterm"></span>Manches, was die Referenz an einem Knoten aufhebt, liest
+        weder der Binder noch der Checker, und kein Dump dieses Pakets
+        gibt es aus: ob auf die öffnende Klammer eines Blocks, eines
+        Array- oder Objektliterals oder der Importattribute ein
+        Zeilenumbruch folgte (<code class="property">multi_line</code>), welches
+        von <code class="literal">++</code> und <code class="literal"><span class="nb">--</span></code> hinter einem
+        Operanden steht (<code class="property">operator_kind</code> von
+        <code class="classname">PostfixUnaryExpressionData</code>) und wie der
+        Scanner den Text eines JSX-Textes gelesen hat
+        (<code class="property">text</code> von
+        <code class="classname">JsxTextData</code>). Die Transformer und der
+        Printer lesen es, und dann lässt es sich nicht mehr am Quelltext
+        ablesen, weil ein Transformer Knoten anlegt, die dort keine
+        Stelle haben. Deshalb schreibt der Parser diese Felder, wenn er den
+        Knoten anlegt.</p>
+<p class="para">Ein falsches Feld lässt hier an keinem der drei Maßstäbe
+        dieses Pakets etwas fehlschlagen. Das sichert der Emit-Maßstab:
+        Ein leerer Block, der auf zwei Zeilen geschrieben ist, kommt auf
+        einer heraus, oder ein Array-Literal kann seine Zeilenumbrüche
+        verlieren
+        (<a class="xref" href="dev-emit.html#dev-emit-yardsticks">Abschnitt 9.14</a>).</p>
+</section>
 <section id="dev-base-optional" class="section">
-<h3 class="title"><span class="label">7.8.14. </span>Ob ein Fach leer sein darf, wird in der Referenz nachgelesen</h3>
+<h3 class="title"><span class="label">7.8.16. </span>Ob ein Fach leer sein darf, wird in der Referenz nachgelesen</h3>
 <p class="para"><span id="dev-base-optional-indexterm-1" class="indexterm"></span>Ist ein Feld der Nutzdaten als
         <code class="literal">ref[AstNode]</code> deklariert, hat die Referenz dort
         immer einen Knoten; <code class="literal">ref[AstNode]?</code> steht, wo
@@ -1487,7 +1550,7 @@ genunicodecase: Unicode 17.0.0, 1488 ToLower pairs, 2994 SimpleFold pairs
         Fragezeichen, dessen Knoten in der Referenz fehlen kann.</p>
 </section>
 <section id="dev-base-lookahead" class="section">
-<h3 class="title"><span class="label">7.8.15. </span>Eine Vorausschau ist eine Methode, die sich die Stelle merkt, scannt und zurückgeht</h3>
+<h3 class="title"><span class="label">7.8.17. </span>Eine Vorausschau ist eine Methode, die sich die Stelle merkt, scannt und zurückgeht</h3>
 <p class="para"><span id="dev-base-lookahead-indexterm-1" class="indexterm"></span>Wo die Referenz <code class="code">p.lookAhead(f)</code> schreibt, hat die
         Portierung eine eigene Methode, deren Name meist aus
         <code class="literal">look_ahead_</code> und dem besteht, was
@@ -1505,7 +1568,7 @@ genunicodecase: Unicode 17.0.0, 1488 ToLower pairs, 2994 SimpleFold pairs
         des Parsers.</p>
 </section>
 <section id="dev-base-rewind" class="section">
-<h3 class="title"><span class="label">7.8.16. </span>Ein Zurücksetzen stellt wieder her, was das der Referenz wiederherstellt, und sonst nichts</h3>
+<h3 class="title"><span class="label">7.8.18. </span>Ein Zurücksetzen stellt wieder her, was das der Referenz wiederherstellt, und sonst nichts</h3>
 <p class="para"><span id="dev-base-rewind-indexterm-1" class="indexterm"></span><span id="dev-base-rewind-indexterm-2" class="indexterm"></span>Das <code class="code">rewind</code> der Referenz kürzt ihre Diagnoseliste
         auf die Länge, die sie an der gemerkten Stelle hatte: Eine
         Spekulation, die gemeldet hat und verworfen wurde, hat nichts
@@ -1533,7 +1596,7 @@ genunicodecase: Unicode 17.0.0, 1488 ToLower pairs, 2994 SimpleFold pairs
         ist.</p>
 </section>
 <section id="dev-base-unanswerable" class="section">
-<h3 class="title"><span class="label">7.8.17. </span>Eine Frage, die die Portierung nicht beantworten kann, wird nicht mit Nein beantwortet</h3>
+<h3 class="title"><span class="label">7.8.19. </span>Eine Frage, die die Portierung nicht beantworten kann, wird nicht mit Nein beantwortet</h3>
 <p class="para"><span id="dev-base-unanswerable-indexterm-1" class="indexterm"></span><span id="dev-base-unanswerable-indexterm-2" class="indexterm"></span>Der Parser führt zwei Vermerke darüber, was er nicht konnte.
         <code class="property">unported_pos</code> mit seiner Kennung sagt, dass
         die Portierung an dieser Stelle angehalten hat; dieser Vermerk
@@ -1559,7 +1622,7 @@ genunicodecase: Unicode 17.0.0, 1488 ToLower pairs, 2994 SimpleFold pairs
         Position.</p>
 </section>
 <section id="dev-base-lazy-jsdoc" class="section">
-<h3 class="title"><span class="label">7.8.18. </span>Später geparstes JSDoc beginnt mit den Flags eines frischen Parsers, fragt zuerst die Tabelle und hält die Sperre</h3>
+<h3 class="title"><span class="label">7.8.20. </span>Später geparstes JSDoc beginnt mit den Flags eines frischen Parsers, fragt zuerst die Tabelle und hält die Sperre</h3>
 <p class="para"><span id="dev-base-lazy-jsdoc-indexterm-1" class="indexterm"></span><span id="dev-base-lazy-jsdoc-indexterm-2" class="indexterm"></span>Die Referenz parst einen aufgeschobenen Kommentar mit einem
         neuen Parser, der die Skriptart kennt und nicht weiß, wo der
         Knoten stand. Die Portierung parst mit dem Parser, der den Baum
@@ -1587,32 +1650,42 @@ genunicodecase: Unicode 17.0.0, 1488 ToLower pairs, 2994 SimpleFold pairs
         einzigen Thread und sagt deshalb nichts über die Sperre.</p>
 </section>
 <section id="dev-base-dup" class="section">
-<h3 class="title"><span class="label">7.8.19. </span>Keine zwei Funktionen eines Typs haben denselben Namen und dieselben Parameter</h3>
-<p class="para"><span id="dev-base-dup-indexterm-1" class="indexterm"></span>Der Kopf von
-        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>dupmethods.py</code> sagt, was
-        aus zwei Funktionen eines Typs mit demselben Namen und derselben
-        Parameterliste wird: Sie werden zu einem einzigen Symbol, ein
-        Rumpf bleibt übrig, nichts beschwert sich, und wer die andere
-        aufruft, bekommt diesen (der Kommentar bei
-        <code class="methodname">Scanner<wbr>.byte_at</code> erzählt von einem solchen
-        Paar). In Dateien dieser Größe fällt eine zweite Definition, die
-        Tausende von Zeilen entfernt steht, beim Lesen nicht auf. Das
-        Skript vergleicht die Parameter nicht: Es gibt für jeden Namen,
-        den ein Typ mehr als einmal definiert, eine Zeile mit den
-        Zeilennummern aus und endet mit Status 1, wenn es eine solche
-        Zeile gibt. Auch Funktionen, die sich in ihren Parametern
-        unterscheiden, sind darunter, etwa die Formen von
-        <code class="methodname">Parser<wbr>.parse_<wbr>error_at</code> mit einem, zwei und
-        drei Argumenten einer Meldung; für die Quellen, wie sie sind, gibt
-        das Skript deshalb rund dreißig Zeilen aus und endet mit Status 1.
-        Es wird nach einer Änderung ausgeführt, die eine Funktion
-        hinzugefügt hat (<a class="xref" href="dev-traps.html">Kapitel 6</a>), und angesehen wird
-        eine Zeile, die vorher nicht da war: Man liest die Stellen, die sie
-        nennt, und die beiden Parameterlisten müssen sich
-        unterscheiden.</p>
+<h3 class="title"><span class="label">7.8.21. </span>Keine zwei Funktionen eines Typs haben denselben Namen und dieselben Parameter</h3>
+<p class="para"><span id="dev-base-dup-indexterm-1" class="indexterm"></span>Zwei Funktionen eines Typs mit demselben Namen und derselben
+        Parameterliste würden zu einem einzigen Symbol: Ein Rumpf bleibt
+        übrig, und wer die andere aufruft, bekommt diesen. Der
+        Scaly-Compiler lehnt ein solches Paar mit Status 4 ab und sagt,
+        wo es steht. Er tut das auch, wenn die eine
+        <code class="code">this</code> nimmt und die andere nicht, denn der Empfänger
+        gehört nicht zum Symbol
+        (<a class="xref" href="dev-traps.html#dev-traps-refused">Abschnitt 6.3</a>). In Dateien dieser Größe
+        fällt eine zweite Definition, die Tausende von Zeilen entfernt
+        steht, beim Lesen nicht auf; beim Bauen fällt sie auf.</p>
+<p class="para">Was der Compiler annimmt, ist eine Funktion der Referenz, die
+        zweimal portiert ist, unter einem Namen und mit verschiedenen
+        Parametern. Beide werden dann aufgerufen, jede von denen, die ihre
+        Argumente übergeben, und sie können verschieden antworten
+        (<a class="xref" href="dev-traps.html#dev-traps-one-predicate">Abschnitt 6.2.11</a>):
+        <code class="function">is_top_<wbr>level_<wbr>in_<wbr>external_<wbr>module_<wbr>augmentation</code>
+        steht im Checker einmal als Methode und einmal mit einem Binder
+        als erstem Parameter. Dafür taugt
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>dupmethods.py</code> noch
+        immer. Das Skript vergleicht die Parameter nicht: Es gibt für
+        jeden Namen, den ein Typ mehr als einmal definiert, eine Zeile mit
+        den Zeilennummern aus und endet mit Status 1, wenn es eine solche
+        Zeile gibt. Die meisten Zeilen sind in Ordnung, etwa die Formen
+        von <code class="methodname">Parser<wbr>.parse_<wbr>error_at</code> ohne Argument
+        und mit einem, zwei und drei Argumenten einer Meldung; für die
+        Quellen, wie sie sind, gibt das Skript deshalb rund dreißig Zeilen
+        aus und endet mit Status 1. Angesehen wird nach einer Änderung,
+        die eine Funktion hinzugefügt hat, eine Zeile, die vorher nicht da
+        war. Auf das Wort hinter einer Zeilennummer, <code class="literal">this</code>
+        oder <code class="literal">static</code>, ist kein Verlass: Eine Methode, die
+        mit <code class="code">mutable this</code> beginnt, wird als
+        <code class="literal">static</code> ausgegeben.</p>
 </section>
 <section id="dev-base-one-stream" class="section">
-<h3 class="title"><span class="label">7.8.20. </span>Ein Dump ist EIN Text, einmal geschrieben, über einen einzigen Strom</h3>
+<h3 class="title"><span class="label">7.8.22. </span>Ein Dump ist EIN Text, einmal geschrieben, über einen einzigen Strom</h3>
 <p class="para"><span id="dev-base-one-stream-indexterm-1" class="indexterm"></span>Ein Dump-Modul sammelt seine Zeilen in einem einzigen
         <code class="code">StringBuilder</code> und schreibt sie mit einem einzigen
         Aufruf von <code class="code">Console<wbr>.print</code>. Den Grund nennt der Kopf

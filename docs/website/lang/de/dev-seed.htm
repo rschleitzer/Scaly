@@ -49,14 +49,15 @@
 <li class="section"><a href="dev-seed.htm#dev-seed-must-learns"><span class="label">3.8.3. </span>Der Seed lernt eine neue Möglichkeit der Sprache, bevor der Quellbaum sie benutzt</a></li>
 <li class="section"><a href="dev-seed.htm#dev-seed-must-target"><span class="label">3.8.4. </span>Der Seed wird für eine benannte Zielplattform erzeugt, in der zielneutralen Form</a></li>
 <li class="section"><a href="dev-seed.htm#dev-seed-must-arbiter"><span class="label">3.8.5. </span>Über den Fixpunkt entscheidet <code class="filename">tools/<wbr>seed.sh</code>, nicht <code class="filename">tools/<wbr>cycle.sh</code></a></li>
-<li class="section"><a href="dev-seed.htm#dev-seed-must-stale"><span class="label">3.8.6. </span>Eine Stufe, die nicht gebaut wurde, liegt nicht zum Testen da</a></li>
-<li class="section"><a href="dev-seed.htm#dev-seed-must-archive"><span class="label">3.8.7. </span>Jede Stufe linkt gegen ein Laufzeitarchiv, das ihr eigener Compiler gebaut hat</a></li>
-<li class="section"><a href="dev-seed.htm#dev-seed-must-native"><span class="label">3.8.8. </span>Eine native Objektdatei, die zu den Programmen hinzukommt,
+<li class="section"><a href="dev-seed.htm#dev-seed-must-guard"><span class="label">3.8.6. </span>Eine neue Schutzprüfung im Emitter wird mit <code class="filename">tools/<wbr>cycle.sh</code> erprobt</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-stale"><span class="label">3.8.7. </span>Eine Stufe, die nicht gebaut wurde, liegt nicht zum Testen da</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-archive"><span class="label">3.8.8. </span>Jede Stufe linkt gegen ein Laufzeitarchiv, das ihr eigener Compiler gebaut hat</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-native"><span class="label">3.8.9. </span>Eine native Objektdatei, die zu den Programmen hinzukommt,
         wird überall eingetragen, wo diese gelinkt werden</a></li>
-<li class="section"><a href="dev-seed.htm#dev-seed-must-interfaces"><span class="label">3.8.9. </span>Die Dateien des Sprachservers werden erzeugt, wenn die Schnittstellen der Pakete im Cache liegen</a></li>
-<li class="section"><a href="dev-seed.htm#dev-seed-must-scratch"><span class="label">3.8.10. </span><code class="filename">tools/<wbr>seed.sh</code> schreibt in ein temporäres Verzeichnis, und das Manifest nennt sieben Dateien</a></li>
-<li class="section"><a href="dev-seed.htm#dev-seed-must-generated"><span class="label">3.8.11. </span>Nichts unter <code class="filename">seed/</code> und kein C++ unter <code class="filename">trust/</code> wird von Hand geschrieben</a></li>
-<li class="section"><a href="dev-seed.htm#dev-seed-must-llvm"><span class="label">3.8.12. </span>Die Hauptversion von libLLVM ist die des Seeds</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-interfaces"><span class="label">3.8.10. </span>Die Dateien des Sprachservers werden erzeugt, wenn die Schnittstellen der Pakete im Cache liegen</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-scratch"><span class="label">3.8.11. </span><code class="filename">tools/<wbr>seed.sh</code> schreibt in ein temporäres Verzeichnis, und das Manifest nennt sieben Dateien</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-generated"><span class="label">3.8.12. </span>Nichts unter <code class="filename">seed/</code> und kein C++ unter <code class="filename">trust/</code> wird von Hand geschrieben</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-llvm"><span class="label">3.8.13. </span>Die Hauptversion von libLLVM ist die des Seeds</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-seed.htm#dev-seed-tests"><span class="label">3.9. </span>Was es sichert</a></li>
@@ -373,7 +374,7 @@ tools/bootstrap.sh --stage1   <span class="c"># the root and stage 1; stage 2 is
           eben gelinkten Compiler
           <code class="filename made">scalyc_seed</code> die Schnittstellen
           der Pakete in den Cache
-          (<a class="xref" href="dev-seed.htm#dev-seed-must-interfaces">Abschnitt 3.8.9</a>).</p>
+          (<a class="xref" href="dev-seed.htm#dev-seed-must-interfaces">Abschnitt 3.8.10</a>).</p>
 </li>
 <li class="listitem"><p class="para">Drei Aufgaben laufen mit
           <code class="filename made">scalyc_seed</code> nebeneinander. Die
@@ -405,7 +406,7 @@ tools/bootstrap.sh --stage1   <span class="c"># the root and stage 1; stage 2 is
       sich die Dateien selbst: Der Compiler, der aus ihnen besteht,
       erzeugt sie. Die Dateien bleiben im Ausgabeverzeichnis, und das ist
       nicht das Verzeichnis <code class="filename">seed/</code> des Repositorys
-      (<a class="xref" href="dev-seed.htm#dev-seed-must-scratch">Abschnitt 3.8.10</a>).</p>
+      (<a class="xref" href="dev-seed.htm#dev-seed-must-scratch">Abschnitt 3.8.11</a>).</p>
 <p class="para"><span id="dev-seed-fixpoint-indexterm-4" class="indexterm"></span><code class="filename">tools/<wbr>cycle.sh</code> stellt eine kleinere Frage. Das
       Skript nimmt die Wurzel, baut eine eigene Stufe 1 und eine eigene
       Stufe 2 (<code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>stage1_new</code>,
@@ -802,8 +803,37 @@ tools/verify-seed.sh [compiler]     <span class="c"># default scalyc/build/scaly
         <a class="xref" href="dev-seed.htm#dev-seed-fixpoint">Abschnitt 3.4</a>. Dass eine zweite Runde
         gelingt, verspricht nichts in den Skripten.</p>
 </section>
+<section id="dev-seed-must-guard" class="section">
+<h3 class="title"><span class="label">3.8.6. </span>Eine neue Schutzprüfung im Emitter wird mit <code class="filename">tools/<wbr>cycle.sh</code> erprobt</h3>
+<p class="para"><span id="dev-seed-must-guard-indexterm-1" class="indexterm"></span>Eine Schutzprüfung des Emitters beendet das Kompilieren, wenn der
+        Plan eine Form hat, die er nicht haben darf; so arbeitet
+        <code class="function">refuse_<wbr>broken_join</code>
+        (<a class="xref" href="dev-emitter.htm#dev-emitter-must-dominate">Abschnitt 10.10.16</a>). Die Skripte, die den
+        Seed und das Laufzeitarchiv herstellen, erzeugen die
+        Standardbibliothek mit <code class="option"><span class="nb">--n</span>o<span class="nb">-t</span>ests</code>. Eine
+        Schutzprüfung, die nur bei einer Testfunktion der Bibliothek
+        anschlägt, bleibt also in ihnen allen stumm, und die Messlatte ist
+        bestanden. <code class="filename">tools/<wbr>cycle.sh</code> ist das einzige
+        Skript in <code class="filename">tools/</code>, das die Bibliothek mitsamt
+        ihren Testfunktionen erzeugt, je einmal mit seinen beiden Stufen.
+        Ein Lauf davon ist fällig, wenn eine Schutzprüfung hinzugekommen
+        oder strenger geworden ist.</p>
+<p class="para">Was der Compiler dabei meldet, schickt das Skript an das
+        Null-Gerät. Beendet eine Schutzprüfung eine der beiden
+        Kompilierungen, so endet dort auch das Skript: Eine Zeile
+        <code class="literal">RESULT</code> kommt nicht, und nichts sagt, warum. Die
+        Meldung bekommt, wer denselben Befehl von Hand gibt, mit der Stufe,
+        die das Skript gebaut hat:</p>
+<pre class="programlisting">
+<code class="language-sh">/tmp/scalyc_stage1_new -S --no-prelude -o library.ll packages/scaly/<span class="n">0</span>.<span class="n">2</span>.<span class="n">1</span>/scaly.scaly</code></pre>
+<p class="para">Das Skript behält seine Wurzel, solange sie neuer ist als
+        <code class="filename">seed<span class="nb">/s</span>calyc.ll</code>
+        (<a class="xref" href="dev-seed.htm#dev-seed-fixpoint">Abschnitt 3.4</a>); wer eine neue will, entfernt
+        vorher <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>seed_root</code>. Nach
+        einer solchen Änderung verlangt nichts diesen Lauf.</p>
+</section>
 <section id="dev-seed-must-stale" class="section">
-<h3 class="title"><span class="label">3.8.6. </span>Eine Stufe, die nicht gebaut wurde, liegt nicht zum Testen da</h3>
+<h3 class="title"><span class="label">3.8.7. </span>Eine Stufe, die nicht gebaut wurde, liegt nicht zum Testen da</h3>
 <p class="para">Suiten wie <code class="filename">tests/<wbr>regress/<wbr>run.sh</code> nehmen
         <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>stage2</code>, wenn ihnen
         kein Compiler übergeben wird, und die Stufen bleiben von einem
@@ -825,7 +855,7 @@ tools/verify-seed.sh [compiler]     <span class="c"># default scalyc/build/scaly
         <code class="literal">bootstrap: OK</code>.</p>
 </section>
 <section id="dev-seed-must-archive" class="section">
-<h3 class="title"><span class="label">3.8.7. </span>Jede Stufe linkt gegen ein Laufzeitarchiv, das ihr eigener Compiler gebaut hat</h3>
+<h3 class="title"><span class="label">3.8.8. </span>Jede Stufe linkt gegen ein Laufzeitarchiv, das ihr eigener Compiler gebaut hat</h3>
 <p class="para"><span id="dev-seed-must-archive-indexterm-1" class="indexterm"></span>Ein Compiler ohne <code class="envar">SCALY_HOME</code> linkt jedes Programm gegen
         einen festen Pfad,
         <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/l</span>ibscaly.a</code>. Das Archiv
@@ -851,7 +881,7 @@ tools/verify-seed.sh [compiler]     <span class="c"># default scalyc/build/scaly
         Instanzen verweisen, die niemand erzeugt hat.</p>
 </section>
 <section id="dev-seed-must-native" class="section">
-<h3 class="title"><span class="label">3.8.8. </span>Eine native Objektdatei, die zu den Programmen hinzukommt,
+<h3 class="title"><span class="label">3.8.9. </span>Eine native Objektdatei, die zu den Programmen hinzukommt,
         wird überall eingetragen, wo diese gelinkt werden</h3>
 <p class="para"><span id="dev-seed-must-native-indexterm-1" class="indexterm"></span>Die drei Programme werden mit fünf Objektdateien gelinkt, die nicht aus
         Scaly stammen: <code class="filename made">fcontext.o</code>,
@@ -891,7 +921,7 @@ tools/verify-seed.sh [compiler]     <span class="c"># default scalyc/build/scaly
         Messlatte gehört (<a class="xref" href="dev-release.htm">Kapitel 17</a>).</p>
 </section>
 <section id="dev-seed-must-interfaces" class="section">
-<h3 class="title"><span class="label">3.8.9. </span>Die Dateien des Sprachservers werden erzeugt, wenn die Schnittstellen der Pakete im Cache liegen</h3>
+<h3 class="title"><span class="label">3.8.10. </span>Die Dateien des Sprachservers werden erzeugt, wenn die Schnittstellen der Pakete im Cache liegen</h3>
 <p class="para"><span id="dev-seed-must-interfaces-indexterm-1" class="indexterm"></span><span id="dev-seed-must-interfaces-indexterm-2" class="indexterm"></span>Aus einer Wurzeldatei, die ein Bibliothekspaket benutzt,
         entsteht mit der Schnittstelle des Pakets anderes als mit seinen
         Quellen, und der Sprachserver liest das Paket des Compilers auf
@@ -913,7 +943,7 @@ tools/verify-seed.sh [compiler]     <span class="c"># default scalyc/build/scaly
         erzeugt, tut beides.</p>
 </section>
 <section id="dev-seed-must-scratch" class="section">
-<h3 class="title"><span class="label">3.8.10. </span><code class="filename">tools/<wbr>seed.sh</code> schreibt in ein temporäres Verzeichnis, und das Manifest nennt sieben Dateien</h3>
+<h3 class="title"><span class="label">3.8.11. </span><code class="filename">tools/<wbr>seed.sh</code> schreibt in ein temporäres Verzeichnis, und das Manifest nennt sieben Dateien</h3>
 <p class="para">Im Ausgabeverzeichnis von <code class="filename">tools/<wbr>seed.sh</code>
         sammelt sich mehr als ein Seed: die zum zweiten Mal erzeugten
         Dateien (<code class="filename made">r_main.ll</code> und
@@ -938,7 +968,7 @@ tools/verify-seed.sh [compiler]     <span class="c"># default scalyc/build/scaly
         prüfen den Seed am Manifest, bevor sie ihn benutzen.</p>
 </section>
 <section id="dev-seed-must-generated" class="section">
-<h3 class="title"><span class="label">3.8.11. </span>Nichts unter <code class="filename">seed/</code> und kein C++ unter <code class="filename">trust/</code> wird von Hand geschrieben</h3>
+<h3 class="title"><span class="label">3.8.12. </span>Nichts unter <code class="filename">seed/</code> und kein C++ unter <code class="filename">trust/</code> wird von Hand geschrieben</h3>
 <p class="para">Die sieben Dateien des Seeds und die vier erzeugten Dateien
         unter <code class="filename">trust/</code> sind das, was ein Compiler aus
         den Quellen gemacht hat. Ein Fehler darin wird in den Quellen
@@ -953,7 +983,7 @@ tools/verify-seed.sh [compiler]     <span class="c"># default scalyc/build/scaly
         werden geändert wie jede Quelle.</p>
 </section>
 <section id="dev-seed-must-llvm" class="section">
-<h3 class="title"><span class="label">3.8.12. </span>Die Hauptversion von libLLVM ist die des Seeds</h3>
+<h3 class="title"><span class="label">3.8.13. </span>Die Hauptversion von libLLVM ist die des Seeds</h3>
 <p class="para"><span id="dev-seed-must-llvm-indexterm-1" class="indexterm"></span><span id="dev-seed-must-llvm-indexterm-2" class="indexterm"></span>Der Compiler schreibt IR, indem er libLLVM aufruft. Die Hauptversion der
         Bibliothek entscheidet also, wie der Text lautet, und ein Seed ist
         der Text einer bestimmten Hauptversion. Die Skripte des Quellbaums

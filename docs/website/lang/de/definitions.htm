@@ -37,17 +37,19 @@
 <ol>
 <li class="section"><a href="definitions.htm#def-overview"><span class="label">18.1. </span>Überblick</a></li>
 <li class="section"><a href="definitions.htm#def-functions-operators"><span class="label">18.2. </span>Funktionen, Prozeduren und Operatoren</a></li>
-<li class="section"><a href="definitions.htm#def-extern"><span class="label">18.3. </span>Routinen von C und für C</a><ol>
-<li class="section"><a href="definitions.htm#def-library"><span class="label">18.3.1. </span>Eine Bibliothek</a></li>
+<li class="section"><a href="definitions.htm#def-globals"><span class="label">18.3. </span>Konstanten und globale Variablen</a></li>
+<li class="section"><a href="definitions.htm#def-namespaces"><span class="label">18.4. </span>Namensräume</a></li>
+<li class="section"><a href="definitions.htm#def-extern"><span class="label">18.5. </span>Routinen von C und für C</a><ol>
+<li class="section"><a href="definitions.htm#def-library"><span class="label">18.5.1. </span>Eine Bibliothek</a></li>
 </ol>
 </li>
-<li class="section"><a href="definitions.htm#category-DEFINITIONS"><span class="label">18.4. </span>Definitionen</a><ol>
-<li class="section"><a href="definitions.htm#tests-STRUCTURE-DEFINITIONS"><span class="label">18.4.1. </span>Strukturen definieren</a></li>
-<li class="section"><a href="definitions.htm#tests-UNION-DEFINITIONS"><span class="label">18.4.2. </span>Unions definieren</a></li>
-<li class="section"><a href="definitions.htm#tests-FUNCTION-NAMES"><span class="label">18.4.3. </span>Namen von Funktionen</a></li>
-<li class="section"><a href="definitions.htm#tests-EXTERN-ROUTINES"><span class="label">18.4.4. </span>Routinen von C und für C</a></li>
-<li class="section"><a href="definitions.htm#tests-OPERATOR-DEFINITIONS"><span class="label">18.4.5. </span>Operatoren definieren</a></li>
-<li class="section"><a href="definitions.htm#tests-LAZY-PARAMETERS"><span class="label">18.4.6. </span>Verzögerte Parameter</a></li>
+<li class="section"><a href="definitions.htm#category-DEFINITIONS"><span class="label">18.6. </span>Definitionen</a><ol>
+<li class="section"><a href="definitions.htm#tests-STRUCTURE-DEFINITIONS"><span class="label">18.6.1. </span>Strukturen definieren</a></li>
+<li class="section"><a href="definitions.htm#tests-UNION-DEFINITIONS"><span class="label">18.6.2. </span>Unions definieren</a></li>
+<li class="section"><a href="definitions.htm#tests-FUNCTION-NAMES"><span class="label">18.6.3. </span>Namen von Funktionen</a></li>
+<li class="section"><a href="definitions.htm#tests-EXTERN-ROUTINES"><span class="label">18.6.4. </span>Routinen von C und für C</a></li>
+<li class="section"><a href="definitions.htm#tests-OPERATOR-DEFINITIONS"><span class="label">18.6.5. </span>Operatoren definieren</a></li>
+<li class="section"><a href="definitions.htm#tests-LAZY-PARAMETERS"><span class="label">18.6.6. </span>Verzögerte Parameter</a></li>
 </ol>
 </li>
 </ol>
@@ -159,8 +161,108 @@ function or_else(v: int, fallback: lazy int) returns int
 let n or_else(cached, expensive())   ; expensive() runs only where cached is 0
     </code></pre>
 </section>
+<section id="def-globals" class="section">
+<h2 class="title"><span class="label">18.3. </span>Konstanten und globale Variablen</h2>
+<p class="para"><span id="def-globals-indexterm-1" class="indexterm"></span>Ein <code class="literal">define</code> mit einem Typ und einem Wert ist
+      eine Konstante. Der Wert ist ein Literal oder ein ganzzahliger
+      Ausdruck aus Literalen und Konstanten, die weiter oben stehen; ein
+      Aufruf wird dort abgelehnt, ebenso eine negative Gleitkommazahl,
+      <code class="literal"><span class="nb">-3</span>.14</code>. Ein einzelnes
+      Zeichen in Anführungszeichen nimmt der Compiler heute für ein
+      <code class="literal">char</code> an, aber es funktioniert nicht: Schreiben Sie
+      seine Nummer, <code class="literal">0x78</code> für <code class="literal">"x"</code>.
+      Leere eckige Klammern hinter dem Typ machen daraus ein Array ganzzahliger Konstanten:</p>
+<pre class="programlisting">
+<code>define base: int 10
+define limit: int base * 2 + 1
+define days: int[] [31, 28, 31, 30]
+
+function before(month: int) returns int
+{
+    var sum 0
+    for m in month
+        sum := sum + days[m]
+    sum
+}
+
+print "`limit`, `days[1]`, `before(3)`"    ; 21, 28, 90</code></pre>
+<p class="para">Ein Element eines solchen Arrays wird über seinen Index gelesen,
+      und wo ein <code class="literal">pointer[int]</code> verlangt ist, steht der
+      Name für die Adresse des ersten Elements. Ein Container ist es nicht:
+      Es hat keine Länge, sein Index wird nicht geprüft, und ein
+      <code class="literal">for</code> zählt über eine Zahl, wie oben. Der heutige
+      Compiler lehnt weder ein <code class="literal">for</code> über das Array selbst
+      noch eine Zuweisung an ein Element ab, und das Programm bricht dann
+      ab oder rechnet Unsinn.</p>
+<p class="para"><span id="def-globals-indexterm-2" class="indexterm"></span><span id="def-globals-indexterm-3" class="indexterm"></span><span id="def-globals-indexterm-4" class="indexterm"></span>Ein Wert, der sich ändert und den mehrere Routinen verwenden, ist
+      eine globale Variable. Es gibt drei Arten:</p>
+<pre class="programlisting">
+<code>mutable calls: int 0
+shared total: int 0
+shared atomic hits: u64 0
+
+procedure book(n: int) mutable calls, total
+{
+    calls := calls + 1
+    total := total + n
+    scaly_atomic_add_u64(&#38;hits, 1)
+}
+
+book(5)
+book(7)
+print "`calls` calls, `total` in all, `hits` hits"    ; 2 calls, 12 in all, 2 hits</code></pre>
+<p class="para">Eine mit <code class="literal">mutable</code> gibt es in jedem Thread des
+      Programms einmal: Ein Server, der auf mehreren Threads läuft, zählt in
+      jedem von ihnen für sich. Eine mit <code class="literal">shared</code> gibt es
+      im Programm einmal, und nichts ordnet zwei Threads, die gleichzeitig
+      in sie schreiben. Dafür ist die mit <code class="literal">shared atomic</code>
+      gedacht: In sie schreiben allein die Routinen
+      <code class="function">scaly_<wbr>atomic_<wbr>add_u64</code>,
+      <code class="function">scaly_<wbr>atomic_<wbr>store_u64</code> und
+      <code class="function">scaly_<wbr>atomic_<wbr>cas_u64</code>, denen ihre Adresse
+      übergeben wird, und eine Zuweisung mit <code class="literal">:=</code> wird
+      abgelehnt. Eine Funktion liest keine der drei, und eine Prozedur, die
+      einer von ihnen etwas zuweist, nennt sie hinter ihrer Signatur
+      (<a class="xref" href="pitfalls.htm#pitfalls-pure">Abschnitt 13.2.15</a>).</p>
+<p class="para">Konstanten und globale Variablen kennt nur, was unter ihnen steht
+      (<a class="xref" href="pitfalls.htm#pitfalls-order">Abschnitt 13.2.16</a>,
+      <a class="xref" href="pitfalls.htm#pitfalls-module-order">Abschnitt 13.6.2</a>).</p>
+</section>
+<section id="def-namespaces" class="section">
+<h2 class="title"><span class="label">18.4. </span>Namensräume</h2>
+<p class="para"><span id="def-namespaces-indexterm-1" class="indexterm"></span>Ein <code class="literal">define</code> mit einem Rumpf und ohne Felder ist
+      ein Namensraum. Er enthält Routinen, Konstanten, globale Variablen und
+      Typen, die zusammengehören:</p>
+<pre class="programlisting">
+<code>define Ledger
+{
+    define limit: int 100
+    mutable booked: int 0
+
+    procedure book(n: int) returns bool mutable booked
+    {
+        if booked + n &#62; limit
+            return false
+        booked := booked + n
+        true
+    }
+}
+
+let first Ledger.book(60)
+let second Ledger.book(60)
+print "`first`, `second`, `Ledger.booked` of `Ledger.limit`"    ; true, false, 60 of 100</code></pre>
+<p class="para">Im Namensraum wird ein Member mit seinem bloßen Namen angesprochen.
+      Außerhalb erreicht man eine Routine über den Namensraum, wie hier,
+      oder mit ihrem bloßen Namen, sobald ein <code class="literal">use</code> sie
+      nennt (<a class="xref" href="modules.htm#mod-use-explicit">Abschnitt 21.4.2</a>). Die Klausel hinter einer
+      Signatur nimmt den bloßen Namen einer globalen Variable, nicht
+      <code class="literal">Ledger<wbr>.booked</code>. Zu einem Namensraum gibt es kein
+      Objekt, deshalb werden seine Routinen ohne <code class="literal">this</code>
+      deklariert. Eine generische Funktion in einem Namensraum ist eine
+      eigene Falle (<a class="xref" href="pitfalls.htm#pitfalls-generic-named">Abschnitt 13.2.6</a>).</p>
+</section>
 <section id="def-extern" class="section">
-<h2 class="title"><span class="label">18.3. </span>Routinen von C und für C</h2>
+<h2 class="title"><span class="label">18.5. </span>Routinen von C und für C</h2>
 <p class="para"><span id="ix.croutines" class="indexterm"></span><span id="def-extern-indexterm-2" class="indexterm"></span><span id="def-extern-indexterm-3" class="indexterm"></span>Eine Funktion oder eine Prozedur, deren Deklaration mit
       <code class="literal">extern</code> endet, ist eine C-Routine. Ihr Symbol ist ihr
       eigener Name, unkodiert (ohne Name Mangling), gleich welcher Namensraum
@@ -231,7 +333,7 @@ procedure bump(by: i32) returns i32 mutable counter extern {
 }
     </code></pre>
 <section id="def-library" class="section">
-<h3 class="title"><span class="label">18.3.1. </span>Eine Bibliothek</h3>
+<h3 class="title"><span class="label">18.5.1. </span>Eine Bibliothek</h3>
 <p class="para"><span id="ix.library" class="indexterm"></span><span id="def-library-indexterm-2" class="indexterm"></span><span id="def-library-indexterm-3" class="indexterm"></span>Eine Datei, die solche Routinen enthält und nichts auf ihrer
         obersten Ebene, wird zu einer <em class="emphasis">Bibliothek</em> gebaut
         statt zu einem Programm:</p>
@@ -300,10 +402,10 @@ procedure note(text: pointer[u8], length: i32) returns i32 mutable home, notes e
 </section>
 </section>
 <section id="category-DEFINITIONS" class="section">
-<h2 class="title"><span class="label">18.4. </span>Definitionen</h2>
+<h2 class="title"><span class="label">18.6. </span>Definitionen</h2>
 <p class="para">Definitionen deklarieren neue Typen, die im ganzen Programm benutzt werden können.</p>
 <section id="tests-STRUCTURE-DEFINITIONS" class="section">
-<h3 class="title"><span class="label">18.4.1. </span>Strukturen definieren</h3>
+<h3 class="title"><span class="label">18.6.1. </span>Strukturen definieren</h3>
 <p class="para">Das Schlüsselwort define erzeugt einen neuen Strukturtyp mit benannten Feldern.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -351,7 +453,7 @@ Rectangle(Point(0, 0), 10, 5).width</code></pre>
 </div>
 </section>
 <section id="tests-UNION-DEFINITIONS" class="section">
-<h3 class="title"><span class="label">18.4.2. </span>Unions definieren</h3>
+<h3 class="title"><span class="label">18.6.2. </span>Unions definieren</h3>
 <p class="para">Unions definieren Typen mit mehreren Varianten. Jede Variante kann einen Wert tragen, muss es aber nicht.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -404,7 +506,7 @@ Option.Some(5).value</code></pre>
 </div>
 </section>
 <section id="tests-FUNCTION-NAMES" class="section">
-<h3 class="title"><span class="label">18.4.3. </span>Namen von Funktionen</h3>
+<h3 class="title"><span class="label">18.6.3. </span>Namen von Funktionen</h3>
 <p class="para">Welche Rolle eine Routine hat, bestimmt das Schlüsselwort ihrer Deklaration und nicht die Schreibweise ihres Namens. Eine Funktion kann mit gewöhnlichen Buchstaben benannt sein, mit einem Bezeichner in einfachen Anführungszeichen (der Leerzeichen enthalten darf) oder mit Operatorzeichen; in jedem Fall ist sie eine gewöhnliche Funktion und wird angewendet, indem ihr Name vor einem Argument in runden Klammern steht.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -438,7 +540,7 @@ Option.Some(5).value</code></pre>
 </div>
 </section>
 <section id="tests-EXTERN-ROUTINES" class="section">
-<h3 class="title"><span class="label">18.4.4. </span>Routinen von C und für C</h3>
+<h3 class="title"><span class="label">18.6.4. </span>Routinen von C und für C</h3>
 <p class="para">Eine Routine, die mit extern endet, ist eine C-Routine: Sie trägt ihren eigenen, unkodierten Namen und wird nach der Konvention von C aufgerufen. Steht das Schlüsselwort allein, deklariert es eine Routine, die anderswo definiert ist, in der C-Bibliothek oder in einer Objektdatei, mit der das Programm gelinkt wird. Folgt ihm in seiner Zeile ein Rumpf, ist die Routine hier definiert und wird exportiert: C-Code kann sie beim Namen aufrufen, und ein WebAssembly-Modul hat sie unter seinen Exporten. Ein Aufruf aus Scaly sieht in beiden Fällen gleich aus.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -479,7 +581,7 @@ area(6, 7)</code></pre>
 </div>
 </section>
 <section id="tests-OPERATOR-DEFINITIONS" class="section">
-<h3 class="title"><span class="label">18.4.5. </span>Operatoren definieren</h3>
+<h3 class="title"><span class="label">18.6.5. </span>Operatoren definieren</h3>
 <p class="para">Das Schlüsselwort operator deklariert einen Operator, der zwischen seinen beiden Operanden steht. Wie Funktionen können auch Operatoren mit Operatorzeichen, mit einem Wort oder mit einem Namen in einfachen Anführungszeichen benannt sein. Operatoren lassen sich auf oberster Ebene deklarieren, nicht nur in einem Typ. Ein Operator, den keine Stufe der Operation nennt, etwa ein mit einem Wort benannter, bindet schwächer als alle Stufen; die Arithmetik verbindet sich also zuerst.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">
@@ -529,7 +631,7 @@ area(6, 7)</code></pre>
 </div>
 </section>
 <section id="tests-LAZY-PARAMETERS" class="section">
-<h3 class="title"><span class="label">18.4.6. </span>Verzögerte Parameter</h3>
+<h3 class="title"><span class="label">18.6.6. </span>Verzögerte Parameter</h3>
 <p class="para">Ein Parameter, vor dessen Typ <code class="literal">lazy</code> steht, erhält sein Argument unausgewertet: Der Rumpf der Routine wird dort eingesetzt, wo der Aufruf steht, und das Argument läuft dort, wo der Rumpf es nennt, und nur dort. So deklariert die Standardbibliothek <code class="literal">and</code> und <code class="literal">or</code>, und bei einer gewöhnlichen Funktion geht es ebenso.</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-none">

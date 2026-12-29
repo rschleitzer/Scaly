@@ -79,6 +79,7 @@
 <li class="section"><a href="dev-web.htm#dev-web-must-one-text"><span class="label">16.8.14. </span>The Tour Is the Book's Text, and Every Listing of It Runs</a></li>
 <li class="section"><a href="dev-web.htm#dev-web-must-step-keys"><span class="label">16.8.15. </span>A Step Is Known by Its Section's ID and Its Place in It</a></li>
 <li class="section"><a href="dev-web.htm#dev-web-must-two-lists"><span class="label">16.8.16. </span>A File the Page Needs Is Named Twice</a></li>
+<li class="section"><a href="dev-web.htm#dev-web-must-fast-calls"><span class="label">16.8.17. </span>Under node's Own WASI, V8's Fast Calls Are Off</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-web.htm#dev-web-tests"><span class="label">16.9. </span>Which Tests Hold It</a></li>
@@ -1498,6 +1499,25 @@ http://localhost:8791/</pre>
         scripts. A module added to a page and to the first list only
         works wherever it is tried and is missing on the site. No test
         holds this: the page is looked at after it is published.</p>
+</section>
+<section id="dev-web-must-fast-calls" class="section">
+<h3 class="title"><span class="label">16.8.17. </span>Under node's Own WASI, V8's Fast Calls Are Off</h3>
+<p class="para"><span id="dev-web-must-fast-calls-indexterm-1" class="indexterm"></span><code class="filename">tests/<wbr>wasm/<wbr>run.mjs</code> sets V8's flag
+        <code class="literal"><span class="nb">--n</span>o<span class="nb">-t</span>urbo-<wbr>fast-<wbr>api-<wbr>calls</code> before it compiles
+        the module, and that line stays. V8 can call a function of
+        node's WASI from WebAssembly by a shorter way; a garbage
+        collection that begins inside such a call ends node itself. It
+        takes a program whose memory has grown and which writes. What
+        the suite would see is status 139 from a program that is right,
+        in some runs or in all.</p>
+<p class="para">The flag works only on what is compiled after it, so a new
+        script that runs a module under <code class="literal">node:wasi</code>
+        takes both lines, the import and the call, to its top. The hosts
+        of <code class="filename">packages/<wbr>scaly/<wbr>0.2.1<span class="nb">/w</span>eb/</code> do not need
+        them, because their WASI is JavaScript. Held by
+        <code class="filename">tests/<wbr>wasm/<wbr>grow_<wbr>writes<wbr>.scaly</code>, which
+        <code class="filename">tests/<wbr>wasm/<wbr>run.sh</code> runs under node's WASI and
+        under the standard library's.</p>
 </section>
 </section>
 <section id="dev-web-tests" class="section">

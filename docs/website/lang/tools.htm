@@ -172,7 +172,7 @@
           visible, for a program that runs others in its own
           process. <code class="option"><span class="nb">--l</span>ibrary</code> builds a library instead of
           a program: the routines the file exports, for a host that calls
-          them (<a class="xref" href="definitions.htm#def-library">Section 18.3.1</a>; for
+          them (<a class="xref" href="definitions.htm#def-library">Section 18.5.1</a>; for
           <code class="literal">wasm32-<wbr>wasip1</code>). What follows
           <kbd class="userinput">build</kbd> is read as <b class="command">scalyc</b>
           reads its command line, so the other options of
@@ -480,6 +480,12 @@ scaly uninstall dazzle      ; remove one of them</code></pre>
           compiler named here, beside the Build Tools. A program
           for WebAssembly is built by naming the C compiler of a WASI
           SDK here (<a class="xref" href="playground.htm">Chapter 12</a>).</p>
+<p class="para">The value is one program, a compiler of C and not of C++
+          (<b class="command">clang</b>, not <b class="command">clang++</b>), by a
+          name or a path without a blank and without flags behind it.
+          Where flags are wanted, a small script that calls the compiler
+          with them is named here
+          (<a class="xref" href="dev-cli.htm#dev-cli-one-program">Section 11.7.15, “<code class="envar">SCALY_CC</code> names one program, a compiler of C, by a path without a blank” in <cite>Developer's Guide</cite></a> shows one).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -487,7 +493,7 @@ scaly uninstall dazzle      ; remove one of them</code></pre>
 <dd class="listitem"><p class="para"><span id="tools-environment-indexterm-8" class="indexterm"></span><span id="tools-environment-indexterm-9" class="indexterm"></span>Directories, separated by <code class="literal">:</code> or
           <code class="literal">;</code>, in which a C library is looked for first
           that a file names after <code class="code">extern</code>
-          (<a class="xref" href="definitions.htm#def-extern">Section 18.3</a>). After them come the directories
+          (<a class="xref" href="definitions.htm#def-extern">Section 18.5</a>). After them come the directories
           of Homebrew, where there are any; a library found in neither is
           left to the linker's own search.</p>
 </dd>

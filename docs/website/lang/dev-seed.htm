@@ -48,13 +48,14 @@
 <li class="section"><a href="dev-seed.htm#dev-seed-must-learns"><span class="label">3.8.3. </span>The Seed Learns a Feature before the Tree Uses It</a></li>
 <li class="section"><a href="dev-seed.htm#dev-seed-must-target"><span class="label">3.8.4. </span>The Seed Is Emitted for a Named Target, in the Target-Neutral Form</a></li>
 <li class="section"><a href="dev-seed.htm#dev-seed-must-arbiter"><span class="label">3.8.5. </span><code class="filename">tools/<wbr>seed.sh</code> Decides the Fixed Point, Not <code class="filename">tools/<wbr>cycle.sh</code></a></li>
-<li class="section"><a href="dev-seed.htm#dev-seed-must-stale"><span class="label">3.8.6. </span>A Stage That Was Not Built Is Not There to Be Tested</a></li>
-<li class="section"><a href="dev-seed.htm#dev-seed-must-archive"><span class="label">3.8.7. </span>Each Stage Links against a Runtime Archive Its Own Compiler Built</a></li>
-<li class="section"><a href="dev-seed.htm#dev-seed-must-native"><span class="label">3.8.8. </span>A Native Object the Programs Gain Is Added to Every Link of Them</a></li>
-<li class="section"><a href="dev-seed.htm#dev-seed-must-interfaces"><span class="label">3.8.9. </span>The Language Server's Files Are Emitted with the Packages' Interfaces in the Cache</a></li>
-<li class="section"><a href="dev-seed.htm#dev-seed-must-scratch"><span class="label">3.8.10. </span><code class="filename">tools/<wbr>seed.sh</code> Writes into a Scratch Directory, and the Manifest Names Seven Files</a></li>
-<li class="section"><a href="dev-seed.htm#dev-seed-must-generated"><span class="label">3.8.11. </span>Nothing under <code class="filename">seed/</code> and No C++ under <code class="filename">trust/</code> Is Written by Hand</a></li>
-<li class="section"><a href="dev-seed.htm#dev-seed-must-llvm"><span class="label">3.8.12. </span>The Major Version of libLLVM Is the Seed's</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-guard"><span class="label">3.8.6. </span>A New Guard in the Emitter Is Tried with <code class="filename">tools/<wbr>cycle.sh</code></a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-stale"><span class="label">3.8.7. </span>A Stage That Was Not Built Is Not There to Be Tested</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-archive"><span class="label">3.8.8. </span>Each Stage Links against a Runtime Archive Its Own Compiler Built</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-native"><span class="label">3.8.9. </span>A Native Object the Programs Gain Is Added to Every Link of Them</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-interfaces"><span class="label">3.8.10. </span>The Language Server's Files Are Emitted with the Packages' Interfaces in the Cache</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-scratch"><span class="label">3.8.11. </span><code class="filename">tools/<wbr>seed.sh</code> Writes into a Scratch Directory, and the Manifest Names Seven Files</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-generated"><span class="label">3.8.12. </span>Nothing under <code class="filename">seed/</code> and No C++ under <code class="filename">trust/</code> Is Written by Hand</a></li>
+<li class="section"><a href="dev-seed.htm#dev-seed-must-llvm"><span class="label">3.8.13. </span>The Major Version of libLLVM Is the Seed's</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-seed.htm#dev-seed-tests"><span class="label">3.9. </span>What Holds It</a></li>
@@ -348,7 +349,7 @@ tools/bootstrap.sh --stage1   <span class="c"># the root and stage 1; stage 2 is
 <li class="listitem"><p class="para"><code class="filename">tools/<wbr>interfaces.sh</code> writes the
           interfaces of the packages into the cache with the compiler
           just linked, <code class="filename made">scalyc_seed</code>
-          (<a class="xref" href="dev-seed.htm#dev-seed-must-interfaces">Section 3.8.9</a>).</p>
+          (<a class="xref" href="dev-seed.htm#dev-seed-must-interfaces">Section 3.8.10</a>).</p>
 </li>
 <li class="listitem"><p class="para">Three jobs run side by side with
           <code class="filename made">scalyc_seed</code>. The first builds
@@ -379,7 +380,7 @@ tools/bootstrap.sh --stage1   <span class="c"># the root and stage 1; stage 2 is
       compiler made of them emits them. The files stay in the out
       directory, which is not the
       repository's <code class="filename">seed/</code>
-      (<a class="xref" href="dev-seed.htm#dev-seed-must-scratch">Section 3.8.10</a>).</p>
+      (<a class="xref" href="dev-seed.htm#dev-seed-must-scratch">Section 3.8.11</a>).</p>
 <p class="para"><span id="dev-seed-fixpoint-indexterm-4" class="indexterm"></span><code class="filename">tools/<wbr>cycle.sh</code> asks a smaller question. It
       takes the root and builds a stage 1 and a stage 2 of its own
       (<code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>stage1_new</code>,
@@ -733,8 +734,35 @@ tools/verify-seed.sh [compiler]     <span class="c"># default scalyc/build/scaly
         <a class="xref" href="dev-seed.htm#dev-seed-fixpoint">Section 3.4</a>; nothing in the scripts
         promises that a second round passes.</p>
 </section>
+<section id="dev-seed-must-guard" class="section">
+<h3 class="title"><span class="label">3.8.6. </span>A New Guard in the Emitter Is Tried with <code class="filename">tools/<wbr>cycle.sh</code></h3>
+<p class="para"><span id="dev-seed-must-guard-indexterm-1" class="indexterm"></span>A guard of the emitter ends the compilation where the plan has
+        a shape it must not have, as
+        <code class="function">refuse_<wbr>broken_join</code> does
+        (<a class="xref" href="dev-emitter.htm#dev-emitter-must-dominate">Section 10.10.16</a>). The scripts that
+        make the seed and the runtime archive emit the standard library
+        with <code class="option"><span class="nb">--n</span>o<span class="nb">-t</span>ests</code>, so a guard that only a test
+        function of the library meets stays silent in all of them, and
+        the bar is green. <code class="filename">tools/<wbr>cycle.sh</code> is the one
+        script of <code class="filename">tools/</code> that emits the library
+        with its test functions, once with each of its two stages. It is
+        run after a guard was added or made stricter.</p>
+<p class="para">It sends what the compiler says in those two emissions to
+        the null device. If a guard ends one of them, the script ends
+        there too: no line <code class="literal">RESULT</code> comes, and nothing
+        says why. The message comes from the same command by hand, with
+        the stage the script has built:</p>
+<pre class="programlisting">
+<code class="language-sh">/tmp/scalyc_stage1_new -S --no-prelude -o library.ll packages/scaly/<span class="n">0</span>.<span class="n">2</span>.<span class="n">1</span>/scaly.scaly</code></pre>
+<p class="para">The script keeps its root as long as that is newer than
+        <code class="filename">seed<span class="nb">/s</span>calyc.ll</code>
+        (<a class="xref" href="dev-seed.htm#dev-seed-fixpoint">Section 3.4</a>); whoever wants a new one
+        removes
+        <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>seed_root</code> first.
+        Nothing asks for the run after such a change.</p>
+</section>
 <section id="dev-seed-must-stale" class="section">
-<h3 class="title"><span class="label">3.8.6. </span>A Stage That Was Not Built Is Not There to Be Tested</h3>
+<h3 class="title"><span class="label">3.8.7. </span>A Stage That Was Not Built Is Not There to Be Tested</h3>
 <p class="para">Suites such as <code class="filename">tests/<wbr>regress/<wbr>run.sh</code>
         take <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/s</span>calyc_<wbr>stage2</code> when
         they are handed no compiler, and the stages lie in
@@ -754,7 +782,7 @@ tools/verify-seed.sh [compiler]     <span class="c"># default scalyc/build/scaly
         <code class="literal">bootstrap: OK</code> in the log.</p>
 </section>
 <section id="dev-seed-must-archive" class="section">
-<h3 class="title"><span class="label">3.8.7. </span>Each Stage Links against a Runtime Archive Its Own Compiler Built</h3>
+<h3 class="title"><span class="label">3.8.8. </span>Each Stage Links against a Runtime Archive Its Own Compiler Built</h3>
 <p class="para"><span id="dev-seed-must-archive-indexterm-1" class="indexterm"></span>A compiler without <code class="envar">SCALY_HOME</code> links every
         program against one fixed path,
         <code class="filename made"><span class="nb">/t</span>mp<span class="nb">/l</span>ibscaly.a</code>. The archive
@@ -777,7 +805,7 @@ tools/verify-seed.sh [compiler]     <span class="c"># default scalyc/build/scaly
         which refer to generic instances nobody made.</p>
 </section>
 <section id="dev-seed-must-native" class="section">
-<h3 class="title"><span class="label">3.8.8. </span>A Native Object the Programs Gain Is Added to Every Link of Them</h3>
+<h3 class="title"><span class="label">3.8.9. </span>A Native Object the Programs Gain Is Added to Every Link of Them</h3>
 <p class="para"><span id="dev-seed-must-native-indexterm-1" class="indexterm"></span>The three programs are linked with five objects that are
         not Scaly: <code class="filename made">fcontext.o</code>,
         <code class="filename made">eio.o</code>,
@@ -812,7 +840,7 @@ tools/verify-seed.sh [compiler]     <span class="c"># default scalyc/build/scaly
         in the bar (<a class="xref" href="dev-release.htm">Chapter 17</a>).</p>
 </section>
 <section id="dev-seed-must-interfaces" class="section">
-<h3 class="title"><span class="label">3.8.9. </span>The Language Server's Files Are Emitted with the Packages' Interfaces in the Cache</h3>
+<h3 class="title"><span class="label">3.8.10. </span>The Language Server's Files Are Emitted with the Packages' Interfaces in the Cache</h3>
 <p class="para"><span id="dev-seed-must-interfaces-indexterm-1" class="indexterm"></span><span id="dev-seed-must-interfaces-indexterm-2" class="indexterm"></span>A root that uses a library package is emitted differently
         with the package's interface than from its sources, and the
         language server reads the compiler's package so. The interfaces
@@ -832,7 +860,7 @@ tools/verify-seed.sh [compiler]     <span class="c"># default scalyc/build/scaly
         that emits a file of the seed does both.</p>
 </section>
 <section id="dev-seed-must-scratch" class="section">
-<h3 class="title"><span class="label">3.8.10. </span><code class="filename">tools/<wbr>seed.sh</code> Writes into a Scratch Directory, and the Manifest Names Seven Files</h3>
+<h3 class="title"><span class="label">3.8.11. </span><code class="filename">tools/<wbr>seed.sh</code> Writes into a Scratch Directory, and the Manifest Names Seven Files</h3>
 <p class="para">The out directory of <code class="filename">tools/<wbr>seed.sh</code>
         fills with more than a seed: the second emission
         (<code class="filename made">r_main.ll</code> and its like),
@@ -854,7 +882,7 @@ tools/verify-seed.sh [compiler]     <span class="c"># default scalyc/build/scaly
         seed against it before they use it.</p>
 </section>
 <section id="dev-seed-must-generated" class="section">
-<h3 class="title"><span class="label">3.8.11. </span>Nothing under <code class="filename">seed/</code> and No C++ under <code class="filename">trust/</code> Is Written by Hand</h3>
+<h3 class="title"><span class="label">3.8.12. </span>Nothing under <code class="filename">seed/</code> and No C++ under <code class="filename">trust/</code> Is Written by Hand</h3>
 <p class="para">The seven files of the seed and the four generated files of
         <code class="filename">trust/</code> are what a compiler made of the
         sources. A mistake in them is mended in the sources, or in the
@@ -868,7 +896,7 @@ tools/verify-seed.sh [compiler]     <span class="c"># default scalyc/build/scaly
         changed like any source.</p>
 </section>
 <section id="dev-seed-must-llvm" class="section">
-<h3 class="title"><span class="label">3.8.12. </span>The Major Version of libLLVM Is the Seed's</h3>
+<h3 class="title"><span class="label">3.8.13. </span>The Major Version of libLLVM Is the Seed's</h3>
 <p class="para"><span id="dev-seed-must-llvm-indexterm-1" class="indexterm"></span><span id="dev-seed-must-llvm-indexterm-2" class="indexterm"></span>The compiler writes IR by calling libLLVM, so the library's
         major version decides how the text reads, and a seed is the text
         of one major version. <code class="varname">LLVM_MAJOR</code> in

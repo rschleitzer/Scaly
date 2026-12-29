@@ -64,12 +64,19 @@
 <li class="section"><a href="dev-memory.htm#dev-memory-must-received"><span class="label">8.3.7. </span>Eine empfangene Region, deren Aufbau scheitert, geht über ihre Tabelle zurück</a></li>
 <li class="section"><a href="dev-memory.htm#dev-memory-must-poison-routes"><span class="label">8.3.8. </span>Jeder Weg, auf dem eine Seite zurückgeht, überschreibt sie im Poison-Modus</a></li>
 <li class="section"><a href="dev-memory.htm#dev-memory-must-poison-proof"><span class="label">8.3.9. </span>Ein Fehler der Lebensdauer wird im Poison-Modus nachgewiesen, und seine Korrektur ebenso</a></li>
-<li class="section"><a href="dev-memory.htm#dev-memory-must-gaps"><span class="label">8.3.10. </span>Was die Regeln für die Seite nicht lesen können, behält die Seite</a></li>
-<li class="section"><a href="dev-memory.htm#dev-memory-must-cast"><span class="label">8.3.11. </span>Eine Typumwandlung spricht nicht für den Wert unter ihr</a></li>
-<li class="section"><a href="dev-memory.htm#dev-memory-must-implicit"><span class="label">8.3.12. </span>Die Seite des Aufrufers ist nie ein Parameter, und main hat keine</a></li>
-<li class="section"><a href="dev-memory.htm#dev-memory-must-resident"><span class="label">8.3.13. </span>Ein Typ, der nach der Seite seiner eigenen Adresse fragt, wird nie auf dem Stack gebaut</a></li>
-<li class="section"><a href="dev-memory.htm#dev-memory-must-interface"><span class="label">8.3.14. </span>Eine Schnittstelle sagt über den Speicher, was die Quellen sagen</a></li>
-<li class="section"><a href="dev-memory.htm#dev-memory-must-escape-pairs"><span class="label">8.3.15. </span>Zu einer Regel der Escape-Prüfung gehören ein Programm, das sie ablehnt, und eines, das sie annimmt</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-loop-slot"><span class="label">8.3.10. </span>Eine benannte Seite wird nicht deshalb weggelassen, weil die Adresse in der Routine bleibt</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-gaps"><span class="label">8.3.11. </span>Was die Regeln für die Seite nicht lesen können, behält die Seite</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-view-source"><span class="label">8.3.12. </span>Was eine zurückgegebene Sicht zeigt, wird dort gebaut, wohin die Sicht geht</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-parts"><span class="label">8.3.13. </span>Eine Kopie nimmt den Kopf mit, nicht die Teile</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-construct"><span class="label">8.3.14. </span>Ein Objekt, das seine Routine überlebt, wird auf seiner Seite konstruiert</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-cast"><span class="label">8.3.15. </span>Eine Typumwandlung spricht nicht für den Wert unter ihr</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-aliasing"><span class="label">8.3.16. </span>In einen lebenden Record wird nur in seinem eigenen Typ geschrieben</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-implicit"><span class="label">8.3.17. </span>Die Seite des Aufrufers ist nie ein Parameter, und main hat keine</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-resident"><span class="label">8.3.18. </span>Ein Typ, der nach der Seite seiner eigenen Adresse fragt, wird nie auf dem Stack gebaut</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-copying-add"><span class="label">8.3.19. </span>Ob <code class="literal">add</code> sein Argument behält, ist eine Frage an den Elementtyp</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-extern-writes"><span class="label">8.3.20. </span>Eine neue Anbindung an C ist eine Prozedur, die kennzeichnet, was sie schreibt</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-interface"><span class="label">8.3.21. </span>Eine Schnittstelle sagt über den Speicher, was die Quellen sagen</a></li>
+<li class="section"><a href="dev-memory.htm#dev-memory-must-escape-pairs"><span class="label">8.3.22. </span>Zu einer Regel der Escape-Prüfung gehören ein Programm, das sie ablehnt, und eines, das sie annimmt</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-memory.htm#dev-memory-tests"><span class="label">8.4. </span>Die Tests</a></li>
@@ -98,7 +105,7 @@
     <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Planner<wbr>.scaly</code>
     und
     <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>Emitter<wbr>.scaly</code>;
-    daneben gibt es vier eigene Durchläufe:
+    daneben gibt es vier eigene Durchgänge:
     <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>PointerCensus<wbr>.scaly</code>,
     <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>WriteCensus<wbr>.scaly</code>,
     <code class="filename">packages/<wbr>scalyc/<wbr>0.2.1/<wbr>scalyc/<wbr>compiler/<wbr>StoreEffects<wbr>.scaly</code>
@@ -162,7 +169,7 @@
         Aufruf überführt. Das gilt für eine Adresse auf einer Seite und für
         nichts sonst; die beiden Fälle, in denen es nicht gilt, stehen unten
         als Regeln (<a class="xref" href="dev-memory.htm#dev-memory-must-oversized">Abschnitt 8.3.5</a>,
-        <a class="xref" href="dev-memory.htm#dev-memory-must-resident">Abschnitt 8.3.13</a>).</p>
+        <a class="xref" href="dev-memory.htm#dev-memory-must-resident">Abschnitt 8.3.18</a>).</p>
 </section>
 <section id="dev-memory-region" class="section">
 <h3 class="title"><span class="label">8.1.2. </span>Eine Region</h3>
@@ -551,7 +558,7 @@
 <p class="para">Auf eine Routine eines anderen Pakets werden die Regeln nicht
         angewendet; ihre Schnittstelle enthält die Antwort, die sich beim
         Kompilieren ihres eigenen Pakets ergeben hat
-        (<a class="xref" href="dev-memory.htm#dev-memory-must-interface">Abschnitt 8.3.14</a>).</p>
+        (<a class="xref" href="dev-memory.htm#dev-memory-must-interface">Abschnitt 8.3.21</a>).</p>
 <p class="para"><span id="dev-memory-caller-page-indexterm-3" class="indexterm"></span>Welche Regel eine Seite gewährt hat, sieht man weder an einer
         Anzahl von Seiten noch an einer Liste von Symbolen. Ist
         <code class="envar">SCALYC_<wbr>PAGE_<wbr>PROBE</code> gesetzt, schreibt der Compiler für
@@ -650,7 +657,7 @@ page R8 note</pre>
         kann. Ein Record, dessen Felder alle <code class="literal">let</code> sind,
         auch in den Records, die er als Wert enthält, ändert sich nach
         seiner Konstruktion nur, wenn er als Ganzes mit einem Wert seines
-        Typs überschrieben wird. Der Durchlauf berechnet für jede Routine
+        Typs überschrieben wird. Der Durchgang berechnet für jede Routine
         mit allem, was sie aufruft, welche solchen Typen sie überschreiben
         kann – eine Maske, über die Aufrufe bis zu einem Fixpunkt
         zusammengefasst, mit einem Bit für „nicht zu verfolgen“ –, und
@@ -729,7 +736,7 @@ page R8 note</pre>
         Programm oben <code class="literal">rr twice 4 0</code> und
         <code class="literal">rr relay 1 0</code> –, und
         <code class="envar">SCALYC_<wbr>RR_OFF</code> stellt den einheitlichen Stempel wieder
-        her, damit sich ein Fehler dieses Durchlaufs von einem anderen
+        her, damit sich ein Fehler dieses Durchgangs von einem anderen
         unterscheiden lässt.</p>
 </section>
 <section id="dev-memory-escape" class="section">
@@ -791,8 +798,8 @@ page R8 note</pre>
 </div>
 </dl>
 </div>
-<p class="para"><span id="dev-memory-escape-indexterm-3" class="indexterm"></span>Dieser Durchlauf geht mehrmals durch die geplanten Routinen. Der
-        erste Gang stellt die Zusammenfassung auf: Ein
+<p class="para"><span id="dev-memory-escape-indexterm-3" class="indexterm"></span>Dieser Durchgang läuft mehrmals über die geplanten Routinen. Der
+        erste Lauf stellt die Zusammenfassung auf: Ein
         <code class="classname">EscapeRecord</code> besagt, dass eine Routine ihren
         Parameter an einer bestimmten Position – als Ganzes oder ein Feld
         davon, bis zu zwei Felder tief verfolgt – in einem Feld eines
@@ -816,7 +823,7 @@ page R8 note</pre>
         dauerhaft behält, was ihr übergeben wird, bis hinunter zu dem, was
         ein Wert enthält. <code class="envar">SCALYC_<wbr>DEEP_<wbr>GATE_OFF</code> schaltet
         dieses Urteil aus und lässt das der Zusammenfassung stehen.</p>
-<p class="para"><span id="dev-memory-escape-indexterm-5" class="indexterm"></span>Darauf folgt ein Durchlauf anderer Art,
+<p class="para"><span id="dev-memory-escape-indexterm-5" class="indexterm"></span>Darauf folgt ein Durchgang anderer Art,
         <code class="methodname">Planner<wbr>.check_<wbr>channel_<wbr>moves</code>: Eine
         Nachricht, die an <code class="literal">Channel.send</code> übergeben wurde,
         gehört von da an dem Empfänger, und ein Programm, das danach die
@@ -1193,9 +1200,70 @@ PASS</pre>
         den Regeln aus <a class="xref" href="dev-memory.htm#dev-memory-caller-page">Abschnitt 8.2.2</a>, die einer
         Routine eine Seite nimmt, die sie braucht, zeigt sich dort oder
         nirgends.</p>
+<p class="para">Umgekehrt ist es eine Regel für die Suche. Eine Suite, die
+        gleich nach einer Änderung an der Allokation oder an einem Layout
+        rot wird, steht zuerst im Verdacht, einen alten Fehler der
+        Lebensdauer zu zeigen: Eine veraltete Referenz las den richtigen
+        Wert, solange niemand die Seite neu beschrieb, und die Änderung hat
+        verschoben, wer sie beschreibt. Bevor im neuen Code gesucht wird,
+        lässt man das fehlschlagende Programm mit
+        <code class="envar">SCALY_<wbr>POISON</code> und dem Compiler aus der Zeit vor der
+        Änderung laufen. Schlägt es auch dort fehl, so ist es der ältere
+        Fehler.</p>
+</section>
+<section id="dev-memory-must-loop-slot" class="section">
+<h3 class="title"><span class="label">8.3.10. </span>Eine benannte Seite wird nicht deshalb weggelassen, weil die Adresse in der Routine bleibt</h3>
+<p class="para"><span id="dev-memory-must-loop-slot-indexterm-1" class="indexterm"></span>Eine Marke <code class="literal">^name</code> an einer Konstruktion, deren Wert die
+        Routine nie verlässt, sieht überflüssig aus. In einer Schleife muss
+        sie es nicht sein. Ohne Marke liegt ein einfacher Record, dessen
+        Adresse genommen wird, in einem Platz auf dem Maschinenstack. Diesen
+        Platz gibt es nur einmal, er wird im Eingangsblock angelegt
+        (<a class="xref" href="dev-emitter.htm#dev-emitter-bodies">Abschnitt 10.3.3</a>), und jede Runde schreibt in
+        denselben. Eine Adresse, die aus einer Runde aufbewahrt wird, zeigt
+        danach den Record der nächsten:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> Item (value: int)
+
+<span class="k">function</span> sum(n: int) <span class="k">returns</span> int
+{
+    <span class="k">var</span> a: ref[Item]? <span class="n">null</span>
+    <span class="k">var</span> b: ref[Item]? <span class="n">null</span>
+    <span class="k">for</span> i <span class="k">in</span> n
+    {
+        <span class="k">let</span> item Item(i + <span class="n">1</span>)
+        b := a
+        a := &#38;item
+    }
+    (a <span class="k">as</span> ref[Item]).value * <span class="n">10</span> + (b <span class="k">as</span> ref[Item]).value
+}
+
+<span class="k">function</span> sum_host(host: ref[Page], n: int) <span class="k">returns</span> int
+{
+    <span class="k">var</span> a: ref[Item]? <span class="n">null</span>
+    <span class="k">var</span> b: ref[Item]? <span class="n">null</span>
+    <span class="k">for</span> i <span class="k">in</span> n
+    {
+        <span class="k">let</span> item Item^host(i + <span class="n">1</span>)
+        b := a
+        a := &#38;item
+    }
+    (a <span class="k">as</span> ref[Item]).value * <span class="n">10</span> + (b <span class="k">as</span> ref[Item]).value
+}
+
+print <span class="s">"`sum(3)` `sum_host(Page.allocate_page(), 3)`"</span></code></pre>
+<pre class="screen">
+33 32</pre>
+<p class="para">Zu <code class="function">sum</code> gibt es keine Meldung. Die
+        Escape-Prüfung fragt, ob eine Adresse die Routine verlässt, und
+        diese verlässt sie nicht; auch <code class="envar">SCALY_<wbr>POISON</code> zeigt
+        nichts, denn es ging keine Seite zurück. Bevor also eine Marke
+        entfällt oder eine Regel des Planners keine Seite mehr verlangt,
+        weil der Wert ja in der Routine bleibt, ist zu fragen, ob seine
+        Adresse in einer späteren Runde noch gelesen wird. Kein Test sichert
+        das.</p>
 </section>
 <section id="dev-memory-must-gaps" class="section">
-<h3 class="title"><span class="label">8.3.10. </span>Was die Regeln für die Seite nicht lesen können, behält die Seite</h3>
+<h3 class="title"><span class="label">8.3.11. </span>Was die Regeln für die Seite nicht lesen können, behält die Seite</h3>
 <p class="para"><span id="dev-memory-must-gaps-indexterm-1" class="indexterm"></span><code class="function">body_may_<wbr>allocate</code> und
         die zugehörigen Routinen, die den Rumpf durchlaufen, antworten bei
         jeder Form eines Ausdrucks, die sie nicht ausdrücklich freisprechen,
@@ -1218,8 +1286,111 @@ PASS</pre>
         <code class="filename">tests/<wbr>regress/<wbr>store_<wbr>into_<wbr>ref_<wbr>param_<wbr>in_<wbr>loop<wbr>.scaly</code>
         für ein Ablegen in einer Schleife.</p>
 </section>
+<section id="dev-memory-must-view-source" class="section">
+<h3 class="title"><span class="label">8.3.12. </span>Was eine zurückgegebene Sicht zeigt, wird dort gebaut, wohin die Sicht geht</h3>
+<p class="para"><span id="dev-memory-must-view-source-indexterm-1" class="indexterm"></span>Ein <code class="classname">Slice</code> ist ein Wert mit einem Zeiger darin, und
+        wer den Wert zum Aufrufer verlegt, verlegt nichts von dem, worauf
+        der Zeiger zeigt. Bei einer Routine, die einen
+        <code class="classname">Slice</code> zurückgibt, wird deshalb noch etwas
+        geprüft: <code class="methodname">Planner<wbr>.collect_<wbr>view_<wbr>sources</code> sucht
+        im zurückgegebenen Ausdruck den lokalen Wert, auf den die Sicht geht
+        – den Empfänger eines Aufrufs wie <code class="literal">s.as_slice()</code>,
+        auch am Anfang einer Kette, die Argumente eines
+        <code class="literal">Slice[T](n, p)</code>, den Anfangswert eines lokalen
+        Namens, der zurückgegeben wird –, und dieser Wert wird auf der Seite
+        des Aufrufers gebaut. Die Argumente jeder anderen Konstruktion
+        bleiben, wo sie sind; was sie enthalten, wird kopiert.</p>
+<p class="para">Eine neue Art, eine zurückgegebene Sicht zu schreiben, bekommt
+        dort ihren Fall. Eine Quelle, die unnötig erfasst wird, lebt nur
+        länger; eine, die übersehen wird, hinterlässt eine Sicht auf eine
+        zurückgegebene Seite, bei Status 0.
+        <code class="filename">tests/<wbr>regress/<wbr>returned_<wbr>view_<wbr>of_<wbr>local<wbr>.scaly</code>
+        sichert fünf Schreibweisen. Nur für die Rückgabe wird so gesorgt:
+        Eine Sicht auf einen lokalen Wert, die im Speicher des Aufrufers
+        abgelegt wird, lehnt die Escape-Prüfung ab, und ihre Quelle ist von
+        Hand auf einer Seite zu bauen
+        (<code class="filename">tests/<wbr>escape/<wbr>negp_<wbr>view_<wbr>of_<wbr>frame_<wbr>array<wbr>.scaly</code>
+        und sein Nachbar
+        <code class="filename">tests/<wbr>escape/<wbr>posp_<wbr>view_<wbr>of_<wbr>host_<wbr>array<wbr>.scaly</code>).</p>
+</section>
+<section id="dev-memory-must-parts" class="section">
+<h3 class="title"><span class="label">8.3.13. </span>Eine Kopie nimmt den Kopf mit, nicht die Teile</h3>
+<p class="para"><span id="dev-memory-must-parts-indexterm-1" class="indexterm"></span>Ein <code class="classname">String</code>, ein <code class="classname">Vector</code>, ein
+        Record, der einen enthält: Wird ein solcher Wert abgelegt, so wird
+        sein Kopf kopiert, und der Puffer bleibt auf der Seite, auf der er
+        gebaut wurde. Eine Konstruktion, die aus einer Routine hinauskopiert
+        wird, wird deshalb nach ihren Teilen beurteilt. In
+        <code class="literal">out := Holder("a`n`")</code>, wo <code class="literal">out</code>
+        ein <code class="literal">ref[Holder]</code> ist, ist der Record ein einfacher
+        Wert, und die Zeichenkette darin liegt auf der eigenen Seite der
+        Routine; <code class="methodname">Planner<wbr>.operand_<wbr>carries_<wbr>local_guts</code>
+        durchläuft die Komponenten, und das Ablegen wird abgelehnt mit
+        <code class="literal">a part of the value stored here is built on this routine's page</code>
+        (ein Teil des abgelegten Werts liegt auf der Seite dieser Routine).
+        Steht <code class="literal">String#(…)</code> oder
+        <code class="literal">String^host(…)</code> um den Teil, so ist es zulässig
+        (<code class="filename">tests/<wbr>regress/<wbr>store_<wbr>part_<wbr>with_<wbr>page_<wbr>ok<wbr>.scaly</code>,
+        dagegen
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>store_<wbr>local_<wbr>part<wbr>.scaly</code>).</p>
+<p class="para"><span id="dev-memory-must-parts-indexterm-2" class="indexterm"></span>Dasselbe gilt für die Kopie, die von einem Wert auf einer Seite angelegt
+        wird. <code class="literal">&#38;^this g</code> legt den Kopf eines lokalen
+        <code class="literal">g</code> auf die Seite des Empfängers, während sein
+        Puffer mit der Routine stirbt: abgelehnt, von
+        <code class="methodname">Planner<wbr>.box_<wbr>holds_<wbr>frame_<wbr>buffer</code>
+        (<code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>box_<wbr>frame_<wbr>buffer_<wbr>this<wbr>.scaly</code>,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>box_<wbr>frame_<wbr>buffer_<wbr>host<wbr>.scaly</code>).
+        Was auf der Seite liegen soll, wird im selben Ausdruck gebaut,
+        <code class="literal">&#38;^this filled(3, 5.0)</code>, denn dann bekommt der
+        Aufruf diese Seite übergeben, und nicht vorher in einem lokalen
+        Namen. Allein für die Seite des Aufrufers wirkt es auch rückwärts:
+        Was in ein <code class="literal">&#38;#</code> eingeht, wird von Anfang an
+        dort gebaut
+        (<code class="filename">tests/<wbr>regress/<wbr>box_<wbr>caller_<wbr>page_<wbr>flow<wbr>.scaly</code>).
+        Eine neue Art, einen Wert aus einer Routine hinauszukopieren, stellt
+        beide Fragen, die nach dem Wert und die nach seinen Teilen.</p>
+<p class="para">Ein Weg wird nicht beurteilt: ein lokaler Container, der unter
+        seinem Namen durch eine Referenz zugewiesen wird,
+        <code class="literal">out := a</code>, wo <code class="literal">out</code> ein
+        <code class="literal">ref[Vector[int]]</code> oder ein
+        <code class="literal">ref[Array[u8]]</code> ist. Der Compiler meldet nichts,
+        und der Aufrufer hat einen Kopf, dessen Puffer mit der Routine
+        zurückgegeben wurde; im Poison-Modus, mit <code class="envar">SCALY_<wbr>POISON</code>, liest er nur
+        noch das Muster. Kein Test sichert das. Der lokale Container wird auf der Seite
+        gebaut, auf der das Ziel lebt.</p>
+</section>
+<section id="dev-memory-must-construct" class="section">
+<h3 class="title"><span class="label">8.3.14. </span>Ein Objekt, das seine Routine überlebt, wird auf seiner Seite konstruiert</h3>
+<p class="para"><span id="dev-memory-must-construct-indexterm-1" class="indexterm"></span>Geschrieben wird es als <code class="literal">let x T^host(…)</code>, und
+        weitergereicht wird <code class="literal">&#38;x</code>, oder in einem Zug als
+        <code class="literal">&#38;T^host(…)</code>: Das Objekt liegt auf
+        <code class="literal">host</code>, und die Referenz gilt so lange wie diese
+        Seite. Bei einer Variante einer Union ist es
+        <code class="literal">&#38;Union<wbr>.Variant^host(…)</code>. Nur mit einem
+        <code class="literal">^name</code> baut der Emitter eine Variante auf einer
+        Seite; ohne Marke, und auch mit <code class="literal">#</code>, ist sie ein
+        temporärer Wert des Frames, und ihre Adresse darf weder
+        zurückgegeben noch abgelegt werden
+        (<code class="filename">tests/<wbr>regress/<wbr>variant_<wbr>direct_<wbr>page<wbr>.scaly</code>,
+        dagegen
+        <code class="filename">tests/<wbr>escape/<wbr>neg_<wbr>variant_<wbr>temporary_<wbr>nosig<wbr>.scaly</code>).</p>
+<p class="para"><span id="dev-memory-must-construct-indexterm-2" class="indexterm"></span>Die andere Schreibweise, ein Stück Speicher von
+        <code class="function">Page.allocate</code>, in <code class="literal">pointer[T]</code>
+        umgewandelt, und danach <code class="literal">*p := T()</code>, ist kein
+        Muster zum Abschreiben, wo sie noch steht. Bei einem residenten Typ
+        ist sie nur richtig, wenn die Konstruktion in diesem Speicher selbst
+        läuft, und dafür sorgt
+        <code class="methodname">Emitter<wbr>.emit_<wbr>in_<wbr>place_<wbr>deref_ctor</code> in einer
+        einzigen Form: Das Ziel ist eine einfache Variable, und kein
+        Argument des Konstruktors erwähnt sie
+        (<code class="filename">tests/<wbr>regress/<wbr>deref_<wbr>store_<wbr>resident_<wbr>in_<wbr>place<wbr>.scaly</code>).
+        In <code class="literal">*(h.sb) := StringBuilder()</code>, wo der Zeiger ein
+        Feld ist, wird das Objekt auf der eigenen Seite der Routine gebaut,
+        und seine Adresse wird dorthin geschrieben, wo das Objekt stehen
+        sollte. Der Compiler meldet nichts, und das Programm stirbt, sobald
+        das Objekt verwendet wird.</p>
+</section>
 <section id="dev-memory-must-cast" class="section">
-<h3 class="title"><span class="label">8.3.11. </span>Eine Typumwandlung spricht nicht für den Wert unter ihr</h3>
+<h3 class="title"><span class="label">8.3.15. </span>Eine Typumwandlung spricht nicht für den Wert unter ihr</h3>
 <p class="para">Der Typ, den ein <code class="literal">as</code> hinschreibt, hat keine
         Lebensdauer. Eine Analyse, die den Stempel der Typumwandlung liest
         statt den Stempel dessen, was umgewandelt wird, hält einen Wert aus
@@ -1234,8 +1405,55 @@ PASS</pre>
         <code class="filename">tests/<wbr>escape/</code> hat eine Adresse unter einer
         Typumwandlung.</p>
 </section>
+<section id="dev-memory-must-aliasing" class="section">
+<h3 class="title"><span class="label">8.3.16. </span>In einen lebenden Record wird nur in seinem eigenen Typ geschrieben</h3>
+<p class="para"><span id="dev-memory-must-aliasing-indexterm-1" class="indexterm"></span><span id="dev-memory-must-aliasing-indexterm-2" class="indexterm"></span>Die Kennzeichnung <code class="literal">noalias</code> aus
+        <a class="xref" href="dev-memory.htm#dev-memory-placement">Abschnitt 8.2.3</a> beruht auf einer Zusage, die
+        der Compiler nicht prüft: In einen Record, der in Gebrauch ist, wird
+        in seinem eigenen Typ geschrieben, als Ganzes oder Feld für Feld,
+        und nie über einen Zeiger eines anderen Typs, der seine Adresse
+        enthält. Der Durchgang zählt das Ablegen einer Zahl als harmlos,
+        denn kein Record, den er beobachtet, hat ein Feld, in das
+        geschrieben werden darf; das Schreiben über einen umgewandelten
+        Zeiger ist genau ein solches Ablegen. Ein Programm, das die Zusage
+        bricht:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> Pair (first: int, second: int)
+
+<span class="k">procedure</span> stamp(p: ref[Pair], <span class="k">mutable</span> q: pointer[int]) <span class="k">returns</span> int
+{
+    <span class="k">let</span> before p.first
+    *q := <span class="n">9</span>
+    before * <span class="n">10</span> + p.first
+}
+
+<span class="k">var</span> a Pair(<span class="n">1</span>, <span class="n">2</span>)
+print <span class="s">"`stamp(&#38;a, &#38;a as pointer[int])`"</span></code></pre>
+<pre class="programlisting">
+<code class="language-sh">scaly run stamp.scaly
+scaly build --release stamp.scaly -o stamp &#38;&#38; ./stamp</code></pre>
+<pre class="screen">
+19
+11</pre>
+<p class="para">Beide Male kommt beim Kompilieren keine Meldung. Das optimierte
+        Programm lädt <code class="literal">p.first</code> nach dem Schreiben nicht
+        noch einmal, denn nichts kann es ja geändert haben. Dreierlei nimmt
+        die Regel aus: Speicher, der gerade erst angelegt wurde und den noch
+        niemand als Record hält; eine Kopie der Bytes eines ganzen Objekts
+        (nach einem <code class="function">memcpy</code>,
+        <code class="function">memmove</code> oder <code class="function">memset</code> gibt
+        der Durchgang den Rumpf auf und kennzeichnet nichts); und die
+        unterste Schicht des Standardpakets, seine Module
+        <code class="literal">memory</code>, <code class="literal">fiber</code> und
+        <code class="literal">cluster</code>, die Records über rohe Speicherseiten
+        legen. In einem anderen Typ zu lesen ist erlaubt.
+        <code class="filename">tools/<wbr>aliasing/<wbr>census.py</code> sortiert die
+        Typumwandlungen aus den Zeigerberichten danach, was jede einem
+        lebenden Record antun kann; die Regel selbst sichert kein
+        Test.</p>
+</section>
 <section id="dev-memory-must-implicit" class="section">
-<h3 class="title"><span class="label">8.3.12. </span>Die Seite des Aufrufers ist nie ein Parameter, und main hat keine</h3>
+<h3 class="title"><span class="label">8.3.17. </span>Die Seite des Aufrufers ist nie ein Parameter, und main hat keine</h3>
 <p class="para"><span id="dev-memory-must-implicit-indexterm-1" class="indexterm"></span>Die Seite, die einer Routine übergeben wird, reist in einem
         Platz, den keine Deklaration eines Programms nennen kann,
         <code class="literal">_rp</code>; eine Konstruktion erreicht sie mit
@@ -1259,7 +1477,7 @@ PASS</pre>
         (<code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>unknown_<wbr>page_<wbr>name<wbr>.scaly</code>).</p>
 </section>
 <section id="dev-memory-must-resident" class="section">
-<h3 class="title"><span class="label">8.3.13. </span>Ein Typ, der nach der Seite seiner eigenen Adresse fragt, wird nie auf dem Stack gebaut</h3>
+<h3 class="title"><span class="label">8.3.18. </span>Ein Typ, der nach der Seite seiner eigenen Adresse fragt, wird nie auf dem Stack gebaut</h3>
 <p class="para"><span id="dev-memory-must-resident-indexterm-1" class="indexterm"></span>Der Ausweichweg von
         <code class="methodname">Emitter<wbr>.region_<wbr>alloc_life</code> für eine
         Konstruktion, deren Seite es in der Routine nicht gibt, ist ein
@@ -1286,8 +1504,53 @@ PASS</pre>
         <code class="filename">tests/<wbr>regress/<wbr>stack_<wbr>vector<wbr>.scaly</code> und
         <code class="filename">tests/<wbr>regress/<wbr>stack_<wbr>vector_<wbr>ir<wbr>.scaly</code>.</p>
 </section>
+<section id="dev-memory-must-copying-add" class="section">
+<h3 class="title"><span class="label">8.3.19. </span>Ob <code class="literal">add</code> sein Argument behält, ist eine Frage an den Elementtyp</h3>
+<p class="para"><span id="dev-memory-must-copying-add-indexterm-1" class="indexterm"></span>Ein Array von Zahlen kopiert, was <code class="literal">add</code> und
+        <code class="literal">put</code> bekommen, und behält keine Referenz; ein
+        Array von Sichten oder Referenzen behält sie.
+        <code class="methodname">Planner<wbr>.container_<wbr>elem_<wbr>scalar</code> unterscheidet
+        die beiden, auch wenn der Container über eine Referenz gehalten wird
+        wie in <code class="literal">ref[Array[u8]]</code>, und die Antwort für jeden
+        Parameter steht in <code class="property">persist_<wbr>padd_<wbr>copies</code>. Die
+        Liste <code class="property">persist_<wbr>pelem_<wbr>scalar</code> daneben beantwortet
+        eine andere Frage, nämlich was <em class="emphasis">durch</em> die
+        Referenz abgelegt werden darf: <code class="literal">out := a</code> mit
+        einem <code class="literal">ref[Array[u8]]</code> behält den Puffer von
+        <code class="literal">a</code>, obwohl seine Elemente Zahlen sind. Eine Regel
+        über <code class="literal">add</code>, die die zweite Liste fragt, lehnt
+        fehlerfreie Programme ab, und eine Regel über das Ablegen, die die
+        erste fragt, lässt einen sterbenden Puffer hinaus.
+        <code class="filename">tests/<wbr>regress/<wbr>add_<wbr>copies_<wbr>through_<wbr>ref<wbr>.scaly</code> und
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>add_<wbr>keeps_<wbr>through_<wbr>ref<wbr>.scaly</code>
+        sichern die beiden Seiten von <code class="literal">add</code>.</p>
+</section>
+<section id="dev-memory-must-extern-writes" class="section">
+<h3 class="title"><span class="label">8.3.20. </span>Eine neue Anbindung an C ist eine Prozedur, die kennzeichnet, was sie schreibt</h3>
+<p class="para"><span id="dev-memory-must-extern-writes-indexterm-1" class="indexterm"></span>Eine C-Routine hat keinen Rumpf, den die Zählung der Schreibzugriffe lesen
+        könnte; ihre Deklaration muss es also sagen. Eine
+        <code class="literal">procedure … extern</code> tut das: Sie schreibt genau in
+        die Parameter, die sie als <code class="literal">mutable</code> kennzeichnet
+        (<code class="methodname">PointerCensus<wbr>.extern_<wbr>contract</code>). Eine
+        <code class="literal">function … extern</code> sagt nichts über ihre
+        Schreibzugriffe, und die Zählung weicht auf
+        <code class="methodname">WriteCensus<wbr>.extern_<wbr>writes</code> aus, eine Tabelle
+        von Namen im Compiler; eine Funktion, die nicht darin steht, zählt
+        so, als schriebe sie in alle ihre Argumente. Dann wird jede Routine,
+        die ihr einen Parameter weitergibt, abgelehnt, bis sie diesen
+        Parameter als <code class="literal">mutable</code> deklariert, obwohl nichts
+        geschrieben wird.</p>
+<p class="para">Die Tabelle wächst nicht: Was eine C-Routine schreibt, ist eine
+        Angabe des Pakets, das sie deklariert, und nicht des Compilers. Eine
+        neue Anbindung ist eine <code class="literal">procedure</code> mit ihren
+        Kennzeichen, auch wenn sie nichts schreibt.
+        <code class="filename">tests/<wbr>regress/<wbr>extern_<wbr>declares_<wbr>writes<wbr>.scaly</code>
+        sichert die Zusage der Deklaration,
+        <code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>extern_<wbr>undeclared_<wbr>writes<wbr>.scaly</code>
+        den Ausweichweg.</p>
+</section>
 <section id="dev-memory-must-interface" class="section">
-<h3 class="title"><span class="label">8.3.14. </span>Eine Schnittstelle sagt über den Speicher, was die Quellen sagen</h3>
+<h3 class="title"><span class="label">8.3.21. </span>Eine Schnittstelle sagt über den Speicher, was die Quellen sagen</h3>
 <p class="para"><span id="dev-memory-must-interface-indexterm-1" class="indexterm"></span>Ein Programm, das ein Paket aus dem Cache verwendet, sieht die
         Rümpfe des Pakets nicht. Alles, was nach diesem Kapitel aus einem
         Rumpf abgeleitet wird – dass eine Routine die Seite ihres Aufrufers
@@ -1312,7 +1575,7 @@ PASS</pre>
         <a class="xref" href="dev-modeler.htm">Kapitel 6</a>.</p>
 </section>
 <section id="dev-memory-must-escape-pairs" class="section">
-<h3 class="title"><span class="label">8.3.15. </span>Zu einer Regel der Escape-Prüfung gehören ein Programm, das sie ablehnt, und eines, das sie annimmt</h3>
+<h3 class="title"><span class="label">8.3.22. </span>Zu einer Regel der Escape-Prüfung gehören ein Programm, das sie ablehnt, und eines, das sie annimmt</h3>
 <p class="para">Die Prüfung ist schon der Bauart nach vorsichtig, und eine Regel,
         die zu viel ablehnt, ist ebenso leicht geschrieben wie eine, die zu
         wenig ablehnt. Eine neue Regel kommt deshalb mit zwei Testprogrammen

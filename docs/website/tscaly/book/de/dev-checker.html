@@ -44,18 +44,25 @@
 <li class="section"><a href="dev-checker.html#dev-checker-said"><span class="label">8.10.1. </span>Was nicht portiert ist, hält an und sagt es; es antwortet nie</a></li>
 <li class="section"><a href="dev-checker.html#dev-checker-binder-stops"><span class="label">8.10.2. </span>Der Binder beendet seinen Durchlauf beim ersten Stopp</a></li>
 <li class="section"><a href="dev-checker.html#dev-checker-goes-on"><span class="label">8.10.3. </span>Der Checker macht nach einem Stopp weiter, und ein Aufrufer fragt die Marke</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-bind-order"><span class="label">8.10.4. </span>Kinder werden in der Reihenfolge der Referenz gebunden, die nicht immer die des Baums ist</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-unreachable"><span class="label">8.10.5. </span>Nur ein Flussknoten trägt das Flag für Unerreichbarkeit, und geprüft wird das Flag</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-symbol-id"><span class="label">8.10.6. </span>Die ID eines Symbols wird bei der ersten Frage gezogen, nie beim Anlegen des Symbols</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-interned"><span class="label">8.10.7. </span>Typen werden nach ihrer Adresse verglichen, also geht jeder Erzeuger durch seine Tabelle</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-fresh-flags"><span class="label">8.10.8. </span>Ein neuer Typ hat keine aufgelösten Member, welche Flags ihm auch mitgegeben werden</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-write-back"><span class="label">8.10.9. </span>Aus einem Typ gelesene Nutzdaten sind eine Kopie: Geändert wird die Kopie, zurückgeschrieben der ganze Zweig</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-own-tables"><span class="label">8.10.10. </span>Was ein Checker über einen Knoten oder ein Symbol erfährt, hält er in seinen eigenen Tabellen</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-shared-cells"><span class="label">8.10.11. </span>Eine Option, die alle Checker lesen, ist eine gemeinsame Speicherzelle und wird belegt, bevor ein Checker läuft</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-enter-shared"><span class="label">8.10.12. </span>Wer etwas schreibt, was allen Checkern gemeinsam ist, tut es unter der einen Sperre, und die ist nicht wiedereintrittsfähig</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-sorted"><span class="label">8.10.13. </span>Die Diagnosen einer Datei werden sortiert, bevor der Checker mit ihnen antwortet</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-append"><span class="label">8.10.14. </span>Jede Diagnose des Checkers wird durch dieselben zwei Prozeduren angehängt</a></li>
-<li class="section"><a href="dev-checker.html#dev-checker-owned-text"><span class="label">8.10.15. </span>Ein Name, der in einer Tabelle des Checkers bleibt, wird auf die Speicherseite des Checkers kopiert</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-deferred"><span class="label">8.10.4. </span>Eine aufgeschobene Prüfung ist ein Aufruf und ein Zweig, geschrieben in einer einzigen Änderung</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-bind-order"><span class="label">8.10.5. </span>Kinder werden in der Reihenfolge der Referenz gebunden, die nicht immer die des Baums ist</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-unreachable"><span class="label">8.10.6. </span>Nur ein Flussknoten trägt das Flag für Unerreichbarkeit, und geprüft wird das Flag</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-symbol-id"><span class="label">8.10.7. </span>Die ID eines Symbols wird bei der ersten Frage gezogen, nie beim Anlegen des Symbols</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-interned"><span class="label">8.10.8. </span>Typen werden nach ihrer Adresse verglichen, also geht jeder Erzeuger durch seine Tabelle</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-memo-end"><span class="label">8.10.9. </span>Ein Memo gilt als gefüllt, wo die Referenz es füllt, und das ist meist am Ende</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-fresh-flags"><span class="label">8.10.10. </span>Ein neuer Typ hat keine aufgelösten Member, welche Flags ihm auch mitgegeben werden</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-write-back"><span class="label">8.10.11. </span>Aus einem Typ gelesene Nutzdaten sind eine Kopie: Geändert wird die Kopie, zurückgeschrieben der ganze Zweig</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-tuple-target"><span class="label">8.10.12. </span>Woraus ein Tupel besteht, wird sein Ziel gefragt</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-ternary"><span class="label">8.10.13. </span>Der Ternary der Referenz ist hier ein bool, und was nur angenommen wurde, wird gezählt</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-relation-cache"><span class="label">8.10.14. </span>Eine Zeile im Cache der Relation sagt auch, was der Vergleich nebenbei gemeldet hat</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-own-tables"><span class="label">8.10.15. </span>Was ein Checker über einen Knoten oder ein Symbol erfährt, hält er in seinen eigenen Tabellen</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-file-binder"><span class="label">8.10.16. </span>Eine Frage zur Datei eines Knotens geht an den Binder dieser Datei</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-shared-cells"><span class="label">8.10.17. </span>Eine Option, die alle Checker lesen, ist eine gemeinsame Speicherzelle und wird belegt, bevor ein Checker läuft</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-enter-shared"><span class="label">8.10.18. </span>Wer etwas schreibt, was allen Checkern gemeinsam ist, tut es unter der einen Sperre, und die ist nicht wiedereintrittsfähig</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-sorted"><span class="label">8.10.19. </span>Die Diagnosen einer Datei werden sortiert, bevor der Checker mit ihnen antwortet</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-append"><span class="label">8.10.20. </span>Jede Diagnose des Checkers wird durch dieselben zwei Prozeduren angehängt</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-arguments"><span class="label">8.10.21. </span>Jedes Argument einer Meldung wird gebildet, an seiner Stelle und in seiner Reihenfolge</a></li>
+<li class="section"><a href="dev-checker.html#dev-checker-owned-text"><span class="label">8.10.22. </span>Ein Name, der in einer Tabelle des Checkers bleibt, wird auf die Speicherseite des Checkers kopiert</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-checker.html#dev-checker-tests"><span class="label">8.11. </span>Die Tests</a></li>
@@ -136,7 +143,7 @@
             <code class="property">parent</code>, <code class="property">export_<wbr>symbol</code>
             und <code class="property">flags</code>. Drei Felder sind Zahlen:
             <code class="property">id</code>, die bei der ersten Frage gezogen wird
-            (<a class="xref" href="dev-checker.html#dev-checker-symbol-id">Abschnitt 8.10.6</a>),
+            (<a class="xref" href="dev-checker.html#dev-checker-symbol-id">Abschnitt 8.10.7</a>),
             <code class="property">check_<wbr>flags</code>, das nur der Checker schreibt,
             und <code class="property">link_ordinal</code>, über die ein Checker
             findet, was er über das Symbol weiß
@@ -167,7 +174,7 @@
 <p class="para"><span id="dev-checker-binder-indexterm-4" class="indexterm"></span>Ein
       <code class="classname">Binder</code> bindet eine Datei und wird danach nur
       noch gelesen, abgesehen von einem Stopp, den eine spätere Frage an ihn
-      noch vermerken kann (<a class="xref" href="dev-checker.html#dev-checker-enter-shared">Abschnitt 8.10.12</a>).
+      noch vermerken kann (<a class="xref" href="dev-checker.html#dev-checker-enter-shared">Abschnitt 8.10.18</a>).
       <code class="methodname">Binder<wbr>.bind_<wbr>source_file</code> bekommt die
       Speicherseite, auf der angelegt wird, den Knoten der Datei, ihren
       Text, ihren Namen und die Angabe, ob sie ein externes Modul ist, und
@@ -204,7 +211,7 @@
       <code class="methodname">AstNode<wbr>.child_at</code> eines nach dem anderen
       genommen (<a class="xref" href="dev-base.html#dev-base-walk">Abschnitt 7.4.1</a>), sofern die Referenz sie
       nicht in einer anderen Reihenfolge bindet
-      (<a class="xref" href="dev-checker.html#dev-checker-bind-order">Abschnitt 8.10.4</a>).</p>
+      (<a class="xref" href="dev-checker.html#dev-checker-bind-order">Abschnitt 8.10.5</a>).</p>
 <p class="para"><span id="dev-checker-binder-indexterm-6" class="indexterm"></span>Eine
       Deklaration geht durch
       <code class="function">declare_<wbr>symbol_<wbr>and_<wbr>add_<wbr>to_<wbr>symbol_<wbr>table</code>. Diese
@@ -802,12 +809,28 @@ f 79 107 109 3 -1 -1 -1</pre>
             <code class="function">new_type</code> an, einen intrinsischen
             <code class="function">new_intrinsic_type</code>, und verglichen werden
             Typen überall nach ihrer Adresse
-            (<a class="xref" href="dev-checker.html#dev-checker-interned">Abschnitt 8.10.7</a>).</p>
+            (<a class="xref" href="dev-checker.html#dev-checker-interned">Abschnitt 8.10.8</a>).</p>
+<p class="para"><span id="dev-checker-records-indexterm-3" class="indexterm"></span>Ein
+            Alias hat zwei Formen. Eine Routine, die einen Typ anlegt,
+            nimmt ihn als einen einzigen Parameter, eine Referenz auf den
+            Record <code class="classname">TypeAlias</code> mit einem Symbol und
+            dessen Typargumenten, wie es die Routinen der Referenz tun; am
+            Typ sind es die zwei Fächer, und
+            <code class="methodname">Checker<wbr>.set_<wbr>type_<wbr>alias</code> schreibt das
+            eine in das andere, wo die Referenz
+            <code class="code">t.alias = alias</code> zuweist. Der Alias gehört zum
+            Schlüssel der Tabellen für Unions, Intersections und
+            Indexed-Access-Typen
+            (<code class="methodname">Checker<wbr>.type_<wbr>alias_<wbr>matches</code>):
+            <code class="code">type A = string | number</code> und ein bloßes
+            <code class="code">string | number</code> haben dieselben Bestandteile und
+            sind zwei Typen, denn der eine wird als <code class="literal">A</code>
+            ausgegeben.</p>
 </dd>
 </div>
 <div class="varlistentry">
 <dt class="term">Die Intern-Tabellen der Typen</dt>
-<dd class="listitem"><p class="para"><span id="dev-checker-records-indexterm-3" class="indexterm"></span>Einen
+<dd class="listitem"><p class="para"><span id="dev-checker-records-indexterm-4" class="indexterm"></span>Einen
             Literaltyp gibt es für seinen Wert nur einmal: Die
             String-Literaltypen stehen im Array
             <code class="property">string_<wbr>literal_<wbr>types</code>, zu dem ein Index mit
@@ -830,7 +853,7 @@ f 79 107 109 3 -1 -1 -1</pre>
 </div>
 <div class="varlistentry">
 <dt class="term">Was über ein Symbol bekannt ist</dt>
-<dd class="listitem"><p class="para"><span id="dev-checker-records-indexterm-4" class="indexterm"></span><span id="dev-checker-records-indexterm-5" class="indexterm"></span>Die
+<dd class="listitem"><p class="para"><span id="dev-checker-records-indexterm-5" class="indexterm"></span><span id="dev-checker-records-indexterm-6" class="indexterm"></span>Die
             Referenz führt für jede Familie von Fragen eine Map von einem
             Symbol auf einen Record mit Links. Die meistgebrauchte davon,
             der Typ des Symbols als Wert, ist hier ein flaches Array:
@@ -857,7 +880,7 @@ f 79 107 109 3 -1 -1 -1</pre>
 </div>
 <div class="varlistentry">
 <dt class="term">Was über einen Knoten bekannt ist</dt>
-<dd class="listitem"><p class="para"><span id="dev-checker-records-indexterm-6" class="indexterm"></span>Vier
+<dd class="listitem"><p class="para"><span id="dev-checker-records-indexterm-7" class="indexterm"></span>Vier
             Tabellen haben einen Knoten als Schlüssel:
             <code class="property">type_node_<wbr>links</code> (der Typ, zu dem ein
             Typknoten aufgelöst wurde), <code class="property">node_links</code> (die
@@ -887,7 +910,7 @@ f 79 107 109 3 -1 -1 -1</pre>
 </div>
 <div class="varlistentry">
 <dt class="term">Eine Signatur</dt>
-<dd class="listitem"><p class="para"><span id="dev-checker-records-indexterm-7" class="indexterm"></span><code class="classname">Signature</code>
+<dd class="listitem"><p class="para"><span id="dev-checker-records-indexterm-8" class="indexterm"></span><code class="classname">Signature</code>
             enthält die <code class="property">declaration</code>, die
             <code class="property">type_parameters</code> und
             <code class="property">parameters</code>, den
@@ -901,7 +924,7 @@ f 79 107 109 3 -1 -1 -1</pre>
 </div>
 <div class="varlistentry">
 <dt class="term">Ein Mapper</dt>
-<dd class="listitem"><p class="para"><span id="dev-checker-records-indexterm-8" class="indexterm"></span>Der
+<dd class="listitem"><p class="para"><span id="dev-checker-records-indexterm-9" class="indexterm"></span>Der
             <code class="code">TypeMapper</code> der Referenz ist ein Interface mit einer
             Implementierung für jede Art, Typparameter auf Typen abzubilden.
             Hier ist er die Union <code class="classname">TypeMapperData</code> mit
@@ -979,6 +1002,18 @@ f 79 107 109 3 -1 -1 -1</pre>
       <code class="function">symbol_arg</code> den Namen eines Symbols, und
       <code class="function">arg_text</code> macht ein Argument aus einem Stück
       Text.</p>
+<p class="para">Setzt die Referenz eine eigene Meldung über das, was die Relation
+      meldet, so ist der Code der Diagnose der der äußeren Meldung. Eine
+      Routine, die einen solchen Vergleich beginnt, reicht den Code als
+      <code class="varname">head_code</code> hinunter
+      (<code class="function">check_<wbr>type_<wbr>related_to_ex</code>), oder der Code wird
+      nachträglich überschrieben
+      (<code class="methodname">DiagnosticList<wbr>.recode_at</code>). Übergibt die
+      Referenz eine Kopfmeldung, die die Portierung weglässt, so fehlt
+      keine Diagnose, sondern eine trägt den falschen Code: 2322, ein Typ,
+      der einem Typ nicht zugewiesen werden kann, wo die Referenz 2345
+      meldet, ein Argument, das einem Parameter nicht zugewiesen werden
+      kann.</p>
 <p class="para">Bei einem Knoten einer Bibliothek
       (<code class="function">node_is_<wbr>in_lib</code>) meldet
       <code class="function">error_<wbr>on_node</code> nichts: Die Referenz ordnet eine
@@ -986,10 +1021,10 @@ f 79 107 109 3 -1 -1 -1</pre>
       nicht fragen. Während eine Meldung gebildet wird und dabei der
       Typ-Printer arbeitet, wird eine Diagnose verworfen, die auf der
       zweiten Ebene dieser Verschachtelung entsteht
-      (<a class="xref" href="dev-checker.html#dev-checker-append">Abschnitt 8.10.14</a>).</p>
+      (<a class="xref" href="dev-checker.html#dev-checker-append">Abschnitt 8.10.20</a>).</p>
 <p class="para"><code class="methodname">Checker<wbr>.get_<wbr>diagnostics</code> prüft die
       ausgewählte Datei mit <code class="function">check_<wbr>source_file</code> und
-      sortiert dann die Liste (<a class="xref" href="dev-checker.html#dev-checker-sorted">Abschnitt 8.10.13</a>). Der
+      sortiert dann die Liste (<a class="xref" href="dev-checker.html#dev-checker-sorted">Abschnitt 8.10.19</a>). Der
       Dump gibt jede Diagnose als eine Zeile <code class="literal">C</code> mit
       Position, Ende und Code aus; der Treiber nimmt die Liste und schreibt
       die Meldungen (<a class="xref" href="dev-driver.html">Kapitel 10</a>).</p>
@@ -1122,8 +1157,8 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
       dieselben Bäume, Symbole und Flussgraphen, die nicht mehr geschrieben
       werden, sobald die Dateien gebunden sind, abgesehen von dem Wenigen,
       das bei der ersten Frage angelegt wird
-      (<a class="xref" href="dev-checker.html#dev-checker-own-tables">Abschnitt 8.10.10</a>,
-      <a class="xref" href="dev-checker.html#dev-checker-enter-shared">Abschnitt 8.10.12</a>); jeder hat seine eigene
+      (<a class="xref" href="dev-checker.html#dev-checker-own-tables">Abschnitt 8.10.15</a>,
+      <a class="xref" href="dev-checker.html#dev-checker-enter-shared">Abschnitt 8.10.18</a>); jeder hat seine eigene
       Speicherseite, seine eigenen Typen und seine eigenen Link-Tabellen.
       Der Pool ist in jedem Programm der Maßstäbe ausgeschaltet und dort
       eingeschaltet, wo ein Treiber ihn einschaltet
@@ -1140,9 +1175,9 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
       der Speicher unter ihnen aufgeteilt ist und was das Ganze sicher
       macht, steht in <a class="xref" href="dev-memory.html">Kapitel 5</a>; die Regeln, die der Code
       des Checkers selbst dafür einhält, sind
-      <a class="xref" href="dev-checker.html#dev-checker-own-tables">Abschnitt 8.10.10</a>,
-      <a class="xref" href="dev-checker.html#dev-checker-shared-cells">Abschnitt 8.10.11</a> und
-      <a class="xref" href="dev-checker.html#dev-checker-enter-shared">Abschnitt 8.10.12</a>.</p>
+      <a class="xref" href="dev-checker.html#dev-checker-own-tables">Abschnitt 8.10.15</a>,
+      <a class="xref" href="dev-checker.html#dev-checker-shared-cells">Abschnitt 8.10.17</a> und
+      <a class="xref" href="dev-checker.html#dev-checker-enter-shared">Abschnitt 8.10.18</a>.</p>
 </section>
 <section id="dev-checker-must" class="section">
 <h2 class="title"><span class="label">8.10. </span>Was gelten muss</h2>
@@ -1237,8 +1272,33 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         arbeitet damit weiter und meldet dann womöglich etwas, was die
         Referenz nicht meldet.</p>
 </section>
+<section id="dev-checker-deferred" class="section">
+<h3 class="title"><span class="label">8.10.4. </span>Eine aufgeschobene Prüfung ist ein Aufruf und ein Zweig, geschrieben in einer einzigen Änderung</h3>
+<p class="para"><span id="dev-checker-deferred-indexterm-1" class="indexterm"></span>Die
+        Referenz schiebt manche Prüfungen auf, bis die Anweisungen der
+        Datei erledigt sind, darunter die des Rumpfs eines
+        Funktionsausdrucks. Ein Aufruf von
+        <code class="function">check_<wbr>node_<wbr>deferred</code> legt den Knoten in die
+        Liste <code class="property">deferred_<wbr>nodes</code>, und
+        <code class="function">check_<wbr>deferred_<wbr>node_<wbr>worker</code> tut später für
+        jede Art, was zu tun ist. Nur die Liste verbindet die beiden. Ein
+        Aufruf für eine Art, die dort keinen Zweig hat, lässt sich
+        kompilieren und läuft, und der Knoten wird nie geprüft: kein
+        Stopp, keine Meldung, nur eine Diagnose, die fehlt. Wer einen
+        Aufruf von <code class="code">checkNodeDeferred</code> der Referenz portiert,
+        schreibt deshalb in derselben Änderung den Zweig für diese Art,
+        wenn er noch nicht da ist.</p>
+<p class="para">Die Liste enthält einen Knoten nur einmal, wie die geordnete
+        Menge der Referenz. <code class="function">check_<wbr>deferred_<wbr>nodes</code>
+        durchläuft sie, während sie wächst, und eine Prüfung, die ihren
+        eigenen Knoten wieder aufschiebt, käme sonst nie zu einem Ende.
+        Das sichert der Maßstab des Checkers, soweit eine Einheit in einem
+        solchen Knoten etwas zu melden hat;
+        <code class="filename">packages/<wbr>tscaly/<wbr>tests/<wbr>diagcheck.sh</code> sieht es
+        nicht, denn das Skript findet nicht, was fehlt.</p>
+</section>
 <section id="dev-checker-bind-order" class="section">
-<h3 class="title"><span class="label">8.10.4. </span>Kinder werden in der Reihenfolge der Referenz gebunden, die nicht immer die des Baums ist</h3>
+<h3 class="title"><span class="label">8.10.5. </span>Kinder werden in der Reihenfolge der Referenz gebunden, die nicht immer die des Baums ist</h3>
 <p class="para"><span id="dev-checker-bind-order-indexterm-1" class="indexterm"></span>Die
         Reihenfolge, in der der Binder die Knoten besucht, entscheidet über
         die Reihenfolge, in der Symbole angelegt und Diagnosen gemeldet
@@ -1269,7 +1329,7 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         der eigene Durchlauf des Dumps auf sie trifft.</p>
 </section>
 <section id="dev-checker-unreachable" class="section">
-<h3 class="title"><span class="label">8.10.5. </span>Nur ein Flussknoten trägt das Flag für Unerreichbarkeit, und geprüft wird das Flag</h3>
+<h3 class="title"><span class="label">8.10.6. </span>Nur ein Flussknoten trägt das Flag für Unerreichbarkeit, und geprüft wird das Flag</h3>
 <p class="para"><span id="dev-checker-unreachable-indexterm-1" class="indexterm"></span>Ein
         Binder legt genau einen Knoten mit
         <code class="constant">FlowFlagsUnreachable</code> an, sein
@@ -1296,7 +1356,7 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         sind.</p>
 </section>
 <section id="dev-checker-symbol-id" class="section">
-<h3 class="title"><span class="label">8.10.6. </span>Die ID eines Symbols wird bei der ersten Frage gezogen, nie beim Anlegen des Symbols</h3>
+<h3 class="title"><span class="label">8.10.7. </span>Die ID eines Symbols wird bei der ersten Frage gezogen, nie beim Anlegen des Symbols</h3>
 <p class="para"><span id="dev-checker-symbol-id-indexterm-1" class="indexterm"></span>Die
         Referenz nummeriert ein Symbol erst, wenn zum ersten Mal jemand nach
         seiner ID fragt. Die Nummer kommt aus einem einzigen Zähler des
@@ -1317,11 +1377,11 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
 <p class="para">Die <code class="property">link_ordinal</code> ist eine andere Nummer und
         darf nicht anstelle der ID verwendet werden: Sie wird beim Anlegen
         vergeben, wird nie ausgegeben und dient nur als Index
-        (<a class="xref" href="dev-checker.html#dev-checker-own-tables">Abschnitt 8.10.10</a>). Das sichert der Maßstab
+        (<a class="xref" href="dev-checker.html#dev-checker-own-tables">Abschnitt 8.10.15</a>). Das sichert der Maßstab
         des Binders, der die Namen der Symbole vergleicht.</p>
 </section>
 <section id="dev-checker-interned" class="section">
-<h3 class="title"><span class="label">8.10.7. </span>Typen werden nach ihrer Adresse verglichen, also geht jeder Erzeuger durch seine Tabelle</h3>
+<h3 class="title"><span class="label">8.10.8. </span>Typen werden nach ihrer Adresse verglichen, also geht jeder Erzeuger durch seine Tabelle</h3>
 <p class="para"><span id="dev-checker-interned-indexterm-1" class="indexterm"></span>Zwei
         Typen sind derselbe Typ, wenn sie dasselbe Objekt sind. Ob eine
         Union einen Typ schon enthält, ob ein Literaltyp die frische Form
@@ -1358,8 +1418,43 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         und durch die Diagnosen, die entstehen, wenn die Identität zweier
         Typen verfehlt wird.</p>
 </section>
+<section id="dev-checker-memo-end" class="section">
+<h3 class="title"><span class="label">8.10.9. </span>Ein Memo gilt als gefüllt, wo die Referenz es füllt, und das ist meist am Ende</h3>
+<p class="para"><span id="dev-checker-memo-end-indexterm-1" class="indexterm"></span>Die
+        Referenz hebt eine Antwort in einem Fach auf, und nil im Fach
+        heißt, dass noch niemand gefragt hat; wo auch „es gibt keines“ eine
+        Antwort ist, hat sie dafür einen eigenen Wert. Die Portierung hat
+        neben dem Fach ein Flag, etwa
+        <code class="property">effects_<wbr>computed</code> und
+        <code class="property">type_predicate_<wbr>computed</code>, und das Flag sagt
+        „gefragt und beantwortet“. Es wird zusammen mit der Antwort
+        geschrieben, nach dem letzten Aufruf, der sie berechnet. Am Anfang
+        gesetzt, sieht es wie ein nützlicher Schutz gegen das Fragen im
+        Kreis aus, und die Referenz hat diesen Schutz nicht: Eine Frage,
+        die zu sich selbst zurückkommt, bekäme die Antwort „es gibt
+        keines“, während die Referenz weiterrechnet, in ihrem Stack der
+        Auflösungen auf den Kreis trifft und ihn meldet, zum Beispiel den
+        Typalias, der auf sich selbst verweist (2456). Eine Berechnung
+        dieser Art, die angehalten hat, setzt gar kein Flag.</p>
+<p class="para">Wo die Referenz selbst zuerst schreibt, tut es auch die
+        Portierung.
+        <code class="methodname">Checker<wbr>.get_<wbr>type_<wbr>predicate_<wbr>of_<wbr>signature</code>
+        kennzeichnet das Fach, bevor die Methode ein Prädikat aus einem
+        Rumpf herleitet, weil die Referenz dort
+        <code class="code">noTypePredicate</code> ablegt, „avoid infinite loop“
+        (Endlosschleife vermeiden), und nimmt das Kennzeichen wieder weg,
+        wenn die Herleitung anhält;
+        <code class="methodname">Checker<wbr>.compute_<wbr>enum_<wbr>member_<wbr>values</code>
+        beginnt mit dem Flag wie die Referenz. Auf welche der beiden Arten
+        ein Fach gefüllt wird, liest man in der Referenz nach, Zweig für
+        Zweig. Das sichert der Maßstab des Checkers in der zweiten Stufe: Werden
+        die beiden oben genannten Flags am Anfang gesetzt, verliert eine
+        Einheit von
+        <code class="filename made">controlFlowFunctionLikeCircular1.ts</code>
+        ihre Diagnose 2456.</p>
+</section>
 <section id="dev-checker-fresh-flags" class="section">
-<h3 class="title"><span class="label">8.10.8. </span>Ein neuer Typ hat keine aufgelösten Member, welche Flags ihm auch mitgegeben werden</h3>
+<h3 class="title"><span class="label">8.10.10. </span>Ein neuer Typ hat keine aufgelösten Member, welche Flags ihm auch mitgegeben werden</h3>
 <p class="para"><code class="function">new_type</code> löscht aus dem, was der Aufrufer
         übergibt, drei Objekt-Flags:
         <code class="constant">ObjectFlagsMembersResolved</code>,
@@ -1378,7 +1473,7 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         selbst.</p>
 </section>
 <section id="dev-checker-write-back" class="section">
-<h3 class="title"><span class="label">8.10.9. </span>Aus einem Typ gelesene Nutzdaten sind eine Kopie: Geändert wird die Kopie, zurückgeschrieben der ganze Zweig</h3>
+<h3 class="title"><span class="label">8.10.11. </span>Aus einem Typ gelesene Nutzdaten sind eine Kopie: Geändert wird die Kopie, zurückgeschrieben der ganze Zweig</h3>
 <p class="para"><span id="dev-checker-write-back-indexterm-1" class="indexterm"></span>Die
         Referenz hält einen Zeiger auf die Nutzdaten eines Typs und weist
         einem Feld darin etwas zu. Hier bindet ein <code class="code">when</code>, das
@@ -1410,8 +1505,136 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         <code class="classname">UnionTypeData</code> wird daher unmittelbar über sie
         geschrieben.</p>
 </section>
+<section id="dev-checker-tuple-target" class="section">
+<h3 class="title"><span class="label">8.10.12. </span>Woraus ein Tupel besteht, wird sein Ziel gefragt</h3>
+<p class="para"><span id="dev-checker-tuple-target-indexterm-1" class="indexterm"></span><span id="dev-checker-tuple-target-indexterm-2" class="indexterm"></span>Ein
+        Tupeltyp wie <code class="literal">[string, number]</code> ist eine
+        Typreferenz: Die Typen seiner Elemente sind seine Argumente, und
+        wie viele es sind, welche optional sind und ob er nur gelesen
+        werden darf, steht in seinem Ziel. Die Referenz schreibt
+        <code class="code">t.TargetTupleType()</code>, und das führt dorthin. Die
+        Portierung geht diesen Schritt offen, mit
+        <code class="methodname">Checker<wbr>.target_of</code>, und fragt das Ziel:
+        <code class="function">tuple_<wbr>element_<wbr>infos_of</code>,
+        <code class="function">tuple_<wbr>combined_<wbr>flags_of</code>,
+        <code class="function">tuple_<wbr>fixed_<wbr>length_of</code>,
+        <code class="function">tuple_<wbr>readonly_of</code>. Jede dieser Funktionen
+        sieht zuerst nach, ob sie das Ziel eines Tupels bekommen hat, und
+        antwortet sonst mit null, keinen Flags, 0 oder false. Fragt man
+        also die Typreferenz <code class="varname">t</code> selbst, so ist das kein
+        Fehler, den jemand sieht: Die Antworten sind die eines Tupels ohne
+        Elemente, und der Typ, der daraus entsteht, hat die falsche
+        Stelligkeit (<code class="methodname">Checker<wbr>.pad_<wbr>tuple_type</code> hat
+        das Beispiel in seinem Kommentar).</p>
+<p class="para">Bei den Typen der Elemente ist es umgekehrt:
+        <code class="methodname">Checker<wbr>.get_<wbr>element_<wbr>types</code> nimmt die
+        Typreferenz. Die Methode antwortet mit null bei einem Stopp und
+        auch beim leeren Tupel, das keine Argumente hat; ist
+        <code class="function">unported_mark</code> verglichen
+        (<a class="xref" href="dev-checker.html#dev-checker-goes-on">Abschnitt 8.10.3</a>), so ist null die leere
+        Liste, und es geht damit weiter.
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>emptylist.py</code> führt die
+        Stellen auf, an denen ein solches null geprüft wird. Das sichert
+        der Maßstab des Checkers, der die Typen ausgibt.</p>
+</section>
+<section id="dev-checker-ternary" class="section">
+<h3 class="title"><span class="label">8.10.13. </span>Der Ternary der Referenz ist hier ein bool, und was nur angenommen wurde, wird gezählt</h3>
+<p class="para"><span id="dev-checker-ternary-indexterm-1" class="indexterm"></span><span id="dev-checker-ternary-indexterm-2" class="indexterm"></span>Die
+        Vergleiche der Referenz antworten mit einem von vier Werten:
+        falsch, wahr, vielleicht – wahr, falls ein noch laufender
+        Vergleich wahr ergibt – und unbekannt, wo eine Varianz noch
+        gemessen wird. Fast jede Stelle, die die Antwort liest, fragt nur,
+        ob sie falsch ist; die Relation der Portierung antwortet deshalb
+        mit einem <code class="code">bool</code>. Was ein <code class="code">bool</code> verliert,
+        wird gezählt:
+        <code class="function">recursive_<wbr>type_<wbr>related_to</code> zählt
+        <code class="property">rel_maybe_hits</code> hoch, wo es etwas annimmt, und
+        <code class="property">rel_unknown_hits</code> steht für das Unbekannte.
+        Ein Ergebnis war endgültig, wenn sich keiner der beiden Zähler
+        bewegt hat, während es berechnet wurde. Wo die Referenz eine
+        Relation nach <code class="code">== TernaryTrue</code> fragt, vergleicht die
+        Portierung beide Zähler vor und nach dem Aufruf, wie es der Zweig
+        für das Ziel <code class="literal">keyof T</code> tut; ein einfaches
+        <code class="code">if</code> hält dort einen Constraint, der auf sich selbst
+        verweist, für einen Beweis. An zwei Stellen ist die Portierung
+        nicht so genau: Wo die Relation nach zehn Ebenen eines einzigen
+        bedingten Typs aufgibt, antwortet sie mit wahr und zählt nichts,
+        und die Referenz antwortet mit vielleicht. Keine Einheit des
+        Korpus zeigt diesen Unterschied.</p>
+<p class="para">Und wo der dritte Wert der Algorithmus ist, bleibt er ein
+        Wert.
+        <code class="methodname">Checker<wbr>.discriminate_<wbr>type_<wbr>by_<wbr>discriminable_<wbr>items</code>
+        führt für jeden Bestandteil einer Union eine Zahl,
+        <code class="constant">DiscriminateFalse</code>,
+        <code class="constant">DiscriminateMaybe</code> oder
+        <code class="constant">DiscriminateTrue</code>. Ein Bestandteil, dessen
+        Eigenschaft nicht passt, wird zu „vielleicht“; sind alle gefragt,
+        so wird aus jedem „vielleicht“ ein „falsch“, wenn einer der
+        Bestandteile gepasst hat, und wieder ein „wahr“, wenn keiner
+        gepasst hat. Mit einem <code class="code">bool</code> schlösse eine Eigenschaft, die zu
+        keinem Bestandteil passt, alle aus; die Methode antwortet dann mit
+        der ganzen Union, und was die anderen Eigenschaften entschieden
+        hatten, geht verloren.</p>
+<p class="para">Der Maßstab des Checkers gibt weder einen Ternary noch einen
+        Zähler aus. Er sichert beide Regeln mittelbar, durch die Typen und
+        Diagnosen, die daraus folgen, und zwar an Einheiten der zweiten
+        Stufe: <code class="filename made">recursiveTypeRelations.ts</code>
+        weicht ab, wenn der Zweig für <code class="literal">keyof T</code> die Zähler
+        nicht vergleicht, und
+        <code class="filename made">unionErrorMessageOnMatchingDiscriminant.ts</code>,
+        wenn das „vielleicht“ eines Bestandteils ein „falsch“ ist.</p>
+</section>
+<section id="dev-checker-relation-cache" class="section">
+<h3 class="title"><span class="label">8.10.14. </span>Eine Zeile im Cache der Relation sagt auch, was der Vergleich nebenbei gemeldet hat</h3>
+<p class="para"><span id="dev-checker-relation-cache-indexterm-1" class="indexterm"></span><span id="dev-checker-relation-cache-indexterm-2" class="indexterm"></span>Das
+        Ergebnis eines Vergleichs zweier strukturierter Typen wird in
+        einer Zeile aufgehoben (<code class="function">rel_result_set</code>), und
+        <code class="function">recursive_<wbr>type_<wbr>related_to</code> fragt zuerst nach
+        der Zeile. Ein Vergleich antwortet nicht nur mit Ja oder Nein:
+        Während er läuft, setzt er Bits in
+        <code class="property">reliability_<wbr>flags</code>, und daran erkennt die
+        Messung der Varianz eines Typparameters, dass ihr Ergebnis nicht
+        messbar oder nicht verlässlich ist. Ein Vergleich, der aus dem
+        Cache beantwortet wird, läuft nicht; deshalb trägt die Zeile die
+        Bits
+        (<code class="constant">RelationComparisonResultReportsUnmeasurable</code>,
+        <code class="constant">RelationComparisonResultReportsUnreliable</code>),
+        und ein Treffer setzt sie wieder. Auch alles andere, was ein
+        Vergleich künftig nebenbei melden soll, braucht seinen Platz in
+        der Zeile; sonst hängt die Antwort davon ab, ob dieselben zwei
+        Typen schon einmal verglichen wurden.</p>
+<p class="para">Auch welche Zeilen geschrieben werden, ist die Regel der
+        Referenz. Ein Fehlschlag wird sofort geschrieben. Ein Erfolg, der
+        auf einer Annahme beruht
+        (<a class="xref" href="dev-checker.html#dev-checker-ternary">Abschnitt 8.10.13</a>), wird erst geschrieben,
+        wenn ein Vergleich darüber sich als endgültig wahr erweist oder
+        der äußerste gelungen ist, zusammen mit allen, die darauf gewartet
+        haben; ist der äußerste auf eine noch laufende Messung der Varianz
+        getroffen, wird keiner von ihnen geschrieben. Ein
+        Fehlschlag aus dem Cache wird nicht verwendet, während eine
+        Meldung zusammengestellt wird, denn das tut der Vergleich selbst;
+        ausgenommen ist ein Fehlschlag, weil der Vergleich zu tief oder zu
+        umfangreich war: Dessen Meldung wird aus der Zeile noch einmal
+        ausgegeben.
+        Der Cache gilt wie in der Referenz auch, während Varianzen
+        gemessen werden. Eine Zeile, die die Referenz nicht schreibt, ist
+        dort falsch: Eine spätere Frage wird aus ihr beantwortet, während
+        die Referenz neu vergleicht, mit einem anderen Ergebnis.</p>
+<p class="para">Der Maßstab des Checkers gibt keine Zeilen des Caches aus. Einen
+        Fehler zeigt er hier nur mittelbar, durch eine Diagnose zu viel
+        oder zu wenig, und zwar an Einheiten der zweiten Stufe:
+        <code class="filename made">varianceMeasurement.ts</code> verliert
+        eine, wenn ein Erfolg geschrieben wird, der auf eine noch laufende
+        Messung getroffen ist, und
+        <code class="filename made">varianceRepeatedlyPropegatesWithUnreliableFlag.ts</code>
+        bekommt eine zu viel, wenn ein Treffer die Bits nicht wieder
+        setzt. Dass eine Zeile
+        fehlt, zeigt keine Einheit: Schreibt ein Erfolg nur seine eigene
+        Zeile und nicht die der wartenden Vergleiche, ergeben alle
+        Einheiten dasselbe.</p>
+</section>
 <section id="dev-checker-own-tables" class="section">
-<h3 class="title"><span class="label">8.10.10. </span>Was ein Checker über einen Knoten oder ein Symbol erfährt, hält er in seinen eigenen Tabellen</h3>
+<h3 class="title"><span class="label">8.10.15. </span>Was ein Checker über einen Knoten oder ein Symbol erfährt, hält er in seinen eigenen Tabellen</h3>
 <p class="para"><span id="dev-checker-own-tables-indexterm-1" class="indexterm"></span>Die Bäume
         und die Symbole des Binders sind allen Checkern eines Programms
         gemeinsam. Ein Checker schreibt nichts von dem, was er findet, an
@@ -1442,8 +1665,39 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         ist, bestehen die beiden Antworten aus denselben Bytes
         (<a class="xref" href="dev-memory.html">Kapitel 5</a>).</p>
 </section>
+<section id="dev-checker-file-binder" class="section">
+<h3 class="title"><span class="label">8.10.16. </span>Eine Frage zur Datei eines Knotens geht an den Binder dieser Datei</h3>
+<p class="para"><span id="dev-checker-file-binder-indexterm-1" class="indexterm"></span>Ein
+        <code class="classname">Binder</code> gehört zu einer einzigen Datei. Er
+        beantwortet, ob die Datei ein Modul und ob sie eine
+        Deklarationsdatei ist, und er liest ihren Text: wo ein Token
+        beginnt, welche Spanne ein Fehler bekommt, was ein Stück des
+        Quelltextes sagt. Der eigene Binder des Checkers, das Feld
+        <code class="property">b</code>, ist der der Datei, die er gerade prüft,
+        und ein Knoten, den er ansieht, kann in einer anderen Datei oder
+        in einer Bibliothek liegen. Die Frage geht dann an
+        <code class="function">binder_<wbr>of_node</code>; die Methode sucht den Binder
+        anhand der Datei des Knotens. Eine Schleife über die Dateien eines
+        Programms nimmt Datei und Binder mit demselben Index,
+        <code class="methodname">ProgramFiles<wbr>.file_at</code> und
+        <code class="methodname">ProgramFiles<wbr>.binder_at</code>, und reicht den
+        Binder weiter, so wie
+        <code class="function">merge_<wbr>file_<wbr>globals</code> und
+        <code class="function">collect_<wbr>module_<wbr>augmentations</code> den ihren
+        übergeben bekommen.</p>
+<p class="para">Auch der falsche Binder antwortet. Er sagt von einem Skript,
+        es sei ein Modul, weil die gerade geprüfte Datei eines ist, und ein
+        <code class="literal">declare module</code> dieses Skripts wird dann als
+        Erweiterung eines Moduls zusammengeführt; oder er liest den Text
+        der einen Datei an den Positionen der anderen. Der Maßstab des
+        Checkers zeigt den Fehler nur gegenüber der Bibliothek, denn er
+        prüft neben ihr eine einzige Datei. Zwischen den Dateien eines
+        Programms sichern die Maßstäbe für ganze Fälle die Regel, soweit
+        ein Fall mehrere Dateien hat
+        (<a class="xref" href="dev-testing.html#dev-testing-cases">Abschnitt 3.11</a>).</p>
+</section>
 <section id="dev-checker-shared-cells" class="section">
-<h3 class="title"><span class="label">8.10.11. </span>Eine Option, die alle Checker lesen, ist eine gemeinsame Speicherzelle und wird belegt, bevor ein Checker läuft</h3>
+<h3 class="title"><span class="label">8.10.17. </span>Eine Option, die alle Checker lesen, ist eine gemeinsame Speicherzelle und wird belegt, bevor ein Checker läuft</h3>
 <p class="para">Die Speicherzellen <code class="literal">checker_...</code> sind als
         <code class="code">shared</code> deklariert. Eine Speicherzelle eines Moduls, die
         <code class="code">mutable</code> ist, gehört dem Thread: Ein Checker in einem
@@ -1462,7 +1716,7 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         belegt.</p>
 </section>
 <section id="dev-checker-enter-shared" class="section">
-<h3 class="title"><span class="label">8.10.12. </span>Wer etwas schreibt, was allen Checkern gemeinsam ist, tut es unter der einen Sperre, und die ist nicht wiedereintrittsfähig</h3>
+<h3 class="title"><span class="label">8.10.18. </span>Wer etwas schreibt, was allen Checkern gemeinsam ist, tut es unter der einen Sperre, und die ist nicht wiedereintrittsfähig</h3>
 <p class="para"><span id="dev-checker-enter-shared-indexterm-1" class="indexterm"></span>An
         einigen wenigen Stellen schreibt das Prüfen doch in den gemeinsamen
         Zustand: Eine Modulauflösung füllt die Caches von
@@ -1485,7 +1739,7 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         Sperre.</p>
 </section>
 <section id="dev-checker-sorted" class="section">
-<h3 class="title"><span class="label">8.10.13. </span>Die Diagnosen einer Datei werden sortiert, bevor der Checker mit ihnen antwortet</h3>
+<h3 class="title"><span class="label">8.10.19. </span>Die Diagnosen einer Datei werden sortiert, bevor der Checker mit ihnen antwortet</h3>
 <p class="para"><span id="dev-checker-sorted-indexterm-1" class="indexterm"></span><code class="methodname">Checker<wbr>.get_<wbr>diagnostics</code>
         ruft am Ende <code class="function">sort_by_<wbr>position</code> für die Liste
         auf. Der Checker findet Diagnosen in der Reihenfolge seines
@@ -1506,7 +1760,7 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         Entdeckens scheitert.</p>
 </section>
 <section id="dev-checker-append" class="section">
-<h3 class="title"><span class="label">8.10.14. </span>Jede Diagnose des Checkers wird durch dieselben zwei Prozeduren angehängt</h3>
+<h3 class="title"><span class="label">8.10.20. </span>Jede Diagnose des Checkers wird durch dieselben zwei Prozeduren angehängt</h3>
 <p class="para">Alle Prozeduren, die etwas melden, enden in
         <code class="function">add_diagnostic_<wbr>direct_with</code> oder
         <code class="function">add_diagnostic_<wbr>at_<wbr>node_with</code>, und nichts sonst
@@ -1522,8 +1776,46 @@ grep -v <span class="s">'^ *;'</span> packages/tscaly/<span class="n">0</span>.<
         die die Referenz fallen lässt, und ordnet eine Diagnose einer
         anderen Datei bei der ein, die gerade geprüft wird.</p>
 </section>
+<section id="dev-checker-arguments" class="section">
+<h3 class="title"><span class="label">8.10.21. </span>Jedes Argument einer Meldung wird gebildet, an seiner Stelle und in seiner Reihenfolge</h3>
+<p class="para"><span id="dev-checker-arguments-indexterm-1" class="indexterm"></span><span id="dev-checker-arguments-indexterm-2" class="indexterm"></span>Die
+        Namen der Typen in einer Meldung sehen wie Beiwerk aus, und ein
+        Maßstab, der Position, Ende und Code vergleicht, sieht sie nicht.
+        Sie zu bilden ist aber Arbeit des Checkers:
+        <code class="code">TypeToString</code> der Referenz löst die Member eines
+        anonymen Typs und die Rückgabetypen seiner Methoden auf, und
+        geschieht das mitten in einer anderen Frage, dann trifft
+        <code class="function">push_type_<wbr>resolution</code> gerade dort wieder auf
+        diese Frage, und ein Kreis wird gemeldet, zum Beispiel eine
+        Funktion, deren Rückgabetyp von ihr selbst abhängt (7023). Eine
+        Portierung, die das Argument weglässt, rechnet zu Ende und meldet
+        nichts.</p>
+<p class="para">Was die Referenz einer Meldung übergibt, wird deshalb hier an
+        derselben Stelle und in derselben Reihenfolge gebildet: mit
+        <code class="function">type_arg</code> und
+        <code class="function">symbol_arg</code>, wo der Text aufgehoben wird, und
+        mit <code class="function">name_type_<wbr>for_<wbr>message</code>, das den Typ ausgibt
+        und den Text verwirft, wo die Portierung ihn nicht braucht.
+        <code class="methodname">Checker<wbr>.report_<wbr>nonexistent_<wbr>property</code> tut
+        beides: Bei einer Union nennt die Methode zuerst den Bestandteil,
+        dem die Eigenschaft fehlt – eine Zeile der Meldungskette der
+        Referenz, die die Portierung nicht aufhebt –, und dann den Typ der
+        eigenen Meldung.
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>msgpending.py</code> führt die
+        Stellen auf, die eine Meldung mit Platzhaltern melden und in dieser
+        Zeile kein Argument übergeben.</p>
+<p class="para">Dass ein Argument nicht gebildet wurde, zeigt der Maßstab des
+        Checkers nur mittelbar: Es fehlt dann die Diagnose, die den Kreis
+        meldet. Für die Argumente, die aufgehoben werden, hat die zweite
+        Stufe Einheiten, etwa
+        <code class="filename made">accessorInferredReturnTypeErrorInReturnStatement.ts</code>.
+        Für die Aufrufe von
+        <code class="function">name_type_<wbr>for_<wbr>message</code> hat sie keine: Ohne sie
+        ergeben alle Einheiten dasselbe. Kein Test sichert also diesen
+        Teil.</p>
+</section>
 <section id="dev-checker-owned-text" class="section">
-<h3 class="title"><span class="label">8.10.15. </span>Ein Name, der in einer Tabelle des Checkers bleibt, wird auf die Speicherseite des Checkers kopiert</h3>
+<h3 class="title"><span class="label">8.10.22. </span>Ein Name, der in einer Tabelle des Checkers bleibt, wird auf die Speicherseite des Checkers kopiert</h3>
 <p class="para">Der Name eines Symbols und der Text eines Literaltyps sind
         Slices: ein Zeiger und eine Länge, die nichts darüber sagen, wie
         lange die Bytes leben. Der Binder darf sie borgen, weil der

@@ -73,7 +73,9 @@
 <li class="section"><a href="dev-cli.htm#dev-cli-test-names"><span class="label">11.7.12. </span>A function named like a test and taking nothing is left out of every package object of a build</a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-home-wins"><span class="label">11.7.13. </span>A program finds its installation beside itself, and a home that is set wins</a></li>
 <li class="section"><a href="dev-cli.htm#dev-cli-windows-line"><span class="label">11.7.14. </span>A flag of the link line is written twice, and a quoted line takes a pair of quotes on a Windows host</a></li>
-<li class="section"><a href="dev-cli.htm#dev-cli-plain-input"><span class="label">11.7.15. </span>Input that is no terminal is read as it comes, and writes no history</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-one-program"><span class="label">11.7.15. </span><code class="envar">SCALY_CC</code> names one program, a compiler of C, by a path without a blank</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-repl-keeps"><span class="label">11.7.16. </span>What an entry of the session bound stays valid when the entry has ended</a></li>
+<li class="section"><a href="dev-cli.htm#dev-cli-plain-input"><span class="label">11.7.17. </span>Input that is no terminal is read as it comes, and writes no history</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-cli.htm#dev-cli-tests"><span class="label">11.8. </span>The Suite</a></li>
@@ -1535,8 +1537,73 @@ test test_greeting ... ok
         there; on the other systems the leg is skipped by
         name.</p>
 </section>
+<section id="dev-cli-one-program" class="section">
+<h3 class="title"><span class="label">11.7.15. </span><code class="envar">SCALY_CC</code> names one program, a compiler of C, by a path without a blank</h3>
+<p class="para"><span id="dev-cli-one-program-indexterm-1" class="indexterm"></span>What the variable holds, or <code class="envar">CC</code> in its place,
+        goes into two kinds of lines, and they treat it differently. The
+        compilation of a package's C file
+        (<code class="function">tool.native_<wbr>objects</code>) puts it in quotes, as
+        one word; the link (<code class="function">cli.run</code>) does not. With
+        flags behind the name the link works, and the first C file the
+        cache does not hold ends the build, because the shell looks for
+        a program with the flags in its name. With a blank in the path
+        the C files compile and the link fails. So flags go into a small
+        script, and the variable names that script, as
+        <code class="filename">tools/<wbr>make-<wbr>bindist.sh</code> does:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="k">printf</span> <span class="s">'#!/bin/sh\nexec clang -Wl,-dead_strip "$@"\n'</span> &#62; cc
+chmod <span class="n">755</span> cc
+SCALY_CC=<span class="e">$PWD</span>/cc scaly build program.scaly</code></pre>
+<p class="para">On Windows <b class="command">cmd.exe</b> runs the line and
+        starts no shell script;
+        <code class="filename">tools/<wbr>make-<wbr>bindist-<wbr>windows.sh</code> hands over a
+        <code class="literal">.cmd</code> file. And the program is
+        <b class="command">clang</b>, not <b class="command">clang++</b>: the
+        standard library's C files are compiled with it, and read as C++
+        <code class="filename">packages/<wbr>scaly/<wbr>0.2.1/<wbr>scaly/<wbr>memory/<wbr>panic.c</code>
+        does not compile. No test holds the difference between the two
+        lines.</p>
+</section>
+<section id="dev-cli-repl-keeps" class="section">
+<h3 class="title"><span class="label">11.7.16. </span>What an entry of the session bound stays valid when the entry has ended</h3>
+<p class="para"><span id="dev-cli-repl-keeps-indexterm-1" class="indexterm"></span>A later entry reaches a value through its cell, and three
+        things keep what it finds there alive. None of them may be given
+        back when an entry ends:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">the page of the entry's frame, which holds what
+          the entry built, the bytes of a <code class="classname">String</code>
+          for example
+          (<code class="property">EmitterConfig<wbr>.keep_<wbr>main_<wbr>frame</code>);</p>
+</li>
+<li class="listitem"><p class="para">the cell, which lies on a page of the entry's
+          own that the entry's tail allocates
+          (<code class="function">Page.allocate_page</code>), and not in memory
+          from <code class="function">malloc</code>: an
+          <code class="classname">Array</code> or a
+          <code class="classname">StringBuilder</code> that grows in a later
+          entry finds its page from its own address;</p>
+</li>
+<li class="listitem"><p class="para">the code of the entry with its constants: the
+          JIT of an entry is not disposed of
+          (<code class="function">Emitter<wbr>.jit_run</code>), because a value may be
+          an address in there, as a
+          <code class="code">pointer[const_char]</code> to a literal
+          is.</p>
+</li>
+</ul>
+</div>
+<p class="para">The price is memory that grows with every entry until the
+        session ends. Leg <code class="literal">repl</code> of
+        <code class="filename">tests/<wbr>tool/<wbr>run.sh</code> holds the first two: in
+        <code class="filename">tests/<wbr>tool/<wbr>repl<wbr>.session</code>, run with
+        <code class="envar">SCALY_<wbr>POISON</code> set, a later entry fills an
+        <code class="classname">Array</code> an earlier one bound, and a
+        <code class="classname">String</code> is shown after the entry that
+        built it. No test holds the third.</p>
+</section>
 <section id="dev-cli-plain-input" class="section">
-<h3 class="title"><span class="label">11.7.15. </span>Input that is no terminal is read as it comes, and writes no history</h3>
+<h3 class="title"><span class="label">11.7.17. </span>Input that is no terminal is read as it comes, and writes no history</h3>
 <p class="para">The suite drives the session through a pipe and compares
         its output byte for byte, so
         <code class="function">lineedit<wbr>.read_<wbr>plain</code> must stay free of

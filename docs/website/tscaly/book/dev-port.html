@@ -572,7 +572,7 @@ result.add(signature)
 result.put(splice_index <span class="k">as</span> size_t, signature)</code></pre>
 <p class="para">The append comes first, because
         <code class="methodname">put</code> checks its index and a store past
-        the end ends the program (<a class="xref" href="dev-traps.html#dev-traps-put">Section 6.2.8</a>); the loop counts down, because
+        the end ends the program (<a class="xref" href="dev-traps.html#dev-traps-put">Section 6.2.9</a>); the loop counts down, because
         counting up copies one element over the whole tail. Where the
         reference shortens its list of diagnostics,
         <code class="code">s = s[:n]</code>, the port
@@ -582,6 +582,22 @@ result.put(splice_index <span class="k">as</span> size_t, signature)</code></pre
         <code class="methodname">truncate</code> is one assignment); an
         array emptied whole is emptied with
         <code class="methodname">clear</code>.</p>
+<p class="para">A slice of Go carries its own length, an
+        <code class="classname">Array</code> is one object with one length.
+        After <code class="code">b := append(a, x)</code> the reference's
+        <code class="code">len(a)</code> is what it was; after a routine of the
+        port has added to the array it was handed, both names stand
+        for the longer list. What the reference asks of the old name
+        after an append is therefore asked before it here.
+        <code class="code">getDeclaredTypeOfClassOrInterface</code> reads
+        <code class="code">len(outerTypeParameters)</code> behind the call that
+        appends the class's own type parameters;
+        <code class="methodname">Checker<wbr>.append_<wbr>type_<wbr>parameters</code> adds
+        in place, so the port takes <code class="varname">outer_<wbr>count</code>
+        before that call. Taken after it, the count includes the
+        class's own parameters, and the class has none left of its
+        own. Where the old list itself is read again, it is copied
+        first (<a class="xref" href="dev-traps.html#dev-traps-clone">Section 6.2.10</a>).</p>
 </section>
 <section id="dev-port-maps" class="section">
 <h3 class="title"><span class="label">4.3.7. </span>A map is one of three tables of the port's own, chosen by its key</h3>
@@ -727,6 +743,17 @@ result.put(splice_index <span class="k">as</span> size_t, signature)</code></pre
         program, with status 21 and the line
         <samp class="computeroutput">Scaly: null unwrapped as ref</samp>,
         on the first input that has the child missing.</p>
+<p class="para">Where the marker and the code of the reference disagree,
+        the code decides. <code class="code">QuestionDotToken</code> of its
+        <code class="code">TaggedTemplateExpression</code> has no marker, and its
+        parser hands over nil for every template without a
+        <code class="literal">?.</code>; the field is optional in
+        <code class="classname">TaggedTemplateData</code>. So an unmarked
+        field is looked up where the reference makes the node. The
+        question mark on the result of a routine of the port is no
+        evidence either way: most routines of the parser that answer
+        a node have it, because they answer null where the parse
+        stopped at something not ported.</p>
 </section>
 <section id="dev-port-constants" class="section">
 <h3 class="title"><span class="label">4.3.10. </span>A constant of the reference is a define in a table that keeps the reference's order, used where it is named</h3>

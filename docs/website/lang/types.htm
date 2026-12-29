@@ -219,8 +219,9 @@ let x 42             ; x is int
 <p class="para"><span id="types-literals-indexterm-3" class="indexterm"></span>An integer constant — a literal, a <code class="literal">define</code>
       declared <code class="literal">int</code>, and an operation over such — keeps its
       exact value until it meets the type it is used as, and then it must fit
-      that type. A constant that does not fit is a compile-time error, never a
-      value cut to the width:</p>
+      that type. A constant that does not fit is a compile-time error, not a
+      value cut to the width (<a class="xref" href="pitfalls.htm#pitfalls-narrowed">Section 13.1.8</a> has the
+      exception):</p>
 <pre class="programlisting">
 <code>
 let a: u8 200 + 55   ; 255
@@ -286,6 +287,15 @@ define Node[T]
     next: pointer[Node[T]]    ; raw pointer for linked structure
 )
       </code></pre>
+<p class="para">A pointer steps, a reference does not: <code class="literal">p[1]</code>
+        on a <code class="literal">pointer[Array[int]]</code> is the array behind the
+        first one in memory, and nobody checks that there is one; on a
+        <code class="literal">ref[Array[int]]</code> it is the element of the array
+        with the index 1. A buffer of a C routine whose length is known is
+        better handled as a view, <code class="literal">Slice[int](n, p)</code>,
+        which checks its index and owns nothing. Do not make a
+        <code class="literal">Vector</code> over such memory: a vector stands for
+        elements of its own.</p>
 </section>
 <section id="types-option" class="section">
 <h3 class="title"><span class="label">16.7.2. </span>Nullable Values</h3>
@@ -302,7 +312,7 @@ choose o
     else
         print "empty"
       </code></pre>
-<p class="para">For many element types the compiler optimizes
+<p class="para">For a reference or a pointer the compiler optimizes
         <code class="literal">Option[T]</code> to a simple nullable pointer — no space
         overhead for the tag (see <a class="xref" href="types.htm#types-unions-optimization">Section 16.12.4</a>).</p>
 </section>
@@ -412,6 +422,29 @@ define Point
 let p1 Point(10, 20)    ; implicit constructor
 let p2 Point(5)         ; convenience init - Point(5, 5)
       </code></pre>
+<p class="para">The number of values decides. Where an <code class="literal">init</code>
+        takes as many values as the type has fields, a construction with
+        that many values is this <code class="literal">init</code>'s, not the
+        implicit one's; values that do not fit its parameters are
+        refused:</p>
+<pre class="programlisting">
+<code>
+define Span(first: int, last: int)
+{
+    init(first: int, count: size_t)
+    {
+        this.first := first
+        this.last := first + (count as int) - 1
+    }
+}
+
+let s Span(10, 5)
+print "from `s.first` to `s.last`"    ; from 10 to 14
+      </code></pre>
+<p class="para">So look at the constructions of a type before you add or drop a
+        parameter of an <code class="literal">init</code>. One that only assigns
+        every field, in the order of the fields, says nothing the implicit
+        constructor does not do: leave it out.</p>
 </section>
 <section id="types-constructors-this" class="section">
 <h3 class="title"><span class="label">16.9.3. </span>The <code class="literal">this</code> Prefix</h3>
@@ -624,7 +657,11 @@ try let v read_thing(false)
         print "other error"
       </code></pre>
 <p class="para">If not all error variants are covered by <code class="literal">when</code>
-        arms, an <code class="literal">else</code> clause is required.</p>
+        arms, write an <code class="literal">else</code> clause. The compiler does not
+        ask for it, and an error that no arm names then runs the last arm
+        (<a class="xref" href="pitfalls.htm#pitfalls-else">Section 13.2.11</a>). An arm that does not leave the
+        routine lets it go on without a value in the binding
+        (<a class="xref" href="failures.htm#failures-catch-care">Section 14.3.1</a>).</p>
 </section>
 <section id="types-errors-propagate" class="section">
 <h3 class="title"><span class="label">16.11.4. </span>Error Propagation</h3>
@@ -690,6 +727,19 @@ define Shape union
 
 let s Shape.Circle(5.0)
     </code></pre>
+<p class="para">A variant may be written without its union where only one union
+      in sight has a variant of that name, or where the type that is
+      expected says which union is meant. Otherwise the bare name is
+      unknown:</p>
+<pre class="programlisting">
+<code>
+define Shade union(Red, Blue)
+define Mood union(Calm, Blue)
+
+let m Calm             ; only one union has it
+let s: Shade Blue      ; the declared type says which
+let t Mood.Blue        ; the union is named
+    </code></pre>
 <section id="types-unions-layout" class="section">
 <h3 class="title"><span class="label">16.12.1. </span>Memory Layout</h3>
 <p class="para">A union is stored as a tag plus the largest variant:</p>
@@ -711,8 +761,10 @@ choose s
     when r: Circle: r * r * 3.14
     when b: Box: b.width * b.height
     else 0.0</code></pre>
-<p class="para">If not all variants are covered, an <code class="literal">else</code> clause is
-        required.</p>
+<p class="para">If not all variants are covered, write an <code class="literal">else</code>
+        clause. The compiler does not ask for it, and a
+        <code class="literal">choose</code> used as a value then has none for the
+        variant left out (<a class="xref" href="pitfalls.htm#pitfalls-else">Section 13.2.11</a>).</p>
 </section>
 <section id="types-unions-option" class="section">
 <h3 class="title"><span class="label">16.12.3. </span>Option Type</h3>
@@ -734,16 +786,18 @@ choose o
 </section>
 <section id="types-unions-optimization" class="section">
 <h3 class="title"><span class="label">16.12.4. </span>Option Optimization</h3>
-<p class="para"><span id="types-unions-optimization-indexterm-1" class="indexterm"></span>For non-pointer types, <code class="literal">Option[T]</code> optimizes to a pointer:</p>
+<p class="para"><span id="types-unions-optimization-indexterm-1" class="indexterm"></span>Where <code class="literal">T</code> is a reference or a pointer, <code class="literal">Option[T]</code> is that address itself, without a tag:</p>
 <div class="itemizedlist">
 <ul>
 <li class="listitem"><p class="para"><code class="literal">None</code> = null pointer</p>
 </li>
-<li class="listitem"><p class="para"><code class="literal">Some(value)</code> = pointer to value</p>
+<li class="listitem"><p class="para"><code class="literal">Some(value)</code> = the reference or the pointer</p>
 </li>
 </ul>
 </div>
-<p class="para">Note that if T is itself a pointer, the Option Optimization leads to a pointer to another pointer which could be null itself.</p>
+<p class="para">So a <code class="literal">Some</code> that is given a null pointer is a
+        <code class="literal">None</code>. An option of any other type is a union like
+        the others: its value stands in it, behind the tag.</p>
 </section>
 </section>
 <section id="types-generics" class="section">

@@ -329,6 +329,17 @@
           will run
           (<code class="filename">tests/<wbr>regress/<wbr>init_<wbr>field_<wbr>defaults<wbr>.scaly</code>).</p>
 </li>
+<li class="listitem"><p class="para"><span id="dev-modeler-walk-indexterm-5" class="indexterm"></span>Square brackets in an expression are read as a vector
+          literal of operands; that they are the arguments of a generic
+          type is found out only by the Planner. So that
+          <code class="code">Array[ref[Leaf]?]()</code> can be written, the syntax
+          <code class="classname">Element</code> has an optional <code class="code">?</code>,
+          and <code class="function">handle_<wbr>vector</code> writes such an element
+          as <code class="code">Option[ref[Leaf]]</code>
+          (<code class="function">wrap_row_<wbr>in_<wbr>option</code>). The Planner sees
+          what it would see had the source said that
+          (<code class="filename">tests/<wbr>regress/<wbr>generic_<wbr>arg_<wbr>optional<wbr>.scaly</code>).</p>
+</li>
 <li class="listitem"><p class="para">An assignment inside a condition or an expression is
           refused here (<code class="function">refuse_<wbr>assignment</code>), and so
           is a decomposition where no statement can follow it

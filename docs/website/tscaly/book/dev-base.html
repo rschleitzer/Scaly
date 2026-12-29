@@ -59,13 +59,15 @@
 <li class="section"><a href="dev-base.html#dev-base-arms"><span class="label">7.8.11. </span>A New Arm Goes to the End of <code class="classname">NodeData</code>, and a Large One Is a Reference</a></li>
 <li class="section"><a href="dev-base.html#dev-base-copy"><span class="label">7.8.12. </span>A Node Copied by Value Shares What Its Arm and Its Extras Point To</a></li>
 <li class="section"><a href="dev-base.html#dev-base-new-node"><span class="label">7.8.13. </span><code class="methodname">Parser<wbr>.new_node</code> Writes Every Field of a Node</a></li>
-<li class="section"><a href="dev-base.html#dev-base-optional"><span class="label">7.8.14. </span>Whether a Slot May Be Empty Is Read From the Reference</a></li>
-<li class="section"><a href="dev-base.html#dev-base-lookahead"><span class="label">7.8.15. </span>A Look-Ahead Is a Method That Marks, Scans and Goes Back</a></li>
-<li class="section"><a href="dev-base.html#dev-base-rewind"><span class="label">7.8.16. </span>A Rewind Puts Back What the Reference's Puts Back, and Nothing Else</a></li>
-<li class="section"><a href="dev-base.html#dev-base-unanswerable"><span class="label">7.8.17. </span>A Question the Port Cannot Answer Is Not Answered With No</a></li>
-<li class="section"><a href="dev-base.html#dev-base-lazy-jsdoc"><span class="label">7.8.18. </span>A JSDoc Parsed Later Starts From the Flags of a Fresh Parser, Asks the Table First, and Holds the Lock</a></li>
-<li class="section"><a href="dev-base.html#dev-base-dup"><span class="label">7.8.19. </span>No Two Functions of One Type Have the Same Name and the Same Parameters</a></li>
-<li class="section"><a href="dev-base.html#dev-base-one-stream"><span class="label">7.8.20. </span>A Dump Is One Text, Written Once, Through One Stream</a></li>
+<li class="section"><a href="dev-base.html#dev-base-finished"><span class="label">7.8.14. </span>How a Node Is Finished Is Part of What It Is</a></li>
+<li class="section"><a href="dev-base.html#dev-base-emit-only"><span class="label">7.8.15. </span>What Only the Emit Reads of a Node, the Parser Keeps All the Same</a></li>
+<li class="section"><a href="dev-base.html#dev-base-optional"><span class="label">7.8.16. </span>Whether a Slot May Be Empty Is Read From the Reference</a></li>
+<li class="section"><a href="dev-base.html#dev-base-lookahead"><span class="label">7.8.17. </span>A Look-Ahead Is a Method That Marks, Scans and Goes Back</a></li>
+<li class="section"><a href="dev-base.html#dev-base-rewind"><span class="label">7.8.18. </span>A Rewind Puts Back What the Reference's Puts Back, and Nothing Else</a></li>
+<li class="section"><a href="dev-base.html#dev-base-unanswerable"><span class="label">7.8.19. </span>A Question the Port Cannot Answer Is Not Answered With No</a></li>
+<li class="section"><a href="dev-base.html#dev-base-lazy-jsdoc"><span class="label">7.8.20. </span>A JSDoc Parsed Later Starts From the Flags of a Fresh Parser, Asks the Table First, and Holds the Lock</a></li>
+<li class="section"><a href="dev-base.html#dev-base-dup"><span class="label">7.8.21. </span>No Two Functions of One Type Have the Same Name and the Same Parameters</a></li>
+<li class="section"><a href="dev-base.html#dev-base-one-stream"><span class="label">7.8.22. </span>A Dump Is One Text, Written Once, Through One Stream</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-base.html#dev-base-tests"><span class="label">7.9. </span>The Tests</a></li>
@@ -751,7 +753,7 @@ wrote packages/tsbase/0.1.0/tsbase/DiagnosticCodes.scaly (1446 codes, from 2154 
             kind, and answers the node of the file; through three
             more arguments it hands back the place, the tag and the
             detail of what was not ported
-            (<a class="xref" href="dev-base.html#dev-base-unanswerable">Section 7.8.17</a>).
+            (<a class="xref" href="dev-base.html#dev-base-unanswerable">Section 7.8.19</a>).
             <code class="methodname">Parser<wbr>.parse_ex</code> is the same and
             answers the parser, for a caller that will ask it for
             more afterwards (the JSDoc of a node, the directives of
@@ -858,7 +860,7 @@ wrote packages/tsbase/0.1.0/tsbase/DiagnosticCodes.scaly (1446 codes, from 2154 
             that may be an expression in parentheses, type arguments
             that may be a comparison -- is the same three steps around
             a longer middle, and what it reported is gone with it
-            (<a class="xref" href="dev-base.html#dev-base-rewind">Section 7.8.16</a>).</p>
+            (<a class="xref" href="dev-base.html#dev-base-rewind">Section 7.8.18</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -896,7 +898,7 @@ wrote packages/tsbase/0.1.0/tsbase/DiagnosticCodes.scaly (1446 codes, from 2154 
 <p class="para">A sixth place of another kind,
             <code class="methodname">Parser<wbr>.unanswerable_bool</code>, is kept
             apart on purpose
-            (<a class="xref" href="dev-base.html#dev-base-unanswerable">Section 7.8.17</a>).</p>
+            (<a class="xref" href="dev-base.html#dev-base-unanswerable">Section 7.8.19</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -1400,8 +1402,67 @@ genunicodecase: Unicode 17.0.0, 1488 ToLower pairs, 2994 SimpleFold pairs
         reference to a symbol, a checker as a number already handed
         out.</p>
 </section>
+<section id="dev-base-finished" class="section">
+<h3 class="title"><span class="label">7.8.14. </span>How a Node Is Finished Is Part of What It Is</h3>
+<p class="para"><span id="dev-base-finished-indexterm-1" class="indexterm"></span><span id="dev-base-finished-indexterm-2" class="indexterm"></span><code class="methodname">Parser<wbr>.finish_node</code> does more
+        than write the end of a node: it adds the context flags of
+        that moment to the node's flags, takes
+        <code class="constant">NodeFlagsThisNodeHasError</code> over from the
+        list of diagnostics, and sets the parent of the children. A
+        port of a routine therefore keeps the point at which the
+        reference finishes the node, not only what it saves and
+        restores. The reference's <code class="code">doInContext</code> puts the
+        flags back before it returns, so in
+        <code class="methodname">Parser<wbr>.parse_<wbr>decorator</code>
+        <code class="property">context_<wbr>flags</code> is restored before
+        <code class="methodname">Parser<wbr>.finish_node</code> is called: the
+        nodes of the expression have
+        <code class="constant">NodeFlagsDecoratorContext</code>, the
+        decorator itself has not.</p>
+<p class="para">A node the reference makes with its factory and gives a
+        <code class="code">Loc</code> by an assignment is not finished at all, and
+        has none of these flags. The comma between two JSX elements
+        that stand side by side without a parent is one: the port
+        makes it with <code class="methodname">Parser<wbr>.new_node</code> and
+        assigns the two positions. What the reparser makes differs in
+        the same way.
+        <code class="methodname">Parser<wbr>.finish_<wbr>reparsed_node</code> assigns
+        the flags instead of adding to them, with
+        <code class="constant">NodeFlagsReparsed</code> among them;
+        <code class="methodname">Parser<wbr>.add_<wbr>deep_<wbr>clone_<wbr>reparse</code> sets
+        that flag on the root of a clone and on nothing below it; a
+        list of modifiers has no root, so
+        <code class="methodname">Parser<wbr>.clone_<wbr>modifier_list</code> sets it
+        nowhere. Finishing a node by the routine that is at hand
+        gives a tree of the right kinds and places with one bit too
+        many or too few. Held by the parser's yardstick, whose dump
+        prints the flags of every node.</p>
+</section>
+<section id="dev-base-emit-only" class="section">
+<h3 class="title"><span class="label">7.8.15. </span>What Only the Emit Reads of a Node, the Parser Keeps All the Same</h3>
+<p class="para"><span id="dev-base-emit-only-indexterm-1" class="indexterm"></span><span id="dev-base-emit-only-indexterm-2" class="indexterm"></span>Some of what the reference keeps on a node is read neither
+        by the binder nor by the checker, and no dump of this package
+        prints it: whether a line break followed the opening bracket
+        of a block, of an array or object literal, of import
+        attributes (<code class="property">multi_line</code>), which of
+        <code class="literal">++</code> and <code class="literal"><span class="nb">--</span></code> stands behind
+        an operand (<code class="property">operator_kind</code> of
+        <code class="classname">PostfixUnaryExpressionData</code>), the text
+        of a JSX text as the scanner read it
+        (<code class="property">text</code> of
+        <code class="classname">JsxTextData</code>). The transformers and the
+        printer read it, and by then it cannot be asked of the source
+        any more, because a transformer builds nodes that have no
+        place in it. So the parser writes these fields when it makes
+        the node.</p>
+<p class="para">A field that is wrong here fails nothing in the three
+        yardsticks of this package. The emit yardstick holds it: an
+        empty block written on two lines comes out on one, or an
+        array literal can lose its line breaks
+        (<a class="xref" href="dev-emit.html#dev-emit-yardsticks">Section 9.14</a>).</p>
+</section>
 <section id="dev-base-optional" class="section">
-<h3 class="title"><span class="label">7.8.14. </span>Whether a Slot May Be Empty Is Read From the Reference</h3>
+<h3 class="title"><span class="label">7.8.16. </span>Whether a Slot May Be Empty Is Read From the Reference</h3>
 <p class="para"><span id="dev-base-optional-indexterm-1" class="indexterm"></span>A field of a payload that is declared
         <code class="literal">ref[AstNode]</code> is one where the reference always
         has a node, and <code class="literal">ref[AstNode]?</code> is for one where
@@ -1424,7 +1485,7 @@ genunicodecase: Unicode 17.0.0, 1488 ToLower pairs, 2994 SimpleFold pairs
         breaks.</p>
 </section>
 <section id="dev-base-lookahead" class="section">
-<h3 class="title"><span class="label">7.8.15. </span>A Look-Ahead Is a Method That Marks, Scans and Goes Back</h3>
+<h3 class="title"><span class="label">7.8.17. </span>A Look-Ahead Is a Method That Marks, Scans and Goes Back</h3>
 <p class="para"><span id="dev-base-lookahead-indexterm-1" class="indexterm"></span>Where the reference writes
         <code class="code">p.lookAhead(f)</code>, the port has a method of its
         own, mostly named <code class="literal">look_ahead_</code> and what
@@ -1442,7 +1503,7 @@ genunicodecase: Unicode 17.0.0, 1488 ToLower pairs, 2994 SimpleFold pairs
         yardstick.</p>
 </section>
 <section id="dev-base-rewind" class="section">
-<h3 class="title"><span class="label">7.8.16. </span>A Rewind Puts Back What the Reference's Puts Back, and Nothing Else</h3>
+<h3 class="title"><span class="label">7.8.18. </span>A Rewind Puts Back What the Reference's Puts Back, and Nothing Else</h3>
 <p class="para"><span id="dev-base-rewind-indexterm-1" class="indexterm"></span><span id="dev-base-rewind-indexterm-2" class="indexterm"></span>The reference's <code class="code">rewind</code> cuts its list of
         diagnostics back to the length it had at the mark: a
         speculation that reported and was thrown away has reported
@@ -1468,7 +1529,7 @@ genunicodecase: Unicode 17.0.0, 1488 ToLower pairs, 2994 SimpleFold pairs
         list.</p>
 </section>
 <section id="dev-base-unanswerable" class="section">
-<h3 class="title"><span class="label">7.8.17. </span>A Question the Port Cannot Answer Is Not Answered With No</h3>
+<h3 class="title"><span class="label">7.8.19. </span>A Question the Port Cannot Answer Is Not Answered With No</h3>
 <p class="para"><span id="dev-base-unanswerable-indexterm-1" class="indexterm"></span><span id="dev-base-unanswerable-indexterm-2" class="indexterm"></span>The parser has two records of what it could not do.
         <code class="property">unported_pos</code> with its tag says that at
         this place the port stopped; it goes back with a rewind,
@@ -1492,7 +1553,7 @@ genunicodecase: Unicode 17.0.0, 1488 ToLower pairs, 2994 SimpleFold pairs
         first.</p>
 </section>
 <section id="dev-base-lazy-jsdoc" class="section">
-<h3 class="title"><span class="label">7.8.18. </span>A JSDoc Parsed Later Starts From the Flags of a Fresh Parser, Asks the Table First, and Holds the Lock</h3>
+<h3 class="title"><span class="label">7.8.20. </span>A JSDoc Parsed Later Starts From the Flags of a Fresh Parser, Asks the Table First, and Holds the Lock</h3>
 <p class="para"><span id="dev-base-lazy-jsdoc-indexterm-1" class="indexterm"></span><span id="dev-base-lazy-jsdoc-indexterm-2" class="indexterm"></span>The reference parses a comment that was deferred on a new
         parser, which knows the script kind and nothing of where the
         node stood. The port parses on the parser that made the tree,
@@ -1518,29 +1579,41 @@ genunicodecase: Unicode 17.0.0, 1488 ToLower pairs, 2994 SimpleFold pairs
         nothing of the lock.</p>
 </section>
 <section id="dev-base-dup" class="section">
-<h3 class="title"><span class="label">7.8.19. </span>No Two Functions of One Type Have the Same Name and the Same Parameters</h3>
-<p class="para"><span id="dev-base-dup-indexterm-1" class="indexterm"></span>The head of
-        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>dupmethods.py</code> says
-        what happens to two functions of one type with one name and
-        one list of parameters: they become one symbol, one body is
-        kept, nothing complains, and the callers of the other get it
-        (the comment at <code class="methodname">Scanner<wbr>.byte_at</code> tells
-        of such a pair). In files of this size a second definition
-        thousands of lines away is not seen by reading. The script
-        does not compare the parameters: it prints a row for every
-        name that one type defines more than once, with the lines, and
-        ends with status 1 when there is a row. Functions that differ
-        in their parameters are among the rows -- the forms of
-        <code class="methodname">Parser<wbr>.parse_<wbr>error_at</code> with one, two
-        and three arguments of a message, for one --, so the script
-        prints some thirty rows and ends with status 1 on the tree as
-        it is. It is run after a change that added a function
-        (<a class="xref" href="dev-traps.html">Chapter 6</a>), and what is looked at is a row
-        that was not there before: its lines are read, and the two
-        lists of parameters must differ.</p>
+<h3 class="title"><span class="label">7.8.21. </span>No Two Functions of One Type Have the Same Name and the Same Parameters</h3>
+<p class="para"><span id="dev-base-dup-indexterm-1" class="indexterm"></span>Two functions of one type with one name and one list of
+        parameters would become one symbol: one body is kept, and the
+        callers of the other get it. The Scaly compiler refuses such
+        a pair with status 4 and says where it stands, and it does
+        so also where one of the two takes <code class="code">this</code> and the
+        other does not, because the receiver is no part of the symbol
+        (<a class="xref" href="dev-traps.html#dev-traps-refused">Section 6.3</a>). In files of this size a
+        second definition thousands of lines away is not seen by
+        reading; the build sees it.</p>
+<p class="para">What the compiler takes is a function of the reference
+        ported twice under one name with different parameters. Both are
+        then called, each by those who hand over its arguments, and
+        they can answer differently
+        (<a class="xref" href="dev-traps.html#dev-traps-one-predicate">Section 6.2.11</a>):
+        <code class="function">is_top_<wbr>level_<wbr>in_<wbr>external_<wbr>module_<wbr>augmentation</code>
+        stands in the checker once as a method and once with a binder
+        as its first parameter. For this
+        <code class="filename">packages/<wbr>tscaly/<wbr>tools/<wbr>dupmethods.py</code> is
+        still good. It does not compare the parameters: it prints a
+        row for every name that one type defines more than once, with
+        the lines, and ends with status 1 when there is a row. Most
+        rows are as they should be -- the forms of
+        <code class="methodname">Parser<wbr>.parse_<wbr>error_at</code> with none, one,
+        two and three arguments of a message, for one --, so the
+        script prints some thirty rows and ends with status 1 on the
+        tree as it is. What is looked at after a change that added a
+        function is a row that was not there before. The word behind
+        a line number, <code class="literal">this</code> or
+        <code class="literal">static</code>, is not to be relied on: a method
+        that begins with <code class="code">mutable this</code> is printed as
+        <code class="literal">static</code>.</p>
 </section>
 <section id="dev-base-one-stream" class="section">
-<h3 class="title"><span class="label">7.8.20. </span>A Dump Is One Text, Written Once, Through One Stream</h3>
+<h3 class="title"><span class="label">7.8.22. </span>A Dump Is One Text, Written Once, Through One Stream</h3>
 <p class="para"><span id="dev-base-one-stream-indexterm-1" class="indexterm"></span>A dump module collects its lines in one
         <code class="code">StringBuilder</code> and writes them with one
         call of <code class="code">Console<wbr>.print</code>. The head of

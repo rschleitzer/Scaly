@@ -41,18 +41,20 @@
 <li class="section"><a href="dev-change.htm#dev-change-ci"><span class="label">20.3.1. </span>Ein Push beweist nichts</a></li>
 <li class="section"><a href="dev-change.htm#dev-change-systems"><span class="label">20.3.2. </span>Die Messlatte ist überall dort fällig, wo eine Änderung schiefgehen kann</a></li>
 <li class="section"><a href="dev-change.htm#dev-change-seed"><span class="label">20.3.3. </span>Eine Änderung am Compiler ist fertig, wenn ihr Seed eingecheckt ist</a></li>
-<li class="section"><a href="dev-change.htm#dev-change-skipped"><span class="label">20.3.4. </span>Eine übersprungene Suite ist keine bestandene Suite</a></li>
-<li class="section"><a href="dev-change.htm#dev-change-reads"><span class="label">20.3.5. </span>Eine Suite liest den Quellbaum und schreibt anderswohin</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-emission"><span class="label">20.3.4. </span>Eine Änderung am Compiler wird an dem geprüft, was er vorher erzeugt hat, und an mehr Programmen als dem Seed</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-skipped"><span class="label">20.3.5. </span>Eine übersprungene Suite ist keine bestandene Suite</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-reads"><span class="label">20.3.6. </span>Eine Suite liest den Quellbaum und schreibt anderswohin</a></li>
 </ol>
 </li>
-<li class="section"><a href="dev-change.htm#dev-change-public"><span class="label">20.4. </span>Der Quellbaum ist öffentlich</a></li>
-<li class="section"><a href="dev-change.htm#dev-change-licences"><span class="label">20.5. </span>Was in diesen Quellbaum kommen darf</a><ol>
-<li class="section"><a href="dev-change.htm#dev-change-licences-code"><span class="label">20.5.1. </span>Kein Code aus einem Repository unter einer anderen Lizenz</a></li>
-<li class="section"><a href="dev-change.htm#dev-change-licences-third"><span class="label">20.5.2. </span>Was in die Programme gelinkt ist, wird mit seiner Lizenz genannt</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-pointers"><span class="label">20.4. </span>Ein <code class="code">pointer[T]</code> steht an der Grenze zu C und in einem Puffer, alles andere ist eine Referenz</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-public"><span class="label">20.5. </span>Der Quellbaum ist öffentlich</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-licences"><span class="label">20.6. </span>Was in diesen Quellbaum kommen darf</a><ol>
+<li class="section"><a href="dev-change.htm#dev-change-licences-code"><span class="label">20.6.1. </span>Kein Code aus einem Repository unter einer anderen Lizenz</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-licences-third"><span class="label">20.6.2. </span>Was in die Programme gelinkt ist, wird mit seiner Lizenz genannt</a></li>
 </ol>
 </li>
-<li class="section"><a href="dev-change.htm#dev-change-records"><span class="label">20.6. </span>Die beiden Aufstellungen an der Wurzel</a></li>
-<li class="section"><a href="dev-change.htm#dev-change-commit"><span class="label">20.7. </span>Was ein Commit sagt</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-records"><span class="label">20.7. </span>Die beiden Aufstellungen an der Wurzel</a></li>
+<li class="section"><a href="dev-change.htm#dev-change-commit"><span class="label">20.8. </span>Was ein Commit sagt</a></li>
 </ol>
 </nav>
 <p class="para"><span id="dev-change-indexterm-1" class="indexterm"></span>Die Kapitel vor diesem sagen, wie jeder Teil von Scaly gebaut
@@ -294,7 +296,7 @@ published: json 0.2.0 is published and differs here:
               Bibliothek oder der Server, den eine solche Suite braucht,
               so wird sie namentlich übersprungen, und dann ist die
               Änderung nicht gesichert
-              (<a class="xref" href="dev-change.htm#dev-change-skipped">Abschnitt 20.3.4</a>). Bei einer
+              (<a class="xref" href="dev-change.htm#dev-change-skipped">Abschnitt 20.3.5</a>). Bei einer
               veröffentlichten Version zuerst die nächste Version
               (<a class="xref" href="dev-change.htm#dev-change-published">Abschnitt 20.2</a>)</td>
 </tr>
@@ -456,8 +458,53 @@ published: json 0.2.0 is published and differs here:
         Änderungen, jede mit ihrem Seed. Die Gründe und alles Übrige zum
         Seed stehen in <a class="xref" href="dev-seed.htm">Kapitel 3</a>.</p>
 </section>
+<section id="dev-change-emission" class="section">
+<h3 class="title"><span class="label">20.3.4. </span>Eine Änderung am Compiler wird an dem geprüft, was er vorher erzeugt hat, und an mehr Programmen als dem Seed</h3>
+<p class="para"><span id="dev-change-emission-indexterm-1" class="indexterm"></span>Der Seed zeigt, was eine Änderung an den Quellen des Seeds
+        bewirkt, und die benutzen nicht alles, was der Compiler planen
+        kann. Dem Rest begegnen die Programme, die außerhalb dieses
+        Quellbaums in Scaly geschrieben sind, darunter eine Satzmaschine
+        mit ihrem Parser und der TypeScript-Compiler. Eine Änderung am
+        Planner oder am Emitter wird deshalb auch an der IR ihrer
+        Wurzeldateien geprüft: Der Compiler von vorher und der geänderte
+        erzeugen sie beide, und die zwei Dateien werden verglichen. Der
+        Compiler von vorher entsteht zuerst, bevor eine Zeile geändert
+        ist: In einer zweiten Arbeitskopie des Repositorys, beim letzten
+        guten Commit, baut ihn
+        <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> aus dem Seed, der
+        dort liegt.</p>
+<p class="para">Eine Änderung, die ohne Einfluss auf das Erzeugte sein soll,
+        ergibt gleiche Dateien, und darüber entscheidet
+        <b class="command">cmp</b>. Eine Änderung, die Symbole umbenennt, wie
+        jede, die aus einem Parameter mit <code class="code">pointer</code> einen mit
+        <code class="code">ref</code> macht, kann das nicht, und dabei hilft
+        <code class="filename">tools/<wbr>opcheck.py</code>: Es vergleicht zwei
+        IR-Dateien Routine für Routine nach der Folge ihrer
+        Operationscodes und ordnet einem Symbol, das nur die eine Datei
+        hat, eines der anderen mit derselben Folge zu. Seine Grenzen muss
+        man kennen. Es liest nur die Operationscodes und sieht weder den
+        Typ eines Operanden noch die Nummer eines Felds; wo die sich
+        geändert haben könnten, wird der Text der Routinen verglichen.
+        Übereinstimmen muss die <em class="emphasis">Menge</em> der Symbole und
+        nicht ihre Anzahl, und die Liste der Umbenennungen wird gelesen:
+        Eine Routine, die jetzt die Seite des Aufrufers nimmt oder sie
+        nicht mehr nimmt, zeigt sich dort oder unter dem, was übrig
+        bleibt.</p>
+<pre class="programlisting">
+<code class="language-sh">tools/opcheck.py before.ll after.ll P4Page=R4Page</code></pre>
+<p class="para">Das letzte Argument ist eine Umbenennung, die erwartet wird:
+        An die Stelle des Codes eines Zeigers auf eine Seite tritt der
+        einer Referenz auf eine. Ohne dieses Argument erwartet das
+        Werkzeug jedes <code class="code">P</code>, aus dem ein <code class="code">R</code> geworden
+        ist. Sein Status ist nur dann 0, wenn keine Routine
+        abweicht, jede Umbenennung erwartet ist und nichts übrig bleibt. Kein
+        Schritt der Messlatte stellt diesen Vergleich an; sie lässt die
+        Suiten jener Programme laufen, wenn sie neben dem Quellbaum
+        liegen, und dass diese bestanden sind, sagt weniger als gleiche
+        Dateien.</p>
+</section>
 <section id="dev-change-skipped" class="section">
-<h3 class="title"><span class="label">20.3.4. </span>Eine übersprungene Suite ist keine bestandene Suite</h3>
+<h3 class="title"><span class="label">20.3.5. </span>Eine übersprungene Suite ist keine bestandene Suite</h3>
 <p class="para"><span id="dev-change-skipped-indexterm-1" class="indexterm"></span>Viele Schritte der Messlatte brauchen etwas, das ein Rechner
         vielleicht nicht hat: die Arbeitskopie eines anderen Projekts
         neben dieser, einen Datenbankserver, eine Bibliothek, node, eine
@@ -470,7 +517,7 @@ published: json 0.2.0 is published and differs here:
         auf die Suite am meisten an.</p>
 </section>
 <section id="dev-change-reads" class="section">
-<h3 class="title"><span class="label">20.3.5. </span>Eine Suite liest den Quellbaum und schreibt anderswohin</h3>
+<h3 class="title"><span class="label">20.3.6. </span>Eine Suite liest den Quellbaum und schreibt anderswohin</h3>
 <p class="para">Die Bahnen der Messlatte laufen gleichzeitig, mit ein und
         demselben Quellbaum. Eine Suite, die etwas erzeugen muss, tut das
         in einem temporären Verzeichnis und vergleicht dort, wie
@@ -490,8 +537,72 @@ published: json 0.2.0 is published and differs here:
         (<a class="xref" href="dev-testing.htm">Kapitel 4</a>).</p>
 </section>
 </section>
+<section id="dev-change-pointers" class="section">
+<h2 class="title"><span class="label">20.4. </span>Ein <code class="code">pointer[T]</code> steht an der Grenze zu C und in einem Puffer, alles andere ist eine Referenz</h2>
+<p class="para"><span id="dev-change-pointers-indexterm-1" class="indexterm"></span>Ein <code class="code">pointer[T]</code> darf immer null sein, lässt sich
+      weiterrücken und sagt über beides nichts; eine <code class="code">ref[T]</code>
+      verweist sicher auf etwas, und der Compiler hält jeden dazu an. In
+      den Quellen des Quellbaums gehört ein Zeiger deshalb nur an drei
+      Stellen: in einer Deklaration mit <code class="code">extern</code>; bei einem
+      Wert, der zu einer solchen unterwegs ist oder von ihr kommt, wie das,
+      was <code class="function">malloc</code> geliefert hat und
+      <code class="function">free</code> nimmt; und für das Rechnen in einem Puffer,
+      im Speicher des Laufzeitsystems und in den Containern. Die dritte ist
+      kein Grund für einen Zeiger anderswo. Für alles Übrige gibt es diese
+      Schreibweisen:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="code">ref[T]</code> für ein Objekt, das da ist,
+          <code class="code">ref[T]?</code> für eines, das fehlen darf, auch in einem
+          Container: <code class="code">Array[ref[X]?]</code>;</p>
+</li>
+<li class="listitem"><p class="para"><code class="code">ref[T]</code> für einen Wert, den die Routine für ihren
+          Aufrufer füllt, und <code class="code">ref[ref[X]?]</code>, wenn das, was sie
+          füllt, selbst eine Referenz ist
+          (<a class="xref" href="dev-planner.htm#dev-planner-must-through">Abschnitt 7.11.9</a>);</p>
+</li>
+<li class="listitem"><p class="para"><code class="code">ref[Page]</code> für eine Seite und
+          <code class="code">Slice[T]</code> für einen Puffer mit seiner Länge.</p>
+</li>
+</ul>
+</div>
+<p class="para">Ob eine Referenz null sein darf, richtet sich nach dem, was sie
+      füllt. Ein Parameter, der in einem Feld gespeichert wird, ist
+      optional, wenn das Feld es ist, und das Feld ist es, wenn irgendetwas,
+      das hineinkommt, null sein kann. Ein Parameter, der nur an einen
+      optionalen weitergegeben wird, ist selbst optional. Die Typumwandlung
+      <code class="code">x as ref[T]</code>, die einen Wert auspackt, steht dort, wo
+      dereferenziert wird, und nirgends darüber: Bevor man eine an einen
+      Aufruf schreibt, liest man den Parameter, und ist er optional, so ist
+      die Umwandlung der Fehler, denn sie beendet das Programm bei einem
+      Nullwert, für den die Routine gemacht ist. Eine Routine, die mit
+      <code class="code">if p = null</code> und einem <code class="code">return</code> beginnt, kann
+      die optionale Form ohne eine weitere Änderung an ihrem Rumpf nehmen.
+      In einer Portierung entscheidet das Original: Ein
+      <code class="code">const T&#38;</code> von C++ kann nicht null sein, ein
+      <code class="code">T*</code> schon.</p>
+<p class="para">Zwei Fallen gibt es, wenn man aus einem Zeiger eine Referenz
+      macht. Eine Zeile mit <code class="code">extern</code> bleibt, wie sie ist, denn
+      <code class="code">pointer</code> und <code class="code">ref</code> sind für LLVM ein und
+      derselbe Typ: Weder ein Aufruf noch
+      <code class="filename">tests/<wbr>abi/<wbr>run.sh</code>, das Breiten und Gestalten
+      vergleicht, würde melden, dass die Änderung falsch war. Und
+      <code class="code">p[i]</code> hat zwei Bedeutungen. Bei einem
+      <code class="code">pointer[Array[X]]</code> ist es das <code class="classname">Array</code>
+      mit der Nummer <code class="code">i</code> hinter der Adresse, bei einer
+      <code class="code">ref[Array[X]]</code> das Element des Arrays mit der Nummer
+      <code class="code">i</code>, und beides lässt sich kompilieren. Auch eine
+      Typumwandlung ist eine Deklaration: Nach
+      <code class="code">let d page.allocate(n, a) as pointer[Array[X]]</code> gehört der
+      Name zur ersten Art, obwohl kein Typ daneben steht.</p>
+<p class="para">Keine Suite sichert diese Regeln. <code class="option"><span class="nb">--p</span>ointer-<wbr>report</code>
+      listet jeden Zeiger einer Wurzel nach der Art seiner Verwendung auf,
+      und vier seiner Klassen sind Gefahrenstellen, darunter ein Zeiger, der
+      auf einen als Referenz deklarierten Parameter trifft
+      (<a class="xref" href="dev-memory.htm">Kapitel 8</a>).</p>
+</section>
 <section id="dev-change-public" class="section">
-<h2 class="title"><span class="label">20.4. </span>Der Quellbaum ist öffentlich</h2>
+<h2 class="title"><span class="label">20.5. </span>Der Quellbaum ist öffentlich</h2>
 <p class="para"><span id="dev-change-public-indexterm-1" class="indexterm"></span>Alles im Repository wird von Fremden gelesen und ist für sie
       geschrieben.</p>
 <div class="itemizedlist">
@@ -542,7 +653,7 @@ published: json 0.2.0 is published and differs here:
       und achtet auf sie.</p>
 </section>
 <section id="dev-change-licences" class="section">
-<h2 class="title"><span class="label">20.5. </span>Was in diesen Quellbaum kommen darf</h2>
+<h2 class="title"><span class="label">20.6. </span>Was in diesen Quellbaum kommen darf</h2>
 <p class="para"><span id="dev-change-licences-indexterm-1" class="indexterm"></span><span id="dev-change-licences-indexterm-2" class="indexterm"></span>Scaly steht unter der MIT-Lizenz,
       <code class="filename">LICENSE</code> an der Wurzel: der Compiler, das
       Werkzeug, der Sprachserver, das Standardpaket und die Pakete daneben
@@ -552,7 +663,7 @@ published: json 0.2.0 is published and differs here:
       Stück dieses Quellbaums mit aus und muss sich darauf verlassen
       können, dass es unter dieser einen Lizenz steht.</p>
 <section id="dev-change-licences-code" class="section">
-<h3 class="title"><span class="label">20.5.1. </span>Kein Code aus einem Repository unter einer anderen Lizenz</h3>
+<h3 class="title"><span class="label">20.6.1. </span>Kein Code aus einem Repository unter einer anderen Lizenz</h3>
 <p class="para">In diesen Quellbaum wird kein Code aus einem Werk kopiert, das
         unter einer anderen Lizenz steht als er selbst, und das schließt
         die anderen in Scaly geschriebenen Projekte ein. Zwei von ihnen
@@ -579,7 +690,7 @@ published: json 0.2.0 is published and differs here:
         übernehmen.</p>
 </section>
 <section id="dev-change-licences-third" class="section">
-<h3 class="title"><span class="label">20.5.2. </span>Was in die Programme gelinkt ist, wird mit seiner Lizenz genannt</h3>
+<h3 class="title"><span class="label">20.6.2. </span>Was in die Programme gelinkt ist, wird mit seiner Lizenz genannt</h3>
 <p class="para"><span id="dev-change-licences-third-indexterm-1" class="indexterm"></span>Die drei ausgelieferten Programme enthalten Code anderer
         Projekte, der hineingelinkt ist, vor allem LLVM.
         <code class="filename">THIRD-<wbr>PARTY-<wbr>LICENSES.txt</code> nennt jedes dieser
@@ -609,7 +720,7 @@ published: json 0.2.0 is published and differs here:
 </section>
 </section>
 <section id="dev-change-records" class="section">
-<h2 class="title"><span class="label">20.6. </span>Die beiden Aufstellungen an der Wurzel</h2>
+<h2 class="title"><span class="label">20.7. </span>Die beiden Aufstellungen an der Wurzel</h2>
 <p class="para"><span id="dev-change-records-indexterm-1" class="indexterm"></span><span id="dev-change-records-indexterm-2" class="indexterm"></span><code class="filename">README.md</code> ist das, was ein Besucher des
       Repositorys zuerst liest: was Scaly ist, wie man es installiert und
       für welche Systeme es fertige Programme gibt, die ersten Befehle,
@@ -638,7 +749,7 @@ published: json 0.2.0 is published and differs here:
       sucht man die Angabe an allen diesen Stellen.</p>
 </section>
 <section id="dev-change-commit" class="section">
-<h2 class="title"><span class="label">20.7. </span>Was ein Commit sagt</h2>
+<h2 class="title"><span class="label">20.8. </span>Was ein Commit sagt</h2>
 <p class="para"><span id="dev-change-commit-indexterm-1" class="indexterm"></span>Die Nachricht eines Commits ist hier seine Betreffzeile, eine
       einzige Zeile. Sie sagt, was seit diesem Commit für Scaly gilt, oder
       nennt, was getan wurde, mit so wenigen Worten, wie
