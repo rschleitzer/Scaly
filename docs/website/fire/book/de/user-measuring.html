@@ -152,7 +152,7 @@ PYRTEST=~/pyrtest FIRE_DATABASE=sqlite tools/measure.sh scaly</code></pre>
       Server gleich antworten, sagt das nicht; dafür gibt es den Wechsellauf, und
       der braucht beide Server. In Läufen für dieses Buch, bei SQLite und bei
       PostgreSQL, gelangen mit jedem der beiden Server alle 259 Tests, und auch
-      der Wechsellauf gelang: Bei PostgreSQL wurden 469 lesende Anfragen und 319
+      der Wechsellauf gelang: Bei PostgreSQL wurden 482 lesende Anfragen und 327
       schreibende Schritte gleich beantwortet. Der Modus
       <code class="literal">client</code> gelang ebenfalls, mit 54 Prüfungen je
       Server.</p>
@@ -522,8 +522,13 @@ PYRTEST=~/pyrtest FIRE_DATABASE=sqlite tools/measure.sh scaly</code></pre>
 <dd class="listitem"><p class="para">Der Scaly-Server bereitet die Anweisungen, die er immer wieder
             sendet, unter einem Namen vor, sagt das README, und der C#-Server lässt
             sie, so wie er erzeugt wird, von seinem Treiber vorbereiten, wenn die
-            Verbindungszeichenfolge nichts anderes sagt. Für eine Messung ohne diese
-            Vorbereitung nennt der Kopf des Skripts die Optionen:
+            Verbindungszeichenfolge nichts anderes sagt. Das hat einen Preis: Wird
+            eine Anweisung abgebrochen, während der Treiber sie gerade vorbereitet,
+            dann lässt der Treiber die nächste Anfrage scheitern, die dieselbe
+            Anweisung über diese Verbindung sendet – keine Anfrage bekommt die
+            Zeilen einer anderen, aber eine, die nichts falsch gemacht hat, wird mit
+            500 beantwortet. Für eine Messung ohne diese Vorbereitung nennt der Kopf
+            des Skripts die Optionen:
             <code class="envar">FIRE_CSHARP_<wbr>OPTIONS</code> mit dem Wert
             <code class="literal">Max Auto Prepare=0;No Reset On Close=false</code>.</p>
 </dd>

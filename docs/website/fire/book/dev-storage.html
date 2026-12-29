@@ -912,6 +912,20 @@ birthdate|0|berta|1980-05-17 00:00:00|1980-05-17 23:59:59.999</pre>
         <code class="literal">transaction</code>
         (<code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Bundle<wbr>.scaly</code>) and
         an upgrade step.</p>
+<p class="para">Where the <code class="literal">BEGIN</code>, the
+        <code class="literal">COMMIT</code> or the <code class="literal">ROLLBACK</code>
+        itself is not carried out -- the statement was cancelled, or it
+        ran into a timeout --, the connection may still stand in a
+        transaction, an open one or an aborted one, and every statement
+        a later request sent on it would join that transaction or fail.
+        <code class="function">end_transaction</code>,
+        <code class="function">sql_end</code> and <code class="function">sql_begin</code>
+        therefore give such a connection back through
+        <code class="function">give_up</code>, which marks a connection of
+        PostgreSQL's pool as broken: the pool closes it and frees its
+        place, and the server ends what the connection had begun. No
+        check holds this: it takes statements cancelled from outside
+        while the server is under load.</p>
 </section>
 <section id="dev-storage-search-rows" class="section">
 <h3 class="title"><span class="label">9.6.3. </span>The Search Rows of a Write</h3>

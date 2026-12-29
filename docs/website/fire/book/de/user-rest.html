@@ -1072,7 +1072,7 @@ Content-Length: 149
             in einer Kette, einer umgekehrten Kette oder einem
             zusammengesetzten Parameter endet; ebenso eine, die auf eine
             Referenz auf den Typ der Anfrage trifft, deren ID ein Komma
-            enthält;</p>
+            enthält oder am Rand ein Leerzeichen hat;</p>
 </li>
 <li class="listitem"><p class="para">ein zusammengesetzter Parameter, dem einer seiner beiden
             Teile fehlt, der mehr als einen Wert hat, dessen Code oder
@@ -1503,6 +1503,16 @@ curl -s -H <span class="s">"$JSON"</span> -d <span class="s">'{"resourceType":"O
       hat: Was in einem Coding oder einem CodeableConcept steht, wird nicht
       geprüft. Die Ressource, die ein Patch hinterlässt, wird überhaupt
       nicht geprüft (<a class="xref" href="user-rest.html#user-rest-patch">Abschnitt 2.5</a>).</p>
+<p class="para">Eines wird in jeder Anfrage abgelehnt, bei einer Suche und beim
+      Lesen ebenso wie beim Schreiben, noch bevor die Datenbank gefragt
+      wird: ein NUL-Zeichen, U+0000. Als <code class="literal">%00</code> in einer
+      Adresse oder einem Formular, als Escape-Sequenz
+      <code class="literal">\u0000</code> in einer Zeichenkette eines JSON-Rumpfs oder
+      als das Byte selbst wird es mit Status 400 und
+      <samp class="computeroutput">Invalid request: a NUL character (U+0000)</samp>
+      beantwortet. In einem Bundle wird ein Eintrag, dessen Adresse es
+      enthält, für sich allein abgelehnt; eine Ressource im Bundle, die
+      es enthält, führt zur Ablehnung des ganzen Bundles.</p>
 </section>
 </section>
 </main>

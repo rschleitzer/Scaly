@@ -1114,6 +1114,20 @@ hello</pre>
         the two a resource of another type, one without a type and one
         with another id, and asks afterwards that nothing was
         stored.</p>
+<p class="para">Every handler that reaches a statement begins with the same
+        two lines: <code class="function">nul_in_<wbr>request</code>
+        (<code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>FhirResult<wbr>.scaly</code>)
+        looks for a NUL character, U+0000, in the target of the request,
+        in <code class="literal">If<span class="nb">-N</span>one-<wbr>Exist</code>, in a form and in a JSON
+        body, and the handler answers 400 before a connection is asked
+        for. PostgreSQL takes no such character in a text, and no value
+        of a resource or of a search is meant to hold one. A new handler
+        begins so too. <code class="function">process_<wbr>entry</code> does the same
+        for the address of a Bundle's entry,
+        <code class="function">sql_search</code> refuses pairs with a NUL as the
+        last gate before a statement, and a file of seed data that holds
+        one is passed over. <code class="filename">tools/<wbr>checks/<wbr>small.sh</code>
+        holds it.</p>
 </section>
 <section id="dev-interactions-rollback" class="section">
 <h3 class="title"><span class="label">8.10.2. </span>A rollback leaves a trace: an only version is not undone</h3>

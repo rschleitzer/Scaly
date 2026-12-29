@@ -118,7 +118,7 @@ Database initialized at version 5.0.0.</span></code></pre>
         <table class="plain">
             <tbody>
                 <tr><td><code>tools/measure.sh both</code></td><td>pyrtest, 259 black-box tests over HTTP, against each server</td></tr>
-                <tr><td><code>tools/measure.sh turns</code></td><td>the servers take turns on one database: more than 460 requests and 311 writing steps must be answered alike (status, content type, body), and every row either writes must be the same</td></tr>
+                <tr><td><code>tools/measure.sh turns</code></td><td>the servers take turns on one database: more than 460 requests and 327 writing steps must be answered alike (status, content type, body), and every row either writes must be the same</td></tr>
                 <tr><td><code>tools/measure.sh client</code></td><td>the client's test against each server, and each server's orderly end on SIGTERM</td></tr>
                 <tr><td><code>tools/variant-test.sh</code>, <code>tools/upgrade-test.sh</code></td><td>the same comparison for a changed model, and for a database lifted by upgrade steps</td></tr>
                 <tr><td><code>tools/throughput.sh</code></td><td>the table above</td></tr>
@@ -158,7 +158,7 @@ Database initialized at version 5.0.0.</span></code></pre>
                 <p class="handbook-sub">How fire is made, for whoever changes it</p>
                 <p>How fire is built, and why it is built so: the model made of HL7&#x27;s definitions, the generator that writes it out as data, the C# side the Scaly server is measured against, the runtime with its interactions, its storage and its search, the client, and these books. Each chapter says what its piece is for, how its parts work together, and what must hold in it: the rules that break when the obvious is done, each with the test that holds it.</p>
                 <ul class="handbook-forms">
-                    <li><span class="handbook-language">English</span><span class="handbook-get"><a class="tag" href="book/book-developer.html">Read it here</a><a class="tag" href="book/index-developer.html">Index</a><span class="handbook-pdf"><a class="tag" href="book/fire-developer.pdf">PDF</a><span class="handbook-size">195 pages, 7.4 MB</span></span></span></li>
+                    <li><span class="handbook-language">English</span><span class="handbook-get"><a class="tag" href="book/book-developer.html">Read it here</a><a class="tag" href="book/index-developer.html">Index</a><span class="handbook-pdf"><a class="tag" href="book/fire-developer.pdf">PDF</a><span class="handbook-size">196 pages, 7.4 MB</span></span></span></li>
                     <li lang="de"><span class="handbook-language">Deutsch</span><span class="handbook-title">Entwicklerhandbuch</span><span class="handbook-get"><a class="tag" href="book/de/book-developer.html" hreflang="de">Hier lesen</a><a class="tag" href="book/de/index-developer.html" hreflang="de">Stichwortverzeichnis</a><span class="handbook-pdf"><a class="tag" href="book/de/fire-developer.pdf" hreflang="de">PDF</a><span class="handbook-size">217 Seiten, 7,8 MB</span></span></span></li>
                 </ul>
             </article>

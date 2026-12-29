@@ -157,7 +157,7 @@ PYRTEST=~/pyrtest FIRE_DATABASE=sqlite tools/measure.sh scaly</code></pre>
       what the turns are for, and they need both servers. In runs made
       for this book, on SQLite and on PostgreSQL, each of the two
       servers passed all 259 tests, and the turns passed: on PostgreSQL
-      469 requests that read and 319 steps that write were answered
+      482 requests that read and 327 steps that write were answered
       alike. The mode <code class="literal">client</code> passed as well, with 54
       checks against each server.</p>
 </section>
@@ -527,8 +527,13 @@ PYRTEST=~/pyrtest FIRE_DATABASE=sqlite tools/measure.sh scaly</code></pre>
 <dd class="listitem"><p class="para">The Scaly server prepares the statements it sends
             again and again by name, the README says, and the C#
             server as it is generated has its driver prepare them,
-            unless the connection string says otherwise. To measure it
-            without, the script's head names the options:
+            unless the connection string says otherwise. That has a
+            price: where a statement is cancelled while the driver is
+            just preparing it, the driver fails the next request that
+            sends the same statement on that connection -- no request
+            gets another one's rows, but one that did nothing wrong is
+            answered 500. To measure it without, the script's head
+            names the options:
             <code class="envar">FIRE_CSHARP_<wbr>OPTIONS</code> set to
             <code class="literal">Max Auto Prepare=0;No Reset On Close=false</code>.</p>
 </dd>

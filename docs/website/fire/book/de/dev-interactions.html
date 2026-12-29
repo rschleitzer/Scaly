@@ -1174,6 +1174,21 @@ hello</pre>
         Skript sendet auf jedem der beiden Wege eine Ressource eines anderen
         Typs, eine ohne Typ und eine mit einer anderen ID und prüft
         hinterher, dass nichts gespeichert wurde.</p>
+<p class="para">Jeder Handler, der bis zu einer Anweisung gelangt, beginnt mit
+        denselben zwei Zeilen: <code class="function">nul_in_<wbr>request</code>
+        (<code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>FhirResult<wbr>.scaly</code>)
+        sucht nach einem NUL-Zeichen, U+0000, in der Adresse der Anfrage, in
+        <code class="literal">If<span class="nb">-N</span>one-<wbr>Exist</code>, in einem Formular und in einem
+        JSON-Rumpf, und der Handler antwortet mit 400, bevor eine
+        Verbindung angefordert wird. PostgreSQL nimmt ein solches
+        Zeichen in keinem Text an, und in keinem Wert einer Ressource oder
+        einer Suche ist eines vorgesehen. Auch ein neuer Handler beginnt so.
+        <code class="function">process_<wbr>entry</code> tut dasselbe für die Adresse
+        eines Eintrags eines Bundles, <code class="function">sql_search</code> lehnt als
+        letzte Schranke vor einer Anweisung Paare mit einem NUL-Zeichen
+        ab, und eine Datei mit Anfangsdaten, die eines enthält, wird
+        übergangen. Das sichert
+        <code class="filename">tools/<wbr>checks/<wbr>small.sh</code>.</p>
 </section>
 <section id="dev-interactions-rollback" class="section">
 <h3 class="title"><span class="label">8.10.2. </span>Ein Rollback hinterlässt eine Spur: Die einzige Version wird nicht zurückgenommen</h3>

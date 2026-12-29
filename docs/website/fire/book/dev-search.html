@@ -897,8 +897,9 @@ general-practitioner !</pre>
       that go on to the search are those that are no chains, in their
       order, and behind them one pair for each group: the reference
       parameter with all matches as its value, commas between (a match
-      whose id holds a comma cannot stand in such a value: it is left
-      out, and read strictly it refuses the chain), or, when
+      whose id holds a comma or has a blank at its edge cannot stand in
+      such a value: it is left out, and read strictly it refuses the
+      chain), or, when
       nothing matched, <code class="literal">_id=</code> without a value, which the
       builder reads as a condition nothing meets. It is never a made-up
       id, for an id is one a resource could have.</p>
@@ -908,7 +909,8 @@ general-practitioner !</pre>
       found and collects the ids its reference points to
       (<code class="function">collect_<wbr>references</code> along the path of the
       <code class="literal">R</code> record). An id is taken whatever its form; an
-      empty one and one with a comma are left out. Several reverse chains are
+      empty one, one with a comma and one with a blank at its edge are
+      left out (<code class="function">unjoinable</code>). Several reverse chains are
       intersected. The result becomes the <code class="literal">_id</code> of the
       pairs: the ids that are left, or no value.
       An <code class="literal">_id</code> the request has itself is dropped for it
@@ -1285,7 +1287,9 @@ $1 = 'brown%', $2 = '1990-01-01 00:00:00+00', $3 = '1990-12-31 23:59:59.999+00',
         between, so a stored reference <code class="literal">Patient<span class="nb">/a</span>,b</code>
         would name the Patients <code class="literal">a</code> and
         <code class="literal">b</code>. <code class="function">reference_<wbr>line_of</code>
-        therefore leaves out an id with a comma, as it does an empty one.
+        therefore leaves out an id with a comma, as it does an empty one
+        -- and one with a blank at its edge, which would be trimmed when
+        the value is read again and name another resource.
         Read strictly, it leaves a line in the set that holds a comma
         alone, and <code class="function">resolve_<wbr>reverse_<wbr>chains</code> refuses the
         criterion by it: a conditional interaction does not act on the

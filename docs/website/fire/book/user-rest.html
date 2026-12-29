@@ -1023,7 +1023,7 @@ Content-Length: 149
             reference parameter that is not there, or ends in a chain, a
             reverse chain or a composite parameter; and one that comes
             upon a reference to the type of the request whose id has a
-            comma in it;</p>
+            comma in it or a blank at its edge;</p>
 </li>
 <li class="listitem"><p class="para">a composite parameter without both its parts, with more
             than one value, with a code or a concept that would be refused
@@ -1430,6 +1430,15 @@ curl -s -H <span class="s">"$JSON"</span> -d <span class="s">'{"resourceType":"O
       <code class="literal">code</code>: what is in a Coding or a CodeableConcept
       is not checked. The resource a patch leaves
       is not checked at all (<a class="xref" href="user-rest.html#user-rest-patch">Section 2.5</a>).</p>
+<p class="para">One thing is refused in every request, a search and a read as
+      well as a write, before the database is asked: a NUL character,
+      U+0000. Written as <code class="literal">%00</code> in an address or a form,
+      as the escape <code class="literal">\u0000</code> in a string of a JSON
+      body, or as the byte itself, it is answered with status 400 and
+      <samp class="computeroutput">Invalid request: a NUL character (U+0000)</samp>.
+      In a Bundle, an entry whose address has it is refused by itself;
+      a resource in the Bundle that has it refuses the whole
+      Bundle.</p>
 </section>
 </section>
 </main>
