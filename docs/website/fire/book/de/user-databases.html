@@ -577,7 +577,7 @@ b1|1|Hello, fire!</pre>
       Docker. Zwei Läufe für dieses Buch, einer mit SQLite und einer mit
       PostgreSQL, sind gelungen: Ein Patient ging durch vier Züge, die 223
       Zeilen der Suchtabellen waren gleich, mehr als 460 Suchen, Historien
-      und Bundles beantworteten beide Server gleich, und ebenso 327
+      und Bundles beantworteten beide Server gleich, und ebenso 353
       schreibende Schritte. Mit SQL Server wurde der Test nicht ausgeführt.
       Beschrieben ist der Test in <a class="xref" href="dev-testing.html">Kapitel 3, „Die Tests“ im Buch <cite>Entwicklerhandbuch</cite></a>, das Messen
       insgesamt in <a class="xref" href="user-measuring.html">Kapitel 9</a>. Manches tut der
@@ -596,13 +596,12 @@ b1|1|Hello, fire!</pre>
       <code class="literal">information</code>.</p>
 <aside class="warning" role="alert">
 <p class="title">Warnung</p>
-<p class="para"><span id="user-databases-upkeep-indexterm-3" class="indexterm"></span>Keine
-        dieser Anfragen ist geschützt, außer dem Neuladen der Anfangsdaten
-        mit seinem Geheimnis. Wer den Port des Servers erreicht, kann die
-        Indizes der Datenbank entfernen, ihre gelöschten Daten endgültig
-        löschen oder eine Version zurücknehmen, das meiste davon mit einem
-        einfachen GET, das ein Browser oder ein Crawler ebenso leicht
-        sendet wie ein Mensch. Der Server ist dafür gedacht, hinter etwas
+<p class="para"><span id="user-databases-upkeep-indexterm-3" class="indexterm"></span>Bei
+        keiner dieser Anfragen wird gefragt, wer sie sendet, und nur das
+        Neuladen der Anfangsdaten verlangt etwas, sein Geheimnis. Wer den
+        Port des Servers erreicht, kann die Indizes der Datenbank
+        entfernen, ihre gelöschten Daten endgültig löschen oder eine
+        Version zurücknehmen. Der Server ist dafür gedacht, hinter etwas
         zu stehen, das entscheidet, wer anfragen darf
         (<a class="xref" href="install-configuring.html">Kapitel 4, „Den Server konfigurieren“ im Buch <cite>Installation</cite></a>). Sorgen Sie dafür, dass
         das, was davor steht, <code class="uri"><span class="nb">/a</span>dmin</code> und
@@ -624,32 +623,56 @@ b1|1|Hello, fire!</pre>
 <tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/f</span>ire<span class="nb">/{</span>type}<span class="nb">/{</span>id}<span class="nb">/$</span>undelete</code></td>
 <td class="entry">stellt eine gelöschte Ressource wieder her</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/a</span>dmin/<wbr>undelete<span class="nb">/{</span>type}</code></td>
+<tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/a</span>dmin/<wbr>undelete<span class="nb">/{</span>type}</code></td>
 <td class="entry">stellt alle gelöschten Ressourcen eines Typs wieder
               her</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">GET</code> oder <code class="literal">POST <span class="nb">/p</span>urgeschema<span class="nb">/{</span>type}</code></td>
+<tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/p</span>urgeschema<span class="nb">/{</span>type}</code></td>
 <td class="entry">löscht die gelöschten Ressourcen eines Typs
               endgültig</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/a</span>dmin/<wbr>indexes<span class="nb">/d</span>rop</code>,
-              <code class="literal">GET <span class="nb">/a</span>dmin/<wbr>indexes/<wbr>create</code></td>
+<tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/a</span>dmin/<wbr>indexes<span class="nb">/d</span>rop</code>,
+              <code class="literal">POST <span class="nb">/a</span>dmin/<wbr>indexes/<wbr>create</code></td>
 <td class="entry">entfernt die Indizes für die Suche, legt sie neu
               an</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/a</span>dmin/<wbr>dropsearch<span class="nb">/{</span>type}<span class="nb">/{</span>parameter}</code>,
-              <code class="literal">GET <span class="nb">/a</span>dmin/<wbr>createsearch<span class="nb">/{</span>type}<span class="nb">/{</span>parameter}</code></td>
+<tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/a</span>dmin/<wbr>dropsearch<span class="nb">/{</span>type}<span class="nb">/{</span>parameter}</code>,
+              <code class="literal">POST <span class="nb">/a</span>dmin/<wbr>createsearch<span class="nb">/{</span>type}<span class="nb">/{</span>parameter}</code></td>
 <td class="entry">entfernt eine Suchtabelle, legt sie an und füllt
               sie</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/a</span>dmin<span class="nb">/s</span>eed</code>,
-              <code class="literal">GET <span class="nb">/a</span>dmin<span class="nb">/{</span>secret}<span class="nb">/r</span>eseed<span class="nb">/{</span>type}</code></td>
+<tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/a</span>dmin<span class="nb">/s</span>eed</code>,
+              <code class="literal">POST <span class="nb">/a</span>dmin<span class="nb">/{</span>secret}<span class="nb">/r</span>eseed<span class="nb">/{</span>type}</code></td>
 <td class="entry">lädt die Anfangsdaten: <a class="xref" href="user-loading.html">Kapitel 7</a></td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
+<p class="para"><span id="user-databases-upkeep-indexterm-4" class="indexterm"></span>Sie
+      alle ändern Daten und antworten nur auf POST. Ein Link, dem jemand
+      folgt, eine Seite, die ein Browser im Voraus holt, oder ein Crawler
+      sendet ein GET, und ein GET tut hier nichts. Es wird, wie jede
+      andere Methode, mit 405 beantwortet, mit der Kopfzeile
+      <code class="literal">Allow: POST</code> und einem OperationOutcome (diese
+      Adresse ändert Daten: sie antwortet nur auf POST):</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s -i http://localhost:<span class="n">5080</span>/purgeschema/Patient</code></pre>
+<pre class="screen">
+HTTP/1.1 405 Method Not Allowed
+Date: &#60;time&#62;
+Allow: POST
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 157
+
+{"resourceType":"OperationOutcome","issue":[{"severity":"error","code":"not-supported","diagnostics":"This address changes data: it answers to POST alone"}]}</pre>
+<p class="para">(Bei den beiden Anfragen an eine Ressource, unter
+      <code class="uri"><span class="nb">/f</span>ire</code>, hat diese Antwort keinen Rumpf.) Das POST
+      braucht keinen Rumpf. Ein POST, das eine Seite einer anderen Website
+      einen Browser senden lässt, wird
+      mit 403 abgelehnt
+      (<a class="xref" href="install-configuring.html#install-configuring-origins">Abschnitt 4.9, „Anfragen von den Seiten anderer Websites“ im Buch <cite>Installation</cite></a>).</p>
 <p class="para">Die Beispiele dieses Abschnitts beginnen mit drei Patienten,
       <code class="literal">p1</code> in seiner zweiten Version. Die Zeilen zeigen,
       was in der Ressourcentabelle (<code class="literal">current</code>) und in der
@@ -739,7 +762,7 @@ history|p3|1|DELETE</pre>
         beantwortet.</p>
 <p class="para">Alle gelöschten Ressourcen eines Typs auf einmal:</p>
 <pre class="programlisting">
-<code class="language-sh">curl -s http://localhost:<span class="n">5080</span>/admin/undelete/Patient</code></pre>
+<code class="language-sh">curl -s -X POST http://localhost:<span class="n">5080</span>/admin/undelete/Patient</code></pre>
 <pre class="screen">
 {"resourceType":"OperationOutcome","issue":[{"severity":"information","code":"informational","diagnostics":"1 Patient resource(s) restored"}]}
 current|p1|1|
@@ -766,7 +789,7 @@ current|p3|2|</pre>
         Binarys.
         Hier ist <code class="literal">p3</code> wieder gelöscht:</p>
 <pre class="programlisting">
-<code class="language-sh">curl -s http://localhost:<span class="n">5080</span>/purgeschema/Patient</code></pre>
+<code class="language-sh">curl -s -X POST http://localhost:<span class="n">5080</span>/purgeschema/Patient</code></pre>
 <pre class="screen">
 {"resourceType":"OperationOutcome","issue":[{"severity":"information","code":"informational","diagnostics":"Purge completed for Patient: 1 resource(s) removed"}]}
 current|p1|1|
@@ -786,7 +809,7 @@ current|p2|2|</pre>
         abgelehnt. In einer Datenbank, in der alles nach zwölf Uhr mittags
         dieses Tages gelöscht wurde:</p>
 <pre class="programlisting">
-<code class="language-sh">curl -s <span class="s">'http://localhost:5080/purgeschema/Patient?before=2026-12-29T12:00:00Z'</span></code></pre>
+<code class="language-sh">curl -s -X POST <span class="s">'http://localhost:5080/purgeschema/Patient?before=2026-12-29T12:00:00Z'</span></code></pre>
 <pre class="screen">
 {"resourceType":"OperationOutcome","issue":[{"severity":"information","code":"informational","diagnostics":"Purge completed for Patient: 0 resource(s) deleted before 2026-12-29T12:00:00.0000000Z removed"}]}</pre>
 <p class="para">Ein Typ, den der Server nicht speichert, wird mit 404 und ohne
@@ -804,9 +827,9 @@ current|p2|2|</pre>
         Anweisung angelegt hat:</p>
 <pre class="programlisting">
 <code class="language-sh">sqlite3 fire.db <span class="s">"SELECT count(*) FROM sqlite_master WHERE type = 'index' AND sql IS NOT NULL"</span>
-curl -s http://localhost:<span class="n">5080</span>/admin/indexes/drop
+curl -s -X POST http://localhost:<span class="n">5080</span>/admin/indexes/drop
 sqlite3 fire.db <span class="s">"SELECT count(*) FROM sqlite_master WHERE type = 'index' AND sql IS NOT NULL"</span>
-curl -s http://localhost:<span class="n">5080</span>/admin/indexes/create
+curl -s -X POST http://localhost:<span class="n">5080</span>/admin/indexes/create
 sqlite3 fire.db <span class="s">"SELECT count(*) FROM sqlite_master WHERE type = 'index' AND sql IS NOT NULL"</span></code></pre>
 <pre class="screen">
 2552
@@ -836,8 +859,8 @@ sqlite3 fire.db <span class="s">"SELECT count(*) FROM sqlite_master WHERE type =
         Tabelle, die fehlt oder deren Zeilen zweifelhaft sind: Entfernen
         Sie sie, und legen Sie sie neu an.</p>
 <pre class="programlisting">
-<code class="language-sh">curl -s http://localhost:<span class="n">5080</span>/admin/dropsearch/Patient/family
-curl -s http://localhost:<span class="n">5080</span>/admin/createsearch/Patient/family
+<code class="language-sh">curl -s -X POST http://localhost:<span class="n">5080</span>/admin/dropsearch/Patient/family
+curl -s -X POST http://localhost:<span class="n">5080</span>/admin/createsearch/Patient/family
 sqlite3 fire.db <span class="s">"SELECT * FROM Patient_search_family"</span></code></pre>
 <pre class="screen">
 {"resourceType":"OperationOutcome","issue":[{"severity":"information","code":"informational","diagnostics":"Search table \u0027family\u0027 dropped for Patient"}]}

@@ -333,7 +333,7 @@ Practitioner|drx|2</pre>
       versions are 2 there because the seed data were loaded once more
       in between, on request:</p>
 <pre class="programlisting">
-<code class="language-sh">curl -s http://localhost:<span class="n">5080</span>/admin/seed</code></pre>
+<code class="language-sh">curl -s -X POST http://localhost:<span class="n">5080</span>/admin/seed</code></pre>
 <pre class="screen">
 {"resourceType":"OperationOutcome","issue":[{"severity":"information","code":"informational","diagnostics":"Seed data loaded"}]}</pre>
 <p class="para">That request reads the directory again and puts every
@@ -356,7 +356,7 @@ Practitioner|drx|2</pre>
       <code class="literal">abc</code>, after a Practitioner
       <code class="literal">mine</code> was added by hand:</p>
 <pre class="programlisting">
-<code class="language-sh">curl -s http://localhost:<span class="n">5080</span>/admin/abc/reseed/Practitioner</code></pre>
+<code class="language-sh">curl -s -X POST http://localhost:<span class="n">5080</span>/admin/abc/reseed/Practitioner</code></pre>
 <pre class="screen">
 {"resourceType":"OperationOutcome","issue":[{"severity":"warning","code":"informational","diagnostics":"Practitioner reseeded: 1 created, 0 updated, 2 failed"}]}
 Organization|clinic|2

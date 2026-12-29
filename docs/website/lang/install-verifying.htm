@@ -68,26 +68,37 @@
 <li class="listitem"><p class="para">an archive that has no line in the file is not unpacked
           either;</p>
 </li>
-<li class="listitem"><p class="para">where no such file is published for the version, the
-          installer says that the archives are not checked, and
-          installs;</p>
+<li class="listitem"><p class="para">where the file cannot be fetched, or what comes in its place
+          is not a list of checksums — an empty answer, the page of a
+          network that wants a login first —, nothing is installed;</p>
 </li>
 <li class="listitem"><p class="para">on macOS and Linux the check needs
           <b class="command">sha256sum</b> or <b class="command">shasum</b>;
-          on a machine with neither, the installer says that the
-          archives are not checked, and installs. On Windows the check
+          on a machine with neither, nothing is installed. On Windows the check
           is PowerShell's own.</p>
 </li>
 </ul>
 </div>
-<p class="para">So read the first lines of a run: an installation that was
-      not checked says so there.</p>
+<p class="para"><span id="install-verifying-installer-indexterm-3" class="indexterm"></span>So an archive that cannot be checked is not installed. A check
+      that is left out whenever its list is missing would be switched
+      off by whoever can keep one small file from you. Every version
+      that was published has its list, those no longer offered
+      included; where it cannot be fetched, the line or something on it
+      is at fault, and the thing to do is to try again. The message
+      names what is missing and the one way round,
+      <code class="envar">SCALY_<wbr>UNCHECKED</code><code class="literal">=1</code>:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -fsSL https://scaly.io/install.sh | SCALY_UNCHECKED=<span class="n">1</span> sh</code></pre>
+<pre class="programlisting">
+<code class="language-sh"><span class="e">$env</span>:SCALY_UNCHECKED = <span class="s">'1'</span>; irm https://scaly.io/install.ps1 | iex</code></pre>
+<p class="para">With it an archive that cannot be checked is installed, and a
+      line that begins with
+      <samp class="computeroutput">scaly-<wbr>install: WARNING:</samp> says so.
+      An archive whose sum is wrong is not installed even then.</p>
 <p class="para">Three more checks follow. Where the programs are built from
       the seed, the seed's seven files are held against the
-      <code class="filename made">SHA256SUMS</code> that came with them, and a
-      difference ends the installer; on a machine with neither of the
-      two programs this check is left out, and nothing says so. On
-      macOS and Linux, ready-made programs are taken only
+      <code class="filename made">SHA256SUMS</code> that came with them, and a difference ends the installer, as does a seed that brings no
+      such file, unless the check was waived as above. On macOS and Linux, ready-made programs are taken only
       if the compiler among them compiles a program on this machine.
       And whichever route was taken, the new toolchain must run a
       program, and build one where it can, before it replaces what was

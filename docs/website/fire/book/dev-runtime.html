@@ -57,11 +57,12 @@
 <li class="section"><a href="dev-runtime.html#dev-runtime-every-answer"><span class="label">7.12.6. </span>Every request gets its answer: the interim one when it waits for it, and a refusal also while it is still sending</a></li>
 <li class="section"><a href="dev-runtime.html#dev-runtime-escaped"><span class="label">7.12.7. </span>Every value written into a page is escaped for its place</a></li>
 <li class="section"><a href="dev-runtime.html#dev-runtime-route-rule"><span class="label">7.12.8. </span>A route is found by its literal segments first, then by the order it was added in, and the web root stands before all</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-one-door"><span class="label">7.12.9. </span>A FHIR answer leaves through send_resource, with its status and fields set before</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-dotnet"><span class="label">7.12.10. </span>What a client or a row may have written is written with text_dotnet and value_dotnet</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-words"><span class="label">7.12.11. </span>An error has upstream's status, code and words, and the tests stand in upstream's order</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-form-order"><span class="label">7.12.12. </span>The form of an answer is decided in upstream's order: a _format alone, else the Accept field by substring</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-files-reach"><span class="label">7.12.13. </span>The web root hands out a file with a known ending below the root, and nothing else</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-origin-gate"><span class="label">7.12.9. </span>A change is judged by its origin before anything else is done</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-one-door"><span class="label">7.12.10. </span>A FHIR answer leaves through send_resource, with its status and fields set before</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-dotnet"><span class="label">7.12.11. </span>What a client or a row may have written is written with text_dotnet and value_dotnet</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-words"><span class="label">7.12.12. </span>An error has upstream's status, code and words, and the tests stand in upstream's order</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-form-order"><span class="label">7.12.13. </span>The form of an answer is decided in upstream's order: a _format alone, else the Accept field by substring</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-files-reach"><span class="label">7.12.14. </span>The web root hands out a file with a known ending below the root, and nothing else</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-runtime.html#dev-runtime-tests"><span class="label">7.13. </span>Which Tests Hold It</a></li>
@@ -220,6 +221,10 @@
 <tr class="row"><td class="entry"><code class="literal">Metadata</code></td>
 <td class="entry">the capability statement, a type's search parameters, the two health routes</td>
 <td class="entry"><a class="xref" href="dev-interactions.html">Chapter 8</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Origin</code></td>
+<td class="entry">the gate before every route: a change that a page of another origin asks for is refused</td>
+<td class="entry"><a class="xref" href="dev-runtime.html#dev-runtime-origin-gate">Section 7.12.9</a></td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">Handlers</code></td>
 <td class="entry">the routes of a resource type and their handlers</td>
@@ -393,7 +398,9 @@
         address the server cannot listen at, a connection string that
         is missing, cannot be read or asks for what the server does not
         do. Each is said in a line, and the program ends with status 2
-        (<a class="xref" href="dev-runtime.html#dev-runtime-setting-refused">Section 7.12.5</a>).</p>
+        (<a class="xref" href="dev-runtime.html#dev-runtime-setting-refused">Section 7.12.5</a>). Then
+        <code class="function">say_origins</code> says what the setting
+        <code class="envar">Origins</code> means, where there is one.</p>
 </li>
 <li class="listitem"><p class="para"><span id="dev-runtime-start-indexterm-5" class="indexterm"></span><code class="function">port_is_free</code>
         listens on the port and stops again. A port that cannot be
@@ -414,8 +421,9 @@
         loaded with <code class="function">seed_load</code>.</p>
 </li>
 <li class="listitem"><p class="para">The router is made and the routes are set
-        (<a class="xref" href="dev-runtime.html#dev-runtime-routes">Section 7.7</a>): the web root before all
-        of them, when its directory is there; the routes that are no
+        (<a class="xref" href="dev-runtime.html#dev-runtime-routes">Section 7.7</a>): before all of them the
+        gate of <a class="xref" href="dev-runtime.html#dev-runtime-origin-gate">Section 7.12.9</a> and behind it the
+        web root, when its directory is there; the routes that are no
         resource type's; those of every type; and
         <code class="literal">POST</code> on the model's route itself for a
         Bundle.</p>
@@ -475,8 +483,11 @@ status 4</pre>
       the variable's value, empty when it is not set, and
       <code class="function">setting_or</code> a fallback for a value that is
       not set or empty. Whoever needs a setting calls one of the two
-      where it needs it; nothing is read into a record at the start.
-      There are seven:</p>
+      where it needs it; nothing is read into a record at the start. Only
+      the list <code class="envar">Origins</code> is read elsewhere, by
+      <code class="function">origin_<wbr>setting</code> of
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Origin<wbr>.scaly</code>, an entry
+      at a time. There are eight:</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <colgroup><col style="width: 36%"><col style="width: 21%"><col style="width: 43%"></colgroup>
@@ -514,6 +525,10 @@ status 4</pre>
 <tr class="row"><td class="entry"><code class="envar">ReseedSecret</code></td>
 <td class="entry"><code class="literal">Admin</code></td>
 <td class="entry">the route that asks for it answers 404</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">Origins__0</code>, <code class="envar">Origins__1</code> ...</td>
+<td class="entry"><code class="literal">Origin</code></td>
+<td class="entry">no page of another origin may change data</td>
 </tr>
 </tbody>
 </table>
@@ -759,7 +774,9 @@ Application is shutting down...</pre>
       <code class="literal"><span class="nb">/f</span>ire<span class="nb">/S</span>earchParameter</code> and
       <code class="literal"><span class="nb">/f</span>ire<span class="nb">/_</span>history</code>; outside the model's route the
       routes for upkeep (<code class="literal"><span class="nb">/p</span>urgeschema<span class="nb">/{</span>type}</code>, seven
-      under <code class="literal"><span class="nb">/a</span>dmin/</code>) and the two health routes
+      under <code class="literal"><span class="nb">/a</span>dmin/</code>), each a pair that
+      <code class="function">change_<wbr>route</code> sets
+      (<a class="xref" href="dev-interactions.html#dev-interactions-post-alone">Section 8.10.19</a>), and the two health routes
       <code class="literal"><span class="nb">/h</span>ealthz</code> and <code class="literal"><span class="nb">/r</span>eadyz</code>; and
       last <code class="literal">POST</code> on <code class="literal"><span class="nb">/f</span>ire</code> itself,
       <code class="function">bundle_post</code>. Their handlers are the subject
@@ -778,7 +795,8 @@ Application is shutting down...</pre>
       under another method is answered 405 with an
       <code class="literal">Allow</code> field, a path that matches nothing 404
       -- both by the router, with an empty body and none of the fields
-      a handler's answer has:</p>
+      a handler's answer has. (Only a route for upkeep has a handler for
+      its other methods, and says more.)</p>
 <pre class="programlisting">
 <code class="language-sh">fire_curl -i <span class="s">"$BASE/Nonsense/1"</span>
 fire_curl -i -X DELETE <span class="s">"$BASE/metadata"</span></code></pre>
@@ -807,7 +825,9 @@ Content-Length: 0</pre>
       <code class="literal">if<span class="nb">-n</span>one-<wbr>exist</code>, <code class="literal">prefer</code> and
       <code class="literal">x<span class="nb">-p</span>rovenance</code>. (An eighth,
       <code class="literal">expect</code>, is read before any handler, by the
-      connection: <a class="xref" href="dev-runtime.html#dev-runtime-every-answer">Section 7.12.6</a>.) None asks for
+      connection: <a class="xref" href="dev-runtime.html#dev-runtime-every-answer">Section 7.12.6</a>; and
+      <code class="literal">origin</code> and <code class="literal">sec<span class="nb">-f</span>etch<span class="nb">-s</span>ite</code> by
+      the gate: <a class="xref" href="dev-runtime.html#dev-runtime-origin-gate">Section 7.12.9</a>.) None asks for
       <code class="literal">content<span class="nb">-t</span>ype</code>: a body is read as JSON whatever
       the request calls it, and a resource sent as XML is refused as
       <code class="literal">Invalid JSON</code>. A value is compared as it came,
@@ -1485,7 +1505,7 @@ Content-Length: 447
 </section>
 <section id="dev-runtime-settings-names" class="section">
 <h3 class="title"><span class="label">7.12.4. </span>A setting has the name the C# server reads it by</h3>
-<p class="para"><span id="dev-runtime-settings-names-indexterm-1" class="indexterm"></span>The seven variables of
+<p class="para"><span id="dev-runtime-settings-names-indexterm-1" class="indexterm"></span>The eight variables of
         <a class="xref" href="dev-runtime.html#dev-runtime-config">Section 7.4</a> are spelled as upstream's
         configuration spells them, the address with the two
         underscores its host puts between the levels of a key, the web
@@ -1494,11 +1514,13 @@ Content-Length: 447
         replacement" means for whoever runs it. A setting renamed for
         taste, or a new one of the runtime's own for something upstream
         has a setting for, breaks that without any request failing.
-        The comparisons hold six of the seven:
+        The comparisons hold six of the eight:
         <code class="function">start_<wbr>server</code> in
         <code class="filename">tools/<wbr>measure.sh</code> exports one environment
         and starts whichever server is asked for in it; only the web
-        root is given to the Scaly server alone. A setting the
+        root is given to the Scaly server alone, and
+        <code class="envar">Origins</code>, which neither gets there, is asked of it by
+        <code class="filename">tools/<wbr>checks/<wbr>origin.sh</code>. A setting the
         Scaly server needs and upstream does not have is a decision to
         record in the README, where the settings are listed.</p>
 </section>
@@ -1678,8 +1700,75 @@ Content-Length: 447
         that are none and for a route's path, and the answers must be
         the same.</p>
 </section>
+<section id="dev-runtime-origin-gate" class="section">
+<h3 class="title"><span class="label">7.12.9. </span>A change is judged by its origin before anything else is done</h3>
+<p class="para"><span id="dev-runtime-origin-gate-indexterm-1" class="indexterm"></span><span id="dev-runtime-origin-gate-indexterm-2" class="indexterm"></span><span id="dev-runtime-origin-gate-indexterm-3" class="indexterm"></span>The
+        server asks nobody who they are, and a browser that reaches it
+        sends it whatever a page of any website asks for. So
+        <code class="function">serve_<wbr>model</code> sets
+        <code class="function">foreign_<wbr>change</code> before everything with
+        <code class="literal">app.before</code> and an empty prefix, before the web
+        root too: where a browser says that a page of another origin asks
+        for a change, the answer is 403, and no handler has seen the
+        request. The order of its questions is the rule, and it is the C#
+        server's:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><code class="function">asks_for_<wbr>change</code>:
+          <code class="literal">GET</code>, <code class="literal">HEAD</code>,
+          <code class="literal">OPTIONS</code> and <code class="literal">TRACE</code> pass, and
+          so does a <code class="literal">POST</code> to a path that ends in
+          <code class="literal"><span class="nb">/_</span>search</code>. Every other method is a
+          change.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">origin_<wbr>named</code>: an
+          <code class="literal">Origin</code> that the setting
+          <code class="envar">Origins</code> names passes. An entry counts only as scheme,
+          host and, where there is one, port, with nothing behind them;
+          <code class="literal">*</code> and <code class="literal">null</code> name
+          none.</p>
+</li>
+<li class="listitem"><p class="para">A <code class="literal">Sec<span class="nb">-F</span>etch<span class="nb">-S</span>ite</code> decides where
+          it is there: <code class="literal">same<span class="nb">-o</span>rigin</code> and
+          <code class="literal">none</code> pass, and nothing else
+          does.</p>
+</li>
+<li class="listitem"><p class="para">Without an <code class="literal">Origin</code> the request
+          passes: it is no browser's, or that of one too old to say it. With one,
+          <code class="function">is_own_<wbr>origin</code> holds its host and port
+          against the field <code class="literal">Host</code>, the port left out that
+          the scheme has by itself. The scheme is not compared, since
+          behind a proxy that ends TLS the server knows only its
+          own. <code class="literal">null</code> has no host and is
+          refused.</p>
+</li>
+</ol>
+</div>
+<p class="para">A new route owes this gate two things. One that changes data
+        is no <code class="literal">GET</code>
+        (<a class="xref" href="dev-interactions.html#dev-interactions-post-alone">Section 8.10.19</a>): the gate would let
+        it pass. And one that only reads by <code class="literal">POST</code> is
+        refused to a page of another origin unless
+        <code class="function">asks_for_<wbr>change</code> knows it, as it knows
+        <code class="literal">_search</code>; an exception is made there only for
+        what changes nothing, and no path under which something is written
+        may end so. A test in a handler would come too late and in one
+        handler at a time. The setting is not loosened either: a
+        <code class="literal">*</code> that let every page write would open every
+        server of the C# side whose file of settings has it for
+        reading.</p>
+<p class="para">Held by <code class="filename">tools/<wbr>checks/<wbr>origin.sh</code>: every way
+        to change data with a foreign <code class="literal">Origin</code>, the words
+        of <code class="literal">Sec<span class="nb">-F</span>etch<span class="nb">-S</span>ite</code>, what passes, the setting, and
+        that nothing was stored after a refusal; and for both
+        servers by the lines of
+        <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code> that send an
+        <code class="literal">Origin</code> or a
+        <code class="literal">Sec<span class="nb">-F</span>etch<span class="nb">-S</span>ite</code>. What it is not, a login, is
+        said in <a class="xref" href="install-configuring.html#install-configuring-origins">Section 4.9, “Requests from the Pages of Other Websites” in <cite>Installation</cite></a>.</p>
+</section>
 <section id="dev-runtime-one-door" class="section">
-<h3 class="title"><span class="label">7.12.9. </span>A FHIR answer leaves through send_resource, with its status and fields set before</h3>
+<h3 class="title"><span class="label">7.12.10. </span>A FHIR answer leaves through send_resource, with its status and fields set before</h3>
 <p class="para"><span id="dev-runtime-one-door-indexterm-1" class="indexterm"></span>A handler that has a resource, a Bundle or an OperationOutcome
         to send calls <code class="function">send_resource</code> or one of the
         procedures built on it (<code class="function">send_error</code>,
@@ -1704,7 +1793,7 @@ Content-Length: 447
         must be the C# server's.</p>
 </section>
 <section id="dev-runtime-dotnet" class="section">
-<h3 class="title"><span class="label">7.12.10. </span>What a client or a row may have written is written with text_dotnet and value_dotnet</h3>
+<h3 class="title"><span class="label">7.12.11. </span>What a client or a row may have written is written with text_dotnet and value_dotnet</h3>
 <p class="para"><span id="dev-runtime-dotnet-indexterm-1" class="indexterm"></span>Every text of an answer or of a stored content that the code did
         not spell itself goes through
         <code class="methodname">text_dotnet</code>, a tree through
@@ -1725,7 +1814,7 @@ Content-Length: 447
         length of their content.</p>
 </section>
 <section id="dev-runtime-words" class="section">
-<h3 class="title"><span class="label">7.12.11. </span>An error has upstream's status, code and words, and the tests stand in upstream's order</h3>
+<h3 class="title"><span class="label">7.12.12. </span>An error has upstream's status, code and words, and the tests stand in upstream's order</h3>
 <p class="para"><span id="dev-runtime-words-indexterm-1" class="indexterm"></span>The diagnostics of an OperationOutcome are part of the body that
         is compared: <code class="literal">Invalid JSON</code>,
         <code class="literal">Resource type mismatch: expected Patient, got
@@ -1744,7 +1833,7 @@ Content-Length: 447
         servers, and status and body must be alike.</p>
 </section>
 <section id="dev-runtime-form-order" class="section">
-<h3 class="title"><span class="label">7.12.12. </span>The form of an answer is decided in upstream's order: a _format alone, else the Accept field by substring</h3>
+<h3 class="title"><span class="label">7.12.13. </span>The form of an answer is decided in upstream's order: a _format alone, else the Accept field by substring</h3>
 <p class="para"><span id="dev-runtime-form-order-indexterm-1" class="indexterm"></span><code class="function">answer_<wbr>format</code> is not content negotiation
         and must not become it. It reads no quality values, does not
         take the field's first type, compares the field as it came --
@@ -1760,7 +1849,7 @@ Content-Length: 447
         Patient/<wbr>p1?_format=nonsense</code> among them.</p>
 </section>
 <section id="dev-runtime-files-reach" class="section">
-<h3 class="title"><span class="label">7.12.13. </span>The web root hands out a file with a known ending below the root, and nothing else</h3>
+<h3 class="title"><span class="label">7.12.14. </span>The web root hands out a file with a known ending below the root, and nothing else</h3>
 <p class="para"><span id="dev-runtime-files-reach-indexterm-1" class="indexterm"></span><code class="function">send_file</code> refuses before it touches the
         file system: a name whose ending
         <code class="function">file_media_type</code> does not know, and a path
@@ -1799,9 +1888,10 @@ Content-Length: 447
       database a file; none was run for this chapter.</p>
 <p class="para"><span id="dev-runtime-tests-indexterm-2" class="indexterm"></span><span id="dev-runtime-tests-indexterm-3" class="indexterm"></span>The
       scripts of <code class="filename">tools/<wbr>checks/</code> ask the Scaly server
-      alone, for what must hold whatever the other server does. Four of
+      alone, for what must hold whatever the other server does. Five of
       them hold rules of this chapter:
-      <code class="filename">tools/<wbr>checks/<wbr>start.sh</code> the settings and the
+      <code class="filename">tools/<wbr>checks/<wbr>origin.sh</code> the gate before the
+      routes, <code class="filename">tools/<wbr>checks/<wbr>start.sh</code> the settings and the
       ends of a start, <code class="filename">tools/<wbr>checks/<wbr>expect.sh</code> the
       requests whose body comes late or is refused,
       <code class="filename">tools/<wbr>checks/<wbr>pages.sh</code> and

@@ -190,9 +190,9 @@ sh install.sh</code></pre>
           <kbd class="userinput">scaly run</kbd> ausführen und dessen Gruß
           ausgeben. Gibt es einen C-Compiler, muss es dasselbe Programm auch
           mit <kbd class="userinput">scaly build</kbd> bauen, und das gebaute
-          Programm muss laufen. Dieser Build kompiliert die
-          Standardbibliothek in den Cache, wo Ihr erster eigener Build sie
-          dann vorfindet.</p>
+          Programm muss laufen. Der Cache liegt dafür im temporären
+          Verzeichnis; die Prüfung hinterlässt also nichts in Ihrem
+          eigenen.</p>
 </li>
 <li class="listitem"><p class="para">Erst jetzt wird angetastet, was vorher installiert war. Das
           Verzeichnis
@@ -228,8 +228,7 @@ sh install.sh</code></pre>
       einem Schritt vor dem zehnten scheitert, lässt eine installierte
       Toolchain und ihre Links also genau so zurück, wie sie waren. Auf
       einem Rechner ohne Toolchain hinterlässt er höchstens das Präfix, ohne
-      eine Toolchain darin, und was die Prüfung des neunten Schritts bis
-      dahin in den Cache gelegt hatte.</p>
+      eine Toolchain darin.</p>
 </section>
 <section id="install-installer-layout" class="section">
 <h2 class="title"><span class="label">2.4. </span>Was wo landet</h2>
@@ -495,9 +494,9 @@ sudo apt install llvm-<span class="n">21</span> llvm-<span class="n">21</span>-d
 </ul>
 </div>
 <p class="para">Dann prüft es die Dateien des Seeds an den Prüfsummen, die mit
-      ihnen kamen, sofern der Rechner <b class="command">sha256sum</b> oder
-      <b class="command">shasum</b> hat. Es kompiliert die wenigen C- und
-      Assembler-Dateien des Laufzeitsystems und die eine C++-Datei und baut
+      ihnen kamen. Es kompiliert die wenigen C- und
+      Assembler-Dateien des Laufzeitsystems – unter macOS auch die für die
+      Grafikkarte – und die eine C++-Datei und baut
       die drei Programme gleichzeitig – jedes zu einem einzigen Modul
       gelinkt, als Ganzes optimiert, kompiliert und gelinkt. Mit dem neuen
       Compiler baut es schließlich das Laufzeitarchiv. Das Skript selbst
@@ -563,7 +562,8 @@ sudo apt install llvm-<span class="n">21</span> llvm-<span class="n">21</span>-d
           Einen zweiten Weg gibt es nicht: Ohne das Archiv mit den
           Programmen wird nichts installiert.</p>
 </li>
-<li class="listitem"><p class="para">Es holt die Prüfsummen, prüft beide Archive und packt dann
+<li class="listitem"><p class="para">Es holt die Prüfsummen, prüft beide Archive
+          (<a class="xref" href="install-verifying.htm#install-verifying-installer">Abschnitt 6.1</a>) und packt dann
           beide in <code class="filename made">toolchain.new</code> im Präfix
           aus, zuerst die Pakete und darüber die Programme.</p>
 </li>
@@ -670,6 +670,12 @@ sudo apt install llvm-<span class="n">21</span> llvm-<span class="n">21</span>-d
 <td class="entry">dasselbe, oder ein Verzeichnis des Rechners, in dem die
               Archive selbst liegen</td>
 </tr>
+<tr class="row"><td class="entry"><span id="install-installer-variables-indexterm-5" class="indexterm"></span><code class="envar">SCALY_<wbr>UNCHECKED</code></td>
+<td class="entry"><code class="literal">1</code>: Archive, die sich nicht prüfen
+              lassen, werden trotzdem installiert; eines mit falscher
+              Prüfsumme nicht</td>
+<td class="entry">dasselbe</td>
+</tr>
 <tr class="row"><td class="entry"><code class="envar">SCALY_<wbr>NO_<wbr>MODIFY_PATH</code></td>
 <td class="entry"><code class="literal">1</code>: Es wird kein Profil
               geschrieben</td>
@@ -690,7 +696,7 @@ sudo apt install llvm-<span class="n">21</span> llvm-<span class="n">21</span>-d
               fertigen Programme werden gar nicht erst geholt</td>
 <td class="entry"></td>
 </tr>
-<tr class="row"><td class="entry"><span id="install-installer-variables-indexterm-5" class="indexterm"></span><code class="envar">LLVM21</code></td>
+<tr class="row"><td class="entry"><span id="install-installer-variables-indexterm-6" class="indexterm"></span><code class="envar">LLVM21</code></td>
 <td class="entry">das Verzeichnis eines LLVM 21, für einen Build aus dem
               Seed; <code class="envar">LLVM_LIBDIR</code> und
               <code class="envar">LLVM_LIBNAME</code> nennen dessen Bibliothek, wenn sie
@@ -698,7 +704,7 @@ sudo apt install llvm-<span class="n">21</span> llvm-<span class="n">21</span>-d
               ist</td>
 <td class="entry"></td>
 </tr>
-<tr class="row"><td class="entry"><span id="install-installer-variables-indexterm-6" class="indexterm"></span><code class="envar">CC</code>, <code class="envar">CXX</code></td>
+<tr class="row"><td class="entry"><span id="install-installer-variables-indexterm-7" class="indexterm"></span><code class="envar">CC</code>, <code class="envar">CXX</code></td>
 <td class="entry">der C-Compiler, der genommen wird, und für einen Build
               aus dem Seed sein Gegenstück für C++</td>
 <td class="entry"></td>
@@ -717,15 +723,12 @@ sudo apt install llvm-<span class="n">21</span> llvm-<span class="n">21</span>-d
       zu erfahren, wo ein Windows SDK liegt, und
       <code class="envar">SSH_CONNECTION</code>: In einer entfernten Shell wird das
       Installationsprogramm von Microsoft ohne sein Fenster ausgeführt. Für
-      seine beiden Prüfungen löscht das Installationsskript für Windows
-      <code class="envar">SCALY_HOME</code> und setzt <code class="envar">SCALY_<wbr>CACHE</code> und
-      stellt danach beide wieder her, wie sie waren.
-      <code class="filename made">install.sh</code> tut das nicht: Die
-      Programme, die es für seine Prüfung startet, lesen diese beiden
-      Variablen wie immer. Ein gesetztes <code class="envar">SCALY_HOME</code> schickt
-      die neuen Programme also zu den Paketen jenes Verzeichnisses, und ein
-      gesetztes <code class="envar">SCALY_<wbr>CACHE</code> nennt den Cache, den die Prüfung
-      füllt.</p>
+      die Programme, die sie zur Prüfung der neuen Toolchain starten,
+      löschen beide Installationsskripte <code class="envar">SCALY_HOME</code> und
+      setzen <code class="envar">SCALY_<wbr>CACHE</code> auf ein temporäres Verzeichnis:
+      Erprobt wird die eben ausgepackte Toolchain mit ihren eigenen
+      Paketen und keine, die diese Variablen nennen. In Ihrer Shell
+      bleiben beide, wie sie waren.</p>
 </section>
 <section id="install-installer-stops" class="section">
 <h2 class="title"><span class="label">2.11. </span>Wenn das Installationsskript abbricht</h2>
@@ -752,8 +755,15 @@ sudo apt install llvm-<span class="n">21</span> llvm-<span class="n">21</span>-d
 <li class="listitem"><p class="para">Der C-Compiler, den <code class="envar">CC</code> nennt, ist nicht
           da.</p>
 </li>
-<li class="listitem"><p class="para">Ein Archiv steht nicht in den Prüfsummen seiner Version, oder
-          seine Bytes passen nicht zu der Prüfsumme dort: Der Download
+<li class="listitem"><p class="para">Ein Archiv lässt sich nicht prüfen: Die Prüfsummen der Version
+          ließen sich nicht holen oder sind keine Liste von Prüfsummen,
+          das Archiv steht nicht darin, oder es gibt weder
+          <b class="command">sha256sum</b> noch <b class="command">shasum</b>.
+          Mit <code class="envar">SCALY_<wbr>UNCHECKED</code><code class="literal">=1</code>
+          geht es ohne die Prüfung weiter
+          (<a class="xref" href="install-verifying.htm#install-verifying-installer">Abschnitt 6.1</a>).</p>
+</li>
+<li class="listitem"><p class="para">Die Bytes eines Archivs passen nicht zu seiner Prüfsumme: Der Download
           ist beschädigt oder nicht der, der veröffentlicht wurde.</p>
 </li>
 <li class="listitem"><p class="para">Das Archiv lässt sich nicht auspacken, oder ihm fehlt der Seed
@@ -770,11 +780,8 @@ sudo apt install llvm-<span class="n">21</span> llvm-<span class="n">21</span>-d
 </li>
 </ul>
 </div>
-<p class="para">Findet das Installationsskript die Prüfsummen einer Version nicht,
-      gibt es weder <b class="command">sha256sum</b> noch
-      <b class="command">shasum</b> oder ist kein C-Compiler zu bekommen, so
-      ist das kein Fehler: Das Installationsskript meldet es jeweils und
-      macht weiter.</p>
+<p class="para">Ist kein C-Compiler zu bekommen, so ist das kein Fehler: Das
+      Installationsskript meldet es und macht weiter.</p>
 </section>
 </section>
 </main>

@@ -57,11 +57,12 @@
 <li class="section"><a href="dev-runtime.html#dev-runtime-every-answer"><span class="label">7.12.6. </span>Jede Anfrage bekommt ihre Antwort: die Zwischenantwort, wenn sie darauf wartet, und eine Ablehnung auch, während sie noch sendet</a></li>
 <li class="section"><a href="dev-runtime.html#dev-runtime-escaped"><span class="label">7.12.7. </span>Jeder Wert, der in eine Seite geschrieben wird, wird für seine Stelle maskiert</a></li>
 <li class="section"><a href="dev-runtime.html#dev-runtime-route-rule"><span class="label">7.12.8. </span>Eine Route wird zuerst nach ihren festen Segmenten gefunden, dann nach der Reihenfolge, in der sie eingetragen wurde, und das Web-Verzeichnis steht vor allen</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-one-door"><span class="label">7.12.9. </span>Eine FHIR-Antwort geht durch send_resource hinaus, Status und Kopfzeilen sind vorher angegeben</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-dotnet"><span class="label">7.12.10. </span>Was ein Client oder eine Zeile geschrieben haben kann, wird mit text_dotnet und value_dotnet geschrieben</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-words"><span class="label">7.12.11. </span>Ein Fehler hat Status, Code und Wortlaut von upstream, und die Prüfungen stehen in der Reihenfolge von upstream</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-form-order"><span class="label">7.12.12. </span>Über die Form einer Antwort wird in der Reihenfolge von upstream entschieden: ein _format allein, sonst die Kopfzeile Accept nach Teilzeichenketten</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-files-reach"><span class="label">7.12.13. </span>Das Web-Verzeichnis liefert eine Datei mit bekannter Endung unterhalb davon aus und sonst nichts</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-origin-gate"><span class="label">7.12.9. </span>Eine Änderung wird nach ihrem Ursprung beurteilt, bevor irgendetwas anderes geschieht</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-one-door"><span class="label">7.12.10. </span>Eine FHIR-Antwort geht durch send_resource hinaus, Status und Kopfzeilen sind vorher angegeben</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-dotnet"><span class="label">7.12.11. </span>Was ein Client oder eine Zeile geschrieben haben kann, wird mit text_dotnet und value_dotnet geschrieben</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-words"><span class="label">7.12.12. </span>Ein Fehler hat Status, Code und Wortlaut von upstream, und die Prüfungen stehen in der Reihenfolge von upstream</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-form-order"><span class="label">7.12.13. </span>Über die Form einer Antwort wird in der Reihenfolge von upstream entschieden: ein _format allein, sonst die Kopfzeile Accept nach Teilzeichenketten</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-files-reach"><span class="label">7.12.14. </span>Das Web-Verzeichnis liefert eine Datei mit bekannter Endung unterhalb davon aus und sonst nichts</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-runtime.html#dev-runtime-tests"><span class="label">7.13. </span>Welche Tests es sichern</a></li>
@@ -222,6 +223,10 @@
 <tr class="row"><td class="entry"><code class="literal">Metadata</code></td>
 <td class="entry">das CapabilityStatement, die Suchparameter eines Typs, die beiden Routen zur Zustandsabfrage</td>
 <td class="entry"><a class="xref" href="dev-interactions.html">Kapitel 8</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Origin</code></td>
+<td class="entry">die Schranke vor jeder Route: Eine Änderung, die eine Seite eines anderen Ursprungs verlangt, wird abgelehnt</td>
+<td class="entry"><a class="xref" href="dev-runtime.html#dev-runtime-origin-gate">Abschnitt 7.12.9</a></td>
 </tr>
 <tr class="row"><td class="entry"><code class="literal">Handlers</code></td>
 <td class="entry">die Routen eines Ressourcentyps und ihre Handler</td>
@@ -402,7 +407,9 @@
         Verbindungszeichenfolge, die fehlt, sich nicht lesen lässt oder
         etwas verlangt, was der Server nicht tut. Jeder dieser Fälle wird in
         einer Zeile gemeldet, und das Programm endet mit Status 2
-        (<a class="xref" href="dev-runtime.html#dev-runtime-setting-refused">Abschnitt 7.12.5</a>).</p>
+        (<a class="xref" href="dev-runtime.html#dev-runtime-setting-refused">Abschnitt 7.12.5</a>). Danach meldet
+        <code class="function">say_origins</code>, was die Einstellung
+        <code class="envar">Origins</code> bedeutet, wenn es eine gibt.</p>
 </li>
 <li class="listitem"><p class="para"><span id="dev-runtime-start-indexterm-5" class="indexterm"></span><code class="function">port_is_free</code>
         lauscht auf dem Port und hört gleich wieder damit auf. Kann auf
@@ -427,7 +434,8 @@
 </li>
 <li class="listitem"><p class="para">Der Router wird angelegt, und die Routen werden
         eingetragen (<a class="xref" href="dev-runtime.html#dev-runtime-routes">Abschnitt 7.7</a>): vor allen
-        anderen das Web-Verzeichnis, wenn es vorhanden ist; die Routen, die
+        anderen die Schranke aus <a class="xref" href="dev-runtime.html#dev-runtime-origin-gate">Abschnitt 7.12.9</a>
+        und hinter ihr das Web-Verzeichnis, wenn es vorhanden ist; die Routen, die
         zu keinem Ressourcentyp gehören; die aller Typen; und
         <code class="literal">POST</code> auf die Route des Modells selbst, für ein
         Bundle.</p>
@@ -491,7 +499,10 @@ status 4</pre>
       <code class="function">setting_or</code> einen Ersatzwert, wenn der Wert nicht
       gesetzt oder leer ist. Wer eine Einstellung braucht, ruft dort, wo er
       sie braucht, eine der beiden Routinen auf; beim Start wird nichts in
-      einen Record eingelesen. Es gibt sieben Einstellungen:</p>
+      einen Record eingelesen. Nur die Liste <code class="envar">Origins</code> wird
+      anderswo gelesen, von <code class="function">origin_<wbr>setting</code> in
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Origin<wbr>.scaly</code>, Eintrag
+      für Eintrag. Es gibt acht Einstellungen:</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <colgroup><col style="width: 36%"><col style="width: 21%"><col style="width: 43%"></colgroup>
@@ -529,6 +540,10 @@ status 4</pre>
 <tr class="row"><td class="entry"><code class="envar">ReseedSecret</code></td>
 <td class="entry"><code class="literal">Admin</code></td>
 <td class="entry">die Route, die danach fragt, antwortet mit 404</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">Origins__0</code>, <code class="envar">Origins__1</code> …</td>
+<td class="entry"><code class="literal">Origin</code></td>
+<td class="entry">keine Seite eines anderen Ursprungs darf Daten ändern</td>
 </tr>
 </tbody>
 </table>
@@ -780,7 +795,9 @@ Application is shutting down...</pre>
       <code class="literal"><span class="nb">/f</span>ire<span class="nb">/S</span>earchParameter</code> und
       <code class="literal"><span class="nb">/f</span>ire<span class="nb">/_</span>history</code>; außerhalb der Route des Modells die
       Wartungsrouten (<code class="literal"><span class="nb">/p</span>urgeschema<span class="nb">/{</span>type}</code> und sieben
-      unter <code class="literal"><span class="nb">/a</span>dmin/</code>) und die beiden Routen zur
+      unter <code class="literal"><span class="nb">/a</span>dmin/</code>), jede ein Paar, das
+      <code class="function">change_<wbr>route</code> einträgt
+      (<a class="xref" href="dev-interactions.html#dev-interactions-post-alone">Abschnitt 8.10.19</a>), und die beiden Routen zur
       Zustandsabfrage <code class="literal"><span class="nb">/h</span>ealthz</code> und
       <code class="literal"><span class="nb">/r</span>eadyz</code>; und zuletzt <code class="literal">POST</code> auf
       <code class="literal"><span class="nb">/f</span>ire</code> selbst, <code class="function">bundle_post</code>.
@@ -800,7 +817,8 @@ Application is shutting down...</pre>
       mit 405 und einer Kopfzeile <code class="literal">Allow</code> beantwortet, ein
       Pfad, der auf keines passt, mit 404 – beides vom Router, mit leerem
       Rumpf und ohne die Kopfzeilen, die die Antwort eines Handlers
-      hat:</p>
+      hat. (Nur eine Wartungsroute hat einen Handler für ihre übrigen
+      Methoden und sagt mehr.)</p>
 <pre class="programlisting">
 <code class="language-sh">fire_curl -i <span class="s">"$BASE/Nonsense/1"</span>
 fire_curl -i -X DELETE <span class="s">"$BASE/metadata"</span></code></pre>
@@ -830,7 +848,9 @@ Content-Length: 0</pre>
       <code class="literal">if<span class="nb">-n</span>one-<wbr>exist</code>, <code class="literal">prefer</code> und
       <code class="literal">x<span class="nb">-p</span>rovenance</code>. (Eine achte,
       <code class="literal">expect</code>, liest vor jedem Handler die Verbindung:
-      <a class="xref" href="dev-runtime.html#dev-runtime-every-answer">Abschnitt 7.12.6</a>.) Nach
+      <a class="xref" href="dev-runtime.html#dev-runtime-every-answer">Abschnitt 7.12.6</a>; und
+      <code class="literal">origin</code> und <code class="literal">sec<span class="nb">-f</span>etch<span class="nb">-s</span>ite</code> liest
+      die Schranke: <a class="xref" href="dev-runtime.html#dev-runtime-origin-gate">Abschnitt 7.12.9</a>.) Nach
       <code class="literal">content<span class="nb">-t</span>ype</code> fragt keiner: Ein Rumpf wird als JSON
       gelesen, wie auch immer die Anfrage ihn bezeichnet, und eine
       Ressource, die als XML gesendet wird, wird als
@@ -1556,7 +1576,7 @@ Content-Length: 447
 </section>
 <section id="dev-runtime-settings-names" class="section">
 <h3 class="title"><span class="label">7.12.4. </span>Eine Einstellung heißt so, wie der C#-Server sie liest</h3>
-<p class="para"><span id="dev-runtime-settings-names-indexterm-1" class="indexterm"></span>Die sieben Variablen aus dem Abschnitt
+<p class="para"><span id="dev-runtime-settings-names-indexterm-1" class="indexterm"></span>Die acht Variablen aus dem Abschnitt
         <a class="xref" href="dev-runtime.html#dev-runtime-config">Abschnitt 7.4</a> sind geschrieben wie in der
         Konfiguration von upstream, die Adresse mit den zwei
         Unterstrichen, die der Host von upstream zwischen die Ebenen
@@ -1568,10 +1588,12 @@ Content-Length: 447
         Laufzeitsystem eine eigene für etwas gibt, wofür upstream schon
         eine hat, macht das zunichte, ohne dass eine Anfrage
         scheitert. Die Vergleiche sichern sechs
-        der sieben: <code class="function">start_<wbr>server</code> in
+        der acht: <code class="function">start_<wbr>server</code> in
         <code class="filename">tools/<wbr>measure.sh</code> exportiert eine einzige
         Umgebung und startet darin den Server, der verlangt ist; nur das
-        Web-Verzeichnis wird allein dem Scaly-Server mitgegeben. Braucht der
+        Web-Verzeichnis wird allein dem Scaly-Server mitgegeben, und
+        <code class="envar">Origins</code>, das dort keiner bekommt, prüft
+        <code class="filename">tools/<wbr>checks/<wbr>origin.sh</code> an ihm. Braucht der
         Scaly-Server eine Einstellung, die upstream nicht hat, so ist das
         eine Entscheidung, die im README festzuhalten ist, wo die
         Einstellungen aufgeführt sind.</p>
@@ -1769,8 +1791,77 @@ Content-Length: 447
         Dateien, Namen, zu denen es keine gibt, und den Pfad einer Route,
         und die Antworten müssen gleich sein.</p>
 </section>
+<section id="dev-runtime-origin-gate" class="section">
+<h3 class="title"><span class="label">7.12.9. </span>Eine Änderung wird nach ihrem Ursprung beurteilt, bevor irgendetwas anderes geschieht</h3>
+<p class="para"><span id="dev-runtime-origin-gate-indexterm-1" class="indexterm"></span><span id="dev-runtime-origin-gate-indexterm-2" class="indexterm"></span><span id="dev-runtime-origin-gate-indexterm-3" class="indexterm"></span>Der
+        Server fragt niemanden, wer er ist, und ein Browser, der ihn
+        erreicht, sendet ihm, was eine Seite irgendeiner Website verlangt.
+        Deshalb trägt <code class="function">serve_<wbr>model</code> mit
+        <code class="literal">app.before</code> und einem leeren Präfix
+        <code class="function">foreign_<wbr>change</code> vor allem anderen ein, auch vor
+        dem Web-Verzeichnis: Sagt ein Browser, dass eine Seite eines
+        anderen Ursprungs eine Änderung verlangt, so ist die Antwort 403,
+        und kein Handler hat die Anfrage gesehen. Die Reihenfolge der
+        Fragen ist die Regel, und sie ist die des C#-Servers:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><code class="function">asks_for_<wbr>change</code>:
+          <code class="literal">GET</code>, <code class="literal">HEAD</code>,
+          <code class="literal">OPTIONS</code> und <code class="literal">TRACE</code> kommen
+          durch, ebenso ein <code class="literal">POST</code> an einen Pfad, der auf
+          <code class="literal"><span class="nb">/_</span>search</code> endet. Jede andere Methode ist eine
+          Änderung.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">origin_<wbr>named</code>: Ein
+          <code class="literal">Origin</code>, den die Einstellung
+          <code class="envar">Origins</code> nennt, kommt durch. Ein Eintrag zählt nur als
+          Schema, Host und, wenn einer dasteht, Port, ohne etwas dahinter;
+          <code class="literal">*</code> und <code class="literal">null</code> nennen
+          keinen.</p>
+</li>
+<li class="listitem"><p class="para">Ist <code class="literal">Sec<span class="nb">-F</span>etch<span class="nb">-S</span>ite</code> da, so
+          entscheidet diese Kopfzeile: <code class="literal">same<span class="nb">-o</span>rigin</code> und
+          <code class="literal">none</code> kommen durch, sonst
+          nichts.</p>
+</li>
+<li class="listitem"><p class="para">Ohne <code class="literal">Origin</code> kommt die Anfrage
+          durch: Sie ist nicht die eines Browsers, oder er ist zu alt, um ihn zu
+          nennen. Mit einem prüft
+          <code class="function">is_own_<wbr>origin</code> Host und Port daraus an der
+          Kopfzeile <code class="literal">Host</code>, ohne den Port, den das Schema
+          der Adresse von sich aus hat. Das Schema wird nicht verglichen,
+          denn hinter einem Proxy, der TLS terminiert, kennt der Server nur
+          sein eigenes. <code class="literal">null</code> hat keinen Host und wird
+          abgelehnt.</p>
+</li>
+</ol>
+</div>
+<p class="para">Diese Schranke verlangt von einer neuen Route zweierlei. Eine, die
+        Daten ändert, ist kein <code class="literal">GET</code>
+        (<a class="xref" href="dev-interactions.html#dev-interactions-post-alone">Abschnitt 8.10.19</a>): Die Schranke ließe
+        es durch. Und eine, die per <code class="literal">POST</code> nur liest, wird
+        einer Seite eines anderen Ursprungs verweigert, wenn
+        <code class="function">asks_for_<wbr>change</code> sie nicht kennt, wie es
+        <code class="literal">_search</code> kennt; eine Ausnahme kommt dort nur für
+        das hinein, was nichts ändert, und kein Pfad, unter dem etwas
+        geschrieben wird, darf so enden. Eine Prüfung in einem Handler käme
+        zu spät und wäre immer nur in einem einzelnen Handler. Auch die
+        Einstellung wird nicht gelockert: Ein <code class="literal">*</code>, das jede Seite
+        schreiben ließe, würde jeden Server der C#-Seite öffnen, in dessen
+        Datei mit Einstellungen es zum Lesen steht.</p>
+<p class="para">Das sichert <code class="filename">tools/<wbr>checks/<wbr>origin.sh</code>: jeder
+        Weg, Daten zu ändern, mit einem fremden <code class="literal">Origin</code>,
+        die Werte von <code class="literal">Sec<span class="nb">-F</span>etch<span class="nb">-S</span>ite</code>, was durchkommt,
+        die Einstellung, und dass nach einer Ablehnung nichts gespeichert
+        ist; für beide Server sichern es die Zeilen von
+        <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code>, die einen
+        <code class="literal">Origin</code> oder ein
+        <code class="literal">Sec<span class="nb">-F</span>etch<span class="nb">-S</span>ite</code> senden. Was die Schranke nicht
+        ist, eine Anmeldung, steht in
+        <a class="xref" href="install-configuring.html#install-configuring-origins">Abschnitt 4.9, „Anfragen von den Seiten anderer Websites“ im Buch <cite>Installation</cite></a>.</p>
+</section>
 <section id="dev-runtime-one-door" class="section">
-<h3 class="title"><span class="label">7.12.9. </span>Eine FHIR-Antwort geht durch send_resource hinaus, Status und Kopfzeilen sind vorher angegeben</h3>
+<h3 class="title"><span class="label">7.12.10. </span>Eine FHIR-Antwort geht durch send_resource hinaus, Status und Kopfzeilen sind vorher angegeben</h3>
 <p class="para"><span id="dev-runtime-one-door-indexterm-1" class="indexterm"></span>Ein Handler, der eine Ressource, ein Bundle oder ein
         OperationOutcome zu senden hat, ruft
         <code class="function">send_resource</code> auf oder eine der Prozeduren,
@@ -1798,7 +1889,7 @@ Content-Length: 447
         Rumpf müssen die des C#-Servers sein.</p>
 </section>
 <section id="dev-runtime-dotnet" class="section">
-<h3 class="title"><span class="label">7.12.10. </span>Was ein Client oder eine Zeile geschrieben haben kann, wird mit text_dotnet und value_dotnet geschrieben</h3>
+<h3 class="title"><span class="label">7.12.11. </span>Was ein Client oder eine Zeile geschrieben haben kann, wird mit text_dotnet und value_dotnet geschrieben</h3>
 <p class="para"><span id="dev-runtime-dotnet-indexterm-1" class="indexterm"></span>Jeder Text einer Antwort oder eines gespeicherten Inhalts, den
         der Code nicht selbst ausgeschrieben hat, geht durch
         <code class="methodname">text_dotnet</code>, ein Baum durch
@@ -1821,7 +1912,7 @@ Content-Length: 447
         ihres Inhalts verglichen.</p>
 </section>
 <section id="dev-runtime-words" class="section">
-<h3 class="title"><span class="label">7.12.11. </span>Ein Fehler hat Status, Code und Wortlaut von upstream, und die Prüfungen stehen in der Reihenfolge von upstream</h3>
+<h3 class="title"><span class="label">7.12.12. </span>Ein Fehler hat Status, Code und Wortlaut von upstream, und die Prüfungen stehen in der Reihenfolge von upstream</h3>
 <p class="para"><span id="dev-runtime-words-indexterm-1" class="indexterm"></span>Der Diagnosetext eines OperationOutcome gehört zu dem Rumpf, der
         verglichen wird: <code class="literal">Invalid JSON</code>,
         <code class="literal">Resource type mismatch: expected Patient, got
@@ -1840,7 +1931,7 @@ Content-Length: 447
         und Status und Rumpf müssen gleich sein.</p>
 </section>
 <section id="dev-runtime-form-order" class="section">
-<h3 class="title"><span class="label">7.12.12. </span>Über die Form einer Antwort wird in der Reihenfolge von upstream entschieden: ein _format allein, sonst die Kopfzeile Accept nach Teilzeichenketten</h3>
+<h3 class="title"><span class="label">7.12.13. </span>Über die Form einer Antwort wird in der Reihenfolge von upstream entschieden: ein _format allein, sonst die Kopfzeile Accept nach Teilzeichenketten</h3>
 <p class="para"><span id="dev-runtime-form-order-indexterm-1" class="indexterm"></span><code class="function">answer_<wbr>format</code> ist keine Inhaltsaushandlung
         (Content Negotiation) und darf keine werden. Die Routine liest
         keine Qualitätswerte, nimmt nicht den ersten Typ der Kopfzeile,
@@ -1858,7 +1949,7 @@ Content-Length: 447
         Patient/<wbr>p1?_format=nonsense</code>.</p>
 </section>
 <section id="dev-runtime-files-reach" class="section">
-<h3 class="title"><span class="label">7.12.13. </span>Das Web-Verzeichnis liefert eine Datei mit bekannter Endung unterhalb davon aus und sonst nichts</h3>
+<h3 class="title"><span class="label">7.12.14. </span>Das Web-Verzeichnis liefert eine Datei mit bekannter Endung unterhalb davon aus und sonst nichts</h3>
 <p class="para"><span id="dev-runtime-files-reach-indexterm-1" class="indexterm"></span><code class="function">send_file</code> lehnt zweierlei ab, bevor es auf das
         Dateisystem zugreift: einen Namen, dessen Endung
         <code class="function">file_media_type</code> nicht kennt, und einen Pfad,
@@ -1900,8 +1991,9 @@ Content-Length: 447
 <p class="para"><span id="dev-runtime-tests-indexterm-2" class="indexterm"></span><span id="dev-runtime-tests-indexterm-3" class="indexterm"></span>Die
       Skripte aus <code class="filename">tools/<wbr>checks/</code> fragen den
       Scaly-Server allein nach dem, was gelten muss, gleich, was der
-      andere Server tut. Vier davon sichern Regeln dieses Kapitels:
-      <code class="filename">tools/<wbr>checks/<wbr>start.sh</code> die Einstellungen und
+      andere Server tut. Fünf davon sichern Regeln dieses Kapitels:
+      <code class="filename">tools/<wbr>checks/<wbr>origin.sh</code> die Schranke vor den
+      Routen, <code class="filename">tools/<wbr>checks/<wbr>start.sh</code> die Einstellungen und
       womit ein Start endet, <code class="filename">tools/<wbr>checks/<wbr>expect.sh</code>
       die Anfragen, deren Rumpf spät kommt oder abgelehnt wird,
       <code class="filename">tools/<wbr>checks/<wbr>pages.sh</code> und

@@ -183,8 +183,8 @@ sh install.sh</code></pre>
           <kbd class="userinput">scaly run</kbd> and print its greeting, and
           where there is a C compiler it must build the same program
           with <kbd class="userinput">scaly build</kbd>, and the program
-          built must run. That build compiles the standard library into
-          the cache, so your first build finds it there.</p>
+          built must run. For this the cache is a directory of the
+          temporary one, so the check leaves nothing in your own.</p>
 </li>
 <li class="listitem"><p class="para">Only now is what was installed before touched. The
           directory
@@ -219,8 +219,7 @@ sh install.sh</code></pre>
       ends, with an error as well as without. So a run that fails at any
       step before the tenth leaves an installed toolchain and its links
       exactly as they were. On a machine without one it leaves at most
-      the prefix, with no toolchain in it, and what the check of the
-      ninth step had put into the cache by then.</p>
+      the prefix, with no toolchain in it.</p>
 </section>
 <section id="install-installer-layout" class="section">
 <h2 class="title"><span class="label">2.4. </span>What Lands Where</h2>
@@ -484,10 +483,9 @@ sudo apt install llvm-<span class="n">21</span> llvm-<span class="n">21</span>-d
 </ul>
 </div>
 <p class="para">Then it checks the seed's files against the checksums that
-      came with them, where the machine has
-      <b class="command">sha256sum</b> or <b class="command">shasum</b>,
-      compiles the few C and assembly files of the
-      runtime and the one C++ file, builds the three programs side by
+      came with them, compiles the few C and assembly files of the
+      runtime — on macOS the host of the graphics card among them — and
+      the one C++ file, builds the three programs side by
       side — each linked into one module, optimised as a whole, compiled
       and linked —, and with the new compiler builds the runtime
       archive. The script itself says of this: about a minute. From
@@ -548,7 +546,8 @@ sudo apt install llvm-<span class="n">21</span> llvm-<span class="n">21</span>-d
           There is no second route: without the archive of programs
           nothing is installed.</p>
 </li>
-<li class="listitem"><p class="para">It fetches the checksums and checks both archives, then
+<li class="listitem"><p class="para">It fetches the checksums and checks both archives
+          (<a class="xref" href="install-verifying.htm#install-verifying-installer">Section 6.1</a>), then
           unpacks both into
           <code class="filename made">toolchain.new</code> in the prefix,
           the programs over the packages.</p>
@@ -657,6 +656,12 @@ sudo apt install llvm-<span class="n">21</span> llvm-<span class="n">21</span>-d
 <td class="entry">the same, or a directory of the machine that holds
               the archives themselves</td>
 </tr>
+<tr class="row"><td class="entry"><span id="install-installer-variables-indexterm-5" class="indexterm"></span><code class="envar">SCALY_<wbr>UNCHECKED</code></td>
+<td class="entry"><code class="literal">1</code>: archives that cannot be checked
+              are installed all the same; one with a wrong sum is
+              not</td>
+<td class="entry">the same</td>
+</tr>
 <tr class="row"><td class="entry"><code class="envar">SCALY_<wbr>NO_<wbr>MODIFY_PATH</code></td>
 <td class="entry"><code class="literal">1</code>: no profile is written</td>
 <td class="entry"><code class="literal">1</code>: the <code class="envar">Path</code> is
@@ -675,7 +680,7 @@ sudo apt install llvm-<span class="n">21</span> llvm-<span class="n">21</span>-d
               ready-made programs not even fetched</td>
 <td class="entry"></td>
 </tr>
-<tr class="row"><td class="entry"><span id="install-installer-variables-indexterm-5" class="indexterm"></span><code class="envar">LLVM21</code></td>
+<tr class="row"><td class="entry"><span id="install-installer-variables-indexterm-6" class="indexterm"></span><code class="envar">LLVM21</code></td>
 <td class="entry">the directory of an LLVM 21, for a build from the
               seed; <code class="envar">LLVM_LIBDIR</code> and
               <code class="envar">LLVM_LIBNAME</code> name its library where that is
@@ -683,7 +688,7 @@ sudo apt install llvm-<span class="n">21</span> llvm-<span class="n">21</span>-d
               it</td>
 <td class="entry"></td>
 </tr>
-<tr class="row"><td class="entry"><span id="install-installer-variables-indexterm-6" class="indexterm"></span><code class="envar">CC</code>, <code class="envar">CXX</code></td>
+<tr class="row"><td class="entry"><span id="install-installer-variables-indexterm-7" class="indexterm"></span><code class="envar">CC</code>, <code class="envar">CXX</code></td>
 <td class="entry">the C compiler to take, and for a build from the
               seed its twin for C++</td>
 <td class="entry"></td>
@@ -700,15 +705,13 @@ sudo apt install llvm-<span class="n">21</span> llvm-<span class="n">21</span>-d
       <code class="envar">ProgramFiles(x86)</code>, <code class="envar">Path</code>, the two
       variables of the processor —, <code class="envar">WindowsSdkDir</code> for
       where a Windows SDK lies, and <code class="envar">SSH_CONNECTION</code>: in a
-      remote shell Microsoft's installer is run without its window. For
-      its two checks it clears <code class="envar">SCALY_HOME</code> and sets
-      <code class="envar">SCALY_<wbr>CACHE</code>, and puts both back as they
-      were. <code class="filename made">install.sh</code> does not: the
-      programs it starts for its check read these two as they always
-      do, so a <code class="envar">SCALY_HOME</code> that is set sends the new
-      programs to the packages of that directory, and a
-      <code class="envar">SCALY_<wbr>CACHE</code> that is set names the cache the check
-      fills.</p>
+      remote shell Microsoft's installer is run without its window. For the
+      programs they start to check the new toolchain, both installers
+      clear <code class="envar">SCALY_HOME</code> and set
+      <code class="envar">SCALY_<wbr>CACHE</code> to a temporary directory: what is
+      proved is the toolchain just unpacked, with its own packages, and
+      not one these variables name. In your shell both stay as they
+      were.</p>
 </section>
 <section id="install-installer-stops" class="section">
 <h2 class="title"><span class="label">2.11. </span>When the Installer Stops</h2>
@@ -735,9 +738,16 @@ sudo apt install llvm-<span class="n">21</span> llvm-<span class="n">21</span>-d
 <li class="listitem"><p class="para">the C compiler <code class="envar">CC</code> names is not
           there;</p>
 </li>
-<li class="listitem"><p class="para">an archive is not listed in the checksums of its version,
-          or is not the bytes they name: the download is damaged or not
-          the one published;</p>
+<li class="listitem"><p class="para">an archive cannot be checked: the checksums of the version
+          could not be fetched or are no list of checksums, the archive
+          is not listed in them, or there is neither
+          <b class="command">sha256sum</b> nor <b class="command">shasum</b> —
+          <code class="envar">SCALY_<wbr>UNCHECKED</code><code class="literal">=1</code> goes
+          on without the check
+          (<a class="xref" href="install-verifying.htm#install-verifying-installer">Section 6.1</a>);</p>
+</li>
+<li class="listitem"><p class="para">an archive is not the bytes its checksum names: the
+          download is damaged or not the one published;</p>
 </li>
 <li class="listitem"><p class="para">the archive does not unpack, or lacks the seed or the
           standard library;</p>
@@ -752,9 +762,7 @@ sudo apt install llvm-<span class="n">21</span> llvm-<span class="n">21</span>-d
 </li>
 </ul>
 </div>
-<p class="para">Not finding the checksums of a version, having neither
-      <b class="command">sha256sum</b> nor <b class="command">shasum</b>, and
-      not getting a C compiler are no errors: the installer says each
+<p class="para">Not getting a C compiler is no error: the installer says so
       and goes on.</p>
 </section>
 </section>

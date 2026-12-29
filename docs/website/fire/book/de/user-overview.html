@@ -69,7 +69,9 @@
 <code class="language-sh">BASE=http://localhost:<span class="n">5830</span>/fire</code></pre>
 <p class="para">und so steht sie auch in den Beispielen dieses Handbuchs. Der
       Server spricht HTTP, nicht HTTPS, und fragt niemanden, wer er ist:
-      Jede Anfrage, die ihn erreicht, wird ausgeführt. Was daraus für einen
+      Jede Anfrage, die ihn erreicht, wird ausgeführt, außer einer Änderung,
+      die eine Seite einer anderen Website einen Browser senden lässt
+      (<a class="xref" href="install-configuring.html#install-configuring-origins">Abschnitt 4.9, „Anfragen von den Seiten anderer Websites“ im Buch <cite>Installation</cite></a>). Was daraus für einen
       Server folgt, den andere erreichen können, steht in
       <a class="xref" href="install-configuring.html">Kapitel 4, „Den Server konfigurieren“ im Buch <cite>Installation</cite></a> und in
       <a class="xref" href="user-not-here.html">Anhang A</a>.</p>
@@ -507,6 +509,9 @@ Content-Length: 1060
 <tr class="row"><td class="entry"><code class="literal">Host</code><span id="user-overview-headers-indexterm-2" class="indexterm"></span></td>
 <td class="entry">die Adressen, die der Server schreibt – <code class="literal">Location</code>, die Links und jede <code class="literal">fullUrl</code> eines Bundles –, bestehen aus <code class="literal">http:<span class="nb">//</span></code>, dieser Kopfzeile und dem Pfad</td>
 </tr>
+<tr class="row"><td class="entry"><code class="literal">Origin</code>, <code class="literal">Sec<span class="nb">-F</span>etch<span class="nb">-S</span>ite</code></td>
+<td class="entry">eine Änderung wird abgelehnt, wenn ein Browser damit sagt, dass eine Seite einer anderen Website sie verlangt (<a class="xref" href="install-configuring.html#install-configuring-origins">Abschnitt 4.9, „Anfragen von den Seiten anderer Websites“ im Buch <cite>Installation</cite></a>)</td>
+</tr>
 <tr class="row"><td class="entry"><code class="literal">If<span class="nb">-M</span>atch</code></td>
 <td class="entry">eine Aktualisierung oder ein Patch wird nur an der genannten Version ausgeführt</td>
 </tr>
@@ -648,13 +653,17 @@ Content-Length: 239
 <td class="entry"><code class="literal">invalid</code>, <code class="literal">structure</code>, <code class="literal">required</code></td>
 <td class="entry">die Anfrage kann so, wie sie ist, nicht ausgeführt werden: kein JSON, ein anderer Typ oder eine andere ID als in der Adresse, eine Ressource, die nicht gültig ist, eine Suche, die der Server nicht versteht, eine bedingte Anfrage ohne Kriterium oder mit einem, das sich nicht anwenden lässt, ein Patch, der sich nicht anwenden lässt. (<code class="literal">required</code>: eine Transaktion mit einer Ressource, der ein erforderlicher Member fehlt, und eine Anfrage nach Werten zum Vervollständigen, die keinen Parameter nennt – <a class="xref" href="user-bundles.html">Kapitel 4</a>. Zwei weitere Codes kommen mit diesem Status: <code class="literal">not<span class="nb">-s</span>upported</code>, wenn gelöschte Ressourcen eines unbekannten Typs wiederhergestellt werden sollen, und <code class="literal">exception</code>, mit PostgreSQL, bei einem Binary, dessen Daten kein base64 sind.)</td>
 </tr>
+<tr class="row"><td class="entry">403</td>
+<td class="entry"><code class="literal">forbidden</code></td>
+<td class="entry">eine Änderung, die eine Seite einer anderen Website einen Browser senden ließ (<a class="xref" href="install-configuring.html#install-configuring-origins">Abschnitt 4.9, „Anfragen von den Seiten anderer Websites“ im Buch <cite>Installation</cite></a>)</td>
+</tr>
 <tr class="row"><td class="entry">404<span id="user-overview-errors-indexterm-4" class="indexterm"></span></td>
 <td class="entry"><code class="literal">not<span class="nb">-f</span>ound</code></td>
 <td class="entry">keine Ressource mit dieser ID oder keine solche Version. (Ohne Rumpf: kein solcher Pfad.)</td>
 </tr>
 <tr class="row"><td class="entry">405</td>
-<td class="entry"><code class="literal">invalid</code></td>
-<td class="entry">ein <code class="literal">POST</code> an die Adresse einer Ressource. (Ohne Rumpf, mit <code class="literal">Allow</code>: eine Methode, die der Pfad nicht annimmt.)</td>
+<td class="entry"><code class="literal">invalid</code>, <code class="literal">not<span class="nb">-s</span>upported</code></td>
+<td class="entry">ein <code class="literal">POST</code> an die Adresse einer Ressource; <code class="literal">not<span class="nb">-s</span>upported</code>: eine andere Methode als <code class="literal">POST</code> bei einer Adresse für die Pflege der Datenbank (<a class="xref" href="user-databases.html#user-databases-upkeep">Abschnitt 6.6</a>). (Ohne Rumpf, mit <code class="literal">Allow</code>: eine Methode, die der Pfad nicht annimmt.)</td>
 </tr>
 <tr class="row"><td class="entry">409<span id="user-overview-errors-indexterm-5" class="indexterm"></span></td>
 <td class="entry"><code class="literal">conflict</code></td>

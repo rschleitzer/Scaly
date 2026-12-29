@@ -54,11 +54,12 @@
 <li class="section"><a href="dev-release.htm#dev-release-must-profiled"><span class="label">17.12.5. </span>A Profiled Program Replaces the Seed's Only If It Emits the Same and Runs a Program in Process</a></li>
 <li class="section"><a href="dev-release.htm#dev-release-must-profile"><span class="label">17.12.6. </span>The Profile Is an Input of a Release and Is Kept beside the Archive</a></li>
 <li class="section"><a href="dev-release.htm#dev-release-must-six"><span class="label">17.12.7. </span>All Six Archives Go Up Together, the Pointer after Them, the Installers Last</a></li>
-<li class="section"><a href="dev-release.htm#dev-release-must-commit"><span class="label">17.12.8. </span>The Archive of Packages and the Programs Are of One Commit</a></li>
-<li class="section"><a href="dev-release.htm#dev-release-must-route"><span class="label">17.12.9. </span>The Installer's Seed Route Follows <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code></a></li>
-<li class="section"><a href="dev-release.htm#dev-release-must-license"><span class="label">17.12.10. </span>The Installers and the License Page Show <code class="filename">LICENSE</code> Word for Word</a></li>
-<li class="section"><a href="dev-release.htm#dev-release-must-payload"><span class="label">17.12.11. </span>A New Standard Package Goes into the List of <code class="filename">tools/<wbr>make-<wbr>dist.sh</code></a></li>
-<li class="section"><a href="dev-release.htm#dev-release-must-point"><span class="label">17.12.12. </span>A Container Is Held to a Point Release</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-checked"><span class="label">17.12.8. </span>What Cannot Be Checked Is Not Installed</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-commit"><span class="label">17.12.9. </span>The Archive of Packages and the Programs Are of One Commit</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-route"><span class="label">17.12.10. </span>The Installer's Seed Route Follows <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code></a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-license"><span class="label">17.12.11. </span>The Installers and the License Page Show <code class="filename">LICENSE</code> Word for Word</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-payload"><span class="label">17.12.12. </span>A New Standard Package Goes into the List of <code class="filename">tools/<wbr>make-<wbr>dist.sh</code></a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-point"><span class="label">17.12.13. </span>A Container Is Held to a Point Release</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-release.htm#dev-release-tests"><span class="label">17.13. </span>What Holds It</a></li>
@@ -449,7 +450,7 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
 </li>
 <li class="listitem"><p class="para">It holds the license page and both installers against
           <code class="filename">LICENSE</code>
-          (<a class="xref" href="dev-release.htm#dev-release-must-license">Section 17.12.10</a>).</p>
+          (<a class="xref" href="dev-release.htm#dev-release-must-license">Section 17.12.11</a>).</p>
 </li>
 <li class="listitem"><p class="para">It makes the archive of packages and seed with
           <code class="filename">tools/<wbr>make-<wbr>dist.sh</code>, of the tree it runs
@@ -460,13 +461,21 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
           that names, and stops when one is missing, unless
           <code class="option"><span class="nb">--p</span>artial</code> is given.</p>
 </li>
-<li class="listitem"><p class="para">It refuses a version that is published, unless
-          <code class="option"><span class="nb">--o</span>verwrite</code> is given.</p>
-</li>
 <li class="listitem"><p class="para">It writes the checksums of the seven archives and of
-          what lies beside the six, and uploads: the two license files, the checksums under both
-          names, the archives, the build information and the profiles;
-          then <code class="filename made">latest</code>; then the two
+          what lies beside the six, and asks the site for those of the
+          version. Where the site has them, the version is published,
+          and the upload is refused, unless
+          <code class="option"><span class="nb">--o</span>verwrite</code> is given or the two are the same
+          byte for byte: then an upload that broke off is finished, and
+          nothing published changes. An upload that would make an older
+          version the newest again is refused, and so is one where the
+          site gives no answer.</p>
+</li>
+<li class="listitem"><p class="para">It uploads the two license files, the archives, the build
+          information and the profiles; then the checksums under the
+          version's name, with which the version is published; then
+          <code class="filename made">SHA256SUMS</code> and
+          <code class="filename made">latest</code>; then the two
           installers; and a packaged extension for Visual Studio Code
           where one lies in <code class="filename">editors/<wbr>vscode/</code>, under
           a name that stays.</p>
@@ -478,9 +487,9 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
 </ol>
 </div>
 <p class="para"><code class="option"><span class="nb">--d</span>ry<span class="nb">-r</span>un</code> goes through these steps, prints a
-      line for every file it would upload, and sends nothing. It does
-      not ask the site whether the version is published: that is asked
-      only by a run that uploads.</p>
+      line for every file it would upload, and sends
+      nothing. It says whether the version is published already, and
+      where an upload would be refused, why.</p>
 </section>
 <section id="dev-release-installers" class="section">
 <h2 class="title"><span class="label">17.8. </span>The Installers, Seen from a Release</h2>
@@ -500,9 +509,9 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
           fetches the checksums of that version, the archive of packages
           and seed and the archive of programs for its system, and holds
           each archive against its line of the checksums before it
-          unpacks it. A version without checksums is installed
-          unchecked, and the installer says so; an archive that is not
-          listed, or whose sum differs, ends it.</p>
+          unpacks it. An archive that cannot be checked, or
+          whose sum differs, ends it
+          (<a class="xref" href="dev-release.htm#dev-release-must-checked">Section 17.12.8</a>).</p>
 </li>
 <li class="listitem"><p class="para">Each unpacks into a directory
           <code class="filename made">toolchain.new</code> beside the
@@ -520,7 +529,7 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
           programs and the runtime archive from the seed, with the LLVM
           and the C compiler of the machine. That route is the recipe of
           <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code> written a second
-          time (<a class="xref" href="dev-release.htm#dev-release-must-route">Section 17.12.9</a>).
+          time (<a class="xref" href="dev-release.htm#dev-release-must-route">Section 17.12.10</a>).
           <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>install.ps1</code> has no such
           route: without its zip there is no installation on
           Windows.</p>
@@ -556,11 +565,24 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
 </dd>
 </div>
 <div class="varlistentry">
+<dt class="term"><code class="literal">checks</code>, <code class="literal">publish</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-release-gate-indexterm-3" class="indexterm"></span><span id="dev-release-gate-indexterm-4" class="indexterm"></span>Two scripts that build nothing, take seconds and
+            can be run by themselves.
+            <code class="filename">tests/<wbr>install/<wbr>checks.sh</code> hands the
+            installer small archives from a server on the machine, with
+            the list of checksums missing, empty, wrong or not a list
+            (<a class="xref" href="dev-release.htm#dev-release-must-checked">Section 17.12.8</a>);
+            <code class="filename">tests/<wbr>install/<wbr>publish.sh</code> runs the
+            upload with a directory in place of the site and holds its
+            order (<a class="xref" href="dev-release.htm#dev-release-must-six">Section 17.12.7</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
 <dt class="term"><code class="literal">payload</code></dt>
 <dd class="listitem"><p class="para">The archive of packages holds the seed and every
             package of the tree but the three the suite leaves out, and
             nothing that must not go out
-            (<a class="xref" href="dev-release.htm#dev-release-must-payload">Section 17.12.11</a>).</p>
+            (<a class="xref" href="dev-release.htm#dev-release-must-payload">Section 17.12.12</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -609,12 +631,13 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
 <dt class="term"><code class="literal">seed</code></dt>
 <dd class="listitem"><p class="para">Offered programs that do not start, the installer says
             so, builds from the seed, and the result runs a program and
-            links one.</p>
+            links one. Its runtime archive has the members of the
+            ready-made one.</p>
 </dd>
 </div>
 </dl>
 </div>
-<p class="para"><span id="dev-release-gate-indexterm-3" class="indexterm"></span><span id="dev-release-gate-indexterm-4" class="indexterm"></span><code class="filename">tests/<wbr>install/<wbr>run-<wbr>windows.sh</code> is the suite
+<p class="para"><span id="dev-release-gate-indexterm-5" class="indexterm"></span><span id="dev-release-gate-indexterm-6" class="indexterm"></span><code class="filename">tests/<wbr>install/<wbr>run-<wbr>windows.sh</code> is the suite
       for <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>install.ps1</code>, run under Git
       Bash on a Windows machine; anywhere else it says
       <code class="literal">install-<wbr>windows: SKIP</code> and ends well. After the
@@ -652,7 +675,7 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
             release's packages stay when the next one is final, and
             turns the image's own repositories off. Both scripts that
             start a container read this file
-            (<a class="xref" href="dev-release.htm#dev-release-must-point">Section 17.12.12</a>).</p>
+            (<a class="xref" href="dev-release.htm#dev-release-must-point">Section 17.12.13</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -749,12 +772,15 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
         compared. So nothing is uploaded under a version the site
         already has. <code class="filename">tools/<wbr>publish-<wbr>install.sh</code> asks
         the site for the version's checksums and refuses when they are
-        there; the workflow's job <code class="literal">prepare</code> asks the
+        there and are not those of the very files at hand; the workflow's job <code class="literal">prepare</code> asks the
         same before any archive is built. The mark is that one
         file, so that it can stay on the site where a version's archives
-        are taken down.</p>
-<p class="para"><code class="option"><span class="nb">--o</span>verwrite</code> of the upload exists for an
-        upload that went wrong half way, not for a change: an archive
+        are taken down. It goes up when everything it lists is there, so
+        an upload that broke off before it has published nothing and is
+        run again as it is. No answer from the site is not a no: the
+        upload stops.</p>
+<p class="para"><code class="option"><span class="nb">--o</span>verwrite</code> of the upload exists for a version
+        that was published with a wrong file in it, not for a change: an archive
         replaced under its old name no longer has the sum somebody
         wrote down, and no installer tells a user why. A mended fault is
         the next version.</p>
@@ -856,13 +882,37 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
         installation. So the upload stops when one of the six, or what
         belongs beside it, is not in
         <code class="filename made">dist/</code>, and its order is fixed:
-        archives, then the pointer, then the installers, which may
+        archives, then the version's checksums, without which no
+        installer installs it, then the pointer, then the installers, which may
         themselves have changed to fit the new archives.
         <code class="option"><span class="nb">--p</span>artial</code> is for a release that knowingly
-        leaves a system out.</p>
+        leaves a system out. <code class="filename">tests/<wbr>install/<wbr>publish.sh</code>
+        holds the order.</p>
+</section>
+<section id="dev-release-must-checked" class="section">
+<h3 class="title"><span class="label">17.12.8. </span>What Cannot Be Checked Is Not Installed</h3>
+<p class="para"><span id="dev-release-must-checked-indexterm-1" class="indexterm"></span><span id="dev-release-must-checked-indexterm-2" class="indexterm"></span>Both installers hold every archive against the checksums of
+        its version, and everything that keeps them from it ends them:
+        the list cannot be fetched, whatever the reason; what came is
+        not a list; the archive has no line in it; the machine has no
+        program that computes the sum. An installer that reads a failed
+        fetch as "there are no checksums" lets whoever can hold back one
+        file switch the check off, and the user sees one line of output
+        more. There is one way round,
+        <code class="envar">SCALY_<wbr>UNCHECKED</code> set to 1; it is the same in both
+        installers, the message names it, and what it lets through is
+        said. It never lets a wrong sum through.</p>
+<p class="para">So a version needs its list to be installed at all. What
+        hands out archives under another address, a test among them,
+        lays <code class="filename made">SHA256SUMS-<var class="replaceable">v</var></code>
+        beside them. A new way to fetch something, or a new thing
+        fetched, goes through the same check.
+        <code class="filename">tests/<wbr>install/<wbr>checks.sh</code> holds the shell
+        installer to it, <code class="filename">tests/<wbr>install/<wbr>run-<wbr>windows.sh</code>
+        the other.</p>
 </section>
 <section id="dev-release-must-commit" class="section">
-<h3 class="title"><span class="label">17.12.8. </span>The Archive of Packages and the Programs Are of One Commit</h3>
+<h3 class="title"><span class="label">17.12.9. </span>The Archive of Packages and the Programs Are of One Commit</h3>
 <p class="para">The six archives are built by the workflow from the commit
         it was started at; the seventh is made by the upload from the
         tree it runs in. A release whose packages are newer than its
@@ -876,7 +926,7 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
         in the dry run.</p>
 </section>
 <section id="dev-release-must-route" class="section">
-<h3 class="title"><span class="label">17.12.9. </span>The Installer's Seed Route Follows <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code></h3>
+<h3 class="title"><span class="label">17.12.10. </span>The Installer's Seed Route Follows <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code></h3>
 <p class="para"><span id="dev-release-must-route-indexterm-1" class="indexterm"></span>The shell installer must stand alone on a user's machine,
         so it cannot call the tree's script; it says the recipe again:
         the native files compiled, each program's files linked into one
@@ -894,14 +944,13 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
         <code class="literal">seed</code> of
         <code class="filename">tests/<wbr>install/<wbr>run.sh</code> is what notices, which
         is why the suite is a step of every release. It notices a route
-        that does not build, or whose result does not run a program and
-        link one; it does not hold the two recipes against each other,
-        so a file that neither of those two programs needs can be
-        missing from the installer's runtime archive while the leg
-        passes.</p>
+        that does not build, whose result does not run a program and
+        link one, or whose runtime archive has other members than the
+        ready-made one. It does not hold the two recipes against each
+        other: an option that differs passes.</p>
 </section>
 <section id="dev-release-must-license" class="section">
-<h3 class="title"><span class="label">17.12.10. </span>The Installers and the License Page Show <code class="filename">LICENSE</code> Word for Word</h3>
+<h3 class="title"><span class="label">17.12.11. </span>The Installers and the License Page Show <code class="filename">LICENSE</code> Word for Word</h3>
 <p class="para">Each installer asks the user to accept a license it shows
         from its own text, because nothing is fetched before the
         answer, and the site has a page that shows it,
@@ -918,7 +967,7 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
         an archive of programs taken by itself has both.</p>
 </section>
 <section id="dev-release-must-payload" class="section">
-<h3 class="title"><span class="label">17.12.11. </span>A New Standard Package Goes into the List of <code class="filename">tools/<wbr>make-<wbr>dist.sh</code></h3>
+<h3 class="title"><span class="label">17.12.12. </span>A New Standard Package Goes into the List of <code class="filename">tools/<wbr>make-<wbr>dist.sh</code></h3>
 <p class="para">The archive of packages is made from a list in the script,
         not from what lies under <code class="filename">packages/</code>, because
         not everything there goes out. A package that is added to the
@@ -935,7 +984,7 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
         <b class="command">tar</b> adds beside another.</p>
 </section>
 <section id="dev-release-must-point" class="section">
-<h3 class="title"><span class="label">17.12.12. </span>A Container Is Held to a Point Release</h3>
+<h3 class="title"><span class="label">17.12.13. </span>A Container Is Held to a Point Release</h3>
 <p class="para">The name of a distribution's major release follows its
         newest point release, and with it the versions of the packages
         it offers: an image asked for by the major name alone builds

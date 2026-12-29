@@ -1088,12 +1088,13 @@ HTTP/1.1 409 Unknown
       als Text gezeigt, ein Narrativ steht in einem Rahmen, der kein Skript
       ausführt, und die Links, die die Seiten selbst aus den Daten erzeugen,
       führen zu anderen Servern oder zu Adressen unter <code class="uri"><span class="nb">/f</span>ire</code>. Aber
-      die Anfragen zur Pflege der Datenbank
-      (<a class="xref" href="user-databases.html">Kapitel 6</a>), die außerhalb von
-      <code class="uri"><span class="nb">/f</span>ire</code> liegen, löschen und ändern schon auf ein einfaches GET
-      hin. Ein Link, den jemand in ein Narrativ geschrieben hat, kann eine
-      solche Anfrage senden, ebenso jede andere Website, die in einem Browser
-      geöffnet ist, der den Server erreicht. Was vor dem Server steht, sollte
+      ein Link, den jemand in ein Narrativ geschrieben hat, führt, wohin
+      sein Verfasser wollte. Er sendet ein GET, und kein GET ändert etwas,
+      auch nicht bei den Anfragen zur Pflege der Datenbank
+      (<a class="xref" href="user-databases.html">Kapitel 6</a>). Eine Änderung, die eine Seite
+      einer anderen Website den Browser senden lässt, wird abgelehnt
+      (<a class="xref" href="install-configuring.html#install-configuring-origins">Abschnitt 4.9, „Anfragen von den Seiten anderer Websites“ im Buch <cite>Installation</cite></a>). Beides fragt nicht,
+      wer vor dem Browser sitzt: Was vor dem Server steht, sollte
       <code class="uri"><span class="nb">/a</span>dmin</code> und <code class="uri"><span class="nb">/p</span>urgeschema</code> für alle sperren, die nur
       die Seiten benutzen.</p>
 <p class="para">Beim Speichern wird das Formular geschrieben, nicht die Ressource,

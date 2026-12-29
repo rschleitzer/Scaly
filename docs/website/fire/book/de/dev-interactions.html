@@ -71,7 +71,8 @@
 <li class="section"><a href="dev-interactions.html#dev-interactions-history-fhir"><span class="label">8.10.16. </span>Eine Adresse in einer Antwort entsteht aus der eigenen Route des Servers, nie aus einem fest hingeschriebenen Pfad</a></li>
 <li class="section"><a href="dev-interactions.html#dev-interactions-capability"><span class="label">8.10.17. </span>Was der Server zu können angibt, schreibt der Generator, in den Bytes des C#-Servers</a></li>
 <li class="section"><a href="dev-interactions.html#dev-interactions-admin-open"><span class="label">8.10.18. </span>Eine Route, die Daten zerstört, behält ihren Pfad, und die mit einem Geheimnis schweigt ohne es</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-seed-put"><span class="label">8.10.19. </span>Anfangsdaten gehen den Weg eines eingesandten Searchsets: geprüft und unter ihrer eigenen ID</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-post-alone"><span class="label">8.10.19. </span>Eine Adresse, die Daten ändert, antwortet nur auf POST</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-seed-put"><span class="label">8.10.20. </span>Anfangsdaten gehen den Weg eines eingesandten Searchsets: geprüft und unter ihrer eigenen ID</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-interactions.html#dev-interactions-tests"><span class="label">8.11. </span>Die Skripte, die es sichern</a></li>
@@ -1000,7 +1001,12 @@ hello</pre>
       <code class="literal">information</code>
       (<code class="function">send_information</code>), das in einem Satz sagt, was
       getan wurde; wann welche Route gebraucht wird, steht in
-      <a class="xref" href="user-databases.html">Kapitel 6, „Die Datenbank: was sie enthält und wie sie gepflegt wird“ im Buch <cite>Benutzerhandbuch</cite></a>.</p>
+      <a class="xref" href="user-databases.html">Kapitel 6, „Die Datenbank: was sie enthält und wie sie gepflegt wird“ im Buch <cite>Benutzerhandbuch</cite></a>. Jede trägt
+      <code class="function">change_<wbr>route</code> aus
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Server<wbr>.scaly</code> ein: den
+      Handler für <code class="literal">POST</code> und
+      <code class="function">post_only</code>, die Ablehnung, für jede andere
+      Methode (<a class="xref" href="dev-interactions.html#dev-interactions-post-alone">Abschnitt 8.10.19</a>).</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <colgroup><col style="width: 37%"><col style="width: 21%"><col style="width: 42%"></colgroup>
@@ -1011,7 +1017,7 @@ hello</pre>
 </tr>
 </thead>
 <tbody class="tbody">
-<tr class="row"><td class="entry"><code class="literal">GET</code>, <code class="literal">POST <span class="nb">/p</span>urgeschema/</code><var class="replaceable">Typ</var></td>
+<tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/p</span>urgeschema/</code><var class="replaceable">Typ</var></td>
 <td class="entry"><code class="function">purge</code></td>
 <td class="entry">entfernt endgültig, was von jeder gelöschten Ressource
               des Typs übrig ist: ihre Historie
@@ -1023,20 +1029,20 @@ hello</pre>
               Zeitpunkt, den die Datenbank nicht lesen kann, ergibt
               Status 400</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/a</span>dmin/<wbr>undelete/</code><var class="replaceable">Typ</var></td>
+<tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/a</span>dmin/<wbr>undelete/</code><var class="replaceable">Typ</var></td>
 <td class="entry"><code class="function">undelete_all</code></td>
 <td class="entry">stellt jede gelöschte Ressource des Typs wieder her, jede
               so, wie es <code class="function">undelete</code> aus den Handlern mit
               einer einzelnen tut, und meldet, wie viele es waren</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/a</span>dmin/<wbr>indexes/<wbr>create</code>,
+<tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/a</span>dmin/<wbr>indexes/<wbr>create</code>,
               <code class="literal"><span class="nb">/a</span>dmin/<wbr>indexes<span class="nb">/d</span>rop</code></td>
 <td class="entry"><code class="function">indexes_<wbr>create</code>,
               <code class="function">indexes_drop</code></td>
 <td class="entry">legt die Suchindizes an oder entfernt sie
               (<code class="function">database_<wbr>indexes</code>)</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/a</span>dmin/<wbr>createsearch/</code><var class="replaceable">Typ</var><code class="literal">/</code><var class="replaceable">Parameter</var>,
+<tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/a</span>dmin/<wbr>createsearch/</code><var class="replaceable">Typ</var><code class="literal">/</code><var class="replaceable">Parameter</var>,
               <code class="literal"><span class="nb">/a</span>dmin/<wbr>dropsearch/</code>...</td>
 <td class="entry"><code class="function">create_<wbr>search</code>,
               <code class="function">drop_search</code></td>
@@ -1049,7 +1055,7 @@ hello</pre>
               wenn eine Tabelle angelegt werden soll, die es schon gibt und
               die Zeilen enthält</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/a</span>dmin<span class="nb">/s</span>eed</code></td>
+<tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/a</span>dmin<span class="nb">/s</span>eed</code></td>
 <td class="entry"><code class="function">seed</code></td>
 <td class="entry">lädt die Anfangsdaten noch einmal
               (<a class="xref" href="dev-interactions.html#dev-interactions-seed">Abschnitt 8.9</a>); die Antwort ist
@@ -1058,7 +1064,7 @@ hello</pre>
               there is no seed directory</code> (keine Anfangsdaten
               geladen: es gibt kein Verzeichnis dafür)</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/a</span>dmin/</code><var class="replaceable">Geheimnis</var><code class="literal"><span class="nb">/r</span>eseed/</code><var class="replaceable">Typ</var></td>
+<tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/a</span>dmin/</code><var class="replaceable">Geheimnis</var><code class="literal"><span class="nb">/r</span>eseed/</code><var class="replaceable">Typ</var></td>
 <td class="entry"><code class="function">reseed</code></td>
 <td class="entry">leert den Typ (<code class="function">resource_<wbr>truncate</code>)
               und lädt seine Anfangsdaten neu; die Antwort zählt, wie viele
@@ -1619,8 +1625,52 @@ hello</pre>
         Geheimnis, einem falschen Typ und vier Typen, deren Anfangsdaten neu
         geladen werden.</p>
 </section>
+<section id="dev-interactions-post-alone" class="section">
+<h3 class="title"><span class="label">8.10.19. </span>Eine Adresse, die Daten ändert, antwortet nur auf POST</h3>
+<p class="para"><span id="dev-interactions-post-alone-indexterm-1" class="indexterm"></span><span id="dev-interactions-post-alone-indexterm-2" class="indexterm"></span><span id="dev-interactions-post-alone-indexterm-3" class="indexterm"></span>Ein
+        GET sendet alles, was nur etwas ansehen will: ein Link, dem jemand
+        folgt, ein Browser, der im Voraus holt, eine Vorschau, ein Crawler,
+        ein Bild in einer Seite. Es darf nichts tun. Unter
+        <code class="literal"><span class="nb">/f</span>ire</code> sorgen die Methoden von FHIR dafür; eine
+        Route neben FHIR muss so eingetragen werden. Eingetragen wird sie
+        mit <code class="function">change_<wbr>route</code> und nie mit
+        <code class="literal">app.get</code>: der Handler für
+        <code class="literal">POST</code>, <code class="function">post_only</code> für alles
+        andere, auch für <code class="literal">HEAD</code>, und in dieser
+        Reihenfolge, denn von zwei gleichen Mustern, deren Methode passt,
+        nimmt der Router das erste.</p>
+<p class="para"><code class="function">post_only</code> antwortet mit Status 405, mit
+        <code class="literal">Allow: POST</code> und einem OperationOutcome mit dem
+        Code <code class="literal">not<span class="nb">-s</span>upported</code>, <code class="literal">This address
+        changes data: it answers to POST alone</code> (diese Adresse
+        ändert Daten: sie antwortet nur auf POST). Hat der C#-Server für
+        jeden Typ, den er speichert, eine eigene Route – beim endgültigen
+        Löschen und den beiden Routen einer Suchtabelle –, so ist ein Typ,
+        den er nicht speichert, keine Route, und
+        <code class="function">post_only</code> antwortet wie der Handler mit 404
+        ohne Rumpf. Bei den beiden Routen, die jedes Wort als Typ annehmen,
+        <code class="function">undelete_all</code> und
+        <code class="function">reseed</code>, ist es 405, welcher Typ es auch ist
+        und welches Geheimnis: Die Antwort sagt, dass es eine solche
+        Adresse im Code gibt, nicht, ob ein Geheimnis gesetzt ist. Bei
+        einer neuen Route mit einem Typ ist zu fragen, welche der beiden
+        Arten sie ist.</p>
+<p class="para">Eine Route, die auf GET Daten änderte, würde für eine Seite
+        jeder beliebigen Website ausgeführt, denn die Schranke, die nach
+        dem Ursprung einer Änderung fragt, lässt ein GET durch
+        (<a class="xref" href="dev-runtime.html#dev-runtime-origin-gate">Abschnitt 7.12.9</a>). Der C#-Generator
+        schreibt dasselbe Paar von Routen mit
+        <code class="function">MapPostAlone</code> aus
+        <code class="filename">upstream/<wbr>codegen/<wbr>result.scm</code>. Das sichert
+        <code class="filename">tools/<wbr>checks/<wbr>admin.sh</code>: Das Skript sendet jede
+        andere Methode an jede dieser Adressen und prüft hinterher, dass
+        nichts geändert wurde. Für beide Server sichern es die Zeilen von
+        <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code> mit einem
+        <code class="literal">GET</code>, einem <code class="literal">PUT</code> und einem
+        <code class="literal">DELETE</code> an sie.</p>
+</section>
 <section id="dev-interactions-seed-put" class="section">
-<h3 class="title"><span class="label">8.10.19. </span>Anfangsdaten gehen den Weg eines eingesandten Searchsets: geprüft und unter ihrer eigenen ID</h3>
+<h3 class="title"><span class="label">8.10.20. </span>Anfangsdaten gehen den Weg eines eingesandten Searchsets: geprüft und unter ihrer eigenen ID</h3>
 <p class="para"><span id="dev-interactions-seed-put-indexterm-1" class="indexterm"></span><code class="function">seed_load</code>
         hat keinen eigenen Weg in die Datenbank. Es ruft
         <code class="function">searchset_<wbr>entry</code> auf. Eine Ressource der
@@ -1642,7 +1692,7 @@ hello</pre>
         müssen; geprüft wird mit den Zeilen von
         <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code>, die nach IDs mit
         <code class="literal">seed-</code> fragen, mit
-        <code class="literal">GET ..<span class="nb">/a</span>dmin<span class="nb">/s</span>eed</code> in
+        <code class="literal">POST ..<span class="nb">/a</span>dmin<span class="nb">/s</span>eed</code> in
         <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code> und mit
         <code class="filename">tools/<wbr>turns/<wbr>last.txt</code>.</p>
 </section>
@@ -1676,7 +1726,7 @@ hello</pre>
             und <code class="literal">readyz</code> sowie die Anfangsdaten, wie der
             Start sie geladen hat.
             <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code>: die Patches, die
-            Wartungsrouten, <code class="literal">GET ..<span class="nb">/a</span>dmin<span class="nb">/s</span>eed</code> und ein
+            Wartungsrouten, <code class="literal">POST ..<span class="nb">/a</span>dmin<span class="nb">/s</span>eed</code> und ein
             Binary, das gepatcht, gelöscht, wiederhergestellt und auf die
             vorige Version zurückgenommen wird.
             <code class="filename">tools/<wbr>turns/<wbr>last.txt</code>:
@@ -1699,7 +1749,9 @@ hello</pre>
             Anlegen und die Suche in einem Eintrag eines Bundles.
             <code class="filename">tools/<wbr>checks/<wbr>writes.sh</code>: die übernommene
             Version, das <code class="literal">PUT</code> eines Eintrags, der
-            Rollback. <code class="filename">tools/<wbr>checks/<wbr>binary.sh</code>: die rohe
+            Rollback. <code class="filename">tools/<wbr>checks/<wbr>admin.sh</code>: die
+            Methoden der Wartungsrouten.
+            <code class="filename">tools/<wbr>checks/<wbr>binary.sh</code>: die rohe
             Antwort eines Binarys.
             <code class="filename">tools/<wbr>checks/<wbr>small.sh</code>: der Typ, den ein
             Patch hinterlässt, eine gelöschte Ressource, die in einem Bundle

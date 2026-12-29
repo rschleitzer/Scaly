@@ -78,18 +78,24 @@
           and that includes the routes for maintenance under
           <code class="literal"><span class="nb">/a</span>dmin</code> and
           <code class="literal"><span class="nb">/p</span>urgeschema</code>
-          (<a class="xref" href="user-databases.html">Chapter 6</a>), several of which change
-          the database on a plain GET. Only the reseed route asks for
+          (<a class="xref" href="user-databases.html">Chapter 6</a>). Only the reseed route asks for
           something, the secret of <code class="envar">ReseedSecret</code> in its
           path.</p>
 </li>
 <li class="listitem"><p class="para">A page from another origin cannot read in a browser what
           the API answers: OPTIONS is answered with 405, and no answer
-          has an <code class="literal">Access-<wbr>Control</code> field. The server
-          does not look at the origin of a request, though. A GET, or
-          a POST that calls its body <code class="literal">text<span class="nb">/p</span>lain</code>, is
-          carried out wherever it comes from, and a browser sends
-          these for any page without asking the server first.</p>
+          has an <code class="literal">Access-<wbr>Control</code> field. A change such
+          a page asks for is refused with 403 unless the setting
+          <code class="envar">Origins</code> names its origin
+          (<a class="xref" href="install-configuring.html#install-configuring-origins">Section 4.9, “Requests from the Pages of Other Websites” in <cite>Installation</cite></a>).</p>
+</li>
+<li class="listitem"><p class="para">That refusal is no login. It rests on what a browser says
+          of the page, in <code class="literal">Origin</code> or
+          <code class="literal">Sec<span class="nb">-F</span>etch<span class="nb">-S</span>ite</code>; a browser that says
+          neither, a very old one, is not recognised, and any other
+          program may say what it likes. A page whose own name is made
+          to point to the server's address is of the server's origin for
+          the browser, and reads and writes.</p>
 </li>
 <li class="listitem"><p class="para">The addresses the server writes -- the
           <code class="literal">Location</code> of a write, the links and the
@@ -677,12 +683,12 @@
           StructureDefinition with a <code class="literal">differential</code>
           is empty.</p>
 </li>
-<li class="listitem"><p class="para">The routes for maintenance, most of which change the
-          database on a plain GET, ask for no login
-          (<a class="xref" href="user-not-here.html#user-not-here-front">Section A.1</a>). Any website open
-          in a browser that reaches the server can send such a
-          request, and so can a link in a narrative that somebody
-          follows (<a class="xref" href="user-pages.html#user-pages-care">Section 5.8</a>).</p>
+<li class="listitem"><p class="para">The pages have no login, and neither have the routes for
+          maintenance (<a class="xref" href="user-not-here.html#user-not-here-front">Section A.1</a>). Whoever
+          reaches the server with a browser has every button. A link in
+          a narrative that somebody follows changes nothing, and neither
+          does another website open in that browser
+          (<a class="xref" href="user-pages.html#user-pages-care">Section 5.8</a>).</p>
 </li>
 </ul>
 </div>
@@ -763,7 +769,7 @@
           served without a word when the model has no upgrade step
           for it. Of the steps a model can have, those that apply a
           Bundle or run a data migration end the start with status 3
-          (read from the code; <a class="xref" href="install-updating.html#install-updating-steps">Section 6.3, “Upgrade Steps” in <cite>Installation</cite></a>).</p>
+          (read from the code; <a class="xref" href="install-updating.html#install-updating-steps">Section 6.4, “Upgrade Steps” in <cite>Installation</cite></a>).</p>
 </li>
 </ul>
 </div>

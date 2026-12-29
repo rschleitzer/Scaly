@@ -277,11 +277,12 @@
 <li class="section"><a href="dev-runtime.html#dev-runtime-every-answer"><span class="label">7.12.6. </span>Every request gets its answer: the interim one when it waits for it, and a refusal also while it is still sending</a></li>
 <li class="section"><a href="dev-runtime.html#dev-runtime-escaped"><span class="label">7.12.7. </span>Every value written into a page is escaped for its place</a></li>
 <li class="section"><a href="dev-runtime.html#dev-runtime-route-rule"><span class="label">7.12.8. </span>A route is found by its literal segments first, then by the order it was added in, and the web root stands before all</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-one-door"><span class="label">7.12.9. </span>A FHIR answer leaves through send_resource, with its status and fields set before</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-dotnet"><span class="label">7.12.10. </span>What a client or a row may have written is written with text_dotnet and value_dotnet</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-words"><span class="label">7.12.11. </span>An error has upstream's status, code and words, and the tests stand in upstream's order</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-form-order"><span class="label">7.12.12. </span>The form of an answer is decided in upstream's order: a _format alone, else the Accept field by substring</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-files-reach"><span class="label">7.12.13. </span>The web root hands out a file with a known ending below the root, and nothing else</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-origin-gate"><span class="label">7.12.9. </span>A change is judged by its origin before anything else is done</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-one-door"><span class="label">7.12.10. </span>A FHIR answer leaves through send_resource, with its status and fields set before</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-dotnet"><span class="label">7.12.11. </span>What a client or a row may have written is written with text_dotnet and value_dotnet</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-words"><span class="label">7.12.12. </span>An error has upstream's status, code and words, and the tests stand in upstream's order</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-form-order"><span class="label">7.12.13. </span>The form of an answer is decided in upstream's order: a _format alone, else the Accept field by substring</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-files-reach"><span class="label">7.12.14. </span>The web root hands out a file with a known ending below the root, and nothing else</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-runtime.html#dev-runtime-tests"><span class="label">7.13. </span>Which Tests Hold It</a></li>
@@ -328,7 +329,8 @@
 <li class="section"><a href="dev-interactions.html#dev-interactions-history-fhir"><span class="label">8.10.16. </span>An address in an answer is made of the server's own route, never of a path written down</a></li>
 <li class="section"><a href="dev-interactions.html#dev-interactions-capability"><span class="label">8.10.17. </span>What the server says it can do is written by the generator, in the C# server's bytes</a></li>
 <li class="section"><a href="dev-interactions.html#dev-interactions-admin-open"><span class="label">8.10.18. </span>A route that destroys data keeps its path, and the one with a secret is silent without it</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-seed-put"><span class="label">8.10.19. </span>Seed data goes the way of a posted searchset: checked, and under its own id</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-post-alone"><span class="label">8.10.19. </span>An address that changes data answers to POST alone</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-seed-put"><span class="label">8.10.20. </span>Seed data goes the way of a posted searchset: checked, and under its own id</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-interactions.html#dev-interactions-tests"><span class="label">8.11. </span>The Scripts That Hold It</a></li>

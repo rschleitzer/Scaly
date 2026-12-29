@@ -67,8 +67,10 @@
 <code class="language-sh">BASE=http://localhost:<span class="n">5830</span>/fire</code></pre>
 <p class="para">and the examples of this guide write it so. The server speaks
       HTTP, not HTTPS, and asks nobody who they are: every request that
-      reaches it is carried out. What follows from that for a server
-      others can reach is said in <a class="xref" href="install-configuring.html">Chapter 4, “Configuring the Server” in <cite>Installation</cite></a>
+      reaches it is carried out, but for a change that a page of another
+      website lets a browser send
+      (<a class="xref" href="install-configuring.html#install-configuring-origins">Section 4.9, “Requests from the Pages of Other Websites” in <cite>Installation</cite></a>). What follows from
+      that for a server others can reach is said in <a class="xref" href="install-configuring.html">Chapter 4, “Configuring the Server” in <cite>Installation</cite></a>
       and in <a class="xref" href="user-not-here.html">Appendix A</a>.</p>
 <p class="para"><span id="user-overview-base-indexterm-3" class="indexterm"></span>Behind the base address comes the name of a resource type,
       written as FHIR writes it: <code class="literal">Patient</code>, not
@@ -497,6 +499,9 @@ Content-Length: 1060
 <tr class="row"><td class="entry"><code class="literal">Host</code><span id="user-overview-headers-indexterm-2" class="indexterm"></span></td>
 <td class="entry">the addresses the server writes -- <code class="literal">Location</code>, the links and every <code class="literal">fullUrl</code> of a Bundle -- are <code class="literal">http:<span class="nb">//</span></code>, this field, and the path</td>
 </tr>
+<tr class="row"><td class="entry"><code class="literal">Origin</code>, <code class="literal">Sec<span class="nb">-F</span>etch<span class="nb">-S</span>ite</code></td>
+<td class="entry">a change is refused where a browser says with them that a page of another website asks for it (<a class="xref" href="install-configuring.html#install-configuring-origins">Section 4.9, “Requests from the Pages of Other Websites” in <cite>Installation</cite></a>)</td>
+</tr>
 <tr class="row"><td class="entry"><code class="literal">If<span class="nb">-M</span>atch</code></td>
 <td class="entry">an update or a patch is carried out only on the version named</td>
 </tr>
@@ -637,13 +642,17 @@ Content-Length: 239
 <td class="entry"><code class="literal">invalid</code>, <code class="literal">structure</code>, <code class="literal">required</code></td>
 <td class="entry">the request cannot be carried out as it is: no JSON, another type or id than the address says, a resource that is not valid, a search the server does not understand, a conditional request with no criterion or with one that cannot be applied, a patch that cannot be applied. (<code class="literal">required</code>: a transaction with a resource that lacks a member it must have, and a request for values to complete that names no parameter -- <a class="xref" href="user-bundles.html">Chapter 4</a>. Two more codes come with this status: <code class="literal">not<span class="nb">-s</span>upported</code>, deleted resources of an unknown type to be brought back, and <code class="literal">exception</code>, a Binary whose data is no base64, with PostgreSQL.)</td>
 </tr>
+<tr class="row"><td class="entry">403</td>
+<td class="entry"><code class="literal">forbidden</code></td>
+<td class="entry">a change that a page of another website let a browser send (<a class="xref" href="install-configuring.html#install-configuring-origins">Section 4.9, “Requests from the Pages of Other Websites” in <cite>Installation</cite></a>)</td>
+</tr>
 <tr class="row"><td class="entry">404<span id="user-overview-errors-indexterm-4" class="indexterm"></span></td>
 <td class="entry"><code class="literal">not<span class="nb">-f</span>ound</code></td>
 <td class="entry">no resource of that id, or no such version. (Without a body: no such path.)</td>
 </tr>
 <tr class="row"><td class="entry">405</td>
-<td class="entry"><code class="literal">invalid</code></td>
-<td class="entry">a <code class="literal">POST</code> to the address of a resource. (Without a body, with <code class="literal">Allow</code>: a method the path does not take.)</td>
+<td class="entry"><code class="literal">invalid</code>, <code class="literal">not<span class="nb">-s</span>upported</code></td>
+<td class="entry">a <code class="literal">POST</code> to the address of a resource; <code class="literal">not<span class="nb">-s</span>upported</code>: another method than <code class="literal">POST</code> on an address for the upkeep of the database (<a class="xref" href="user-databases.html#user-databases-upkeep">Section 6.6</a>). (Without a body, with <code class="literal">Allow</code>: a method the path does not take.)</td>
 </tr>
 <tr class="row"><td class="entry">409<span id="user-overview-errors-indexterm-5" class="indexterm"></span></td>
 <td class="entry"><code class="literal">conflict</code></td>

@@ -1348,15 +1348,38 @@ print <span class="s">"`sum(3)` `sum_host(Page.allocate_page(), 3)`"</span></cod
         (<code class="filename">tests/<wbr>regress/<wbr>box_<wbr>caller_<wbr>page_<wbr>flow<wbr>.scaly</code>).
         Eine neue Art, einen Wert aus einer Routine hinauszukopieren, stellt
         beide Fragen, die nach dem Wert und die nach seinen Teilen.</p>
-<p class="para">Ein Weg wird nicht beurteilt: ein lokaler Container, der unter
-        seinem Namen durch eine Referenz zugewiesen wird,
+<p class="para"><span id="dev-memory-must-parts-indexterm-3" class="indexterm"></span>Ein lokaler Container, der unter seinem Namen gespeichert wird,
         <code class="literal">out := a</code>, wo <code class="literal">out</code> ein
-        <code class="literal">ref[Vector[int]]</code> oder ein
-        <code class="literal">ref[Array[u8]]</code> ist. Der Compiler meldet nichts,
-        und der Aufrufer hat einen Kopf, dessen Puffer mit der Routine
-        zurückgegeben wurde; im Poison-Modus, mit <code class="envar">SCALY_<wbr>POISON</code>, liest er nur
-        noch das Muster. Kein Test sichert das. Der lokale Container wird auf der Seite
-        gebaut, auf der das Ziel lebt.</p>
+        <code class="literal">ref[Array[int]]</code> ist, wird behandelt wie ein
+        zurückgegebener: Er wird auf der Seite des Aufrufers gebaut. Regel 8
+        gibt der Routine diese Seite, und dafür muss sie den Container als
+        hier gebaut zählen. Ein <code class="literal">Array[int]()</code>, das an
+        einen Namen gebunden ist, enthält noch nichts, aber es soll gefüllt
+        werden, und was es beim Wachsen braucht, nimmt es von der Seite, auf
+        der sein Record liegt; deshalb gibt
+        <code class="methodname">Planner<wbr>.rr_<wbr>walk_stmt</code> dem Namen die Klasse 1
+        und nicht 4, die Klasse derselben Konstruktion, wenn sie leer
+        gespeichert wird
+        (<code class="filename">tests/<wbr>regress/<wbr>store_<wbr>local_<wbr>container_<wbr>by_<wbr>name<wbr>.scaly</code>).
+        Hinter den Regeln für die Seiten steht
+        <code class="methodname">Planner<wbr>.escape_<wbr>check_<wbr>value_<wbr>store</code>: Sind alle
+        Rümpfe geplant, so weist es eine Zuweisung in ein Feld eines
+        Parameters oder durch einen Parameter ab, wenn der Wert, ein Teil
+        davon oder der Inhalt einer Variante ein lokaler Name ist, dessen
+        Puffer noch auf diesem Frame liegt
+        (<code class="filename">tests/<wbr>regress/<wbr>xfail_<wbr>store_<wbr>local_<wbr>variant<wbr>.scaly</code>,
+        dagegen
+        <code class="filename">tests/<wbr>regress/<wbr>store_<wbr>variant_<wbr>on_<wbr>page_<wbr>ok<wbr>.scaly</code>).
+        Einige Wege sieht keines von beiden, und der Aufrufer liest
+        freigegebenen Speicher: ein Feld eines lokalen Records
+        (<code class="literal">out := h.v</code>), die Bindung eines
+        <code class="literal">when</code>, der Wert eines <code class="literal">if</code>,
+        ein Record, dessen Feld nach der Konstruktion zugewiesen wurde, eine
+        Konstruktion, die dem Parameter selbst zugewiesen wird
+        (<code class="literal">out := String(b)</code>), und ein Teil, der mit
+        <code class="literal">#</code> gebaut ist, wenn der Aufrufer nur seinen
+        eigenen Parameter weiterreicht. Dort wird der Wert mit <code class="literal">^name</code> auf der Seite des
+        Ziels gebaut.</p>
 </section>
 <section id="dev-memory-must-construct" class="section">
 <h3 class="title"><span class="label">8.3.14. </span>Ein Objekt, das seine Routine überlebt, wird auf seiner Seite konstruiert</h3>

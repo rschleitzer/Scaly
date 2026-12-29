@@ -278,11 +278,12 @@
 <li class="section"><a href="dev-runtime.html#dev-runtime-every-answer"><span class="label">7.12.6. </span>Jede Anfrage bekommt ihre Antwort: die Zwischenantwort, wenn sie darauf wartet, und eine Ablehnung auch, während sie noch sendet</a></li>
 <li class="section"><a href="dev-runtime.html#dev-runtime-escaped"><span class="label">7.12.7. </span>Jeder Wert, der in eine Seite geschrieben wird, wird für seine Stelle maskiert</a></li>
 <li class="section"><a href="dev-runtime.html#dev-runtime-route-rule"><span class="label">7.12.8. </span>Eine Route wird zuerst nach ihren festen Segmenten gefunden, dann nach der Reihenfolge, in der sie eingetragen wurde, und das Web-Verzeichnis steht vor allen</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-one-door"><span class="label">7.12.9. </span>Eine FHIR-Antwort geht durch send_resource hinaus, Status und Kopfzeilen sind vorher angegeben</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-dotnet"><span class="label">7.12.10. </span>Was ein Client oder eine Zeile geschrieben haben kann, wird mit text_dotnet und value_dotnet geschrieben</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-words"><span class="label">7.12.11. </span>Ein Fehler hat Status, Code und Wortlaut von upstream, und die Prüfungen stehen in der Reihenfolge von upstream</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-form-order"><span class="label">7.12.12. </span>Über die Form einer Antwort wird in der Reihenfolge von upstream entschieden: ein _format allein, sonst die Kopfzeile Accept nach Teilzeichenketten</a></li>
-<li class="section"><a href="dev-runtime.html#dev-runtime-files-reach"><span class="label">7.12.13. </span>Das Web-Verzeichnis liefert eine Datei mit bekannter Endung unterhalb davon aus und sonst nichts</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-origin-gate"><span class="label">7.12.9. </span>Eine Änderung wird nach ihrem Ursprung beurteilt, bevor irgendetwas anderes geschieht</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-one-door"><span class="label">7.12.10. </span>Eine FHIR-Antwort geht durch send_resource hinaus, Status und Kopfzeilen sind vorher angegeben</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-dotnet"><span class="label">7.12.11. </span>Was ein Client oder eine Zeile geschrieben haben kann, wird mit text_dotnet und value_dotnet geschrieben</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-words"><span class="label">7.12.12. </span>Ein Fehler hat Status, Code und Wortlaut von upstream, und die Prüfungen stehen in der Reihenfolge von upstream</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-form-order"><span class="label">7.12.13. </span>Über die Form einer Antwort wird in der Reihenfolge von upstream entschieden: ein _format allein, sonst die Kopfzeile Accept nach Teilzeichenketten</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-files-reach"><span class="label">7.12.14. </span>Das Web-Verzeichnis liefert eine Datei mit bekannter Endung unterhalb davon aus und sonst nichts</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-runtime.html#dev-runtime-tests"><span class="label">7.13. </span>Welche Tests es sichern</a></li>
@@ -329,7 +330,8 @@
 <li class="section"><a href="dev-interactions.html#dev-interactions-history-fhir"><span class="label">8.10.16. </span>Eine Adresse in einer Antwort entsteht aus der eigenen Route des Servers, nie aus einem fest hingeschriebenen Pfad</a></li>
 <li class="section"><a href="dev-interactions.html#dev-interactions-capability"><span class="label">8.10.17. </span>Was der Server zu können angibt, schreibt der Generator, in den Bytes des C#-Servers</a></li>
 <li class="section"><a href="dev-interactions.html#dev-interactions-admin-open"><span class="label">8.10.18. </span>Eine Route, die Daten zerstört, behält ihren Pfad, und die mit einem Geheimnis schweigt ohne es</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-seed-put"><span class="label">8.10.19. </span>Anfangsdaten gehen den Weg eines eingesandten Searchsets: geprüft und unter ihrer eigenen ID</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-post-alone"><span class="label">8.10.19. </span>Eine Adresse, die Daten ändert, antwortet nur auf POST</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-seed-put"><span class="label">8.10.20. </span>Anfangsdaten gehen den Weg eines eingesandten Searchsets: geprüft und unter ihrer eigenen ID</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-interactions.html#dev-interactions-tests"><span class="label">8.11. </span>Die Skripte, die es sichern</a></li>

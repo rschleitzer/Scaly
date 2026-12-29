@@ -540,7 +540,7 @@ b1|1|Hello, fire!</pre>
       for this book, one on SQLite and one on PostgreSQL, passed: a
       Patient went through four turns, the 223 rows of the search tables
       were equal, more than 460 searches, histories and Bundles were
-      answered the same by both servers, and so were 327 writing steps.
+      answered the same by both servers, and so were 353 writing steps.
       It was not run on SQL Server. <a class="xref" href="dev-testing.html">Chapter 3, “The Tests” in <cite>Developer's Guide</cite></a> describes the test,
       and <a class="xref" href="user-measuring.html">Chapter 9</a> the measuring as a
       whole. Where the Scaly server does something only because the C#
@@ -559,11 +559,10 @@ b1|1|Hello, fire!</pre>
 <aside class="warning" role="alert">
 <p class="title">Warning</p>
 <p class="para"><span id="user-databases-upkeep-indexterm-3" class="indexterm"></span>None
-        of these requests is protected, but for the reseed with its
-        secret. Whoever reaches the server's port
+        of these requests asks who sends it, and only the reseed asks for
+        something, its secret. Whoever reaches the server's port
         can drop its indexes, purge its deleted data or take a version
-        back, most of it with a plain GET that a browser or a crawler
-        sends as easily as a person. The server is meant to stand behind
+        back. The server is meant to stand behind
         something that decides who may ask
         (<a class="xref" href="install-configuring.html">Chapter 4, “Configuring the Server” in <cite>Installation</cite></a>); let that something keep
         <code class="uri"><span class="nb">/a</span>dmin</code> and <code class="uri"><span class="nb">/p</span>urgeschema</code> to those who look
@@ -584,28 +583,50 @@ b1|1|Hello, fire!</pre>
 <tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/f</span>ire<span class="nb">/{</span>type}<span class="nb">/{</span>id}<span class="nb">/$</span>undelete</code></td>
 <td class="entry">brings a deleted resource back</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/a</span>dmin/<wbr>undelete<span class="nb">/{</span>type}</code></td>
+<tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/a</span>dmin/<wbr>undelete<span class="nb">/{</span>type}</code></td>
 <td class="entry">brings every deleted resource of a type back</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">GET</code> or <code class="literal">POST <span class="nb">/p</span>urgeschema<span class="nb">/{</span>type}</code></td>
+<tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/p</span>urgeschema<span class="nb">/{</span>type}</code></td>
 <td class="entry">removes the deleted resources of a type for good</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/a</span>dmin/<wbr>indexes<span class="nb">/d</span>rop</code>,
-              <code class="literal">GET <span class="nb">/a</span>dmin/<wbr>indexes/<wbr>create</code></td>
+<tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/a</span>dmin/<wbr>indexes<span class="nb">/d</span>rop</code>,
+              <code class="literal">POST <span class="nb">/a</span>dmin/<wbr>indexes/<wbr>create</code></td>
 <td class="entry">drops the indexes for searching, makes them again</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/a</span>dmin/<wbr>dropsearch<span class="nb">/{</span>type}<span class="nb">/{</span>parameter}</code>,
-              <code class="literal">GET <span class="nb">/a</span>dmin/<wbr>createsearch<span class="nb">/{</span>type}<span class="nb">/{</span>parameter}</code></td>
+<tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/a</span>dmin/<wbr>dropsearch<span class="nb">/{</span>type}<span class="nb">/{</span>parameter}</code>,
+              <code class="literal">POST <span class="nb">/a</span>dmin/<wbr>createsearch<span class="nb">/{</span>type}<span class="nb">/{</span>parameter}</code></td>
 <td class="entry">drops a search table, makes it and fills it</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/a</span>dmin<span class="nb">/s</span>eed</code>,
-              <code class="literal">GET <span class="nb">/a</span>dmin<span class="nb">/{</span>secret}<span class="nb">/r</span>eseed<span class="nb">/{</span>type}</code></td>
+<tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/a</span>dmin<span class="nb">/s</span>eed</code>,
+              <code class="literal">POST <span class="nb">/a</span>dmin<span class="nb">/{</span>secret}<span class="nb">/r</span>eseed<span class="nb">/{</span>type}</code></td>
 <td class="entry">loads the seed data: <a class="xref" href="user-loading.html">Chapter 7</a></td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
+<p class="para"><span id="user-databases-upkeep-indexterm-4" class="indexterm"></span>Every
+      one of them changes data, and answers to POST alone. A link that is
+      followed, a page a browser fetches ahead or a crawler sends a GET,
+      and a GET does nothing here. It is answered, like every other
+      method, with 405, the field <code class="literal">Allow: POST</code> and an
+      OperationOutcome:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s -i http://localhost:<span class="n">5080</span>/purgeschema/Patient</code></pre>
+<pre class="screen">
+HTTP/1.1 405 Method Not Allowed
+Date: &#60;time&#62;
+Allow: POST
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 157
+
+{"resourceType":"OperationOutcome","issue":[{"severity":"error","code":"not-supported","diagnostics":"This address changes data: it answers to POST alone"}]}</pre>
+<p class="para">(For the two requests on a resource, under <code class="uri"><span class="nb">/f</span>ire</code>,
+      that answer has no body.) No body is asked for with the POST. A POST
+      that a page of another website lets a browser send is refused with
+      403
+      (<a class="xref" href="install-configuring.html#install-configuring-origins">Section 4.9, “Requests from the Pages of Other Websites” in <cite>Installation</cite></a>).</p>
 <p class="para">The examples of this section begin with three Patients,
       <code class="literal">p1</code> in its second version; the lines show the
       rows of the resource table (<code class="literal">current</code>) and of the
@@ -688,7 +709,7 @@ history|p3|1|DELETE</pre>
         deleted</samp>.</p>
 <p class="para">For all deleted resources of a type at once:</p>
 <pre class="programlisting">
-<code class="language-sh">curl -s http://localhost:<span class="n">5080</span>/admin/undelete/Patient</code></pre>
+<code class="language-sh">curl -s -X POST http://localhost:<span class="n">5080</span>/admin/undelete/Patient</code></pre>
 <pre class="screen">
 {"resourceType":"OperationOutcome","issue":[{"severity":"information","code":"informational","diagnostics":"1 Patient resource(s) restored"}]}
 current|p1|1|
@@ -712,7 +733,7 @@ current|p3|2|</pre>
         and on PostgreSQL the bytes of such a Binary. With
         <code class="literal">p3</code> deleted again:</p>
 <pre class="programlisting">
-<code class="language-sh">curl -s http://localhost:<span class="n">5080</span>/purgeschema/Patient</code></pre>
+<code class="language-sh">curl -s -X POST http://localhost:<span class="n">5080</span>/purgeschema/Patient</code></pre>
 <pre class="screen">
 {"resourceType":"OperationOutcome","issue":[{"severity":"information","code":"informational","diagnostics":"Purge completed for Patient: 1 resource(s) removed"}]}
 current|p1|1|
@@ -730,7 +751,7 @@ current|p2|2|</pre>
         with 400. On a database where everything was deleted after noon
         of that day:</p>
 <pre class="programlisting">
-<code class="language-sh">curl -s <span class="s">'http://localhost:5080/purgeschema/Patient?before=2026-12-29T12:00:00Z'</span></code></pre>
+<code class="language-sh">curl -s -X POST <span class="s">'http://localhost:5080/purgeschema/Patient?before=2026-12-29T12:00:00Z'</span></code></pre>
 <pre class="screen">
 {"resourceType":"OperationOutcome","issue":[{"severity":"information","code":"informational","diagnostics":"Purge completed for Patient: 0 resource(s) deleted before 2026-12-29T12:00:00.0000000Z removed"}]}</pre>
 <p class="para">A type the server does not store is answered with 404 and no
@@ -747,9 +768,9 @@ current|p2|2|</pre>
         statement of its own, in the SQLite file:</p>
 <pre class="programlisting">
 <code class="language-sh">sqlite3 fire.db <span class="s">"SELECT count(*) FROM sqlite_master WHERE type = 'index' AND sql IS NOT NULL"</span>
-curl -s http://localhost:<span class="n">5080</span>/admin/indexes/drop
+curl -s -X POST http://localhost:<span class="n">5080</span>/admin/indexes/drop
 sqlite3 fire.db <span class="s">"SELECT count(*) FROM sqlite_master WHERE type = 'index' AND sql IS NOT NULL"</span>
-curl -s http://localhost:<span class="n">5080</span>/admin/indexes/create
+curl -s -X POST http://localhost:<span class="n">5080</span>/admin/indexes/create
 sqlite3 fire.db <span class="s">"SELECT count(*) FROM sqlite_master WHERE type = 'index' AND sql IS NOT NULL"</span></code></pre>
 <pre class="screen">
 2552
@@ -777,8 +798,8 @@ sqlite3 fire.db <span class="s">"SELECT count(*) FROM sqlite_master WHERE type =
         is a table that is missing or whose rows are in doubt: drop it,
         make it anew.</p>
 <pre class="programlisting">
-<code class="language-sh">curl -s http://localhost:<span class="n">5080</span>/admin/dropsearch/Patient/family
-curl -s http://localhost:<span class="n">5080</span>/admin/createsearch/Patient/family
+<code class="language-sh">curl -s -X POST http://localhost:<span class="n">5080</span>/admin/dropsearch/Patient/family
+curl -s -X POST http://localhost:<span class="n">5080</span>/admin/createsearch/Patient/family
 sqlite3 fire.db <span class="s">"SELECT * FROM Patient_search_family"</span></code></pre>
 <pre class="screen">
 {"resourceType":"OperationOutcome","issue":[{"severity":"information","code":"informational","diagnostics":"Search table \u0027family\u0027 dropped for Patient"}]}

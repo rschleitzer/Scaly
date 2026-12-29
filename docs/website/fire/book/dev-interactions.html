@@ -71,7 +71,8 @@
 <li class="section"><a href="dev-interactions.html#dev-interactions-history-fhir"><span class="label">8.10.16. </span>An address in an answer is made of the server's own route, never of a path written down</a></li>
 <li class="section"><a href="dev-interactions.html#dev-interactions-capability"><span class="label">8.10.17. </span>What the server says it can do is written by the generator, in the C# server's bytes</a></li>
 <li class="section"><a href="dev-interactions.html#dev-interactions-admin-open"><span class="label">8.10.18. </span>A route that destroys data keeps its path, and the one with a secret is silent without it</a></li>
-<li class="section"><a href="dev-interactions.html#dev-interactions-seed-put"><span class="label">8.10.19. </span>Seed data goes the way of a posted searchset: checked, and under its own id</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-post-alone"><span class="label">8.10.19. </span>An address that changes data answers to POST alone</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-seed-put"><span class="label">8.10.20. </span>Seed data goes the way of a posted searchset: checked, and under its own id</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-interactions.html#dev-interactions-tests"><span class="label">8.11. </span>The Scripts That Hold It</a></li>
@@ -950,7 +951,11 @@ hello</pre>
       OperationOutcome of the severity <code class="literal">information</code>
       (<code class="function">send_information</code>) that says in a sentence what
       was done; <a class="xref" href="user-databases.html">Chapter 6, “The Database: What It Holds and How It Is Looked After” in <cite>User's Guide</cite></a> says when to use
-      which.</p>
+      which. Every one is set by <code class="function">change_<wbr>route</code> of
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Server<wbr>.scaly</code>: the
+      handler on <code class="literal">POST</code>, and
+      <code class="function">post_only</code>, the refusal, on every other method
+      (<a class="xref" href="dev-interactions.html#dev-interactions-post-alone">Section 8.10.19</a>).</p>
 <div class="informaltable">
 <div class="table-box"><table class="frame-all">
 <colgroup><col style="width: 37%"><col style="width: 21%"><col style="width: 42%"></colgroup>
@@ -961,7 +966,7 @@ hello</pre>
 </tr>
 </thead>
 <tbody class="tbody">
-<tr class="row"><td class="entry"><code class="literal">GET</code>, <code class="literal">POST <span class="nb">/p</span>urgeschema/</code><var class="replaceable">type</var></td>
+<tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/p</span>urgeschema/</code><var class="replaceable">type</var></td>
 <td class="entry"><code class="function">purge</code></td>
 <td class="entry">removes for good what is left of every deleted resource
               of the type, its history
@@ -972,20 +977,20 @@ hello</pre>
               zone is universal time. An instant the database cannot read
               is status 400</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/a</span>dmin/<wbr>undelete/</code><var class="replaceable">type</var></td>
+<tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/a</span>dmin/<wbr>undelete/</code><var class="replaceable">type</var></td>
 <td class="entry"><code class="function">undelete_all</code></td>
 <td class="entry">brings back every deleted resource of the type, each as
               <code class="function">undelete</code> of the handlers does it for
               one, and says how many</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/a</span>dmin/<wbr>indexes/<wbr>create</code>,
+<tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/a</span>dmin/<wbr>indexes/<wbr>create</code>,
               <code class="literal"><span class="nb">/a</span>dmin/<wbr>indexes<span class="nb">/d</span>rop</code></td>
 <td class="entry"><code class="function">indexes_<wbr>create</code>,
               <code class="function">indexes_drop</code></td>
 <td class="entry">makes or drops the search indexes
               (<code class="function">database_<wbr>indexes</code>)</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/a</span>dmin/<wbr>createsearch/</code><var class="replaceable">type</var><code class="literal">/</code><var class="replaceable">parameter</var>,
+<tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/a</span>dmin/<wbr>createsearch/</code><var class="replaceable">type</var><code class="literal">/</code><var class="replaceable">parameter</var>,
               <code class="literal"><span class="nb">/a</span>dmin/<wbr>dropsearch/</code>...</td>
 <td class="entry"><code class="function">create_<wbr>search</code>,
               <code class="function">drop_search</code></td>
@@ -997,7 +1002,7 @@ hello</pre>
               when its table is to be dropped; 409 when a table is to be
               made that is there and has rows</td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/a</span>dmin<span class="nb">/s</span>eed</code></td>
+<tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/a</span>dmin<span class="nb">/s</span>eed</code></td>
 <td class="entry"><code class="function">seed</code></td>
 <td class="entry">puts the seed data in again
               (<a class="xref" href="dev-interactions.html#dev-interactions-seed">Section 8.9</a>); the answer is
@@ -1005,7 +1010,7 @@ hello</pre>
               loaded, or <code class="literal">No seed data loaded: there is no seed
               directory</code></td>
 </tr>
-<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/a</span>dmin/</code><var class="replaceable">secret</var><code class="literal"><span class="nb">/r</span>eseed/</code><var class="replaceable">type</var></td>
+<tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/a</span>dmin/</code><var class="replaceable">secret</var><code class="literal"><span class="nb">/r</span>eseed/</code><var class="replaceable">type</var></td>
 <td class="entry"><code class="function">reseed</code></td>
 <td class="entry">empties the type (<code class="function">resource_<wbr>truncate</code>)
               and puts its seed data in; the answer counts created,
@@ -1519,8 +1524,49 @@ hello</pre>
         <code class="filename">tools/<wbr>turns/<wbr>last.txt</code> with a wrong secret, a
         wrong type and four types reseeded.</p>
 </section>
+<section id="dev-interactions-post-alone" class="section">
+<h3 class="title"><span class="label">8.10.19. </span>An address that changes data answers to POST alone</h3>
+<p class="para"><span id="dev-interactions-post-alone-indexterm-1" class="indexterm"></span><span id="dev-interactions-post-alone-indexterm-2" class="indexterm"></span><span id="dev-interactions-post-alone-indexterm-3" class="indexterm"></span>A
+        GET is sent by whatever only wants to look: a link somebody
+        follows, a browser that fetches ahead, a preview, a crawler, a
+        picture in a page. It must do nothing. Under
+        <code class="literal"><span class="nb">/f</span>ire</code> the methods of FHIR see to that; a route
+        beside FHIR has to be set so. It is set with
+        <code class="function">change_<wbr>route</code> and never with
+        <code class="literal">app.get</code>: the handler on
+        <code class="literal">POST</code>, <code class="function">post_only</code> on
+        whatever else comes, <code class="literal">HEAD</code> included, and in this
+        order, since of two equal patterns whose method fits the router
+        takes the first.</p>
+<p class="para"><code class="function">post_only</code> answers status 405 with
+        <code class="literal">Allow: POST</code> and an OperationOutcome of the code
+        <code class="literal">not<span class="nb">-s</span>upported</code>, <code class="literal">This address changes
+        data: it answers to POST alone</code>. Where the C# server has
+        a route for each type it stores -- the purge, the two routes of a
+        search table -- a type it does not store is no route, and
+        <code class="function">post_only</code> answers 404 without a body as the
+        handler does. For the two routes that take any word as a type,
+        <code class="function">undelete_all</code> and
+        <code class="function">reseed</code>, it is 405 whatever the type is, and
+        whatever the secret: the answer says that such an address is in
+        the code, not whether a secret is set. A new route with a type
+        asks which of the two it is.</p>
+<p class="para">A route on GET that changed data would be carried out for a
+        page of any website, since the gate that asks for the origin of a
+        change lets a GET pass
+        (<a class="xref" href="dev-runtime.html#dev-runtime-origin-gate">Section 7.12.9</a>). The C# generator
+        writes the same pair of routes with
+        <code class="function">MapPostAlone</code> of
+        <code class="filename">upstream/<wbr>codegen/<wbr>result.scm</code>. Held by
+        <code class="filename">tools/<wbr>checks/<wbr>admin.sh</code>, which sends every
+        other method to each of these addresses and asks afterwards that
+        nothing was changed, and, for both servers, by the lines of
+        <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code> with a
+        <code class="literal">GET</code>, a <code class="literal">PUT</code> and a
+        <code class="literal">DELETE</code> of them.</p>
+</section>
 <section id="dev-interactions-seed-put" class="section">
-<h3 class="title"><span class="label">8.10.19. </span>Seed data goes the way of a posted searchset: checked, and under its own id</h3>
+<h3 class="title"><span class="label">8.10.20. </span>Seed data goes the way of a posted searchset: checked, and under its own id</h3>
 <p class="para"><span id="dev-interactions-seed-put-indexterm-1" class="indexterm"></span><code class="function">seed_load</code>
         has no way of its own into the database. It calls
         <code class="function">searchset_<wbr>entry</code>, so a seed resource is
@@ -1538,7 +1584,7 @@ hello</pre>
         directory with one file of each kind and resources that must be
         refused: the lines of
         <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code> that ask for
-        <code class="literal">seed-</code> ids, <code class="literal">GET ..<span class="nb">/a</span>dmin<span class="nb">/s</span>eed</code>
+        <code class="literal">seed-</code> ids, <code class="literal">POST ..<span class="nb">/a</span>dmin<span class="nb">/s</span>eed</code>
         in <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code>, and
         <code class="filename">tools/<wbr>turns/<wbr>last.txt</code>.</p>
 </section>
@@ -1570,7 +1616,7 @@ hello</pre>
             <code class="literal">SearchParameter</code>, <code class="literal">healthz</code>
             and <code class="literal">readyz</code>, and the seed data as the start
             loaded it. <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code>: the
-            patches, the upkeep routes, <code class="literal">GET ..<span class="nb">/a</span>dmin<span class="nb">/s</span>eed</code>,
+            patches, the upkeep routes, <code class="literal">POST ..<span class="nb">/a</span>dmin<span class="nb">/s</span>eed</code>,
             and a Binary patched, deleted, brought back and rolled back.
             <code class="filename">tools/<wbr>turns/<wbr>last.txt</code>:
             <code class="function">reseed</code>. And the script's own function
@@ -1592,7 +1638,8 @@ hello</pre>
             conditional create and the search in an entry of a Bundle.
             <code class="filename">tools/<wbr>checks/<wbr>writes.sh</code>: the version taken
             in, the <code class="literal">PUT</code> of an entry, the rollback.
-            <code class="filename">tools/<wbr>checks/<wbr>binary.sh</code>: the raw answer of
+            <code class="filename">tools/<wbr>checks/<wbr>admin.sh</code>: the methods of the
+            maintenance routes. <code class="filename">tools/<wbr>checks/<wbr>binary.sh</code>: the raw answer of
             a Binary. <code class="filename">tools/<wbr>checks/<wbr>small.sh</code>: the
             type a patch leaves, a deleted resource read in a Bundle, the
             numbers and links of the histories, what the maintenance

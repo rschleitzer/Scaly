@@ -32,17 +32,19 @@
 <p class="toc-title">On this page</p>
 <ol>
 <li class="section"><a href="install-updating.html#install-updating-newer"><span class="label">6.1. </span>Newer Sources</a></li>
-<li class="section"><a href="install-updating.html#install-updating-version"><span class="label">6.2. </span>The Version of a Database</a></li>
-<li class="section"><a href="install-updating.html#install-updating-steps"><span class="label">6.3. </span>Upgrade Steps</a></li>
-<li class="section"><a href="install-updating.html#install-updating-csharp"><span class="label">6.4. </span>In the Place of the C# Server, and Back</a></li>
-<li class="section"><a href="install-updating.html#install-updating-model"><span class="label">6.5. </span>A Newer Model</a></li>
-<li class="section"><a href="install-updating.html#install-updating-removing"><span class="label">6.6. </span>Taking fire Away</a></li>
+<li class="section"><a href="install-updating.html#install-updating-callers"><span class="label">6.2. </span>Scripts, Jobs and Pages That Change Data</a></li>
+<li class="section"><a href="install-updating.html#install-updating-version"><span class="label">6.3. </span>The Version of a Database</a></li>
+<li class="section"><a href="install-updating.html#install-updating-steps"><span class="label">6.4. </span>Upgrade Steps</a></li>
+<li class="section"><a href="install-updating.html#install-updating-csharp"><span class="label">6.5. </span>In the Place of the C# Server, and Back</a></li>
+<li class="section"><a href="install-updating.html#install-updating-model"><span class="label">6.6. </span>A Newer Model</a></li>
+<li class="section"><a href="install-updating.html#install-updating-removing"><span class="label">6.7. </span>Taking fire Away</a></li>
 </ol>
 </nav>
 <p class="para">An installation of fire is a tree of sources, a program built
     from it, and a database. This chapter is about what changes them
     after the first start: newer sources, and what a newer server does
-    with a database an older one wrote; the Scaly server on the
+    with a database an older one wrote; what a script or a page that
+    calls the server may have to change; the Scaly server on the
     database of the C# server and the way back; a newer model; and
     what is to be removed when fire is to go.</p>
 <section id="install-updating-newer" class="section">
@@ -74,8 +76,36 @@ scaly build server/fire.scaly -o server/build/fire</code></pre>
       is the one moment a server changes a schema of its own
       accord.</p>
 </section>
+<section id="install-updating-callers" class="section">
+<h2 class="title"><span class="label">6.2. </span>Scripts, Jobs and Pages That Change Data</h2>
+<p class="para"><span id="install-updating-callers-indexterm-1" class="indexterm"></span><span id="install-updating-callers-indexterm-2" class="indexterm"></span>Two
+      things that call a server may work with an older fire and not with
+      this one.</p>
+<p class="para">A script or a timed job that asks an address under
+      <code class="uri"><span class="nb">/a</span>dmin</code> or <code class="uri"><span class="nb">/p</span>urgeschema</code> with GET. An older
+      server carried that out; this one answers 405 and does
+      <em class="emphasis">nothing</em>: nothing is purged, no index is made, no
+      seed data is loaded. Send a POST, without a body:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -f -X POST http://localhost:<span class="n">5080</span>/purgeschema/Patient</code></pre>
+<p class="para"><b class="command">curl</b> by itself prints the refusal and ends
+      with status 0, so a job goes on as if all were well. With the option
+      <code class="option"><span class="nb">-f</span></code> it ends with status 22 and says
+      <code class="literal">The requested URL returned error: 405</code>. An older
+      server takes the POST for the purge alone and answers 405 to the
+      others; so update the server first, and its scripts with it.</p>
+<p class="para">A page of another origin that writes: an application in a browser
+      whose address is another than the server's, in host or in port. Its
+      changes are answered 403 until the setting <code class="envar">Origins</code>
+      names its origin (<a class="xref" href="install-configuring.html#install-configuring-origins">Section 4.9</a>).
+      That concerns the C# server above all, whose file of settings says
+      <code class="literal">"Origins": ["*"]</code>: every page may still read, and
+      one that writes is named beside the <code class="literal">*</code>, as
+      <code class="envar">Origins__1</code> in the environment. A program that is no
+      browser needs no change.</p>
+</section>
 <section id="install-updating-version" class="section">
-<h2 class="title"><span class="label">6.2. </span>The Version of a Database</h2>
+<h2 class="title"><span class="label">6.3. </span>The Version of a Database</h2>
 <p class="para"><span id="install-updating-version-indexterm-1" class="indexterm"></span><span id="install-updating-version-indexterm-2" class="indexterm"></span>The
       model has a version: the attribute <code class="tag">version</code> of the element
       <code class="tag">fhir</code> at the head of
@@ -120,7 +150,7 @@ status 3</pre>
 </div>
 </section>
 <section id="install-updating-steps" class="section">
-<h2 class="title"><span class="label">6.3. </span>Upgrade Steps</h2>
+<h2 class="title"><span class="label">6.4. </span>Upgrade Steps</h2>
 <p class="para"><span id="install-updating-steps-indexterm-1" class="indexterm"></span><span id="install-updating-steps-indexterm-2" class="indexterm"></span>An
       upgrade step is an element <code class="tag">upgrade</code> of the model that
       names the version it leads to and what is to happen on the way:
@@ -200,7 +230,7 @@ The upgrade to 5.0.1 failed.</pre>
       made before.</p>
 </section>
 <section id="install-updating-csharp" class="section">
-<h2 class="title"><span class="label">6.4. </span>In the Place of the C# Server, and Back</h2>
+<h2 class="title"><span class="label">6.5. </span>In the Place of the C# Server, and Back</h2>
 <p class="para"><span id="install-updating-csharp-indexterm-1" class="indexterm"></span><span id="install-updating-csharp-indexterm-2" class="indexterm"></span>The
       README calls the Scaly server a drop-in replacement of the C#
       server: it answers the same requests with the same bytes and
@@ -267,15 +297,23 @@ The upgrade to 5.0.1 failed.</pre>
           <code class="literal">https</code>. The Scaly server does not read it,
           and its addresses begin with <code class="literal">http</code> (<a class="xref" href="install-configuring.html#install-configuring-front">Section 4.8</a>).</p>
 </li>
+<li class="listitem"><p class="para"><span id="install-updating-csharp-indexterm-7" class="indexterm"></span>The
+          setting <code class="envar">Origins</code> says two things to the C# server:
+          the pages of which origins may read its answers in a browser
+          (<code class="literal">*</code>, the default, is all of them), and which may
+          change data. The Scaly server takes only the second from it: it
+          lets no page of another origin read
+          (<a class="xref" href="install-configuring.html#install-configuring-origins">Section 4.9</a>).</p>
+</li>
 <li class="listitem"><p class="para">Upgrade steps that apply a Bundle or run a data
-          migration are the C# server's alone (<a class="xref" href="install-updating.html#install-updating-steps">Section 6.3</a>).</p>
+          migration are the C# server's alone (<a class="xref" href="install-updating.html#install-updating-steps">Section 6.4</a>).</p>
 </li>
 </ul>
 </div>
 <p class="para">How the C# server is generated and built is <a class="xref" href="dev-upstream.html">Chapter 5, “Upstream: the C# Side” in <cite>Developer's Guide</cite></a>.</p>
 </section>
 <section id="install-updating-model" class="section">
-<h2 class="title"><span class="label">6.5. </span>A Newer Model</h2>
+<h2 class="title"><span class="label">6.6. </span>A Newer Model</h2>
 <p class="para"><span id="install-updating-model-indexterm-1" class="indexterm"></span><span id="install-updating-model-indexterm-2" class="indexterm"></span>The
       model the server is generated from lies in the tree,
       <code class="filename">model/<wbr>fhir.xml</code>, and a build needs nothing
@@ -291,7 +329,7 @@ The upgrade to 5.0.1 failed.</pre>
       starting the new server on it.</p>
 </section>
 <section id="install-updating-removing" class="section">
-<h2 class="title"><span class="label">6.6. </span>Taking fire Away</h2>
+<h2 class="title"><span class="label">6.7. </span>Taking fire Away</h2>
 <p class="para"><span id="install-updating-removing-indexterm-1" class="indexterm"></span>The
       server installs nothing: no service, no file outside the places
       it was told. Taking it away is ending it and removing these:</p>

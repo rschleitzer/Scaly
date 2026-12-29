@@ -670,7 +670,7 @@ all                                259 / 259    259 / 259</pre>
 <code class="language-sh">PUT Patient?identifier=urn:steps|zz{S}-cu steps/patient-cu.json
 GET Patient?identifier=urn:steps|zz{S}-cu
 PUT Patient/zz{S}-prov steps/patient-prov2.json | X-Provenance: {}
-!GET ../purgeschema/Practitioner</code></pre>
+!POST ../purgeschema/Practitioner</code></pre>
 <p class="para"><span id="dev-testing-turns-files-indexterm-4" class="indexterm"></span>Each
         server carries the steps out in a turn of its own, on the
         database the other one has written to already, so each works
@@ -939,6 +939,12 @@ client: csharp ended in order on SIGTERM</pre>
 <tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>small.sh</code></td>
 <td class="entry">a request that is at fault is refused by name, with 400 and not with 500 or 503; the links of a Bundle lead where they say; a value of a search stands for itself; a write that asks for another version, or that would change a resource's type, is not carried out</td>
 </tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>admin.sh</code></td>
+<td class="entry">an address beside FHIR that changes data does it on POST; every other method is refused with 405, and nothing is changed</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>origin.sh</code></td>
+<td class="entry">a change that a page of another origin asks for is refused, each way to change data; what passes, and the setting <code class="envar">Origins</code></td>
+</tr>
 <tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>limits.sh</code></td>
 <td class="entry">no request ends the process: searches with up to 2500 alternatives, a chain over 1200 resources; and a conditional interaction by a chain or a reverse chain that more than ten thousand resources meet is refused</td>
 </tr>
@@ -963,11 +969,12 @@ client: csharp ended in order on SIGTERM</pre>
       <code class="filename">tools/<wbr>checks/<wbr>run.sh</code> runs the checks named, or
       without a name all of them:</p>
 <pre class="screen">
-<kbd class="userinput">FIRE_CHECK_PORT=5972 tools/checks/run.sh alive conditional writes</kbd>
+<kbd class="userinput">FIRE_CHECK_PORT=5972 tools/checks/run.sh alive admin origin writes</kbd>
 alive: passed -- 4 checks
-conditional: passed -- 120 checks
+admin: passed -- 217 checks
+origin: passed -- 112 checks
 writes: passed -- 43 checks
-checks: passed -- 3 scripts</pre>
+checks: passed -- 4 scripts</pre>
 <p class="para">A check that fails says a line for each thing that was not so
       and goes on, and the run ends with status 1. This is what
       <code class="filename">tools/<wbr>checks/<wbr>writes.sh</code> says of a server that

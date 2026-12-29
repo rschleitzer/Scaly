@@ -39,6 +39,7 @@
 <li class="section"><a href="install-configuring.html#install-configuring-connections"><span class="label">4.6. </span>Verbindungen zu PostgreSQL</a></li>
 <li class="section"><a href="install-configuring.html#install-configuring-status"><span class="label">4.7. </span>Womit ein Start endet</a></li>
 <li class="section"><a href="install-configuring.html#install-configuring-front"><span class="label">4.8. </span>Was der Server dem überlässt, was vor ihm steht</a></li>
+<li class="section"><a href="install-configuring.html#install-configuring-origins"><span class="label">4.9. </span>Anfragen von den Seiten anderer Websites</a></li>
 </ol>
 </nav>
 <p class="para">Alles, was der Server wissen muss, erfährt er aus seiner
@@ -46,7 +47,8 @@
     Einstellungen. Dieses Kapitel nennt jede Variable, die er liest,
     welche Werte sie haben kann, was ohne sie gilt und was der Server
     tut, wenn ihr Wert falsch ist. Am Ende steht, was der Server nicht
-    tut und wofür deshalb etwas vor ihm stehen muss. Wie eine Datenbank
+    tut und wofür deshalb etwas vor ihm stehen muss, und was eine Seite
+    einer anderen Website von ihm verlangen kann. Wie eine Datenbank
     angegeben wird, ist ein eigenes Kapitel, <a class="xref" href="install-databases.html">Kapitel 5</a>; den ersten Start mit den Einstellungen
     eines Beispiels zeigt <a class="xref" href="install-starting.html">Kapitel 3</a>.</p>
 <section id="install-configuring-settings" class="section">
@@ -108,6 +110,13 @@
               Anfangsdaten entstehen</td>
 <td class="entry">nichts</td>
 </tr>
+<tr class="row"><td class="entry"><code class="envar">Origins__0</code>, <code class="envar">Origins__1</code>
+              …</td>
+<td class="entry">die Ursprünge außer dem des Servers selbst, deren
+              Seiten Daten ändern dürfen
+              (<a class="xref" href="install-configuring.html#install-configuring-origins">Abschnitt 4.9</a>)</td>
+<td class="entry">kein anderer</td>
+</tr>
 <tr class="row"><td class="entry"><code class="envar scaly">DATABASE_<wbr>MAX_CONN</code></td>
 <td class="entry">PostgreSQL: wie viele Verbindungen der Server öffnen
               darf</td>
@@ -117,9 +126,11 @@
 </table>
 </div>
 </div>
-<p class="para">Die ersten sieben liest das Laufzeitsystem (die beiden
-      Prozeduren, die jede andere Datei danach fragt, stehen in
-      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Config<wbr>.scaly</code>). Die
+<p class="para">Alle bis auf die letzte liest das Laufzeitsystem (die beiden
+      Prozeduren, die die anderen Dateien danach fragen, stehen in
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Config<wbr>.scaly</code>, und die
+      Liste <code class="envar">Origins</code> liest
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Origin<wbr>.scaly</code>). Die
       letzte liest das PostgreSQL-Paket der Scaly-Toolchain, mit der der
       Server gebaut ist. Nach einer anderen Variablen fragt das
       Laufzeitsystem nicht; eine weitere, die zur Toolchain gehört und
@@ -259,7 +270,8 @@ Cannot listen on port 5821</pre>
       und das Teil einer Adresse wird:
       <code class="uri"><span class="nb">/a</span>dmin/<wbr><var class="replaceable">Geheimnis</var>/<wbr>reseed/<var class="replaceable">Typ</var></code>
       entfernt alles, was es von einem Ressourcentyp gibt, und lädt seine
-      Anfangsdaten neu. Ohne die Variable antwortet diese Adresse mit
+      Anfangsdaten neu, wenn sie mit POST gefragt wird. Ohne die
+      Variable antwortet diese Adresse mit
       404, und ebenso jedem, der mit einem anderen Wort fragt.</p>
 <p class="para"><code class="envar">externalUrl</code> gilt als Anfang der Adressen in den
       Antworten, die der Server für jede Ressource aus den Anfangsdaten
@@ -378,7 +390,9 @@ status 4
       und fragt niemanden, wer er ist. Keine Einstellung ändert etwas an
       einem dieser drei Punkte. So, wie er gestartet wird, ist er vom
       eigenen Rechner aus zu erreichen und von nirgends sonst, und wer
-      ihn erreichen kann, kann alles tun.</p>
+      ihn erreichen kann, kann alles tun. Nur eine Seite einer anderen
+      Website kann nicht über den Browser eines anderen Daten ändern
+      (<a class="xref" href="install-configuring.html#install-configuring-origins">Abschnitt 4.9</a>).</p>
 <p class="para"><span id="install-configuring-front-indexterm-4" class="indexterm"></span>Dazu
       gehören auch die Routen, die kein Teil der FHIR-Schnittstelle
       sind: die unter <code class="uri"><span class="nb">/a</span>dmin/</code> und <code class="uri"><span class="nb">/p</span>urgeschema/</code>.
@@ -405,7 +419,10 @@ status 4
           der Kopfzeile <code class="literal">Host</code> der Anfrage steht, und
           dann <code class="literal"><span class="nb">/f</span>ire</code>. Ein Proxy muss den Hostnamen
           weitergeben, den der Client angefragt hat; sonst führen die
-          Links zu dem Namen, unter dem der Proxy gefragt hat. In den
+          Links zu dem Namen, unter dem der Proxy gefragt hat, und
+          Änderungen, die die eigenen Seiten des Servers verlangen,
+          können abgelehnt werden
+          (<a class="xref" href="install-configuring.html#install-configuring-origins">Abschnitt 4.9</a>). In den
           Adressen steht <code class="literal">http</code> auch dann, wenn der
           Client über <code class="literal">https</code> gekommen ist; eine
           Kopfzeile <code class="literal">X<span class="nb">-F</span>orwarded-<wbr>Proto</code> oder
@@ -427,6 +444,107 @@ status 4
 <p class="para">Für dieses Buch wurde kein Proxy eingerichtet; was hier über
       einen Proxy steht, folgt daraus, wie sich der Server verhielt, als
       er direkt gefragt wurde, mit den Kopfzeilen, die ein Proxy senden
+      würde.</p>
+</section>
+<section id="install-configuring-origins" class="section">
+<h2 class="title"><span class="label">4.9. </span>Anfragen von den Seiten anderer Websites</h2>
+<p class="para"><span id="install-configuring-origins-indexterm-1" class="indexterm"></span><span id="install-configuring-origins-indexterm-2" class="indexterm"></span><span id="install-configuring-origins-indexterm-3" class="indexterm"></span>Ein
+      Browser sendet eine Anfrage dorthin, wohin eine Seite ihn schickt,
+      und er erreicht, was sein Rechner erreicht: Eine Seite irgendeiner
+      Website, die neben Ihrer Arbeit offen ist, könnte ihn in einen
+      Server schreiben lassen, der nur für diesen Rechner lauscht oder den
+      ein Proxy für Ihr Netz öffnet. Der Server fragt niemanden, wer er
+      ist; aber ein Browser sagt bei einer solchen Anfrage, von welchem
+      Ursprung – Schema, Host und Port einer Adresse – die Seite ist, in
+      den Kopfzeilen <code class="literal">Origin</code> und
+      <code class="literal">Sec<span class="nb">-F</span>etch<span class="nb">-S</span>ite</code>, und eine Seite kann nicht ändern,
+      was er sagt. Eine Änderung, die eine Seite eines anderen Ursprungs
+      verlangt, wird deshalb mit 403 abgelehnt, bevor irgendetwas von der
+      Anfrage ausgeführt ist (die Einstellung <code class="envar">Origins</code> nennt
+      die Ursprünge, deren Seiten Daten ändern dürfen):</p>
+<pre class="screen">
+HTTP/1.1 403 Forbidden
+Date: &#60;time&#62;
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 227
+
+{"resourceType":"OperationOutcome","issue":[{"severity":"error","code":"forbidden","diagnostics":"A change asked for by a page of another origin is refused. The setting Origins names the origins whose pages may change data."}]}</pre>
+<p class="para">Nicht abgelehnt wird:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">eine Anfrage eines Programms, das kein Browser ist: Es sendet
+          keine der beiden Kopfzeilen;</p>
+</li>
+<li class="listitem"><p class="para">eine Anfrage, die nur liest, und eine Suche, die als Formular
+          an <code class="literal">_search</code> gesendet wird. In einem Browser
+          bekommt eine Seite eines anderen Ursprungs die Antwort nicht zu
+          sehen, denn keine Antwort dieses Servers hat eine
+          <code class="literal">Access-<wbr>Control</code>-Kopfzeile;</p>
+</li>
+<li class="listitem"><p class="para">eine Anfrage der eigenen Seiten des Servers: Host und Port in
+          <code class="literal">Origin</code> sind die der Kopfzeile
+          <code class="literal">Host</code>, oder der Browser sagt
+          <code class="literal">Sec<span class="nb">-F</span>etch<span class="nb">-S</span>ite: same<span class="nb">-o</span>rigin</code>.</p>
+</li>
+</ul>
+</div>
+<p class="para"><code class="envar">Origins</code> nennt die anderen Ursprünge, deren Seiten
+      Daten ändern dürfen, einen je Variable, von 0 an ohne Lücke gezählt:
+      Die erste Nummer, die nicht gesetzt ist, beendet die Liste. Ein
+      Eintrag lautet <code class="literal">https:<span class="nb">//</span><wbr>app<wbr>.example.org</code> oder
+      <code class="literal">http:<span class="nb">//l</span>ocalhost:4200</code>, wie ein Browser es sagt:
+      ohne Schrägstrich und ohne Pfad dahinter, und ohne den Port, den das
+      Schema von sich aus hat, denn den lässt ein Browser weg, und
+      <code class="literal">https:<span class="nb">//</span><wbr>app<wbr>.example<wbr>.org:443</code> stimmt mit nichts
+      überein, was er sagt. Der Eintrag <code class="literal">null</code>, das Wort
+      eines Browsers für eine Seite ohne Ursprung, nennt niemanden. Ebenso
+      wenig tut es <code class="literal">*</code>, das in den Einstellungen des
+      C#-Servers jeden Ursprung lesen lässt: Es lässt keinen etwas ändern.
+      Beim Start meldet der Server, was er mit der Einstellung
+      anfängt. Ein Server, der mit</p>
+<pre class="programlisting">
+<code class="language-sh">Origins__0=<span class="s">'*'</span>
+Origins__1=https://app.example.org
+Origins__2=https://other.example.org/</code></pre>
+<p class="para">in seiner Umgebung gestartet wird, meldet (der letzte Eintrag ist
+      kein Ursprung und hat keine Wirkung; eine Seite eines genannten
+      Ursprungs darf Daten ändern, liest aber keine Antwort)</p>
+<pre class="screen">
+Origins names https://other.example.org/, which is no origin (scheme://host or scheme://host:port, nothing behind it): it has no effect.
+Origins: a page of an origin named there may change data. It reads no answer: this server sends no Access-Control field.
+Now listening on: http://localhost:&#60;port&#62;</pre>
+<p class="para">und führt aus, was eine Seite von
+      <code class="literal">https:<span class="nb">//</span><wbr>app<wbr>.example.org</code> verlangt. Wie viel ein
+      Browser diese Seite verlangen lässt, ist eine andere Sache. Ein PUT,
+      ein DELETE, ein PATCH und ein POST vom Typ
+      <code class="literal">application/<wbr>fhir+json</code> sendet er erst, wenn eine
+      Anfrage mit <code class="literal">OPTIONS</code> mit
+      <code class="literal">Access-<wbr>Control</code>-Kopfzeilen beantwortet ist, und
+      dieser Server beantwortet sie mit 405. Eine Anwendung im Browser wird
+      deshalb am besten vom Ursprung des Servers selbst ausgeliefert, durch
+      denselben Proxy, oder der Proxy beantwortet
+      <code class="literal">OPTIONS</code> und fügt die Kopfzeilen hinzu.</p>
+<p class="para"><span id="install-configuring-origins-indexterm-4" class="indexterm"></span>Ein
+      Proxy gibt den <code class="literal">Host</code> weiter, den der Client
+      angefragt hat; dann haben die Seiten, die er weitergibt, den Ursprung
+      des Servers. Das Schema der Adresse wird nicht verglichen, ein Proxy,
+      der TLS terminiert, ändert also nichts. Kann ein Proxy diesen Namen
+      nicht weitergeben, so nennen Sie seine öffentliche Adresse in
+      <code class="envar">Origins</code>. <code class="literal">X<span class="nb">-F</span>orwarded<span class="nb">-H</span>ost</code> wird
+      nicht gelesen.</p>
+<p class="para"><span id="install-configuring-origins-indexterm-5" class="indexterm"></span>Das ist
+      keine Anmeldung. Es hindert eine fremde Seite daran, Ihren Browser zu
+      benutzen, und sonst nichts: Wer den Port erreicht, darf alles, mit
+      jedem Programm. Ein Browser, der so alt ist, dass er keine der beiden
+      Kopfzeilen sendet, wird nicht erkannt. Und eine Seite, deren eigener
+      Name auf die Adresse des Servers gelenkt wird, ist für den Browser
+      eine Seite vom Ursprung dieses Namens, die ihren eigenen Server
+      fragt, und nichts hier unterscheidet sie davon. Der Server steht
+      weiterhin hinter etwas, das fragt, wer jemand ist.</p>
+<p class="para">Die Anfragen dieses Abschnitts sind das Beispiel
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>install-<wbr>configuring/<wbr>origins.sh</code>, in
+      dem <b class="command">curl</b> sagt, was ein Browser sagen
       würde.</p>
 </section>
 </section>

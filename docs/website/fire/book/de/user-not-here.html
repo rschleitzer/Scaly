@@ -82,8 +82,7 @@
           gefragt, wer sie sendet, auch nicht bei den Wartungsrouten
           unter <code class="literal"><span class="nb">/a</span>dmin</code> und
           <code class="literal"><span class="nb">/p</span>urgeschema</code>
-          (<a class="xref" href="user-databases.html">Kapitel 6</a>), von denen mehrere die
-          Datenbank schon auf ein einfaches GET hin ändern. Nur die Route
+          (<a class="xref" href="user-databases.html">Kapitel 6</a>). Nur die Route
           zum Neuladen der Anfangsdaten verlangt etwas, nämlich das
           Geheimnis aus <code class="envar">ReseedSecret</code> in ihrem
           Pfad.</p>
@@ -91,12 +90,20 @@
 <li class="listitem"><p class="para">Eine Seite mit einem anderen Ursprung kann in einem Browser
           nicht lesen, was die API antwortet: OPTIONS wird mit 405
           beantwortet, und keine Antwort hat eine
-          <code class="literal">Access-<wbr>Control</code>-Kopfzeile. Den Ursprung einer
-          Anfrage beachtet der Server allerdings nicht. Ein GET oder ein
-          POST, das seinen Rumpf als <code class="literal">text<span class="nb">/p</span>lain</code>
-          bezeichnet, wird ausgeführt, gleich, woher es kommt, und ein
-          Browser sendet solche Anfragen für jede beliebige Seite, ohne
-          vorher den Server zu fragen.</p>
+          <code class="literal">Access-<wbr>Control</code>-Kopfzeile. Eine Änderung, die
+          eine solche Seite verlangt, wird mit 403 abgelehnt, es sei
+          denn, die Einstellung <code class="envar">Origins</code> nennt ihren
+          Ursprung
+          (<a class="xref" href="install-configuring.html#install-configuring-origins">Abschnitt 4.9, „Anfragen von den Seiten anderer Websites“ im Buch <cite>Installation</cite></a>).</p>
+</li>
+<li class="listitem"><p class="para">Diese Ablehnung ist keine Anmeldung. Sie stützt sich darauf,
+          was ein Browser in <code class="literal">Origin</code> oder
+          <code class="literal">Sec<span class="nb">-F</span>etch<span class="nb">-S</span>ite</code> über die Seite sagt; ein
+          Browser, der keines von beiden sendet, ein sehr alter, wird
+          nicht erkannt, und jedes andere Programm kann sagen, was es
+          will. Eine Seite, deren eigener Name auf die Adresse des Servers
+          gelenkt wird, hat für den Browser den Ursprung des Servers und
+          liest und schreibt.</p>
 </li>
 <li class="listitem"><p class="para">Die Adressen, die der Server schreibt – die
           <code class="literal">Location</code> eines Schreibvorgangs, die Links
@@ -713,12 +720,13 @@
           Seite einer StructureDefinition mit einem
           <code class="literal">differential</code> ist leer.</p>
 </li>
-<li class="listitem"><p class="para">Die Wartungsrouten, von denen die meisten die Datenbank schon
-          auf ein einfaches GET hin ändern, verlangen keine Anmeldung
-          (<a class="xref" href="user-not-here.html#user-not-here-front">Abschnitt A.1</a>). Jede Website, die in
-          einem Browser offen ist, der den Server erreicht, kann eine
-          solche Anfrage senden, und ebenso ein Link in einem Narrativ,
-          dem jemand folgt (<a class="xref" href="user-pages.html#user-pages-care">Abschnitt 5.8</a>).</p>
+<li class="listitem"><p class="para">Die Seiten verlangen keine Anmeldung, und die Wartungsrouten
+          ebenso wenig (<a class="xref" href="user-not-here.html#user-not-here-front">Abschnitt A.1</a>). Wer den
+          Server mit einem Browser erreicht, dem stehen alle
+          Schaltflächen zur Verfügung. Ein Link in einem Narrativ, dem
+          jemand folgt, ändert nichts, und eine andere Website, die in
+          diesem Browser offen ist, ebenso wenig
+          (<a class="xref" href="user-pages.html#user-pages-care">Abschnitt 5.8</a>).</p>
 </li>
 </ul>
 </div>
@@ -805,7 +813,7 @@
           Upgrade-Schritt für sie hat. Von den Schritten, die ein Modell
           haben kann, brechen diejenigen, die ein Bundle anwenden oder eine
           Datenmigration ausführen, den Start mit Status 3 ab (aus dem
-          Code gelesen; <a class="xref" href="install-updating.html#install-updating-steps">Abschnitt 6.3, „Upgrade-Schritte“ im Buch <cite>Installation</cite></a>).</p>
+          Code gelesen; <a class="xref" href="install-updating.html#install-updating-steps">Abschnitt 6.4, „Upgrade-Schritte“ im Buch <cite>Installation</cite></a>).</p>
 </li>
 </ul>
 </div>

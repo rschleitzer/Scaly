@@ -351,7 +351,7 @@ Practitioner|drx|2</pre>
       hier jeweils Version 2 steht, liegt daran, dass die Anfangsdaten
       dazwischen auf Anfrage noch einmal geladen wurden:</p>
 <pre class="programlisting">
-<code class="language-sh">curl -s http://localhost:<span class="n">5080</span>/admin/seed</code></pre>
+<code class="language-sh">curl -s -X POST http://localhost:<span class="n">5080</span>/admin/seed</code></pre>
 <pre class="screen">
 {"resourceType":"OperationOutcome","issue":[{"severity":"information","code":"informational","diagnostics":"Seed data loaded"}]}</pre>
 <p class="para">Diese Anfrage liest das Verzeichnis noch einmal und speichert jede
@@ -375,7 +375,7 @@ Practitioner|drx|2</pre>
       <code class="literal">abc</code> gestartet und danach von Hand ein Practitioner
       <code class="literal">mine</code> angelegt:</p>
 <pre class="programlisting">
-<code class="language-sh">curl -s http://localhost:<span class="n">5080</span>/admin/abc/reseed/Practitioner</code></pre>
+<code class="language-sh">curl -s -X POST http://localhost:<span class="n">5080</span>/admin/abc/reseed/Practitioner</code></pre>
 <pre class="screen">
 {"resourceType":"OperationOutcome","issue":[{"severity":"warning","code":"informational","diagnostics":"Practitioner reseeded: 1 created, 0 updated, 2 failed"}]}
 Organization|clinic|2

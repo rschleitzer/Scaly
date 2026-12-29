@@ -54,11 +54,12 @@
 <li class="section"><a href="dev-release.htm#dev-release-must-profiled"><span class="label">17.12.5. </span>Ein mit Profil gebautes Programm ersetzt das aus dem Seed nur, wenn es dasselbe erzeugt und ein Programm im eigenen Prozess ausführt</a></li>
 <li class="section"><a href="dev-release.htm#dev-release-must-profile"><span class="label">17.12.6. </span>Das Profil ist eine Eingabe eines Release und wird neben dem Archiv aufbewahrt</a></li>
 <li class="section"><a href="dev-release.htm#dev-release-must-six"><span class="label">17.12.7. </span>Alle sechs Archive werden zusammen hochgeladen, nach ihnen der Zeiger, zuletzt die Installationsskripte</a></li>
-<li class="section"><a href="dev-release.htm#dev-release-must-commit"><span class="label">17.12.8. </span>Das Archiv mit den Paketen und die Programme stammen aus einem Commit</a></li>
-<li class="section"><a href="dev-release.htm#dev-release-must-route"><span class="label">17.12.9. </span>Der Weg des Installationsskripts aus dem Seed folgt <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code></a></li>
-<li class="section"><a href="dev-release.htm#dev-release-must-license"><span class="label">17.12.10. </span>Die Installationsskripte und die Lizenzseite zeigen <code class="filename">LICENSE</code> Wort für Wort</a></li>
-<li class="section"><a href="dev-release.htm#dev-release-must-payload"><span class="label">17.12.11. </span>Ein neues Standardpaket kommt in die Liste von <code class="filename">tools/<wbr>make-<wbr>dist.sh</code></a></li>
-<li class="section"><a href="dev-release.htm#dev-release-must-point"><span class="label">17.12.12. </span>Ein Container ist auf eine Nebenversion festgelegt</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-checked"><span class="label">17.12.8. </span>Was sich nicht prüfen lässt, wird nicht installiert</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-commit"><span class="label">17.12.9. </span>Das Archiv mit den Paketen und die Programme stammen aus einem Commit</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-route"><span class="label">17.12.10. </span>Der Weg des Installationsskripts aus dem Seed folgt <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code></a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-license"><span class="label">17.12.11. </span>Die Installationsskripte und die Lizenzseite zeigen <code class="filename">LICENSE</code> Wort für Wort</a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-payload"><span class="label">17.12.12. </span>Ein neues Standardpaket kommt in die Liste von <code class="filename">tools/<wbr>make-<wbr>dist.sh</code></a></li>
+<li class="section"><a href="dev-release.htm#dev-release-must-point"><span class="label">17.12.13. </span>Ein Container ist auf eine Nebenversion festgelegt</a></li>
 </ol>
 </li>
 <li class="section"><a href="dev-release.htm#dev-release-tests"><span class="label">17.13. </span>Was es sichert</a></li>
@@ -478,7 +479,7 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
 </li>
 <li class="listitem"><p class="para">Es prüft die Lizenzseite und beide Installationsskripte an
           <code class="filename">LICENSE</code>
-          (<a class="xref" href="dev-release.htm#dev-release-must-license">Abschnitt 17.12.10</a>).</p>
+          (<a class="xref" href="dev-release.htm#dev-release-must-license">Abschnitt 17.12.11</a>).</p>
 </li>
 <li class="listitem"><p class="para">Es erzeugt mit <code class="filename">tools/<wbr>make-<wbr>dist.sh</code> das
           Archiv mit den Paketen und dem Seed, aus dem Quellbaum, in dem es
@@ -489,13 +490,21 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
           und bricht ab, wenn etwas davon fehlt, sofern nicht
           <code class="option"><span class="nb">--p</span>artial</code> angegeben ist.</p>
 </li>
-<li class="listitem"><p class="para">Es lehnt eine Version ab, die veröffentlicht ist, sofern
-          nicht <code class="option"><span class="nb">--o</span>verwrite</code> angegeben ist.</p>
-</li>
 <li class="listitem"><p class="para">Es schreibt die Prüfsummen der sieben Archive und dessen, was
-          neben den sechs liegt, und lädt hoch: die beiden Lizenzdateien,
-          die Prüfsummen unter beiden Namen, die Archive, die
-          Buildinfo-Dateien und die Profile; dann
+          neben den sechs liegt, und fragt die Website nach denen der
+          Version. Hat die Website sie, ist die Version veröffentlicht,
+          und das Hochladen wird abgelehnt, sofern nicht
+          <code class="option"><span class="nb">--o</span>verwrite</code> angegeben ist oder beide Byte für
+          Byte gleich sind: Dann wird ein abgebrochenes Hochladen zu Ende
+          gebracht, und nichts Veröffentlichtes ändert sich. Abgelehnt
+          wird auch ein Hochladen, das eine ältere Version wieder zur
+          neuesten machte, und eines, bei dem die Website keine Antwort
+          gibt.</p>
+</li>
+<li class="listitem"><p class="para">Es lädt die beiden Lizenzdateien hoch, die Archive, die
+          Buildinfo-Dateien und die Profile; dann die Prüfsummen unter
+          dem Namen der Version, womit die Version veröffentlicht ist;
+          dann <code class="filename made">SHA256SUMS</code> und
           <code class="filename made">latest</code>; dann die beiden
           Installationsskripte; und eine gepackte Erweiterung für Visual
           Studio Code, wenn in <code class="filename">editors/<wbr>vscode/</code> eine
@@ -510,8 +519,8 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
 </div>
 <p class="para"><code class="option"><span class="nb">--d</span>ry<span class="nb">-r</span>un</code> geht diese Schritte durch, gibt für
       jede Datei, die hochgeladen würde, eine Zeile aus und sendet nichts.
-      Ob die Version veröffentlicht ist, wird die Website dabei nicht
-      gefragt: Danach fragt nur ein Lauf, der hochlädt.</p>
+      Es sagt, ob die Version schon veröffentlicht ist, und warum ein
+      Hochladen abgelehnt würde, wenn es so ist.</p>
 </section>
 <section id="dev-release-installers" class="section">
 <h2 class="title"><span class="label">17.8. </span>Die Installationsskripte, von einem Release aus gesehen</h2>
@@ -533,10 +542,9 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
           Prüfsummen dieser Version, das Archiv mit den Paketen und dem
           Seed und das Archiv mit den Programmen für sein System und prüft
           jedes Archiv an seiner Zeile der Prüfsummen, bevor es dieses
-          auspackt. Eine Version ohne Prüfsummen wird ungeprüft
-          installiert, und das Installationsskript meldet es; ein Archiv,
-          das nicht aufgeführt ist oder dessen Prüfsumme abweicht, beendet
-          das Skript.</p>
+          auspackt. Ein Archiv, das sich nicht prüfen lässt oder dessen
+          Prüfsumme abweicht, beendet das Skript
+          (<a class="xref" href="dev-release.htm#dev-release-must-checked">Abschnitt 17.12.8</a>).</p>
 </li>
 <li class="listitem"><p class="para">Jedes packt in ein Verzeichnis
           <code class="filename made">toolchain.new</code> neben der
@@ -554,7 +562,7 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
           Programme und das Laufzeitarchiv aus dem Seed, mit dem LLVM und
           dem C-Compiler des Rechners. Dieser Weg ist das Rezept aus
           <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code>, ein zweites Mal
-          geschrieben (<a class="xref" href="dev-release.htm#dev-release-must-route">Abschnitt 17.12.9</a>).
+          geschrieben (<a class="xref" href="dev-release.htm#dev-release-must-route">Abschnitt 17.12.10</a>).
           <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>install.ps1</code> kennt keinen
           solchen Weg: Ohne sein Zip gibt es unter Windows keine
           Installation.</p>
@@ -591,11 +599,26 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
 </dd>
 </div>
 <div class="varlistentry">
+<dt class="term"><code class="literal">checks</code>, <code class="literal">publish</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-release-gate-indexterm-3" class="indexterm"></span><span id="dev-release-gate-indexterm-4" class="indexterm"></span>Zwei Skripte, die nichts bauen, Sekunden brauchen und
+            sich auch für sich allein ausführen lassen.
+            <code class="filename">tests/<wbr>install/<wbr>checks.sh</code> gibt dem
+            Installationsskript kleine Archive von einem Server auf dem
+            Rechner, wobei die Liste der Prüfsummen fehlt, leer, falsch
+            oder keine Liste ist
+            (<a class="xref" href="dev-release.htm#dev-release-must-checked">Abschnitt 17.12.8</a>);
+            <code class="filename">tests/<wbr>install/<wbr>publish.sh</code> führt das
+            Hochladen mit einem Verzeichnis anstelle der Website aus und
+            prüft dessen Reihenfolge
+            (<a class="xref" href="dev-release.htm#dev-release-must-six">Abschnitt 17.12.7</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
 <dt class="term"><code class="literal">payload</code></dt>
 <dd class="listitem"><p class="para">Das Archiv mit den Paketen enthält den Seed und jedes Paket
             des Quellbaums außer den dreien, die die Suite ausnimmt, und
             nichts, was nicht hinausgehen darf
-            (<a class="xref" href="dev-release.htm#dev-release-must-payload">Abschnitt 17.12.11</a>).</p>
+            (<a class="xref" href="dev-release.htm#dev-release-must-payload">Abschnitt 17.12.12</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -647,12 +670,13 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
 <dt class="term"><code class="literal">seed</code></dt>
 <dd class="listitem"><p class="para">Bekommt das Installationsskript Programme angeboten, die
             nicht starten, meldet es das und baut aus dem Seed; das
-            Ergebnis führt ein Programm aus und linkt eines.</p>
+            Ergebnis führt ein Programm aus und linkt eines. Sein
+            Laufzeitarchiv enthält dieselben Dateien wie das fertige.</p>
 </dd>
 </div>
 </dl>
 </div>
-<p class="para"><span id="dev-release-gate-indexterm-3" class="indexterm"></span><span id="dev-release-gate-indexterm-4" class="indexterm"></span><code class="filename">tests/<wbr>install/<wbr>run-<wbr>windows.sh</code> ist die Suite für
+<p class="para"><span id="dev-release-gate-indexterm-5" class="indexterm"></span><span id="dev-release-gate-indexterm-6" class="indexterm"></span><code class="filename">tests/<wbr>install/<wbr>run-<wbr>windows.sh</code> ist die Suite für
       <code class="filename">docs<span class="nb">/w</span>ebsite/<wbr>install.ps1</code>, ausgeführt in Git Bash
       auf einem Windows-Rechner; überall sonst meldet sie
       <code class="literal">install-<wbr>windows: SKIP</code> und endet ohne Fehler. Nach
@@ -693,7 +717,7 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
             endgültig erschienen ist, und schaltet die eigenen Repositorys
             des Images ab. Beide Skripte, die einen Container starten,
             lesen diese Datei ein
-            (<a class="xref" href="dev-release.htm#dev-release-must-point">Abschnitt 17.12.12</a>).</p>
+            (<a class="xref" href="dev-release.htm#dev-release-must-point">Abschnitt 17.12.13</a>).</p>
 </dd>
 </div>
 <div class="varlistentry">
@@ -792,14 +816,18 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
         sorgfältiger Benutzer verglichen hat. Deshalb wird nichts unter
         einer Version hochgeladen, die die Website schon hat.
         <code class="filename">tools/<wbr>publish-<wbr>install.sh</code> fragt die Website
-        nach den Prüfsummen der Version und lehnt ab, wenn es sie gibt; der
+        nach den Prüfsummen der Version und lehnt ab, wenn es sie gibt und
+        sie nicht die der vorliegenden Dateien sind; der
         Job <code class="literal">prepare</code> des Workflows fragt dasselbe, bevor
         ein Archiv gebaut wird. Das Kennzeichen ist diese eine Datei, damit
         sie auf der Website bleiben kann, auch wenn die Archive einer
-        Version von dort entfernt werden.</p>
-<p class="para"><code class="option"><span class="nb">--o</span>verwrite</code> beim Hochladen ist für ein
-        Hochladen da, das auf halbem Weg misslungen ist, nicht für eine
-        Änderung: Ein Archiv, das unter seinem alten Namen ersetzt wurde,
+        Version von dort entfernt werden. Sie wird hochgeladen, wenn alles
+        da ist, was sie aufführt; ein Hochladen, das vor ihr abbrach, hat
+        also nichts veröffentlicht und wird einfach wiederholt. Keine
+        Antwort der Website ist kein Nein: Das Hochladen bricht ab.</p>
+<p class="para"><code class="option"><span class="nb">--o</span>verwrite</code> beim Hochladen ist für eine
+        Version da, die mit einer falschen Datei veröffentlicht wurde,
+        nicht für eine Änderung: Ein Archiv, das unter seinem alten Namen ersetzt wurde,
         hat nicht mehr die Prüfsumme, die sich jemand aufgeschrieben hat,
         und kein Installationsskript sagt einem Benutzer, warum. Wird ein
         Fehler behoben, ist das die nächste Version.</p>
@@ -911,13 +939,42 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
         keine Installation. Deshalb bricht das Hochladen ab, wenn eines der
         sechs oder etwas, das daneben gehört, nicht in
         <code class="filename made">dist/</code> liegt, und seine Reihenfolge
-        ist fest: die Archive, dann der Zeiger, dann die
+        ist fest: die Archive, dann die Prüfsummen der Version, ohne die kein
+        Installationsskript sie installiert, dann der Zeiger, dann die
         Installationsskripte, die sich ihrerseits geändert haben können, um
         zu den neuen Archiven zu passen. <code class="option"><span class="nb">--p</span>artial</code> ist für
-        ein Release, das wissentlich ein System auslässt.</p>
+        ein Release, das wissentlich ein System auslässt.
+        <code class="filename">tests/<wbr>install/<wbr>publish.sh</code> prüft die
+        Reihenfolge.</p>
+</section>
+<section id="dev-release-must-checked" class="section">
+<h3 class="title"><span class="label">17.12.8. </span>Was sich nicht prüfen lässt, wird nicht installiert</h3>
+<p class="para"><span id="dev-release-must-checked-indexterm-1" class="indexterm"></span><span id="dev-release-must-checked-indexterm-2" class="indexterm"></span>Beide Installationsskripte prüfen jedes Archiv an den
+        Prüfsummen seiner Version, und alles, was sie daran hindert,
+        beendet sie: Die Liste lässt sich nicht holen, gleich warum; was
+        kam, ist keine Liste; das Archiv hat keine Zeile darin; der
+        Rechner hat kein Programm, das die Prüfsumme berechnet. Ein
+        Installationsskript, das einen misslungenen Download als „es gibt
+        keine Prüfsummen“ liest, lässt jeden, der eine einzige Datei
+        zurückhalten kann, die Prüfung abschalten, und der Benutzer sieht
+        eine Zeile Ausgabe mehr. Einen Weg daran vorbei gibt es,
+        <code class="envar">SCALY_<wbr>UNCHECKED</code>, auf 1 gesetzt; er ist in beiden
+        Installationsskripten derselbe, die Meldung nennt ihn, und was er
+        durchlässt, wird gemeldet. Eine falsche Prüfsumme lässt er nie
+        durch.</p>
+<p class="para">Eine Version braucht also ihre Liste, um überhaupt installiert
+        zu werden. Was Archive unter einer anderen Adresse anbietet, auch
+        ein Test, legt
+        <code class="filename made">SHA256SUMS-<var class="replaceable">v</var></code>
+        daneben. Ein neuer Weg, etwas zu holen, oder etwas Neues, das
+        geholt wird, geht durch dieselbe Prüfung.
+        <code class="filename">tests/<wbr>install/<wbr>checks.sh</code> sichert das für das
+        Installationsskript der Shell,
+        <code class="filename">tests/<wbr>install/<wbr>run-<wbr>windows.sh</code> für das
+        andere.</p>
 </section>
 <section id="dev-release-must-commit" class="section">
-<h3 class="title"><span class="label">17.12.8. </span>Das Archiv mit den Paketen und die Programme stammen aus einem Commit</h3>
+<h3 class="title"><span class="label">17.12.9. </span>Das Archiv mit den Paketen und die Programme stammen aus einem Commit</h3>
 <p class="para">Die sechs Archive baut der Workflow aus dem Commit, bei dem er
         gestartet wurde; das siebte erzeugt das Hochladen aus dem
         Quellbaum, in dem es läuft. Ein Release, dessen Pakete neuer sind
@@ -932,7 +989,7 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
         man diese Hinweise beim Probelauf.</p>
 </section>
 <section id="dev-release-must-route" class="section">
-<h3 class="title"><span class="label">17.12.9. </span>Der Weg des Installationsskripts aus dem Seed folgt <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code></h3>
+<h3 class="title"><span class="label">17.12.10. </span>Der Weg des Installationsskripts aus dem Seed folgt <code class="filename">tools/<wbr>build-<wbr>from-<wbr>seed.sh</code></h3>
 <p class="para"><span id="dev-release-must-route-indexterm-1" class="indexterm"></span>Das Installationsskript für die Shell muss auf dem Rechner eines
         Benutzers für sich allein stehen und kann das Skript des Quellbaums
         nicht aufrufen; es enthält das Rezept also noch einmal: die nativen
@@ -953,14 +1010,13 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
         etwas rot. Bemerkt wird es vom Teil <code class="literal">seed</code> von
         <code class="filename">tests/<wbr>install/<wbr>run.sh</code>, und deshalb ist diese
         Suite ein Schritt jedes Release. Sie bemerkt einen Weg, der nicht
-        baut oder dessen Ergebnis nicht ein Programm ausführen und eines
-        linken kann;
-        die beiden Rezepte prüft sie nicht aneinander. Eine Datei, die
-        keines jener zwei Programme braucht, kann also im Laufzeitarchiv
-        des Installationsskripts fehlen, während der Teil bestanden ist.</p>
+        baut, dessen Ergebnis nicht ein Programm ausführen und eines
+        linken kann oder dessen Laufzeitarchiv andere Dateien enthält als
+        das fertige. Die beiden Rezepte prüft sie nicht aneinander: Eine
+        abweichende Option fällt nicht auf.</p>
 </section>
 <section id="dev-release-must-license" class="section">
-<h3 class="title"><span class="label">17.12.10. </span>Die Installationsskripte und die Lizenzseite zeigen <code class="filename">LICENSE</code> Wort für Wort</h3>
+<h3 class="title"><span class="label">17.12.11. </span>Die Installationsskripte und die Lizenzseite zeigen <code class="filename">LICENSE</code> Wort für Wort</h3>
 <p class="para">Jedes Installationsskript bittet den Benutzer, einer Lizenz
         zuzustimmen, die es aus seinem eigenen Text zeigt, weil vor der
         Antwort nichts geholt wird, und die Website hat eine Seite, die sie
@@ -978,7 +1034,7 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
         beide hat.</p>
 </section>
 <section id="dev-release-must-payload" class="section">
-<h3 class="title"><span class="label">17.12.11. </span>Ein neues Standardpaket kommt in die Liste von <code class="filename">tools/<wbr>make-<wbr>dist.sh</code></h3>
+<h3 class="title"><span class="label">17.12.12. </span>Ein neues Standardpaket kommt in die Liste von <code class="filename">tools/<wbr>make-<wbr>dist.sh</code></h3>
 <p class="para">Das Archiv mit den Paketen entsteht aus einer Liste im Skript
         und nicht aus dem, was unter <code class="filename">packages/</code> liegt,
         denn nicht alles dort geht hinaus. Ein Paket, das dem Quellbaum
@@ -996,7 +1052,7 @@ make-dist: OK -&#62; dist/scaly-0.2.38.tar.gz (6.1M)
         legt.</p>
 </section>
 <section id="dev-release-must-point" class="section">
-<h3 class="title"><span class="label">17.12.12. </span>Ein Container ist auf eine Nebenversion festgelegt</h3>
+<h3 class="title"><span class="label">17.12.13. </span>Ein Container ist auf eine Nebenversion festgelegt</h3>
 <p class="para">Der Name der Hauptversion einer Distribution folgt deren
         neuester Nebenversion und mit ihr den Versionen der Pakete, die sie
         anbietet: Ein Image, das nur mit dem Namen der Hauptversion

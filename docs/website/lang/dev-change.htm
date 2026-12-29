@@ -220,9 +220,9 @@ published: json 0.2.0 is published and differs here:
   put the change into the next version: tools/next-version.sh json &#60;version&#62;</pre>
 <p class="para">The toolchain has a version of its own, the file
       <code class="filename">VERSION</code>, and the same rule:
-      <code class="filename">tools/<wbr>publish-<wbr>install.sh</code> refuses a version
-      the site already has, unless it is told to overwrite an upload
-      that went wrong, and the release workflow
+      <code class="filename">tools/<wbr>publish-<wbr>install.sh</code> refuses to put other
+      files under a version the site already has, unless it is told to
+      overwrite them, and the release workflow
       refuses to build one. A release therefore raises
       <code class="filename">VERSION</code> before anything is built or put up
       (<a class="xref" href="dev-release.htm">Chapter 17</a>).</p>

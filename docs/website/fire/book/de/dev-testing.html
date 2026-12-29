@@ -700,7 +700,7 @@ all                                259 / 259    259 / 259</pre>
 <code class="language-sh">PUT Patient?identifier=urn:steps|zz{S}-cu steps/patient-cu.json
 GET Patient?identifier=urn:steps|zz{S}-cu
 PUT Patient/zz{S}-prov steps/patient-prov2.json | X-Provenance: {}
-!GET ../purgeschema/Practitioner</code></pre>
+!POST ../purgeschema/Practitioner</code></pre>
 <p class="para"><span id="dev-testing-turns-files-indexterm-4" class="indexterm"></span>Jeder
         Server führt die Schritte in einem eigenen Zug aus, an der
         Datenbank, in die der andere schon geschrieben hat. Deshalb
@@ -977,6 +977,12 @@ client: csharp ended in order on SIGTERM</pre>
 <tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>small.sh</code></td>
 <td class="entry">eine fehlerhafte Anfrage wird abgelehnt und der Fehler genannt, mit 400 und nicht mit 500 oder 503; die Links eines Bundles führen zu dem, was sie nennen; ein Wert einer Suche steht für sich selbst; ein Schreibvorgang, der eine andere Version verlangt oder den Typ einer Ressource ändern würde, wird nicht ausgeführt</td>
 </tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>admin.sh</code></td>
+<td class="entry">eine Adresse neben FHIR, die Daten ändert, tut es auf POST; jede andere Methode wird mit 405 abgelehnt, und nichts wird geändert</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>origin.sh</code></td>
+<td class="entry">eine Änderung, die eine Seite eines anderen Ursprungs verlangt, wird abgelehnt, auf jedem Weg, Daten zu ändern; was durchkommt, und die Einstellung <code class="envar">Origins</code></td>
+</tr>
 <tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>limits.sh</code></td>
 <td class="entry">keine Anfrage beendet den Prozess: Suchen mit bis zu 2500 Alternativen, eine Kette, die auf 1200 Ressourcen passt; und eine bedingte Interaktion wird abgelehnt, wenn auf ihre Kette oder umgekehrte Kette mehr als zehntausend Ressourcen passen</td>
 </tr>
@@ -1001,11 +1007,12 @@ client: csharp ended in order on SIGTERM</pre>
       <code class="filename">tools/<wbr>checks/<wbr>run.sh</code> die genannten Prüfungen aus
       oder, wenn keine genannt ist, alle:</p>
 <pre class="screen">
-<kbd class="userinput">FIRE_CHECK_PORT=5972 tools/checks/run.sh alive conditional writes</kbd>
+<kbd class="userinput">FIRE_CHECK_PORT=5972 tools/checks/run.sh alive admin origin writes</kbd>
 alive: passed -- 4 checks
-conditional: passed -- 120 checks
+admin: passed -- 217 checks
+origin: passed -- 112 checks
 writes: passed -- 43 checks
-checks: passed -- 3 scripts</pre>
+checks: passed -- 4 scripts</pre>
 <p class="para">Eine Prüfung, die fehlschlägt, meldet jede Abweichung in einer
       eigenen Zeile und macht weiter, und der Lauf endet mit Status 1.
       Folgendes meldet <code class="filename">tools/<wbr>checks/<wbr>writes.sh</code> bei

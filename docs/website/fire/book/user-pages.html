@@ -1042,12 +1042,14 @@ HTTP/1.1 409 Unknown
       from a source that is not trusted can be looked at: its values are
       shown as text, a narrative stands in a frame that runs no script,
       and the links the pages make themselves out of the data lead to
-      other servers or below <code class="uri"><span class="nb">/f</span>ire</code>. But
-      the requests that maintain the database
-      (<a class="xref" href="user-databases.html">Chapter 6</a>), outside
-      <code class="uri"><span class="nb">/f</span>ire</code>, delete and change on a plain GET. A link
-      somebody wrote into a narrative, or any other website open in a
-      browser that reaches the server, can send one. Whatever stands in
+      other servers or below <code class="uri"><span class="nb">/f</span>ire</code>. But a
+      link somebody wrote into a narrative leads wherever its writer
+      chose. What it sends is a GET, and no GET changes anything, the
+      requests that maintain the database
+      (<a class="xref" href="user-databases.html">Chapter 6</a>) included. A change that a page of
+      another website lets the browser send is refused
+      (<a class="xref" href="install-configuring.html#install-configuring-origins">Section 4.9, “Requests from the Pages of Other Websites” in <cite>Installation</cite></a>). Neither asks who
+      sits before the browser: whatever stands in
       front of the server should keep <code class="uri"><span class="nb">/a</span>dmin</code> and
       <code class="uri"><span class="nb">/p</span>urgeschema</code> from those who only use the pages.</p>
 <p class="para">A save writes the form, not the resource, and what the form

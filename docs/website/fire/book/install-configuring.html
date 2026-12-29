@@ -39,6 +39,7 @@
 <li class="section"><a href="install-configuring.html#install-configuring-connections"><span class="label">4.6. </span>Connections to PostgreSQL</a></li>
 <li class="section"><a href="install-configuring.html#install-configuring-status"><span class="label">4.7. </span>What a Start Ends With</a></li>
 <li class="section"><a href="install-configuring.html#install-configuring-front"><span class="label">4.8. </span>What the Server Leaves to Whatever Stands in Front of It</a></li>
+<li class="section"><a href="install-configuring.html#install-configuring-origins"><span class="label">4.9. </span>Requests from the Pages of Other Websites</a></li>
 </ol>
 </nav>
 <p class="para">The server is told everything through its environment: it takes
@@ -46,7 +47,8 @@
     variable it reads, what each may say, what holds where it says
     nothing, and what the server does where it says something wrong. It
     ends with what the server does not do and therefore needs in front
-    of it. Naming a database is a chapter of its own, <a class="xref" href="install-databases.html">Chapter 5</a>; the first start with the settings of
+    of it, and with what a page of another website may ask of it. Naming
+    a database is a chapter of its own, <a class="xref" href="install-databases.html">Chapter 5</a>; the first start with the settings of
     an example is <a class="xref" href="install-starting.html">Chapter 3</a>.</p>
 <section id="install-configuring-settings" class="section">
 <h2 class="title"><span class="label">4.1. </span>The Settings</h2>
@@ -104,6 +106,13 @@
               loaded</td>
 <td class="entry">nothing</td>
 </tr>
+<tr class="row"><td class="entry"><code class="envar">Origins__0</code>, <code class="envar">Origins__1</code>
+              ...</td>
+<td class="entry">the origins, other than the server's own, whose pages
+              may change data
+              (<a class="xref" href="install-configuring.html#install-configuring-origins">Section 4.9</a>)</td>
+<td class="entry">no other</td>
+</tr>
 <tr class="row"><td class="entry"><code class="envar scaly">DATABASE_<wbr>MAX_CONN</code></td>
 <td class="entry">PostgreSQL: how many connections the server may
               open</td>
@@ -113,9 +122,11 @@
 </table>
 </div>
 </div>
-<p class="para">The first seven are read by the runtime
+<p class="para">All but the last are read by the runtime
       (<code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Config<wbr>.scaly</code> has
-      the two procedures every other file asks). The last is read by
+      the two procedures the other files ask, and
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Origin<wbr>.scaly</code> reads
+      the list <code class="envar">Origins</code>). The last is read by
       the PostgreSQL package of the Scaly toolchain the server is built
       with. The runtime asks for no other variable; one more of the
       toolchain's, which says how many threads the server has, is in
@@ -244,8 +255,8 @@ Cannot listen on port 5821</pre>
       that becomes part of an address:
       <code class="uri"><span class="nb">/a</span>dmin/<wbr><var class="replaceable">secret</var>/<wbr>reseed/<var class="replaceable">type</var></code>
       removes everything of a resource type and loads its seed data
-      anew. Without the variable, and for whoever asks with another
-      word, that address answers 404.</p>
+      anew, when it is asked with POST. Without the variable, and for
+      whoever asks with another word, that address answers 404.</p>
 <p class="para"><code class="envar">externalUrl</code> is taken as the beginning of the
       addresses in the answers the server makes for each seeded
       resource. Those answers are only counted, so the variable changes
@@ -360,7 +371,9 @@ status 4
       alone, and asks nobody who they are. No setting changes any of
       the three. As it is started it can be reached from its own
       machine and from nowhere else, and whoever can reach it can do
-      everything.</p>
+      everything. Only a page of another website is kept from changing
+      data through somebody's browser
+      (<a class="xref" href="install-configuring.html#install-configuring-origins">Section 4.9</a>).</p>
 <p class="para"><span id="install-configuring-front-indexterm-4" class="indexterm"></span>Everything
       includes the routes that are no part of the FHIR interface: the
       ones under <code class="uri"><span class="nb">/a</span>dmin/</code> and <code class="uri"><span class="nb">/p</span>urgeschema/</code>, which
@@ -385,7 +398,9 @@ status 4
           <code class="literal">Host</code> header says, then
           <code class="literal"><span class="nb">/f</span>ire</code>. A proxy passes on the host name
           the client asked for, or the links lead to the name the
-          proxy asked by. They say
+          proxy asked by, and the changes the server's own pages ask for
+          may be refused
+          (<a class="xref" href="install-configuring.html#install-configuring-origins">Section 4.9</a>). They say
           <code class="literal">http</code> also where the client came by
           <code class="literal">https</code>; an
           <code class="literal">X<span class="nb">-F</span>orwarded-<wbr>Proto</code> or
@@ -406,6 +421,97 @@ status 4
 <p class="para">No proxy was set up for this book; what is said of one here
       follows from what the server was seen to do when asked directly
       with the headers a proxy would send.</p>
+</section>
+<section id="install-configuring-origins" class="section">
+<h2 class="title"><span class="label">4.9. </span>Requests from the Pages of Other Websites</h2>
+<p class="para"><span id="install-configuring-origins-indexterm-1" class="indexterm"></span><span id="install-configuring-origins-indexterm-2" class="indexterm"></span><span id="install-configuring-origins-indexterm-3" class="indexterm"></span>A
+      browser sends a request wherever a page tells it to, and it reaches
+      what its machine reaches: a page of any website, open beside your
+      work, could let it write to a server that listens for this machine
+      alone, or that a proxy opens to your network. The server asks nobody
+      who they are; but a browser says of such a request which origin
+      -- scheme, host and port of an address -- the page is from, in
+      the fields <code class="literal">Origin</code> and
+      <code class="literal">Sec<span class="nb">-F</span>etch<span class="nb">-S</span>ite</code>, and a page cannot change what it
+      says. A change that a page of another origin asks for is therefore
+      refused with 403, before anything of the request is carried
+      out:</p>
+<pre class="screen">
+HTTP/1.1 403 Forbidden
+Date: &#60;time&#62;
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 227
+
+{"resourceType":"OperationOutcome","issue":[{"severity":"error","code":"forbidden","diagnostics":"A change asked for by a page of another origin is refused. The setting Origins names the origins whose pages may change data."}]}</pre>
+<p class="para">What is not refused:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">a request of a program that is no browser: it sends neither
+          field;</p>
+</li>
+<li class="listitem"><p class="para">a request that only reads, and a search sent as a form to
+          <code class="literal">_search</code>. In a browser a page of another
+          origin does not get to see the answer, since no answer of this
+          server has an <code class="literal">Access-<wbr>Control</code> field;</p>
+</li>
+<li class="listitem"><p class="para">a request of the server's own pages: the host and the port
+          of <code class="literal">Origin</code> are those of the field
+          <code class="literal">Host</code>, or the browser says
+          <code class="literal">Sec<span class="nb">-F</span>etch<span class="nb">-S</span>ite: same<span class="nb">-o</span>rigin</code>.</p>
+</li>
+</ul>
+</div>
+<p class="para"><code class="envar">Origins</code> names the other origins whose pages may
+      change data, one a variable, counted from 0 without a gap: the first
+      number that is not set ends the list. An entry is
+      <code class="literal">https:<span class="nb">//</span><wbr>app<wbr>.example.org</code> or
+      <code class="literal">http:<span class="nb">//l</span>ocalhost:4200</code>, as a browser says it: with no
+      slash and no path behind it, and without the port the scheme has by
+      itself, since a browser leaves that out and
+      <code class="literal">https:<span class="nb">//</span><wbr>app<wbr>.example<wbr>.org:443</code> matches nothing it
+      says. The entry <code class="literal">null</code>, a browser's word for a page
+      without an origin, names nobody. Neither does <code class="literal">*</code>,
+      which in the settings of the C# server lets every origin read: it
+      lets none change anything. The start says what it makes of the
+      setting. Started with</p>
+<pre class="programlisting">
+<code class="language-sh">Origins__0=<span class="s">'*'</span>
+Origins__1=https://app.example.org
+Origins__2=https://other.example.org/</code></pre>
+<p class="para">in its environment, the server says</p>
+<pre class="screen">
+Origins names https://other.example.org/, which is no origin (scheme://host or scheme://host:port, nothing behind it): it has no effect.
+Origins: a page of an origin named there may change data. It reads no answer: this server sends no Access-Control field.
+Now listening on: http://localhost:&#60;port&#62;</pre>
+<p class="para">and carries out what a page of
+      <code class="literal">https:<span class="nb">//</span><wbr>app<wbr>.example.org</code> asks for. How much a
+      browser lets that page ask for is another matter. It sends a PUT, a
+      DELETE, a PATCH, and a POST whose type is
+      <code class="literal">application/<wbr>fhir+json</code>, only after a request with
+      <code class="literal">OPTIONS</code> has been answered with
+      <code class="literal">Access-<wbr>Control</code> fields, and this server answers
+      that with 405. An application in a browser is therefore best served
+      from the server's own origin, by the same proxy, or the proxy
+      answers <code class="literal">OPTIONS</code> and adds the fields.</p>
+<p class="para"><span id="install-configuring-origins-indexterm-4" class="indexterm"></span>A
+      proxy hands on the <code class="literal">Host</code> the client asked for;
+      then the pages it passes on have the server's origin. The scheme is
+      not compared, so a proxy that ends TLS changes nothing. Where a proxy
+      cannot hand on that name, name its public address in
+      <code class="envar">Origins</code>. <code class="literal">X<span class="nb">-F</span>orwarded<span class="nb">-H</span>ost</code> is not
+      read.</p>
+<p class="para"><span id="install-configuring-origins-indexterm-5" class="indexterm"></span>This is
+      no login. It keeps a stranger's page from using your browser, and
+      nothing else: whoever reaches the port may do everything, with any
+      program. A browser so old that it sends neither field is not
+      recognised. And a page whose own name is made to point to the
+      server's address is, for the browser, a page of that name's origin
+      asking its own server, and nothing here tells it apart. The server
+      still stands behind something that asks who somebody is.</p>
+<p class="para">The requests of this section are the example
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>install-<wbr>configuring/<wbr>origins.sh</code>, in
+      which <b class="command">curl</b> says what a browser would say.</p>
 </section>
 </section>
 </main>
