@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5. Providing a Database – The fire Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The fire Book">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-configuring.html" title="Chapter 4. Configuring the Server">
+<link rel="next" href="install-updating.html" title="Chapter 6. A Newer fire, the C# Server's Place, and Taking It Away">
+<link rel="index" href="index-install.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/install-databases.html" title="Deutsch">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The fire Book</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Chapter 5. Providing a Database</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Search the index"><a href="index-install.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="install-configuring.html" title="Chapter 4. Configuring the Server"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The fire Book"><span class="way">Start</span></a><a rel="next" class="next" href="install-updating.html" title="Chapter 6. A Newer fire, the C# Server's Place, and Taking It Away"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/install-databases.html">Deutsch</a></nav>
+</header>
+<main id="text">
+<section id="install-databases" class="chapter">
+<h1 class="title"><span class="label">Chapter 5. </span>Providing a Database</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="install-databases.html#install-databases-start"><span class="label">5.1. </span>What the Server Does With a Database at Its Start</a></li>
+<li class="section"><a href="install-databases.html#install-databases-string"><span class="label">5.2. </span>The Connection String</a></li>
+<li class="section"><a href="install-databases.html#install-databases-sqlite"><span class="label">5.3. </span>SQLite</a></li>
+<li class="section"><a href="install-databases.html#install-databases-postgresql"><span class="label">5.4. </span>PostgreSQL</a><ol>
+<li class="section"><a href="install-databases.html#install-databases-postgresql-made"><span class="label">5.4.1. </span>The Database Is Made When It Is Not There</a></li>
+<li class="section"><a href="install-databases.html#install-databases-postgresql-inside"><span class="label">5.4.2. </span>What Is in the Database Then</a></li>
+</ol>
+</li>
+<li class="section"><a href="install-databases.html#install-databases-sqlserver"><span class="label">5.5. </span>SQL Server</a></li>
+<li class="section"><a href="install-databases.html#install-databases-choosing"><span class="label">5.6. </span>Which of the Three</a></li>
+<li class="section"><a href="install-databases.html#install-databases-backup"><span class="label">5.7. </span>Where the Data Lies, and What to Back Up</a></li>
+</ol>
+</nav>
+<p class="para">The server keeps its resources in one of three databases: a
+    SQLite file, a database of a PostgreSQL server, or one of a SQL
+    Server. This chapter says for each what there must be before the
+    server starts, what of a connection string the server understands,
+    and what it makes itself; then where the data lies and what a
+    backup takes. What the tables hold, and looking after them, is
+    <a class="xref" href="user-databases.html">Chapter 6, “The Database: What It Holds and How It Is Looked After” in <cite>User's Guide</cite></a>; how the server writes them is
+    <a class="xref" href="dev-storage.html">Chapter 9, “Resources in Three Databases” in <cite>Developer's Guide</cite></a>.</p>
+<p class="para">The parts on SQLite and PostgreSQL were run for this book.
+    Its commands for SQL Server are taken from the sources and
+    <code class="filename">tools/<wbr>measure.sh</code> and were not run for
+    it.</p>
+<section id="install-databases-start" class="section">
+<h2 class="title"><span class="label">5.1. </span>What the Server Does With a Database at Its Start</h2>
+<p class="para"><span id="install-databases-start-indexterm-1" class="indexterm"></span><span id="install-databases-start-indexterm-2" class="indexterm"></span>Whatever
+      the database, a start goes the same way, and the server listens
+      only when all of it went well:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">It judges its settings, the connection string among
+          them, and tries its port. A setting it cannot take ends it
+          with status 2, a port that is taken with status 4 (<a class="xref" href="install-configuring.html">Chapter 4</a>), and no database has been
+          touched then.</p>
+</li>
+<li class="listitem"><p class="para">It reaches the database. For SQLite the file is made if
+          it is not there; for PostgreSQL and SQL Server the database
+          is, as far as the user may.</p>
+</li>
+<li class="listitem"><p class="para"><span id="install-databases-start-indexterm-3" class="indexterm"></span>It
+          asks the database for its version. A database the server
+          wrote before has one, and if that is newer than the server's
+          own, the server ends (<a class="xref" href="install-updating.html">Chapter 6</a>).</p>
+</li>
+<li class="listitem"><p class="para">A database that has no version and nothing else of the
+          server's is new: the server creates the whole schema, for
+          every resource type of the model, and writes its own version
+          into it. It says
+          <code class="literal">Creating database schema...</code> and
+          <code class="literal">Database initialized at version 5.0.0.</code>
+          then.</p>
+</li>
+<li class="listitem"><p class="para">A database whose version is behind is lifted by the
+          upgrade steps of the model (<a class="xref" href="install-updating.html">Chapter 6</a>).</p>
+</li>
+<li class="listitem"><p class="para"><span id="install-databases-start-indexterm-4" class="indexterm"></span>Into
+          a database it has just created the schema in, the server
+          loads the seed data, if there is a directory of them (<a class="xref" href="install-configuring.html">Chapter 4</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">The schema is large because the model is: with all 146
+      resource types of the model active, the server of this book made
+      1826 tables in a SQLite file and 1827 in PostgreSQL, with more
+      than 4000 indexes. That takes some seconds: between three and
+      fifteen in the starts for this book. A start on a database that
+      has its schema says only where the server listens.</p>
+<p class="para">A fault from the reaching of the database through the upgrade
+      steps ends the server with status 3, after a line or more that say
+      what went wrong. Seed data that cannot be loaded into a new database does not end it:
+      the server names the file, counts what failed, and starts (<a class="xref" href="user-loading.html#user-loading-seed">Section 7.5, “Seed Data” in <cite>User's Guide</cite></a>).</p>
+</section>
+<section id="install-databases-string" class="section">
+<h2 class="title"><span class="label">5.2. </span>The Connection String</h2>
+<p class="para"><span id="install-databases-string-indexterm-1" class="indexterm"></span>A
+      connection string is parts with semicolons between, each a
+      keyword, an equals sign and a value, as the .NET drivers of the
+      three databases read them. A keyword is read in any capitals, and
+      with blanks in it or without: <code class="literal">User Id</code> and
+      <code class="literal">userid</code> are one. Blanks around a keyword and
+      around a value do not count. A value that has a semicolon in it,
+      or a blank at an end that matters, stands in single or double
+      quotes, and the quote itself is written twice inside them:</p>
+<pre class="programlisting">
+<code class="language-sh">ConnectionString=<span class="s">'Data Source="/srv/fire/a;b.db"'</span>
+ConnectionString=<span class="s">"Host=localhost;Database=Fire;Username=fire;Password='it''s;long'"</span></code></pre>
+<p class="para">A part that is no keyword with a value ends the start with
+      status 2 and <code class="literal">ConnectionString cannot be read</code>.
+      A keyword that is well written and that the server does not read
+      -- one of the driver's that means nothing here, or one that is
+      misspelt -- is named in a line and has no effect. The value is
+      not printed, because it may be a secret:</p>
+<pre class="screen">
+The connection string's Pasword is not read by this server: it has no effect.</pre>
+<p class="para">A few keywords ask for something the server does not have, an
+      encrypted session with PostgreSQL above all. Those end the start
+      with status 2, and the sections below name them for each
+      database.</p>
+</section>
+<section id="install-databases-sqlite" class="section">
+<h2 class="title"><span class="label">5.3. </span>SQLite</h2>
+<p class="para"><span id="install-databases-sqlite-indexterm-1" class="indexterm"></span><span id="install-databases-sqlite-indexterm-2" class="indexterm"></span>SQLite
+      is a file and no database server: there is nothing to provide.
+      The settings are</p>
+<pre class="programlisting">
+<code class="language-sh">DatabaseType=Sqlite ConnectionString=<span class="s">"Data Source=fire.db"</span></code></pre>
+<p class="para">The server reads the file's name from the connection string,
+      under the keyword <code class="literal">Data Source</code> or
+      <code class="literal">Filename</code>, and looks at two keywords more:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="literal">Mode</code> may say
+          <code class="literal">ReadWriteCreate</code>, which is how the server
+          opens the file without the keyword, or
+          <code class="literal">ReadWrite</code>, for a file that must be there
+          already. <code class="literal">ReadOnly</code> and
+          <code class="literal">Memory</code> are refused: the server writes its
+          database, and the database is a file.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">Password</code> is refused: the server cannot
+          encrypt a SQLite database.</p>
+</li>
+</ul>
+</div>
+<p class="para">A connection string that names no file is refused as well, and
+      so are the names <code class="literal">:memory:</code> and
+      <code class="literal">file:</code> with something behind it. All of these
+      end the start with status 2 before a file is made.</p>
+<p class="para">A name that does not begin at the root is taken from the
+      directory the server is started in. The file is made when it is
+      not there; its directory must be. What is wrong with a file shows
+      when the server opens it, and ends the start with status 3:</p>
+<pre class="screen">
+Cannot open the SQLite database nowhere/fire.db: unable to open database file (is its directory there, and may the server write in it?)</pre>
+<p class="para">A file that is something else is answered with
+      <code class="literal">SQLite refused: file is not a database</code>. The
+      server must be able to write the file, and SQLite must be able to
+      make files beside it, in the same directory. Where one of the two
+      is not allowed, the server says <code class="literal">Cannot write the SQLite
+      database</code> with SQLite's reason: it tries at every start,
+      by making a table and taking it back.</p>
+<p class="para">The example
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>install-<wbr>databases/<wbr>sqlite.sh</code>
+      starts a server on a new file, looks into the file with
+      <b class="command">sqlite3</b>, and starts the server again:</p>
+<pre class="programlisting">
+<code class="language-sh">sqlite3 fire.db <span class="s">"select name, value from fire_meta_dbinfo"</span>
+sqlite3 fire.db <span class="s">"select count(*) from sqlite_master where type = 'table'"</span>
+sqlite3 fire.db <span class="s">"select name from sqlite_master where type = 'table' and (name = 'Flag' or name like 'Flag\_%' escape '\') order by name"</span></code></pre>
+<pre class="screen">
+== the first start makes the file and the schema
+Creating database schema...
+Database initialized at version 5.0.0.
+Now listening on: http://localhost:&#60;port&#62;
+== the version the database is at
+version|5.0.0
+== tables, and those of one resource type
+1826
+Flag
+Flag_resource_history
+Flag_search_author
+Flag_search_category
+Flag_search_date
+Flag_search_encounter
+Flag_search_identifier
+Flag_search_patient
+Flag_search_subject
+== a second start with the same file
+Now listening on: http://localhost:&#60;port&#62;</pre>
+<p class="para"><span id="install-databases-sqlite-indexterm-3" class="indexterm"></span>A
+      resource type has a table of its own name for the resources as
+      they are now, one for their history, and tables for its search
+      parameters; the version is the one row of
+      <code class="literal">fire_meta_<wbr>dbinfo</code>. The file with the empty
+      schema had 27 MB in the run for this book.</p>
+<p class="para">The server needs no <b class="command">sqlite3</b> program. Who
+      looks into the file with one while the server runs should only
+      read.</p>
+</section>
+<section id="install-databases-postgresql" class="section">
+<h2 class="title"><span class="label">5.4. </span>PostgreSQL</h2>
+<p class="para"><span id="install-databases-postgresql-indexterm-1" class="indexterm"></span><span id="install-databases-postgresql-indexterm-2" class="indexterm"></span>What
+      must be there is a PostgreSQL server the machine can reach and a
+      user with a password. The settings are</p>
+<pre class="programlisting">
+<code class="language-sh">DatabaseType=PostgreSql
+ConnectionString=<span class="s">"Host=localhost;Port=55820;Database=Handbook;Username=postgres;Password=throwaway"</span></code></pre>
+<p class="para">The connection string says where that is with these
+      keywords:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 35%"><col style="width: 65%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Keyword</th>
+<th class="entry" scope="col">What it says</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">Host</code> or
+              <code class="literal">Server</code></td>
+<td class="entry">the machine PostgreSQL runs on. A string that names
+              none is refused with status 2</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Port</code></td>
+<td class="entry">its port; 5432 where the string names none. A value
+              that is no port number is refused with status 2</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Database</code> or
+              <code class="literal">DB</code></td>
+<td class="entry">the database</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Username</code>, <code class="literal">User
+              Id</code> or <code class="literal">UID</code></td>
+<td class="entry">the user</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Password</code>, <code class="literal">PWD</code>
+              or <code class="literal">PSW</code></td>
+<td class="entry">its password</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">SSL Mode</code></td>
+<td class="entry"><code class="literal">Disable</code>,
+              <code class="literal">Allow</code> or <code class="literal">Prefer</code>;
+              any other value is refused</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="install-databases-postgresql-indexterm-3" class="indexterm"></span><span id="install-databases-postgresql-indexterm-4" class="indexterm"></span>The
+      session with PostgreSQL is not encrypted: the server has no TLS
+      towards it. A connection string that asks for an encrypted
+      session is therefore refused, with status 2 and before anything
+      is sent:</p>
+<pre class="screen">
+The connection string asks for SSL Mode=Require, and this server cannot encrypt its session with PostgreSQL. SSL Mode=Disable takes a session that is not encrypted (Prefer and Allow do, too).</pre>
+<p class="para"><code class="literal">VerifyCA</code> and <code class="literal">VerifyFull</code>
+      are answered alike, and so are <code class="literal">Channel
+      Binding=Require</code>, <code class="literal">GSS Encryption
+      Mode=Require</code> and any <code class="literal">Require Auth</code>.
+      <code class="literal">Prefer</code> and <code class="literal">Allow</code> leave the
+      choice to the two programs; the server takes them and says what
+      came of it. It says the same of every host that is not this
+      machine, whatever the string says of encryption:</p>
+<pre class="screen">
+The session with PostgreSQL at localhost is not encrypted: this server has no TLS towards PostgreSQL.</pre>
+<p class="para">A keyword that names a certificate, such as <code class="literal">Root
+      Certificate</code>, is one of those that are not read. A
+      PostgreSQL on another machine is reached through a network that
+      is trusted, or through a tunnel that ends on this one.</p>
+<section id="install-databases-postgresql-made" class="section">
+<h3 class="title"><span class="label">5.4.1. </span>The Database Is Made When It Is Not There</h3>
+<p class="para"><span id="install-databases-postgresql-made-indexterm-1" class="indexterm"></span>Before
+        it connects to the database the string names, the server asks
+        the database <code class="literal">postgres</code> of the same
+        PostgreSQL, as the same user, whether there is one of that
+        name, and creates it when there is not. So a PostgreSQL that
+        was just installed is enough, if the user may create
+        databases.</p>
+<p class="para">For this book a PostgreSQL 18 ran in a container, and the
+        server was started on a database it did not have:</p>
+<pre class="programlisting">
+<code class="language-sh">docker run -d --rm --name fire-postgres -e POSTGRES_PASSWORD=throwaway \
+  -e POSTGRES_DB=Fire -p <span class="n">127</span>.<span class="n">0</span>.<span class="n">0</span>.<span class="n">1</span>:<span class="n">55820</span>:<span class="n">5432</span> postgres:<span class="n">18</span>
+
+DatabaseType=PostgreSql \
+ConnectionString=<span class="s">"Host=localhost;Port=55820;Database=Handbook;Username=postgres;Password=throwaway"</span> \
+Kestrel__Endpoints__MyHttpEndpoint__Url=http://localhost:<span class="n">5823</span> \
+ASPNETCORE_WEBROOT=server/wwwroot server/build/fire</code></pre>
+<pre class="screen">
+Creating database Handbook...
+Creating database schema...
+Database initialized at version 5.0.0.
+Now listening on: http://localhost:5823</pre>
+<p class="para">A user that may not create databases gets a warning, and
+        then the fault of the connection itself:</p>
+<pre class="screen">
+Creating database Missing...
+Warning: Could not check/create database: permission denied to create database
+Cannot connect to PostgreSQL at localhost:55820, database Missing: database "Missing" does not exist</pre>
+<p class="para">Such a user needs a database that is there and its own:
+        with a database made by an administrator
+        (<code class="literal">create database "Owned" owner fire</code>) the
+        same user started the server, and the server created the
+        schema in it. The same two lines, with another reason, are
+        what a wrong password and a PostgreSQL that does not answer
+        look like: <code class="literal">password authentication failed for user
+        "postgres"</code>, <code class="literal">the server cannot be
+        reached</code>.</p>
+<p class="para">A connection string without <code class="literal">Database</code>
+        makes nothing: the session goes to the database PostgreSQL
+        gives that user by default, the one of the user's name, and
+        the schema is created there.</p>
+</section>
+<section id="install-databases-postgresql-inside" class="section">
+<h3 class="title"><span class="label">5.4.2. </span>What Is in the Database Then</h3>
+<p class="para"><span id="install-databases-postgresql-inside-indexterm-1" class="indexterm"></span><span id="install-databases-postgresql-inside-indexterm-2" class="indexterm"></span>A
+        look with <b class="command">psql</b> at the database the server
+        made:</p>
+<pre class="programlisting">
+<code class="language-sh">docker <span class="k">exec</span> fire-postgres psql -U postgres -d Handbook \
+  -c <span class="s">"select name, value from fire_meta.dbinfo"</span> \
+  -c <span class="s">"select table_schema, count(*) as tables from information_schema.tables</span>
+      where table_schema <span class="k">in</span> (<span class="s">'public'</span>, <span class="s">'Flag'</span>, <span class="s">'fire_meta'</span>) group by <span class="n">1</span> order by <span class="n">1</span><span class="s">" \
+</span>  -c <span class="s">"select table_schema, table_name from information_schema.tables</span>
+      where table_name = <span class="s">'Flag'</span> or table_schema = <span class="s">'Flag'</span> order by <span class="n">1</span>, <span class="n">2</span><span class="s">"</span></code></pre>
+<pre class="screen">
+  name   | value
+---------+-------
+ version | 5.0.0
+(1 row)
+
+ table_schema | tables
+--------------+--------
+ Flag         |      8
+ fire_meta    |      1
+ public       |    146
+(3 rows)
+
+ table_schema |    table_name
+--------------+-------------------
+ Flag         | resource_history
+ Flag         | search_author
+ Flag         | search_category
+ Flag         | search_date
+ Flag         | search_encounter
+ Flag         | search_identifier
+ Flag         | search_patient
+ Flag         | search_subject
+ public       | Flag
+(9 rows)</pre>
+<p class="para">The resources as they are now lie in the schema
+        <code class="literal">public</code>, one table a resource type, named
+        after the type with its capitals -- a name that is written in
+        quotation marks in SQL, <code class="literal">"Flag"</code>. Each type
+        has a schema of its own name beside it for its history and its
+        search tables, and the version is the one row of
+        <code class="literal">fire_meta<wbr>.dbinfo</code>. That makes 148 schemas
+        and 1827 tables; PostgreSQL said 78 MB for a database with
+        the schema and nothing in it.</p>
+</section>
+</section>
+<section id="install-databases-sqlserver" class="section">
+<h2 class="title"><span class="label">5.5. </span>SQL Server</h2>
+<p class="para"><span id="install-databases-sqlserver-indexterm-1" class="indexterm"></span><span id="install-databases-sqlserver-indexterm-2" class="indexterm"></span>This
+      section is read from
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>sqlserver/<wbr>DatabaseProvider<wbr>.scaly</code>
+      and from the tools, which run both servers on SQL Server; no
+      session with a SQL Server was opened for this book. What the
+      server refuses it refuses before it connects, and that was run.
+      The settings, as
+      <code class="filename">tools/<wbr>measure.sh</code> gives them to a server
+      for the SQL Server it started in a container:</p>
+<pre class="programlisting">
+<code class="language-sh">DatabaseType=SqlServer
+ConnectionString=<span class="s">"Server=localhost,51433;Database=Fire;User Id=sa;Password=Throwaway!1;TrustServerCertificate=True"</span></code></pre>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 42%"><col style="width: 58%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Keyword</th>
+<th class="entry" scope="col">What it says</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">Server</code>, <code class="literal">Data
+              Source</code>, <code class="literal">Address</code>,
+              <code class="literal">Addr</code> or <code class="literal">Network
+              Address</code></td>
+<td class="entry">the machine, and behind a comma the port; 1433
+              where there is none. A <code class="literal">tcp:</code> before
+              the name is left out. What stands behind the comma and
+              is no port number is refused.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Database</code> or <code class="literal">Initial
+              Catalog</code></td>
+<td class="entry">the database</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">User Id</code>, <code class="literal">UID</code>
+              or <code class="literal">User</code></td>
+<td class="entry">the user</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Password</code> or
+              <code class="literal">PWD</code></td>
+<td class="entry">its password</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Encrypt</code></td>
+<td class="entry"><code class="literal">True</code>, <code class="literal">Yes</code> or
+              <code class="literal">Mandatory</code>, and without the keyword: the
+              session runs inside TLS. <code class="literal">False</code>,
+              <code class="literal">No</code> or <code class="literal">Optional</code>: it
+              does not. Any other value, <code class="literal">Strict</code>
+              among them, is refused</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">TrustServerCertificate</code></td>
+<td class="entry"><code class="literal">True</code> or <code class="literal">Yes</code>:
+              the certificate is taken as it is. Any other value is
+              refused where the session is encrypted</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The server logs in with a user and a password; there is no
+      keyword for the login of a Windows account
+      (<code class="literal">Integrated Security</code> is named as one that is
+      not read, like any other the table does not have).</p>
+<p class="para"><span id="install-databases-sqlserver-indexterm-3" class="indexterm"></span><span id="install-databases-sqlserver-indexterm-4" class="indexterm"></span>The
+      session is encrypted unless the string says otherwise, but the
+      server never verifies the certificate SQL Server shows. A string
+      that asks for that in so many words is refused with status 2:
+      <code class="literal">TrustServerCertificate=False</code> in an encrypted
+      session, <code class="literal">Encrypt=Strict</code>, a <code class="literal">Host Name
+      In Certificate</code>, a <code class="literal">Server
+      Certificate</code>. So is <code class="literal">Column Encryption
+      Setting=Enabled</code>, because the server has no encrypted
+      columns. A string that says nothing of the certificate is taken,
+      and the server says at its start, in a line that begins
+      <code class="literal">Warning: the SQL Server's certificate is not
+      verified</code>, what that means. With
+      <code class="literal">Encrypt=False</code> and a SQL Server on another
+      machine it says that the session is not encrypted.</p>
+<p class="para">The database is made when it is not there, as with
+      PostgreSQL; the server asks the database
+      <code class="literal">master</code> for it. Unlike with PostgreSQL, a
+      <code class="literal">master</code> that cannot be reached ends the start
+      at once (<code class="literal">Cannot connect to SQL Server at</code> with
+      the machine and the port).</p>
+</section>
+<section id="install-databases-choosing" class="section">
+<h2 class="title"><span class="label">5.6. </span>Which of the Three</h2>
+<p class="para"><span id="install-databases-choosing-indexterm-1" class="indexterm"></span>The
+      server does the same on all three, and the tools of the tree
+      hold it against the C# server on each
+      (<code class="envar">FIRE_DATABASE</code>, <a class="xref" href="user-measuring.html">Chapter 9, “What It Does in a Second” in <cite>User's Guide</cite></a>). What differs is what stands around
+      it. SQLite needs nothing installed and nobody to look after it,
+      and all of an installation's data is one file; it has no server
+      that several machines could share, and SQLite lets one write
+      happen at a time. PostgreSQL is what the server uses where
+      nothing is said, and what the figures of the README were
+      measured on. SQL Server is there for whoever has one.</p>
+</section>
+<section id="install-databases-backup" class="section">
+<h2 class="title"><span class="label">5.7. </span>Where the Data Lies, and What to Back Up</h2>
+<p class="para"><span id="install-databases-backup-indexterm-1" class="indexterm"></span><span id="install-databases-backup-indexterm-2" class="indexterm"></span>Everything
+      the server keeps is in the database: the resources, their
+      history, the search tables, the version. It writes no file of
+      its own beside it, no log but what it prints, and nothing into
+      the tree it was built in. A backup of the database is a backup
+      of the installation; the program and the web root come back
+      from the sources (<a class="xref" href="install-building.html">Chapter 2</a>), and the
+      settings are the command that starts it.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">SQLite</dt>
+<dd class="listitem"><p class="para">The file the connection string names. With the server
+            stopped, a copy of the file is the backup. While it runs,
+            SQLite's own command makes a copy that is whole:</p>
+<pre class="programlisting">
+<code class="language-sh">sqlite3 fire.db <span class="s">".backup backup.db"</span></code></pre>
+<p class="para">Run beside a server for this book, it wrote a file of
+            the same size that <code class="literal">pragma
+            integrity_<wbr>check</code> called
+            <code class="literal">ok</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">PostgreSQL</dt>
+<dd class="listitem"><p class="para">The one database the connection string names, with
+            PostgreSQL's tools. For this book the database of the
+            section above was dumped, restored under another name, and
+            a server started on the copy found the resource the first
+            one had stored:</p>
+<pre class="programlisting">
+<code class="language-sh">docker <span class="k">exec</span> fire-postgres pg_dump -U postgres -Fc -d Handbook -f /tmp/handbook.dump
+docker <span class="k">exec</span> fire-postgres psql -U postgres -c <span class="s">'create database "Restored"'</span>
+docker <span class="k">exec</span> fire-postgres pg_restore -U postgres -d Restored /tmp/handbook.dump</code></pre>
+<p class="para">The server on <code class="literal">Database=Restored</code>
+            said only where it listens: the copy had its schema and
+            its version.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">SQL Server</dt>
+<dd class="listitem"><p class="para">The one database, with SQL Server's own
+            <code class="literal">BACKUP DATABASE</code> and <code class="literal">RESTORE
+            DATABASE</code>; <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code>
+            copies a database so. Not run for this book.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A backup is owed before a newer server is started on a
+      database: a start may change the schema, and an older server
+      does not take the database back afterwards (<a class="xref" href="install-updating.html">Chapter 6</a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="install-configuring.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 4. Configuring the Server</span></a><a rel="next" class="next" href="install-updating.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 6. A Newer fire, the C# Server's Place, and Taking It Away</span></a></nav>
+</footer>
+</body>
+</html>

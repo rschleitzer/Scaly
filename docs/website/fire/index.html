@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../favicon.ico" sizes="16x16 32x32">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <title>fire — a FHIR server, generated from the definitions — scaly.io</title>
+    <meta name="description" content="fire is a FHIR R5 server generated from HL7's definitions and written in Scaly. It answers the same requests with the same bytes as the C# server the same generator was first written for, and keeps the same tables on PostgreSQL, SQLite and SQL Server. Built from its sources, with three handbooks.">
+    <link rel="stylesheet" href="../fonts/fonts.css">
+    <link rel="stylesheet" href="../dazy/site.css">
+    <style>
+        .points { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; }
+        .points h2 { font-size: 1.0625rem; letter-spacing: 0; margin: 0 0 6px; }
+        .points p { color: var(--text-muted); font-size: 0.9375rem; }
+        @media (max-width: 760px) { .points { grid-template-columns: 1fr; } }
+        /* the two tables of the record: figures to the right, a row to compare within */
+        table.plain.figures th, table.plain.figures td { padding-right: 16px; }
+        table.plain.figures th:not(:first-child), table.plain.figures td.num { text-align: right; }
+        table.plain.figures td:first-child { white-space: nowrap; }
+        .after-hero > section > .scroll { max-width: 100%; }
+    </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+    <div class="top-in">
+        <a class="logo" href="../"><img src="../scaly-lizard.svg" width="32" height="32" alt=""><span class="logo-text">scaly<span class="logo-tld">.io</span></span></a>
+        <nav aria-label="fire">
+            <a class="product" href="./" aria-current="page">fire</a>
+            <a href="#numbers">In a second</a>
+            <a href="#build">Build it</a>
+            <a href="#measuring">Measuring</a>
+            <a href="book/">Handbooks</a>
+            <span class="sep" aria-hidden="true"></span>
+            <a href="../dazzle/">dazzle</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+<div class="wide hero">
+    <div class="intro">
+        <h1>A FHIR server, generated from the definitions.</h1>
+        <p class="lead">fire is a FHIR R5 server. It is generated from HL7's definitions, written in <a href="../scaly/">Scaly</a>, and measured against the C# server the same generator was first written for. <strong>It answers the same requests with the same bytes and keeps the same tables with the same contents, so either server can go on with a database the other one wrote.</strong></p>
+    </div>
+</div>
+
+<div class="container after-hero">
+
+    <section aria-labelledby="what">
+        <p class="section-label" id="what">What it is</p>
+        <div class="points">
+            <div>
+                <h2>Generated from HL7's definitions</h2>
+                <p>The definitions of FHIR R5 are held as one XML model, <code>model/fhir.xml</code>, which a converter in the repository makes of them. A generator written in DSSSL and run by <a href="../dazzle/">dazzle</a> turns the model into the server. Nothing generated is kept in git.</p>
+            </div>
+            <div>
+                <h2>A runtime that knows no resource type</h2>
+                <p>The generator writes no code that knows a resource. It writes the model as data, and the runtime, a Scaly package written by hand, serves whatever model it is handed: 146 resource types with the model as it is.</p>
+            </div>
+            <div>
+                <h2>A drop-in for its counterpart</h2>
+                <p>The Scaly server takes the place of the C# one: the same answers byte for byte, the same tables with the same contents, on PostgreSQL, SQLite and SQL Server, and settings with the names the C# server reads them by.</p>
+            </div>
+            <div>
+                <h2>The comparison is what it is for</h2>
+                <p>The C# side lies in the repository whole and by itself, under <code>upstream/</code>: its generator and what builds its server. That makes the two servers comparable request for request, and the tests put them side by side.</p>
+            </div>
+        </div>
+    </section>
+
+    <section aria-labelledby="numbers">
+        <p class="section-label" id="numbers">What it does in a second</p>
+        <p>Both servers built for release from the model with every resource active, each on a PostgreSQL 18 of its own with 2000 Patients and 2000 Observations; 15 seconds a scenario, 64 connections; an M-series Mac with four performance and six efficiency cores, the database in Docker, the load generator on the same machine. Each figure is the median of three runs on an otherwise idle machine.</p>
+        <div class="scroll">
+        <table class="plain figures">
+            <thead>
+                <tr><th>scenario</th><th>Scaly req/s</th><th>C# req/s</th><th>a second</th><th>Scaly instructions</th><th>C# instructions</th><th>fewer</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>metadata (no database)</td><td class="num">13 561</td><td class="num">10 475</td><td class="num">1.3x</td><td class="num">903 k</td><td class="num">1 706 k</td><td class="num">1.9x</td></tr>
+                <tr><td>read a Patient</td><td class="num">14 844</td><td class="num">14 073</td><td class="num">1.1x</td><td class="num">584 k</td><td class="num">879 k</td><td class="num">1.5x</td></tr>
+                <tr><td>search by name</td><td class="num">3 773</td><td class="num">3 527</td><td class="num">1.1x</td><td class="num">1 192 k</td><td class="num">1 957 k</td><td class="num">1.6x</td></tr>
+                <tr><td>search by reference</td><td class="num">9 186</td><td class="num">8 669</td><td class="num">1.1x</td><td class="num">911 k</td><td class="num">1 307 k</td><td class="num">1.4x</td></tr>
+                <tr><td>update</td><td class="num">2 841</td><td class="num">3 138</td><td class="num">0.9x</td><td class="num">2 152 k</td><td class="num">2 751 k</td><td class="num">1.3x</td></tr>
+                <tr><td>create</td><td class="num">4 077</td><td class="num">4 528</td><td class="num">0.9x</td><td class="num">1 650 k</td><td class="num">1 881 k</td><td class="num">1.1x</td></tr>
+            </tbody>
+        </table>
+        </div>
+        <p>“Instructions” are what the server process retired for one request, as the kernel counts them; the three runs of a figure agree within one per cent. Memory after a run: 35 to 49 MB for the Scaly server, 452 to 473 MB for the C# server.</p>
+        <p>How to read it: the database is the limit of every scenario that queries, and as both servers send it the same work they answer about as many requests a second. What differs is what the server itself costs, and that is counted in instructions. In instructions the Scaly server is 1.4 to 1.9 times cheaper for what reads, the more so the less a request leaves to the database; a write is closer, 1.1 to 1.3 times. The requests a second of a whole series vary with the machine by 20 to 50 per cent: compare within a row.</p>
+        <p class="facts-note">The table is the one the <a href="https://github.com/rschleitzer/fire#readme">README</a> states, with how each figure was measured; <code>tools/throughput.sh postgresql</code> makes it.</p>
+    </section>
+
+    <section aria-labelledby="build">
+        <p class="section-label" id="build">Build it</p>
+        <p>fire is handed out as its sources and built where it runs: there is no archive and no installer. It needs the <a href="../download/">Scaly toolchain</a> and <a href="../dazzle/install/">dazzle</a>, the DSSSL processor the generator runs in (<code>DAZZLE</code> names one that is not on the PATH). In a checkout of the <a href="https://github.com/rschleitzer/fire">repository</a>:</p>
+        <pre class="code"><code><span class="c"># the program, the model as records, the SQL of the schema, the web root</span>
+tools/generate.sh
+mkdir -p server/build
+scaly build server/fire.scaly -o server/build/fire
+
+<span class="c"># a server with SQLite, its database the file fire.db</span>
+DatabaseType=Sqlite ConnectionString="Data Source=fire.db" \
+ASPNETCORE_WEBROOT=server/wwwroot server/build/fire
+<span class="out">Creating database schema...
+Database initialized at version 5.0.0.</span></code></pre>
+        <p>The server makes its schema at the first start and then listens on port 5080: <code>http://localhost:5080/</code> is its documentation, <code>http://localhost:5080/fire/metadata</code> its capability statement, <code>http://localhost:5080/fire/Patient</code> a search. The settings are taken from the environment: <code>DatabaseType</code> (<code>PostgreSql</code>, <code>SqlServer</code>, <code>Sqlite</code>), <code>ConnectionString</code>, and <code>Kestrel__Endpoints__MyHttpEndpoint__Url</code> for another address.</p>
+        <p class="muted">Step by step, with every setting and the three databases: <a href="book/book-install.html">Installation</a>, from <a href="book/install-building.html">building</a> and <a href="book/install-starting.html">the first start</a> to <a href="book/install-databases.html">a database</a>.</p>
+    </section>
+
+    <section aria-labelledby="measuring">
+        <p class="section-label" id="measuring">How it is measured</p>
+        <p>The tests put the two servers side by side. Each starts a database of its own, a container for PostgreSQL and SQL Server and a file for SQLite, and needs Docker, dotnet 10 for the C# server and, for the first, a checkout of <a href="https://github.com/rschleitzer/pyrtest">pyrtest</a>.</p>
+        <div class="scroll">
+        <table class="plain">
+            <tbody>
+                <tr><td><code>tools/measure.sh both</code></td><td>pyrtest, 259 black-box tests over HTTP, against each server</td></tr>
+                <tr><td><code>tools/measure.sh turns</code></td><td>the servers take turns on one database: more than 460 requests and 311 writing steps must be answered alike (status, content type, body), and every row either writes must be the same</td></tr>
+                <tr><td><code>tools/measure.sh client</code></td><td>the client's test against each server, and each server's orderly end on SIGTERM</td></tr>
+                <tr><td><code>tools/variant-test.sh</code>, <code>tools/upgrade-test.sh</code></td><td>the same comparison for a changed model, and for a database lifted by upgrade steps</td></tr>
+                <tr><td><code>tools/throughput.sh</code></td><td>the table above</td></tr>
+            </tbody>
+        </table>
+        </div>
+        <p>Passing pyrtest does not mean answering alike: the turns found differences the suite had not.</p>
+        <p class="muted">How to run them and how to read what they say: <a href="book/user-measuring.html">measuring</a> in the User's Guide, and <a href="book/dev-testing.html">testing</a> in the Developer's Guide.</p>
+    </section>
+
+    <section aria-labelledby="handbooks">
+        <p class="section-label" id="handbooks">Handbooks</p>
+        <h2 id="book">The fire Book</h2>
+        <p>The handbooks of fire are one DocBook document, a set of three books, set by dazzle, the processor that also runs fire's generator, with the outfit for DocBook that <a href="../dazy/">dazy</a> brings. Their pages on this site are the same document, written as HTML by the same stylesheets, and the box at the head of a page searches the indexes of all three. The requests the books show were sent to a server and are printed with what it answered; a script in the repository sends the central ones again and compares. All of it is a first draft.</p>
+        <!-- handbooks: written by docs/books.sh -->
+        <div class="handbooks">
+            <article class="handbook">
+                <h3><a href="book/book-install.html">Installation</a></h3>
+                <p class="handbook-sub">Building fire, starting it, and giving it a database</p>
+                <p>How fire gets onto a machine and answers there: what it needs, generating and building the server from its sources, the first start and the first requests, every setting the server reads, the three databases and what the server makes in one at its first start, a newer fire on an older database, and taking fire away again.</p>
+                <ul class="handbook-forms">
+                    <li><span class="handbook-language">English</span><span class="handbook-get"><a class="tag" href="book/book-install.html">Read it here</a><a class="tag" href="book/index-install.html">Index</a><span class="handbook-pdf"><a class="tag" href="book/fire-install.pdf">PDF</a><span class="handbook-size">32 pages, 1.3 MB</span></span></span></li>
+                    <li lang="de"><span class="handbook-language">Deutsch</span><span class="handbook-get"><a class="tag" href="book/de/book-install.html" hreflang="de">Hier lesen</a><a class="tag" href="book/de/index-install.html" hreflang="de">Stichwortverzeichnis</a><span class="handbook-pdf"><a class="tag" href="book/de/fire-install.pdf" hreflang="de">PDF</a><span class="handbook-size">34 Seiten, 1,3 MB</span></span></span></li>
+                </ul>
+            </article>
+            <article class="handbook">
+                <h3><a href="book/book-user.html">User&#x27;s Guide</a></h3>
+                <p class="handbook-sub">Asking a FHIR R5 server, and running one</p>
+                <p>The manual of fire, in two parts. The first is for whoever asks the server over HTTP: what it answers and in which formats, the interactions on a resource and on a type, search, and what is sent and answered as a Bundle. The second is for whoever runs a server: the pages it serves beside the interface, the three databases as a user sees them, loading data, the client for Scaly programs, and how the Scaly server and the C# server are measured against each other. An appendix says what is not here.</p>
+                <ul class="handbook-forms">
+                    <li><span class="handbook-language">English</span><span class="handbook-get"><a class="tag" href="book/book-user.html">Read it here</a><a class="tag" href="book/index-user.html">Index</a><span class="handbook-pdf"><a class="tag" href="book/fire-user.pdf">PDF</a><span class="handbook-size">126 pages, 4.0 MB</span></span></span></li>
+                    <li lang="de"><span class="handbook-language">Deutsch</span><span class="handbook-title">Benutzerhandbuch</span><span class="handbook-get"><a class="tag" href="book/de/book-user.html" hreflang="de">Hier lesen</a><a class="tag" href="book/de/index-user.html" hreflang="de">Stichwortverzeichnis</a><span class="handbook-pdf"><a class="tag" href="book/de/fire-user.pdf" hreflang="de">PDF</a><span class="handbook-size">137 Seiten, 4,2 MB</span></span></span></li>
+                </ul>
+            </article>
+            <article class="handbook">
+                <h3><a href="book/book-developer.html">Developer&#x27;s Guide</a></h3>
+                <p class="handbook-sub">How fire is made, for whoever changes it</p>
+                <p>How fire is built, and why it is built so: the model made of HL7&#x27;s definitions, the generator that writes it out as data, the C# side the Scaly server is measured against, the runtime with its interactions, its storage and its search, the client, and these books. Each chapter says what its piece is for, how its parts work together, and what must hold in it: the rules that break when the obvious is done, each with the test that holds it.</p>
+                <ul class="handbook-forms">
+                    <li><span class="handbook-language">English</span><span class="handbook-get"><a class="tag" href="book/book-developer.html">Read it here</a><a class="tag" href="book/index-developer.html">Index</a><span class="handbook-pdf"><a class="tag" href="book/fire-developer.pdf">PDF</a><span class="handbook-size">195 pages, 7.4 MB</span></span></span></li>
+                    <li lang="de"><span class="handbook-language">Deutsch</span><span class="handbook-title">Entwicklerhandbuch</span><span class="handbook-get"><a class="tag" href="book/de/book-developer.html" hreflang="de">Hier lesen</a><a class="tag" href="book/de/index-developer.html" hreflang="de">Stichwortverzeichnis</a><span class="handbook-pdf"><a class="tag" href="book/de/fire-developer.pdf" hreflang="de">PDF</a><span class="handbook-size">217 Seiten, 7,8 MB</span></span></span></li>
+                </ul>
+            </article>
+        </div>
+        <p class="handbooks-all"><a class="tag" href="book/">All of them, with their contents</a><a class="tag" href="book/de/" lang="de" hreflang="de">Alle, mit ihrem Inhalt</a></p>
+        <!-- /handbooks -->
+    </section>
+
+    <section aria-labelledby="not">
+        <p class="section-label" id="not">Not here</p>
+        <ul class="plain not-here">
+            <li>There is no release: no archive, no installer, no program built for you. fire is generated and built from its sources.</li>
+            <li>It speaks HTTP without TLS, on the loopback address, and authenticates nobody: it is meant to stand behind something that does.</li>
+            <li>Comparing the two servers needs more than running one: Docker, dotnet 10, and pyrtest for the black-box tests.</li>
+            <li>The figures are those of one machine, with the load generator on it.</li>
+            <li>The handbooks are a first draft.</li>
+        </ul>
+        <p class="muted" style="margin-top:14px">The whole list: the appendix <a href="book/user-not-here.html">on what is not here</a> in the User's Guide, and the <a href="https://github.com/rschleitzer/fire#readme">README</a>.</p>
+    </section>
+
+    <section aria-labelledby="source">
+        <p class="section-label" id="source">Where it comes from</p>
+        <p>fire is written in <a href="../scaly/">Scaly</a>; its generator is DSSSL and runs in <a href="../dazzle/">dazzle</a>. It is free software under the MIT License. <code>upstream/</code>, the C# side, carries a licence of its own, also MIT, in <code>upstream/LICENSE</code>; the converter that makes the model is a port of upstream's, and what it takes from it stays under that licence.</p>
+        <p>How it is made, what must hold in each of its pieces and how a change is made is the subject of the <a href="book/book-developer.html">Developer's Guide</a>, from <a href="book/dev-overview.html">what it is made of</a> to <a href="book/dev-change.html">a change</a>.</p>
+        <p><a class="tag" href="https://github.com/rschleitzer/fire">Source on GitHub</a></p>
+    </section>
+</div>
+</main>
+
+<footer class="footer">
+    <a href="../">scaly.io</a>
+    <a href="../dazzle/">dazzle</a>
+    <a href="https://github.com/rschleitzer/fire">GitHub</a>
+    <span class="grow"></span>
+    <span>Made by Ralf Schleitzer</span>
+</footer>
+
+<script src="../dazy/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2. Generating and Building – The fire Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The fire Book">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-what.html" title="Chapter 1. What fire Is and What It Needs">
+<link rel="next" href="install-starting.html" title="Chapter 3. The First Start">
+<link rel="index" href="index-install.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/install-building.html" title="Deutsch">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The fire Book</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Chapter 2. Generating and Building</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Search the index"><a href="index-install.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="install-what.html" title="Chapter 1. What fire Is and What It Needs"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The fire Book"><span class="way">Start</span></a><a rel="next" class="next" href="install-starting.html" title="Chapter 3. The First Start"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/install-building.html">Deutsch</a></nav>
+</header>
+<main id="text">
+<section id="install-building" class="chapter">
+<h1 class="title"><span class="label">Chapter 2. </span>Generating and Building</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="install-building.html#install-building-sources"><span class="label">2.1. </span>The Sources</a></li>
+<li class="section"><a href="install-building.html#install-building-generating"><span class="label">2.2. </span>Generating</a></li>
+<li class="section"><a href="install-building.html#install-building-build"><span class="label">2.3. </span>Building</a></li>
+<li class="section"><a href="install-building.html#install-building-release"><span class="label">2.4. </span>A Build for Release</a></li>
+<li class="section"><a href="install-building.html#install-building-time"><span class="label">2.5. </span>How Long It Takes</a></li>
+<li class="section"><a href="install-building.html#install-building-where"><span class="label">2.6. </span>What Lies Where, and Moving It</a></li>
+</ol>
+</nav>
+<p class="para">This chapter takes a machine that has what
+    <a class="xref" href="install-what.html#install-what-build">Section 1.3</a> lists from the sources to a
+    built server: the tree is fetched, what is generated is generated,
+    and the program is built. All commands are given in the root of the
+    tree. Whoever builds fire to change it reads on in
+    <a class="xref" href="dev-building.html">Chapter 2, “Generating and Building” in <cite>Developer's Guide</cite></a>, which says what each step does
+    inside.</p>
+<section id="install-building-sources" class="section">
+<h2 class="title"><span class="label">2.1. </span>The Sources</h2>
+<p class="para"><span id="install-building-sources-indexterm-1" class="indexterm"></span><span id="install-building-sources-indexterm-2" class="indexterm"></span>The
+      tree is fetched with git:</p>
+<pre class="programlisting">
+<code class="language-sh">git clone https://github.com/rschleitzer/fire.git
+<span class="k">cd</span> fire</code></pre>
+<p class="para">What is in it, as far as an installation is concerned:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Directory</th>
+<th class="entry" scope="col">What it is</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">model/</code></td>
+<td class="entry">the model: HL7's definitions as one XML document,
+              <code class="filename">model/<wbr>fhir.xml</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">codegen/</code></td>
+<td class="entry">the generator, run by dazzle</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages<span class="nb">/f</span>hir/</code></td>
+<td class="entry">the runtime, a package of Scaly</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">documentation/</code></td>
+<td class="entry">the documentation the server serves, in
+              DocBook</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/</code></td>
+<td class="entry">the scripts that generate and measure</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">upstream/</code></td>
+<td class="entry">the C# side; the generator reads files of its
+              <code class="filename">upstream/<wbr>codegen/</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">There is no directory <code class="filename made">server/</code>
+      yet. It is where everything of the next two sections goes, and git
+      is told to pass over all of it.</p>
+</section>
+<section id="install-building-generating" class="section">
+<h2 class="title"><span class="label">2.2. </span>Generating</h2>
+<p class="para"><span id="install-building-generating-indexterm-1" class="indexterm"></span><span id="install-building-generating-indexterm-2" class="indexterm"></span>One
+      script writes everything the server is built from that is not
+      written by hand:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/generate.sh</code></pre>
+<p class="para"><span id="install-building-generating-indexterm-3" class="indexterm"></span>It
+      runs dazzle, as the command <b class="command">dazzle</b> of the
+      <code class="envar sh">PATH</code>. Where dazzle is not there, or
+      another one is to be taken, the variable <code class="envar">DAZZLE</code>
+      names the program:</p>
+<pre class="programlisting">
+<code class="language-sh">DAZZLE=<var class="replaceable">path/to</var>/dazzle tools/generate.sh</code></pre>
+<p class="para">The script says nothing when all went well and ends with
+      status 0. In the run for this book it took about nine seconds.
+      Afterwards these are there:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">File or directory</th>
+<th class="entry" scope="col">What it is</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename made">server/<wbr>fire<wbr>.scaly</code></td>
+<td class="entry">the program: a few lines that hand the model to the
+              runtime</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">server/<wbr>fire/<wbr>Model<wbr>.scaly</code></td>
+<td class="entry">the model as data for the runtime, about 2 MB</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">server/<wbr>fire<span class="nb">/s</span>ql/</code></td>
+<td class="entry">for each of the three databases the script that makes
+              the schema and the two that make and drop the search
+              indexes: nine files</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">server/<wbr>fire/<wbr>Schema<wbr>.scaly</code></td>
+<td class="entry">those nine scripts as data for the runtime, about
+              4 MB</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">server/<wbr>wwwroot/</code></td>
+<td class="entry">the web root: 211 pages (one for each of the 146 resource
+              types, and the documentation), the scripts of the pages in
+              <code class="filename made">server/<wbr>wwwroot<span class="nb">/j</span>s/</code>, style
+              sheets in <code class="filename made">server/<wbr>wwwroot<span class="nb">/c</span>ss/</code>,
+              and images</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">packages/<wbr>fireclient/</code></td>
+<td class="entry">the search parameters of the model's resources for
+              the client package; the server does not use it
+              (<a class="xref" href="user-clients.html">Chapter 8, “A Client for Scaly Programs” in <cite>User's Guide</cite></a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The script writes all of this into a temporary directory and
+      puts it in the place of what was there only when it is whole. It
+      can be run again at any time: a second run over the first left
+      every file with the same bytes, nothing of an earlier run stays
+      behind, and a built server in
+      <code class="filename made">server/<wbr>build/</code> is left
+      alone.</p>
+<p class="para"><span id="install-building-generating-indexterm-4" class="indexterm"></span>A
+      run that fails changes nothing in the tree. Where no dazzle is
+      found the script ends with status 1 and one line:</p>
+<pre class="screen">
+generate: no dazzle: dazzle is not a program (it is looked for on the PATH, or DAZZLE names it)</pre>
+<p class="para">A message of dazzle itself is shown as dazzle wrote it, and
+      where it is an error the script names the stylesheet that has it
+      and ends with status 1.</p>
+</section>
+<section id="install-building-build" class="section">
+<h2 class="title"><span class="label">2.3. </span>Building</h2>
+<p class="para"><span id="install-building-build-indexterm-1" class="indexterm"></span>The
+      server is built by the tool of the Scaly toolchain, into a
+      directory that is made first:</p>
+<pre class="programlisting">
+<code class="language-sh">mkdir -p server/build
+scaly build server/fire.scaly -o server/build/fire</code></pre>
+<p class="para">The tool says nothing when the program is built. It compiles
+      the generated program, the runtime, and the packages of the
+      toolchain the runtime asks for, and links them to one program,
+      <code class="filename made">server/<wbr>build<span class="nb">/f</span>ire</code>.</p>
+<p class="para"><span id="install-building-build-indexterm-2" class="indexterm"></span>The
+      first line is needed: the tool does not make the directory of the
+      program it writes. Without the directory everything is compiled and the linker
+      fails; on a Mac it says:</p>
+<pre class="screen">
+ld: open() failed, errno=2 (No such file or directory) for 'server/build/fire'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+Error: Linker failed</pre>
+<p class="para"><span id="install-building-build-indexterm-3" class="indexterm"></span>The
+      build is started in the root of the tree, because that is where
+      the tool looks for the runtime: a package a program asks for is
+      taken from the toolchain's own packages or from the directory
+      <code class="filename">packages/</code> of the directory the tool runs in.
+      Started elsewhere, in <code class="filename made">server/</code>
+      for one, it ends with <code class="literal">package not found: fhir
+      0.1.0</code>. And in a tree where nothing was generated yet it
+      has nothing to build and says <code class="literal">Error: Could not read input
+      file</code>.</p>
+</section>
+<section id="install-building-release" class="section">
+<h2 class="title"><span class="label">2.4. </span>A Build for Release</h2>
+<p class="para"><span id="install-building-release-indexterm-1" class="indexterm"></span><span id="install-building-release-indexterm-2" class="indexterm"></span>The
+      build above is the one a developer works with. A server that is
+      to do work is built with optimisation:</p>
+<pre class="programlisting">
+<code class="language-sh">scaly build server/fire.scaly -o server/build/fire --release</code></pre>
+<p class="para">It is the same program otherwise: the same settings, the same
+      answers, the same database. The figures the README of fire gives
+      for the server are of a build for release
+      (<a class="xref" href="user-measuring.html">Chapter 9, “What It Does in a Second” in <cite>User's Guide</cite></a>).</p>
+</section>
+<section id="install-building-time" class="section">
+<h2 class="title"><span class="label">2.5. </span>How Long It Takes</h2>
+<p class="para"><span id="install-building-time-indexterm-1" class="indexterm"></span>On
+      the machine of this book, an Apple M1 Pro, in one run: generating
+      about nine seconds; a first build, which compiles the toolchain's
+      packages too, about twelve seconds of processor time, for release
+      as well as without. The toolchain keeps what it compiled, so a
+      build that is repeated with nothing changed takes about a
+      second.</p>
+<p class="para">The program built there had 7 to 8 MB, the web root 19 MB in
+      427 files.</p>
+</section>
+<section id="install-building-where" class="section">
+<h2 class="title"><span class="label">2.6. </span>What Lies Where, and Moving It</h2>
+<p class="para"><span id="install-building-where-indexterm-1" class="indexterm"></span>An
+      installation is two things: the program
+      <code class="filename made">server/<wbr>build<span class="nb">/f</span>ire</code> and the
+      directory <code class="filename made">server/<wbr>wwwroot/</code>. They
+      can be used where they lie, as the next chapter does. They can
+      also be copied to a directory of their own; nothing else of the
+      tree is read when the server runs. The server looks for its web
+      root as the directory <code class="filename made">wwwroot</code> of
+      the directory it is started in, unless a setting names another
+      place, so the simplest layout is the program with
+      <code class="filename made">wwwroot</code> beside it, started
+      there:</p>
+<pre class="programlisting">
+<code class="language-sh">mkdir <var class="replaceable">directory</var>
+cp server/build/fire <var class="replaceable">directory</var>/fire
+cp -R server/wwwroot <var class="replaceable">directory</var>/wwwroot</code></pre>
+<p class="para">The program is for the machine it was built on. It loads
+      SQLite's and OpenSSL's libraries when it starts; on the Mac of
+      this book it looks for them in the places they had when it was
+      linked, which are those of Homebrew's packages
+      <code class="literal">sqlite</code> and <code class="literal">openssl@3</code>. Building on the machine that runs the server avoids the
+      question of where they lie.</p>
+<p class="para">A server without its web root still answers the API. It
+      serves no files then: no documentation, and no pages for a
+      browser.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="install-what.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 1. What fire Is and What It Needs</span></a><a rel="next" class="next" href="install-starting.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 3. The First Start</span></a></nav>
+</footer>
+</body>
+</html>

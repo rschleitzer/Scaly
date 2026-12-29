@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2. One Resource, One Type: Create, Read, Update, Patch, Delete, History – The fire Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The fire Book">
+<link rel="up" href="part-user-requests.html" title="Part I. Asking the Server">
+<link rel="prev" href="user-overview.html" title="Chapter 1. What the Server Answers">
+<link rel="next" href="user-search.html" title="Chapter 3. Searching">
+<link rel="index" href="index-user.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/user-rest.html" title="Deutsch">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The fire Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="part-user-requests.html">Part I. Asking the Server</a></li><li><span aria-current="page">Chapter 2. One Resource, One Type: Create, Read, Update, Patch, Delete, History</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-user.html" data-book="1" data-label="Search the index"><a href="index-user.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="user-overview.html" title="Chapter 1. What the Server Answers"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-user-requests.html" title="Part I. Asking the Server"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The fire Book"><span class="way">Start</span></a><a rel="next" class="next" href="user-search.html" title="Chapter 3. Searching"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/user-rest.html">Deutsch</a></nav>
+</header>
+<main id="text">
+<section id="user-rest" class="chapter">
+<h1 class="title"><span class="label">Chapter 2. </span>One Resource, One Type: Create, Read, Update, Patch, Delete, History</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="user-rest.html#user-rest-examples"><span class="label">2.1. </span>The Examples</a></li>
+<li class="section"><a href="user-rest.html#user-rest-create"><span class="label">2.2. </span>Create</a><ol>
+<li class="section"><a href="user-rest.html#user-rest-prefer"><span class="label">2.2.1. </span>What a Write Answers: <code class="literal">Prefer</code></a></li>
+<li class="section"><a href="user-rest.html#user-rest-provenance"><span class="label">2.2.2. </span>A Provenance with the Write: <code class="literal">X<span class="nb">-P</span>rovenance</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="user-rest.html#user-rest-read"><span class="label">2.3. </span>Read, and Read a Version</a></li>
+<li class="section"><a href="user-rest.html#user-rest-update"><span class="label">2.4. </span>Update, and Create by Update</a><ol>
+<li class="section"><a href="user-rest.html#user-rest-if-match"><span class="label">2.4.1. </span>The Version a Client Expects: <code class="literal">If<span class="nb">-M</span>atch</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="user-rest.html#user-rest-patch"><span class="label">2.5. </span>Patch</a></li>
+<li class="section"><a href="user-rest.html#user-rest-delete"><span class="label">2.6. </span>Delete, and What a Delete Leaves</a></li>
+<li class="section"><a href="user-rest.html#user-rest-conditional"><span class="label">2.7. </span>The Conditional Forms</a><ol>
+<li class="section"><a href="user-rest.html#user-rest-conditional-create"><span class="label">2.7.1. </span>Create Unless It Is There: <code class="literal">If<span class="nb">-N</span>one-<wbr>Exist</code></a></li>
+<li class="section"><a href="user-rest.html#user-rest-conditional-update"><span class="label">2.7.2. </span>Update What a Search Finds</a></li>
+<li class="section"><a href="user-rest.html#user-rest-conditional-delete"><span class="label">2.7.3. </span>Delete What a Search Finds</a></li>
+<li class="section"><a href="user-rest.html#user-rest-criteria"><span class="label">2.7.4. </span>What Counts as a Criterion</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-rest.html#user-rest-history"><span class="label">2.8. </span>The Three Histories</a><ol>
+<li class="section"><a href="user-rest.html#user-rest-history-pages"><span class="label">2.8.1. </span>Pages: <code class="literal">_count</code> and <code class="literal">_offset</code></a></li>
+<li class="section"><a href="user-rest.html#user-rest-history-type"><span class="label">2.8.2. </span>Of a Type, and of Everything</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-rest.html#user-rest-versions"><span class="label">2.9. </span>Versions in Short</a></li>
+<li class="section"><a href="user-rest.html#user-rest-validation"><span class="label">2.10. </span>What Is Refused: Validation</a></li>
+</ol>
+</nav>
+<p class="para">This chapter goes through the requests that deal with one
+    resource or with the resources of one type: what is sent, what the
+    server answers, and what it does at the edges -- an id that is not
+    there, a resource that was deleted, a version that is not the one the
+    client expects, a resource that is not valid. Search is the subject of
+    <a class="xref" href="user-search.html">Chapter 3</a>, Bundles of
+    <a class="xref" href="user-bundles.html">Chapter 4</a>; the forms of an answer and the fields
+    of its head are said once, in <a class="xref" href="user-overview.html">Chapter 1</a>.</p>
+<section id="user-rest-examples" class="section">
+<h2 class="title"><span class="label">2.1. </span>The Examples</h2>
+<p class="para"><span id="user-rest-examples-indexterm-1" class="indexterm"></span>Every request of this chapter was sent with
+      <b class="command">curl</b> to a server of the built tree that keeps its
+      data in SQLite and listens on port 5830, and every answer shown is
+      what that server answered. The commands assume two variables:</p>
+<pre class="programlisting">
+<code class="language-sh">BASE=http://localhost:<span class="n">5830</span>/fire
+JSON=<span class="s">'Content-Type: application/fhir+json'</span></code></pre>
+<p class="para">The ids the server makes and the times are those of that run;
+      they are others in every run. The server writes a resource on one
+      line. For the page such a line is broken after a comma between two
+      members, and where it is long, <code class="literal">...</code> stands in the
+      place of what is left out. A long command is broken the same way:
+      at a backslash between two arguments, and its JSON after a
+      comma, which changes nothing of what is sent. A line that is too
+      long even so -- an address, a sentence of diagnostics -- is carried
+      on in the next line by the page. Nothing marks that place: the
+      server's line does not end there.</p>
+<p class="para">The requests are kept as scripts, one a section:
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>rest/<wbr>create.sh</code>, <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>rest/<wbr>update.sh</code>,
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>rest/<wbr>patch.sh</code>, <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>rest/<wbr>delete.sh</code>,
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>rest/<wbr>conditional.sh</code>, <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>rest/<wbr>criteria.sh</code>,
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>rest/<wbr>history.sh</code>
+      and <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>rest/<wbr>validation.sh</code>, each with what it prints
+      beside it (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>rest/<wbr>create.out</code> and so on, with
+      <code class="literal">&#60;id&#62;</code>, <code class="literal">&#60;time&#62;</code> and
+      <code class="literal">localhost:&#60;port&#62;</code> in the place of what
+      changes from run to run). Each starts a server of its own on an
+      empty database, so the versions it shows begin at 1.
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> runs them again and
+      compares.</p>
+</section>
+<section id="user-rest-create" class="section">
+<h2 class="title"><span class="label">2.2. </span>Create</h2>
+<p class="para"><span id="user-rest-create-indexterm-1" class="indexterm"></span><span id="user-rest-create-indexterm-2" class="indexterm"></span>A resource is created by a <code class="literal">POST</code> to its type.
+      The body is the resource in JSON:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i -H <span class="s">"$JSON"</span> -d <span class="s">'{"resourceType":"Patient",</span>
+<span class="s">"name"</span>:[{<span class="s">"family"</span>:<span class="s">"Chalmers"</span>,<span class="s">"given"</span>:[<span class="s">"Peter"</span>,<span class="s">"James"</span>]}],<span class="s">"gender"</span>:<span class="s">"male"</span>,
+<span class="s">"birthDate"</span>:<span class="s">"1974-12-25"</span>}<span class="s">' $BASE/Patient</span></code></pre>
+<pre class="screen">
+HTTP/1.1 201 Created
+Date: Tue, 29 Dec 2026 12:26:22 GMT
+Location: http://localhost:5830/fire/Patient/e48e0417-8332-4801-85cf-aff64c79d942/_history/1
+ETag: W/"1"
+Last-Modified: Tue, 29 Dec 2026 12:26:22 GMT
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 244
+
+{"resourceType":"Patient","name":[{"family":"Chalmers","given":["Peter",
+"James"]}],"gender":"male","birthDate":"1974-12-25",
+"id":"e48e0417-8332-4801-85cf-aff64c79d942","meta":{"versionId":"1",
+"lastUpdated":"2026-12-29T12:26:22.805\u002B00:00"}}</pre>
+<p class="para">The server gives the resource an id, a UUID, and stamps it:
+      <code class="literal">meta.versionId</code> is <code class="literal">1</code> and
+      <code class="literal">meta.lastUpdated</code> the time of the write, in UTC
+      with milliseconds. The answer is the resource as it is stored now,
+      and its head names the version three times: in
+      <code class="literal">Location</code>, the address of exactly this version, in
+      <code class="literal">ETag</code> and in
+      <code class="literal">Last<span class="nb">-M</span>odified</code>.<span id="user-rest-create-indexterm-3" class="indexterm"></span><span id="user-rest-create-indexterm-4" class="indexterm"></span><span id="user-rest-create-indexterm-5" class="indexterm"></span><span id="user-rest-create-indexterm-6" class="indexterm"></span></p>
+<p class="para">What the client sent is kept as it was sent: the members in
+      their order, and the members <code class="literal">id</code> and
+      <code class="literal">meta</code> are added at the end when the resource did
+      not have them. Where it had them, they stay in their place and get
+      the server's values. An id the client names in a create is not
+      taken, and neither are a version and a time; everything else in
+      <code class="literal">meta</code> stays:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s -H <span class="s">"$JSON"</span> -d <span class="s">'{"resourceType":"Patient","id":"mine",</span>
+<span class="s">"meta"</span>:{<span class="s">"versionId"</span>:<span class="s">"99"</span>,<span class="s">"lastUpdated"</span>:<span class="s">"2000-01-01T00:00:00Z"</span>,
+<span class="s">"tag"</span>:[{<span class="s">"code"</span>:<span class="s">"kept"</span>}]},<span class="s">"gender"</span>:<span class="s">"female"</span>}<span class="s">' $BASE/Patient</span></code></pre>
+<pre class="screen">
+{"resourceType":"Patient","id":"d8d42c33-ae2b-4796-a7e6-1bde5d12d445",
+"meta":{"versionId":"1","lastUpdated":"2026-12-29T12:26:23.050\u002B00:00",
+"tag":[{"code":"kept"}]},"gender":"female"}</pre>
+<p class="para">A client that wants to choose the id itself creates the resource
+      with <code class="literal">PUT</code> (<a class="xref" href="user-rest.html#user-rest-update">Section 2.4</a>).
+      The <code class="literal">Content<span class="nb">-T</span>ype</code> of the request is not looked at:
+      the body is read as JSON whatever it says, and a body in XML is
+      refused (<a class="xref" href="user-rest.html#user-rest-validation">Section 2.10</a>).</p>
+<section id="user-rest-prefer" class="section">
+<h3 class="title"><span class="label">2.2.1. </span>What a Write Answers: <code class="literal">Prefer</code></h3>
+<p class="para"><span id="user-rest-prefer-indexterm-1" class="indexterm"></span>A create, an update and a patch answer with the resource.
+        The field <code class="literal">Prefer</code> of the request changes the
+        body; the status, <code class="literal">Location</code>,
+        <code class="literal">ETag</code> and <code class="literal">Last<span class="nb">-M</span>odified</code> stay
+        as they are. With
+        <code class="literal">return=minimal</code> there is no body:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i -H <span class="s">"$JSON"</span> -H <span class="s">'Prefer: return=minimal'</span> -d \
+  <span class="s">'{"resourceType":"Patient","gender":"other"}'</span> <span class="e">$BASE</span>/Patient</code></pre>
+<pre class="screen">
+HTTP/1.1 201 Created
+Date: Tue, 29 Dec 2026 12:26:23 GMT
+Location: http://localhost:5830/fire/Patient/1acac2ba-3fdb-4f55-9f92-281be0142abd/_history/1
+ETag: W/"1"
+Last-Modified: Tue, 29 Dec 2026 12:26:23 GMT
+Content-Length: 0</pre>
+<p class="para">With <code class="literal">return=OperationOutcome</code> the body is an
+        OperationOutcome that says the write went well:</p>
+<pre class="screen">
+{"resourceType":"OperationOutcome","issue":[{"severity":"information",
+"code":"informational","diagnostics":"Operation successful"}]}</pre>
+<p class="para">The field is compared as a whole with these two values.
+        Anything else in it -- <code class="literal">return=representation</code>,
+        or <code class="literal">return=minimal</code> with a second preference
+        behind a semicolon -- is answered with the resource.</p>
+</section>
+<section id="user-rest-provenance" class="section">
+<h3 class="title"><span class="label">2.2.2. </span>A Provenance with the Write: <code class="literal">X<span class="nb">-P</span>rovenance</code></h3>
+<p class="para"><span id="user-rest-provenance-indexterm-1" class="indexterm"></span><span id="user-rest-provenance-indexterm-2" class="indexterm"></span>A create, an update and a patch that succeed take a
+        Provenance along in the field <code class="literal">X<span class="nb">-P</span>rovenance</code>: a
+        JSON object with the members of a Provenance. The server makes it
+        a Provenance whose one <code class="literal">target</code> is the resource
+        just written -- a <code class="literal">target</code> and a
+        <code class="literal">resourceType</code> in the field are replaced -- and
+        stores it under an id of its own:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s -X PUT -H <span class="s">"$JSON"</span> \
+  -H <span class="s">'X-Provenance: {"recorded":"2026-05-05T05:05:05Z","agent":[{"who":{"reference":"Practitioner/gp1"}}]}'</span> \
+  -d <span class="s">'{"resourceType":"Patient","gender":"male"}'</span> <span class="e">$BASE</span>/Patient/pat5
+curl -s <span class="s">"$BASE/Provenance?target=Patient/pat5"</span></code></pre>
+<pre class="screen">
+{"resourceType":"Bundle","type":"searchset","link":[{"relation":"self",
+"url":"http://localhost:5830/fire/Provenance?target=Patient/pat5"}],
+"total":1,
+"entry":[{"fullUrl":"http://localhost:5830/fire/Provenance/64568f9a-2be9-4195-9fa4-78ce510e8ed2",
+"resource":{"recorded":"2026-05-05T05:05:05Z",
+"agent":[{"who":{"reference":"Practitioner/gp1"}}],
+"resourceType":"Provenance","target":[{"reference":"Patient/pat5"}],
+"id":"64568f9a-2be9-4195-9fa4-78ce510e8ed2","meta":{"versionId":"1",
+"lastUpdated":"2026-12-29T12:34:23.904\u002B00:00"}},
+"search":{"mode":"match"}}]}</pre>
+<p class="para">(The two requests are the last of
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>rest/<wbr>update.sh</code>.) The Provenance is stored without
+        being validated: the Practitioner it names here does not
+        exist. A field that is no JSON object is passed over without
+        a word, and the write is answered as if the field were not
+        there.</p>
+</section>
+</section>
+<section id="user-rest-read" class="section">
+<h2 class="title"><span class="label">2.3. </span>Read, and Read a Version</h2>
+<p class="para"><span id="user-rest-read-indexterm-1" class="indexterm"></span><span id="user-rest-read-indexterm-2" class="indexterm"></span>A <code class="literal">GET</code> of a resource's address answers its
+      current version, byte for byte what the write answered, with the
+      version in <code class="literal">ETag</code> and its time in
+      <code class="literal">Last<span class="nb">-M</span>odified</code>:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i <span class="e">$BASE</span>/Patient/e48e0417-<span class="n">8332</span>-<span class="n">4801</span>-<span class="n">85cf</span>-aff64c79d942</code></pre>
+<pre class="screen">
+HTTP/1.1 200 OK
+Date: Tue, 29 Dec 2026 12:26:22 GMT
+ETag: W/"1"
+Last-Modified: Tue, 29 Dec 2026 12:26:22 GMT
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 244
+
+{"resourceType":"Patient","name":[{"family":"Chalmers","given":["Peter",
+"James"]}],"gender":"male","birthDate":"1974-12-25",
+"id":"e48e0417-8332-4801-85cf-aff64c79d942","meta":{"versionId":"1",
+"lastUpdated":"2026-12-29T12:26:22.805\u002B00:00"}}</pre>
+<p class="para"><span id="user-rest-read-indexterm-3" class="indexterm"></span>A client that has a version and asks whether it is still the
+      current one sends its <code class="literal">ETag</code> in
+      <code class="literal">If<span class="nb">-N</span>one-<wbr>Match</code>. When it is, the answer has no
+      body:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i -H <span class="s">'If-None-Match: W/"1"'</span> \
+  <span class="e">$BASE</span>/Patient/e48e0417-<span class="n">8332</span>-<span class="n">4801</span>-<span class="n">85cf</span>-aff64c79d942</code></pre>
+<pre class="screen">
+HTTP/1.1 304 Not Modified
+Date: Tue, 29 Dec 2026 12:26:22 GMT
+Content-Length: 0</pre>
+<p class="para">An id that is not there is answered with status 404 and an
+      OperationOutcome:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i <span class="e">$BASE</span>/Patient/nobody</code></pre>
+<pre class="screen">
+HTTP/1.1 404 Not Found
+Date: Tue, 29 Dec 2026 12:26:23 GMT
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 126
+
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"not-found","diagnostics":"Patient/nobody not found"}]}</pre>
+<p class="para">A resource that was deleted is answered with status 410
+      (<a class="xref" href="user-rest.html#user-rest-delete">Section 2.6</a>). The parameters
+      <code class="literal">_summary</code>, <code class="literal">_elements</code> and
+      <code class="literal">_pretty</code> are not looked at in a read: the answer
+      is the whole resource on one line. A read with
+      <code class="literal">HEAD</code> in the place of <code class="literal">GET</code>
+      answers the same head without the body.</p>
+<p class="para"><span id="user-rest-read-indexterm-4" class="indexterm"></span>A version is read at
+      <code class="literal"><span class="nb">/_</span>history/</code> and its number behind the resource's
+      address -- the address a write names in
+      <code class="literal">Location</code>. It answers the current version and
+      every earlier one, also those of a resource that was deleted
+      since:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i <span class="e">$BASE</span>/Patient/e48e0417-<span class="n">8332</span>-<span class="n">4801</span>-<span class="n">85cf</span>-aff64c79d942/_history/<span class="n">1</span></code></pre>
+<p class="para">The answer is that of the read above, with the
+      <code class="literal">ETag</code> and the <code class="literal">Last<span class="nb">-M</span>odified</code> of
+      the version asked for. A version that is not there is status
+      404:</p>
+<pre class="screen">
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"not-found",
+"diagnostics":"Patient/e48e0417-8332-4801-85cf-aff64c79d942/_history/2 not found"}]}</pre>
+<p class="para">A version that is not a number of at most nine digits is status
+      400 with the diagnostics <code class="literal">Invalid version id</code>.
+      <code class="literal">If<span class="nb">-N</span>one-<wbr>Match</code> is not looked at in the read of a
+      version.</p>
+</section>
+<section id="user-rest-update" class="section">
+<h2 class="title"><span class="label">2.4. </span>Update, and Create by Update</h2>
+<p class="para"><span id="user-rest-update-indexterm-1" class="indexterm"></span><span id="user-rest-update-indexterm-2" class="indexterm"></span><span id="user-rest-update-indexterm-3" class="indexterm"></span><span id="user-rest-update-indexterm-4" class="indexterm"></span>A <code class="literal">PUT</code> to the address of a resource stores
+      the body as that resource. When the id is not there, the resource is
+      created under it; the answer is that of a create, status 201 with a
+      <code class="literal">Location</code>:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i -X PUT -H <span class="s">"$JSON"</span> -d <span class="s">'{"resourceType":"Patient","id":"pat1",</span>
+<span class="s">"gender"</span>:<span class="s">"female"</span>}<span class="s">' $BASE/Patient/pat1</span></code></pre>
+<pre class="screen">
+HTTP/1.1 201 Created
+Date: Tue, 29 Dec 2026 12:34:23 GMT
+Location: http://localhost:5830/fire/Patient/pat1/_history/1
+ETag: W/"1"
+Last-Modified: Tue, 29 Dec 2026 12:34:23 GMT
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 132
+
+{"resourceType":"Patient","id":"pat1","gender":"female",
+"meta":{"versionId":"1",
+"lastUpdated":"2026-12-29T12:34:23.590\u002B00:00"}}</pre>
+<p class="para">When the id is there, the body replaces the resource as a
+      whole -- a member the body does not have is gone --, the version
+      goes up by one, and the status is 200 without a
+      <code class="literal">Location</code>:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i -X PUT -H <span class="s">"$JSON"</span> -d <span class="s">'{"resourceType":"Patient","id":"pat1",</span>
+<span class="s">"gender"</span>:<span class="s">"female"</span>,<span class="s">"birthDate"</span>:<span class="s">"1980-01-02"</span>}<span class="s">' $BASE/Patient/pat1</span></code></pre>
+<pre class="screen">
+HTTP/1.1 200 OK
+Date: Tue, 29 Dec 2026 12:34:23 GMT
+ETag: W/"2"
+Last-Modified: Tue, 29 Dec 2026 12:34:23 GMT
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 157
+
+{"resourceType":"Patient","id":"pat1","gender":"female",
+"birthDate":"1980-01-02","meta":{"versionId":"2",
+"lastUpdated":"2026-12-29T12:34:23.655\u002B00:00"}}</pre>
+<p class="para">An update is not compared with what is stored: a body that
+      changes nothing is a new version all the same.</p>
+<p class="para"><span id="user-rest-update-indexterm-5" class="indexterm"></span>An id of the client is at most 64 characters, each a letter of
+      ASCII, a digit, a hyphen or a full stop. The body need not name the
+      id; when it does, it must be the id of the address, and the
+      <code class="literal">resourceType</code> must be there and be the type of
+      the address. A body or an address that breaks one of these rules is
+      refused with status 400:</p>
+<pre class="screen">
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"invalid",
+"diagnostics":"Resource ID in body (other) does not match URL ID (pat1)"}]}
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"invalid",
+"diagnostics":"Resource type mismatch: expected Patient, got Observation"}]}
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"invalid","diagnostics":"Missing required field: resourceType"}]}
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"invalid","diagnostics":"Invalid resource ID format"}]}</pre>
+<p class="para">(The last is the answer to a <code class="literal">PUT</code> to
+      <code class="literal">Patient<span class="nb">/p</span>at_1</code>.) A <code class="literal">POST</code> to the
+      address of a resource is status 405 with the diagnostics
+      <code class="literal">POST to instance endpoint is not allowed</code>.</p>
+<section id="user-rest-if-match" class="section">
+<h3 class="title"><span class="label">2.4.1. </span>The Version a Client Expects: <code class="literal">If<span class="nb">-M</span>atch</code></h3>
+<p class="para"><span id="user-rest-if-match-indexterm-1" class="indexterm"></span><span id="user-rest-if-match-indexterm-2" class="indexterm"></span><span id="user-rest-if-match-indexterm-3" class="indexterm"></span>Two clients that read the same version and both write lose
+        one of the two changes, unless each says which version its change
+        is made to. The field <code class="literal">If<span class="nb">-M</span>atch</code> of an update
+        names that version, in the form of the <code class="literal">ETag</code>.
+        When it is not the current one, nothing is written:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i -X PUT -H <span class="s">"$JSON"</span> -H <span class="s">'If-Match: W/"1"'</span> -d \
+  <span class="s">'{"resourceType":"Patient","id":"pat1","gender":"male"}'</span> \
+  <span class="e">$BASE</span>/Patient/pat1</code></pre>
+<pre class="screen">
+HTTP/1.1 409 Unknown
+Date: Tue, 29 Dec 2026 12:34:23 GMT
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 117
+
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"conflict","diagnostics":"Version conflict"}]}</pre>
+<p class="para">(The status is 409; the word behind it in the first line is
+        <code class="literal">Unknown</code> for the statuses 409, 410 and 412.)
+        With the current version the update is carried out:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i -X PUT -H <span class="s">"$JSON"</span> -H <span class="s">'If-Match: W/"2"'</span> -d \
+  <span class="s">'{"resourceType":"Patient","id":"pat1","gender":"male"}'</span> \
+  <span class="e">$BASE</span>/Patient/pat1</code></pre>
+<pre class="screen">
+HTTP/1.1 200 OK
+Date: Tue, 29 Dec 2026 12:34:23 GMT
+ETag: W/"3"
+...</pre>
+<p class="para">An update reads the version as <code class="literal">W<span class="nb">/"</span>2"</code>,
+        <code class="literal">"2"</code> or <code class="literal">2</code>. A field that names
+        no number is not looked at: with <code class="literal">If<span class="nb">-M</span>atch: *</code>
+        the resource is written whether it is there or not. A field that
+        names a version is never met by a resource that is not there, or
+        that was deleted, and nothing is created:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i -X PUT -H <span class="s">"$JSON"</span> -H <span class="s">'If-Match: W/"3"'</span> -d \
+  <span class="s">'{"resourceType":"Patient","id":"pat9"}'</span> \
+  <span class="e">$BASE</span>/Patient/pat9</code></pre>
+<pre class="screen">
+HTTP/1.1 412 Unknown
+...
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"conflict",
+"diagnostics":"If-Match names version 3, but there is no Patient/pat9"}]}</pre>
+</section>
+</section>
+<section id="user-rest-patch" class="section">
+<h2 class="title"><span class="label">2.5. </span>Patch</h2>
+<p class="para"><span id="user-rest-patch-indexterm-1" class="indexterm"></span><span id="user-rest-patch-indexterm-2" class="indexterm"></span><span id="user-rest-patch-indexterm-3" class="indexterm"></span>A <code class="literal">PATCH</code> to the address of a resource changes
+      parts of it. The body is a JSON Patch as RFC 6902 defines it: an
+      array of operations, each with an <code class="literal">op</code>, a
+      <code class="literal">path</code> -- a JSON Pointer into the resource -- and,
+      as the operation asks, a <code class="literal">value</code> or a
+      <code class="literal">from</code>. This is the one kind of patch the server
+      takes; a body that is not a JSON array -- a Parameters resource of
+      a FHIRPath Patch, a JSON Merge Patch -- is refused with status 400
+      and the diagnostics <code class="literal">Invalid JSON Patch</code>. The
+      examples send <code class="literal">Content<span class="nb">-T</span>ype:
+      application/<wbr>json-<wbr>patch+json</code>; the server does not look at
+      it.</p>
+<p class="para">The resource of the examples is a Patient with one name, the
+      gender male and a date of birth, stored under the id
+      <code class="literal">pat4</code> as version 1.</p>
+<pre class="programlisting">
+<code class="language-sh">PATCH=<span class="s">'Content-Type: application/json-patch+json'</span>
+curl -i -X PATCH -H <span class="s">"$PATCH"</span> -d <span class="s">'[{"op":"replace","path":"/gender",</span>
+<span class="s">"value"</span>:<span class="s">"female"</span>}]<span class="s">' $BASE/Patient/pat4</span></code></pre>
+<pre class="screen">
+HTTP/1.1 200 OK
+Date: Tue, 29 Dec 2026 12:26:38 GMT
+ETag: W/"2"
+Last-Modified: Tue, 29 Dec 2026 12:26:38 GMT
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 206
+
+{"resourceType":"Patient","id":"pat4","name":[{"family":"Chalmers",
+"given":["Peter"]}],"gender":"female","birthDate":"1974-12-25",
+"meta":{"versionId":"2",
+"lastUpdated":"2026-12-29T12:26:38.598\u002B00:00"}}</pre>
+<p class="para">The answer is that of an update: the resource as it is stored
+      now, as a new version. The operations are the six of the RFC, and
+      they are carried out in their order, each on what the one before it
+      left:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s -X PATCH -H <span class="s">"$PATCH"</span> -d <span class="s">'[</span>
+  {<span class="s">"op"</span>:<span class="s">"add"</span>,<span class="s">"path"</span>:<span class="s">"/name/0/given/-"</span>,<span class="s">"value"</span>:<span class="s">"James"</span>},
+  {<span class="s">"op"</span>:<span class="s">"add"</span>,<span class="s">"path"</span>:<span class="s">"/active"</span>,<span class="s">"value"</span>:<span class="n">true</span>},
+  {<span class="s">"op"</span>:<span class="s">"remove"</span>,<span class="s">"path"</span>:<span class="s">"/birthDate"</span>},
+  {<span class="s">"op"</span>:<span class="s">"copy"</span>,<span class="s">"from"</span>:<span class="s">"/name/0"</span>,<span class="s">"path"</span>:<span class="s">"/name/1"</span>},
+  {<span class="s">"op"</span>:<span class="s">"replace"</span>,<span class="s">"path"</span>:<span class="s">"/name/1/family"</span>,<span class="s">"value"</span>:<span class="s">"Windsor"</span>},
+  {<span class="s">"op"</span>:<span class="s">"move"</span>,<span class="s">"from"</span>:<span class="s">"/name/1"</span>,<span class="s">"path"</span>:<span class="s">"/name/0"</span>},
+  {<span class="s">"op"</span>:<span class="s">"test"</span>,<span class="s">"path"</span>:<span class="s">"/gender"</span>,<span class="s">"value"</span>:<span class="s">"female"</span>}
+]<span class="s">' $BASE/Patient/pat4</span></code></pre>
+<pre class="screen">
+{"resourceType":"Patient","id":"pat4","name":[{"family":"Windsor",
+"given":["Peter","James"]},{"family":"Chalmers","given":["Peter",
+"James"]}],"gender":"female","meta":{"versionId":"3",
+"lastUpdated":"2026-12-29T12:26:38.644\u002B00:00"},"active":true}</pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">add</code></dt>
+<dd class="listitem"><p class="para">puts the value at the path: a member of an object, new
+            (behind the members that are there) or in the place of the
+            one of that name; in an array before the element of that
+            index, or as its last element when the index is
+            <code class="literal">-</code> or the array's length.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">remove</code></dt>
+<dd class="listitem"><p class="para">takes away what is at the path.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">replace</code></dt>
+<dd class="listitem"><p class="para">puts the value in the place of what is at the path, which
+            must be there.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">copy</code>, <code class="literal">move</code></dt>
+<dd class="listitem"><p class="para">add at the path what is at <code class="literal">from</code>;
+            <code class="literal">move</code> removes it there first.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">test</code></dt>
+<dd class="listitem"><p class="para">refuses the whole patch unless what is at the path is the
+            value. An object is the value only with its members in the
+            same order.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A patch is carried out as a whole or not at all. Here the first
+      operation could be done and the second fails; the resource stays at
+      version 3:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i -X PATCH -H <span class="s">"$PATCH"</span> -d <span class="s">'[{"op":"replace","path":"/gender",</span>
+<span class="s">"value"</span>:<span class="s">"male"</span>},{<span class="s">"op"</span>:<span class="s">"test"</span>,<span class="s">"path"</span>:<span class="s">"/active"</span>,<span class="s">"value"</span>:<span class="n">false</span>}]<span class="s">' \
+</span>  <span class="e">$BASE</span>/Patient/pat4
+curl -s -I <span class="e">$BASE</span>/Patient/pat4 | grep ETag</code></pre>
+<pre class="screen">
+HTTP/1.1 400 Bad Request
+Date: Tue, 29 Dec 2026 12:26:38 GMT
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 122
+
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"invalid","diagnostics":"Test failed at /active"}]}
+ETag: W/"3"</pre>
+<p class="para">What is refused is refused with status 400, the code
+      <code class="literal">invalid</code> and diagnostics that say why. In the
+      order of the requests in <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>rest/<wbr>patch.sh</code> -- a body
+      that is an object, an operation the RFC does not have, a path that
+      is not there, a path without its leading slash, an index beyond the
+      array, a <code class="literal">replace</code> without a value --:</p>
+<pre class="screen">
+Invalid JSON Patch
+Unknown patch operation: increment
+Path not found: /nothing
+Invalid JSON Pointer: gender
+Array index out of bounds: 7
+Missing 'value' in patch operation</pre>
+<p class="para">(These are the texts of the six
+      <code class="literal">diagnostics</code>; in the answer the apostrophe is
+      written <code class="literal">\u0027</code>.) A patch of a resource that is
+      not there, or that was deleted, is status 404.</p>
+<p class="para"><code class="literal">If<span class="nb">-M</span>atch</code> names the version the patch is made
+      to, as with an update, and the answer to another version says which
+      one is current:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i -X PATCH -H <span class="s">"$PATCH"</span> -H <span class="s">'If-Match: W/"1"'</span> -d <span class="s">'[{"op":"replace",</span>
+<span class="s">"path"</span>:<span class="s">"/gender"</span>,<span class="s">"value"</span>:<span class="s">"male"</span>}]<span class="s">' $BASE/Patient/pat4</span></code></pre>
+<pre class="screen">
+HTTP/1.1 409 Unknown
+Date: Tue, 29 Dec 2026 12:26:38 GMT
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 139
+
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"conflict","diagnostics":"Version conflict: current version is 3"}]}</pre>
+<p class="para">A patch reads the field only in the form
+      <code class="literal">W<span class="nb">/"</span>3"</code>; a bare number is not looked at. Without
+      the field, a patch that meets another write to the same resource is
+      carried out again on what that write left, up to five times; a
+      patch that loses every time is status 409. (This last is read from
+      the code of the patch, <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Patch<wbr>.scaly</code>;
+      no example makes two writes meet.)</p>
+<p class="para">Three things a patch does that an update does not:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="user-rest-patch-indexterm-4" class="indexterm"></span><em class="emphasis">What comes out is not validated.</em> The
+          gender <code class="literal">m</code>, which a create and an update
+          refuse (<a class="xref" href="user-rest.html#user-rest-validation">Section 2.10</a>), is stored by a
+          patch:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s -X PATCH -H <span class="s">"$PATCH"</span> -d <span class="s">'[{"op":"replace","path":"/gender",</span>
+<span class="s">"value"</span>:<span class="s">"m"</span>}]<span class="s">' $BASE/Patient/pat4</span></code></pre>
+<pre class="screen">
+{"resourceType":"Patient","id":"pat4","name":[{"family":"Windsor",
+"given":["Peter","James"]},{"family":"Chalmers","given":["Peter",
+"James"]}],"gender":"m","meta":{"versionId":"4",
+"lastUpdated":"2026-12-29T12:26:38.959\u002B00:00"},"active":true}</pre>
+<p class="para">The type and the id are what a patch cannot change. One that
+          replaces the <code class="literal">resourceType</code> or removes it is
+          refused with status 400, and nothing is stored:</p>
+<pre class="screen">
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"invalid",
+"diagnostics":"Resource type mismatch: expected Patient, got Group"}]}
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"invalid","diagnostics":"Missing required field: resourceType"}]}</pre>
+<p class="para">An <code class="literal">id</code> a patch replaces is set back to the
+          id of the address.</p>
+</li>
+<li class="listitem"><p class="para">A patch that changes nothing -- an empty array, or
+          <code class="literal">test</code> operations alone that hold -- writes a
+          new version.</p>
+</li>
+<li class="listitem"><p class="para">A patch never creates: there is no patch of an id that is
+          not there.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="user-rest-delete" class="section">
+<h2 class="title"><span class="label">2.6. </span>Delete, and What a Delete Leaves</h2>
+<p class="para"><span id="user-rest-delete-indexterm-1" class="indexterm"></span><span id="user-rest-delete-indexterm-2" class="indexterm"></span>A <code class="literal">DELETE</code> of a resource's address takes the
+      resource away. The answer has no body. (The Patient
+      <code class="literal">pat1</code> of this section has two versions, the
+      gender female and then male.)</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i -X DELETE <span class="e">$BASE</span>/Patient/pat1</code></pre>
+<pre class="screen">
+HTTP/1.1 204 No Content
+Date: Tue, 29 Dec 2026 12:26:47 GMT</pre>
+<p class="para"><span id="user-rest-delete-indexterm-3" class="indexterm"></span><span id="user-rest-delete-indexterm-4" class="indexterm"></span>From then on a read says that there was such a resource:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i <span class="e">$BASE</span>/Patient/pat1</code></pre>
+<pre class="screen">
+HTTP/1.1 410 Unknown
+Date: Tue, 29 Dec 2026 12:26:47 GMT
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 125
+
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"deleted","diagnostics":"Resource has been deleted"}]}</pre>
+<p class="para">The resource is no longer found by a search, cannot be patched,
+      and a second delete is answered like the delete of an id that never
+      was, with status 404 and <code class="literal">Patient<span class="nb">/p</span>at1 not found</code>.
+      A delete does not look at an <code class="literal">If<span class="nb">-M</span>atch</code>.</p>
+<p class="para"><span id="user-rest-delete-indexterm-5" class="indexterm"></span>Its versions are kept. Each is still read at its address --
+      <code class="literal">$BASE<span class="nb">/P</span>atient/<wbr>pat1/<wbr>_history<span class="nb">/2</span></code> answers the last
+      one with status 200 --, and the history of the resource
+      (<a class="xref" href="user-rest.html#user-rest-history">Section 2.8</a>) lists them behind an entry
+      for the delete:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s <span class="e">$BASE</span>/Patient/pat1/_history</code></pre>
+<pre class="screen">
+{"resourceType":"Bundle","type":"history","total":3,
+"link":[{"relation":"self",
+"url":"http://localhost:5830/fire/Patient/pat1/_history"}],
+"entry":[{"fullUrl":"http://localhost:5830/fire/Patient/pat1",
+"request":{"method":"DELETE","url":"Patient/pat1"},
+"response":{"status":"204",
+"lastModified":"2026-12-29T12:26:47.691\u002B00:00"}},
+{"fullUrl":"http://localhost:5830/fire/Patient/pat1",
+"resource":{"resourceType":"Patient","id":"pat1","gender":"male",
+"meta":{"versionId":"2",
+"lastUpdated":"2026-12-29T12:26:47.691\u002B00:00"}},
+"request":{"method":"PUT","url":"Patient/pat1"},"response":{"status":"200",
+"lastModified":"2026-12-29T12:26:47.691\u002B00:00"}},
+{"fullUrl":"http://localhost:5830/fire/Patient/pat1","resource":{...,
+"gender":"female","meta":{"versionId":"1",...}},...}]}</pre>
+<p class="para">The entry of the delete has no resource and no version of its
+      own: a delete uses no version number, and the time the entry names
+      is that of the version it ended, not the time of the delete.</p>
+<p class="para">The id can be written again. The <code class="literal">PUT</code> is
+      answered as a create, and the version goes on from where the
+      history stands:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i -X PUT -H <span class="s">"$JSON"</span> -d <span class="s">'{"resourceType":"Patient","id":"pat1",</span>
+<span class="s">"gender"</span>:<span class="s">"other"</span>}<span class="s">' $BASE/Patient/pat1</span></code></pre>
+<pre class="screen">
+HTTP/1.1 201 Created
+Date: Tue, 29 Dec 2026 12:26:47 GMT
+Location: http://localhost:5830/fire/Patient/pat1/_history/3
+ETag: W/"3"
+Last-Modified: Tue, 29 Dec 2026 12:26:47 GMT
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 131
+
+{"resourceType":"Patient","id":"pat1","gender":"other",
+"meta":{"versionId":"3",
+"lastUpdated":"2026-12-29T12:26:47.884\u002B00:00"}}</pre>
+<p class="para">After that the resource is read again, and its history has four
+      entries: version 3, the delete, and the versions 2 and 1. Bringing
+      a deleted resource back as it was, undoing a version, and removing
+      what deletes left for good are requests beyond FHIR's;
+      <a class="xref" href="user-bundles.html">Chapter 4</a> and
+      <a class="xref" href="user-databases.html">Chapter 6</a> have them.</p>
+</section>
+<section id="user-rest-conditional" class="section">
+<h2 class="title"><span class="label">2.7. </span>The Conditional Forms</h2>
+<p class="para"><span id="user-rest-conditional-indexterm-1" class="indexterm"></span>A create, an update and a delete can name the resource by a
+      search in the place of an id. The criteria are those of a search of
+      the type (<a class="xref" href="user-search.html">Chapter 3</a>), chained parameters,
+      reverse chains and composite parameters among them, and a
+      conditional request finds what the search of the same criteria
+      finds. In one point it is stricter: a criterion a search would
+      pass over -- an empty value, a date that is no date --, or one that
+      cannot be applied exactly, such as a number of more than 15
+      significant digits, ends it with status 400, and nothing is written or deleted
+      (<a class="xref" href="user-rest.html#user-rest-criteria">Section 2.7.4</a>). The examples identify a
+      Patient by a business identifier:</p>
+<pre class="programlisting">
+<code class="language-sh">LEVIN=<span class="s">'{"resourceType":"Patient","identifier":[{"system":"urn:example:mrn",</span>
+<span class="s">"value"</span>:<span class="s">"12345"</span>}],<span class="s">"name"</span>:[{<span class="s">"family"</span>:<span class="s">"Levin"</span>,<span class="s">"given"</span>:[<span class="s">"Henry"</span>]}],
+<span class="s">"gender"</span>:<span class="s">"male"</span>}<span class="s">'</span></code></pre>
+<section id="user-rest-conditional-create" class="section">
+<h3 class="title"><span class="label">2.7.1. </span>Create Unless It Is There: <code class="literal">If<span class="nb">-N</span>one-<wbr>Exist</code></h3>
+<p class="para"><span id="user-rest-conditional-create-indexterm-1" class="indexterm"></span><span id="user-rest-conditional-create-indexterm-2" class="indexterm"></span>A <code class="literal">POST</code> with the field
+        <code class="literal">If<span class="nb">-N</span>one-<wbr>Exist</code> creates the resource only when
+        the search the field holds finds nothing. The field is the query
+        string of a search, with or without a question mark before
+        it.</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i -H <span class="s">"$JSON"</span> -H <span class="s">'If-None-Exist: identifier=urn:example:mrn|12345'</span> \
+  -d <span class="s">"$LEVIN"</span> <span class="e">$BASE</span>/Patient</code></pre>
+<p class="para">The first time nothing matches, and the answer is that of a
+        create: status 201, <code class="literal">Location</code>,
+        <code class="literal">ETag</code>, the resource with its new id. The same
+        request a second time creates nothing and answers the resource
+        that is there:</p>
+<pre class="screen">
+HTTP/1.1 200 OK
+Date: Tue, 29 Dec 2026 12:26:54 GMT
+Location: http://localhost:5830/fire/Patient/38ef176b-2f05-4857-8781-3a29201560fb/_history/1
+ETag: W/"1"
+Last-Modified: Tue, 29 Dec 2026 12:26:54 GMT
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 268
+
+{"resourceType":"Patient","identifier":[{"system":"urn:example:mrn",
+"value":"12345"}],"name":[{"family":"Levin","given":["Henry"]}],
+"gender":"male","id":"38ef176b-2f05-4857-8781-3a29201560fb",
+"meta":{"versionId":"1",
+"lastUpdated":"2026-12-29T12:26:54.665\u002B00:00"}}</pre>
+<p class="para">So either answer says in its <code class="literal">Location</code> and
+        its <code class="literal">ETag</code> which resource it is about and in
+        which version; the status tells whether it is a new one. The
+        answer that creates nothing has the resource as its body whatever
+        <code class="literal">Prefer</code> says, and an
+        <code class="literal">X<span class="nb">-P</span>rovenance</code> is not stored with it. When the
+        search finds more than one resource, nothing is
+        created (a second male Patient was stored before this
+        request):<span id="user-rest-conditional-create-indexterm-3" class="indexterm"></span></p>
+<pre class="programlisting">
+<code class="language-sh">curl -i -H <span class="s">"$JSON"</span> -H <span class="s">'If-None-Exist: gender=male'</span> -d <span class="s">"$LEVIN"</span> \
+  <span class="e">$BASE</span>/Patient</code></pre>
+<pre class="screen">
+HTTP/1.1 412 Unknown
+Date: Tue, 29 Dec 2026 12:26:54 GMT
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 147
+
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"duplicate",
+"diagnostics":"Multiple matches found for conditional create"}]}</pre>
+<p class="para">The resource is validated before the search is made, so a
+        resource that is not valid is status 400 whatever is there. A
+        search the server refuses -- here a parameter the type does not
+        have -- is status 400 with the words of the search:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i -H <span class="s">"$JSON"</span> -H <span class="s">'If-None-Exist: nonsense=1'</span> -d <span class="s">"$LEVIN"</span> <span class="e">$BASE</span>/Patient</code></pre>
+<pre class="screen">
+HTTP/1.1 400 Bad Request
+Date: Tue, 29 Dec 2026 12:26:54 GMT
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 134
+
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"invalid","diagnostics":"Unknown search parameter: nonsense"}]}</pre>
+<p class="para">A field without a criterion, <code class="literal">If<span class="nb">-N</span>one-<wbr>Exist:
+        _count=1</code>, is refused too
+        (<a class="xref" href="user-rest.html#user-rest-criteria">Section 2.7.4</a>), and so is a field without
+        a value: whoever sends the field asks for a conditional create,
+        and is not given a plain one. A script has to look itself all the
+        same that its criteria are not empty, because
+        <b class="command">curl</b> does not send a field whose value is
+        empty, and a request without the field is a plain create.</p>
+</section>
+<section id="user-rest-conditional-update" class="section">
+<h3 class="title"><span class="label">2.7.2. </span>Update What a Search Finds</h3>
+<p class="para"><span id="user-rest-conditional-update-indexterm-1" class="indexterm"></span>A <code class="literal">PUT</code> to the type with a query string
+        replaces the one resource the search finds:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i -X PUT -H <span class="s">"$JSON"</span> -d <span class="s">'{"resourceType":"Patient",</span>
+<span class="s">"identifier"</span>:[{<span class="s">"system"</span>:<span class="s">"urn:example:mrn"</span>,<span class="s">"value"</span>:<span class="s">"12345"</span>}],
+<span class="s">"name"</span>:[{<span class="s">"family"</span>:<span class="s">"Levin"</span>,<span class="s">"given"</span>:[<span class="s">"Henry"</span>,<span class="s">"F."</span>]}],<span class="s">"gender"</span>:<span class="s">"male"</span>}<span class="s">' \
+</span>  <span class="s">"$BASE/Patient?identifier=urn:example:mrn|12345"</span></code></pre>
+<pre class="screen">
+HTTP/1.1 200 OK
+Date: Tue, 29 Dec 2026 12:26:54 GMT
+ETag: W/"2"
+Last-Modified: Tue, 29 Dec 2026 12:26:54 GMT
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 273
+
+{"resourceType":"Patient","identifier":[{"system":"urn:example:mrn",
+"value":"12345"}],"name":[{"family":"Levin","given":["Henry","F."]}],
+"gender":"male","id":"38ef176b-2f05-4857-8781-3a29201560fb",
+"meta":{"versionId":"2",
+"lastUpdated":"2026-12-29T12:26:54.845\u002B00:00"}}</pre>
+<p class="para">The resource keeps the id it has. The body need not name it;
+        a body that names another one is refused with status 400:</p>
+<pre class="screen">
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"invalid",
+"diagnostics":"Resource ID in body (other) does not match the resource found (38ef176b-2f05-4857-8781-3a29201560fb)"}]}</pre>
+<p class="para">An <code class="literal">If<span class="nb">-M</span>atch</code> is held against the version of
+        the resource found, as in an update; when the search finds
+        nothing, it is not looked at.</p>
+<p class="para">When the search finds nothing, the resource is created: under
+        the id the body names, when it names one, else under a new
+        UUID. (An id that does not have the form the id of an update has
+        is refused here with status 400 and <code class="literal">Invalid resource ID
+        format</code>. An id a resource of the type has already is
+        answered with status 503, though nothing ails the database, and
+        nothing is written.) Both are answered with status 201 and a
+        <code class="literal">Location</code>:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i -X PUT -H <span class="s">"$JSON"</span> -d <span class="s">'{"resourceType":"Patient","id":"seven",</span>
+<span class="s">"identifier"</span>:[{<span class="s">"system"</span>:<span class="s">"urn:example:mrn"</span>,<span class="s">"value"</span>:<span class="s">"77777"</span>}],
+<span class="s">"gender"</span>:<span class="s">"female"</span>}<span class="s">' "$BASE/Patient?identifier=urn:example:mrn|77777"</span></code></pre>
+<pre class="screen">
+HTTP/1.1 201 Created
+Date: Tue, 29 Dec 2026 12:26:54 GMT
+Location: http://localhost:5830/fire/Patient/seven/_history/1
+ETag: W/"1"
+...</pre>
+<p class="para">More than one match is refused, and so is a
+        <code class="literal">PUT</code> to the type without a query string:</p>
+<pre class="screen">
+HTTP/1.1 412 Unknown
+...
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"multiple-matches",
+"diagnostics":"Multiple matches found for conditional update"}]}</pre>
+<pre class="screen">
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"invalid",
+"diagnostics":"Conditional update requires search parameters"}]}</pre>
+</section>
+<section id="user-rest-conditional-delete" class="section">
+<h3 class="title"><span class="label">2.7.3. </span>Delete What a Search Finds</h3>
+<p class="para"><span id="user-rest-conditional-delete-indexterm-1" class="indexterm"></span>A <code class="literal">DELETE</code> of the type with a query string
+        deletes <em class="emphasis">every</em> resource the search finds, not
+        only a single one. At this point of
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>rest/<wbr>conditional.sh</code> two female Patients are
+        stored, one of them under the id
+        <code class="literal">seven</code>:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i -X DELETE <span class="s">"$BASE/Patient?gender=female"</span>
+curl -i <span class="e">$BASE</span>/Patient/seven</code></pre>
+<pre class="screen">
+HTTP/1.1 204 No Content
+Date: Tue, 29 Dec 2026 12:26:54 GMT
+
+HTTP/1.1 410 Unknown
+...
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"deleted","diagnostics":"Resource has been deleted"}]}</pre>
+<p class="para">The capability statement says so with
+        <code class="literal">"conditionalDelete":"multiple"</code> for every type.
+        Each resource is deleted as by a delete of its own and keeps its
+        versions. The answer is status 204 also when the search finds
+        nothing, so it does not say how many resources went: send the
+        criteria with <code class="literal">GET</code> and
+        <code class="literal">_summary=count</code> first and look at the
+        <code class="literal">total</code>. Criteria with a <code class="literal">:not</code>
+        are refused where nothing has the value that is excluded
+        (<a class="xref" href="user-rest.html#user-rest-criteria">Section 2.7.4</a>). A
+        <code class="literal">DELETE</code> of the type without a query string
+        deletes nothing:</p>
+<pre class="screen">
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"invalid",
+"diagnostics":"Conditional delete requires search parameters"}]}</pre>
+</section>
+<section id="user-rest-criteria" class="section">
+<h3 class="title"><span class="label">2.7.4. </span>What Counts as a Criterion</h3>
+<p class="para"><span id="user-rest-criteria-indexterm-1" class="indexterm"></span><span id="user-rest-criteria-indexterm-2" class="indexterm"></span>The criteria decide what is deleted, replaced or left
+        uncreated, and a criterion that narrows nothing would stand for
+        every resource of the type. One rule keeps that from happening,
+        the same for the conditional create, update and delete and for
+        <code class="literal">ifNoneExist</code> in a Bundle
+        (<a class="xref" href="user-bundles.html">Chapter 4</a>): <em class="emphasis">a conditional
+        interaction finds what the search of its criteria finds; the
+        parameters that shape an answer are no criteria; and a criterion
+        that cannot be applied ends it with status 400</em>.</p>
+<p class="para"><em class="emphasis">What the search finds.</em><span id="user-rest-criteria-indexterm-3" class="indexterm"></span><span id="user-rest-criteria-indexterm-4" class="indexterm"></span><span id="user-rest-criteria-indexterm-5" class="indexterm"></span> A chained parameter
+        (<code class="literal">subject.name=</code>...), a reverse chain
+        (<code class="literal">_has:</code>...) and a composite parameter
+        (<code class="literal">code<span class="nb">-v</span>alue-<wbr>quantity=</code>...) are resolved as in a
+        search. In <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>rest/<wbr>criteria.sh</code>
+        three Observations are stored, two of them of a Patient named
+        Windsor. A delete of those of a patient named Nobody deletes
+        nothing; that of Windsor's deletes the two:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s <span class="s">"$BASE/Observation?subject.name=Windsor&#38;_summary=count"</span>
+curl -i -X DELETE <span class="s">"$BASE/Observation?subject.name=Nobody"</span>
+curl -s <span class="s">"$BASE/Observation?_summary=count"</span>
+curl -i -X DELETE <span class="s">"$BASE/Observation?subject.name=Windsor&#38;_count=1"</span>
+curl -s <span class="s">"$BASE/Observation?_summary=count"</span></code></pre>
+<pre class="screen">
+{"resourceType":"Bundle","type":"searchset",...,"total":2,"entry":[]}
+HTTP/1.1 204 No Content
+Date: Tue, 29 Dec 2026 14:54:57 GMT
+
+{"resourceType":"Bundle","type":"searchset",...,"total":3,"entry":[]}
+HTTP/1.1 204 No Content
+Date: Tue, 29 Dec 2026 14:54:57 GMT
+
+{"resourceType":"Bundle","type":"searchset",...,"total":1,"entry":[]}</pre>
+<p class="para"><em class="emphasis">What is no criterion.</em> The parameters
+        that shape the answer of a search are taken away before the
+        search is made: <code class="literal">_count</code>,
+        <code class="literal">_offset</code>, <code class="literal">_sort</code>,
+        <code class="literal">_total</code>, <code class="literal">_summary</code>,
+        <code class="literal">_elements</code>, <code class="literal">_include</code> and
+        <code class="literal">_revinclude</code> (also with
+        <code class="literal">:iterate</code>), <code class="literal">_format</code> and
+        <code class="literal">_pretty</code>. The <code class="literal">_count=1</code>
+        above does not stop the delete at one resource: all that the
+        criteria find are deleted, not the page a search would show. When
+        nothing is left without these parameters, the request is refused
+        as one without a query string:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s -X DELETE <span class="s">"$BASE/Patient?_count=1"</span></code></pre>
+<pre class="screen">
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"invalid",
+"diagnostics":"Conditional delete requires search parameters"}]}</pre>
+<p class="para"><em class="emphasis">What cannot be applied.</em> A search is
+        lenient: it passes over a filter without a value, and a date of
+        birth that is no date stands for every Patient that has a date of
+        birth. A conditional interaction passes over nothing. A
+        criterion that would not narrow the search ends it, and the
+        answer names the criterion as it came. Of the three Patients of
+        the example two have a date of birth, and all three are there
+        after these requests:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s <span class="s">"$BASE/Patient?birthdate=nonsense&#38;_summary=count"</span>
+curl -i -X DELETE <span class="s">"$BASE/Patient?birthdate=nonsense"</span>
+curl -s -X DELETE <span class="s">"$BASE/Patient?identifier="</span></code></pre>
+<pre class="screen">
+{"resourceType":"Bundle","type":"searchset",...,"total":2,"entry":[]}
+HTTP/1.1 400 Bad Request
+Date: Tue, 29 Dec 2026 14:54:57 GMT
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 149
+
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"invalid",
+"diagnostics":"Criterion \u0027birthdate\u0027 cannot be applied"}]}
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"invalid",
+"diagnostics":"Criterion \u0027identifier\u0027 cannot be applied"}]}</pre>
+<p class="para">Refused in these words are:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">an empty value, whatever the parameter and its modifier:
+            <code class="literal">identifier=</code>, as a script writes it whose
+            variable is empty, <code class="literal">_id=</code>,
+            <code class="literal">gender:not=</code>;</p>
+</li>
+<li class="listitem"><p class="para">a value one alternative of which cannot be read: a date
+            that is no date or has a prefix there is none of
+            (<code class="literal">birthdate=1970<span class="nb">-0</span>1<span class="nb">-0</span>1,nonsense</code>,
+            <code class="literal">birthdate=xx1970<span class="nb">-0</span>1<span class="nb">-0</span>1</code>), a token of a bar
+            alone (<code class="literal">identifier=|</code>), a boolean that is
+            neither true nor false
+            (<code class="literal">active=maybe</code>);</p>
+</li>
+<li class="listitem"><p class="para">a value a search would read otherwise than FHIR means it:
+            a token that begins with a bar
+            (<code class="literal">identifier=|M<span class="nb">-1</span></code>, a code without a system,
+            which a search here takes for a code of any system), a bar in
+            the value of <code class="literal">gender</code> and of the other
+            tokens that are plain codes, a quantity with a system and no
+            code (<code class="literal">value-<wbr>quantity=120|s|</code>), and any value
+            with a backslash or a control character in it;</p>
+</li>
+<li class="listitem"><p class="para">a parameter or a value, whatever the modifier, with a
+            character in it that nobody sees, as a copied text can bring
+            it: a zero-width space or joiner, a mark of direction, a soft
+            hyphen, a variation selector, a byte order mark and their
+            kin; or with a no-break space or a combining mark (U+0300 to
+            U+036F) in it. An ü can be typed as one letter or as a u and
+            a mark; the two look the same and are not equal. Refused with
+            these is also a name that is rightly written so: with a
+            zero-width joiner or non-joiner, as in Persian and in Indic
+            scripts, or with a mark, where a language has no single
+            character for a letter and its accent. Find such a resource
+            by a search, and then name it by its id;</p>
+</li>
+<li class="listitem"><p class="para">a number or a quantity with more than 15 significant
+            digits, counted from the first that is not 0 to the last,
+            zeros at the end among them, or one that needs more than 28
+            places when it is written out without an exponent
+            (<code class="literal">value-<wbr>quantity=1e<span class="nb">-3</span>0</code>);</p>
+</li>
+<li class="listitem"><p class="para">a modifier other than <code class="literal">:missing</code>,
+            <code class="literal">:not</code>, <code class="literal">:exact</code>,
+            <code class="literal">:contains</code>, <code class="literal">:below</code> and
+            <code class="literal">:above</code>, and one of the last four where a
+            search would read the parameter as if the modifier were not
+            there:
+            <code class="literal">:exact</code> is taken on a string,
+            <code class="literal">:contains</code> on a string and a token,
+            <code class="literal">:below</code> and <code class="literal">:above</code> on a
+            uri, none of them on another kind, on <code class="literal">_id</code>
+            or on <code class="literal">_lastUpdated</code>
+            (<code class="literal">family:<wbr>below=A</code> is refused; as a search it
+            is <code class="literal">family=A</code>); a <code class="literal">:missing</code>
+            whose value is neither true nor false; a
+            <code class="literal">:not</code> with more than one value
+            (<code class="literal">gender:<wbr>not=male,female</code>) or with a blank
+            before or behind it, a no-break space and the other blanks
+            beyond ASCII among them, and one of a kind
+            of parameter that has no such modifier: a date, a reference, a
+            uri, a quantity, a number and <code class="literal">_id</code>;
+            <code class="literal">_id:missing</code>, and either of the two on a
+            parameter the type does not have. So the
+            modifiers <code class="literal">:text</code>, <code class="literal">:in</code>,
+            <code class="literal">:of<span class="nb">-t</span>ype</code> and <code class="literal">:identifier</code>
+            and the type behind a reference
+            (<code class="literal">subject:<wbr>Patient=p1</code>), which FHIR allows,
+            are refused; write
+            <code class="literal">subject=Patient<span class="nb">/p</span>1</code>;</p>
+</li>
+<li class="listitem"><p class="para">a chain that leads through no reference parameter of the
+            type or to a type the server does not store; a parameter that
+            shapes an answer behind a chain or a reverse chain
+            (<code class="literal">organization<wbr>._count=1</code>); a chain with
+            <code class="literal">:not</code> or <code class="literal">:missing</code> at its
+            end that names no type, where one of the types the reference
+            can lead to does not have the parameter:
+            <code class="literal">general-<wbr>practitioner<wbr>.family:<wbr>not=Brown</code> is
+            refused,
+            <code class="literal">general-<wbr>practitioner:<wbr>Practitioner<wbr>.family:<wbr>not=Brown</code>
+            is taken;</p>
+</li>
+<li class="listitem"><p class="para">a reverse chain that lacks a part, names a type or a
+            reference parameter that is not there, or ends in a chain, a
+            reverse chain or a composite parameter; and one that comes
+            upon a reference to the type of the request whose id has a
+            comma in it;</p>
+</li>
+<li class="listitem"><p class="para">a composite parameter without both its parts, with more
+            than one value, with a code or a concept that would be refused
+            by itself, or with a quantity that is anything but a plain
+            decimal number of at most 15 significant digits and 28
+            places, alone or behind one of <code class="literal">eq</code>,
+            <code class="literal">ne</code>, <code class="literal">gt</code>,
+            <code class="literal">lt</code>, <code class="literal">ge</code> and
+            <code class="literal">le</code>
+            (<code class="literal">code<span class="nb">-v</span>alue-<wbr>quantity=8867<span class="nb">-4</span>$ap120</code>,
+            <code class="literal">8867<span class="nb">-4</span>$120|u|</code>,
+            <code class="literal">8867<span class="nb">-4</span>$1e2</code>); and a
+            <code class="literal">code</code> or a <code class="literal">component<span class="nb">-c</span>ode</code>
+            beside a composite parameter that searches by it.</p>
+</li>
+</ul>
+</div>
+<p class="para">Refused with a reason behind these words is a chain, a
+        reverse chain or a composite parameter that more than ten
+        thousand resources meet: ten thousand Organizations of the name a
+        chain asks for, and one more. The server resolves such a criterion
+        through a list of ten thousand at most, and a conditional
+        interaction does not decide on a list that was cut:
+        <samp class="computeroutput">Criterion 'organization.name' cannot be applied:
+        more than 10000 resources match it</samp>, with status
+        400. A criterion that fewer meet is needed. For a composite
+        parameter it is the resources of its code that count, those the
+        other criteria leave.</p>
+<p class="para">A conditional delete is refused, too, by a
+        <code class="literal">:not</code> whose value no resource of the type has:
+        <samp class="computeroutput">Criterion 'status:not' cannot be applied: nothing
+        has the value it excludes</samp>. Such a
+        <code class="literal">:not</code> holds for every resource, and a value with
+        a slip in it looks like the right one. The rule also meets a
+        delete that is meant as it stands: of the Tasks that are not
+        completed, while no Task is completed. Delete by what the
+        resources are, or see to it that the value to be excluded is
+        there. A conditional create and update are not asked this.</p>
+<p class="para">What a search refuses itself -- a parameter the type does not
+        have, a <code class="literal">_lastUpdated</code> that is no date -- keeps
+        the search's words (<code class="literal">Unknown search parameter:
+        nonsense</code>), with status 400. The full table of cases, a
+        request and its answer a line, is
+        <code class="filename">tools/<wbr>checks/<wbr>criteria.txt</code>.</p>
+<p class="para">A plain search is not that strict: it answers what is left
+        when it has passed over what it cannot apply
+        (<a class="xref" href="user-search.html">Chapter 3</a>). So the <code class="literal">total</code>
+        of a search tells what a conditional delete deletes, or the
+        delete is refused although the search has an answer. There are
+        two exceptions, both with a reverse chain, and both delete less.
+        Beside one, a search does not look at an <code class="literal">_id</code>
+        of the request, and a conditional interaction finds only what
+        meets both. And a search takes the ids of all references, to
+        whatever type they lead, where a conditional interaction counts
+        only those that name the type of the request and have no address
+        before it: an Observation about <code class="literal">Group<span class="nb">/p</span>1</code> or
+        about <code class="literal">http:<span class="nb">//o</span>ther<wbr>.example/<wbr>fhir/<wbr>Patient<span class="nb">/p</span>1</code> does
+        not speak for <code class="literal">Patient<span class="nb">/p</span>1</code>, one about
+        <code class="literal">Patient/<wbr>p1/<wbr>_history<span class="nb">/2</span></code> does.</p>
+<p class="para">A reference that is itself the criterion, or the end of a
+        chain, is read as loosely as in a search. With
+        <code class="literal">subject=Patient<span class="nb">/p</span>1</code> a reference to that type and
+        id on another server is found too, and a bare id is compared without the
+        type: <code class="literal">patient=p1</code> finds an Observation about
+        <code class="literal">Group<span class="nb">/p</span>1</code> too,
+        <code class="literal">patient=Patient<span class="nb">/p</span>1</code> does not
+        (<a class="xref" href="user-search.html#user-search-reference">Section 3.3.7</a>).</p>
+</section>
+</section>
+<section id="user-rest-history" class="section">
+<h2 class="title"><span class="label">2.8. </span>The Three Histories</h2>
+<p class="para"><span id="user-rest-history-indexterm-1" class="indexterm"></span>The versions the server keeps are listed at three
+      addresses:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 45%"><col style="width: 55%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Request</th>
+<th class="entry" scope="col">What it lists</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/f</span>ire<span class="nb">/P</span>atient/<wbr>pat1/<wbr>_history</code></td>
+<td class="entry">the versions of one resource</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/f</span>ire<span class="nb">/P</span>atient/<wbr>_history</code></td>
+<td class="entry">the versions of every resource of one type</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/f</span>ire<span class="nb">/_</span>history</code></td>
+<td class="entry">the versions of every resource of every type</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Each answers a Bundle of the type <code class="literal">history</code>,
+      the newest first. In <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>rest/<wbr>history.sh</code> the Patient
+      <code class="literal">pat1</code> was written three times, then a Patient
+      <code class="literal">pat2</code> and a Practitioner <code class="literal">gp1</code>
+      once each.</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i <span class="e">$BASE</span>/Patient/pat1/_history</code></pre>
+<pre class="screen">
+HTTP/1.1 200 OK
+Date: Tue, 29 Dec 2026 12:27:00 GMT
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 1123
+
+{"resourceType":"Bundle","type":"history","total":3,
+"link":[{"relation":"self",
+"url":"http://localhost:5830/fire/Patient/pat1/_history"}],
+"entry":[{"fullUrl":"http://localhost:5830/fire/Patient/pat1",
+"resource":{"resourceType":"Patient","id":"pat1","gender":"other",
+"meta":{"versionId":"3",
+"lastUpdated":"2026-12-29T12:27:00.868\u002B00:00"}},
+"request":{"method":"PUT","url":"Patient/pat1"},"response":{"status":"200",
+"lastModified":"2026-12-29T12:27:00.868\u002B00:00"}},
+{"fullUrl":"http://localhost:5830/fire/Patient/pat1",
+"resource":{"resourceType":"Patient","id":"pat1","gender":"male",
+"meta":{"versionId":"2",...}},...},
+{"fullUrl":"http://localhost:5830/fire/Patient/pat1",
+"resource":{"resourceType":"Patient","id":"pat1","gender":"female",
+"meta":{"versionId":"1",...}},...}]}</pre>
+<p class="para">An entry has the address of the resource in
+      <code class="literal">fullUrl</code> -- the same for all its versions --, the
+      version as it was stored in <code class="literal">resource</code>, and a
+      <code class="literal">request</code> and a <code class="literal">response</code>. These
+      two say little: every version is listed with the method
+      <code class="literal">PUT</code> and the status <code class="literal">200</code>,
+      whether a <code class="literal">POST</code>, a <code class="literal">PUT</code> or a
+      <code class="literal">PATCH</code> wrote it and whether it created the
+      resource or not. A delete is an entry without a resource, with the
+      method <code class="literal">DELETE</code> and the status
+      <code class="literal">204</code> (<a class="xref" href="user-rest.html#user-rest-delete">Section 2.6</a>).
+      <code class="literal">total</code> counts all entries, the deletes
+      among them.</p>
+<section id="user-rest-history-pages" class="section">
+<h3 class="title"><span class="label">2.8.1. </span>Pages: <code class="literal">_count</code> and <code class="literal">_offset</code></h3>
+<p class="para"><span id="user-rest-history-pages-indexterm-1" class="indexterm"></span><span id="user-rest-history-pages-indexterm-2" class="indexterm"></span><span id="user-rest-history-pages-indexterm-3" class="indexterm"></span>A history answers twenty entries unless
+        <code class="literal">_count</code> asks for another number, and a thousand
+        at most. <code class="literal">_offset</code> says how many entries to
+        pass over. The Bundle links to the pages beside it:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s <span class="s">"$BASE/Patient/pat1/_history?_count=2"</span></code></pre>
+<pre class="screen">
+{"resourceType":"Bundle","type":"history","total":3,
+"link":[{"relation":"self",
+"url":"http://localhost:5830/fire/Patient/pat1/_history?_count=2"},
+{"relation":"next",
+"url":"http://localhost:5830/fire/Patient/pat1/_history?_count=2\u0026_offset=2"}],
+"entry":[...]}</pre>
+<pre class="programlisting">
+<code class="language-sh">curl -s <span class="s">"$BASE/Patient/pat1/_history?_count=2&#38;_offset=2"</span></code></pre>
+<pre class="screen">
+{"resourceType":"Bundle","type":"history","total":3,
+"link":[{"relation":"self",
+"url":"http://localhost:5830/fire/Patient/pat1/_history?_count=2\u0026_offset=2"},
+{"relation":"previous",
+"url":"http://localhost:5830/fire/Patient/pat1/_history?_count=2\u0026_offset=0"}],
+"entry":[{"fullUrl":"http://localhost:5830/fire/Patient/pat1",
+"resource":{"resourceType":"Patient","id":"pat1","gender":"female",
+"meta":{"versionId":"1",
+"lastUpdated":"2026-12-29T12:27:00.810\u002B00:00"}},
+"request":{"method":"PUT","url":"Patient/pat1"},"response":{"status":"200",
+"lastModified":"2026-12-29T12:27:00.810\u002B00:00"}}]}</pre>
+<p class="para">The link <code class="literal">next</code> is there while entries
+        follow, <code class="literal">previous</code> from the second page on. In
+        the JSON an ampersand of a link is written
+        <code class="literal">\u0026</code>: read the address with a JSON parser,
+        not out of the text.</p>
+<p class="para"><span id="user-rest-history-pages-indexterm-4" class="indexterm"></span>These two are the parameters a history has.
+        <code class="literal">_since</code> is not looked at: asked for the
+        versions since the year 2099, the server answers the same three
+        (<code class="literal">"total":3</code>). A number below 0 counts as 0. With
+        <code class="literal">_count=0</code> the answer is the total alone, without
+        <code class="literal">entry</code> and without a link but
+        <code class="literal">self</code>; an <code class="literal">_offset</code> behind the
+        last version has the total and no entries either:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s <span class="s">"$BASE/Patient/pat1/_history?_count=0"</span></code></pre>
+<pre class="screen">
+{"resourceType":"Bundle","type":"history","total":3,
+"link":[{"relation":"self",
+"url":"http://localhost:5830/fire/Patient/pat1/_history?_count=0"}]}</pre>
+</section>
+<section id="user-rest-history-type" class="section">
+<h3 class="title"><span class="label">2.8.2. </span>Of a Type, and of Everything</h3>
+<p class="para"><span id="user-rest-history-type-indexterm-1" class="indexterm"></span>The history of a type is ordered by the time of the versions,
+        whatever resource they belong to:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s <span class="s">"$BASE/Patient/_history?_count=2"</span></code></pre>
+<pre class="screen">
+{"resourceType":"Bundle","type":"history","total":4,
+"link":[{"relation":"self",
+"url":"http://localhost:5830/fire/Patient/_history?_count=2"},
+{"relation":"next",
+"url":"http://localhost:5830/fire/Patient/_history?_count=2\u0026_offset=2"}],
+"entry":[{"fullUrl":"http://localhost:5830/fire/Patient/pat2",
+"resource":{"resourceType":"Patient","id":"pat2","gender":"unknown",
+"meta":{"versionId":"1",...}},...},
+{"fullUrl":"http://localhost:5830/fire/Patient/pat1",
+"resource":{"resourceType":"Patient","id":"pat1","gender":"other",
+"meta":{"versionId":"3",...}},...}]}</pre>
+<p class="para"><span id="user-rest-history-type-indexterm-2" class="indexterm"></span>The history of everything puts the histories of all types
+        together:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s <span class="s">"$BASE/_history?_count=2"</span></code></pre>
+<pre class="screen">
+{"resourceType":"Bundle","type":"history","total":5,
+"link":[{"relation":"self",
+"url":"http://localhost:5830/fire/_history?_count=2"},{"relation":"next",
+"url":"http://localhost:5830/fire/_history?_count=2\u0026_offset=2"}],
+"entry":[{"fullUrl":"http://localhost:5830/fire/Practitioner/gp1",
+"resource":{"resourceType":"Practitioner","id":"gp1","active":true,
+"meta":{"versionId":"1",
+"lastUpdated":"2026-12-29T12:27:00.925\u002B00:00"}},
+"request":{"method":"PUT","url":"Practitioner/gp1"},
+"response":{"status":"200",
+"lastModified":"2026-12-29T12:27:00.925\u002B00:00"}},
+{"fullUrl":"http://localhost:5830/fire/Patient/pat2",...}]}</pre>
+<p class="para">One thing is particular to it. For every request the server
+        asks the database for the history of each type it
+        stores, ten thousand of its newest entries at most, and cuts the
+        page out of what it got: entries beyond a type's ten thousand
+        are not in it. (The bound is read from the code,
+        <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>SystemHistory<wbr>.scaly</code>; the
+        examples do not write that many versions.)</p>
+<p class="para">In the history of a type and of everything a delete does not
+        stand where its time would put it. Its entry has the time of the
+        version it ended and stands beside that version: the delete of
+        a resource last written long ago is found far down the list,
+        not at its top.</p>
+<p class="para">The history of a resource that never was is status 404 with
+        <code class="literal">Patient/<wbr>nobody not found</code>; the history of a
+        type without any version is a Bundle with the total 0 and no
+        entries.</p>
+</section>
+</section>
+<section id="user-rest-versions" class="section">
+<h2 class="title"><span class="label">2.9. </span>Versions in Short</h2>
+<p class="para"><span id="user-rest-versions-indexterm-1" class="indexterm"></span>What the sections above showed of versions, in one place:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Every resource has versions of its own, numbered from 1.
+          Every create, update and patch that succeeds makes the next
+          one; nothing is ever written into a version that is
+          there.</p>
+</li>
+<li class="listitem"><p class="para">The number is in <code class="literal">meta.versionId</code> of the
+          resource and, as <code class="literal">W<span class="nb">/"</span>3"</code>, in the
+          <code class="literal">ETag</code> of an answer; the time of the version
+          is in <code class="literal">meta.lastUpdated</code> and, to the second,
+          in <code class="literal">Last<span class="nb">-M</span>odified</code>. The server sets all of
+          them; what a client sends in their place is overwritten.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">If<span class="nb">-M</span>atch</code> makes an update or a patch
+          depend on the current version, <code class="literal">If<span class="nb">-N</span>one-<wbr>Match</code>
+          a read.</p>
+</li>
+<li class="listitem"><p class="para">A delete ends the resource and keeps its versions. It has
+          no number of its own; an id written again goes on with the next
+          number.</p>
+</li>
+<li class="listitem"><p class="para">Earlier versions are read one by one
+          (<code class="literal"><span class="nb">/_</span>history<span class="nb">/3</span></code>) and listed by the
+          histories. Where they are kept in the database, and how they
+          are removed for good, is said in
+          <a class="xref" href="user-databases.html">Chapter 6</a>.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="user-rest-validation" class="section">
+<h2 class="title"><span class="label">2.10. </span>What Is Refused: Validation</h2>
+<p class="para"><span id="user-rest-validation-indexterm-1" class="indexterm"></span><span id="user-rest-validation-indexterm-2" class="indexterm"></span>A create, an update and a conditional update check the
+      resource before anything is stored, and refuse it with status 400
+      and an OperationOutcome. The check has two steps, and they answer
+      differently.</p>
+<p class="para">First, every value must be of the kind its member has in the
+      model: text, a number, a whole number, true or false, an object, or
+      a list of these. The first value that is not ends the check, and the
+      one issue has the code <code class="literal">invalid</code>. Its diagnostics
+      name the member by a path from the root (<code class="literal">$</code>) and,
+      in the words of the C# server, the kind that was expected:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s -H <span class="s">"$JSON"</span> -d <span class="s">'{"resourceType":"Patient","birthDate":19741225}'</span> \
+  <span class="e">$BASE</span>/Patient
+curl -s -H <span class="s">"$JSON"</span> -d <span class="s">'{"resourceType":"Patient",</span>
+<span class="s">"name"</span>:{<span class="s">"family"</span>:<span class="s">"Chalmers"</span>}}<span class="s">' $BASE/Patient</span>
+curl -s -H <span class="s">"$JSON"</span> -d <span class="s">'{"resourceType":"Patient","active":"yes"}'</span> \
+  <span class="e">$BASE</span>/Patient</code></pre>
+<pre class="screen">
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"invalid",
+"diagnostics":"The JSON value could not be converted to System.String. Path: $.birthDate | LineNumber: 0 | BytePositionInLine: 46."}]}
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"invalid",
+"diagnostics":"The JSON value could not be converted to System.Collections.Generic.List\u00601[Fire.Model.HumanName]. Path: $.name | LineNumber: 0 | BytePositionInLine: 34."}]}
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"invalid",
+"diagnostics":"The JSON value could not be converted to System.Nullable\u00601[System.Boolean]. Path: $.active | LineNumber: 0 | BytePositionInLine: 40."}]}</pre>
+<p class="para">A date is text, a name is a list, <code class="literal">active</code> is
+      true or false. Then the rules of the type are held against the
+      resource, and every rule that is broken is an issue of its own with
+      the code <code class="literal">structure</code>:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i -H <span class="s">"$JSON"</span> -d <span class="s">'{"resourceType":"Patient","gender":"m"}'</span> \
+  <span class="e">$BASE</span>/Patient</code></pre>
+<pre class="screen">
+HTTP/1.1 400 Bad Request
+Date: Tue, 29 Dec 2026 12:27:08 GMT
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 148
+
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"structure",
+"diagnostics":"Invalid code \u0027m\u0027 for Patient.gender."}]}</pre>
+<pre class="programlisting">
+<code class="language-sh">curl -s -H <span class="s">"$JSON"</span> -d <span class="s">'{"resourceType":"Patient","gender":"m",</span>
+<span class="s">"birthDate"</span>:<span class="s">"1974-13-45"</span>,<span class="s">"deceasedBoolean"</span>:<span class="n">true</span>,
+<span class="s">"deceasedDateTime"</span>:<span class="s">"2020"</span>}<span class="s">' $BASE/Patient</span>
+curl -s -H <span class="s">"$JSON"</span> -d <span class="s">'{"resourceType":"Observation"}'</span> <span class="e">$BASE</span>/Observation</code></pre>
+<pre class="screen">
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"structure",
+"diagnostics":"Invalid code \u0027m\u0027 for Patient.gender."},
+{"severity":"error","code":"structure",
+"diagnostics":"Invalid date format at Patient.birthDate"},
+{"severity":"error","code":"structure",
+"diagnostics":"patient.deceasedDateTime must be null if patient.deceasedBoolean is not null."},
+{"severity":"error","code":"structure",
+"diagnostics":"patient.deceasedBoolean must be null if patient.deceasedDateTime is not null."}]}
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"structure","diagnostics":"observation.status must not be null."},
+{"severity":"error","code":"structure",
+"diagnostics":"observation.code must not be null."}]}</pre>
+<p class="para">The rules are these, in the resource itself and in every
+      element inside it:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">a member that must be there is there
+          (<code class="literal">must not be null</code>), and where it is a text,
+          the text is more than white space
+          (<code class="literal">must not be null or whitespace</code>);</p>
+</li>
+<li class="listitem"><p class="para">a member of the type <code class="literal">code</code> whose binding
+          is required holds one of the binding's codes
+          (<code class="literal">Invalid code</code>);</p>
+</li>
+<li class="listitem"><p class="para">a <code class="literal">date</code>, a <code class="literal">dateTime</code>,
+          an <code class="literal">instant</code> and a <code class="literal">time</code>
+          have the form of their type and name a day the calendar has
+          and a time the clock has; the <code class="literal">id</code> of an
+          element inside the resource has the form of an id
+          (<code class="literal">Invalid ... format</code>);</p>
+</li>
+<li class="listitem"><p class="para">a <code class="literal">positiveInt</code> is at least 1, an
+          <code class="literal">unsignedInt</code> at least 0
+          (<code class="literal">Must be positive</code>,
+          <code class="literal">Must be non<span class="nb">-n</span>egative</code>);</p>
+</li>
+<li class="listitem"><p class="para">of a choice -- <code class="literal">deceasedBoolean</code> or
+          <code class="literal">deceasedDateTime</code> -- one member is there at
+          most (<code class="literal">must be null if</code>).</p>
+</li>
+</ul>
+</div>
+<p class="para">Before either step the body must be a JSON object that says the
+      type of the address. In the order of
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>rest/<wbr>validation.sh</code> -- a body cut off, a body in
+      XML, an object without <code class="literal">resourceType</code>, an
+      Observation sent to <code class="literal">Patient</code> --:</p>
+<pre class="screen">
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"invalid","diagnostics":"Invalid JSON"}]}
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"invalid","diagnostics":"Invalid JSON"}]}
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"invalid","diagnostics":"Missing required field: resourceType"}]}
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"invalid",
+"diagnostics":"Resource type mismatch: expected Patient, got Observation"}]}</pre>
+<p class="para">These four are the answers to a create; an update is answered
+      with the same.</p>
+<p class="para"><span id="user-rest-validation-indexterm-3" class="indexterm"></span>What the check does not do is as much worth knowing. A
+      member the type does not have is neither refused nor dropped: it is
+      stored and answered with the rest.</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s -H <span class="s">"$JSON"</span> -d <span class="s">'{"resourceType":"Patient","nonsense":"kept",</span>
+<span class="s">"name"</span>:[{<span class="s">"family"</span>:<span class="s">"Chalmers"</span>,<span class="s">"more"</span>:<span class="n">1</span>}]}<span class="s">' $BASE/Patient</span></code></pre>
+<pre class="screen">
+{"resourceType":"Patient","nonsense":"kept","name":[{"family":"Chalmers",
+"more":1}],"id":"825ed497-f5fa-47f3-8804-953d3c3f6331",
+"meta":{"versionId":"1",
+"lastUpdated":"2026-12-29T12:27:08.606\u002B00:00"}}</pre>
+<p class="para">A misspelled member is therefore stored and found by no search.
+      A reference is not followed: a resource that refers to
+      <code class="literal">Patient/<wbr>nobody</code> is stored. No profile is applied,
+      no invariant of the FHIR specification beyond the rules above is
+      evaluated, and a code is held against nothing but the code lists
+      the model has for required bindings of members of the type
+      <code class="literal">code</code>: what is in a Coding or a CodeableConcept
+      is not checked. The resource a patch leaves
+      is not checked at all (<a class="xref" href="user-rest.html#user-rest-patch">Section 2.5</a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="user-overview.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 1. What the Server Answers</span></a><a rel="next" class="next" href="user-search.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 3. Searching</span></a></nav>
+</footer>
+</body>
+</html>

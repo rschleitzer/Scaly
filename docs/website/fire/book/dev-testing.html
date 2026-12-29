@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3. The Tests – The fire Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The fire Book">
+<link rel="up" href="part-dev-work.html" title="Part I. Getting to Work">
+<link rel="prev" href="dev-building.html" title="Chapter 2. Generating and Building">
+<link rel="next" href="part-dev-generator.html" title="Part II. The Model and the Generator">
+<link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-testing.html" title="Deutsch">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The fire Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-work.html">Part I. Getting to Work</a></li><li><span aria-current="page">Chapter 3. The Tests</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-building.html" title="Chapter 2. Generating and Building"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-work.html" title="Part I. Getting to Work"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The fire Book"><span class="way">Start</span></a><a rel="next" class="next" href="part-dev-generator.html" title="Part II. The Model and the Generator"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-testing.html">Deutsch</a></nav>
+</header>
+<main id="text">
+<section id="dev-testing" class="chapter">
+<h1 class="title"><span class="label">Chapter 3. </span>The Tests</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-testing.html#dev-testing-method"><span class="label">3.1. </span>Two Servers Side by Side</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-suites"><span class="label">3.2. </span>The Suites</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-measure"><span class="label">3.3. </span>The Script <code class="filename">tools/<wbr>measure.sh</code></a><ol>
+<li class="section"><a href="dev-testing.html#dev-testing-pyrtest"><span class="label">3.3.1. </span>pyrtest, the Yardstick</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-testing.html#dev-testing-turns"><span class="label">3.4. </span>The Turns</a><ol>
+<li class="section"><a href="dev-testing.html#dev-testing-turns-files"><span class="label">3.4.1. </span>The Files of <code class="filename">tools/<wbr>turns/</code></a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-turns-hand"><span class="label">3.4.2. </span>A Line by Hand</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-adding"><span class="label">3.4.3. </span>Adding a Comparison</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-testing.html#dev-testing-client"><span class="label">3.5. </span>The Client, and the Orderly End</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-checks"><span class="label">3.6. </span>The Checks: What the Scaly Server Must Hold by Itself</a><ol>
+<li class="section"><a href="dev-testing.html#dev-testing-checks-writing"><span class="label">3.6.1. </span>Writing a Check</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-pages"><span class="label">3.6.2. </span>The Scripts of the Web Root: <code class="filename">tools/<wbr>pages-<wbr>test.sh</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-testing.html#dev-testing-variant"><span class="label">3.7. </span>A Changed Model: <code class="filename">tools/<wbr>variant-<wbr>test.sh</code></a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-upgrade"><span class="label">3.8. </span>A Database Lifted: <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code></a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-pin"><span class="label">3.9. </span>The Model Held Fast: <b class="command">tools/<wbr>pin-<wbr>model.s<span class="nb">h --c</span>heck</b></a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-upstream-test"><span class="label">3.10. </span>Upstream's Own Test Project</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-owes"><span class="label">3.11. </span>What a Change Owes</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-must"><span class="label">3.12. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-testing.html#dev-testing-own-database"><span class="label">3.12.1. </span>A suite works on a database of its own, on a port of its own, and never on 5432</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-difference-fails"><span class="label">3.12.2. </span>A difference is a failure, not a tolerance</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-normalised"><span class="label">3.12.3. </span>Only what differs by nature is left out of a comparison: ids a server made, times, the server's mark</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-read-table"><span class="label">3.12.4. </span>A suite in which anything failed ends with status 1</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-empty-fails"><span class="label">3.12.5. </span>A comparison of nothing fails</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-own-resources"><span class="label">3.12.6. </span>A writing step works on resources that carry the server's mark</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-questions-write-nothing"><span class="label">3.12.7. </span>A question writes nothing</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-tree-rewritten"><span class="label">3.12.8. </span>A suite generates and builds in the tree it is started from</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-fixed-names"><span class="label">3.12.9. </span>A script stops and removes only what it started, and refuses a port that is taken</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-mend-check"><span class="label">3.12.10. </span>A mend comes with a check that failed before it</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-every-database"><span class="label">3.12.11. </span>What holds on one database is not shown for another</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para"><span id="dev-testing-indexterm-1" class="indexterm"></span>The
+    Scaly side of fire has no unit tests and no test framework. It
+    has a second server: the C#
+    server, generated from the same model by the C# generator under
+    <code class="filename">upstream/</code>. Most tests put the two side by side,
+    send both the same requests and hold that they answer the same
+    bytes and keep the same rows. A second kind asks the Scaly server
+    alone and says what the right answer is: the checks of
+    <code class="filename">tools/<wbr>checks/</code>. This chapter says what the
+    scripts under <code class="filename">tools/</code> compare and check and how,
+    what each needs, how a new comparison and a new check are added,
+    which of them a change owes, and what must hold when one of them is
+    changed.</p>
+<section id="dev-testing-method" class="section">
+<h2 class="title"><span class="label">3.1. </span>Two Servers Side by Side</h2>
+<p class="para"><span id="dev-testing-method-indexterm-1" class="indexterm"></span>The
+      Scaly server is meant to stand in the place of the C# server on
+      the same database, and the C# server in its place again. That is
+      a claim about every answer and every stored row, and it is held
+      in the only way such a claim can be held: by asking both. A
+      comparison does not say what the right answer to a request is. It
+      says that the two answers are the same, and where they are not, it
+      names the request and the two files to compare.</p>
+<p class="para">Three things are compared.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The answers</dt>
+<dd class="listitem"><p class="para">The status, the content type and the body of an answer,
+            byte for byte. Where a server made an id or stamped a time,
+            those and nothing else are left out
+            (<a class="xref" href="dev-testing.html#dev-testing-normalised">Section 3.12.3</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The rows</dt>
+<dd class="listitem"><p class="para">What the tables hold after the same requests: the row
+            of a resource, the rows of its history, the rows of its
+            search tables, the bytes of a Binary. A server that answers
+            alike and stores otherwise would be found out only when the
+            other server reads its rows.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The schema</dt>
+<dd class="listitem"><p class="para">The tables, columns and indexes each server makes in an
+            empty database, and what its upgrade steps leave.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Where the C# server does something it should not, the Scaly
+      server does the same as long as an answer or a stored row would
+      differ otherwise; <code class="filename">README.md</code> says so, and
+      <a class="xref" href="dev-upstream.html">Chapter 5</a> says what follows from it. For the
+      comparisons it means that a difference is never settled by deciding
+      which server is right.</p>
+<p class="para">What the comparison cannot find is a fault both servers have,
+      and a thing the C# server has no part in: how the Scaly server
+      refuses to start, that no request ends its process. That is what
+      the checks are for (<a class="xref" href="dev-testing.html#dev-testing-checks">Section 3.6</a>). They do
+      not loosen the rule: a fault both servers have is mended in both.
+      The comparison then holds that the two still agree, and the check
+      that the Scaly server is without it.</p>
+</section>
+<section id="dev-testing-suites" class="section">
+<h2 class="title"><span class="label">3.2. </span>The Suites</h2>
+<p class="para">Every suite is a script for <b class="command">bash</b>. Those
+      that compare -- the turns, the client's mode, the variant test
+      and the upgrade test -- build what they need, start a database
+      of their own and the servers, and say
+      <code class="literal">passed</code>, or <code class="literal">FAIL</code> in a
+      line for each thing that was not as it must be; the modes of
+      pyrtest end with a table; the checks say a line each. All of them
+      end with status 1 when something failed
+      (<a class="xref" href="dev-testing.html#dev-testing-read-table">Section 3.12.4</a>).</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 30%"><col style="width: 44%"><col style="width: 26%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Suite</th>
+<th class="entry" scope="col">What it holds</th>
+<th class="entry" scope="col">Needs</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>measure.sh</code> <code class="literal">scaly</code>, <code class="literal">csharp</code>, <code class="literal">both</code></td>
+<td class="entry">pyrtest, a public suite of black-box tests over HTTP, against one server or against each: passed and total for every test file</td>
+<td class="entry">a checkout of pyrtest, python3 and its <b class="command">pip</b>, Docker or SQLite; dotnet 10 for the C# server</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>measure.sh</code> <code class="literal">turns</code></td>
+<td class="entry">the two servers taking turns on one database: what one stored the other answers, the same request leaves the same rows, and every line of three files of requests is answered alike</td>
+<td class="entry">dotnet 10, Docker or SQLite</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>measure.sh</code> <code class="literal">client</code></td>
+<td class="entry">the client packages against each server, and each server's orderly end on SIGTERM</td>
+<td class="entry">the same</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>measure.sh</code> <code class="literal">checks</code>, <code class="filename">tools/<wbr>checks/<wbr>run.sh</code></td>
+<td class="entry">what the Scaly server must hold by itself, whatever the C# server does (<a class="xref" href="dev-testing.html#dev-testing-checks">Section 3.6</a>)</td>
+<td class="entry">python3; Docker where the database is a PostgreSQL</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>pages-<wbr>test.sh</code></td>
+<td class="entry">the scripts of the generated pages, run on resources whose values are markup (<a class="xref" href="dev-testing.html#dev-testing-pages">Section 3.6.2</a>)</td>
+<td class="entry">node 22 or newer, the generated web root</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>variant-<wbr>test.sh</code></td>
+<td class="entry">both servers generated from a changed model: the schema, the answers to the variant's steps, every row of every table</td>
+<td class="entry">dazzle, python3, dotnet 10, Docker or SQLite</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code></td>
+<td class="entry">both servers lifting copies of one database by the same upgrade steps: the version, the schema, the rows the steps wrote</td>
+<td class="entry">the same</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>pin-<wbr>model.sh</code> <code class="option"><span class="nb">--c</span>heck</code></td>
+<td class="entry">the converter still writes <code class="filename">model/<wbr>fhir.xml</code>, byte for byte</td>
+<td class="entry">the Scaly toolchain, to build the converter; HL7's definitions, which it fetches where they are not there</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>throughput.sh</code></td>
+<td class="entry">nothing: it measures what the two servers do in a second and what a request costs (<a class="xref" href="user-measuring.html">Chapter 9, “What It Does in a Second” in <cite>User's Guide</cite></a>)</td>
+<td class="entry"><b class="command">oha</b>, python3, dotnet 10, Docker or SQLite</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Nearly all of them need the Scaly toolchain: the Scaly server,
+      the client's test and the converter are built with
+      <b class="command">scaly</b>. The mode
+      <code class="literal">csharp</code> of
+      <code class="filename">tools/<wbr>measure.sh</code> builds nothing with it
+      and does not run the generator;
+      <code class="filename">tools/<wbr>checks/<wbr>run.sh</code> and
+      <code class="filename">tools/<wbr>pages-<wbr>test.sh</code>, called by themselves,
+      take the server and the web root that lie in the tree. The suites
+      that build the Scaly server need dazzle, as a build
+      does (<a class="xref" href="dev-building.html">Chapter 2</a>), and those that start a
+      server <b class="command">curl</b>
+      and <b class="command">lsof</b>; the variant test and the upgrade
+      test copy <code class="filename">upstream/</code> with
+      <b class="command">rsync</b>; the turns
+      also use <b class="command">xxd</b>, the client's mode
+      <b class="command">nc</b>, and what looks into a file of SQLite the
+      <b class="command">sqlite3</b> program.</p>
+<p class="para"><code class="filename">tools/<wbr>measure.sh</code>
+      and <code class="filename">tools/<wbr>throughput.sh</code> do not generate the
+      C# server. They build what lies in
+      <code class="filename made">upstream/<wbr>server/</code>, and that is
+      written by <code class="filename">upstream/<wbr>fire.sh</code>
+      (<a class="xref" href="dev-upstream.html">Chapter 5</a>), which must have run before.
+      Both look for
+      <code class="filename made">upstream/<wbr>server/<wbr>Fire<wbr>.csproj</code> and
+      say <code class="literal">run upstream/<wbr>fire.sh first</code> where it is
+      not there.
+      <code class="filename">tools/<wbr>variant-<wbr>test.sh</code> and
+      <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code> generate a C# server
+      of their own in their scratch directory, from the model they
+      make, and do not need that.</p>
+<p class="para"><span id="dev-testing-suites-indexterm-1" class="indexterm"></span>Each
+      of the comparing suites runs on one database, named by
+      <code class="envar">FIRE_DATABASE</code>: <code class="literal">postgresql</code> (the
+      default), <code class="literal">sqlite</code> or
+      <code class="literal">sqlserver</code>. PostgreSQL and SQL Server are
+      containers the script starts and removes, SQLite is a file in
+      the script's scratch directory, and with
+      <code class="literal">sqlite</code> no Docker is asked for. The SQL
+      statements that look into the tables are written three times in
+      the scripts, once for each database, because the tables are
+      named differently in each
+      (<a class="xref" href="dev-storage.html">Chapter 9</a>).</p>
+<p class="para">What this chapter shows as output is of runs made for this
+      book on one machine. With both servers, the C# server generated
+      from <code class="filename">upstream/<wbr>codegen/</code> and built with
+      <b class="command">dotnet</b>, these were run, and passed:
+      <b class="command">tools/<wbr>measure.s<span class="nb">h b</span>oth</b> and
+      <b class="command">tools/<wbr>measure.s<span class="nb">h t</span>urns</b>, each on SQLite and on
+      PostgreSQL, <b class="command">tools/<wbr>measure.s<span class="nb">h c</span>lient</b>,
+      <b class="command">tools/<wbr>variant-<wbr>test.s<span class="nb">h n</span>ohistory</b> and
+      <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code>, these three on SQLite.
+      With the Scaly server alone:
+      <b class="command">tools/<wbr>measure.s<span class="nb">h s</span>caly</b>, the checks,
+      <code class="filename">tools/<wbr>pages-<wbr>test.sh</code>,
+      <b class="command">tools/<wbr>pin-<wbr>model.s<span class="nb">h --c</span>heck</b>, and lines of the
+      turns by hand. Nothing was run on SQL Server, and
+      <code class="filename">tools/<wbr>throughput.sh</code> was not run: what the
+      chapter says of these is read from the scripts.</p>
+</section>
+<section id="dev-testing-measure" class="section">
+<h2 class="title"><span class="label">3.3. </span>The Script <code class="filename">tools/<wbr>measure.sh</code></h2>
+<p class="para"><span id="dev-testing-measure-indexterm-1" class="indexterm"></span>The
+      script takes one argument, the mode; without one it is
+      <code class="literal">scaly</code>, and another word than the six ends it
+      with status 2 and a line of usage. Behind <code class="literal">checks</code>
+      the names of single checks may follow. What it reads from the
+      environment:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 24%"><col style="width: 50%"><col style="width: 26%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Variable</th>
+<th class="entry" scope="col">What it names</th>
+<th class="entry" scope="col">Default</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="envar">PYRTEST</code></td>
+<td class="entry">the checkout of pyrtest</td>
+<td class="entry"><code class="filename made">~<span class="nb">/r</span>epos/<wbr>pyrtest</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_DATABASE</code></td>
+<td class="entry">the database under both servers; a word that is none of the three ends the script</td>
+<td class="entry"><code class="literal">postgresql</code>; for <code class="literal">checks</code> <code class="literal">sqlite</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_PG_PORT</code><span id="dev-testing-measure-indexterm-2" class="indexterm"></span></td>
+<td class="entry">the port the throwaway PostgreSQL is published on</td>
+<td class="entry">55432</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_MSSQL_PORT</code></td>
+<td class="entry">the port of the throwaway SQL Server</td>
+<td class="entry">51433</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_HTTP_PORT</code><span id="dev-testing-measure-indexterm-3" class="indexterm"></span></td>
+<td class="entry">the port the server under measurement listens on</td>
+<td class="entry">5580</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_MEASURE</code><span id="dev-testing-measure-indexterm-4" class="indexterm"></span></td>
+<td class="entry">the directory for the Python environment, the logs, the answers and the SQLite file</td>
+<td class="entry"><code class="filename made">~<span class="nb">/.</span>cache/<wbr>fire-<wbr>measure</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_SCALY_HOME</code></td>
+<td class="entry">a checkout of Scaly to build the Scaly server with, in place of the installed toolchain</td>
+<td class="entry">none</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">DAZZLE</code></td>
+<td class="entry">dazzle, where it is not on the <code class="envar">PATH</code> (read by <code class="filename">tools/<wbr>generate.sh</code>)</td>
+<td class="entry"><b class="command">dazzle</b></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Before anything else, and in every mode, the script refuses
+      <code class="envar">FIRE_PG_PORT</code> 5432 and a database it does not know,
+      and asks for Docker unless the database is SQLite. The checkout
+      of pyrtest and the Python environment
+      (<a class="xref" href="dev-testing.html#dev-testing-pyrtest">Section 3.3.1</a>) are asked for only in the
+      three modes that run its tests, <code class="literal">scaly</code>,
+      <code class="literal">csharp</code> and <code class="literal">both</code>. So two modes
+      need neither dotnet nor Docker: <code class="literal">checks</code>, and
+      <code class="literal">scaly</code> with <code class="envar">FIRE_DATABASE</code> set to
+      <code class="literal">sqlite</code>.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The Scaly server</dt>
+<dd class="listitem"><p class="para"><code class="function">build_<wbr>scaly</code> runs
+            <code class="filename">tools/<wbr>generate.sh</code>, makes
+            <code class="filename made">server/<wbr>build/</code> and builds
+            <code class="filename made">server/<wbr>build<span class="nb">/f</span>ire</code> from the
+            root of the tree, a debug build. It is started with the web
+            root <code class="filename made">server/<wbr>wwwroot</code>
+            (<code class="envar">ASPNETCORE_<wbr>WEBROOT</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The C# server</dt>
+<dd class="listitem"><p class="para"><code class="function">build_<wbr>csharp</code> is
+            <b class="command">dotne<span class="nb">t b</span>uild</b> on
+            <code class="filename made">upstream/<wbr>server/<wbr>Fire<wbr>.csproj</code>;
+            the server is started as
+            <b class="command">dotne<span class="nb">t b</span>in<span class="nb">/D</span>ebug/<wbr>net10.0/<wbr>Fire.dll</b> in
+            <code class="filename made">upstream/<wbr>server/</code>, where
+            the web root its own generator wrote lies.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The database</dt>
+<dd class="listitem"><p class="para"><code class="function">start_<wbr>database</code> starts a container
+            of the image <code class="literal">postgres:18</code> with a database
+            <code class="literal">Fire</code>, published on the loopback address
+            alone, and waits until it takes connections. The container
+            is named after the script's process number and started with
+            <code class="option"><span class="nb">--r</span>m</code> and <code class="option"><span class="nb">--s</span>hm<span class="nb">-s</span>ize=1g</code>,
+            room for the databases of the checks
+            (<a class="xref" href="dev-testing.html#dev-testing-checks">Section 3.6</a>). For <code class="literal">sqlite</code> it
+            empties the directory
+            <code class="filename made">sqlite/</code> of the scratch
+            directory; for <code class="literal">sqlserver</code> it starts
+            Microsoft's image, which is made for x86-64.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A server on it</dt>
+<dd class="listitem"><p class="para"><code class="function">start_<wbr>server</code> gives both servers
+            the same environment -- <code class="envar">DatabaseType</code>,
+            <code class="envar">ConnectionString</code>,
+            <code class="envar">Kestrel__<wbr>Endpoints__<wbr>MyHttpEndpoint__Url</code>,
+            <code class="envar">externalUrl</code>, and for the seed data
+            <code class="envar">SeedDataPath</code>
+            (<code class="filename">tools/<wbr>turns<span class="nb">/s</span>eed/</code>) and
+            <code class="envar">ReseedSecret</code> --, writes what the server
+            prints to a log in the scratch directory, and asks
+            <code class="uri"><span class="nb">/f</span>ire<span class="nb">/m</span>etadata</code> every half second until there is
+            an answer. A server that ends before it answers ends the
+            script, with the last lines of its log.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The server is stopped with SIGTERM and waited for; a trap
+      stops the server and removes the container however the script
+      ends. A port for PostgreSQL or for the server that somebody
+      listens on already is refused with a line that names the
+      variable to set.</p>
+<section id="dev-testing-pyrtest" class="section">
+<h3 class="title"><span class="label">3.3.1. </span>pyrtest, the Yardstick</h3>
+<p class="para"><span id="dev-testing-pyrtest-indexterm-1" class="indexterm"></span>pyrtest
+        (<code class="uri">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer/<wbr>pyrtest</code>) is a
+        public suite of its own repository: black-box tests of a FHIR
+        R5 server over HTTP, written in Python for
+        <b class="command">pytest</b>, which knows nothing of either
+        server. Its README names what it covers: creating, reading,
+        updating and deleting, the search parameters with their
+        modifiers and prefixes, chains, includes, paging, bundles, the
+        conditional interactions, history, and the refusal of what is
+        not valid. It finds the server by
+        <code class="envar">FHIR_BASE_URL</code>.</p>
+<p class="para">The modes <code class="literal">scaly</code> and
+        <code class="literal">csharp</code> build one server, start it on a fresh
+        database, run all of pyrtest against it and stop it;
+        <code class="literal">both</code> does that for one after the other, each
+        on a database of its own. The environment for Python is made at
+        the first run in the directory
+        <code class="filename made">venv/</code> of the scratch directory
+        -- <b class="command">python<span class="nb">3 -m v</span>env</b> and
+        <b class="command">pi<span class="nb">p i</span>nstall</b> of pyrtest's requirements, which
+        fetches packages -- and made anew when the requirements of the
+        checkout are not the ones it was made from. pytest is run in
+        the checkout with its cache and its bytecode switched off, so
+        nothing is written there. Its JUnit report is counted by
+        <code class="function">tally</code> into passed and total for each test
+        file; a test that was skipped is not passed.</p>
+<p class="para">This is a run made for this book: the Scaly server on
+        SQLite, with the server's port set to 5972 (the scratch
+        directory, the checkout of pyrtest and dazzle were named as
+        well; the path of the SQLite file is shortened):</p>
+<pre class="screen">
+<kbd class="userinput">FIRE_DATABASE=sqlite FIRE_HTTP_PORT=5972 tools/measure.sh scaly</kbd>
+measure: scaly -- build
+measure: scaly -- SQLite in .../sqlite/fire.db, the server on port 5972
+measure: scaly -- pyrtest
+measure: scaly -- 259 passed, 1 warning in 19.76s
+
+                                       scaly
+test_bundles.py                     11 / 11
+test_composite_search.py            14 / 14
+test_conditional_create.py           6 / 6
+test_date_precision.py              26 / 26
+test_error_handling.py              30 / 30
+test_history_versioning.py          17 / 17
+test_observation_crud.py            19 / 19
+test_patient_crud.py                19 / 19
+test_patient_pagination.py          16 / 16
+test_patient_search.py              32 / 32
+test_patient_search_advanced.py     24 / 24
+test_practitioner_search.py          8 / 8
+test_search_chaining.py             18 / 18
+test_search_includes.py             19 / 19
+all                                259 / 259</pre>
+<p class="para">The second line names the database that is used. The fourth
+        is the summary line of pytest itself.
+        With <code class="literal">both</code> the table has a column for each
+        server; in the runs made for this book, on SQLite and on
+        PostgreSQL, it began and ended so:</p>
+<pre class="screen">
+                                       scaly       csharp
+...
+all                                259 / 259    259 / 259</pre>
+<p class="para">The scratch directory
+        keeps <code class="filename made">scaly<wbr>.build.log</code>,
+        <code class="filename made">scaly<wbr>.server.log</code>,
+        <code class="filename made">scaly<wbr>.pytest.log</code>, the report
+        <code class="filename made">scaly.xml</code> and the count
+        <code class="filename made">scaly<wbr>.tally</code>, and the same
+        with <code class="literal">csharp</code> in the name.</p>
+<p class="para"><span id="dev-testing-pyrtest-indexterm-2" class="indexterm"></span>pyrtest
+        asks whether a server does what FHIR asks of it. It does not
+        ask whether two servers answer alike: a test asserts single
+        things of an answer -- its status, that a member is there, how
+        many entries a bundle has --, and an answer can differ in
+        everything no test asserts: the order of the members, the form
+        of a time, the links of a page, the words of a refusal. A
+        server that passes all of it can still differ from the other
+        in every answer.
+        <code class="filename">README.md</code> says it in one sentence:
+        passing pyrtest does not mean answering alike, and the turns
+        found differences the suite had not. pyrtest is the yardstick
+        for what a server must do at all; the comparison is the
+        turns.</p>
+</section>
+</section>
+<section id="dev-testing-turns" class="section">
+<h2 class="title"><span class="label">3.4. </span>The Turns</h2>
+<p class="para"><span id="dev-testing-turns-indexterm-1" class="indexterm"></span><b class="command">tools/<wbr>measure.s<span class="nb">h
+      t</span>urns</b> builds both servers and starts one database.
+      Then the servers take turns on it: one is started, asked and
+      stopped, then the other, eight times. The first server on the
+      empty database is the Scaly server, so it is the Scaly server
+      that makes the schema, and the C# server works on tables it did
+      not create.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 8%"><col style="width: 14%"><col style="width: 78%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Turn</th>
+<th class="entry" scope="col">Server</th>
+<th class="entry" scope="col">What it does</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">1</td>
+<td class="entry">Scaly</td>
+<td class="entry">makes the schema; creates a Patient, A, and updates it; creates and updates a Binary, an Observation, a Practitioner and a Provenance; is sent every resource that must be refused; stores a Binary whose data has white space in it; writes the resources of the search tables; puts the resources the questions are about</td>
+</tr>
+<tr class="row"><td class="entry">2</td>
+<td class="entry">C#</td>
+<td class="entry">reads A and its first version; updates A; creates, updates and deletes a Patient B; reads the four other resources of turn 1 and writes its own; the refusals, the Binary and the search tables as in turn 1</td>
+</tr>
+<tr class="row"><td class="entry">3</td>
+<td class="entry">Scaly</td>
+<td class="entry">reads A and its versions, deletes A; finds B deleted, reads its versions, creates it again; reads the four other resources of turn 2; carries out the steps of <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code></td>
+</tr>
+<tr class="row"><td class="entry">4</td>
+<td class="entry">C#</td>
+<td class="entry">finds A deleted and reads its last version; reads B as created again; creates A again; carries out the same steps</td>
+</tr>
+<tr class="row"><td class="entry">5, 6</td>
+<td class="entry">Scaly, C#</td>
+<td class="entry">each answers every request of <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code>; nothing is written</td>
+</tr>
+<tr class="row"><td class="entry">7, 8</td>
+<td class="entry">Scaly, C#</td>
+<td class="entry">each carries out the steps of <code class="filename">tools/<wbr>turns/<wbr>last.txt</code>, which empty whole types</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Every request of the first four turns that stands in the
+      script itself goes through
+      <code class="function">call</code>, which keeps the body under a label
+      and fails where the status is not the expected one. What is
+      compared, and by which function of the script:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">One server answers what the other stored</dt>
+<dd class="listitem"><p class="para"><code class="function">same</code><span id="dev-testing-turns-indexterm-2" class="indexterm"></span>
+            compares two kept bodies with <b class="command">cmp</b>. The
+            C# server's read of A must be the bytes the Scaly server
+            answered to its update, its read of version 1 the bytes of
+            the create, and so through all turns and for the four other
+            types. Ids and times are the same here, since it is one
+            resource in one database.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Both answer the same to the same request</dt>
+<dd class="listitem"><p class="para"><code class="function">alike</code><span id="dev-testing-turns-indexterm-3" class="indexterm"></span>
+            compares two bodies after <code class="function">neutral</code>
+            emptied the id and <code class="literal">lastUpdated</code>: each
+            server created a resource of its own from the same file,
+            and the two answers must not differ beyond that.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Both leave the same rows</dt>
+<dd class="listitem"><p class="para"><code class="function">rows_of</code> reads the rows of the two
+            Patients from the table and its history, and they are held
+            against the seven rows the script expects: the version, two
+            columns, the length of the content, and what the history
+            says happened. <code class="function">other_rows</code> reads every
+            column of the four other types but the id, the times and
+            the content, of which it takes the length, and the rows of
+            the resource one server wrote must be the rows of the
+            other's. <code class="function">search_dump</code> reads every row
+            the search tables of a type hold for a resource, and
+            <code class="function">searches</code> keeps them after the create
+            and after the update of each file of
+            <code class="filename">tools/<wbr>turns/<wbr>search/</code>; they must be the
+            same for both servers, and there must be some.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Both refuse the same, in the same words</dt>
+<dd class="listitem"><p class="para"><code class="function">refusals</code> posts every file of
+            <code class="filename">tools/<wbr>turns/<wbr>refused/</code> and expects 400;
+            the two OperationOutcomes are compared with
+            <code class="function">same</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A Binary's bytes</dt>
+<dd class="listitem"><p class="para"><code class="function">binary</code> stores
+            <code class="filename">tools/<wbr>turns/<wbr>binary-<wbr>spaced.json</code> and
+            reads it as FHIR, as its bytes, and with
+            <code class="literal">_format</code>. The answers must be alike, the
+            bytes must be the ones the data encodes -- the script has
+            them in hexadecimal --, the content type of the bytes must
+            be the same, and so must what the database holds: the row
+            of the data table on PostgreSQL, the content of the
+            resource on the other two, where a Binary has no data
+            table.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Every question, every step</dt>
+<dd class="listitem"><p class="para"><code class="function">asks</code> keeps status, content type
+            and body of every request of
+            <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code> for each
+            server, and they are compared with <b class="command">cmp</b>,
+            nothing left out. <code class="function">steps</code> does the same
+            for the two files of steps, and
+            <code class="function">steps_<wbr>alike</code> compares status and
+            content type as they are and the body through
+            <code class="function">step_neutral</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A failure is a line that begins with
+      <code class="literal">turns: FAIL</code>. It names a request and the
+      status that was not the expected one, or, for a comparison, the
+      request with what each server answered and the
+      <b class="command">diff</b> to run on
+      the two files in the scratch directory, where every answer is
+      kept as
+      <code class="filename made">turns<wbr>.<var class="replaceable">label</var>.body</code>.
+      The script goes on after a failure, so one run shows all of
+      them, and ends with <code class="literal">turns: FAILED</code> and status 1.
+      Else its last line begins with <code class="literal">turns: passed</code>
+      and counts what was compared: the requests and rows of the first
+      turns, the rows of the search tables, the resources refused, the
+      requests answered the same, the writing steps answered
+      alike.</p>
+<section id="dev-testing-turns-files" class="section">
+<h3 class="title"><span class="label">3.4.1. </span>The Files of <code class="filename">tools/<wbr>turns/</code></h3>
+<p class="para"><span id="dev-testing-turns-files-indexterm-1" class="indexterm"></span>What
+        the servers are asked is not in the script but in files, a
+        request a line. An empty line and a line that begins with
+        <code class="literal">#</code> are passed over.</p>
+<p class="para"><span id="dev-testing-turns-files-indexterm-2" class="indexterm"></span><code class="filename">tools/<wbr>turns/<wbr>queries.txt</code>
+        is what both servers are asked on the database the first four
+        turns left. A line is a word and what it needs:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Line</th>
+<th class="entry" scope="col">The request</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">GET <var class="replaceable">path</var></code></td>
+<td class="entry">a GET below <code class="uri"><span class="nb">/f</span>ire/</code> that accepts <code class="literal">application/<wbr>fhir+json</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">AS <var class="replaceable">accept</var> <var class="replaceable">path</var></code></td>
+<td class="entry">a GET with another <code class="literal">Accept</code> field: XML, a page of HTML</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">FILE <var class="replaceable">path</var></code></td>
+<td class="entry">a GET of a path from the root, without the <code class="literal">Accept</code> field of the others: a file of the web root, <code class="uri"><span class="nb">/h</span>ealthz</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">POST <var class="replaceable">path</var> <var class="replaceable">form</var></code></td>
+<td class="entry">a POST of a form, as a search by <code class="literal">_search</code> sends it</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">BUNDLE <var class="replaceable">file</var></code></td>
+<td class="entry">a POST of a file of <code class="filename">tools/<wbr>turns/<wbr>bundles/</code> to <code class="uri"><span class="nb">/f</span>ire</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">PUT <var class="replaceable">path</var> <var class="replaceable">file</var></code></td>
+<td class="entry">a PUT of a file of <code class="filename">tools/<wbr>turns/</code> that both servers refuse</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><code class="literal">{A}</code> and <code class="literal">{B}</code> in a
+        path are the ids of the two Patients of the first turns. Most
+        lines ask about the resources of
+        <code class="filename">tools/<wbr>turns/<wbr>linked/</code>, which have ids of
+        their own and refer to each other.</p>
+<p class="para"><span id="dev-testing-turns-files-indexterm-3" class="indexterm"></span><code class="filename">tools/<wbr>turns/<wbr>steps.txt</code>
+        is what a server does when it writes. A line is a method, a
+        path below <code class="uri"><span class="nb">/f</span>ire/</code>, and where the request has a body
+        the file of <code class="filename">tools/<wbr>turns/</code> that is sent;
+        what stands behind <code class="literal"> | </code> is sent as a field of
+        the request's head:</p>
+<pre class="programlisting">
+<code class="language-sh">PUT Patient?identifier=urn:steps|zz{S}-cu steps/patient-cu.json
+GET Patient?identifier=urn:steps|zz{S}-cu
+PUT Patient/zz{S}-prov steps/patient-prov2.json | X-Provenance: {}
+!GET ../purgeschema/Practitioner</code></pre>
+<p class="para"><span id="dev-testing-turns-files-indexterm-4" class="indexterm"></span>Each
+        server carries the steps out in a turn of its own, on the
+        database the other one has written to already, so each works
+        on resources of its own: <code class="literal">{S}</code> in a path
+        becomes <code class="literal">s</code> for the Scaly server and
+        <code class="literal">c</code> for the C# server, and
+        <code class="literal">zz{S}</code> in a body file or a field becomes
+        <code class="literal">zzs</code> or <code class="literal">zzc</code>. A path that
+        begins with <code class="literal">../</code> leaves
+        <code class="uri"><span class="nb">/f</span>ire/</code>: the routes for maintenance lie beside it. A
+        line that begins with <code class="literal">!</code> is carried out and
+        not compared; it clears what the turns before left differently
+        for the two servers.
+        <code class="filename">tools/<wbr>turns/<wbr>last.txt</code><span id="dev-testing-turns-files-indexterm-5" class="indexterm"></span>
+        has the same form and holds the steps that empty a whole type,
+        which is why they come after everything else was
+        compared.</p>
+<p class="para">How many lines the three files have that are requests can
+        be counted as the script counts them:</p>
+<pre class="programlisting">
+<code class="language-sh">grep -vc <span class="s">'^#\|^$'</span> tools/turns/queries.txt tools/turns/steps.txt tools/turns/last.txt</code></pre>
+<p class="para">There are more than four hundred requests and more than two
+        hundred and fifty steps.
+        <code class="filename">README.md</code> gives both numbers, and its steps
+        are, as in the last line of the turns, the sum of the two files
+        of steps. Two of the steps are marked with
+        <code class="literal">!</code>: they are carried out and counted, and
+        not compared. Where the database is not PostgreSQL the script
+        passes over two of the requests
+        (<a class="xref" href="dev-testing.html#dev-testing-questions-write-nothing">Section 3.12.7</a>), and
+        its last line counts two fewer than the line it prints at
+        turn 5, which counts the lines of the file.</p>
+<p class="para">The other fixtures are found by their names, and a new
+        file needs no line anywhere:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Files</th>
+<th class="entry" scope="col">What is done with each</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>turns/<wbr>linked/</code><code class="literal"><var class="replaceable">Type</var>.<var class="replaceable">id</var>.json</code></td>
+<td class="entry">PUT under its id in turn 1: the resources of the questions</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>turns<span class="nb">/g</span>one/</code><code class="literal"><var class="replaceable">Type</var>.<var class="replaceable">id</var>.json</code></td>
+<td class="entry">PUT twice and deleted in turn 1: what is left of a resource that is gone</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>turns/<wbr>refused/</code><code class="literal"><var class="replaceable">Type</var>.<var class="replaceable">case</var>.json</code></td>
+<td class="entry">POSTed in each server's first turn, must be answered with 400 and in the same words</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>turns/<wbr>search/</code><code class="literal"><var class="replaceable">Type</var>.json</code>, <code class="literal"><var class="replaceable">Type</var>.update.json</code></td>
+<td class="entry">POSTed, then replaced by the update; the rows of the search tables are kept after each</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>turns/<wbr>search/</code><code class="literal"><var class="replaceable">Type</var>.<var class="replaceable">name</var>.json</code></td>
+<td class="entry">POSTed alone, its rows kept</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>turns/<wbr>rows.sql</code></td>
+<td class="entry">rows written past the servers in turn 1, for searches no resource of the model can fill a table for; the script rewrites the table names for SQLite and SQL Server</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>turns<span class="nb">/s</span>eed/</code></td>
+<td class="entry">the seed data both servers load into a database they create (<code class="envar">SeedDataPath</code>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The files directly in <code class="filename">tools/<wbr>turns/</code>
+        -- <code class="filename">tools/<wbr>turns/<wbr>patient.json</code> and its
+        update, and a pair for each of the four other types -- are the
+        resources of the first four turns. They are written to be
+        hard: <code class="filename">tools/<wbr>turns/<wbr>patient.json</code> has
+        characters outside ASCII, control characters, a decimal with a
+        trailing zero and one with an exponent, and in its
+        <code class="literal">meta</code> a <code class="literal">versionId</code> that is
+        not the server's.</p>
+</section>
+<section id="dev-testing-turns-hand" class="section">
+<h3 class="title"><span class="label">3.4.2. </span>A Line by Hand</h3>
+<p class="para">To see what a line asks, it can be sent to one server by
+        hand, with the fields <code class="function">asks</code> and
+        <code class="function">steps</code> send. This puts the linked resources
+        into a running server and sends three lines of
+        <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code> and one of
+        <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code>
+        (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>testing/<wbr>line.sh</code>, where
+        <code class="literal">$BASE</code> is the server's address with
+        <code class="uri"><span class="nb">/f</span>ire</code> and <code class="literal">$T</code> is
+        <code class="filename">tools/<wbr>turns/</code>):</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s -o body -w <span class="s">'%{http_code} %{content_type}\n'</span> \
+  -H <span class="s">'Accept: application/fhir+json'</span> <span class="s">"$BASE/Patient?_id=p1,p2,nope"</span>
+
+sed <span class="s">'s/zz{S}/zzs/g'</span> <span class="s">"$T/steps/patient-cu.json"</span> &#62; step.json
+curl -s -o body -w <span class="s">'%{http_code} %{content_type}\n'</span> \
+  -H <span class="s">'Accept: application/fhir+json'</span> -X PUT \
+  -H <span class="s">'Content-Type: application/fhir+json'</span> --data-binary @step.json \
+  <span class="s">"$BASE/Patient?identifier=urn:steps|zzs-cu"</span></code></pre>
+<p class="para">The line of status and content type is what is kept
+        beside the body. The Scaly server answered the three
+        questions with this, the one long line of the Bundle cut
+        short:</p>
+<pre class="screen">
+== GET Patient?_id=p1,p2,nope
+200 application/fhir+json
+{"resourceType":"Bundle","type":"searchset","link":[{"relation":"self",
+...
+== AS text/html Patient/p1
+200 text/html
+&#60;!DOCTYPE html&#62;
+&#60;html&#62;
+  &#60;head&#62;
+    &#60;title&#62;Patient&#60;/title&#62;
+== FILE /healthz
+200 text/plain
+healthy</pre>
+<p class="para">and, in one run, the step with the body in the second line
+        below. The third line is what
+        <code class="function">step_neutral</code> leaves of it, and what is
+        compared with the C# server's:</p>
+<pre class="screen">
+201 application/fhir+json
+{"resourceType":"Patient","identifier":[{"system":"urn:steps","value":"zzs-cu"}],"gender":"other","name":[{"family":"Conditional"}],"id":"ac47ce90-c423-4463-ab6a-1736b3261122","meta":{"versionId":"1","lastUpdated":"2026-12-29T12:22:59.700\u002B00:00"}}
+{"resourceType":"Patient","identifier":[{"system":"urn:steps","value":"zz?-cu"}],"gender":"other","name":[{"family":"Conditional"}],"id":"&#60;id&#62;","meta":{"versionId":"1","lastUpdated":"&#60;time&#62;"}}</pre>
+</section>
+<section id="dev-testing-adding" class="section">
+<h3 class="title"><span class="label">3.4.3. </span>Adding a Comparison</h3>
+<p class="para"><span id="dev-testing-adding-indexterm-1" class="indexterm"></span>A
+        new piece of behaviour gets its lines in the files, in the same
+        change that makes it. Which file depends on what the request
+        does.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">It reads</dt>
+<dd class="listitem"><p class="para">A line in
+              <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code>, beside the
+              lines of its kind; only some of the kinds have a comment
+              over them. Where no resource of
+              <code class="filename">tools/<wbr>turns/<wbr>linked/</code> shows the case,
+              a new file there, named after its type and an id no other
+              has. It changes what the lines that list or count its
+              type answer, for both servers alike.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">It writes</dt>
+<dd class="listitem"><p class="para">Lines in <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code>:
+              the write, and a GET behind it that shows what it left.
+              Every id, identifier and name the step makes carries
+              <code class="literal">zz{S}</code>; the body is a file of
+              <code class="filename">tools/<wbr>turns/<wbr>steps/</code>. No line of the
+              turns posts a bundle that writes: the bundles of
+              <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code> change
+              nothing, and the one of
+              <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code>, sent to
+              <code class="literal">..<span class="nb">/f</span>ire</code>, only reads. A transaction and a batch that
+              write are among the steps of the variant
+              (<a class="xref" href="dev-testing.html#dev-testing-variant">Section 3.7</a>), whose script
+              knows the line
+              <code class="literal">BUNDLE <var class="replaceable">file</var></code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">It must be refused when created</dt>
+<dd class="listitem"><p class="para">A file in
+              <code class="filename">tools/<wbr>turns/<wbr>refused/</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">It changes what a search table holds</dt>
+<dd class="listitem"><p class="para">A file in <code class="filename">tools/<wbr>turns/<wbr>search/</code>
+              that has the element the search parameter reads.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">It empties or refills a whole type</dt>
+<dd class="listitem"><p class="para">A line in
+              <code class="filename">tools/<wbr>turns/<wbr>last.txt</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">It needs a model fire does not have</dt>
+<dd class="listitem"><p class="para">A variant
+              (<a class="xref" href="dev-testing.html#dev-testing-variant">Section 3.7</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Then the turns are run. A new line that fails has found a
+        difference: it is mended in the Scaly server, never in the
+        line.</p>
+</section>
+</section>
+<section id="dev-testing-client" class="section">
+<h2 class="title"><span class="label">3.5. </span>The Client, and the Orderly End</h2>
+<p class="para"><span id="dev-testing-client-indexterm-1" class="indexterm"></span><span id="dev-testing-client-indexterm-2" class="indexterm"></span><b class="command">tools/<wbr>measure.s<span class="nb">h
+      c</span>lient</b> builds both servers and the program
+      <code class="filename">tools/<wbr>client-<wbr>test/<wbr>client-<wbr>test<wbr>.scaly</code>, which
+      uses the packages of <a class="xref" href="dev-client.html">Chapter 11</a>: every
+      interaction of the client and searches built with the generated
+      search parameters, on resources it marks as its own. For each
+      server it starts a fresh database and the server, and runs the
+      program with the server's port and the server's name as the
+      mark. The program prints what failed, with the status and the
+      beginning of the server's last answer, or one line. The script
+      adds the lines before and behind it; a run on SQLite made for this
+      book printed:</p>
+<pre class="screen">
+<kbd class="userinput">FIRE_DATABASE=sqlite tools/measure.sh client</kbd>
+client: scaly
+client: passed -- 54 checks
+client: scaly ended in order on SIGTERM
+client: csharp
+client: passed -- 54 checks
+client: csharp ended in order on SIGTERM</pre>
+<p class="para">The program can also be called by hand on a server that runs,
+      with its port and a mark:
+      <b class="command">server/<wbr>build/<wbr>client<span class="nb">-t</span>es<span class="nb">t 5</span>08<span class="nb">0 m</span>ine</b>.</p>
+<p class="para">Some of these checks do not ask the server under test. What
+      the client does when a connection breaks is held by a stand-in
+      the program runs inside itself, on a port the system gives it: a
+      server that takes a request and cuts the answer off
+      (<a class="xref" href="dev-client.html">Chapter 11</a>).</p>
+<p class="para"><span id="dev-testing-client-indexterm-3" class="indexterm"></span>Then
+      <code class="function">stops</code> holds the end of the server. A
+      client opens a connection with <b class="command">nc</b>, sends one
+      request and says nothing more for thirty seconds; the server is
+      sent SIGTERM and must be gone within ten seconds, with status 0.
+      A server that waits for the silent client fails, and so does one
+      that ends with another status. The last line the Scaly server
+      prints is then
+      <code class="literal">Application is shutting down...</code>.</p>
+</section>
+<section id="dev-testing-checks" class="section">
+<h2 class="title"><span class="label">3.6. </span>The Checks: What the Scaly Server Must Hold by Itself</h2>
+<p class="para"><span id="dev-testing-checks-indexterm-1" class="indexterm"></span><span id="dev-testing-checks-indexterm-2" class="indexterm"></span>A
+      check asks the Scaly server alone and says what the right answer
+      is: the status of a refusal and its words, how many resources are
+      left after a delete, that the process still runs. Each is a script
+      of <code class="filename">tools/<wbr>checks/</code> that starts a server of its
+      own on a database of its own, asks it, and ends with one
+      line.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 24%"><col style="width: 76%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Check</th>
+<th class="entry" scope="col">What it holds</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>alive.sh</code></td>
+<td class="entry">the server starts on an empty database, answers, stores and finds a Patient</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>conditional.sh</code></td>
+<td class="entry">a conditional delete, update or create, also inside a Bundle, finds what the search of its criteria finds; a criterion that cannot be applied is refused, and nothing is written</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>criteria.sh</code></td>
+<td class="entry">a conditional delete for each line of the table <code class="filename">tools/<wbr>checks/<wbr>criteria.txt</code>: the status, how many resources are left, the words of a refusal</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>writes.sh</code></td>
+<td class="entry">a version taken in and a PUT inside a Bundle are of the type and under the id their address names; the rollback of an only version is refused</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>small.sh</code></td>
+<td class="entry">a request that is at fault is refused by name, with 400 and not with 500 or 503; the links of a Bundle lead where they say; a value of a search stands for itself; a write that asks for another version, or that would change a resource's type, is not carried out</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>limits.sh</code></td>
+<td class="entry">no request ends the process: searches with up to 2500 alternatives, a chain over 1200 resources; and a conditional interaction by a chain or a reverse chain that more than ten thousand resources meet is refused</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>start.sh</code></td>
+<td class="entry">what the server refuses at its start, with which status and which line: settings, databases, a port that is taken, seed data, upgrade steps</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>expect.sh</code></td>
+<td class="entry">a body that comes late: the interim answer to <code class="literal">Expect: 100<span class="nb">-c</span>ontinue</code>, a refusal that reaches a client still sending. It waits out a quiet minute twice and takes over two minutes</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>pages.sh</code></td>
+<td class="entry">in the HTML form of an answer no value of a resource and no part of a request becomes markup</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>binary.sh</code></td>
+<td class="entry">a Binary read as its bytes goes out as it came in, with the header fields that keep a browser from running it</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The server is generated and built first
+      (<a class="xref" href="dev-building.html">Chapter 2</a>). Then
+      <code class="filename">tools/<wbr>checks/<wbr>run.sh</code> runs the checks named, or
+      without a name all of them:</p>
+<pre class="screen">
+<kbd class="userinput">FIRE_CHECK_PORT=5972 tools/checks/run.sh alive conditional writes</kbd>
+alive: passed -- 4 checks
+conditional: passed -- 117 checks
+writes: passed -- 43 checks
+checks: passed -- 3 scripts</pre>
+<p class="para">A check that fails says a line for each thing that was not so
+      and goes on, and the run ends with status 1. This is what
+      <code class="filename">tools/<wbr>checks/<wbr>writes.sh</code> says of a server that
+      takes in a resource of another type, most of its lines left
+      out:</p>
+<pre class="screen">
+writes: FAIL -- an Observation taken in as a Patient: expected 400, got 200
+...
+writes: FAILED -- 32 of 43 checks
+checks: FAILED -- 1 of 1 scripts</pre>
+<p class="para"><span id="dev-testing-checks-indexterm-3" class="indexterm"></span><span id="dev-testing-checks-indexterm-4" class="indexterm"></span><span id="dev-testing-checks-indexterm-5" class="indexterm"></span>Four
+      variables choose what is checked. <code class="envar">FIRE_SERVER</code> names
+      another server than
+      <code class="filename made">server/<wbr>build<span class="nb">/f</span>ire</code>, an older build
+      for one, and <code class="envar">FIRE_WEBROOT</code> another web root than
+      <code class="filename made">server/<wbr>wwwroot</code>.
+      <code class="envar">FIRE_CHECK_PORT</code> is the port, 5587 without
+      it. <code class="envar">FIRE_CHECK_PG</code> is the connection string of a
+      PostgreSQL, without its database, and takes the place of SQLite:
+      each start names a new database there, and the server makes it.
+      None is dropped, and a PostgreSQL in a container needs room in its
+      shared memory for them: Docker gives 64 MB, and when they are full
+      a check ends with <code class="literal">the server did not start</code>;
+      <code class="option"><span class="nb">--s</span>hm<span class="nb">-s</span>ize=1g</code> gives more.
+      What <code class="filename">tools/<wbr>checks/<wbr>start.sh</code> cannot ask it says
+      it skips: its starts on a PostgreSQL where none is named, and the
+      upgrade steps where <b class="command">scaly</b> is not on the
+      <code class="envar">PATH</code> or <code class="envar">FIRE_SERVER</code> is set, since it
+      builds servers of its own for them.</p>
+<p class="para"><b class="command">tools/<wbr>measure.s<span class="nb">h c</span>hecks</b> does all of it:
+      it generates, builds and runs the checks, all of them or those
+      named behind the word. The database is SQLite unless
+      <code class="envar">FIRE_DATABASE</code> says <code class="literal">postgresql</code>;
+      then the script starts a container of its own.
+      <code class="literal">sqlserver</code> is refused with
+      <code class="literal">the checks run on sqlite and postgresql</code>. It
+      checks the server it has just built, whatever
+      <code class="envar">FIRE_SERVER</code> says, on the port
+      <code class="envar">FIRE_HTTP_PORT</code> names.</p>
+<section id="dev-testing-checks-writing" class="section">
+<h3 class="title"><span class="label">3.6.1. </span>Writing a Check</h3>
+<p class="para"><span id="dev-testing-checks-writing-indexterm-1" class="indexterm"></span><span id="dev-testing-checks-writing-indexterm-2" class="indexterm"></span>A
+        check is a script for <b class="command">bash</b> that reads
+        <code class="filename">tools/<wbr>checks/<wbr>lib.sh</code>, asks and ends with
+        <code class="function">finish</code>.
+        <code class="filename">tools/<wbr>checks/<wbr>alive.sh</code> is the shortest; this
+        is all of it below its head:</p>
+<pre class="programlisting">
+<code class="language-sh">. <span class="s">"$(dirname "</span><span class="e">$0</span><span class="s">")/lib.sh"</span>
+start_server
+is <span class="s">"the capability statement"</span> <span class="n">200</span> <span class="s">"$(status GET metadata)"</span>
+is <span class="s">"a Patient created"</span> <span class="n">201</span> <span class="s">"$(post Patient '{"</span>resourceType<span class="s">":"</span>Patient<span class="s">","</span>name<span class="s">":[{"</span>family<span class="s">":"</span>Alive<span class="s">"}]}')"</span>
+is <span class="s">"found again"</span> <span class="n">1</span> <span class="s">"$(total 'Patient?family=Alive')"</span>
+holds <span class="s">"the server still runs"</span> alive
+finish</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">start_<wbr>server</code>, <code class="function">start_<wbr>plain</code></dt>
+<dd class="listitem"><p class="para">The first starts the server on a new, empty database,
+              with the settings given behind it in addition, and waits
+              until it answers; called again it ends the server before
+              and takes another database. The second starts it with
+              exactly the settings given and does not wait: it is for a
+              start that must be refused.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">status</code>, <code class="function">post</code>, <code class="function">put</code>, <code class="function">total</code></dt>
+<dd class="listitem"><p class="para">A request. The first three answer the status and leave
+              the body in
+              <code class="filename made">$WORK<span class="nb">/b</span>ody</code> and the header
+              fields in <code class="filename made">$WORK<span class="nb">/h</span>ead</code>;
+              <code class="function">total</code> answers how many resources a
+              search finds.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">is</code>, <code class="function">holds</code></dt>
+<dd class="listitem"><p class="para">What must be so: a name, the expected value and the
+              one that came; or a name and a command that must
+              succeed, as <code class="function">alive</code>, which asks
+              whether the server started last still runs.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A new script in the directory needs no line anywhere:
+        <code class="filename">tools/<wbr>checks/<wbr>run.sh</code> runs every one that is
+        there. A new case of a criterion is a line of
+        <code class="filename">tools/<wbr>checks/<wbr>criteria.txt</code>, with tabs
+        between the request, the status, the number of resources left
+        and the words of the refusal.</p>
+</section>
+<section id="dev-testing-pages" class="section">
+<h3 class="title"><span class="label">3.6.2. </span>The Scripts of the Web Root: <code class="filename">tools/<wbr>pages-<wbr>test.sh</code></h3>
+<p class="para"><span id="dev-testing-pages-indexterm-1" class="indexterm"></span>What
+        the scripts of the generated pages make of a resource is not
+        seen by asking a server.
+        <code class="filename">tools/<wbr>pages-<wbr>test.sh</code> runs the scripts of the
+        web root, every resource type's, under node with a small
+        stand-in for a browser's document
+        (<code class="filename">tools/<wbr>pages-<wbr>test/<wbr>dom.mjs</code>). The values of
+        its resources are markup. The program
+        <code class="filename">tools/<wbr>pages-<wbr>test/<wbr>pages-<wbr>test.mjs</code> holds that
+        no value becomes an element, an attribute or a script, that Save
+        sends back what the page was opened with, and that every place
+        where a script puts a value into text has one of the forms it
+        lists, so that a new one without escaping fails in whatever type
+        it stands.</p>
+<pre class="programlisting">
+<code class="language-sh">tools/generate.sh
+tools/pages-<span class="k">test</span>.sh</code></pre>
+<p class="para">It takes another web root as its argument, and
+        <code class="envar">NODE</code> names the node to use. It needs no server
+        and no browser, and ends with status 1 when something
+        failed.</p>
+</section>
+</section>
+<section id="dev-testing-variant" class="section">
+<h2 class="title"><span class="label">3.7. </span>A Changed Model: <code class="filename">tools/<wbr>variant-<wbr>test.sh</code></h2>
+<p class="para"><span id="dev-testing-variant-indexterm-1" class="indexterm"></span><span id="dev-testing-variant-indexterm-2" class="indexterm"></span>The
+      model fire is built from does not use everything the generators
+      can do. What it does not have is compared with a variant: a
+      directory of <code class="filename">tools/<wbr>variants/</code> with a
+      <code class="literal">model.py</code> that makes a model of
+      <code class="filename">model/<wbr>fhir.xml</code>, a
+      <code class="literal">steps.txt</code>, and the body files
+      the steps name. The script takes the variant's name:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/variant-<span class="k">test</span>.sh nohistory</code></pre>
+<p class="para">It makes the variant's model in its scratch directory and
+      generates both servers from it there, not in the tree: the Scaly
+      server with <code class="filename">codegen/<wbr>scaly.dsl</code> and
+      <code class="filename">tools/<wbr>schema.sh</code> beside a copy of the
+      packages, the C# server with
+      <code class="filename">upstream/<wbr>codegen/<wbr>map.dsl</code> in a copy of
+      <code class="filename">upstream/</code>. Each server gets a database of
+      its own, <code class="literal">FireS</code> and <code class="literal">FireC</code>,
+      creates its schema there and carries out the steps. Then three
+      things must be the same:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">the answer to every step: the status, the fields
+          <code class="literal">Location</code>, <code class="literal">ETag</code> and
+          <code class="literal">Content<span class="nb">-T</span>ype</code>, and the body, each without
+          ids and times;</p>
+</li>
+<li class="listitem"><p class="para">the schema: what <b class="command">pg_dump</b> says of it
+          on PostgreSQL, <code class="literal">.schema</code> of
+          <b class="command">sqlite3</b> on SQLite, the columns and
+          indexes of the system tables on SQL Server;</p>
+</li>
+<li class="listitem"><p class="para">every row of every table, the content as text, without
+          the columns of times and with ids and times in the text
+          replaced -- and there must be rows.</p>
+</li>
+</ul>
+</div>
+<p class="para">A step has the form of a line of
+      <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code>, without a mark,
+      since each server has its database to itself; a line
+      <code class="literal">BUNDLE <var class="replaceable">file</var></code> posts
+      a bundle.</p>
+<p class="para"><span id="dev-testing-variant-indexterm-3" class="indexterm"></span>The
+      one variant there is,
+      <code class="filename">tools/<wbr>variants/<wbr>nohistory/</code>, gives two
+      <code class="tag">resource</code> elements of the model the attribute
+      <code class="tag">history</code> with the value
+      <code class="literal">false</code>: Practitioner, and Binary, whose bytes
+      lie in a table of their own on PostgreSQL. Its steps ask what a
+      type without history answers to a read of a version, to
+      <code class="literal">$undelete</code> and <code class="literal">_rollback</code>,
+      what a delete leaves, how such a type is found from one that has
+      a history, and what the maintenance routes do with it. In a run on
+      SQLite made for this book both servers answered the version a
+      fourth write had left and none before it (the status, then the
+      step):</p>
+<pre class="screen">
+200 GET Practitioner/np1/_history/4
+404 GET Practitioner/np1/_history/1
+404 GET Practitioner/np1/_history</pre>
+<p class="para">A new variant is a new directory with these files; the
+      script needs no change.</p>
+</section>
+<section id="dev-testing-upgrade" class="section">
+<h2 class="title"><span class="label">3.8. </span>A Database Lifted: <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code></h2>
+<p class="para"><span id="dev-testing-upgrade-indexterm-1" class="indexterm"></span><span id="dev-testing-upgrade-indexterm-2" class="indexterm"></span>The
+      model has no upgrade step, so the code that carries steps out
+      (<a class="xref" href="dev-storage.html">Chapter 9</a>) would never run. The script
+      makes a model that has two and a database that needs
+      them.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">The Scaly server of the model as it is, generated and
+          built in the tree, creates a database and is sent the
+          resources of <code class="filename">tools/<wbr>turns/<wbr>linked/</code>. The
+          database is then set back by
+          <code class="filename">tools/<wbr>upgrade/<wbr>before.sql</code> to what the
+          steps expect to find: a column, its index and a search table
+          are dropped, a key is put back, and rows are written into a
+          table a step makes anew and must not keep. The database is
+          copied twice.</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">tools/<wbr>upgrade/<wbr>model.py</code> writes the
+          model with the steps: the version 5.0.2 in the place of
+          5.0.0 and two <code class="tag">upgrade</code> elements, the first with two
+          <code class="tag">newsearch</code>, the second with a
+          <code class="tag">dropsearch</code>, a <code class="tag">newsearch</code> and
+          <code class="tag">keepbinarydata</code>. Both servers are generated from
+          it in the scratch directory, as for a variant; each is
+          started on its copy, upgrades it at its start, and is stopped
+          as soon as it listens. In a run on SQLite made for this book
+          each of the two printed</p>
+<pre class="screen">
+Upgrading database to 5.0.1...
+Database upgraded to 5.0.1.
+Upgrading database to 5.0.2...
+Database upgraded to 5.0.2.</pre>
+<p class="para">and left the version 5.0.2 in the database.</p>
+</li>
+<li class="listitem"><p class="para">The two databases must be the same: the version each
+          server left, which must be 5.0.2; the schema; the rows the
+          steps wrote, read in a fixed order by
+          <code class="filename">tools/<wbr>upgrade/<wbr>rows.sql</code>; and the lines
+          in which each server names the steps it took.</p>
+</li>
+</ol>
+</div>
+<p class="para">For SQLite and SQL Server the two SQL files have twins,
+      <code class="filename">tools/<wbr>upgrade/<wbr>before<wbr>.sqlite.sql</code>,
+      <code class="filename">tools/<wbr>upgrade/<wbr>rows<wbr>.sqlite.sql</code>,
+      <code class="filename">tools/<wbr>upgrade/<wbr>before<wbr>.sqlserver.sql</code> and
+      <code class="filename">tools/<wbr>upgrade/<wbr>rows<wbr>.sqlserver.sql</code>; the key
+      the second step drops is PostgreSQL's alone. A new kind of step
+      is tested by adding it to
+      <code class="filename">tools/<wbr>upgrade/<wbr>model.py</code>, undoing what it
+      does in the three files that set the database back, and reading
+      what it writes in the three files of rows.</p>
+</section>
+<section id="dev-testing-pin" class="section">
+<h2 class="title"><span class="label">3.9. </span>The Model Held Fast: <b class="command">tools/<wbr>pin-<wbr>model.s<span class="nb">h --c</span>heck</b></h2>
+<p class="para"><span id="dev-testing-pin-indexterm-1" class="indexterm"></span>The
+      model is kept in the repository, so a build needs neither HL7's
+      definitions nor the converter (<a class="xref" href="dev-model.html">Chapter 4</a>).
+      What holds that the converter still writes that file is
+      <b class="command">tools/<wbr>pin-<wbr>model.s<span class="nb">h --c</span>heck</b>: it fetches the
+      definitions where they are not there yet
+      (<code class="filename">upstream/<wbr>tools/<wbr>fetch-<wbr>definitions.sh</code>),
+      builds <code class="filename">tools/<wbr>fhir-<wbr>to<span class="nb">-x</span>ml/</code> with the Scaly
+      toolchain, has it write the
+      model to a temporary file and compares that with
+      <code class="filename">model/<wbr>fhir.xml</code> by
+      <b class="command">cmp</b>. Where upstream's converter has written
+      its <code class="filename made">upstream/<wbr>fhir.xml</code>, that
+      file is compared too. With <code class="option"><span class="nb">--c</span>heck</code> the script
+      changes no file the repository keeps, and it ends with status 1 and a line
+      that begins with <code class="literal">pin<span class="nb">-m</span>odel:</code> where a file
+      differs. Run for this book with the definitions already there, it
+      printed one line and ended with status 0:</p>
+<pre class="screen">
+<kbd class="userinput">tools/pin-model.sh --check</kbd>
+pin-model: the converter writes model/fhir.xml, byte for byte (4733108 bytes)</pre>
+<p class="para">With one line appended to the model of a copy of the tree it
+      said, behind the line of <b class="command">cmp</b>,
+      <code class="literal">the converter does NOT write model/<wbr>fhir.xml</code>,
+      and its status was 1.</p>
+</section>
+<section id="dev-testing-upstream-test" class="section">
+<h2 class="title"><span class="label">3.10. </span>Upstream's Own Test Project</h2>
+<p class="para"><span id="dev-testing-upstream-test-indexterm-1" class="indexterm"></span><code class="filename">upstream<span class="nb">/t</span>est/</code>
+      is a test project of the C# side
+      (<code class="filename">upstream/<wbr>test/<wbr>Fire<wbr>.Test<wbr>.csproj</code>, xUnit):
+      fourteen files of test classes that talk to a running server through
+      the C# client the C# generator writes, and find the server by
+      <code class="envar">FHIR_BASE_URL</code>
+      (<code class="filename">upstream/<wbr>test/<wbr>TestBase.cs</code>). No script of
+      this repository builds or runs it, and it is not among the
+      projects of
+      <code class="filename">upstream/<wbr>fire.sln</code>.</p>
+</section>
+<section id="dev-testing-owes" class="section">
+<h2 class="title"><span class="label">3.11. </span>What a Change Owes</h2>
+<p class="para"><span id="dev-testing-owes-indexterm-1" class="indexterm"></span>What
+      a script exercises says which changes it can catch.
+      <a class="xref" href="dev-change.html">Chapter 12</a> has the way of a change as a
+      whole.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 45%"><col style="width: 55%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">What was changed</th>
+<th class="entry" scope="col">What is run</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">the runtime (<code class="filename">packages<span class="nb">/f</span>hir/</code>), the generator (<code class="filename">codegen/</code>), the C# generator or anything else both sides read</td>
+<td class="entry">the turns, on every database the change can show on; then <b class="command">tools/<wbr>measure.s<span class="nb">h b</span>oth</b></td>
+</tr>
+<tr class="row"><td class="entry">what the Scaly server refuses, how it starts, what a conditional interaction finds, how a connection is served</td>
+<td class="entry">also <b class="command">tools/<wbr>measure.s<span class="nb">h c</span>hecks</b>, with the lines the change adds to a check</td>
+</tr>
+<tr class="row"><td class="entry">a script or page of the web root (<code class="filename">upstream/<wbr>codegen/<wbr>js.scm</code>, <code class="filename">upstream/<wbr>codegen/<wbr>bundlejs.scm</code>), the HTML form of an answer</td>
+<td class="entry">also <code class="filename">tools/<wbr>pages-<wbr>test.sh</code> and <b class="command">tools/<wbr>measure.s<span class="nb">h c</span>heck<span class="nb">s p</span>age<span class="nb">s b</span>inary</b></td>
+</tr>
+<tr class="row"><td class="entry">what depends on whether a type keeps a history, or on where a Binary's bytes lie</td>
+<td class="entry">also <b class="command">tools/<wbr>variant-<wbr>test.s<span class="nb">h n</span>ohistory</b></td>
+</tr>
+<tr class="row"><td class="entry">the upgrade steps: how they are carried out, what the generator writes for them</td>
+<td class="entry"><code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code></td>
+</tr>
+<tr class="row"><td class="entry">the client packages, the generator of the search parameters, how the server ends</td>
+<td class="entry"><b class="command">tools/<wbr>measure.s<span class="nb">h c</span>lient</b></td>
+</tr>
+<tr class="row"><td class="entry">the converter, or the model by hand</td>
+<td class="entry"><b class="command">tools/<wbr>pin-<wbr>model.s<span class="nb">h --c</span>heck</b>, and everything above when the model moved</td>
+</tr>
+<tr class="row"><td class="entry">what a request costs</td>
+<td class="entry"><code class="filename">tools/<wbr>throughput.sh</code>, before and after (<a class="xref" href="user-measuring.html">Chapter 9, “What It Does in a Second” in <cite>User's Guide</cite></a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The Scaly half of most of this can be run without dotnet:
+      <b class="command">tools/<wbr>measure.s<span class="nb">h s</span>caly</b>,
+      <b class="command">tools/<wbr>measure.s<span class="nb">h c</span>hecks</b>, the program of the
+      client's test against a server started by hand, a line of the
+      turns by hand. That says the Scaly server still does what it
+      did. It does not say the two servers still agree, and only that
+      is the claim.</p>
+</section>
+<section id="dev-testing-must" class="section">
+<h2 class="title"><span class="label">3.12. </span>What Must Hold</h2>
+<section id="dev-testing-own-database" class="section">
+<h3 class="title"><span class="label">3.12.1. </span>A suite works on a database of its own, on a port of its own, and never on 5432</h3>
+<p class="para"><span id="dev-testing-own-database-indexterm-1" class="indexterm"></span>Every
+        script starts the database it works on and removes it when it
+        ends: a container started with <code class="option"><span class="nb">--r</span>m</code> and
+        removed with its volumes, or a directory of the scratch
+        directory that is emptied first. No comparing script takes a
+        connection string from outside; the checks take one for a
+        PostgreSQL (<code class="envar">FIRE_CHECK_PG</code>) and have the server
+        make a new database there at each start. The ports are ones no installed database
+        has by default, and
+        <code class="filename">tools/<wbr>measure.sh</code> refuses the one that
+        is:</p>
+<pre class="programlisting">
+<code class="language-sh">[ <span class="s">"$PG_PORT"</span> != <span class="n">5432</span> ] || die <span class="s">"5432 is not a throwaway port"</span></code></pre>
+<p class="para">The turns write rows past the servers, drop tables through
+        the maintenance routes and purge whole types; the upgrade test
+        drops columns. On a database somebody uses, a run would
+        destroy data, and the comparison would compare what was there
+        before. A new script, and a new variable in an old one, keeps
+        to it: it makes its database, and a port it takes is
+        refused where it is the default of a database. Nothing tests
+        this but the line above.</p>
+</section>
+<section id="dev-testing-difference-fails" class="section">
+<h3 class="title"><span class="label">3.12.2. </span>A difference is a failure, not a tolerance</h3>
+<p class="para"><span id="dev-testing-difference-fails-indexterm-1" class="indexterm"></span>The
+        comparisons are <b class="command">cmp</b> on two files, or two
+        strings held equal. There is no list of known differences, no
+        count of failures that is still good, no field that is
+        compared loosely. A line of a steps file that cannot be
+        compared is marked with <code class="literal">!</code> in the file, where
+        everybody sees it, and it is there only for steps that clear
+        leftovers. Whoever meets a difference mends the Scaly server
+        until the bytes are the same. A tolerance would be the end of
+        the method: the claim
+        is that either server can go on with the other's database, and
+        a difference that is let through once is the one a user
+        finds. No test holds this: it is a rule for whoever changes a
+        script or a file of steps.</p>
+</section>
+<section id="dev-testing-normalised" class="section">
+<h3 class="title"><span class="label">3.12.3. </span>Only what differs by nature is left out of a comparison: ids a server made, times, the server's mark</h3>
+<p class="para"><span id="dev-testing-normalised-indexterm-1" class="indexterm"></span>Two
+        servers that create a resource from the same file give it two
+        ids and two times. Those are replaced before the comparison,
+        and nothing else is:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="function">neutral</code> in
+            <code class="filename">tools/<wbr>measure.sh</code> empties the first
+            <code class="literal">id</code> and the first
+            <code class="literal">lastUpdated</code> of a body;</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">step_neutral</code> replaces every UUID
+            by <code class="literal">&#60;id&#62;</code>, every time with a zone
+            by <code class="literal">&#60;time&#62;</code>, and the mark
+            <code class="literal">zzs</code> or <code class="literal">zzc</code> by
+            <code class="literal">zz?</code>;</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">neutral</code> in
+            <code class="filename">tools/<wbr>variant-<wbr>test.sh</code> replaces UUIDs
+            and times, also those that end in
+            <code class="literal">Z</code>;</p>
+</li>
+<li class="listitem"><p class="para">in the turns the rows are read without the id of the
+            resource and without the columns of times, and of the
+            content its length; in the variant test every column but
+            those of times is read, the content as text, and UUIDs and
+            times in a row are replaced.</p>
+</li>
+</ul>
+</div>
+<p class="para">The answers to
+        <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code> are compared with
+        nothing replaced, since both servers read the same rows. A new
+        thing a server makes by itself -- a number drawn, a name
+        derived from the clock -- gets a pattern as narrow as these. A
+        pattern that is wide hides differences: one that replaced every
+        run of digits would pass a server that counts wrong. Where a
+        comparison can be made on fixed ids, it is
+        (<code class="filename">tools/<wbr>turns/<wbr>linked/</code>), and then nothing
+        is replaced at all. No test holds the patterns.</p>
+</section>
+<section id="dev-testing-read-table" class="section">
+<h3 class="title"><span class="label">3.12.4. </span>A suite in which anything failed ends with status 1</h3>
+<p class="para"><span id="dev-testing-read-table-indexterm-1" class="indexterm"></span>The
+        status of a script is what another script goes by, and somebody
+        who looks at the last line alone, so no suite says 0 over a
+        failure. For the
+        turns, the client's mode, the variant test, the upgrade test and
+        the checks that is one test at the end. The three modes of
+        <code class="filename">tools/<wbr>measure.sh</code> that run pyrtest go on
+        after a failure, because the table is wanted all the same; the
+        function <code class="function">measure</code> notes what pytest itself
+        said, and the last line of the script gives it back:</p>
+<pre class="programlisting">
+<code class="language-sh">[ <span class="e">$status</span> -eq <span class="n">0</span> ] || TESTS_FAILED=<span class="n">1</span>
+...
+[ -z <span class="s">"$TESTS_FAILED"</span> ] || <span class="k">exit</span> <span class="n">1</span></code></pre>
+<p class="para">With one test that must fail laid into a small copy of
+        pyrtest, the script printed the table and ended with status
+        1:</p>
+<pre class="screen">
+measure: scaly -- 1 failed, 11 passed, 1 warning in 0.90s
+
+                       scaly
+test_bundles.py     11 / 11
+test_wrong.py        0 / 1
+all                 11 / 12</pre>
+<p class="para">The status says that something failed and the table says
+        where. It also says what the status does not: a test that was
+        skipped is no failure for pytest, and shows as a passed that is
+        smaller than its total. A new mode or script that goes on after
+        a failure keeps a note of it in the same way. No test holds
+        this.</p>
+</section>
+<section id="dev-testing-empty-fails" class="section">
+<h3 class="title"><span class="label">3.12.5. </span>A comparison of nothing fails</h3>
+<p class="para">Two empty files are the same. Where what is compared is
+        read from the database, the scripts therefore hold that
+        something was read: the turns fail with
+        <code class="literal">no search rows at all</code>, the rows of the four
+        other types and the stored data of the Binary must not be
+        empty, and the variant test and the upgrade test fail with
+        <code class="literal">no rows to compare</code>. A query that is wrong
+        for one database -- a table named as another database names it
+        -- answers nothing for both servers; without these lines it
+        would pass. A new comparison of rows gets the same line.</p>
+</section>
+<section id="dev-testing-own-resources" class="section">
+<h3 class="title"><span class="label">3.12.6. </span>A writing step works on resources that carry the server's mark</h3>
+<p class="para">The steps are carried out by the Scaly server in turn 3
+        and by the C# server in turn 4, on one database. A step that
+        wrote a resource under a fixed id would find it there the
+        second time: the C# server would answer 200 where the Scaly
+        server answered 201, and its version would be one higher. So
+        every id, identifier and name a step makes has
+        <code class="literal">zz{S}</code> in it, in the path and in the body
+        file, and a search inside a step that could find what the
+        steps made searches for the mark. A step
+        that cannot be kept apart -- it empties a whole type -- goes to
+        <code class="filename">tools/<wbr>turns/<wbr>last.txt</code>, or is marked with
+        <code class="literal">!</code> where it only clears the ground. What
+        holds it is the comparison itself: a step without the mark
+        fails in the first run.</p>
+</section>
+<section id="dev-testing-questions-write-nothing" class="section">
+<h3 class="title"><span class="label">3.12.7. </span>A question writes nothing</h3>
+<p class="para">The Scaly server answers
+        <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code> in turn 5, the C#
+        server in turn 6, and the two sets of answers are compared
+        byte for byte. That holds only while the second server finds
+        the database as the first found it. So a line there is a
+        read, a bundle that changes nothing, or a write both servers
+        refuse; the file says so at its head. Where a database takes
+        what another refuses, the line is left out for it: the script
+        passes over the two lines that put
+        <code class="filename">tools/<wbr>turns/<wbr>refused/<wbr>Binary<wbr>.base64.json</code> on
+        every database but PostgreSQL, because only there is a
+        Binary's data decoded and refused. A request that writes
+        belongs in <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code>. No
+        check holds it: the script sends whatever line the file
+        has.</p>
+</section>
+<section id="dev-testing-tree-rewritten" class="section">
+<h3 class="title"><span class="label">3.12.8. </span>A suite generates and builds in the tree it is started from</h3>
+<p class="para"><code class="filename">tools/<wbr>measure.sh</code>,
+        <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code> and
+        <code class="filename">tools/<wbr>throughput.sh</code> run
+        <code class="filename">tools/<wbr>generate.sh</code>, which puts a new
+        <code class="filename made">server/<wbr>wwwroot</code> in the place of
+        the old, and build the server over the one that is there;
+        <b class="command">tools/<wbr>measure.s<span class="nb">h c</span>hecks</b> is no exception. A
+        server that runs from the same tree has its web root exchanged
+        under it, and two runs in one tree at once build over each
+        other.
+        For a second run at the same time, use a second copy of the
+        tree. The variant test alone writes nothing into the tree: it
+        generates and builds both servers in its scratch directory.
+        The upgrade test does that for the two servers it compares,
+        but the server that makes the database they start from is the
+        tree's. No script looks whether another one runs in the
+        tree.</p>
+</section>
+<section id="dev-testing-fixed-names" class="section">
+<h3 class="title"><span class="label">3.12.9. </span>A script stops and removes only what it started, and refuses a port that is taken</h3>
+<p class="para"><span id="dev-testing-fixed-names-indexterm-1" class="indexterm"></span>The
+        suites run on machines that do other work. A script keeps the
+        process number of the server it started and the id of the
+        container it started, or, in <code class="filename">tools/<wbr>measure.sh</code>,
+        a name for it that no other run has, and ends those two and
+        nothing else. In
+        <code class="filename">tools/<wbr>variant-<wbr>test.sh</code>:</p>
+<pre class="programlisting">
+<code class="language-sh">stop_server() {
+  [ -z <span class="s">"$SERVER_PID"</span> ] || { kill <span class="s">"$SERVER_PID"</span> <span class="n">2</span>&#62;/dev/null; wait <span class="s">"$SERVER_PID"</span> <span class="n">2</span>&#62;/dev/null; }
+  SERVER_PID=<span class="s">""</span>
+}
+<span class="k">trap</span> <span class="s">'stop_server; [ -z "$PG_ID" ] || docker rm -f -v "$PG_ID" &#62; /dev/null 2&#62;&#38;1'</span> EXIT</code></pre>
+<p class="para">So the server is started as a process of its own and never
+        through a program that leaves it behind: the C# server as
+        <b class="command">dotne<span class="nb">t b</span>in<span class="nb">/D</span>ebug/<wbr>net10.0/<wbr>Fire.dll</b>, not by
+        <b class="command">dotne<span class="nb">t r</span>un</b>. And before a script starts
+        anything on a port it asks whether somebody listens there. Run
+        with the port of a server that was up,
+        <b class="command">tools/<wbr>variant-<wbr>test.s<span class="nb">h n</span>ohistory</b> said this and
+        ended with status 1, and the server went on:</p>
+<pre class="screen">
+variant-test: port 5972 is taken (FIRE_HTTP_PORT names another)</pre>
+<p class="para">A script that looked for its server by the port, or removed
+        a container by a fixed name, would end a program that is not its
+        own and take the database of another run away. A PostgreSQL is
+        published on 127.0.0.1 alone, because its password stands in the
+        script; and the name of every container ends in the number of
+        the script's process. The ports have defaults, each script its
+        own, and variables that name others:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 32%"><col style="width: 22%"><col style="width: 22%"><col style="width: 24%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Script</th>
+<th class="entry" scope="col"><code class="envar">FIRE_HTTP_PORT</code></th>
+<th class="entry" scope="col"><code class="envar">FIRE_PG_PORT</code></th>
+<th class="entry" scope="col"><code class="envar">FIRE_MSSQL_PORT</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>measure.sh</code></td>
+<td class="entry">5580</td>
+<td class="entry">55432</td>
+<td class="entry">51433</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code></td>
+<td class="entry">5582</td>
+<td class="entry">55436</td>
+<td class="entry">55436</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>variant-<wbr>test.sh</code></td>
+<td class="entry">5583</td>
+<td class="entry">55437</td>
+<td class="entry">55437</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>throughput.sh</code></td>
+<td class="entry">5585</td>
+<td class="entry">55438</td>
+<td class="entry">--</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The checks take their port from
+        <code class="envar">FIRE_CHECK_PORT</code>, 5587 without it. What two runs
+        at the same time still share is the scratch directory, which
+        <code class="envar">FIRE_MEASURE</code> names:
+        <code class="filename">tools/<wbr>variant-<wbr>test.sh</code> and
+        <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code> empty theirs, a
+        directory below it, when they start, and
+        <code class="filename">tools/<wbr>measure.sh</code> its SQLite file. Two runs
+        of one script at once get two scratch directories and two sets
+        of ports, and, but for the variant test, two copies of the tree
+        (<a class="xref" href="dev-testing.html#dev-testing-tree-rewritten">Section 3.12.8</a>). A new script
+        keeps to all of this. No test holds it.</p>
+</section>
+<section id="dev-testing-mend-check" class="section">
+<h3 class="title"><span class="label">3.12.10. </span>A mend comes with a check that failed before it</h3>
+<p class="para"><span id="dev-testing-mend-check-indexterm-1" class="indexterm"></span>A
+        fault the comparison did not find is one it will not find the
+        second time: both servers have it, or no line asks for it. So
+        the change that mends it brings the lines of
+        <code class="filename">tools/<wbr>checks/</code> that show it, beside the lines
+        of the turns where both servers are mended. The lines are written
+        first and run on the server as it is, where they must fail; then
+        the server is mended and they must pass. A check that was never
+        seen to fail may hold nothing: its request may miss the fault,
+        or its expected value be what any server answers. An older
+        build is asked by naming it:</p>
+<pre class="programlisting">
+<code class="language-sh">FIRE_SERVER=<var class="replaceable">path/to/the/older</var>/fire tools/checks/run.sh writes</code></pre>
+<p class="para">What goes wrong without the check is that the fault comes
+        back with the next change to the same routine, and nothing says
+        so. A check also asks for what must go on: beside the requests
+        that are refused, those that are still answered, or a server
+        that refused everything would pass. What holds the rule is
+        whoever reads the change: a mend without a line in a check, or
+        in the turns, is not finished.</p>
+</section>
+<section id="dev-testing-every-database" class="section">
+<h3 class="title"><span class="label">3.12.11. </span>What holds on one database is not shown for another</h3>
+<p class="para">The three databases store a resource differently: the
+        tables have other names, a boolean reads as
+        <code class="literal">t</code> or as <code class="literal">1</code>, and a Binary's
+        bytes lie in a table of their own on PostgreSQL alone. The
+        scripts have a branch for each, and the code under test has
+        too (<a class="xref" href="dev-storage.html">Chapter 9</a>). A run with the default
+        says nothing of SQLite. A change to how rows are written or
+        read is run with <code class="envar">FIRE_DATABASE</code> set to each
+        database it touches; SQL Server needs Microsoft's image, which
+        Docker runs emulated on a machine that is not x86-64.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-building.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 2. Generating and Building</span></a><a rel="next" class="next" href="part-dev-generator.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part II. The Model and the Generator</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entwicklerhandbuch – Das fire-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das fire-Buch">
+<link rel="up" href="index.html" title="Das fire-Buch">
+<link rel="prev" href="index-user.html" title="Stichwortverzeichnis">
+<link rel="next" href="part-dev-work.html" title="Teil I. An die Arbeit">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../book-developer.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page book">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das fire-Buch</a></li><li><span aria-current="page">Entwicklerhandbuch</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="index-user.html" title="Stichwortverzeichnis"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="index.html" title="Das fire-Buch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="next" class="next" href="part-dev-work.html" title="Teil I. An die Arbeit"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../book-developer.html">English</a></nav>
+</header>
+<main id="text">
+<section id="book-developer" class="book">
+<header class="titlepage">
+<h1 class="title">Entwicklerhandbuch</h1>
+<p class="subtitle" role="doc-subtitle">Wie fire gemacht ist, für alle, die es ändern</p>
+</header>
+<div class="titlepage-more">
+<div class="abstract">
+<p class="para">Wie fire gebaut ist, und warum so: das Modell aus den
+          Definitionen von HL7, der Generator, der es als Daten
+          ausschreibt, die C#-Seite, an der der Scaly-Server gemessen
+          wird, das Laufzeitsystem mit seinen Interaktionen, seiner
+          Speicherung und seiner Suche, der Client und diese Bücher.
+          Jedes Kapitel sagt, wozu der Teil da ist, den es behandelt,
+          wie dessen Bestandteile zusammenarbeiten und was darin gelten
+          muss: die Regeln, die man bricht, wenn man das Naheliegende
+          tut, jede mit dem Test, der sie sichert.</p>
+<p class="para">Dies ist das dritte der drei Bücher des
+          <cite class="citetitle">fire-Buchs</cite>. Was fire für alle tut, die
+          es benutzen, steht im
+          <cite class="citetitle">Benutzerhandbuch</cite>, und wie es gebaut und
+          gestartet wird, in <cite class="citetitle">Installation</cite>.</p>
+</div>
+<p class="releaseinfo">Ein erster Entwurf</p>
+</div>
+<p class="also"><a href="fire-developer.pdf">Dieses Buch als PDF</a></p>
+<nav class="toc" aria-label="Inhaltsverzeichnis">
+<p class="toc-title">Inhaltsverzeichnis</p>
+<ol>
+<li class="part"><a href="part-dev-work.html"><span class="label">Teil I. </span>An die Arbeit</a><ol>
+<li class="chapter"><a href="dev-overview.html"><span class="label">Kapitel 1. </span>Woraus fire besteht</a><ol>
+<li class="section"><a href="dev-overview.html#dev-overview-idea"><span class="label">1.1. </span>Der Gedanke auf einer Seite</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-pieces"><span class="label">1.2. </span>Die Teile</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-layout"><span class="label">1.3. </span>Wo was liegt</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-way"><span class="label">1.4. </span>Von den Definitionen von HL7 zum laufenden Server</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-program"><span class="label">1.5. </span>Das erzeugte Programm</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-request"><span class="label">1.6. </span>Der Weg einer Anfrage</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-where"><span class="label">1.7. </span>Wohin mit einer Aufgabe</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-must"><span class="label">1.8. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-overview.html#dev-overview-no-type"><span class="label">1.8.1. </span>Das Laufzeitsystem kennt keinen Ressourcentyp des Modells</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-data-not-code"><span class="label">1.8.2. </span>Für den Server schreibt der Generator Daten, keinen Code, der eine Ressource kennt</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-not-committed"><span class="label">1.8.3. </span>Nichts Erzeugtes liegt im Repository</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-shared"><span class="label">1.8.4. </span>Was beide Server gleich sagen müssen, steht einmal da, in den Dateien von upstream</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-same-bytes"><span class="label">1.8.5. </span>Der C#-Server entscheidet, was richtig ist</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-building.html"><span class="label">Kapitel 2. </span>Erzeugen und Bauen</a><ol>
+<li class="section"><a href="dev-building.html#dev-building-needs"><span class="label">2.1. </span>Was ein Build braucht</a></li>
+<li class="section"><a href="dev-building.html#dev-building-generate"><span class="label">2.2. </span><code class="filename">tools/<wbr>generate.sh</code>, Schritt für Schritt</a><ol>
+<li class="section"><a href="dev-building.html#dev-building-generate-errors"><span class="label">2.2.1. </span>Woran das Skript erkennt, dass dazzle gescheitert ist</a></li>
+<li class="section"><a href="dev-building.html#dev-building-generate-elsewhere"><span class="label">2.2.2. </span>Anderswo erzeugen</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-building.html#dev-building-build"><span class="label">2.3. </span>Der Build</a><ol>
+<li class="section"><a href="dev-building.html#dev-building-release"><span class="label">2.3.1. </span>Ein Release-Build</a></li>
+<li class="section"><a href="dev-building.html#dev-building-packages"><span class="label">2.3.2. </span>Wie die Pakete gefunden werden</a></li>
+<li class="section"><a href="dev-building.html#dev-building-checkout"><span class="label">2.3.3. </span>Mit einer Arbeitskopie von Scaly bauen: <code class="envar">FIRE_SCALY_HOME</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-building.html#dev-building-where"><span class="label">2.4. </span>Was danach wo liegt</a></li>
+<li class="section"><a href="dev-building.html#dev-building-again"><span class="label">2.5. </span>Was nach einer Änderung noch einmal getan wird</a></li>
+<li class="section"><a href="dev-building.html#dev-building-variables"><span class="label">2.6. </span>Die Variablen zum Erzeugen und Bauen</a></li>
+<li class="section"><a href="dev-building.html#dev-building-must"><span class="label">2.7. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-building.html#dev-building-installed-scaly"><span class="label">2.7.1. </span>Ein Build nimmt das installierte Scaly; eine Arbeitskopie wird mit Absicht genannt</a></li>
+<li class="section"><a href="dev-building.html#dev-building-root"><span class="label">2.7.2. </span>Das Werkzeug wird in der Wurzel des Quellbaums gestartet</a></li>
+<li class="section"><a href="dev-building.html#dev-building-output-directory"><span class="label">2.7.3. </span>Das Verzeichnis der ausführbaren Datei wird vor dem Build angelegt</a></li>
+<li class="section"><a href="dev-building.html#dev-building-generate-first"><span class="label">2.7.4. </span>Das Erzeugte wird neu erzeugt, bevor man sich darauf verlässt</a></li>
+<li class="section"><a href="dev-building.html#dev-building-stale"><span class="label">2.7.5. </span>Das Erzeugte tritt als Ganzes an die Stelle des Alten oder gar nicht</a></li>
+<li class="section"><a href="dev-building.html#dev-building-do-not-edit"><span class="label">2.7.6. </span>Eine erzeugte Datei wird nie bearbeitet</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-building.html#dev-building-tests"><span class="label">2.8. </span>Was den Build sichert</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-testing.html"><span class="label">Kapitel 3. </span>Die Tests</a><ol>
+<li class="section"><a href="dev-testing.html#dev-testing-method"><span class="label">3.1. </span>Zwei Server nebeneinander</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-suites"><span class="label">3.2. </span>Die Suiten</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-measure"><span class="label">3.3. </span>Das Skript <code class="filename">tools/<wbr>measure.sh</code></a><ol>
+<li class="section"><a href="dev-testing.html#dev-testing-pyrtest"><span class="label">3.3.1. </span>pyrtest, der Maßstab</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-testing.html#dev-testing-turns"><span class="label">3.4. </span>Der Wechsellauf</a><ol>
+<li class="section"><a href="dev-testing.html#dev-testing-turns-files"><span class="label">3.4.1. </span>Die Dateien von <code class="filename">tools/<wbr>turns/</code></a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-turns-hand"><span class="label">3.4.2. </span>Eine Zeile von Hand</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-adding"><span class="label">3.4.3. </span>Einen Vergleich hinzufügen</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-testing.html#dev-testing-client"><span class="label">3.5. </span>Der Client und das geordnete Ende</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-checks"><span class="label">3.6. </span>Die Prüfungen: was der Scaly-Server für sich allein einhalten muss</a><ol>
+<li class="section"><a href="dev-testing.html#dev-testing-checks-writing"><span class="label">3.6.1. </span>Eine Prüfung schreiben</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-pages"><span class="label">3.6.2. </span>Die Skripte des Web-Verzeichnisses: <code class="filename">tools/<wbr>pages-<wbr>test.sh</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-testing.html#dev-testing-variant"><span class="label">3.7. </span>Ein geändertes Modell: <code class="filename">tools/<wbr>variant-<wbr>test.sh</code></a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-upgrade"><span class="label">3.8. </span>Eine angehobene Datenbank: <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code></a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-pin"><span class="label">3.9. </span>Das festgehaltene Modell: <b class="command">tools/<wbr>pin-<wbr>model.s<span class="nb">h --c</span>heck</b></a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-upstream-test"><span class="label">3.10. </span>Das eigene Testprojekt von upstream</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-owes"><span class="label">3.11. </span>Was nach einer Änderung fällig ist</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-must"><span class="label">3.12. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-testing.html#dev-testing-own-database"><span class="label">3.12.1. </span>Eine Suite arbeitet auf einer eigenen Datenbank, an einem eigenen Port und nie an 5432</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-difference-fails"><span class="label">3.12.2. </span>Ein Unterschied ist ein Fehlschlag, keine Toleranz</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-normalised"><span class="label">3.12.3. </span>Aus einem Vergleich bleibt nur heraus, was von Natur aus verschieden ist: IDs, die ein Server vergeben hat, Zeiten, die Marke des Servers</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-read-table"><span class="label">3.12.4. </span>Eine Suite, in der etwas fehlgeschlagen ist, endet mit Status 1</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-empty-fails"><span class="label">3.12.5. </span>Ein Vergleich von nichts schlägt fehl</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-own-resources"><span class="label">3.12.6. </span>Ein schreibender Schritt arbeitet an Ressourcen, die die Marke des Servers tragen</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-questions-write-nothing"><span class="label">3.12.7. </span>Eine Frage schreibt nichts</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-tree-rewritten"><span class="label">3.12.8. </span>Eine Suite erzeugt und baut in dem Quellbaum, aus dem sie gestartet wird</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-fixed-names"><span class="label">3.12.9. </span>Ein Skript beendet und entfernt nur, was es gestartet hat, und lehnt einen belegten Port ab</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-mend-check"><span class="label">3.12.10. </span>Zu einer Behebung gehört eine Prüfung, die vorher fehlgeschlagen ist</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-every-database"><span class="label">3.12.11. </span>Was für eine Datenbank gilt, ist für eine andere nicht gezeigt</a></li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="part"><a href="part-dev-generator.html"><span class="label">Teil II. </span>Das Modell und der Generator</a><ol>
+<li class="chapter"><a href="dev-model.html"><span class="label">Kapitel 4. </span>Das Modell</a><ol>
+<li class="section"><a href="dev-model.html#dev-model-files"><span class="label">4.1. </span>Die vier Dateien und wie sie gelesen werden</a></li>
+<li class="section"><a href="dev-model.html#dev-model-outline"><span class="label">4.2. </span>Die Gliederung des Modells</a></li>
+<li class="section"><a href="dev-model.html#dev-model-resource"><span class="label">4.3. </span>Eine Ressource</a><ol>
+<li class="section"><a href="dev-model.html#dev-model-active"><span class="label">4.3.1. </span>Was <code class="tag">active</code> schaltet</a></li>
+<li class="section"><a href="dev-model.html#dev-model-history"><span class="label">4.3.2. </span>Was <code class="tag">history</code> schaltet</a></li>
+<li class="section"><a href="dev-model.html#dev-model-unread"><span class="label">4.3.3. </span>Was die DTD deklariert und niemand liest</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-model.html#dev-model-properties"><span class="label">4.4. </span>Eigenschaften, Elemente und Codelisten</a><ol>
+<li class="section"><a href="dev-model.html#dev-model-elements"><span class="label">4.4.1. </span>Elemente</a></li>
+<li class="section"><a href="dev-model.html#dev-model-codesets"><span class="label">4.4.2. </span>Codelisten</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-model.html#dev-model-searches"><span class="label">4.5. </span>Suchparameter</a></li>
+<li class="section"><a href="dev-model.html#dev-model-upgrades"><span class="label">4.6. </span>Upgrade-Schritte</a></li>
+<li class="section"><a href="dev-model.html#dev-model-glance"><span class="label">4.7. </span>Der Dokumenttyp auf einen Blick</a></li>
+<li class="section"><a href="dev-model.html#dev-model-origin"><span class="label">4.8. </span>Woher das Modell kommt</a></li>
+<li class="section"><a href="dev-model.html#dev-model-converter"><span class="label">4.9. </span>Der Konverter</a><ol>
+<li class="section"><a href="dev-model.html#dev-model-port"><span class="label">4.9.1. </span>Eine Portierung, Routine für Routine</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-model.html#dev-model-pin"><span class="label">4.10. </span>Das Modell festhalten: <code class="filename">tools/<wbr>pin-<wbr>model.sh</code></a></li>
+<li class="section"><a href="dev-model.html#dev-model-editing"><span class="label">4.11. </span>Das Modell ändern</a><ol>
+<li class="section"><a href="dev-model.html#dev-model-changed"><span class="label">4.11.1. </span>Für einen Test geänderte Modelle</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-model.html#dev-model-must"><span class="label">4.12. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-model.html#dev-model-must-pinned"><span class="label">4.12.1. </span>Das festgehaltene Modell ist, was der Konverter schreibt, Byte für Byte</a></li>
+<li class="section"><a href="dev-model.html#dev-model-must-both"><span class="label">4.12.2. </span>Eine Änderung an einem Konverter wird auch im anderen gemacht</a></li>
+<li class="section"><a href="dev-model.html#dev-model-must-dtd"><span class="label">4.12.3. </span>Die DTD ist eine einzige Datei an zwei Stellen</a></li>
+<li class="section"><a href="dev-model.html#dev-model-must-declared"><span class="label">4.12.4. </span>Das Modell wird mit seiner DTD und seiner Deklaration gelesen</a></li>
+<li class="section"><a href="dev-model.html#dev-model-must-read"><span class="label">4.12.5. </span>Ein Attribut bedeutet, was ein Generator davon liest</a></li>
+<li class="section"><a href="dev-model.html#dev-model-must-ids"><span class="label">4.12.6. </span>Eine ID ist der Pfad in Kleinbuchstaben, und jedes Ziel eines Verweises hat eine</a></li>
+<li class="section"><a href="dev-model.html#dev-model-must-name"><span class="label">4.12.7. </span>Der Name des Modells steckt in Namen außerhalb des Modells</a></li>
+<li class="section"><a href="dev-model.html#dev-model-must-order"><span class="label">4.12.8. </span>Die Reihenfolge des Modells ist die Reihenfolge des Erzeugten</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-upstream.html"><span class="label">Kapitel 5. </span>Upstream: die C#-Seite</a><ol>
+<li class="section"><a href="dev-upstream.html#dev-upstream-files"><span class="label">5.1. </span>Das Verzeichnis, Datei für Datei</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-generation"><span class="label">5.2. </span>Das gesamte Erzeugen: <code class="filename">upstream/<wbr>fire.sh</code></a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-generator"><span class="label">5.3. </span>Der C#-Generator</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-shared"><span class="label">5.4. </span>Was beide Seiten gemeinsam haben</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-building"><span class="label">5.5. </span>Den C#-Server für einen Vergleich bauen</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-tests"><span class="label">5.6. </span>Das Testprojekt</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-flaws"><span class="label">5.7. </span>Was der C#-Server falsch macht</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-licences"><span class="label">5.8. </span>Die Lizenzen</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-must"><span class="label">5.9. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-upstream.html#dev-upstream-must-alone"><span class="label">5.9.1. </span>Alles, was C# ist oder C# erzeugt, liegt in <code class="filename">upstream/</code>, und upstream steht für sich allein</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-must-shared"><span class="label">5.9.2. </span>Eine Änderung an einer gemeinsamen Datei ist eine Änderung an beiden Servern</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-must-included"><span class="label">5.9.3. </span>Die Dateien von upstream werden eingebunden, nie kopiert, und haben keinen Schalter</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-must-flaws"><span class="label">5.9.4. </span>Ein Mangel des C#-Servers wird auf beiden Seiten behoben oder auf keiner</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-must-regenerated"><span class="label">5.9.5. </span>Gemessen wird der C#-Server, der zuletzt erzeugt wurde</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-must-ignored"><span class="label">5.9.6. </span>Nichts, was upstream erzeugt, liegt im Repository</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-must-licence"><span class="label">5.9.7. </span>Was aus upstream übernommen ist, bleibt unter der Lizenz von upstream</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-generator.html"><span class="label">Kapitel 6. </span>Der Generator</a><ol>
+<li class="section"><a href="dev-generator.html#dev-generator-run"><span class="label">6.1. </span>Wie er ausgeführt wird</a><ol>
+<li class="section"><a href="dev-generator.html#dev-generator-run-says"><span class="label">6.1.1. </span>Was ein Lauf meldet</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-generator.html#dev-generator-stylesheet"><span class="label">6.2. </span>Wie ein Stylesheet Dateien schreibt</a><ol>
+<li class="section"><a href="dev-generator.html#dev-generator-stylesheet-document"><span class="label">6.2.1. </span>Das Dokument</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-stylesheet-rules"><span class="label">6.2.2. </span>Regeln, Modi und die Wurzel</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-generator.html#dev-generator-files"><span class="label">6.3. </span>Das Stylesheet und die Dateien, die es einbindet</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-walk"><span class="label">6.4. </span>Das Modell durchlaufen</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-model"><span class="label">6.5. </span>Das Programm, und das Modell als Datensätze</a><ol>
+<li class="section"><a href="dev-generator.html#dev-generator-model-why"><span class="label">6.5.1. </span>Warum Daten und kein Code, der eine Ressource kennt</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-generator.html#dev-generator-search"><span class="label">6.6. </span>Die Zeilen der Suchtabellen</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-schema"><span class="label">6.7. </span>Die SQL-Skripte und <code class="filename">tools/<wbr>schema.sh</code></a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-webroot"><span class="label">6.8. </span>Das Web-Verzeichnis</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-client"><span class="label">6.9. </span>Die Parameter des Clients</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-change"><span class="label">6.10. </span>Eine Regel ändern und die Wirkung sehen</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-must"><span class="label">6.11. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-generator.html#dev-generator-markup"><span class="label">6.11.1. </span>Eine Datei des Generators wird als SGML gelesen, bevor sie als DSSSL gelesen wird</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-status"><span class="label">6.11.2. </span>Ein Lauf wird nach seinen Meldungen und nach dem Status von dazzle beurteilt</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-failed"><span class="label">6.11.3. </span>Was ein gescheiterter Lauf geschrieben hat, wird weggeworfen</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-catalogue"><span class="label">6.11.4. </span>Neben einem Stylesheet liegt kein Katalog</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-encoding"><span class="label">6.11.5. </span>In diesem Generator liest und schreibt dazzle UTF-8</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-names"><span class="label">6.11.6. </span>Die sechzehn Dateien bilden einen einzigen Namensraum, und die Namen des Generators beginnen mit <code class="literal">scaly-</code></a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-directories"><span class="label">6.11.7. </span>Ein Verzeichnis wird durch das Flow-Objekt angelegt, nie durch einen Schrägstrich in einem Dateinamen</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-where"><span class="label">6.11.8. </span>Der Baum wird dort geschrieben, wo dazzle läuft</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-node"><span class="label">6.11.9. </span>Eine Hilfsprozedur von upstream wird an dem Knoten aufgerufen, den sie befragt</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-shared"><span class="label">6.11.10. </span>Was beide Server gleich sagen müssen, schreibt die Prozedur von upstream</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-resource"><span class="label">6.11.11. </span>Nichts in <code class="filename">codegen/</code> nennt einen Ressourcentyp</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-escape"><span class="label">6.11.12. </span>Text des Modells wird in einer Zeichenkette von Scaly maskiert, in einem Durchgang</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-record"><span class="label">6.11.13. </span>Ein Datensatz ist ein einziger Aufruf, und keine Zeile eines Werts beginnt mit <code class="literal">@@</code></a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-shapes"><span class="label">6.11.14. </span>Eine Gestalt, die der Generator schreibt, hat ihre Routine im Laufzeitsystem</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-same"><span class="label">6.11.15. </span>Dasselbe Modell und dasselbe Stylesheet ergeben dieselben Bytes</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-ignored"><span class="label">6.11.16. </span>Nichts Erzeugtes kommt in einen Commit, und nichts Erzeugtes wird bearbeitet</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-generator.html#dev-generator-tests"><span class="label">6.12. </span>Was den Generator sichert</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="part"><a href="part-dev-runtime.html"><span class="label">Teil III. </span>Das Laufzeitsystem</a><ol>
+<li class="chapter"><a href="dev-runtime.html"><span class="label">Kapitel 7. </span>Das Laufzeitsystem</a><ol>
+<li class="section"><a href="dev-runtime.html#dev-runtime-package"><span class="label">7.1. </span>Das Paket und seine Module</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-model"><span class="label">7.2. </span>Das übergebene Modell</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-start"><span class="label">7.3. </span>Wie das Programm startet</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-config"><span class="label">7.4. </span>Einstellungen</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-serving"><span class="label">7.5. </span>Threads, Tasks und Verbindungen</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-end"><span class="label">7.6. </span>Das Ende auf ein Signal hin</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-routes"><span class="label">7.7. </span>Von Methode und Pfad zum Handler</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-reading"><span class="label">7.8. </span>Was ein Handler liest und in welcher Reihenfolge er prüft</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-answers"><span class="label">7.9. </span>Antworten</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-files"><span class="label">7.10. </span>Das Web-Verzeichnis</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-bytes"><span class="label">7.11. </span>Die Bytes einer Antwort</a><ol>
+<li class="section"><a href="dev-runtime.html#dev-runtime-json"><span class="label">7.11.1. </span>JSON</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-times"><span class="label">7.11.2. </span>Zeiten und IDs</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-xml"><span class="label">7.11.3. </span>XML</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-subset"><span class="label">7.11.4. </span>Eine gekürzte Ressource</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-must"><span class="label">7.12. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-runtime.html#dev-runtime-no-type"><span class="label">7.12.1. </span>Das Laufzeitsystem ist für keinen Ressourcentyp geschrieben und nennt zwei</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-shared"><span class="label">7.12.2. </span>Der Text des Modells überlebt den Aufruf, und was der Start für die Anfragen festhält, liegt in einer shared-atomic-Zelle</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-signals-first"><span class="label">7.12.3. </span>Die Signale werden blockiert, bevor der erste Thread startet</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-settings-names"><span class="label">7.12.4. </span>Eine Einstellung heißt so, wie der C#-Server sie liest</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-setting-refused"><span class="label">7.12.5. </span>Eine Einstellung, die der Server nicht annehmen kann, beendet den Start, und was der Server weniger tut, als eine Einstellung bedeuten könnte, wird gesagt</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-every-answer"><span class="label">7.12.6. </span>Jede Anfrage bekommt ihre Antwort: die Zwischenantwort, wenn sie darauf wartet, und eine Ablehnung auch, während sie noch sendet</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-escaped"><span class="label">7.12.7. </span>Jeder Wert, der in eine Seite geschrieben wird, wird für seine Stelle maskiert</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-route-rule"><span class="label">7.12.8. </span>Eine Route wird zuerst nach ihren festen Segmenten gefunden, dann nach der Reihenfolge, in der sie eingetragen wurde, und das Web-Verzeichnis steht vor allen</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-one-door"><span class="label">7.12.9. </span>Eine FHIR-Antwort geht durch send_resource hinaus, Status und Kopfzeilen sind vorher angegeben</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-dotnet"><span class="label">7.12.10. </span>Was ein Client oder eine Zeile geschrieben haben kann, wird mit text_dotnet und value_dotnet geschrieben</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-words"><span class="label">7.12.11. </span>Ein Fehler hat Status, Code und Wortlaut von upstream, und die Prüfungen stehen in der Reihenfolge von upstream</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-form-order"><span class="label">7.12.12. </span>Über die Form einer Antwort wird in der Reihenfolge von upstream entschieden: ein _format allein, sonst die Kopfzeile Accept nach Teilzeichenketten</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-files-reach"><span class="label">7.12.13. </span>Das Web-Verzeichnis liefert eine Datei mit bekannter Endung unterhalb davon aus und sonst nichts</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-tests"><span class="label">7.13. </span>Welche Tests es sichern</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-interactions.html"><span class="label">Kapitel 8. </span>Validierung, Bundles und die übrigen Interaktionen</a><ol>
+<li class="section"><a href="dev-interactions.html#dev-interactions-model"><span class="label">8.1. </span>Was diese Module das Modell fragen</a><ol>
+<li class="section"><a href="dev-interactions.html#dev-interactions-unversioned-types"><span class="label">8.1.1. </span>Typen ohne Historie</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-validator"><span class="label">8.2. </span>Der Validator</a><ol>
+<li class="section"><a href="dev-interactions.html#dev-interactions-conforms"><span class="label">8.2.1. </span>Passt sie zur Klasse?</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-validate"><span class="label">8.2.2. </span>Gelten die Regeln?</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-unchecked"><span class="label">8.2.3. </span>Was nicht geprüft wird</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-bundle"><span class="label">8.3. </span>Batch, Transaktion und Searchset</a><ol>
+<li class="section"><a href="dev-interactions.html#dev-interactions-transaction"><span class="label">8.3.1. </span>Die Transaktion</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-bundle-not"><span class="label">8.3.2. </span>Was ein Bundle nicht tut</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-patch"><span class="label">8.4. </span>Patch</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-binary"><span class="label">8.5. </span>Binary</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-history"><span class="label">8.6. </span>Die Historie des Servers</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-metadata"><span class="label">8.7. </span>Das CapabilityStatement und seine Nachbarn</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-admin"><span class="label">8.8. </span>Die Wartungsrouten einer Datenbank</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-seed"><span class="label">8.9. </span>Anfangsdaten</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-must"><span class="label">8.10. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-interactions.html#dev-interactions-address"><span class="label">8.10.1. </span>Ein Schreibvorgang speichert die Ressource, die seine Adresse nennt</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-rollback"><span class="label">8.10.2. </span>Ein Rollback hinterlässt eine Spur: Die einzige Version wird nicht zurückgenommen</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-raw"><span class="label">8.10.3. </span>Was ein Client gespeichert hat, geht an einen Browser wie etwas Fremdes</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-words"><span class="label">8.10.4. </span>Der Wortlaut einer Ablehnung ist der des C#-Servers, und jeder Handler hat seinen eigenen für denselben Fehler</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-document-order"><span class="label">8.10.5. </span>Die Klasse wird in der Reihenfolge des Dokuments gefragt, das dabei neu geschrieben wird; die Regeln werden in der des Modells gefragt</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-first-look"><span class="label">8.10.6. </span>Die Vorprüfung einer Transaktion ist nicht der Validator und wird es nicht</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-scope"><span class="label">8.10.7. </span>Jeder Aufruf des Repositorys durch einen Eintrag bekommt den Scope des Bundles</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-entry-shape"><span class="label">8.10.8. </span>Die Antwort eines Eintrags beginnt mit ihrem Status, und zwei Leser verlassen sich auf die Stelle</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-bundle-bytes"><span class="label">8.10.9. </span>Ein Eintrag speichert, was die einzelne Anfrage speichern würde, an der Stelle, an der er steht</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-patch-text"><span class="label">8.10.10. </span>Ein Patch schreibt das ganze Dokument neu, im Text von .NET, und vergleicht Texte</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-patch-unchecked"><span class="label">8.10.11. </span>Was ein Patch hinterlässt, wird ungeprüft gespeichert</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-patch-version"><span class="label">8.10.12. </span>Ein Patch schreibt gegen die Version, die er gelesen hat, und liest If-Match auf seine eigene Weise</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-versioned-asked"><span class="label">8.10.13. </span>Ein neuer Schreibvorgang oder eine neue Auflistung fragt, ob der Typ eine Historie hat</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-binary-asked"><span class="label">8.10.14. </span>Wo die Bytes eines Binarys liegen, wird gefragt, während der Server läuft, und die rohe Antwort hängt nicht davon ab</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-history-sort"><span class="label">8.10.15. </span>Die Historie des Servers wird von einer Kopie der Sortierung von .NET geordnet, und diese Kopie wird nicht durch eine bessere ersetzt</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-history-fhir"><span class="label">8.10.16. </span>Eine Adresse in einer Antwort entsteht aus der eigenen Route des Servers, nie aus einem fest hingeschriebenen Pfad</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-capability"><span class="label">8.10.17. </span>Was der Server zu können angibt, schreibt der Generator, in den Bytes des C#-Servers</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-admin-open"><span class="label">8.10.18. </span>Eine Route, die Daten zerstört, behält ihren Pfad, und die mit einem Geheimnis schweigt ohne es</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-seed-put"><span class="label">8.10.19. </span>Anfangsdaten gehen den Weg eines eingesandten Searchsets: geprüft und unter ihrer eigenen ID</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-tests"><span class="label">8.11. </span>Die Skripte, die es sichern</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-storage.html"><span class="label">Kapitel 9. </span>Ressourcen in drei Datenbanken</a><ol>
+<li class="section"><a href="dev-storage.html#dev-storage-pieces"><span class="label">9.1. </span>Die Teile und der Weg eines Aufrufs</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-packages"><span class="label">9.2. </span>Die Pakete, die eine Datenbank ansprechen</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-dbconn"><span class="label">9.3. </span>Eine Verbindung, drei Dialekte</a><ol>
+<li class="section"><a href="dev-storage.html#dev-storage-rendering"><span class="label">9.3.1. </span>SQL, einmal geschrieben und beim Hinausgehen umgeschrieben</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-connections"><span class="label">9.3.2. </span>Die Verbindung einer Operation</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-values"><span class="label">9.3.3. </span>Wie Werte hinein- und herauskommen</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-queries"><span class="label">9.3.4. </span>Eine Abfrage für eine einzelne Anfrage</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-storage.html#dev-storage-start"><span class="label">9.4. </span>Was ein Start mit der Datenbank tut</a><ol>
+<li class="section"><a href="dev-storage.html#dev-storage-sessions"><span class="label">9.4.1. </span>Was die Sitzung mit jeder Datenbank ist und was nicht</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-storage.html#dev-storage-schema"><span class="label">9.5. </span>Das Schema</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-writes"><span class="label">9.6. </span>Was ein Schreibvorgang schreibt</a><ol>
+<li class="section"><a href="dev-storage.html#dev-storage-rows"><span class="label">9.6.1. </span>Die Zeilen beim Anlegen, Aktualisieren und Löschen</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-transactions"><span class="label">9.6.2. </span>Transaktionen</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-search-rows"><span class="label">9.6.3. </span>Die Suchzeilen eines Schreibvorgangs</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-binary"><span class="label">9.6.4. </span>Die Daten eines Binarys</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-storage.html#dev-storage-differs"><span class="label">9.7. </span>Worin sich die Datenbanken unterscheiden</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-upgrade"><span class="label">9.8. </span>Upgrade-Schritte</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-must"><span class="label">9.9. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-storage.html#dev-storage-same-rows"><span class="label">9.9.1. </span>Was ein Schreibvorgang in den Tabellen hinterlässt, ist, was der C#-Server dort hinterlässt</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-schema-upstream"><span class="label">9.9.2. </span>Das Schema ist der Text von upstream, erzeugt und nie von Hand geschrieben</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-schema-parts"><span class="label">9.9.3. </span>Das Schemaskript wird dort geschnitten, wo die Kopfzeilen von upstream stehen</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-one-sql"><span class="label">9.9.4. </span>SQL geht nur durch DbConn an eine Datenbank, geschrieben, wie PostgreSQL es liest</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-prepared"><span class="label">9.9.5. </span>Eine Anweisung, die immer wieder gesendet wird, wird unter einem Namen vorbereitet, und der Name ist die Anweisung</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-one-transaction"><span class="label">9.9.6. </span>Ein Schreibvorgang ist eine Transaktion, und die Version, die er ersetzt, geht zuerst in die Historie</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-locked"><span class="label">9.9.7. </span>Aktualisieren und Löschen sehen die aktuelle Version bei gesperrter Zeile an</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-batch-writes"><span class="label">9.9.8. </span>Die Suchzeilen eines Schreibvorgangs sind ein einziger Austausch, und in einen Stapel kommen nur Anweisungen, die schreiben</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-foreign-keys"><span class="label">9.9.9. </span>Bei SQLite schaltet jede Verbindung die Fremdschlüssel ein</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-refused-alike"><span class="label">9.9.10. </span>Was PostgreSQL ablehnt, lehnt das Laufzeitsystem für die Datenbanken ab, die es annähmen</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-kind-shared"><span class="label">9.9.11. </span>Welche Datenbank in Gebrauch ist, wird einmal abgelegt, bevor es die Threads gibt, in einer gemeinsamen Zelle</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-version-last"><span class="label">9.9.12. </span>Ein Upgrade-Schritt ist eine Transaktion, die mit der Version endet, und die Schritte laufen in der Reihenfolge des Modells</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-unbuilt-actions"><span class="label">9.9.13. </span>Eine Upgrade-Aktion, die der Server nicht kann, lässt den Schritt scheitern und wird beim Namen genannt</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-storage.html#dev-storage-tests"><span class="label">9.10. </span>Die Skripte, die es sichern</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-search.html"><span class="label">Kapitel 10. </span>Die Suche</a><ol>
+<li class="section"><a href="dev-search.html#dev-search-model"><span class="label">10.1. </span>Was das Modell über die Suche sagt</a></li>
+<li class="section"><a href="dev-search.html#dev-search-tables"><span class="label">10.2. </span>Die Suchtabellen</a></li>
+<li class="section"><a href="dev-search.html#dev-search-rows"><span class="label">10.3. </span>Ein Schreibvorgang füllt die Tabellen</a></li>
+<li class="section"><a href="dev-search.html#dev-search-pairs"><span class="label">10.4. </span>Die Parameter einer Anfrage</a></li>
+<li class="section"><a href="dev-search.html#dev-search-handler"><span class="label">10.5. </span>Der Weg einer Suche</a></li>
+<li class="section"><a href="dev-search.html#dev-search-builder"><span class="label">10.6. </span>Aus einem Parameter werden ein Join und eine Bedingung</a></li>
+<li class="section"><a href="dev-search.html#dev-search-statement"><span class="label">10.7. </span>Die Anweisung, die Zählung und die Seite</a><ol>
+<li class="section"><a href="dev-search.html#dev-search-sort"><span class="label">10.7.1. </span>Die Reihenfolge</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-search.html#dev-search-databases"><span class="label">10.8. </span>Ein Text für drei Datenbanken</a></li>
+<li class="section"><a href="dev-search.html#dev-search-chains"><span class="label">10.9. </span>Ketten, umgekehrte Ketten und Includes</a></li>
+<li class="section"><a href="dev-search.html#dev-search-composite"><span class="label">10.10. </span>Zusammengesetzte Parameter</a></li>
+<li class="section"><a href="dev-search.html#dev-search-bundle"><span class="label">10.11. </span>Das Searchset</a></li>
+<li class="section"><a href="dev-search.html#dev-search-autocomplete"><span class="label">10.12. </span>Autovervollständigung</a></li>
+<li class="section"><a href="dev-search.html#dev-search-walk"><span class="label">10.13. </span>Eine Suche, Schritt für Schritt verfolgt</a></li>
+<li class="section"><a href="dev-search.html#dev-search-must"><span class="label">10.14. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-search.html#dev-search-one-search"><span class="label">10.14.1. </span>Jede Interaktion, die sucht, fragt search_matches</a></li>
+<li class="section"><a href="dev-search.html#dev-search-strict"><span class="label">10.14.2. </span>Die Kriterien einer bedingten Interaktion werden streng gelesen: nichts wird übergangen</a></li>
+<li class="section"><a href="dev-search.html#dev-search-groups"><span class="label">10.14.3. </span>Die Alternativen einer Bedingung werden in Gruppen geschrieben: keine Anfrage beendet den Prozess</a></li>
+<li class="section"><a href="dev-search.html#dev-search-rows-same"><span class="label">10.14.4. </span>Eine Ressource hinterlässt dieselben Zeilen wie beim C#-Server, in derselben Reihenfolge</a></li>
+<li class="section"><a href="dev-search.html#dev-search-shape-routine"><span class="label">10.14.5. </span>Jede Gestalt, die der Generator schreibt, hat ihren Fall in search_rows</a></li>
+<li class="section"><a href="dev-search.html#dev-search-reference-parts"><span class="label">10.14.6. </span>Eine Referenz wird an drei Stellen gleich von ihren letzten Teilen her gelesen</a></li>
+<li class="section"><a href="dev-search.html#dev-search-span"><span class="label">10.14.7. </span>Ein Datum ist eine Zeitspanne, beim Schreiben wie in einer Abfrage</a></li>
+<li class="section"><a href="dev-search.html#dev-search-values-bound"><span class="label">10.14.8. </span>Ein Wert einer Anfrage ist ein Parameter der Anweisung, nummeriert in der Folge des Hinzufügens</a></li>
+<li class="section"><a href="dev-search.html#dev-search-refusals"><span class="label">10.14.9. </span>Was abgelehnt wird, wird mit demselben Status und denselben Worten abgelehnt</a></li>
+<li class="section"><a href="dev-search.html#dev-search-order-whole"><span class="label">10.14.10. </span>Die Reihenfolge einer Seite ist vollständig bestimmt: die ID ist ihr letzter Schlüssel</a></li>
+<li class="section"><a href="dev-search.html#dev-search-distinct"><span class="label">10.14.11. </span>Zählung und Seite gelten Ressourcen, nicht den Zeilen eines Joins</a></li>
+<li class="section"><a href="dev-search.html#dev-search-lowered-here"><span class="label">10.14.12. </span>Ein Wert, der ohne Unterscheidung von Groß- und Kleinschreibung verglichen wird, wird wie die Spalte von der Datenbank in Kleinbuchstaben umgewandelt und vom Server maskiert</a></li>
+<li class="section"><a href="dev-search.html#dev-search-postgresql-text"><span class="label">10.14.13. </span>Der Builder schreibt nur SQL, das die beiden Umschreibungen kennen</a></li>
+<li class="section"><a href="dev-search.html#dev-search-links-query"><span class="label">10.14.14. </span>Die Links einer Seite führen zu derselben Suche, auf eine einzige Weise kodiert</a></li>
+<li class="section"><a href="dev-search.html#dev-search-ten-thousand"><span class="label">10.14.15. </span>Eine Suche in einer Suche sieht zehntausend Ressourcen</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-search.html#dev-search-tests"><span class="label">10.15. </span>Was die Suche sichert</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="part"><a href="part-dev-change.html"><span class="label">Teil IV. </span>Clients, Änderungen und die Bücher</a><ol>
+<li class="chapter"><a href="dev-client.html"><span class="label">Kapitel 11. </span>Der Client</a><ol>
+<li class="section"><a href="dev-client.html#dev-client-packages"><span class="label">11.1. </span>Zwei Pakete, und warum zwei</a></li>
+<li class="section"><a href="dev-client.html#dev-client-connection"><span class="label">11.2. </span>Die Verbindung: <code class="classname">FhirClient</code></a><ol>
+<li class="section"><a href="dev-client.html#dev-client-send"><span class="label">11.2.1. </span>Eine Anfrage: <code class="methodname">send</code></a></li>
+<li class="section"><a href="dev-client.html#dev-client-receive"><span class="label">11.2.2. </span>Eine Antwort: <code class="methodname">receive</code></a></li>
+<li class="section"><a href="dev-client.html#dev-client-again"><span class="label">11.2.3. </span>Keine Antwort: <code class="methodname">reach</code> und der zweite Versuch</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-client.html#dev-client-search"><span class="label">11.3. </span>Die Suche: Kriterien, Parametertypen, der Query-String</a></li>
+<li class="section"><a href="dev-client.html#dev-client-generated"><span class="label">11.4. </span>Was <code class="filename">codegen/<wbr>client.scm</code> schreibt</a></li>
+<li class="section"><a href="dev-client.html#dev-client-test"><span class="label">11.5. </span>Das Testprogramm</a></li>
+<li class="section"><a href="dev-client.html#dev-client-must"><span class="label">11.6. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-client.html#dev-client-no-resource"><span class="label">11.6.1. </span><code class="filename">packages/<wbr>fhirclient/</code> nennt keinen Ressourcentyp und keinen Suchparameter</a></li>
+<li class="section"><a href="dev-client.html#dev-client-generated-only"><span class="label">11.6.2. </span>Das erzeugte Paket kommt nie in einen Commit und wird nie von Hand geändert</a></li>
+<li class="section"><a href="dev-client.html#dev-client-one-run"><span class="label">11.6.3. </span>Server und Client haben ihre Suchparameter aus einem Lauf über ein Modell</a></li>
+<li class="section"><a href="dev-client.html#dev-client-types"><span class="label">11.6.4. </span>Ein Suchparametertyp steht an drei Stellen</a></li>
+<li class="section"><a href="dev-client.html#dev-client-makers"><span class="label">11.6.5. </span>Einen Parameter erzeugt seine Erzeugerfunktion, ein Kriterium <code class="function">criterion</code></a></li>
+<li class="section"><a href="dev-client.html#dev-client-names"><span class="label">11.6.6. </span>Auf den Namen einer Funktion verlassen sich die Programme</a></li>
+<li class="section"><a href="dev-client.html#dev-client-package-name"><span class="label">11.6.7. </span>Der Name des erzeugten Pakets und die Version von <code class="literal">fhirclient</code> stehen an mehreren Stellen</a></li>
+<li class="section"><a href="dev-client.html#dev-client-escaped"><span class="label">11.6.8. </span>Woraus ein Query-String auch gebaut wird, es geht durch <code class="function">put_escaped</code></a></li>
+<li class="section"><a href="dev-client.html#dev-client-views"><span class="label">11.6.9. </span>Was der Client herausgibt, ist eine Sicht, und sie gilt bis zur nächsten Anfrage</a></li>
+<li class="section"><a href="dev-client.html#dev-client-one-send"><span class="label">11.6.10. </span>Eine Interaktion ist eine Zeile, die <code class="methodname">send</code> aufruft, und <code class="methodname">send</code> wiederholt nur, was nicht angekommen sein kann oder zweimal keinen Schaden tut</a></li>
+<li class="section"><a href="dev-client.html#dev-client-both"><span class="label">11.6.11. </span>Der Test gelingt mit beiden Servern, auf einer Datenbank, in die sonst niemand geschrieben hat</a></li>
+<li class="section"><a href="dev-client.html#dev-client-built"><span class="label">11.6.12. </span>Nur ein Programm, das das erzeugte Paket nennt, kompiliert es</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-change.html"><span class="label">Kapitel 12. </span>Wie eine Änderung entsteht</a><ol>
+<li class="section"><a href="dev-change.html#dev-change-kinds"><span class="label">12.1. </span>Der Weg einer Änderung, nach ihrer Art</a><ol>
+<li class="section"><a href="dev-change.html#dev-change-kinds-runtime"><span class="label">12.1.1. </span>Das Laufzeitsystem</a></li>
+<li class="section"><a href="dev-change.html#dev-change-kinds-generator"><span class="label">12.1.2. </span>Der Generator</a></li>
+<li class="section"><a href="dev-change.html#dev-change-kinds-shared"><span class="label">12.1.3. </span>Eine Datei von upstream, die beide Generatoren lesen</a></li>
+<li class="section"><a href="dev-change.html#dev-change-kinds-upstream"><span class="label">12.1.4. </span>Nur die C#-Seite</a></li>
+<li class="section"><a href="dev-change.html#dev-change-kinds-model"><span class="label">12.1.5. </span>Das Modell</a></li>
+<li class="section"><a href="dev-change.html#dev-change-kinds-tool"><span class="label">12.1.6. </span>Ein Werkzeug, die Dokumentation, diese Bücher</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-change.html#dev-change-suites"><span class="label">12.2. </span>Welche Vergleiche nach einer Änderung fällig sind</a></li>
+<li class="section"><a href="dev-change.html#dev-change-readme"><span class="label">12.3. </span>Das README ist die Aufstellung dessen, was fire tut und wie es gemessen wird</a></li>
+<li class="section"><a href="dev-change.html#dev-change-public"><span class="label">12.4. </span>Der Quellbaum ist öffentlich</a></li>
+<li class="section"><a href="dev-change.html#dev-change-commit"><span class="label">12.5. </span>Was ein Commit sagt</a></li>
+<li class="section"><a href="dev-change.html#dev-change-release"><span class="label">12.6. </span>Herausgeben: fire wird als Quelltext ausgeliefert</a></li>
+<li class="section"><a href="dev-change.html#dev-change-must"><span class="label">12.7. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-change.html#dev-change-compared"><span class="label">12.7.1. </span>Eine Änderung wird mit dem C#-Server verglichen, bevor sie in einen Commit kommt</a></li>
+<li class="section"><a href="dev-change.html#dev-change-turns"><span class="label">12.7.2. </span>Neues Verhalten bekommt seine Zeilen im Wechsellauf</a></li>
+<li class="section"><a href="dev-change.html#dev-change-both-sides"><span class="label">12.7.3. </span>Was die beiden Server gleich sagen, wird auf beiden Seiten zugleich geändert</a></li>
+<li class="section"><a href="dev-change.html#dev-change-model-converter"><span class="label">12.7.4. </span>Das Modell im Quellbaum ist, was die Konverter schreiben</a></li>
+<li class="section"><a href="dev-change.html#dev-change-readme-same-commit"><span class="label">12.7.5. </span>Ein Satz des README, der durch eine Änderung nicht mehr stimmt, wird im selben Commit geändert</a></li>
+<li class="section"><a href="dev-change.html#dev-change-origin"><span class="label">12.7.6. </span>Woher die C#-Seite kommt, sagt der Quellbaum an zwei Stellen, und nichts sonst darin sagt mehr</a></li>
+<li class="section"><a href="dev-change.html#dev-change-no-secret"><span class="label">12.7.7. </span>Kein Passwort und kein Geheimnis liegt im Quellbaum, und die Generatoren schreiben kein eigenes</a></li>
+<li class="section"><a href="dev-change.html#dev-change-licence"><span class="label">12.7.8. </span>Was aus upstream übernommen ist, bleibt unter der Lizenz von upstream, und das README sagt, wo</a></li>
+<li class="section"><a href="dev-change.html#dev-change-package-lines"><span class="label">12.7.9. </span>Eine Version wird an jeder Stelle angehoben, an der sie steht</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-books.html"><span class="label">Kapitel 13. </span>Wie diese Bücher entstehen</a><ol>
+<li class="section"><a href="dev-books.html#dev-books-set"><span class="label">13.1. </span>Die Reihe und ihre Dateien</a></li>
+<li class="section"><a href="dev-books.html#dev-books-outfit"><span class="label">13.2. </span>Die Kopie der Ausstattung, die zu den Büchern gehört</a></li>
+<li class="section"><a href="dev-books.html#dev-books-setting"><span class="label">13.3. </span>Die Bücher setzen: ein einziger Befehl</a><ol>
+<li class="section"><a href="dev-books.html#dev-books-style"><span class="label">13.3.1. </span>Die eigenen Stylesheets der Bücher</a></li>
+<li class="section"><a href="dev-books.html#dev-books-set-book"><span class="label">13.3.2. </span>Ein Buch der Reihe für sich</a></li>
+<li class="section"><a href="dev-books.html#dev-books-html"><span class="label">13.3.3. </span>Die Seiten liegen in einem Verzeichnis</a></li>
+<li class="section"><a href="dev-books.html#dev-books-fonts"><span class="label">13.3.4. </span>Die Schriften eines PDF</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-books.html#dev-books-checks"><span class="label">13.4. </span>Die Prüfungen</a><ol>
+<li class="section"><a href="dev-books.html#dev-books-names"><span class="label">13.4.1. </span>Was ein Kapitel als Namen auszeichnet</a></li>
+<li class="section"><a href="dev-books.html#dev-books-index"><span class="label">13.4.2. </span>Ein Stichwortverzeichnis für jedes Buch</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-books.html#dev-books-examples"><span class="label">13.5. </span>Die Beispiele werden noch einmal ausgeführt</a></li>
+<li class="section"><a href="dev-books.html#dev-books-adding"><span class="label">13.6. </span>Ein Kapitel hinzufügen</a></li>
+<li class="section"><a href="dev-books.html#dev-books-languages"><span class="label">13.7. </span>Eine zweite Sprache</a></li>
+<li class="section"><a href="dev-books.html#dev-books-must"><span class="label">13.8. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-books.html#dev-books-ids"><span class="label">13.8.1. </span>Eine ID gibt es in der Reihe einmal, und eine veröffentlichte bleibt</a></li>
+<li class="section"><a href="dev-books.html#dev-books-entities"><span class="label">13.8.2. </span>Ein Kapitel ist eine Datei, eine Entität und eine ID desselben Namens</a></li>
+<li class="section"><a href="dev-books.html#dev-books-listings"><span class="label">13.8.3. </span>Ein Listing nennt seine Sprache, eine Bildschirmausgabe keine</a></li>
+<li class="section"><a href="dev-books.html#dev-books-made"><span class="label">13.8.4. </span>Was erzeugt oder gebaut wird, ist als erzeugt gekennzeichnet</a></li>
+<li class="section"><a href="dev-books.html#dev-books-shown-run"><span class="label">13.8.5. </span>Was ein Buch von einem Befehl zeigt, wurde ausgeführt</a></li>
+<li class="section"><a href="dev-books.html#dev-books-origin"><span class="label">13.8.6. </span>Über eine Herkunft sagen die Bücher nicht mehr als das Repository</a></li>
+<li class="section"><a href="dev-books.html#dev-books-no-pictures"><span class="label">13.8.7. </span>Eine Oberfläche wird in Worten beschrieben</a></li>
+<li class="section"><a href="dev-books.html#dev-books-copy-unchanged"><span class="label">13.8.8. </span>Die Kopie der Ausstattung kommt in keinen Commit und wird nicht geändert</a></li>
+<li class="section"><a href="dev-books.html#dev-books-tree"><span class="label">13.8.9. </span>Beim Setzen der Bücher wird nichts in den Quellbaum geschrieben</a></li>
+<li class="section"><a href="dev-books.html#dev-books-languages-step"><span class="label">13.8.10. </span>Eine Reihe in einer anderen Sprache behält die englischen IDs</a></li>
+<li class="section"><a href="dev-books.html#dev-books-index-clean"><span class="label">13.8.11. </span>Das Stichwortverzeichnis eines Buchs wird gemessen, bevor seine Kapitel fertig sind</a></li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="index"><a href="index-developer.html">Stichwortverzeichnis</a></li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="index-user.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Stichwortverzeichnis</span></a><a rel="next" class="next" href="part-dev-work.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Teil I. An die Arbeit</span></a></nav>
+</footer>
+</body>
+</html>

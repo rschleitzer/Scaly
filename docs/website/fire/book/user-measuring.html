@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 9. What It Does in a Second – The fire Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The fire Book">
+<link rel="up" href="part-user-running.html" title="Part II. Running a Server">
+<link rel="prev" href="user-clients.html" title="Chapter 8. A Client for Scaly Programs">
+<link rel="next" href="user-not-here.html" title="Appendix A. What Is Not Here">
+<link rel="index" href="index-user.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/user-measuring.html" title="Deutsch">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The fire Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="part-user-running.html">Part II. Running a Server</a></li><li><span aria-current="page">Chapter 9. What It Does in a Second</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-user.html" data-book="1" data-label="Search the index"><a href="index-user.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="user-clients.html" title="Chapter 8. A Client for Scaly Programs"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-user-running.html" title="Part II. Running a Server"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The fire Book"><span class="way">Start</span></a><a rel="next" class="next" href="user-not-here.html" title="Appendix A. What Is Not Here"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/user-measuring.html">Deutsch</a></nav>
+</header>
+<main id="text">
+<section id="user-measuring" class="chapter">
+<h1 class="title"><span class="label">Chapter 9. </span>What It Does in a Second</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="user-measuring.html#user-measuring-needs"><span class="label">9.1. </span>What the Measuring Needs</a></li>
+<li class="section"><a href="user-measuring.html#user-measuring-alike"><span class="label">9.2. </span>Do They Answer Alike?</a></li>
+<li class="section"><a href="user-measuring.html#user-measuring-throughput"><span class="label">9.3. </span>The Script <code class="filename">tools/<wbr>throughput.sh</code></a><ol>
+<li class="section"><a href="user-measuring.html#user-measuring-scenarios"><span class="label">9.3.1. </span>The Scenarios</a></li>
+<li class="section"><a href="user-measuring.html#user-measuring-load"><span class="label">9.3.2. </span>The Data</a></li>
+<li class="section"><a href="user-measuring.html#user-measuring-output"><span class="label">9.3.3. </span>What It Prints</a></li>
+<li class="section"><a href="user-measuring.html#user-measuring-instructions"><span class="label">9.3.4. </span>Instructions, as the Kernel Counts Them</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-measuring.html#user-measuring-readme"><span class="label">9.4. </span>Reading the README's Table</a></li>
+<li class="section"><a href="user-measuring.html#user-measuring-own"><span class="label">9.5. </span>Measuring a Server of Your Own</a></li>
+</ol>
+</nav>
+<p class="para"><span id="user-measuring-indexterm-1" class="indexterm"></span>fire is a
+    server that is measured: against the C# server generated from the
+    same model, request for request. Two questions are asked of the
+    pair. Do they answer alike? And what does each do in a second, and
+    at what cost? The first is the business of whoever changes the
+    server, and the Developer's Guide has it
+    (<a class="xref" href="dev-testing.html">Chapter 3, “The Tests” in <cite>Developer's Guide</cite></a>); this chapter says only what a user
+    needs to run it. The second has a table at the head of
+    <code class="filename">README.md</code>, and this chapter says how that
+    table is made, how it is read, and how to make one of your
+    own.</p>
+<section id="user-measuring-needs" class="section">
+<h2 class="title"><span class="label">9.1. </span>What the Measuring Needs</h2>
+<p class="para">Running the server needs none of this. The scripts under
+      <code class="filename">tools/</code> that measure need, beside what a
+      build needs:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 34%"><col style="width: 66%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">What</th>
+<th class="entry" scope="col">For what</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">dotnet 10</td>
+<td class="entry">the C# server: generating it once (<code class="filename">upstream/<wbr>fire.sh</code>, which also fetches HL7's definitions) and building it</td>
+</tr>
+<tr class="row"><td class="entry">Docker</td>
+<td class="entry">a PostgreSQL or a SQL Server of the script's own, in a container it starts and removes; not needed on SQLite</td>
+</tr>
+<tr class="row"><td class="entry">a checkout of pyrtest, python3 with <b class="command">pip</b></td>
+<td class="entry"><code class="filename">tools/<wbr>measure.sh</code> in the modes that run it (<code class="literal">scaly</code>, <code class="literal">csharp</code>, <code class="literal">both</code>): the public test suite, and the environment the script makes for it at the first run, which fetches packages</td>
+</tr>
+<tr class="row"><td class="entry"><b class="command">oha</b></td>
+<td class="entry"><code class="filename">tools/<wbr>throughput.sh</code>: the load generator</td>
+</tr>
+<tr class="row"><td class="entry"><b class="command">curl</b>, <b class="command">lsof</b>, python3</td>
+<td class="entry">both scripts; the turns also need <b class="command">xxd</b>, and on SQLite <b class="command">sqlite3</b>; the mode <code class="literal">client</code> needs <b class="command">nc</b></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Both scripts generate and build in the tree they lie in,
+      wherever they are started from, and keep their logs and results in
+      a scratch directory,
+      <code class="filename made">~<span class="nb">/.</span>cache/<wbr>fire-<wbr>measure</code> unless
+      <code class="envar">FIRE_MEASURE</code> names another.</p>
+</section>
+<section id="user-measuring-alike" class="section">
+<h2 class="title"><span class="label">9.2. </span>Do They Answer Alike?</h2>
+<p class="para"><span id="user-measuring-alike-indexterm-1" class="indexterm"></span><code class="filename">tools/<wbr>measure.sh</code>
+      takes one word of six:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 18%"><col style="width: 54%"><col style="width: 28%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Word</th>
+<th class="entry" scope="col">What is asked</th>
+<th class="entry" scope="col">Needs</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">scaly</code>, <code class="literal">csharp</code>, <code class="literal">both</code></td>
+<td class="entry">pyrtest (<code class="uri">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer/<wbr>pyrtest</code>), a public suite of black-box tests of a FHIR R5 server over HTTP, against the Scaly server, the C# server, or one after the other; the result is a table of passed and total for each test file</td>
+<td class="entry">pyrtest; dotnet for the C# server; Docker unless on SQLite</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">turns</code></td>
+<td class="entry">both servers taking turns on one database: each must answer what the other stored with the same bytes, leave the same rows for the same request, and answer every request of three files alike</td>
+<td class="entry">dotnet; Docker unless on SQLite</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">client</code></td>
+<td class="entry">the test of the client packages (<a class="xref" href="user-clients.html">Chapter 8</a>) against each server, and each server's orderly end when it is asked to stop</td>
+<td class="entry">dotnet; Docker unless on SQLite</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">checks</code></td>
+<td class="entry">what the Scaly server must hold by itself: what it refuses, how it starts, that no request ends it; names of single checks may follow the word</td>
+<td class="entry">nothing of these on SQLite, which it uses unless told otherwise; Docker for PostgreSQL</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">But for <code class="literal">checks</code> the database is PostgreSQL in
+      a container unless
+      <code class="envar">FIRE_DATABASE</code> says <code class="literal">sqlite</code> or
+      <code class="literal">sqlserver</code>. Two calls need neither dotnet nor
+      Docker, and both ask the Scaly server alone:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/measure.sh checks
+PYRTEST=~/pyrtest FIRE_DATABASE=sqlite tools/measure.sh scaly</code></pre>
+<p class="para">The first generates and builds the server and says a line for
+      each script of <code class="filename">tools/<wbr>checks/</code>, with the
+      number of its checks, and one for each check that failed. The
+      second builds the server, starts it on a fresh
+      file, runs the
+      suite and prints the table; in the runs made for this book its
+      last line counted 259 passed of 259, on SQLite and on PostgreSQL
+      in a container.
+      In every mode the script ends with status 1 when something
+      failed; the table is printed all the same.
+      <code class="envar">FIRE_HTTP_PORT</code> names the
+      server's port where 5580 is taken, <code class="envar">FIRE_PG_PORT</code>
+      that of the database. <code class="envar">PYRTEST</code> names the checkout
+      of pyrtest, which is looked for in
+      <code class="filename made">~<span class="nb">/r</span>epos/<wbr>pyrtest</code> without
+      it.</p>
+<p class="para">Passing pyrtest says that a server does what the suite
+      asks. It does not say that two servers answer alike; that is
+      what the turns are for, and they need both servers. In runs made
+      for this book, on SQLite and on PostgreSQL, each of the two
+      servers passed all 259 tests, and the turns passed: on PostgreSQL
+      469 requests that read and 319 steps that write were answered
+      alike. The mode <code class="literal">client</code> passed as well, with 54
+      checks against each server.</p>
+</section>
+<section id="user-measuring-throughput" class="section">
+<h2 class="title"><span class="label">9.3. </span>The Script <code class="filename">tools/<wbr>throughput.sh</code></h2>
+<p class="para"><span id="user-measuring-throughput-indexterm-1" class="indexterm"></span><span id="user-measuring-throughput-indexterm-2" class="indexterm"></span>The
+      script takes the database as its one argument --
+      <code class="literal">postgresql</code>, <code class="literal">sqlite</code>, or
+      <code class="literal">both</code>, which it is without one:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/throughput.sh postgresql</code></pre>
+<p class="para">The script was not run to its end for this book: it needs
+      <b class="command">oha</b>, which was not at hand. What this section
+      says of it is read from the script; the two pieces that were run, the load and the kernel's count, say
+      so where they are shown.</p>
+<p class="para">It builds both servers for release -- the Scaly server as
+      <code class="filename made">server/<wbr>build/<wbr>fire-<wbr>release</code>, the
+      C# server with <b class="command">dotne<span class="nb">t b</span>uil<span class="nb">d -c R</span>elease</b> --,
+      and then, for each database and each server in turn:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">it makes a fresh database, a container of the image
+          <code class="literal">postgres:18</code> or a new file, and starts the
+          server on it, what the server prints thrown away;</p>
+</li>
+<li class="listitem"><p class="para">it loads the data through the server
+          (<a class="xref" href="user-measuring.html#user-measuring-load">Section 9.3.2</a>);</p>
+</li>
+<li class="listitem"><p class="para">it runs the scenarios one after the other. Each is run
+          for three seconds first, which are not counted -- the
+          connections are opened then, the statements prepared, the
+          code of the C# server compiled --, and then for the time
+          that counts;</p>
+</li>
+<li class="listitem"><p class="para">around the counted run it reads what the server's
+          process has used: its processor time from
+          <b class="command">ps</b>, and what the kernel counted of it
+          (<a class="xref" href="user-measuring.html#user-measuring-instructions">Section 9.3.4</a>);</p>
+</li>
+<li class="listitem"><p class="para">after the last scenario it reads the resident memory of
+          the server's process, stops the server and removes the
+          container of the database. An SQLite file stays in the scratch
+          directory until the next run on SQLite removes it.</p>
+</li>
+</ol>
+</div>
+<p class="para">The load generator is <b class="command">oha</b>, on the same
+      machine, with a fixed number of connections. It asks the
+      server by number, <code class="uri">http:<span class="nb">//1</span>27.0.0.1:5585</code>: the Scaly
+      server listens on that address alone, and a load generator that
+      tries the other loopback address for
+      <code class="literal">localhost</code> counts connections that were
+      refused.</p>
+<section id="user-measuring-scenarios" class="section">
+<h3 class="title"><span class="label">9.3.1. </span>The Scenarios</h3>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 20%"><col style="width: 80%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Scenario</th>
+<th class="entry" scope="col">The request</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">metadata</code></td>
+<td class="entry"><code class="literal">GET <span class="nb">/f</span>ire<span class="nb">/m</span>etadata</code>: the CapabilityStatement, which asks nothing of the database</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">read</code></td>
+<td class="entry"><code class="literal">GET <span class="nb">/f</span>ire<span class="nb">/P</span>atient/<wbr>tp<var class="replaceable">nnnn</var></code>: a Patient by its id, a random one of those loaded</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">search</code></td>
+<td class="entry"><code class="literal">GET <span class="nb">/f</span>ire<span class="nb">/P</span>atient?family=fam<var class="replaceable">nn</var>x&#38;_count=10</code>: Patients by the beginning of a family name, ten a page</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">reference</code></td>
+<td class="entry"><code class="literal">GET <span class="nb">/f</span>ire<span class="nb">/O</span>bservation?subject=Patient/<wbr>tp<var class="replaceable">nnnn</var>&#38;_count=10</code>: the Observations of one Patient</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">update</code></td>
+<td class="entry"><code class="literal">PUT <span class="nb">/f</span>ire<span class="nb">/P</span>atient/<wbr>tp<var class="replaceable">nnnn</var></code>: a new version of a random Patient, always the same body</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">create</code></td>
+<td class="entry"><code class="literal">POST <span class="nb">/f</span>ire<span class="nb">/P</span>atient</code>: a new Patient, always the same body</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Every request accepts
+        <code class="literal">application/<wbr>fhir+json</code>. The random part of
+        an address is drawn by the load generator from a pattern. An
+        update gives its Patient the family name of the body, so the
+        search finds other Patients after it than before, and a create
+        makes the table longer: the order in which the scenarios stand
+        is part of the measurement.</p>
+<p class="para">What the script reads from the environment:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 30%"><col style="width: 50%"><col style="width: 20%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Variable</th>
+<th class="entry" scope="col">What it sets</th>
+<th class="entry" scope="col">Default</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="envar">FIRE_SCENARIOS</code><span id="user-measuring-scenarios-indexterm-1" class="indexterm"></span></td>
+<td class="entry">the scenarios to run, in this order, with blanks between</td>
+<td class="entry">all six</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_SECONDS</code><span id="user-measuring-scenarios-indexterm-2" class="indexterm"></span></td>
+<td class="entry">the seconds a scenario is counted for</td>
+<td class="entry">10</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_CONNECTIONS</code><span id="user-measuring-scenarios-indexterm-3" class="indexterm"></span></td>
+<td class="entry">the connections the load generator holds</td>
+<td class="entry">64</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_LOAD</code><span id="user-measuring-scenarios-indexterm-4" class="indexterm"></span></td>
+<td class="entry">thousands of resources of each type to load, 1 to 9</td>
+<td class="entry">2</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_CSHARP_<wbr>OPTIONS</code></td>
+<td class="entry">more for the C# server's connection string</td>
+<td class="entry">none</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_SCALY_HOME</code></td>
+<td class="entry">a checkout of Scaly to build the Scaly server with</td>
+<td class="entry">the installed toolchain</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_HTTP_PORT</code></td>
+<td class="entry">the port the server under load listens on</td>
+<td class="entry">5585</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_PG_PORT</code></td>
+<td class="entry">the port of the PostgreSQL in the container</td>
+<td class="entry">55438</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_MEASURE</code></td>
+<td class="entry">the scratch directory; the script works in <code class="filename made">throughput/</code> below it</td>
+<td class="entry"><code class="filename made">~<span class="nb">/.</span>cache/<wbr>fire-<wbr>measure</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The script stops only the server and the container it
+        started, and where somebody listens on one of its ports already
+        it ends with a line that names the variable to set.</p>
+<aside class="warning" role="alert">
+<p class="title">Warning</p>
+<p class="para"><span id="user-measuring-scenarios-indexterm-5" class="indexterm"></span>Two
+          runs at the same time need two values of
+          <code class="envar">FIRE_MEASURE</code> and different ports: they would
+          write their reports over each other's in the scratch
+          directory, where <code class="filename">tools/<wbr>throughput.sh</code>
+          also removes the SQLite file of the run before. They need two
+          copies of the tree as well, since each generates and builds in
+          the tree it lies in. And two runs on one machine measure each
+          other: figures are taken one run at a time.</p>
+</aside>
+</section>
+<section id="user-measuring-load" class="section">
+<h3 class="title"><span class="label">9.3.2. </span>The Data</h3>
+<p class="para"><span id="user-measuring-load-indexterm-1" class="indexterm"></span><code class="filename">tools/<wbr>throughput/<wbr>load.py</code>
+        takes the server's address and a number, and puts that many
+        Patients and an Observation for each through the server, in
+        transaction Bundles of a hundred Patients with their
+        Observations. The Patients have the ids
+        <code class="literal">tp0000</code> and on, an identifier, one of a
+        hundred family names from <code class="literal">fam00x</code> to
+        <code class="literal">fam99x</code>, two given names, a gender, a birth
+        date and an address; the Observations,
+        <code class="literal">to0000</code> and on, a status, a code, the
+        reference to their Patient, a time and a quantity. So with two thousand
+        loaded a search by one family name finds twenty Patients and
+        answers the first ten, and a search by the reference finds one
+        Observation.</p>
+<p class="para">The program is of use without the script: any server at
+        <code class="uri"><span class="nb">/f</span>ire</code> of the address takes its Bundles. With a
+        server running on port 5924
+        (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>measuring/<wbr>load.sh</code>):</p>
+<pre class="screen">
+<kbd class="userinput">python3 tools/throughput/load.py http://localhost:5924 200</kbd>
+200 patients and observations loaded</pre>
+<p class="para">A Bundle that has an entry the server did not answer with
+        2xx ends it, with the number of entries refused and the first
+        status. With two hundred loaded, a search for
+        <code class="literal">family=fam07x</code> found two Patients here and
+        the Observations of <code class="literal">Patient/<wbr>tp0042</code> were
+        one.</p>
+</section>
+<section id="user-measuring-output" class="section">
+<h3 class="title"><span class="label">9.3.3. </span>What It Prints</h3>
+<p class="para">While it works the script says which server it measures on
+        which database. At the end it prints, for each database, a
+        line with the conditions -- the resources of each type, the
+        connections, the seconds a scenario --, two tables with a line
+        for each scenario, and the memory. The first table has five
+        columns for each server and two that compare:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 24%"><col style="width: 76%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Column</th>
+<th class="entry" scope="col">What it is</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">scaly<span class="nb">/s</span></code>, <code class="literal">csharp<span class="nb">/s</span></code></td>
+<td class="entry">requests a second, as the load generator reports them</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">cores</code></td>
+<td class="entry">the processor time the server's process took during the run, divided by the run's length: 1.00 is one processor busy all the time. The database server's time is not in it.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">p50</code>, <code class="literal">p99</code></td>
+<td class="entry">the median and the 99th percentile of the time a request took, in milliseconds</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">!2xx</code></td>
+<td class="entry">the requests not answered with a status 2xx: another status, or no answer. A request cut off by the end of the run is not counted.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">a sec.</code></td>
+<td class="entry">the Scaly server's requests a second against the C# server's</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">a core</code></td>
+<td class="entry">the same for requests a second divided by cores: what a server gets out of a processor</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The second table counts in instructions:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 24%"><col style="width: 76%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Column</th>
+<th class="entry" scope="col">What it is</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">scaly k<span class="nb">-i</span>ns</code>, <code class="literal">csharp k<span class="nb">-i</span>ns</code></td>
+<td class="entry">thousands of instructions the server's process retired for one request: the instructions counted during the run, divided by the requests that got an answer</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">on P</code></td>
+<td class="entry">the share of the process's processor time that was spent on performance cores</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">ins</code></td>
+<td class="entry">the C# server's instructions a request against the Scaly server's</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The last line is the resident memory of each server after
+        its last scenario, in megabytes. A cell the script could not
+        fill -- no report of the load generator, no count of the
+        kernel -- is a hyphen. The reports themselves, one file of JSON
+        for each database, server and scenario, stay in the scratch
+        directory.</p>
+</section>
+<section id="user-measuring-instructions" class="section">
+<h3 class="title"><span class="label">9.3.4. </span>Instructions, as the Kernel Counts Them</h3>
+<p class="para"><span id="user-measuring-instructions-indexterm-1" class="indexterm"></span><span id="user-measuring-instructions-indexterm-2" class="indexterm"></span><code class="filename">tools/<wbr>throughput/<wbr>rusage.py</code>
+        takes the number of a process and prints four numbers the
+        kernel of macOS keeps for it: the instructions it has retired
+        since it began, those of them retired on performance cores,
+        its processor time, and the part of that time on performance
+        cores, the times in ticks of the absolute clock. A user may
+        ask this of a process of their own without privileges. On
+        another system the program prints four hyphens, and the second
+        table has no numbers.</p>
+<p class="para">The script asks before and after a counted run; the
+        difference of the first numbers, divided by the requests
+        answered, is what a request cost. Why count so: a second of
+        processor time is not the same on every core of a machine that
+        has cores of two kinds, and the system puts a server's threads
+        on either as it likes. An instruction is the same on both. And by
+        the README the instructions of a request agree within one per
+        cent from run to run, which requests a second do not.</p>
+<p class="para">By hand, for a server whose process number is known, the
+        count is two calls and a division. Here a Scaly server built
+        for release, on SQLite with two thousand of each loaded, was
+        asked for five hundred Patients by id, one after the other
+        with <b class="command">curl</b>:</p>
+<pre class="screen">
+<kbd class="userinput">python3 tools/throughput/rusage.py 75027</kbd>
+35935113958 34656356682 104046193 95395795
+<kbd class="userinput">python3 tools/throughput/rusage.py 75027</kbd>
+36122609049 34766903632 107001848 96643507</pre>
+<p class="para">The first numbers differ by 187 495 091, which is 375
+        thousand instructions a read. That is one run on a machine
+        busy with other work, each request on a connection of its
+        own, and shows the arithmetic, no more; it is not a figure to
+        hold beside the README's.</p>
+</section>
+</section>
+<section id="user-measuring-readme" class="section">
+<h2 class="title"><span class="label">9.4. </span>Reading the README's Table</h2>
+<p class="para"><span id="user-measuring-readme-indexterm-1" class="indexterm"></span>The
+      table under "What it does in a second" in
+      <code class="filename">README.md</code> is made of the two tables of
+      <b class="command">tools/<wbr>throughput.s<span class="nb">h p</span>ostgresql</b>. Its conditions
+      stand above it, and a figure means nothing without them: both
+      servers built for release from the model with every resource
+      active, each on a PostgreSQL 18 of its own in Docker with 2000
+      Patients and 2000 Observations, fifteen seconds a scenario
+      (<code class="envar">FIRE_SECONDS</code>), 64 connections, on a Mac with
+      four performance and six efficiency cores, the load generator on
+      the same machine; and each figure the median of three runs on a
+      machine that did nothing else. The script makes one run; the
+      median of three is three runs and a look at the middle
+      one.</p>
+<p class="para">A row has the requests a second of each server and their
+      ratio, which are the columns <code class="literal">scaly<span class="nb">/s</span></code>,
+      <code class="literal">csharp<span class="nb">/s</span></code> and <code class="literal">a sec.</code>, and
+      the instructions a request of each with their ratio, the columns
+      <code class="literal">k<span class="nb">-i</span>ns</code> and <code class="literal">ins</code>. The row for
+      reading a Patient, as the README has it: 14 844 requests a second
+      for the Scaly server and 14 073 for the C# server, 1.1 times as
+      many; 584 thousand instructions against 879 thousand, 1.5 times
+      fewer.</p>
+<p class="para">How the README reads its own table, and what follows for a
+      reader:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Requests a second compare two servers in one run</dt>
+<dd class="listitem"><p class="para">They are not the capacity of a machine. The load
+            generator takes processors of its own from the same
+            machine, and for every scenario that queries, the database
+            is the limit; as both servers send it the same work, they
+            answer about as many requests. The README says that the
+            requests a second of a whole series vary with the machine
+            by 20 to 50 per cent, and to compare within a row.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">What a server costs is in the instructions</dt>
+<dd class="listitem"><p class="para">The README counts the cost of a server in
+            instructions and not in processor time, for the reason
+            above, and says that the three runs of a figure agree
+            within one per cent. By its table the Scaly server needs
+            1.4 to 1.9 times fewer instructions for what reads, the
+            more so the less a request leaves to the database, and 1.1
+            to 1.3 times fewer for a write.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A write is mostly the database's work in both</dt>
+<dd class="listitem"><p class="para">Most of what a write costs a server, the README says,
+            is sending the statements that fill the search tables,
+            which both servers send in one round trip. The two rows for
+            writes are the only ones where the C# server answers more
+            requests a second (0.9 times as many for the Scaly
+            server).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Memory</dt>
+<dd class="listitem"><p class="para">After a run the README has 35 to 49 MB for the Scaly
+            server and 452 to 473 MB for the C# server: the resident
+            memory of the server's process, without the
+            database's.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Both servers prepare their statements</dt>
+<dd class="listitem"><p class="para">The Scaly server prepares the statements it sends
+            again and again by name, the README says, and the C#
+            server as it is generated has its driver prepare them,
+            unless the connection string says otherwise. To measure it
+            without, the script's head names the options:
+            <code class="envar">FIRE_CSHARP_<wbr>OPTIONS</code> set to
+            <code class="literal">Max Auto Prepare=0;No Reset On Close=false</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">What to compare, then: the two servers within one row of one
+      run; the instructions of one server between two runs, before and
+      after a change; a series of runs by its medians. What not to
+      compare: requests a second of one run with those of another day
+      or another machine, and a figure made with other conditions --
+      another number of connections, resources or seconds, another
+      database -- with the README's.</p>
+</section>
+<section id="user-measuring-own" class="section">
+<h2 class="title"><span class="label">9.5. </span>Measuring a Server of Your Own</h2>
+<p class="para">The script measures the two servers of the tree it lies in,
+      always both: it has no mode for one. To make the README's table
+      on a machine of your own, generate the C# server once, have
+      Docker running and <b class="command">oha</b> installed, and
+      give the README's conditions:</p>
+<pre class="programlisting">
+<code class="language-sh">upstream/fire.sh
+FIRE_SECONDS=<span class="n">15</span> tools/throughput.sh postgresql</code></pre>
+<p class="para">Without <b class="command">oha</b> the script ends at once:</p>
+<pre class="screen">
+throughput: oha is not on the PATH (brew install oha)</pre>
+<p class="para">A first run with <code class="envar">FIRE_SECONDS</code> at 2 and
+      <code class="envar">FIRE_SCENARIOS</code> at <code class="literal">"metadata read"</code>
+      shows quickly whether everything is there. Look at the
+      column <code class="literal">!2xx</code> before any other: where it is not
+      0, the requests a second of that cell count answers that were
+      refusals.</p>
+<p class="para">The two tables are described in this chapter from the
+      script, not from a run of it; of its pieces, the load and the
+      kernel's count were run as shown.</p>
+<p class="para">For a server that is not one of the tree's two as the script
+      starts them -- the Scaly server alone, a build from a model of
+      your own, a PostgreSQL that is not in a container -- the pieces
+      serve by hand:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Build for release and start the server on a database of
+          its own (<a class="xref" href="install-building.html">Chapter 2, “Generating and Building” in <cite>Installation</cite></a>,
+          <a class="xref" href="install-databases.html">Chapter 5, “Providing a Database” in <cite>Installation</cite></a>):</p>
+<pre class="programlisting">
+<code class="language-sh">scaly build server/fire.scaly -o server/build/fire-release --release</code></pre>
+</li>
+<li class="listitem"><p class="para">Load it with
+          <code class="filename">tools/<wbr>throughput/<wbr>load.py</code>.</p>
+</li>
+<li class="listitem"><p class="para">Run the load generator as the script does. For the
+          scenario <code class="literal">read</code>, with two thousand
+          loaded, its call is</p>
+<pre class="programlisting">
+<code class="language-sh">oha --no-tui --output-format json -c <span class="n">64</span> -z <span class="n">10s</span> \
+  -H <span class="s">'Accept: application/fhir+json'</span> \
+  --rand-regex-url <span class="s">'http://127.0.0.1:5585/fire/Patient/tp[0-1][0-9]{3}'</span></code></pre>
+<p class="para">and the other scenarios are in the function
+          <code class="function">scenario</code> of the script. Run each
+          shortly once before the run that counts.</p>
+</li>
+<li class="listitem"><p class="para">On macOS, call
+          <code class="filename">tools/<wbr>throughput/<wbr>rusage.py</code> with the
+          server's process number before and after, and divide.</p>
+</li>
+</ol>
+</div>
+<p class="para">Two things are in none of these figures. The load generator
+      runs beside the server and takes processors from it; requests a
+      second would say something of a machine's capacity only with a
+      generator on a second machine, and that reaches the server only
+      through whatever stands in front of it, since the server listens
+      on the loopback address and speaks HTTP without TLS
+      (<a class="xref" href="install-configuring.html">Chapter 4, “Configuring the Server” in <cite>Installation</cite></a>) -- and what stands in
+      front has a cost of its own. And two thousand resources of two
+      types are a small database: the scenarios say what a request
+      costs the server, not how a search behaves on a large one.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="user-clients.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 8. A Client for Scaly Programs</span></a><a rel="next" class="next" href="user-not-here.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Appendix A. What Is Not Here</span></a></nav>
+</footer>
+</body>
+</html>

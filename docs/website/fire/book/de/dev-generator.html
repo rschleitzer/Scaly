@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 6. Der Generator – Das fire-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das fire-Buch">
+<link rel="up" href="part-dev-generator.html" title="Teil II. Das Modell und der Generator">
+<link rel="prev" href="dev-upstream.html" title="Kapitel 5. Upstream: die C#-Seite">
+<link rel="next" href="part-dev-runtime.html" title="Teil III. Das Laufzeitsystem">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-generator.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das fire-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-generator.html">Teil II. Das Modell und der Generator</a></li><li><span aria-current="page">Kapitel 6. Der Generator</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-upstream.html" title="Kapitel 5. Upstream: die C#-Seite"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-generator.html" title="Teil II. Das Modell und der Generator"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das fire-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="part-dev-runtime.html" title="Teil III. Das Laufzeitsystem"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-generator.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-generator" class="chapter">
+<h1 class="title"><span class="label">Kapitel 6. </span>Der Generator</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-generator.html#dev-generator-run"><span class="label">6.1. </span>Wie er ausgeführt wird</a><ol>
+<li class="section"><a href="dev-generator.html#dev-generator-run-says"><span class="label">6.1.1. </span>Was ein Lauf meldet</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-generator.html#dev-generator-stylesheet"><span class="label">6.2. </span>Wie ein Stylesheet Dateien schreibt</a><ol>
+<li class="section"><a href="dev-generator.html#dev-generator-stylesheet-document"><span class="label">6.2.1. </span>Das Dokument</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-stylesheet-rules"><span class="label">6.2.2. </span>Regeln, Modi und die Wurzel</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-generator.html#dev-generator-files"><span class="label">6.3. </span>Das Stylesheet und die Dateien, die es einbindet</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-walk"><span class="label">6.4. </span>Das Modell durchlaufen</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-model"><span class="label">6.5. </span>Das Programm, und das Modell als Datensätze</a><ol>
+<li class="section"><a href="dev-generator.html#dev-generator-model-why"><span class="label">6.5.1. </span>Warum Daten und kein Code, der eine Ressource kennt</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-generator.html#dev-generator-search"><span class="label">6.6. </span>Die Zeilen der Suchtabellen</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-schema"><span class="label">6.7. </span>Die SQL-Skripte und <code class="filename">tools/<wbr>schema.sh</code></a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-webroot"><span class="label">6.8. </span>Das Web-Verzeichnis</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-client"><span class="label">6.9. </span>Die Parameter des Clients</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-change"><span class="label">6.10. </span>Eine Regel ändern und die Wirkung sehen</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-must"><span class="label">6.11. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-generator.html#dev-generator-markup"><span class="label">6.11.1. </span>Eine Datei des Generators wird als SGML gelesen, bevor sie als DSSSL gelesen wird</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-status"><span class="label">6.11.2. </span>Ein Lauf wird nach seinen Meldungen und nach dem Status von dazzle beurteilt</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-failed"><span class="label">6.11.3. </span>Was ein gescheiterter Lauf geschrieben hat, wird weggeworfen</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-catalogue"><span class="label">6.11.4. </span>Neben einem Stylesheet liegt kein Katalog</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-encoding"><span class="label">6.11.5. </span>In diesem Generator liest und schreibt dazzle UTF-8</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-names"><span class="label">6.11.6. </span>Die sechzehn Dateien bilden einen einzigen Namensraum, und die Namen des Generators beginnen mit <code class="literal">scaly-</code></a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-directories"><span class="label">6.11.7. </span>Ein Verzeichnis wird durch das Flow-Objekt angelegt, nie durch einen Schrägstrich in einem Dateinamen</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-where"><span class="label">6.11.8. </span>Der Baum wird dort geschrieben, wo dazzle läuft</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-node"><span class="label">6.11.9. </span>Eine Hilfsprozedur von upstream wird an dem Knoten aufgerufen, den sie befragt</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-shared"><span class="label">6.11.10. </span>Was beide Server gleich sagen müssen, schreibt die Prozedur von upstream</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-resource"><span class="label">6.11.11. </span>Nichts in <code class="filename">codegen/</code> nennt einen Ressourcentyp</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-escape"><span class="label">6.11.12. </span>Text des Modells wird in einer Zeichenkette von Scaly maskiert, in einem Durchgang</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-record"><span class="label">6.11.13. </span>Ein Datensatz ist ein einziger Aufruf, und keine Zeile eines Werts beginnt mit <code class="literal">@@</code></a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-shapes"><span class="label">6.11.14. </span>Eine Gestalt, die der Generator schreibt, hat ihre Routine im Laufzeitsystem</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-same"><span class="label">6.11.15. </span>Dasselbe Modell und dasselbe Stylesheet ergeben dieselben Bytes</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-ignored"><span class="label">6.11.16. </span>Nichts Erzeugtes kommt in einen Commit, und nichts Erzeugtes wird bearbeitet</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-generator.html#dev-generator-tests"><span class="label">6.12. </span>Was den Generator sichert</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-generator-indexterm-1" class="indexterm"></span><span id="dev-generator-indexterm-2" class="indexterm"></span>Der Generator besteht aus den vier Dateien in
+    <code class="filename">codegen/</code>: einem Stylesheet,
+    <code class="filename">codegen/<wbr>scaly.dsl</code>, und drei Dateien mit
+    Prozeduren, die es einbindet. dazzle wendet das Stylesheet auf das
+    Modell an, <code class="filename">model/<wbr>fhir.xml</code>, und der Lauf
+    hinterlässt Quelldateien: das Programm des Scaly-Servers, das Modell
+    als einen einzigen Text aus Datensätzen, das SQL des Schemas für drei
+    Datenbanken, die Skripte und Seiten des Web-Verzeichnisses und ein
+    Paket mit den Suchparametern des Modells für den Client. Keine dieser
+    Dateien liegt im Repository. Und bis auf die drei Skripte, die ein
+    Bundle, ein OperationOutcome und das CapabilityStatement in einem
+    Browser zeigen, enthält keine eine Zeile, die von Hand für einen
+    bestimmten Ressourcentyp geschrieben wurde.</p>
+<p class="para">Dieses Kapitel sagt, wie ein Stylesheet dazu kommt, Dateien zu
+    schreiben, was jede Datei des Generators schreibt, wie das Erzeugen
+    abläuft und was es meldet, wenn es scheitert, wie eine Regel geändert
+    und die Wirkung sichtbar gemacht wird und was gelten muss. Die Sprache
+    ist DSSSL, ein Dialekt von Scheme mit einer Bibliothek, mit der sich
+    ein Dokument durchlaufen lässt; Kenntnisse darin werden hier nicht
+    vorausgesetzt. Den Aufbau des Modells selbst behandelt
+    <a class="xref" href="dev-model.html">Kapitel 4</a>, den C#-Generator, mit dem dieser
+    Generator Dateien gemeinsam hat, <a class="xref" href="dev-upstream.html">Kapitel 5</a>, das
+    Laufzeitsystem, das das Geschriebene liest,
+    <a class="xref" href="dev-runtime.html">Kapitel 7</a>.</p>
+<section id="dev-generator-run" class="section">
+<h2 class="title"><span class="label">6.1. </span>Wie er ausgeführt wird</h2>
+<p class="para"><span id="dev-generator-run-indexterm-1" class="indexterm"></span><span id="dev-generator-run-indexterm-2" class="indexterm"></span><code class="filename">tools/<wbr>generate.sh</code> erledigt alles, und zwar von
+      der Wurzel des Repositorys aus, gleich, in welchem Verzeichnis es
+      aufgerufen wird. Es braucht dazzle, das im <code class="envar">PATH</code> liegt
+      oder in <code class="envar">DAZZLE</code> genannt ist, und sonst nichts: keine
+      Scaly-Toolchain, keine Datenbank. Seine Schritte:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Es setzt <code class="envar">SP_ENCODING</code> für beide Läufe von
+          dazzle auf <code class="literal">utf<span class="nb">-8</span></code>
+          (<a class="xref" href="dev-generator.html#dev-generator-encoding">Abschnitt 6.11.5</a>) und legt ein
+          temporäres Verzeichnis an, in dem die nächsten Schritte
+          arbeiten: Die Pfade unten sind Pfade in diesem
+          Verzeichnis.</p>
+</li>
+<li class="listitem"><p class="para">Der erste Lauf von dazzle ist der eigentliche
+          Generator:</p>
+<pre class="programlisting">
+<code class="language-sh">dazzle -t sgml -d codegen/scaly.dsl model/fhir.xml</code></pre>
+<p class="para"><code class="option"><span class="nb">-d</span></code> nennt das Stylesheet, und das letzte
+          Argument ist das Dokument. Der Lauf schreibt
+          <code class="filename made">server/<wbr>fire<wbr>.scaly</code>,
+          <code class="filename made">server/<wbr>fire/<wbr>Model<wbr>.scaly</code>, neun
+          Skripte in <code class="filename made">server/<wbr>fire<span class="nb">/s</span>ql/</code>,
+          die Skripte und Seiten des Modells in
+          <code class="filename made">server/<wbr>wwwroot/</code> und die beiden
+          Dateien von
+          <code class="filename made">packages/<wbr>fireclient<span class="nb">/0</span>.1.0/</code>.</p>
+</li>
+<li class="listitem"><p class="para">Der zweite Lauf setzt die Dokumentation, die der Server
+          ausliefert, <code class="filename">documentation/<wbr>fire.xml</code>, mit
+          dem Stylesheet, das upstream dafür hat,
+          <code class="filename">upstream/<wbr>codegen/<wbr>documentation.dsl</code>. Auch
+          deren Seiten kommen nach
+          <code class="filename made">server/<wbr>wwwroot/</code>, darunter
+          <code class="filename made">index.html</code>.</p>
+</li>
+<li class="listitem"><p class="para">Die Stilvorlagen aus
+          <code class="filename">upstream/<wbr>codegen<span class="nb">/c</span>ss/</code> werden nach
+          <code class="filename made">server/<wbr>wwwroot<span class="nb">/c</span>ss/</code> kopiert,
+          die Bilder aus <code class="filename">upstream/<wbr>codegen<span class="nb">/i</span>mg/</code> in
+          das Web-Verzeichnis selbst.</p>
+</li>
+<li class="listitem"><p class="para">Das Skript prüft, ob
+          <code class="filename made">server/<wbr>fire<wbr>.scaly</code>,
+          <code class="filename made">server/<wbr>fire/<wbr>Model<wbr>.scaly</code> und
+          <code class="filename made">server/<wbr>wwwroot/<wbr>index.html</code> da
+          und nicht leer sind und ob
+          <code class="filename made">packages/<wbr>fireclient/</code> da ist,
+          und bricht ab, wenn etwas davon fehlt.</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">tools/<wbr>schema.sh</code> macht aus den neun
+          Skripten
+          <code class="filename made">server/<wbr>fire/<wbr>Schema<wbr>.scaly</code>
+          (<a class="xref" href="dev-generator.html#dev-generator-schema">Abschnitt 6.7</a>).</p>
+</li>
+<li class="listitem"><p class="para">Ist nichts entstanden, was nicht dorthin gehört, treten die
+          erzeugten Dateien und Verzeichnisse an die Stelle derer im
+          Quellbaum
+          (<a class="xref" href="dev-generator.html#dev-generator-failed">Abschnitt 6.11.3</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">Mit dem Modell, wie es im Quellbaum liegt, mit 146 aktiven
+      Ressourcentypen, hinterlässt ein Lauf 441 Dateien: 310 aus dem
+      ersten Lauf von dazzle, 64 Seiten der Dokumentation aus dem zweiten,
+      66 kopierte Stilvorlagen und Bilder und
+      <code class="filename made">Schema<wbr>.scaly</code>. Ein Beispiellauf
+      brauchte acht Sekunden Prozessorzeit, fast alles davon im ersten
+      Lauf von dazzle; der zweite brauchte eine Zehntelsekunde. Große
+      Dateien gibt es nur wenige:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 42%"><col style="width: 17%"><col style="width: 42%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Was</th>
+<th class="entry" scope="col">Größe</th>
+<th class="entry" scope="col">Zeilen, Dateien</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename made">server/<wbr>fire<wbr>.scaly</code></td>
+<td class="entry">820 Bytes</td>
+<td class="entry">28 Zeilen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">server/<wbr>fire/<wbr>Model<wbr>.scaly</code></td>
+<td class="entry">2,1 MB</td>
+<td class="entry">2213 Zeilen, davon 2171 Datensätze</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">server/<wbr>fire<span class="nb">/s</span>ql/</code></td>
+<td class="entry">4,2 MB</td>
+<td class="entry">9 Skripte</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">server/<wbr>fire/<wbr>Schema<wbr>.scaly</code></td>
+<td class="entry">4,3 MB</td>
+<td class="entry">17 Zeilen, davon 9 Datensätze</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">server/<wbr>wwwroot/</code></td>
+<td class="entry">18,4 MB</td>
+<td class="entry">427 Dateien, davon 150 Skripte in
+              <code class="filename made">js/</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">packages/<wbr>fireclient<span class="nb">/0</span>.1.0/</code></td>
+<td class="entry">182 KB</td>
+<td class="entry">2 Dateien, 1918 Funktionen</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Der Name <code class="literal">fire</code> in diesen Pfaden kommt aus dem
+      Modell: Das Wurzelelement von <code class="filename">model/<wbr>fhir.xml</code>
+      hat als <code class="tag">name</code> den Wert
+      <code class="literal">Fire</code>, und daraus bildet der Generator in
+      Kleinbuchstaben die Namen des Verzeichnisses und des Programms, die
+      Route <code class="literal"><span class="nb">/f</span>ire</code> und den Namen des Client-Pakets.
+      In <code class="filename">tools/<wbr>generate.sh</code> steht der Name noch
+      einmal, von Hand geschrieben: wo das Skript nach
+      <code class="filename made">server/<wbr>fire/<wbr>Model<wbr>.scaly</code> fragt, wo
+      es aufzählt, was es in den Quellbaum legt, und wo es
+      <b class="command">tools/<wbr>schema.s<span class="nb">h f</span>ire</b> aufruft.</p>
+<section id="dev-generator-run-says" class="section">
+<h3 class="title"><span class="label">6.1.1. </span>Was ein Lauf meldet</h3>
+<p class="para"><span id="dev-generator-run-says-indexterm-1" class="indexterm"></span>Ein Lauf, der gut gegangen ist, meldet nichts und endet mit
+        Status 0. Das Skript startet dazzle über eine kleine Funktion, die
+        dessen Meldungen an die Standardfehlerausgabe weitergibt und
+        darunter nach einer der Art <code class="literal">:E:</code> sucht. Gibt es
+        eine, so meldet das Skript, welches Stylesheet Fehler hat, und
+        endet mit Status 1. Gibt es keine, endet das Skript trotzdem so,
+        wenn der Status von dazzle nicht 0 ist. Was dazzle in die
+        Standardausgabe schreibt, wird verworfen. In einer Kopie des
+        Quellbaums wurden aus
+        <code class="filename">codegen/<wbr>model.scm</code> die Zeichen entfernt, die
+        ein Et-Zeichen von dem Wort dahinter trennen
+        (<a class="xref" href="dev-generator.html#dev-generator-markup">Abschnitt 6.11.1</a>); dort meldet der
+        Lauf:</p>
+<pre class="screen">
+dazzle:codegen/model.scm:151:17:W: cannot generate system identifier for general entity "text"
+dazzle:codegen/model.scm:151:17:E: general entity "text" not defined and no default entity
+dazzle:codegen/model.scm:151:21:E: reference to entity "text" for which no system identifier could be generated
+dazzle:codegen/model.scm:151:16: entity was defined here
+generate: codegen/scaly.dsl has errors</pre>
+<p class="para">(Die Pfade sind gekürzt: Das Skript nennt das Programm, das
+        Stylesheet und das Modell mit ihrem vollen Pfad.) Eine Meldung
+        nennt Datei, Zeile und Spalte, obwohl die Datei eine Entität des
+        Stylesheets ist und nicht das Stylesheet selbst. dazzle schreibt
+        die Dateien trotzdem; das Skript verwirft sie und lässt den
+        Quellbaum, wie er war
+        (<a class="xref" href="dev-generator.html#dev-generator-status">Abschnitt 6.11.2</a>,
+        <a class="xref" href="dev-generator.html#dev-generator-failed">Abschnitt 6.11.3</a>).</p>
+</section>
+</section>
+<section id="dev-generator-stylesheet" class="section">
+<h2 class="title"><span class="label">6.2. </span>Wie ein Stylesheet Dateien schreibt</h2>
+<p class="para"><span id="dev-generator-stylesheet-indexterm-1" class="indexterm"></span><span id="dev-generator-stylesheet-indexterm-2" class="indexterm"></span>dazzle ist ein DSSSL-Prozessor: Es liest ein Dokument, baut daraus
+      einen Baum von Knoten und verarbeitet den Baum nach den Regeln eines
+      Stylesheets. Was eine Regel liefert, ist die Beschreibung einer
+      Ausgabe, ein <dfn class="firstterm">Sosofo</dfn>, zusammengesetzt aus
+      <dfn class="firstterm">Flow-Objekten</dfn>. Ein Stylesheet für ein Buch
+      erzeugt Absätze und Seiten. Mit <code class="option"><span class="nb">-t s</span>gml</code> schreibt
+      dazzle stattdessen Text, und dieses Backend hat nur wenige
+      Flow-Objekte. Der Generator benutzt drei davon.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">formatting-<wbr>instruction</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-generator-stylesheet-indexterm-3" class="indexterm"></span>Sein Merkmal <code class="literal">data:</code> ist eine Zeichenkette,
+            und sie wird genau so geschrieben, wie sie ist. Nur auf diesem
+            Weg schreibt der Generator Text: Eine Quelldatei ist eine
+            einzige Zeichenkette, gebaut mit
+            <code class="function">string-<wbr>append</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">entity</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-generator-stylesheet-indexterm-4" class="indexterm"></span>Was darin erzeugt wird, kommt in die Datei, die sein Merkmal
+            <code class="literal">system<span class="nb">-i</span>d:</code> nennt, und nicht in die
+            Standardausgabe. Entität heißt in SGML ein Stück eines
+            Dokuments, das für sich aufbewahrt wird; hier ist es immer
+            eine Datei.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">directory</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-generator-stylesheet-indexterm-5" class="indexterm"></span>Das Verzeichnis, das sein Merkmal <code class="literal">path:</code>
+            nennt, wird angelegt, wenn es nicht da ist, und die Dateien
+            der Flow-Objekte <code class="literal">entity</code> darin werden dort
+            hineingeschrieben. Steht ein Flow-Objekt dieser Klasse in
+            einem anderen, entsteht ein Verzeichnis in einem Verzeichnis.
+            Diese Klasse gibt es nur in dazzle.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Keines der drei steht im DSSSL-Standard, deshalb wird jedes
+      deklariert, bevor es benutzt wird. Die Deklarationen sind die ersten
+      Zeilen von <code class="filename">upstream/<wbr>codegen/<wbr>utilities.scm</code>, und
+      ein wenig darunter stehen die Definitionen, mit denen der ganze
+      Generator schreibt:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> $ string-append)
+
+(<span class="k">define</span> % attribute-string)
+
+(<span class="k">define</span> (file filename contents)
+    (<span class="k">make</span> entity <span class="a">system-id:</span> filename (! contents)))
+
+(<span class="k">define</span> (! contents) (<span class="k">make</span> formatting-instruction <span class="a">data:</span> contents))</code></pre>
+<p class="para">Ein Flow-Objekt wird mit <code class="code">make</code> erzeugt: Zuerst kommt
+      der Name seiner Klasse, dann kommen seine Merkmale, jedes als Name
+      mit einem Doppelpunkt und dem Wert dahinter, dann sein Inhalt, die
+      Sosofos, die darin erzeugt werden.
+      <span id="dev-generator-stylesheet-indexterm-6" class="indexterm"></span><code class="code">(file "Model<wbr>.scaly" text)</code> ist also ein Sosofo, das
+      die Zeichenkette <code class="code">text</code> in eine Datei dieses Namens
+      schreibt, <code class="code">($ a b c)</code> hängt Zeichenketten aneinander, und
+      <code class="code">(% "name" node)</code> ist der Wert eines Attributs des
+      Knotens oder <code class="code">#f</code>, wenn das Dokument ihm keinen
+      gibt.</p>
+<section id="dev-generator-stylesheet-document" class="section">
+<h3 class="title"><span class="label">6.2.1. </span>Das Dokument</h3>
+<p class="para"><span id="dev-generator-stylesheet-document-indexterm-1" class="indexterm"></span><span id="dev-generator-stylesheet-document-indexterm-2" class="indexterm"></span>Das Dokument ist <code class="filename">model/<wbr>fhir.xml</code>. Daneben
+        findet dazzle <code class="filename">model/<wbr>catalog</code>, dessen einzige
+        Zeile <code class="filename">model/<wbr>xml.dcl</code> nennt, die
+        SGML-Deklaration, mit der der Parser XML liest: Namen, wie sie
+        geschrieben sind, leere Elemente mit einem Schrägstrich. Die
+        ersten Zeilen des Dokuments selbst nennen
+        <code class="filename">model/<wbr>fire.dtd</code>, und der Parser prüft das
+        Modell daran. Zweierlei im Generator beruht auf dem Dokumenttyp.
+        Ein Attribut, das er mit einem Vorgabewert deklariert, hat diesen
+        Wert im Baum, auch wenn das Modell ihn nicht schreibt: Keine
+        Ressource des Modells gibt
+        <code class="tag">history</code> an, der Dokumenttyp sagt, dass
+        es ohne Angabe <code class="literal">true</code> ist, und das liest
+        <code class="code">history?</code>. Und an den Attributen, die er als
+        <code class="literal">ID</code> deklariert, dem
+        <code class="tag">id</code> einer Ressource, eines Elements,
+        einer Eigenschaft, einer Codeliste und eines Suchparameters,
+        findet <code class="function">element-<wbr>with<span class="nb">-i</span>d</code> einen Knoten: Einem
+        Verweis im Modell, <code class="tag">ref</code>, lässt sich
+        mit einem einzigen Aufruf folgen.</p>
+<p class="para">Ohne den Katalog wird der Dokumenttyp als SGML gelesen und
+        nicht als XML: Ein Lauf, für den die Datei entfernt war, ergab
+        zweihundert Fehler und einen Baum falscher Dateien.</p>
+</section>
+<section id="dev-generator-stylesheet-rules" class="section">
+<h3 class="title"><span class="label">6.2.2. </span>Regeln, Modi und die Wurzel</h3>
+<p class="para"><span id="dev-generator-stylesheet-rules-indexterm-1" class="indexterm"></span>Eine Regel sagt, was für ein Element eines bestimmten Namens
+        erzeugt wird. Die Verarbeitung beginnt beim Dokumentelement, hier
+        <code class="tag">fhir</code>, und geht nur dort weiter, wo eine Regel es
+        verlangt: <code class="function">process-<wbr>children</code> verarbeitet die
+        Kinder des Knotens, bei dem die Regel steht,
+        <code class="function">process-<wbr>node<span class="nb">-l</span>ist</code> die Knoten, die man ihm
+        übergibt. Eine Regel kann in einem
+        <dfn class="firstterm">Modus</dfn> stehen, und
+        <code class="function">with<span class="nb">-m</span>ode</code> verarbeitet Knoten nach den Regeln
+        eines Modus; so bekommt ein Element mehrere Regeln. Die ganze
+        Anordnung dessen, was der Generator schreibt, steht in der Regel
+        für die Wurzel:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> fhir
+  (sosofo-append
+    (<span class="k">with-mode</span> clientpackage
+        (process-node-list (select-children <span class="s">"resources"</span> (current-node))))
+    (<span class="k">make</span> directory <span class="a">path:</span> <span class="s">"server"</span>
+        (sosofo-append
+            (scaly-program-file)
+            (<span class="k">make</span> directory <span class="a">path:</span> (downcase-string (fhir-name))
+                (sosofo-append
+                    (scaly-model-file)
+                    (process-node-list (select-children <span class="s">"resources"</span> (current-node)))))
+            (<span class="k">with-mode</span> webroot
+                (process-node-list (select-children <span class="s">"resources"</span> (current-node))))))))</code></pre>
+<p class="para">Die Regel ist so geschachtelt wie die Verzeichnisse, die sie
+        anlegt. Das Element <code class="tag">resources</code>, dasjenige Kind der
+        Wurzel, das die Ressourcentypen enthält, wird dreimal verarbeitet:
+        im Modus <code class="literal">clientpackage</code> für das Paket des
+        Clients, ohne Modus innerhalb von
+        <code class="filename made">server<span class="nb">/f</span>ire/</code>, wo seine Regel das
+        Verzeichnis der SQL-Skripte anlegt, und im Modus
+        <code class="literal">webroot</code> für das Web-Verzeichnis. Nur dieser
+        letzte Modus steigt weiter hinab: Seine Regel für
+        <code class="tag">resources</code> erzeugt
+        <code class="filename made">wwwroot/</code> mit den Skripten, die
+        jede Seite lädt, und der Liste der Ressourcentypen und ruft
+        <code class="function">process-<wbr>children</code> auf; seine Regel für
+        <code class="tag">resource</code> erzeugt ein Skript und eine Seite, wenn die
+        Ressource aktiv ist, und sonst nichts; seine Regel
+        <code class="literal">default</code> erzeugt für jedes andere Element
+        nichts.</p>
+<p class="para">Die Prozeduren, die die Regel aufruft, liefern Sosofos:
+        <code class="function">scaly-<wbr>program<span class="nb">-f</span>ile</code> und
+        <code class="function">scaly-<wbr>model<span class="nb">-f</span>ile</code> bestehen jeweils aus einem
+        einzigen <code class="function">file</code>. Was sie ihrerseits aufrufen, liefert
+        Zeichenketten. Diese eine Unterscheidung muss man beim Lesen der
+        Dateien im Kopf behalten: Entweder liefert eine Prozedur Text,
+        der mit <code class="literal">$</code> zusammengesetzt wird, oder sie
+        liefert Dateien und Verzeichnisse, die mit
+        <code class="function">sosofo-<wbr>append</code> zusammengesetzt werden. Die beiden
+        Hilfsprozeduren, die eine Knotenliste durchlaufen, unterscheiden
+        sich genau darin: <code class="function">for</code> hängt die Zeichenketten
+        aneinander, die ihre Prozedur liefert,
+        <code class="function">for<span class="nb">-n</span>odes</code> die Sosofos.</p>
+</section>
+</section>
+<section id="dev-generator-files" class="section">
+<h2 class="title"><span class="label">6.3. </span>Das Stylesheet und die Dateien, die es einbindet</h2>
+<p class="para"><span id="dev-generator-files-indexterm-1" class="indexterm"></span><code class="filename">codegen/<wbr>scaly.dsl</code> ist ein SGML-Dokument. Seine
+      Dokumenttypdeklaration deklariert sechzehn Entitäten, jede eine
+      Datei, und sein Rumpf besteht aus den Referenzen darauf, einer nach
+      der anderen, gefolgt von den Regeln. Eine Referenz wird durch den
+      Text der Datei ersetzt; die sechzehn Dateien und die Regeln sind für
+      den Prozessor also ein einziger Text und ein einziger Namensraum.
+      Dreizehn der Dateien gehören zu upstream und werden über einen
+      relativen Pfad aus <code class="filename">upstream/<wbr>codegen/</code>
+      eingebunden, nicht kopiert:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 29%"><col style="width: 71%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Datei</th>
+<th class="entry" scope="col">Was der Generator davon benutzt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">upstream/<wbr>codegen/<wbr>config.scm</code></td>
+<td class="entry">Namen, die aus dem des Modells gebildet sind:
+              <code class="function">route-<wbr>prefix</code>,
+              <code class="function">project<span class="nb">-n</span>ame</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">upstream/<wbr>codegen/<wbr>utilities.scm</code></td>
+<td class="entry">die Flow-Objekt-Klassen, <code class="literal">$</code>,
+              <code class="literal">%</code>, <code class="function">file</code>, die
+              Durchläufe durch Knotenlisten, die Fragen an eine Ressource
+              und an einen Suchparameter</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">upstream/<wbr>codegen/<wbr>general.scm</code></td>
+<td class="entry">worin sich die drei Datenbanken in einem Skript
+              unterscheiden; <code class="function">search-<wbr>humanname-<wbr>field</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">upstream/<wbr>codegen/<wbr>fhirmodel.scm</code>,
+              <code class="filename">upstream/<wbr>codegen/<wbr>fhirvalidator.scm</code></td>
+<td class="entry">die Namen eines Typs, wie die Klassen und Meldungen des
+              C#-Servers sie haben:
+              <code class="function">fhir<span class="nb">-m</span>odel-<wbr>explicit<span class="nb">-n</span>ame</code>,
+              <code class="function">fhir<span class="nb">-m</span>odel-<wbr>type<span class="nb">-n</span>ame</code>,
+              <code class="function">fhir<span class="nb">-v</span>alidator<span class="nb">-n</span>ame</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">upstream/<wbr>codegen/<wbr>migration.scm</code>,
+              <code class="filename">upstream/<wbr>codegen/<wbr>dbupgrade.scm</code></td>
+<td class="entry">das SQL: <code class="function">schema<span class="nb">-s</span>ql</code>,
+              <code class="function">create-<wbr>indexes<span class="nb">-s</span>ql</code>,
+              <code class="function">drop<span class="nb">-i</span>ndexes<span class="nb">-s</span>ql</code>,
+              <code class="function">upgrade-<wbr>step<span class="nb">-s</span>ql</code>; welcher Suchparameter
+              eine Spalte ist und welcher eine Tabelle</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">upstream/<wbr>codegen/<wbr>models.scm</code></td>
+<td class="entry">die Prädikate, nach denen der C#-Generator wählt, wie
+              eine Suchtabelle gefüllt wird</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">upstream/<wbr>codegen/<wbr>boilerplate.scm</code>,
+              <code class="filename">upstream/<wbr>codegen/<wbr>bundlejs.scm</code>,
+              <code class="filename">upstream/<wbr>codegen/<wbr>js.scm</code>,
+              <code class="filename">upstream/<wbr>codegen/<wbr>html.scm</code></td>
+<td class="entry">die Skripte und Seiten des Web-Verzeichnisses</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">upstream/<wbr>codegen/<wbr>fhirclient.scm</code></td>
+<td class="entry"><code class="function">search-<wbr>param-<wbr>class</code>, der Typ eines
+              Suchparameters in einem Client</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Keine der dreizehn enthält eine Regel; außer den Deklarationen
+      am Kopf von <code class="filename">upstream/<wbr>codegen/<wbr>utilities.scm</code>
+      stehen darin nur Definitionen von Prozeduren und Werten. Die Regeln
+      des C#-Generators stehen in einer Datei, die dieses Stylesheet nicht
+      einbindet, und dasselbe gilt für seine Repositorys, Handler und
+      Routen. Die drei Dateien, die dem Generator selbst gehören, kommen
+      zuletzt:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">codegen/<wbr>model.scm</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-generator-files-indexterm-2" class="indexterm"></span>Das Programm, der Text des Modells
+            (<a class="xref" href="dev-generator.html#dev-generator-model">Abschnitt 6.5</a>) und das Verzeichnis
+            der SQL-Skripte.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">codegen/<wbr>search.scm</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-generator-files-indexterm-3" class="indexterm"></span>Zwei Arten von Datensätzen im Text des Modells: was in welche
+            Suchtabelle eines Ressourcentyps kommt, und seine
+            Referenzparameter
+            (<a class="xref" href="dev-generator.html#dev-generator-search">Abschnitt 6.6</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">codegen/<wbr>client.scm</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-generator-files-indexterm-4" class="indexterm"></span>Das Paket <code class="literal">fireclient</code>
+            (<a class="xref" href="dev-generator.html#dev-generator-client">Abschnitt 6.9</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-generator-walk" class="section">
+<h2 class="title"><span class="label">6.4. </span>Das Modell durchlaufen</h2>
+<p class="para"><span id="dev-generator-walk-indexterm-1" class="indexterm"></span><span id="dev-generator-walk-indexterm-2" class="indexterm"></span>Das Modell wird mit einer Handvoll Prozeduren befragt. Zur Sprache
+      selbst gehören <code class="function">children</code> und
+      <code class="function">descendants</code> eines Knotens, die Knotenlisten
+      liefern, <code class="function">select-<wbr>elements</code>, das aus einer Liste
+      die Elemente eines Namens behält, <code class="function">parent</code>,
+      <code class="function">gi</code>, der Name des Elements eines Knotens,
+      <code class="function">attribute-<wbr>string</code>,
+      <code class="function">element-<wbr>with<span class="nb">-i</span>d</code> und
+      <code class="function">current<span class="nb">-n</span>ode</code>, der Knoten, bei dem die Regel
+      steht. Eine Knotenliste ist keine Liste der Sprache:
+      <code class="function">node<span class="nb">-l</span>ist-<wbr>filter</code>,
+      <code class="function">node<span class="nb">-l</span>ist-<wbr>first</code>,
+      <code class="function">node<span class="nb">-l</span>ist-<wbr>empty?</code> und
+      <code class="function">node<span class="nb">-l</span>ist-<wbr>count</code> arbeiten unmittelbar mit ihr,
+      und <code class="function">node<span class="nb">-l</span>ist<span class="nb">-&#62;</span>list</code> macht aus ihr eine Liste
+      für <code class="function">map</code> und für eine Schleife.</p>
+<p class="para">Darauf aufbauend definiert
+      <code class="filename">upstream/<wbr>codegen/<wbr>utilities.scm</code> die Wörter, in
+      denen der Generator geschrieben ist:
+      <code class="function">select-<wbr>children</code> und
+      <code class="function">select-<wbr>descendants</code> nehmen einen Namen und einen
+      Knoten; <code class="function">name<span class="nb">-o</span>f</code> liefert das Attribut
+      <code class="tag">name</code>; <code class="function">true?</code> fragt,
+      ob ein Attribut den Wert <code class="literal">true</code> hat;
+      <code class="function">ref</code> folgt dem
+      <code class="tag">ref</code> eines Knotens; <code class="code">active?</code>
+      und <code class="code">history?</code> fragen eine Ressource, ob der Server sie
+      speichert und ob er ihre Versionen aufbewahrt;
+      <code class="function">for</code> durchläuft eine Knotenliste. Die Prozedur,
+      die eine Codeliste schreibt, zeigt in sechs Zeilen, wie das
+      geht:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (scaly-codeset codeset) ($
+<span class="s">"    record(out, \"@@C:"</span> (% <span class="s">"id"</span> codeset) <span class="s">"\\n"</span>
+        (for (children (select-children <span class="s">"codes"</span> codeset))
+            (<span class="k">lambda</span> (code) ($ (scaly-literal (% <span class="s">"value"</span> code)) <span class="s">"\\n"</span>)))
+<span class="s">"\\n\")
+"</span>))</code></pre>
+<p class="para">Sie wird für ein <code class="tag">codeset</code> des Modells aufgerufen und
+      liefert eine Zeile Scaly: den Anfang eines Aufrufs mit der ID der
+      Codeliste, dann für jeden <code class="tag">code</code> unter ihren
+      <code class="tag">codes</code> den Wert und einen Zeilenvorschub, dann das Ende.
+      Für die Codeliste <code class="literal">accountstatus</code> steht in der
+      Datei:</p>
+<pre class="programlisting">
+<code class="language-scaly">    record(out, <span class="s">"@@C:accountstatus\nactive\ninactive\nentered-in-error\non-hold\nunknown\n\n"</span>)</code></pre>
+<p class="para"><span id="dev-generator-walk-indexterm-3" class="indexterm"></span>In einer solchen Prozedur treffen drei Sprachen aufeinander, und
+      jede schreibt ein Zeichen, das für sie eine Bedeutung hat, auf ihre
+      eigene Weise. In einer Zeichenkette von DSSSL steht ein umgekehrter
+      Schrägstrich vor einem Anführungszeichen oder einem umgekehrten
+      Schrägstrich, der für sich selbst stehen soll: <code class="code">\"</code>
+      schreibt ein Anführungszeichen in die Datei und <code class="code">\\n</code> die
+      beiden Zeichen, die Scaly als Zeilenvorschub liest. Ein Zeilenende
+      in einer Zeichenkette von DSSSL ist ein Zeilenende der Datei; dafür
+      ist die letzte Zeichenkette der Prozedur da. Text, der aus dem
+      Modell kommt und in eine Zeichenkette von Scaly eingefügt wird, geht
+      vorher durch <code class="function">scaly-<wbr>literal</code>
+      (<a class="xref" href="dev-generator.html#dev-generator-escape">Abschnitt 6.11.12</a>). Und die Datei als Ganzes
+      liest ein SGML-Parser, bevor DSSSL sie zu sehen bekommt
+      (<a class="xref" href="dev-generator.html#dev-generator-markup">Abschnitt 6.11.1</a>).</p>
+</section>
+<section id="dev-generator-model" class="section">
+<h2 class="title"><span class="label">6.5. </span>Das Programm, und das Modell als Datensätze</h2>
+<p class="para"><span id="dev-generator-model-indexterm-1" class="indexterm"></span><code class="function">scaly-<wbr>program<span class="nb">-f</span>ile</code> schreibt das Programm,
+      achtundzwanzig Zeilen. Es nennt die Pakete, mit denen es gebaut
+      wird, deklariert seine beiden Module und hat eine einzige
+      Prozedur:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> main(argc: int, argv: pointer[pointer[const_char]]) <span class="k">returns</span> int <span class="k">mutable</span> pg_pool, sqlite_thread, tds_pool
+{
+    <span class="k">var</span> text Array[u8]()
+    model_write(&#38;text)
+    schema_write(&#38;text)
+    serve_model(text.as_slice())
+}</code></pre>
+<p class="para"><span id="dev-generator-model-indexterm-2" class="indexterm"></span><span id="dev-generator-model-indexterm-3" class="indexterm"></span><code class="function">scaly-<wbr>model<span class="nb">-f</span>ile</code> schreibt
+      <code class="filename made">server/<wbr>fire/<wbr>Model<wbr>.scaly</code>: einen Kopf
+      aus Kommentaren, der sagt, was die Arten von Datensätzen enthalten,
+      die Prozedur <code class="function">record</code>, die einen Text an ein
+      Array von Bytes anhängt, und <code class="function">model_<wbr>write</code>, das
+      nur aus Aufrufen dieser Prozedur besteht, einem je Zeile. Ein Datensatz
+      beginnt mit einer Zeile aus <code class="literal">@@</code>, einem Zeichen für
+      seine Art, einem Doppelpunkt und seinem Schlüssel und enthält, was
+      bis zum nächsten Datensatz folgt, ohne den letzten Zeilenvorschub.
+      Das Laufzeitsystem legt einmal, beim Start des Servers, einen Index
+      über den Text an und fragt ihn nach Art und Schlüssel ab.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 10%"><col style="width: 60%"><col style="width: 30%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Art</th>
+<th class="entry" scope="col">Was ein Datensatz enthält</th>
+<th class="entry" scope="col">Geschrieben von</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">=</code></td>
+<td class="entry">was es nur einmal gibt: <code class="literal">types</code>, die
+              aktiven Ressourcentypen; <code class="literal">unversioned</code>,
+              diejenigen davon ohne Historie; <code class="literal">route</code>;
+              <code class="literal">version</code>; <code class="literal">capability</code>,
+              das CapabilityStatement als JSON;
+              <code class="literal">upgrades</code>, die Versionen der
+              Upgrade-Schritte des Modells</td>
+<td class="entry"><code class="function">scaly-<wbr>model<span class="nb">-f</span>ile</code>,
+              <code class="function">scaly-<wbr>capability</code>,
+              <code class="function">scaly-<wbr>upgrades</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">T</code></td>
+<td class="entry">die Member eines Typs, je einer in einer Zeile; der
+              Schlüssel ist der Name des Typs</td>
+<td class="entry"><code class="function">scaly<span class="nb">-t</span>ype</code>,
+              <code class="function">scaly-<wbr>member</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">C</code></td>
+<td class="entry">die Werte einer Codeliste</td>
+<td class="entry"><code class="function">scaly-<wbr>codeset</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">S</code></td>
+<td class="entry">die Suchtabellen eines Ressourcentyps und wie jede
+              gefüllt wird</td>
+<td class="entry"><code class="function">scaly-<wbr>searches</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">R</code></td>
+<td class="entry">seine Referenzparameter: der Name, der Pfad der
+              Referenz, die aktiven Typen, auf die sie verweisen
+              darf</td>
+<td class="entry"><code class="function">scaly-<wbr>references</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">K</code></td>
+<td class="entry">die Spalten, die er neben seinem Inhalt führt</td>
+<td class="entry"><code class="function">scaly-<wbr>columns</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">O</code>, <code class="literal">Y</code></td>
+<td class="entry">wonach er sortiert werden kann, und wonach über eine
+              Referenz auf ihn sortiert werden kann</td>
+<td class="entry"><code class="function">scaly-<wbr>sorts</code>,
+              <code class="function">scaly-<wbr>sort-<wbr>targets</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">N</code></td>
+<td class="entry">seine Suchparameter nach Namen, jeder mit seiner
+              Tabelle</td>
+<td class="entry"><code class="function">scaly-<wbr>search-<wbr>names</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Q</code></td>
+<td class="entry">die Member, die eine Ressource des Typs haben
+              muss</td>
+<td class="entry"><code class="function">scaly-<wbr>required</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">P</code></td>
+<td class="entry">seine Suchparameter als Searchset aus Ressourcen vom
+              Typ <code class="literal">SearchParameter</code></td>
+<td class="entry"><code class="function">scaly-<wbr>search-<wbr>parameters</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">U</code></td>
+<td class="entry">was ein Upgrade-Schritt neben seinem SQL tut; der
+              Schlüssel ist die Version des Schritts</td>
+<td class="entry"><code class="function">scaly-<wbr>upgrades</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Das Modell im Quellbaum ergibt 805 Datensätze von Typen (153
+      Ressourcentypen, nämlich die 146 aktiven und sieben, deren
+      <code class="tag">active</code> den Wert
+      <code class="literal">model</code> hat, wie <code class="literal">Bundle</code> und
+      <code class="literal">OperationOutcome</code>; die Datentypen; dazu hat jedes
+      Element, das in einem davon geschachtelt ist, einen eigenen
+      Eintrag), 242 von Codelisten, von jeder anderen Art je einen für
+      jeden Ressourcentyp, zu dem darin etwas zu sagen ist, und keinen der
+      Art <code class="literal">U</code>, weil das Modell keine Upgrade-Schritte
+      hat. Was eine
+      Zeile eines Datensatzes bedeutet, steht dort, wo sie geschrieben
+      wird: Der Kopf von <code class="filename">codegen/<wbr>model.scm</code> nennt die
+      Felder der Zeile eines Members, der Kopf von
+      <code class="filename">codegen/<wbr>search.scm</code> die der Zeile einer
+      Suchtabelle, und der Kommentar vor
+      <code class="function">scaly-<wbr>sorts</code> beschreibt die Zeilen eines
+      Sortierschlüssels. Der Eintrag des Elements <code class="literal">link</code>
+      eines Patienten, wie ihn das Laufzeitsystem liest:</p>
+<pre class="screen">
+@@T:PatientLink
+link
+s id link.id Link.id id - t - - 0
+s other link.other Link.other element Reference o Reference Fire.Model.Reference 1
+s type link.type Link.type code linktype t - - 1</pre>
+<p class="para">Die zweite Zeile ist der Name, den die Meldungen von upstream
+      einer Variablen dieses Typs geben. Jede Zeile danach steht für einen
+      Member: <code class="literal">s</code> für einen einzelnen, sein Name in JSON,
+      die beiden Namen, unter denen ihn die Meldungen des C#-Servers
+      nennen, sein Typ und worauf er verweist, beides in der Form, nach
+      der sich die Validierung richtet, dann das, was die Modellklasse des
+      C#-Servers für ihn deklariert, und ob er da sein muss. Die Namen der
+      C#-Seite stehen im Datensatz, weil der Scaly-Server eine Ressource
+      mit den Worten des C#-Servers ablehnt, auf das Byte genau
+      (<a class="xref" href="dev-interactions.html">Kapitel 8</a>).</p>
+<section id="dev-generator-model-why" class="section">
+<h3 class="title"><span class="label">6.5.1. </span>Warum Daten und kein Code, der eine Ressource kennt</h3>
+<p class="para"><span id="dev-generator-model-why-indexterm-1" class="indexterm"></span>Der C#-Generator schreibt für jeden Ressourcentyp eine Klasse,
+        eine Methode, die sie validiert, ein Repository und einen Handler.
+        Dieser Generator schreibt nichts davon. Für den Server schreibt er
+        zwei Prozeduren, die Text anhängen. Alles, was weiß, wie ein
+        FHIR-Server arbeitet, liegt im Laufzeitsystem,
+        <code class="filename">packages<span class="nb">/f</span>hir/</code>, das von Hand geschrieben ist
+        und keinen Ressourcentyp kennt. <code class="filename">README.md</code>
+        sagt es in einem Satz: Der Generator schreibt das Modell als
+        Daten, und das Laufzeitsystem bedient jedes Modell, das man ihm
+        übergibt. Im Code heißt das dreierlei.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Das Laufzeitsystem ist ein Paket, und das erzeugte
+            Programm benutzt es: Das Programm nennt das Paket, hängt die
+            Datensätze an ein Array an und übergibt die Bytes an
+            <code class="function">serve_<wbr>model</code>. Das Laufzeitsystem ruft
+            nichts Erzeugtes auf; das Erzeugte erreicht es als
+            Wert.</p>
+</li>
+<li class="listitem"><p class="para">Das Laufzeitsystem bedient jedes Modell, das man ihm
+            übergibt. Ein Modell mit anderen Ressourcentypen oder mit
+            einem Typ, der inaktiv gemacht oder ohne Historie geführt
+            wird, braucht einen Lauf des Generators und keine Zeile Code:
+            <code class="filename">tools/<wbr>variant-<wbr>test.sh</code> baut mit demselben
+            Stylesheet und demselben Paket einen Server aus einem Modell,
+            in dem zwei Typen keine Historie führen.</p>
+</li>
+<li class="listitem"><p class="para">Wie der Server antwortet, steht an einer Stelle, in Code,
+            der als Code geschrieben und gelesen wird. Vom erzeugten Scaly
+            für den Server bleiben zum Lesen nur Aufrufe einer einzigen
+            Prozedur mit je einer Zeichenkette: für das Modell im
+            Quellbaum 2171 in
+            <code class="filename made">Model<wbr>.scaly</code> und neun in
+            <code class="filename made">Schema<wbr>.scaly</code>.</p>
+</li>
+</ul>
+</div>
+<p class="para">Die einzige Stelle, an der der Generator Scaly für eine
+        Ressource schreibt, ist das Paket des Clients: eine Funktion von
+        einer Zeile für jeden Suchparameter
+        (<a class="xref" href="dev-generator.html#dev-generator-client">Abschnitt 6.9</a>). Die Skripte des
+        Web-Verzeichnisses, eines für jeden aktiven Ressourcentyp, sind
+        JavaScript für einen Browser, und ihr Text ist der von upstream
+        (<a class="xref" href="dev-generator.html#dev-generator-webroot">Abschnitt 6.8</a>).</p>
+</section>
+</section>
+<section id="dev-generator-search" class="section">
+<h2 class="title"><span class="label">6.6. </span>Die Zeilen der Suchtabellen</h2>
+<p class="para"><span id="dev-generator-search-indexterm-1" class="indexterm"></span>Ein Suchparameter, der keine Spalte in der Tabelle der Ressource
+      selbst ist, hat eine eigene Tabelle, und bei jedem Schreibvorgang
+      füllt das Laufzeitsystem sie aus der Ressource. Wie es die Ressource
+      für eine Tabelle liest, ist die <dfn class="firstterm">Gestalt</dfn> der
+      Tabelle: <code class="filename">codegen/<wbr>search.scm</code> schreibt für jede
+      Tabelle eines Ressourcentyps eine Zeile mit der Art der Tabelle,
+      ihrem Namen, der Gestalt und deren Argumenten, und das
+      Laufzeitsystem hat für jede Gestalt eine Routine
+      (<a class="xref" href="dev-search.html">Kapitel 10</a>). Der Kopf der Datei zählt die
+      Gestalten auf. Einige Zeilen aus dem Datensatz des Patienten:</p>
+<pre class="screen">
+i search_gender inline gender t
+s search_family each name family
+s search_given eachlist name given
+t search_deceased variant deceasedBoolean:b deceasedDateTime:t
+d search_birthdate date birthDate
+r search_link refin link other</pre>
+<p class="para">Die erste Zeile gehört zu einem Parameter, der eine Spalte ist
+      und keine Tabelle hat: Seine Art ist <code class="literal">i</code>, der Name
+      ist der, den seine Tabelle hätte, und hinter dem Wort
+      <code class="literal">inline</code> stehen die Spalte und deren Art, hier ein
+      Text. Der Familienname ist der Member <code class="literal">family</code>
+      jedes Elements des Arrays <code class="literal">name</code>; die Vornamen sind
+      alle Zeichenketten des Arrays <code class="literal">given</code> in jedem
+      dieser Elemente; der Parameter <code class="literal">deceased</code> ist
+      derjenige von zwei Membern, der da ist. Über die Gestalt wird hier
+      nicht neu entschieden. Für jede Art von Tabelle gibt es eine
+      Prozedur (<code class="function">scaly-<wbr>string-<wbr>shape</code>,
+      <code class="function">scaly-<wbr>token-<wbr>shape</code>,
+      <code class="function">scaly-<wbr>date-<wbr>shape</code>,
+      <code class="function">scaly-<wbr>reference-<wbr>shape</code> und die übrigen), und sie
+      fragt die Prädikate aus
+      <code class="filename">upstream/<wbr>codegen/<wbr>models.scm</code>, nach denen der
+      C#-Generator den Code wählt, der dieselbe Tabelle füllt
+      (<a class="xref" href="dev-generator.html#dev-generator-shared">Abschnitt 6.11.10</a>).</p>
+<p class="para"><code class="function">scaly-<wbr>sort-<wbr>reverse</code> schreibt
+      Sortierschlüssel der Form
+      <code class="literal">_has:Type:<wbr>reference:key</code>; für das Modell im
+      Quellbaum schreibt es keine.</p>
+</section>
+<section id="dev-generator-schema" class="section">
+<h2 class="title"><span class="label">6.7. </span>Die SQL-Skripte und <code class="filename">tools/<wbr>schema.sh</code></h2>
+<p class="para"><span id="dev-generator-schema-indexterm-1" class="indexterm"></span><span id="dev-generator-schema-indexterm-2" class="indexterm"></span>Das Schema der Datenbank zu entwerfen ist nicht Sache der
+      Scaly-Seite: Die Tabellen müssen die sein, die der C#-Server anlegt
+      (<a class="xref" href="dev-storage.html">Kapitel 9</a>). Die Regel für <code class="tag">resources</code>
+      ohne Modus ruft deshalb
+      <code class="function">scaly-<wbr>script-<wbr>files</code> auf. Diese Prozedur schreibt
+      für PostgreSQL, SQLite und SQL Server jeweils das, was die eigenen
+      Prozeduren von upstream liefern: das Ergebnis von
+      <code class="function">schema<span class="nb">-s</span>ql</code> als
+      <code class="filename made">postgresql<wbr>.schema.sql</code>, die von
+      <code class="function">create-<wbr>indexes<span class="nb">-s</span>ql</code> und
+      <code class="function">drop<span class="nb">-i</span>ndexes<span class="nb">-s</span>ql</code> als
+      <code class="filename made">postgresql<wbr>.indexes<wbr>.create.sql</code>
+      und <code class="filename made">postgresql<wbr>.indexes<wbr>.drop.sql</code>,
+      und dasselbe mit <code class="literal">sqlite</code> und
+      <code class="literal">sqlserver</code> im Namen. Hat ein Modell
+      Upgrade-Schritte, so schreibt sie mit
+      <code class="function">upgrade-<wbr>step<span class="nb">-s</span>ql</code> auch das SQL jedes Schritts,
+      und zwar in eine Datei, die nach der Datenbank und der Version des
+      Schritts benannt ist.</p>
+<p class="para">Die Skripte werden geschrieben, wie sie sind, und der Server
+      bekommt sie ebenso übergeben wie das Modell:
+      <code class="filename">tools/<wbr>schema.sh</code> macht aus ihnen Datensätze im
+      Text des Modells. Das Skript nimmt den Namen des Programms als
+      Argument, geht
+      <code class="filename made">server/<wbr>fire/<wbr>sql<span class="nb">/*</span>.sql</code> in der
+      Reihenfolge der Namen durch, übergeht eine leere Datei (einen
+      Upgrade-Schritt ohne SQL) und schreibt für jede andere einen Aufruf
+      von <code class="function">record</code>: die Art <code class="literal">=</code>, als
+      Schlüssel den Dateinamen ohne Endung, dann die Zeilen des Skripts.
+      In jeder Zeile steht vor jedem umgekehrten Schrägstrich, jedem
+      Anführungszeichen und jedem Backtick ein umgekehrter Schrägstrich,
+      und verbunden sind die Zeilen durch die zwei Zeichen, die Scaly als
+      Zeilenvorschub liest. Die Prozedur um die Aufrufe herum heißt
+      <code class="function">schema_<wbr>write</code>. Hinter dem Kopf aus
+      Kommentaren beginnt die Datei so:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> schema_write(<span class="k">mutable</span> out: ref[Array[u8]])
+{
+    record(out, <span class="s">"@@=:postgresql.indexes.create\nCREATE INDEX IF NOT EXISTS ix_Account_last_updated ON \"Account\" (last_updated);\n...</span></code></pre>
+<p class="para">Das Skript endet mit einem Fehler, wenn dabei kein Datensatz
+      <code class="literal">postgresql<wbr>.schema</code> entstanden ist. Es arbeitet im
+      Wurzelverzeichnis des Repositorys oder in dem Verzeichnis, das
+      <code class="envar">FIRE_OUT</code> nennt: Das nutzen die Tests, die in ein
+      temporäres Verzeichnis erzeugen
+      (<a class="xref" href="dev-generator.html#dev-generator-where">Abschnitt 6.11.8</a>).</p>
+</section>
+<section id="dev-generator-webroot" class="section">
+<h2 class="title"><span class="label">6.8. </span>Das Web-Verzeichnis</h2>
+<p class="para"><span id="dev-generator-webroot-indexterm-1" class="indexterm"></span>Die Skripte und Seiten, die ein Browser bekommt, sind
+      dieselben, gleich, welcher Server sie ausliefert. Deshalb steht keine
+      Zeile davon in <code class="filename">codegen/</code>. Der Modus
+      <code class="literal">webroot</code> des Stylesheets verteilt die Dateien so
+      auf die Verzeichnisse, wie es die Regeln des C#-Generators tun, und
+      ruft für ihren Text die Prozeduren des C#-Generators auf:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 36%"><col style="width: 27%"><col style="width: 36%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Datei in <code class="filename made">server/<wbr>wwwroot/</code></th>
+<th class="entry" scope="col">Prozedur</th>
+<th class="entry" scope="col">Definiert in</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename made">js<span class="nb">/B</span>undle.js</code>,
+              <code class="filename made">js<span class="nb">/O</span>perationOutcome.js</code>,
+              <code class="filename made">js<span class="nb">/C</span>apabilityStatement.js</code></td>
+<td class="entry"><code class="function">bundle<span class="nb">-j</span>s</code>,
+              <code class="function">operationoutcome<span class="nb">-j</span>s</code>,
+              <code class="function">capabilitystatement<span class="nb">-j</span>s</code></td>
+<td class="entry"><code class="filename">upstream/<wbr>codegen/<wbr>bundlejs.scm</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">js<span class="nb">/E</span>lements.js</code> und ein
+              Skript für jeden aktiven Ressourcentyp, etwa
+              <code class="filename made">js<span class="nb">/P</span>atient.js</code></td>
+<td class="entry"><code class="function">js<span class="nb">-e</span>lements<span class="nb">-f</span>ile</code>,
+              <code class="function">js<span class="nb">-r</span>esource<span class="nb">-f</span>ile</code></td>
+<td class="entry"><code class="filename">upstream/<wbr>codegen/<wbr>js.scm</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">resourcelist.html</code>
+              und eine Seite für jeden aktiven Ressourcentyp, etwa
+              <code class="filename made">patient.html</code></td>
+<td class="entry"><code class="function">html<span class="nb">-r</span>esourcelist<span class="nb">-f</span>ile</code>,
+              <code class="function">html<span class="nb">-d</span>ocumentation<span class="nb">-f</span>ile</code></td>
+<td class="entry"><code class="filename">upstream/<wbr>codegen/<wbr>html.scm</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Prozeduren <code class="function">html<span class="nb">-h</span>eader</code> und
+      <code class="function">html<span class="nb">-f</span>ooter</code> aus
+      <code class="filename">upstream/<wbr>codegen/<wbr>boilerplate.scm</code> liefern Kopf
+      und Fuß einer Seite; darum gehört diese Datei zu den Entitäten.
+      Beim Modell im Quellbaum entstehen so 150 Skripte und 147
+      Seiten. Die übrigen vierundsechzig Seiten des Web-Verzeichnisses
+      sind die Dokumentation: Der zweite Lauf von dazzle schreibt sie aus <code class="filename">documentation/<wbr>fire.xml</code> mit
+      <code class="filename">upstream/<wbr>codegen/<wbr>documentation.dsl</code>, einem
+      Stylesheet aus fünf Entitäten, dessen Regeln in
+      <code class="filename">upstream/<wbr>codegen/<wbr>docbook.scm</code>,
+      <code class="filename">upstream/<wbr>codegen/<wbr>index.scm</code> und
+      <code class="filename">upstream/<wbr>codegen/<wbr>toc.scm</code> stehen. Die
+      Stilvorlagen und Bilder werden kopiert
+      (<a class="xref" href="dev-generator.html#dev-generator-run">Abschnitt 6.1</a>). Was die Seiten in einem
+      Browser tun, steht in <a class="xref" href="user-pages.html">Kapitel 5, „Die Seiten, die der Server ausliefert“ im Buch <cite>Benutzerhandbuch</cite></a>.</p>
+</section>
+<section id="dev-generator-client" class="section">
+<h2 class="title"><span class="label">6.9. </span>Die Parameter des Clients</h2>
+<p class="para"><span id="dev-generator-client-indexterm-1" class="indexterm"></span><code class="function">scaly-<wbr>client-<wbr>package</code>, aufgerufen von der
+      Regel für <code class="tag">resources</code> im Modus
+      <code class="literal">clientpackage</code>, erzeugt ein Paket neben dem von
+      Hand geschriebenen Client: vier ineinanderliegende Verzeichnisse und
+      zwei Dateien. <code class="filename made">fireclient<wbr>.scaly</code>
+      nennt die Pakete, die es braucht, und sein einziges Modul;
+      <code class="filename made">fireclient/<wbr>Parameters<wbr>.scaly</code> hat für
+      jeden Suchparameter jedes aktiven Ressourcentyps eine Funktion, die
+      den Parameter in seinem Typ liefert:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">function</span> patient_family() <span class="k">returns</span> StringParam
+    string_param(<span class="s">"family"</span>)
+<span class="k">function</span> patient_general_practitioner() <span class="k">returns</span> ReferenceParam
+    reference_param(<span class="s">"general-practitioner"</span>, <span class="s">"Patient"</span>)</code></pre>
+<p class="para">Der Name der Funktion besteht aus dem Ressourcentyp und dem
+      Parameter. <code class="function">scaly-<wbr>snake</code> macht daraus einen Namen
+      für Scaly: Aus einem Bindestrich wird ein Unterstrich, aus einem
+      Großbuchstaben ein Unterstrich und der Kleinbuchstabe (beim ersten
+      Buchstaben eines Namens nur der Kleinbuchstabe), und ein Unterstrich
+      am Anfang wird weggelassen. Den Typ, den die Funktion liefert,
+      bestimmt <code class="function">search-<wbr>param-<wbr>class</code> aus
+      <code class="filename">upstream/<wbr>codegen/<wbr>fhirclient.scm</code>: Er heißt so,
+      wie der C#-Generator denselben Typ in seinem Client nennt.
+      <code class="filename">packages/<wbr>fhirclient/<wbr>0.1.0/<wbr>fhirclient/<wbr>Search<wbr>.scaly</code>
+      definiert einen Typ dieses Namens und die Funktion, die einen Wert
+      davon erzeugt. Nennt <code class="function">scaly-<wbr>param-<wbr>function</code> für
+      den Typ eines Parameters keine solche Funktion, wie bei
+      Zahlenparametern und beim Typ special, so bekommt der Parameter
+      keine. Wie die Funktionen benutzt werden, sagt
+      <a class="xref" href="dev-client.html">Kapitel 11</a>.</p>
+</section>
+<section id="dev-generator-change" class="section">
+<h2 class="title"><span class="label">6.10. </span>Eine Regel ändern und die Wirkung sehen</h2>
+<p class="para"><span id="dev-generator-change-indexterm-1" class="indexterm"></span>Die Wirkung einer Änderung am Generator ist ein Unterschied
+      zwischen zwei Bäumen erzeugter Dateien, und nichts anderes zeigt sie
+      so gut. Zwei Läufe über dasselbe Modell mit demselben Stylesheet
+      schreiben dieselben Bytes (<a class="xref" href="dev-generator.html#dev-generator-same">Abschnitt 6.11.15</a>);
+      jede Zeile, die <b class="command">diff</b> ausgibt, kommt also von der
+      Änderung. In einem Quellbaum, in dem schon einmal erzeugt wurde,
+      geht man so vor: aufbewahren, was der Generator jetzt schreibt, den
+      Generator ändern, neu erzeugen, vergleichen.</p>
+<pre class="programlisting">
+<code class="language-sh">rsync -a --exclude .git ./ ../fire-before/
+<span class="c"># ... the change to a file of codegen/ ...</span>
+tools/generate.sh
+diff -r ../fire-before/server server
+diff -r ../fire-before/packages/fireclient packages/fireclient</code></pre>
+<p class="para">Als Beispiel kommt ein Datensatz, der den Namen des Modells
+      enthält, in <code class="function">scaly-<wbr>model<span class="nb">-f</span>ile</code> hinzu, vor der
+      Zeile, die die Version schreibt:</p>
+<pre class="programlisting">
+<code class="language-dsssl">    record(out, \<span class="s">"@@=:name\\n"</span> (fhir-name) <span class="s">"\\n\")</span></code></pre>
+<p class="para">Die Zeile steht innerhalb einer Zeichenkette von DSSSL, mit der
+      <code class="function">model_<wbr>write</code> beginnt: Sie beendet diese
+      Zeichenkette hinter dem Zeilenvorschub der ersten Zeile des
+      Datensatzes, fügt ein, was <code class="function">fhir<span class="nb">-n</span>ame</code> liefert,
+      und beginnt die Zeichenkette von neuem. Nach
+      <b class="command">tools/<wbr>generate.sh</b> meldet das erste
+      <b class="command">diff</b>:</p>
+<pre class="screen">
+diff -r ../fire-before/server/fire/Model.scaly server/fire/Model.scaly
+44a45
+&#62;     record(out, "@@=:name\nFire\n")</pre>
+<p class="para">Das zweite meldet nichts. Eine Zeile in einer Datei: Die
+      Änderung hat bewirkt, was gemeint war, und sonst nichts. Ein
+      Datensatz, nach dem niemand fragt, schadet nicht und nützt nicht.
+      Zur anderen Hälfte einer solchen Änderung gehören die Routine des
+      Laufzeitsystems, die ihn liest, und eine Zeile für den neuen
+      Schlüssel oder die neue Art im Kopf von
+      <code class="filename made">Model<wbr>.scaly</code>, den
+      <code class="function">scaly-<wbr>model<span class="nb">-f</span>ile</code> schreibt
+      (<a class="xref" href="dev-generator.html#dev-generator-record">Abschnitt 6.11.13</a>).</p>
+<p class="para">Wenn es nur auf den ersten Lauf von dazzle ankommt, lässt er
+      sich für sich allein in jedem leeren Verzeichnis ausführen, denn
+      dazzle schreibt dorthin, wo es läuft:</p>
+<pre class="programlisting">
+<code class="language-sh">mkdir ../out &#38;&#38; <span class="k">cd</span> ../out
+dazzle -t sgml -d ../fire/codegen/scaly.dsl ../fire/model/fhir.xml
+diff -r -q server ../fire/server</code></pre>
+<p class="para">Der letzte Befehl listet dann auf, was es nur im Quellbaum gibt
+      (die Seiten der Dokumentation, die kopierten Dateien und
+      <code class="filename made">Schema<wbr>.scaly</code>), und jede Datei, die
+      sich unterscheidet. Setzen Sie <code class="envar">SP_ENCODING</code> für einen
+      solchen Lauf auf <code class="literal">utf<span class="nb">-8</span></code>, wie es das Skript tut.
+      Eine Änderung an einer Datei von
+      <code class="filename">upstream/<wbr>codegen/</code>, die das Stylesheet einbindet,
+      ist auch eine Änderung am C#-Generator, und danach ist der Vergleich
+      dessen fällig, was dieser schreibt
+      (<a class="xref" href="dev-upstream.html">Kapitel 5</a>). Nach einer Änderung an dem, was
+      der Server antwortet oder speichert, sind die Suiten aus
+      <a class="xref" href="dev-testing.html">Kapitel 3</a> fällig.</p>
+</section>
+<section id="dev-generator-must" class="section">
+<h2 class="title"><span class="label">6.11. </span>Was gelten muss</h2>
+<section id="dev-generator-markup" class="section">
+<h3 class="title"><span class="label">6.11.1. </span>Eine Datei des Generators wird als SGML gelesen, bevor sie als DSSSL gelesen wird</h3>
+<p class="para"><span id="dev-generator-markup-indexterm-1" class="indexterm"></span>Die Dateien mit der Endung <code class="literal">.scm</code> sind
+        Entitäten eines SGML-Dokuments, und der Parser erkennt Markup darin
+        überall, wo er es findet: im Code, in einer Zeichenkette, in einem
+        Kommentar. Ein Kleiner-als-Zeichen vor einem Buchstaben beginnt ein
+        Tag, ein Et-Zeichen vor einem Buchstaben eine Entitätsreferenz.
+        Keines von beiden darf in einer Datei von
+        <code class="filename">codegen/</code> stehen.</p>
+<p class="para">Was schiefgeht, sagt eine Meldung, aber ein von Hand
+        gestartetes dazzle schreibt die Dateien trotzdem. Bei einem
+        Kommentar, der einen Member zwischen einem Kleiner-als- und einem
+        Größer-als-Zeichen nannte, meldete der Lauf
+        <code class="literal">element "MEMBER" undefined</code> (Element nicht
+        definiert). Bei <code class="code">&#60;name&#62;.scaly</code> in einer
+        Zeichenkette im Kopf des Programms meldete er dasselbe von
+        <code class="literal">NAME</code> und schrieb die Zeile ohne das Tag in
+        <code class="filename made">server/<wbr>fire<wbr>.scaly</code>:
+        <code class="literal">scaly build server/<wbr>.scaly</code>. Als
+        <code class="code">model_<wbr>write(&#38;text)</code> in einem Stück dastand, meldete
+        er, dass keine Entität <code class="literal">text</code> definiert ist, und das
+        Programm rief <code class="code">model_<wbr>write()</code> ohne Argument auf. Und ein
+        Et-Zeichen vor einem Namen, der eine Entität des Stylesheets
+        <em class="emphasis">ist</em> – <code class="literal">model</code>,
+        <code class="literal">search</code> oder eine andere der sechzehn –, ist
+        eine Referenz auf diese Datei: Bei
+        <code class="code">model_<wbr>write(&#38;model)</code> lautete die Meldung
+        <code class="literal">entity "model" is already open</code> (die Entität ist
+        schon geöffnet), weil die Zeile in ebendieser Datei steht.</p>
+<p class="para">Abhilfe schafft es, die Zeichenkette vor dem Buchstaben zu
+        beenden und neu zu beginnen. <code class="filename">codegen/<wbr>model.scm</code>
+        schreibt die beiden Zeilen des Programms so:</p>
+<pre class="programlisting">
+<code class="language-dsssl">    model_write(&#38;<span class="s">" "</span>text)
+    schema_write(&#38;<span class="s">" "</span>text)</code></pre>
+<p class="para">Die Dateien von upstream tun dasselbe bei den Tags einer
+        Seite, <code class="code">"&#60;""<span class="nb">/t</span>itle&#62;"</code>, auch wenn auf das Zeichen ein
+        Schrägstrich oder ein Ausrufezeichen folgt, oder sie stehen als
+        Ganzes in einem markierten Abschnitt, der seinen Inhalt als
+        Zeichendaten ausweist. In den Dateien von
+        <code class="filename">codegen/</code> kommen beide Zeichen so selten vor,
+        dass es ohne einen solchen Abschnitt geht. Ein
+        Kleiner-als-Zeichen vor einem anderen Zeichen ist kein Markup:
+        <code class="code">(&#60;= (length parts) 1)</code> in
+        <code class="filename">codegen/<wbr>search.scm</code> wird gelesen, wie es
+        dasteht.</p>
+<p class="para">Kein Test sichert das für sich.
+        <code class="filename">tools/<wbr>generate.sh</code> bricht bei der Meldung ab
+        (<a class="xref" href="dev-generator.html#dev-generator-status">Abschnitt 6.11.2</a>).</p>
+</section>
+<section id="dev-generator-status" class="section">
+<h3 class="title"><span class="label">6.11.2. </span>Ein Lauf wird nach seinen Meldungen und nach dem Status von dazzle beurteilt</h3>
+<p class="para"><span id="dev-generator-status-indexterm-1" class="indexterm"></span>Wer den Generator ausführt, wertet jede Meldung der Art
+        <code class="literal">:E:</code> als Fehlschlag und ebenso jeden Status
+        außer 0. <code class="filename">tools/<wbr>generate.sh</code> tut das, und auch
+        die beiden Skripte, die dazzle für ein geändertes Modell selbst
+        starten, <code class="filename">tools/<wbr>variant-<wbr>test.sh</code> und
+        <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code>. Geprüft wird beides,
+        weil keines für sich genügt: Das veröffentlichte dazzle endet nach
+        einem Fehler mit Status 1, ältere endeten mit 0, und ein dazzle,
+        das abstürzt, gibt keine Meldung dieser Art aus.</p>
+<p class="para">Das ist wichtiger als bei einem Compiler, weil ein Fehler den
+        Lauf nicht abbricht. Von vierzehn Fehlern, die für dieses Kapitel
+        ausprobiert wurden, hinterließen acht alle Dateien des ersten
+        Laufs, und bei dreien davon war eine Datei falsch: ein Tag, das
+        aus einer Zeichenkette verschwunden war, ein fehlendes Argument.
+        Ein Build aus solchen Dateien kann durchaus gelingen. Deshalb
+        endet das Skript mit Status 1, und ebenso die Tests, die es
+        aufrufen; <code class="filename">tools/<wbr>measure.sh</code> führt es vor dem
+        Bauen aus und macht nicht weiter, wenn es scheitert.</p>
+<p class="para">Eine Warnung, <code class="literal">:W:</code>, bricht das Skript nicht
+        ab. In drei weiteren Fällen bricht es ab: wenn ein Programm, ein
+        <code class="filename made">Model<wbr>.scaly</code>, eine erste Seite der
+        Dokumentation oder ein Client-Paket fehlt; wenn es keinen Datensatz
+        eines Schemas gibt; und wenn eine Datei zu keinem Teil des Servers
+        gehört (<a class="xref" href="dev-generator.html#dev-generator-failed">Abschnitt 6.11.3</a>).</p>
+</section>
+<section id="dev-generator-failed" class="section">
+<h3 class="title"><span class="label">6.11.3. </span>Was ein gescheiterter Lauf geschrieben hat, wird weggeworfen</h3>
+<p class="para"><span id="dev-generator-failed-indexterm-1" class="indexterm"></span><code class="filename">tools/<wbr>generate.sh</code> lässt dazzle in ein
+        temporäres Verzeichnis schreiben, und das Geschriebene kommt erst
+        dann in den Quellbaum, wenn der Lauf für gut befunden ist. Sonst
+        wird es mit dem Verzeichnis entfernt, und der Quellbaum behält die
+        Dateien des letzten guten Laufs. Wer dazzle von Hand startet, hält
+        es ebenso: Er tut das in einem leeren Verzeichnis und verwendet
+        dessen Inhalt nach einem Fehler nicht.</p>
+<p class="para">Der Grund ist, was dazzle tut, wenn eine Regel scheitert: Es
+        verarbeitet das Element der Regel, als gäbe es keine Regel, und
+        geht zu den Kindern weiter. Bei der Regel für die Wurzel ist das
+        der schlimmste Fall. Mit einem falsch geschriebenen Namen in
+        <code class="function">scaly-<wbr>model<span class="nb">-f</span>ile</code> legte ein Lauf von Hand
+        überhaupt kein <code class="filename made">server/</code> an. Er
+        verarbeitete <code class="tag">resources</code> nach der Regel ohne Modus,
+        außerhalb aller Verzeichnisse, die die Regel für die Wurzel
+        angelegt hätte, und schrieb die neun SQL-Skripte in ein Verzeichnis
+        <code class="filename made">sql/</code> dort, wo er lief. Und er
+        schrieb jede Beschreibung des Modells, 147 000 Zeichen
+        fortlaufenden Text, in die Standardausgabe. Im Wurzelverzeichnis
+        des Repositorys gestartet, hätte er dort jenes Verzeichnis
+        hinterlassen, das <code class="filename">.gitignore</code> nicht nennt.
+        Startet das Skript den Lauf, ergibt derselbe Fehler zwei
+        Zeilen:</p>
+<pre class="screen">
+dazzle:codegen/model.scm:160:26:E: reference to undefined variable "mapp"
+generate: codegen/scaly.dsl has errors</pre>
+<p class="para">Eine Datei kann auch ohne einen Fehler an der falschen Stelle
+        landen. Das Skript kennt deshalb die Namen dessen, was es erzeugt,
+        und bei allem anderen bricht es ab: Als neben dem Programm eine zweite
+        Datei geschrieben wurde, meldete es
+        <code class="literal">server/<wbr>notes.txt was made, which no part of the server
+        is</code> (wurde erzeugt und ist kein Teil des Servers). Und
+        weil jeder der vier Teile als Ganzes ausgetauscht wird, bleibt
+        eine Datei, die der Generator nicht mehr schreibt, nicht im
+        Quellbaum zurück (<a class="xref" href="dev-building.html#dev-building-stale">Abschnitt 2.7.5</a>). Das
+        sichert kein Test.</p>
+</section>
+<section id="dev-generator-catalogue" class="section">
+<h3 class="title"><span class="label">6.11.4. </span>Neben einem Stylesheet liegt kein Katalog</h3>
+<p class="para"><span id="dev-generator-catalogue-indexterm-1" class="indexterm"></span><span id="dev-generator-catalogue-indexterm-2" class="indexterm"></span>Der Katalog, der den Parser XML lesen lässt, liegt neben dem
+        Dokument, für das er gilt: <code class="filename">model/<wbr>catalog</code> neben
+        dem Modell und <code class="filename">documentation/<wbr>catalog</code> neben der
+        Dokumentation. Die Stylesheets liegen in Verzeichnissen, die keinen
+        haben, <code class="filename">codegen/</code> und
+        <code class="filename">upstream/<wbr>codegen/</code>. Ein Stylesheet ist ein
+        SGML-Dokument, das kein XML ist: Tags sind darin weggelassen, und
+        der Dokumenttyp der Stylesheets ist nicht so geschrieben, wie XML
+        es verlangt. Als eine Kopie von
+        <code class="filename">model/<wbr>catalog</code> und
+        <code class="filename">model/<wbr>xml.dcl</code> in
+        <code class="filename">codegen/</code> lag, las der Lauf auch das Stylesheet
+        als XML. Er meldete zum Dokumenttyp der Stylesheets
+        <code class="literal">unknown declaration type "element"</code> (unbekannte
+        Art von Deklaration) und
+        <code class="literal">specification document does not have the DSSSL
+        architecture as a base architecture</code> (dem Stylesheet
+        fehlt die DSSSL-Architektur als Basis) und schrieb keine
+        Datei. Ein kleines Stylesheet, zur Probe neben sein Dokument und
+        dessen Katalog geschrieben, scheiterte ebenso. Das sichert kein
+        Test, aber die Meldung.</p>
+</section>
+<section id="dev-generator-encoding" class="section">
+<h3 class="title"><span class="label">6.11.5. </span>In diesem Generator liest und schreibt dazzle UTF-8</h3>
+<p class="para"><span id="dev-generator-encoding-indexterm-1" class="indexterm"></span>Bei jedem Lauf von dazzle über diese Stylesheets ist
+        <code class="envar">SP_ENCODING</code> auf <code class="literal">utf<span class="nb">-8</span></code> gesetzt.
+        <code class="filename">tools/<wbr>generate.sh</code> exportiert die Variable für
+        seine beiden Läufe, und
+        <code class="filename">tools/<wbr>variant-<wbr>test.sh</code> und
+        <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code>, die dazzle selbst
+        starten, exportieren sie ebenfalls. Ohne diese Angabe liest dazzle
+        eine Datei als Folge einzelner Bytes. Bei den Dateien von
+        <code class="filename">codegen/</code> und beim Modell würde das nichts
+        ausmachen, denn sie sind ASCII; die meisten Dateien von upstream
+        sind es aber nicht, und die Dokumentation ebenso wenig. Ein Lauf
+        des ersten Stylesheets ohne die Variable ergab rund neunzig Fehler
+        (<code class="literal">non SGML character number 128</code> und
+        dergleichen, den ersten davon in einem Kommentar von
+        <code class="filename">upstream/<wbr>codegen/<wbr>general.scm</code>), und das Skript
+        bricht bei ihnen ab. Die Dateien, die dieser Lauf schrieb, hatten
+        trotzdem dieselben Bytes, denn einzeln gelesene Bytes werden auch
+        einzeln geschrieben. Bei einer Prozedur, die Zeichen zählt oder
+        vergleicht, ginge das nicht gut.</p>
+</section>
+<section id="dev-generator-names" class="section">
+<h3 class="title"><span class="label">6.11.6. </span>Die sechzehn Dateien bilden einen einzigen Namensraum, und die Namen des Generators beginnen mit <code class="literal">scaly-</code></h3>
+<p class="para"><span id="dev-generator-names-indexterm-1" class="indexterm"></span>Jede Prozedur und jeder Wert, die in einer Datei von
+        <code class="filename">codegen/</code> definiert sind, haben einen Namen,
+        der mit <code class="literal">scaly-</code> beginnt. Die Entitäten des
+        Stylesheets sind ein einziger Text; ein Name, der in den dreizehn
+        Dateien von upstream definiert ist, ist also vergeben. Das sind
+        mehr als dreihundert, darunter so einfache Wörter wie
+        <code class="function">name</code>, <code class="function">ref</code>,
+        <code class="function">link</code>, <code class="function">file</code>,
+        <code class="function">for</code>, <code class="function">sql</code> und
+        <code class="function">filter</code>. Einen Namen ein zweites Mal zu
+        definieren ist ein Fehler,
+        <code class="literal">identifier "name<span class="nb">-o</span>f" already defined in same
+        part</code> (der Bezeichner ist in demselben Teil schon
+        definiert), und die erste Definition bleibt in Kraft; die neue
+        Prozedur wird also nie aufgerufen. Das Präfix schließt das für
+        einen neuen Namen aus und zeigt beim Lesen auf den ersten Blick,
+        zu wem eine Prozedur gehört.</p>
+<p class="para">Dieselben Wörter sind auch als Namen von Variablen im Weg. Eine
+        Variable verdeckt eine Prozedur ihres Namens, so weit sie reicht:
+        <code class="function">scaly-<wbr>client-<wbr>package</code> bindet
+        <code class="code">name</code> an den Namen des Pakets, und ein Aufruf
+        <code class="code">(name)</code> innerhalb dieses <code class="code">let</code> ergibt
+        den Fehler
+        <code class="literal">call of non<span class="nb">-f</span>unction object ""fireclient""</code>
+        (Aufruf eines Objekts, das keine Funktion ist), nach dem das Paket
+        des Clients nicht geschrieben wird. Betroffen ist nur der Text
+        zwischen den runden Klammern des <code class="code">let</code>, nicht das, was
+        eine von dort aufgerufene Prozedur tut. Wird dort eine
+        Hilfsprozedur dieses Namens gebraucht, so bekommt die Variable
+        einen anderen, wie der Parameter <code class="code">ref<span class="nb">-a</span>ttr</code> von
+        <code class="function">scaly-<wbr>target</code>. Keine der beiden Hälften
+        ist durch einen Test gesichert, wohl aber durch die
+        Meldung.</p>
+</section>
+<section id="dev-generator-directories" class="section">
+<h3 class="title"><span class="label">6.11.7. </span>Ein Verzeichnis wird durch das Flow-Objekt angelegt, nie durch einen Schrägstrich in einem Dateinamen</h3>
+<p class="para"><span id="dev-generator-directories-indexterm-1" class="indexterm"></span>Der Name, den <code class="function">file</code> bekommt, ist allein
+        der Name einer Datei. Jedes Verzeichnis darüber ist ein
+        Flow-Objekt <code class="literal">directory</code> um sie herum, eines für
+        jeden Schritt des Pfads:
+        <code class="function">scaly-<wbr>client-<wbr>package</code> schachtelt vier davon
+        für
+        <code class="filename made">packages/<wbr>fireclient/<wbr>0.1.0/<wbr>fireclient/</code>.
+        Ein <code class="literal">entity</code> legt kein Verzeichnis an, und ein
+        <code class="literal">directory</code> legt eines an, nicht einen Pfad aus
+        zweien. Eine Datei <code class="code">(file "notes/<wbr>readme.txt" ...)</code> in
+        der Regel für die Wurzel ergab
+        <code class="literal">cannot open output file "server/<wbr>notes/<wbr>readme.txt"</code>
+        (die Ausgabedatei lässt sich nicht öffnen), und ihr Text ging in
+        die Standardausgabe. Ein <code class="literal">directory</code> mit einem
+        Pfad aus zwei Schritten, in einem kleinen, zur Probe geschriebenen
+        Stylesheet, ergab dieselbe Meldung für die Datei darin.</p>
+<p class="para">Zwei Flow-Objekte für dasselbe Verzeichnis sind in Ordnung:
+        Die Skripte des Web-Verzeichnisses werden von der Regel für
+        <code class="tag">resources</code> und, jeweils eines, von der Regel für jedes
+        <code class="tag">resource</code> nach <code class="filename made">js/</code>
+        geschrieben. Zwei Dateien desselben Namens in einem Verzeichnis
+        sind nicht in Ordnung, und nichts weist darauf hin: Beim selben
+        Versuch ersetzte die zweite die erste. Die erste Hälfte dieser
+        Regel ist durch die Meldung gesichert, bei der
+        <code class="filename">tools/<wbr>generate.sh</code> abbricht; die zweite ist
+        durch nichts gesichert.</p>
+</section>
+<section id="dev-generator-where" class="section">
+<h3 class="title"><span class="label">6.11.8. </span>Der Baum wird dort geschrieben, wo dazzle läuft</h3>
+<p class="para"><span id="dev-generator-where-indexterm-1" class="indexterm"></span>Die Pfade, die der Generator schreibt, sind relativ, und zwar
+        zu dem Verzeichnis, in dem dazzle gestartet wird, nicht zum
+        Stylesheet und nicht zum Modell.
+        <code class="filename">tools/<wbr>generate.sh</code> startet dazzle deshalb in
+        dem temporären Verzeichnis und nennt das Stylesheet und das Modell
+        mit ihren vollen Pfaden. Auf dieselbe Weise lässt sich ein Baum
+        überall erzeugen: Man startet dazzle dort und nennt das Stylesheet
+        und ein Modell mit ihren Pfaden. So erzeugen
+        <code class="filename">tools/<wbr>variant-<wbr>test.sh</code> und
+        <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code> aus einem geänderten
+        Modell in ein eigenes Verzeichnis und rufen
+        <code class="filename">tools/<wbr>schema.sh</code> auf, wobei
+        <code class="envar">FIRE_OUT</code> dieses Verzeichnis nennt. Wird dazzle an
+        einer anderen Stelle aufgerufen als beabsichtigt, so schreibt es dort
+        ein zweites <code class="filename made">server/</code> und lässt das
+        erste, wie es war. Kein Test fragt danach; das Skript und die
+        beiden Tests verlassen sich darauf.</p>
+</section>
+<section id="dev-generator-node" class="section">
+<h3 class="title"><span class="label">6.11.9. </span>Eine Hilfsprozedur von upstream wird an dem Knoten aufgerufen, den sie befragt</h3>
+<p class="para"><span id="dev-generator-node-indexterm-1" class="indexterm"></span>Viele Prozeduren von upstream nehmen keinen Knoten entgegen.
+        Sie fragen <code class="function">current<span class="nb">-n</span>ode</code> und erwarten dort das
+        Element, an dem die Regeln des C#-Generators sie aufrufen. In den
+        Köpfen von
+        <code class="filename">upstream/<wbr>codegen/<wbr>migration.scm</code>,
+        <code class="filename">upstream/<wbr>codegen/<wbr>dbupgrade.scm</code>,
+        <code class="filename">upstream/<wbr>codegen/<wbr>boilerplate.scm</code> und
+        <code class="filename">upstream/<wbr>codegen/<wbr>fhirclient.scm</code> steht
+        „Called from <code class="code">(element resources ...)</code> context“ (wird
+        aus diesem Kontext aufgerufen).
+        <code class="function">for<span class="nb">-a</span>ctive-<wbr>resources</code> und
+        <code class="function">active-<wbr>resources-<wbr>with-<wbr>searches</code> gehen die
+        Kinder des aktuellen Knotens durch, und
+        <code class="function">upgrade<span class="nb">-l</span>ist</code> sucht die Upgrade-Schritte unter
+        den Kindern von dessen Elternknoten. Darum liefern
+        <code class="function">schema<span class="nb">-s</span>ql</code> und die verwandten Prozeduren,
+        <code class="function">html<span class="nb">-r</span>esourcelist<span class="nb">-f</span>ile</code> und
+        <code class="function">js<span class="nb">-e</span>lements<span class="nb">-f</span>ile</code> nur am Element
+        <code class="tag">resources</code> das Richtige.
+        <code class="function">js<span class="nb">-r</span>esource<span class="nb">-f</span>ile</code> und
+        <code class="function">html<span class="nb">-d</span>ocumentation<span class="nb">-f</span>ile</code> nehmen den Namen des
+        aktuellen Knotens und liefern nur an einem <code class="tag">resource</code> das
+        Richtige.</p>
+<p class="para">Deshalb hat das Stylesheet unterhalb der Wurzel überhaupt
+        Regeln: Die Regel für <code class="tag">resources</code> gibt es, damit dieses
+        Element für <code class="function">scaly-<wbr>script-<wbr>files</code> der aktuelle
+        Knoten ist, und ihr Kommentar sagt das. An einer anderen Stelle
+        aufgerufen, findet eine solche Hilfsprozedur keine Ressource und
+        liefert ohne eine Meldung einen leeren Text:
+        <code class="function">schema<span class="nb">-s</span>ql</code>, in der Regel für die Wurzel
+        aufgerufen, schrieb eine leere Datei, und der Lauf endete mit
+        Status 0. Die eigenen Prozeduren des Generators, die Text liefern,
+        nehmen den Knoten, an dem sie arbeiten, als Argument
+        (<code class="function">scaly<span class="nb">-t</span>ype</code>,
+        <code class="function">scaly-<wbr>searches</code>). Die drei, die eine Regel
+        aufruft, damit sie Dateien schreiben, verlassen sich darauf, wo sie
+        aufgerufen werden: <code class="function">scaly-<wbr>model<span class="nb">-f</span>ile</code> nimmt den
+        aktuellen Knoten als Wurzel und gehört in die Regel für
+        <code class="tag">fhir</code>; <code class="function">scaly-<wbr>script-<wbr>files</code> und
+        <code class="function">scaly-<wbr>client-<wbr>package</code> rufen Hilfsprozeduren von
+        upstream auf und gehören in Regeln für <code class="tag">resources</code>. Kein
+        Test nennt diese Regel.</p>
+</section>
+<section id="dev-generator-shared" class="section">
+<h3 class="title"><span class="label">6.11.10. </span>Was beide Server gleich sagen müssen, schreibt die Prozedur von upstream</h3>
+<p class="para"><span id="dev-generator-shared-indexterm-1" class="indexterm"></span>Wo die beiden Server auf das Byte genau übereinstimmen müssen, sagt
+        der Generator die Sache nicht ein zweites Mal. Er ruft die Prozedur
+        auf, die auch der C#-Generator aufruft, aus der Datei, die auch der
+        C#-Generator liest. Das gilt für das SQL des Schemas, der Indizes
+        und der Upgrade-Schritte; für die Skripte und Seiten des
+        Web-Verzeichnisses; für die Namen von Typen und Membern in einer
+        Ablehnung; dafür, welcher Suchparameter eine Spalte ist, welcher
+        eine Tabelle und wie die Tabelle heißt; und dafür, welche Parameter
+        das CapabilityStatement aufführt
+        (<code class="function">search-<wbr>is-<wbr>served?</code>; der Generator fügt
+        <code class="literal">_id</code> hinzu, wenn das Modell es nicht
+        hat).</p>
+<p class="para">Wo die Prozedur von upstream C# liefert und sich nicht
+        aufrufen lässt, fragt der Generator die Prädikate von upstream und
+        schreibt seine eigene Zeile: Die Gestalt einer Suchtabelle wird mit
+        den Fragen aus <code class="filename">upstream/<wbr>codegen/<wbr>models.scm</code>
+        gewählt (<code class="function">search-<wbr>is-<wbr>address?</code>,
+        <code class="function">token-<wbr>category</code>,
+        <code class="function">search-<wbr>is<span class="nb">-c</span>ast?</code>,
+        <code class="function">cast<span class="nb">-p</span>ath-<wbr>adder</code>), und die Kommentare von
+        <code class="filename">codegen/<wbr>search.scm</code> nennen die Prozedur von
+        upstream, der die jeweilige Wahl folgt. Eine Wahl, die hier nach einer
+        anderen Frage getroffen würde, wäre für die Ressourcen richtig, die
+        jemand ausprobiert hat, und für eine falsch, die niemand ausprobiert
+        hat: Es entstünde eine Zeile in einer Suchtabelle, die der
+        C#-Server nicht schreibt, gefunden von einer Suche, die der
+        C#-Server anders beantwortet.</p>
+<p class="para">Daraus folgt zweierlei. Eine Änderung an einer der dreizehn
+        Dateien ändert beide Server und ist eine Änderung an upstream
+        (<a class="xref" href="dev-upstream.html">Kapitel 5</a>). Und wenn sich ändert, wie
+        upstream wählt, und zwar in einer Prozedur, die dieser Generator
+        nur nachbildet, dann muss die Änderung auch in
+        <code class="filename">codegen/<wbr>search.scm</code> gemacht werden.
+        <b class="command">tools/<wbr>measure.s<span class="nb">h t</span>urns</b> sichert das: Beide Server
+        beantworten dieselben Anfragen und schreiben dieselben Zeilen, und
+        <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code> verlangt von
+        jedem Server Skripte und Seiten seines Web-Verzeichnisses
+        (<a class="xref" href="dev-testing.html">Kapitel 3</a>).</p>
+</section>
+<section id="dev-generator-resource" class="section">
+<h3 class="title"><span class="label">6.11.11. </span>Nichts in <code class="filename">codegen/</code> nennt einen Ressourcentyp</h3>
+<p class="para"><span id="dev-generator-resource-indexterm-1" class="indexterm"></span>Die Dateien von <code class="filename">codegen/</code> entscheiden
+        danach, was das Modell über einen Ressourcentyp sagt, nie nach
+        seinem Namen. Die einzige Ressource, nach deren Namen sie fragen, ist
+        <code class="literal">Resource</code>, der Basistyp, der keinen eigenen
+        Eintrag bekommt, ebenso wenig wie <code class="literal">Element</code> unter
+        den Datentypen. Bei den Datentypen ist es anders:
+        <code class="filename">codegen/<wbr>search.scm</code> erkennt eine Period und ein
+        Coding an ihren IDs und kennt die Teile eines Personennamens und
+        die Parameter <code class="literal">telecom</code> und <code class="literal">name</code>,
+        wie die Prozeduren von
+        <code class="filename">upstream/<wbr>codegen/<wbr>models.scm</code>, denen die Datei
+        folgt (<a class="xref" href="dev-generator.html#dev-generator-shared">Abschnitt 6.11.10</a>). Ein Ressourcentyp
+        ist aktiv, weil sein <code class="tag">active</code> es sagt,
+        behält Versionen, weil sein <code class="tag">history</code> es
+        sagt, und hat die Suchtabellen, die seine Parameter verlangen.
+        Deshalb kann das Laufzeitsystem jedes Modell bedienen, das man ihm
+        übergibt, und deshalb lässt sich ein Modell ändern, ohne den
+        Generator anzutasten.</p>
+<p class="para">Die Dateien von upstream sind nicht so streng: Einige ihrer
+        Prozeduren kennen einen Typ bei seinem Namen (welche Member eine
+        Liste von Patienten zeigt, welche Namen die einer Person sind, dass
+        ein Binary eine eigene Tabelle hat), und durch sie übernimmt die
+        Scaly-Seite, was sie entscheiden. Das zu ändern ist Sache von
+        upstream, für beide Server. Eine neue Stelle dieser Art gehört
+        nicht in <code class="filename">codegen/</code>: Was über einen Typ zu sagen
+        ist, steht im Modell (<a class="xref" href="dev-model.html">Kapitel 4</a>).
+        <code class="filename">tools/<wbr>variant-<wbr>test.sh</code> lässt beide Generatoren
+        über ein geändertes Modell laufen und vergleicht die
+        Server.</p>
+</section>
+<section id="dev-generator-escape" class="section">
+<h3 class="title"><span class="label">6.11.12. </span>Text des Modells wird in einer Zeichenkette von Scaly maskiert, in einem Durchgang</h3>
+<p class="para"><span id="dev-generator-escape-indexterm-1" class="indexterm"></span><span id="dev-generator-escape-indexterm-2" class="indexterm"></span>Ein Wert des Modells, der kein Name ist, kommt durch
+        <code class="function">scaly-<wbr>literal</code> in einen Datensatz. Diese
+        Prozedur stellt vor jeden umgekehrten Schrägstrich, jedes
+        Anführungszeichen und jeden Backtick einen umgekehrten
+        Schrägstrich, und Scaly liest jedes solche Paar wieder als das
+        Zeichen. So werden die Werte einer Codeliste geschrieben. Kein Code
+        des Modells im Quellbaum enthält eines der drei Zeichen; fehlt der
+        Aufruf, so fällt es also nicht auf. Ein Anführungszeichen in einem
+        Code würde dann die Zeichenkette von Scaly mitten im Datensatz
+        beenden. Text, den der Generator selbst als JSON zusammensetzt, das
+        CapabilityStatement und die Bundles der Suchparameter, enthält
+        Anführungszeichen und keinen umgekehrten Schrägstrich und geht
+        durch <code class="function">scaly-<wbr>quotes-<wbr>escaped</code>.
+        <code class="filename">tools/<wbr>schema.sh</code> tut für eine Zeile SQL, was
+        <code class="function">scaly-<wbr>literal</code> tut.</p>
+<p class="para">Hinter beiden Prozeduren steht
+        <code class="function">scaly-<wbr>escaped</code>: Diese Prozedur geht die
+        Zeichenkette einmal durch, behält die Stücke zwischen den Zeichen,
+        die sie maskiert, und fügt am Ende alle auf einmal
+        aneinander. Vor dem naheliegenden Weg, einer Ersetzung, die
+        die Zeichenkette bei jedem Treffer neu aufbaut, warnt ihr
+        Kommentar: Das CapabilityStatement des Modells im Quellbaum hat
+        rund 124 000 Zeichen, darunter 24 000 Anführungszeichen,
+        und eine Kopie des Ganzen bei jedem davon ergibt Gigabytes an
+        Zeichenketten in einem Lauf. Eine neue Prozedur, die mit einem Text
+        dieser Größe arbeitet, wird ebenso geschrieben: erst sammeln, dann
+        einmal aneinanderfügen. Dass ein Code maskiert wird, sichert kein
+        Test, denn kein Code des Modells im Quellbaum braucht es.</p>
+</section>
+<section id="dev-generator-record" class="section">
+<h3 class="title"><span class="label">6.11.13. </span>Ein Datensatz ist ein einziger Aufruf, und keine Zeile eines Werts beginnt mit <code class="literal">@@</code></h3>
+<p class="para"><span id="dev-generator-record-indexterm-1" class="indexterm"></span>Das Laufzeitsystem findet einen Datensatz dort, wo
+        <code class="literal">@@</code> am Anfang des Texts oder unmittelbar hinter
+        einem Zeilenvorschub steht. Das Zeichen dahinter nimmt es als die
+        Art, und was auf den Doppelpunkt folgt, bis zum Ende der Zeile, als
+        den Schlüssel; wer nach einer Art und einem Schlüssel fragt,
+        bekommt den ersten Datensatz, der beides hat. Eine Prozedur, die Datensätze
+        schreibt, hält sich deshalb an Folgendes: Die Art ist ein einziges
+        Zeichen; der Schlüssel enthält keinen Zeilenvorschub; keine Zeile
+        des Werts beginnt mit den beiden Zeichen; eine Art mit einem
+        Schlüssel wird nur einmal geschrieben. Jeder Zeilenvorschub in
+        einem Datensatz wird als die zwei Zeichen geschrieben, die Scaly
+        als einen liest. So ist ein Datensatz eine Zeile der erzeugten
+        Datei, und ein <b class="command">diff</b> zweier Bäume zeigt einen
+        geänderten Datensatz als eine geänderte Zeile.</p>
+<p class="para">Ein Datensatz mit einer neuen Art oder einem neuen Schlüssel
+        braucht seinen Leser im Laufzeitsystem
+        (<a class="xref" href="dev-runtime.html">Kapitel 7</a>) und seine Zeile im Kopf von
+        <code class="filename made">Model<wbr>.scaly</code>. Dieser Kopf ist der
+        Kommentar, den <code class="function">scaly-<wbr>model<span class="nb">-f</span>ile</code> vor die
+        Prozeduren schreibt; aus ihm erfährt, wer die erzeugte Datei liest,
+        was die Arten bedeuten. Ein Wert, der die Regel der beiden Zeichen
+        verletzte, würde ohne eine Meldung in zwei Teile zerschnitten, und
+        wer nach dem Datensatz fragt, bekäme nur den ersten. Kein Test
+        sichert das Format für sich; jede Suite läuft mit einem Server, der
+        den Text gelesen hat.</p>
+</section>
+<section id="dev-generator-shapes" class="section">
+<h3 class="title"><span class="label">6.11.14. </span>Eine Gestalt, die der Generator schreibt, hat ihre Routine im Laufzeitsystem</h3>
+<p class="para"><span id="dev-generator-shapes-indexterm-1" class="indexterm"></span>Die Wörter im dritten Feld der Zeile einer Suchtabelle sind
+        eine geschlossene Liste, die im Kopf von
+        <code class="filename">codegen/<wbr>search.scm</code> steht.
+        <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Search<wbr>.scaly</code> kennt
+        jede Gestalt, die eine Tabelle füllt, bei ihrem Namen: Es
+        vergleicht das Wort mit einem nach dem anderen. Schreibt eine
+        Prozedur von <code class="filename">codegen/<wbr>search.scm</code> ein neues
+        Wort, das dort nicht bekannt ist, so passt es auf keines und füllt
+        keine Tabelle. Soll eine Tabelle auf eine Weise gefüllt werden, die
+        keine Gestalt abdeckt, so braucht sie in einer Änderung beides, die
+        Zeile und die Routine, und dazu ihren Eintrag in jenem Kopf.
+        <b class="command">tools/<wbr>measure.s<span class="nb">h t</span>urns</b> vergleicht die Zeilen,
+        die beide Server schreiben
+        (<a class="xref" href="dev-search.html">Kapitel 10</a>).</p>
+</section>
+<section id="dev-generator-same" class="section">
+<h3 class="title"><span class="label">6.11.15. </span>Dasselbe Modell und dasselbe Stylesheet ergeben dieselben Bytes</h3>
+<p class="para"><span id="dev-generator-same-indexterm-1" class="indexterm"></span>Was der Generator schreibt, hängt von nichts ab als vom Modell
+        und vom Stylesheet: Es enthält kein Datum, keinen Namen eines
+        Rechners, keine Reihenfolge, die ein Lauf wählen könnte. Zwei Läufe
+        für dieses Kapitel in zwei Kopien des Quellbaums unterschieden sich
+        in keinem Byte von <code class="filename made">server/</code> und
+        <code class="filename made">packages/<wbr>fireclient/</code>. Darauf
+        beruht die ganze Arbeitsweise mit einem Generator
+        (<a class="xref" href="dev-generator.html#dev-generator-change">Abschnitt 6.10</a>): Stünde in einem Kopf eine
+        Uhrzeit, so begänne jeder Vergleich mit Zeilen, die zu übergehen
+        sind. Geschrieben wird durchweg in der Reihenfolge des Modells;
+        eine Prozedur, die sortiert oder in etwas ohne Reihenfolge sammelt,
+        würde die Regel brechen. Das sichert kein Test.</p>
+</section>
+<section id="dev-generator-ignored" class="section">
+<h3 class="title"><span class="label">6.11.16. </span>Nichts Erzeugtes kommt in einen Commit, und nichts Erzeugtes wird bearbeitet</h3>
+<p class="para"><span id="dev-generator-ignored-indexterm-1" class="indexterm"></span>Was <code class="filename">tools/<wbr>generate.sh</code> schreibt, steht in
+        <code class="filename">.gitignore</code>: das Programm und jedes Verzeichnis
+        unter <code class="filename made">server/</code> sowie
+        <code class="filename made">packages/<wbr>fireclient/</code>. Jede
+        erzeugte Scaly-Quelldatei sagt in ihrer ersten Zeile, wovon und
+        woraus sie erzeugt wurde und dass man sie nicht bearbeiten soll. Eine
+        Korrektur in einer erzeugten Datei ist mit dem nächsten Lauf weg
+        und war nie im Repository. Sie gehört in das Modell, in eine Datei
+        von <code class="filename">codegen/</code> oder, wenn es um etwas von
+        upstream geht, in <code class="filename">upstream/<wbr>codegen/</code>. Lernt der
+        Generator, ein Verzeichnis außerhalb der beiden Stellen zu
+        schreiben, so bekommt es in derselben Änderung seine Zeile in
+        <code class="filename">.gitignore</code>. Das sichert kein Test.</p>
+</section>
+</section>
+<section id="dev-generator-tests" class="section">
+<h2 class="title"><span class="label">6.12. </span>Was den Generator sichert</h2>
+<p class="para"><span id="dev-generator-tests-indexterm-1" class="indexterm"></span>Der Generator hat keinen eigenen Test. Er ist durch das
+      gesichert, was aus seiner Ausgabe gebaut wird.
+      <code class="filename">tools/<wbr>generate.sh</code> lehnt einen Lauf mit einem
+      Fehler ab und lässt den Quellbaum, wie er war.
+      <code class="filename">tools/<wbr>pages-<wbr>test.sh</code> führt die erzeugten Skripte
+      des Web-Verzeichnisses aus. <code class="filename">tools/<wbr>measure.sh</code>
+      erzeugt, baut und stellt den Scaly-Server neben den C#-Server, den
+      der Generator von upstream aus demselben Modell geschrieben hat:
+      dieselben Antworten, dieselben Zeilen, dieselben Dateien des
+      Web-Verzeichnisses. <code class="filename">tools/<wbr>variant-<wbr>test.sh</code> und
+      <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code> tun das für ein geändertes
+      Modell und für ein Modell mit Upgrade-Schritten; nur dort werden die
+      Datensätze der Art <code class="literal">U</code> und die Skripte eines
+      Schritts überhaupt geschrieben. Was jeder dieser Tests braucht und
+      wie sein Ergebnis zu lesen ist, sagt
+      <a class="xref" href="dev-testing.html">Kapitel 3</a>. Vor ihnen allen steht der Vergleich
+      zweier erzeugter Bäume (<a class="xref" href="dev-generator.html#dev-generator-change">Abschnitt 6.10</a>): Er
+      zeigt in Sekunden, was eine Änderung am Generator bewirkt
+      hat.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-upstream.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 5. Upstream: die C#-Seite</span></a><a rel="next" class="next" href="part-dev-runtime.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Teil III. Das Laufzeitsystem</span></a></nav>
+</footer>
+</body>
+</html>

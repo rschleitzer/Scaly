@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 9. Ressourcen in drei Datenbanken – Das fire-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das fire-Buch">
+<link rel="up" href="part-dev-runtime.html" title="Teil III. Das Laufzeitsystem">
+<link rel="prev" href="dev-interactions.html" title="Kapitel 8. Validierung, Bundles und die übrigen Interaktionen">
+<link rel="next" href="dev-search.html" title="Kapitel 10. Die Suche">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-storage.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das fire-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-runtime.html">Teil III. Das Laufzeitsystem</a></li><li><span aria-current="page">Kapitel 9. Ressourcen in drei Datenbanken</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-interactions.html" title="Kapitel 8. Validierung, Bundles und die übrigen Interaktionen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-runtime.html" title="Teil III. Das Laufzeitsystem"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das fire-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-search.html" title="Kapitel 10. Die Suche"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-storage.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-storage" class="chapter">
+<h1 class="title"><span class="label">Kapitel 9. </span>Ressourcen in drei Datenbanken</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-storage.html#dev-storage-pieces"><span class="label">9.1. </span>Die Teile und der Weg eines Aufrufs</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-packages"><span class="label">9.2. </span>Die Pakete, die eine Datenbank ansprechen</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-dbconn"><span class="label">9.3. </span>Eine Verbindung, drei Dialekte</a><ol>
+<li class="section"><a href="dev-storage.html#dev-storage-rendering"><span class="label">9.3.1. </span>SQL, einmal geschrieben und beim Hinausgehen umgeschrieben</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-connections"><span class="label">9.3.2. </span>Die Verbindung einer Operation</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-values"><span class="label">9.3.3. </span>Wie Werte hinein- und herauskommen</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-queries"><span class="label">9.3.4. </span>Eine Abfrage für eine einzelne Anfrage</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-storage.html#dev-storage-start"><span class="label">9.4. </span>Was ein Start mit der Datenbank tut</a><ol>
+<li class="section"><a href="dev-storage.html#dev-storage-sessions"><span class="label">9.4.1. </span>Was die Sitzung mit jeder Datenbank ist und was nicht</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-storage.html#dev-storage-schema"><span class="label">9.5. </span>Das Schema</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-writes"><span class="label">9.6. </span>Was ein Schreibvorgang schreibt</a><ol>
+<li class="section"><a href="dev-storage.html#dev-storage-rows"><span class="label">9.6.1. </span>Die Zeilen beim Anlegen, Aktualisieren und Löschen</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-transactions"><span class="label">9.6.2. </span>Transaktionen</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-search-rows"><span class="label">9.6.3. </span>Die Suchzeilen eines Schreibvorgangs</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-binary"><span class="label">9.6.4. </span>Die Daten eines Binarys</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-storage.html#dev-storage-differs"><span class="label">9.7. </span>Worin sich die Datenbanken unterscheiden</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-upgrade"><span class="label">9.8. </span>Upgrade-Schritte</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-must"><span class="label">9.9. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-storage.html#dev-storage-same-rows"><span class="label">9.9.1. </span>Was ein Schreibvorgang in den Tabellen hinterlässt, ist, was der C#-Server dort hinterlässt</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-schema-upstream"><span class="label">9.9.2. </span>Das Schema ist der Text von upstream, erzeugt und nie von Hand geschrieben</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-schema-parts"><span class="label">9.9.3. </span>Das Schemaskript wird dort geschnitten, wo die Kopfzeilen von upstream stehen</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-one-sql"><span class="label">9.9.4. </span>SQL geht nur durch DbConn an eine Datenbank, geschrieben, wie PostgreSQL es liest</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-prepared"><span class="label">9.9.5. </span>Eine Anweisung, die immer wieder gesendet wird, wird unter einem Namen vorbereitet, und der Name ist die Anweisung</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-one-transaction"><span class="label">9.9.6. </span>Ein Schreibvorgang ist eine Transaktion, und die Version, die er ersetzt, geht zuerst in die Historie</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-locked"><span class="label">9.9.7. </span>Aktualisieren und Löschen sehen die aktuelle Version bei gesperrter Zeile an</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-batch-writes"><span class="label">9.9.8. </span>Die Suchzeilen eines Schreibvorgangs sind ein einziger Austausch, und in einen Stapel kommen nur Anweisungen, die schreiben</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-foreign-keys"><span class="label">9.9.9. </span>Bei SQLite schaltet jede Verbindung die Fremdschlüssel ein</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-refused-alike"><span class="label">9.9.10. </span>Was PostgreSQL ablehnt, lehnt das Laufzeitsystem für die Datenbanken ab, die es annähmen</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-kind-shared"><span class="label">9.9.11. </span>Welche Datenbank in Gebrauch ist, wird einmal abgelegt, bevor es die Threads gibt, in einer gemeinsamen Zelle</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-version-last"><span class="label">9.9.12. </span>Ein Upgrade-Schritt ist eine Transaktion, die mit der Version endet, und die Schritte laufen in der Reihenfolge des Modells</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-unbuilt-actions"><span class="label">9.9.13. </span>Eine Upgrade-Aktion, die der Server nicht kann, lässt den Schritt scheitern und wird beim Namen genannt</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-storage.html#dev-storage-tests"><span class="label">9.10. </span>Die Skripte, die es sichern</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-storage-indexterm-1" class="indexterm"></span><span id="dev-storage-indexterm-2" class="indexterm"></span>Der Scaly-Server bewahrt seine Ressourcen in PostgreSQL, in SQLite
+    oder in SQL Server auf, und zwar in denselben Tabellen wie der
+    C#-Server und mit demselben Inhalt, den der C#-Server schreibt: Jeder
+    der beiden Server kann mit einer Datenbank weiterarbeiten, die der
+    andere geschrieben hat. Das Laufzeitsystem hat deshalb kein eigenes
+    Schema und keine eigene Art, eine Version zu speichern. Es hat das
+    Schema von upstream, wie der Generator von upstream es schreibt, und
+    die Schritte, aus denen ein Schreibvorgang bei upstream besteht, einmal
+    für die drei Datenbanken geschrieben. Was ein Benutzer von den Tabellen
+    sieht, steht in <a class="xref" href="user-databases.html">Kapitel 6, „Die Datenbank: was sie enthält und wie sie gepflegt wird“ im Buch <cite>Benutzerhandbuch</cite></a>; wie eine Datenbank
+    angegeben und bereitgestellt wird, steht in
+    <a class="xref" href="install-databases.html">Kapitel 5, „Eine Datenbank bereitstellen“ im Buch <cite>Installation</cite></a>. Dieses Kapitel handelt von dem
+    Code in <code class="filename">packages/<wbr>fhir/<wbr>0.1.0<span class="nb">/f</span>hir/</code>, der zwischen
+    einem Handler und einer Datenbank steht.</p>
+<section id="dev-storage-pieces" class="section">
+<h2 class="title"><span class="label">9.1. </span>Die Teile und der Weg eines Aufrufs</h2>
+<p class="para">Ein Handler, der eine Ressource speichern lassen will, ruft eine
+      Prozedur aus
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Repository<wbr>.scaly</code> auf:
+      <code class="function">resource_<wbr>create</code>,
+      <code class="function">resource_<wbr>update</code>,
+      <code class="function">resource_<wbr>delete</code>,
+      <code class="function">resource_<wbr>select</code>,
+      <code class="function">resource_<wbr>history</code>,
+      <code class="function">resource_<wbr>search</code> und einige weitere. Jede davon
+      fragt <code class="function">database_<wbr>in_use</code>, ob es überhaupt eine
+      Datenbank gibt, und reicht den Aufruf an eine Prozedur weiter, deren
+      Name mit <code class="literal">sql_</code> beginnt
+      (<code class="function">sql_create</code>, <code class="function">sql_update</code>
+      …) und die in
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>sql/<wbr>ResourceRepository<wbr>.scaly</code>
+      steht. Diese Prozedur baut den Text ihrer Anweisungen, nimmt sich
+      eine Verbindung (<code class="function">connection</code>) und spricht mit ihr
+      über den einen Typ, über den jede Datenbank angesprochen wird:
+      <code class="classname">DbConn</code> aus
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Db<wbr>.scaly</code>.
+      <code class="classname">DbConn</code> gibt jeden Aufruf an die Verbindung des
+      Pakets weiter, das die Datenbank kennt.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Datei</th>
+<th class="entry" scope="col">Was sie enthält</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Database<wbr>.scaly</code><span id="dev-storage-pieces-indexterm-1" class="indexterm"></span></td>
+<td class="entry">den Provider, mit einer Variante je Datenbank (<code class="classname">DatabaseProvider</code>, <code class="function">make_provider</code>, <code class="function">initialize</code>); welche Datenbank in Gebrauch ist (<code class="function">database_<wbr>in_use</code>); die Skripte des Modells für diese Datenbank (<code class="function">database_<wbr>script_<wbr>named</code>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>postgresql/<wbr>DatabaseProvider<wbr>.scaly</code>, <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>sqlite/<wbr>DatabaseProvider<wbr>.scaly</code>, <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>sqlserver/<wbr>DatabaseProvider<wbr>.scaly</code></td>
+<td class="entry">das Lesen einer Verbindungszeichenfolge und die Arbeit für die jeweilige Datenbank beim Start des Servers</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Db<wbr>.scaly</code><span id="dev-storage-pieces-indexterm-2" class="indexterm"></span></td>
+<td class="entry"><code class="classname">DbConn</code>; das Umschreiben des SQL des Laufzeitsystems für SQLite und für SQL Server; die Verbindung einer Operation (<code class="function">connection</code>, <code class="function">release_<wbr>connection</code>); das Anlegen des Schemas und den Blick auf seine Version (<code class="function">prepare_<wbr>schema</code>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Repository<wbr>.scaly</code><span id="dev-storage-pieces-indexterm-3" class="indexterm"></span></td>
+<td class="entry">was die Handler aufrufen; eine Transaktion über mehrere Operationen (<code class="function">transaction_<wbr>begin</code>, <code class="function">transaction_end</code>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>sql/<wbr>ResourceRepository<wbr>.scaly</code><span id="dev-storage-pieces-indexterm-4" class="indexterm"></span></td>
+<td class="entry">die Operationen selbst: Anlegen, Aktualisieren, Löschen, Lesen, Historie, die beiden Anweisungen der Suche und was die Wartungsrouten brauchen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Upgrade<wbr>.scaly</code><span id="dev-storage-pieces-indexterm-5" class="indexterm"></span></td>
+<td class="entry">die Upgrade-Schritte des Modells, die beim Start auf einer Datenbank ausgeführt werden, die zurückliegt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Tables<wbr>.scaly</code><span id="dev-storage-pieces-indexterm-6" class="indexterm"></span></td>
+<td class="entry">das Modell zur Laufzeit (<code class="function">model_<wbr>install</code>, <code class="function">model_<wbr>value</code>): Die Skripte, die Version und die Upgrade-Schritte sind Datensätze darin</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Der Schnitt ist der von upstream: für jede Datenbank ein Provider,
+      davor eine einzige neutrale Seite. Das Laufzeitsystem kennt aber
+      keinen Ressourcentyp und hat deshalb jede Operation nur einmal. Die
+      Operationen nehmen den Typ als Argument, fragen das Modell, welche Spalten
+      und Suchtabellen der Typ hat (<code class="function">inline_<wbr>columns</code>,
+      <code class="function">model_<wbr>searches</code>), und senden SQL, dessen Wortlaut
+      sich nach dem Dialekt der Verbindung richtet.</p>
+<p class="para">Gefüllt und abgefragt werden die Suchtabellen von
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Search<wbr>.scaly</code> und
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>sql/<wbr>SearchQueryBuilder<wbr>.scaly</code>;
+      sie sind das Thema von <a class="xref" href="dev-search.html">Kapitel 10</a>. Dieses Kapitel
+      sagt nur, wo ein Schreibvorgang seine Suchzeilen übergibt und wie sie
+      gesendet werden.</p>
+</section>
+<section id="dev-storage-packages" class="section">
+<h2 class="title"><span class="label">9.2. </span>Die Pakete, die eine Datenbank ansprechen</h2>
+<p class="para"><span id="dev-storage-packages-indexterm-1" class="indexterm"></span><span id="dev-storage-packages-indexterm-2" class="indexterm"></span><span id="dev-storage-packages-indexterm-3" class="indexterm"></span>Der Kopf von
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir<wbr>.scaly</code> nennt für die
+      Datenbanken drei Pakete der Scaly-Toolchain:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> pg <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> sqlite <span class="n">0</span>.<span class="n">1</span>.<span class="n">0</span>
+<span class="k">package</span> tds <span class="n">0</span>.<span class="n">1</span>.<span class="n">0</span></code></pre>
+<p class="para">Ihre Quellen kommen mit der Toolchain, und was hier folgt, sagen
+      diese Quellen über sich selbst.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">pg</code></dt>
+<dd class="listitem"><p class="para">Ein in Scaly geschriebener Client für PostgreSQL. Er
+            benutzt das Frontend/Backend-Protokoll in der Version 3:
+            Anweisungen werden über das erweiterte Abfrageprotokoll
+            vorbereitet und ausgeführt, für das Passwort dient
+            SCRAM-SHA-256. Seine Verbindung ist
+            <code class="classname">PgConn</code>. Die Verbindungen liegen in einem
+            Pool je Scheduler-Thread (<code class="function">acquire</code>,
+            <code class="function">release</code>): Ein Thread öffnet eine begrenzte
+            Zahl davon, und ein Task, der keine freie findet, wartet, bis
+            eine zurückgegeben wird. Eine Abfrage parkt ihren Task am
+            Socket, und der Thread bedient währenddessen andere Anfragen.
+            Das Paket verschlüsselt die Verbindung nicht
+            (<a class="xref" href="dev-storage.html#dev-storage-sessions">Abschnitt 9.4.1</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">sqlite</code></dt>
+<dd class="listitem"><p class="para">Die Bibliothek von SQLite selbst, unmittelbar angebunden
+            (<code class="literal">extern sqlite3</code> im Kopf des Pakets): Einen
+            eigens geschriebenen Treiber gibt es hier nicht, das Programm
+            wird mit der Bibliothek gelinkt. Die Verbindung ist
+            <code class="classname">SqliteConn</code>. Jeder Thread hat genau eine
+            (<code class="function">thread_<wbr>connection</code>); sie wird geöffnet,
+            wenn der Thread sie zum ersten Mal benutzt. Ein Aufruf der
+            Bibliothek läuft im aufrufenden Thread bis zu seinem
+            Ende.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">tds</code></dt>
+<dd class="listitem"><p class="para">Ein in Scaly geschriebener Client für SQL Server, der den
+            Tabular Data Stream benutzt: eine Anmeldung mit Benutzer und
+            Passwort, Skripte sowie Anweisungen mit Parametern über
+            <code class="literal">sp_executesql</code>. Seine Verbindung ist
+            <code class="classname">TdsConn</code>; sie kommt aus einem Pool je
+            Thread, der keine Grenze hat (<code class="function">tds_acquire</code>,
+            <code class="function">tds_release</code>). Die Sitzung kann über TLS
+            laufen; dafür benutzt der Client das Paket
+            <code class="literal">tls</code> der Toolchain, eine Anbindung von
+            OpenSSL.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die drei Verbindungen haben mit Absicht dieselben Operationen
+      unter denselben Namen. Nur deshalb kann
+      <code class="classname">DbConn</code> so dünn sein.</p>
+</section>
+<section id="dev-storage-dbconn" class="section">
+<h2 class="title"><span class="label">9.3. </span>Eine Verbindung, drei Dialekte</h2>
+<p class="para"><span id="dev-storage-dbconn-indexterm-1" class="indexterm"></span><code class="classname">DbConn</code> besteht aus vier Feldern:
+      <code class="property">kind</code> (<code class="constant">DATABASE_<wbr>POSTGRESQL</code>,
+      <code class="constant">DATABASE_<wbr>SQLITE</code> oder
+      <code class="constant">DATABASE_<wbr>SQLSERVER</code>) und drei Referenzen auf
+      Verbindungen, eine für jedes der Pakete (<code class="property">pg</code>,
+      <code class="property">lite</code>, <code class="property">ms</code>); belegt ist davon
+      nur die der jeweiligen Art. Jede Methode sieht in
+      <code class="property">kind</code> nach und ruft die gleichnamige Methode
+      dieser Verbindung auf:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Methode</th>
+<th class="entry" scope="col">Was sie tut</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="methodname">DbConn<wbr>.prepare</code></td>
+<td class="entry">bereitet eine Anweisung vor, die unter einem Namen aufbewahrt wird; hat die Verbindung den Namen schon, bleibt er, wie er ist</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">DbConn<wbr>.prepare_<wbr>unnamed</code></td>
+<td class="entry">bereitet eine Anweisung für einmaligen Gebrauch vor; sie tritt an die Stelle der vorigen unbenannten</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">DbConn<wbr>.begin_<wbr>query</code></td>
+<td class="entry">beginnt eine Abfrage, deren Text für diese eine Anfrage gebaut wurde (siehe unten)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">DbConn<wbr>.start</code></td>
+<td class="entry">beginnt eine Ausführung der Anweisung dieses Namens (der leere Name: die unbenannte); danach folgen die Parameter</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">DbConn<wbr>.param_text</code>, <code class="methodname">DbConn<wbr>.param_<wbr>bytes</code>, <code class="methodname">DbConn<wbr>.param_int</code>, <code class="methodname">DbConn<wbr>.param_null</code></td>
+<td class="entry">übergibt den nächsten Parameter</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">DbConn<wbr>.binary_<wbr>column</code></td>
+<td class="entry">verlangt eine Spalte des Ergebnisses als Bytes (nur bei PostgreSQL muss man das eigens sagen)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">DbConn.run</code></td>
+<td class="entry">sendet die Anweisung; der Aufruf liefert falsch, wenn die Datenbank sie ablehnt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">DbConn<wbr>.next_row</code>, <code class="methodname">DbConn<wbr>.column</code>, <code class="methodname">DbConn<wbr>.column_int</code>, <code class="methodname">DbConn<wbr>.column_<wbr>is_null</code></td>
+<td class="entry">liefert die Zeilen der Antwort, eine nach der anderen, und eine Spalte der Zeile</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">DbConn<wbr>.finish</code></td>
+<td class="entry">erklärt die Zeilen für erledigt (SQLite gibt seine Lesesperre frei)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">DbConn<wbr>.execute</code>, <code class="methodname">DbConn<wbr>.run_<wbr>script</code></td>
+<td class="entry">führt SQL ohne Parameter und ohne Zeilen aus: eine Anweisung, ein Skript des Modells</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">DbConn<wbr>.begin_<wbr>batch</code>, <code class="methodname">DbConn<wbr>.send_<wbr>batch</code></td>
+<td class="entry">sammelt Anweisungen, die nur schreiben, und sendet sie zusammen (PostgreSQL)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">DbConn<wbr>.error_<wbr>message</code></td>
+<td class="entry">liefert, was die Datenbank bei einer Ablehnung gemeldet hat</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="dev-storage-rendering" class="section">
+<h3 class="title"><span class="label">9.3.1. </span>SQL, einmal geschrieben und beim Hinausgehen umgeschrieben</h3>
+<p class="para"><span id="dev-storage-rendering-indexterm-1" class="indexterm"></span><span id="dev-storage-rendering-indexterm-2" class="indexterm"></span><span id="dev-storage-rendering-indexterm-3" class="indexterm"></span>Das SQL des Laufzeitsystems ist geschrieben, wie PostgreSQL es
+        liest: <code class="literal">"Patient".resource_<wbr>history</code>,
+        <code class="literal">$1</code>, <code class="literal">FOR UPDATE</code>. Für die
+        beiden anderen wird es auf dem Weg zur Verbindung umgeschrieben, in
+        <code class="methodname">DbConn<wbr>.prepare</code>,
+        <code class="methodname">DbConn<wbr>.prepare_<wbr>unnamed</code> und
+        <code class="methodname">DbConn<wbr>.execute</code>, und zwar von
+        <code class="function">put_for_<wbr>sqlite</code> und
+        <code class="function">put_for_<wbr>sqlserver</code>. Sie ändern, was im Wortlaut
+        verschieden ist, und lassen ein Zeichenkettenliteral zwischen
+        Apostrophen, wie es ist:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Wie geschrieben</th>
+<th class="entry" scope="col">Für SQLite</th>
+<th class="entry" scope="col">Für SQL Server</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">"Type".table</code></td>
+<td class="entry"><code class="literal">Type_table</code> (das SQLite-Schema von upstream kennt keine Schemas)</td>
+<td class="entry"><code class="literal">[Type].table</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">"name"</code></td>
+<td class="entry"><code class="literal">name</code>; ein Name, der mit einem Großbuchstaben beginnt und hinter dem kein Punkt steht, ist die Tabelle eines Typs und behält seine Anführungszeichen (<code class="literal">Group</code> ist ein Wort von SQL)</td>
+<td class="entry"><code class="literal">[name]</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">$1</code></td>
+<td class="entry">unverändert</td>
+<td class="entry"><code class="literal">@p1</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">x::type</code></td>
+<td class="entry"><code class="literal">x</code></td>
+<td class="entry"><code class="literal">x</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal"> FOR UPDATE</code></td>
+<td class="entry">nichts</td>
+<td class="entry">nichts; der Hinweis (Hint) gehört hinter die Tabelle und ist gleich dort geschrieben</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">a || b</code>, <code class="literal">substr(</code></td>
+<td class="entry">unverändert</td>
+<td class="entry"><code class="literal">a + b</code>, <code class="literal">SUBSTRING(</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">LIMIT 1</code> am Ende einer Anweisung oder einer Klammer</td>
+<td class="entry">unverändert</td>
+<td class="entry"><code class="literal">TOP 1</code> hinter dem <code class="literal">SELECT</code>, zu dem es gehört</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">LIMIT $a OFFSET $b</code></td>
+<td class="entry">unverändert</td>
+<td class="entry"><code class="literal">OFFSET @pb ROWS FETCH NEXT @pa ROWS ONLY</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Was in der Bedeutung verschieden ist, wird nicht umgeschrieben.
+        Unterschieden wird dort, wo es geschrieben wird, mit
+        <code class="literal">c.kind</code> oder
+        <code class="function">database_<wbr>in_use</code>: wie eine Transaktion beginnt,
+        wie eine Zeile gesperrt wird, mit welchem Ausdruck aus einer Zeit
+        Sekunden werden, welche Typen eine zur Laufzeit angelegte Tabelle
+        hat. Die Liste steht in
+        <a class="xref" href="dev-storage.html#dev-storage-differs">Abschnitt 9.7</a>.</p>
+</section>
+<section id="dev-storage-connections" class="section">
+<h3 class="title"><span class="label">9.3.2. </span>Die Verbindung einer Operation</h3>
+<p class="para"><span id="dev-storage-connections-indexterm-1" class="indexterm"></span><span id="dev-storage-connections-indexterm-2" class="indexterm"></span>Eine Operation nimmt sich ihre Verbindung mit
+        <code class="function">connection</code> und einem <code class="literal">scope</code>.
+        Mit dem Scope 0 bekommt sie eine eigene: bei PostgreSQL und SQL
+        Server eine aus dem Pool des Threads, in dem sie läuft
+        (<code class="function">acquire</code>, <code class="function">tds_acquire</code>),
+        bei SQLite die Verbindung des Threads
+        (<code class="function">thread_<wbr>connection</code>). Mit einem anderen Scope
+        bekommt sie die Verbindung der Transaktion, für die dieser Scope
+        steht (<a class="xref" href="dev-storage.html#dev-storage-transactions">Abschnitt 9.6.2</a>).
+        <code class="methodname">DbConn<wbr>.missing</code> sagt, dass keine zu
+        bekommen war, und die Operation liefert dann
+        <code class="constant">FAILED</code>.
+        <code class="function">release_<wbr>connection</code> gibt eine Verbindung aus
+        dem Pool zurück; die Verbindung von SQLite bleibt bei ihrem
+        Thread.</p>
+<p class="para">Die Pools und die Verbindung des Threads sind globale Variablen
+        der Pakete, die jeder Thread für sich hat
+        (<code class="literal">pg_pool</code>, <code class="literal">sqlite_<wbr>thread</code>,
+        <code class="literal">tds_pool</code>). Jede Prozedur auf dem Weg von einem
+        Handler zu einer Verbindung sagt in ihrem Kopf, dass sie diese
+        Variablen verändert (<code class="literal">mutable pg_pool, sqlite_<wbr>thread,
+        tds_pool</code>), bis hinauf zum <code class="literal">main</code> des
+        erzeugten Programms.</p>
+</section>
+<section id="dev-storage-values" class="section">
+<h3 class="title"><span class="label">9.3.3. </span>Wie Werte hinein- und herauskommen</h3>
+<p class="para">Fast alles geht als Text an die Datenbank, und die Datenbank
+        macht daraus einen Wert vom Typ der jeweiligen Spalte:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">die ID und die Werte einer Suchzeile als Text
+            (<code class="methodname">DbConn<wbr>.param_text</code>);</p>
+</li>
+<li class="listitem"><p class="para">die Version und die Nummer einer Suchzeile als ganze Zahl
+            (<code class="methodname">DbConn<wbr>.param_int</code>);</p>
+</li>
+<li class="listitem"><p class="para">der Inhalt, also die Ressource als JSON, als Bytes
+            (<code class="methodname">DbConn<wbr>.param_<wbr>bytes</code>); auch gelesen
+            wird er als Bytes
+            (<code class="methodname">DbConn<wbr>.binary_<wbr>column</code>);</p>
+</li>
+<li class="listitem"><p class="para">die Zeit des Schreibvorgangs als Text:
+            <code class="function">put_timestamp</code> schreibt den
+            <code class="classname">Instant</code> mit seinen Mikrosekunden;
+            <code class="function">put_database_time</code> lässt das für PostgreSQL
+            so stehen und macht daraus für die beiden anderen den Text, den
+            der Treiber von Microsoft für SQLite speichert – UTC ohne
+            Zeitzone, bis zu sieben Nachkommastellen der Sekunde, die
+            Nullen am Ende weggelassen
+            (<code class="function">put_sqlite_time</code>);</p>
+</li>
+<li class="listitem"><p class="para">eine Spalte, die ein Typ neben seinem Inhalt führt
+            (<code class="function">column_<wbr>param</code>): ein boolescher Wert als
+            <code class="literal">t</code> oder <code class="literal">f</code> für PostgreSQL
+            und als 1 oder 0 für die anderen, eine Zahl, wie sie in der
+            Ressource steht, ein Zeitpunkt wie die Zeit oben, alles andere
+            als sein Text, und NULL, wenn die Ressource keinen solchen
+            Member hat.</p>
+</li>
+</ul>
+</div>
+<p class="para"><code class="function">version_<wbr>params</code> übergibt die Parameter, die
+        in jeder Anweisung, die eine Version schreibt, hinter der ID
+        stehen, in dieser Reihenfolge: Version, Zeit, Inhalt, die Spalten
+        des Typs in der Reihenfolge des Modells.</p>
+</section>
+<section id="dev-storage-queries" class="section">
+<h3 class="title"><span class="label">9.3.4. </span>Eine Abfrage für eine einzelne Anfrage</h3>
+<p class="para"><span id="dev-storage-queries-indexterm-1" class="indexterm"></span><span id="dev-storage-queries-indexterm-2" class="indexterm"></span>Der Text eines Lese- oder Schreibvorgangs hängt nur vom Typ ab
+        und wird unter einem Namen vorbereitet
+        (<a class="xref" href="dev-storage.html#dev-storage-prepared">Abschnitt 9.9.5</a>). Der Text einer Suche
+        hängt von den Parametern der Anfrage ab. Eine solche Abfrage – die
+        beiden Anweisungen einer Suche, die beiden einer Historie, die eine
+        von <code class="literal">$autocomplete</code> – beginnt mit
+        <code class="methodname">DbConn<wbr>.begin_<wbr>query</code>; die Methode bekommt
+        den Text und die Zahl der Spalten, die die Abfrage liefert.</p>
+<p class="para">Bei PostgreSQL wird der Text trotzdem vorbereitet, unter einem
+        Namen, der aus dem Text selbst entsteht: <code class="literal">q:</code> und
+        der FNV-1a-Hash des Texts in hexadezimaler Schreibweise
+        (<code class="function">put_shape_name</code>). Die Werte sind Parameter;
+        deshalb hat dieselbe Suche nach einem anderen Namen denselben Text,
+        und der Server parst und plant ihn je Verbindung nur einmal. Eine
+        Verbindung bewahrt nicht mehr als
+        <code class="constant">QUERY_<wbr>SHAPES</code> solcher Texte auf, nämlich 64;
+        jeder weitere Text wird mit seinen Parametern in einem
+        einzigen Austausch gesendet und nicht aufbewahrt. Bei den beiden
+        anderen bereitet die Methode den Text als unbenannte Anweisung vor
+        und startet sie.</p>
+</section>
+</section>
+<section id="dev-storage-start" class="section">
+<h2 class="title"><span class="label">9.4. </span>Was ein Start mit der Datenbank tut</h2>
+<p class="para"><span id="dev-storage-start-indexterm-1" class="indexterm"></span><code class="function">serve_<wbr>model</code> in
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Server<wbr>.scaly</code> liest
+      <code class="envar">DatabaseType</code> und <code class="envar">ConnectionString</code> und
+      tut vier Dinge, bevor der Server lauscht:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><span id="dev-storage-start-indexterm-2" class="indexterm"></span><code class="function">settings_<wbr>taken</code>
+          beurteilt die beiden, bevor irgendetwas angetastet wird.
+          <code class="function">supported_<wbr>database</code> nimmt
+          <code class="literal">PostgreSql</code>, <code class="literal">Sqlite</code> und
+          <code class="literal">SqlServer</code> an; SQLite und SQL Server brauchen
+          eine eigene Verbindungszeichenfolge;
+          <code class="function">connection_<wbr>parts</code> zerlegt sie in Paare, wie
+          die Treiber von .NET sie lesen, auch bei Werten, die in
+          Anführungszeichen stehen; und der Provider der Datenbank sagt, ob
+          er kann, was die Paare verlangen
+          (<code class="methodname">PostgreSqlProvider<wbr>.taken</code>,
+          <code class="methodname">SqliteProvider<wbr>.taken</code>,
+          <code class="methodname">SqlServerProvider<wbr>.taken</code>;
+          <a class="xref" href="dev-storage.html#dev-storage-sessions">Abschnitt 9.4.1</a>). Eine Einstellung, die
+          nicht angenommen wird, beendet das Programm mit Status 2.</p>
+</li>
+<li class="listitem"><p class="para">Der Port wird geprüft (<code class="function">port_is_free</code>,
+          <a class="xref" href="dev-runtime.html#dev-runtime-start">Abschnitt 7.3</a>), damit ein Server, der nicht
+          lauschen könnte, die Datenbank in Ruhe lässt. Dann lässt
+          <code class="function">make_provider</code> den Provider die
+          Verbindungszeichenfolge lesen
+          (<code class="methodname">PostgreSqlProvider<wbr>.parse</code>,
+          <code class="methodname">SqliteProvider<wbr>.parse</code>,
+          <code class="methodname">SqlServerProvider<wbr>.parse</code>), und
+          <code class="function">initialize</code> legt ab, welche Datenbank in
+          Gebrauch ist, und ruft das eigene <code class="literal">initialize</code>
+          des Providers auf. Liefert der Aufruf falsch, endet das Programm
+          mit Status 3.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">upgrade_<wbr>database</code> führt die
+          Upgrade-Schritte aus, die der Datenbank fehlen
+          (<a class="xref" href="dev-storage.html#dev-storage-upgrade">Abschnitt 9.8</a>). Liefert der Aufruf
+          falsch, endet das Programm mit Status 3.</p>
+</li>
+<li class="listitem"><p class="para">Ist das Schema bei diesem Start angelegt worden
+          (<code class="function">database_<wbr>is_<wbr>fresh</code>), werden die Anfangsdaten
+          geladen (<code class="function">seed_load</code>,
+          <a class="xref" href="dev-interactions.html">Kapitel 8</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">Was das <code class="literal">initialize</code> eines Providers zuerst tut,
+      ist bei jedem anders:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">PostgreSQL</dt>
+<dd class="listitem"><p class="para">Nennt die Verbindungszeichenfolge eine Datenbank, so
+            verbindet sich der Provider mit der Datenbank
+            <code class="literal">postgres</code>, fragt
+            <code class="literal">pg_database</code>, ob es die genannte gibt, und
+            sendet <code class="literal">CREATE DATABASE</code>, wenn es sie nicht
+            gibt. Was dabei schiefgeht, ist wie bei upstream eine Warnung.
+            Dann verbindet er sich mit der Datenbank selbst; misslingt
+            das, ist der Start zu Ende.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">SQLite</dt>
+<dd class="listitem"><p class="para">Der Provider öffnet eine eigene Verbindung und schließt sie
+            wieder, aus einem einzigen Grund: Lässt sich die Datei nicht
+            öffnen, so hat diese Verbindung den Wortlaut, mit dem die
+            Bibliothek das meldet. Gibt es die Datei nicht, legt die
+            Bibliothek sie an. Dann übergibt der Provider dem Paket den
+            Pfad und ein Skript, das jede Verbindung beim Öffnen ausführt,
+            <code class="literal">PRAGMA foreign_keys = ON</code>
+            (<code class="function">configure</code>), und nimmt sich die Verbindung
+            des Threads. Nach <code class="function">prepare_<wbr>schema</code> legt er
+            eine Tabelle an und nimmt sie in derselben Transaktion wieder
+            zurück: Eine Datei, die nur gelesen werden kann, lässt sich
+            öffnen und antwortet wie jede andere; scheitern würde sie erst
+            beim ersten Schreibvorgang eines Clients.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">SQL Server</dt>
+<dd class="listitem"><p class="para"><span id="dev-storage-start-indexterm-3" class="indexterm"></span>Der Provider verbindet sich mit <code class="literal">master</code>,
+            fragt <code class="literal">DB_ID</code> nach der Datenbank, sendet
+            <code class="literal">CREATE DATABASE</code>, wenn es keine gibt, und
+            verbindet sich dann mit der Datenbank. Anders als der Provider
+            von PostgreSQL bricht er den Start ab, wenn er sich nicht mit
+            <code class="literal">master</code> verbinden kann; ein abgelehntes
+            <code class="literal">CREATE DATABASE</code> ist auch hier eine Warnung.
+            Was <code class="literal">Encrypt</code> und
+            <code class="literal">TrustServerCertificate</code> aus der Sitzung
+            machen, steht in <a class="xref" href="dev-storage.html#dev-storage-sessions">Abschnitt 9.4.1</a>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-storage-start-indexterm-4" class="indexterm"></span><span id="dev-storage-start-indexterm-5" class="indexterm"></span>Danach rufen alle drei <code class="function">prepare_<wbr>schema</code> mit der
+      Verbindung und der Version des Modells
+      (<code class="function">model_<wbr>version</code>) auf. Anschließend teilen die
+      Provider von PostgreSQL und SQL Server dem Paket mit, wohin die
+      Verbindungen aller Threads führen sollen
+      (<code class="function">configure</code>,
+      <code class="function">tds_configure</code>).
+      <code class="function">prepare_<wbr>schema</code> liest die Zeile
+      <code class="literal">version</code> der Tabelle <code class="literal">dbinfo</code> im
+      Schema <code class="literal">fire_meta</code>:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Es gibt eine Version, und sie ist nicht neuer als das
+          Programm: Die Datenbank wird genommen, wie sie ist.</p>
+</li>
+<li class="listitem"><p class="para">Es gibt eine, und sie ist neuer
+          (<code class="function">version_<wbr>newer</code>, drei Zahlen, durch Punkte
+          getrennt): Die Prozedur liefert falsch, und der Server startet
+          nicht.</p>
+</li>
+<li class="listitem"><p class="para">Es gibt keine und auch kein <code class="literal">fire_meta</code>: Die
+          Datenbank ist leer. Das Schema wird angelegt
+          (<code class="function">run_schema</code> mit dem Skript
+          <code class="literal">schema</code>), die Version des Programms wird in
+          <code class="literal">dbinfo</code> geschrieben, und
+          <code class="function">database_<wbr>created</code> vermerkt, dass die
+          Datenbank frisch ist.</p>
+</li>
+<li class="listitem"><p class="para">Es gibt <code class="literal">fire_meta</code>, aber keine Version
+          darin: Die Version <code class="literal">0.0.0</code> wird geschrieben, und
+          jeder Upgrade-Schritt des Modells folgt.</p>
+</li>
+</ul>
+</div>
+<p class="para">Ein erster Start mit einer leeren Datenbank gibt bei SQLite und
+      bei PostgreSQL dieselben drei Zeilen aus (der Port ist der, den der
+      Server bekommen hat):</p>
+<pre class="screen">
+Creating database schema...
+Database initialized at version 5.0.0.
+Now listening on: http://localhost:<var class="replaceable">port</var></pre>
+<p class="para">In einem Beispiellauf mit dem Modell, wie es im Repository liegt,
+      also mit 146 Ressourcentypen, hinterließ dieser Start 1826 Tabellen
+      in der Datei von SQLite und 1827 in PostgreSQL. Die eine Tabelle mehr
+      nimmt die Daten von <code class="literal">Binary</code> auf
+      (<a class="xref" href="dev-storage.html#dev-storage-binary">Abschnitt 9.6.4</a>). Ein zweiter Start mit
+      derselben Datenbank gibt nur die letzte Zeile aus.</p>
+<p class="para">Ein Server, dessen Modell auf 5.0.0 steht, wurde mit einer
+      SQLite-Datenbank gestartet, die ein Upgrade auf 5.0.2 angehoben
+      hatte. Er endete mit Status 3 und dieser Zeile:</p>
+<pre class="screen">
+Database version 5.0.2 is newer than software version 5.0.0</pre>
+<p class="para"><span id="dev-storage-start-indexterm-6" class="indexterm"></span>Liefert
+      <code class="function">prepare_<wbr>schema</code> aus irgendeinem anderen Grund
+      falsch, so gibt <code class="function">say_refusal</code> aus, was die
+      Bibliothek zuletzt gemeldet hat, zum Beispiel <code class="literal">SQLite
+      refused: file is not a database</code> (SQLite hat abgelehnt: Die
+      Datei ist keine Datenbank). Vorher fragt die Prozedur noch einmal nach
+      der Version, denn eine neuere Datenbank ist dann schon gemeldet, und
+      die Bibliothek hat an ihr nichts auszusetzen.</p>
+<p class="para">Was dieses Kapitel über SQL Server sagt, ist aus dem Quelltext
+      gelesen und nicht ausgeführt, bis auf die Verbindungszeichenfolgen,
+      die abgelehnt werden, bevor irgendeine Verbindung entsteht.</p>
+<section id="dev-storage-sessions" class="section">
+<h3 class="title"><span class="label">9.4.1. </span>Was die Sitzung mit jeder Datenbank ist und was nicht</h3>
+<p class="para"><span id="dev-storage-sessions-indexterm-1" class="indexterm"></span>Eine
+        Verbindungszeichenfolge kann mehr verlangen, als die Pakete tun.
+        Das <code class="literal">taken</code> des Providers weiß, was sein Paket
+        nicht tut, und lehnt eine Zeichenfolge ab, die es verlangt; eine
+        Zeichenfolge, die die Frage offenlässt, wird angenommen, und das
+        <code class="literal">initialize</code> des Providers gibt aus, was für eine
+        Sitzung es ist. <code class="function">say_not_read</code> nennt ein
+        Schlüsselwort, das niemand liest, und zwar ohne seinen Wert, der
+        ein Geheimnis sein kann.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">PostgreSQL</dt>
+<dd class="listitem"><p class="para">Die Sitzung ist nicht verschlüsselt. <code class="literal">SSL
+              Mode</code> wird mit jedem Wert außer
+              <code class="literal">Disable</code>, <code class="literal">Allow</code> und
+              <code class="literal">Prefer</code> abgelehnt, ebenso
+              <code class="literal">Channel Binding=Require</code>, <code class="literal">GSS
+              Encryption Mode=Require</code> und jedes
+              <code class="literal">Require Auth</code>. Die Zeile, die meldet, dass
+              die Sitzung nicht verschlüsselt ist, erscheint bei
+              <code class="literal">Allow</code> und <code class="literal">Prefer</code> und
+              bei jedem Host, den <code class="function">on_loopback</code> nicht
+              als diesen Rechner erkennt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">SQLite</dt>
+<dd class="listitem"><p class="para">Es gibt keine Sitzung, und die Datei ist nicht
+              verschlüsselt: Ein <code class="literal">Password</code> wird
+              abgelehnt. Die Zeichenfolge muss eine Datei nennen, denn
+              jeder Thread öffnet die Datenbank für sich, und eine
+              Datenbank im Speicher wäre für jeden eine andere. Die
+              Zeichenfolge muss das Schreiben erlauben:
+              <code class="literal">Mode</code> ist
+              <code class="literal">ReadWriteCreate</code> oder, bei einer Datei, die
+              es schon gibt, <code class="literal">ReadWrite</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">SQL Server</dt>
+<dd class="listitem"><p class="para"><span id="dev-storage-sessions-indexterm-2" class="indexterm"></span>Die
+              Sitzung läuft über TLS, es sei denn,
+              <code class="literal">Encrypt</code> ist <code class="literal">False</code>,
+              <code class="literal">No</code> oder <code class="literal">Optional</code>. Das
+              Zertifikat wird nie geprüft; deshalb wird abgelehnt, was das
+              verlangt: <code class="literal">TrustServerCertificate=False</code> in
+              einer verschlüsselten Sitzung,
+              <code class="literal">Encrypt=Strict</code> (und jeder andere Wert von
+              <code class="literal">Encrypt</code>, der weder ja noch nein sagt) und
+              die beiden Schlüsselwörter, die ein Zertifikat oder den Namen
+              darin angeben. Eine verschlüsselte Sitzung, deren
+              Zeichenfolge nichts über das Zertifikat sagt, wird mit einer
+              Warnung angenommen. <code class="literal">Column Encryption
+              Setting=Enabled</code> wird abgelehnt.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die Sitzung mit PostgreSQL zu verschlüsseln ist Sache des
+        Pakets <code class="literal">pg</code> der Toolchain, nicht des
+        Laufzeitsystems: Ein Client verlangt die Verschlüsselung vor der
+        Anmeldung, mit einer eigenen Nachricht des Protokolls, SSLRequest, und von da an geht
+        alles, was die Verbindung liest und schreibt, durch TLS, wie beim
+        Paket <code class="literal">tds</code>. Mit einer solchen Version des Pakets
+        werden die Ablehnungen in
+        <code class="methodname">PostgreSqlProvider<wbr>.taken</code> zu einem Flag,
+        das <code class="methodname">PgConn.open</code> übergeben wird; ohne sie
+        gibt es in diesem Repository nichts, was sich dafür ändern
+        ließe.</p>
+</section>
+</section>
+<section id="dev-storage-schema" class="section">
+<h2 class="title"><span class="label">9.5. </span>Das Schema</h2>
+<p class="para"><span id="dev-storage-schema-indexterm-1" class="indexterm"></span><span id="dev-storage-schema-indexterm-2" class="indexterm"></span>Keine Datei des Repositorys enthält ein
+      <code class="literal">CREATE TABLE</code> für einen Ressourcentyp. Das Schema
+      wird erzeugt, und zwar mit dem DSSSL, das upstream selbst benutzt.
+      <code class="filename">codegen/<wbr>scaly.dsl</code> liest
+      <code class="filename">upstream/<wbr>codegen/<wbr>migration.scm</code> und
+      <code class="filename">upstream/<wbr>codegen/<wbr>dbupgrade.scm</code> als Entitäten,
+      und <code class="function">scaly-<wbr>script-<wbr>files</code> in
+      <code class="filename">codegen/<wbr>model.scm</code> ruft Funktionen von upstream
+      auf: <code class="function">schema<span class="nb">-s</span>ql</code>,
+      <code class="function">create-<wbr>indexes<span class="nb">-s</span>ql</code>,
+      <code class="function">drop<span class="nb">-i</span>ndexes<span class="nb">-s</span>ql</code> und, bei einem Modell mit
+      Upgrade-Schritten, <code class="function">upgrade-<wbr>step<span class="nb">-s</span>ql</code>, jede
+      einmal für <code class="literal">PostgreSql</code>,
+      <code class="literal">Sqlite</code> und <code class="literal">SqlServer</code>. Das
+      Ergebnis sind neun Skripte in
+      <code class="filename made">server/<wbr>fire<span class="nb">/s</span>ql/</code>: für
+      <code class="literal">postgresql</code>, <code class="literal">sqlite</code> und
+      <code class="literal">sqlserver</code> jeweils ein
+      <code class="literal">.schema.sql</code>, ein
+      <code class="literal">.indexes<wbr>.create.sql</code> und ein
+      <code class="literal">.indexes<wbr>.drop.sql</code>.</p>
+<p class="para">Die Funktionen von upstream liefern einen Text, den der Generator
+      nicht zerlegen kann, um ihn als Zeichenkette von Scaly zu schreiben.
+      Das übernimmt <code class="filename">tools/<wbr>schema.sh</code>, der letzte Schritt
+      von <code class="filename">tools/<wbr>generate.sh</code>, mit
+      <b class="command">awk</b>: Das Skript schreibt
+      <code class="filename made">server/<wbr>fire/<wbr>Schema<wbr>.scaly</code>, eine
+      Prozedur <code class="literal">schema_<wbr>write</code>, die jedes SQL-Skript als
+      Datensatz an den Text des Modells anhängt. Der Schlüssel besteht aus
+      <code class="literal">=:</code> und dem Namen der Datei ohne ihre Endung
+      (<code class="literal">@@=:sqlite<wbr>.schema</code>). Ein leeres Skript bekommt
+      keinen Datensatz. Zur Laufzeit stellt
+      <code class="function">database_<wbr>script_<wbr>named</code> den Namen der Datenbank,
+      die in Gebrauch ist, vor das, wonach gefragt wird, und lässt
+      <code class="function">model_<wbr>value</code> den Datensatz finden.</p>
+<p class="para"><span id="dev-storage-schema-indexterm-3" class="indexterm"></span>Was das Schema für einen Typ enthält, hier für
+      <code class="literal">Patient</code> in PostgreSQL:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Tabelle</th>
+<th class="entry" scope="col">Was sie enthält</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">"Patient"</code> (in <code class="literal">public</code>)</td>
+<td class="entry">die aktuelle Version jeder Ressource: <code class="literal">id</code>, <code class="literal">version_id</code>, <code class="literal">last_updated</code>, <code class="literal">content</code> und die Spalten, die der Typ neben seinem Inhalt führt (<code class="literal">active</code>, <code class="literal">gender</code>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">"Patient".resource_<wbr>history</code></td>
+<td class="entry">jede Version, die ersetzt oder gelöscht wurde: dieselben Spalten, dazu <code class="literal">history_<wbr>operation</code> (<code class="literal">UPDATE</code> oder <code class="literal">DELETE</code>) und <code class="literal">history_<wbr>timestamp</code>, das die Datenbank einträgt; der Schlüssel besteht aus ID und Version</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">"Patient".search_<wbr>family</code> und je eine für jeden anderen Suchparameter, der eine Tabelle hat</td>
+<td class="entry">die Zeilen, in denen eine Suche nachsieht: <code class="literal">id</code> (eine Nummer, für jede Ressource von 0 an gezählt), <code class="literal">resource_id</code>, das mit <code class="literal">ON DELETE CASCADE</code> auf die aktuelle Zeile verweist, und die Werte</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">In SQL Server sind die Namen dieselben, in eckigen Klammern. In
+      SQLite, das keine Schemas kennt, heißen die Tabellen
+      <code class="literal">Patient_<wbr>resource_<wbr>history</code> und
+      <code class="literal">Patient_<wbr>search_<wbr>family</code>, und die Tabelle mit der
+      Version heißt <code class="literal">fire_meta_<wbr>dbinfo</code>. Die Typen der
+      Spalten sind die der jeweiligen Datenbank: Der Inhalt ist
+      <code class="literal">BYTEA</code>, <code class="literal">BLOB</code> oder
+      <code class="literal">VARBINARY(MAX)</code>, eine Zeit
+      <code class="literal">TIMESTAMPTZ</code>, <code class="literal">TEXT</code> oder
+      <code class="literal">DATETIME2</code>, ein boolescher Wert
+      <code class="literal">BOOLEAN</code>, <code class="literal">INTEGER</code> oder
+      <code class="literal">BIT</code>.</p>
+<p class="para"><span id="dev-storage-schema-indexterm-4" class="indexterm"></span>Das Schemaskript wird nicht als eine einzige Anweisung gesendet.
+      <code class="function">run_schema</code> schneidet es vor jeder Zeile, mit der
+      der Teil eines Ressourcentyps beginnt
+      (<code class="function">schema_<wbr>header</code>), und sendet die Teile
+      nacheinander: Als eine einzige Anweisung wäre das Skript eine einzige
+      Transaktion, und PostgreSQL hält für jede Tabelle und jeden Index,
+      die in einer Transaktion angelegt werden, bis zu deren Ende eine
+      Sperre. Bei SQL Server schneidet
+      <code class="methodname">DbConn<wbr>.run_<wbr>script</code> weiter, an jedem
+      Semikolon, und übergeht einen Fehler, der nur besagt, dass es ein
+      Objekt, einen Index oder einen Schlüssel schon gibt (die Nummern
+      2714, 1913 und 1779): Die Skripte von upstream für diese Datenbank
+      haben kein <code class="literal">IF NOT EXISTS</code>, und der Provider von
+      upstream führt sie genauso aus.</p>
+</section>
+<section id="dev-storage-writes" class="section">
+<h2 class="title"><span class="label">9.6. </span>Was ein Schreibvorgang schreibt</h2>
+<p class="para"><span id="dev-storage-writes-indexterm-1" class="indexterm"></span>Die Operationen liefern ein <code class="classname">StoreResult</code>:
+      einen Status, die geschriebene oder gefundene Version und die
+      Sekunde, aus der sie stammt. Die Statuswerte sind Konstanten aus
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Resource<wbr>.scaly</code>:
+      <code class="constant">STORED</code>, <code class="constant">NOT_FOUND</code>
+      (keine solche Ressource; bei einem Rollback auch eine Version, die
+      nicht die aktuelle ist, beim Entfernen einer Suchtabelle ein
+      Parameter, der keine hat, weil er eine Spalte ist),
+      <code class="constant">CONFLICT</code> (die Version, die ein
+      <code class="literal">If<span class="nb">-M</span>atch</code> genannt hat, ist nicht die aktuelle;
+      bei einem Rollback die einzige Version, die es gibt, beim Anlegen
+      einer Suchtabelle eine, die schon Zeilen enthält),
+      <code class="constant">FAILED</code> (die Datenbank hat nicht geantwortet
+      oder abgelehnt), <code class="constant">UNREADABLE</code> (die Daten eines
+      <code class="literal">Binary</code> sind kein base64),
+      <code class="constant">REFUSED</code> und <code class="constant">BROKEN</code> (eine
+      Suche, die upstream ablehnt oder an der es scheitert;
+      <code class="constant">REFUSED</code> auch bei einem Suchparameter, den der
+      Typ nicht hat).</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">sql_create</code><span id="dev-storage-writes-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Version ist 1 – oder, bei einer ID, die der Client
+            gewählt hat (<code class="literal">after_<wbr>delete</code>), und einem Typ
+            mit Historie, um eins höher als die höchste Version, die die
+            Historie zu dieser ID enthält.
+            <code class="function">write_<wbr>version</code> schreibt die Bytes, die
+            gespeichert werden, und dieselben Bytes sind – außer bei
+            einem <code class="literal">Binary</code> in PostgreSQL, siehe unten –
+            auch die Antwort: <code class="function">write_<wbr>resource</code> trägt
+            <code class="literal">id</code>, <code class="literal">meta.versionId</code> und
+            <code class="literal">meta.lastUpdated</code> ein, jeden Member an
+            seiner Stelle, wenn er vorhanden ist, und sonst als letzten,
+            und schreibt das JSON so, wie es
+            <code class="literal">System<wbr>.Text.Json</code> von .NET schreibt. Dann
+            wird die Zeile eingefügt, und die Suchzeilen werden
+            geschrieben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">sql_update</code><span id="dev-storage-writes-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para"><code class="function">lock_current</code> liest die aktuelle
+            Version und sperrt dabei ihre Zeile. Gibt es keine Zeile, ist
+            das Ergebnis <code class="constant">NOT_FOUND</code>; hat sie eine
+            andere Version als die, die <code class="literal">if_match</code>
+            nennt, ist es <code class="constant">CONFLICT</code>. Dann kopiert
+            <code class="function">keep_history</code> die aktuelle Zeile mit der
+            Operation <code class="literal">UPDATE</code> in die Historie, die
+            Zeile wird auf die nächsthöhere Version aktualisiert, und die
+            Suchzeilen werden neu geschrieben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">sql_delete</code><span id="dev-storage-writes-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Die Zeile wird gesperrt, mit der Operation
+            <code class="literal">DELETE</code> in die Historie kopiert und
+            gelöscht. Für die Löschung wird keine Version geschrieben:
+            Die letzte Zeile der Historie zu dieser Ressource ist die
+            Version, die aktuell war, entsprechend gekennzeichnet. Die
+            Suchzeilen löscht keine Anweisung des Laufzeitsystems; sie
+            verschwinden durch den Fremdschlüssel.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">sql_select</code><span id="dev-storage-writes-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Das Lesen ist eine einzige Anweisung an die Tabelle des
+            Typs. Das Lesen einer Version fragt zuerst die aktuelle Zeile
+            nach dieser Version und danach die Historie.
+            <code class="function">select_row</code> lässt sich von der Datenbank
+            die Sekunde liefern, aus der die Version stammt, mit einem
+            Ausdruck, der für jede Datenbank ein eigener ist.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">sql_history</code><span id="dev-storage-writes-indexterm-6" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Zwei Anweisungen: eine Zählung und eine Seite. Die Seite
+            vereinigt die aktuelle Zeile (als
+            <code class="literal">CURRENT</code>), jede Zeile der Historie und für
+            jede Löschung eine zweite Zeile,
+            <code class="literal">TOMBSTONE</code>, die neueste zuerst. So listet
+            upstream eine Historie auf.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Ein Typ, der keine Historie führt
+      (<code class="function">type_versioned</code> liefert falsch: Im Modell steht
+      <code class="literal">history="false"</code>), hat keine Historientabelle. Es
+      wird nichts dorthin kopiert, und eine Löschung lässt nichts
+      übrig.</p>
+<p class="para">Der Rest der Datei dient den Wartungsrouten und den
+      Upgrade-Schritten: <code class="function">sql_rollback</code>,
+      <code class="function">sql_purge</code>,
+      <code class="function">sql_deleted_ids</code>,
+      <code class="function">sql_truncate</code>,
+      <code class="function">sql_create_<wbr>search</code> und
+      <code class="function">sql_drop_<wbr>search</code>,
+      <code class="function">sql_script</code>,
+      <code class="function">sql_version</code>,
+      <code class="function">sql_ready</code>. Bei den meisten sagt der Kommentar
+      darüber, welcher Routine von upstream sie folgen.</p>
+<section id="dev-storage-rows" class="section">
+<h3 class="title"><span class="label">9.6.1. </span>Die Zeilen beim Anlegen, Aktualisieren und Löschen</h3>
+<p class="para">Auf einem Server mit SQLite und auf einem mit PostgreSQL 18
+        wurde ein <code class="literal">Patient</code> per PUT unter der ID
+        <code class="literal">berta</code> angelegt und dann noch einmal gesendet,
+        mit einem anderen Familiennamen und mit dem Wert „falsch“ für
+        <code class="literal">active</code>. Die aktuelle Zeile in SQLite:</p>
+<pre class="programlisting">
+<code class="language-sh">sqlite3 fire.db <span class="s">"select id, version_id, last_updated, cast(content as text), active, gender</span>
+  from Patient where id = <span class="s">'berta'</span><span class="s">"</span></code></pre>
+<pre class="screen">
+berta|2|2026-12-29 12:24:31.741372|{"resourceType":"Patient","id":"berta","active":false,"name":[{"family":"Meyer-Schulz","given":["Anna"]}],"gender":"female","birthDate":"1980-05-17","meta":{"versionId":"2","lastUpdated":"2026-12-29T12:24:31.741\u002B00:00"}}|0|female</pre>
+<p class="para">Und in PostgreSQL:</p>
+<pre class="programlisting">
+<code class="language-sh">psql -h <span class="n">127</span>.<span class="n">0</span>.<span class="n">0</span>.<span class="n">1</span> -p <var class="replaceable">port</var> -U postgres -d Fire -At -c <span class="s">"select id, version_id, last_updated,</span>
+  convert_from(content, <span class="s">'UTF8'</span>), active, gender from \<span class="s">"Patient\" where id = 'berta'"</span></code></pre>
+<pre class="screen">
+berta|2|2026-12-29 12:24:31.819751+00|{"resourceType":"Patient","id":"berta","active":false,"name":[{"family":"Meyer-Schulz","given":["Anna"]}],"gender":"female","birthDate":"1980-05-17","meta":{"versionId":"2","lastUpdated":"2026-12-29T12:24:31.819\u002B00:00"}}|f|female</pre>
+<p class="para">Die beiden Zeilen unterscheiden sich in der Zeit, denn jeder
+        Server hat seinen eigenen Zeitpunkt, und darin, wie die Datenbank
+        eine Zeit und einen booleschen Wert anzeigt. Der Inhalt besteht
+        bis auf die Zeit darin aus denselben Bytes. Dreierlei darin stammt
+        von upstream, und kein JSON-Schreiber täte es von sich aus:
+        <code class="literal">meta</code> steht am Ende, weil die
+        Ressource ohne diesen Member kam, die Zeit im Inhalt ist auf
+        Millisekunden abgeschnitten, während die Spalte die Mikrosekunden
+        hat, und das Pluszeichen ist als <code class="literal">\u002B</code>
+        geschrieben.</p>
+<p class="para">Die Historie enthält die erste Version, die Suchtabellen
+        enthalten die Zeilen der zweiten (in SQLite; dieselben Abfragen
+        lieferten in PostgreSQL dieselben Suchzeilen, mit
+        <code class="literal">+00</code> hinter jeder Zeit):</p>
+<pre class="programlisting">
+<code class="language-sh">sqlite3 fire.db <span class="s">"select id, version_id, last_updated, length(content), active, gender,</span>
+    history_operation, history_timestamp from Patient_resource_history where id = <span class="s">'berta'</span>;
+  select <span class="s">'family'</span>, * from Patient_search_family where resource_id = <span class="s">'berta'</span>;
+  select <span class="s">'name'</span>, * from Patient_search_name where resource_id = <span class="s">'berta'</span>;
+  select <span class="s">'birthdate'</span>, * from Patient_search_birthdate where resource_id = <span class="s">'berta'</span><span class="s">"</span></code></pre>
+<pre class="screen">
+berta|1|2026-12-29 12:24:31.723343|217|1|female|UPDATE|2026-12-29 12:24:31
+family|0|berta|Meyer-Schulz
+name|0|berta|Meyer-Schulz
+name|1|berta|Anna
+birthdate|0|berta|1980-05-17 00:00:00|1980-05-17 23:59:59.999</pre>
+<p class="para">Nach einem <code class="literal">DELETE</code> der Ressource hat die
+        Tabelle des Typs keine Zeile mehr von ihr, die Suchtabelle der
+        Namen auch nicht, und die Historie hat zwei, in beiden
+        Datenbanken:</p>
+<pre class="programlisting">
+<code class="language-sh">sqlite3 fire.db <span class="s">"select version_id, history_operation from Patient_resource_history where id = 'berta'"</span></code></pre>
+<pre class="screen">
+1|UPDATE
+2|DELETE</pre>
+<p class="para">Wird dieselbe Ressource noch einmal per PUT unter dieser ID
+        gesendet, enthält die Antwort bei beiden Datenbanken
+        <code class="literal">"versionId":"3"</code>: Das Anlegen zählt dort
+        weiter, wo die Historie steht.</p>
+</section>
+<section id="dev-storage-transactions" class="section">
+<h3 class="title"><span class="label">9.6.2. </span>Transaktionen</h3>
+<p class="para"><span id="dev-storage-transactions-indexterm-1" class="indexterm"></span>Jede der schreibenden Operationen beginnt mit
+        <code class="function">begin</code> und endet mit
+        <code class="function">end_transaction</code>. Diese Prozedur schreibt die
+        Transaktion fest, wenn alles gelungen ist, rollt sie sonst zurück
+        und gibt in beiden Fällen die Verbindung zurück.
+        <code class="function">begin</code> sendet
+        <code class="literal">BEGIN</code> an PostgreSQL,
+        <code class="literal">BEGIN TRANSACTION</code> an SQL Server und
+        <code class="literal">BEGIN IMMEDIATE</code> an SQLite. SQLite nimmt damit
+        sofort die Schreibsperre, sodass zwei Schreibvorgänge aufeinander
+        warten, statt zu scheitern, wenn beide zum Schreiben
+        übergehen.</p>
+<p class="para">Eine Transaktion über mehrere Operationen hat einen
+        <code class="literal">scope</code>. <code class="function">transaction_<wbr>begin</code>
+        (<code class="function">sql_begin</code>) nimmt eine Verbindung, beginnt
+        die Transaktion und liefert, woran sie wiedererkannt wird
+        (<code class="function">scope_of</code>): die Adresse der Verbindung aus
+        dem Pool, oder 1 bei SQLite, wo der Thread ohnehin nur eine
+        Verbindung hat. Die Operationen an einer Ressource nehmen einen
+        Scope als erstes Argument. Innerhalb eines Scopes gibt
+        <code class="function">connection</code> die Verbindung der Transaktion
+        heraus, und <code class="function">begin</code> und
+        <code class="function">end_transaction</code> tun nichts: Was scheitert,
+        lässt den ganzen Scope scheitern, und
+        <code class="function">transaction_end</code>
+        (<code class="function">sql_end</code>) schreibt die Transaktion fest oder
+        rollt sie zurück und gibt die Verbindung zurück. Zweierlei
+        arbeitet mit einem Scope: ein Bundle vom
+        Typ <code class="literal">transaction</code>
+        (<code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Bundle<wbr>.scaly</code>) und
+        ein Upgrade-Schritt.</p>
+</section>
+<section id="dev-storage-search-rows" class="section">
+<h3 class="title"><span class="label">9.6.3. </span>Die Suchzeilen eines Schreibvorgangs</h3>
+<p class="para"><span id="dev-storage-search-rows-indexterm-1" class="indexterm"></span><span id="dev-storage-search-rows-indexterm-2" class="indexterm"></span>Das Anlegen und das Aktualisieren enden mit
+        <code class="function">write_<wbr>searches</code>, innerhalb ihrer Transaktion.
+        Hatte die Ressource schon Zeilen (bei einer Aktualisierung), ruft
+        diese Prozedur zuerst <code class="function">delete_<wbr>searches</code> auf und
+        sendet damit für jede Suchtabelle des Typs ein
+        <code class="literal">DELETE</code>. Dann ruft sie
+        <code class="function">insert_<wbr>searches</code> auf; diese Prozedur lässt
+        <code class="function">search_rows</code> aus
+        <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Search<wbr>.scaly</code> die
+        Werte jeder Tabelle in der Ressource finden und sendet für jede
+        Zeile ein <code class="literal">INSERT</code>
+        (<code class="function">insert_<wbr>search</code>). Welche Werte das sind,
+        behandelt <a class="xref" href="dev-search.html">Kapitel 10</a>.</p>
+<p class="para">Bei der Aktualisierung eines <code class="literal">Patient</code> sind
+        das zwanzig Anweisungen zum Löschen und eine Handvoll zum
+        Einfügen, und jede wäre ein eigener Austausch mit dem Server.
+        Deshalb stellt <code class="function">write_<wbr>searches</code> sie zwischen
+        <code class="methodname">DbConn<wbr>.begin_<wbr>batch</code> und
+        <code class="methodname">DbConn<wbr>.send_<wbr>batch</code>: Bei PostgreSQL sammelt
+        die Verbindung alles, was an Vorbereitungen, Starts, Parametern
+        und Ausführungen folgt, und sendet es in einem einzigen Austausch,
+        bei dem nur eine Antwort zu lesen ist. Es sind
+        dieselben Anweisungen, die sonst einzeln gesendet würden, in
+        derselben Reihenfolge. Bei SQLite, das im Prozess läuft, und bei
+        SQL Server tun die beiden Methoden nichts, und jede Anweisung geht
+        für sich allein hinaus.</p>
+</section>
+<section id="dev-storage-binary" class="section">
+<h3 class="title"><span class="label">9.6.4. </span>Die Daten eines Binarys</h3>
+<p class="para"><span id="dev-storage-binary-indexterm-1" class="indexterm"></span>In PostgreSQL stehen die Nutzdaten eines <code class="literal">Binary</code>
+        nicht in seinem Inhalt. <code class="function">keeps_<wbr>data_<wbr>apart</code>
+        liefert nur für diesen Typ und diese Datenbank wahr.
+        <code class="function">take_data</code> dekodiert das base64 von
+        <code class="literal">data</code>; der Inhalt wird mit
+        <code class="literal">"data":null</code> an dieser Stelle gespeichert
+        (<code class="function">write_<wbr>version</code>), und die Bytes kommen unter
+        der ID und der Version nach
+        <code class="literal">"Binary".resource_data</code>
+        (<code class="function">insert_data</code>). Beim Lesen werden sie neu
+        kodiert wieder eingesetzt (<code class="function">restore_data</code>). Für
+        SQLite und SQL Server hat upstream keine solche Tabelle, und der
+        Inhalt wird gespeichert, wie er kam. Die Zeile eines
+        <code class="literal">Binary</code>, das per PUT unter der ID
+        <code class="literal">b1</code> angelegt wurde, gelesen wie die Zeilen oben,
+        zuerst aus SQLite und dann aus PostgreSQL:</p>
+<pre class="screen">
+b1|1|{"resourceType":"Binary","contentType":"text/plain","data":"SGVsbG8=","id":"b1","meta":{"versionId":"1","lastUpdated":"2026-12-29T12:19:41.997\u002B00:00"}}</pre>
+<pre class="screen">
+b1|1|{"resourceType":"Binary","contentType":"text/plain","data":null,"id":"b1","meta":{"versionId":"1","lastUpdated":"2026-12-29T12:19:42.066\u002B00:00"}}</pre>
+<p class="para">Die Datentabelle von PostgreSQL enthielt dafür
+        <code class="literal">\x48656c6c6f</code>.</p>
+</section>
+</section>
+<section id="dev-storage-differs" class="section">
+<h2 class="title"><span class="label">9.7. </span>Worin sich die Datenbanken unterscheiden</h2>
+<p class="para"><span id="dev-storage-differs-indexterm-1" class="indexterm"></span><span id="dev-storage-differs-indexterm-2" class="indexterm"></span><span id="dev-storage-differs-indexterm-3" class="indexterm"></span>Neben dem Wortlaut des SQL
+      (<a class="xref" href="dev-storage.html#dev-storage-rendering">Abschnitt 9.3.1</a>) und den Skripten des
+      Schemas ist in den Dateien dieses Kapitels Folgendes von Datenbank
+      zu Datenbank verschieden:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Was</th>
+<th class="entry" scope="col">PostgreSQL</th>
+<th class="entry" scope="col">SQLite</th>
+<th class="entry" scope="col">SQL Server</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">eine Datenbank, die es nicht gibt</td>
+<td class="entry">wird über eine Verbindung zu <code class="literal">postgres</code> angelegt</td>
+<td class="entry">die Datei legt die Bibliothek an</td>
+<td class="entry">wird über eine Verbindung zu <code class="literal">master</code> angelegt</td>
+</tr>
+<tr class="row"><td class="entry">Verbindungen</td>
+<td class="entry">ein begrenzter Pool für jeden Thread</td>
+<td class="entry">eine für jeden Thread</td>
+<td class="entry">ein Pool für jeden Thread, ohne Grenze</td>
+</tr>
+<tr class="row"><td class="entry">„Gibt es ein Schema?“ (<code class="function">prepare_<wbr>schema</code>)</td>
+<td class="entry"><code class="literal">information_<wbr>schema<wbr>.schemata</code></td>
+<td class="entry"><code class="literal">sqlite_<wbr>master</code>, Tabellen namens <code class="literal">fire_meta_...</code></td>
+<td class="entry"><code class="literal">sys.schemas</code></td>
+</tr>
+<tr class="row"><td class="entry">ein Skript des Modells</td>
+<td class="entry">wird gesendet, wie es ist; das Schema Typ für Typ</td>
+<td class="entry">ebenso</td>
+<td class="entry">wird an jedem Semikolon geschnitten, „gibt es schon“ wird übergangen</td>
+</tr>
+<tr class="row"><td class="entry">eine Transaktion beginnt (<code class="function">begin</code>)</td>
+<td class="entry"><code class="literal">BEGIN</code></td>
+<td class="entry"><code class="literal">BEGIN IMMEDIATE</code></td>
+<td class="entry"><code class="literal">BEGIN TRANSACTION</code></td>
+</tr>
+<tr class="row"><td class="entry">die aktuelle Zeile wird gesperrt (<code class="function">lock_current</code>)</td>
+<td class="entry"><code class="literal">FOR UPDATE</code></td>
+<td class="entry">nichts: Die Transaktion hält die Datenbank</td>
+<td class="entry"><code class="literal">WITH (UPDLOCK, ROWLOCK)</code> hinter der Tabelle</td>
+</tr>
+<tr class="row"><td class="entry">eine Zeit als Parameter</td>
+<td class="entry">mit ihrer Zeitzone, sechs Stellen</td>
+<td class="entry">UTC ohne Zeitzone, bis zu sieben Stellen</td>
+<td class="entry">wie bei SQLite</td>
+</tr>
+<tr class="row"><td class="entry">ein boolescher Wert als Parameter</td>
+<td class="entry"><code class="literal">t</code>, <code class="literal">f</code></td>
+<td class="entry">1, 0</td>
+<td class="entry">1, 0</td>
+</tr>
+<tr class="row"><td class="entry">ein Zeitpunkt, der nicht lesbar ist (<code class="function">instants_<wbr>readable</code>)</td>
+<td class="entry">die Datenbank lehnt die Anweisung ab</td>
+<td class="entry">wird vor dem Schreiben geprüft</td>
+<td class="entry">wird vor dem Schreiben geprüft</td>
+</tr>
+<tr class="row"><td class="entry">die Daten eines <code class="literal">Binary</code></td>
+<td class="entry">eine eigene Tabelle</td>
+<td class="entry">im Inhalt</td>
+<td class="entry">im Inhalt</td>
+</tr>
+<tr class="row"><td class="entry">die Sekunde einer Version (<code class="function">select_row</code>), die Zeiten einer Historie (<code class="function">sql_history</code>)</td>
+<td class="entry"><code class="literal">EXTRACT(EPOCH ...)</code>, <code class="literal">to_char</code></td>
+<td class="entry"><code class="literal">strftime</code>, <code class="literal">substr</code></td>
+<td class="entry"><code class="literal">DATEDIFF_BIG</code>, <code class="literal">FORMAT</code></td>
+</tr>
+<tr class="row"><td class="entry">eine Suchtabelle, die zur Laufzeit angelegt wird (<code class="function">put_search_<wbr>table</code>)</td>
+<td class="entry"><code class="literal">VARCHAR(64)</code>, <code class="literal">TEXT</code>, <code class="literal">TIMESTAMPTZ</code>, <code class="literal">DECIMAL</code></td>
+<td class="entry"><code class="literal">TEXT</code>, <code class="literal">REAL</code></td>
+<td class="entry"><code class="literal">VARCHAR(64)</code>, <code class="literal">NVARCHAR(450)</code>, <code class="literal">NVARCHAR(MAX)</code>, <code class="literal">DATETIME2</code>, <code class="literal">DECIMAL(18,6)</code>; kein <code class="literal">IF NOT EXISTS</code></td>
+</tr>
+<tr class="row"><td class="entry">die Grenze des endgültigen Löschens (<code class="function">sql_purge</code>)</td>
+<td class="entry">liest die Datenbank</td>
+<td class="entry">liest das Laufzeitsystem</td>
+<td class="entry">liest das Laufzeitsystem</td>
+</tr>
+<tr class="row"><td class="entry">eine Abfrage für eine einzelne Anfrage (<code class="methodname">DbConn<wbr>.begin_<wbr>query</code>)</td>
+<td class="entry">vorbereitet unter einem Namen, der aus ihrem Text gebildet ist</td>
+<td class="entry">die unbenannte Anweisung</td>
+<td class="entry">die unbenannte Anweisung</td>
+</tr>
+<tr class="row"><td class="entry">die Suchzeilen eines Schreibvorgangs</td>
+<td class="entry">ein einziger Austausch</td>
+<td class="entry">Aufrufe der Bibliothek</td>
+<td class="entry">ein Austausch je Anweisung</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Was eine Suche je nach Datenbank anders fragt, steht in
+      <a class="xref" href="dev-search.html">Kapitel 10</a>.</p>
+</section>
+<section id="dev-storage-upgrade" class="section">
+<h2 class="title"><span class="label">9.8. </span>Upgrade-Schritte</h2>
+<p class="para"><span id="dev-storage-upgrade-indexterm-1" class="indexterm"></span><span id="dev-storage-upgrade-indexterm-2" class="indexterm"></span>Ein Modell kann angeben, wie eine Datenbank, die zu einer
+      älteren Version des Modells gehört, zu einer Datenbank seiner
+      eigenen Version wird: mit einem Element <code class="tag">upgrades</code>, das für jeden Schritt ein
+      <code class="tag">upgrade</code> enthält, dessen Attribut
+      <code class="tag">to</code> die Version nennt, zu der der
+      Schritt führt (<code class="filename">model/<wbr>fire.dtd</code>). Das Modell im
+      Repository enthält keine solchen Schritte. Der Generator erzeugt aus
+      einem Schritt zweierlei: sein SQL, mit <code class="function">upgrade-<wbr>step<span class="nb">-s</span>ql</code> von
+      upstream, für jede Datenbank als Skript <code class="literal">upgrade.</code>
+      mit der Version dahinter, und einen Datensatz der Art
+      <code class="literal">U</code> mit dem, was der Server über das SQL hinaus
+      tut, eine Zeile je Aktion (<code class="function">scaly-<wbr>upgrades</code>). Der
+      Datensatz <code class="literal">=:upgrades</code> führt die Versionen der
+      Schritte in der Reihenfolge des Modells auf.</p>
+<p class="para"><code class="function">upgrade_<wbr>database</code> liest die Version der
+      Datenbank einmal (<code class="function">database_<wbr>version</code>) und geht
+      diese Liste durch: Jeden Schritt, hinter dessen Version die
+      Datenbank zurückliegt (<code class="function">version_<wbr>behind</code>), führt
+      <code class="function">upgrade_step</code> aus, und der erste, der scheitert,
+      bricht den Start ab. Ein Schritt ist eine Transaktion:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><code class="function">transaction_<wbr>begin</code>;</p>
+</li>
+<li class="listitem"><p class="para">das Skript des Schritts, wenn er eines hat
+          (<code class="function">database_<wbr>script</code> mit dem Scope);</p>
+</li>
+<li class="listitem"><p class="para">seine Aktionen: <code class="literal">newsearch</code> mit einem Typ
+          und einem Parameter legt die Tabelle des Parameters an und füllt
+          sie aus jeder gespeicherten Ressource, oder füllt die Spalte,
+          wenn der Parameter eine ist (<code class="function">search_<wbr>table</code>,
+          <code class="function">sql_create_<wbr>search</code>); eine Tabelle, die es
+          schon gibt, wird gefüllt, wenn sie leer ist, und lässt den
+          Schritt scheitern, wenn sie Zeilen enthält;
+          <code class="literal">newresource</code> mit einem Typ lädt die
+          Anfangsdaten des Typs (<code class="function">seed_load</code>) und lässt
+          den Schritt scheitern, wenn eine der Ressourcen
+          scheitert;</p>
+</li>
+<li class="listitem"><p class="para">die Version, die in <code class="literal">dbinfo</code> geschrieben
+          wird;</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">transaction_end</code>, das nur festschreibt,
+          wenn alles davon gelungen ist.</p>
+</li>
+</ol>
+</div>
+<p class="para">Was ein Schritt allein durch SQL entfernt oder hinzufügt
+      (<code class="tag">dropsearch</code>, <code class="tag">dropresource</code>,
+      <code class="tag">addhistory</code>, <code class="tag">keepbinarydata</code> von upstream),
+      steht in seinem Skript und braucht keine Aktion. Zwei Aktionen werden
+      in den Datensatz geschrieben und abgelehnt, sobald der Server auf sie
+      trifft: <code class="literal">applybundle</code>, mit der Meldung, dass dieser
+      Server noch keine Upgrade-Bundles anwendet, und
+      <code class="literal">datamigration</code>, das eine von Hand in C#
+      geschriebene Klasse für den C#-Server nennt. Eine Aktion mit
+      irgendeinem anderen Namen wird als eine abgelehnt, die der Server
+      nicht kennt. Mit einer Datenbank, der ein solcher Schritt noch
+      fehlt, startet der Server nicht.</p>
+<p class="para"><code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code> gibt dem Modell zwei
+      Schritte (<code class="filename">tools/<wbr>upgrade/<wbr>model.py</code>) und lässt
+      beide Server je eine Kopie derselben älteren Datenbank anheben
+      (<a class="xref" href="dev-testing.html">Kapitel 3</a>). Die Scaly-Hälfte dieses Tests wurde
+      für dieses Kapitel von Hand mit SQLite ausgeführt: Der Server des
+      unveränderten Modells legte eine Datenbank an, die verknüpften
+      Ressourcen aus <code class="filename">tools/<wbr>turns/<wbr>linked/</code> kamen
+      hinein, <code class="filename">tools/<wbr>upgrade/<wbr>before<wbr>.sqlite.sql</code>
+      versetzte die Datenbank zurück, und dann startete mit ihr der Server,
+      dessen Modell die Schritte enthält. Er gab Folgendes aus</p>
+<pre class="screen">
+Upgrading database to 5.0.1...
+Database upgraded to 5.0.1.
+Upgrading database to 5.0.2...
+Database upgraded to 5.0.2.
+Now listening on: http://localhost:<var class="replaceable">port</var></pre>
+<p class="para">und hinterließ die Version 5.0.2, die Spalte
+      <code class="literal">gender</code> mit ihrem Index wieder an
+      <code class="literal">Patient</code> und die Zeilen, nach denen
+      <code class="filename">tools/<wbr>upgrade/<wbr>rows<wbr>.sqlite.sql</code> fragt: fünf
+      Geschlechter, fünf Familiennamen, drei Zeiträume. Das Skript des
+      ersten Schritts für SQLite bestand aus drei Anweisungen,</p>
+<pre class="programlisting">
+<code class="language-sql"><span class="k">ALTER</span> <span class="k">TABLE</span> "Patient" <span class="k">ADD</span> COLUMN gender TEXT;
+<span class="k">ALTER</span> <span class="k">TABLE</span> Patient_resource_history <span class="k">ADD</span> COLUMN gender TEXT;
+<span class="k">CREATE</span> <span class="k">INDEX</span> IF <span class="k">NOT</span> EXISTS ix_Patient_gender <span class="k">ON</span> "Patient" (gender);</code></pre>
+<p class="para">und sein Datensatz aus zwei Aktionen, <code class="literal">newsearch Patient
+      gender</code> und <code class="literal">newsearch Patient family</code>:
+      Die erste füllt die Spalte, die das Skript angelegt hat, die zweite
+      legt die Tabelle <code class="literal">Patient_<wbr>search_<wbr>family</code> an und
+      füllt sie. Ein zweiter Start desselben Servers gab nur die letzte
+      Zeile aus. Die C#-Hälfte des Tests und mit ihr der Vergleich der
+      beiden Datenbanken wurde für dieses Kapitel nicht
+      ausgeführt.</p>
+</section>
+<section id="dev-storage-must" class="section">
+<h2 class="title"><span class="label">9.9. </span>Was gelten muss</h2>
+<section id="dev-storage-same-rows" class="section">
+<h3 class="title"><span class="label">9.9.1. </span>Was ein Schreibvorgang in den Tabellen hinterlässt, ist, was der C#-Server dort hinterlässt</h3>
+<p class="para"><span id="dev-storage-same-rows-indexterm-1" class="indexterm"></span>Dieselbe Anfrage hinterlässt bei jedem der beiden Server dieselben
+        Zeilen: dieselben Tabellen sind berührt, dieselben Spalten
+        gefüllt, und der Inhalt besteht aus denselben Bytes, bis auf die
+        ID, die ein Server vergibt, und die Zeit. Darauf beruht der Satz
+        „jeder der beiden Server kann mit einer Datenbank weiterarbeiten,
+        die der andere geschrieben hat“, und das reicht bis in
+        Einzelheiten, die niemand so wählen würde: die Stelle von
+        <code class="literal">meta</code> im Inhalt, die dort abgeschnittenen
+        Millisekunden, die Escape-Sequenzen von
+        <code class="literal">System<wbr>.Text.Json</code>, eine Löschung, die keine
+        Version schreibt, die Nummerierung der Suchzeilen ab 0, die Form
+        einer Zeit in einer Spalte von SQLite. Speichert eine Änderung
+        „dieselbe Ressource“ in einer anderen Form, so liest der andere
+        Server diese Ressource als etwas anderes oder antwortet mit
+        anderen Bytes. Deshalb wird eine Änderung an
+        <code class="function">write_<wbr>resource</code>,
+        <code class="function">version_<wbr>params</code>,
+        <code class="function">column_<wbr>param</code>,
+        <code class="function">keep_history</code>,
+        <code class="function">put_database_time</code> oder an der Reihenfolge der
+        Schritte eines Schreibvorgangs zuerst mit der Repository-Klasse
+        von upstream verglichen, und wo upstream etwas tut, das es nicht tun
+        sollte, geschieht hier dasselbe, solange sich sonst eine Zeile
+        unterschiede.</p>
+<p class="para">Das sichert <b class="command">tools/<wbr>measure.s<span class="nb">h t</span>urns</b>
+        (<a class="xref" href="dev-testing.html">Kapitel 3</a>), auf jeder der drei Datenbanken
+        (<code class="envar">FIRE_DATABASE</code>): Die beiden Server wechseln sich an
+        einer Datenbank ab. Für einen <code class="literal">Patient</code>, den
+        beide abwechselnd schreiben, werden die Zeilen seiner Tabelle und
+        seiner Historie an den erwarteten geprüft, nach Version, Spalten,
+        Länge des Inhalts und Operation (<code class="function">rows_of</code>).
+        Bei <code class="literal">Binary</code>, <code class="literal">Observation</code>,
+        <code class="literal">Practitioner</code> und
+        <code class="literal">Provenance</code> muss, was jeder Server geschrieben
+        hat, in jeder Spalte gleich sein, außer in der ID, den Zeiten und
+        dem Inhalt, der nach seiner Länge verglichen wird
+        (<code class="function">other_rows</code>). Die Zeilen der Suchtabellen
+        werden für beide ausgegeben und müssen gleich sein
+        (<code class="function">search_dump</code>). Die Bytes des Inhalts sind
+        durch die Antworten gesichert, denn jeder Server liest, was der
+        andere geschrieben hat, und muss mit denselben Bytes
+        antworten.</p>
+</section>
+<section id="dev-storage-schema-upstream" class="section">
+<h3 class="title"><span class="label">9.9.2. </span>Das Schema ist der Text von upstream, erzeugt und nie von Hand geschrieben</h3>
+<p class="para"><span id="dev-storage-schema-upstream-indexterm-1" class="indexterm"></span>Jede Tabelle und jeder Index, die ein Start anlegt, kommt aus
+        <code class="function">schema<span class="nb">-s</span>ql</code> in
+        <code class="filename">upstream/<wbr>codegen/<wbr>migration.scm</code>, der Funktion,
+        die der C#-Generator für seinen eigenen Server aufruft. Eine
+        Tabelle, die eine Anweisung im Laufzeitsystem hinzufügt, oder ein
+        Skript, das nach dem Erzeugen bearbeitet wurde, ergibt eine
+        Datenbank, wie sie der C#-Server nicht angelegt hat: Er würde mit
+        ihr weiterarbeiten und die Tabelle vermissen oder eine vorfinden,
+        die er nicht erwartet. Eine Änderung am Schema ist deshalb eine
+        Änderung am Modell oder am Generator von upstream, und beide
+        Server bekommen sie. Nur an einer Stelle schreibt das
+        Laufzeitsystem selbst ein <code class="literal">CREATE TABLE</code> für
+        einen Ressourcentyp: in <code class="function">put_search_<wbr>table</code>, für
+        eine Suchtabelle, die ein Upgrade-Schritt oder eine Wartungsroute
+        zur Laufzeit anlegt. Dort steht für jede Datenbank der Wortlaut
+        des Schemas von upstream, und eine Änderung an den Suchtabellen im
+        Generator von upstream wird auch dort vorgenommen.</p>
+<p class="para"><code class="filename">tools/<wbr>schema.sh</code> endet mit einem Fehler,
+        wenn die Skripte kein Schema für PostgreSQL enthalten.
+        <code class="filename">tools/<wbr>variant-<wbr>test.sh</code> und
+        <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code> sichern das Schema
+        selbst: Jedes der beiden lässt beide Server eine Datenbank eines
+        geänderten Modells anlegen oder anheben und vergleicht, was die
+        beiden Datenbanken über ihre Tabellen sagen
+        (<b class="command">pg_dump</b> mit
+        <code class="option"><span class="nb">--s</span>chema<span class="nb">-o</span>nly</code>, <code class="literal">.schema</code> von
+        <b class="command">sqlite3</b>, die Systemtabellen von SQL Server).
+        Der Upgrade-Test sichert damit auf jeder Datenbank auch
+        <code class="function">put_search_<wbr>table</code>, für die Arten von Tabellen,
+        die seine Schritte anlegen.</p>
+</section>
+<section id="dev-storage-schema-parts" class="section">
+<h3 class="title"><span class="label">9.9.3. </span>Das Schemaskript wird dort geschnitten, wo die Kopfzeilen von upstream stehen</h3>
+<p class="para"><code class="function">run_schema</code> erkennt den Anfang des Teils,
+        der zu einem Typ gehört, an der Kommentarzeile, die
+        <code class="function">migration-<wbr>header</code> von upstream davor schreibt:
+        <code class="literal"><span class="nb">--</span> </code>, der Name des Modells,
+        <code class="literal"> FHIR Server - </code>, der Typ und
+        <code class="literal"> Schema</code>
+        (<code class="function">schema_<wbr>header</code>). Bekommt diese Zeile eines
+        Tages einen anderen Wortlaut, wird nichts mehr geschnitten, und
+        das Skript geht als eine Anweisung und eine Transaktion an die
+        Datenbank. Der Kommentar über <code class="function">run_schema</code>
+        sagt, was das in PostgreSQL bei einem Modell mit vielen
+        Ressourcentypen bewirkt: Es endet mit „out of shared memory“ (kein
+        gemeinsamer Speicher mehr), weil für jede Tabelle und jeden Index,
+        die in der Transaktion angelegt werden, eine Sperre gehalten wird.
+        Die beiden Stellen ändern sich gemeinsam. Kein Test nennt diese
+        Regel; aber jedes Skript, das den Scaly-Server mit einem leeren
+        PostgreSQL startet, führt das geschnittene Skript aus.</p>
+</section>
+<section id="dev-storage-one-sql" class="section">
+<h3 class="title"><span class="label">9.9.4. </span>SQL geht nur durch DbConn an eine Datenbank, geschrieben, wie PostgreSQL es liest</h3>
+<p class="para"><span id="dev-storage-one-sql-indexterm-1" class="indexterm"></span>Eine Anweisung wird einmal geschrieben, im Wortlaut von PostgreSQL,
+        und an <code class="methodname">DbConn<wbr>.prepare</code>,
+        <code class="methodname">DbConn<wbr>.prepare_<wbr>unnamed</code>,
+        <code class="methodname">DbConn<wbr>.begin_<wbr>query</code> oder
+        <code class="methodname">DbConn<wbr>.execute</code> übergeben, die sie
+        umschreiben. Braucht eine neue Anweisung etwas, das die
+        Umschreiber nicht kennen, bekommen
+        <code class="function">put_for_<wbr>sqlite</code> und
+        <code class="function">put_for_<wbr>sqlserver</code> eine Zeile dafür, oder, wenn
+        die Bedeutung verschieden ist, wird an Ort und Stelle nach der Art
+        der Datenbank gefragt. Die Umschreiber lesen Zeichen, kein SQL, und
+        eine neue Anweisung muss zu dem passen, was die Umschreiber wofür
+        halten:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">für SQLite ist ein Name in Anführungszeichen mit einem
+            Punkt dahinter das Schema eines Typs; ohne Punkt ist er eine
+            Spalte, es sei denn, er beginnt mit einem Großbuchstaben, dann
+            ist er die Tabelle eines Typs. Eine Spalte, deren Name mit
+            einem Großbuchstaben beginnt, behielte dort ihre
+            Anführungszeichen;</p>
+</li>
+<li class="listitem"><p class="para">eine Typumwandlung besteht aus zwei Doppelpunkten und den
+            Buchstaben dahinter. Bei einem Typ mit etwas in runden
+            Klammern blieben die Klammern stehen;</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal"> FOR UPDATE</code>,
+            <code class="literal">substr(</code>, <code class="literal">SELECT </code> und
+            <code class="literal"> LIMIT </code> werden nur in genau dieser
+            Schreibung gefunden, mit diesen Leerzeichen und dieser Groß-
+            und Kleinschreibung;</p>
+</li>
+<li class="listitem"><p class="para">für SQL Server muss ein <code class="literal">LIMIT 1</code> am Ende
+            der Anweisung oder unmittelbar vor einer schließenden runden
+            Klammer stehen, damit daraus <code class="literal">TOP 1</code> wird;
+            aus jedem anderen Limit wird
+            <code class="literal">OFFSET ... ROWS</code>, das diese Datenbank nur
+            hinter einem <code class="literal">ORDER BY</code> annimmt.</p>
+</li>
+</ul>
+</div>
+<p class="para">Eine Anweisung, die an <code class="classname">DbConn</code> vorbei
+        über die Verbindung eines Pakets gesendet wird, funktioniert in
+        der Datenbank, mit der sie ausprobiert wurde, und scheitert in den
+        anderen. Die Ausnahmen stehen in den Providern, bevor es eine
+        Verbindung des Servers gibt: die Anweisungen, die nach der
+        Datenbank suchen und sie anlegen, jede für ihre eigene Datenbank
+        geschrieben; und <code class="function">prepare_<wbr>schema</code> und die
+        Ausdrücke für Zeiten wählen einen Text nach der Art der Datenbank.
+        Kein Test gilt den Umschreibern für sich allein;
+        <b class="command">tools/<wbr>measure.sh</b> mit
+        <code class="envar">FIRE_DATABASE</code> für jede der Datenbanken schickt die
+        Anweisungen des Laufzeitsystems durch sie hindurch.</p>
+</section>
+<section id="dev-storage-prepared" class="section">
+<h3 class="title"><span class="label">9.9.5. </span>Eine Anweisung, die immer wieder gesendet wird, wird unter einem Namen vorbereitet, und der Name ist die Anweisung</h3>
+<p class="para"><span id="dev-storage-prepared-indexterm-1" class="indexterm"></span><span id="dev-storage-prepared-indexterm-2" class="indexterm"></span>Jede Anweisung, deren Text allein vom Typ abhängt, wird unter einem
+        Namen vorbereitet, der aus dem Typ, einem Unterstrich und dem
+        besteht, was sie tut (<code class="function">statement_name</code>):
+        <code class="literal">Patient_lock</code>, <code class="literal">Patient_keep</code>,
+        <code class="literal">Patient_<wbr>update</code>,
+        <code class="literal">Patient_<wbr>insert</code>,
+        <code class="literal">Patient_<wbr>select</code>, für eine Suchtabelle deren Name
+        (<code class="literal">Patient_<wbr>search_<wbr>family</code>) und derselbe Name mit
+        <code class="literal">_clear</code> für die Anweisung, die sie leert. Die
+        Operationen rufen <code class="methodname">DbConn<wbr>.prepare</code> jedes
+        Mal auf, mit neu gebildetem Text; die Verbindung jedes Pakets
+        liefert sofort wahr, wenn sie den Namen schon hat, und sendet
+        nichts. So parst und plant PostgreSQL eine Anweisung nur einmal je
+        Verbindung, und SQLite kompiliert sie nur einmal. Bei SQL Server
+        behält die Verbindung den Text unter dem Namen und führt ihn mit
+        <code class="literal">sp_executesql</code> aus.</p>
+<p class="para">Aus „der Name ist die Anweisung“ folgt: Von zwei verschiedenen
+        Texten unter einem Namen gilt stillschweigend der erste, solange
+        die Verbindung lebt. Deshalb nennt
+        <code class="function">sql_select</code> seine drei Texte
+        <code class="literal">select</code>, <code class="literal">version</code> und
+        <code class="literal">history</code>. Und deshalb gilt für eine Anweisung,
+        deren Text von etwas anderem als dem Typ abhängt – von einer
+        Spalte, die zur Laufzeit gewählt wird, von einer Bedingung, die da
+        ist oder nicht –: Entweder steht das in ihrem Namen, oder sie ist
+        überhaupt keine benannte Anweisung
+        (<code class="methodname">DbConn<wbr>.prepare_<wbr>unnamed</code>,
+        <code class="methodname">DbConn<wbr>.begin_<wbr>query</code>). Und ein Text für
+        eine einzelne Anfrage, der unter einem eigenen Namen vorbereitet
+        wird, bleibt in der Verbindung, obwohl er nie wieder ausgeführt
+        wird.</p>
+<p class="para">Kein Test sichert das. Aber es lässt sich beobachten: Ist
+        <code class="literal">log_min_<wbr>duration_<wbr>statement</code> auf 0 gestellt,
+        protokolliert PostgreSQL jedes „parse“, „bind“ und „execute“ mit
+        dem Namen der Anweisung. Drei Aktualisierungen eines
+        <code class="literal">Patient</code> wurden über ein und dieselbe Verbindung
+        an den Server gesendet und zwei einzelne über andere; gezählt nach dem
+        Serverprozess von PostgreSQL, der sie ausgeführt hat:</p>
+<pre class="programlisting">
+<code class="language-sh">docker logs <var class="replaceable">container</var> <span class="n">2</span>&#62;&#38;<span class="n">1</span> | grep -E <span class="s">' (parse|execute) Patient_update:'</span> |
+  sed -E <span class="s">'s/^.*UTC \[([0-9]+)\] LOG:  duration: [0-9.]+ ms  (parse|execute) .*/backend \1 \2/'</span> |
+  sort | uniq -c</code></pre>
+<pre class="screen">
+   3 backend 104 execute
+   1 backend 104 parse
+   1 backend 119 execute
+   1 backend 119 parse
+   1 backend 96 execute
+   1 backend 96 parse</pre>
+</section>
+<section id="dev-storage-one-transaction" class="section">
+<h3 class="title"><span class="label">9.9.6. </span>Ein Schreibvorgang ist eine Transaktion, und die Version, die er ersetzt, geht zuerst in die Historie</h3>
+<p class="para"><span id="dev-storage-one-transaction-indexterm-1" class="indexterm"></span>Die Zeile der Historie, die neue aktuelle Zeile, die Daten eines
+        <code class="literal">Binary</code> und die Suchzeilen eines Schreibvorgangs
+        werden gemeinsam festgeschrieben oder gar nicht. Jeder Schritt
+        belegt <code class="literal">ok</code>, jeder spätere läuft nur, solange es
+        wahr ist, und <code class="function">end_transaction</code> ist die einzige
+        Stelle, die festschreibt. Ein neuer Schritt eines Schreibvorgangs
+        gehört zwischen <code class="function">begin</code> und
+        <code class="function">end_transaction</code> und in diese Kette; ein
+        Rücksprung zwischen den beiden lässt eine Transaktion offen, auf
+        einer Verbindung, die nie zurückgegeben wird, oder auf der eigenen
+        des Threads. Auch die Reihenfolge darin ist die von upstream:
+        <code class="function">keep_history</code> kopiert die Zeile, die aktuell
+        ist, und läuft deshalb, bevor die Zeile geändert wird.</p>
+<p class="para">Eine Operation, die mit einem Scope aufgerufen wird, darf
+        nichts beenden. Deshalb prüft jede Operation den Scope in
+        <code class="function">begin</code>,
+        <code class="function">end_transaction</code> und
+        <code class="function">give_back</code> und schreibt nie von sich aus fest
+        und gibt nie von sich aus eine Verbindung frei: Ein Eintrag aus
+        der Transaktion eines Bundles, der die Verbindung zurückgäbe,
+        überließe sie einer anderen Anfrage, während die Transaktion auf
+        ihr noch offen ist.</p>
+<p class="para">Der Wechsellauf sendet ein Bundle, dessen Transaktion
+        scheitert
+        (<code class="filename">tools/<wbr>turns/<wbr>bundles/<wbr>transaction-<wbr>fails.json</code>),
+        an beide Server, und sie müssen gleich antworten
+        (<a class="xref" href="dev-testing.html">Kapitel 3</a>). Kein Test lässt einen einzelnen
+        Schreibvorgang zwischen zwei seiner Anweisungen scheitern.</p>
+</section>
+<section id="dev-storage-locked" class="section">
+<h3 class="title"><span class="label">9.9.7. </span>Aktualisieren und Löschen sehen die aktuelle Version bei gesperrter Zeile an</h3>
+<p class="para"><code class="function">lock_current</code> ist die erste Anweisung beim
+        Aktualisieren, beim Löschen und beim Rollback, innerhalb der
+        Transaktion. Die nächste Version ist um eins höher als die dabei
+        gelesene, und <code class="literal">If<span class="nb">-M</span>atch</code> wird mit der gelesenen
+        verglichen. Ohne die Sperre würden zwei gleichzeitige
+        Aktualisierungen einer Ressource beide die Version 2 lesen und
+        beide eine Version 3 schreiben wollen. Die Sperre wird auf drei
+        Arten ausgedrückt: durch die Wörter <code class="literal">FOR UPDATE</code>
+        am Ende der Anweisung, bei SQL Server durch den Hinweis (Hint)
+        hinter der Tabelle und bei SQLite durch die Transaktion selbst,
+        die mit <code class="literal">BEGIN IMMEDIATE</code> beginnt. Eine neue
+        Operation, die eine Zeile ändert, die sie vorher gelesen hat,
+        beginnt genauso. Kein Test sendet zwei Schreibvorgänge für eine
+        Ressource gleichzeitig.</p>
+</section>
+<section id="dev-storage-batch-writes" class="section">
+<h3 class="title"><span class="label">9.9.8. </span>Die Suchzeilen eines Schreibvorgangs sind ein einziger Austausch, und in einen Stapel kommen nur Anweisungen, die schreiben</h3>
+<p class="para"><span id="dev-storage-batch-writes-indexterm-1" class="indexterm"></span><span id="dev-storage-batch-writes-indexterm-2" class="indexterm"></span><span id="dev-storage-batch-writes-indexterm-3" class="indexterm"></span>Zwischen <code class="methodname">DbConn<wbr>.begin_<wbr>batch</code> und
+        <code class="methodname">DbConn<wbr>.send_<wbr>batch</code> wird bei PostgreSQL
+        nichts gesendet, und <code class="methodname">DbConn.run</code> liefert
+        sofort wahr, was auch immer der Server sagen wird. Deshalb darf
+        keine Anweisung in einem Stapel lesen: Es gibt keine Zeilen, die
+        man abfragen könnte, und von einer Anweisung, die dort vorbereitet wird, wird
+        angenommen, dass sie keine liefert. Das Ergebnis von allem ist der
+        Rückgabewert von <code class="methodname">DbConn<wbr>.send_<wbr>batch</code>, den
+        <code class="function">write_<wbr>searches</code> zusammen mit dem eigenen
+        weitergibt; ein Aufrufer, der ihn fallen lässt, schreibt einen
+        Schreibvorgang fest, dessen Suchzeilen der Server abgelehnt hat.
+        Nach einem abgelehnten Stapel muss die Transaktion zurückgerollt
+        werden, und das tut <code class="function">end_transaction</code>, wenn es
+        den Wert „falsch“ übergeben bekommt.</p>
+<p class="para">Der Stapel darf nichts an dem ändern, was gespeichert wird: Es
+        sind dieselben Anweisungen, in der Reihenfolge, die sie einzeln
+        hatten, innerhalb der offenen Transaktion. Die Suchzeilen wieder
+        aus dem Stapel herauszunehmen kostet nur Zeit. Kommt dagegen eine
+        Anweisung hinein, deren Antwort die Operation braucht, bevor sie
+        weitergeht – die Sperre, die höchste Version einer Historie –, geht
+        diese Antwort verloren. Dass die Zeilen dieselben sind, sichert
+        der Wechsellauf (<a class="xref" href="dev-storage.html#dev-storage-same-rows">Abschnitt 9.9.1</a>); dass es
+        ein einziger Austausch ist, sichert kein Test.</p>
+</section>
+<section id="dev-storage-foreign-keys" class="section">
+<h3 class="title"><span class="label">9.9.9. </span>Bei SQLite schaltet jede Verbindung die Fremdschlüssel ein</h3>
+<p class="para"><span id="dev-storage-foreign-keys-indexterm-1" class="indexterm"></span><span id="dev-storage-foreign-keys-indexterm-2" class="indexterm"></span>Beim Löschen wird für die Suchtabellen keine Anweisung gesendet. Die
+        Zeilen der Ressource verschwinden, weil jede Suchtabelle mit
+        <code class="literal">ON DELETE CASCADE</code> auf die Tabelle des Typs
+        verweist. SQLite beachtet einen solchen Schlüssel nur in einer
+        Verbindung, in der die Fremdschlüssel eingeschaltet sind, und ob
+        sie es von Haus aus sind, hängt vom Build der Bibliothek ab: Der
+        Kommentar im Provider sagt, dass sie in der Bibliothek, die
+        upstream mitliefert, eingeschaltet sind und in der des Systems
+        nicht. Deshalb übergibt
+        <code class="methodname">SqliteProvider<wbr>.initialize</code> an
+        <code class="function">configure</code> die Anweisung
+        <code class="literal">PRAGMA foreign_keys = ON</code> als das Skript, das
+        jede Verbindung beim Öffnen ausführt. Eine Verbindung, die auf
+        anderem Weg geöffnet wird, ließe die Suchzeilen gelöschter
+        Ressourcen zurück, und eine Ressource, die unter derselben ID
+        wieder angelegt wird, stieße auf sie: Der Schlüssel einer
+        Suchtabelle besteht aus der Nummer der Zeile und der ID der
+        Ressource. Der Lauf in <a class="xref" href="dev-storage.html#dev-storage-rows">Abschnitt 9.6.1</a> zeigt,
+        dass die Zeilen nach einer Löschung in SQLite weg sind; der
+        Wechsellauf, bei dem <code class="envar">FIRE_DATABASE</code> auf
+        <code class="literal">sqlite</code> gesetzt ist, vergleicht dort die
+        Suchzeilen beider Server.</p>
+</section>
+<section id="dev-storage-refused-alike" class="section">
+<h3 class="title"><span class="label">9.9.10. </span>Was PostgreSQL ablehnt, lehnt das Laufzeitsystem für die Datenbanken ab, die es annähmen</h3>
+<p class="para">PostgreSQL liest eine Zeit in ein
+        <code class="literal">TIMESTAMPTZ</code> ein und lehnt eine Anweisung mit
+        einer Zeit ab, die es nicht lesen kann; der Schreibvorgang
+        scheitert. SQLite speichert in einer Textspalte jeden Text. Eine
+        Ressource, deren Zeitpunkt eine eigene Spalte hat und unsinnig
+        ist, würde dort gespeichert, und was diese Spalte später liest,
+        stieße darauf. Deshalb fragen das Anlegen und das Aktualisieren
+        zuerst <code class="function">instants_<wbr>readable</code>, wenn die Datenbank
+        nicht PostgreSQL ist, und scheitern so, wie PostgreSQL sie
+        scheitern lässt. Derselbe Gedanke steckt in
+        <code class="function">sql_purge</code>, das die Grenze selbst liest, wenn
+        die Datenbank es nicht täte. Eine neue Spalte oder ein neuer
+        Parameter mit einem Typ, den die nachsichtige Datenbank nicht
+        prüft, bekommt hier seine Prüfung. Zu den Schritten des
+        Wechsellaufs (<code class="filename">tools/<wbr>turns/<wbr>steps.txt</code>) gehört
+        ein Schreibvorgang, dessen <code class="literal">Provenance</code> als
+        Zeitpunkt der Aufzeichnung <code class="literal">nonsense</code> angibt; er
+        geht auf jeder Datenbank an beide Server.</p>
+</section>
+<section id="dev-storage-kind-shared" class="section">
+<h3 class="title"><span class="label">9.9.11. </span>Welche Datenbank in Gebrauch ist, wird einmal abgelegt, bevor es die Threads gibt, in einer gemeinsamen Zelle</h3>
+<p class="para"><span id="dev-storage-kind-shared-indexterm-1" class="indexterm"></span><code class="function">initialize</code> legt die Art in
+        <code class="literal">database_kind</code> ab, einer
+        <code class="literal">shared atomic</code>-Zelle in
+        <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Database<wbr>.scaly</code>, und
+        zwar mit <code class="literal">scaly_<wbr>atomic_<wbr>store_u64</code>;
+        <code class="function">database_<wbr>in_use</code> lädt sie. Eine gewöhnliche
+        globale Variable von Scaly hat jeder Thread für sich, wie der
+        Kommentar dort sagt: Legte der Thread, der den Server startet, die
+        Art in einer solchen Variablen ab, so läsen die Threads, die
+        Anfragen beantworten, etwas anderes; und jede Operation in
+        <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Repository<wbr>.scaly</code>
+        liefert <code class="constant">FAILED</code>, wenn die Art 0 ist. Dasselbe
+        gilt für <code class="literal">database_<wbr>fresh</code> und für den Index des
+        Modells (<code class="function">model_<wbr>install</code>). Aus demselben Grund
+        wird den Paketen vor der ersten Anfrage gesagt, womit sie sich
+        verbinden sollen (<code class="function">configure</code>,
+        <code class="function">tds_configure</code>), und sie halten das in einer
+        eigenen gemeinsamen Zelle fest. Was neu hinzukommt und allen
+        Threads bekannt sein muss, geht denselben Weg. Das sichert jede
+        Anfrage an einen gestarteten Server, die bis zur Datenbank
+        gelangt.</p>
+</section>
+<section id="dev-storage-version-last" class="section">
+<h3 class="title"><span class="label">9.9.12. </span>Ein Upgrade-Schritt ist eine Transaktion, die mit der Version endet, und die Schritte laufen in der Reihenfolge des Modells</h3>
+<p class="para"><span id="dev-storage-version-last-indexterm-1" class="indexterm"></span><span id="dev-storage-version-last-indexterm-2" class="indexterm"></span>Welche Schritte eine Datenbank hinter sich hat, sagt die Version in
+        <code class="literal">dbinfo</code> und sonst nichts. Deshalb schreibt der
+        Schritt selbst die Version, als Letztes in seiner Transaktion: Ein
+        Schritt, der scheitert, wird samt seiner Version zurückgerollt,
+        und der nächste Start führt ihn noch einmal aus. Würde die Version
+        vor der Arbeit des Schritts oder außerhalb seiner Transaktion
+        geschrieben, so würde der Schritt nach einem abgebrochenen Start
+        endgültig übergangen.</p>
+<p class="para"><code class="function">upgrade_<wbr>database</code> liest die Version einmal
+        und vergleicht jeden Schritt mit diesem einen gelesenen Wert.
+        Deshalb müssen die Schritte im Modell in aufsteigender Reihenfolge
+        stehen: Ein Schritt, der hinter einem höheren steht, würde nach
+        diesem ausgeführt und die höhere Version mit einer niedrigeren
+        überschreiben. Ebenso darf der letzte Schritt nicht über die eigene
+        Version des Modells hinausgehen, sonst wäre die Datenbank, die er
+        hinterlässt, neuer als das Programm, das sie angelegt hat, und
+        würde beim nächsten Start abgelehnt.
+        <code class="function">upgrade_<wbr>database</code> prüft beides vor dem ersten
+        Schritt und bei jedem Start. Stimmen Versionen nicht, meldet die
+        Prozedur <code class="literal">Nothing is upgraded</code> (es wird nichts
+        angehoben) und nennt sie, und der Server startet nicht. Und eine
+        Datenbank, die neuer ist als das Programm, wird noch vor alledem
+        abgelehnt (<code class="function">prepare_<wbr>schema</code>): Der Server kennt
+        die Schritte nicht, die eine solche Datenbank hinter sich hat.
+        Nicht geprüft wird das Gegenteil: Eine Datenbank, die hinter dem
+        Modell zurückliegt und für die es keinen Schritt gibt, der sie
+        anhebt, wird ohne eine Meldung so bedient, wie sie ist.</p>
+<p class="para">Das sichert <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code> auf jeder
+        Datenbank, mit zwei Schritten: Die Version, die beide Server
+        hinterlassen, das Schema, die Zeilen, die die Schritte geschrieben
+        haben, und die Meldungen, die beide Server zu jedem Schritt
+        ausgeben, müssen gleich sein. Was einen Start scheitern lässt, sichert
+        <code class="filename">tools/<wbr>checks/<wbr>start.sh</code>, mit SQLite: an
+        Servern, die mit Schritten in falscher Reihenfolge, mit einem
+        Schritt jenseits der Version des Modells oder mit Anfangsdaten
+        gebaut sind, die sich nicht laden lassen, und an einer Datenbank,
+        die neuer ist.</p>
+</section>
+<section id="dev-storage-unbuilt-actions" class="section">
+<h3 class="title"><span class="label">9.9.13. </span>Eine Upgrade-Aktion, die der Server nicht kann, lässt den Schritt scheitern und wird beim Namen genannt</h3>
+<p class="para">Der Generator schreibt <code class="literal">applybundle</code> und
+        <code class="literal">datamigration</code> in den Datensatz eines Schritts,
+        obwohl das Laufzeitsystem keine der beiden ausführt, und
+        <code class="function">upgrade_step</code> gibt aus, auf welche Aktion es
+        getroffen ist, und scheitert. Das ist Absicht. Fehlte
+        die Aktion im Datensatz, würde ein solcher Schritt sein SQL
+        ausführen, seine Version schreiben und eine Datenbank
+        hinterlassen, die eine Version angibt, auf die ihre Daten nie
+        gebracht wurden. Kommt im Generator von upstream eine Aktion
+        hinzu, so nimmt dieselbe Änderung sie auch in
+        <code class="function">scaly-<wbr>upgrade-<wbr>action</code> aus
+        <code class="filename">codegen/<wbr>model.scm</code> auf: als etwas, das
+        <code class="function">upgrade_step</code> ausführt, oder als etwas, das es
+        namentlich ablehnt. Wird das vergessen, lehnt der letzte Zweig von
+        <code class="function">upgrade_step</code> sie trotzdem ab, als eine
+        Aktion, die dieser Server nicht kennt; er bleibt der letzte Zweig,
+        hinter jeder Aktion, die der Server ausführt.</p>
+<p class="para">Das sichert <code class="filename">tools/<wbr>checks/<wbr>start.sh</code>: Das
+        Skript baut einen Server, in dessen Modell ein Schritt eine Aktion
+        hat, die niemand kennt, und startet ihn; verlangt sind Status 3
+        und der Name der Aktion. Dass <code class="literal">applybundle</code> und
+        <code class="literal">datamigration</code> abgelehnt werden, ist aus dem
+        Quelltext gelesen.</p>
+</section>
+</section>
+<section id="dev-storage-tests" class="section">
+<h2 class="title"><span class="label">9.10. </span>Die Skripte, die es sichern</h2>
+<p class="para">Sie sind in <a class="xref" href="dev-testing.html">Kapitel 3</a> beschrieben. Die
+      ersten drei stellen die beiden Server nebeneinander; jedes nimmt
+      <code class="envar">FIRE_DATABASE</code> mit <code class="literal">postgresql</code>,
+      <code class="literal">sqlite</code> oder <code class="literal">sqlserver</code>. Das
+      letzte fragt den Scaly-Server allein.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><b class="command">tools/<wbr>measure.s<span class="nb">h t</span>urns</b><span id="dev-storage-tests-indexterm-1" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">die Zeilen, die jeder der beiden Server schreibt, die
+            Suchzeilen, und dass jeder Server liest, was der andere
+            geschrieben hat.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/<wbr>variant-<wbr>test.sh</code><span id="dev-storage-tests-indexterm-2" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">ein geändertes Modell
+            (<code class="filename">tools/<wbr>variants/<wbr>nohistory/</code>: zwei Typen,
+            die keine Historie führen): das Schema, das beide Server
+            anlegen, die Antworten und die Zeilen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code><span id="dev-storage-tests-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">eine Datenbank, die zwei Upgrade-Schritte anheben:
+            Version, Schema, Zeilen und die ausgegebenen Meldungen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/<wbr>checks/<wbr>start.sh</code><span id="dev-storage-tests-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">was ein Start ablehnt, jeweils mit dem Status und der
+            gemeldeten Zeile: Verbindungszeichenfolgen, Dateien, in die
+            nicht geschrieben werden kann, Anfangsdaten, Upgrade-Schritte.
+            Die Fälle, die ein vorhandenes PostgreSQL brauchen, laufen,
+            wenn <code class="envar">FIRE_CHECK_PG</code> eines nennt.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Nach einer Änderung an einer Datei dieses Kapitels ist der
+      Wechsellauf auf allen drei Datenbanken fällig: Fast jede Zeile hier
+      ist auf drei Arten ausgedrückt, und wer sie schreibt, hat nur eine
+      davon vor Augen. Ist der C#-Server nicht zur Hand, so verlangt eine
+      ehrliche Prüfung mindestens das, was auch für dieses Kapitel
+      geschehen ist: ein Server mit SQLite und einer mit PostgreSQL, dieselben
+      Anfragen an beide, und die Zeilen mit <b class="command">sqlite3</b> und
+      <b class="command">psql</b> gelesen.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-interactions.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 8. Validierung, Bundles und die übrigen Interaktionen</span></a><a rel="next" class="next" href="dev-search.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 10. Die Suche</span></a></nav>
+</footer>
+</body>
+</html>

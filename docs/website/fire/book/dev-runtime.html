@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7. The Runtime – The fire Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The fire Book">
+<link rel="up" href="part-dev-runtime.html" title="Part III. The Runtime">
+<link rel="prev" href="part-dev-runtime.html" title="Part III. The Runtime">
+<link rel="next" href="dev-interactions.html" title="Chapter 8. Validation, Bundles and the Other Interactions">
+<link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-runtime.html" title="Deutsch">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The fire Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-runtime.html">Part III. The Runtime</a></li><li><span aria-current="page">Chapter 7. The Runtime</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-runtime.html" title="Part III. The Runtime"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-runtime.html" title="Part III. The Runtime"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The fire Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-interactions.html" title="Chapter 8. Validation, Bundles and the Other Interactions"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-runtime.html">Deutsch</a></nav>
+</header>
+<main id="text">
+<section id="dev-runtime" class="chapter">
+<h1 class="title"><span class="label">Chapter 7. </span>The Runtime</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-runtime.html#dev-runtime-package"><span class="label">7.1. </span>The Package and Its Modules</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-model"><span class="label">7.2. </span>The Model Handed Over</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-start"><span class="label">7.3. </span>How the Program Starts</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-config"><span class="label">7.4. </span>Settings</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-serving"><span class="label">7.5. </span>Threads, Tasks and Connections</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-end"><span class="label">7.6. </span>The End on a Signal</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-routes"><span class="label">7.7. </span>From a Method and a Path to a Handler</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-reading"><span class="label">7.8. </span>What a Handler Reads, and in Which Order It Tests</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-answers"><span class="label">7.9. </span>Answers</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-files"><span class="label">7.10. </span>The Web Root</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-bytes"><span class="label">7.11. </span>The Bytes of an Answer</a><ol>
+<li class="section"><a href="dev-runtime.html#dev-runtime-json"><span class="label">7.11.1. </span>JSON</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-times"><span class="label">7.11.2. </span>Times and Ids</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-xml"><span class="label">7.11.3. </span>XML</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-subset"><span class="label">7.11.4. </span>A Resource Cut Down</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-must"><span class="label">7.12. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-runtime.html#dev-runtime-no-type"><span class="label">7.12.1. </span>The runtime is written for no resource type, and names two</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-shared"><span class="label">7.12.2. </span>The model's text outlives the call, and what the start sets for the requests lies in a shared atomic cell</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-signals-first"><span class="label">7.12.3. </span>The signals are blocked before the first thread is started</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-settings-names"><span class="label">7.12.4. </span>A setting has the name the C# server reads it by</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-setting-refused"><span class="label">7.12.5. </span>A setting the server cannot take ends the start, and what it does less than a setting could mean is said</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-every-answer"><span class="label">7.12.6. </span>Every request gets its answer: the interim one when it waits for it, and a refusal also while it is still sending</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-escaped"><span class="label">7.12.7. </span>Every value written into a page is escaped for its place</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-route-rule"><span class="label">7.12.8. </span>A route is found by its literal segments first, then by the order it was added in, and the web root stands before all</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-one-door"><span class="label">7.12.9. </span>A FHIR answer leaves through send_resource, with its status and fields set before</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-dotnet"><span class="label">7.12.10. </span>What a client or a row may have written is written with text_dotnet and value_dotnet</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-words"><span class="label">7.12.11. </span>An error has upstream's status, code and words, and the tests stand in upstream's order</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-form-order"><span class="label">7.12.12. </span>The form of an answer is decided in upstream's order: a _format alone, else the Accept field by substring</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-files-reach"><span class="label">7.12.13. </span>The web root hands out a file with a known ending below the root, and nothing else</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-tests"><span class="label">7.13. </span>Which Tests Hold It</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-runtime-indexterm-1" class="indexterm"></span><span id="dev-runtime-indexterm-2" class="indexterm"></span>The runtime is the Scaly package <code class="literal">fhir</code> in
+    <code class="filename">packages/<wbr>fhir<span class="nb">/0</span>.1.0/</code>: everything of the Scaly
+    server that is written by hand. It is handed a model as one text,
+    reaches a database, sets its routes from the model's list of
+    resource types, and listens until a signal asks it to end. This
+    chapter says how the package is cut, how the program starts and
+    ends, how a method and a path become a handler, what a handler
+    answers with, and how the bytes of an answer are written -- the
+    last with one question behind every line: the C# server answers the
+    same request with the same bytes, and the runtime has to. What a
+    handler does with a resource is the subject of
+    <a class="xref" href="dev-interactions.html">Chapter 8</a>, the database of
+    <a class="xref" href="dev-storage.html">Chapter 9</a>, search of
+    <a class="xref" href="dev-search.html">Chapter 10</a>.</p>
+<section id="dev-runtime-package" class="section">
+<h2 class="title"><span class="label">7.1. </span>The Package and Its Modules</h2>
+<p class="para"><span id="dev-runtime-package-indexterm-1" class="indexterm"></span><span id="dev-runtime-package-indexterm-2" class="indexterm"></span>The package file,
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir<wbr>.scaly</code>, names what
+      the runtime leans on and lists its modules. The six
+      <code class="literal">package</code> lines are all packages the Scaly
+      toolchain brings; nothing is fetched from elsewhere:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> http <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> json <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> pg <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> sqlite <span class="n">0</span>.<span class="n">1</span>.<span class="n">0</span>
+<span class="k">package</span> tds <span class="n">0</span>.<span class="n">1</span>.<span class="n">0</span></code></pre>
+<p class="para"><code class="literal">scaly</code> is the standard library (pages,
+      arrays and slices, files, TCP, threads and tasks, the signals);
+      <code class="literal">http</code> the HTTP server -- the
+      <code class="classname">Request</code>, the <code class="classname">Response</code>,
+      the <code class="classname">Router</code>, the connection loop, the cache
+      of files; <code class="literal">json</code> the reader, the value tree
+      <code class="classname">JsonValue</code> and the writer
+      <code class="classname">JsonWriter</code>; <code class="literal">pg</code>,
+      <code class="literal">sqlite</code> and <code class="literal">tds</code> the drivers
+      for PostgreSQL, SQLite and SQL Server. The runtime has no HTTP
+      parser, no JSON parser and no wire protocol of its own; where
+      this chapter says what one of these packages does, it was read
+      in the toolchain's sources, and the place to change it is
+      there.</p>
+<p class="para">A module is a file of
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0<span class="nb">/f</span>hir/</code> named after it,
+      and the four that hold modules of their own
+      (<code class="literal">postgresql</code>, <code class="literal">sqlite</code>,
+      <code class="literal">sqlserver</code>, <code class="literal">sql</code>) have a
+      directory of that name beside their file. The package file lists
+      them in the order below; a routine is called by its bare name from any module --
+      <code class="function">answer_<wbr>format</code> of the sixth calls
+      <code class="function">parse_<wbr>pairs</code> of the twelfth --, so the order
+      of the list binds nothing.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 21%"><col style="width: 57%"><col style="width: 21%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">module</th>
+<th class="entry" scope="col">what it holds</th>
+<th class="entry" scope="col">treated in</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">Config</code></td>
+<td class="entry">the settings, read from the environment, and the judging of an address and a connection string; the numbers of the three databases</td>
+<td class="entry"><a class="xref" href="dev-runtime.html#dev-runtime-config">Section 7.4</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Json</code></td>
+<td class="entry">bytes appended to a buffer: a text, a decimal number, a text in lower case</td>
+<td class="entry"><a class="xref" href="dev-runtime.html#dev-runtime-json">Section 7.11.1</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Instant</code></td>
+<td class="entry">a point in time and the forms it is written in</td>
+<td class="entry"><a class="xref" href="dev-runtime.html#dev-runtime-times">Section 7.11.2</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Uuid</code></td>
+<td class="entry">a random id</td>
+<td class="entry"><a class="xref" href="dev-runtime.html#dev-runtime-times">Section 7.11.2</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Xml</code></td>
+<td class="entry">a resource in JSON written as XML</td>
+<td class="entry"><a class="xref" href="dev-runtime.html#dev-runtime-xml">Section 7.11.3</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">FhirResult</code></td>
+<td class="entry">the form an answer is asked in, the one door every FHIR answer leaves by, the OperationOutcome of an error</td>
+<td class="entry"><a class="xref" href="dev-runtime.html#dev-runtime-answers">Section 7.9</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Resource</code></td>
+<td class="entry">the types the server stores, how a write or a read ended, the bytes a version is stored as</td>
+<td class="entry"><a class="xref" href="dev-runtime.html#dev-runtime-json">Section 7.11.1</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Tables</code></td>
+<td class="entry">the model at run time: its text indexed once, asked by kind and key</td>
+<td class="entry"><a class="xref" href="dev-runtime.html#dev-runtime-model">Section 7.2</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Validator</code></td>
+<td class="entry">what a resource must be before it is stored</td>
+<td class="entry"><a class="xref" href="dev-interactions.html">Chapter 8</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Binary</code></td>
+<td class="entry">the one type whose data is kept apart and answered as bytes</td>
+<td class="entry"><a class="xref" href="dev-interactions.html">Chapter 8</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Search</code></td>
+<td class="entry">the rows a resource puts into its search tables</td>
+<td class="entry"><a class="xref" href="dev-search.html">Chapter 10</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Query</code></td>
+<td class="entry">a request's parameters as pairs, decoded, in the order they came</td>
+<td class="entry"><a class="xref" href="dev-runtime.html#dev-runtime-reading">Section 7.8</a>, <a class="xref" href="dev-search.html">Chapter 10</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Db</code></td>
+<td class="entry">a connection to the database in use, whichever it is, and its dialect</td>
+<td class="entry"><a class="xref" href="dev-storage.html">Chapter 9</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">postgresql</code>, <code class="literal">sqlite</code>, <code class="literal">sqlserver</code></td>
+<td class="entry">each one module <code class="literal">DatabaseProvider</code>: where the database is and how a connection to it is opened</td>
+<td class="entry"><a class="xref" href="dev-storage.html">Chapter 9</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Database</code></td>
+<td class="entry">the provider as a union of the three, and the work at the start</td>
+<td class="entry"><a class="xref" href="dev-storage.html">Chapter 9</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">sql</code></td>
+<td class="entry">the operations on the database, written once for all three: <code class="literal">ResourceRepository</code></td>
+<td class="entry"><a class="xref" href="dev-storage.html">Chapter 9</a></td>
+</tr>
+<tr class="row"><td class="entry"></td>
+<td class="entry"><code class="literal">SearchQueryBuilder</code>, <code class="literal">Autocomplete</code></td>
+<td class="entry"><a class="xref" href="dev-search.html">Chapter 10</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Repository</code></td>
+<td class="entry">the operations the handlers call, each sent on to the database in use</td>
+<td class="entry"><a class="xref" href="dev-storage.html">Chapter 9</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Chains</code></td>
+<td class="entry">chained and reverse chained parameters, included resources</td>
+<td class="entry"><a class="xref" href="dev-search.html">Chapter 10</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Composite</code></td>
+<td class="entry">composite parameters</td>
+<td class="entry"><a class="xref" href="dev-search.html">Chapter 10</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Subset</code></td>
+<td class="entry">a resource of a search's answer cut down by <code class="literal">_summary</code> or <code class="literal">_elements</code></td>
+<td class="entry"><a class="xref" href="dev-runtime.html#dev-runtime-subset">Section 7.11.4</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Files</code></td>
+<td class="entry">the files of the web root</td>
+<td class="entry"><a class="xref" href="dev-runtime.html#dev-runtime-files">Section 7.10</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Metadata</code></td>
+<td class="entry">the capability statement, a type's search parameters, the two health routes</td>
+<td class="entry"><a class="xref" href="dev-interactions.html">Chapter 8</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Handlers</code></td>
+<td class="entry">the routes of a resource type and their handlers</td>
+<td class="entry"><a class="xref" href="dev-runtime.html#dev-runtime-routes">Section 7.7</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">SystemHistory</code></td>
+<td class="entry">the history of all types in one Bundle</td>
+<td class="entry"><a class="xref" href="dev-interactions.html">Chapter 8</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Patch</code></td>
+<td class="entry">a JSON Patch on a stored resource</td>
+<td class="entry"><a class="xref" href="dev-interactions.html">Chapter 8</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Seed</code></td>
+<td class="entry">the seed data</td>
+<td class="entry"><a class="xref" href="dev-interactions.html">Chapter 8</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Admin</code></td>
+<td class="entry">the routes for the upkeep of a database</td>
+<td class="entry"><a class="xref" href="dev-interactions.html">Chapter 8</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Bundle</code></td>
+<td class="entry">a batch, a transaction or a searchset sent to the server</td>
+<td class="entry"><a class="xref" href="dev-interactions.html">Chapter 8</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Upgrade</code></td>
+<td class="entry">the upgrade steps at the start</td>
+<td class="entry"><a class="xref" href="dev-storage.html">Chapter 9</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Server</code></td>
+<td class="entry">the one procedure a generated program calls, and what every connection runs</td>
+<td class="entry"><a class="xref" href="dev-runtime.html#dev-runtime-start">Section 7.3</a>, <a class="xref" href="dev-runtime.html#dev-runtime-serving">Section 7.5</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="dev-runtime-model" class="section">
+<h2 class="title"><span class="label">7.2. </span>The Model Handed Over</h2>
+<p class="para"><span id="dev-runtime-model-indexterm-1" class="indexterm"></span><span id="dev-runtime-model-indexterm-2" class="indexterm"></span>The program the generator writes,
+      <code class="filename made">server/<wbr>fire<wbr>.scaly</code>, is a
+      <code class="function">main</code> of four lines: it makes an array of
+      bytes, lets <code class="function">model_<wbr>write</code> and
+      <code class="function">schema_<wbr>write</code> append to it, and calls
+      <code class="function">serve_<wbr>model</code> with the array as a slice. Those
+      two procedures are the generated modules
+      <code class="filename made">server/<wbr>fire/<wbr>Model<wbr>.scaly</code> and
+      <code class="filename made">server/<wbr>fire/<wbr>Schema<wbr>.scaly</code>, and
+      each of their statements appends one string. So the model reaches
+      the runtime as data: one text of records, and no generated routine
+      the runtime calls back.</p>
+<p class="para"><span id="dev-runtime-model-indexterm-3" class="indexterm"></span>A record begins with a line
+      <code class="literal">@@</code><var class="replaceable">kind</var><code class="literal">:</code><var class="replaceable">key</var>
+      and holds what follows up to the next such line, without its last
+      line feed. The kind is one character. The head of the generated
+      <code class="filename made">server/<wbr>fire/<wbr>Model<wbr>.scaly</code> lists every kind, and it is written
+      by <code class="filename">codegen/<wbr>model.scm</code>, where a new kind is
+      added:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 8%"><col style="width: 58%"><col style="width: 33%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">kind</th>
+<th class="entry" scope="col">a record of it holds</th>
+<th class="entry" scope="col">asked through</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">=</code></td>
+<td class="entry">what there is one of: <code class="literal">types</code> (the resource types the server stores, separated by blanks), <code class="literal">unversioned</code> (those of them without history), <code class="literal">route</code> (the path every route begins with), <code class="literal">version</code> (the version of the schema), <code class="literal">capability</code> (the capability statement), <code class="literal">upgrades</code>; and, from <code class="function">schema_<wbr>write</code>, for each database the script that creates the schema and the two that make and drop the indexes</td>
+<td class="entry"><code class="function">model_<wbr>types</code>, <code class="function">model_<wbr>unversioned</code>, <code class="function">model_<wbr>route</code>, <code class="function">model_<wbr>version</code>, <code class="function">model_<wbr>capability</code>, <code class="function">database_<wbr>script_<wbr>named</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">T</code></td>
+<td class="entry">the members of a type, a line each</td>
+<td class="entry"><code class="function">model_type</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">C</code></td>
+<td class="entry">the values of a code set</td>
+<td class="entry"><code class="function">model_<wbr>codes</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">S</code></td>
+<td class="entry">a resource type's search tables</td>
+<td class="entry"><code class="function">model_<wbr>searches</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">R</code></td>
+<td class="entry">its reference parameters</td>
+<td class="entry"><code class="function">model_<wbr>references</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">K</code></td>
+<td class="entry">the columns it keeps beside its content</td>
+<td class="entry"><code class="function">model_<wbr>columns</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">N</code></td>
+<td class="entry">its search parameters by name, each with its table</td>
+<td class="entry"><code class="function">model_<wbr>search_<wbr>names</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">O</code></td>
+<td class="entry">what it can be sorted by</td>
+<td class="entry"><code class="function">model_<wbr>sorts</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Y</code></td>
+<td class="entry">what it may be sorted by through a reference to it</td>
+<td class="entry"><code class="function">model_<wbr>sort_<wbr>targets</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Q</code></td>
+<td class="entry">the members a resource of it must have</td>
+<td class="entry"><code class="function">model_<wbr>required</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">P</code></td>
+<td class="entry">its search parameters as a searchset Bundle</td>
+<td class="entry"><code class="function">model_<wbr>search_<wbr>parameters</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">U</code></td>
+<td class="entry">what an upgrade step does beside its SQL</td>
+<td class="entry"><code class="function">model_<wbr>value</code>, in <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Upgrade<wbr>.scaly</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-runtime-model-indexterm-4" class="indexterm"></span><span id="dev-runtime-model-indexterm-5" class="indexterm"></span><span id="dev-runtime-model-indexterm-6" class="indexterm"></span>The module <code class="literal">Tables</code> is the model at run time, in
+      spite of its name: <code class="function">model_<wbr>install</code> walks the text at the start and writes, for every record, four numbers
+      into a slice -- where its key begins and how long it is, where its
+      value begins and how long it is. The index is a
+      <code class="classname">ModelIndex</code> of the text and that slice;
+      <code class="function">model_<wbr>value</code> walks the index for a kind and a
+      key, compares the key's length first, and answers a view into the
+      text, empty when there is no such record. Nearly everything else in the
+      module is one line that names a kind:
+      <code class="function">model_<wbr>columns</code> is
+      <code class="literal">model_<wbr>value(75, name)</code>, 75 being the letter K.
+      Only <code class="function">model_<wbr>search_<wbr>parameters</code> adds something
+      of its own, the empty Bundle for a name that has no record.
+      What a line of a record means is the reader's to know: a routine
+      that needs the <var class="replaceable">i</var>-th entry of a list
+      asks <code class="function">entry</code> of
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Resource<wbr>.scaly</code> with
+      the separator -- a blank, a comma, a colon.</p>
+<p class="para">Two things here are forced by threads and are said again under
+      <a class="xref" href="dev-runtime.html#dev-runtime-must">Section 7.12</a>: the text must outlive the call
+      of <code class="function">serve_<wbr>model</code>, because every answer of
+      <code class="function">model_<wbr>value</code> points into it; and the index's
+      address lies in <code class="varname">model_<wbr>index</code>, a
+      <code class="literal">shared atomic</code> cell, because the requests are
+      served on other threads than the one that installed it.</p>
+</section>
+<section id="dev-runtime-start" class="section">
+<h2 class="title"><span class="label">7.3. </span>How the Program Starts</h2>
+<p class="para"><span id="dev-runtime-start-indexterm-1" class="indexterm"></span><span id="dev-runtime-start-indexterm-2" class="indexterm"></span><span id="dev-runtime-start-indexterm-3" class="indexterm"></span>The whole life of the program is the body of
+      <code class="function">serve_<wbr>model</code> in
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Server<wbr>.scaly</code>, in this
+      order:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><code class="methodname">Io.block_<wbr>termination</code>: the
+        signals that ask a process to end are kept from ending it
+        (<a class="xref" href="dev-runtime.html#dev-runtime-end">Section 7.6</a>). It is the first statement,
+        before any thread exists.</p>
+</li>
+<li class="listitem"><p class="para">A page is taken that lives as long as the
+        program, and <code class="function">model_<wbr>install</code> indexes the
+        model on it.</p>
+</li>
+<li class="listitem"><p class="para">Three settings are read: the kind of database,
+        the connection string, and the port out of the address to
+        listen on (<a class="xref" href="dev-runtime.html#dev-runtime-config">Section 7.4</a>).</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-runtime-start-indexterm-4" class="indexterm"></span><code class="function">settings_<wbr>taken</code>
+        judges them: a kind of database there is no provider for, an
+        address the server cannot listen at, a connection string that
+        is missing, cannot be read or asks for what the server does not
+        do. Each is said in a line, and the program ends with status 2
+        (<a class="xref" href="dev-runtime.html#dev-runtime-setting-refused">Section 7.12.5</a>).</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-runtime-start-indexterm-5" class="indexterm"></span><code class="function">port_is_free</code>
+        listens on the port and stops again. A port that cannot be
+        listened on is said -- <code class="literal">Cannot listen on port</code>
+        and the number -- and the program ends with status
+        4.</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">make_provider</code> reads the
+        connection string into a provider and
+        <code class="function">initialize</code> reaches the database and, where
+        it has no schema, creates it; then
+        <code class="function">upgrade_<wbr>database</code> runs the upgrade steps
+        the database is behind. Either one failing ends the program
+        with status 3, after a line that says why.</p>
+</li>
+<li class="listitem"><p class="para">Where the schema was just created
+        (<code class="function">database_<wbr>is_<wbr>fresh</code>), the seed data is
+        loaded with <code class="function">seed_load</code>.</p>
+</li>
+<li class="listitem"><p class="para">The router is made and the routes are set
+        (<a class="xref" href="dev-runtime.html#dev-runtime-routes">Section 7.7</a>): the web root before all
+        of them, when its directory is there; the routes that are no
+        resource type's; those of every type; and
+        <code class="literal">POST</code> on the model's route itself for a
+        Bundle.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">TcpListener<wbr>.listen</code> with
+        the port, for good this time. Another program may have taken it
+        since it was tried, and then the line and the status are the
+        same as there.</p>
+</li>
+<li class="listitem"><p class="para">The line <code class="literal">Now listening on:
+        http:<span class="nb">//l</span>ocalhost:</code><var class="replaceable">port</var> is
+        printed, the router's address is stored in
+        <code class="varname">served_<wbr>router</code>, and the listener is started
+        with <code class="function">fhir_connection</code> as what each
+        connection runs
+        (<a class="xref" href="dev-runtime.html#dev-runtime-serving">Section 7.5</a>).</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">Io.wait_<wbr>termination</code>
+        waits for a signal; then the line <code class="literal">Application is
+        shutting down...</code>, the server is stopped and waited
+        for, the listener is closed, and the status is
+        0.</p>
+</li>
+</ol>
+</div>
+<p class="para">The two lines about listening and shutting down are worded as
+      ASP.NET Core's host words them, so that what the two servers
+      print reads alike: <code class="filename">tools/<wbr>variant-<wbr>test.sh</code> and
+      <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code> wait for the words
+      <code class="literal">Now listening</code> in the log of whichever server
+      they started. The order is meant: what can be known to fail
+      without the database is looked at before the database is touched.
+      A second server started on a port that is taken ends without
+      having made a schema, or lifted one a server is running on, as
+      the second part of this run shows
+      (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>runtime/<wbr>ends.sh</code>; the
+      first command names a database there is no provider for):</p>
+<pre class="programlisting">
+<code class="language-sh">DatabaseType=Oracle <span class="s">"$FIRE"</span>; <span class="k">echo</span> <span class="s">"status $?"</span>
+
+fire_start
+said=$(DatabaseType=Sqlite ConnectionString=<span class="s">"Data Source=$PWD/other.db"</span> \
+Kestrel__Endpoints__MyHttpEndpoint__Url=<span class="s">"http://localhost:$FIRE_PORT"</span> <span class="s">"$FIRE"</span>); status=$?
+<span class="k">echo</span> <span class="s">"$said"</span> | sed <span class="s">"s/port $FIRE_PORT\$/port &#60;port&#62;/"</span>; <span class="k">echo</span> <span class="s">"status $status"</span></code></pre>
+<pre class="screen">
+Unsupported database type: Oracle (DatabaseType is PostgreSql, Sqlite or SqlServer)
+status 2
+Cannot listen on port &#60;port&#62;
+status 4</pre>
+</section>
+<section id="dev-runtime-config" class="section">
+<h2 class="title"><span class="label">7.4. </span>Settings</h2>
+<p class="para"><span id="dev-runtime-config-indexterm-1" class="indexterm"></span><span id="dev-runtime-config-indexterm-2" class="indexterm"></span>The runtime has no configuration file and no arguments. A
+      setting is a variable of the environment, and
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Config<wbr>.scaly</code> is the
+      one place that asks for one: <code class="function">setting</code> answers
+      the variable's value, empty when it is not set, and
+      <code class="function">setting_or</code> a fallback for a value that is
+      not set or empty. Whoever needs a setting calls one of the two
+      where it needs it; nothing is read into a record at the start.
+      There are seven:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 36%"><col style="width: 21%"><col style="width: 43%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">variable</th>
+<th class="entry" scope="col">read in</th>
+<th class="entry" scope="col">when it is not set</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="envar">DatabaseType</code></td>
+<td class="entry"><code class="function">serve_<wbr>model</code></td>
+<td class="entry"><code class="literal">PostgreSql</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">ConnectionString</code></td>
+<td class="entry"><code class="function">serve_<wbr>model</code></td>
+<td class="entry"><code class="literal">Host=localhost;Database=Fire;Username=postgres</code>; with <code class="literal">Sqlite</code> or <code class="literal">SqlServer</code> the start is refused</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">Kestrel__<wbr>Endpoints__<wbr>MyHttpEndpoint__Url</code></td>
+<td class="entry"><code class="function">serve_<wbr>model</code></td>
+<td class="entry">port 5080</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">ASPNETCORE_<wbr>WEBROOT</code></td>
+<td class="entry"><code class="function">web_root</code></td>
+<td class="entry">the directory <code class="filename made">wwwroot</code> where the server runs</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SeedDataPath</code></td>
+<td class="entry"><code class="literal">Seed</code></td>
+<td class="entry">the directory <code class="filename made">seed</code> where the server runs</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">externalUrl</code></td>
+<td class="entry"><code class="literal">Seed</code></td>
+<td class="entry">empty</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">ReseedSecret</code></td>
+<td class="entry"><code class="literal">Admin</code></td>
+<td class="entry">the route that asks for it answers 404</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-runtime-config-indexterm-3" class="indexterm"></span><span id="dev-runtime-config-indexterm-4" class="indexterm"></span>Of the address to listen on the runtime takes the port and
+      nothing else. <code class="function">port_of</code> reads the digits behind
+      the last colon, and answers the fallback, 5080, for a value that
+      has none. That a value that is set has the form
+      <code class="literal">http:<span class="nb">//</span></code><var class="replaceable">host</var><code class="literal">:</code><var class="replaceable">port</var>,
+      with a port from 1 to 65535 and at most a slash behind it, is
+      seen to by
+      <span id="dev-runtime-config-indexterm-5" class="indexterm"></span><code class="function">endpoint_<wbr>taken</code>:
+      <code class="literal">http:<span class="nb">//l</span>ocalhost</code> ends the start, and so does
+      <code class="literal">https</code>, which the server does not speak. The
+      fallback is therefore only for a variable that is not set. The
+      listener is <code class="methodname">TcpListener<wbr>.listen</code>, which
+      binds the loopback address whatever host is named; for a host
+      other than <code class="literal">localhost</code> and
+      <code class="literal">127.0.0.1</code> the server prints a line that says
+      so, and starts.</p>
+<p class="para"><span id="dev-runtime-config-indexterm-6" class="indexterm"></span>A
+      connection string is read here too, for all three providers:
+      <code class="function">connection_<wbr>parts</code> cuts it into pairs, with
+      the quoting of the drivers of .NET;
+      <code class="function">connection_<wbr>keyword</code> compares a keyword
+      without regard to case and blanks; and
+      <code class="function">say_not_read</code> names one no provider reads.
+      Which keywords there are is the provider's to know
+      (<a class="xref" href="dev-storage.html#dev-storage-sessions">Section 9.4.1</a>).</p>
+<p class="para">The three constants at the module's end,
+      <code class="constant">DATABASE_<wbr>POSTGRESQL</code>,
+      <code class="constant">DATABASE_<wbr>SQLITE</code> and
+      <code class="constant">DATABASE_<wbr>SQLSERVER</code>, are what
+      <code class="function">database_<wbr>in_use</code> answers; code that must
+      differ by database compares with them.</p>
+</section>
+<section id="dev-runtime-serving" class="section">
+<h2 class="title"><span class="label">7.5. </span>Threads, Tasks and Connections</h2>
+<p class="para"><span id="dev-runtime-serving-indexterm-1" class="indexterm"></span><span id="dev-runtime-serving-indexterm-2" class="indexterm"></span>The listener is handed a procedure for a connection,
+      <code class="function">fhir_connection</code>, and starts one thread for every core of the machine,
+      each with a scheduler of its own. A connection is a task of the
+      thread that serves it. On a machine of ten cores the running
+      server, with SQLite, had eleven threads: the ten that serve, and
+      the main thread, which does nothing but wait for a
+      signal.</p>
+<p class="para"><span id="dev-runtime-serving-indexterm-3" class="indexterm"></span><span id="dev-runtime-serving-indexterm-4" class="indexterm"></span>What
+      reads the requests off a connection is the package
+      <code class="literal">http</code>'s loop,
+      <code class="function">serve_<wbr>connection</code>. It is written over any
+      stream, and the runtime gives it one of its own:
+      <code class="classname">Connection</code> in
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Server<wbr>.scaly</code>, a TCP
+      stream that also does the two things the loop leaves to its
+      stream, the interim answer to
+      <code class="literal">Expect: 100<span class="nb">-c</span>ontinue</code> and an end the client can
+      read (<a class="xref" href="dev-runtime.html#dev-runtime-every-answer">Section 7.12.6</a>). The package has
+      a <code class="function">start</code> that serves with a plain stream; the
+      runtime does not call it.</p>
+<p class="para">The loop reads into a buffer, answers every
+      complete request in it in order, and reads again; a handler runs inside the connection's task. Request and response are the
+      connection's and are used again for its next request, and each
+      request is dispatched in a routine of its own, so what a handler
+      allocates is gone when it returns. A handler therefore keeps
+      nothing: no view into the request, no buffer, nothing between two
+      requests.</p>
+<p class="para"><span id="dev-runtime-serving-indexterm-5" class="indexterm"></span>A handler is a procedure of a request and a response, registered
+      by its address:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> resource_read(req: ref[Request], <span class="k">mutable</span> res: ref[Response]) <span class="k">mutable</span> pg_pool, sqlite_thread, tds_pool</code></pre>
+<p class="para">The three names behind the second <code class="literal">mutable</code>
+      are globals of the database drivers; a routine that may reach one
+      of them says so, and every routine that calls it says so in turn,
+      which is why nearly every handler carries the clause. A plain
+      global in Scaly is each thread's own. The drivers' three are of that kind
+      (<a class="xref" href="dev-storage.html">Chapter 9</a>), and it is the wrong kind for whatever the
+      main thread sets at the start for the others to read. The runtime
+      has four such things and each is a
+      <code class="literal">shared atomic</code> cell read and written through
+      <code class="function">scaly_<wbr>atomic_<wbr>load_u64</code> and
+      <code class="function">scaly_<wbr>atomic_<wbr>store_u64</code>:
+      <code class="varname">model_<wbr>index</code> (the model's index),
+      <code class="varname">database_kind</code> (which database is in use),
+      <code class="varname">database_<wbr>fresh</code> (the schema was created at this
+      start) and <code class="varname">served_<wbr>router</code> (the router every
+      connection asks).</p>
+</section>
+<section id="dev-runtime-end" class="section">
+<h2 class="title"><span class="label">7.6. </span>The End on a Signal</h2>
+<p class="para"><span id="dev-runtime-end-indexterm-1" class="indexterm"></span><span id="dev-runtime-end-indexterm-2" class="indexterm"></span><span id="dev-runtime-end-indexterm-3" class="indexterm"></span><span id="dev-runtime-end-indexterm-4" class="indexterm"></span>No signal handler runs in the program.
+      <code class="methodname">Io.block_<wbr>termination</code> blocks SIGINT and
+      SIGTERM for the calling thread, and a thread started later
+      inherits that; <code class="methodname">Io.wait_<wbr>termination</code> takes
+      the first of the two on the main thread. What follows is the
+      orderly end: <code class="literal">stop</code> on the running server ends
+      the accepting and ends the reading of every connection. A
+      connection that only waits for its client's next request is
+      closed at once; a handler in the middle of a request finishes it,
+      its answer goes out, and the connection ends at its next read.
+      <code class="literal">wait</code> returns when every serving thread has
+      ended, the listener is closed, and
+      <code class="function">serve_<wbr>model</code> answers 0. A second signal while
+      this runs ends the process.</p>
+<p class="para">The run below shows it
+      (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>runtime/<wbr>ends.sh</code>). One
+      client asks once and then holds its connection without a word; a
+      second sends a transaction of 4000 Patients, which took between
+      two and three seconds in a run made for this book; half a
+      second later the server gets SIGTERM:</p>
+<pre class="programlisting">
+<code class="language-sh">(<span class="k">printf</span> <span class="s">'GET /healthz HTTP/1.1\r\nHost: localhost\r\n\r\n'</span>; sleep <span class="n">30</span>) | nc <span class="n">127</span>.<span class="n">0</span>.<span class="n">0</span>.<span class="n">1</span> <span class="s">"$FIRE_PORT"</span> &#62; /dev/null <span class="n">2</span>&#62;&#38;<span class="n">1</span> &#38;
+holder=$!
+fire_curl -o answer.json -w <span class="s">'%{http_code}\n'</span> -H <span class="s">'Content-Type: application/fhir+json'</span> --data-binary @bundle.json <span class="s">"$BASE"</span> &#62; status.txt &#38;
+asker=$!
+sleep <span class="n">0</span>.<span class="n">5</span>
+kill -TERM <span class="s">"$FIRE_PID"</span>
+wait <span class="s">"$FIRE_PID"</span>; <span class="k">echo</span> <span class="s">"the server ended with status $?"</span>
+wait <span class="s">"$asker"</span>; <span class="k">echo</span> <span class="s">"the transaction was answered with $(cat status.txt)"</span>
+<span class="k">echo</span> <span class="s">"entries created: $(grep -o '"</span>status<span class="s">":"</span><span class="n">201</span><span class="s">' answer.json | wc -l | tr -d '</span> <span class="s">')"</span>
+cat fire.log</code></pre>
+<pre class="screen">
+the server ended with status 0
+the transaction was answered with 200
+entries created: 4000
+Creating database schema...
+Database initialized at version 5.0.0.
+Now listening on: http://localhost:&#60;port&#62;
+Application is shutting down...</pre>
+<p class="para">The server did not wait for the client that held its
+      connection, and it did not cut the transaction: the answer came
+      whole, and the program ended when it was out. A request that arrives after the signal is not answered: the
+      listener is closed only at the very end, so the connection may
+      still be taken, and it is ended without an answer.</p>
+</section>
+<section id="dev-runtime-routes" class="section">
+<h2 class="title"><span class="label">7.7. </span>From a Method and a Path to a Handler</h2>
+<p class="para"><span id="dev-runtime-routes-indexterm-1" class="indexterm"></span><span id="dev-runtime-routes-indexterm-2" class="indexterm"></span><span id="dev-runtime-routes-indexterm-3" class="indexterm"></span>There is no dispatch of the runtime's own. A route is a method
+      and a pattern given to the package's
+      <code class="classname">Router</code>, and the routes of the resource
+      types are not generated: <code class="function">add_resource_<wbr>routes</code>
+      in <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Handlers<wbr>.scaly</code>
+      walks the model's list of types and adds, for each, the same
+      seventeen patterns with the same handlers -- thirteen for a type
+      that keeps no history. <code class="function">pattern</code> builds each
+      pattern on the program's page from the model's route, the type
+      and the rest, so the type is a literal segment of its routes and
+      a path that names no type of the model matches none of them.
+      With <var class="replaceable">T</var> for
+      <code class="literal"><span class="nb">/f</span>ire/</code> and a type:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 17%"><col style="width: 42%"><col style="width: 42%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">method</th>
+<th class="entry" scope="col">pattern</th>
+<th class="entry" scope="col">handler</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">GET</td>
+<td class="entry"><var class="replaceable">T</var></td>
+<td class="entry"><code class="function">resource_<wbr>search_get</code></td>
+</tr>
+<tr class="row"><td class="entry">POST</td>
+<td class="entry"><var class="replaceable">T</var><code class="literal"><span class="nb">/_</span>search</code></td>
+<td class="entry"><code class="function">resource_<wbr>search_post</code></td>
+</tr>
+<tr class="row"><td class="entry">POST</td>
+<td class="entry"><var class="replaceable">T</var></td>
+<td class="entry"><code class="function">resource_post</code></td>
+</tr>
+<tr class="row"><td class="entry">GET</td>
+<td class="entry"><var class="replaceable">T</var><code class="literal"><span class="nb">/$</span>autocomplete</code></td>
+<td class="entry"><code class="function">resource_<wbr>autocomplete_get</code></td>
+</tr>
+<tr class="row"><td class="entry">GET</td>
+<td class="entry"><var class="replaceable">T</var><code class="literal"><span class="nb">/{</span>id}</code></td>
+<td class="entry"><code class="function">resource_read</code></td>
+</tr>
+<tr class="row"><td class="entry">GET</td>
+<td class="entry"><var class="replaceable">T</var><code class="literal"><span class="nb">/{</span>id}<span class="nb">/_</span>history<span class="nb">/{</span>vid}</code></td>
+<td class="entry"><code class="function">resource_<wbr>vread</code></td>
+</tr>
+<tr class="row"><td class="entry">GET</td>
+<td class="entry"><var class="replaceable">T</var><code class="literal"><span class="nb">/{</span>id}<span class="nb">/_</span>history</code> and <var class="replaceable">T</var><code class="literal"><span class="nb">/_</span>history</code> (with history)</td>
+<td class="entry"><code class="function">resource_<wbr>history_get</code></td>
+</tr>
+<tr class="row"><td class="entry">POST</td>
+<td class="entry"><var class="replaceable">T</var><code class="literal"><span class="nb">/{</span>id}<span class="nb">/$</span>undelete</code> (with history)</td>
+<td class="entry"><code class="function">resource_<wbr>undelete</code></td>
+</tr>
+<tr class="row"><td class="entry">POST</td>
+<td class="entry"><var class="replaceable">T</var><code class="literal"><span class="nb">/{</span>id}<span class="nb">/_</span>rollback<span class="nb">/{</span>vid}</code> (with history)</td>
+<td class="entry"><code class="function">resource_<wbr>rollback_post</code></td>
+</tr>
+<tr class="row"><td class="entry">PUT</td>
+<td class="entry"><var class="replaceable">T</var><code class="literal"><span class="nb">/{</span>id}</code></td>
+<td class="entry"><code class="function">resource_put</code></td>
+</tr>
+<tr class="row"><td class="entry">DELETE</td>
+<td class="entry"><var class="replaceable">T</var><code class="literal"><span class="nb">/{</span>id}</code></td>
+<td class="entry"><code class="function">resource_<wbr>remove</code></td>
+</tr>
+<tr class="row"><td class="entry">PUT</td>
+<td class="entry"><var class="replaceable">T</var></td>
+<td class="entry"><code class="function">resource_<wbr>put_<wbr>conditional</code></td>
+</tr>
+<tr class="row"><td class="entry">PATCH</td>
+<td class="entry"><var class="replaceable">T</var><code class="literal"><span class="nb">/{</span>id}</code></td>
+<td class="entry"><code class="function">resource_<wbr>patch</code> (module <code class="literal">Patch</code>)</td>
+</tr>
+<tr class="row"><td class="entry">PUT</td>
+<td class="entry"><var class="replaceable">T</var><code class="literal"><span class="nb">/_</span>history<span class="nb">/{</span>id}</code></td>
+<td class="entry"><code class="function">resource_<wbr>import</code></td>
+</tr>
+<tr class="row"><td class="entry">DELETE</td>
+<td class="entry"><var class="replaceable">T</var></td>
+<td class="entry"><code class="function">resource_<wbr>remove_<wbr>conditional</code></td>
+</tr>
+<tr class="row"><td class="entry">POST</td>
+<td class="entry"><var class="replaceable">T</var><code class="literal"><span class="nb">/{</span>id}</code></td>
+<td class="entry"><code class="function">resource_<wbr>post_<wbr>instance</code>, which refuses with 405</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-runtime-routes-indexterm-4" class="indexterm"></span><span id="dev-runtime-routes-indexterm-5" class="indexterm"></span>One handler serves a route of all types, and it learns the type
+      from the path: <code class="function">type_of</code> cuts the segment
+      behind the model's route out of
+      <code class="property">req.path</code>. Since the route matched, that
+      segment is a type the server stores, and everything a handler
+      needs of the type it asks of the model by that name
+      (<code class="function">type_versioned</code>,
+      <code class="function">inline_<wbr>columns</code>, the validator's records).
+      The parameters in braces are read with
+      <code class="methodname">req.param</code>, as the router matched them:
+      raw, one segment each, never empty.</p>
+<p class="para">The routes that are no type's are set in
+      <code class="function">serve_<wbr>model</code> itself, before those of the
+      types: <code class="literal">GET</code> on
+      <code class="literal"><span class="nb">/f</span>ire<span class="nb">/m</span>etadata</code>,
+      <code class="literal"><span class="nb">/f</span>ire<span class="nb">/S</span>earchParameter</code> and
+      <code class="literal"><span class="nb">/f</span>ire<span class="nb">/_</span>history</code>; outside the model's route the
+      routes for upkeep (<code class="literal"><span class="nb">/p</span>urgeschema<span class="nb">/{</span>type}</code>, seven
+      under <code class="literal"><span class="nb">/a</span>dmin/</code>) and the two health routes
+      <code class="literal"><span class="nb">/h</span>ealthz</code> and <code class="literal"><span class="nb">/r</span>eadyz</code>; and
+      last <code class="literal">POST</code> on <code class="literal"><span class="nb">/f</span>ire</code> itself,
+      <code class="function">bundle_post</code>. Their handlers are the subject
+      of <a class="xref" href="dev-interactions.html">Chapter 8</a>.</p>
+<p class="para"><span id="dev-runtime-routes-indexterm-6" class="indexterm"></span>Which route a request finds is the router's rule, and the order
+      of the <code class="literal">app.get</code> lines is only its last part. A
+      parameter takes exactly one segment that is not empty. Of the
+      routes whose pattern matches the path and whose method fits, the
+      one with the most literal segments wins, and among equals the one
+      added first. So <code class="literal">GET <span class="nb">/f</span>ire<span class="nb">/P</span>atient/<wbr>_history</code> is
+      the type's history and not the read of a resource with that id,
+      and a resource cannot be read under the ids
+      <code class="literal">_history</code> or <code class="literal">$autocomplete</code>.
+      A <code class="literal">HEAD</code> takes the <code class="literal">GET</code> route
+      and is answered without the body. A path that matches a pattern
+      under another method is answered 405 with an
+      <code class="literal">Allow</code> field, a path that matches nothing 404
+      -- both by the router, with an empty body and none of the fields
+      a handler's answer has:</p>
+<pre class="programlisting">
+<code class="language-sh">fire_curl -i <span class="s">"$BASE/Nonsense/1"</span>
+fire_curl -i -X DELETE <span class="s">"$BASE/metadata"</span></code></pre>
+<pre class="screen">
+HTTP/1.1 404 Not Found
+Date: &#60;time&#62;
+Content-Length: 0
+
+HTTP/1.1 405 Method Not Allowed
+Date: &#60;time&#62;
+Allow: GET, HEAD
+Content-Length: 0</pre>
+<p class="para">These two answers are therefore not OperationOutcomes, while
+      a resource that is not found under a type the server stores is
+      one (<a class="xref" href="dev-runtime.html#dev-runtime-answers">Section 7.9</a>). A path with a slash
+      at its end, <code class="literal"><span class="nb">/f</span>ire<span class="nb">/P</span>atient/</code>, is such a 404
+      too.</p>
+</section>
+<section id="dev-runtime-reading" class="section">
+<h2 class="title"><span class="label">7.8. </span>What a Handler Reads, and in Which Order It Tests</h2>
+<p class="para"><span id="dev-runtime-reading-indexterm-1" class="indexterm"></span><span id="dev-runtime-reading-indexterm-2" class="indexterm"></span>A handler reads a field of the request's head with
+      <code class="methodname">req.header</code> and its name in lower case.
+      The handlers ask for seven: <code class="literal">accept</code>,
+      <code class="literal">host</code>, <code class="literal">if<span class="nb">-m</span>atch</code>,
+      <code class="literal">if<span class="nb">-n</span>one-<wbr>match</code>,
+      <code class="literal">if<span class="nb">-n</span>one-<wbr>exist</code>, <code class="literal">prefer</code> and
+      <code class="literal">x<span class="nb">-p</span>rovenance</code>. (An eighth,
+      <code class="literal">expect</code>, is read before any handler, by the
+      connection: <a class="xref" href="dev-runtime.html#dev-runtime-every-answer">Section 7.12.6</a>.) None asks for
+      <code class="literal">content<span class="nb">-t</span>ype</code>: a body is read as JSON whatever
+      the request calls it, and a resource sent as XML is refused as
+      <code class="literal">Invalid JSON</code>. A value is compared as it came,
+      but for blanks around it (<code class="function">trim</code>):
+      <code class="literal">Prefer</code> must be exactly
+      <code class="literal">return=minimal</code> or
+      <code class="literal">return=OperationOutcome</code> to mean anything, and
+      <code class="function">version_of</code> reads the version out of
+      <code class="literal">W<span class="nb">/"</span>3"</code>, <code class="literal">"3"</code> or
+      <code class="literal">3</code>. <code class="methodname">req.header</code> answers
+      empty for a field that is not there and for one without a value;
+      where the two differ, as for <code class="literal">If<span class="nb">-N</span>one-<wbr>Exist</code>,
+      <code class="function">has_field</code> tells them apart.</p>
+<p class="para"><span id="dev-runtime-reading-indexterm-3" class="indexterm"></span><span id="dev-runtime-reading-indexterm-4" class="indexterm"></span>The parameters of a query or of a form are read with
+      <code class="function">parse_<wbr>pairs</code> of
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Query<wbr>.scaly</code>, not
+      with the request's own accessors, because their order and their
+      repetitions matter. It appends the decoded text of every key and
+      value to one buffer and, for every pair, four numbers to another
+      -- offset and length of the key, offset and length of the value
+      --, the same cells of a text buffer the search's rows are. A
+      percent escape is decoded, a plus sign is a blank; an escape whose
+      byte is no part of a character in UTF-8 stays as it is written,
+      and such a byte that came without an escape becomes U+FFFD, so
+      that what comes out is always text (<code class="function">put_decoded</code>). A pair
+      without an equals sign has an empty value, an empty pair is
+      passed over. <code class="function">pair_count</code>,
+      <code class="function">pair_key</code> and
+      <code class="function">pair_value</code> read the cells,
+      <code class="function">first_<wbr>value</code> the first value of a name.
+      <code class="literal">POST</code> on <code class="literal">_search</code> parses the
+      body and then the query into the same two buffers.
+      <code class="function">whole_<wbr>number</code> says whether a value is an
+      integer as the C# server's parsing takes one -- a sign, at most
+      nine digits, blanks around them -- and anything else is as if
+      the parameter were not there: <code class="literal">_count=abc</code> is
+      the default of 20.</p>
+<p class="para"><span id="dev-runtime-reading-indexterm-5" class="indexterm"></span>The order in which a handler tests a request is part of what it
+      answers, because a request can be wrong in two ways and both
+      servers must name the same one. <code class="function">resource_post</code>
+      tests in this order: the body is a JSON object
+      (<code class="literal">Invalid JSON</code>); it has a
+      <code class="literal">resourceType</code> that is a text; that is the type
+      of the path; the validator accepts it
+      (<code class="function">acceptable</code>, which writes the outcome
+      itself); and only then is <code class="literal">If<span class="nb">-N</span>one-<wbr>Exist</code> looked
+      at. <code class="function">resource_put</code> tests the id of the path
+      before it parses the body (<code class="function">valid_id</code>: letters,
+      digits, hyphen and point, at most 64), then the JSON, the type,
+      the id in the body against the id in the path, the validator, and
+      last the version an <code class="literal">If<span class="nb">-M</span>atch</code> names -- which a
+      type without history is not asked for. A new test goes where
+      upstream's handler has it, not where it reads best.</p>
+<p class="para"><span id="dev-runtime-reading-indexterm-6" class="indexterm"></span>What the repository answers a handler is a
+      <code class="classname">StoreResult</code> of
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Resource<wbr>.scaly</code>: a
+      status, the version written or found, and the second it is from.
+      The handler turns the status into an answer:
+      <code class="constant">STORED</code> into the resource,
+      <code class="constant">NOT_FOUND</code> into 404 (or 410, or a create by
+      update, or 412 where an <code class="literal">If<span class="nb">-M</span>atch</code> named a
+      version), <code class="constant">CONFLICT</code> into 409,
+      <code class="constant">UNREADABLE</code> into the words .NET has for data
+      that is no base64, <code class="constant">REFUSED</code> into 400 with the
+      search's own message, <code class="constant">BROKEN</code> into 500 and
+      <code class="constant">FAILED</code> -- the database did not answer -- into
+      503. What two of them stand for depends on the
+      operation. <code class="constant">CONFLICT</code> is a version that is not
+      the current one for an update, the only version there is for a
+      rollback, and a table that holds rows already for a search table
+      to be made. <code class="constant">NOT_FOUND</code> is also a version that
+      is not the current one for a rollback, and a parameter without a
+      table for a search table to be dropped, which the route answers
+      with 400. The search reuses the
+      record: there <code class="property">version_id</code> is the number of
+      matches.</p>
+</section>
+<section id="dev-runtime-answers" class="section">
+<h2 class="title"><span class="label">7.9. </span>Answers</h2>
+<p class="para"><span id="dev-runtime-answers-indexterm-1" class="indexterm"></span><span id="dev-runtime-answers-indexterm-2" class="indexterm"></span><span id="dev-runtime-answers-indexterm-3" class="indexterm"></span>Every FHIR answer leaves through one procedure of
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>FhirResult<wbr>.scaly</code>:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> send_resource(req: ref[Request], <span class="k">mutable</span> res: ref[Response], content: Slice[u8])</code></pre>
+<p class="para"><code class="property">content</code> is a resource in JSON, always.
+      <code class="function">send_resource</code> asks
+      <code class="function">answer_<wbr>format</code> which form the request wants,
+      sets the field <code class="literal">Vary: Accept</code>, and sends the
+      bytes as they are with <code class="literal">application/<wbr>fhir+json</code>,
+      or converted by <code class="function">put_xml</code> with
+      <code class="literal">application/<wbr>fhir+xml</code>, or wrapped by
+      <code class="function">put_html</code> with
+      <code class="literal">text<span class="nb">/h</span>tml</code>. None of the three names a character set. The
+      XML form has two fields more, set by
+      <span id="dev-runtime-answers-indexterm-4" class="indexterm"></span><code class="function">sandbox_<wbr>fields</code>:
+      <code class="literal">Content-<wbr>Security-<wbr>Policy: sandbox</code> and
+      <code class="literal">X<span class="nb">-C</span>ontent-<wbr>Type-<wbr>Options: nosniff</code>
+      (<a class="xref" href="dev-runtime.html#dev-runtime-escaped">Section 7.12.7</a>). The status and any other field are set by the handler
+      before; the request is passed in because the form is the
+      request's to choose, also for an error.</p>
+<p class="para"><span id="dev-runtime-answers-indexterm-5" class="indexterm"></span><span id="dev-runtime-answers-indexterm-6" class="indexterm"></span><span id="dev-runtime-answers-indexterm-7" class="indexterm"></span><code class="function">answer_<wbr>format</code> decides as upstream does, and
+      the order of its tests is the rule. A <code class="literal">_format</code>
+      in the query decides alone when there is one: its name is taken
+      in any case, its value lowered; <code class="literal">xml</code>,
+      <code class="literal">text<span class="nb">/x</span>ml</code>, <code class="literal">application<span class="nb">/x</span>ml</code>
+      and <code class="literal">application/<wbr>fhir+xml</code> are
+      <code class="constant">FORMAT_XML</code>, <code class="literal">html</code> and
+      <code class="literal">text<span class="nb">/h</span>tml</code> are <code class="constant">FORMAT_HTML</code>,
+      and every other value is <code class="constant">FORMAT_JSON</code> -- also
+      two of them, which are joined by a comma first, so
+      <code class="literal">_format=xml&#38;_format=xml</code> is JSON. Without a
+      <code class="literal">_format</code> the <code class="literal">Accept</code> field is
+      searched for substrings, as it came: one of
+      <code class="literal">application/<wbr>fhir+json</code> and
+      <code class="literal">application<span class="nb">/j</span>son</code> gives JSON, else
+      <code class="literal">application/<wbr>fhir+xml</code> XML, else
+      <code class="literal">html</code> HTML, else JSON. So
+      <code class="literal">Accept: text<span class="nb">/x</span>ml</code> is answered in JSON though
+      <code class="literal">_format=text<span class="nb">/x</span>ml</code> is XML, and a browser, whose
+      field names <code class="literal">text<span class="nb">/h</span>tml</code>, gets the page. A
+      search reads the query a second time for itself, and there
+      <span id="dev-runtime-answers-indexterm-8" class="indexterm"></span><code class="function">result_<wbr>parameter</code> of
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Query<wbr>.scaly</code> keeps
+      <code class="literal">_format</code> from being taken for a criterion, as it
+      does with every parameter that says how the answer is made: a
+      search can be asked for XML either way.</p>
+<p class="para"><span id="dev-runtime-answers-indexterm-9" class="indexterm"></span><span id="dev-runtime-answers-indexterm-10" class="indexterm"></span>The fields of a version are set by
+      <code class="function">version_<wbr>fields</code> of the handlers:
+      <code class="literal">ETag</code> as <code class="literal">W<span class="nb">/"</span></code>, the version
+      and a quote; <code class="literal">Last<span class="nb">-M</span>odified</code> from the second the
+      version is from, in HTTP's date form
+      (<code class="function">format_date</code> of the package); and, where the
+      caller passes the request's <code class="literal">Host</code> -- a create,
+      also one by update, and a conditional create that finds its
+      match --, <code class="literal">Location</code> as
+      <code class="literal">http:<span class="nb">//</span></code>, that host, the model's route, type,
+      id, <code class="literal"><span class="nb">/_</span>history/</code> and the version. The scheme is
+      always <code class="literal">http</code>, and without a
+      <code class="literal">Host</code> field there is no
+      <code class="literal">Location</code>. The package writes the status line
+      and <code class="literal">Date</code> first, then the fields in the order
+      they were set, then <code class="literal">Content<span class="nb">-T</span>ype</code> and
+      <code class="literal">Content-<wbr>Length</code>. This is a create and what it is answered
+      (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>runtime/<wbr>answers.sh</code>, where
+      <code class="literal">JSON</code> is the field <code class="literal">Content<span class="nb">-T</span>ype:
+      application/<wbr>fhir+json</code>;
+      <code class="literal">&#60;id&#62;</code>, <code class="literal">&#60;time&#62;</code>
+      and <code class="literal">&#60;port&#62;</code> stand for what differs from
+      run to run):</p>
+<pre class="programlisting">
+<code class="language-sh">fire_curl -i -H <span class="s">"$JSON"</span> -d <span class="s">'{"resourceType":"Patient","name":[{"family":"O'</span><span class="s">"'"</span><span class="s">'Brien &#38; Sons &#60;+&#62;","given":["Zo\u00eb"]}],"extension":[{"url":"http://example.org/x","valueDecimal":1.50}]}'</span> <span class="s">"$BASE/Patient"</span> &#62; created.txt
+cat created.txt</code></pre>
+<pre class="screen">
+HTTP/1.1 201 Created
+Date: &#60;time&#62;
+Location: http://localhost:&#60;port&#62;/fire/Patient/&#60;id&#62;/_history/1
+ETag: W/"1"
+Last-Modified: &#60;time&#62;
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 298
+
+{"resourceType":"Patient","name":[{"family":"O\u0027Brien \u0026 Sons \u003C\u002B\u003E","given":["Zo\u00EB"]}],"extension":[{"url":"http://example.org/x","valueDecimal":1.50}],"id":"&#60;id&#62;","meta":{"versionId":"1","lastUpdated":"&#60;time&#62;"}}</pre>
+<p class="para"><span id="dev-runtime-answers-indexterm-11" class="indexterm"></span>The body of a write's answer goes through
+      <code class="function">send_stored</code>, which first records the
+      Provenance an <code class="literal">X<span class="nb">-P</span>rovenance</code> field brought along
+      and then obeys <code class="literal">Prefer</code>: nothing at all for
+      <code class="literal">return=minimal</code> -- an empty body sent past
+      <code class="function">send_resource</code>, so without
+      <code class="literal">Vary</code> and without a content type --, an
+      OperationOutcome that says <code class="literal">Operation
+      successful</code>, or the resource.</p>
+<p class="para"><span id="dev-runtime-answers-indexterm-12" class="indexterm"></span><span id="dev-runtime-answers-indexterm-13" class="indexterm"></span><span id="dev-runtime-answers-indexterm-14" class="indexterm"></span>An error is an answer like any other.
+      <code class="function">write_<wbr>outcome</code> writes an OperationOutcome
+      with one issue -- severity, code, diagnostics --,
+      <code class="function">send_error</code> sets the status and sends it
+      through <code class="function">send_resource</code>, so it comes in the
+      form the request asked for, and
+      <code class="function">send_unavailable</code> is the one error for a
+      database that did not answer. <code class="function">not_found</code> and
+      <code class="function">type_mismatch</code> of the handlers build the two
+      messages that carry names. What the handlers of this chapter
+      answer:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 8%"><col style="width: 25%"><col style="width: 67%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">status</th>
+<th class="entry" scope="col">code of the issue</th>
+<th class="entry" scope="col">when</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">400</td>
+<td class="entry"><code class="literal">invalid</code></td>
+<td class="entry">a body that is no JSON object, a type or an id that does not fit the path, an id or a version of the wrong form, a search the repository refuses, a conditional create, update or delete without criteria or with one that cannot be applied, a create or an update whose data is no base64 where the type keeps its data apart (the words are .NET's sentence about that)</td>
+</tr>
+<tr class="row"><td class="entry">400</td>
+<td class="entry">the validator's</td>
+<td class="entry">a resource the validator does not accept; it writes the outcome itself</td>
+</tr>
+<tr class="row"><td class="entry">400</td>
+<td class="entry"><code class="literal">required</code></td>
+<td class="entry"><code class="literal">$autocomplete</code> without a search parameter</td>
+</tr>
+<tr class="row"><td class="entry">404</td>
+<td class="entry"><code class="literal">not<span class="nb">-f</span>ound</code></td>
+<td class="entry">no such resource or version; nothing to bring back or to roll back</td>
+</tr>
+<tr class="row"><td class="entry">405</td>
+<td class="entry"><code class="literal">invalid</code></td>
+<td class="entry"><code class="literal">POST</code> to a resource's own address</td>
+</tr>
+<tr class="row"><td class="entry">409</td>
+<td class="entry"><code class="literal">conflict</code></td>
+<td class="entry">the version an <code class="literal">If<span class="nb">-M</span>atch</code> names is not the current one; a rollback of the only version</td>
+</tr>
+<tr class="row"><td class="entry">410</td>
+<td class="entry"><code class="literal">deleted</code></td>
+<td class="entry">a read of a resource that was deleted</td>
+</tr>
+<tr class="row"><td class="entry">412</td>
+<td class="entry"><code class="literal">duplicate</code>, <code class="literal">multiple-<wbr>matches</code></td>
+<td class="entry">more than one match for a conditional create, or for a conditional update</td>
+</tr>
+<tr class="row"><td class="entry">412</td>
+<td class="entry"><code class="literal">conflict</code></td>
+<td class="entry">a <code class="literal">PUT</code> whose <code class="literal">If<span class="nb">-M</span>atch</code> names a version of a resource that is not there</td>
+</tr>
+<tr class="row"><td class="entry">500</td>
+<td class="entry"><code class="literal">exception</code></td>
+<td class="entry">what upstream lets fail without an answer of its own; the words are <code class="literal">An unexpected internal error occurred.</code>, but for a version taken in with data that is no base64, where they are .NET's sentence about that</td>
+</tr>
+<tr class="row"><td class="entry">503</td>
+<td class="entry"><code class="literal">transient</code></td>
+<td class="entry">the database did not answer</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<pre class="programlisting">
+<code class="language-sh">fire_curl -i <span class="s">"$BASE/Patient/nope"</span>
+fire_curl -H <span class="s">'Accept: application/fhir+json'</span> <span class="s">"$BASE/Patient/nope?_format=xml"</span></code></pre>
+<pre class="screen">
+HTTP/1.1 404 Not Found
+Date: &#60;time&#62;
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 124
+
+{"resourceType":"OperationOutcome","issue":[{"severity":"error","code":"not-found","diagnostics":"Patient/nope not found"}]}
+&#60;?xml version="1.0" encoding="UTF-8"?&#62;
+&#60;OperationOutcome xmlns="http://hl7.org/fhir"&#62;
+  &#60;issue&#62;
+    &#60;severity value="error"/&#62;
+    &#60;code value="not-found"/&#62;
+    &#60;diagnostics value="Patient/nope not found"/&#62;
+  &#60;/issue&#62;
+&#60;/OperationOutcome&#62;</pre>
+<p class="para"><span id="dev-runtime-answers-indexterm-15" class="indexterm"></span><span id="dev-runtime-answers-indexterm-16" class="indexterm"></span>The HTML form is a page of fixed lines around the JSON:
+      <code class="function">put_html</code> reads the
+      <code class="literal">resourceType</code> for the title and for the script
+      to load (<code class="literal"><span class="nb">/j</span>s/</code>, the type,
+      <code class="literal">.js</code>), puts the JSON into a comment inside a
+      <code class="literal">div</code>, and ends with a call of
+      <code class="literal">buildBundle()</code> for a Bundle and
+      <code class="literal">buildResource()</code> for anything else. The scripts
+      and style sheets it names are files of the web root, written by
+      the generator (<a class="xref" href="dev-generator.html">Chapter 6</a>). Every
+      <code class="literal">&#62;</code> of the JSON is written as
+      <code class="literal">\u003E</code>, which is the same character to
+      whoever reads the JSON, so nothing in a resource ends the comment
+      it stands in; and a <code class="literal">resourceType</code> with anything
+      but ASCII letters in it is written as
+      <code class="literal">Resource</code> in the title and in the script's
+      address.</p>
+</section>
+<section id="dev-runtime-files" class="section">
+<h2 class="title"><span class="label">7.10. </span>The Web Root</h2>
+<p class="para"><span id="dev-runtime-files-indexterm-1" class="indexterm"></span><span id="dev-runtime-files-indexterm-2" class="indexterm"></span><span id="dev-runtime-files-indexterm-3" class="indexterm"></span>The files of the web root are served by a hook, not by a route.
+      <code class="function">serve_<wbr>model</code> asks once, at the start, whether
+      the directory <code class="function">web_root</code> names is there; if it
+      is, <code class="function">web_file</code> of
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Files<wbr>.scaly</code> is added
+      with <code class="methodname">app.before</code> for every path, and the
+      router calls it before it looks for a route. A hook that sends an
+      answer ends the request; one that returns without sending lets it
+      go on. Without the directory at the start there is no hook, and
+      <code class="literal">/</code> is a 404 of the router for as long as the
+      server runs.</p>
+<p class="para"><code class="function">web_file</code> lets everything through that is
+      not <code class="literal">GET</code> or <code class="literal">HEAD</code>, and every
+      path under the model's route with a slash behind it -- so no file
+      shadows a route of the API and no request of the API costs a look
+      at the file system. For any other path it tries
+      <code class="function">send_file</code> with the path behind its first
+      slash, and for a path that ends in a slash the four names a
+      directory's default file may have, in this order:
+      <code class="literal">default.htm</code>, <code class="literal">default.html</code>,
+      <code class="literal">index.htm</code>, <code class="literal">index.html</code>.</p>
+<p class="para"><span id="dev-runtime-files-indexterm-4" class="indexterm"></span><span id="dev-runtime-files-indexterm-5" class="indexterm"></span><code class="function">send_file</code> sends a file only when three
+      things hold. Its name has an ending
+      <code class="function">file_media_type</code> knows -- the list is short
+      and the types are the ones the C# server's framework gives:
+      <code class="literal">html</code> and <code class="literal">htm</code>
+      (<code class="literal">text<span class="nb">/h</span>tml</code>), <code class="literal">css</code>,
+      <code class="literal">js</code> (<code class="literal">text<span class="nb">/j</span>avascript</code>),
+      <code class="literal">png</code>, <code class="literal">gif</code>,
+      <code class="literal">jpg</code> and <code class="literal">jpeg</code>,
+      <code class="literal">svg</code>, <code class="literal">ico</code>,
+      <code class="literal">json</code>, <code class="literal">txt</code>,
+      <code class="literal">xml</code> (<code class="literal">text<span class="nb">/x</span>ml</code>); a name
+      without an ending, or with another, is not served. The path is
+      one <code class="function">safe_relative</code> of the package accepts: no
+      empty segment, none that is <code class="literal">.</code> or
+      <code class="literal">..</code>. And <code class="function">static_<wbr>entry</code> of
+      the package finds the file; it keeps what it read and reads again
+      when the file on disk is no longer the one it read. The path is
+      taken as it came: an escape in it is not decoded, so
+      <code class="literal"><span class="nb">/c</span>ss<span class="nb">/f</span>hir%2Ecss</code> names no file.</p>
+<pre class="programlisting">
+<code class="language-sh">fire_curl -I <span class="s">"http://localhost:$FIRE_PORT/css/fhir.css"</span>
+fire_curl -o /dev/null -w <span class="s">'%{http_code}\n'</span> --path-as-is <span class="s">"http://localhost:$FIRE_PORT/css/../index.html"</span>
+fire_curl -o /dev/null -w <span class="s">'%{http_code}\n'</span> <span class="s">"http://localhost:$FIRE_PORT/css"</span>
+fire_curl -o /dev/null -w <span class="s">'%{http_code}\n'</span> <span class="s">"http://localhost:$FIRE_PORT/css/"</span></code></pre>
+<pre class="screen">
+HTTP/1.1 200 OK
+Date: &#60;time&#62;
+Content-Type: text/css
+Content-Length: 15153
+
+404
+404
+404</pre>
+<p class="para">The head comment of the module lists what the C# server's
+      file serving does and this one does not: no
+      <code class="literal">ETag</code> and no <code class="literal">Last<span class="nb">-M</span>odified</code>
+      for a file, no ranges, no path with an escape in it, and no
+      redirect from a directory's name to the name with a slash --
+      <code class="literal"><span class="nb">/c</span>ss</code> above is simply not found.</p>
+</section>
+<section id="dev-runtime-bytes" class="section">
+<h2 class="title"><span class="label">7.11. </span>The Bytes of an Answer</h2>
+<p class="para"><span id="dev-runtime-bytes-indexterm-1" class="indexterm"></span><span id="dev-runtime-bytes-indexterm-2" class="indexterm"></span>The README's promise is that the Scaly server answers the same
+      requests with the same bytes and keeps the same tables with the
+      same contents as the C# server. For the runtime that is not a
+      matter of JSON that means the same: the stored content of a
+      resource is a column both servers read and write, its length is
+      compared, and a body is compared byte for byte. Each of the
+      modules below exists to write one thing exactly as the C# server
+      writes it, and each says in its head, or in the comment over the
+      routine, what it follows.</p>
+<section id="dev-runtime-json" class="section">
+<h3 class="title"><span class="label">7.11.1. </span>JSON</h3>
+<p class="para"><span id="dev-runtime-json-indexterm-1" class="indexterm"></span><span id="dev-runtime-json-indexterm-2" class="indexterm"></span><span id="dev-runtime-json-indexterm-3" class="indexterm"></span>A resource is never a record of typed fields in the runtime. It
+        is a <code class="classname">JsonValue</code>, the tree
+        <code class="methodname">JsonValue<wbr>.parse</code> of the package
+        <code class="literal">json</code> builds, and three properties of that
+        tree carry the promise. The members of an object keep the order
+        of the document. A number keeps its source text
+        (<code class="methodname">number_text</code>): the
+        <code class="literal">1.50</code> of the request above is stored and
+        answered as <code class="literal">1.50</code>, never as a number read and
+        written again. And a tree is changed by making a new one:
+        <code class="methodname">with_member</code> answers the object with a
+        member set -- in the member's place when it has one of that
+        name, else as the last -- and
+        <code class="methodname">without_<wbr>member</code> the object without
+        one.</p>
+<p class="para"><span id="dev-runtime-json-indexterm-4" class="indexterm"></span><code class="function">write_<wbr>resource</code> of
+        <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Resource<wbr>.scaly</code>
+        makes the bytes a version is stored as, and it is calls of the first of the two and nothing more: into the resource's
+        <code class="literal">meta</code> -- an empty object when it has none --
+        go <code class="literal">versionId</code> and
+        <code class="literal">lastUpdated</code>, then <code class="literal">id</code> and
+        <code class="literal">meta</code> go into the resource, each in its place
+        or at the end. A resource sent without them therefore ends with
+        <code class="literal">id</code> and <code class="literal">meta</code> in that
+        order, as the answer above does; one that came with an
+        <code class="literal">id</code> as its second member has the id the
+        server gave in that place. The
+        version is a text. The tree is then written with
+        <code class="methodname">value_<wbr>dotnet</code>.</p>
+<p class="para"><span id="dev-runtime-json-indexterm-5" class="indexterm"></span><span id="dev-runtime-json-indexterm-6" class="indexterm"></span><span id="dev-runtime-json-indexterm-7" class="indexterm"></span><span id="dev-runtime-json-indexterm-8" class="indexterm"></span>The writer has two ways to write a text, and choosing between
+        them is what the runtime's code decides.
+        <code class="methodname">text_dotnet</code>, and
+        <code class="methodname">value_<wbr>dotnet</code> for a whole tree, write
+        what .NET's <code class="literal">System<wbr>.Text.Json</code> writes with its
+        default encoder: no white space between the tokens; in a text
+        the backslash doubled, the short escapes for backspace, tab,
+        line feed, form feed and carriage return; and
+        <code class="literal">\u</code> with four hexadecimal digits in upper
+        case for the quote, the ampersand, the apostrophe, the plus
+        sign, the two angle brackets, the grave accent, every other control character, the delete character, and every character beyond ASCII -- two
+        surrogates for one beyond the basic plane. The slash is not
+        escaped. That is why the family name of the example comes back
+        as <code class="literal">O\u0027Brien \u0026 Sons
+        \u003C\u002B\u003E</code>, why an <code class="literal">ë</code> sent
+        as it is or as <code class="literal">\u00eb</code> is stored as
+        <code class="literal">\u00EB</code>, and why every
+        <code class="literal">lastUpdated</code> ends in
+        <code class="literal">\u002B00:00</code>. The writer's plain
+        <code class="methodname">text</code> escapes less, and the runtime
+        uses it only for words of its own that hold none of these
+        characters: <code class="literal">w.text("Bundle")</code>, a link's
+        relation. Whatever a client or a row may have written -- a
+        <code class="literal">fullUrl</code>, a link's address with its
+        <code class="literal">&#38;</code>, the diagnostics of an error -- goes
+        through <code class="methodname">text_dotnet</code>.</p>
+<p class="para"><span id="dev-runtime-json-indexterm-9" class="indexterm"></span>A stored content is sent in two ways, and they differ on
+        purpose. A read sends the column's bytes as they are, through
+        <code class="function">send_resource</code>. A Bundle -- a search's, a
+        history's -- puts each resource in with
+        <code class="function">put_stored</code>, which parses the content and
+        writes it anew with <code class="methodname">value_<wbr>dotnet</code>,
+        because upstream builds its Bundles that way. For a row either
+        server wrote that changes nothing. A row that came into the
+        table another way keeps its own text on a read and is written
+        anew in a Bundle; content that cannot be parsed goes into the
+        Bundle as it is (<code class="methodname">raw</code>).</p>
+<p class="para"><span id="dev-runtime-json-indexterm-10" class="indexterm"></span>One answer is no FHIR and is written differently:
+        <code class="literal">$autocomplete</code> answers a plain array of
+        strings with the content type <code class="literal">application<span class="nb">/j</span>son;
+        charset=utf<span class="nb">-8</span></code>, which upstream writes with the
+        framework's relaxed encoder. <code class="function">put_relaxed</code>
+        in the handlers is that encoder: the quote and the backslash
+        behind a backslash, control characters escaped, a character
+        beyond the basic plane as two surrogates, and everything else
+        -- an umlaut, an ampersand -- as it is.</p>
+<p class="para"><span id="dev-runtime-json-indexterm-11" class="indexterm"></span><span id="dev-runtime-json-indexterm-12" class="indexterm"></span><span id="dev-runtime-json-indexterm-13" class="indexterm"></span>The module named <code class="literal">Json</code> holds none of this.
+        <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Json<wbr>.scaly</code> is
+        three helpers every other module uses to build a text in an
+        array of bytes: <code class="function">put_bytes</code>,
+        <code class="function">put_decimal</code> for an integer, and
+        <code class="function">put_lower_case</code>, which lowers the letters
+        of ASCII, Latin-1 and Latin Extended-A, the Greek capitals
+        without an accent and the Cyrillic ones, and leaves what lies
+        beyond as it is; it lowers a file's ending and a word of a
+        request, never the value of a search
+        (<a class="xref" href="dev-search.html#dev-search-lowered-here">Section 10.14.12</a>). The comment over
+        <code class="function">put_bytes</code> records a trap of the compiler:
+        it calls <code class="methodname">append</code> and not
+        <code class="methodname">add</code>, because of the three routines
+        named <code class="methodname">add</code> the compiler takes the one
+        that keeps its argument, and a routine that passes a view on to
+        that one cannot be handed a buffer of its caller's own.</p>
+</section>
+<section id="dev-runtime-times" class="section">
+<h3 class="title"><span class="label">7.11.2. </span>Times and Ids</h3>
+<p class="para"><span id="dev-runtime-times-indexterm-1" class="indexterm"></span><span id="dev-runtime-times-indexterm-2" class="indexterm"></span><span id="dev-runtime-times-indexterm-3" class="indexterm"></span>An <code class="classname">Instant</code> of
+        <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Instant<wbr>.scaly</code> is
+        seconds since the epoch and the microseconds within the second,
+        in UTC; <code class="function">instant_now</code> reads the clock once
+        for a write. The same instant is then written in several forms,
+        and which digits each has is upstream's:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 23%"><col style="width: 38%"><col style="width: 38%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">written by</th>
+<th class="entry" scope="col">form</th>
+<th class="entry" scope="col">for</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="function">put_last_<wbr>updated</code></td>
+<td class="entry"><code class="literal">2026<span class="nb">-1</span>0<span class="nb">-1</span>0T16:39:09.420+00:00</code>: milliseconds, cut off and not rounded, the zone always <code class="literal">+00:00</code></td>
+<td class="entry"><code class="literal">meta.lastUpdated</code> in the content</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">put_timestamp</code></td>
+<td class="entry"><code class="literal">2026<span class="nb">-1</span>0<span class="nb">-1</span>0 16:39:09.420807+00</code>: microseconds</td>
+<td class="entry">the value handed to PostgreSQL for a column of the row</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">put_sqlite_time</code></td>
+<td class="entry"><code class="literal">2026<span class="nb">-1</span>0<span class="nb">-1</span>0 16:39:09.420807</code>: UTC without a zone, up to seven digits of the second with the zeros at their end left out, and no point when none is left</td>
+<td class="entry">the same value as the C# server's SQLite driver writes a time as text; SQL Server is handed this text too</td>
+</tr>
+<tr class="row"><td class="entry"><code class="function">format_date</code> (package <code class="literal">http</code>)</td>
+<td class="entry"><code class="literal">Sat, 10 Oct 2026 16:39:09 GMT</code></td>
+<td class="entry">the field <code class="literal">Last<span class="nb">-M</span>odified</code>, from the second alone</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><code class="function">put_database_time</code> chooses between the
+        second and the third by the database in use.
+        <code class="function">put_sqlite_time</code> takes more than the
+        server's own stamp: any time written for PostgreSQL -- with a
+        <code class="literal">T</code> or a blank, with a fraction or none, with
+        <code class="literal">Z</code>, an offset or no zone -- is brought to UTC
+        and written in that form, which is how a date a search
+        parameter extracted reaches a SQLite or SQL Server table; an
+        open end, <code class="literal">infinity</code>, becomes the largest time
+        .NET knows, <code class="literal">9999<span class="nb">-1</span>2<span class="nb">-3</span>1 23:59:59.9999999</code>, and
+        <code class="literal"><span class="nb">-i</span>nfinity</code> its smallest.</p>
+<p class="para"><span id="dev-runtime-times-indexterm-4" class="indexterm"></span><span id="dev-runtime-times-indexterm-5" class="indexterm"></span><span id="dev-runtime-times-indexterm-6" class="indexterm"></span>An id the server gives is a random UUID of version 4 in the 36
+        characters the C# server's ids have, lower case with hyphens:
+        <code class="function">new_uuid</code> of
+        <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Uuid<wbr>.scaly</code> takes
+        sixteen bytes of <code class="function">random_<wbr>bytes</code>, sets the
+        version and the variant, and writes them into a slice the
+        caller owns. It answers false when the system gives no random
+        bytes, and a handler answers that with the unexpected error.
+        Two writes never agree in an id or a time, so the comparisons
+        of what the two servers write take both out first
+        (<a class="xref" href="dev-testing.html">Chapter 3</a>); what is held is their
+        form.</p>
+</section>
+<section id="dev-runtime-xml" class="section">
+<h3 class="title"><span class="label">7.11.3. </span>XML</h3>
+<p class="para"><span id="dev-runtime-xml-indexterm-1" class="indexterm"></span><span id="dev-runtime-xml-indexterm-2" class="indexterm"></span><span id="dev-runtime-xml-indexterm-3" class="indexterm"></span>XML is a form of the answer only: nothing is stored as XML and
+        nothing is read as XML. <code class="function">put_xml</code> of
+        <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Xml<wbr>.scaly</code> parses
+        the JSON it is given and writes the document upstream's
+        serializer writes for it: the declaration, the root element
+        named after <code class="literal">resourceType</code> with FHIR's
+        namespace, and then the members in the document's order, two
+        blanks deeper a level, a line an element.
+        <code class="function">put_xml_<wbr>properties</code> writes an object's
+        members: a primitive as an empty element with a
+        <code class="literal">value</code> attribute, an object as an element of
+        the member's name around its own members, a list as its items
+        one after the other under the same name. A member
+        <code class="literal">_name</code> is the twin of
+        <code class="literal">name</code> and becomes the children of that
+        element -- or, where <code class="literal">name</code> itself is
+        missing, an element of its own behind the others. A
+        <code class="literal">contained</code> resource is the one place where a
+        type shows again, as an element inside
+        <code class="literal">contained</code>; a <code class="literal">div</code> is
+        written as the text it holds, not escaped, which makes a
+        narrative markup in the document and is why the answer is
+        sandboxed; a list inside a list
+        is passed over. A value is escaped by
+        <code class="function">put_xml_<wbr>escaped</code> with five entities, the
+        apostrophe among them. The create of the example reads so, with
+        <code class="literal">Accept: application/<wbr>fhir+xml</code>:</p>
+<pre class="screen">
+HTTP/1.1 200 OK
+Date: &#60;time&#62;
+ETag: W/"1"
+Last-Modified: &#60;time&#62;
+Vary: Accept
+Content-Security-Policy: sandbox
+X-Content-Type-Options: nosniff
+Content-Type: application/fhir+xml
+Content-Length: 447
+
+&#60;?xml version="1.0" encoding="UTF-8"?&#62;
+&#60;Patient xmlns="http://hl7.org/fhir"&#62;
+  &#60;name&#62;
+    &#60;family value="O&#38;apos;Brien &#38;amp; Sons &#38;lt;+&#38;gt;"/&#62;
+    &#60;given value="Zoë"/&#62;
+  &#60;/name&#62;
+  &#60;extension&#62;
+    &#60;url value="http://example.org/x"/&#62;
+    &#60;valueDecimal value="1.50"/&#62;
+  &#60;/extension&#62;
+  &#60;id value="&#60;id&#62;"/&#62;
+  &#60;meta&#62;
+    &#60;versionId value="1"/&#62;
+    &#60;lastUpdated value="&#60;time&#62;"/&#62;
+  &#60;/meta&#62;
+&#60;/Patient&#62;</pre>
+<p class="para">This is upstream's form and is copied as it is, also where
+        it is not the XML FHIR defines -- the extension's
+        <code class="literal">url</code> is an element here and an attribute
+        there, and the members stand in the order of the JSON, not of
+        the schema. It is a case of the rule
+        <a class="xref" href="dev-upstream.html">Chapter 5</a> states: where the C# server does
+        something it should not, the Scaly server does the same as long
+        as an answer would differ otherwise.</p>
+</section>
+<section id="dev-runtime-subset" class="section">
+<h3 class="title"><span class="label">7.11.4. </span>A Resource Cut Down</h3>
+<p class="para"><span id="dev-runtime-subset-indexterm-1" class="indexterm"></span><span id="dev-runtime-subset-indexterm-2" class="indexterm"></span><span id="dev-runtime-subset-indexterm-3" class="indexterm"></span><span id="dev-runtime-subset-indexterm-4" class="indexterm"></span><code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Subset<wbr>.scaly</code> cuts a
+        resource of a search's answer down, and only there: the search
+        calls <code class="function">write_<wbr>subset</code> in the place of
+        <code class="function">put_stored</code> when
+        <code class="function">subsetted</code> says so -- an
+        <code class="literal">_elements</code> is there, or
+        <code class="literal">_summary</code> is <code class="literal">true</code>,
+        <code class="literal">text</code> or <code class="literal">data</code>. A read
+        does not look at either parameter. What is cut is decided
+        without the model: <code class="literal">_summary=text</code> keeps
+        <code class="literal">resourceType</code>, <code class="literal">id</code>,
+        <code class="literal">meta</code> and <code class="literal">text</code>;
+        <code class="literal">_summary=data</code> drops <code class="literal">text</code>;
+        <code class="literal">_summary=true</code> drops nothing; and
+        <code class="literal">_elements</code> keeps the three and the members of
+        the top level its first value names, separated by commas
+        (<code class="function">only_members</code>,
+        <code class="function">listed</code>). In every case
+        <code class="function">tagged</code> sets
+        <code class="literal">meta.tag</code> to the one tag
+        <code class="literal">SUBSETTED</code>, in the place of whatever tags the
+        resource had. <code class="literal">_summary=count</code> is the search's
+        own: it sets the count to zero and no resource is
+        written.</p>
+</section>
+</section>
+<section id="dev-runtime-must" class="section">
+<h2 class="title"><span class="label">7.12. </span>What Must Hold</h2>
+<section id="dev-runtime-no-type" class="section">
+<h3 class="title"><span class="label">7.12.1. </span>The runtime is written for no resource type, and names two</h3>
+<p class="para"><span id="dev-runtime-no-type-indexterm-1" class="indexterm"></span>No handler, no statement and no check of
+        <code class="filename">packages<span class="nb">/f</span>hir/</code> is written for a type of the
+        model: a type is a name that came out of a path or a resource,
+        and what is true of it is asked of the model's records. That is
+        what lets one runtime serve whatever model it is handed -- the
+        README says so in one sentence -- and what makes a change of the
+        model a matter of generating and building, with no line of the
+        runtime touched. A branch on a type's name written here works
+        for that model and is silently dead for the next. Two names are
+        in the code all the same, because the text of the C# generator
+        has them (<code class="filename">upstream/<wbr>codegen/<wbr>repositories.scm</code>,
+        <code class="filename">upstream/<wbr>codegen/<wbr>handlers.scm</code>):
+        <code class="literal">Binary</code>, whose data is kept apart
+        and answered as bytes, and <code class="literal">Provenance</code>, which a write records and a rollback removes. A model without them
+        is served as well: <code class="literal">Binary</code> is only compared
+        with the type a request or a resource names, and what is done
+        with a Provenance asks <code class="function">known_type</code>
+        first. Three more names of FHIR stand between
+        quotes and are no types the server stores:
+        <code class="literal">OperationOutcome</code> is written into answers;
+        <code class="literal">Bundle</code> is written into answers and is what a
+        posted Bundle, a file of seed data and the page of the HTML
+        form are known by; <code class="literal">SearchParameter</code> is the
+        last segment of a fixed route. To check after a
+        change, look for the types' names between quotes; of the model
+        as it is only those two are found -- and, when all of its names
+        are looked for, <code class="literal">"Location"</code>, which is the
+        field of an answer's head there:</p>
+<pre class="programlisting">
+<code class="language-sh">grep -rnE <span class="s">'"(Patient|Observation|Binary|Provenance)"'</span> packages/fhir</code></pre>
+<p class="para"><code class="filename">tools/<wbr>variant-<wbr>test.sh</code> holds the rule
+        from the other side: it generates both servers from a changed
+        model and compares them (<a class="xref" href="dev-testing.html">Chapter 3</a>).</p>
+</section>
+<section id="dev-runtime-shared" class="section">
+<h3 class="title"><span class="label">7.12.2. </span>The model's text outlives the call, and what the start sets for the requests lies in a shared atomic cell</h3>
+<p class="para"><span id="dev-runtime-shared-indexterm-1" class="indexterm"></span><span id="dev-runtime-shared-indexterm-2" class="indexterm"></span><code class="function">serve_<wbr>model</code> is given a slice and keeps
+        views into it for as long as it serves: the caller's array must
+        live until it returns, as the generated
+        <code class="function">main</code>'s does, and the index and the
+        patterns of the routes lie on a page that is never given back.
+        Whatever the start decides for the serving threads -- there
+        are four such things, <a class="xref" href="dev-runtime.html#dev-runtime-serving">Section 7.5</a>
+        -- is stored through <code class="function">scaly_<wbr>atomic_<wbr>store_u64</code>
+        before the threads exist and never written again. A plain
+        global in its place is each thread's own: the main thread
+        would set it and every serving thread would read the value it
+        was declared with. No test is written for this; every request
+        of every suite passes through
+        <code class="function">model_<wbr>value</code>.</p>
+</section>
+<section id="dev-runtime-signals-first" class="section">
+<h3 class="title"><span class="label">7.12.3. </span>The signals are blocked before the first thread is started</h3>
+<p class="para"><span id="dev-runtime-signals-first-indexterm-1" class="indexterm"></span><code class="methodname">Io.block_<wbr>termination</code> is the first
+        statement of <code class="function">serve_<wbr>model</code> and stays that. A
+        thread inherits the blocked signals of the one that starts it;
+        a thread started before the call has them open, a SIGTERM
+        delivered there has its default effect, and the process ends
+        at once, in the middle of whatever it was writing. So nothing
+        that may start a thread -- reaching a database, listening --
+        moves above that line. <code class="literal">tools/<wbr>measure.sh client</code> holds the
+        end: it sends SIGTERM to each server while a client holds a
+        connection open, and the server must be gone within ten
+        seconds with status 0 (<code class="function">stops</code> in
+        <code class="filename">tools/<wbr>measure.sh</code>). That a request in
+        flight is answered first is shown by
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>runtime/<wbr>ends.sh</code> and held
+        by no suite of <code class="filename">tools/</code>.</p>
+</section>
+<section id="dev-runtime-settings-names" class="section">
+<h3 class="title"><span class="label">7.12.4. </span>A setting has the name the C# server reads it by</h3>
+<p class="para"><span id="dev-runtime-settings-names-indexterm-1" class="indexterm"></span>The seven variables of
+        <a class="xref" href="dev-runtime.html#dev-runtime-config">Section 7.4</a> are spelled as upstream's
+        configuration spells them, the address with the two
+        underscores its host puts between the levels of a key, the web
+        root as the framework's own variable. One description of a
+        deployment then starts either server, which is what "drop-in
+        replacement" means for whoever runs it. A setting renamed for
+        taste, or a new one of the runtime's own for something upstream
+        has a setting for, breaks that without any request failing.
+        The comparisons hold six of the seven:
+        <code class="function">start_<wbr>server</code> in
+        <code class="filename">tools/<wbr>measure.sh</code> exports one environment
+        and starts whichever server is asked for in it; only the web
+        root is given to the Scaly server alone. A setting the
+        Scaly server needs and upstream does not have is a decision to
+        record in the README, where the settings are listed.</p>
+</section>
+<section id="dev-runtime-setting-refused" class="section">
+<h3 class="title"><span class="label">7.12.5. </span>A setting the server cannot take ends the start, and what it does less than a setting could mean is said</h3>
+<p class="para"><span id="dev-runtime-setting-refused-indexterm-1" class="indexterm"></span><span id="dev-runtime-setting-refused-indexterm-2" class="indexterm"></span>The
+        settings are those of the C# server, whose drivers can do
+        more than the packages here. So a value may ask for something
+        the runtime does not have, and there are three ways with one.
+        What asks for it outright is refused by
+        <code class="function">settings_<wbr>taken</code>, with a line that names the
+        setting and status 2, before the port or the database is
+        touched. What leaves it open is taken, and a line says what the
+        server does. A keyword that has no effect is named. There is no
+        fourth way: a value is never passed over.</p>
+<p class="para">The session with the database shows why. A connection string
+        with <code class="literal">SSL Mode=Require</code> is written by somebody
+        whose network must not see the data. A server that read the
+        keywords it knows and skipped this one would connect, answer
+        every request rightly, and send password and resources in the
+        clear, and nobody would learn it from the server. The same
+        holds for an address with <code class="literal">https</code> and for a
+        database file with a password. Whoever adds a keyword to a
+        provider's <code class="literal">parse</code> adds it to its
+        <code class="literal">taken</code> as well, with the values that cannot
+        be done; a setting that names something that must be there, as
+        <code class="envar">SeedDataPath</code> does, says when it is not.</p>
+<p class="para">Held by <code class="filename">tools/<wbr>checks/<wbr>start.sh</code>: it starts
+        the server with each refused value and compares the status and
+        the line, looks that a refused start leaves no database file
+        behind, and holds the lines of the values that are taken with a
+        word. What needs a PostgreSQL that answers runs only where
+        <code class="envar">FIRE_CHECK_PG</code> names one. The values of SQL
+        Server are held as far as they are refused; no session with it
+        is made there.</p>
+</section>
+<section id="dev-runtime-every-answer" class="section">
+<h3 class="title"><span class="label">7.12.6. </span>Every request gets its answer: the interim one when it waits for it, and a refusal also while it is still sending</h3>
+<p class="para"><span id="dev-runtime-every-answer-indexterm-1" class="indexterm"></span><span id="dev-runtime-every-answer-indexterm-2" class="indexterm"></span>The
+        loop of the package <code class="literal">http</code> knows whole
+        requests: it reads until one is there and answers it. Two things
+        happen between, and <code class="classname">Connection</code> does them.</p>
+<p class="para">A client that says <code class="literal">Expect: 100<span class="nb">-c</span>ontinue</code>
+        holds its body back until it is told to go on;
+        <b class="command">curl</b> does so with a body of more than a
+        megabyte. When the loop reads again although a head is
+        complete, the request is not whole and nothing of it was
+        refused, so <code class="methodname">Connection.look</code> sends
+        <code class="literal">HTTP<span class="nb">/1</span>.1 100 Continue</code>. It sends it once for
+        a request, only when none of the body has come, and never to a
+        client that did not ask or that speaks HTTP/1.0. A body over
+        the limit of 16 MiB is refused by the loop from the head alone,
+        so the 413 takes the interim answer's place and the body is
+        never sent.</p>
+<p class="para">A client that sends without asking may be in the middle of
+        its body when the refusal goes out. A connection closed with
+        bytes unread is reset by the system, and a reset throws away
+        the answer the client has not read yet: it sees a broken
+        connection where the server had said 413. So after an answer of
+        4xx or 5xx that ends the connection,
+        <code class="methodname">Connection<wbr>.linger</code> ends the sending
+        side alone, reads what still comes and drops it, until the
+        client ends too or <code class="constant">LINGER</code>, five seconds
+        in all, is over; a client that sends longer than that before it
+        reads still loses the answer. A way out of a connection that closes
+        the stream directly loses this.</p>
+<p class="para"><code class="function">fhir_connection</code> begins with a call of
+        <code class="function">scaly_<wbr>eio_<wbr>tcp_<wbr>sweep</code>, which looks
+        superfluous and is not. A bound on a silent connection is
+        counted from a clock each thread keeps, and the runtime of the
+        toolchain reads that clock only while the thread has bounds.
+        After a minute without any, the first bound would be counted
+        from the old time and be over when it is set: the connection
+        would end within a second, before a slow client had sent its
+        body. The call reads the clock. One case is left, read from the
+        code and not run: a request that itself takes more than a
+        minute, on a thread with no other connection, is answered, and
+        its connection may end about a second later instead of being
+        kept.</p>
+<p class="para">Held by <code class="filename">tools/<wbr>checks/<wbr>expect.sh</code>, which
+        speaks to the server over a socket: the interim answer, twice
+        on one connection; a head in two pieces, a body in pieces, both
+        at once; none for a client that did not ask; the 413 before the
+        body and in the middle of it; a Bundle sent by
+        <b class="command">curl</b>; and, after a minute of quiet, a body
+        that comes late and a connection kept between two requests. It
+        waits for that minute twice and so takes over two
+        minutes.</p>
+</section>
+<section id="dev-runtime-escaped" class="section">
+<h3 class="title"><span class="label">7.12.7. </span>Every value written into a page is escaped for its place</h3>
+<p class="para"><span id="dev-runtime-escaped-indexterm-1" class="indexterm"></span><span id="dev-runtime-escaped-indexterm-2" class="indexterm"></span>Whoever
+        can write a resource chooses its names, its texts, its links
+        and its ids. A page shows them to somebody else, in a browser
+        that may ask the server for anything, administrative routes
+        included. A value that got into a page as markup could bring a
+        script along, and the script would act as whoever looks at the
+        page. So a value is written for the place it stands in, always,
+        also where it looks harmless -- an id, a date, a code:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="dev-runtime-escaped-indexterm-3" class="indexterm"></span>In
+            the scripts of the pages a text or an attribute goes through
+            <code class="literal">escapeHtml</code>, one part of a path or a
+            query through <code class="literal">pathSegment</code>, and a link a
+            Bundle holds through <code class="literal">pageUri</code>, which gives
+            <code class="literal">#</code> for every address that is not below
+            the FHIR base. The three are written by
+            <code class="filename">upstream/<wbr>codegen/<wbr>js.scm</code> into the
+            script all pages load, and used there and in
+            <code class="filename">upstream/<wbr>codegen/<wbr>bundlejs.scm</code>.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-runtime-escaped-indexterm-4" class="indexterm"></span>A
+            narrative is markup by its nature and cannot be escaped. It
+            stands in a frame whose <code class="literal">sandbox</code> lets no
+            script run, under a policy
+            (<code class="literal">narrativePolicy</code>) that lets it load
+            nothing but the pictures it holds itself and the
+            Binaries of this server.</p>
+</li>
+<li class="listitem"><p class="para">The server's own part of the page is
+            <code class="function">put_html</code>: the JSON with every
+            <code class="literal">&#62;</code> as <code class="literal">\u003E</code>, and
+            the type only where it is letters
+            (<a class="xref" href="dev-runtime.html#dev-runtime-answers">Section 7.9</a>).</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-runtime-escaped-indexterm-5" class="indexterm"></span><span id="dev-runtime-escaped-indexterm-6" class="indexterm"></span>A
+            Binary that is answered as its bytes is a document a client
+            wrote, in a type the client chose.
+            <code class="function">sandbox_<wbr>fields</code> has the browser show it
+            in an origin of its own, without scripts, and
+            <code class="function">raw_media_type</code> answers
+            <code class="literal">application/<wbr>octet-<wbr>stream</code> for a stored
+            type that is empty or has anything but printable ASCII in
+            it, or a line break there would write a header field. An
+            answer in XML, with a narrative in it, has the same two
+            fields.</p>
+</li>
+</ul>
+</div>
+<p class="para">Three scripts hold it.
+        <code class="filename">tools/<wbr>pages-<wbr>test.sh</code> runs every script of
+        the generated web root under node on resources whose values are
+        markup, and compares the elements of the page with those of the
+        same resource in plain words; it also reads every inserted
+        expression of every script and fails for one of a form it does
+        not know, so a new value that is not escaped fails also where
+        no resource of the test reaches it.
+        <code class="filename">tools/<wbr>checks/<wbr>pages.sh</code> holds the server's
+        part, <code class="filename">tools/<wbr>checks/<wbr>binary.sh</code> the bytes, the
+        type and the fields of a Binary. No browser is part of any of
+        them.</p>
+</section>
+<section id="dev-runtime-route-rule" class="section">
+<h3 class="title"><span class="label">7.12.8. </span>A route is found by its literal segments first, then by the order it was added in, and the web root stands before all</h3>
+<p class="para"><span id="dev-runtime-route-rule-indexterm-1" class="indexterm"></span>The router prefers the pattern with more literal segments and,
+        among equals, the one added first
+        (<a class="xref" href="dev-runtime.html#dev-runtime-routes">Section 7.7</a>). A type's name is a
+        literal segment, so the routes of two types never compete, and
+        within a type <code class="literal">_history</code>,
+        <code class="literal">_search</code> and <code class="literal">$autocomplete</code>
+        win over <code class="literal">{id}</code> by the first part of the rule,
+        wherever their lines stand. The order of the lines decides in
+        one place: the three fixed routes under the model's route are
+        added before <code class="function">add_resource_<wbr>routes</code>, so
+        <code class="literal">GET <span class="nb">/f</span>ire<span class="nb">/S</span>earchParameter</code> stays the list of
+        a type's parameters even for a model that stores a type of
+        that name. And <code class="function">web_file</code> runs before any
+        route, which is why it must go on letting through every path
+        under the model's route and every name without a known ending:
+        a file <code class="filename made">wwwroot/<wbr>healthz</code> does
+        not hide the health route, a file
+        <code class="filename made">wwwroot/<wbr>fire/<wbr>index.html</code> is
+        never served. The requests of
+        <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code> that begin with
+        <code class="literal">FILE</code> ask both servers for files, for names
+        that are none and for a route's path, and the answers must be
+        the same.</p>
+</section>
+<section id="dev-runtime-one-door" class="section">
+<h3 class="title"><span class="label">7.12.9. </span>A FHIR answer leaves through send_resource, with its status and fields set before</h3>
+<p class="para"><span id="dev-runtime-one-door-indexterm-1" class="indexterm"></span>A handler that has a resource, a Bundle or an OperationOutcome
+        to send calls <code class="function">send_resource</code> or one of the
+        procedures built on it (<code class="function">send_error</code>,
+        <code class="function">send_unavailable</code>,
+        <code class="function">send_stored</code>), and never
+        <code class="methodname">res.send</code> with a FHIR content type of
+        its own. Only that door knows the three forms, and only there
+        is <code class="literal">Vary: Accept</code> set; an answer sent past it
+        comes in JSON to a client that asked for XML, and to a browser
+        as text where upstream shows a page. The response writes its status line when the first field is
+        added or the body is sent, whichever comes first: the status is
+        set before any field, the fields before the body, and a
+        <code class="methodname">set_status</code> that comes later is
+        ignored without a word. What is sent past the door is what is no FHIR:
+        an empty body, a Binary's own bytes, the array of
+        <code class="literal">$autocomplete</code>, the two health routes, a
+        file. The lines of
+        <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code> that begin with
+        <code class="literal">AS</code> ask reads, searches, histories, errors
+        and the capability statement in other forms and with
+        <code class="literal">_format</code>, and status, content type and body
+        must be the C# server's.</p>
+</section>
+<section id="dev-runtime-dotnet" class="section">
+<h3 class="title"><span class="label">7.12.10. </span>What a client or a row may have written is written with text_dotnet and value_dotnet</h3>
+<p class="para"><span id="dev-runtime-dotnet-indexterm-1" class="indexterm"></span>Every text of an answer or of a stored content that the code did
+        not spell itself goes through
+        <code class="methodname">text_dotnet</code>, a tree through
+        <code class="methodname">value_<wbr>dotnet</code>
+        (<a class="xref" href="dev-runtime.html#dev-runtime-json">Section 7.11.1</a>). The writer's plain
+        <code class="methodname">text</code> is right JSON and the wrong
+        bytes: an apostrophe, a plus sign or an umlaut it leaves as it
+        is makes the stored content shorter than the C# server's for
+        the same resource and a body differ, and a client that parses
+        JSON sees nothing. A number is written from its source text
+        and never from a value. The exception is named in the code,
+        <code class="function">put_relaxed</code>, for the one answer upstream
+        writes with another encoder. <code class="literal">tools/<wbr>measure.sh
+        turns</code> holds it: the requests of
+        <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code> are answered by
+        both servers on one database and the bodies compared byte for
+        byte, and the rows either server wrote are compared with the
+        length of their content.</p>
+</section>
+<section id="dev-runtime-words" class="section">
+<h3 class="title"><span class="label">7.12.11. </span>An error has upstream's status, code and words, and the tests stand in upstream's order</h3>
+<p class="para"><span id="dev-runtime-words-indexterm-1" class="indexterm"></span>The diagnostics of an OperationOutcome are part of the body that
+        is compared: <code class="literal">Invalid JSON</code>,
+        <code class="literal">Resource type mismatch: expected Patient, got
+        Observation</code>, the sentence .NET says for data that is
+        no base64. A message put more kindly is a difference. So is
+        the order of two tests exchanged
+        (<a class="xref" href="dev-runtime.html#dev-runtime-reading">Section 7.8</a>), and so is a kinder
+        status: where upstream lets something fail without an answer
+        of its own, the handler answers the unexpected error with 500
+        and the comment over it says so -- the conditional update is
+        the example. A change to a message is made in the C# generator
+        and here together, or not at all
+        (<a class="xref" href="dev-upstream.html">Chapter 5</a>). The steps of
+        <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code> and the resources
+        of <code class="filename">tools/<wbr>turns/<wbr>refused/</code> are sent to both
+        servers, and status and body must be alike.</p>
+</section>
+<section id="dev-runtime-form-order" class="section">
+<h3 class="title"><span class="label">7.12.12. </span>The form of an answer is decided in upstream's order: a _format alone, else the Accept field by substring</h3>
+<p class="para"><span id="dev-runtime-form-order-indexterm-1" class="indexterm"></span><code class="function">answer_<wbr>format</code> is not content negotiation
+        and must not become it. It reads no quality values, does not
+        take the field's first type, compares the field as it came --
+        a field in capitals is answered in JSON --, lets JSON win over
+        XML and XML over HTML where several are named, and lets a
+        <code class="literal">_format</code> it does not know mean JSON whatever
+        the field says. Each of these is what upstream's code does and
+        what a client of the C# server may rest on, and each has a
+        line in <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code>:
+        <code class="literal">AS APPLICATION/<wbr>FHIR+XML Patient<span class="nb">/p</span>1</code>,
+        <code class="literal">AS text<span class="nb">/h</span>tml,application<span class="nb">/j</span>son Patient<span class="nb">/p</span>1</code>,
+        <code class="literal">AS application/<wbr>fhir+xml
+        Patient/<wbr>p1?_format=nonsense</code> among them.</p>
+</section>
+<section id="dev-runtime-files-reach" class="section">
+<h3 class="title"><span class="label">7.12.13. </span>The web root hands out a file with a known ending below the root, and nothing else</h3>
+<p class="para"><span id="dev-runtime-files-reach-indexterm-1" class="indexterm"></span><code class="function">send_file</code> refuses before it touches the
+        file system: a name whose ending
+        <code class="function">file_media_type</code> does not know, and a path
+        <code class="function">safe_relative</code> does not accept. Both tests
+        stay in front of <code class="function">static_<wbr>entry</code>. Without the second a path with <code class="literal">..</code> in it
+        reads any file of such an ending that the server's user can
+        read; without the first the server
+        hands out whatever lies in the directory -- a database file
+        somebody put there -- under no content type. A new kind of file
+        the pages need is a line of
+        <code class="function">file_media_type</code>, with the type the C#
+        server's framework gives that ending. The
+        <code class="literal">FILE</code> lines of
+        <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code> compare the two
+        servers for files and for names that are none; no suite asks
+        for a path with <code class="literal">..</code> in it, which
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>runtime/<wbr>answers.sh</code>
+        does.</p>
+</section>
+</section>
+<section id="dev-runtime-tests" class="section">
+<h2 class="title"><span class="label">7.13. </span>Which Tests Hold It</h2>
+<p class="para"><span id="dev-runtime-tests-indexterm-1" class="indexterm"></span>The runtime has no tests of its own modules. It is held from
+      outside, by the same requests sent to both servers
+      (<a class="xref" href="dev-testing.html">Chapter 3</a>): <code class="literal">tools/<wbr>measure.sh
+      turns</code> for the bytes of bodies, statuses, content types
+      and rows; <code class="literal">tools/<wbr>measure.sh client</code> for the
+      client's requests and the end on SIGTERM;
+      <code class="filename">tools/<wbr>variant-<wbr>test.sh</code> for a changed model,
+      where the fields <code class="literal">Location</code> and
+      <code class="literal">ETag</code> of an answer are compared too. The turns
+      compare the status, the content type and the body of an answer
+      and no other field of its head. All of them need the C# server
+      generated and built, and Docker unless
+      <code class="envar">FIRE_DATABASE</code> is <code class="literal">sqlite</code> and the
+      database a file; none was run for this chapter.</p>
+<p class="para"><span id="dev-runtime-tests-indexterm-2" class="indexterm"></span><span id="dev-runtime-tests-indexterm-3" class="indexterm"></span>The
+      scripts of <code class="filename">tools/<wbr>checks/</code> ask the Scaly server
+      alone, for what must hold whatever the other server does. Four of
+      them hold rules of this chapter:
+      <code class="filename">tools/<wbr>checks/<wbr>start.sh</code> the settings and the
+      ends of a start, <code class="filename">tools/<wbr>checks/<wbr>expect.sh</code> the
+      requests whose body comes late or is refused,
+      <code class="filename">tools/<wbr>checks/<wbr>pages.sh</code> and
+      <code class="filename">tools/<wbr>checks/<wbr>binary.sh</code>, with
+      <code class="filename">tools/<wbr>pages-<wbr>test.sh</code> for the scripts, what
+      reaches a browser. All of them were run.</p>
+<p class="para">Run as well were the two examples of this chapter,
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>runtime/<wbr>answers.sh</code> and
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>runtime/<wbr>ends.sh</code>, against a
+      server built from the tree with SQLite
+      (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> runs them again and
+      compares what they print). They show what the Scaly server
+      answers; they compare it with nothing, and are no substitute for
+      the turns after a change to anything in this chapter.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-runtime.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part III. The Runtime</span></a><a rel="next" class="next" href="dev-interactions.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 8. Validation, Bundles and the Other Interactions</span></a></nav>
+</footer>
+</body>
+</html>

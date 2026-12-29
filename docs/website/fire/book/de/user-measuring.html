@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 9. Was der Server in einer Sekunde leistet – Das fire-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das fire-Buch">
+<link rel="up" href="part-user-running.html" title="Teil II. Einen Server betreiben">
+<link rel="prev" href="user-clients.html" title="Kapitel 8. Ein Client für Scaly-Programme">
+<link rel="next" href="user-not-here.html" title="Anhang A. Was nicht enthalten ist">
+<link rel="index" href="index-user.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../user-measuring.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das fire-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-user-running.html">Teil II. Einen Server betreiben</a></li><li><span aria-current="page">Kapitel 9. Was der Server in einer Sekunde leistet</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-user.html" data-book="1" data-label="Stichwort suchen"><a href="index-user.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="user-clients.html" title="Kapitel 8. Ein Client für Scaly-Programme"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-user-running.html" title="Teil II. Einen Server betreiben"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das fire-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="user-not-here.html" title="Anhang A. Was nicht enthalten ist"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../user-measuring.html">English</a></nav>
+</header>
+<main id="text">
+<section id="user-measuring" class="chapter">
+<h1 class="title"><span class="label">Kapitel 9. </span>Was der Server in einer Sekunde leistet</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="user-measuring.html#user-measuring-needs"><span class="label">9.1. </span>Was das Messen braucht</a></li>
+<li class="section"><a href="user-measuring.html#user-measuring-alike"><span class="label">9.2. </span>Antworten beide gleich?</a></li>
+<li class="section"><a href="user-measuring.html#user-measuring-throughput"><span class="label">9.3. </span>Das Skript <code class="filename">tools/<wbr>throughput.sh</code></a><ol>
+<li class="section"><a href="user-measuring.html#user-measuring-scenarios"><span class="label">9.3.1. </span>Die Szenarien</a></li>
+<li class="section"><a href="user-measuring.html#user-measuring-load"><span class="label">9.3.2. </span>Die Daten</a></li>
+<li class="section"><a href="user-measuring.html#user-measuring-output"><span class="label">9.3.3. </span>Was es ausgibt</a></li>
+<li class="section"><a href="user-measuring.html#user-measuring-instructions"><span class="label">9.3.4. </span>Befehle, wie der Kernel sie zählt</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-measuring.html#user-measuring-readme"><span class="label">9.4. </span>Die Tabelle im README lesen</a></li>
+<li class="section"><a href="user-measuring.html#user-measuring-own"><span class="label">9.5. </span>Einen eigenen Server messen</a></li>
+</ol>
+</nav>
+<p class="para"><span id="user-measuring-indexterm-1" class="indexterm"></span>fire ist ein Server,
+    der gemessen wird: an dem C#-Server, der aus demselben Modell erzeugt ist,
+    Anfrage für Anfrage. Zwei Fragen gelten den beiden Servern. Antworten sie
+    gleich? Und was leistet jeder in einer Sekunde, und mit welchem Aufwand? Die
+    erste Frage geht den an, der den Server ändert, und das Entwicklerhandbuch
+    behandelt sie (<a class="xref" href="dev-testing.html">Kapitel 3, „Die Tests“ im Buch <cite>Entwicklerhandbuch</cite></a>); dieses Kapitel sagt dazu nur,
+    was ein Benutzer braucht, um den Vergleich laufen zu lassen. Zur zweiten
+    steht am Anfang von <code class="filename">README.md</code> eine Tabelle, und dieses
+    Kapitel sagt, wie sie entsteht, wie sie zu lesen ist und wie Sie eine eigene
+    erstellen.</p>
+<section id="user-measuring-needs" class="section">
+<h2 class="title"><span class="label">9.1. </span>Was das Messen braucht</h2>
+<p class="para">Um den Server zu betreiben, ist nichts davon nötig. Die Skripte unter
+      <code class="filename">tools/</code>, die messen, brauchen neben dem, was ein Build
+      braucht:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 34%"><col style="width: 66%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Was</th>
+<th class="entry" scope="col">Wofür</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">dotnet 10</td>
+<td class="entry">den C#-Server: um ihn einmal zu erzeugen (<code class="filename">upstream/<wbr>fire.sh</code>, das auch die Definitionen von HL7 holt) und ihn zu bauen</td>
+</tr>
+<tr class="row"><td class="entry">Docker</td>
+<td class="entry">ein eigenes PostgreSQL oder einen eigenen SQL Server des Skripts, in einem Container, den es startet und wieder entfernt; bei SQLite nicht nötig</td>
+</tr>
+<tr class="row"><td class="entry">eine Arbeitskopie von pyrtest, python3 mit <b class="command">pip</b></td>
+<td class="entry"><code class="filename">tools/<wbr>measure.sh</code> in den Modi, die pyrtest laufen lassen (<code class="literal">scaly</code>, <code class="literal">csharp</code>, <code class="literal">both</code>): die öffentliche Testsuite und die Umgebung, die das Skript beim ersten Lauf dafür anlegt, wobei es Pakete holt</td>
+</tr>
+<tr class="row"><td class="entry"><b class="command">oha</b></td>
+<td class="entry"><code class="filename">tools/<wbr>throughput.sh</code>: der Lastgenerator</td>
+</tr>
+<tr class="row"><td class="entry"><b class="command">curl</b>, <b class="command">lsof</b>, python3</td>
+<td class="entry">beide Skripte; der Wechsellauf braucht außerdem <b class="command">xxd</b> und bei SQLite <b class="command">sqlite3</b>; der Modus <code class="literal">client</code> braucht <b class="command">nc</b></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Beide Skripte erzeugen und bauen in dem Quellbaum, in dem sie liegen,
+      gleich, von wo aus sie gestartet werden. Ihre Protokolle und Ergebnisse
+      legen sie in einem temporären Verzeichnis ab,
+      <code class="filename made">~<span class="nb">/.</span>cache/<wbr>fire-<wbr>measure</code>, wenn
+      <code class="envar">FIRE_MEASURE</code> kein anderes nennt.</p>
+</section>
+<section id="user-measuring-alike" class="section">
+<h2 class="title"><span class="label">9.2. </span>Antworten beide gleich?</h2>
+<p class="para"><span id="user-measuring-alike-indexterm-1" class="indexterm"></span><code class="filename">tools/<wbr>measure.sh</code>
+      nimmt eines von sechs Wörtern an:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 18%"><col style="width: 54%"><col style="width: 28%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Wort</th>
+<th class="entry" scope="col">Was gefragt wird</th>
+<th class="entry" scope="col">Braucht</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">scaly</code>, <code class="literal">csharp</code>, <code class="literal">both</code></td>
+<td class="entry">pyrtest (<code class="uri">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer/<wbr>pyrtest</code>), eine öffentliche Suite von Blackbox-Tests für einen FHIR-R5-Server über HTTP, mit dem Scaly-Server, mit dem C#-Server oder mit beiden nacheinander; das Ergebnis ist eine Tabelle, die für jede Testdatei angibt, wie viele Tests gelungen sind und wie viele es insgesamt sind</td>
+<td class="entry">pyrtest; dotnet für den C#-Server; Docker, außer bei SQLite</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">turns</code></td>
+<td class="entry">beide Server, die sich an einer Datenbank abwechseln (der Wechsellauf): Jeder muss mit denselben Bytes ausliefern, was der andere gespeichert hat, bei derselben Anfrage dieselben Zeilen hinterlassen und jede Anfrage aus drei Dateien gleich beantworten</td>
+<td class="entry">dotnet; Docker, außer bei SQLite</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">client</code></td>
+<td class="entry">der Test der Client-Pakete (<a class="xref" href="user-clients.html">Kapitel 8</a>) mit jedem der beiden Server und das geordnete Ende jedes Servers, wenn er zum Beenden aufgefordert wird</td>
+<td class="entry">dotnet; Docker, außer bei SQLite</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">checks</code></td>
+<td class="entry">was der Scaly-Server für sich allein einhalten muss: was er ablehnt, wie er startet, dass keine Anfrage ihn beendet; hinter dem Wort können die Namen einzelner Prüfungen stehen</td>
+<td class="entry">nichts davon bei SQLite, das ohne andere Angabe verwendet wird; Docker für PostgreSQL</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Außer bei <code class="literal">checks</code> ist die Datenbank ein PostgreSQL in
+      einem Container, wenn <code class="envar">FIRE_DATABASE</code> nicht
+      <code class="literal">sqlite</code> oder <code class="literal">sqlserver</code> angibt. Zwei
+      Aufrufe brauchen weder dotnet noch Docker, und beide befragen nur den
+      Scaly-Server:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/measure.sh checks
+PYRTEST=~/pyrtest FIRE_DATABASE=sqlite tools/measure.sh scaly</code></pre>
+<p class="para">Der erste erzeugt und baut den Server und gibt für jedes Skript in
+      <code class="filename">tools/<wbr>checks/</code> eine Zeile mit der Anzahl seiner
+      Prüfungen aus und eine weitere für jede Prüfung, die fehlgeschlagen ist.
+      Der zweite baut den Server, startet ihn mit einer frischen Datei, lässt die
+      Suite laufen und gibt die Tabelle aus; in den Läufen für dieses Buch zählte
+      deren letzte Zeile 259 gelungene Tests von 259, bei SQLite und bei
+      PostgreSQL in einem Container. In jedem Modus endet das Skript mit Status 1,
+      wenn etwas fehlgeschlagen ist; die Tabelle wird trotzdem ausgegeben.
+      <code class="envar">FIRE_HTTP_PORT</code> nennt den Port des Servers, wenn 5580 belegt
+      ist, <code class="envar">FIRE_PG_PORT</code> den der Datenbank.
+      <code class="envar">PYRTEST</code> nennt die Arbeitskopie von pyrtest; ohne diese
+      Angabe wird sie in <code class="filename made">~<span class="nb">/r</span>epos/<wbr>pyrtest</code>
+      gesucht.</p>
+<p class="para">Gelingt pyrtest, so tut ein Server, was die Suite verlangt. Dass zwei
+      Server gleich antworten, sagt das nicht; dafür gibt es den Wechsellauf, und
+      der braucht beide Server. In Läufen für dieses Buch, bei SQLite und bei
+      PostgreSQL, gelangen mit jedem der beiden Server alle 259 Tests, und auch
+      der Wechsellauf gelang: Bei PostgreSQL wurden 469 lesende Anfragen und 319
+      schreibende Schritte gleich beantwortet. Der Modus
+      <code class="literal">client</code> gelang ebenfalls, mit 54 Prüfungen je
+      Server.</p>
+</section>
+<section id="user-measuring-throughput" class="section">
+<h2 class="title"><span class="label">9.3. </span>Das Skript <code class="filename">tools/<wbr>throughput.sh</code></h2>
+<p class="para"><span id="user-measuring-throughput-indexterm-1" class="indexterm"></span><span id="user-measuring-throughput-indexterm-2" class="indexterm"></span>Das
+      Skript hat als einziges Argument die Datenbank –
+      <code class="literal">postgresql</code>, <code class="literal">sqlite</code> oder
+      <code class="literal">both</code>, das auch ohne Argument gilt:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/throughput.sh postgresql</code></pre>
+<p class="para">Für dieses Buch wurde das Skript nicht bis zum Ende ausgeführt: Es
+      braucht <b class="command">oha</b>, und das war nicht zur Hand. Was dieser
+      Abschnitt darüber sagt, ist aus dem Skript gelesen. Ausgeführt wurden
+      zwei Teile, das Laden und die Zählung des Kernels; wo sie gezeigt
+      werden, ist das gesagt.</p>
+<p class="para">Das Skript baut beide Server als Release – den Scaly-Server als
+      <code class="filename made">server/<wbr>build/<wbr>fire-<wbr>release</code>, den C#-Server
+      mit <b class="command">dotne<span class="nb">t b</span>uil<span class="nb">d -c R</span>elease</b> – und geht dann für jede
+      Datenbank und für jeden der Server nacheinander so vor:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Es legt eine frische Datenbank an, einen Container aus dem Image
+          <code class="literal">postgres:18</code> oder eine neue Datei, und startet den
+          Server damit; was der Server ausgibt, wird verworfen.</p>
+</li>
+<li class="listitem"><p class="para">Es lädt die Daten durch den Server
+          (<a class="xref" href="user-measuring.html#user-measuring-load">Abschnitt 9.3.2</a>).</p>
+</li>
+<li class="listitem"><p class="para">Es führt die Szenarien nacheinander aus. Jedes läuft zuerst drei
+          Sekunden lang, die nicht gezählt werden – in dieser Zeit werden die
+          Verbindungen geöffnet, die Anweisungen vorbereitet und der Code des
+          C#-Servers kompiliert –, und danach über die Zeit, die
+          zählt.</p>
+</li>
+<li class="listitem"><p class="para">Vor und nach dem gezählten Lauf liest es ab, was der Prozess des
+          Servers verbraucht hat: seine Prozessorzeit aus
+          <b class="command">ps</b> und das, was der Kernel für ihn gezählt hat
+          (<a class="xref" href="user-measuring.html#user-measuring-instructions">Abschnitt 9.3.4</a>).</p>
+</li>
+<li class="listitem"><p class="para">Nach dem letzten Szenario liest es den residenten Speicher des
+          Serverprozesses ab, beendet den Server und entfernt den Container der
+          Datenbank. Eine SQLite-Datei bleibt im temporären Verzeichnis, bis der
+          nächste Lauf mit SQLite sie entfernt.</p>
+</li>
+</ol>
+</div>
+<p class="para">Der Lastgenerator ist <b class="command">oha</b>, auf demselben Rechner und
+      mit einer festen Zahl von Verbindungen. Er spricht den Server über die
+      numerische Adresse an, <code class="uri">http:<span class="nb">//1</span>27.0.0.1:5585</code>: Der
+      Scaly-Server lauscht nur
+      auf dieser Adresse, und ein Lastgenerator, der für
+      <code class="literal">localhost</code> die andere Loopback-Adresse versucht, zählt
+      Verbindungen mit, die abgelehnt wurden.</p>
+<section id="user-measuring-scenarios" class="section">
+<h3 class="title"><span class="label">9.3.1. </span>Die Szenarien</h3>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 20%"><col style="width: 80%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Szenario</th>
+<th class="entry" scope="col">Die Anfrage</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">metadata</code></td>
+<td class="entry"><code class="literal">GET <span class="nb">/f</span>ire<span class="nb">/m</span>etadata</code>: das CapabilityStatement, für das die Datenbank nicht gefragt wird</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">read</code></td>
+<td class="entry"><code class="literal">GET <span class="nb">/f</span>ire<span class="nb">/P</span>atient/<wbr>tp<var class="replaceable">nnnn</var></code>: ein Patient über seine ID, zufällig gewählt aus den geladenen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">search</code></td>
+<td class="entry"><code class="literal">GET <span class="nb">/f</span>ire<span class="nb">/P</span>atient?family=fam<var class="replaceable">nn</var>x&#38;_count=10</code>: Patienten nach dem Anfang eines Familiennamens, zehn je Seite</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">reference</code></td>
+<td class="entry"><code class="literal">GET <span class="nb">/f</span>ire<span class="nb">/O</span>bservation?subject=Patient/<wbr>tp<var class="replaceable">nnnn</var>&#38;_count=10</code>: die Observations eines Patienten</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">update</code></td>
+<td class="entry"><code class="literal">PUT <span class="nb">/f</span>ire<span class="nb">/P</span>atient/<wbr>tp<var class="replaceable">nnnn</var></code>: eine neue Version eines zufälligen Patienten, immer mit demselben Rumpf</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">create</code></td>
+<td class="entry"><code class="literal">POST <span class="nb">/f</span>ire<span class="nb">/P</span>atient</code>: ein neuer Patient, immer mit demselben Rumpf</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Jede Anfrage verlangt <code class="literal">application/<wbr>fhir+json</code>. Den
+        zufälligen Teil einer Adresse zieht der Lastgenerator nach einem Muster.
+        Eine Aktualisierung gibt ihrem Patienten den Familiennamen aus dem Rumpf;
+        die Suche findet danach also andere Patienten als davor, und das Anlegen
+        macht die Tabelle länger: Die Reihenfolge der Szenarien gehört zur
+        Messung.</p>
+<p class="para">Was das Skript aus der Umgebung liest:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 30%"><col style="width: 50%"><col style="width: 20%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Variable</th>
+<th class="entry" scope="col">Was sie angibt</th>
+<th class="entry" scope="col">Vorgabe</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="envar">FIRE_SCENARIOS</code><span id="user-measuring-scenarios-indexterm-1" class="indexterm"></span></td>
+<td class="entry">die Szenarien, die ausgeführt werden, in dieser Reihenfolge und durch Leerzeichen getrennt</td>
+<td class="entry">alle sechs</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_SECONDS</code><span id="user-measuring-scenarios-indexterm-2" class="indexterm"></span></td>
+<td class="entry">wie viele Sekunden lang ein Szenario gezählt wird</td>
+<td class="entry">10</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_CONNECTIONS</code><span id="user-measuring-scenarios-indexterm-3" class="indexterm"></span></td>
+<td class="entry">die Verbindungen, die der Lastgenerator offen hält</td>
+<td class="entry">64</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_LOAD</code><span id="user-measuring-scenarios-indexterm-4" class="indexterm"></span></td>
+<td class="entry">wie viele Tausend Ressourcen jedes Typs geladen werden, 1 bis 9</td>
+<td class="entry">2</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_CSHARP_<wbr>OPTIONS</code></td>
+<td class="entry">weitere Angaben für die Verbindungszeichenfolge des C#-Servers</td>
+<td class="entry">keine</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_SCALY_HOME</code></td>
+<td class="entry">eine Arbeitskopie von Scaly, mit der der Scaly-Server gebaut wird</td>
+<td class="entry">die installierte Toolchain</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_HTTP_PORT</code></td>
+<td class="entry">der Port, auf dem der Server unter Last lauscht</td>
+<td class="entry">5585</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_PG_PORT</code></td>
+<td class="entry">der Port des PostgreSQL im Container</td>
+<td class="entry">55438</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_MEASURE</code></td>
+<td class="entry">das temporäre Verzeichnis; das Skript arbeitet darunter in <code class="filename made">throughput/</code></td>
+<td class="entry"><code class="filename made">~<span class="nb">/.</span>cache/<wbr>fire-<wbr>measure</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Das Skript beendet nur den Server und den Container, die es selbst
+        gestartet hat. Lauscht auf einem seiner Ports schon jemand, so endet es
+        mit einer Zeile, die die Variable nennt, die dann zu setzen ist.</p>
+<aside class="warning" role="alert">
+<p class="title">Warnung</p>
+<p class="para"><span id="user-measuring-scenarios-indexterm-5" class="indexterm"></span>Zwei
+          Läufe zur selben Zeit brauchen zwei verschiedene Werte für
+          <code class="envar">FIRE_MEASURE</code> und verschiedene Ports: Sonst würden sie im
+          temporären Verzeichnis gegenseitig ihre Berichte überschreiben, und
+          <code class="filename">tools/<wbr>throughput.sh</code> entfernt dort außerdem die
+          SQLite-Datei des vorigen Laufs. Sie brauchen auch zwei Exemplare des
+          Quellbaums, denn jedes Skript erzeugt und baut in dem Quellbaum, in
+          dem es liegt. Und zwei Läufe auf einem Rechner messen sich
+          gegenseitig: Messwerte nimmt man mit einem Lauf nach dem anderen
+          auf.</p>
+</aside>
+</section>
+<section id="user-measuring-load" class="section">
+<h3 class="title"><span class="label">9.3.2. </span>Die Daten</h3>
+<p class="para"><span id="user-measuring-load-indexterm-1" class="indexterm"></span><code class="filename">tools/<wbr>throughput/<wbr>load.py</code>
+        bekommt die Adresse des Servers und eine Zahl. Es legt durch den Server
+        so viele Patienten an und zu jedem eine Observation, in
+        Transaktions-Bundles zu je hundert Patienten mit ihren Observations. Die
+        Patienten haben die IDs ab <code class="literal">tp0000</code>, einen Identifier,
+        einen von hundert Familiennamen von <code class="literal">fam00x</code> bis
+        <code class="literal">fam99x</code>, zwei Vornamen, ein Geschlecht, ein
+        Geburtsdatum und eine Adresse; die Observations, ab
+        <code class="literal">to0000</code>, haben einen Status, einen Code, die Referenz
+        auf ihren Patienten, eine Zeit und eine Quantity. Sind zweitausend
+        geladen, so findet eine Suche nach einem Familiennamen also zwanzig
+        Patienten und liefert die ersten zehn, und eine Suche über die Referenz
+        findet eine Observation.</p>
+<p class="para">Das Programm ist auch ohne das Skript nützlich: Jeder Server, der
+        unter <code class="uri"><span class="nb">/f</span>ire</code> der Adresse antwortet, nimmt seine Bundles an. Mit
+        einem Server, der auf Port 5924 läuft
+        (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>measuring/<wbr>load.sh</code>):</p>
+<pre class="screen">
+<kbd class="userinput">python3 tools/throughput/load.py http://localhost:5924 200</kbd>
+200 patients and observations loaded</pre>
+<p class="para">Enthält ein Bundle einen Eintrag, den der Server nicht mit 2xx
+        beantwortet, so endet das Programm und nennt die Zahl der abgelehnten
+        Einträge und den ersten Status. Mit zweihundert geladenen Patienten fand
+        eine Suche nach <code class="literal">family=fam07x</code> hier zwei Patienten, und
+        zu <code class="literal">Patient/<wbr>tp0042</code> gab es eine einzige
+        Observation.</p>
+</section>
+<section id="user-measuring-output" class="section">
+<h3 class="title"><span class="label">9.3.3. </span>Was es ausgibt</h3>
+<p class="para">Während das Skript arbeitet, meldet es, welchen Server es auf welcher
+        Datenbank misst. Am Ende gibt es für jede Datenbank eine Zeile mit den
+        Bedingungen aus – die Ressourcen jedes Typs, die Verbindungen, die
+        Sekunden je Szenario –, dann zwei Tabellen mit einer Zeile für jedes
+        Szenario und schließlich den belegten Speicher. Die erste
+        Tabelle hat fünf Spalten für jeden
+        Server und zwei, die vergleichen:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 24%"><col style="width: 76%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Spalte</th>
+<th class="entry" scope="col">Was sie enthält</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">scaly<span class="nb">/s</span></code>, <code class="literal">csharp<span class="nb">/s</span></code></td>
+<td class="entry">Anfragen pro Sekunde, wie der Lastgenerator sie meldet</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">cores</code></td>
+<td class="entry">die Prozessorzeit, die der Prozess des Servers während des Laufs verbraucht hat, geteilt durch die Dauer des Laufs: 1.00 ist ein Prozessor, der die ganze Zeit beschäftigt ist. Die Zeit des Datenbankservers ist nicht enthalten.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">p50</code>, <code class="literal">p99</code></td>
+<td class="entry">der Median und das 99. Perzentil der Zeit, die eine Anfrage gedauert hat, in Millisekunden</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">!2xx</code></td>
+<td class="entry">die Anfragen, die nicht mit einem Status 2xx beantwortet wurden, sondern mit einem anderen Status oder gar nicht. Eine Anfrage, die das Ende des Laufs abgeschnitten hat, wird nicht gezählt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">a sec.</code></td>
+<td class="entry">die Anfragen pro Sekunde des Scaly-Servers im Verhältnis zu denen des C#-Servers</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">a core</code></td>
+<td class="entry">dasselbe für die Anfragen pro Sekunde, geteilt durch die Kerne: was ein Server aus einem Prozessor herausholt</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die zweite Tabelle zählt in Befehlen:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 24%"><col style="width: 76%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Spalte</th>
+<th class="entry" scope="col">Was sie enthält</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">scaly k<span class="nb">-i</span>ns</code>, <code class="literal">csharp k<span class="nb">-i</span>ns</code></td>
+<td class="entry">wie viele Tausend Befehle der Prozess des Servers für eine Anfrage ausgeführt hat (instructions retired): die während des Laufs gezählten Befehle, geteilt durch die Anfragen, die eine Antwort bekommen haben</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">on P</code></td>
+<td class="entry">der Anteil der Prozessorzeit des Prozesses, der auf Performance-Kernen verbraucht wurde</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">ins</code></td>
+<td class="entry">die Befehle je Anfrage des C#-Servers im Verhältnis zu denen des Scaly-Servers</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die letzte Zeile nennt den residenten Speicher jedes Servers nach
+        seinem letzten Szenario, in Megabyte. In einer Zelle, die das Skript nicht
+        füllen konnte, weil der Bericht des Lastgenerators oder die Zählung des
+        Kernels fehlt, steht ein Bindestrich. Die Berichte selbst, je eine JSON-Datei
+        für jede Datenbank, jeden Server und jedes Szenario, bleiben im temporären
+        Verzeichnis.</p>
+</section>
+<section id="user-measuring-instructions" class="section">
+<h3 class="title"><span class="label">9.3.4. </span>Befehle, wie der Kernel sie zählt</h3>
+<p class="para"><span id="user-measuring-instructions-indexterm-1" class="indexterm"></span><span id="user-measuring-instructions-indexterm-2" class="indexterm"></span><code class="filename">tools/<wbr>throughput/<wbr>rusage.py</code>
+        bekommt die Nummer eines Prozesses und gibt vier Zahlen aus, die der Kernel
+        von macOS für ihn führt: die Befehle, die der Prozess seit seinem Start
+        ausgeführt hat, davon die auf Performance-Kernen ausgeführten, seine
+        Prozessorzeit und den Teil dieser Zeit auf Performance-Kernen, die Zeiten in
+        Ticks der absoluten Uhr. Für einen eigenen Prozess darf ein Benutzer das
+        ohne besondere Rechte abfragen. Auf einem anderen System gibt das Programm
+        vier Bindestriche aus, und die zweite Tabelle enthält keine Zahlen.</p>
+<p class="para">Das Skript fragt vor und nach einem gezählten Lauf; die Differenz der
+        ersten Zahlen, geteilt durch die beantworteten Anfragen, ist das, was eine
+        Anfrage gekostet hat. Warum so gezählt wird: Eine Sekunde Prozessorzeit ist
+        auf einem Rechner mit zweierlei Kernen nicht auf jedem Kern dasselbe, und das
+        System verteilt die Threads eines Servers nach eigenem Ermessen auf die einen
+        oder die anderen. Ein Befehl ist auf beiden dasselbe. Und nach dem README
+        stimmen die Befehle je Anfrage von Lauf zu Lauf bis auf ein Prozent überein,
+        die Anfragen pro Sekunde dagegen nicht.</p>
+<p class="para">Von Hand besteht die Zählung bei einem Server, dessen Prozessnummer
+        bekannt ist, aus zwei Aufrufen und einer Division. Hier wurden
+        bei einem als Release gebauten
+        Scaly-Server mit SQLite, in den von jedem Typ zweitausend Ressourcen geladen
+        waren, fünfhundert Patienten über ihre ID gelesen, einer nach dem anderen mit
+        <b class="command">curl</b>:</p>
+<pre class="screen">
+<kbd class="userinput">python3 tools/throughput/rusage.py 75027</kbd>
+35935113958 34656356682 104046193 95395795
+<kbd class="userinput">python3 tools/throughput/rusage.py 75027</kbd>
+36122609049 34766903632 107001848 96643507</pre>
+<p class="para">Die ersten Zahlen unterscheiden sich um 187 495 091, das sind
+        375 Tausend Befehle je Leseanfrage. Das ist ein einziger Lauf auf einem
+        Rechner, der mit anderer Arbeit beschäftigt war, jede Anfrage über eine
+        eigene Verbindung, und er zeigt nur die Rechnung; es ist kein Wert, der sich
+        neben den des README stellen lässt.</p>
+</section>
+</section>
+<section id="user-measuring-readme" class="section">
+<h2 class="title"><span class="label">9.4. </span>Die Tabelle im README lesen</h2>
+<p class="para"><span id="user-measuring-readme-indexterm-1" class="indexterm"></span>Die
+      Tabelle unter „What it does in a second“ in <code class="filename">README.md</code>
+      ist aus den beiden Tabellen von
+      <b class="command">tools/<wbr>throughput.s<span class="nb">h p</span>ostgresql</b> zusammengestellt. Ihre
+      Bedingungen stehen darüber, und ohne sie sagt ein Messwert nichts: beide
+      Server als Release gebaut, aus dem Modell, in dem jede Ressource aktiv ist,
+      jeder auf einem eigenen PostgreSQL 18 in Docker mit 2000 Patienten und 2000
+      Observations, fünfzehn Sekunden je Szenario
+      (<code class="envar">FIRE_SECONDS</code>), 64 Verbindungen, auf einem Mac mit vier
+      Performance- und sechs Effizienz-Kernen, der Lastgenerator auf demselben
+      Rechner; und jeder Messwert ist der Median dreier Läufe auf einem Rechner,
+      der sonst nichts tat. Das Skript führt einen Lauf aus; für den Median dreier
+      Läufe lassen Sie es dreimal laufen und nehmen den mittleren Wert.</p>
+<p class="para">Eine Zeile enthält die Anfragen pro Sekunde jedes Servers und ihr
+      Verhältnis, das sind die Spalten <code class="literal">scaly<span class="nb">/s</span></code>,
+      <code class="literal">csharp<span class="nb">/s</span></code> und <code class="literal">a sec.</code>, und die Befehle je
+      Anfrage für jeden mit ihrem Verhältnis, die Spalten
+      <code class="literal">k<span class="nb">-i</span>ns</code> und <code class="literal">ins</code>. Die Zeile für das Lesen
+      eines Patienten, wie sie im README steht: 14 844 Anfragen pro Sekunde
+      beim Scaly-Server und 14 073 beim C#-Server, das 1,1-Fache; 584 Tausend
+      Befehle gegen 879 Tausend, um den Faktor 1,5 weniger.</p>
+<p class="para">Wie das README seine eigene Tabelle liest und was daraus für den Leser
+      folgt:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Anfragen pro Sekunde vergleichen zwei Server in einem Lauf</dt>
+<dd class="listitem"><p class="para">Sie geben nicht die Leistungsfähigkeit eines Rechners an. Der
+            Lastgenerator beansprucht selbst Prozessoren desselben Rechners, und in
+            jedem Szenario mit einer Abfrage ist die Datenbank die Grenze; da beide
+            Server ihr dieselbe Arbeit schicken, beantworten sie etwa gleich viele
+            Anfragen. Das README sagt, dass die Anfragen pro Sekunde einer ganzen
+            Messreihe je nach Rechner um 20 bis 50 Prozent schwanken und dass
+            innerhalb einer Zeile zu vergleichen ist.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Was ein Server kostet, steht in den Befehlen</dt>
+<dd class="listitem"><p class="para">Das README zählt die Kosten eines Servers aus dem oben genannten
+            Grund in Befehlen und nicht in Prozessorzeit, und es sagt, dass die drei
+            Läufe zu einem Messwert bis auf ein Prozent übereinstimmen. Nach seiner
+            Tabelle braucht der Scaly-Server bei allem, was liest, um den Faktor 1,4
+            bis 1,9 weniger Befehle, umso mehr, je weniger eine Anfrage der Datenbank
+            überlässt, und bei einem Schreibvorgang um den Faktor 1,1 bis 1,3
+            weniger.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Schreibvorgang ist bei beiden vor allem Arbeit der
+          Datenbank</dt>
+<dd class="listitem"><p class="para">Was ein Schreibvorgang einen Server kostet, sagt das README, ist
+            größtenteils das Senden der Anweisungen, die die Suchtabellen füllen, und
+            beide Server senden sie in einem einzigen Austausch. Die beiden Zeilen
+            für das Schreiben sind die einzigen, in denen der C#-Server mehr Anfragen
+            pro Sekunde beantwortet (beim Scaly-Server ist es das
+            0,9-Fache).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Speicher</dt>
+<dd class="listitem"><p class="para">Nach einem Lauf nennt das README 35 bis 49 MB für den Scaly-Server
+            und 452 bis 473 MB für den C#-Server: den residenten Speicher des
+            Serverprozesses, ohne den der Datenbank.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Beide Server bereiten ihre Anweisungen vor</dt>
+<dd class="listitem"><p class="para">Der Scaly-Server bereitet die Anweisungen, die er immer wieder
+            sendet, unter einem Namen vor, sagt das README, und der C#-Server lässt
+            sie, so wie er erzeugt wird, von seinem Treiber vorbereiten, wenn die
+            Verbindungszeichenfolge nichts anderes sagt. Für eine Messung ohne diese
+            Vorbereitung nennt der Kopf des Skripts die Optionen:
+            <code class="envar">FIRE_CSHARP_<wbr>OPTIONS</code> mit dem Wert
+            <code class="literal">Max Auto Prepare=0;No Reset On Close=false</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Vergleichen lassen sich also: die beiden Server innerhalb einer Zeile
+      eines Laufs; die Befehle eines Servers in zwei Läufen, vor und nach einer
+      Änderung; eine Reihe von Läufen anhand ihrer Mediane. Nicht vergleichen lassen
+      sich: die Anfragen pro Sekunde eines Laufs mit denen eines anderen Tages oder
+      eines anderen Rechners und ein Messwert, der unter anderen Bedingungen
+      entstanden ist – mit einer anderen Zahl von Verbindungen, Ressourcen oder
+      Sekunden, mit einer anderen Datenbank –, mit dem des README.</p>
+</section>
+<section id="user-measuring-own" class="section">
+<h2 class="title"><span class="label">9.5. </span>Einen eigenen Server messen</h2>
+<p class="para">Das Skript misst die beiden Server des Quellbaums, in dem es liegt, und
+      immer beide: Einen Modus für nur einen hat es nicht. Um die Tabelle des README
+      auf Ihrem eigenen Rechner zu erstellen, erzeugen Sie einmal den C#-Server,
+      sorgen dafür, dass Docker läuft und <b class="command">oha</b> installiert ist, und
+      geben die Bedingungen des README an:</p>
+<pre class="programlisting">
+<code class="language-sh">upstream/fire.sh
+FIRE_SECONDS=<span class="n">15</span> tools/throughput.sh postgresql</code></pre>
+<p class="para">Ohne <b class="command">oha</b> endet das Skript sofort:</p>
+<pre class="screen">
+throughput: oha is not on the PATH (brew install oha)</pre>
+<p class="para">Ein erster Lauf mit <code class="envar">FIRE_SECONDS</code> gleich 2 und
+      <code class="envar">FIRE_SCENARIOS</code> gleich <code class="literal">"metadata read"</code> zeigt
+      schnell, ob alles da ist. Sehen Sie sich vor allen anderen die Spalte
+      <code class="literal">!2xx</code> an: Steht dort nicht 0, so zählen die Anfragen pro
+      Sekunde in dieser Zelle auch Antworten, die Ablehnungen waren.</p>
+<p class="para">Die beiden Tabellen sind in diesem Kapitel anhand des Skripts
+      beschrieben, nicht anhand eines Laufs; von den Teilen
+      des Skripts wurden das Laden und die Zählung des Kernels ausgeführt, wie gezeigt.</p>
+<p class="para">Soll etwas anderes gemessen werden als die beiden Server des Quellbaums,
+      wie das Skript sie startet – der Scaly-Server allein, ein Build aus
+      einem eigenen Modell, ein PostgreSQL, das nicht in einem Container
+      läuft –, so lassen sich die Teile von Hand verwenden:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Bauen Sie den Server als Release und starten Sie ihn mit einer eigenen
+          Datenbank (<a class="xref" href="install-building.html">Kapitel 2, „Erzeugen und Bauen“ im Buch <cite>Installation</cite></a>,
+          <a class="xref" href="install-databases.html">Kapitel 5, „Eine Datenbank bereitstellen“ im Buch <cite>Installation</cite></a>):</p>
+<pre class="programlisting">
+<code class="language-sh">scaly build server/fire.scaly -o server/build/fire-release --release</code></pre>
+</li>
+<li class="listitem"><p class="para">Laden Sie die Daten mit
+          <code class="filename">tools/<wbr>throughput/<wbr>load.py</code>.</p>
+</li>
+<li class="listitem"><p class="para">Starten Sie den Lastgenerator, wie das Skript es tut. Für das Szenario
+          <code class="literal">read</code>, mit zweitausend geladenen Patienten, lautet der
+          Aufruf:</p>
+<pre class="programlisting">
+<code class="language-sh">oha --no-tui --output-format json -c <span class="n">64</span> -z <span class="n">10s</span> \
+  -H <span class="s">'Accept: application/fhir+json'</span> \
+  --rand-regex-url <span class="s">'http://127.0.0.1:5585/fire/Patient/tp[0-1][0-9]{3}'</span></code></pre>
+<p class="para">Die übrigen Szenarien stehen in der Funktion
+          <code class="function">scenario</code> des Skripts. Lassen Sie jedes einmal kurz
+          laufen, bevor der Lauf kommt, der zählt.</p>
+</li>
+<li class="listitem"><p class="para">Rufen Sie unter macOS
+          <code class="filename">tools/<wbr>throughput/<wbr>rusage.py</code> vor und nach dem Lauf mit
+          der Prozessnummer des Servers auf, und dividieren Sie.</p>
+</li>
+</ol>
+</div>
+<p class="para">Zweierlei steckt in keinem dieser Messwerte. Der Lastgenerator läuft neben
+      dem Server und nimmt ihm Prozessoren weg; etwas über die Leistungsfähigkeit eines
+      Rechners würden Anfragen pro Sekunde nur mit einem Generator auf einem zweiten
+      Rechner aussagen, und der erreicht den Server nur durch das, was vor ihm steht,
+      denn der Server lauscht auf der Loopback-Adresse und spricht HTTP ohne TLS
+      (<a class="xref" href="install-configuring.html">Kapitel 4, „Den Server konfigurieren“ im Buch <cite>Installation</cite></a>) – und was vor dem Server steht, hat seine
+      eigenen Kosten. Außerdem sind zweitausend Ressourcen zweier Typen eine kleine
+      Datenbank: Die Szenarien sagen, was eine Anfrage den Server kostet, nicht, wie
+      sich eine Suche in einer großen Datenbank verhält.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="user-clients.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 8. Ein Client für Scaly-Programme</span></a><a rel="next" class="next" href="user-not-here.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Anhang A. Was nicht enthalten ist</span></a></nav>
+</footer>
+</body>
+</html>

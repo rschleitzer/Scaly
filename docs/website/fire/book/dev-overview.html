@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1. What fire Is Made Of – The fire Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The fire Book">
+<link rel="up" href="part-dev-work.html" title="Part I. Getting to Work">
+<link rel="prev" href="part-dev-work.html" title="Part I. Getting to Work">
+<link rel="next" href="dev-building.html" title="Chapter 2. Generating and Building">
+<link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-overview.html" title="Deutsch">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The fire Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-work.html">Part I. Getting to Work</a></li><li><span aria-current="page">Chapter 1. What fire Is Made Of</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-work.html" title="Part I. Getting to Work"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-work.html" title="Part I. Getting to Work"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The fire Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-building.html" title="Chapter 2. Generating and Building"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-overview.html">Deutsch</a></nav>
+</header>
+<main id="text">
+<section id="dev-overview" class="chapter">
+<h1 class="title"><span class="label">Chapter 1. </span>What fire Is Made Of</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-overview.html#dev-overview-idea"><span class="label">1.1. </span>The Idea in One Page</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-pieces"><span class="label">1.2. </span>The Pieces</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-layout"><span class="label">1.3. </span>Where Each Lies</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-way"><span class="label">1.4. </span>From HL7's Definitions to a Running Server</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-program"><span class="label">1.5. </span>The Generated Program</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-request"><span class="label">1.6. </span>The Way of a Request</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-where"><span class="label">1.7. </span>Where to Go With a Task</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-must"><span class="label">1.8. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-overview.html#dev-overview-no-type"><span class="label">1.8.1. </span>The runtime knows no resource type of the model</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-data-not-code"><span class="label">1.8.2. </span>For the server the generator writes data, not code that knows a resource</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-not-committed"><span class="label">1.8.3. </span>Nothing generated is kept in git</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-shared"><span class="label">1.8.4. </span>What both servers must say alike is written once, in upstream's files</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-same-bytes"><span class="label">1.8.5. </span>The C# server decides what is right</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para"><span id="dev-overview-indexterm-1" class="indexterm"></span>This guide is for whoever changes fire: the model, a rule of the
+    generator, a handler of the runtime, a tool, a test. It says how each
+    piece is built, why it is built so, and what must hold when it is
+    changed -- the rules that are written in no one line of the code and
+    that the obvious change breaks. This chapter is the way in. It names
+    the pieces and where they lie, follows the way from HL7's definitions
+    to a running server and the way of one request through that server,
+    and says which chapter a reader with a given task goes to.</p>
+<p class="para">The guide describes the source as it is in the repository
+    <code class="literal">github<wbr>.com/<wbr>rschleitzer<span class="nb">/f</span>ire</code>. What the server does,
+    seen from outside, is the subject of the User's Guide; what the two
+    servers do in a second, and how that is measured, is recorded in the
+    file <code class="filename">README.md</code>. The chapters here refer to both
+    and do not say them again.</p>
+<section id="dev-overview-idea" class="section">
+<h2 class="title"><span class="label">1.1. </span>The Idea in One Page</h2>
+<p class="para"><span id="dev-overview-idea-indexterm-1" class="indexterm"></span>fire is a FHIR R5 server that nobody wrote resource by resource.
+      FHIR R5 has some hundred and fifty resource types, each with its
+      members, its code sets and its search parameters; HL7 publishes
+      them as definitions a program can read. fire turns these
+      definitions into one XML document, <em class="emphasis">the model</em>,
+      and a generator writes the server from the model.</p>
+<p class="para">There are two generators and two servers. The directory
+      <code class="filename">upstream/</code> holds the C# side: a generator that
+      writes a C# server, with code for each resource type. The rest of
+      the repository is the Scaly side: a generator that writes a small
+      Scaly program, and a package written by hand, <em class="emphasis">the
+      runtime</em>, that this program hands the model to. Both
+      generators read the same model: the Scaly generator the file held
+      in <code class="filename">model/</code>, the C# generator the file its own
+      converter writes of the same definitions
+      (<a class="xref" href="dev-model.html">Chapter 4</a>).</p>
+<p class="para">The Scaly server is made to stand in the C# server's place: it
+      answers the same requests with the same bytes and keeps the same
+      tables with the same contents, on PostgreSQL, SQLite and SQL
+      Server, so that either server can go on with a database the other
+      one wrote. That is a strong demand, and it is the method of the
+      whole project: because the two servers must agree byte for byte,
+      they can be compared request for request, and every piece of the
+      Scaly server is held by a comparison with the C# server and not by
+      an opinion of what FHIR asks for
+      (<a class="xref" href="dev-testing.html">Chapter 3</a>).</p>
+<p class="para">Three decisions follow from this, and the rest of the guide is
+      their consequences.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">The model is data, in the generated program
+          too.</em> The C# generator writes code for each resource
+          type. The Scaly generator writes the model as one long text of
+          records, and for the server no line of code that knows a
+          resource (<a class="xref" href="dev-overview.html#dev-overview-data-not-code">Section 1.8.2</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The runtime serves whatever model it is
+          handed.</em> It has one handler for "create a resource",
+          not one for each type; the type is a word of the request's
+          path, and what the handler must know of it, it looks up in the
+          model (<a class="xref" href="dev-overview.html#dev-overview-no-type">Section 1.8.1</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">What both servers must say alike is written
+          once.</em> The names of tables and columns, the SQL of
+          the schema, the scripts and pages of the web root are written
+          by files of the C# generator, which the Scaly generator
+          includes and does not copy
+          (<a class="xref" href="dev-overview.html#dev-overview-shared">Section 1.8.4</a>).</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="dev-overview-pieces" class="section">
+<h2 class="title"><span class="label">1.2. </span>The Pieces</h2>
+<p class="para"><span id="dev-overview-pieces-indexterm-1" class="indexterm"></span>One repository, eight pieces. One of them, and half of
+      another, is not in git: the generator writes it each time
+      (<a class="xref" href="dev-overview.html#dev-overview-not-committed">Section 1.8.3</a>).</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The model</dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-pieces-indexterm-2" class="indexterm"></span><code class="filename">model/<wbr>fhir.xml</code>: the resource types of
+            FHIR R5 with their members, the data types, the code sets
+            and the search parameters, as one XML document that is valid
+            against <code class="filename">model/<wbr>fire.dtd</code>. Its root
+            element <code class="tag">fhir</code> says the name and the version; of its
+            154 <code class="tag">resource</code> elements 146 say
+            <code class="tag">active</code><code class="literal">="true"</code>
+            and are served, and eight say <code class="literal">"model"</code>:
+            types the model holds and the server does not store
+            (<code class="literal">Resource</code>, <code class="literal">Bundle</code>,
+            <code class="literal">OperationOutcome</code> and five more). The model
+            is made of HL7's definitions by the converter and then
+            <em class="emphasis">held fast</em>: it is a file in git, and a
+            build needs neither the definitions nor the converter.
+            <a class="xref" href="dev-model.html">Chapter 4</a> describes it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The converter</dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-pieces-indexterm-3" class="indexterm"></span><span id="dev-overview-pieces-indexterm-4" class="indexterm"></span><code class="filename">tools/<wbr>fhir-<wbr>to-<wbr>xml/<wbr>fhir-<wbr>to-<wbr>xml<wbr>.scaly</code>, a
+            Scaly program that reads four files of HL7's definitions and
+            writes the model. It is upstream's converter
+            (<code class="filename">upstream/<wbr>tools/<wbr>fhir-<wbr>to-<wbr>xml/<wbr>Program.cs</code>)
+            ported routine for routine, and both are to write the same
+            file. <code class="filename">tools/<wbr>pin-<wbr>model.sh</code> runs it
+            (<a class="xref" href="dev-model.html">Chapter 4</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The generator</dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-pieces-indexterm-5" class="indexterm"></span><code class="filename">codegen/</code>: a DSSSL stylesheet,
+            <code class="filename">codegen/<wbr>scaly.dsl</code>, with three files of
+            Scheme of its own -- <code class="filename">codegen/<wbr>model.scm</code>
+            (the program and the model's records),
+            <code class="filename">codegen/<wbr>search.scm</code> (the records of the
+            search tables and of the references) and
+            <code class="filename">codegen/<wbr>client.scm</code> (the search
+            parameters for the client) -- and thirteen files of
+            <code class="filename">upstream/<wbr>codegen/</code> it includes. It is run
+            by dazzle, a DSSSL processor, with the back end that writes
+            files of text. <a class="xref" href="dev-generator.html">Chapter 6</a> describes
+            it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The runtime</dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-pieces-indexterm-6" class="indexterm"></span><span id="dev-overview-pieces-indexterm-7" class="indexterm"></span><code class="filename">packages<span class="nb">/f</span>hir/</code>: the Scaly package
+            <code class="literal">fhir</code>, written by hand. Its root file
+            <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir<wbr>.scaly</code> names 32
+            modules: the settings, JSON and XML, the model at run time,
+            validation, the handlers, search, bundles, patches, the
+            database layer with a provider for each of the three
+            databases, the upgrade steps, the server itself. It is all of
+            the server that is code. <a class="xref" href="dev-runtime.html">Chapter 7</a>,
+            <a class="xref" href="dev-interactions.html">Chapter 8</a>,
+            <a class="xref" href="dev-storage.html">Chapter 9</a> and
+            <a class="xref" href="dev-search.html">Chapter 10</a> describe it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The generated program and the web root</dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-pieces-indexterm-8" class="indexterm"></span><span id="dev-overview-pieces-indexterm-9" class="indexterm"></span><code class="filename made">server/</code>, not in git. The
+            program <code class="filename made">server/<wbr>fire<wbr>.scaly</code>
+            is some twenty lines
+            (<a class="xref" href="dev-overview.html#dev-overview-program">Section 1.5</a>); beside it lie the
+            model as records
+            (<code class="filename made">server/<wbr>fire/<wbr>Model<wbr>.scaly</code>),
+            the SQL of the schema for the three databases
+            (<code class="filename made">server/<wbr>fire<span class="nb">/s</span>ql/</code>, and the
+            same as records in
+            <code class="filename made">server/<wbr>fire/<wbr>Schema<wbr>.scaly</code>),
+            and <em class="emphasis">the web root</em>
+            <code class="filename made">server/<wbr>wwwroot/</code>: the pages
+            and scripts the server serves beside the API
+            (<a class="xref" href="user-pages.html">Chapter 5, “The Pages the Server Serves” in <cite>User's Guide</cite></a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The client</dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-pieces-indexterm-10" class="indexterm"></span><span id="dev-overview-pieces-indexterm-11" class="indexterm"></span><code class="filename">packages/<wbr>fhirclient/</code>, a package
+            written by hand for Scaly programs that speak to the server,
+            and <code class="filename made">packages/<wbr>fireclient/</code>,
+            generated beside it and not in git: a function for each
+            search parameter of the model's resources.
+            <a class="xref" href="dev-client.html">Chapter 11</a> describes both.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The tools</dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-pieces-indexterm-12" class="indexterm"></span><code class="filename">tools/</code>: the two scripts that generate
+            (<code class="filename">tools/<wbr>generate.sh</code>,
+            <code class="filename">tools/<wbr>schema.sh</code>), the one that makes the
+            model anew (<code class="filename">tools/<wbr>pin-<wbr>model.sh</code>), and the
+            scripts that compare the two servers, with the requests,
+            steps and fixtures they use:
+            <code class="filename">tools/<wbr>measure.sh</code> with
+            <code class="filename">tools/<wbr>turns/</code>,
+            <code class="filename">tools/<wbr>variant-<wbr>test.sh</code> with
+            <code class="filename">tools/<wbr>variants/</code>,
+            <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code> with
+            <code class="filename">tools/<wbr>upgrade/</code>,
+            <code class="filename">tools/<wbr>throughput.sh</code> with
+            <code class="filename">tools/<wbr>throughput/</code>, and the client's test
+            program <code class="filename">tools/<wbr>client-<wbr>test/<wbr>client-<wbr>test<wbr>.scaly</code>;
+            and two that hold the Scaly side alone:
+            <code class="filename">tools/<wbr>checks/<wbr>run.sh</code> with the checks of
+            <code class="filename">tools/<wbr>checks/</code>, and
+            <code class="filename">tools/<wbr>pages-<wbr>test.sh</code> for the scripts of
+            the web root.
+            <a class="xref" href="dev-building.html">Chapter 2</a> describes the first three,
+            <a class="xref" href="dev-testing.html">Chapter 3</a> the rest.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Upstream</dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-pieces-indexterm-13" class="indexterm"></span><code class="filename">upstream/</code>: the C# side, whole and by
+            itself. Everything that is C# or makes C# lies here and
+            nowhere else: the C# generator
+            (<code class="filename">upstream/<wbr>codegen/</code>), its converter, the
+            documentation its server serves, a test project, and the
+            script <code class="filename">upstream/<wbr>fire.sh</code> that runs all of
+            it. What it writes is not in git either
+            (<code class="filename">upstream/<wbr>.gitignore</code>). It has a licence
+            file of its own, <code class="filename">upstream/<wbr>LICENSE</code>.
+            <a class="xref" href="dev-upstream.html">Chapter 5</a> describes it.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Beside these, <code class="filename">documentation/<wbr>fire.xml</code> is
+      the documentation the Scaly server serves at its root address, in
+      DocBook; <code class="filename">tools/<wbr>generate.sh</code> makes its pages
+      with upstream's stylesheet and lays them into the web root. These
+      books do not replace it.</p>
+</section>
+<section id="dev-overview-layout" class="section">
+<h2 class="title"><span class="label">1.3. </span>Where Each Lies</h2>
+<p class="para"><span id="dev-overview-layout-indexterm-1" class="indexterm"></span>The directories of the repository, with the chapter that
+      describes what is in each. What is marked "generated" or "built" is
+      written by a script and is not in git.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 34%"><col style="width: 44%"><col style="width: 22%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Directory or file</th>
+<th class="entry" scope="col">What it holds</th>
+<th class="entry" scope="col">Chapter</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">README.md</code></td>
+<td class="entry">what fire is for, what the two servers do in a second, how it is made, built and measured, the licences</td>
+<td class="entry"><a class="xref" href="dev-change.html">Chapter 12</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">model/</code></td>
+<td class="entry"><code class="filename">model/<wbr>fhir.xml</code>, the DTD <code class="filename">model/<wbr>fire.dtd</code>, and what an SGML parser needs to read XML: <code class="filename">model/<wbr>catalog</code>, <code class="filename">model/<wbr>xml.dcl</code></td>
+<td class="entry"><a class="xref" href="dev-model.html">Chapter 4</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">codegen/</code></td>
+<td class="entry">the generator: <code class="filename">codegen/<wbr>scaly.dsl</code>, <code class="filename">codegen/<wbr>model.scm</code>, <code class="filename">codegen/<wbr>search.scm</code>, <code class="filename">codegen/<wbr>client.scm</code></td>
+<td class="entry"><a class="xref" href="dev-generator.html">Chapter 6</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir<wbr>.scaly</code></td>
+<td class="entry">the runtime's root: the packages it needs and its modules</td>
+<td class="entry"><a class="xref" href="dev-runtime.html">Chapter 7</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>fhir/<wbr>0.1.0<span class="nb">/f</span>hir/</code></td>
+<td class="entry">the modules; the operations on the database in <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir<span class="nb">/s</span>ql/</code>, and a directory for each of the three providers</td>
+<td class="entry"><a class="xref" href="dev-runtime.html">Chapter 7</a> to <a class="xref" href="dev-search.html">Chapter 10</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>fhirclient/</code></td>
+<td class="entry">the client package</td>
+<td class="entry"><a class="xref" href="dev-client.html">Chapter 11</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">packages/<wbr>fireclient/</code></td>
+<td class="entry">generated: the search parameters for the client</td>
+<td class="entry"><a class="xref" href="dev-client.html">Chapter 11</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">server/<wbr>fire<wbr>.scaly</code></td>
+<td class="entry">generated: the program</td>
+<td class="entry">this chapter</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">server<span class="nb">/f</span>ire/</code></td>
+<td class="entry">generated: <code class="filename made">Model<wbr>.scaly</code>, <code class="filename made">Schema<wbr>.scaly</code>, and the scripts in <code class="filename made">sql/</code></td>
+<td class="entry"><a class="xref" href="dev-generator.html">Chapter 6</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">server/<wbr>wwwroot/</code></td>
+<td class="entry">generated: the web root</td>
+<td class="entry"><a class="xref" href="dev-generator.html">Chapter 6</a>, <a class="xref" href="user-pages.html">Chapter 5, “The Pages the Server Serves” in <cite>User's Guide</cite></a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">server/<wbr>build/</code></td>
+<td class="entry">built: the executables</td>
+<td class="entry"><a class="xref" href="dev-building.html">Chapter 2</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">documentation/</code></td>
+<td class="entry">the documentation the server serves, and its catalogue</td>
+<td class="entry"><a class="xref" href="dev-upstream.html">Chapter 5</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>generate.sh</code>, <code class="filename">tools/<wbr>schema.sh</code>, <code class="filename">tools/<wbr>pin-<wbr>model.sh</code></td>
+<td class="entry">generating; making the model anew</td>
+<td class="entry"><a class="xref" href="dev-building.html">Chapter 2</a>, <a class="xref" href="dev-model.html">Chapter 4</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>fhir-<wbr>to<span class="nb">-x</span>ml/</code></td>
+<td class="entry">the converter</td>
+<td class="entry"><a class="xref" href="dev-model.html">Chapter 4</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>measure.sh</code>, <code class="filename">tools/<wbr>turns/</code></td>
+<td class="entry">the two servers side by side: the black-box suite, the turns on one database, the client's test</td>
+<td class="entry"><a class="xref" href="dev-testing.html">Chapter 3</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>variant-<wbr>test.sh</code>, <code class="filename">tools/<wbr>variants/</code>; <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code>, <code class="filename">tools/<wbr>upgrade/</code></td>
+<td class="entry">the same comparison for a changed model, and for a database lifted by upgrade steps</td>
+<td class="entry"><a class="xref" href="dev-testing.html">Chapter 3</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/</code>; <code class="filename">tools/<wbr>pages-<wbr>test.sh</code>, <code class="filename">tools/<wbr>pages<span class="nb">-t</span>est/</code></td>
+<td class="entry">what the Scaly server alone must hold, a script a subject; the scripts of the web root run on hostile values</td>
+<td class="entry"><a class="xref" href="dev-testing.html">Chapter 3</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>throughput.sh</code>, <code class="filename">tools/<wbr>throughput/</code></td>
+<td class="entry">both servers under load: the table of the README</td>
+<td class="entry"><a class="xref" href="user-measuring.html">Chapter 9, “What It Does in a Second” in <cite>User's Guide</cite></a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>client<span class="nb">-t</span>est/</code></td>
+<td class="entry">the client's test program</td>
+<td class="entry"><a class="xref" href="dev-client.html">Chapter 11</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">upstream/</code></td>
+<td class="entry">the C# side</td>
+<td class="entry"><a class="xref" href="dev-upstream.html">Chapter 5</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">book/</code></td>
+<td class="entry">these books</td>
+<td class="entry"><a class="xref" href="dev-books.html">Chapter 13</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Outside <code class="filename">upstream/</code>, which has the test
+      project of the C# server, there is no directory of tests at the
+      top of the tree. What holds fire is the
+      comparison of the two servers, and beside it the checks of what
+      the Scaly server must hold by itself; the scripts and data of both
+      are among the tools.</p>
+</section>
+<section id="dev-overview-way" class="section">
+<h2 class="title"><span class="label">1.4. </span>From HL7's Definitions to a Running Server</h2>
+<p class="para"><span id="dev-overview-way-indexterm-1" class="indexterm"></span>Five steps. The first is taken rarely, when the model is meant
+      to move; the others at every build.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><em class="emphasis">The definitions become the model.</em>
+          <code class="filename">tools/<wbr>pin-<wbr>model.sh</code> has HL7's definitions
+          fetched, builds the converter and lets it write
+          <code class="filename">model/<wbr>fhir.xml</code>. The result is committed.
+          From here on nothing reads the definitions.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The generator reads the model.</em>
+          <code class="filename">tools/<wbr>generate.sh</code> runs dazzle with
+          <code class="filename">codegen/<wbr>scaly.dsl</code> on the model. The rule
+          for the model's root element makes the directories and writes
+          the files: the client's parameters, the program,
+          <code class="filename made">Model<wbr>.scaly</code>, the nine scripts
+          of SQL, the web root's scripts and a page for each active
+          resource.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The documentation and the schema follow.</em>
+          The same script runs dazzle a second time, with upstream's
+          stylesheet on <code class="filename">documentation/<wbr>fire.xml</code>,
+          copies upstream's style sheets and images into the web root,
+          and calls <code class="filename">tools/<wbr>schema.sh</code>, which wraps the
+          scripts of SQL into records:
+          <code class="filename made">Schema<wbr>.scaly</code>.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The program is built.</em>
+          <b class="command">scal<span class="nb">y b</span>uild</b> compiles
+          <code class="filename made">server/<wbr>fire<wbr>.scaly</code> with its two
+          modules, links it with the package <code class="literal">fhir</code> and
+          the packages of the Scaly installation, and writes one
+          executable (<a class="xref" href="dev-building.html">Chapter 2</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The server starts.</em> The program writes
+          the model's text into an array and hands it to
+          <code class="function">serve_<wbr>model</code>
+          (<code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Server<wbr>.scaly</code>).
+          That procedure indexes the text
+          (<code class="function">model_<wbr>install</code>), reads the settings from
+          the environment and refuses those it cannot take
+          (<code class="function">settings_<wbr>taken</code>), asks whether its port
+          is free, makes the provider of the database named,
+          has it reach the database and create the schema where there is
+          none (<code class="function">initialize</code>), runs the upgrade steps
+          the database is behind (<code class="function">upgrade_<wbr>database</code>),
+          loads seed data into a database it has just created
+          (<code class="function">seed_load</code>), sets the routes and listens.
+          It ends in order when it is sent SIGINT or SIGTERM.</p>
+</li>
+</ol>
+</div>
+<p class="para">A first start on an empty SQLite file, here told to listen on
+      port 5880, prints three lines and then serves; the fourth is its
+      answer to SIGTERM:</p>
+<pre class="screen">
+Creating database schema...
+Database initialized at version 5.0.0.
+Now listening on: http://localhost:5880
+Application is shutting down...</pre>
+<p class="para">The version is the model's: the attribute
+      <code class="tag">version</code> of its root element. The first
+      two lines are, word for word, what upstream's generator has the C#
+      server print at the same moments
+      (<code class="filename">upstream/<wbr>codegen/<wbr>boilerplate.scm</code>).</p>
+</section>
+<section id="dev-overview-program" class="section">
+<h2 class="title"><span class="label">1.5. </span>The Generated Program</h2>
+<p class="para"><span id="dev-overview-program-indexterm-1" class="indexterm"></span><span id="dev-overview-program-indexterm-2" class="indexterm"></span>This is all of
+      <code class="filename made">server/<wbr>fire<wbr>.scaly</code> but the comment
+      at its head:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> pg <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> fhir <span class="n">0</span>.<span class="n">1</span>.<span class="n">0</span>
+
+<span class="k">define</span> fire
+{
+    <span class="k">module</span> Model
+    <span class="k">module</span> Schema
+}
+
+<span class="k">procedure</span> main(argc: int, argv: pointer[pointer[const_char]]) <span class="k">returns</span> int <span class="k">mutable</span> pg_pool, sqlite_thread, tds_pool
+{
+    <span class="k">var</span> text Array[u8]()
+    model_write(&#38;text)
+    schema_write(&#38;text)
+    serve_model(text.as_slice())
+}</code></pre>
+<p class="para">The three <code class="literal">package</code> lines name what the program
+      uses: the standard library, the package of the PostgreSQL
+      connection, and the runtime. The two modules are the two generated
+      files in <code class="filename made">server<span class="nb">/f</span>ire/</code>.
+      <code class="function">model_<wbr>write</code> and
+      <code class="function">schema_<wbr>write</code> are their one procedure each, and
+      each is nothing but a row of calls
+      <code class="literal">record(out, "...")</code> that append a piece of text.
+      The name <code class="literal">fire</code> -- of the file, of the directory,
+      of the route <code class="literal"><span class="nb">/f</span>ire</code> every address of the API
+      begins with -- is the model's: the attribute
+      <code class="tag">name</code> of its root element, in small
+      letters.</p>
+<p class="para"><span id="dev-overview-program-indexterm-3" class="indexterm"></span>A <em class="emphasis">record</em> begins with a line
+      <code class="literal">@@</code><var class="replaceable">kind</var><code class="literal">:</code><var class="replaceable">key</var>
+      and holds the lines up to the next such line. The kind is one
+      character, among them <code class="literal">T</code> for the members of a type,
+      <code class="literal">C</code> for the values of a code set,
+      <code class="literal">S</code> for the search tables of a resource type,
+      <code class="literal">=</code> for what there is one of -- the list of types
+      the server stores, the route, the version, the capability
+      statement as it is answered, and each script of the schema under a
+      key such as <code class="literal">postgresql<wbr>.schema</code>. The head of
+      <code class="filename made">Model<wbr>.scaly</code> lists every kind and
+      says what a record of it holds, and the comments of <code class="filename">codegen/<wbr>model.scm</code> and
+      <code class="filename">codegen/<wbr>search.scm</code> say what a line of each
+      holds. For the model with every resource active, the model's
+      records are a file of two megabytes and the schema's one of
+      four.</p>
+<p class="para"><span id="dev-overview-program-indexterm-4" class="indexterm"></span><span id="dev-overview-program-indexterm-5" class="indexterm"></span>At the start <code class="function">model_<wbr>install</code>
+      (<code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Tables<wbr>.scaly</code>) walks
+      the text and notes for every record where its key and its value
+      lie. From then on the runtime asks by kind and key:
+      <code class="function">model_<wbr>value</code>, and the procedures named after
+      what they ask for (<code class="function">model_<wbr>types</code>,
+      <code class="function">model_type</code>, <code class="function">model_<wbr>codes</code>,
+      <code class="function">model_<wbr>searches</code>,
+      <code class="function">model_<wbr>route</code>). The text is not copied; the
+      threads that serve requests all read the same bytes.</p>
+</section>
+<section id="dev-overview-request" class="section">
+<h2 class="title"><span class="label">1.6. </span>The Way of a Request</h2>
+<p class="para"><span id="dev-overview-request-indexterm-1" class="indexterm"></span>A client sends <code class="literal">POST <span class="nb">/f</span>ire<span class="nb">/P</span>atient</code> with a
+      Patient in JSON. What happens, piece by piece; each piece has its
+      chapter.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><em class="emphasis">The file comes first.</em> Where the web
+          root's directory was there at the start, every request passes
+          <code class="function">web_file</code>
+          (<code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Files<wbr>.scaly</code>)
+          before the routes. It answers a GET or HEAD for a file that is
+          there, and lets everything else go on -- at once what is
+          neither GET nor HEAD, and what begins with the model's
+          route.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The route was made from the model.</em> At
+          the start <code class="function">add_resource_<wbr>routes</code>
+          (<code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Handlers<wbr>.scaly</code>)
+          went through the types the model names and registered, for
+          each, the same handlers under patterns built by
+          <code class="function">pattern</code>: <code class="literal"><span class="nb">/f</span>ire<span class="nb">/P</span>atient</code>,
+          <code class="literal"><span class="nb">/f</span>ire<span class="nb">/P</span>atient<span class="nb">/{</span>id}</code>,
+          <code class="literal"><span class="nb">/f</span>ire<span class="nb">/P</span>atient<span class="nb">/{</span>id}<span class="nb">/_</span>history<span class="nb">/{</span>vid}</code> and so on.
+          The handler of this request is
+          <code class="function">resource_post</code> -- the same procedure for
+          every type.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The handler asks the path for the type.</em>
+          <code class="function">type_of</code> cuts the word behind the route out
+          of the path. The body is parsed as JSON; a
+          <code class="literal">resourceType</code> that is not the path's is
+          refused.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The model says whether the resource is
+          acceptable.</em> <code class="function">acceptable</code>
+          (<code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Validator<wbr>.scaly</code>)
+          works from the record of the type, which has a line for each of
+          its members. What it refuses it says as an OperationOutcome
+          (<a class="xref" href="dev-interactions.html">Chapter 8</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The repository writes.</em>
+          <code class="function">resource_<wbr>create</code>
+          (<code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Repository<wbr>.scaly</code>)
+          goes to <code class="function">sql_create</code>
+          (<code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>sql/<wbr>ResourceRepository<wbr>.scaly</code>),
+          which is written once for the three databases: its statements
+          are made from the type's name and the columns the model gives
+          the type, and the connection it speaks to
+          (<code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Db<wbr>.scaly</code>) knows
+          which database it is. A write is one transaction
+          (<a class="xref" href="dev-storage.html">Chapter 9</a>,
+          <a class="xref" href="dev-search.html">Chapter 10</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The answer is the stored bytes.</em> The
+          handler sets the status and, with
+          <code class="function">version_<wbr>fields</code>, the fields
+          <code class="literal">Location</code>, <code class="literal">ETag</code> and
+          <code class="literal">Last<span class="nb">-M</span>odified</code>;
+          <code class="function">send_stored</code> looks at what the request
+          prefers to get back, and <code class="function">send_resource</code>
+          (<code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>FhirResult<wbr>.scaly</code>)
+          sends the resource in the form
+          <code class="function">answer_<wbr>format</code> found asked for: JSON, XML
+          or HTML (<a class="xref" href="dev-runtime.html">Chapter 7</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">Nothing on this way was generated for <code class="literal">Patient</code>.
+      A search goes the same way with other names
+      (<code class="function">resource_<wbr>search_get</code>, the modules of
+      <a class="xref" href="dev-search.html">Chapter 10</a>); a Bundle sent to the route itself
+      arrives at <code class="function">bundle_post</code>.</p>
+</section>
+<section id="dev-overview-where" class="section">
+<h2 class="title"><span class="label">1.7. </span>Where to Go With a Task</h2>
+<p class="para"><span id="dev-overview-where-indexterm-1" class="indexterm"></span>Begin with <a class="xref" href="dev-building.html">Chapter 2</a> and
+      <a class="xref" href="dev-testing.html">Chapter 3</a>, then <a class="xref" href="dev-change.html">Chapter 12</a>,
+      which says for each kind of change what is generated, built and
+      compared. Then:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 48%"><col style="width: 52%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">The task</th>
+<th class="entry" scope="col">Read</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">A resource is to be served, or no longer; a type is to keep no history</td>
+<td class="entry"><a class="xref" href="dev-model.html">Chapter 4</a></td>
+</tr>
+<tr class="row"><td class="entry">The model is to follow other definitions, or the converter writes something wrong</td>
+<td class="entry"><a class="xref" href="dev-model.html">Chapter 4</a></td>
+</tr>
+<tr class="row"><td class="entry">A record of the model lacks something the runtime needs, or a new kind of record is wanted</td>
+<td class="entry"><a class="xref" href="dev-generator.html">Chapter 6</a>, then the module that reads it</td>
+</tr>
+<tr class="row"><td class="entry">A table, a column, an index or a page of the web root is to change</td>
+<td class="entry"><a class="xref" href="dev-upstream.html">Chapter 5</a> (the file is shared), <a class="xref" href="dev-generator.html">Chapter 6</a></td>
+</tr>
+<tr class="row"><td class="entry">An answer differs from the C# server's: a status, a field, a byte of the body</td>
+<td class="entry"><a class="xref" href="dev-testing.html">Chapter 3</a> for the comparison that shows it, <a class="xref" href="dev-runtime.html">Chapter 7</a> for formats and fields, <a class="xref" href="dev-interactions.html">Chapter 8</a> for what is refused</td>
+</tr>
+<tr class="row"><td class="entry">A search finds too much or too little, or sorts otherwise</td>
+<td class="entry"><a class="xref" href="dev-search.html">Chapter 10</a></td>
+</tr>
+<tr class="row"><td class="entry">A row either server writes differs; a statement is to change; one database behaves otherwise than the two others</td>
+<td class="entry"><a class="xref" href="dev-storage.html">Chapter 9</a></td>
+</tr>
+<tr class="row"><td class="entry">Batch and transaction, patch, Binary, the history of the system, seeding, the requests for maintenance</td>
+<td class="entry"><a class="xref" href="dev-interactions.html">Chapter 8</a></td>
+</tr>
+<tr class="row"><td class="entry">A setting, a route, how the server starts and ends</td>
+<td class="entry"><a class="xref" href="dev-runtime.html">Chapter 7</a></td>
+</tr>
+<tr class="row"><td class="entry">The C# server does something it should not</td>
+<td class="entry"><a class="xref" href="dev-upstream.html">Chapter 5</a></td>
+</tr>
+<tr class="row"><td class="entry">The client lacks a request or a kind of criterion</td>
+<td class="entry"><a class="xref" href="dev-client.html">Chapter 11</a></td>
+</tr>
+<tr class="row"><td class="entry">A figure of the README's table is to be measured again</td>
+<td class="entry"><a class="xref" href="user-measuring.html">Chapter 9, “What It Does in a Second” in <cite>User's Guide</cite></a></td>
+</tr>
+<tr class="row"><td class="entry">A chapter of these books is wrong</td>
+<td class="entry"><a class="xref" href="dev-books.html">Chapter 13</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="dev-overview-must" class="section">
+<h2 class="title"><span class="label">1.8. </span>What Must Hold</h2>
+<section id="dev-overview-no-type" class="section">
+<h3 class="title"><span class="label">1.8.1. </span>The runtime knows no resource type of the model</h3>
+<p class="para"><span id="dev-overview-no-type-indexterm-1" class="indexterm"></span>No file of <code class="filename">packages<span class="nb">/f</span>hir/</code> has a
+        procedure, a statement or a branch for
+        <code class="literal">Patient</code>, <code class="literal">Observation</code> or any
+        other type a model may or may not serve. A handler takes the type
+        from the path and asks the model. The types the runtime does name
+        are those the protocol itself gives a part to, whatever the model
+        serves: <code class="literal">Bundle</code>,
+        <code class="literal">OperationOutcome</code>, <code class="literal">Binary</code>
+        (whose data is kept apart from its content),
+        <code class="literal">Provenance</code> (which a write may bring along) and
+        <code class="literal">SearchParameter</code> (one route, which answers the
+        model's own).</p>
+<p class="para">The reason is what follows otherwise. With a piece of code
+        for each type, 146 types are 146 pieces to compile, and a fault
+        in one of them is found only by a request for that type. As it
+        is, the runtime is compiled once, a model with one resource less
+        runs the same code, and a build after a change of the model
+        compiles the generated program alone
+        (<a class="xref" href="dev-building.html">Chapter 2</a>). A branch for one type, put in
+        to mend one answer, is also wrong for the next model: the script
+        that tests a changed model
+        (<code class="filename">tools/<wbr>variant-<wbr>test.sh</code>) builds the same
+        runtime with another one.</p>
+<p class="para">No test holds the rule by itself. What a fault for one type
+        needs is found in the model: a record lacks a fact, and the
+        generator is to write it (<a class="xref" href="dev-generator.html">Chapter 6</a>).</p>
+</section>
+<section id="dev-overview-data-not-code" class="section">
+<h3 class="title"><span class="label">1.8.2. </span>For the server the generator writes data, not code that knows a resource</h3>
+<p class="para"><span id="dev-overview-data-not-code-indexterm-1" class="indexterm"></span>What <code class="filename">codegen/</code> writes into
+        <code class="filename made">Model<wbr>.scaly</code> is text between
+        quotation marks: records. The only code in the server's generated
+        files is the program shown above, the procedure
+        <code class="function">record</code>, and the two procedures that are rows
+        of calls to it. A rule of the generator that begins to write a
+        condition or a procedure for each resource has left the design;
+        the place for behaviour is the runtime, which reads a record and
+        acts by it. The web root is another matter: its pages and
+        scripts, one of each for every active resource, are written by
+        the shared files of upstream, are handed to a browser as they
+        lie, and are no part of the program.</p>
+<p class="para">The client's parameters are the one place where the generator
+        writes a function for each thing of the model
+        (<code class="filename">codegen/<wbr>client.scm</code>): there the purpose is a
+        name the compiler of a client program can check, and each
+        function is one line that hands a parameter's name to the client
+        package (<a class="xref" href="dev-client.html">Chapter 11</a>).</p>
+</section>
+<section id="dev-overview-not-committed" class="section">
+<h3 class="title"><span class="label">1.8.3. </span>Nothing generated is kept in git</h3>
+<p class="para"><span id="dev-overview-not-committed-indexterm-1" class="indexterm"></span><span id="dev-overview-not-committed-indexterm-2" class="indexterm"></span>The file <code class="filename">.gitignore</code> names what the
+        Scaly side generates and builds:
+        <code class="filename made">server/<wbr>build/</code>, every Scaly file
+        and every directory directly in
+        <code class="filename made">server/</code>, and
+        <code class="filename made">packages/<wbr>fireclient/</code>;
+        <code class="filename">upstream/<wbr>.gitignore</code> does the same for what
+        the C# generator and its converter write. A generated file in git
+        would be a second place where the model is said: it would have to
+        be regenerated with every change of the model, of the generator
+        and of each shared file of upstream, and a commit that forgot it
+        would hold a server that is not the model's. So the history of
+        the repository is the history of what was written by hand, and
+        whoever wants the server runs
+        <code class="filename">tools/<wbr>generate.sh</code>
+        (<a class="xref" href="dev-building.html">Chapter 2</a>).</p>
+<p class="para">The one thing that is made by a program and is in git all the
+        same is the model, on purpose: it is the input, it is held fast,
+        and <code class="filename">tools/<wbr>pin-<wbr>model.sh</code> with
+        <code class="option"><span class="nb">--c</span>heck</code> is there to say whether the converter
+        still writes it.</p>
+</section>
+<section id="dev-overview-shared" class="section">
+<h3 class="title"><span class="label">1.8.4. </span>What both servers must say alike is written once, in upstream's files</h3>
+<p class="para"><span id="dev-overview-shared-indexterm-1" class="indexterm"></span><code class="filename">codegen/<wbr>scaly.dsl</code> declares thirteen
+        files of <code class="filename">upstream/<wbr>codegen/</code> as entities and
+        reads them where they lie -- among them
+        <code class="filename">upstream/<wbr>codegen/<wbr>utilities.scm</code> and
+        <code class="filename">upstream/<wbr>codegen/<wbr>general.scm</code>,
+        <code class="filename">upstream/<wbr>codegen/<wbr>migration.scm</code> and
+        <code class="filename">upstream/<wbr>codegen/<wbr>dbupgrade.scm</code>, and the
+        files that write the web root. The scripts of SQL in
+        <code class="filename made">server/<wbr>fire<span class="nb">/s</span>ql/</code> are therefore
+        written by upstream's own procedures, and the two servers cannot
+        come to different tables by two descriptions drifting
+        apart.</p>
+<p class="para">What follows for a change is that a shared file has two
+        readers. A procedure changed there for the Scaly generator's
+        sake changes the C# server too, and the other way round
+        (<a class="xref" href="dev-change.html">Chapter 12</a>, <a class="xref" href="dev-upstream.html">Chapter 5</a>).</p>
+</section>
+<section id="dev-overview-same-bytes" class="section">
+<h3 class="title"><span class="label">1.8.5. </span>The C# server decides what is right</h3>
+<p class="para"><span id="dev-overview-same-bytes-indexterm-1" class="indexterm"></span>An answer of the Scaly server is right when it is the C#
+        server's, and a row is right when the C# server would have
+        written it. Where the C# server does something it should not, the
+        Scaly server does the same as long as an answer or a stored row
+        would differ otherwise; the README says so, and the documentation
+        the server serves lists what a user can see of it
+        (<a class="xref" href="user-not-here.html">Appendix A, “What Is Not Here” in <cite>User's Guide</cite></a>). A change that makes the Scaly
+        server more correct by itself breaks the property the repository
+        is for: that either server can go on with the other's database,
+        and that the two can be compared. Such a fault is mended on both
+        sides at once, or it is left and listed. The comparisons of
+        <a class="xref" href="dev-testing.html">Chapter 3</a> hold this, request by request and
+        row by row. What a server must not do in any case -- delete what
+        no criterion named, end because of a request -- is held beside
+        them by the checks of <code class="filename">tools/<wbr>checks/</code>, which
+        ask the Scaly server alone.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-work.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part I. Getting to Work</span></a><a rel="next" class="next" href="dev-building.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 2. Generating and Building</span></a></nav>
+</footer>
+</body>
+</html>

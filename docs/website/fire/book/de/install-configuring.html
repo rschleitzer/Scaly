@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 4. Den Server konfigurieren – Das fire-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das fire-Buch">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-starting.html" title="Kapitel 3. Der erste Start">
+<link rel="next" href="install-databases.html" title="Kapitel 5. Eine Datenbank bereitstellen">
+<link rel="index" href="index-install.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../install-configuring.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das fire-Buch</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Kapitel 4. Den Server konfigurieren</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Stichwort suchen"><a href="index-install.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="install-starting.html" title="Kapitel 3. Der erste Start"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das fire-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="install-databases.html" title="Kapitel 5. Eine Datenbank bereitstellen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../install-configuring.html">English</a></nav>
+</header>
+<main id="text">
+<section id="install-configuring" class="chapter">
+<h1 class="title"><span class="label">Kapitel 4. </span>Den Server konfigurieren</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="install-configuring.html#install-configuring-settings"><span class="label">4.1. </span>Die Einstellungen</a></li>
+<li class="section"><a href="install-configuring.html#install-configuring-database"><span class="label">4.2. </span>Welche Datenbank</a></li>
+<li class="section"><a href="install-configuring.html#install-configuring-port"><span class="label">4.3. </span>Der Port und die Adresse, auf der der Server lauscht</a></li>
+<li class="section"><a href="install-configuring.html#install-configuring-webroot"><span class="label">4.4. </span>Das Web-Verzeichnis</a></li>
+<li class="section"><a href="install-configuring.html#install-configuring-seed"><span class="label">4.5. </span>Anfangsdaten</a></li>
+<li class="section"><a href="install-configuring.html#install-configuring-connections"><span class="label">4.6. </span>Verbindungen zu PostgreSQL</a></li>
+<li class="section"><a href="install-configuring.html#install-configuring-status"><span class="label">4.7. </span>Womit ein Start endet</a></li>
+<li class="section"><a href="install-configuring.html#install-configuring-front"><span class="label">4.8. </span>Was der Server dem überlässt, was vor ihm steht</a></li>
+</ol>
+</nav>
+<p class="para">Alles, was der Server wissen muss, erfährt er aus seiner
+    Umgebung: Er nimmt keine Argumente an und liest keine Datei mit
+    Einstellungen. Dieses Kapitel nennt jede Variable, die er liest,
+    welche Werte sie haben kann, was ohne sie gilt und was der Server
+    tut, wenn ihr Wert falsch ist. Am Ende steht, was der Server nicht
+    tut und wofür deshalb etwas vor ihm stehen muss. Wie eine Datenbank
+    angegeben wird, ist ein eigenes Kapitel, <a class="xref" href="install-databases.html">Kapitel 5</a>; den ersten Start mit den Einstellungen
+    eines Beispiels zeigt <a class="xref" href="install-starting.html">Kapitel 3</a>.</p>
+<section id="install-configuring-settings" class="section">
+<h2 class="title"><span class="label">4.1. </span>Die Einstellungen</h2>
+<p class="para"><span id="install-configuring-settings-indexterm-1" class="indexterm"></span><span id="install-configuring-settings-indexterm-2" class="indexterm"></span>Die
+      Einstellungen haben die Namen, unter denen der C#-Server sie liest;
+      so startet ein und dieselbe Beschreibung einer Bereitstellung jeden
+      der beiden Server (<a class="xref" href="install-updating.html">Kapitel 6</a>). Deshalb
+      sind einige nach Teilen von ASP.NET benannt, die der Scaly-Server
+      gar nicht hat. Ein Name wird genau so geschrieben wie hier, auch in
+      der Groß- und Kleinschreibung. Eine Variable, die auf den leeren
+      Text gesetzt ist, gilt als nicht gesetzt. Kann der Server eine
+      Datenbank oder eine Adresse so, wie sie angegeben ist, nicht
+      annehmen, bricht er den Start mit einer Zeile ab, die sie nennt (<a class="xref" href="install-configuring.html#install-configuring-status">Abschnitt 4.7</a>): Der Server tut nie
+      stillschweigend weniger, als eine solche Einstellung
+      verlangt.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 34%"><col style="width: 40%"><col style="width: 26%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Variable</th>
+<th class="entry" scope="col">Was sie angibt</th>
+<th class="entry" scope="col">Ohne Angabe</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="envar">DatabaseType</code></td>
+<td class="entry">welche Datenbank: <code class="literal">PostgreSql</code>,
+              <code class="literal">Sqlite</code> oder
+              <code class="literal">SqlServer</code></td>
+<td class="entry"><code class="literal">PostgreSql</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">ConnectionString</code></td>
+<td class="entry">wo die Datenbank liegt und wie man sich anmeldet (<a class="xref" href="install-databases.html">Kapitel 5</a>)</td>
+<td class="entry"><code class="literal">Host=localhost;Database=Fire;Username=postgres</code>;
+              mit SQLite und SQL Server wird der Start abgelehnt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">Kestrel__<wbr>Endpoints__<wbr>MyHttpEndpoint__Url</code></td>
+<td class="entry">eine Adresse, auf deren Port der Server lauscht</td>
+<td class="entry">Port 5080</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">ASPNETCORE_<wbr>WEBROOT</code></td>
+<td class="entry">das Web-Verzeichnis (web root)</td>
+<td class="entry"><code class="filename made">wwwroot</code> dort, wo der
+              Server gestartet wird</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SeedDataPath</code></td>
+<td class="entry">das Verzeichnis der Anfangsdaten</td>
+<td class="entry"><code class="filename made">seed</code> dort, wo der
+              Server gestartet wird</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">ReseedSecret</code></td>
+<td class="entry">das Geheimnis in der Adresse der Route, die die
+              Anfangsdaten eines Typs neu lädt</td>
+<td class="entry">diese Route antwortet mit 404</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">externalUrl</code></td>
+<td class="entry">eine Adresse für die Antworten, die beim Laden der
+              Anfangsdaten entstehen</td>
+<td class="entry">nichts</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar scaly">DATABASE_<wbr>MAX_CONN</code></td>
+<td class="entry">PostgreSQL: wie viele Verbindungen der Server öffnen
+              darf</td>
+<td class="entry">32</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die ersten sieben liest das Laufzeitsystem (die beiden
+      Prozeduren, die jede andere Datei danach fragt, stehen in
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Config<wbr>.scaly</code>). Die
+      letzte liest das PostgreSQL-Paket der Scaly-Toolchain, mit der der
+      Server gebaut ist. Nach einer anderen Variablen fragt das
+      Laufzeitsystem nicht; eine weitere, die zur Toolchain gehört und
+      angibt, wie viele Threads der Server hat, steht in
+      <a class="xref" href="install-configuring.html#install-configuring-connections">Abschnitt 4.6</a>.</p>
+</section>
+<section id="install-configuring-database" class="section">
+<h2 class="title"><span class="label">4.2. </span>Welche Datenbank</h2>
+<p class="para"><span id="install-configuring-database-indexterm-1" class="indexterm"></span><span id="install-configuring-database-indexterm-2" class="indexterm"></span><code class="envar">DatabaseType</code>
+      ist eines von drei Wörtern, und der Server vergleicht es Buchstabe
+      für Buchstabe. Jedes andere Wort beendet den Server sofort mit
+      Status 2, auch eines der drei in anderer Groß- und
+      Kleinschreibung:</p>
+<pre class="programlisting">
+<code class="language-sh">DatabaseType=sqlite ConnectionString=<span class="s">"Data Source=fire.db"</span> server/build/fire</code></pre>
+<pre class="screen">
+Unsupported database type: sqlite (DatabaseType is PostgreSql, Sqlite or SqlServer)</pre>
+<p class="para"><code class="envar">ConnectionString</code> wird nach den Regeln der
+      Datenbank gelesen, die <code class="envar">DatabaseType</code> nennt; die
+      Schlüsselwörter jeder Datenbank, auch die, die der Server ablehnt,
+      stehen in <a class="xref" href="install-databases.html">Kapitel 5</a>. Ein Schlüsselwort,
+      das er nicht kennt, wird beim Start in einer Zeile genannt und hat
+      keine Wirkung.</p>
+<p class="para"><span id="install-configuring-database-indexterm-3" class="indexterm"></span>Die Vorgabe
+      ist eine Verbindungszeichenfolge für PostgreSQL. Mit
+      <code class="literal">DatabaseType=Sqlite</code> oder
+      <code class="literal">DatabaseType=SqlServer</code> gibt es keine Vorgabe,
+      und ein Start ohne <code class="envar">ConnectionString</code> endet mit
+      Status 2 und einer Zeile, die zeigt, wie eine solche Zeichenfolge
+      aussieht:</p>
+<pre class="screen">
+DatabaseType is Sqlite, and ConnectionString is not set: set it, as in ConnectionString="Data Source=fire.db" (the built-in one is for PostgreSql).</pre>
+<p class="para">Ein Server, der ganz ohne Einstellungen gestartet wird, sucht
+      auf demselben Rechner ein PostgreSQL an Port 5432, meldet sich als
+      <code class="literal">postgres</code> ohne Passwort an und legt dort die
+      Datenbank <code class="literal">Fire</code> an, wenn er kann. Dieser Start
+      wurde für dieses Buch nicht ausgeführt; so steht es in
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Server<wbr>.scaly</code>.</p>
+</section>
+<section id="install-configuring-port" class="section">
+<h2 class="title"><span class="label">4.3. </span>Der Port und die Adresse, auf der der Server lauscht</h2>
+<p class="para"><span id="install-configuring-port-indexterm-1" class="indexterm"></span><span id="install-configuring-port-indexterm-2" class="indexterm"></span><span id="install-configuring-port-indexterm-3" class="indexterm"></span>Die
+      Adresse in
+      <code class="envar">Kestrel__<wbr>Endpoints__<wbr>MyHttpEndpoint__Url</code> besteht aus
+      <code class="literal">http:<span class="nb">//</span></code>, einem Host, einem Doppelpunkt und einem
+      Port, zum Beispiel <code class="literal">http:<span class="nb">//l</span>ocalhost:5080</code>; ein
+      Schrägstrich darf folgen. Der Server entnimmt ihr den Port. Ohne
+      die Variable ist der Port 5080. Eine Adresse in anderer Form bricht
+      den Start mit Status 2 ab: <code class="literal">http:<span class="nb">//l</span>ocalhost</code>, das
+      keinen Port nennt, eine Zahl, die kein Port ist, ein Text ohne
+      <code class="literal">http:<span class="nb">//</span></code>:</p>
+<pre class="screen">
+Kestrel__Endpoints__MyHttpEndpoint__Url must name a host and a port, as http://localhost:5080 does: it is http://localhost</pre>
+<p class="para">Dasselbe geschieht bei einer Adresse, die mit
+      <code class="literal">https:<span class="nb">//</span></code> beginnt: Der Server spricht HTTP ohne
+      TLS und meldet, dass vor ihm stehen muss, was TLS terminiert.</p>
+<p class="para">Der Server lauscht immer auf der Loopback-Adresse von IPv4,
+      127.0.0.1, und nirgends sonst. Eine Adresse, die einen anderen Host
+      nennt, wird angenommen, und eine Zeile weist darauf hin. Ein
+      Server, der mit</p>
+<pre class="programlisting">
+<code class="language-sh">DatabaseType=Sqlite ConnectionString=<span class="s">"Data Source=fire.db"</span> \
+Kestrel__Endpoints__MyHttpEndpoint__Url=http://<span class="n">0</span>.<span class="n">0</span>.<span class="n">0</span>.<span class="n">0</span>:<span class="n">5821</span>/ \
+ASPNETCORE_WEBROOT=server/wwwroot server/build/fire</code></pre>
+<p class="para">gestartet wird, meldet bei einer Datenbank, die ihr Schema schon
+      hat:</p>
+<pre class="screen">
+Kestrel__Endpoints__MyHttpEndpoint__Url names the host 0.0.0.0, but this server listens on 127.0.0.1 alone: it is reached from this machine, or through a proxy on it.
+Now listening on: http://localhost:5821</pre>
+<p class="para">Er beantwortet eine Anfrage an
+      <code class="uri">http:<span class="nb">//l</span>ocalhost:5821</code> und an
+      <code class="uri">http:<span class="nb">//1</span>27.0.0.1:5821</code>. Eine Anfrage an die Adresse, die
+      der Rechner in seinem Netz hat, bekommt keine Verbindung, und eine
+      an die Loopback-Adresse von IPv6, <code class="literal">[::1]</code>,
+      ebenso wenig.</p>
+<p class="para"><span id="install-configuring-port-indexterm-4" class="indexterm"></span>Ein
+      Port, auf dem schon jemand anderes lauscht, beendet den Server mit
+      Status 4. Der Server probiert den Port aus, bevor er auf die
+      Datenbank zugreift; ein versehentlich gestarteter zweiter Server
+      lässt deshalb die Datenbank, die seine Einstellungen nennen, wie
+      sie ist, und legt auch keine an:</p>
+<pre class="screen">
+Cannot listen on port 5821</pre>
+</section>
+<section id="install-configuring-webroot" class="section">
+<h2 class="title"><span class="label">4.4. </span>Das Web-Verzeichnis</h2>
+<p class="para"><span id="install-configuring-webroot-indexterm-1" class="indexterm"></span><span id="install-configuring-webroot-indexterm-2" class="indexterm"></span>Das
+      Web-Verzeichnis ist das Verzeichnis
+      <code class="filename made">server/<wbr>wwwroot/</code>, das
+      <code class="filename">tools/<wbr>generate.sh</code> schreibt: die Seiten der
+      Dokumentation sowie die Skripte und Stilvorlagen, die die HTML-Form
+      einer Antwort anfordert (<a class="xref" href="user-pages.html">Kapitel 5, „Die Seiten, die der Server ausliefert“ im Buch <cite>Benutzerhandbuch</cite></a>).
+      <code class="envar">ASPNETCORE_<wbr>WEBROOT</code> nennt es; ein relativer Name gilt
+      von dem Verzeichnis aus, in dem der Server gestartet wird, ebenso
+      die Vorgabe <code class="filename made">wwwroot</code>. Ein Server,
+      der in <code class="filename made">server/</code> gestartet wird,
+      braucht dafür also keine Einstellung.</p>
+<p class="para">Der Server sieht ein einziges Mal, bei seinem Start, nach, ob
+      das Verzeichnis da ist. Fehlt es, meldet der Server davon nichts
+      und liefert keine Datei aus, solange er läuft: <code class="uri">/</code> ergibt
+      404. Alles unter <code class="uri"><span class="nb">/f</span>ire</code> antwortet wie mit einem
+      Web-Verzeichnis, auch die HTML-Form einer Antwort – nur findet der
+      Browser die Skripte und Stilvorlagen nicht, die diese Seite
+      anfordert.</p>
+<p class="para">Eine Datei des Web-Verzeichnisses wird auf eine GET- oder
+      HEAD-Anfrage nach ihrem Pfad ausgeliefert, wenn ihr Name eine
+      dieser Endungen hat: <code class="literal">.html</code>,
+      <code class="literal">.htm</code>, <code class="literal">.css</code>,
+      <code class="literal">.js</code>, <code class="literal">.png</code>,
+      <code class="literal">.gif</code>, <code class="literal">.jpg</code>,
+      <code class="literal">.jpeg</code>, <code class="literal">.svg</code>,
+      <code class="literal">.ico</code>, <code class="literal">.json</code>,
+      <code class="literal">.txt</code> oder <code class="literal">.xml</code>. Einen Pfad,
+      der mit einem Schrägstrich endet, beantwortet der Server mit der
+      ersten dieser Dateien, die es in dem Verzeichnis gibt:
+      <code class="filename made">default.htm</code>,
+      <code class="filename made">default.html</code>,
+      <code class="filename made">index.htm</code> und
+      <code class="filename made">index.html</code>. Ein Pfad unter
+      <code class="uri"><span class="nb">/f</span>ire/</code> ist nie eine Datei.</p>
+</section>
+<section id="install-configuring-seed" class="section">
+<h2 class="title"><span class="label">4.5. </span>Anfangsdaten</h2>
+<p class="para"><span id="install-configuring-seed-indexterm-1" class="indexterm"></span><span id="install-configuring-seed-indexterm-2" class="indexterm"></span><span id="install-configuring-seed-indexterm-3" class="indexterm"></span><span id="install-configuring-seed-indexterm-4" class="indexterm"></span>Anfangsdaten
+      sind Ressourcen, die der Server aus den Dateien eines Verzeichnisses
+      in eine Datenbank schreibt, wenn er dort das Schema anlegt (was für
+      eine Datei das ist, sagt <a class="xref" href="user-loading.html#user-loading-seed">Abschnitt 7.5, „Anfangsdaten“ im Buch <cite>Benutzerhandbuch</cite></a>).
+      <code class="envar">SeedDataPath</code> nennt das Verzeichnis; ohne die
+      Variable ist es <code class="filename made">seed</code> dort, wo der
+      Server gestartet wird. Dass es das Verzeichnis nicht gibt, ist kein
+      Fehler: Dann wird nichts geladen, und im Quellbaum gibt es keines
+      dieses Namens. Nennt aber die Variable das Verzeichnis, meldet der
+      Server, sobald er daraus laden will, dass es nicht da ist. Auch was
+      von den Anfangsdaten nicht in die Datenbank gelangt, meldet der
+      Server, und er startet trotzdem.</p>
+<p class="para"><code class="envar">ReseedSecret</code> ist ein Wort, das Sie selbst wählen
+      und das Teil einer Adresse wird:
+      <code class="uri"><span class="nb">/a</span>dmin/<wbr><var class="replaceable">Geheimnis</var>/<wbr>reseed/<var class="replaceable">Typ</var></code>
+      entfernt alles, was es von einem Ressourcentyp gibt, und lädt seine
+      Anfangsdaten neu. Ohne die Variable antwortet diese Adresse mit
+      404, und ebenso jedem, der mit einem anderen Wort fragt.</p>
+<p class="para"><code class="envar">externalUrl</code> gilt als Anfang der Adressen in den
+      Antworten, die der Server für jede Ressource aus den Anfangsdaten
+      erzeugt. Diese Antworten werden nur gezählt; die Variable ändert
+      also nichts, was ein Benutzer sieht. Die Werkzeuge des Quellbaums
+      setzen sie für beide Server; der C#-Server hat in seiner Datei mit
+      Einstellungen eine Einstellung dieses Namens.</p>
+</section>
+<section id="install-configuring-connections" class="section">
+<h2 class="title"><span class="label">4.6. </span>Verbindungen zu PostgreSQL</h2>
+<p class="para"><span id="install-configuring-connections-indexterm-1" class="indexterm"></span><span id="install-configuring-connections-indexterm-2" class="indexterm"></span><span id="install-configuring-connections-indexterm-3" class="indexterm"></span>Der
+      Server beantwortet Anfragen in so vielen Threads, wie der Rechner
+      Prozessoren hat, und jeder Thread hält eigene Verbindungen zu
+      PostgreSQL. Eine Verbindung wird geöffnet, wenn eine Anfrage sie
+      zum ersten Mal braucht, und bleibt danach offen.
+      <code class="envar scaly">DATABASE_<wbr>MAX_CONN</code> ist die Obergrenze
+      für alle Threads zusammen: Ein Thread öffnet so viele
+      Verbindungen, wie diese Zahl geteilt durch die Zahl der Prozessoren
+      ergibt, aber nie weniger als eine und nie mehr als vier. Ohne die
+      Variable, oder wenn sie keine Zahl über 0 ist, liegt die Obergrenze
+      bei 32.<span id="install-configuring-connections-indexterm-4" class="indexterm"></span>
+      Auch die Zahl der Threads bestimmt die Toolchain: Ist ihre
+      Variable <code class="envar scaly">SCALY_<wbr>WORKERS</code> eine Zahl
+      über 0, hat der Server so viele Threads, gleich, wie viele
+      Prozessoren der Rechner hat.</p>
+<p class="para">Der Rechner, auf dem dieses Buch geschrieben wurde, hat zehn
+      Prozessoren. Dort hielt ein Server bei 128 gleichzeitigen
+      Anfragen 31 Verbindungen ohne die Variable, 11 mit
+      <code class="literal">DATABASE_<wbr>MAX_<wbr>CONN=10</code>, 21 mit 20 und 41 mit 1000:
+      die Verbindungen der Threads und eine, die vom Start des Servers
+      übrig war. Mit <code class="literal">SCALY_<wbr>WORKERS=2</code> und ohne
+      angegebene Obergrenze hielt er 9. Die Grenze, die PostgreSQL selbst
+      für seine Verbindungen hat, muss den Verbindungen des Servers Platz
+      lassen. Für SQLite und SQL Server hat die Variable keine Bedeutung.</p>
+</section>
+<section id="install-configuring-status" class="section">
+<h2 class="title"><span class="label">4.7. </span>Womit ein Start endet</h2>
+<p class="para"><span id="install-configuring-status-indexterm-1" class="indexterm"></span><span id="install-configuring-status-indexterm-2" class="indexterm"></span>Ein
+      Server, der nicht starten kann, nennt den Grund in ein paar Zeilen
+      auf seiner Standardausgabe und endet. An seinem Status erkennt ein
+      Skript, welche Art von Fehler es war:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 12%"><col style="width: 88%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Status</th>
+<th class="entry" scope="col">Was geschehen ist</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">0</td>
+<td class="entry">der Server lief und wurde mit SIGTERM oder SIGINT
+              beendet (<a class="xref" href="install-starting.html">Kapitel 3</a>)</td>
+</tr>
+<tr class="row"><td class="entry">2</td>
+<td class="entry">eine Einstellung, die der Server nicht annimmt:
+              <code class="envar">DatabaseType</code> ist keines der drei Wörter;
+              <code class="envar">ConnectionString</code> fehlt bei SQLite oder SQL
+              Server, ist nicht zu lesen oder verlangt etwas, das der
+              Server nicht tut (<a class="xref" href="install-databases.html">Kapitel 5</a>); die
+              Adresse nennt keinen Port oder verlangt
+              <code class="literal">https</code>. Weder der Port noch die Datenbank
+              wurde angetastet</td>
+</tr>
+<tr class="row"><td class="entry">3</td>
+<td class="entry">die Datenbank ist nicht zu erreichen, der Server kann
+              nicht in sie schreiben oder sie nicht vorbereiten, sie ist
+              neuer als der Server, oder ein Upgrade-Schritt ist
+              gescheitert
+              (<a class="xref" href="install-databases.html">Kapitel 5</a>, <a class="xref" href="install-updating.html">Kapitel 6</a>)</td>
+</tr>
+<tr class="row"><td class="entry">4</td>
+<td class="entry">auf dem Port kann der Server nicht lauschen; die
+              Datenbank wurde nicht angetastet</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Das Beispiel
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>install-<wbr>configuring/<wbr>settings.sh</code>
+      führt Fehler aus diesem Kapitel noch einmal herbei und gibt
+      Folgendes aus:</p>
+<pre class="screen">
+== a database type the server does not know
+Unsupported database type: Oracle (DatabaseType is PostgreSql, Sqlite or SqlServer)
+status 2
+== the names of the three are case-sensitive
+Unsupported database type: sqlite (DatabaseType is PostgreSql, Sqlite or SqlServer)
+status 2
+== SQLite, and no file named
+DatabaseType is Sqlite, and ConnectionString is not set: set it, as in ConnectionString="Data Source=fire.db" (the built-in one is for PostgreSql).
+status 2
+== a keyword that asks for what the server does not have
+The connection string asks for SSL Mode=Require, and this server cannot encrypt its session with PostgreSQL. SSL Mode=Disable takes a session that is not encrypted (Prefer and Allow do, too).
+status 2
+== an address without a port
+Kestrel__Endpoints__MyHttpEndpoint__Url must name a host and a port, as http://localhost:5080 does: it is http://localhost
+status 2
+== an address that asks for TLS
+Kestrel__Endpoints__MyHttpEndpoint__Url asks for https, and this server speaks http alone: put what ends TLS in front of it and name an http address here.
+status 2
+== a database that cannot be opened
+Cannot open the SQLite database nowhere/fire.db: unable to open database file (is its directory there, and may the server write in it?)
+status 3
+== a port somebody listens on
+Cannot listen on port &#60;port&#62;
+status 4
+== the address in the answers is the one the request named
+"url":"http://fhir.example.org/fire/Patient?_count=1"</pre>
+</section>
+<section id="install-configuring-front" class="section">
+<h2 class="title"><span class="label">4.8. </span>Was der Server dem überlässt, was vor ihm steht</h2>
+<p class="para"><span id="install-configuring-front-indexterm-1" class="indexterm"></span><span id="install-configuring-front-indexterm-2" class="indexterm"></span><span id="install-configuring-front-indexterm-3" class="indexterm"></span>Der
+      Server spricht HTTP ohne TLS, lauscht nur auf der Loopback-Adresse
+      und fragt niemanden, wer er ist. Keine Einstellung ändert etwas an
+      einem dieser drei Punkte. So, wie er gestartet wird, ist er vom
+      eigenen Rechner aus zu erreichen und von nirgends sonst, und wer
+      ihn erreichen kann, kann alles tun.</p>
+<p class="para"><span id="install-configuring-front-indexterm-4" class="indexterm"></span>Dazu
+      gehören auch die Routen, die kein Teil der FHIR-Schnittstelle
+      sind: die unter <code class="uri"><span class="nb">/a</span>dmin/</code> und <code class="uri"><span class="nb">/p</span>urgeschema/</code>.
+      Sie entfernen Indizes und Suchtabellen und legen sie an, laden
+      Anfangsdaten, stellen gelöschte Ressourcen wieder her und löschen
+      die Historie gelöschter Ressourcen endgültig (<a class="xref" href="user-databases.html">Kapitel 6, „Die Datenbank: was sie enthält und wie sie gepflegt wird“ im Buch <cite>Benutzerhandbuch</cite></a>). Nur die Route zum Neuladen der
+      Anfangsdaten ist jedem verschlossen, der ein Geheimnis nicht kennt,
+      und allen, wenn keines gesetzt ist.</p>
+<p class="para">Ein Server, den andere erreichen sollen, steht deshalb hinter
+      einem Programm auf demselben Rechner, das tut, was er nicht tut:
+      hinter einem Reverse Proxy, der im Netz lauscht, die TLS-Sitzung
+      terminiert, entscheidet, wer fragen darf und welche Pfade
+      weitergegeben werden, und die Anfrage an
+      <code class="uri">http:<span class="nb">//1</span>27.0.0.1:<var class="replaceable">Port</var></code>
+      übergibt. Wer einen einrichtet, muss drei Dinge über den Server
+      wissen:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="install-configuring-front-indexterm-5" class="indexterm"></span><span id="install-configuring-front-indexterm-6" class="indexterm"></span>Die
+          Adressen in einer Antwort – die Links eines Bundles, die
+          <code class="literal">fullUrl</code> eines Eintrags, die
+          <code class="literal">Location</code> einer angelegten Ressource –
+          beginnen mit <code class="literal">http:<span class="nb">//</span></code>, darauf folgt, was in
+          der Kopfzeile <code class="literal">Host</code> der Anfrage steht, und
+          dann <code class="literal"><span class="nb">/f</span>ire</code>. Ein Proxy muss den Hostnamen
+          weitergeben, den der Client angefragt hat; sonst führen die
+          Links zu dem Namen, unter dem der Proxy gefragt hat. In den
+          Adressen steht <code class="literal">http</code> auch dann, wenn der
+          Client über <code class="literal">https</code> gekommen ist; eine
+          Kopfzeile <code class="literal">X<span class="nb">-F</span>orwarded-<wbr>Proto</code> oder
+          <code class="literal">X<span class="nb">-F</span>orwarded<span class="nb">-H</span>ost</code> wird nicht
+          gelesen.</p>
+</li>
+<li class="listitem"><p class="para"><span id="install-configuring-front-indexterm-7" class="indexterm"></span>Der
+          Rumpf einer Anfrage darf 16 MiB groß sein. Eine Anfrage mit
+          einem größeren wird mit 413 und ohne Rumpf beantwortet. Eine
+          Einstellung dafür gibt es nicht.</p>
+</li>
+<li class="listitem"><p class="para"><span id="install-configuring-front-indexterm-8" class="indexterm"></span><span id="install-configuring-front-indexterm-9" class="indexterm"></span>
+          <code class="uri"><span class="nb">/h</span>ealthz</code> und <code class="uri"><span class="nb">/r</span>eadyz</code> liegen an der
+          Wurzel, neben <code class="uri"><span class="nb">/f</span>ire</code>, für ein Programm, das den
+          Server überwacht. Sie sind so offen wie alles andere.</p>
+</li>
+</ul>
+</div>
+<p class="para">Für dieses Buch wurde kein Proxy eingerichtet; was hier über
+      einen Proxy steht, folgt daraus, wie sich der Server verhielt, als
+      er direkt gefragt wurde, mit den Kopfzeilen, die ein Proxy senden
+      würde.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="install-starting.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 3. Der erste Start</span></a><a rel="next" class="next" href="install-databases.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 5. Eine Datenbank bereitstellen</span></a></nav>
+</footer>
+</body>
+</html>

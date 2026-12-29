@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 13. Wie diese Bücher entstehen – Das fire-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das fire-Buch">
+<link rel="up" href="part-dev-change.html" title="Teil IV. Clients, Änderungen und die Bücher">
+<link rel="prev" href="dev-change.html" title="Kapitel 12. Wie eine Änderung entsteht">
+<link rel="next" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-books.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das fire-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-change.html">Teil IV. Clients, Änderungen und die Bücher</a></li><li><span aria-current="page">Kapitel 13. Wie diese Bücher entstehen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-change.html" title="Kapitel 12. Wie eine Änderung entsteht"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-change.html" title="Teil IV. Clients, Änderungen und die Bücher"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das fire-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="index-developer.html" title="Stichwortverzeichnis"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-books.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-books" class="chapter">
+<h1 class="title"><span class="label">Kapitel 13. </span>Wie diese Bücher entstehen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-books.html#dev-books-set"><span class="label">13.1. </span>Die Reihe und ihre Dateien</a></li>
+<li class="section"><a href="dev-books.html#dev-books-outfit"><span class="label">13.2. </span>Die Kopie der Ausstattung, die zu den Büchern gehört</a></li>
+<li class="section"><a href="dev-books.html#dev-books-setting"><span class="label">13.3. </span>Die Bücher setzen: ein einziger Befehl</a><ol>
+<li class="section"><a href="dev-books.html#dev-books-style"><span class="label">13.3.1. </span>Die eigenen Stylesheets der Bücher</a></li>
+<li class="section"><a href="dev-books.html#dev-books-set-book"><span class="label">13.3.2. </span>Ein Buch der Reihe für sich</a></li>
+<li class="section"><a href="dev-books.html#dev-books-html"><span class="label">13.3.3. </span>Die Seiten liegen in einem Verzeichnis</a></li>
+<li class="section"><a href="dev-books.html#dev-books-fonts"><span class="label">13.3.4. </span>Die Schriften eines PDF</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-books.html#dev-books-checks"><span class="label">13.4. </span>Die Prüfungen</a><ol>
+<li class="section"><a href="dev-books.html#dev-books-names"><span class="label">13.4.1. </span>Was ein Kapitel als Namen auszeichnet</a></li>
+<li class="section"><a href="dev-books.html#dev-books-index"><span class="label">13.4.2. </span>Ein Stichwortverzeichnis für jedes Buch</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-books.html#dev-books-examples"><span class="label">13.5. </span>Die Beispiele werden noch einmal ausgeführt</a></li>
+<li class="section"><a href="dev-books.html#dev-books-adding"><span class="label">13.6. </span>Ein Kapitel hinzufügen</a></li>
+<li class="section"><a href="dev-books.html#dev-books-languages"><span class="label">13.7. </span>Eine zweite Sprache</a></li>
+<li class="section"><a href="dev-books.html#dev-books-must"><span class="label">13.8. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-books.html#dev-books-ids"><span class="label">13.8.1. </span>Eine ID gibt es in der Reihe einmal, und eine veröffentlichte bleibt</a></li>
+<li class="section"><a href="dev-books.html#dev-books-entities"><span class="label">13.8.2. </span>Ein Kapitel ist eine Datei, eine Entität und eine ID desselben Namens</a></li>
+<li class="section"><a href="dev-books.html#dev-books-listings"><span class="label">13.8.3. </span>Ein Listing nennt seine Sprache, eine Bildschirmausgabe keine</a></li>
+<li class="section"><a href="dev-books.html#dev-books-made"><span class="label">13.8.4. </span>Was erzeugt oder gebaut wird, ist als erzeugt gekennzeichnet</a></li>
+<li class="section"><a href="dev-books.html#dev-books-shown-run"><span class="label">13.8.5. </span>Was ein Buch von einem Befehl zeigt, wurde ausgeführt</a></li>
+<li class="section"><a href="dev-books.html#dev-books-origin"><span class="label">13.8.6. </span>Über eine Herkunft sagen die Bücher nicht mehr als das Repository</a></li>
+<li class="section"><a href="dev-books.html#dev-books-no-pictures"><span class="label">13.8.7. </span>Eine Oberfläche wird in Worten beschrieben</a></li>
+<li class="section"><a href="dev-books.html#dev-books-copy-unchanged"><span class="label">13.8.8. </span>Die Kopie der Ausstattung kommt in keinen Commit und wird nicht geändert</a></li>
+<li class="section"><a href="dev-books.html#dev-books-tree"><span class="label">13.8.9. </span>Beim Setzen der Bücher wird nichts in den Quellbaum geschrieben</a></li>
+<li class="section"><a href="dev-books.html#dev-books-languages-step"><span class="label">13.8.10. </span>Eine Reihe in einer anderen Sprache behält die englischen IDs</a></li>
+<li class="section"><a href="dev-books.html#dev-books-index-clean"><span class="label">13.8.11. </span>Das Stichwortverzeichnis eines Buchs wird gemessen, bevor seine Kapitel fertig sind</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para"><span id="dev-books-indexterm-1" class="indexterm"></span>Die drei Bücher sind ein einziges DocBook-Dokument. Gesetzt wird
+    es von dazzle, dem Programm, das auch den Generator ausführt, mit
+    einem Dokumenttyp und mit Stylesheets, die nicht zu fire gehören: mit
+    der Ausstattung für DocBook, die dazy mitbringt. Was ein Buch von
+    einem Befehl und von der Antwort des Servers zeigt, wurde ausgeführt,
+    und die wichtigsten Beispiele sind als Skripte aufbewahrt, die noch
+    einmal ausgeführt werden. Dieses Kapitel sagt, wo die Teile liegen,
+    wie die Bücher zu Seiten und zu Dateien gesetzt werden, was sie
+    sichert und woran sich halten muss, wer ein Kapitel oder eine Sprache
+    hinzufügt.</p>
+<p class="para">Alles liegt unter <code class="filename">book/</code>:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Wo</th>
+<th class="entry" scope="col">Was</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">book<span class="nb">/f</span>ire-<wbr>book.xml</code></td>
+<td class="entry">das Dokument: eine Reihe aus drei Büchern, jedes Kapitel
+            eine Entität; daneben
+            <code class="filename">book<span class="nb">/f</span>ire-<wbr>book<wbr>.de.xml</code>, dieselbe Reihe
+            auf Deutsch</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">book<span class="nb">/c</span>hapters/</code></td>
+<td class="entry">eine Datei für jedes Kapitel und jeden Anhang, benannt
+            nach ihrer Entität und ihrer ID; die Dateien der deutschen
+            Reihe liegen unter denselben Namen in
+            <code class="filename">book<span class="nb">/c</span>hapters<span class="nb">/d</span>e/</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">book<span class="nb">/e</span>xamples/</code></td>
+<td class="entry">die Beispiele, ein Verzeichnis je Kapitel: Skripte, jedes
+            mit dem, was es ausgegeben hat, und das Skript, das sie noch
+            einmal ausführt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">book<span class="nb">/s</span>tyle/</code></td>
+<td class="entry">die eigenen Stylesheets der Bücher, die auf denen der
+            Ausstattung aufbauen, eines für den Druck und eines für
+            HTML</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">book<span class="nb">/t</span>ools/</code></td>
+<td class="entry">der eine Befehl, der die Bücher setzt, und die
+            Prüfungen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">book<span class="nb">/R</span>EADME.md</code></td>
+<td class="entry">dasselbe auf einer Seite, für alle, die in das
+            Verzeichnis hineinsehen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">book<span class="nb">/d</span>ocbook/</code></td>
+<td class="entry">die Kopie der Ausstattung für DocBook, die zu den
+            Büchern gehört; sie liegt nicht im Repository (<a class="xref" href="dev-books.html#dev-books-outfit">Abschnitt 13.2</a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="dev-books-set" class="section">
+<h2 class="title"><span class="label">13.1. </span>Die Reihe und ihre Dateien</h2>
+<p class="para"><span id="dev-books-set-indexterm-1" class="indexterm"></span><span id="dev-books-set-indexterm-2" class="indexterm"></span><code class="filename">book<span class="nb">/f</span>ire-<wbr>book.xml</code> ist ein
+      <code class="tag">set</code>, das drei Elemente <code class="tag">book</code> hintereinander
+      enthält: <code class="literal">book<span class="nb">-i</span>nstall</code>,
+      <code class="literal">book<span class="nb">-u</span>ser</code> und
+      <code class="literal">book<span class="nb">-d</span>eveloper</code>. Jedes hat sein <code class="tag">info</code>
+      mit einem Titel, einem Untertitel und einer Zusammenfassung, seine
+      Teile, sofern es welche hat, seine Kapitel und an seinem Ende ein
+      eigenes <code class="tag">index</code>. Ein Kapitel ist eine Datei unter
+      <code class="filename">book<span class="nb">/c</span>hapters/</code>, die in der internen Teilmenge
+      des Dokuments als Entität deklariert und dort genannt wird, wo das
+      Kapitel steht:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;!DOCTYPE</span> set PUBLIC <span class="s">"-//dazy//DTD DocBook V5.2.1-Based Variant dazy V1.0//EN"</span>
+  <span class="s">"docbook/dazy.dtd"</span> [
+  <span class="d">&#60;!ENTITY</span> install-what SYSTEM <span class="s">"chapters/install-what.xml"</span>&#62;
+  <span class="d">&#60;!ENTITY</span> install-building SYSTEM <span class="s">"chapters/install-building.xml"</span>&#62;
+  ...
+]&#62;
+&#60;<span class="t">set</span> <span class="a">xmlns</span>=<span class="s">"http://docbook.org/ns/docbook"</span> <span class="a">version</span>=<span class="s">"5.2"</span> <span class="a">xml:lang</span>=<span class="s">"en"</span>
+     <span class="a">xml:id</span>=<span class="s">"fire"</span>&#62;
+  ...
+  &#60;<span class="t">book</span> <span class="a">xml:id</span>=<span class="s">"book-install"</span>&#62;
+    ...
+    <span class="e">&#38;install-what;</span>
+    <span class="e">&#38;install-building;</span></code></pre>
+<p class="para">Die Datei eines Kapitels besteht aus dessen Element, und davor
+      steht nichts: keine XML-Deklaration und keine
+      Dokumenttypdeklaration, denn die Datei wird als Teil der Reihe
+      gelesen.
+      Ihre Wurzel ist ein <code class="tag">chapter</code> oder ein
+      <code class="tag">appendix</code>, dessen <code class="tag">xml:id</code> der
+      Name der Entität und der Datei ist.</p>
+<p class="para">Ein einziges Dokument für drei Bücher hat einen Preis, nämlich
+      eine gemeinsame Liste der Entitäten, und bringt dafür dreierlei:
+      Jeder Verweis aus einem Buch in ein anderes ist ein
+      <code class="tag">xref</code>, das der Parser prüft; die HTML-Seiten bilden eine
+      Website mit einer Suche; und kein Buch lässt sich mit einem Kapitel
+      setzen, das die anderen nicht kennen.</p>
+<p class="para"><span id="dev-books-set-indexterm-3" class="indexterm"></span>Die IDs der Kapitel eines Buchs beginnen gleich, damit man einer
+      ID ihr Buch ansieht: mit <code class="literal">install-</code> in
+      <cite class="citetitle">Installation</cite>, mit <code class="literal">user-</code>
+      im <cite class="citetitle">Benutzerhandbuch</cite>, mit
+      <code class="literal">dev-</code> in diesem Buch. Die ID eines Teils besteht
+      aus <code class="literal">part-</code> und dem, wovon er handelt, die eines
+      Stichwortverzeichnisses aus <code class="literal">index-</code> und seinem
+      Buch, und die eines Abschnitts beginnt mit der ID seines Kapitels:
+      <code class="literal">dev<span class="nb">-b</span>ooks<span class="nb">-s</span>et</code> ist dieser hier.</p>
+</section>
+<section id="dev-books-outfit" class="section">
+<h2 class="title"><span class="label">13.2. </span>Die Kopie der Ausstattung, die zu den Büchern gehört</h2>
+<p class="para"><span id="dev-books-outfit-indexterm-1" class="indexterm"></span><span id="dev-books-outfit-indexterm-2" class="indexterm"></span>Der Dokumenttyp, den das Dokument
+      nennt, liegt neben ihm in
+      <code class="filename made">book<span class="nb">/d</span>ocbook/</code>, und dort liegen auch
+      die Stylesheets der Ausstattung, die die beiden Stylesheets der
+      Bücher nennen. Die Ausstattung gehört zu dazy: DocBook 5.2.1 als
+      Dokumenttyp, eine SGML-Deklaration für XML, eine Katalogdatei, die
+      DSSSL-Stylesheets für den Druck und für HTML, die Hinweise, die der
+      Editor von dazy liest, ihre Lizenz und ein Stempel, der ihre
+      Version nennt,
+      <code class="filename made">book<span class="nb">/d</span>ocbook/<wbr>dazy<wbr>.outfit</code>. Sie
+      liegt im Repository von dazy, zusammen mit einem Skript, das eine
+      Kopie von ihr in ein Verzeichnis legt:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 <var class="replaceable">dazy</var>/docbook/outfit.py book/docbook</code></pre>
+<p class="para"><var class="replaceable">dazy</var> ist eine Arbeitskopie von dazy.
+      Die Kopie der Ausstattung liegt nicht in diesem Repository:
+      <code class="filename">.gitignore</code> hält
+      <code class="filename made">book<span class="nb">/d</span>ocbook/</code> aus jedem Commit
+      heraus. Ein zweites Exemplar derselben Dateien würde nur darauf
+      warten, vom ersten abzuweichen, und die Bücher sollen mit der
+      Ausstattung gesetzt werden, wie dazy sie hat. In einem eben
+      geklonten Quellbaum lassen sich die Bücher deshalb erst setzen,
+      wenn angegeben ist, wo die Ausstattung liegt, und das Skript, das
+      sie setzt, meldet das:</p>
+<pre class="screen">
+set: FAIL -- no outfit for DocBook: book/docbook is not laid, and there
+    is no dazy checkout at /somewhere/fire/../dazy/docbook -- lay the books'
+    copy (python3 &#60;dazy&#62;/docbook/outfit.py book/docbook), or set OUTFIT to
+    docbook/outfit.py of a dazy checkout (https://github.com/rschleitzer/dazy)</pre>
+<p class="para"><span id="dev-books-outfit-indexterm-3" class="indexterm"></span>Die Meldung nennt die drei Wege. Entweder wird die Kopie mit der
+      Zeile oben von Hand hingelegt. Oder <code class="envar">OUTFIT</code> nennt das
+      Skript <code class="filename made">docbook/<wbr>outfit.py</code> einer
+      Arbeitskopie von dazy; dann werden die Bücher mit dieser
+      Ausstattung gesetzt, gleich, ob im Quellbaum eine Kopie liegt oder
+      nicht. Oder die Arbeitskopie von dazy liegt als
+      <code class="filename made">..<span class="nb">/d</span>azy</code> neben der Arbeitskopie
+      dieses Repositorys und wird ohne weitere Angabe gefunden.
+      <code class="filename">book<span class="nb">/t</span>ools/<wbr>build.py</code> ohne Argument legt die
+      Kopie auf dieselbe Weise hin, aus <code class="envar">OUTFIT</code> oder aus der
+      Arbeitskopie daneben, und legt eine neuere Ausstattung an die
+      Stelle einer älteren Kopie, die niemand geändert hat.</p>
+<p class="para">Die Kopie in einem Quellbaum stammt von dem Tag, an dem sie
+      hingelegt wurde. Das Skript der Ausstattung überschreibt keine
+      Kopie, die jemand geändert hat; es meldet, welche Datei geändert
+      wurde, und endet mit einem Fehler. Darum wird in der Kopie nichts
+      von Hand geändert: Was diese Bücher anders haben wollen, als die
+      Ausstattung es setzt, steht in <code class="filename">book<span class="nb">/s</span>tyle/</code>
+      (<a class="xref" href="dev-books.html#dev-books-style">Abschnitt 13.3.1</a>).</p>
+</section>
+<section id="dev-books-setting" class="section">
+<h2 class="title"><span class="label">13.3. </span>Die Bücher setzen: ein einziger Befehl</h2>
+<p class="para"><span id="dev-books-setting-indexterm-1" class="indexterm"></span><span id="dev-books-setting-indexterm-2" class="indexterm"></span>Wer die gesetzten Bücher braucht, ruft ein einziges Skript auf,
+      damit niemand ein Buch auf andere Weise setzt:</p>
+<pre class="programlisting">
+<code class="language-sh">DAZZLE=<var class="replaceable">dazzle</var> book/tools/<span class="k">set</span>.sh pdf <var class="replaceable">out-dir</var>
+DAZZLE=<var class="replaceable">dazzle</var> book/tools/<span class="k">set</span>.sh html <var class="replaceable">out-dir</var></code></pre>
+<p class="para"><span id="dev-books-setting-indexterm-3" class="indexterm"></span><kbd class="userinput">pdf</kbd> schreibt
+      <code class="filename made">fire<span class="nb">-i</span>nstall.pdf</code>,
+      <code class="filename made">fire<span class="nb">-u</span>ser.pdf</code> und
+      <code class="filename made">fire<span class="nb">-d</span>eveloper.pdf</code>;
+      <kbd class="userinput">html</kbd> schreibt die Seiten aller drei Bücher
+      in das eine Verzeichnis. <code class="envar">DAZZLE</code> nennt die
+      Satzmaschine, das Programm dazzle, mit ihrem Pfad; ohne die
+      Variable nimmt das Skript das <b class="command">dazzle</b> im
+      Suchpfad. Der folgende Lauf fand eine Kopie der Ausstattung vor.
+      Weggelassen sind die Zeilen zu den drei Dateien, die für jede die
+      Zahl der Seiten nennen und die Schriften, in denen sie gesetzt ist;
+      <code class="filename made"><span class="nb">/s</span>omewhere</code> steht anstelle des
+      Verzeichnisses, und eine Zeile, die länger ist, als die Seite breit
+      ist, wird hier und weiter unten in der nächsten fortgesetzt:</p>
+<pre class="screen">
+$ <kbd class="userinput">DAZZLE=<var class="replaceable">dazzle</var> book/tools/set.sh pdf out</kbd>
+set: the outfit for DocBook is version 17
+...
+set: OK -&#62; /somewhere/out (fire-install.pdf fire-user.pdf
+    fire-developer.pdf)
+$ <kbd class="userinput">DAZZLE=<var class="replaceable">dazzle</var> SET_PDFS=. book/tools/set.sh html out</kbd>
+set: the outfit for DocBook is version 17
+set: OK -&#62; /somewhere/out (42 pages of 3 books, each with a switch to
+    the same page in: de)</pre>
+<p class="para">Der Sprachwechsel („switch“) führt zur anderen Sprache (<a class="xref" href="dev-books.html#dev-books-languages">Abschnitt 13.7</a>).</p>
+<p class="para">Das Skript scheitert, wenn die Satzmaschine einen Fehler
+      meldet, wenn eine versprochene Datei oder Seite danach nicht da ist
+      und wenn ein PDF hinter seiner Titelseite keine Seiten hat. Was die
+      Satzmaschine sonst meldet, wird gezeigt und lässt nichts scheitern.
+      Fertig ist ein Buch, wenn es gesetzt wird, ohne dass die
+      Satzmaschine eine Zeile ausgibt.</p>
+<section id="dev-books-style" class="section">
+<h3 class="title"><span class="label">13.3.1. </span>Die eigenen Stylesheets der Bücher</h3>
+<p class="para"><span id="dev-books-style-indexterm-1" class="indexterm"></span><span id="dev-books-style-indexterm-2" class="indexterm"></span><code class="filename">book<span class="nb">/s</span>tyle/<wbr>fire-<wbr>book.dsl</code> ist das
+        Stylesheet für den Druck, ein paar Definitionen, die auf denen
+        der Ausstattung aufbauen: Das Inhaltsverzeichnis nennt Kapitel
+        und deren Abschnitte und nichts darunter; eine Titelseite zeigt
+        auf ihrer Vorderseite den Titel, den Untertitel und die Angaben
+        zum Release und auf ihrer Rückseite den Titel und die
+        Zusammenfassung; eine Taste (<code class="tag">keycap</code>) wird aufrecht und
+        fett in der Schrift der Überschriften gesetzt; und eine Zeile
+        eines Listings, die für die Seite zu lang ist, wird ohne ein
+        Zeichen an der Bruchstelle umbrochen
+        (<code class="code">%verbatim-<wbr>wrap<span class="nb">-c</span>har%</code> ist <code class="literal">#f</code>).
+        Das Letzte ist deshalb so bestimmt, weil diese Bücher Antworten
+        eines Servers zeigen, lange Zeilen JSON ohne Leerzeichen, die
+        mehrmals umbrochen werden: Mit einem Zeichen lässt die
+        Satzmaschine bei jedem zweiten Umbruch ein einzelnes Zeichen in
+        einer eigenen Zeile stehen.
+        <code class="filename">book<span class="nb">/s</span>tyle/<wbr>fire-<wbr>book-<wbr>html.dsl</code> ist das
+        Entsprechende für die HTML-Seiten: Es legt die Seiten aller
+        Bücher in ein Verzeichnis und schreibt die Zeile, die zu den PDFs
+        führt. Beide nennen das Stylesheet der Ausstattung als Entität,
+        <code class="filename made">..<span class="nb">/d</span>ocbook/<wbr>dsssl/<wbr>dazy.dsl</code> und
+        <code class="filename made">..<span class="nb">/d</span>ocbook/<wbr>dsssl/<wbr>html.dsl</code>, und
+        bestimmen nur das neu, was diese Bücher anders haben
+        wollen.</p>
+</section>
+<section id="dev-books-set-book" class="section">
+<h3 class="title"><span class="label">13.3.2. </span>Ein Buch der Reihe für sich</h3>
+<p class="para"><span id="dev-books-set-book-indexterm-1" class="indexterm"></span>Das Stylesheet für den Druck weiß nichts von drei Dateien.
+        Wird die Reihe so gesetzt, wie sie ist, ergibt sie ein einziges
+        PDF, Buch hinter Buch. Für eine Datei je Buch sind drei Läufe nötig, und
+        für jeden wird ein Parameter der Ausstattung definiert; genau das
+        tut das Skript:</p>
+<pre class="programlisting">
+<code class="language-sh">dazzle -t pdf -o fire-user.pdf -V <span class="s">'(define %set-book% "book-user")'</span> \
+  -d style/fire-book.dsl docbook/xml.dcl fire-book.xml</code></pre>
+<p class="para">Die Namen der Dateien entstehen aus den IDs: Das Skript liest
+        die Bücher aus dem Dokument, nimmt von jeder ID das
+        <code class="literal">book-</code> weg und stellt
+        <code class="literal">fire-</code> davor. Ein viertes Buch ergäbe eine
+        vierte Datei, ohne dass das Skript geändert würde.</p>
+<p class="para"><span id="dev-books-set-book-indexterm-2" class="indexterm"></span>Jedes Buch der Reihe hat sein Kapitel 1; ein Verweis, der in
+        ein anderes Buch führt, sagt deshalb mehr als eine Nummer: den
+        Titel und das Buch, wie in <a class="xref" href="install-building.html">Kapitel 2, „Erzeugen und Bauen“ im Buch <cite>Installation</cite></a>. Im
+        eigenen Buch nennt derselbe Verweis nur die Nummer, wie in <a class="xref" href="dev-change.html">Kapitel 12</a>. In einem Kapitel wird dafür nichts
+        geschrieben: Ein <code class="tag">xref</code> ist ein <code class="tag">xref</code>, und den
+        Rest sagt die Ausstattung. Auf den HTML-Seiten ist ein solcher
+        Verweis ein Link wie jeder andere.</p>
+</section>
+<section id="dev-books-html" class="section">
+<h3 class="title"><span class="label">13.3.3. </span>Die Seiten liegen in einem Verzeichnis</h3>
+<p class="para"><span id="dev-books-html-indexterm-1" class="indexterm"></span><span id="dev-books-html-indexterm-2" class="indexterm"></span><span id="dev-books-html-indexterm-3" class="indexterm"></span>Eine Seite heißt nach der ID ihres Elements:
+        <code class="filename made">index.html</code> ist die der Reihe und
+        nennt die drei Bücher mit ihrem Inhalt,
+        <code class="filename made">book<span class="nb">-u</span>ser.html</code> ist die erste
+        Seite eines Buchs,
+        <code class="filename made">user<span class="nb">-s</span>earch.html</code> ein Kapitel,
+        <code class="filename made">index-<wbr>user.html</code> das
+        Stichwortverzeichnis eines Buchs. Ein Teil hat eine Seite, ein
+        Abschnitt ist eine Stelle auf der Seite seines Kapitels. Neben
+        den Seiten liegen die Stilvorlage und die beiden Dateien der
+        Suche, die die Stylesheets schreiben; die Suche jeder Seite
+        umfasst alle drei Bücher.</p>
+<p class="para">Wird dem Skript angegeben, wo die PDFs liegen, dann führen die
+        erste Seite der Reihe und die erste jedes Buchs zu ihnen. Die Angabe
+        steht in <code class="envar">SET_PDFS</code>: <code class="literal">.</code>, wenn sie
+        neben den Seiten liegen, sonst ein Pfad oder eine Adresse; immer
+        ein Verzeichnis, nie eine Datei. Die Namen der Dateien stehen fest: was
+        <code class="envar">SET_PDF_<wbr>PREFIX</code> angibt, von Haus aus
+        <code class="literal">fire-</code>, dann die ID des Buchs ohne ihr
+        <code class="literal">book-</code>, dann, was
+        <code class="envar">SET_PDF_<wbr>SUFFIX</code> angibt, von Haus aus nichts, dann
+        <code class="literal">.pdf</code>. Beide Variablen gelten für die Dateien, die
+        <kbd class="userinput">pdf</kbd> schreibt, ebenso wie für die, zu denen
+        die Seiten führen; der Zusatz unterscheidet die Bücher zweier
+        Sprachen, wenn sie nebeneinander hängen
+        (<code class="filename made">fire<span class="nb">-u</span>ser<wbr>.de.pdf</code>). Wer die
+        Seiten für eine Website setzt, übergibt der Satzmaschine das, was
+        die Website darüber hinaus braucht, als Definitionen hinter
+        <code class="option"><span class="nb">-V</span></code>, die das Skript weiterreicht: eine eigene
+        Stilvorlage der Website, ein Skript.</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="c"># a page leads to ../fire-user.pdf</span>
+SET_PDFS=.. book/tools/<span class="k">set</span>.sh html site
+<span class="c"># every page names a style sheet of the site's own behind the outfit's</span>
+book/tools/<span class="k">set</span>.sh html site \
+  -V <span class="s">'(define %html-css-more% (list "../look.css"))'</span></code></pre>
+</section>
+<section id="dev-books-fonts" class="section">
+<h3 class="title"><span class="label">13.3.4. </span>Die Schriften eines PDF</h3>
+<p class="para"><span id="dev-books-fonts-indexterm-1" class="indexterm"></span>Ein PDF enthält die Schriften des Rechners, auf dem es gesetzt
+        wurde, und das Skript nennt sie für jede Datei. Auch die Seiten
+        eines Buchs hängen von diesem Rechner ab: Mit anderen Schriften
+        bricht eine Zeile an anderer Stelle um, und ein Buch kann eine Seite
+        mehr oder weniger haben. <code class="envar">SET_FONTS</code> ist für alle da,
+        die die Dateien ausliefern und sicher sein wollen, in welchen
+        Schriften sie gesetzt sind:
+        ein Muster, auf das eine der Schriften jedes PDF passen muss;
+        sonst scheitert das Skript und nennt die Schriften, die es
+        gefunden hat.</p>
+</section>
+</section>
+<section id="dev-books-checks" class="section">
+<h2 class="title"><span class="label">13.4. </span>Die Prüfungen</h2>
+<p class="para"><span id="dev-books-checks-indexterm-1" class="indexterm"></span><span id="dev-books-checks-indexterm-2" class="indexterm"></span>Ein Befehl prüft die Bücher ohne eine Satzmaschine:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 book/tools/build.py --check</code></pre>
+<p class="para">Er schreibt nichts, meldet für jede von fünf Prüfungen, was sie
+      geprüft hat, oder Zeile für Zeile, was fehlschlägt, und endet mit
+      Status 1, wenn eine fehlgeschlagen ist. Die Prüfungen
+      <code class="literal">set</code>, <code class="literal">valid</code> und
+      <code class="literal">index</code> werden für die Reihe in jeder Sprache
+      ausgeführt und melden für jede eine Zeile; die beiden anderen melden
+      eine für alle zusammen.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">set</code></dt>
+<dd class="listitem"><p class="para">Die Reihe, geprüft an ihren Kapiteln: Jede Entität nennt
+            die Datei ihres eigenen Namens unter
+            <code class="filename">book<span class="nb">/c</span>hapters/</code>, in der deutschen Reihe
+            unter <code class="filename">book<span class="nb">/c</span>hapters<span class="nb">/d</span>e/</code>; die Datei ist
+            da, und die Entität steht in der Reihe genau einmal; jede
+            Datei dort ist eine Entität; zu einem Verzeichnis mit
+            Kapiteln in einer anderen Sprache gibt es auch die Reihe; ein
+            Kapitel hat weder eine XML-Deklaration noch eine
+            Dokumenttypdeklaration; ein Buch hat eine ID, die mit
+            <code class="literal">book-</code> beginnt, und ein einziges
+            Stichwortverzeichnis; eine ID ist in der ganzen Reihe nur
+            einmal vergeben, und was ein Verweis nennt, ist eine ID der
+            Reihe; kein Kapitel hat ein Bild.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">valid</code></dt>
+<dd class="listitem"><p class="para"><kbd class="userinput">xmllint <span class="nb">--n</span>oout <span class="nb">--v</span>alid fire<span class="nb">-b</span>ook.xml</kbd>
+            in <code class="filename">book/</code>: Die Reihe ist gültig nach dem
+            Dokumenttyp der Ausstattung, und die deutsche,
+            <code class="filename">book<span class="nb">/f</span>ire-<wbr>book<wbr>.de.xml</code>, ist es ebenso. Die
+            Prüfung braucht die Kopie der Ausstattung und wird namentlich
+            übersprungen, wenn diese oder <b class="command">xmllint</b>
+            fehlt. Der Parser der Satzmaschine meldet dasselbe, wenn die
+            Bücher gesetzt werden.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">names</code></dt>
+<dd class="listitem"><p class="para"><code class="filename">book<span class="nb">/t</span>ools/<wbr>names.py</code>: Was ein Kapitel
+            in einer der beiden Sprachen als Namen des Repositorys
+            auszeichnet, ist auch einer (<a class="xref" href="dev-books.html#dev-books-names">Abschnitt 13.4.1</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">languages</code></dt>
+<dd class="listitem"><p class="para"><code class="filename">book<span class="nb">/t</span>ools/<wbr>languages.py</code>: Eine Reihe
+            in einer anderen Sprache entspricht Kapitel für Kapitel der
+            englischen (<a class="xref" href="dev-books.html#dev-books-languages">Abschnitt 13.7</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">index</code></dt>
+<dd class="listitem"><p class="para">Das Stichwortverzeichnis jedes Buchs, gemessen (<a class="xref" href="dev-books.html#dev-books-index">Abschnitt 13.4.2</a>). Die Prüfung braucht eine
+            Arbeitskopie von dazy und wird ohne sie namentlich
+            übersprungen.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Eine übersprungene Prüfung lässt nichts fehlschlagen und beweist
+      nichts: Ein Lauf, der zeigen soll, dass die Bücher in Ordnung sind,
+      gibt bei den beiden vorhandenen Sprachen acht Zeilen aus, und in
+      keiner davon steht hinter dem Namen der Prüfung
+      <code class="literal">SKIP</code>.</p>
+<section id="dev-books-names" class="section">
+<h3 class="title"><span class="label">13.4.1. </span>Was ein Kapitel als Namen auszeichnet</h3>
+<p class="para"><span id="dev-books-names-indexterm-1" class="indexterm"></span>Ein Buch über Code wird falsch, ohne dass es auffällt: Eine
+        Funktion bekommt einen anderen Namen, eine Datei zieht um, und
+        das Kapitel nennt weiter, was es nicht mehr gibt. Die Kapitel
+        zeichnen deshalb jeden Namen des Repositorys als das aus, was er
+        ist, und <code class="filename">book<span class="nb">/t</span>ools/<wbr>names.py</code> prüft jeden an
+        dem Quellbaum, in dem das Skript liegt, in allen drei Büchern und
+        in beiden Sprachen: Ein Name des Codes ist in jeder Sprache
+        derselbe.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Markup</th>
+<th class="entry" scope="col">Was geprüft wird</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="tag">filename</code></td>
+<td class="entry">eine Datei des Repositorys, genannt mit ihrem Pfad
+                von der Wurzel aus; ein Verzeichnis hat am Ende einen
+                Schrägstrich; ein Muster passt auf eine Datei. Mit
+                <code class="tag">role</code>
+                <code class="literal">made</code> oder mit einem
+                <code class="tag">replaceable</code> darin wird der Name nicht
+                gesucht</td>
+</tr>
+<tr class="row"><td class="entry"><code class="tag">function</code>, <code class="tag">methodname</code>,
+                <code class="tag">property</code>, <code class="tag">classname</code>,
+                <code class="tag">constant</code></td>
+<td class="entry">jedes Stück zwischen den Punkten kommt in den
+                Quellen als Wort vor; runde Klammern hinter dem Namen
+                gehören nicht zu ihm</td>
+</tr>
+<tr class="row"><td class="entry"><code class="tag">envar</code></td>
+<td class="entry">die Variable kommt in den Quellen als Wort vor;
+                eine Variable, die ein anderes Programm liest, sagt mit
+                <code class="tag">role</code>, zu wem sie gehört, und
+                wird nicht gesucht</td>
+</tr>
+<tr class="row"><td class="entry"><code class="tag">programlisting</code></td>
+<td class="entry">es nennt seine Sprache
+                (<code class="tag">language</code>), und zwar eine,
+                die die Stylesheets der Ausstattung färben (gefragt wird
+                die Kopie der Ausstattung, wenn eine da ist)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="tag">chapter</code>, <code class="tag">appendix</code>,
+                <code class="tag">section</code></td>
+<td class="entry">ein Kapitel hat die ID, nach der seine Datei benannt
+                ist, und jeder Abschnitt eine ID, die mit der des Kapitels
+                beginnt</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Quellen sind die Dateien unter
+        <code class="filename">codegen/</code>, <code class="filename">packages/</code>,
+        <code class="filename">tools/</code> und <code class="filename">upstream/</code>,
+        der Dokumenttyp des Modells,
+        <code class="filename">model/<wbr>fire.dtd</code>, und von den Büchern
+        <code class="filename">book<span class="nb">/t</span>ools/</code>,
+        <code class="filename">book<span class="nb">/s</span>tyle/</code> und die beiden Skripte der
+        Beispiele. Es zählen nur Textdateien der Arten, die das Skript nach
+        der Endung des Dateinamens aufführt: Programme, Skripte,
+        Stylesheets, Dokumenttypen, SQL, reiner Text, XML; eine Testvorlage
+        in JSON und ein Bild gehören nicht dazu. Welche Dateien das sind,
+        sagt <b class="command">git</b>, wenn der Quellbaum eine
+        Arbeitskopie ist: die Dateien, die es kennt, und die, die es nicht
+        ignorieren soll. Was <code class="filename">tools/<wbr>generate.sh</code> in den
+        Quellbaum geschrieben hat, ist deshalb keine Quelle und keine
+        Datei des Repositorys, obwohl es dort liegt. In einem Quellbaum
+        ohne <b class="command">git</b> übergeht das Skript die Stellen, an
+        denen etwas erzeugt wird; es führt sie ebenso auf wie
+        <code class="filename">.gitignore</code>. Was fehlschlägt, wird in
+        je einer Zeile gemeldet, mit der Datei und der Zeile des
+        Kapitels:</p>
+<pre class="screen">
+book/chapters/dev-search.xml:11: &#60;filename&#62;server/fire.scaly&#60;/filename&#62;: no
+    such file in the repository (a file that is generated or built, or one
+    outside the repository, says role="made")
+book/chapters/dev-search.xml:11:
+    &#60;function&#62;Search.no_such_function_here&#60;/function&#62;:
+    no_such_function_here is no word of the sources
+book/chapters/dev-search.xml:12: &#60;programlisting&#62; says no language (a
+    command line is language="sh"; what a program printed is a &#60;screen&#62;)
+names: FAIL -- 3 in 58 files</pre>
+<p class="para">Das Skript kennt Wörter, keine Bedeutungen: Ein Name, der
+        irgendwo in den Quellen vorkommt, geht durch, auch wenn das
+        Kapitel etwas Falsches über ihn sagt. Es findet den Namen, den es
+        nicht mehr gibt, nicht den Satz, der nicht mehr stimmt.</p>
+</section>
+<section id="dev-books-index" class="section">
+<h3 class="title"><span class="label">13.4.2. </span>Ein Stichwortverzeichnis für jedes Buch</h3>
+<p class="para"><span id="dev-books-index-indexterm-1" class="indexterm"></span>Jedes Buch endet mit einem <code class="tag">index</code> ohne Einträge, und
+        die Stylesheets füllen es aus den Stichwörtern des Buchs, in dem
+        es steht. Es sind drei getrennte Stichwortverzeichnisse: Ein
+        Stichwort in <cite class="citetitle">Installation</cite> ergibt keine
+        Zeile im Stichwortverzeichnis dieses Buchs. Ein Stichwort wird
+        dort geschrieben, wo die Sache zur Sprache kommt, mit
+        <code class="tag">significance</code>
+        <code class="literal">preferred</code> an der Stelle, die zuerst zu lesen
+        ist, und ein Name wird im Stichwort so ausgezeichnet, wie der Text
+        ihn auszeichnet.</p>
+<p class="para">Wie ein Stichwortverzeichnis beschaffen ist, misst ein Skript
+        von dazy, <code class="filename made">tools/<wbr>index.py</code> in
+        dessen Arbeitskopie. Es liest das Dokument der Reihe und meldet
+        für jedes Buch einzeln, worüber ein Leser stolpern würde, darunter:
+        eine Zeile mit mehr als sechs Stellen, einen Haupteintrag mit mehr
+        als sieben Untereinträgen, einen Untereintrag, der allein unter
+        seinem Haupteintrag steht, einen Haupteintrag, der neben seinen
+        Untereinträgen eigene Stellen hat, Zeilen, die sich nur in einem
+        Großbuchstaben oder einer Endung unterscheiden, einen Verweis auf
+        einen Eintrag, den es nicht gibt, und denselben Text einmal mit
+        und einmal ohne Markup.</p>
+<pre class="programlisting">
+<code class="language-sh">python3 <var class="replaceable">dazy</var>/tools/index.py --wrong book/fire-book.xml</code></pre>
+<p class="para"><code class="filename">book<span class="nb">/t</span>ools/<wbr>build.py</code> führt diese Zeile als
+        letzte Prüfung aus, für die Reihe in jeder Sprache, und wertet alles,
+        was sie meldet, mit einer Ausnahme als Fehlschlag. Zwei Zeilen, die
+        sich nur in einem Sonderzeichen, einem Großbuchstaben oder einer
+        Endung unterscheiden, sind wirklich zwei, wenn eine davon ein Name
+        ist, den ihr Stichwort als Ganzes auszeichnet: das Programm dazzle
+        und die Variable <code class="envar">DAZZLE</code>, das Modell und das
+        Verzeichnis <code class="filename">model/</code>. Zwei Begriffe, die sich so
+        unterscheiden, etwa ein Singular neben seinem Plural, sind ein
+        einziger Eintrag, der zweimal geschrieben wurde, und gelten als
+        Fehlschlag, ebenso ein Stichwortverzeichnis ohne eine einzige
+        Zeile. Die Arbeitskopie von dazy ist die, zu der das in
+        <code class="envar">OUTFIT</code> genannte Skript gehört, oder die neben der
+        Arbeitskopie dieses Repositorys. Wer ein einzelnes Kapitel
+        schreibt, lässt nur die Datei dieses Kapitels messen, und das geht
+        schnell; eine Zeile, die allein
+        unter ihrem Haupteintrag steht oder die ein anderes Kapitel mit
+        anderem Markup schreibt, zeigt sich erst im Ganzen.</p>
+</section>
+</section>
+<section id="dev-books-examples" class="section">
+<h2 class="title"><span class="label">13.5. </span>Die Beispiele werden noch einmal ausgeführt</h2>
+<p class="para"><span id="dev-books-examples-indexterm-1" class="indexterm"></span><span id="dev-books-examples-indexterm-2" class="indexterm"></span><span id="dev-books-examples-indexterm-3" class="indexterm"></span>Eine Anfrage, die ein Buch zeigt, wurde an einen Server
+      gesendet, und die Antwort darunter kam von ihm. Die wichtigsten
+      Anfragen sind aufbewahrt: Ein Beispiel ist ein Skript für <b class="command">sh</b> im
+      Verzeichnis seines Kapitels unter
+      <code class="filename">book<span class="nb">/e</span>xamples/</code>, und was es ausgegeben hat, liegt
+      daneben in einer Datei desselben Namens, die auf
+      <code class="literal">.out</code> endet
+      (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>install-<wbr>starting/<wbr>first-<wbr>start.sh</code>,
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>install-<wbr>starting/<wbr>first-<wbr>start.out</code>).
+      Das Kapitel zeigt die Befehle des Skripts und diese Ausgabe oder
+      Teile davon.</p>
+<p class="para"><code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> führt die Beispiele
+      noch einmal aus, alle oder die angegebenen, jedes in einem frischen
+      und leeren Verzeichnis. Ein Beispiel beginnt damit, dass es
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>lib.sh</code> einliest; daraus bekommt es
+      <code class="function">fire_start</code>, <code class="function">fire_stop</code> und
+      <code class="function">fire_curl</code>: <code class="function">fire_start</code>
+      startet den Server mit SQLite und einer Datenbankdatei in diesem
+      Verzeichnis und wartet, bis er antwortet;
+      <code class="function">fire_stop</code> beendet ihn mit SIGTERM und wartet,
+      bis er weg ist. Der Server ist der eines Quellbaums, in dem
+      <code class="filename">tools/<wbr>generate.sh</code> und der Build gelaufen sind;
+      <code class="envar">FIRE_ROOT</code> nennt einen anderen Quellbaum als den, in
+      dem das Skript liegt, und <code class="envar">FIRE_PORT</code> den Port, an dem
+      sonst niemand lauschen darf. Ein Lauf für ein einzelnes
+      Beispiel:</p>
+<pre class="programlisting">
+<code class="language-sh">FIRE_ROOT=<var class="replaceable">tree</var> FIRE_PORT=<span class="n">5960</span> \
+  book/examples/run.sh install-starting/first-start</code></pre>
+<pre class="screen">
+install-starting/first-start: ok
+examples: 1 ok</pre>
+<p class="para">Was ein Beispiel ausgegeben hat, wird mit seinem
+      <code class="literal">.out</code> verglichen, nachdem in beiden ersetzt wurde,
+      was von Lauf zu Lauf verschieden ist: Eine ID, die der Server
+      vergeben hat, wird zu <code class="literal">&#60;id&#62;</code>, ein Zeitpunkt,
+      den der Server eingetragen hat, und ein Datum von HTTP werden zu
+      <code class="literal">&#60;time&#62;</code>, und der Port hinter
+      <code class="literal">localhost:</code> wird zu
+      <code class="literal">&#60;port&#62;</code>. Darum zeigt ein Listing in einem
+      Kapitel diese Wörter, wo ein eigener Lauf des Lesers einen Wert
+      zeigt. Ein Beispiel schlägt fehl, wenn die beiden voneinander
+      abweichen, wenn es kein <code class="literal">.out</code> hat, wenn es mit
+      einem anderen Status als 0 endet und wenn es seinen Server laufen
+      lässt. Die Option <code class="option"><span class="nb">--w</span>rite</code> schreibt das
+      <code class="literal">.out</code> der angegebenen Beispiele neu; das ist dafür
+      da, das Ergebnis mit <b class="command">gi<span class="nb">t d</span>iff</b> anzusehen, nicht
+      dafür, einen Fehlschlag verschwinden zu lassen.</p>
+<p class="para">Das Skript braucht einen gebauten Server und
+      <b class="command">curl</b>. Es gehört nicht zu
+      <kbd class="userinput">build.py <span class="nb">--c</span>heck</kbd>, das keines von beiden
+      braucht: Die Beispiele werden ausgeführt, wenn sich ein Kapitel
+      ändert, das eines zeigt, und wenn sich ändert, was der Server
+      antwortet.</p>
+</section>
+<section id="dev-books-adding" class="section">
+<h2 class="title"><span class="label">13.6. </span>Ein Kapitel hinzufügen</h2>
+<p class="para"><span id="dev-books-adding-indexterm-1" class="indexterm"></span>So kommt ein Kapitel hinzu:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Die Datei <code class="filename made">book<span class="nb">/c</span>hapters/<wbr><var class="replaceable">ID</var>.xml</code>,
+          deren Wurzel ein <code class="tag">chapter</code> mit dieser ID ist, ohne
+          XML-Deklaration und ohne Dokumenttypdeklaration.</p>
+</li>
+<li class="listitem"><p class="para">Eine Entität dieses Namens in der internen Teilmenge von
+          <code class="filename">book<span class="nb">/f</span>ire-<wbr>book.xml</code> und der Verweis auf sie
+          in dem Buch und dem Teil, in dem das Kapitel steht.</p>
+</li>
+<li class="listitem"><p class="para">Dasselbe in der deutschen Reihe: das Kapitel unter demselben
+          Namen in <code class="filename">book<span class="nb">/c</span>hapters<span class="nb">/d</span>e/</code>, mit denselben
+          IDs, und seine Entität und der Verweis darauf in
+          <code class="filename">book<span class="nb">/f</span>ire-<wbr>book<wbr>.de.xml</code>.</p>
+</li>
+<li class="listitem"><p class="para">Seine Beispiele, wenn es Befehle zeigt, in
+          <code class="filename made">book<span class="nb">/e</span>xamples/<var class="replaceable">ID</var>/</code>,
+          jedes mit <code class="option"><span class="nb">--w</span>rite</code> geschrieben und durchgelesen,
+          bevor es aufbewahrt wird.</p>
+</li>
+<li class="listitem"><p class="para"><kbd class="userinput">python3 book<span class="nb">/t</span>ools/<wbr>build.py <span class="nb">--c</span>heck</kbd>,
+          und die Bücher beider Sprachen als PDF und als HTML gesetzt,
+          ohne dass die Satzmaschine eine Zeile ausgibt.</p>
+</li>
+<li class="listitem"><p class="para">Bringt das Kapitel ein Thema mit, das der Abschnitt über die
+          Bücher in <code class="filename">README.md</code> nicht nennt, dann auch
+          dort ein paar Worte dazu.</p>
+</li>
+</ol>
+</div>
+<p class="para">Das Skript, das die Bücher setzt, liest die Bücher und ihre IDs
+      aus dem Dokument der Sprache, und die Prüfungen lesen die
+      Entitäten; weder das Skript noch die Prüfungen haben eine Liste der
+      Kapitel, die zu pflegen wäre.</p>
+</section>
+<section id="dev-books-languages" class="section">
+<h2 class="title"><span class="label">13.7. </span>Eine zweite Sprache</h2>
+<p class="para"><span id="dev-books-languages-indexterm-1" class="indexterm"></span><span id="dev-books-languages-indexterm-2" class="indexterm"></span>Die Bücher gibt es auf Englisch und auf Deutsch. Eine Änderung
+      wird in der englischen Reihe vorgenommen, und die deutsche folgt ihr
+      Kapitel für Kapitel (<a class="xref" href="dev-books.html#dev-books-languages-step">Abschnitt 13.8.10</a>).
+      Die Reihe in einer anderen Sprache ist ein zweites Dokument auf der
+      obersten Ebene von <code class="filename">book/</code>, für das Deutsche
+      <code class="filename">book<span class="nb">/f</span>ire-<wbr>book<wbr>.de.xml</code>, dessen Wurzel die
+      Sprache nennt (<code class="tag">xml:lang</code>) und dessen
+      Entitäten die der englischen Reihe sind; jede nennt die Datei
+      gleichen Namens ein Verzeichnis tiefer, in
+      <code class="filename">book<span class="nb">/c</span>hapters<span class="nb">/d</span>e/</code>. Das dritte Argument des
+      Skripts, das die Bücher setzt, ist die Sprache:</p>
+<pre class="programlisting">
+<code class="language-sh">DAZZLE=<var class="replaceable">dazzle</var> book/tools/<span class="k">set</span>.sh html <var class="replaceable">out-dir</var> de</code></pre>
+<p class="para">Es schreibt die Seiten nach
+      <code class="filename made"><var class="replaceable">Verzeichnis</var><span class="nb">/d</span>e/</code>,
+      unter den Namen, die die englischen Seiten haben, und die PDFs
+      ebenso. Wird eine Sprache verlangt, in der es keine Reihe gibt,
+      meldet das Skript das und scheitert.</p>
+<p class="para"><span id="dev-books-languages-indexterm-3" class="indexterm"></span>Am Kopf jeder Seite steht ein Sprachwechsel zur selben Seite in
+      der anderen Sprache, ein Link, der diese Sprache bei ihrem eigenen
+      Namen nennt: <code class="filename made">user<span class="nb">-s</span>earch.html</code> führt
+      zu <code class="filename made">de<span class="nb">/u</span>ser-<wbr>search.html</code> und diese
+      Seite zu <code class="filename made">..<span class="nb">/u</span>ser<span class="nb">-s</span>earch.html</code>. Der
+      Sprachwechsel gehört zur Ausstattung, ab deren Version 16. Das Skript
+      übergibt ihr die anderen Sprachen, in denen
+      <code class="filename">book/</code> eine Reihe hat, und zu jeder deren Seiten;
+      nach ihnen fragt es die Satzmaschine jeweils in einem eigenen Lauf.
+      Eine Seite, die es in der anderen Reihe nicht gibt, bekommt keinen
+      Sprachwechsel. Sonst hat jede Seite ihren Sprachwechsel, gleich, ob
+      die andere Sprache in dasselbe Verzeichnis gesetzt wird oder
+      nicht. Wer nur eine Sprache ausliefert, gibt
+      deshalb <kbd class="userinput">SET_ALTERNATES=no</kbd> an; dann haben die
+      Seiten keinen.</p>
+<p class="para"><code class="filename">book<span class="nb">/t</span>ools/<wbr>languages.py</code> prüft eine solche
+      Reihe an der englischen: dieselben Entitäten in derselben
+      Reihenfolge, dieselben Bücher, Teile und Stichwortverzeichnisse mit
+      ihren IDs und in jedem Kapitel dieselben Elemente mit einer ID in
+      derselben Reihenfolge, ebenso viele Listings, die dieselben Sprachen
+      nennen, und ebenso viele Bildschirmausgaben; jedes Listing und jede
+      Bildschirmausgabe stimmt Wort für Wort mit dem Englischen überein,
+      bis auf das, was in einem <code class="tag">replaceable</code> steht. So heißt eine
+      Seite der einen Sprache wie die Seite der anderen, und jeder Verweis
+      der einen ist auch einer der anderen. Zu einer Kopie der Bücher,
+      in der ein Abschnitt eines deutschen Kapitels eine eigene ID bekommen
+      hatte und ein deutsches Kapitel weggenommen war, meldet das
+      Skript:</p>
+<pre class="screen">
+chapters/de/user-search.xml: the elements with an ID are not those of
+    chapters/user-search.xml: at 2: &#60;section xml:id="user-search-asking"&#62;
+    in English, &#60;section xml:id="user-search-eins"&#62; here
+chapters/de/dev-model.xml: is not there, and chapters/dev-model.xml is
+languages: FAIL -- 2</pre>
+<p class="para">Ein Listing und eine Bildschirmausgabe werden nicht übersetzt,
+      denn die Beispiele geben aus, was der Server antwortet, und das ist
+      in jeder Sprache dasselbe. Die Wörter, die die Stylesheets selbst
+      schreiben (<span class="quote">„Kapitel“</span>,
+      <span class="quote">„Stichwortverzeichnis“</span>), gehören zur Ausstattung, die
+      sie auf Englisch und auf Deutsch hat; die Wörter der Zeilen, die zu
+      den PDFs führen, stehen in der Tabelle
+      <code class="code">%book<span class="nb">-w</span>ords%</code> von
+      <code class="filename">book<span class="nb">/s</span>tyle/<wbr>fire-<wbr>book-<wbr>html.dsl</code>. Für eine
+      dritte Sprache käme ein drittes Dokument mit seinen Kapiteln hinzu,
+      und die Wörter dieser Sprache müssten an beiden Stellen
+      stehen.</p>
+</section>
+<section id="dev-books-must" class="section">
+<h2 class="title"><span class="label">13.8. </span>Was gelten muss</h2>
+<section id="dev-books-ids" class="section">
+<h3 class="title"><span class="label">13.8.1. </span>Eine ID gibt es in der Reihe einmal, und eine veröffentlichte bleibt</h3>
+<p class="para"><span id="dev-books-ids-indexterm-1" class="indexterm"></span>Die HTML-Seiten heißen nach den IDs ihrer Elemente, und die
+        Seiten aller drei Bücher liegen in einem Verzeichnis. Deshalb ist
+        eine ID in der ganzen Reihe eindeutig, und sie ist eine Adresse:
+        Ein Kapitel oder ein Abschnitt, der veröffentlicht ist, behält
+        seine ID, solange es seinen Text gibt, auch wenn er in ein anderes
+        Kapitel oder ein anderes Buch umzieht. Ein Kapitel, das eine andere
+        ID bekommt, wird zu einer anderen Seite, und jeder Link von außen
+        auf die alte führt ins Leere.</p>
+<p class="para">Dass eine ID nur einmal vergeben ist, sichern der Parser und
+        die Prüfung <code class="literal">set</code> von
+        <code class="filename">book<span class="nb">/t</span>ools/<wbr>build.py</code>, die beide Stellen nennt.
+        Dass eine veröffentlichte ID bleibt, sichert kein Test dieses
+        Repositorys: Wer die Seiten veröffentlicht, vergleicht ihre Namen
+        mit denen, die vorher da waren.</p>
+</section>
+<section id="dev-books-entities" class="section">
+<h3 class="title"><span class="label">13.8.2. </span>Ein Kapitel ist eine Datei, eine Entität und eine ID desselben Namens</h3>
+<p class="para">Die Datei <code class="filename made">chapters/<wbr>dev-<wbr>search.xml</code>
+        ist die Entität <code class="literal">dev<span class="nb">-s</span>earch</code> und enthält das
+        Kapitel mit der ID <code class="literal">dev<span class="nb">-s</span>earch</code>; jeder Abschnitt
+        darin hat eine ID, die mit <code class="literal">dev<span class="nb">-s</span>earch-</code> beginnt.
+        Wer den Text einer Seite sucht, findet ihn über den Namen der
+        Seite; ein Element ohne ID hieße auf den Seiten nach seiner Stelle,
+        und die verschiebt sich, wenn davor ein Abschnitt hinzukommt. Eine
+        Datei unter <code class="filename">book<span class="nb">/c</span>hapters/</code>, die von keiner
+        Entität genannt wird, wird nie gesetzt und veraltet, ohne dass etwas
+        darauf hinweist. Das alles sichern die Prüfungen <code class="literal">set</code>
+        und <code class="literal">names</code>.</p>
+</section>
+<section id="dev-books-listings" class="section">
+<h3 class="title"><span class="label">13.8.3. </span>Ein Listing nennt seine Sprache, eine Bildschirmausgabe keine</h3>
+<p class="para"><span id="dev-books-listings-indexterm-1" class="indexterm"></span>Ein <code class="tag">programlisting</code> ist etwas, das ein Leser tippen
+        kann oder das in einer Datei steht, und es sagt in
+        <code class="tag">language</code>, was es ist; eine
+        Kommandozeile ist <code class="literal">sh</code>. Was ein Programm
+        ausgegeben hat, ist ein <code class="tag">screen</code> und nennt keine Sprache.
+        Die HTML-Seiten färben ein Listing nach seiner Sprache, und eines
+        ohne Sprache oder mit einer, die die Stylesheets nicht kennen,
+        bleibt dort ohne Farben. Die Prüfung <code class="literal">names</code> lehnt
+        beides ab.</p>
+</section>
+<section id="dev-books-made" class="section">
+<h3 class="title"><span class="label">13.8.4. </span>Was erzeugt oder gebaut wird, ist als erzeugt gekennzeichnet</h3>
+<p class="para"><span id="dev-books-made-indexterm-1" class="indexterm"></span>Das Programm, das Modell als Datensätze, das Schema, das
+        Web-Verzeichnis, der erzeugte Teil des Clients und die Kopie der
+        Ausstattung werden in den Quellbaum geschrieben und liegen nicht im
+        Repository. Ein Kapitel nennt eine solche Datei als
+        <code class="literal">&#60;filename role="made"&#62;</code> und einen Namen,
+        den nur erzeugter Code hat, als <code class="tag">literal</code>. Ein Leser, der
+        eines von beiden in einem frischen Klon sucht, findet nichts, und
+        das Markup hält die beiden Arten auseinander. Das sichert die
+        Prüfung <code class="literal">names</code>: Sie fragt
+        <b class="command">git</b>, welche Dateien zum Repository gehören, und
+        lehnt einen Pfad ab, den es nur gibt, weil etwas erzeugt
+        wurde.</p>
+</section>
+<section id="dev-books-shown-run" class="section">
+<h3 class="title"><span class="label">13.8.5. </span>Was ein Buch von einem Befehl zeigt, wurde ausgeführt</h3>
+<p class="para"><span id="dev-books-shown-run-indexterm-1" class="indexterm"></span>Ein Befehl in einem Listing wurde so ausgeführt, wie er dasteht,
+        und eine Bildschirmausgabe ist, was er ausgegeben hat; ist sie
+        lang, wurde sie gekürzt, und dort steht eine Zeile mit drei
+        Punkten. Nirgends steht als Antwort, was der Server antworten
+        sollte. Die Anfragen aus <cite class="citetitle">Installation</cite> und
+        aus dem <cite class="citetitle">Benutzerhandbuch</cite>, die ein Leser am
+        ehesten wiederholt, sind Beispiele, und diese sichert
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code>: Antwortet ein Server
+        anders, schlägt das Beispiel fehl. Was ein Kapitel zeigt, ohne dass
+        es ein Beispiel ist, sichert kein Test; es wurde ausgeführt, als
+        das Kapitel geschrieben wurde, und wer ändert, was es zeigt, führt
+        es noch einmal aus.</p>
+</section>
+<section id="dev-books-origin" class="section">
+<h3 class="title"><span class="label">13.8.6. </span>Über eine Herkunft sagen die Bücher nicht mehr als das Repository</h3>
+<p class="para"><span id="dev-books-origin-indexterm-1" class="indexterm"></span>Woher ein Teil von fire kommt, steht in
+        <code class="filename">README.md</code> und in den Lizenzdateien, und ein
+        Buch sagt genau das und nicht mehr: der C#-Server, upstream, der
+        C#-Generator, der Konverter von upstream, die Definitionen von HL7.
+        Dafür, wer ein Urheberrecht hält, verweist ein Buch auf die Datei
+        <code class="filename">upstream/<wbr>LICENSE</code>. Eine gemessene Zahl ist
+        entweder die des README, zitiert mit den Bedingungen, die das
+        README angibt, oder sie stammt aus einem eigenen Lauf, und das
+        Kapitel sagt, wie er sich wiederholen lässt. Namen von Menschen,
+        von Organisationen und von Rechnern, Pfade auf jemandes Rechner und
+        Daten, die jemandem gehören, haben in einem Buch keinen Platz, wie
+        sie auch im Repository keinen haben (<a class="xref" href="dev-change.html">Kapitel 12</a>). Das sichert kein Test: Darauf wird beim
+        Lesen geachtet.</p>
+</section>
+<section id="dev-books-no-pictures" class="section">
+<h3 class="title"><span class="label">13.8.7. </span>Eine Oberfläche wird in Worten beschrieben</h3>
+<p class="para"><span id="dev-books-no-pictures-indexterm-1" class="indexterm"></span>Die Bücher enthalten kein Bildschirmfoto und auch kein anderes
+        Bild. Was eine Seite des Servers zeigt, wird beschrieben: was wo
+        steht und was eine Schaltfläche tut. Das Bild einer Seite ist mit
+        der nächsten Änderung am Generator veraltet, es lässt sich nicht
+        durchsuchen, und nichts würde melden, dass es die Seite nicht mehr
+        zeigt. Das Skript, das die Bücher setzt, kopiert die Dokumente, die
+        Kapitel und die Stylesheets und sonst nichts; ein Bild würde also
+        nicht gefunden. Die Prüfung <code class="literal">set</code> lehnt ein
+        Kapitel ab, das eines hat.</p>
+</section>
+<section id="dev-books-copy-unchanged" class="section">
+<h3 class="title"><span class="label">13.8.8. </span>Die Kopie der Ausstattung kommt in keinen Commit und wird nicht geändert</h3>
+<p class="para">Die Ausstattung gehört zu dazy, und
+        <code class="filename made">book<span class="nb">/d</span>ocbook/</code> ist eine Kopie, die
+        das Skript von dazy hingelegt hat. Sie kommt in keinen Commit,
+        damit die Bücher mit der Ausstattung gesetzt werden, wie sie ist,
+        und nicht, wie sie an dem Tag war, an dem jemand sie kopiert hat.
+        Und keine Datei darin wird geändert, weil das Skript eine neuere
+        Ausstattung nicht über eine geänderte Kopie schreibt und weil
+        jeder, der die Bücher aus einem Commit setzt, eine frische Kopie
+        hinlegt und die Bücher ohne die Änderung setzen würde. Was die
+        Bücher anders haben wollen, steht als Definition in
+        <code class="filename">book<span class="nb">/s</span>tyle/</code>.
+        Das Erste sichert <code class="filename">.gitignore</code>, das Zweite der
+        Stempel der Ausstattung, den das Skript prüft, bevor es
+        schreibt.</p>
+</section>
+<section id="dev-books-tree" class="section">
+<h3 class="title"><span class="label">13.8.9. </span>Beim Setzen der Bücher wird nichts in den Quellbaum geschrieben</h3>
+<p class="para"><code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code> kopiert die Dokumente,
+        die Kapitel und die beiden Stylesheets in ein temporäres
+        Verzeichnis, legt dort die Ausstattung daneben und startet die
+        Satzmaschine in diesem Verzeichnis. Der Quellbaum kann in einem
+        Editor geöffnet sein, und ein Buch soll nicht aus Dateien gesetzt
+        werden, an denen währenddessen geschrieben wird; und wer die Bücher
+        veröffentlicht, setzt sie vielleicht aus dem Export eines Commits,
+        in dem die Kopie der Ausstattung fehlt. Eine Änderung am Skript
+        behält das bei: Was es schreibt, kommt in das angegebene Verzeichnis
+        und nirgends sonst hin.</p>
+</section>
+<section id="dev-books-languages-step" class="section">
+<h3 class="title"><span class="label">13.8.10. </span>Eine Reihe in einer anderen Sprache behält die englischen IDs</h3>
+<p class="para">Ein übersetztes Kapitel hat die Elemente mit einer ID, die das
+        englische hat, in dessen Reihenfolge und mit denselben IDs. Eine ID
+        ist eine Adresse und kein Text: Übersetzt ergäbe sie für dasselbe
+        Kapitel eine andere Seite, und ein Leser, der auf einer Seite die
+        Sprache wechselt, käme nirgends an. Das sichert
+        <code class="filename">book<span class="nb">/t</span>ools/<wbr>languages.py</code>.</p>
+<p class="para">Für die Prosa gibt es keine Prüfung: Keine sichert, dass ein
+        Satz, der im Englischen geändert wurde, auch im Deutschen geändert
+        wurde. Deshalb wird eine Änderung an einem englischen Kapitel im selben
+        Commit auch im deutschen Kapitel gleichen Namens
+        vorgenommen.</p>
+</section>
+<section id="dev-books-index-clean" class="section">
+<h3 class="title"><span class="label">13.8.11. </span>Das Stichwortverzeichnis eines Buchs wird gemessen, bevor seine Kapitel fertig sind</h3>
+<p class="para">Ein Stichwort ist schnell geschrieben, und ein
+        Stichwortverzeichnis besteht aus Tausenden davon. Sich selbst
+        überlassen, bekommt es Zeilen mit einem Dutzend Stellen, Einträge,
+        die sich nur im Plural unterscheiden, und Untereinträge, die allein
+        stehen. Bevor ein Kapitel abgegeben wird, darf die Messung bei
+        keinem Buch mehr eine Zeile ergeben (<a class="xref" href="dev-books.html#dev-books-index">Abschnitt 13.4.2</a>). Das sichert die Prüfung <code class="literal">index</code>, wenn eine
+        Arbeitskopie von dazy da ist; fehlt sie, meldet die Prüfung, dass
+        sie übersprungen wurde.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-change.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 12. Wie eine Änderung entsteht</span></a><a rel="next" class="next" href="index-developer.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Stichwortverzeichnis</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 8. Validierung, Bundles und die übrigen Interaktionen – Das fire-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das fire-Buch">
+<link rel="up" href="part-dev-runtime.html" title="Teil III. Das Laufzeitsystem">
+<link rel="prev" href="dev-runtime.html" title="Kapitel 7. Das Laufzeitsystem">
+<link rel="next" href="dev-storage.html" title="Kapitel 9. Ressourcen in drei Datenbanken">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-interactions.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das fire-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-runtime.html">Teil III. Das Laufzeitsystem</a></li><li><span aria-current="page">Kapitel 8. Validierung, Bundles und die übrigen Interaktionen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-runtime.html" title="Kapitel 7. Das Laufzeitsystem"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-runtime.html" title="Teil III. Das Laufzeitsystem"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das fire-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-storage.html" title="Kapitel 9. Ressourcen in drei Datenbanken"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-interactions.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-interactions" class="chapter">
+<h1 class="title"><span class="label">Kapitel 8. </span>Validierung, Bundles und die übrigen Interaktionen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-interactions.html#dev-interactions-model"><span class="label">8.1. </span>Was diese Module das Modell fragen</a><ol>
+<li class="section"><a href="dev-interactions.html#dev-interactions-unversioned-types"><span class="label">8.1.1. </span>Typen ohne Historie</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-validator"><span class="label">8.2. </span>Der Validator</a><ol>
+<li class="section"><a href="dev-interactions.html#dev-interactions-conforms"><span class="label">8.2.1. </span>Passt sie zur Klasse?</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-validate"><span class="label">8.2.2. </span>Gelten die Regeln?</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-unchecked"><span class="label">8.2.3. </span>Was nicht geprüft wird</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-bundle"><span class="label">8.3. </span>Batch, Transaktion und Searchset</a><ol>
+<li class="section"><a href="dev-interactions.html#dev-interactions-transaction"><span class="label">8.3.1. </span>Die Transaktion</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-bundle-not"><span class="label">8.3.2. </span>Was ein Bundle nicht tut</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-patch"><span class="label">8.4. </span>Patch</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-binary"><span class="label">8.5. </span>Binary</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-history"><span class="label">8.6. </span>Die Historie des Servers</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-metadata"><span class="label">8.7. </span>Das CapabilityStatement und seine Nachbarn</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-admin"><span class="label">8.8. </span>Die Wartungsrouten einer Datenbank</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-seed"><span class="label">8.9. </span>Anfangsdaten</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-must"><span class="label">8.10. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-interactions.html#dev-interactions-address"><span class="label">8.10.1. </span>Ein Schreibvorgang speichert die Ressource, die seine Adresse nennt</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-rollback"><span class="label">8.10.2. </span>Ein Rollback hinterlässt eine Spur: Die einzige Version wird nicht zurückgenommen</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-raw"><span class="label">8.10.3. </span>Was ein Client gespeichert hat, geht an einen Browser wie etwas Fremdes</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-words"><span class="label">8.10.4. </span>Der Wortlaut einer Ablehnung ist der des C#-Servers, und jeder Handler hat seinen eigenen für denselben Fehler</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-document-order"><span class="label">8.10.5. </span>Die Klasse wird in der Reihenfolge des Dokuments gefragt, das dabei neu geschrieben wird; die Regeln werden in der des Modells gefragt</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-first-look"><span class="label">8.10.6. </span>Die Vorprüfung einer Transaktion ist nicht der Validator und wird es nicht</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-scope"><span class="label">8.10.7. </span>Jeder Aufruf des Repositorys durch einen Eintrag bekommt den Scope des Bundles</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-entry-shape"><span class="label">8.10.8. </span>Die Antwort eines Eintrags beginnt mit ihrem Status, und zwei Leser verlassen sich auf die Stelle</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-bundle-bytes"><span class="label">8.10.9. </span>Ein Eintrag speichert, was die einzelne Anfrage speichern würde, an der Stelle, an der er steht</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-patch-text"><span class="label">8.10.10. </span>Ein Patch schreibt das ganze Dokument neu, im Text von .NET, und vergleicht Texte</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-patch-unchecked"><span class="label">8.10.11. </span>Was ein Patch hinterlässt, wird ungeprüft gespeichert</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-patch-version"><span class="label">8.10.12. </span>Ein Patch schreibt gegen die Version, die er gelesen hat, und liest If-Match auf seine eigene Weise</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-versioned-asked"><span class="label">8.10.13. </span>Ein neuer Schreibvorgang oder eine neue Auflistung fragt, ob der Typ eine Historie hat</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-binary-asked"><span class="label">8.10.14. </span>Wo die Bytes eines Binarys liegen, wird gefragt, während der Server läuft, und die rohe Antwort hängt nicht davon ab</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-history-sort"><span class="label">8.10.15. </span>Die Historie des Servers wird von einer Kopie der Sortierung von .NET geordnet, und diese Kopie wird nicht durch eine bessere ersetzt</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-history-fhir"><span class="label">8.10.16. </span>Eine Adresse in einer Antwort entsteht aus der eigenen Route des Servers, nie aus einem fest hingeschriebenen Pfad</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-capability"><span class="label">8.10.17. </span>Was der Server zu können angibt, schreibt der Generator, in den Bytes des C#-Servers</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-admin-open"><span class="label">8.10.18. </span>Eine Route, die Daten zerstört, behält ihren Pfad, und die mit einem Geheimnis schweigt ohne es</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-seed-put"><span class="label">8.10.19. </span>Anfangsdaten gehen den Weg eines eingesandten Searchsets: geprüft und unter ihrer eigenen ID</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-tests"><span class="label">8.11. </span>Die Skripte, die es sichern</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-interactions-indexterm-1" class="indexterm"></span>Beim
+    Lesen wird eine Zeile geholt und gesendet. Dieses Kapitel handelt von
+    den Anfragen, bei denen mehr geschieht: Eine Ressource wird geprüft,
+    bevor sie gespeichert wird, ein Bundle von Anfragen wird Eintrag für
+    Eintrag ausgeführt; dazu kommen der Patch, das Binary und seine Bytes,
+    die Historie des ganzen Servers, das CapabilityStatement, die
+    Wartungsrouten einer Datenbank und die Anfangsdaten. Jedes davon ist ein
+    Modul des Laufzeitsystems unter
+    <code class="filename">packages/<wbr>fhir/<wbr>0.1.0<span class="nb">/f</span>hir/</code>, und keines nennt einen
+    Ressourcentyp außer <code class="literal">Binary</code>: Was sie über einen Typ
+    wissen müssen, fragen sie das Modell, das das erzeugte Programm
+    übergibt. Wie eine Anfrage zu ihnen gelangt, behandelt
+    <a class="xref" href="dev-runtime.html">Kapitel 7</a>; was das Repository, das sie aufrufen, in
+    der Datenbank tut, <a class="xref" href="dev-storage.html">Kapitel 9</a>; die Suche, die einige
+    von ihnen brauchen, <a class="xref" href="dev-search.html">Kapitel 10</a>. Was ein Benutzer
+    des Servers davon sieht, steht in <a class="xref" href="user-rest.html">Kapitel 2, „Eine Ressource, ein Typ: Anlegen, Lesen, Aktualisieren, Patchen, Löschen, Historie“ im Buch <cite>Benutzerhandbuch</cite></a> und
+    <a class="xref" href="user-bundles.html">Kapitel 4, „Bundles, Binary und die erweiterte API“ im Buch <cite>Benutzerhandbuch</cite></a>.</p>
+<p class="para">Eine einzige Frage beherrscht diesen Code. Der Scaly-Server muss eine
+    Anfrage mit denselben Bytes beantworten wie der C#-Server und dieselben
+    Zeilen speichern. Eine Ablehnung hat also den Wortlaut des C#-Servers,
+    eine Liste hat seine Reihenfolge, und etwas geschieht oder unterbleibt,
+    wie es beim C#-Server geschieht oder unterbleibt. Die Kommentare der
+    Module sagen, wo das so ist (<span class="quote">„as upstream's
+    <code class="classname">BundleHandler</code> processes it“</span>: so, wie
+    der Handler von upstream es verarbeitet), und die Abschnitte unter
+    <a class="xref" href="dev-interactions.html#dev-interactions-must">Abschnitt 8.10</a> sagen, was daraus für eine
+    Änderung folgt.</p>
+<section id="dev-interactions-model" class="section">
+<h2 class="title"><span class="label">8.1. </span>Was diese Module das Modell fragen</h2>
+<p class="para"><span id="dev-interactions-model-indexterm-1" class="indexterm"></span><span id="dev-interactions-model-indexterm-2" class="indexterm"></span>Die
+      erzeugte Datei <code class="filename made">server/<wbr>fire/<wbr>Model<wbr>.scaly</code>
+      enthält das Modell als einen einzigen Text aus Datensätzen, von denen
+      jeder mit einer Zeile
+      <code class="literal">@@</code><var class="replaceable">Art</var><code class="literal">:</code><var class="replaceable">Schlüssel</var>
+      beginnt. <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Tables<wbr>.scaly</code>
+      indiziert den Text einmal beim Start
+      (<code class="function">model_<wbr>install</code>) und liefert zu Art und Schlüssel
+      den Wert (<code class="function">model_<wbr>value</code>). Die Module dieses
+      Kapitels lesen die folgenden Datensätze, jeden über eine eigene
+      Prozedur:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 19%"><col style="width: 31%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Datensatz</th>
+<th class="entry" scope="col">Abgefragt über</th>
+<th class="entry" scope="col">Was er enthält und wer danach fragt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">=:types</code></td>
+<td class="entry"><code class="function">resource_<wbr>types</code>,
+              <code class="function">known_type</code></td>
+<td class="entry">die Ressourcentypen, die der Server speichert, durch
+              Leerzeichen getrennt, in der Reihenfolge des Modells: die
+              Routen, ein Eintrag eines Bundles, die Historie des Servers,
+              die Wartungsrouten</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">=:unversioned</code></td>
+<td class="entry"><code class="function">type_versioned</code></td>
+<td class="entry">diejenigen davon, die keine Historie führen
+              (<a class="xref" href="dev-interactions.html#dev-interactions-unversioned-types">Abschnitt 8.1.1</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">=:route</code></td>
+<td class="entry"><code class="function">model_<wbr>route</code></td>
+<td class="entry">der Pfad, mit dem jede Route beginnt,
+              <code class="literal"><span class="nb">/f</span>ire</code>: wohin ein Bundle gesendet wird, und
+              die Adressen, die in der Antwort auf ein Bundle stehen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">=:capability</code></td>
+<td class="entry"><code class="function">model_<wbr>capability</code></td>
+<td class="entry">das ganze CapabilityStatement
+              (<a class="xref" href="dev-interactions.html#dev-interactions-metadata">Abschnitt 8.7</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">T:</code><var class="replaceable">Typ</var></td>
+<td class="entry"><code class="function">model_type</code></td>
+<td class="entry">die Member eines Ressourcentyps oder eines darin
+              geschachtelten Typs: danach richtet sich der Validator</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">C:</code><var class="replaceable">Codeliste</var></td>
+<td class="entry"><code class="function">model_<wbr>codes</code></td>
+<td class="entry">die Werte einer Codeliste, je Zeile einer: der
+              Validator</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Q:</code><var class="replaceable">Typ</var></td>
+<td class="entry"><code class="function">model_<wbr>required</code></td>
+<td class="entry">die Member, die eine Ressource des Typs haben muss, durch
+              Leerzeichen getrennt: die Vorprüfung einer Transaktion</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">P:</code><var class="replaceable">Typ</var></td>
+<td class="entry"><code class="function">model_<wbr>search_<wbr>parameters</code></td>
+<td class="entry">die Suchparameter des Typs als ein ganzes Bundle: die
+              Route <code class="literal">SearchParameter</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-interactions-model-indexterm-3" class="indexterm"></span>Ein
+      <code class="literal">T</code>-Datensatz besteht aus dem Namen der Variablen, mit
+      dem die Meldungen des C#-Servers den Typ bezeichnen
+      (<code class="literal">patient</code>), und danach einer Zeile für jeden Member,
+      deren Felder durch Leerzeichen getrennt sind. Was eine Zeile enthält,
+      sagt der Kopf von <code class="filename">codegen/<wbr>model.scm</code>; dies sind die
+      Felder, wie <code class="function">entry</code> sie zählt, von 0 an:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 14%"><col style="width: 86%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Feld</th>
+<th class="entry" scope="col">Was es sagt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">0</td>
+<td class="entry"><code class="literal">s</code> ein einzelner Member,
+              <code class="literal">c</code> eine Sammlung, <code class="literal">g</code> ein
+              Auswahlelement (die Zeile enthält nur die Anzahl der Member,
+              die folgen), <code class="literal">a</code> ein Member eines
+              Auswahlelements</td>
+</tr>
+<tr class="row"><td class="entry">1</td>
+<td class="entry">der Name des Members in JSON
+              (<code class="literal">birthDate</code>)</td>
+</tr>
+<tr class="row"><td class="entry">2, 3</td>
+<td class="entry">wie die Meldungen ihn nennen: mit der Variablen davor
+              (<code class="literal">patient<wbr>.birthDate</code>) und mit dem Typ davor
+              (<code class="literal">Patient<wbr>.birthDate</code>)</td>
+</tr>
+<tr class="row"><td class="entry">4, 5</td>
+<td class="entry">wonach sich die Regeln richten: der FHIR-Typ
+              (<code class="literal">date</code>, <code class="literal">code</code>,
+              <code class="literal">element</code>, …) und dazu bei einem Element der
+              Schlüssel seines eigenen <code class="literal">T</code>-Datensatzes, bei
+              einem Code seine Codeliste, sonst ein Bindestrich</td>
+</tr>
+<tr class="row"><td class="entry">6, 7, 8</td>
+<td class="entry">was die Modellklasse des C#-Servers dafür deklariert: die
+              Art (<code class="literal">t</code> eine Zeichenkette,
+              <code class="literal">b</code> ein boolescher Wert,
+              <code class="literal">i</code> ein int, <code class="literal">l</code> ein long,
+              <code class="literal">d</code> ein decimal, <code class="literal">o</code> ein Objekt), der Schlüssel des
+              Datensatzes dieses Objekts und seine Klasse, wie die
+              .NET-Laufzeitumgebung sie nennt
+              (<code class="literal">Fire.Model<wbr>.Patient+Contact</code>)</td>
+</tr>
+<tr class="row"><td class="entry">9</td>
+<td class="entry"><code class="literal">1</code>, wenn der Member vorhanden sein muss
+              (nicht bei einem Member eines Auswahlelements)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Der Datensatz eines Ressourcentyps hat keine Zeile für
+      <code class="literal">id</code>, <code class="literal">meta</code>,
+      <code class="literal">implicitRules</code>, <code class="literal">language</code>,
+      <code class="literal">text</code>, <code class="literal">contained</code>,
+      <code class="literal">extension</code> und <code class="literal">modifierExtension</code>:
+      Der Generator lässt sie weg
+      (<code class="function">resource-<wbr>property?</code> in
+      <code class="filename">upstream/<wbr>codegen/<wbr>utilities.scm</code>). Davon hängt ab,
+      was der Validator beachtet
+      (<a class="xref" href="dev-interactions.html#dev-interactions-validator">Abschnitt 8.2</a>).</p>
+<section id="dev-interactions-unversioned-types" class="section">
+<h3 class="title"><span class="label">8.1.1. </span>Typen ohne Historie</h3>
+<p class="para"><span id="dev-interactions-unversioned-types-indexterm-1" class="indexterm"></span><span id="dev-interactions-unversioned-types-indexterm-2" class="indexterm"></span>Eine
+        Ressource des Modells kann
+        <code class="tag">history</code><code class="literal">="false"</code>
+        angeben (<code class="filename">model/<wbr>fire.dtd</code>). Ein solcher Typ hat
+        keine Historientabelle, und der Generator führt ihn in
+        <code class="literal">=:unversioned</code> auf. Alle Module stellen
+        dieselbe Frage: <code class="function">type_versioned</code> aus
+        <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Resource<wbr>.scaly</code>. Für
+        einen Typ ohne Historie gilt:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Es gibt keine Routen für die Historie einer Instanz
+          oder des Typs, für <code class="literal">$undelete</code> und für
+          <code class="literal">_rollback</code>
+          (<code class="function">add_resource_<wbr>routes</code>).</p>
+</li>
+<li class="listitem"><p class="para">Eine Aktualisierung, eine bedingte Aktualisierung und
+          ein Patch verlangen keine Version: <code class="literal">If<span class="nb">-M</span>atch</code> wird
+          nicht gelesen.</p>
+</li>
+<li class="listitem"><p class="para">Ein <code class="literal">PUT</code> in einem Bundle wird mit
+          einer Adresse beantwortet, die mit der ID endet
+          (<code class="function">put_plain_<wbr>location</code>), ohne
+          <code class="literal"><span class="nb">/_</span>history/</code> und eine Version.</p>
+</li>
+<li class="listitem"><p class="para">Die Historie des Servers übergeht den
+          Typ.</p>
+</li>
+<li class="listitem"><p class="para">Eine Löschung lässt nichts übrig; beim Lesen danach
+          wird die Ressource deshalb nicht gefunden und nie als
+          <span class="quote">„gelöscht“</span> gemeldet
+          (<code class="function">resource_<wbr>is_<wbr>deleted</code> liefert sofort
+          falsch).</p>
+</li>
+</ul>
+</div>
+<p class="para"><code class="filename">model/<wbr>fhir.xml</code> hat keinen solchen Typ: In dem
+        Server, der daraus erzeugt wird, ist der Datensatz leer. Den Code
+        sichert ein Modell mit zwei solchen Typen, das
+        <code class="filename">tools/<wbr>variants/<wbr>nohistory/<wbr>model.py</code> für
+        <code class="filename">tools/<wbr>variant-<wbr>test.sh</code> aus dem Modell erzeugt
+        (<a class="xref" href="dev-interactions.html#dev-interactions-tests">Abschnitt 8.11</a>).</p>
+</section>
+</section>
+<section id="dev-interactions-validator" class="section">
+<h2 class="title"><span class="label">8.2. </span>Der Validator</h2>
+<p class="para"><span id="dev-interactions-validator-indexterm-1" class="indexterm"></span><span id="dev-interactions-validator-indexterm-2" class="indexterm"></span><span id="dev-interactions-validator-indexterm-3" class="indexterm"></span><code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Validator<wbr>.scaly</code>
+      hat für die anderen Module eine einzige Prozedur:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> acceptable(type: Slice[u8], root: JsonValue, <span class="k">mutable</span> outcome: ref[Array[u8]]) <span class="k">returns</span> bool</code></pre>
+<p class="para">Die Prozedur liefert wahr, wenn die Ressource gespeichert werden
+      darf; sonst hinterlässt sie in <code class="varname">outcome</code> das OperationOutcome, mit
+      dem die Anfrage beantwortet wird, Status 400. Aufgerufen wird sie vor
+      jedem Schreibvorgang, der eine ganze Ressource von einem Client
+      annimmt: in <code class="function">resource_post</code>,
+      <code class="function">resource_put</code> und
+      <code class="function">resource_<wbr>put_<wbr>conditional</code> aus
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Handlers<wbr>.scaly</code> sowie in
+      <code class="function">process_<wbr>entry</code> und <code class="function">put_entry</code>
+      des Bundles, durch die auch die Anfangsdaten gehen.
+      <em class="emphasis">Nicht</em> aufgerufen wird sie für das, was ein Patch
+      hinterlässt, für eine übernommene Version
+      (<code class="function">resource_<wbr>import</code>) und für die Provenance, die ein
+      Schreibvorgang in seiner Kopfzeile <code class="literal">X<span class="nb">-P</span>rovenance</code>
+      mitbringt (<code class="function">record_<wbr>provenance</code>).</p>
+<p class="para">Die Prüfung hat zwei Teile, wie sie nach dem Kopf der Datei auch der
+      C#-Server hat: Erst muss die Ressource zur Klasse ihres Typs passen;
+      was nicht passt, wird dort schon beim Einlesen des JSON in diese Klasse
+      abgelehnt. Dann müssen die Regeln der Klasse gelten, oder die Verstöße werden
+      gemeldet. Der erste Teil kann nur einmal scheitern, der zweite führt
+      alles auf, was er findet.</p>
+<section id="dev-interactions-conforms" class="section">
+<h3 class="title"><span class="label">8.2.1. </span>Passt sie zur Klasse?</h3>
+<p class="para"><span id="dev-interactions-conforms-indexterm-1" class="indexterm"></span><code class="function">conforms</code>
+        durchläuft die Member der Ressource in der Reihenfolge des
+        <em class="emphasis">Dokuments</em>. Die Zeile
+        jedes Members erfragt sie bei <code class="function">declared</code>. Ein
+        Member, für den der Typ keine Zeile hat, wird übergangen, gleich,
+        was er enthält. Fünf Member einer Ressource haben keine Zeile und sind
+        trotzdem deklariert: <code class="literal">resourceType</code>,
+        <code class="literal">id</code>, <code class="literal">implicitRules</code> und
+        <code class="literal">language</code> als Zeichenketten,
+        <code class="literal">meta</code> als Objekt vom Typ <code class="literal">Meta</code>.
+        Bei einem Member mit Zeile prüft
+        <code class="function">conforms_kind</code> den Wert an der Art:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Eine Zeichenkette muss eine JSON-Zeichenkette sein,
+          ein boolescher Wert ein boolescher Wert von JSON.</p>
+</li>
+<li class="listitem"><p class="para">Ein int muss eine ganze Zahl von
+          -2 147 483 648 bis 2 147 483 647 sein,
+          ein long eine ganze Zahl, ein decimal eine Zahl.</p>
+</li>
+<li class="listitem"><p class="para">Ein Objekt muss ein JSON-Objekt sein und wird
+          seinerseits mit dem Datensatz seines Typs durchlaufen; ein Objekt,
+          dessen Zeile keine Klasse nennt, nimmt jeden Wert
+          an.</p>
+</li>
+<li class="listitem"><p class="para">Eine Sammlung muss ein Array sein, und jedes seiner
+          Elemente wird an der Art geprüft.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">null</code> passt überall, als Member wie
+          als Element.</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="dev-interactions-conforms-indexterm-2" class="indexterm"></span>Der
+        erste Wert, der nicht passt, beendet den Durchlauf, und
+        <code class="function">refuse</code> schreibt das einzige Issue der Antwort,
+        mit dem Code <code class="literal">invalid</code>. Hier eine Anfrage, in der
+        <code class="literal">BASE</code> für die Adresse des Servers und seinen Pfad
+        steht, und die Antwort darauf:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s -X POST -H <span class="s">'Content-Type: application/fhir+json'</span> \
+  -d <span class="s">'{"resourceType":"Patient","name":[{"family":"x","given":"y"}]}'</span> \
+  <span class="e">$BASE</span>/Patient</code></pre>
+<pre class="screen">
+{"resourceType":"OperationOutcome","issue":[{"severity":"error","code":"invalid","diagnostics":"The JSON value could not be converted to System.Collections.Generic.List\u00601[System.String]. Path: $.name[0].given | LineNumber: 0 | BytePositionInLine: 59."}]}</pre>
+<p class="para">Jeder Teil dieses Satzes entsteht hier.
+        <code class="function">put_clr</code> nennt den Typ: eine Zeichenkette als
+        <code class="literal">System<wbr>.String</code>, ein Objekt nach Feld 8 seiner Zeile,
+        einen einzelnen booleschen Wert oder eine einzelne Zahl als
+        <code class="literal">System<wbr>.Nullable`1[...]</code>, eine Sammlung als
+        <code class="literal">System<wbr>.Collections<wbr>.Generic<wbr>.List`1[...]</code>. Der Pfad
+        wird in einem Array aufgebaut, während der Durchlauf in die Tiefe
+        geht. Und wegen der Byteposition arbeitet
+        <code class="function">conforms</code> mit einem
+        <code class="classname">JsonWriter</code>: Während des Durchlaufs schreibt die
+        Prozedur das Dokument neu, in
+        dem Text, den <code class="literal">System<wbr>.Text.Json</code> von .NET schreibt
+        (<code class="methodname">JsonWriter<wbr>.key_<wbr>dotnet</code>,
+        <code class="methodname">JsonWriter<wbr>.value_<wbr>dotnet</code>), und die Position
+        ist die Länge dieses Texts in dem Augenblick, in dem das erste Token
+        des unpassenden Werts geschrieben ist. Das geschriebene Dokument wird
+        verworfen.</p>
+</section>
+<section id="dev-interactions-validate" class="section">
+<h3 class="title"><span class="label">8.2.2. </span>Gelten die Regeln?</h3>
+<p class="para"><span id="dev-interactions-validate-indexterm-1" class="indexterm"></span><code class="function">validate</code>
+        läuft nur für eine Ressource, die passt. Die Prozedur geht die Zeilen
+        des Typ-Datensatzes in der Reihenfolge des
+        <em class="emphasis">Modells</em> durch, fragt die Ressource nach jedem
+        Member mit seinem Namen und schreibt für jede Regel, die nicht gilt,
+        ein Issue, alle mit dem Code <code class="literal">structure</code>. Gibt es
+        auch nur eines, wird die Ressource abgelehnt.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Ein Member, der vorhanden sein muss</dt>
+<dd class="listitem"><p class="para">Ein einzelner Member, dessen Zeile mit <code class="literal">1</code>
+              endet und der fehlt oder <code class="literal">null</code> ist:
+              <code class="literal">observation<wbr>.status must not be null.</code> (darf
+              nicht null sein). Bei den Typen, die
+              <code class="function">string_type</code> aufführt
+              (<code class="literal">string</code>, <code class="literal">markdown</code>,
+              <code class="literal">uri</code>, <code class="literal">url</code>,
+              <code class="literal">canonical</code>, <code class="literal">oid</code>,
+              <code class="literal">uuid</code>, <code class="literal">base64Binary</code>), gilt
+              auch ein Text aus bloßem Leerraum als fehlend, und der Satz
+              endet mit <code class="literal">must not be null or
+              whitespace.</code></p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Auswahlelement</dt>
+<dd class="listitem"><p class="para">Von den Membern eines Auswahlelements
+              (<code class="literal">deceasedBoolean</code>,
+              <code class="literal">deceasedDateTime</code>) dürfen keine zwei
+              zugleich vorhanden sein. Jedes Paar, das doch vorhanden ist,
+              wird zweimal gemeldet, einmal von jeder Seite aus.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Form eines Werts</dt>
+<dd class="listitem"><p class="para">Dafür ist <code class="function">validate_<wbr>value</code> zuständig, für
+              einen vorhandenen Member und für jedes Element einer Sammlung,
+              das nicht <code class="literal">null</code> ist.
+              <code class="function">well_formed</code> prüft eine
+              <code class="literal">id</code> (1 bis 64 Buchstaben, Ziffern, Bindestriche
+              und Punkte), ein <code class="literal">date</code>, ein
+              <code class="literal">dateTime</code>, einen <code class="literal">instant</code>
+              (mit Uhrzeit und Zeitzone) und eine <code class="literal">time</code> an
+              ihrer Form und danach an Kalender und Uhr
+              (<code class="function">on_calendar</code>,
+              <code class="function">on_clock</code>): 2020-13-45 hat die Form eines
+              Datums und ist keines. Ein <code class="literal">positiveInt</code> muss
+              mindestens 1 sein, ein <code class="literal">unsignedInt</code> mindestens
+              0. Ein <code class="literal">code</code>, dessen Zeile eine Codeliste
+              nennt, muss eine der Zeilen dieser Liste sein
+              (<code class="function">in_codes</code>). Ein Zeilenvorschub ganz am Ende
+              eines Werts zählt bei der Prüfung der Form nicht mit.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein geschachtelter Typ</dt>
+<dd class="listitem"><p class="para">Ein Member vom Typ <code class="literal">element</code>, dessen Zeile
+              einen Datensatz nennt und der ein Objekt ist, wird mit diesem
+              Datensatz validiert, in beliebiger Tiefe. Seine Issues nennen nur
+              den geschachtelten Typ (<code class="literal">Period<wbr>.start</code>), nicht
+              den Weg dorthin.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Eine einzige Anfrage zeigt die Reihenfolge und den
+        Wortlaut:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s -X POST -H <span class="s">'Content-Type: application/fhir+json'</span> -d <span class="s">'</span>
+  {<span class="s">"resourceType"</span>:<span class="s">"Patient"</span>,<span class="s">"gender"</span>:<span class="s">"x"</span>,<span class="s">"birthDate"</span>:<span class="s">"2020-13-45"</span>,
+   <span class="s">"deceasedBoolean"</span>:<span class="n">true</span>,<span class="s">"deceasedDateTime"</span>:<span class="s">"2020"</span>}<span class="s">' $BASE/Patient</span></code></pre>
+<pre class="screen">
+{"resourceType":"OperationOutcome","issue":[{"severity":"error","code":"structure","diagnostics":"Invalid code \u0027x\u0027 for Patient.gender."},{"severity":"error","code":"structure","diagnostics":"Invalid date format at Patient.birthDate"},{"severity":"error","code":"structure","diagnostics":"patient.deceasedDateTime must be null if patient.deceasedBoolean is not null."},{"severity":"error","code":"structure","diagnostics":"patient.deceasedBoolean must be null if patient.deceasedDateTime is not null."}]}</pre>
+</section>
+<section id="dev-interactions-unchecked" class="section">
+<h3 class="title"><span class="label">8.2.3. </span>Was nicht geprüft wird</h3>
+<p class="para"><span id="dev-interactions-unchecked-indexterm-1" class="indexterm"></span>Der Validator
+        besteht aus diesen beiden Teilen und aus nichts weiter. Wer einen
+        FHIR-Validator erwartet, sollte wissen, was der Code nicht
+        tut:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Ein Member, für den der Typ-Datensatz keine Zeile hat,
+          wird weder abgelehnt noch beachtet und so gespeichert, wie er kam.
+          Bei einer Ressource gehören dazu <code class="literal">text</code>,
+          <code class="literal">contained</code>, <code class="literal">extension</code> und
+          <code class="literal">modifierExtension</code>, bei jedem Typ ein Name, den
+          das Modell nicht kennt.</p>
+</li>
+<li class="listitem"><p class="para">Bei einer Sammlung wird nicht gefragt, ob sie ein
+          Element hat: <code class="function">validate</code> sieht sich die Elemente
+          einer Sammlung an und nie Feld 9 ihrer Zeile.</p>
+</li>
+<li class="listitem"><p class="para">Die ID einer Ressource wird hier nicht an der Form
+          einer ID geprüft. Bei einem <code class="literal">PUT</code> tut das der
+          Handler mit der ID der Adresse (<code class="function">valid_id</code>),
+          ebenso der Handler für eine übernommene Version und
+          <code class="function">put_entry</code> des Bundles; beim Anlegen bekommt die
+          Ressource eine neue.</p>
+</li>
+<li class="listitem"><p class="para">Einer Referenz wird nicht gefolgt: Nichts prüft, ob ihr
+          Ziel existiert oder von einem Typ ist, den der Member
+          zulässt.</p>
+</li>
+<li class="listitem"><p class="para">Nur ein <code class="literal">code</code> wird an einer Codeliste
+          geprüft. Ein <code class="literal">Coding</code> oder ein
+          <code class="literal">CodeableConcept</code> kann jeden Code
+          enthalten.</p>
+</li>
+<li class="listitem"><p class="para">Geprüft wird kein Profil, keine Invariante der
+          FHIR-Definitionen und bei den primitiven Typen keine Form außer den
+          fünf oben genannten.</p>
+</li>
+<li class="listitem"><p class="para">Steht ein Member in einem Dokument zweimal, so prüfen
+          die Regeln den ersten, und beide werden
+          gespeichert.</p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+<section id="dev-interactions-bundle" class="section">
+<h2 class="title"><span class="label">8.3. </span>Batch, Transaktion und Searchset</h2>
+<p class="para"><span id="dev-interactions-bundle-indexterm-1" class="indexterm"></span><span id="dev-interactions-bundle-indexterm-2" class="indexterm"></span><span id="dev-interactions-bundle-indexterm-3" class="indexterm"></span><span id="dev-interactions-bundle-indexterm-4" class="indexterm"></span><span id="dev-interactions-bundle-indexterm-5" class="indexterm"></span><code class="function">bundle_post</code>
+      aus <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Bundle<wbr>.scaly</code>
+      beantwortet <code class="literal">POST <span class="nb">/f</span>ire</code>;
+      <code class="function">serve_<wbr>model</code> trägt den Handler unter der Route des
+      Modells ein. Der Rumpf muss ein JSON-Objekt sein (sonst
+      <code class="literal">Invalid JSON</code>, ungültiges JSON), dessen
+      <code class="literal">resourceType</code> <code class="literal">Bundle</code> ist (sonst
+      <code class="literal">Expected Bundle resource</code>, eine Bundle-Ressource wird
+      erwartet) und dessen <code class="literal">type</code> <code class="literal">batch</code>,
+      <code class="literal">transaction</code> oder <code class="literal">searchset</code> ist
+      (sonst <code class="literal">Unsupported bundle type: </code> und der Typ, nicht
+      unterstützter Bundle-Typ); jede der drei Ablehnungen hat Status 400. Dann
+      werden die Einträge <em class="emphasis">in der Reihenfolge, in der sie
+      dastehen</em>, nacheinander ausgeführt, wobei jeder in einen
+      eigenen <code class="classname">JsonWriter</code> schreibt, und die Antworten
+      werden zu einem
+      Bundle vom Typ <code class="literal">batch-<wbr>response</code> zusammengesetzt, bei
+      einer Transaktion <code class="literal">transaction-<wbr>response</code>. Ein Bundle
+      ohne Einträge wird mit einem Bundle ohne Einträge beantwortet.</p>
+<p class="para"><span id="dev-interactions-bundle-indexterm-6" class="indexterm"></span><code class="function">process_<wbr>entry</code>
+      führt einen Eintrag eines Batches oder einer Transaktion aus. Die
+      Prozedur nimmt Methode und Adresse aus dem <code class="literal">request</code>
+      des Eintrags und aus der Adresse den Typ vor dem ersten Schrägstrich,
+      die ID dahinter und den Query-String hinter einem Fragezeichen. Eine
+      Adresse, in der hinter der ID noch etwas steht, wird bei jeder Methode
+      abgelehnt (Status 400, <code class="literal">Invalid request URL: </code> und die
+      Adresse ohne ihren Query-String, ungültige Adresse der Anfrage): Bliebe
+      bei einem <code class="literal">DELETE</code> von
+      <code class="literal">Patient/<wbr>p1/<wbr>_history<span class="nb">/1</span></code> das Ende unbeachtet, so würde
+      der Patient gelöscht. Danach tut die Prozedur, was der Handler
+      einer einzelnen Anfrage tut, mit denselben Aufrufen des Repositorys, und
+      schreibt die Antwort mit <code class="function">answer_<wbr>entry</code>: einen
+      Status und, wo es sie gibt, eine Adresse und die Ressource; bei
+      einer Löschung gibt es beides nicht.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 18%"><col style="width: 82%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Methode</th>
+<th class="entry" scope="col">Was der Eintrag tut</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">POST</code></td>
+<td class="entry">Der Eintrag muss die Ressource enthalten, und sie muss
+              ihren Typ nennen; dieser Typ muss mit dem der Adresse
+              übereinstimmen und zu denen gehören, die der Server speichert.
+              Sie wird von <code class="function">acceptable</code> geprüft. Mit
+              <code class="literal">ifNoneExist</code> entscheidet eine Suche
+              (<code class="function">conditional_<wbr>matches</code>; ein Treffer: Status
+              200 und diese Ressource; mehrere: 412; Kriterien, die abgelehnt
+              werden, und ein <code class="literal">ifNoneExist</code>, das leer oder
+              keine Zeichenkette ist: 400); sonst wird die Ressource unter
+              einer neuen ID angelegt, Status 201</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET</code></td>
+<td class="entry">mit einer ID die Ressource (410 für eine gelöschte, 404,
+              wenn es sie nie gab); ohne ID eine Suche mit dem Query-String
+              (<code class="function">search_<wbr>matches</code>: Ketten, umgekehrte Ketten
+              und zusammengesetzte Parameter wie in einer Suche), deren erste
+              zehn Treffer die Ressource des Eintrags bilden, ein Bundle vom
+              Typ <code class="literal">searchset</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">PUT</code></td>
+<td class="entry"><code class="function">put_entry</code>: Die Adresse muss eine ID
+              haben, und diese muss die Form einer ID haben; die Ressource
+              muss den Typ der Adresse nennen und darf keine andere ID nennen
+              als die der Adresse. Sie wird geprüft und ersetzt dann die
+              Ressource mit dieser ID (200) oder wird unter ihr angelegt
+              (201). <code class="literal">ifMatch</code> nennt die erwartete Version;
+              eine falsche ergibt 409, und wenn es keine Ressource mit dieser
+              ID gibt, wird die Angabe nicht beachtet</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">DELETE</code></td>
+<td class="entry">Die Adresse muss eine ID haben; 204, oder 404, wenn es keine
+              solche Ressource gibt</td>
+</tr>
+<tr class="row"><td class="entry">jede andere</td>
+<td class="entry">400, <code class="literal">Unsupported method: </code> (nicht
+              unterstützte Methode) und die Methode. Einen Patch gibt es in
+              einem Bundle nicht</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Ein Eintrag, der scheitert, wird an seiner Stelle mit seinem
+      Status und einem OperationOutcome beantwortet
+      (<code class="function">error_<wbr>entry</code>), dessen Code bei jedem Status
+      <code class="literal">invalid</code> ist; nur eine Ressource, die der Validator
+      ablehnt, bringt dessen eigenes OperationOutcome mit. In einem Batch ist
+      das alles: Der nächste Eintrag wird ausgeführt.</p>
+<p class="para"><span id="dev-interactions-bundle-indexterm-7" class="indexterm"></span>Ein
+      Bundle vom Typ <code class="literal">searchset</code> wird so verstanden, dass
+      seine Ressourcen gespeichert werden sollen:
+      <code class="function">searchset_<wbr>entry</code> übergibt die Ressource jedes
+      Eintrags an <code class="function">put_entry</code>, unter der ID, die die
+      Ressource selbst nennt, und ohne eine Version zu verlangen. So lässt
+      sich an einen Server senden, was ein anderer auf eine Suche geantwortet
+      hat. Die Antwort ist ein <code class="literal">batch-<wbr>response</code>.</p>
+<section id="dev-interactions-transaction" class="section">
+<h3 class="title"><span class="label">8.3.1. </span>Die Transaktion</h3>
+<p class="para"><span id="dev-interactions-transaction-indexterm-1" class="indexterm"></span><span id="dev-interactions-transaction-indexterm-2" class="indexterm"></span>Bei
+        einer Transaktion ist dreierlei anders.</p>
+<p class="para">Erstens sieht sich
+        <code class="function">transaction_<wbr>entry_<wbr>valid</code> jeden Eintrag an, bevor
+        irgendeiner ausgeführt wird: Er muss eine Anfrage mit Methode und
+        Adresse haben und bei <code class="literal">POST</code> und
+        <code class="literal">PUT</code> eine Ressource, die ihren Typ nennt, den Typ der
+        Adresse; ein Member <code class="literal">active</code> muss, falls vorhanden,
+        ein boolescher Wert sein; und kein Member, den der
+        <code class="literal">Q</code>-Datensatz des Typs nennt, darf fehlen
+        (<code class="function">missing_<wbr>member</code>). Der erste Eintrag, der daran
+        scheitert, führt zur Ablehnung des ganzen Bundles mit Status 400 und
+        einem einzigen OperationOutcome, und begonnen wurde noch nichts. Diese
+        Vorprüfung ist nicht der Validator; eine Ressource, die sie besteht,
+        wird von <code class="function">acceptable</code> geprüft, wenn ihr Eintrag
+        ausgeführt wird.</p>
+<p class="para">Zweitens werden die Einträge in einer einzigen Transaktion der
+        Datenbank ausgeführt. <code class="function">transaction_<wbr>begin</code> aus
+        <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Repository<wbr>.scaly</code> liefert
+        einen <code class="varname">scope</code>, eine Zahl, die für die Transaktion
+        steht, und jeder Aufruf des Repositorys durch einen Eintrag bekommt
+        sie übergeben; ein Batch übergibt 0, und damit ist jeder Aufruf eine
+        eigene Transaktion (<a class="xref" href="dev-storage.html">Kapitel 9</a>).</p>
+<p class="para">Drittens ist alles zu Ende, sobald ein Eintrag mit einem Status
+        beantwortet wird, der mit 4 oder 5 beginnt. Die Transaktion wird
+        zurückgerollt (<code class="literal">transaction_<wbr>end(scope, false)</code>), und
+        die Anfrage wird mit Status 400 und einem OperationOutcome
+        beantwortet, dessen Diagnosetext aus <code class="literal">Transaction processing
+        failed: </code> (die Verarbeitung der Transaktion ist gescheitert)
+        und der Antwort des gescheiterten Eintrags besteht, als JSON im Text.
+        Die folgende Transaktion legt einen Patienten an und löscht dann einen,
+        den es nicht gibt:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s -X POST -H <span class="s">'Content-Type: application/fhir+json'</span> -d <span class="s">'</span>
+  {<span class="s">"resourceType"</span>:<span class="s">"Bundle"</span>,<span class="s">"type"</span>:<span class="s">"transaction"</span>,<span class="s">"entry"</span>:[
+   {<span class="s">"request"</span>:{<span class="s">"method"</span>:<span class="s">"POST"</span>,<span class="s">"url"</span>:<span class="s">"Patient"</span>},
+    <span class="s">"resource"</span>:{<span class="s">"resourceType"</span>:<span class="s">"Patient"</span>,<span class="s">"name"</span>:[{<span class="s">"family"</span>:<span class="s">"RolledBack"</span>}]}},
+   {<span class="s">"request"</span>:{<span class="s">"method"</span>:<span class="s">"DELETE"</span>,<span class="s">"url"</span>:<span class="s">"Patient/does-not-exist"</span>}}]}<span class="s">' $BASE</span></code></pre>
+<pre class="screen">
+{"resourceType":"OperationOutcome","issue":[{"severity":"error","code":"invalid","diagnostics":"Transaction processing failed: {\u0022response\u0022:{\u0022status\u0022:\u0022404\u0022},\u0022resource\u0022:{\u0022resourceType\u0022:\u0022OperationOutcome\u0022,\u0022issue\u0022:[{\u0022severity\u0022:\u0022error\u0022,\u0022code\u0022:\u0022invalid\u0022,\u0022diagnostics\u0022:\u0022Patient/does-not-exist not found\u0022}]}}"}]}</pre>
+<p class="para">Eine Suche nach dem Familiennamen findet danach niemanden. Sind
+        alle Einträge beantwortet, so wird die Transaktion festgeschrieben und
+        das Bundle gesendet; misslingt das Festschreiben, ergibt das Status
+        503.</p>
+</section>
+<section id="dev-interactions-bundle-not" class="section">
+<h3 class="title"><span class="label">8.3.2. </span>Was ein Bundle nicht tut</h3>
+<p class="para"><span id="dev-interactions-bundle-not-indexterm-1" class="indexterm"></span>Maßgeblich
+        ist der Code, und in den folgenden Punkten bleibt er hinter dem
+        zurück, was FHIR für eine Transaktion beschreibt:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Die Einträge werden nicht umgeordnet. Eine Löschung,
+          die als Letztes dasteht, wird als Letztes
+          ausgeführt.</p>
+</li>
+<li class="listitem"><p class="para">Referenzen zwischen Einträgen werden nicht aufgelöst.
+          <code class="literal">fullUrl</code> wird nicht gelesen, und eine Referenz auf
+          die <code class="literal">urn:uuid:</code>-Adresse eines anderen Eintrags wird
+          so gespeichert, wie sie gesendet wurde.</p>
+</li>
+<li class="listitem"><p class="para">Ein <code class="literal">PUT</code> oder ein
+          <code class="literal">DELETE</code> ohne ID, die bedingten Formen einer
+          einzelnen Anfrage, wird in einem Bundle abgelehnt. Von den
+          Bedingungen einer Anfrage werden nur <code class="literal">ifNoneExist</code>
+          und <code class="literal">ifMatch</code> gelesen.</p>
+</li>
+<li class="listitem"><p class="para">Eine Suche in einem Eintrag liefert ihre ersten zehn
+          Treffer, gleich, was der Query-String über Anzahl oder Offset sagt, und
+          <code class="literal">_include</code> und <code class="literal">_revinclude</code> fügen
+          ihnen nichts hinzu.</p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+<section id="dev-interactions-patch" class="section">
+<h2 class="title"><span class="label">8.4. </span>Patch</h2>
+<p class="para"><span id="dev-interactions-patch-indexterm-1" class="indexterm"></span><span id="dev-interactions-patch-indexterm-2" class="indexterm"></span><span id="dev-interactions-patch-indexterm-3" class="indexterm"></span><span id="dev-interactions-patch-indexterm-4" class="indexterm"></span><code class="function">resource_<wbr>patch</code>
+      aus <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Patch<wbr>.scaly</code> beantwortet
+      <code class="literal">PATCH</code> für eine Ressource. Es gibt nur eine Art von
+      Patch, den JSON Patch: Der Rumpf muss ein JSON-Array von Operationen
+      sein, und alles andere ergibt <code class="literal">Invalid JSON Patch</code>
+      (ungültiger JSON Patch), Status 400. Der Inhaltstyp der Anfrage wird
+      nicht gelesen. Den Patch von FHIR, der eine
+      <code class="literal">Parameters</code>-Ressource ist, und einen Patch in XML gibt
+      es hier nicht.</p>
+<p class="para">Der Handler liest die Ressource so, wie das Lesen sie liefern würde
+      (<code class="function">resource_<wbr>select</code>: bei einem Binary mit wieder
+      eingesetzten Daten), wendet die Operationen auf diesen Text an und
+      schreibt das Ergebnis mit <code class="function">resource_<wbr>update</code>, wobei er
+      die Version nennt, die er gelesen hat. Eine Ressource, die es nicht gibt
+      oder die gelöscht ist, wird nicht gefunden.</p>
+<p class="para"><span id="dev-interactions-patch-indexterm-5" class="indexterm"></span><code class="function">apply_<wbr>patch</code>
+      geht die Operationen der Reihe nach durch. Das Dokument, an dem die
+      Prozedur arbeitet, liegt als <em class="emphasis">Text</em> in einem Array
+      von Bytes, und eine Operation wird ausgeführt, indem dieser Text neu
+      geschrieben wird: <code class="function">change_<wbr>document</code> parst ihn, und
+      <code class="function">write_<wbr>changed</code> schreibt jeden Wert, wie er dasteht,
+      und die Änderung an ihrer Stelle.
+      <code class="function">pointer_<wbr>segments</code> zerlegt den JSON Pointer
+      (<code class="literal">~1</code> ist ein Schrägstrich, <code class="literal">~0</code> eine
+      Tilde; ein Pointer muss mit einem Schrägstrich beginnen).</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 18%"><col style="width: 82%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Operation</th>
+<th class="entry" scope="col">Wie sie ausgeführt wird</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">add</code></td>
+<td class="entry">In einem Objekt bekommt der Member den Wert, an seiner
+              Stelle, wenn er vorhanden ist, sonst als letzter; in einem Array
+              kommt der Wert vor das Element mit dem genannten Index und
+              hinter das letzte, wenn der Index die Länge des Arrays oder
+              <code class="literal">-</code> ist</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">remove</code>,
+              <code class="literal">replace</code></td>
+<td class="entry">Der Member oder das Element muss vorhanden sein</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">move</code>, <code class="literal">copy</code></td>
+<td class="entry">Der Wert, den <code class="literal">from</code> nennt, wird gelesen
+              (<code class="function">pointed</code>), beim Verschieben entfernt und
+              dann am Pfad hinzugefügt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">test</code></td>
+<td class="entry">Der Wert, den der Pfad nennt, und der Wert der Operation
+              müssen, beide als JSON geschrieben, derselbe Text sein; ein
+              Member, den es nicht gibt, ist <code class="literal">null</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Eine Ablehnung hat Status 400 und den Satz, der
+      <code class="function">patch_<wbr>problem</code> übergeben wurde:
+      <code class="literal">Path not found: </code>, <code class="literal">Invalid array index:
+      </code>, <code class="literal">Array index out of bounds: </code>,
+      <code class="literal">Test failed at </code>, <code class="literal">Unknown patch operation:
+      </code>, <code class="literal">Missing 'value' in patch operation</code> und
+      ähnliche, jeder dort, wo die Datei ihn hat. Die Operationen vor der
+      abgelehnten haben nur den Text im Speicher geändert: Geschrieben wird
+      nichts, solange nicht alle ausgeführt sind. Zwei Fälle werden nicht
+      abgelehnt, obwohl man es erwarten könnte. Eine Operation, deren Pfad
+      <em class="emphasis">in</em> einem Wert endet, der weder Objekt noch Array
+      ist, zum Beispiel <code class="literal"><span class="nb">/g</span>ender<span class="nb">/x</span></code>, ändert nichts und gilt
+      als ausgeführt; nur ein <code class="literal">test</code> und das
+      <code class="literal">from</code> eines Verschiebens oder Kopierens werden
+      dort abgelehnt. Und <code class="function">index_of</code> nimmt einen Index so
+      an, wie <code class="literal">int.TryParse</code> von .NET eine Zahl annimmt;
+      <code class="literal">+1</code> ist also der Index 1. Ein Patch, der nichts ändert,
+      etwa eine einzelne Prüfung, die erfüllt ist, wird trotzdem als neue
+      Version geschrieben.</p>
+<p class="para"><span id="dev-interactions-patch-indexterm-6" class="indexterm"></span>Was
+      herauskommt, wird dem Validator <em class="emphasis">nicht</em> übergeben. Das
+      Ergebnis muss ein JSON-Objekt sein, das den Typ der Adresse nennt (ein
+      Patch, der <code class="literal">resourceType</code> entfernt oder ändert, wird mit
+      denselben Worten abgelehnt, mit denen das Anlegen einen solchen Rumpf
+      ablehnt), und das ist alles: Ein Patch kann einen Code eintragen, den
+      keine Codeliste hat, oder eine Zahl, wo ein Datum hingehört. Die ID und
+      die beiden Member von <code class="literal">meta</code>, die der Server führt,
+      werden überschrieben, gleich, was ein Patch aus ihnen gemacht hat
+      (<code class="function">write_<wbr>resource</code>). Auf dem Server eines
+      Beispiellaufs wurde ein Patch aus zwei Operationen, die
+      <code class="literal">gender</code> auf ein Wort und <code class="literal">birthDate</code>
+      auf die Zahl 5 änderten, mit Status 200 und der so geänderten Ressource
+      beantwortet.</p>
+<p class="para"><span id="dev-interactions-patch-indexterm-7" class="indexterm"></span><span id="dev-interactions-patch-indexterm-8" class="indexterm"></span>Ein
+      Patch kann die Version nennen, die er erwartet.
+      <code class="function">patch_<wbr>if_<wbr>match</code> liest sie aus der Kopfzeile
+      <code class="literal">If<span class="nb">-M</span>atch</code>: Es sind die Ziffern des ersten
+      <code class="literal">W<span class="nb">/"</span></code><var class="replaceable">Ziffern</var><code class="literal">"</code>
+      an beliebiger Stelle der Kopfzeile. Eine Kopfzeile ohne diese Form
+      verlangt keine Version. Eine Version, die nicht die aktuelle ist, ergibt
+      Status 409, <code class="literal">Version conflict: current version is </code>
+      (Versionskonflikt, die aktuelle Version ist) und die Nummer. Das ist ein
+      anderer Leser als <code class="function">version_of</code>, den eine
+      Aktualisierung benutzt und der auch eine bloße Zahl annimmt
+      (<a class="xref" href="dev-interactions.html#dev-interactions-patch-version">Abschnitt 8.10.12</a>).</p>
+<p class="para">Nach dem Schreiben ist die Antwort dieselbe wie bei einer
+      Aktualisierung:
+      <code class="function">version_<wbr>fields</code> gibt <code class="literal">ETag</code> und
+      <code class="literal">Last<span class="nb">-M</span>odified</code> an, und
+      <code class="function">send_stored</code> sendet den Rumpf so, wie
+      <code class="literal">Prefer</code> es verlangt, und speichert eine Provenance,
+      die die Anfrage mitgebracht hat
+      (<a class="xref" href="dev-runtime.html">Kapitel 7</a>).</p>
+</section>
+<section id="dev-interactions-binary" class="section">
+<h2 class="title"><span class="label">8.5. </span>Binary</h2>
+<p class="para"><span id="dev-interactions-binary-indexterm-1" class="indexterm"></span><span id="dev-interactions-binary-indexterm-2" class="indexterm"></span><code class="literal">Binary</code>
+      ist der einzige Ressourcentyp, den das Laufzeitsystem beim Namen kennt,
+      und zwar für zwei Dinge.
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Binary<wbr>.scaly</code> hat für jedes
+      eine Prozedur.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">keeps_<wbr>data_<wbr>apart</code><span id="dev-interactions-binary-indexterm-3" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Liefert wahr für den Typ <code class="literal">Binary</code> bei
+            PostgreSQL und sonst nirgends. Dort nimmt das Repository den
+            Member <code class="literal">data</code> aus der Ressource heraus, bevor es
+            sie speichert: Die Bytes, die der base64-Text kodiert, kommen in
+            eine eigene Tabelle, eine Zeile für jede Version, und der Inhalt
+            wird mit <code class="literal">"data":null</code> an der Stelle des Members
+            gespeichert (<code class="function">take_data</code>,
+            <code class="function">write_<wbr>version</code>,
+            <code class="function">insert_data</code> aus
+            <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>sql/<wbr>ResourceRepository<wbr>.scaly</code>).
+            Was den Inhalt liest, setzt die Bytes wieder ein, neu kodiert
+            (<code class="function">restore_data</code>). Die Antwort auf den
+            Schreibvorgang enthält die Daten deshalb so, wie sie gesendet
+            wurden, und beim Lesen danach kommen sie ohne den Leerraum, der
+            darin war. Ein Text, der kein base64 ist, kann nicht gespeichert
+            werden: Der Schreibvorgang endet mit
+            <code class="constant">UNREADABLE</code>, und jeder Handler beantwortet das
+            auf seine Weise (<a class="xref" href="dev-interactions.html#dev-interactions-words">Abschnitt 8.10.4</a>). Bei
+            SQLite und SQL Server bleiben die Daten im Inhalt, wie sie gesendet
+            wurden, und werden beim Schreiben nicht dekodiert. Die Tabelle und
+            die Anweisungen stehen in <a class="xref" href="dev-storage.html">Kapitel 9</a>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">send_raw</code><span id="dev-interactions-binary-indexterm-4" class="indexterm"></span><span id="dev-interactions-binary-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Wird von <code class="function">resource_read</code> und
+            <code class="function">resource_<wbr>vread</code> aufgerufen, bevor sie die
+            Ressource senden. Bei einem Binary sendet die Prozedur, auf jeder
+            Datenbank, die Bytes selbst unter dem
+            <code class="literal">contentType</code> der Ressource, es sei denn, die
+            Anfrage verlangt FHIR: mit einem <code class="literal">_format</code>, das
+            <code class="literal">json</code> oder <code class="literal">xml</code> enthält, oder
+            mit einer Kopfzeile <code class="literal">Accept</code>, die
+            <code class="literal">fhir</code> enthält. Eine Ressource ohne
+            <code class="literal">contentType</code> oder <code class="literal">data</code> oder
+            eine, deren Daten kein base64 sind, wird als Ressource gesendet.
+            Eine Suche und eine Historie liefern immer die Ressource.</p>
+<p class="para"><span id="dev-interactions-binary-indexterm-6" class="indexterm"></span><span id="dev-interactions-binary-indexterm-7" class="indexterm"></span>Bytes
+            und Typ sind das, was ein Client gespeichert hat, und auch ein
+            Browser kann sie lesen. Deshalb gibt
+            <code class="function">sandbox_<wbr>fields</code> aus
+            <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>FhirResult<wbr>.scaly</code>
+            <code class="literal">Content-<wbr>Security-<wbr>Policy: sandbox</code> und
+            <code class="literal">X<span class="nb">-C</span>ontent-<wbr>Type-<wbr>Options: nosniff</code> an: Eine
+            gespeicherte Seite wird in einem eigenen Ursprung gezeigt, ihre
+            Skripte laufen nicht, und die Bytes gelten als das, was ihr
+            angegebener Typ sagt. Und <code class="function">raw_media_type</code> lässt
+            einen gespeicherten Typ nur durch, wenn er aus druckbarem ASCII
+            besteht und nicht leer ist, denn mit einem Zeilenende darin
+            entstünden weitere Kopfzeilen; aus allem anderen wird
+            <code class="literal">application/<wbr>octet-<wbr>stream</code>. Auch eine Antwort in
+            XML hat die beiden Kopfzeilen, weil ein Narrativ dort Markup
+            ist.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">So wird ein Binary gelesen, dessen Daten als
+      <code class="literal">aGVs bG8=</code> gesendet wurden, wenn die Anfrage keine
+      Form verlangt, hier bei SQLite (<code class="literal">&#60;time&#62;</code> steht
+      für die beiden Zeitangaben):</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s -D - <span class="e">$BASE</span>/Binary/bi-<span class="n">1</span></code></pre>
+<pre class="screen">
+HTTP/1.1 200 OK
+Date: &#60;time&#62;
+ETag: W/"1"
+Last-Modified: &#60;time&#62;
+Content-Security-Policy: sandbox
+X-Content-Type-Options: nosniff
+Content-Type: text/plain
+Content-Length: 5
+
+hello</pre>
+</section>
+<section id="dev-interactions-history" class="section">
+<h2 class="title"><span class="label">8.6. </span>Die Historie des Servers</h2>
+<p class="para"><span id="dev-interactions-history-indexterm-1" class="indexterm"></span><span id="dev-interactions-history-indexterm-2" class="indexterm"></span><span id="dev-interactions-history-indexterm-3" class="indexterm"></span><code class="function">system_<wbr>history</code>
+      aus
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>SystemHistory<wbr>.scaly</code>
+      beantwortet <code class="literal">GET <span class="nb">/f</span>ire<span class="nb">/_</span>history</code>. Es gibt keine Tabelle
+      für alle Typen und keine Anweisung, die sie alle umfasst. Der Handler fragt
+      <em class="emphasis">jeden</em> Typ mit Historie, in der Reihenfolge von
+      <code class="literal">=:types</code>, nach seinen neuesten Zeilen:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">let</span> result resource_history_keyed(<span class="n">0</span>, entry(resource_types(), <span class="n">32</span>, t), <span class="s">""</span>, <span class="n">10000</span>, <span class="n">0</span>, &#38;found, &#38;rows, &#38;keys)</code></pre>
+<p class="para"><span id="dev-interactions-history-indexterm-4" class="indexterm"></span>Das
+      ist der Aufruf, mit dem auch die Historie eines Typs beantwortet wird,
+      hier für höchstens zehntausend Zeilen und mit einem dritten Array: zu
+      jeder Zeile ihre Zeit in Mikrosekunden. Die Zeilen eines Typs sind seine
+      aktuellen Zeilen, die Zeilen seiner Historientabelle und für jede
+      Löschung eine weitere Zeile, die mit <code class="literal">TOMBSTONE</code>
+      (Löschmarke) gekennzeichnet ist und die Zeit der Version hat, die mit
+      der Löschung endete. Die Zeilen aller Typen liegen hintereinander in
+      <code class="varname">found</code> und <code class="varname">rows</code>, und
+      <code class="varname">begins</code> hält fest, wo die Zeilen jedes Typs
+      beginnen; daran wird der Typ einer Zeile wiedererkannt.</p>
+<p class="para"><code class="function">history_<wbr>order</code> sortiert dann die Nummern der
+      Zeilen nach ihren Zeiten, die späteste zuerst, und aus dieser Reihenfolge
+      wird die Seite geschnitten: <code class="literal">_count</code> Zeilen (20, wenn
+      keine Anzahl genannt ist, höchstens 1000) ab
+      <code class="literal">_offset</code>. Ein Wert, der keine ganze Zahl ist, gilt als
+      nicht genannt, einer unter 0 als 0. <code class="literal">_since</code> und
+      <code class="literal">_at</code> werden nicht gelesen. <code class="literal">total</code> ist
+      die Anzahl der geholten Zeilen; ein Typ mit mehr als zehntausend zählt
+      also als zehntausend. Ein Eintrag besteht aus der Adresse der Ressource,
+      der Ressource, sofern die Zeile keine Löschmarke ist, einer Anfrage
+      (<code class="literal">PUT</code>, bei einer Löschmarke
+      <code class="literal">DELETE</code>) und einer Antwort (<code class="literal">200</code>
+      oder <code class="literal">204</code> und die Zeit der Zeile). Bei einer Version,
+      mit der eine Ressource angelegt wurde, steht wie bei jeder anderen
+      <code class="literal">PUT</code> und <code class="literal">200</code>.</p>
+<p class="para">Eines sieht in dieser Datei wie ein Fehler aus und bleibt mit Absicht:
+      Die Sortierung ist die Kopie einer Sortierung, die nicht stabil ist
+      (<a class="xref" href="dev-interactions.html#dev-interactions-history-sort">Abschnitt 8.10.15</a>). Und eines folgt
+      daraus, wie die Antwort zusammengesetzt wird: Jede Anfrage liest bis zu
+      zehntausend Zeilen jedes Typs samt ihrem Inhalt, um zwanzig zu
+      senden.</p>
+</section>
+<section id="dev-interactions-metadata" class="section">
+<h2 class="title"><span class="label">8.7. </span>Das CapabilityStatement und seine Nachbarn</h2>
+<p class="para"><span id="dev-interactions-metadata-indexterm-1" class="indexterm"></span><span id="dev-interactions-metadata-indexterm-2" class="indexterm"></span><span id="dev-interactions-metadata-indexterm-3" class="indexterm"></span><code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Metadata<wbr>.scaly</code>
+      enthält vier kleine Handler, die die Datenbank gar nicht oder nur
+      wenig fragen.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">metadata</code>, <code class="literal">GET <span class="nb">/f</span>ire<span class="nb">/m</span>etadata</code></dt>
+<dd class="listitem"><p class="para">Sendet den Datensatz <code class="literal">=:capability</code>, wie er
+            dasteht. Das Laufzeitsystem setzt nichts zusammen: Das ganze
+            CapabilityStatement ist ein Text, den der Generator mit
+            <code class="function">scaly-<wbr>capability</code> und
+            <code class="function">scaly-<wbr>capability-<wbr>resource</code> aus
+            <code class="filename">codegen/<wbr>model.scm</code> geschrieben hat. Für
+            jeden Typ, den der Server speichert, nennt es die Interaktionen
+            (die beiden Historien nur bei einem Typ mit Historie;
+            <code class="literal">vread</code> bei jedem Typ, weil die Route dafür bei
+            einem Typ ohne Historie mit der aktuellen Version antwortet),
+            <code class="literal">versioned</code> oder
+            <code class="literal">no<span class="nb">-v</span>ersion</code>, die drei bedingten Formen
+            (<code class="literal">conditionalDelete</code> ist
+            <code class="literal">multiple</code>: jeder Treffer wird gelöscht) sowie
+            Name und Typ jedes Suchparameters, den der Server beantwortet,
+            darunter <code class="literal">_id</code>; für den Server nennt es
+            <code class="literal">transaction</code>, <code class="literal">batch</code> und
+            <code class="literal">history-<wbr>system</code>. Es nennt weder eine Software
+            noch ein Datum noch eine Operation. Weil es durch
+            <code class="function">send_resource</code> geht, wird es auch als XML
+            oder als Seite gesendet. In einem Beispiellauf mit den
+            146 Typen des Modells ist das JSON 123 917 Bytes lang.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">search_<wbr>parameters</code>, <code class="literal">GET <span class="nb">/f</span>ire<span class="nb">/S</span>earchParameter?base=</code><var class="replaceable">Typ</var><span id="dev-interactions-metadata-indexterm-4" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para">Sendet den <code class="literal">P</code>-Datensatz des Typs: ein
+            Bundle mit einem <code class="literal">SearchParameter</code> für jeden
+            seiner Suchparameter, der einen Ausdruck hat, jeweils mit Code,
+            Basis, Typ und Ausdruck und sonst nichts. Nur das erste
+            <code class="literal">base</code> des Query-Strings zählt. Ein Typ ohne
+            diesen Datensatz, ein Name, der kein Typ ist, und eine Anfrage
+            ohne <code class="literal">base</code> bekommen das leere Bundle, das
+            <code class="function">model_<wbr>search_<wbr>parameters</code> als Text
+            enthält.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">healthz</code>, <code class="function">readyz</code><span id="dev-interactions-metadata-indexterm-5" class="indexterm"></span></dt>
+<dd class="listitem"><p class="para"><code class="literal">GET <span class="nb">/h</span>ealthz</code> antwortet mit
+            <code class="literal">healthy</code> als reinem Text, ohne die Datenbank
+            zu fragen: Der Prozess läuft. <code class="literal">GET <span class="nb">/r</span>eadyz</code>
+            antwortet mit <code class="literal">ready</code>, wenn die Datenbank laut
+            <code class="function">database_<wbr>ready</code> antwortet, und sonst mit
+            Status 503 ohne Rumpf. Beide liegen außerhalb von
+            <code class="literal"><span class="nb">/f</span>ire</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-interactions-admin" class="section">
+<h2 class="title"><span class="label">8.8. </span>Die Wartungsrouten einer Datenbank</h2>
+<p class="para"><span id="dev-interactions-admin-indexterm-1" class="indexterm"></span><span id="dev-interactions-admin-indexterm-2" class="indexterm"></span><span id="dev-interactions-admin-indexterm-3" class="indexterm"></span><code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Admin<wbr>.scaly</code>
+      enthält die Routen außerhalb von <code class="literal"><span class="nb">/f</span>ire</code>, die eine
+      Datenbank als Ganzes ändern. <code class="function">serve_<wbr>model</code> trägt
+      sie vor den Routen der Typen ein. Jede antwortet mit Status 200 und
+      einem OperationOutcome vom Schweregrad
+      <code class="literal">information</code>
+      (<code class="function">send_information</code>), das in einem Satz sagt, was
+      getan wurde; wann welche Route gebraucht wird, steht in
+      <a class="xref" href="user-databases.html">Kapitel 6, „Die Datenbank: was sie enthält und wie sie gepflegt wird“ im Buch <cite>Benutzerhandbuch</cite></a>.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 37%"><col style="width: 21%"><col style="width: 42%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Route</th>
+<th class="entry" scope="col">Handler</th>
+<th class="entry" scope="col">Was sie tut</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">GET</code>, <code class="literal">POST <span class="nb">/p</span>urgeschema/</code><var class="replaceable">Typ</var></td>
+<td class="entry"><code class="function">purge</code></td>
+<td class="entry">entfernt endgültig, was von jeder gelöschten Ressource
+              des Typs übrig ist: ihre Historie
+              (<code class="function">resource_<wbr>purge</code>); mit
+              <code class="literal">?before=</code> nur bei denen, die vor diesem
+              Zeitpunkt gelöscht wurden. <code class="function">put_instant</code>
+              vervollständigt den Zeitpunkt: Ein Datum allein gilt als
+              sein erster Augenblick, eine Zeit ohne Zeitzone als Weltzeit. Ein
+              Zeitpunkt, den die Datenbank nicht lesen kann, ergibt
+              Status 400</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/a</span>dmin/<wbr>undelete/</code><var class="replaceable">Typ</var></td>
+<td class="entry"><code class="function">undelete_all</code></td>
+<td class="entry">stellt jede gelöschte Ressource des Typs wieder her, jede
+              so, wie es <code class="function">undelete</code> aus den Handlern mit
+              einer einzelnen tut, und meldet, wie viele es waren</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/a</span>dmin/<wbr>indexes/<wbr>create</code>,
+              <code class="literal"><span class="nb">/a</span>dmin/<wbr>indexes<span class="nb">/d</span>rop</code></td>
+<td class="entry"><code class="function">indexes_<wbr>create</code>,
+              <code class="function">indexes_drop</code></td>
+<td class="entry">legt die Suchindizes an oder entfernt sie
+              (<code class="function">database_<wbr>indexes</code>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/a</span>dmin/<wbr>createsearch/</code><var class="replaceable">Typ</var><code class="literal">/</code><var class="replaceable">Parameter</var>,
+              <code class="literal"><span class="nb">/a</span>dmin/<wbr>dropsearch/</code>...</td>
+<td class="entry"><code class="function">create_<wbr>search</code>,
+              <code class="function">drop_search</code></td>
+<td class="entry">legt die Tabelle eines einzelnen Suchparameters an und
+              füllt sie aus den gespeicherten Ressourcen, oder entfernt sie
+              (<code class="function">search_<wbr>table</code>); bei einem Parameter, der
+              eine Spalte ist, füllt sie die Spalte neu. Status 400 bei
+              einem Parameter, den der Typ nicht hat, und bei einem, der
+              eine Spalte ist, wenn seine Tabelle entfernt werden soll; 409,
+              wenn eine Tabelle angelegt werden soll, die es schon gibt und
+              die Zeilen enthält</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/a</span>dmin<span class="nb">/s</span>eed</code></td>
+<td class="entry"><code class="function">seed</code></td>
+<td class="entry">lädt die Anfangsdaten noch einmal
+              (<a class="xref" href="dev-interactions.html#dev-interactions-seed">Abschnitt 8.9</a>); die Antwort ist
+              <code class="literal">Seed data loaded</code> (Anfangsdaten geladen),
+              gleich, was geladen wurde, oder <code class="literal">No seed data loaded:
+              there is no seed directory</code> (keine Anfangsdaten
+              geladen: es gibt kein Verzeichnis dafür)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/a</span>dmin/</code><var class="replaceable">Geheimnis</var><code class="literal"><span class="nb">/r</span>eseed/</code><var class="replaceable">Typ</var></td>
+<td class="entry"><code class="function">reseed</code></td>
+<td class="entry">leert den Typ (<code class="function">resource_<wbr>truncate</code>)
+              und lädt seine Anfangsdaten neu; die Antwort zählt, wie viele
+              Ressourcen angelegt und aktualisiert wurden und wie viele
+              gescheitert sind, und ihr Schweregrad ist
+              <code class="literal">warning</code>, wenn eine gescheitert ist</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-interactions-admin-indexterm-4" class="indexterm"></span>Wem
+      sie antworten: jedem, der den Server erreicht. Der Server
+      authentifiziert niemanden (<a class="xref" href="install-configuring.html">Kapitel 4, „Den Server konfigurieren“ im Buch <cite>Installation</cite></a>), und
+      bis auf eine verlangen diese Routen nichts.
+      <code class="function">reseed</code> antwortet nur, wenn die Umgebung ein
+      <code class="envar">ReseedSecret</code> nennt und es in der Adresse steht; ohne
+      die Einstellung und bei einem falschen Geheimnis antwortet die Route
+      mit Status 404 ohne Rumpf, als gäbe es sie nicht.</p>
+<p class="para">Bei einem Typ, den der Server nicht speichert, verhalten sich die
+      Routen verschieden: Das endgültige Löschen und die beiden Routen einer
+      Suchtabelle antworten mit Status 404 ohne Rumpf
+      (<code class="function">send_nothing</code>), <code class="function">undelete_all</code>
+      und <code class="function">reseed</code> mit Status 400,
+      <code class="literal">Unknown resource type </code> (unbekannter Ressourcentyp)
+      und dem Namen (<code class="function">unknown_type</code>).</p>
+</section>
+<section id="dev-interactions-seed" class="section">
+<h2 class="title"><span class="label">8.9. </span>Anfangsdaten</h2>
+<p class="para"><span id="dev-interactions-seed-indexterm-1" class="indexterm"></span><span id="dev-interactions-seed-indexterm-2" class="indexterm"></span><span id="dev-interactions-seed-indexterm-3" class="indexterm"></span><span id="dev-interactions-seed-indexterm-4" class="indexterm"></span><code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Seed<wbr>.scaly</code>
+      ist eine einzige Prozedur:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> seed_load(scope: u64, only: Slice[u8], <span class="k">mutable</span> totals: ref[Array[i64]]) <span class="k">returns</span> bool</code></pre>
+<p class="para">Sie liest das Verzeichnis, das die Umgebung als
+      <code class="envar">SeedDataPath</code> nennt, sonst
+      <code class="filename made">seed</code> unter dem Verzeichnis, in dem
+      der Server gestartet wurde. Gibt es keines, tut sie nichts und liefert
+      <code class="literal">false</code>; das beachtet nur die Route
+      <code class="function">seed</code>. Aus dem Verzeichnis selbst, nicht aus denen
+      darunter, nimmt sie die Dateien, deren Namen auf
+      <code class="filename made">.json</code> enden, in der Reihenfolge ihrer
+      Namen ohne Unterscheidung von Groß- und Kleinschreibung
+      (<code class="function">name_before</code>). Übergangen wird eine Datei, die
+      kein JSON-Objekt ist; ebenso eine, die kein Bundle ist, wenn
+      <code class="varname">only</code> keinen Typ nennt; und ebenso ein Bundle vom
+      Typ <code class="literal">transaction</code> oder <code class="literal">batch</code>.
+      Jeder Eintrag jedes anderen Bundles, gleich, welchen Typ es sich
+      zuschreibt, geht durch <code class="function">searchset_<wbr>entry</code>: Seine
+      Ressource wird vom Validator geprüft und unter der ID gespeichert, die
+      sie nennt. Steht in <code class="varname">only</code> ein Typ, werden die
+      Einträge anderer Typen weggelassen. <code class="varname">totals</code> zählt
+      drei Zahlen nach dem Status, mit dem jeder Eintrag beantwortet wurde:
+      angelegt, aktualisiert, gescheitert. Was nicht hineinkommt, steht in
+      der Ausgabe des Servers, Datei für Datei (eine Datei, die kein
+      JSON-Objekt ist, eine, die kein Bundle ist, wie viele Ressourcen einer
+      Datei gescheitert sind), und am Ende stehen die drei Zahlen; nur eine
+      Transaktion oder ein Batch wird ohne eine Zeile übergangen.</p>
+<p class="para">Aufgerufen wird sie an vier Stellen: von
+      <code class="function">serve_<wbr>model</code> beim Start, einmal, wenn der Server
+      kein Schema vorgefunden und es angelegt hat
+      (<code class="function">database_<wbr>is_<wbr>fresh</code>); von den Routen
+      <code class="function">seed</code> und <code class="function">reseed</code>; und von
+      einem Upgrade-Schritt, der einen neuen Ressourcentyp nennt
+      (<code class="function">upgrade_step</code> in
+      <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Upgrade<wbr>.scaly</code>), mit dem
+      Typ und in der Transaktion des Schritts. Weil eine Ressource unter
+      ihrer ID gespeichert wird, entsteht bei zweimaligem Laden von jeder
+      eine zweite Version und nichts doppelt. Ein Beispiellauf verwendete das
+      Verzeichnis <code class="filename">tools/<wbr>turns<span class="nb">/s</span>eed/</code>, unter dessen
+      Ressourcen ein Practitioner mit einem Datum ist, das es in keinem
+      Kalender gibt, ein Patient ohne ID und eine Ressource eines Typs, den
+      es nicht gibt. Der Server startete ohne diese drei, und
+      <code class="function">reseed</code> für <code class="literal">Patient</code>
+      antwortete:</p>
+<pre class="screen">
+{"resourceType":"OperationOutcome","issue":[{"severity":"warning","code":"informational","diagnostics":"Patient reseeded: 1 created, 0 updated, 1 failed"}]}</pre>
+</section>
+<section id="dev-interactions-must" class="section">
+<h2 class="title"><span class="label">8.10. </span>Was gelten muss</h2>
+<section id="dev-interactions-address" class="section">
+<h3 class="title"><span class="label">8.10.1. </span>Ein Schreibvorgang speichert die Ressource, die seine Adresse nennt</h3>
+<p class="para"><span id="dev-interactions-address-indexterm-1" class="indexterm"></span><span id="dev-interactions-address-indexterm-2" class="indexterm"></span><span id="dev-interactions-address-indexterm-3" class="indexterm"></span>Das
+        Repository speichert, was es bekommt, unter dem Typ und der ID, die
+        man ihm übergibt, und die Suchtabellen werden wie die dieses Typs
+        gefüllt. Es beachtet nicht, als was sich die Ressource selbst
+        bezeichnet. Deshalb prüft jeder Handler, der eine Ressource und eine
+        Adresse annimmt, die Ressource an der Adresse, bevor er das
+        Repository aufruft: Der <code class="literal">resourceType</code> muss da sein
+        und mit dem der Adresse übereinstimmen, und hat die Ressource eine
+        <code class="literal">id</code>, so muss auch sie die der Adresse sein; eine
+        Ressource ohne ID wird unter der ID der Adresse gespeichert. Die ID
+        der Adresse selbst muss die Form einer ID haben
+        (<code class="function">valid_id</code>): Die IDs, die eine umgekehrte Kette
+        findet, werden mit Kommas dazwischen weitergereicht; eine Ressource,
+        deren ID ein Komma enthält, findet eine solche Kette also nicht. Ohne all das wird
+        eine <code class="literal">Observation</code>, die an eine Adresse von
+        <code class="literal">Patient</code> gesendet wird, unter den Patienten
+        gespeichert und als Patient gelesen, und eine Ressource wird unter
+        einer ID gefunden, die sie nicht nennt.</p>
+<p class="para">Zwei Wege hinein werden leicht vergessen, weil sie nicht die
+        einfache Aktualisierung sind. <code class="function">resource_<wbr>import</code>,
+        mit dem eine Version durch <code class="literal">PUT</code> an
+        <code class="literal">Patient/<wbr>_history<span class="nb">/x</span></code> übernommen wird, ruft
+        <code class="function">acceptable</code> nicht auf
+        (<a class="xref" href="dev-interactions.html#dev-interactions-patch-unchecked">Abschnitt 8.10.11</a>), lässt aber nur
+        das weg: Es prüft die Form der ID, den Typ und die ID, und jede
+        Ablehnung hat Status 400. Und <code class="function">put_entry</code> prüft
+        dasselbe bei einem <code class="literal">PUT</code> in einem Batch und in
+        einer Transaktion und bei jedem Eintrag eines Searchsets; die
+        Vorprüfung einer Transaktion prüft den Typ schon ein erstes Mal.
+        Kommt ein neuer Weg für eine Ressource hinzu, werden auch dort alle
+        drei geprüft. Das sichert <code class="filename">tools/<wbr>checks/<wbr>writes.sh</code>: Das
+        Skript sendet auf jedem der beiden Wege eine Ressource eines anderen
+        Typs, eine ohne Typ und eine mit einer anderen ID und prüft
+        hinterher, dass nichts gespeichert wurde.</p>
+</section>
+<section id="dev-interactions-rollback" class="section">
+<h3 class="title"><span class="label">8.10.2. </span>Ein Rollback hinterlässt eine Spur: Die einzige Version wird nicht zurückgenommen</h3>
+<p class="para"><span id="dev-interactions-rollback-indexterm-1" class="indexterm"></span><span id="dev-interactions-rollback-indexterm-2" class="indexterm"></span><span id="dev-interactions-rollback-indexterm-3" class="indexterm"></span>Ein
+        Rollback nimmt die aktuelle Version weg und stellt die vorige an ihre
+        Stelle. Bei einer Ressource mit nur einer Version gibt es keine
+        vorige: Würde der Rollback ausgeführt, verschwände die Ressource,
+        ohne dass ihre Historie eine Löschung enthielte, und beim Lesen
+        hieße es, es habe sie nie gegeben, während es bei einer gelöschten
+        Ressource heißt, dass sie gelöscht ist. Deshalb liest
+        <code class="function">sql_rollback</code> in
+        <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>sql/<wbr>ResourceRepository<wbr>.scaly</code>
+        die letzte Zeile der Historie, bevor es irgendetwas löscht. Gibt es
+        keine, beendet es die Transaktion, ohne etwas getan zu haben, und
+        liefert <code class="constant">CONFLICT</code>.
+        <code class="function">resource_<wbr>rollback_post</code> macht daraus Status 409,
+        <code class="literal">Patient<span class="nb">/r</span>1 has no earlier version to roll back
+        to</code> (es gibt keine frühere Version, auf die zurückgegangen
+        werden könnte); bei einer Version, die nicht die aktuelle ist,
+        bleibt es bei Status 404. Die Reihenfolge ist die Regel: Eine
+        Anweisung, die etwas entfernt, kommt hinter der, die findet, was an
+        dessen Stelle tritt. Das sichert
+        <code class="filename">tools/<wbr>checks/<wbr>writes.sh</code>: die Ablehnung, die
+        Ressource und ihre Historie danach und den Rollback einer zweiten
+        Version, nach dem die erste wieder die einzige ist.</p>
+</section>
+<section id="dev-interactions-raw" class="section">
+<h3 class="title"><span class="label">8.10.3. </span>Was ein Client gespeichert hat, geht an einen Browser wie etwas Fremdes</h3>
+<p class="para"><span id="dev-interactions-raw-indexterm-1" class="indexterm"></span>Die
+        Seiten des Servers und die Bytes eines Binarys haben denselben
+        Ursprung. Eine gespeicherte Seite, deren Skripte dort liefen, könnte
+        jede Ressource lesen und schreiben, die ihr Betrachter lesen und
+        schreiben kann. Code, der Bytes unter einem Typ sendet und beides
+        von einem Client hat, ruft deshalb zuerst
+        <code class="function">sandbox_<wbr>fields</code> auf und schickt den Typ durch
+        <code class="function">raw_media_type</code>. Die Seiten, die der Server
+        selbst erzeugt, haben diese Kopfzeilen nicht, denn ihre Skripte
+        müssen laufen. Für eine neue Antwort, die kein JSON ist und enthält,
+        was ein Client gespeichert hat, ist dasselbe fällig. Das sichert
+        <code class="filename">tools/<wbr>checks/<wbr>binary.sh</code>: Seiten, Bilder und
+        Bytes unter vielen Typen, Typen mit einem Zeilenende oder einem
+        Zeichen außerhalb von ASCII darin und die Antworten in XML.</p>
+</section>
+<section id="dev-interactions-words" class="section">
+<h3 class="title"><span class="label">8.10.4. </span>Der Wortlaut einer Ablehnung ist der des C#-Servers, und jeder Handler hat seinen eigenen für denselben Fehler</h3>
+<p class="para"><span id="dev-interactions-words-indexterm-1" class="indexterm"></span>Jeder
+        Diagnosetext in diesen Modulen, jeder Code eines Issues und jeder
+        Status ist der, mit dem der C#-Server dieselbe Anfrage beantwortet;
+        verglichen werden Bytes, also ist ein Komma schon ein Unterschied.
+        Deshalb stehen hier Texte, die niemand für diesen Code schreiben
+        würde: Die Ablehnung von <code class="function">conforms</code> nennt Klassen
+        von .NET und eine <code class="literal">LineNumber</code>, die immer 0 ist,
+        und ein Binary, dessen Daten kein base64 sind, wird mit einem Satz
+        über <span class="quote">„a valid Base-64 string“</span> (eine gültige
+        base64-Zeichenkette) und <span class="quote">„padding characters“</span>
+        (Füllzeichen) abgelehnt. Aus demselben Grund wird derselbe Fehler
+        von Stelle zu Stelle verschieden beantwortet.
+        <code class="constant">UNREADABLE</code> ergibt Status 400 mit dem Code
+        <code class="literal">invalid</code> beim Anlegen, beim Aktualisieren und bei
+        einem Patch, Status 400 in einem Eintrag eines Bundles, Status 500 mit
+        dem Code <code class="literal">exception</code> bei einer übernommenen Version
+        und Status 500 mit <code class="literal">An unexpected internal error
+        occurred.</code> (ein unerwarteter interner Fehler ist
+        aufgetreten) beim bedingten Aktualisieren. Ein Eintrag eines Bundles
+        meldet <code class="literal">Entry missing request</code> (dem Eintrag fehlt
+        die Anfrage), die Vorprüfung einer Transaktion <code class="literal">Bundle entry
+        missing request</code>. Eine Änderung, die das vereinheitlicht
+        oder einen Satz besser formuliert, lässt den Server anders antworten
+        als den C#-Server. Ein Text wird nur zusammen mit upstream geändert
+        (<a class="xref" href="dev-upstream.html">Kapitel 5</a>). Das sichert
+        <b class="command">tools/<wbr>measure.s<span class="nb">h t</span>urns</b>: Die Dateien aus
+        <code class="filename">tools/<wbr>turns/<wbr>refused/</code> werden an beide Server
+        gesendet, und die Antworten müssen dieselben Bytes sein, ebenso die
+        auf die Zeilen von <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code> und
+        <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code>, die abgelehnt
+        werden.</p>
+</section>
+<section id="dev-interactions-document-order" class="section">
+<h3 class="title"><span class="label">8.10.5. </span>Die Klasse wird in der Reihenfolge des Dokuments gefragt, das dabei neu geschrieben wird; die Regeln werden in der des Modells gefragt</h3>
+<p class="para"><span id="dev-interactions-document-order-indexterm-1" class="indexterm"></span>Die
+        beiden Teile des Validators gehen in verschiedener Reihenfolge vor,
+        und keiner darf die des anderen übernehmen.
+        <code class="function">conforms</code> muss die Member so nehmen, wie sie im
+        Dokument aufeinanderfolgen, denn die Ablehnung gilt dem ersten Wert, der
+        <em class="emphasis">im Dokument</em> nicht passt, und nennt das Byte, an
+        dem er steht: Richtete sich der Durchlauf nach dem Modell, würde von
+        zwei falschen Werten der andere genannt, mit einer anderen Position.
+        Und der Durchlauf muss jeden Member schreiben, an dem er
+        vorbeikommt, auch einen, den der Typ nicht kennt, mit
+        <code class="methodname">JsonWriter<wbr>.key_<wbr>dotnet</code> und
+        <code class="methodname">JsonWriter<wbr>.value_<wbr>dotnet</code>, sonst ist die
+        Position um das zu klein, was weggelassen wurde.
+        <code class="function">validate</code> muss sich nach den Zeilen des
+        Datensatzes richten, weil die Issues in dieser Reihenfolge
+        aufgeführt werden, gleich, welche das Dokument hat. Eine neue Regel
+        kommt in <code class="function">validate</code> oder
+        <code class="function">validate_<wbr>value</code> an die Stelle, an der sie bei
+        den Regeln des C#-Servers steht, nicht ans Ende. Das sichert
+        <code class="filename">tools/<wbr>turns/<wbr>refused/</code>:
+        <code class="filename">tools/<wbr>turns/<wbr>refused/<wbr>Patient<wbr>.type-<wbr>order.json</code> hat
+        zwei falsche Werte hinter einem Member, den das Modell nicht kennt,
+        und <code class="filename">tools/<wbr>turns/<wbr>refused/<wbr>Patient<wbr>.nested.json</code>
+        verletzt Regeln in mehreren Tiefen.</p>
+</section>
+<section id="dev-interactions-first-look" class="section">
+<h3 class="title"><span class="label">8.10.6. </span>Die Vorprüfung einer Transaktion ist nicht der Validator und wird es nicht</h3>
+<p class="para"><span id="dev-interactions-first-look-indexterm-1" class="indexterm"></span><code class="function">transaction_<wbr>entry_<wbr>valid</code>
+        verlangt von einem Eintrag wenig, darunter etwas, das fehl am Platz
+        scheint: Ein Member <code class="literal">active</code> muss ein boolescher
+        Wert sein, und zwar bei jedem Typ. Was die Prozedur findet,
+        beantwortet sie sofort und mit eigenen Worten: Eine Ressource, der
+        ein erforderlicher Member fehlt, wird mit dem Code
+        <code class="literal">required</code> und mit <code class="literal">Missing required field:
+        </code> (ein erforderliches Feld fehlt) und dem Namen des Members
+        abgelehnt, während der Validator <code class="literal">must not be
+        null.</code> meldet. Lehnt der Validator
+        eine Ressource wegen etwas ab, wonach die Vorprüfung nicht fragt, so
+        besteht sie die Vorprüfung und scheitert später, innerhalb der
+        Transaktion, und die Antwort ist <code class="literal">Transaction processing
+        failed: </code> um das OperationOutcome des Validators herum. Welche
+        der beiden Meldungen ein Client für eine Ressource bekommt, gehört
+        zur Antwort. Deshalb wird die Vorprüfung nicht durch einen Aufruf
+        von <code class="function">acceptable</code> ersetzt, und die Regeln des
+        Validators werden nicht in sie verlegt. Das sichert
+        <b class="command">tools/<wbr>measure.s<span class="nb">h t</span>urns</b> mit
+        <code class="filename">tools/<wbr>turns/<wbr>bundles/<wbr>transaction-<wbr>invalid.json</code>
+        und
+        <code class="filename">tools/<wbr>turns/<wbr>bundles/<wbr>transaction-<wbr>mismatch.json</code>
+        (die <code class="literal">BUNDLE</code>-Zeilen von
+        <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code>).</p>
+</section>
+<section id="dev-interactions-scope" class="section">
+<h3 class="title"><span class="label">8.10.7. </span>Jeder Aufruf des Repositorys durch einen Eintrag bekommt den Scope des Bundles</h3>
+<p class="para"><span id="dev-interactions-scope-indexterm-1" class="indexterm"></span><span id="dev-interactions-scope-indexterm-2" class="indexterm"></span>Von
+        der Transaktion eines Bundles weiß das Repository nicht von selbst.
+        <code class="function">bundle_post</code> hat den <code class="varname">scope</code>
+        und übergibt ihn an <code class="function">process_<wbr>entry</code> oder
+        <code class="function">searchset_<wbr>entry</code>. Diese geben ihn an jedes
+        <code class="function">resource_<wbr>create</code>,
+        <code class="function">resource_<wbr>update</code>,
+        <code class="function">resource_<wbr>select</code> und
+        <code class="function">resource_<wbr>delete</code> weiter, das sie aufrufen, an
+        <code class="function">search_<wbr>matches</code> und
+        <code class="function">conditional_<wbr>matches</code>, deren Suchen für eine
+        Kette ebenfalls in der Transaktion laufen, und an
+        <code class="function">put_entry</code>. Ein Aufruf, der bei einem
+        Eintrag neu hinzukommt und an dieser Stelle eine 0 hat, gehört nicht
+        zur Transaktion des Bundles. Und jeder Weg, der nach
+        <code class="function">transaction_<wbr>begin</code> aus
+        <code class="function">bundle_post</code> hinausführt, beendet die
+        Transaktion mit <code class="function">transaction_end</code>: Bei PostgreSQL
+        und SQL Server ist der Scope eine Verbindung aus dem Pool, die nur
+        dort zurückgegeben wird. Das sichert
+        <b class="command">tools/<wbr>measure.s<span class="nb">h t</span>urns</b> mit
+        <code class="filename">tools/<wbr>turns/<wbr>bundles/<wbr>transaction-<wbr>fails.json</code> (die
+        Antwort; keine Zeile fragt hinterher nach dem Patienten, den die
+        Transaktion angelegt hätte) und
+        <code class="filename">tools/<wbr>variant-<wbr>test.sh</code> mit
+        <code class="filename">tools/<wbr>variants/<wbr>nohistory/<wbr>transaction.json</code>,
+        einer Transaktion, die festgeschrieben wird und nach der die Zeilen
+        verglichen werden.</p>
+</section>
+<section id="dev-interactions-entry-shape" class="section">
+<h3 class="title"><span class="label">8.10.8. </span>Die Antwort eines Eintrags beginnt mit ihrem Status, und zwei Leser verlassen sich auf die Stelle</h3>
+<p class="para"><span id="dev-interactions-entry-shape-indexterm-1" class="indexterm"></span><code class="function">answer_<wbr>entry</code>
+        schreibt <code class="literal">{"response":{"status":"</code> und dann den
+        Status. Das sind 23 Bytes, und an dieser Stelle wird der Status
+        wieder gelesen, und zwar als Bytes: <code class="function">bundle_post</code>
+        sieht sich Byte 23 an, um festzustellen, ob ein Eintrag einer
+        Transaktion gescheitert ist (eine 4 oder eine 5), und
+        <code class="function">seed_load</code> die Bytes 23 bis 25, um einen Eintrag
+        als angelegt (201), aktualisiert (200) oder gescheitert zu zählen.
+        Steht ein Member vor <code class="literal">response</code> oder darin vor
+        <code class="literal">status</code>, so entscheidet das falsche Byte, ob eine
+        Transaktion gelingt oder scheitert, und jede Zählung der
+        Anfangsdaten ist falsch, ohne eine Meldung. Neue Member bekommt die
+        Antwort eines Eintrags hinter dem Status. Das sichert
+        <code class="filename">tools/<wbr>turns/<wbr>bundles/<wbr>transaction-<wbr>fails.json</code> für
+        den ersten Leser, und für den zweiten sichern es die
+        <code class="literal">reseed</code>-Zeilen von
+        <code class="filename">tools/<wbr>turns/<wbr>last.txt</code>, beides in
+        <b class="command">tools/<wbr>measure.s<span class="nb">h t</span>urns</b>.</p>
+</section>
+<section id="dev-interactions-bundle-bytes" class="section">
+<h3 class="title"><span class="label">8.10.9. </span>Ein Eintrag speichert, was die einzelne Anfrage speichern würde, an der Stelle, an der er steht</h3>
+<p class="para">Nichts in <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Bundle<wbr>.scaly</code>
+        ändert eine Ressource, bevor sie gespeichert wird, oder verschiebt
+        einen Eintrag: Keine Referenz wird umgeschrieben, keine Reihenfolge
+        erzwungen (<a class="xref" href="dev-interactions.html#dev-interactions-bundle-not">Abschnitt 8.3.2</a>). Die
+        Zeilen, die ein Bundle hinterlässt, werden wie alle anderen mit
+        denen des C#-Servers verglichen, und ein Server, der die Referenzen
+        einer Transaktion auflöst, würde andere Bytes speichern als einer,
+        der das nicht tut. Wer will, dass ein Bundle mehr leistet, ändert
+        zuerst upstream. Die gespeicherte Referenz selbst sichert kein Test:
+        Keine Testvorlage hat einen Eintrag, der auf einen anderen verweist.
+        Die Reihenfolge ist dort gesichert, wo ein Eintrag von dem vor ihm
+        abhängt, in
+        <code class="filename">tools/<wbr>variants/<wbr>nohistory/<wbr>transaction.json</code>: Der
+        vierte Eintrag liest dort, was der erste geschrieben hat.</p>
+</section>
+<section id="dev-interactions-patch-text" class="section">
+<h3 class="title"><span class="label">8.10.10. </span>Ein Patch schreibt das ganze Dokument neu, im Text von .NET, und vergleicht Texte</h3>
+<p class="para"><span id="dev-interactions-patch-text-indexterm-1" class="indexterm"></span>Das
+        Ergebnis eines Patches wird gespeichert, also muss es aus den Bytes
+        bestehen, die der C#-Server für denselben Patch speichert. Deshalb
+        schreibt <code class="function">write_<wbr>changed</code> jeden Wert, den der
+        Patch nicht antastet, mit
+        <code class="methodname">JsonWriter<wbr>.value_<wbr>dotnet</code> und jeden Namen mit
+        <code class="methodname">JsonWriter<wbr>.key_<wbr>dotnet</code>, und der Wert einer
+        Operation kommt als Text hinein, der auf dieselbe Weise entstanden
+        ist (<code class="function">operation_<wbr>value</code>). Auch die Reihenfolge der
+        Member gehört dazu: Ein vorhandener Member behält seinen Platz, ein
+        neuer ist der letzte. <code class="literal">test</code> vergleicht zwei solche
+        Texte. Zwei Objekte mit denselben Membern in anderer Reihenfolge
+        sind also nicht gleich, und <code class="literal">5</code> und
+        <code class="literal">5.0</code> sind es auch nicht. Eine Änderung, die den
+        geparsten Wert an Ort und Stelle bearbeitet oder Werte statt Texte
+        vergleicht, ändert gespeicherte Zeilen und Antworten. Das sichern
+        die <code class="literal">PATCH</code>-Zeilen von
+        <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code> mit den Dateien aus
+        <code class="filename">tools/<wbr>turns/<wbr>steps/<wbr>patch/</code> sowie die
+        Leseanfragen und Historien, die dort auf sie folgen.</p>
+</section>
+<section id="dev-interactions-patch-unchecked" class="section">
+<h3 class="title"><span class="label">8.10.11. </span>Was ein Patch hinterlässt, wird ungeprüft gespeichert</h3>
+<p class="para">Es liegt nahe, <code class="function">acceptable</code> auf das Ergebnis
+        eines Patches anzuwenden. Warum das nicht geschieht, sagt der Kopf
+        von <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Patch<wbr>.scaly</code>: Der
+        Patch wird <span class="quote">„like upstream“</span> (wie upstream) angewendet,
+        mit <span class="quote">„no validation of what comes out“</span> (ohne Validierung
+        dessen, was herauskommt), und ein Server, der validierte, würde mit
+        Status 400 ablehnen, was der andere speichert. Eines verlangt
+        <code class="function">resource_<wbr>patch</code> selbst vom Ergebnis: dass es den
+        Typ der Adresse nennt. Sonst könnte in der Tabelle der Patienten
+        etwas stehen, das sich Group nennt oder gar keinen Typ angibt, und
+        jede Antwort, die aus der Zeile entsteht, würde es so wiedergeben;
+        das sichert <code class="filename">tools/<wbr>checks/<wbr>small.sh</code>. Auch der
+        Inhalt einer übernommenen Version wird nicht validiert:
+        <code class="function">resource_<wbr>import</code> ist für eine Version da, die
+        unter einem älteren Modell geschrieben wurde und die das Modell des
+        Servers ablehnen kann. Das sichert
+        <code class="filename">tools/<wbr>checks/<wbr>writes.sh</code> mit einem
+        <code class="literal">gender</code>, das ein einfaches
+        <code class="literal">PUT</code> ablehnt. Bei einem Patch sichert es kein
+        Test: Die Antworten auf die Patches von
+        <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code> werden zwar verglichen,
+        aber keine der Dateien aus
+        <code class="filename">tools/<wbr>turns/<wbr>steps/<wbr>patch/</code> hinterlässt eine
+        Ressource, die der Validator ablehnen würde.</p>
+</section>
+<section id="dev-interactions-patch-version" class="section">
+<h3 class="title"><span class="label">8.10.12. </span>Ein Patch schreibt gegen die Version, die er gelesen hat, und liest If-Match auf seine eigene Weise</h3>
+<p class="para"><span id="dev-interactions-patch-version-indexterm-1" class="indexterm"></span>Zwischen
+        dem Lesen und dem Schreiben eines Patches kann eine andere Anfrage
+        die Ressource schreiben. <code class="function">resource_<wbr>patch</code> hält
+        keine Transaktion über beides offen. Es übergibt
+        <code class="function">resource_<wbr>update</code> die gelesene Version als die
+        erwartete, und wenn dieses <code class="constant">CONFLICT</code> liefert,
+        liest es noch einmal und wendet den Patch auf den neueren Text an,
+        höchstens fünfmal; danach antwortet es mit 409. Ein Schreibvorgang,
+        der dort keine Version nennt, würde den der anderen Anfrage mit dem
+        gepatchten alten Text überschreiben. Das gilt auch für einen Typ
+        ohne Historie: <code class="literal">If<span class="nb">-M</span>atch</code> wird für ihn nicht
+        gelesen, aber die gelesene Version wird trotzdem genannt.</p>
+<p class="para">Die Version, die ein Client nennt, liest
+        <code class="function">patch_<wbr>if_<wbr>match</code> und nicht
+        <code class="function">version_of</code>. Die beiden unterscheiden sich mit
+        Absicht: Bei einem Patch verlangt <code class="literal">If<span class="nb">-M</span>atch: 9</code>
+        keine Version, beim Aktualisieren verlangt es Version 9. Ein
+        gemeinsamer Leser für beide würde eine der beiden Antworten ändern.
+        In Beispielläufen mit PostgreSQL wurden von acht Patches, die
+        gleichzeitig an eine Ressource gesendet wurden, sechs, sieben oder
+        alle acht geschrieben, jeder auf den anderen aufbauend, und die
+        übrigen wurden mit 409 beantwortet. Das sichern die Zeilen von
+        <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code>, die ein
+        <code class="literal">PATCH</code> mit <code class="literal">If<span class="nb">-M</span>atch: W<span class="nb">/"</span>1"</code>,
+        <code class="literal">9</code> und <code class="literal">W<span class="nb">/"</span>10"</code> senden, und für
+        einen Typ ohne Historie
+        <code class="filename">tools/<wbr>variants/<wbr>nohistory/<wbr>steps.txt</code>. Kein Test
+        sendet zwei Schreibvorgänge gleichzeitig.</p>
+</section>
+<section id="dev-interactions-versioned-asked" class="section">
+<h3 class="title"><span class="label">8.10.13. </span>Ein neuer Schreibvorgang oder eine neue Auflistung fragt, ob der Typ eine Historie hat</h3>
+<p class="para"><span id="dev-interactions-versioned-asked-indexterm-1" class="indexterm"></span>In
+        dem Modell, aus dem der Server gewöhnlich gebaut wird, steht nirgends
+        <code class="tag">history</code><code class="literal">="false"</code>.
+        Code, der die Frage vergisst, funktioniert also in jedem
+        gewöhnlichen Lauf. Ein Handler, der bei einem solchen Typ
+        <code class="literal">If<span class="nb">-M</span>atch</code> liest, lehnt einen Schreibvorgang ab,
+        den der Typ ohne Version annimmt; eine Adresse mit
+        <code class="literal"><span class="nb">/_</span>history/</code> nennt eine Historie, die der Typ nicht
+        hat; eine Auflistung über alle Typen, die einen solchen Typ nach
+        seiner Historie fragt, fragt nach einer Tabelle, die es nicht gibt.
+        Jede Stelle, an der es einen Unterschied macht, fragt
+        <code class="function">type_versioned</code>:
+        <code class="function">add_resource_<wbr>routes</code>,
+        <code class="function">resource_put</code>,
+        <code class="function">resource_<wbr>put_<wbr>conditional</code>,
+        <code class="function">resource_<wbr>patch</code>,
+        <code class="function">put_entry</code>,
+        <code class="function">system_<wbr>history</code> und das Repository darunter. Das
+        sichert <code class="filename">tools/<wbr>variant-<wbr>test.sh</code> mit der Variante
+        <code class="filename">tools/<wbr>variants/<wbr>nohistory/</code>: Beide Server werden
+        aus einem Modell erzeugt, in dem <code class="literal">Practitioner</code> und
+        <code class="literal">Binary</code> keine Historie führen, und Schema,
+        Antworten und Zeilen werden verglichen.</p>
+</section>
+<section id="dev-interactions-binary-asked" class="section">
+<h3 class="title"><span class="label">8.10.14. </span>Wo die Bytes eines Binarys liegen, wird gefragt, während der Server läuft, und die rohe Antwort hängt nicht davon ab</h3>
+<p class="para"><span id="dev-interactions-binary-asked-indexterm-1" class="indexterm"></span>Ein
+        einziges Programm bedient drei Datenbanken, und nur bei PostgreSQL
+        hat ein Binary eine Tabelle für seine Bytes. Deshalb fragt
+        <code class="function">keeps_<wbr>data_<wbr>apart</code> bei jedem Aufruf
+        <code class="function">database_<wbr>in_use</code>, und die Stellen des
+        Repositorys, die Daten herausnehmen, wieder einsetzen oder mit einer
+        Version entfernen, fragen <code class="function">keeps_<wbr>data_<wbr>apart</code>;
+        keine fragt nach dem Namen des Typs. Auch eine neue Anweisung, die
+        den Inhalt einer Ressource liest oder entfernt, muss fragen, sonst
+        wird ein Binary bei PostgreSQL mit
+        <code class="literal">"data":null</code> beantwortet oder lässt seine Bytes
+        zurück. Bei <code class="function">send_raw</code> ist es umgekehrt: Es fragt
+        nach dem Namen <code class="literal">Binary</code> und nicht nach der Tabelle,
+        denn die Bytes sind bei jeder Datenbank die Antwort. Das sichert
+        <b class="command">tools/<wbr>measure.s<span class="nb">h t</span>urns</b>: Ein Binary, dessen Daten
+        Leerraum enthalten, wird geschrieben und auf beiden Servern als
+        Ressource und roh gelesen, und was davon gespeichert ist, wird
+        verglichen; die Schritte von
+        <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code> patchen und löschen ein
+        Binary, stellen es wieder her und nehmen eine Version zurück. Bei
+        SQLite und SQL Server lässt das Skript
+        <code class="filename">tools/<wbr>turns/<wbr>refused/<wbr>Binary<wbr>.base64.json</code> weg,
+        weil die Daten dort nicht dekodiert werden und die Ressource
+        gespeichert wird.</p>
+</section>
+<section id="dev-interactions-history-sort" class="section">
+<h3 class="title"><span class="label">8.10.15. </span>Die Historie des Servers wird von einer Kopie der Sortierung von .NET geordnet, und diese Kopie wird nicht durch eine bessere ersetzt</h3>
+<p class="para"><span id="dev-interactions-history-sort-indexterm-1" class="indexterm"></span><span id="dev-interactions-history-sort-indexterm-2" class="indexterm"></span>Zeilen
+        mit demselben Zeitpunkt sind in dieser Liste häufig: Eine Löschmarke
+        hat die Zeit der Version, die durch die Löschung endete. In welcher
+        Reihenfolge zwei solche Zeilen herauskommen, sagen ihre Zeiten
+        nicht. Wie der C#-Server sie ordnet, sagt der Kopf der Datei: mit
+        <code class="literal">List.Sort</code> von .NET, einem Introsort, der nicht
+        stabil ist. Die Antwort muss diese Reihenfolge haben.
+        <code class="function">history_<wbr>order</code> und die Prozeduren, die es
+        aufruft (<code class="function">history_<wbr>intro_sort</code>,
+        <code class="function">history_<wbr>partition</code>,
+        <code class="function">history_<wbr>insertion_sort</code>,
+        <code class="function">history_<wbr>heap_sort</code>), sind dieser Algorithmus
+        Schritt für Schritt: Insertionsort bis zu 16 Zeilen, als
+        Pivotelement der Median von dreien, Heapsort, wenn die Tiefe
+        aufgebraucht ist, und mit <code class="function">history_<wbr>compare</code> der
+        umgekehrte Vergleich, damit die spätere Zeile zuerst kommt. Eine
+        stabile Sortierung, die Sortierung einer anderen Bibliothek oder ein
+        zweiter Schlüssel wie die ID ergäben alle eine gültige Historie, aber
+        eine andere Antwort als die des C#-Servers. Aus demselben Grund
+        bekommt die Sortierung die Zeilen in der Reihenfolge übergeben, in
+        der sie geholt werden: die Typen in der Reihenfolge des Modells, die
+        Zeilen jedes Typs so, wie seine Anweisung sie ordnet. Das sichert
+        <b class="command">tools/<wbr>measure.s<span class="nb">h t</span>urns</b> mit den Zeilen
+        <code class="literal">GET _history</code> von
+        <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code>.</p>
+</section>
+<section id="dev-interactions-history-fhir" class="section">
+<h3 class="title"><span class="label">8.10.16. </span>Eine Adresse in einer Antwort entsteht aus der eigenen Route des Servers, nie aus einem fest hingeschriebenen Pfad</h3>
+<p class="para"><span id="dev-interactions-history-fhir-indexterm-1" class="indexterm"></span>Die
+        Route, unter der der Server antwortet, ist die des Modells:
+        <code class="function">model_<wbr>route</code>. <code class="function">system_<wbr>history</code>
+        bildet seine Adressen aus der Kopfzeile <code class="literal">Host</code> der
+        Anfrage und dieser Funktion, wie es auch die Suchen und die anderen
+        Historien tun. Ein in den Code geschriebener Pfad, etwa
+        <code class="literal"><span class="nb">/f</span>hir</code>, weil viele Server ihn haben, lässt sich
+        kompilieren und sieht in der Antwort richtig aus. Die Links der
+        Seiten und die <code class="literal">fullUrl</code> jedes Eintrags nennen dann
+        aber einen Pfad, unter dem der Server keine Routen hat: Ein Client,
+        der <code class="literal">next</code> folgt, bekommt auf der zweiten Seite
+        404. Das sichert <code class="filename">tools/<wbr>checks/<wbr>small.sh</code>: Das
+        Skript vergleicht den Link <code class="literal">self</code> von
+        <code class="literal">_history</code> mit der Adresse, die es angefragt hat.
+        Dass der C#-Server dasselbe schreibt, sichern die Zeilen
+        <code class="literal">GET _history</code> von
+        <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code>.</p>
+</section>
+<section id="dev-interactions-capability" class="section">
+<h3 class="title"><span class="label">8.10.17. </span>Was der Server zu können angibt, schreibt der Generator, in den Bytes des C#-Servers</h3>
+<p class="para"><span id="dev-interactions-capability-indexterm-1" class="indexterm"></span>Das
+        Laufzeitsystem kann dem CapabilityStatement nichts hinzufügen: Es
+        sendet einen Text. Eine Route, die im Laufzeitsystem hinzukommt,
+        steht deshalb nicht darin, und eine, die wegfällt, steht noch darin.
+        Wer ändern will, was das CapabilityStatement sagt, ändert
+        <code class="function">scaly-<wbr>capability</code> in
+        <code class="filename">codegen/<wbr>model.scm</code> und, weil es wie jede Antwort
+        mit dem des C#-Servers verglichen wird, auch die Stelle, an der
+        upstream sein eigenes schreibt (<a class="xref" href="dev-upstream.html">Kapitel 5</a>,
+        <a class="xref" href="dev-generator.html">Kapitel 6</a>). Dasselbe gilt für die Bundles von
+        <code class="function">search_<wbr>parameters</code>. Das sichert
+        <b class="command">tools/<wbr>measure.s<span class="nb">h t</span>urns</b> mit den Zeilen
+        <code class="literal">GET metadata</code> und
+        <code class="literal">GET SearchParameter</code> von
+        <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code> und, für ein Modell mit
+        Typen ohne Historie,
+        <code class="filename">tools/<wbr>variant-<wbr>test.sh</code>.</p>
+</section>
+<section id="dev-interactions-admin-open" class="section">
+<h3 class="title"><span class="label">8.10.18. </span>Eine Route, die Daten zerstört, behält ihren Pfad, und die mit einem Geheimnis schweigt ohne es</h3>
+<p class="para"><span id="dev-interactions-admin-open-indexterm-1" class="indexterm"></span>Der
+        Kopf von <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Admin<wbr>.scaly</code>
+        sagt, dass seine Routen die von upstream sind, und sie werden wie
+        alle anderen mit denen des C#-Servers verglichen. Das endgültige
+        Löschen entfernt Daten unwiederbringlich, und
+        <code class="function">reseed</code> leert einen Typ; nichts im Server fragt,
+        wer die Route aufruft. Für eine Änderung folgt daraus zweierlei.
+        Eine Route wird nicht umbenannt, nicht unter <code class="literal"><span class="nb">/f</span>ire</code> verlegt
+        und bekommt keine andere Methode, sonst beantworten die beiden
+        Server nicht mehr dieselben Anfragen. Und
+        <code class="function">reseed</code> behält seine beiden Bedingungen, ein
+        gesetztes <code class="envar">ReseedSecret</code> und dasselbe Geheimnis in der
+        Adresse, und antwortet, wenn eine von beiden nicht erfüllt ist, wie
+        eine Route, die es nicht gibt: Eine Antwort, die ein falsches
+        Geheimnis von einer fehlenden Einstellung unterscheidet, würde
+        verraten, dass es die Route gibt. Andere von diesen Routen
+        fernzuhalten, ist Aufgabe dessen, was vor dem Server steht
+        (<a class="xref" href="install-configuring.html">Kapitel 4, „Den Server konfigurieren“ im Buch <cite>Installation</cite></a>). Das sichert
+        <b class="command">tools/<wbr>measure.s<span class="nb">h t</span>urns</b>: die Zeilen von
+        <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code> zum endgültigen Löschen,
+        zum Wiederherstellen, zu den Indizes und zu den Suchtabellen,
+        darunter jede Route für einen Typ, den es nicht gibt, und
+        <code class="filename">tools/<wbr>turns/<wbr>last.txt</code> mit einem falschen
+        Geheimnis, einem falschen Typ und vier Typen, deren Anfangsdaten neu
+        geladen werden.</p>
+</section>
+<section id="dev-interactions-seed-put" class="section">
+<h3 class="title"><span class="label">8.10.19. </span>Anfangsdaten gehen den Weg eines eingesandten Searchsets: geprüft und unter ihrer eigenen ID</h3>
+<p class="para"><span id="dev-interactions-seed-put-indexterm-1" class="indexterm"></span><code class="function">seed_load</code>
+        hat keinen eigenen Weg in die Datenbank. Es ruft
+        <code class="function">searchset_<wbr>entry</code> auf. Eine Ressource der
+        Anfangsdaten wird also von den Regeln abgelehnt, die auch die eines
+        Clients ablehnen, wird von den Aufrufen geschrieben, die auch die
+        eines Clients schreiben, und unter der ID gespeichert, die sie
+        nennt. Dadurch kann in einer Datei mit Anfangsdaten eine Ressource
+        auf eine andere verweisen, und dadurch wird ein zweites Laden zur
+        Aktualisierung. Ein schnellerer Weg, auf dem Zeilen unmittelbar
+        geschrieben werden, würde Ressourcen speichern, die kein Client
+        hätte speichern können. Zwei Arten von Dateien im Verzeichnis der
+        Anfangsdaten sind keine Anfangsdaten und müssen weiterhin übergangen
+        werden: ein Bundle vom Typ <code class="literal">transaction</code> oder
+        <code class="literal">batch</code>, das laut dem Kopf der Quelldatei zu einem
+        Upgrade gehört, und eine Datei, die kein Bundle ist. Das sichert
+        <b class="command">tools/<wbr>measure.s<span class="nb">h t</span>urns</b>. Es startet beide Server
+        mit <code class="filename">tools/<wbr>turns<span class="nb">/s</span>eed/</code>, einem Verzeichnis mit
+        einer Datei jeder Art und mit Ressourcen, die abgelehnt werden
+        müssen; geprüft wird mit den Zeilen von
+        <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code>, die nach IDs mit
+        <code class="literal">seed-</code> fragen, mit
+        <code class="literal">GET ..<span class="nb">/a</span>dmin<span class="nb">/s</span>eed</code> in
+        <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code> und mit
+        <code class="filename">tools/<wbr>turns/<wbr>last.txt</code>.</p>
+</section>
+</section>
+<section id="dev-interactions-tests" class="section">
+<h2 class="title"><span class="label">8.11. </span>Die Skripte, die es sichern</h2>
+<p class="para"><span id="dev-interactions-tests-indexterm-1" class="indexterm"></span>Keines
+      dieser Module hat einen Test im Paket. Gesichert sind sie durch
+      Anfragen an einen laufenden Server: Zum größten Teil bekommen der
+      Scaly-Server und der C#-Server dieselben Anfragen, und die Antworten
+      werden verglichen. Was die Skripte brauchen und wie eine Zeile ihrer
+      Dateien gelesen wird, steht in <a class="xref" href="dev-testing.html">Kapitel 3</a>. Folgendes
+      davon erreicht den Code dieses Kapitels:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><b class="command">tools/<wbr>measure.s<span class="nb">h t</span>urns</b></dt>
+<dd class="listitem"><p class="para"><code class="filename">tools/<wbr>turns/<wbr>refused/</code>: Ressourcen, die
+            der Validator ablehnen muss, jede an beide Server gesendet,
+            Status 400 und dieselben Bytes.
+            <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code>: die neun Bundles
+            aus <code class="filename">tools/<wbr>turns/<wbr>bundles/</code>
+            (<code class="literal">BUNDLE</code>-Zeilen: ein Batch mit jeder Methode
+            und mit Einträgen, die scheitern, einer aus Suchen, in denen
+            Ketten und zusammengesetzte Parameter vorkommen, einer mit
+            Einträgen, die abgelehnt werden, drei Transaktionen, die abgelehnt werden, ein
+            Batch ohne Einträge, ein Bundle eines Typs, der nicht ausgeführt
+            wird, und ein Rumpf, der kein Bundle ist), die Historie des
+            Servers, <code class="literal">metadata</code>,
+            <code class="literal">SearchParameter</code>, <code class="literal">healthz</code>
+            und <code class="literal">readyz</code> sowie die Anfangsdaten, wie der
+            Start sie geladen hat.
+            <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code>: die Patches, die
+            Wartungsrouten, <code class="literal">GET ..<span class="nb">/a</span>dmin<span class="nb">/s</span>eed</code> und ein
+            Binary, das gepatcht, gelöscht, wiederhergestellt und auf die
+            vorige Version zurückgenommen wird.
+            <code class="filename">tools/<wbr>turns/<wbr>last.txt</code>:
+            <code class="function">reseed</code>. Und die Funktion
+            <code class="literal">binary</code> des Skripts selbst: was von einem
+            Binary gespeichert ist und seine rohe Antwort.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/<wbr>variant-<wbr>test.sh</code> mit <code class="filename">tools/<wbr>variants/<wbr>nohistory/</code></dt>
+<dd class="listitem"><p class="para">Alles, was bei einem Typ ohne Historie anders ist, und die beiden
+            Bundles, die schreiben: eine Transaktion, die festgeschrieben
+            wird, und ein Batch.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">tools/<wbr>checks/<wbr>run.sh</code></dt>
+<dd class="listitem"><p class="para">Der Scaly-Server allein, auf einer eigenen Datenbank.
+            <code class="filename">tools/<wbr>checks/<wbr>conditional.sh</code>: das bedingte
+            Anlegen und die Suche in einem Eintrag eines Bundles.
+            <code class="filename">tools/<wbr>checks/<wbr>writes.sh</code>: die übernommene
+            Version, das <code class="literal">PUT</code> eines Eintrags, der
+            Rollback. <code class="filename">tools/<wbr>checks/<wbr>binary.sh</code>: die rohe
+            Antwort eines Binarys.
+            <code class="filename">tools/<wbr>checks/<wbr>small.sh</code>: der Typ, den ein
+            Patch hinterlässt, eine gelöschte Ressource, die in einem Bundle
+            gelesen wird, die Zahlen und Links der Historien, was die
+            Wartungsrouten ablehnen und was das CapabilityStatement
+            nennt.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Was kein Skript sichert, steht in den Abschnitten oben: eine
+      Referenz von einem Eintrag eines Bundles auf einen anderen, ein Patch,
+      der eine Ressource hinterlässt, die der Validator ablehnen würde, und
+      zwei Schreibvorgänge, die in einem Patch aufeinandertreffen.</p>
+<p class="para">Für die ersten beiden Skripte muss der C#-Server erzeugt und
+      gebaut sein. In Läufen für dieses Buch gelang
+      <b class="command">tools/<wbr>measure.s<span class="nb">h t</span>urns</b> mit SQLite und mit
+      PostgreSQL, ebenso <code class="filename">tools/<wbr>variant-<wbr>test.sh</code> mit
+      <code class="literal">nohistory</code>. Die oben gezeigten Anfragen und
+      Antworten sind die des Scaly-Servers allein, gebaut aus dem
+      Quellbaum, mit SQLite und, wo es dabeisteht, mit PostgreSQL.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-runtime.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 7. Das Laufzeitsystem</span></a><a rel="next" class="next" href="dev-storage.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 9. Ressourcen in drei Datenbanken</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das fire-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="next" href="book-install.html" title="Installation">
+<link rel="index" href="index-install.html" title="Installation: Stichwortverzeichnis">
+<link rel="index" href="index-user.html" title="Benutzerhandbuch: Stichwortverzeichnis">
+<link rel="index" href="index-developer.html" title="Entwicklerhandbuch: Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../index.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page set">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><span aria-current="page">Das fire-Buch</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-label="Stichwort suchen"><a href="index.html">Inhaltsverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><span class="prev"></span><a rel="next" class="next" href="book-install.html" title="Installation"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../index.html">English</a></nav>
+</header>
+<main id="text">
+<section id="fire" class="set" lang="de">
+<header class="titlepage">
+<h1 class="title">Das fire-Buch</h1>
+<p class="subtitle" role="doc-subtitle">Ein FHIR-R5-Server, erzeugt aus den Definitionen von HL7</p>
+</header>
+<div class="titlepage-more">
+<p class="releaseinfo">Ein erster Entwurf</p>
+<div class="abstract">
+<p class="para">fire ist ein FHIR-R5-Server, erzeugt aus den Definitionen
+        von HL7: Die Definitionen liegen als ein einziges XML-Modell
+        vor, ein Generator macht aus dem Modell ein in Scaly
+        geschriebenes Programm, und ein Laufzeitsystem, das keinen
+        Ressourcentyp kennt, bedient jedes Modell, das man ihm übergibt.
+        Gemessen wird fire am C#-Server, für den derselbe Generator
+        zuerst geschrieben wurde, und zwar mit PostgreSQL, SQLite und
+        SQL Server. Dies sind die drei Bücher zu fire.
+        <cite class="citetitle">Installation</cite> baut den Server aus seinen
+        Quellen, startet ihn und versieht ihn mit einer Datenbank. Das
+        <cite class="citetitle">Benutzerhandbuch</cite> ist die Anleitung für
+        alle, die den Server über HTTP befragen, und für alle, die einen
+        betreiben. Das <cite class="citetitle">Entwicklerhandbuch</cite> sagt,
+        wie fire gemacht ist, für alle, die es ändern.</p>
+<p class="para">Die drei sind ein einziges DocBook-Dokument, eine Reihe von
+        Büchern. Gesetzt wird es von dazzle, dem Programm, das auch den
+        Generator von fire ausführt, mit der Ausstattung für DocBook,
+        die dazy mitbringt.</p>
+</div>
+</div>
+<p class="also">Als PDF: <a href="fire-install.pdf">Installation</a>, <a href="fire-user.pdf">Benutzerhandbuch</a>, <a href="fire-developer.pdf">Entwicklerhandbuch</a></p>
+<nav class="toc page-toc" aria-label="Inhaltsverzeichnis">
+<p class="toc-title">Inhaltsverzeichnis</p>
+<ol>
+<li class="book"><a href="book-install.html">Installation</a><ol>
+<li class="chapter"><a href="install-what.html"><span class="label">Kapitel 1. </span>Was fire ist und was es braucht</a></li>
+<li class="chapter"><a href="install-building.html"><span class="label">Kapitel 2. </span>Erzeugen und Bauen</a></li>
+<li class="chapter"><a href="install-starting.html"><span class="label">Kapitel 3. </span>Der erste Start</a></li>
+<li class="chapter"><a href="install-configuring.html"><span class="label">Kapitel 4. </span>Den Server konfigurieren</a></li>
+<li class="chapter"><a href="install-databases.html"><span class="label">Kapitel 5. </span>Eine Datenbank bereitstellen</a></li>
+<li class="chapter"><a href="install-updating.html"><span class="label">Kapitel 6. </span>Ein neueres fire, der Platz des C#-Servers und das Entfernen</a></li>
+<li class="index"><a href="index-install.html">Stichwortverzeichnis</a></li>
+</ol>
+</li>
+<li class="book"><a href="book-user.html">Benutzerhandbuch</a><ol>
+<li class="part"><a href="part-user-requests.html"><span class="label">Teil I. </span>Den Server befragen</a></li>
+<li class="part"><a href="part-user-running.html"><span class="label">Teil II. </span>Einen Server betreiben</a></li>
+<li class="appendix"><a href="user-not-here.html"><span class="label">Anhang A. </span>Was nicht enthalten ist</a></li>
+<li class="index"><a href="index-user.html">Stichwortverzeichnis</a></li>
+</ol>
+</li>
+<li class="book"><a href="book-developer.html">Entwicklerhandbuch</a><ol>
+<li class="part"><a href="part-dev-work.html"><span class="label">Teil I. </span>An die Arbeit</a></li>
+<li class="part"><a href="part-dev-generator.html"><span class="label">Teil II. </span>Das Modell und der Generator</a></li>
+<li class="part"><a href="part-dev-runtime.html"><span class="label">Teil III. </span>Das Laufzeitsystem</a></li>
+<li class="part"><a href="part-dev-change.html"><span class="label">Teil IV. </span>Clients, Änderungen und die Bücher</a></li>
+<li class="index"><a href="index-developer.html">Stichwortverzeichnis</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><span class="prev"></span><a rel="next" class="next" href="book-install.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Installation</span></a></nav>
+</footer>
+</body>
+</html>

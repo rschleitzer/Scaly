@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User's Guide – The fire Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The fire Book">
+<link rel="up" href="index.html" title="The fire Book">
+<link rel="prev" href="index-install.html" title="Index">
+<link rel="next" href="part-user-requests.html" title="Part I. Asking the Server">
+<link rel="index" href="index-user.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/book-user.html" title="Deutsch">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page book">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The fire Book</a></li><li><span aria-current="page">User's Guide</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-user.html" data-book="1" data-label="Search the index"><a href="index-user.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="index-install.html" title="Index"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The fire Book"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="part-user-requests.html" title="Part I. Asking the Server"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/book-user.html">Deutsch</a></nav>
+</header>
+<main id="text">
+<section id="book-user" class="book">
+<header class="titlepage">
+<h1 class="title">User's Guide</h1>
+<p class="subtitle" role="doc-subtitle">Asking a FHIR R5 server, and running one</p>
+</header>
+<div class="titlepage-more">
+<div class="abstract">
+<p class="para">The manual of fire, in two parts. The first is for whoever
+          asks the server over HTTP: what it answers and in which
+          formats, the interactions on a resource and on a type, search,
+          and what is sent and answered as a Bundle. The second is for
+          whoever runs a server: the pages it serves beside the
+          interface, the three databases as a user sees them, loading
+          data, the client for Scaly programs, and how the Scaly server
+          and the C# server are measured against each other. An appendix says what is not
+          here.</p>
+<p class="para">This is the second of the three books of
+          <cite class="citetitle">The fire Book</cite>. Building and starting
+          fire is the subject of <cite class="citetitle">Installation</cite>;
+          how fire is made is in the
+          <cite class="citetitle">Developer's Guide</cite>.</p>
+</div>
+<p class="releaseinfo">A first draft</p>
+</div>
+<p class="also"><a href="fire-user.pdf">This book as a PDF</a></p>
+<nav class="toc" aria-label="Table of Contents">
+<p class="toc-title">Table of Contents</p>
+<ol>
+<li class="part"><a href="part-user-requests.html"><span class="label">Part I. </span>Asking the Server</a><ol>
+<li class="chapter"><a href="user-overview.html"><span class="label">Chapter 1. </span>What the Server Answers</a><ol>
+<li class="section"><a href="user-overview.html#user-overview-base"><span class="label">1.1. </span>The Base Address</a></li>
+<li class="section"><a href="user-overview.html#user-overview-interactions"><span class="label">1.2. </span>The Requests It Answers</a></li>
+<li class="section"><a href="user-overview.html#user-overview-formats"><span class="label">1.3. </span>Formats</a><ol>
+<li class="section"><a href="user-overview.html#user-overview-json"><span class="label">1.3.1. </span>JSON as the Server Writes It</a></li>
+<li class="section"><a href="user-overview.html#user-overview-asking"><span class="label">1.3.2. </span>Asking for a Form: <code class="literal">_format</code> and <code class="literal">Accept</code></a></li>
+<li class="section"><a href="user-overview.html#user-overview-xml"><span class="label">1.3.3. </span>The XML Is Not FHIR's XML</a></li>
+<li class="section"><a href="user-overview.html#user-overview-html"><span class="label">1.3.4. </span>A Page of HTML</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-overview.html#user-overview-headers"><span class="label">1.4. </span>The Fields of a Request and of an Answer</a></li>
+<li class="section"><a href="user-overview.html#user-overview-errors"><span class="label">1.5. </span>Errors, and the OperationOutcome</a></li>
+<li class="section"><a href="user-overview.html#user-overview-metadata"><span class="label">1.6. </span>The Capability Statement</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="user-rest.html"><span class="label">Chapter 2. </span>One Resource, One Type: Create, Read, Update, Patch, Delete, History</a><ol>
+<li class="section"><a href="user-rest.html#user-rest-examples"><span class="label">2.1. </span>The Examples</a></li>
+<li class="section"><a href="user-rest.html#user-rest-create"><span class="label">2.2. </span>Create</a><ol>
+<li class="section"><a href="user-rest.html#user-rest-prefer"><span class="label">2.2.1. </span>What a Write Answers: <code class="literal">Prefer</code></a></li>
+<li class="section"><a href="user-rest.html#user-rest-provenance"><span class="label">2.2.2. </span>A Provenance with the Write: <code class="literal">X<span class="nb">-P</span>rovenance</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="user-rest.html#user-rest-read"><span class="label">2.3. </span>Read, and Read a Version</a></li>
+<li class="section"><a href="user-rest.html#user-rest-update"><span class="label">2.4. </span>Update, and Create by Update</a><ol>
+<li class="section"><a href="user-rest.html#user-rest-if-match"><span class="label">2.4.1. </span>The Version a Client Expects: <code class="literal">If<span class="nb">-M</span>atch</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="user-rest.html#user-rest-patch"><span class="label">2.5. </span>Patch</a></li>
+<li class="section"><a href="user-rest.html#user-rest-delete"><span class="label">2.6. </span>Delete, and What a Delete Leaves</a></li>
+<li class="section"><a href="user-rest.html#user-rest-conditional"><span class="label">2.7. </span>The Conditional Forms</a><ol>
+<li class="section"><a href="user-rest.html#user-rest-conditional-create"><span class="label">2.7.1. </span>Create Unless It Is There: <code class="literal">If<span class="nb">-N</span>one-<wbr>Exist</code></a></li>
+<li class="section"><a href="user-rest.html#user-rest-conditional-update"><span class="label">2.7.2. </span>Update What a Search Finds</a></li>
+<li class="section"><a href="user-rest.html#user-rest-conditional-delete"><span class="label">2.7.3. </span>Delete What a Search Finds</a></li>
+<li class="section"><a href="user-rest.html#user-rest-criteria"><span class="label">2.7.4. </span>What Counts as a Criterion</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-rest.html#user-rest-history"><span class="label">2.8. </span>The Three Histories</a><ol>
+<li class="section"><a href="user-rest.html#user-rest-history-pages"><span class="label">2.8.1. </span>Pages: <code class="literal">_count</code> and <code class="literal">_offset</code></a></li>
+<li class="section"><a href="user-rest.html#user-rest-history-type"><span class="label">2.8.2. </span>Of a Type, and of Everything</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-rest.html#user-rest-versions"><span class="label">2.9. </span>Versions in Short</a></li>
+<li class="section"><a href="user-rest.html#user-rest-validation"><span class="label">2.10. </span>What Is Refused: Validation</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="user-search.html"><span class="label">Chapter 3. </span>Searching</a><ol>
+<li class="section"><a href="user-search.html#user-search-asking"><span class="label">3.1. </span>A Search and Its Answer</a><ol>
+<li class="section"><a href="user-search.html#user-search-example"><span class="label">3.1.1. </span>The Resources of the Examples</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-search.html#user-search-parameters"><span class="label">3.2. </span>The Parameters of a Type</a></li>
+<li class="section"><a href="user-search.html#user-search-types"><span class="label">3.3. </span>What Each Type of Parameter Matches</a><ol>
+<li class="section"><a href="user-search.html#user-search-string"><span class="label">3.3.1. </span>String</a></li>
+<li class="section"><a href="user-search.html#user-search-token"><span class="label">3.3.2. </span>Token</a></li>
+<li class="section"><a href="user-search.html#user-search-date"><span class="label">3.3.3. </span>Date</a></li>
+<li class="section"><a href="user-search.html#user-search-id"><span class="label">3.3.4. </span><code class="literal">_id</code> and <code class="literal">_lastUpdated</code></a></li>
+<li class="section"><a href="user-search.html#user-search-quantity"><span class="label">3.3.5. </span>Quantity and Number</a></li>
+<li class="section"><a href="user-search.html#user-search-uri"><span class="label">3.3.6. </span>URI</a></li>
+<li class="section"><a href="user-search.html#user-search-reference"><span class="label">3.3.7. </span>Reference</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-search.html#user-search-modifiers"><span class="label">3.4. </span>Modifiers</a></li>
+<li class="section"><a href="user-search.html#user-search-chains"><span class="label">3.5. </span>Chains</a></li>
+<li class="section"><a href="user-search.html#user-search-has"><span class="label">3.6. </span>Reverse Chains</a></li>
+<li class="section"><a href="user-search.html#user-search-composite"><span class="label">3.7. </span>Composite Parameters</a></li>
+<li class="section"><a href="user-search.html#user-search-include"><span class="label">3.8. </span><code class="literal">_include</code> and <code class="literal">_revinclude</code></a></li>
+<li class="section"><a href="user-search.html#user-search-sort"><span class="label">3.9. </span>Sorting</a></li>
+<li class="section"><a href="user-search.html#user-search-paging"><span class="label">3.10. </span>Pages: <code class="literal">_count</code>, <code class="literal">_offset</code>, the Links and <code class="literal">_total</code></a></li>
+<li class="section"><a href="user-search.html#user-search-summary"><span class="label">3.11. </span><code class="literal">_summary</code> and <code class="literal">_elements</code></a></li>
+<li class="section"><a href="user-search.html#user-search-post"><span class="label">3.12. </span>Searching by POST</a></li>
+<li class="section"><a href="user-search.html#user-search-databases"><span class="label">3.13. </span>What Differs with the Database</a></li>
+<li class="section"><a href="user-search.html#user-search-refused"><span class="label">3.14. </span>What Is Refused, and What Is Passed Over</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="user-bundles.html"><span class="label">Chapter 4. </span>Bundles, Binary and the Extended API</a><ol>
+<li class="section"><a href="user-bundles.html#user-bundles-kinds"><span class="label">4.1. </span>The Bundles the Server Knows</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-post"><span class="label">4.2. </span>Posting a Bundle</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-entry"><span class="label">4.3. </span>What an Entry May Ask</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-transaction"><span class="label">4.4. </span>A Transaction</a><ol>
+<li class="section"><a href="user-bundles.html#user-bundles-references"><span class="label">4.4.1. </span>References Between Entries</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-failing"><span class="label">4.4.2. </span>When an Entry Fails</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-bundles.html#user-bundles-batch"><span class="label">4.5. </span>A Batch</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-searchset"><span class="label">4.6. </span>A Searchset Posted Back</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-history"><span class="label">4.7. </span>The History of Everything</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-system"><span class="label">4.8. </span>Addresses That Name No Resource Type</a><ol>
+<li class="section"><a href="user-bundles.html#user-bundles-operations"><span class="label">4.8.1. </span>Operations</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-bundles.html#user-bundles-binary"><span class="label">4.9. </span>Binary</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-autocomplete"><span class="label">4.10. </span>Autocomplete</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-import"><span class="label">4.11. </span>Importing</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="part"><a href="part-user-running.html"><span class="label">Part II. </span>Running a Server</a><ol>
+<li class="chapter"><a href="user-pages.html"><span class="label">Chapter 5. </span>The Pages the Server Serves</a><ol>
+<li class="section"><a href="user-pages.html#user-pages-webroot"><span class="label">5.1. </span>The Web Root</a></li>
+<li class="section"><a href="user-pages.html#user-pages-generated"><span class="label">5.2. </span>Where the Web Root Comes From</a></li>
+<li class="section"><a href="user-pages.html#user-pages-documentation"><span class="label">5.3. </span>The Documentation at the Server's Address</a></li>
+<li class="section"><a href="user-pages.html#user-pages-html"><span class="label">5.4. </span>An Answer of the API as a Page</a></li>
+<li class="section"><a href="user-pages.html#user-pages-bundle"><span class="label">5.5. </span>The Bundle Page</a><ol>
+<li class="section"><a href="user-pages.html#user-pages-bundle-table"><span class="label">5.5.1. </span>The Table</a></li>
+<li class="section"><a href="user-pages.html#user-pages-bundle-download"><span class="label">5.5.2. </span>The Links JSON and XML</a></li>
+<li class="section"><a href="user-pages.html#user-pages-bundle-delete"><span class="label">5.5.3. </span>Deleting</a></li>
+<li class="section"><a href="user-pages.html#user-pages-bundle-new"><span class="label">5.5.4. </span>A New Resource</a></li>
+<li class="section"><a href="user-pages.html#user-pages-bundle-history"><span class="label">5.5.5. </span>A History</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-pages.html#user-pages-resource"><span class="label">5.6. </span>The Resource Page</a><ol>
+<li class="section"><a href="user-pages.html#user-pages-resource-buttons"><span class="label">5.6.1. </span>The Buttons and Links</a></li>
+<li class="section"><a href="user-pages.html#user-pages-resource-references"><span class="label">5.6.2. </span>References</a></li>
+<li class="section"><a href="user-pages.html#user-pages-resource-referring"><span class="label">5.6.3. </span>The Resources That Refer to This One</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-pages.html#user-pages-editing"><span class="label">5.7. </span>Editing in the Form</a></li>
+<li class="section"><a href="user-pages.html#user-pages-care"><span class="label">5.8. </span>Before the Pages Are Used on Data That Matters</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="user-databases.html"><span class="label">Chapter 6. </span>The Database: What It Holds and How It Is Looked After</a><ol>
+<li class="section"><a href="user-databases.html#user-databases-holds"><span class="label">6.1. </span>The Tables of a Resource Type</a></li>
+<li class="section"><a href="user-databases.html#user-databases-rows"><span class="label">6.2. </span>What a Create, an Update and a Delete Write</a></li>
+<li class="section"><a href="user-databases.html#user-databases-looking"><span class="label">6.3. </span>Looking Into a PostgreSQL Database</a></li>
+<li class="section"><a href="user-databases.html#user-databases-three"><span class="label">6.4. </span>What Differs Between the Three Databases</a></li>
+<li class="section"><a href="user-databases.html#user-databases-either"><span class="label">6.5. </span>Either Server on the Same Database</a></li>
+<li class="section"><a href="user-databases.html#user-databases-upkeep"><span class="label">6.6. </span>Looking After a Database</a><ol>
+<li class="section"><a href="user-databases.html#user-databases-rollback"><span class="label">6.6.1. </span>Taking a Version Back</a></li>
+<li class="section"><a href="user-databases.html#user-databases-undelete"><span class="label">6.6.2. </span>Bringing Deleted Resources Back</a></li>
+<li class="section"><a href="user-databases.html#user-databases-purge"><span class="label">6.6.3. </span>Purging Deleted Resources</a></li>
+<li class="section"><a href="user-databases.html#user-databases-indexes"><span class="label">6.6.4. </span>Dropping and Making the Indexes</a></li>
+<li class="section"><a href="user-databases.html#user-databases-searchtables"><span class="label">6.6.5. </span>Dropping and Making a Search Table</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-databases.html#user-databases-backup"><span class="label">6.7. </span>A Backup</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="user-loading.html"><span class="label">Chapter 7. </span>Loading Data</a><ol>
+<li class="section"><a href="user-loading.html#user-loading-ways"><span class="label">7.1. </span>Which Way for What</a></li>
+<li class="section"><a href="user-loading.html#user-loading-requests"><span class="label">7.2. </span>A Request for Each Resource</a></li>
+<li class="section"><a href="user-loading.html#user-loading-bundles"><span class="label">7.3. </span>A Bundle for Many</a></li>
+<li class="section"><a href="user-loading.html#user-loading-import"><span class="label">7.4. </span>Taking In Without the Checks</a></li>
+<li class="section"><a href="user-loading.html#user-loading-seed"><span class="label">7.5. </span>Seed Data</a></li>
+<li class="section"><a href="user-loading.html#user-loading-generator"><span class="label">7.6. </span>The Load Generator of the Measurement</a></li>
+<li class="section"><a href="user-loading.html#user-loading-long"><span class="label">7.7. </span>How Long a Thousand Patients Take</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="user-clients.html"><span class="label">Chapter 8. </span>A Client for Scaly Programs</a><ol>
+<li class="section"><a href="user-clients.html#user-clients-example"><span class="label">8.1. </span>A First Program</a><ol>
+<li class="section"><a href="user-clients.html#user-clients-own"><span class="label">8.1.1. </span>A Program in a Directory of Its Own</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-clients.html#user-clients-requests"><span class="label">8.2. </span>The Connection and the Requests</a><ol>
+<li class="section"><a href="user-clients.html#user-clients-unanswered"><span class="label">8.2.1. </span>When No Answer Comes</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-clients.html#user-clients-search"><span class="label">8.3. </span>A Search Built of Criteria</a><ol>
+<li class="section"><a href="user-clients.html#user-clients-parameters"><span class="label">8.3.1. </span>The Parameters and Their Comparisons</a></li>
+<li class="section"><a href="user-clients.html#user-clients-references"><span class="label">8.3.2. </span>Through a Reference</a></li>
+<li class="section"><a href="user-clients.html#user-clients-other"><span class="label">8.3.3. </span>Every Other Parameter</a></li>
+<li class="section"><a href="user-clients.html#user-clients-pages"><span class="label">8.3.4. </span>Pages, and the Values of a Parameter</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-clients.html#user-clients-test"><span class="label">8.4. </span>The Client's Own Test</a></li>
+<li class="section"><a href="user-clients.html#user-clients-not"><span class="label">8.5. </span>What the Client Does Not Do</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="user-measuring.html"><span class="label">Chapter 9. </span>What It Does in a Second</a><ol>
+<li class="section"><a href="user-measuring.html#user-measuring-needs"><span class="label">9.1. </span>What the Measuring Needs</a></li>
+<li class="section"><a href="user-measuring.html#user-measuring-alike"><span class="label">9.2. </span>Do They Answer Alike?</a></li>
+<li class="section"><a href="user-measuring.html#user-measuring-throughput"><span class="label">9.3. </span>The Script <code class="filename">tools/<wbr>throughput.sh</code></a><ol>
+<li class="section"><a href="user-measuring.html#user-measuring-scenarios"><span class="label">9.3.1. </span>The Scenarios</a></li>
+<li class="section"><a href="user-measuring.html#user-measuring-load"><span class="label">9.3.2. </span>The Data</a></li>
+<li class="section"><a href="user-measuring.html#user-measuring-output"><span class="label">9.3.3. </span>What It Prints</a></li>
+<li class="section"><a href="user-measuring.html#user-measuring-instructions"><span class="label">9.3.4. </span>Instructions, as the Kernel Counts Them</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-measuring.html#user-measuring-readme"><span class="label">9.4. </span>Reading the README's Table</a></li>
+<li class="section"><a href="user-measuring.html#user-measuring-own"><span class="label">9.5. </span>Measuring a Server of Your Own</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="appendix"><a href="user-not-here.html"><span class="label">Appendix A. </span>What Is Not Here</a><ol>
+<li class="section"><a href="user-not-here.html#user-not-here-front"><span class="label">A.1. </span>In Front of the Server</a></li>
+<li class="section"><a href="user-not-here.html#user-not-here-rest"><span class="label">A.2. </span>The REST Interface</a></li>
+<li class="section"><a href="user-not-here.html#user-not-here-search"><span class="label">A.3. </span>Search</a></li>
+<li class="section"><a href="user-not-here.html#user-not-here-bundles"><span class="label">A.4. </span>Bundles</a></li>
+<li class="section"><a href="user-not-here.html#user-not-here-formats"><span class="label">A.5. </span>Formats</a></li>
+<li class="section"><a href="user-not-here.html#user-not-here-pages"><span class="label">A.6. </span>The Pages</a></li>
+<li class="section"><a href="user-not-here.html#user-not-here-databases"><span class="label">A.7. </span>The Databases</a></li>
+<li class="section"><a href="user-not-here.html#user-not-here-clients"><span class="label">A.8. </span>The Clients</a></li>
+</ol>
+</li>
+<li class="index"><a href="index-user.html">Index</a></li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="index-install.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Index</span></a><a rel="next" class="next" href="part-user-requests.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Part I. Asking the Server</span></a></nav>
+</footer>
+</body>
+</html>

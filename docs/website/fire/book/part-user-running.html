@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part II. Running a Server – The fire Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The fire Book">
+<link rel="up" href="book-user.html" title="User's Guide">
+<link rel="prev" href="user-bundles.html" title="Chapter 4. Bundles, Binary and the Extended API">
+<link rel="next" href="user-pages.html" title="Chapter 5. The Pages the Server Serves">
+<link rel="index" href="index-user.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/part-user-running.html" title="Deutsch">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The fire Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><span aria-current="page">Part II. Running a Server</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-user.html" data-book="1" data-label="Search the index"><a href="index-user.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="user-bundles.html" title="Chapter 4. Bundles, Binary and the Extended API"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-user.html" title="User's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The fire Book"><span class="way">Start</span></a><a rel="next" class="next" href="user-pages.html" title="Chapter 5. The Pages the Server Serves"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/part-user-running.html">Deutsch</a></nav>
+</header>
+<main id="text">
+<section id="part-user-running" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Part II. </span>Running a Server</h1>
+</header>
+<nav class="toc page-toc" aria-label="Table of Contents">
+<p class="toc-title">Table of Contents</p>
+<ol>
+<li class="chapter"><a href="user-pages.html"><span class="label">Chapter 5. </span>The Pages the Server Serves</a><ol>
+<li class="section"><a href="user-pages.html#user-pages-webroot"><span class="label">5.1. </span>The Web Root</a></li>
+<li class="section"><a href="user-pages.html#user-pages-generated"><span class="label">5.2. </span>Where the Web Root Comes From</a></li>
+<li class="section"><a href="user-pages.html#user-pages-documentation"><span class="label">5.3. </span>The Documentation at the Server's Address</a></li>
+<li class="section"><a href="user-pages.html#user-pages-html"><span class="label">5.4. </span>An Answer of the API as a Page</a></li>
+<li class="section"><a href="user-pages.html#user-pages-bundle"><span class="label">5.5. </span>The Bundle Page</a></li>
+<li class="section"><a href="user-pages.html#user-pages-resource"><span class="label">5.6. </span>The Resource Page</a></li>
+<li class="section"><a href="user-pages.html#user-pages-editing"><span class="label">5.7. </span>Editing in the Form</a></li>
+<li class="section"><a href="user-pages.html#user-pages-care"><span class="label">5.8. </span>Before the Pages Are Used on Data That Matters</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="user-databases.html"><span class="label">Chapter 6. </span>The Database: What It Holds and How It Is Looked After</a><ol>
+<li class="section"><a href="user-databases.html#user-databases-holds"><span class="label">6.1. </span>The Tables of a Resource Type</a></li>
+<li class="section"><a href="user-databases.html#user-databases-rows"><span class="label">6.2. </span>What a Create, an Update and a Delete Write</a></li>
+<li class="section"><a href="user-databases.html#user-databases-looking"><span class="label">6.3. </span>Looking Into a PostgreSQL Database</a></li>
+<li class="section"><a href="user-databases.html#user-databases-three"><span class="label">6.4. </span>What Differs Between the Three Databases</a></li>
+<li class="section"><a href="user-databases.html#user-databases-either"><span class="label">6.5. </span>Either Server on the Same Database</a></li>
+<li class="section"><a href="user-databases.html#user-databases-upkeep"><span class="label">6.6. </span>Looking After a Database</a></li>
+<li class="section"><a href="user-databases.html#user-databases-backup"><span class="label">6.7. </span>A Backup</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="user-loading.html"><span class="label">Chapter 7. </span>Loading Data</a><ol>
+<li class="section"><a href="user-loading.html#user-loading-ways"><span class="label">7.1. </span>Which Way for What</a></li>
+<li class="section"><a href="user-loading.html#user-loading-requests"><span class="label">7.2. </span>A Request for Each Resource</a></li>
+<li class="section"><a href="user-loading.html#user-loading-bundles"><span class="label">7.3. </span>A Bundle for Many</a></li>
+<li class="section"><a href="user-loading.html#user-loading-import"><span class="label">7.4. </span>Taking In Without the Checks</a></li>
+<li class="section"><a href="user-loading.html#user-loading-seed"><span class="label">7.5. </span>Seed Data</a></li>
+<li class="section"><a href="user-loading.html#user-loading-generator"><span class="label">7.6. </span>The Load Generator of the Measurement</a></li>
+<li class="section"><a href="user-loading.html#user-loading-long"><span class="label">7.7. </span>How Long a Thousand Patients Take</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="user-clients.html"><span class="label">Chapter 8. </span>A Client for Scaly Programs</a><ol>
+<li class="section"><a href="user-clients.html#user-clients-example"><span class="label">8.1. </span>A First Program</a></li>
+<li class="section"><a href="user-clients.html#user-clients-requests"><span class="label">8.2. </span>The Connection and the Requests</a></li>
+<li class="section"><a href="user-clients.html#user-clients-search"><span class="label">8.3. </span>A Search Built of Criteria</a></li>
+<li class="section"><a href="user-clients.html#user-clients-test"><span class="label">8.4. </span>The Client's Own Test</a></li>
+<li class="section"><a href="user-clients.html#user-clients-not"><span class="label">8.5. </span>What the Client Does Not Do</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="user-measuring.html"><span class="label">Chapter 9. </span>What It Does in a Second</a><ol>
+<li class="section"><a href="user-measuring.html#user-measuring-needs"><span class="label">9.1. </span>What the Measuring Needs</a></li>
+<li class="section"><a href="user-measuring.html#user-measuring-alike"><span class="label">9.2. </span>Do They Answer Alike?</a></li>
+<li class="section"><a href="user-measuring.html#user-measuring-throughput"><span class="label">9.3. </span>The Script <code class="filename">tools/<wbr>throughput.sh</code></a></li>
+<li class="section"><a href="user-measuring.html#user-measuring-readme"><span class="label">9.4. </span>Reading the README's Table</a></li>
+<li class="section"><a href="user-measuring.html#user-measuring-own"><span class="label">9.5. </span>Measuring a Server of Your Own</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="user-bundles.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 4. Bundles, Binary and the Extended API</span></a><a rel="next" class="next" href="user-pages.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 5. The Pages the Server Serves</span></a></nav>
+</footer>
+</body>
+</html>

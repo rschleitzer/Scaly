@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation – Das fire-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das fire-Buch">
+<link rel="up" href="index.html" title="Das fire-Buch">
+<link rel="prev" href="index.html" title="Das fire-Buch">
+<link rel="next" href="install-what.html" title="Kapitel 1. Was fire ist und was es braucht">
+<link rel="index" href="index-install.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../book-install.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page book">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das fire-Buch</a></li><li><span aria-current="page">Installation</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Stichwort suchen"><a href="index-install.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="index.html" title="Das fire-Buch"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="index.html" title="Das fire-Buch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="next" class="next" href="install-what.html" title="Kapitel 1. Was fire ist und was es braucht"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../book-install.html">English</a></nav>
+</header>
+<main id="text">
+<section id="book-install" class="book">
+<header class="titlepage">
+<h1 class="title">Installation</h1>
+<p class="subtitle" role="doc-subtitle">fire bauen, starten und mit einer Datenbank versehen</p>
+</header>
+<div class="titlepage-more">
+<div class="abstract">
+<p class="para">Wie fire auf einen Rechner kommt und dort antwortet: was
+          dafür nötig ist, wie der Server aus seinen Quellen erzeugt
+          und gebaut wird, der erste Start und die ersten Anfragen, jede
+          Einstellung, die der Server liest, die drei Datenbanken und
+          was der Server beim ersten Start in einer Datenbank anlegt,
+          ein neueres fire mit einer älteren Datenbank und wie man fire
+          wieder entfernt.</p>
+<p class="para">Dies ist das erste der drei Bücher des
+          <cite class="citetitle">fire-Buchs</cite>. Wie man den Server
+          befragt und wie man einen betreibt, ist Thema des
+          <cite class="citetitle">Benutzerhandbuchs</cite>; wie fire gemacht
+          ist, steht im <cite class="citetitle">Entwicklerhandbuch</cite>.</p>
+</div>
+<p class="releaseinfo">Ein erster Entwurf</p>
+</div>
+<p class="also"><a href="fire-install.pdf">Dieses Buch als PDF</a></p>
+<nav class="toc" aria-label="Inhaltsverzeichnis">
+<p class="toc-title">Inhaltsverzeichnis</p>
+<ol>
+<li class="chapter"><a href="install-what.html"><span class="label">Kapitel 1. </span>Was fire ist und was es braucht</a><ol>
+<li class="section"><a href="install-what.html#install-what-is"><span class="label">1.1. </span>Was fire ist</a></li>
+<li class="section"><a href="install-what.html#install-what-handed"><span class="label">1.2. </span>Wie fire ausgeliefert wird</a></li>
+<li class="section"><a href="install-what.html#install-what-build"><span class="label">1.3. </span>Was das Bauen braucht</a></li>
+<li class="section"><a href="install-what.html#install-what-run"><span class="label">1.4. </span>Was der Betrieb braucht</a></li>
+<li class="section"><a href="install-what.html#install-what-not"><span class="label">1.5. </span>Was nicht gebraucht wird</a></li>
+<li class="section"><a href="install-what.html#install-what-systems"><span class="label">1.6. </span>Systeme</a></li>
+<li class="section"><a href="install-what.html#install-what-front"><span class="label">1.7. </span>Was davor steht</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="install-building.html"><span class="label">Kapitel 2. </span>Erzeugen und Bauen</a><ol>
+<li class="section"><a href="install-building.html#install-building-sources"><span class="label">2.1. </span>Die Quellen</a></li>
+<li class="section"><a href="install-building.html#install-building-generating"><span class="label">2.2. </span>Erzeugen</a></li>
+<li class="section"><a href="install-building.html#install-building-build"><span class="label">2.3. </span>Bauen</a></li>
+<li class="section"><a href="install-building.html#install-building-release"><span class="label">2.4. </span>Ein Release-Build</a></li>
+<li class="section"><a href="install-building.html#install-building-time"><span class="label">2.5. </span>Wie lange es dauert</a></li>
+<li class="section"><a href="install-building.html#install-building-where"><span class="label">2.6. </span>Was wo liegt, und wie es sich verlegen lässt</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="install-starting.html"><span class="label">Kapitel 3. </span>Der erste Start</a><ol>
+<li class="section"><a href="install-starting.html#install-starting-command"><span class="label">3.1. </span>Der Befehl</a></li>
+<li class="section"><a href="install-starting.html#install-starting-says"><span class="label">3.2. </span>Was der Server meldet</a></li>
+<li class="section"><a href="install-starting.html#install-starting-requests"><span class="label">3.3. </span>Die ersten Anfragen</a></li>
+<li class="section"><a href="install-starting.html#install-starting-stopping"><span class="label">3.4. </span>Den Server beenden</a></li>
+<li class="section"><a href="install-starting.html#install-starting-again"><span class="label">3.5. </span>Den Server noch einmal starten</a></li>
+<li class="section"><a href="install-starting.html#install-starting-fails"><span class="label">3.6. </span>Wenn er nicht startet</a></li>
+<li class="section"><a href="install-starting.html#install-starting-example"><span class="label">3.7. </span>Das Beispiel, das all dies noch einmal ausführt</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="install-configuring.html"><span class="label">Kapitel 4. </span>Den Server konfigurieren</a><ol>
+<li class="section"><a href="install-configuring.html#install-configuring-settings"><span class="label">4.1. </span>Die Einstellungen</a></li>
+<li class="section"><a href="install-configuring.html#install-configuring-database"><span class="label">4.2. </span>Welche Datenbank</a></li>
+<li class="section"><a href="install-configuring.html#install-configuring-port"><span class="label">4.3. </span>Der Port und die Adresse, auf der der Server lauscht</a></li>
+<li class="section"><a href="install-configuring.html#install-configuring-webroot"><span class="label">4.4. </span>Das Web-Verzeichnis</a></li>
+<li class="section"><a href="install-configuring.html#install-configuring-seed"><span class="label">4.5. </span>Anfangsdaten</a></li>
+<li class="section"><a href="install-configuring.html#install-configuring-connections"><span class="label">4.6. </span>Verbindungen zu PostgreSQL</a></li>
+<li class="section"><a href="install-configuring.html#install-configuring-status"><span class="label">4.7. </span>Womit ein Start endet</a></li>
+<li class="section"><a href="install-configuring.html#install-configuring-front"><span class="label">4.8. </span>Was der Server dem überlässt, was vor ihm steht</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="install-databases.html"><span class="label">Kapitel 5. </span>Eine Datenbank bereitstellen</a><ol>
+<li class="section"><a href="install-databases.html#install-databases-start"><span class="label">5.1. </span>Was der Server beim Start mit einer Datenbank tut</a></li>
+<li class="section"><a href="install-databases.html#install-databases-string"><span class="label">5.2. </span>Die Verbindungszeichenfolge</a></li>
+<li class="section"><a href="install-databases.html#install-databases-sqlite"><span class="label">5.3. </span>SQLite</a></li>
+<li class="section"><a href="install-databases.html#install-databases-postgresql"><span class="label">5.4. </span>PostgreSQL</a><ol>
+<li class="section"><a href="install-databases.html#install-databases-postgresql-made"><span class="label">5.4.1. </span>Die Datenbank wird angelegt, wenn es sie nicht gibt</a></li>
+<li class="section"><a href="install-databases.html#install-databases-postgresql-inside"><span class="label">5.4.2. </span>Was danach in der Datenbank ist</a></li>
+</ol>
+</li>
+<li class="section"><a href="install-databases.html#install-databases-sqlserver"><span class="label">5.5. </span>SQL Server</a></li>
+<li class="section"><a href="install-databases.html#install-databases-choosing"><span class="label">5.6. </span>Welche der drei</a></li>
+<li class="section"><a href="install-databases.html#install-databases-backup"><span class="label">5.7. </span>Wo die Daten liegen und was zu sichern ist</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="install-updating.html"><span class="label">Kapitel 6. </span>Ein neueres fire, der Platz des C#-Servers und das Entfernen</a><ol>
+<li class="section"><a href="install-updating.html#install-updating-newer"><span class="label">6.1. </span>Neuere Quellen</a></li>
+<li class="section"><a href="install-updating.html#install-updating-version"><span class="label">6.2. </span>Die Version einer Datenbank</a></li>
+<li class="section"><a href="install-updating.html#install-updating-steps"><span class="label">6.3. </span>Upgrade-Schritte</a></li>
+<li class="section"><a href="install-updating.html#install-updating-csharp"><span class="label">6.4. </span>An die Stelle des C#-Servers, und zurück</a></li>
+<li class="section"><a href="install-updating.html#install-updating-model"><span class="label">6.5. </span>Ein neueres Modell</a></li>
+<li class="section"><a href="install-updating.html#install-updating-removing"><span class="label">6.6. </span>fire entfernen</a></li>
+</ol>
+</li>
+<li class="index"><a href="index-install.html">Stichwortverzeichnis</a></li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="index.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Das fire-Buch</span></a><a rel="next" class="next" href="install-what.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 1. Was fire ist und was es braucht</span></a></nav>
+</footer>
+</body>
+</html>

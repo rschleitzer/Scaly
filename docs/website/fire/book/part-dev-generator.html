@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part II. The Model and the Generator – The fire Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The fire Book">
+<link rel="up" href="book-developer.html" title="Developer's Guide">
+<link rel="prev" href="dev-testing.html" title="Chapter 3. The Tests">
+<link rel="next" href="dev-model.html" title="Chapter 4. The Model">
+<link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/part-dev-generator.html" title="Deutsch">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The fire Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><span aria-current="page">Part II. The Model and the Generator</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-testing.html" title="Chapter 3. The Tests"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-developer.html" title="Developer's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The fire Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-model.html" title="Chapter 4. The Model"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/part-dev-generator.html">Deutsch</a></nav>
+</header>
+<main id="text">
+<section id="part-dev-generator" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Part II. </span>The Model and the Generator</h1>
+</header>
+<nav class="toc page-toc" aria-label="Table of Contents">
+<p class="toc-title">Table of Contents</p>
+<ol>
+<li class="chapter"><a href="dev-model.html"><span class="label">Chapter 4. </span>The Model</a><ol>
+<li class="section"><a href="dev-model.html#dev-model-files"><span class="label">4.1. </span>The Four Files and How They Are Read</a></li>
+<li class="section"><a href="dev-model.html#dev-model-outline"><span class="label">4.2. </span>The Outline of the Model</a></li>
+<li class="section"><a href="dev-model.html#dev-model-resource"><span class="label">4.3. </span>A Resource</a></li>
+<li class="section"><a href="dev-model.html#dev-model-properties"><span class="label">4.4. </span>Properties, Elements and Code Sets</a></li>
+<li class="section"><a href="dev-model.html#dev-model-searches"><span class="label">4.5. </span>Search Parameters</a></li>
+<li class="section"><a href="dev-model.html#dev-model-upgrades"><span class="label">4.6. </span>Upgrade Steps</a></li>
+<li class="section"><a href="dev-model.html#dev-model-glance"><span class="label">4.7. </span>The Document Type at a Glance</a></li>
+<li class="section"><a href="dev-model.html#dev-model-origin"><span class="label">4.8. </span>Where the Model Comes From</a></li>
+<li class="section"><a href="dev-model.html#dev-model-converter"><span class="label">4.9. </span>The Converter</a></li>
+<li class="section"><a href="dev-model.html#dev-model-pin"><span class="label">4.10. </span>Holding the Model Fast: <code class="filename">tools/<wbr>pin-<wbr>model.sh</code></a></li>
+<li class="section"><a href="dev-model.html#dev-model-editing"><span class="label">4.11. </span>Changing the Model</a></li>
+<li class="section"><a href="dev-model.html#dev-model-must"><span class="label">4.12. </span>What Must Hold</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-upstream.html"><span class="label">Chapter 5. </span>Upstream: the C# Side</a><ol>
+<li class="section"><a href="dev-upstream.html#dev-upstream-files"><span class="label">5.1. </span>The Directory, File by File</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-generation"><span class="label">5.2. </span>The Whole Generation: <code class="filename">upstream/<wbr>fire.sh</code></a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-generator"><span class="label">5.3. </span>The C# Generator</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-shared"><span class="label">5.4. </span>What the Two Sides Share</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-building"><span class="label">5.5. </span>Building the C# Server for a Comparison</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-tests"><span class="label">5.6. </span>The Test Project</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-flaws"><span class="label">5.7. </span>What the C# Server Does Wrong</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-licences"><span class="label">5.8. </span>The Licences</a></li>
+<li class="section"><a href="dev-upstream.html#dev-upstream-must"><span class="label">5.9. </span>What Must Hold</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-generator.html"><span class="label">Chapter 6. </span>The Generator</a><ol>
+<li class="section"><a href="dev-generator.html#dev-generator-run"><span class="label">6.1. </span>How It Is Run</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-stylesheet"><span class="label">6.2. </span>How a Stylesheet Writes Files</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-files"><span class="label">6.3. </span>The Stylesheet and the Files It Takes In</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-walk"><span class="label">6.4. </span>Walking the Model</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-model"><span class="label">6.5. </span>The Program and the Model as Records</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-search"><span class="label">6.6. </span>The Search Tables' Lines</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-schema"><span class="label">6.7. </span>The SQL Scripts and <code class="filename">tools/<wbr>schema.sh</code></a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-webroot"><span class="label">6.8. </span>The Web Root</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-client"><span class="label">6.9. </span>The Client's Parameters</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-change"><span class="label">6.10. </span>Changing a Rule and Seeing Its Effect</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-must"><span class="label">6.11. </span>What Must Hold</a></li>
+<li class="section"><a href="dev-generator.html#dev-generator-tests"><span class="label">6.12. </span>What Holds the Generator</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-testing.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 3. The Tests</span></a><a rel="next" class="next" href="dev-model.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 4. The Model</span></a></nav>
+</footer>
+</body>
+</html>

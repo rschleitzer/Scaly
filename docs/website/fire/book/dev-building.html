@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2. Generating and Building – The fire Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The fire Book">
+<link rel="up" href="part-dev-work.html" title="Part I. Getting to Work">
+<link rel="prev" href="dev-overview.html" title="Chapter 1. What fire Is Made Of">
+<link rel="next" href="dev-testing.html" title="Chapter 3. The Tests">
+<link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-building.html" title="Deutsch">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The fire Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-work.html">Part I. Getting to Work</a></li><li><span aria-current="page">Chapter 2. Generating and Building</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-overview.html" title="Chapter 1. What fire Is Made Of"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-work.html" title="Part I. Getting to Work"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The fire Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-testing.html" title="Chapter 3. The Tests"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-building.html">Deutsch</a></nav>
+</header>
+<main id="text">
+<section id="dev-building" class="chapter">
+<h1 class="title"><span class="label">Chapter 2. </span>Generating and Building</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-building.html#dev-building-needs"><span class="label">2.1. </span>What a Build Needs</a></li>
+<li class="section"><a href="dev-building.html#dev-building-generate"><span class="label">2.2. </span><code class="filename">tools/<wbr>generate.sh</code>, Step by Step</a><ol>
+<li class="section"><a href="dev-building.html#dev-building-generate-errors"><span class="label">2.2.1. </span>How the Script Knows That dazzle Failed</a></li>
+<li class="section"><a href="dev-building.html#dev-building-generate-elsewhere"><span class="label">2.2.2. </span>Generating Somewhere Else</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-building.html#dev-building-build"><span class="label">2.3. </span>The Build</a><ol>
+<li class="section"><a href="dev-building.html#dev-building-release"><span class="label">2.3.1. </span>A Build for Release</a></li>
+<li class="section"><a href="dev-building.html#dev-building-packages"><span class="label">2.3.2. </span>How the Packages Are Found</a></li>
+<li class="section"><a href="dev-building.html#dev-building-checkout"><span class="label">2.3.3. </span>Building With a Scaly Checkout: <code class="envar">FIRE_SCALY_HOME</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-building.html#dev-building-where"><span class="label">2.4. </span>What Lies Where Afterwards</a></li>
+<li class="section"><a href="dev-building.html#dev-building-again"><span class="label">2.5. </span>What Is Done Again After a Change</a></li>
+<li class="section"><a href="dev-building.html#dev-building-variables"><span class="label">2.6. </span>The Variables of Generating and Building</a></li>
+<li class="section"><a href="dev-building.html#dev-building-must"><span class="label">2.7. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-building.html#dev-building-installed-scaly"><span class="label">2.7.1. </span>A build takes the installed Scaly; a checkout is named on purpose</a></li>
+<li class="section"><a href="dev-building.html#dev-building-root"><span class="label">2.7.2. </span>The tool is started at the root of the tree</a></li>
+<li class="section"><a href="dev-building.html#dev-building-output-directory"><span class="label">2.7.3. </span>The directory of the executable is made before the build</a></li>
+<li class="section"><a href="dev-building.html#dev-building-generate-first"><span class="label">2.7.4. </span>What is generated is generated again before it is trusted</a></li>
+<li class="section"><a href="dev-building.html#dev-building-stale"><span class="label">2.7.5. </span>What is generated takes the place of the old whole, or not at all</a></li>
+<li class="section"><a href="dev-building.html#dev-building-do-not-edit"><span class="label">2.7.6. </span>A generated file is never edited</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-building.html#dev-building-tests"><span class="label">2.8. </span>What Holds the Build</a></li>
+</ol>
+</nav>
+<p class="para"><span id="dev-building-indexterm-1" class="indexterm"></span>The Scaly server is made in two steps: a script generates the
+    sources that are not in git, and the Scaly tool builds the program
+    they are. There is no configuration and no file that describes a
+    build; what the two steps need they find at fixed places or are told
+    in the environment. This chapter says what must be on the machine,
+    what <code class="filename">tools/<wbr>generate.sh</code> does line by line, how
+    the build finds its packages, what lies where afterwards, and what
+    must be done again after a change of each kind. The Installation
+    book has the same way for somebody who only wants a server
+    (<a class="xref" href="install-building.html">Chapter 2, “Generating and Building” in <cite>Installation</cite></a>); here is what a developer needs
+    beyond that.</p>
+<section id="dev-building-needs" class="section">
+<h2 class="title"><span class="label">2.1. </span>What a Build Needs</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Scaly, installed</dt>
+<dd class="listitem"><p class="para"><span id="dev-building-needs-indexterm-1" class="indexterm"></span>The tool <b class="command">scaly</b> on the
+            <code class="envar">PATH</code>, from <code class="literal">https:<span class="nb">//</span><wbr>scaly.io</code>.
+            The installation brings the compiler and the packages the
+            runtime declares beside its own: <code class="literal">scaly</code>
+            (the standard library), <code class="literal">http</code>,
+            <code class="literal">json</code>, <code class="literal">pg</code>,
+            <code class="literal">sqlite</code> and <code class="literal">tds</code>. The
+            version behind a name in a <code class="literal">package</code> line is
+            the least one that will do; the lines of this tree ask for
+            <code class="literal">0.2.0</code> of the first four and
+            <code class="literal">0.1.0</code> of the last two. The tool links the
+            executable with the C compiler of the machine, and the
+            executable is linked against the machine's libraries of
+            SQLite and of OpenSSL.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">dazzle</dt>
+<dd class="listitem"><p class="para"><span id="dev-building-needs-indexterm-2" class="indexterm"></span><span id="dev-building-needs-indexterm-3" class="indexterm"></span>The DSSSL processor the generator is run by: the program
+            <b class="command">dazzle</b> on the <code class="envar">PATH</code>, or the
+            one the variable <code class="envar">DAZZLE</code> names. Every script that
+            generates takes it so, <code class="filename">upstream/<wbr>fire.sh</code>
+            among them.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A shell and the usual programs beside it</dt>
+<dd class="listitem"><p class="para">The scripts are for <b class="command">bash</b> and use
+            <b class="command">cp</b>, <b class="command">grep</b> and
+            <b class="command">awk</b>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">That is all. A build needs no network, no HL7 definitions and
+      no converter, because the model is in the tree; no dotnet and no
+      Docker, which only the comparisons with the C# server need
+      (<a class="xref" href="dev-testing.html">Chapter 3</a>); and no database, which the server
+      asks for when it starts.</p>
+</section>
+<section id="dev-building-generate" class="section">
+<h2 class="title"><span class="label">2.2. </span><code class="filename">tools/<wbr>generate.sh</code>, Step by Step</h2>
+<p class="para"><span id="dev-building-generate-indexterm-1" class="indexterm"></span><span id="dev-building-generate-indexterm-2" class="indexterm"></span>The script takes no argument and may be called from anywhere:
+      it goes to the root of the tree first. It prints nothing when all
+      is well.</p>
+<pre class="programlisting">
+<code class="language-sh">tools/generate.sh</code></pre>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">It sets <code class="envar">SP_ENCODING</code> to
+          <code class="literal">utf<span class="nb">-8</span></code> for dazzle's parser, asks whether
+          the dazzle it is to run is a program, and makes a temporary
+          directory. All steps up to the last write there and not into
+          the tree; the directory is removed when the script ends,
+          however it ends.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-building-generate-indexterm-3" class="indexterm"></span>It runs the generator:
+          <code class="literal">dazzle <span class="nb">-t</span> sgml <span class="nb">-d</span> codegen/<wbr>scaly.dsl model/<wbr>fhir.xml</code>.
+          The option <code class="option"><span class="nb">-t s</span>gml</code> chooses the back end that
+          writes files of text. The stylesheet writes, below the
+          directory dazzle runs in,
+          <code class="filename made">packages/<wbr>fireclient<span class="nb">/0</span>.1.0/</code>
+          with its two files,
+          <code class="filename made">server/<wbr>fire<wbr>.scaly</code>,
+          <code class="filename made">server/<wbr>fire/<wbr>Model<wbr>.scaly</code>, nine
+          scripts in <code class="filename made">server/<wbr>fire<span class="nb">/s</span>ql/</code>
+          -- for each of the three databases the schema, and the two that
+          make and drop the search indexes; for a model with upgrade
+          steps a script for each step as well --, and in
+          <code class="filename made">server/<wbr>wwwroot/</code> the scripts in
+          <code class="filename made">js/</code>, the list of resources
+          and a page for each active resource.</p>
+</li>
+<li class="listitem"><p class="para">It runs dazzle a second time, with upstream's stylesheet
+          for the documentation:
+          <code class="literal">dazzle <span class="nb">-t</span> sgml <span class="nb">-d</span> upstream/<wbr>codegen/<wbr>documentation.dsl documentation/<wbr>fire.xml</code>
+          writes the pages of the documentation into the web root, among
+          them <code class="filename made">index.html</code>.</p>
+</li>
+<li class="listitem"><p class="para">It copies upstream's style sheets
+          (<code class="filename">upstream/<wbr>codegen<span class="nb">/c</span>ss/</code>) into
+          <code class="filename made">server/<wbr>wwwroot<span class="nb">/c</span>ss/</code> and its
+          images (<code class="filename">upstream/<wbr>codegen<span class="nb">/i</span>mg/</code>) into the
+          web root.</p>
+</li>
+<li class="listitem"><p class="para">It asks whether
+          <code class="filename made">server/<wbr>fire<wbr>.scaly</code>,
+          <code class="filename made">server/<wbr>fire/<wbr>Model<wbr>.scaly</code> and
+          <code class="filename made">server/<wbr>wwwroot/<wbr>index.html</code> are
+          there and not empty, and the directory
+          <code class="filename made">packages/<wbr>fireclient/</code> is
+          there, and ends with status 1 and a line that
+          names the missing one otherwise.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-building-generate-indexterm-4" class="indexterm"></span><span id="dev-building-generate-indexterm-5" class="indexterm"></span>It calls <code class="filename">tools/<wbr>schema.sh</code> with the
+          program's name, <code class="literal">fire</code>. That script writes
+          <code class="filename made">server/<wbr>fire/<wbr>Schema<wbr>.scaly</code>: a
+          procedure <code class="function">schema_<wbr>write</code> with one call of
+          <code class="function">record</code> for every script in
+          <code class="filename made">server/<wbr>fire<span class="nb">/s</span>ql/</code> that is not
+          empty, the key the file's name without its ending
+          (<code class="literal">postgresql<wbr>.schema</code>,
+          <code class="literal">sqlite<wbr>.indexes<wbr>.create</code>), the text the file's
+          lines with backslashes, quotation marks and backquotes escaped
+          for a Scaly string. It ends with status 1 if no record
+          <code class="literal">postgresql<wbr>.schema</code> came of it.</p>
+</li>
+<li class="listitem"><p class="para">It looks through what lies in the temporary directory. A
+          file or directory that is none of the four it is to make ends
+          the script with a line that names it, as
+          <code class="literal">server/<wbr>notes.txt was made, which no part of the server
+          is</code>. Then it puts the four in the place of those in
+          the tree:
+          <code class="filename made">server/<wbr>fire<wbr>.scaly</code>,
+          <code class="filename made">server<span class="nb">/f</span>ire/</code>,
+          <code class="filename made">server/<wbr>wwwroot/</code> and
+          <code class="filename made">packages/<wbr>fireclient/</code>.
+          <code class="filename made">server/<wbr>build/</code> is not
+          touched.</p>
+</li>
+</ol>
+</div>
+<p class="para">For the model as it is in the tree, with 146 active resources,
+      a run writes 441 files: two for the client, the program, the two
+      files of records, nine scripts of SQL, and 427 files of the web
+      root (211 pages, 150 scripts, 8 style sheets, 58 images). On the
+      machine this was written on it took about ten seconds.</p>
+<section id="dev-building-generate-errors" class="section">
+<h3 class="title"><span class="label">2.2.1. </span>How the Script Knows That dazzle Failed</h3>
+<p class="para"><span id="dev-building-generate-errors-indexterm-1" class="indexterm"></span>An error in a stylesheet does not stop dazzle: it says so,
+        goes on, and ends with status 1, older ones with 0. So
+        the script looks at both, the messages and the status. What
+        dazzle said is handed on
+        to standard error; if a line of it holds
+        <code class="literal">:E:</code>, the mark of an error, the script ends
+        with "generate: codegen/scaly.dsl has errors" (or the other
+        stylesheet's name) and status 1, and a status that is not 0
+        ends it too. What dazzle writes to standard output, the text of
+        the model where a rule failed, is not kept. In either case the
+        tree is as it was before
+        (<a class="xref" href="dev-building.html#dev-building-stale">Section 2.7.5</a>). A dazzle that is not
+        found is said before anything is made. Run with a
+        <code class="envar">DAZZLE</code> that names nothing, the script
+        said:</p>
+<pre class="screen">
+generate: no dazzle: /nowhere/dazzle is not a program (it is looked for on the PATH, or DAZZLE names it)</pre>
+<p class="para">A warning of dazzle -- a line without the mark -- is shown
+        and does not stop the script. The generator as it is gives none:
+        a line on standard error after a change is that change's.</p>
+</section>
+<section id="dev-building-generate-elsewhere" class="section">
+<h3 class="title"><span class="label">2.2.2. </span>Generating Somewhere Else</h3>
+<p class="para"><span id="dev-building-generate-elsewhere-indexterm-1" class="indexterm"></span>The stylesheet writes below the directory dazzle is started
+        in, not below the one the stylesheet or the model lies in. The
+        scripts that test a changed model use this
+        (<code class="filename">tools/<wbr>variant-<wbr>test.sh</code>,
+        <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code>): they make a model of
+        their own in a scratch directory, copy the two packages into a
+        <code class="filename made">packages/</code> there, start dazzle in
+        that directory with the tree's stylesheet and their model, and
+        call <code class="filename">tools/<wbr>schema.sh</code> with the variable
+        <code class="envar">FIRE_OUT</code>, which names the directory it works in
+        instead of the tree. The variant test touches none of the tree's
+        own generated files. The upgrade test begins with the tree's own
+        server as well -- it runs <code class="filename">tools/<wbr>generate.sh</code>
+        and builds <code class="filename made">server/<wbr>build<span class="nb">/f</span>ire</code>
+        for the database both servers then start from.</p>
+</section>
+</section>
+<section id="dev-building-build" class="section">
+<h2 class="title"><span class="label">2.3. </span>The Build</h2>
+<p class="para"><span id="dev-building-build-indexterm-1" class="indexterm"></span><span id="dev-building-build-indexterm-2" class="indexterm"></span>From the root of the tree:</p>
+<pre class="programlisting">
+<code class="language-sh">mkdir -p server/build
+scaly build server/fire.scaly -o server/build/fire</code></pre>
+<p class="para">The first line is needed once. Without it, in a tree where
+      nothing was
+      built yet, the second compiles everything and then fails at the
+      last step,
+      because the tool does not make the directory of its output:</p>
+<pre class="screen">
+ld: open() failed, errno=2 (No such file or directory) for 'server/build/fire'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+Error: Linker failed</pre>
+<p class="para">(The message is the linker's of the machine this was run on;
+      another system words it otherwise.) The scripts that build make
+      the directory themselves.</p>
+<p class="para">The result is one executable,
+      <code class="filename made">server/<wbr>build<span class="nb">/f</span>ire</code>, of some eight
+      megabytes. It holds the runtime, the packages and the whole model;
+      what it reads at run time is the environment, the database, the
+      web root and, for a database it has just created, a directory of
+      seed data where there is one
+      (<a class="xref" href="install-configuring.html">Chapter 4, “Configuring the Server” in <cite>Installation</cite></a>).</p>
+<section id="dev-building-release" class="section">
+<h3 class="title"><span class="label">2.3.1. </span>A Build for Release</h3>
+<p class="para"><span id="dev-building-release-indexterm-1" class="indexterm"></span>With <code class="option"><span class="nb">--r</span>elease</code> the tool optimises:</p>
+<pre class="programlisting">
+<code class="language-sh">scaly build server/fire.scaly -o server/build/fire-release --release</code></pre>
+<p class="para">The name <code class="filename made">fire<span class="nb">-r</span>elease</code> is
+        the one <code class="filename">tools/<wbr>throughput.sh</code> builds under, so
+        that the two builds lie side by side. The comparisons of answers
+        and rows (<code class="filename">tools/<wbr>measure.sh</code>,
+        <code class="filename">tools/<wbr>variant-<wbr>test.sh</code>,
+        <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code>) build without the
+        option; the measurement of what the servers do in a second
+        builds both servers for release. A figure of throughput taken
+        from a build without the option says nothing.</p>
+</section>
+<section id="dev-building-packages" class="section">
+<h3 class="title"><span class="label">2.3.2. </span>How the Packages Are Found</h3>
+<p class="para"><span id="dev-building-packages-indexterm-1" class="indexterm"></span>A package of Scaly is a directory
+        <code class="literal">packages/</code><var class="replaceable">name</var><code class="literal">/</code><var class="replaceable">version</var><code class="literal">/</code>
+        with a root file named after the package, which names the
+        packages it needs and its modules; the version is the
+        directory's name and is said nowhere else. The program
+        declares</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> pg <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> fhir <span class="n">0</span>.<span class="n">1</span>.<span class="n">0</span></code></pre>
+<p class="para">and <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir<wbr>.scaly</code>
+        declares <code class="literal">scaly</code>, <code class="literal">http</code>,
+        <code class="literal">json</code>, <code class="literal">pg</code>,
+        <code class="literal">sqlite</code> and <code class="literal">tds</code> in its turn.
+        The tool looks for a package among those of its installation
+        first and then in <code class="literal">.<span class="nb">/p</span>ackages</code> of the directory
+        it runs in. All but <code class="literal">fhir</code> are the
+        installation's; <code class="literal">fhir</code> is found only because the
+        build is started at the root of the tree
+        (<a class="xref" href="dev-building.html#dev-building-root">Section 2.7.2</a>). The two other programs of
+        the tree find their packages the same way: the client's test
+        declares <code class="literal">fhirclient</code> and the generated
+        <code class="literal">fireclient</code>, the converter only
+        <code class="literal">scaly</code> and <code class="literal">json</code>.</p>
+<p class="para"><span id="dev-building-packages-indexterm-2" class="indexterm"></span>A package is compiled once and kept in the tool's cache,
+        outside the tree, under a key over its files. That decides what a
+        build costs: the first build on a machine compiles the
+        installation's packages and the runtime; a build after a change
+        to a file of the runtime compiles the runtime again and the
+        program; a build after a change of the model compiles the program
+        alone, which is two long texts and was compiled in about a second
+        in the runs for this book. A file
+        of a package that was only touched compiles no package again. The variable
+        <code class="envar scaly">SCALY_<wbr>CACHE</code> names another directory
+        for the cache; with an empty one a build shows what a first build
+        on a machine takes -- some tens of seconds at most, on the
+        machine this was written on.</p>
+</section>
+<section id="dev-building-checkout" class="section">
+<h3 class="title"><span class="label">2.3.3. </span>Building With a Scaly Checkout: <code class="envar">FIRE_SCALY_HOME</code></h3>
+<p class="para"><span id="dev-building-checkout-indexterm-1" class="indexterm"></span><span id="dev-building-checkout-indexterm-2" class="indexterm"></span>The scripts that build
+        -- <code class="filename">tools/<wbr>measure.sh</code>,
+        <code class="filename">tools/<wbr>throughput.sh</code>,
+        <code class="filename">tools/<wbr>variant-<wbr>test.sh</code> and
+        <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code> the Scaly server,
+        <code class="filename">tools/<wbr>pin-<wbr>model.sh</code> the converter -- take the
+        installed tool unless <code class="envar">FIRE_SCALY_HOME</code> names a checkout of
+        Scaly. Then they build with the tool that checkout has built
+        (<code class="filename made">scalyc/<wbr>build/<wbr>scaly</code> in it) and
+        with its packages, by handing it the checkout as
+        <code class="envar">SCALY_HOME</code>. This is for trying fire against a
+        change to the compiler or to one of the installation's packages
+        before a toolchain carries it; <code class="filename">tools/<wbr>measure.sh</code>
+        says in a line of its output that it did so. Without the
+        variable that script takes a <code class="envar">SCALY_HOME</code> of the
+        caller's environment away for its build, so that the installed
+        tool is not sent to another place for its packages.</p>
+<p class="para"><code class="filename">tools/<wbr>generate.sh</code> builds nothing and
+        does not read the variable.</p>
+</section>
+</section>
+<section id="dev-building-where" class="section">
+<h2 class="title"><span class="label">2.4. </span>What Lies Where Afterwards</h2>
+<p class="para"><span id="dev-building-where-indexterm-1" class="indexterm"></span>None of this is in git
+      (<a class="xref" href="dev-overview.html#dev-overview-not-committed">Section 1.8.3</a>).</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 36%"><col style="width: 24%"><col style="width: 40%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">File or directory</th>
+<th class="entry" scope="col">Written by</th>
+<th class="entry" scope="col">What it is</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename made">server/<wbr>fire<wbr>.scaly</code></td>
+<td class="entry"><code class="filename">codegen/<wbr>model.scm</code></td>
+<td class="entry">the program</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">server/<wbr>fire/<wbr>Model<wbr>.scaly</code></td>
+<td class="entry"><code class="filename">codegen/<wbr>model.scm</code>, <code class="filename">codegen/<wbr>search.scm</code></td>
+<td class="entry">the model as records</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">server/<wbr>fire<span class="nb">/s</span>ql/</code></td>
+<td class="entry">upstream's procedures, called by <code class="filename">codegen/<wbr>model.scm</code></td>
+<td class="entry">the scripts of the schema, as files of SQL to read</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">server/<wbr>fire/<wbr>Schema<wbr>.scaly</code></td>
+<td class="entry"><code class="filename">tools/<wbr>schema.sh</code></td>
+<td class="entry">the same scripts as records; this is what the program is built from</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">server/<wbr>wwwroot/</code></td>
+<td class="entry">shared files of <code class="filename">upstream/<wbr>codegen/</code>; <code class="filename">upstream/<wbr>codegen/<wbr>documentation.dsl</code>; copied</td>
+<td class="entry">the web root, which the server is pointed to with <code class="envar">ASPNETCORE_<wbr>WEBROOT</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">packages/<wbr>fireclient<span class="nb">/0</span>.1.0/</code></td>
+<td class="entry"><code class="filename">codegen/<wbr>client.scm</code></td>
+<td class="entry">the search parameters for the client</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">server/<wbr>build<span class="nb">/f</span>ire</code>, <code class="filename made">server/<wbr>build/<wbr>fire-<wbr>release</code></td>
+<td class="entry"><b class="command">scal<span class="nb">y b</span>uild</b></td>
+<td class="entry">the server</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">server/<wbr>build/<wbr>client<span class="nb">-t</span>est</code></td>
+<td class="entry"><code class="filename">tools/<wbr>measure.sh</code> with <code class="literal">client</code></td>
+<td class="entry">the client's test program</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">server/<wbr>build/<wbr>fhir-<wbr>to<span class="nb">-x</span>ml</code></td>
+<td class="entry"><code class="filename">tools/<wbr>pin-<wbr>model.sh</code></td>
+<td class="entry">the converter</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">upstream/<wbr>fhir<span class="nb">-r</span>5/</code></td>
+<td class="entry"><code class="filename">upstream/<wbr>tools/<wbr>fetch-<wbr>definitions.sh</code></td>
+<td class="entry">HL7's definitions, fetched when the model is made anew</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The files in <code class="filename made">server/<wbr>fire<span class="nb">/s</span>ql/</code>
+      are not read by the build or by the server. They are a step on the
+      way: what upstream's procedures answer for a script
+      (<code class="function">schema<span class="nb">-s</span>ql</code> and its fellows in
+      <code class="filename">upstream/<wbr>codegen/<wbr>migration.scm</code>) cannot be
+      taken apart inside the stylesheet to be escaped for a Scaly string,
+      so the stylesheet writes it as it is and
+      <code class="filename">tools/<wbr>schema.sh</code> does the escaping.</p>
+<p class="para">Everything the C# side generates lies below
+      <code class="filename">upstream/</code> and is the subject of
+      <a class="xref" href="dev-upstream.html">Chapter 5</a>.</p>
+</section>
+<section id="dev-building-again" class="section">
+<h2 class="title"><span class="label">2.5. </span>What Is Done Again After a Change</h2>
+<p class="para"><span id="dev-building-again-indexterm-1" class="indexterm"></span>The table says what brings the built server in step with a
+      change. What the change then owes -- which comparison with the C#
+      server -- is the subject of <a class="xref" href="dev-change.html">Chapter 12</a>.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 42%"><col style="width: 58%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Changed</th>
+<th class="entry" scope="col">Done again</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">model/<wbr>fhir.xml</code>, <code class="filename">model/<wbr>fire.dtd</code></td>
+<td class="entry"><code class="filename">tools/<wbr>generate.sh</code>, then the build; the runtime is not compiled again</td>
+</tr>
+<tr class="row"><td class="entry">a file of <code class="filename">codegen/</code></td>
+<td class="entry"><code class="filename">tools/<wbr>generate.sh</code>, then the build</td>
+</tr>
+<tr class="row"><td class="entry">a file of <code class="filename">upstream/<wbr>codegen/</code> that <code class="filename">codegen/<wbr>scaly.dsl</code> includes</td>
+<td class="entry">the same -- and the C# side is generated and built again as well (<a class="xref" href="dev-upstream.html">Chapter 5</a>)</td>
+</tr>
+<tr class="row"><td class="entry">a file of <code class="filename">packages<span class="nb">/f</span>hir/</code></td>
+<td class="entry">the build alone</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">documentation/<wbr>fire.xml</code>, a style sheet or an image of upstream</td>
+<td class="entry"><code class="filename">tools/<wbr>generate.sh</code> alone: only the web root changes, and the web root is not in the executable</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages/<wbr>fhirclient/</code>, <code class="filename">codegen/<wbr>client.scm</code></td>
+<td class="entry"><code class="filename">tools/<wbr>generate.sh</code> for the second; then the programs that use the client are built again, the server is not</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>fhir-<wbr>to-<wbr>xml/<wbr>fhir-<wbr>to-<wbr>xml<wbr>.scaly</code></td>
+<td class="entry"><code class="filename">tools/<wbr>pin-<wbr>model.sh</code>, which builds it and writes the model; then as for a changed model if the model moved</td>
+</tr>
+<tr class="row"><td class="entry">the Scaly installation</td>
+<td class="entry">the build; the cache holds the packages of each compiler apart</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">The scripts that compare do not rely on any of this for the
+      Scaly server: each generates it and builds it before it starts it
+      -- with <code class="filename">tools/<wbr>generate.sh</code>, or, for a model of
+      its own, with the generator started in a scratch directory
+      (<a class="xref" href="dev-building.html#dev-building-generate-elsewhere">Section 2.2.2</a>). The C# server
+      is another matter. <code class="filename">tools/<wbr>measure.sh</code> and
+      <code class="filename">tools/<wbr>throughput.sh</code> build what
+      <code class="filename">upstream/<wbr>fire.sh</code> generated before and do not
+      generate it; only the two scripts for a changed model generate a
+      C# server, from the model they made
+      (<a class="xref" href="dev-testing.html">Chapter 3</a>).</p>
+</section>
+<section id="dev-building-variables" class="section">
+<h2 class="title"><span class="label">2.6. </span>The Variables of Generating and Building</h2>
+<p class="para"><span id="dev-building-variables-indexterm-1" class="indexterm"></span>All in one place. The variables of the comparisons are in
+      <a class="xref" href="dev-testing.html">Chapter 3</a>, the settings the server reads in
+      <a class="xref" href="install-configuring.html">Chapter 4, “Configuring the Server” in <cite>Installation</cite></a>.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 28%"><col style="width: 72%"></colgroup>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="envar">DAZZLE</code></td>
+<td class="entry">the dazzle to generate with, in place of the <b class="command">dazzle</b> on the <code class="envar">PATH</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SP_ENCODING</code></td>
+<td class="entry">set to <code class="literal">utf<span class="nb">-8</span></code> by every script that starts dazzle, for its parser; whoever starts dazzle on the model by hand sets it as they do</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_OUT</code></td>
+<td class="entry">the directory <code class="filename">tools/<wbr>schema.sh</code> works in, in place of the tree</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_SCALY_HOME</code></td>
+<td class="entry">a checkout of Scaly the comparing scripts build the Scaly server with, and <code class="filename">tools/<wbr>pin-<wbr>model.sh</code> the converter</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">SCALY_HOME</code></td>
+<td class="entry">where the tool looks for the installation's packages; the installed tool sets it itself</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar scaly">SCALY_<wbr>CACHE</code></td>
+<td class="entry">the tool's cache of compiled packages, in place of the one in the user's home directory</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="dev-building-must" class="section">
+<h2 class="title"><span class="label">2.7. </span>What Must Hold</h2>
+<section id="dev-building-installed-scaly" class="section">
+<h3 class="title"><span class="label">2.7.1. </span>A build takes the installed Scaly; a checkout is named on purpose</h3>
+<p class="para"><span id="dev-building-installed-scaly-indexterm-1" class="indexterm"></span>What the tree promises is that it builds with a published
+        toolchain: the tool on the <code class="envar">PATH</code>, its packages, and
+        nothing linked into <code class="filename made">packages/</code> by
+        hand. Every script builds so by default.
+        <code class="envar">FIRE_SCALY_HOME</code> is the one way around --
+        <code class="filename">tools/<wbr>measure.sh</code> says aloud that it took
+        it, the other scripts take it without a word --, and a
+        result got with it is a result about that checkout. A change of fire that builds only
+        with a checkout is not finished: the sources wait for the
+        toolchain that carries what they use, or do without. No package
+        of the installation is copied into the tree to patch it -- the
+        tool would not take the copy in any case, since it asks the
+        installation first.</p>
+</section>
+<section id="dev-building-root" class="section">
+<h3 class="title"><span class="label">2.7.2. </span>The tool is started at the root of the tree</h3>
+<p class="para"><span id="dev-building-root-indexterm-1" class="indexterm"></span>The package <code class="literal">fhir</code> is looked for in
+        <code class="literal">.<span class="nb">/p</span>ackages</code> of the directory the tool runs in.
+        Started in <code class="filename made">server/</code>, the build
+        ends with "package not found: fhir 0.1.0" and the two places it
+        looked in, the installation and <code class="literal">.<span class="nb">/p</span>ackages</code> of
+        that directory. Every script therefore goes to the root before it
+        builds and names the program by its path from there,
+        <code class="literal">server/<wbr>fire<wbr>.scaly</code>. The comment at the head of
+        the generated program shows the two commands so.</p>
+</section>
+<section id="dev-building-output-directory" class="section">
+<h3 class="title"><span class="label">2.7.3. </span>The directory of the executable is made before the build</h3>
+<p class="para"><span id="dev-building-output-directory-indexterm-1" class="indexterm"></span><b class="command">scal<span class="nb">y b</span>uild</b> writes its output where it is
+        told and makes no directory for it; without
+        <code class="filename made">server/<wbr>build/</code> the build fails in
+        the linker, after everything was compiled
+        (<a class="xref" href="dev-building.html#dev-building-build">Section 2.3</a>). A script that builds
+        says <code class="literal">mkdir <span class="nb">-p</span> server/<wbr>build</code> first, and so does
+        whatever shows the command to a reader. The directory is the one
+        <code class="filename">.gitignore</code> names for what is built: an
+        executable written elsewhere in the tree is a file git offers to
+        commit.</p>
+</section>
+<section id="dev-building-generate-first" class="section">
+<h3 class="title"><span class="label">2.7.4. </span>What is generated is generated again before it is trusted</h3>
+<p class="para"><span id="dev-building-generate-first-indexterm-1" class="indexterm"></span>Nothing ties a generated file to what it was made from. A
+        build does not look at the model, the generator or upstream's
+        files; it compiles the
+        <code class="filename made">Model<wbr>.scaly</code> that lies there. A
+        server built after a change to the model without
+        <code class="filename">tools/<wbr>generate.sh</code> in between is the server
+        of the model before, and nothing says so. The comparing scripts
+        generate at their start for this reason, and whoever builds by
+        hand does the same after any change outside
+        <code class="filename">packages<span class="nb">/f</span>hir/</code>.</p>
+</section>
+<section id="dev-building-stale" class="section">
+<h3 class="title"><span class="label">2.7.5. </span>What is generated takes the place of the old whole, or not at all</h3>
+<p class="para"><span id="dev-building-stale-indexterm-1" class="indexterm"></span><code class="filename">tools/<wbr>generate.sh</code> makes everything in a
+        directory of its own and exchanges the four things it makes only
+        at the end, each as a whole:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="k">for</span> f <span class="k">in</span> server/fire.scaly server/fire server/wwwroot packages/fireclient; <span class="k">do</span>
+  rm -rf <span class="s">"$f"</span>
+  mv <span class="s">"$MADE/tree/$f"</span> <span class="s">"$f"</span>
+<span class="k">done</span></code></pre>
+<p class="para">Two things follow. A run that fails leaves the tree as it
+        was: with a name misspelt in a file of
+        <code class="filename">codegen/</code> the script ended with status 1,
+        and every file of the tree had the bytes it had before. And
+        nothing of an earlier run stays. That matters most for
+        <code class="filename made">server/<wbr>fire<span class="nb">/s</span>ql/</code>, since
+        <code class="filename">tools/<wbr>schema.sh</code> makes a record of every
+        file there: the script of an upgrade step that was taken out of
+        the model would otherwise go on into the built server, which
+        would carry a script its model does not know. A file laid
+        there by hand was gone after the next run, and the nine were
+        there.</p>
+<p class="para">A new thing the generator writes gets its name in that loop
+        and in the check before it; until then the script ends and says
+        that the thing is no part of the server. What the scripts for a
+        changed model generate is in a scratch directory they empty
+        first. No test holds this.</p>
+</section>
+<section id="dev-building-do-not-edit" class="section">
+<h3 class="title"><span class="label">2.7.6. </span>A generated file is never edited</h3>
+<p class="para"><span id="dev-building-do-not-edit-indexterm-1" class="indexterm"></span>Each generated Scaly file begins with a line that says which
+        script made it from what, and "Do not edit". An edit there is
+        gone with the next run of
+        <code class="filename">tools/<wbr>generate.sh</code>, and until then the
+        server is one that no model and no generator describes. What is
+        to be different in a generated file is changed where it comes
+        from: the model, a file of <code class="filename">codegen/</code>, a
+        shared file of <code class="filename">upstream/<wbr>codegen/</code>, or
+        <code class="filename">tools/<wbr>schema.sh</code>. Trying a change in the
+        generated file first, to see what the runtime makes of it, is a
+        fair experiment; it ends with the generator writing that
+        text.</p>
+</section>
+</section>
+<section id="dev-building-tests" class="section">
+<h2 class="title"><span class="label">2.8. </span>What Holds the Build</h2>
+<p class="para">The build has no test of its own; it is held by being used.
+      Every comparing script, and <b class="command">tools/<wbr>measure.s<span class="nb">h
+      c</span>hecks</b>, begins by generating and building the
+      Scaly server, and stops with a line of its own and the tool's
+      messages if either fails; those of
+      <code class="filename">tools/<wbr>measure.sh</code> are "the generated sources
+      are not made" and "the Scaly server does not build"
+      (<a class="xref" href="dev-testing.html">Chapter 3</a>). Whether the model in the tree is
+      still what the converter writes is asked by
+      <code class="filename">tools/<wbr>pin-<wbr>model.sh</code> with
+      <code class="option"><span class="nb">--c</span>heck</code> (<a class="xref" href="dev-model.html">Chapter 4</a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-overview.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 1. What fire Is Made Of</span></a><a rel="next" class="next" href="dev-testing.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 3. The Tests</span></a></nav>
+</footer>
+</body>
+</html>

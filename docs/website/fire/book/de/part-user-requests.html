@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teil I. Den Server befragen – Das fire-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das fire-Buch">
+<link rel="up" href="book-user.html" title="Benutzerhandbuch">
+<link rel="prev" href="book-user.html" title="Benutzerhandbuch">
+<link rel="next" href="user-overview.html" title="Kapitel 1. Was der Server antwortet">
+<link rel="index" href="index-user.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../part-user-requests.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das fire-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><span aria-current="page">Teil I. Den Server befragen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-user.html" data-book="1" data-label="Stichwort suchen"><a href="index-user.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="book-user.html" title="Benutzerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-user.html" title="Benutzerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das fire-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="user-overview.html" title="Kapitel 1. Was der Server antwortet"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../part-user-requests.html">English</a></nav>
+</header>
+<main id="text">
+<section id="part-user-requests" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Teil I. </span>Den Server befragen</h1>
+</header>
+<nav class="toc page-toc" aria-label="Inhaltsverzeichnis">
+<p class="toc-title">Inhaltsverzeichnis</p>
+<ol>
+<li class="chapter"><a href="user-overview.html"><span class="label">Kapitel 1. </span>Was der Server antwortet</a><ol>
+<li class="section"><a href="user-overview.html#user-overview-base"><span class="label">1.1. </span>Die Basisadresse</a></li>
+<li class="section"><a href="user-overview.html#user-overview-interactions"><span class="label">1.2. </span>Die Anfragen, die der Server beantwortet</a></li>
+<li class="section"><a href="user-overview.html#user-overview-formats"><span class="label">1.3. </span>Formate</a></li>
+<li class="section"><a href="user-overview.html#user-overview-headers"><span class="label">1.4. </span>Die Kopfzeilen einer Anfrage und einer Antwort</a></li>
+<li class="section"><a href="user-overview.html#user-overview-errors"><span class="label">1.5. </span>Fehler und das OperationOutcome</a></li>
+<li class="section"><a href="user-overview.html#user-overview-metadata"><span class="label">1.6. </span>Das CapabilityStatement</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="user-rest.html"><span class="label">Kapitel 2. </span>Eine Ressource, ein Typ: Anlegen, Lesen, Aktualisieren, Patchen, Löschen, Historie</a><ol>
+<li class="section"><a href="user-rest.html#user-rest-examples"><span class="label">2.1. </span>Die Beispiele</a></li>
+<li class="section"><a href="user-rest.html#user-rest-create"><span class="label">2.2. </span>Anlegen</a></li>
+<li class="section"><a href="user-rest.html#user-rest-read"><span class="label">2.3. </span>Lesen, auch eine Version</a></li>
+<li class="section"><a href="user-rest.html#user-rest-update"><span class="label">2.4. </span>Aktualisieren, und Anlegen durch Aktualisieren</a></li>
+<li class="section"><a href="user-rest.html#user-rest-patch"><span class="label">2.5. </span>Patch</a></li>
+<li class="section"><a href="user-rest.html#user-rest-delete"><span class="label">2.6. </span>Löschen, und was eine Löschung übrig lässt</a></li>
+<li class="section"><a href="user-rest.html#user-rest-conditional"><span class="label">2.7. </span>Die bedingten Formen</a></li>
+<li class="section"><a href="user-rest.html#user-rest-history"><span class="label">2.8. </span>Die drei Historien</a></li>
+<li class="section"><a href="user-rest.html#user-rest-versions"><span class="label">2.9. </span>Versionen in Kürze</a></li>
+<li class="section"><a href="user-rest.html#user-rest-validation"><span class="label">2.10. </span>Was abgelehnt wird: die Validierung</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="user-search.html"><span class="label">Kapitel 3. </span>Suchen</a><ol>
+<li class="section"><a href="user-search.html#user-search-asking"><span class="label">3.1. </span>Eine Suche und ihre Antwort</a></li>
+<li class="section"><a href="user-search.html#user-search-parameters"><span class="label">3.2. </span>Die Parameter eines Typs</a></li>
+<li class="section"><a href="user-search.html#user-search-types"><span class="label">3.3. </span>Worauf jeder Parametertyp passt</a></li>
+<li class="section"><a href="user-search.html#user-search-modifiers"><span class="label">3.4. </span>Modifikatoren</a></li>
+<li class="section"><a href="user-search.html#user-search-chains"><span class="label">3.5. </span>Ketten</a></li>
+<li class="section"><a href="user-search.html#user-search-has"><span class="label">3.6. </span>Umgekehrte Ketten</a></li>
+<li class="section"><a href="user-search.html#user-search-composite"><span class="label">3.7. </span>Zusammengesetzte Parameter</a></li>
+<li class="section"><a href="user-search.html#user-search-include"><span class="label">3.8. </span><code class="literal">_include</code> und <code class="literal">_revinclude</code></a></li>
+<li class="section"><a href="user-search.html#user-search-sort"><span class="label">3.9. </span>Sortieren</a></li>
+<li class="section"><a href="user-search.html#user-search-paging"><span class="label">3.10. </span>Seiten: <code class="literal">_count</code>, <code class="literal">_offset</code>, die Links und <code class="literal">_total</code></a></li>
+<li class="section"><a href="user-search.html#user-search-summary"><span class="label">3.11. </span><code class="literal">_summary</code> und <code class="literal">_elements</code></a></li>
+<li class="section"><a href="user-search.html#user-search-post"><span class="label">3.12. </span>Suchen per POST</a></li>
+<li class="section"><a href="user-search.html#user-search-databases"><span class="label">3.13. </span>Was von der Datenbank abhängt</a></li>
+<li class="section"><a href="user-search.html#user-search-refused"><span class="label">3.14. </span>Was abgelehnt und was übergangen wird</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="user-bundles.html"><span class="label">Kapitel 4. </span>Bundles, Binary und die erweiterte API</a><ol>
+<li class="section"><a href="user-bundles.html#user-bundles-kinds"><span class="label">4.1. </span>Die Bundles, die der Server kennt</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-post"><span class="label">4.2. </span>Ein Bundle senden</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-entry"><span class="label">4.3. </span>Was ein Eintrag verlangen darf</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-transaction"><span class="label">4.4. </span>Eine Transaktion</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-batch"><span class="label">4.5. </span>Ein Batch</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-searchset"><span class="label">4.6. </span>Ein Searchset, zurückgesendet</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-history"><span class="label">4.7. </span>Die Gesamthistorie</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-system"><span class="label">4.8. </span>Adressen, die keinen Ressourcentyp nennen</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-binary"><span class="label">4.9. </span>Binary</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-autocomplete"><span class="label">4.10. </span>Autovervollständigung</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-import"><span class="label">4.11. </span>Importieren</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="book-user.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Benutzerhandbuch</span></a><a rel="next" class="next" href="user-overview.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 1. Was der Server antwortet</span></a></nav>
+</footer>
+</body>
+</html>

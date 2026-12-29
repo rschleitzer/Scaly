@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 3. Der erste Start – Das fire-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das fire-Buch">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-building.html" title="Kapitel 2. Erzeugen und Bauen">
+<link rel="next" href="install-configuring.html" title="Kapitel 4. Den Server konfigurieren">
+<link rel="index" href="index-install.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../install-starting.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das fire-Buch</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Kapitel 3. Der erste Start</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Stichwort suchen"><a href="index-install.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="install-building.html" title="Kapitel 2. Erzeugen und Bauen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das fire-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="install-configuring.html" title="Kapitel 4. Den Server konfigurieren"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../install-starting.html">English</a></nav>
+</header>
+<main id="text">
+<section id="install-starting" class="chapter">
+<h1 class="title"><span class="label">Kapitel 3. </span>Der erste Start</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="install-starting.html#install-starting-command"><span class="label">3.1. </span>Der Befehl</a></li>
+<li class="section"><a href="install-starting.html#install-starting-says"><span class="label">3.2. </span>Was der Server meldet</a></li>
+<li class="section"><a href="install-starting.html#install-starting-requests"><span class="label">3.3. </span>Die ersten Anfragen</a></li>
+<li class="section"><a href="install-starting.html#install-starting-stopping"><span class="label">3.4. </span>Den Server beenden</a></li>
+<li class="section"><a href="install-starting.html#install-starting-again"><span class="label">3.5. </span>Den Server noch einmal starten</a></li>
+<li class="section"><a href="install-starting.html#install-starting-fails"><span class="label">3.6. </span>Wenn er nicht startet</a></li>
+<li class="section"><a href="install-starting.html#install-starting-example"><span class="label">3.7. </span>Das Beispiel, das all dies noch einmal ausführt</a></li>
+</ol>
+</nav>
+<p class="para">Hier wird der Server, der in <a class="xref" href="install-building.html">Kapitel 2</a>
+    gebaut wurde, zum ersten Mal gestartet, und zwar mit der Datenbank,
+    die nichts weiter neben sich braucht: einer SQLite-Datei. Das Kapitel
+    zeigt den Befehl und was der Server meldet, stellt ihm die ersten
+    Fragen, beendet ihn und startet ihn mit derselben Datei noch einmal.
+    Alles geschieht in der Wurzel des Quellbaums.</p>
+<section id="install-starting-command" class="section">
+<h2 class="title"><span class="label">3.1. </span>Der Befehl</h2>
+<p class="para"><span id="install-starting-command-indexterm-1" class="indexterm"></span><span id="install-starting-command-indexterm-2" class="indexterm"></span>Der
+      Server nimmt keine Argumente an und liest keine Datei mit
+      Einstellungen. Alles, was er wissen muss, steht in seiner Umgebung;
+      ein Start besteht deshalb aus den Einstellungen und dem Programm in
+      einem einzigen Befehl:</p>
+<pre class="programlisting">
+<code class="language-sh">DatabaseType=Sqlite ConnectionString=<span class="s">"Data Source=fire.db"</span> \
+Kestrel__Endpoints__MyHttpEndpoint__Url=http://localhost:<span class="n">5810</span> \
+ASPNETCORE_WEBROOT=server/wwwroot server/build/fire</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><span id="install-starting-command-indexterm-3" class="indexterm"></span><code class="envar">DatabaseType</code></dt>
+<dd class="listitem"><p class="para">Welche Datenbank: hier <code class="literal">Sqlite</code>, genau
+            so geschrieben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="install-starting-command-indexterm-4" class="indexterm"></span><code class="envar">ConnectionString</code></dt>
+<dd class="listitem"><p class="para">Wo sie liegt. Für SQLite sind das
+            <code class="literal">Data Source=</code> und der Name einer Datei;
+            ein Name ohne Verzeichnis meint eine Datei in dem
+            Verzeichnis, in dem der Server gestartet wird. Die Datei
+            muss es noch nicht geben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="install-starting-command-indexterm-5" class="indexterm"></span><span id="install-starting-command-indexterm-6" class="indexterm"></span><code class="envar">Kestrel__<wbr>Endpoints__<wbr>MyHttpEndpoint__Url</code></dt>
+<dd class="listitem"><p class="para">Der Port, als Adresse geschrieben:
+            <code class="literal">http:<span class="nb">//l</span>ocalhost:</code> und die Nummer. Ohne
+            diese Einstellung lauscht der Server auf Port 5080; die
+            Beispiele dieses Kapitels geben ihm 5810.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><span id="install-starting-command-indexterm-7" class="indexterm"></span><span id="install-starting-command-indexterm-8" class="indexterm"></span><code class="envar">ASPNETCORE_<wbr>WEBROOT</code></dt>
+<dd class="listitem"><p class="para">Das Web-Verzeichnis. Ohne diese Einstellung ist es
+            <code class="filename made">wwwroot</code> in dem Verzeichnis,
+            in dem der Server gestartet wird
+            (<a class="xref" href="install-building.html#install-building-where">Abschnitt 2.6</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Unter diesen Namen liest der C#-Server seine Einstellungen;
+      deshalb sehen sie so aus. Alle Einstellungen mit ihren Werten
+      stehen in <a class="xref" href="install-configuring.html">Kapitel 4</a>, die beiden anderen
+      Datenbanken in <a class="xref" href="install-databases.html">Kapitel 5</a>.</p>
+</section>
+<section id="install-starting-says" class="section">
+<h2 class="title"><span class="label">3.2. </span>Was der Server meldet</h2>
+<p class="para"><span id="install-starting-says-indexterm-1" class="indexterm"></span>Beim
+      ersten Start findet der Server keine Datenbank vor. Er legt die
+      Datei an und darin die Tabellen aller 146 Ressourcentypen, und
+      danach lauscht er:</p>
+<pre class="screen">
+Creating database schema...
+Database initialized at version 5.0.0.
+Now listening on: http://localhost:5810</pre>
+<p class="para">Das Schema anzulegen dauert ein paar Sekunden (ein als Release
+      gebauter Server brauchte dafür in den Läufen für dieses Buch drei
+      bis vier Sekunden Prozessorzeit), und bevor die dritte Zeile
+      dasteht, antwortet auf dem Port nichts. Die Datei
+      <code class="filename made">fire.db</code> war in diesen Läufen
+      danach etwa 27 MB groß, noch bevor die erste Ressource gespeichert war.
+      Der Server bleibt im Vordergrund seines Terminals und meldet
+      nichts weiter, solange er läuft: Er führt kein Protokoll der
+      Anfragen.</p>
+<p class="para">Er lauscht auf der Loopback-Adresse 127.0.0.1 und ist deshalb
+      nur vom eigenen Rechner aus zu erreichen
+      (<a class="xref" href="install-what.html#install-what-front">Abschnitt 1.7</a>).</p>
+</section>
+<section id="install-starting-requests" class="section">
+<h2 class="title"><span class="label">3.3. </span>Die ersten Anfragen</h2>
+<p class="para"><span id="install-starting-requests-indexterm-1" class="indexterm"></span>Die Anfragen werden aus einem zweiten Terminal gestellt, mit
+      <b class="command">curl</b>. In den Antworten des Servers steht
+      <code class="literal">&#60;id&#62;</code> für eine ID, die der Server vergeben
+      hat, und <code class="literal">&#60;time&#62;</code> für eine Zeit: Beide sind
+      in jedem Lauf anders. Der Server schließt keine Antwort mit einem
+      Zeilenende ab; hier steht jede Antwort in eigenen Zeilen. Eine
+      Zeile, die nicht in die Breite der Seite passt, wird in der
+      nächsten fortgesetzt, etwas eingerückt: Jede Antwort unten ist eine
+      einzige Zeile, wie der Server sie schreibt, und auch die Ressource,
+      die ein Befehl mit <code class="option"><span class="nb">-d</span></code> sendet, ist eine einzige
+      Zeile.</p>
+<p class="para"><span id="install-starting-requests-indexterm-2" class="indexterm"></span><span id="install-starting-requests-indexterm-3" class="indexterm"></span>Zwei
+      Adressen sind für die Frage da, ob mit dem Server alles in Ordnung
+      ist: <code class="uri"><span class="nb">/h</span>ealthz</code> sagt, dass der Prozess läuft,
+      <code class="uri"><span class="nb">/r</span>eadyz</code>, dass seine Datenbank antwortet.</p>
+<pre class="programlisting">
+<code class="language-sh">curl http://localhost:<span class="n">5810</span>/healthz
+curl http://localhost:<span class="n">5810</span>/readyz</code></pre>
+<pre class="screen">
+healthy
+ready</pre>
+<p class="para"><span id="install-starting-requests-indexterm-4" class="indexterm"></span>Die
+      Adresse <code class="uri">http:<span class="nb">//l</span>ocalhost:5810/</code> ist für einen Browser
+      bestimmt: Dort liegt die erste Seite der Dokumentation, die der
+      Server aus seinem Web-Verzeichnis ausliefert, mit dem Titel „Fire
+      FHIR Server“.</p>
+<p class="para"><span id="install-starting-requests-indexterm-5" class="indexterm"></span><span id="install-starting-requests-indexterm-6" class="indexterm"></span>Die
+      API liegt unter <code class="uri"><span class="nb">/f</span>ire</code>. Ihr CapabilityStatement sagt für
+      jeden der 146 Ressourcentypen, was der Server kann; es ist eine
+      einzige Zeile von mehr als 120 000 Bytes, und hier steht ihr
+      Anfang:</p>
+<pre class="programlisting">
+<code class="language-sh">curl http://localhost:<span class="n">5810</span>/fire/metadata</code></pre>
+<pre class="screen">
+{"resourceType":"CapabilityStatement","status":"active","kind":"instance","fhirVersion":"5.0.0","format":["json","xml"],"rest":[{"mode":"server","resource":[{"type":"Account","interaction":[{"code":"read"},{"code":"vread"},{"code":"update"},{"code":"patch"},{"code":"delete"},{"code":"create"},{"code":"search-type"},{"code":"history-instance"},{"code":"history-type"}],
+...</pre>
+<p class="para"><span id="install-starting-requests-indexterm-7" class="indexterm"></span>Eine
+      Ressource wird angelegt, indem man sie an die Adresse ihres Typs
+      sendet. Mit der Option <code class="option"><span class="nb">-i</span></code> zeigt
+      <b class="command">curl</b> auch den Kopf der Antwort:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i -X POST -H <span class="s">'Content-Type: application/fhir+json'</span> \
+-d <span class="s">'{"resourceType":"Patient","name":[{"family":"Chalmers","given":["Peter"]}],"birthDate":"1974-12-25"}'</span> \
+http://localhost:<span class="n">5810</span>/fire/Patient</code></pre>
+<pre class="screen">
+HTTP/1.1 201 Created
+Date: &#60;time&#62;
+Location: http://localhost:5810/fire/Patient/&#60;id&#62;/_history/1
+ETag: W/"1"
+Last-Modified: &#60;time&#62;
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 220
+
+{"resourceType":"Patient","name":[{"family":"Chalmers","given":["Peter"]}],"birthDate":"1974-12-25","id":"&#60;id&#62;","meta":{"versionId":"1","lastUpdated":"&#60;time&#62;"}}</pre>
+<p class="para">Der Server hat dem Patienten eine ID und eine erste Version
+      gegeben und sagt in <code class="literal">Location</code>, wo diese Version
+      zu lesen ist. Die Ressource selbst wird unter der Adresse aus ihrem
+      Typ und ihrer ID gelesen:</p>
+<pre class="programlisting">
+<code class="language-sh">curl http://localhost:<span class="n">5810</span>/fire/Patient/<var class="replaceable">id</var></code></pre>
+<pre class="screen">
+{"resourceType":"Patient","name":[{"family":"Chalmers","given":["Peter"]}],"birthDate":"1974-12-25","id":"&#60;id&#62;","meta":{"versionId":"1","lastUpdated":"&#60;time&#62;"}}</pre>
+<p class="para">Auch eine Suche findet sie; der Server antwortet darauf mit
+      einem Bundle:</p>
+<pre class="programlisting">
+<code class="language-sh">curl <span class="s">'http://localhost:5810/fire/Patient?family=Chalmers'</span></code></pre>
+<pre class="screen">
+{"resourceType":"Bundle","type":"searchset","link":[{"relation":"self","url":"http://localhost:5810/fire/Patient?family=Chalmers"}],"total":1,"entry":[{"fullUrl":"http://localhost:5810/fire/Patient/&#60;id&#62;","resource":{"resourceType":"Patient","name":[{"family":"Chalmers","given":["Peter"]}],"birthDate":"1974-12-25","id":"&#60;id&#62;","meta":{"versionId":"1","lastUpdated":"&#60;time&#62;"}},"search":{"mode":"match"}}]}</pre>
+<p class="para">Ein Browser, der
+      <code class="uri">http:<span class="nb">//l</span>ocalhost:<wbr>5810/<wbr>fire/<wbr>Patient</code> öffnet, bekommt
+      dieselbe Suche als Seite, weil er HTML verlangt; ihre Skripte lädt
+      die Seite aus dem Web-Verzeichnis. Was sich sonst noch fragen lässt
+      und wie, steht im Benutzerhandbuch (<a class="xref" href="user-overview.html">Kapitel 1, „Was der Server antwortet“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+</section>
+<section id="install-starting-stopping" class="section">
+<h2 class="title"><span class="label">3.4. </span>Den Server beenden</h2>
+<p class="para"><span id="install-starting-stopping-indexterm-1" class="indexterm"></span><span id="install-starting-stopping-indexterm-2" class="indexterm"></span><span id="install-starting-stopping-indexterm-3" class="indexterm"></span>Der
+      Server beendet sich, wenn er das Signal SIGINT bekommt, das ein
+      Terminal bei Strg+C an das Programm im Vordergrund sendet, oder
+      SIGTERM, das <b class="command">kill</b> an den Prozess mit der
+      angegebenen Nummer sendet:</p>
+<pre class="programlisting">
+<code class="language-sh">kill <var class="replaceable">pid</var></code></pre>
+<p class="para">In beiden Fällen meldet er noch eine Zeile und endet mit
+      Status 0:</p>
+<pre class="screen">
+Application is shutting down...</pre>
+<p class="para">Das Ende ist geordnet: Der Server nimmt keine neuen
+      Verbindungen mehr an und beantwortet noch die Anfragen, die er
+      schon hat. An der Datenbankdatei ist danach nichts zu tun.</p>
+<p class="para">Ein Skript, das den Server mit <code class="literal">&#38;</code> im
+      Hintergrund gestartet hat, beendet ihn mit SIGTERM. Eine Shell, die
+      nicht interaktiv ist, startet einen solchen Befehl so, dass er SIGINT
+      ignoriert, und der Server beendet sich dann auf dieses Signal hin
+      nicht.</p>
+</section>
+<section id="install-starting-again" class="section">
+<h2 class="title"><span class="label">3.5. </span>Den Server noch einmal starten</h2>
+<p class="para"><span id="install-starting-again-indexterm-1" class="indexterm"></span>Derselbe
+      Befehl startet den Server mit der Datei, die er angelegt hat. Der
+      Server findet sein Schema darin vor, legt nichts an und lauscht, in
+      den Läufen für dieses Buch nach ein bis zwei Sekunden:</p>
+<pre class="screen">
+Now listening on: http://localhost:5810</pre>
+<p class="para">Was gespeichert wurde, ist da:</p>
+<pre class="programlisting">
+<code class="language-sh">curl http://localhost:<span class="n">5810</span>/fire/Patient/<var class="replaceable">id</var></code></pre>
+<pre class="screen">
+{"resourceType":"Patient","name":[{"family":"Chalmers","given":["Peter"]}],"birthDate":"1974-12-25","id":"&#60;id&#62;","meta":{"versionId":"1","lastUpdated":"&#60;time&#62;"}}</pre>
+<p class="para">Die Datei <code class="filename made">fire.db</code> ist die
+      ganze Datenbank. Um von vorn zu beginnen, beenden Sie den Server
+      und löschen die Datei; wo die Daten bei jeder der Datenbanken
+      liegen und wovon Sie eine Kopie aufbewahren sollten, sagt
+      <a class="xref" href="install-databases.html">Kapitel 5</a>.</p>
+</section>
+<section id="install-starting-fails" class="section">
+<h2 class="title"><span class="label">3.6. </span>Wenn er nicht startet</h2>
+<p class="para"><span id="install-starting-fails-indexterm-1" class="indexterm"></span><span id="install-starting-fails-indexterm-2" class="indexterm"></span>Ein
+      Server, der nicht starten kann, nennt den Grund in den letzten
+      Zeilen, die er schreibt, und endet mit einem Status, an dem sich
+      die drei Ursachen unterscheiden lassen:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 9%"><col style="width: 45%"><col style="width: 45%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Status</th>
+<th class="entry" scope="col">Was er zum Beispiel meldet</th>
+<th class="entry" scope="col">Warum</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">2</td>
+<td class="entry"><samp class="computeroutput">Unsupported database type: sqlite (DatabaseType is PostgreSql, Sqlite or SqlServer)</samp></td>
+<td class="entry">Eine Einstellung, die der Server nicht annimmt: Hier
+              ist <code class="envar">DatabaseType</code> keiner der drei Namen, bei
+              denen auch die Groß- und Kleinschreibung zählt. Andere
+              Fälle sind ein fehlender <code class="envar">ConnectionString</code>
+              und eine Adresse ohne Port.</td>
+</tr>
+<tr class="row"><td class="entry">3</td>
+<td class="entry"><samp class="computeroutput">Cannot open the SQLite database no<span class="nb">-s</span>uch-<wbr>directory/<wbr>fire.db: unable to open database file (is its directory there, and may the server write in it?)</samp></td>
+<td class="entry">Die Datenbank ist nicht zu erreichen oder lässt sich
+              nicht vorbereiten: Hier gibt es das Verzeichnis der Datei
+              nicht.</td>
+</tr>
+<tr class="row"><td class="entry">4</td>
+<td class="entry"><samp class="computeroutput">Cannot listen on port 5810</samp></td>
+<td class="entry">Der Port ist belegt, meistens von einem Server, der
+              noch läuft.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Zuerst werden die Einstellungen beurteilt, dann wird der Port
+      ausprobiert, und erst danach greift der Server auf die Datenbank zu:
+      Endet er mit Status 2 oder 4, hat er seine Datenbank nicht
+      angetastet und keine Datei angelegt. Alle Ursachen zu jedem Status
+      stehen in <a class="xref" href="install-configuring.html#install-configuring-status">Abschnitt 4.7</a>.</p>
+<p class="para">Es kann auch sein, dass der Server startet und
+      <code class="uri"><span class="nb">/f</span>ire<span class="nb">/m</span>etadata</code> antwortet,
+      <code class="uri">http:<span class="nb">//l</span>ocalhost:5810/</code> aber 404 ergibt. Dann wurde das
+      Web-Verzeichnis nicht gefunden: Wo der Server gestartet wurde,
+      liegt kein <code class="filename made">wwwroot</code>, und
+      <code class="envar">ASPNETCORE_<wbr>WEBROOT</code> nennt keines.</p>
+</section>
+<section id="install-starting-example" class="section">
+<h2 class="title"><span class="label">3.7. </span>Das Beispiel, das all dies noch einmal ausführt</h2>
+<p class="para"><span id="install-starting-example-indexterm-1" class="indexterm"></span>Was dieses
+      Kapitel zeigt, liegt als Skript im Repository:
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>install-<wbr>starting/<wbr>first-<wbr>start.sh</code>,
+      und daneben liegt, was es ausgibt. Es startet einen gebauten Server
+      mit einer frischen SQLite-Datei, stellt ihm die Anfragen von oben,
+      beendet ihn, startet ihn noch einmal und liest den Patienten
+      erneut; <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> führt es aus und
+      vergleicht, was der Server jetzt antwortet, mit dem, was er für
+      dieses Buch geantwortet hat. Wie die Beispiele ausgeführt werden,
+      sagt <a class="xref" href="dev-books.html">Kapitel 13, „Wie diese Bücher entstehen“ im Buch <cite>Entwicklerhandbuch</cite></a>.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="install-building.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 2. Erzeugen und Bauen</span></a><a rel="next" class="next" href="install-configuring.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 4. Den Server konfigurieren</span></a></nav>
+</footer>
+</body>
+</html>

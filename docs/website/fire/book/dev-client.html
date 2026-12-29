@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 11. The Client – The fire Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The fire Book">
+<link rel="up" href="part-dev-change.html" title="Part IV. Clients, Changes and the Books">
+<link rel="prev" href="part-dev-change.html" title="Part IV. Clients, Changes and the Books">
+<link rel="next" href="dev-change.html" title="Chapter 12. How a Change Is Made">
+<link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-client.html" title="Deutsch">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The fire Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-change.html">Part IV. Clients, Changes and the Books</a></li><li><span aria-current="page">Chapter 11. The Client</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-change.html" title="Part IV. Clients, Changes and the Books"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-change.html" title="Part IV. Clients, Changes and the Books"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The fire Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-change.html" title="Chapter 12. How a Change Is Made"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-client.html">Deutsch</a></nav>
+</header>
+<main id="text">
+<section id="dev-client" class="chapter">
+<h1 class="title"><span class="label">Chapter 11. </span>The Client</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-client.html#dev-client-packages"><span class="label">11.1. </span>Two Packages, and Why Two</a></li>
+<li class="section"><a href="dev-client.html#dev-client-connection"><span class="label">11.2. </span>The Connection: <code class="classname">FhirClient</code></a><ol>
+<li class="section"><a href="dev-client.html#dev-client-send"><span class="label">11.2.1. </span>One Request: <code class="methodname">send</code></a></li>
+<li class="section"><a href="dev-client.html#dev-client-receive"><span class="label">11.2.2. </span>One Answer: <code class="methodname">receive</code></a></li>
+<li class="section"><a href="dev-client.html#dev-client-again"><span class="label">11.2.3. </span>No Answer: <code class="methodname">reach</code> and the Second Try</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-client.html#dev-client-search"><span class="label">11.3. </span>The Search: Criteria, Parameter Types, the Query</a></li>
+<li class="section"><a href="dev-client.html#dev-client-generated"><span class="label">11.4. </span>What <code class="filename">codegen/<wbr>client.scm</code> Writes</a></li>
+<li class="section"><a href="dev-client.html#dev-client-test"><span class="label">11.5. </span>The Test Program</a></li>
+<li class="section"><a href="dev-client.html#dev-client-must"><span class="label">11.6. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-client.html#dev-client-no-resource"><span class="label">11.6.1. </span><code class="filename">packages/<wbr>fhirclient/</code> Names No Resource Type and No Search Parameter</a></li>
+<li class="section"><a href="dev-client.html#dev-client-generated-only"><span class="label">11.6.2. </span>The Generated Package Is Never Committed and Never Changed by Hand</a></li>
+<li class="section"><a href="dev-client.html#dev-client-one-run"><span class="label">11.6.3. </span>Server and Client Have Their Search Parameters from One Run on One Model</a></li>
+<li class="section"><a href="dev-client.html#dev-client-types"><span class="label">11.6.4. </span>A Type of Search Parameter Is Said in Three Places</a></li>
+<li class="section"><a href="dev-client.html#dev-client-makers"><span class="label">11.6.5. </span>A Parameter Is Made by Its Maker, a Criterion by <code class="function">criterion</code></a></li>
+<li class="section"><a href="dev-client.html#dev-client-names"><span class="label">11.6.6. </span>A Function's Name Is What Programs Are Written Against</a></li>
+<li class="section"><a href="dev-client.html#dev-client-package-name"><span class="label">11.6.7. </span>The Generated Package's Name and the Version of <code class="literal">fhirclient</code> Are Said in Several Places</a></li>
+<li class="section"><a href="dev-client.html#dev-client-escaped"><span class="label">11.6.8. </span>Whatever a Query Is Built of Goes Through <code class="function">put_escaped</code></a></li>
+<li class="section"><a href="dev-client.html#dev-client-views"><span class="label">11.6.9. </span>What the Client Hands Out Is a View, and It Holds Until the Next Request</a></li>
+<li class="section"><a href="dev-client.html#dev-client-one-send"><span class="label">11.6.10. </span>An Interaction Is a Line over <code class="methodname">send</code>, and <code class="methodname">send</code> Repeats Only What Cannot Have Arrived or Does No Harm Twice</a></li>
+<li class="section"><a href="dev-client.html#dev-client-both"><span class="label">11.6.11. </span>The Test Passes Against Both Servers, on a Database Nobody Else Has Written</a></li>
+<li class="section"><a href="dev-client.html#dev-client-built"><span class="label">11.6.12. </span>Only a Program That Names the Generated Package Compiles It</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para"><span id="dev-client-indexterm-1" class="indexterm"></span>The client is what a Scaly program asks the server with. It is
+    three pieces: the package
+    <code class="filename">packages/<wbr>fhirclient/</code>, written by hand; one file
+    of the generator, <code class="filename">codegen/<wbr>client.scm</code>, which
+    writes a second package,
+    <code class="filename made">packages/<wbr>fireclient/</code>, from the
+    model; and a test program,
+    <code class="filename">tools/<wbr>client-<wbr>test/<wbr>client-<wbr>test<wbr>.scaly</code>, that uses
+    both against a running server. How a program uses them is the
+    subject of <a class="xref" href="user-clients.html">Chapter 8, “A Client for Scaly Programs” in <cite>User's Guide</cite></a>. This chapter says how the
+    pieces are made, what the generator's file writes, and what must
+    hold when any of them is changed. The generator as a whole -- how a
+    stylesheet run by dazzle writes source files at all -- is the
+    subject of <a class="xref" href="dev-generator.html">Chapter 6</a>.</p>
+<section id="dev-client-packages" class="section">
+<h2 class="title"><span class="label">11.1. </span>Two Packages, and Why Two</h2>
+<p class="para"><span id="dev-client-packages-indexterm-1" class="indexterm"></span><span id="dev-client-packages-indexterm-2" class="indexterm"></span><span id="dev-client-packages-indexterm-3" class="indexterm"></span>The line between the two packages is the line that runs through
+      the whole repository: what knows no resource type is written by
+      hand, and what a model says is generated.
+      <code class="filename">packages/<wbr>fhirclient/</code> has the connection, the
+      requests, the types of search parameters and the query string;
+      it would serve any FHIR server.
+      <code class="filename made">packages/<wbr>fireclient/</code> has the
+      names: a function for each search parameter of each active
+      resource of <code class="filename">model/<wbr>fhir.xml</code>.</p>
+<p class="para">The hand-written package is two modules, named in
+      <code class="filename">packages/<wbr>fhirclient/<wbr>0.1.0/<wbr>fhirclient<wbr>.scaly</code>
+      in the order they need each other:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> json <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+
+<span class="k">define</span> fhirclient
+{
+    <span class="k">module</span> Search
+    <span class="k">module</span> Client
+}</code></pre>
+<p class="para"><code class="filename">packages/<wbr>fhirclient/<wbr>0.1.0/<wbr>fhirclient/<wbr>Search<wbr>.scaly</code>
+      knows nothing of a connection;
+      <code class="filename">packages/<wbr>fhirclient/<wbr>0.1.0/<wbr>fhirclient/<wbr>Client<wbr>.scaly</code>
+      takes <code class="classname">SearchQuery</code> from it and
+      <code class="classname">JsonValue</code> from the toolchain's package
+      <code class="literal">json</code>, which it reads a Bundle's links and an
+      OperationOutcome's issues with. The generated package names
+      <code class="literal">fhirclient</code> in turn. A build finds all of them
+      alike: a package a program names is looked for in the toolchain's
+      installation and in the directory
+      <code class="filename made">packages/</code> of the directory the
+      build runs in, which is why everything here is built from the
+      root of the repository.</p>
+</section>
+<section id="dev-client-connection" class="section">
+<h2 class="title"><span class="label">11.2. </span>The Connection: <code class="classname">FhirClient</code></h2>
+<p class="para"><span id="dev-client-connection-indexterm-1" class="indexterm"></span><span id="dev-client-connection-indexterm-2" class="indexterm"></span><span id="dev-client-connection-indexterm-3" class="indexterm"></span>A
+      <code class="classname">FhirClient</code> speaks HTTP/1.1 over a
+      <code class="classname">TcpStream</code> of the standard library; the
+      toolchain's package for HTTP is not used. What it holds:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="property">host</code>, <code class="property">port</code>,
+          <code class="property">base</code></dt>
+<dd class="listitem"><p class="para">The server as <code class="methodname">FhirClient<wbr>.connect</code>
+            named it. <code class="methodname">connect</code> closes a
+            connection that is open and makes none.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">tcp</code></dt>
+<dd class="listitem"><p class="para">The connection, made by the first request that finds
+            none open.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">out</code>, <code class="property">answer</code></dt>
+<dd class="listitem"><p class="para">The request as it was sent, and the answer as it was
+            read, head and body.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">code</code>,
+          <code class="property">head_length</code>,
+          <code class="property">content</code></dt>
+<dd class="listitem"><p class="para">Of the last answer: the status (0 when there was no
+            answer), where its head ends in
+            <code class="property">answer</code>, and its body with a transfer
+            coding taken off.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">link</code></dt>
+<dd class="listitem"><p class="para">A buffer for an address the client puts together: that
+            of a request (<code class="methodname">FhirClient<wbr>.address</code>),
+            that of the next page.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">told</code></dt>
+<dd class="listitem"><p class="para">The diagnostics handed out last: a buffer of their own,
+            which no request writes.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="property">reason</code>, <code class="property">sent</code>,
+          <code class="property">kept</code></dt>
+<dd class="listitem"><p class="para">Of a request without an answer: why
+            (<code class="methodname">FhirClient<wbr>.failure</code>), and whether
+            it was sent
+            (<code class="methodname">FhirClient<wbr>.may_<wbr>have_<wbr>arrived</code>). And
+            whether the connection had served a request before this
+            one, on which the second try depends.</p>
+</dd>
+</div>
+</dl>
+</div>
+<section id="dev-client-send" class="section">
+<h3 class="title"><span class="label">11.2.1. </span>One Request: <code class="methodname">send</code></h3>
+<p class="para"><span id="dev-client-send-indexterm-1" class="indexterm"></span>Every request is written by one procedure:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">procedure</span> send(<span class="k">mutable</span> <span class="n">this</span>, method: Slice[u8], path: Slice[u8],
+    absolute: bool, header: Slice[u8], header_value: Slice[u8],
+    payload: Slice[u8]) <span class="k">returns</span> bool</code></pre>
+<p class="para">It writes the whole request into <code class="property">out</code>
+        first: the method; the path, behind
+        <code class="property">base</code> and a slash unless
+        <code class="literal">absolute</code> says the path is a whole address;
+        <code class="literal">Host</code>;
+        <code class="literal">Accept: application/<wbr>fhir+json</code>; one more
+        header line, or none; and, when there is a body or the method
+        is POST, PUT or PATCH,
+        <code class="literal">Content<span class="nb">-T</span>ype: application/<wbr>fhir+json</code> and
+        <code class="literal">Content-<wbr>Length</code>. Then it has
+        <code class="methodname">FhirClient<wbr>.reach</code> see to an open
+        connection, writes, and reads the answer with
+        <code class="methodname">FhirClient<wbr>.receive</code>. Its result is
+        <code class="methodname">FhirClient.ok</code>: the status is
+        2xx.</p>
+<p class="para">The interactions are a line each over it. What they hand
+        on:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">read</code>,
+            <code class="methodname">vread</code>,
+            <code class="methodname">remove</code></dt>
+<dd class="listitem"><p class="para">GET of
+              <code class="literal"><var class="replaceable">type</var>/<var class="replaceable">id</var></code>,
+              GET of
+              <code class="literal"><var class="replaceable">type</var>/<var class="replaceable">id</var>/<wbr>_history/<wbr><var class="replaceable">version</var></code>,
+              DELETE of
+              <code class="literal"><var class="replaceable">type</var>/<var class="replaceable">id</var></code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">create</code>,
+            <code class="methodname">create_<wbr>unless</code></dt>
+<dd class="listitem"><p class="para">POST to the type; the second with the header
+              <code class="literal">If<span class="nb">-N</span>one-<wbr>Exist</code> and the search as its
+              value.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">update</code>,
+            <code class="methodname">update_<wbr>version</code>,
+            <code class="methodname">patch</code></dt>
+<dd class="listitem"><p class="para">PUT; PUT with
+              <code class="literal">If<span class="nb">-M</span>atch: W<span class="nb">/"</span><var class="replaceable">version</var>"</code>;
+              PATCH. All three to
+              <code class="literal"><var class="replaceable">type</var>/<var class="replaceable">id</var></code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">history</code></dt>
+<dd class="listitem"><p class="para">GET of <code class="literal">_history</code> behind a type and
+              an id, behind a type, or behind the base alone.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">submit</code></dt>
+<dd class="listitem"><p class="para">POST with an empty path: to the base itself.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">search_text</code>,
+            <code class="methodname">search</code></dt>
+<dd class="listitem"><p class="para">GET of the type with a query;
+              <code class="methodname">search</code> takes both from a
+              <code class="classname">SearchQuery</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">autocomplete</code></dt>
+<dd class="listitem"><p class="para">GET of
+              <code class="literal"><var class="replaceable">type</var><span class="nb">/$</span>autocomplete</code>
+              with the search's query and, added to it,
+              <code class="literal">_autocomplete</code> with the escaped name of
+              the parameter.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">next_page</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-client-send-indexterm-2" class="indexterm"></span>Parses <code class="property">content</code> as a Bundle, takes the
+              <code class="literal">url</code> of the link whose
+              <code class="literal">relation</code> is <code class="literal">next</code>,
+              cuts scheme and host off it and sends what is left --
+              path and query as the server wrote them -- with
+              <code class="literal">absolute</code> set. So the page is asked of
+              the server the client is connected to, whatever host the
+              link names. Without such a link it sets the status to 0,
+              empties <code class="property">reason</code> and sends
+              nothing.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-client-receive" class="section">
+<h3 class="title"><span class="label">11.2.2. </span>One Answer: <code class="methodname">receive</code></h3>
+<p class="para"><span id="dev-client-receive-indexterm-1" class="indexterm"></span><code class="methodname">FhirClient<wbr>.receive</code> reads until the
+        empty line that ends the head
+        (<code class="methodname">FhirClient.more</code> appends what the
+        connection gives, 8192 bytes at most a time), takes the status
+        from the three digits behind <code class="literal">HTTP<span class="nb">/1</span>.1</code>, and
+        then reads the body in one of two ways: by the chunks of
+        <code class="literal">Transfer-<wbr>Encoding: chunked</code>
+        (<code class="methodname">FhirClient<wbr>.receive_<wbr>chunks</code>, which
+        puts them together in <code class="property">content</code>), or by
+        the number <code class="literal">Content-<wbr>Length</code> says. An answer
+        to HEAD, a 204, a 304 and a status below 200 have no body and
+        none is read. A header is looked up by
+        <code class="methodname">FhirClient<wbr>.field</code> in the head as it
+        was read, its name compared without regard to case against the
+        name in small letters the caller gives.</p>
+<p class="para">The connection is kept from request to request. Beside a
+        request that got no whole answer
+        (<a class="xref" href="dev-client.html#dev-client-again">Section 11.2.3</a>), two things end
+        it: an answer that says <code class="literal">Connection: close</code>,
+        after which the client closes its side, and a server that
+        closed it in the meantime. The second shows at the next
+        request, in one of two ways.</p>
+</section>
+<section id="dev-client-again" class="section">
+<h3 class="title"><span class="label">11.2.3. </span>No Answer: <code class="methodname">reach</code> and the Second Try</h3>
+<p class="para"><span id="dev-client-again-indexterm-1" class="indexterm"></span><span id="dev-client-again-indexterm-2" class="indexterm"></span><code class="methodname">FhirClient<wbr>.reach</code> comes before a byte is
+        sent. It asks a kept connection, without waiting, whether
+        something can be read on it
+        (<code class="function">scaly_<wbr>proc_<wbr>wait_<wbr>readable</code>): nothing was
+        asked, so what is there is the connection's end, and it is
+        closed. Where none is open it makes one, and tries a second
+        time after <code class="constant">CONNECT_<wbr>PAUSE</code>, 250
+        milliseconds. All of that is the same for every method, because
+        the server has nothing of the request yet.</p>
+<p class="para">Once the request is written, <code class="methodname">send</code>
+        repeats it in one case only: the connection was a kept one, it
+        ended without a byte of an answer, and the method is one
+        <code class="function">repeatable</code> knows -- GET, HEAD, PUT, DELETE.
+        The server may have closed the connection in the moment the
+        request was under way, after <code class="methodname">reach</code> had
+        looked. The second try goes over a new connection, so there is
+        no third. Everything else ends in
+        <code class="methodname">FhirClient.fail</code>, which closes the
+        connection, empties what there was of an answer, sets the
+        status to 0 and keeps the reason;
+        <code class="property">sent</code> says whether
+        <code class="methodname">send</code> had begun to write.</p>
+<p class="para">A write that fails is no end by itself: the answer is read
+        all the same, because a server that refuses a long body answers
+        before it has read it.</p>
+</section>
+</section>
+<section id="dev-client-search" class="section">
+<h2 class="title"><span class="label">11.3. </span>The Search: Criteria, Parameter Types, the Query</h2>
+<p class="para"><span id="dev-client-search-indexterm-1" class="indexterm"></span><span id="dev-client-search-indexterm-2" class="indexterm"></span><span id="dev-client-search-indexterm-3" class="indexterm"></span>A condition of a search is a
+      <code class="classname">Criterion</code>, a record of eight texts:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">define</span> Criterion
+(
+    lead: Slice[u8]
+    target: Slice[u8]
+    name: Slice[u8]
+    modifier: Slice[u8]
+    prefix: Slice[u8]
+    value: Slice[u8]
+    joiner: Slice[u8]
+    second: Slice[u8]
+)</code></pre>
+<p class="para"><code class="property">name</code> is the parameter,
+      <code class="property">modifier</code> what follows it with its colon
+      (<code class="literal">:exact</code>), <code class="property">prefix</code> what
+      stands before the <code class="property">value</code>
+      (<code class="literal">ge</code>). <code class="property">joiner</code> and
+      <code class="property">second</code> are for a value of two parts: a
+      token's system, the bar and its code; a composite's two values
+      and the dollar sign. <code class="property">lead</code> is the reference a
+      chained criterion goes through and <code class="property">target</code>
+      the type that reference is narrowed to.</p>
+<p class="para"><span id="dev-client-search-indexterm-4" class="indexterm"></span>A type of search parameter is a record with the parameter's name
+      and a function for each comparison the type allows, each of which
+      answers a <code class="classname">Criterion</code>:
+      <code class="classname">StringParam</code>,
+      <code class="classname">TokenParam</code>,
+      <code class="classname">DateParam</code>,
+      <code class="classname">QuantityParam</code>,
+      <code class="classname">UriParam</code>,
+      <code class="classname">CompositeParam</code> and
+      <code class="classname">ReferenceParam</code>. That is all the typing
+      there is: <code class="classname">StringParam</code> has no
+      <code class="methodname">ge</code>, so a program that asks for one does
+      not compile. A <code class="classname">ReferenceParam</code> has a second
+      field, <code class="property">resource</code>: the resource type the
+      parameter belongs to, which
+      <code class="methodname">SearchQuery<wbr>.revinclude</code> writes before the
+      parameter's name. Its <code class="methodname">chain_to</code> copies
+      the fields of the criterion it is handed and sets
+      <code class="property">lead</code> and <code class="property">target</code>; a
+      <code class="property">lead</code> that criterion had is lost, which is
+      why a chain has one step.</p>
+<p class="para"><span id="dev-client-search-indexterm-5" class="indexterm"></span>A <code class="classname">SearchQuery</code> is two buffers: the
+      resource type and the query string so far.
+      <code class="methodname">SearchQuery<wbr>.where</code> appends an ampersand
+      if there is text already
+      (<code class="methodname">SearchQuery<wbr>.separate</code>), then the
+      criterion: lead, a colon and the target, a dot; the name and the
+      modifier; an equals sign; prefix, value, joiner and second.
+      Every part goes through <code class="function">put_escaped</code>; the
+      dot, the equals sign and the ampersand are the only bytes the
+      query writes itself. <code class="methodname">SearchQuery<wbr>.param</code>
+      and <code class="methodname">SearchQuery<wbr>.number</code> do the same for
+      a name and a value handed in as they are;
+      <code class="methodname">count</code>, <code class="methodname">offset</code>
+      and <code class="methodname">sort</code> are those two with a fixed
+      name. <code class="function">put_count</code>, which writes a number in
+      decimal, is used by the connection too, for the port and the
+      length of a body.</p>
+</section>
+<section id="dev-client-generated" class="section">
+<h2 class="title"><span class="label">11.4. </span>What <code class="filename">codegen/<wbr>client.scm</code> Writes</h2>
+<p class="para"><span id="dev-client-generated-indexterm-1" class="indexterm"></span><span id="dev-client-generated-indexterm-2" class="indexterm"></span><code class="filename">codegen/<wbr>client.scm</code> is an entity of the
+      stylesheet <code class="filename">codegen/<wbr>scaly.dsl</code>, and its one
+      entry is <code class="function">scaly-<wbr>client-<wbr>package</code>. The
+      stylesheet calls it from a mode of its own, which the rule for
+      the document element processes before it writes the server:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">mode</span> clientpackage
+    (<span class="k">element</span> resources (scaly-client-package)))</code></pre>
+<p class="para">So <b class="command">tools/<wbr>generate.sh</b>, and whatever else
+      runs the stylesheet, writes the package in the same run that
+      writes the server, below the directory dazzle runs in. What is
+      written is two files in
+      <code class="filename made">packages/<wbr>fireclient<span class="nb">/0</span>.1.0/</code>:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">fireclient<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para">The package's root file: a comment that says it is
+            generated, the three packages it needs
+            (<code class="literal">scaly</code>, <code class="literal">json</code>,
+            <code class="literal">fhirclient 0.1.0</code>) and the one module,
+            <code class="literal">Parameters</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">fireclient/<wbr>Parameters<wbr>.scaly</code></dt>
+<dd class="listitem"><p class="para">A <code class="literal">use</code> line for each of the seven
+            types, then, resource by resource under a comment with the
+            resource's name, a function for each search parameter:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="c">; Patient</span>
+<span class="k">function</span> patient_last_updated() <span class="k">returns</span> DateParam
+    date_param(<span class="s">"_lastUpdated"</span>)
+<span class="k">function</span> patient_active() <span class="k">returns</span> TokenParam
+    token_param(<span class="s">"active"</span>)
+...
+<span class="k">function</span> patient_general_practitioner() <span class="k">returns</span> ReferenceParam
+    reference_param(<span class="s">"general-practitioner"</span>, <span class="s">"Patient"</span>)</code></pre>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The procedures of the file, in the order they are used:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">scaly-<wbr>client<span class="nb">-n</span>ame</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-client-generated-indexterm-3" class="indexterm"></span>The package's name: the model's name -- the attribute
+            <code class="tag">name</code> of the model's document
+            element, <code class="literal">Fire</code> -- in small letters, and
+            <code class="literal">client</code>. It names the directory, the
+            root file, the definition in it and the directory of the
+            module.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">scaly-<wbr>client-<wbr>descriptors</code></dt>
+<dd class="listitem"><p class="para">The text for one resource: the comment, and for each
+            <code class="tag">search</code> of its <code class="tag">searches</code> a function,
+            if <code class="function">scaly-<wbr>param-<wbr>function</code> has a maker
+            for the search's <code class="tag">type</code>. The
+            function's result type is asked of
+            <code class="function">search-<wbr>param-<wbr>class</code>, which is
+            upstream's
+            (<code class="filename">upstream/<wbr>codegen/<wbr>fhirclient.scm</code>):
+            the classes of the C# client and the types of
+            <code class="filename">packages/<wbr>fhirclient/<wbr>0.1.0/<wbr>fhirclient/<wbr>Search<wbr>.scaly</code>
+            have the same names. A reference parameter's maker gets
+            the resource's name as its second argument.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">scaly-<wbr>param-<wbr>function</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-client-generated-indexterm-4" class="indexterm"></span>From a search's type to the maker in
+            <code class="filename">packages/<wbr>fhirclient/<wbr>0.1.0/<wbr>fhirclient/<wbr>Search<wbr>.scaly</code>:
+            <code class="literal">date</code> to <code class="function">date_param</code>,
+            and so on for token, string, reference, quantity, uri and
+            composite. For any other type it answers
+            <code class="literal">#f</code>, and no function is written.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">scaly-<wbr>snake</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-client-generated-indexterm-5" class="indexterm"></span>A name of the model as a name of Scaly: a hyphen and an
+            underscore become an underscore, a capital becomes an
+            underscore and its small letter; at the front an
+            underscore is left out and a capital is only made small.
+            A function is named
+            <code class="literal">(scaly-<wbr>snake <var class="replaceable">resource</var>)</code>,
+            an underscore,
+            <code class="literal">(scaly-<wbr>snake <var class="replaceable">parameter</var>)</code>:
+            <code class="literal">ActivityDefinition</code> and
+            <code class="literal">composed<span class="nb">-o</span>f</code> make
+            <code class="literal">activity_<wbr>definition_<wbr>composed_of</code>,
+            <code class="literal">Patient</code> and
+            <code class="literal">_lastUpdated</code> make
+            <code class="literal">patient_<wbr>last_<wbr>updated</code>.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Which resources are walked is upstream's too:
+      <code class="function">active-<wbr>resources-<wbr>with-<wbr>searches</code> of
+      <code class="filename">upstream/<wbr>codegen/<wbr>utilities.scm</code>, the
+      resources the model marks active that have at least one search.
+      It is the list upstream's generator writes the classes of the C#
+      client from, so the two clients know the same parameters. For the
+      model as it stands that is 146 resources and 1918 functions; six
+      searches of those resources have a type without a maker, four of
+      the type number and two of the type special.</p>
+<p class="para">Functions and not members of a type for each resource,
+      because a resource in this server is no type either: the runtime
+      knows resources as records of a model, and the client knows them
+      as JSON text. And functions that call a maker, not a construction
+      written out, for a reason of the language that is a rule below
+      (<a class="xref" href="dev-client.html#dev-client-makers">Section 11.6.5</a>).</p>
+</section>
+<section id="dev-client-test" class="section">
+<h2 class="title"><span class="label">11.5. </span>The Test Program</h2>
+<p class="para"><span id="dev-client-test-indexterm-1" class="indexterm"></span><span id="dev-client-test-indexterm-2" class="indexterm"></span><code class="filename">tools/<wbr>client-<wbr>test/<wbr>client-<wbr>test<wbr>.scaly</code> is a
+      program of one long procedure, <code class="function">run</code>, that
+      goes through every request of the client and every type of
+      parameter on resources of its own, and returns at the first
+      thing that is not as expected: <code class="function">failed</code>
+      prints what was asked, the status and the first 300 bytes of the
+      body, and the program ends with the status 1. Before it,
+      <code class="function">unanswered</code> looks at the requests that get no
+      answer, against a server of the program's own. At the end the
+      program prints the number of checks it counted, 54:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">no answer (13)</dt>
+<dd class="listitem"><p class="para"><span id="dev-client-test-indexterm-3" class="indexterm"></span><code class="function">stand_in</code>
+            is a connection of a server that the program starts on a
+            port the system gives it. It counts the requests that
+            arrive, and does what a name in the address tells it: half
+            an answer, no byte of one, an answer and then the end. Held
+            is how often each request arrived and what
+            <code class="methodname">FhirClient<wbr>.failure</code> and
+            <code class="methodname">FhirClient<wbr>.may_<wbr>have_<wbr>arrived</code> say: a
+            create and a patch once, whatever became of the answer; a
+            read and an update twice, where a kept connection ended
+            without a byte, and once on a new one; a create once where
+            the server had closed the kept connection before; nothing
+            sent where nobody listens, and a create that goes through
+            where somebody listens at the second try.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">create, read, read of a version (5)</dt>
+<dd class="listitem"><p class="para">A Patient is created; the answer is 201, has an id,
+            version 1 and a <code class="literal">Location</code>; it is read,
+            its content looked at, and read by its version.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">update (5)</dt>
+<dd class="listitem"><p class="para">With the version it has; with the version it had,
+            which must be 409 and come with diagnostics that the next
+            request leaves alone; without a version. The versions go
+            from 1 to 3.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">patch (2), conditional create (2)</dt>
+<dd class="listitem"><p class="para">A JSON Patch that replaces the gender, and its result;
+            a create with <code class="literal">If<span class="nb">-N</span>one-<wbr>Exist</code> twice, 201
+            the first time and 200 the second.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">two more resources (2)</dt>
+<dd class="listitem"><p class="para">A Patient whose family name has a blank, an ampersand
+            and an umlaut, and an Observation about the first
+            Patient.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">searches (7 and 6)</dt>
+<dd class="listitem"><p class="para">By string, by the exact string, by the odd name, by a
+            token and a token that is not, by a span of dates, by a
+            coded identifier; then by a reference, chained with
+            <code class="methodname">chain_to</code> and an include, chained
+            with <code class="methodname">chain</code>, with a reverse
+            include, by a composite and by a quantity. Each is held
+            against the total the Bundle says or the number of its
+            entries.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">pages (3), autocomplete (1)</dt>
+<dd class="listitem"><p class="para">Three found, one a page, sorted: three pages, and the
+            status 0 behind the last; a page by its offset; the given
+            names among what a search finds.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">histories (3), a transaction (1)</dt>
+<dd class="listitem"><p class="para">Of the resource (four versions), of the type, of
+            everything; a Bundle that creates one resource and reads
+            another.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">delete and refusals (4)</dt>
+<dd class="listitem"><p class="para">A delete is 204; the read behind it 410; an id nobody
+            has 404 with diagnostics; a parameter the server does not
+            know 400.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The program is run by
+      <b class="command">tools/<wbr>measure.s<span class="nb">h c</span>lient</b>. As the script reads:
+      it generates and builds the Scaly server, builds the C# server,
+      builds the test into
+      <code class="filename made">server/<wbr>build/<wbr>client<span class="nb">-t</span>est</code>, and
+      then, for each of the two servers, starts a database of its own,
+      starts the server, runs the test with the server's name as the
+      mark, and ends the server through <code class="function">stops</code>:
+      a second connection asks <code class="literal"><span class="nb">/h</span>ealthz</code> once and
+      is then held open in silence, SIGTERM is sent, and the server must be gone within ten seconds
+      with the status 0. <code class="envar">FIRE_DATABASE</code> chooses the
+      database as for the other measurements
+      (<a class="xref" href="dev-testing.html">Chapter 3</a>). Built by hand and run against a
+      Scaly server on SQLite, the test says:</p>
+<pre class="programlisting">
+<code class="language-sh">scaly build tools/client-<span class="k">test</span>/client-<span class="k">test</span>.scaly -o server/build/client-<span class="k">test</span>
+server/build/client-<span class="k">test</span> <span class="n">5080</span> first</code></pre>
+<pre class="screen">
+client: passed -- 54 checks</pre>
+<p class="para">The example of the User's Guide,
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>clients/<wbr>client<wbr>.scaly</code>, is a
+      second program that names both packages; the examples' runner
+      builds and runs it, and the test itself, with the books'
+      examples (<a class="xref" href="dev-books.html">Chapter 13</a>).</p>
+</section>
+<section id="dev-client-must" class="section">
+<h2 class="title"><span class="label">11.6. </span>What Must Hold</h2>
+<section id="dev-client-no-resource" class="section">
+<h3 class="title"><span class="label">11.6.1. </span><code class="filename">packages/<wbr>fhirclient/</code> Names No Resource Type and No Search Parameter</h3>
+<p class="para"><span id="dev-client-no-resource-indexterm-1" class="indexterm"></span>Nothing in the hand-written package depends on the model: a
+        type, an id, a parameter's name reach it as texts. What a
+        model says -- which resources there are and which parameters
+        each has -- is written by
+        <code class="filename">codegen/<wbr>client.scm</code> into the generated
+        package. The runtime of the server is held to the same line,
+        and for the same reason: a model with other resources active
+        then needs a run of the generator and no change by hand. A
+        function added to
+        <code class="filename">packages/<wbr>fhirclient/<wbr>0.1.0/<wbr>fhirclient/<wbr>Search<wbr>.scaly</code>
+        for one resource's parameter would be wrong for a model that
+        has the resource inactive, and nobody would be told. No test
+        holds it; the head of
+        <code class="filename">packages/<wbr>fhirclient/<wbr>0.1.0/<wbr>fhirclient<wbr>.scaly</code>
+        says the rule.</p>
+</section>
+<section id="dev-client-generated-only" class="section">
+<h3 class="title"><span class="label">11.6.2. </span>The Generated Package Is Never Committed and Never Changed by Hand</h3>
+<p class="para"><span id="dev-client-generated-only-indexterm-1" class="indexterm"></span><code class="filename made">packages/<wbr>fireclient/</code> is named
+        in <code class="filename">.gitignore</code> and written anew by every
+        <b class="command">tools/<wbr>generate.sh</b>. A change to it is lost
+        at the next run; what is to change is changed in
+        <code class="filename">codegen/<wbr>client.scm</code>. A tree that was
+        cloned and not generated has no such package, and a program
+        that names it does not build: the tool says the package was
+        not found. Both files say at their head that they are
+        generated and from what.</p>
+</section>
+<section id="dev-client-one-run" class="section">
+<h3 class="title"><span class="label">11.6.3. </span>Server and Client Have Their Search Parameters from One Run on One Model</h3>
+<p class="para"><span id="dev-client-one-run-indexterm-1" class="indexterm"></span>The server knows a search parameter because the model has a
+        <code class="tag">search</code> for it under an active resource, and the
+        client has a function for it for the same reason: one run of
+        <code class="filename">codegen/<wbr>scaly.dsl</code> writes the model the
+        server is handed and the package the client is built with.
+        They stay in step as long as both are built from the same
+        run. A client built before the model was changed, used
+        against a server built after it, may name a parameter the
+        server no longer has; the server answers 400 for a parameter
+        it does not know, and the search fails where it is asked, not
+        where it is compiled. So after a change to the model both are
+        built again. The last check of the test holds that an unknown
+        parameter is refused.</p>
+<p class="para">The step is complete in neither direction. The server
+        answers parameters of the type number, and
+        <code class="literal">_id</code>, for which the client has no function;
+        a program adds them by name with
+        <code class="methodname">SearchQuery<wbr>.param</code>. The other way round, the client has
+        a function for every search of the seven types the model has,
+        whatever the server makes of it:
+        <code class="literal">patient_<wbr>phonetic</code> is there, and the
+        server answers <code class="literal">phonetic</code> as it answers
+        <code class="literal">name</code>;
+        <code class="literal">observation_<wbr>combo_<wbr>code_<wbr>value_<wbr>quantity</code> is
+        there, and the server refuses the parameter.</p>
+</section>
+<section id="dev-client-types" class="section">
+<h3 class="title"><span class="label">11.6.4. </span>A Type of Search Parameter Is Said in Three Places</h3>
+<p class="para"><span id="dev-client-types-indexterm-1" class="indexterm"></span>A type the client is to know needs: its record with its
+        comparisons and its maker function in
+        <code class="filename">packages/<wbr>fhirclient/<wbr>0.1.0/<wbr>fhirclient/<wbr>Search<wbr>.scaly</code>;
+        its line in <code class="function">scaly-<wbr>param-<wbr>function</code> of
+        <code class="filename">codegen/<wbr>client.scm</code>, from the model's word
+        for the type to the maker; its line in upstream's
+        <code class="function">search-<wbr>param-<wbr>class</code>, from the same word
+        to the type's name.
+        <code class="function">scaly-<wbr>client-<wbr>package</code> also writes a
+        <code class="literal">use</code> line for each type at the head of the
+        module, and a new type gets its line there with the
+        others.</p>
+<p class="para">What goes wrong differs by what is missing. A type
+        without a line in
+        <code class="function">scaly-<wbr>param-<wbr>function</code> is passed over in
+        silence: its parameters have no function, as those of the
+        type number have none. A type with a line there and
+        none in <code class="function">search-<wbr>param-<wbr>class</code> stops the
+        generator, because the result type is then
+        <code class="literal">#f</code> where a string is appended; dazzle
+        says so, and <b class="command">tools/<wbr>generate.sh</b> ends with
+        the status 1 and
+        <span class="quote">“generate: codegen/scaly.dsl has errors”</span>. A line
+        in both and no maker in
+        <code class="filename">packages/<wbr>fhirclient/<wbr>0.1.0/<wbr>fhirclient/<wbr>Search<wbr>.scaly</code>
+        is found by the compiler, when a program that names the
+        package is built: the generated function calls a function
+        that is not found. <code class="function">search-<wbr>param-<wbr>class</code>
+        lies in a file of upstream that upstream's own generator
+        reads: a line added there is a change to the C# client as
+        well (<a class="xref" href="dev-upstream.html">Chapter 5</a>).</p>
+</section>
+<section id="dev-client-makers" class="section">
+<h3 class="title"><span class="label">11.6.5. </span>A Parameter Is Made by Its Maker, a Criterion by <code class="function">criterion</code></h3>
+<p class="para"><span id="dev-client-makers-indexterm-1" class="indexterm"></span>The generated functions call
+        <code class="function">string_<wbr>param</code>,
+        <code class="function">token_<wbr>param</code> and their kin, and the
+        comparisons call <code class="function">criterion</code> and
+        <code class="function">plain_<wbr>criterion</code>; none of them writes
+        <code class="literal">StringParam("family")</code> or a
+        <code class="classname">Criterion</code> with its eight texts. The
+        reason is the language: the fields are views
+        (<code class="literal">Slice[u8]</code>), and a literal is a view where
+        a parameter of a function says so, but in a construction by
+        position it is a <code class="classname">String</code>, which the
+        compiler refuses to put into such a field. The makers exist
+        to give the literal a parameter to arrive at. Code that is
+        added to either package, and the text the generator writes,
+        go the same way; a construction written out fails to compile
+        with <span class="quote">“positional construction: String cannot fill
+        StringParam.name, which is declared Slice[u8]”</span>.</p>
+</section>
+<section id="dev-client-names" class="section">
+<h3 class="title"><span class="label">11.6.6. </span>A Function's Name Is What Programs Are Written Against</h3>
+<p class="para"><span id="dev-client-names-indexterm-1" class="indexterm"></span>How <code class="function">scaly-<wbr>snake</code> makes a name out of a
+        resource and a parameter is the interface of the generated
+        package: every program that searches has those names in its
+        text. A change to the procedure renames functions, and every
+        such program stops compiling. The names must also be names of
+        Scaly and differ from each other: the procedure handles
+        capitals, hyphens and underscores, which is all the names of
+        the model have, and it does not look whether two
+        parameters of two resources come out alike: a resource
+        <code class="literal">AB</code> with a parameter <code class="literal">c</code>
+        and a resource <code class="literal">A</code> with a parameter
+        <code class="literal">b<span class="nb">-c</span></code> would both be
+        <code class="literal">a_b_c</code>. For the model as it stands none do.
+        The compiler refuses a function that is written twice, so the
+        build of the test program is what would say so.</p>
+</section>
+<section id="dev-client-package-name" class="section">
+<h3 class="title"><span class="label">11.6.7. </span>The Generated Package's Name and the Version of <code class="literal">fhirclient</code> Are Said in Several Places</h3>
+<p class="para"><span id="dev-client-package-name-indexterm-1" class="indexterm"></span>The generated package is named after the model
+        (<code class="function">scaly-<wbr>client<span class="nb">-n</span>ame</code>), and its version,
+        <code class="literal">0.1.0</code>, is a text in
+        <code class="function">scaly-<wbr>client-<wbr>package</code>. That text also
+        names <code class="literal">fhirclient 0.1.0</code> as the package the
+        generated one needs. The programs name both:
+        <code class="filename">tools/<wbr>client-<wbr>test/<wbr>client-<wbr>test<wbr>.scaly</code> and
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>clients/<wbr>client<wbr>.scaly</code>
+        say <code class="literal">package fhirclient 0.1.0</code> and
+        <code class="literal">package fireclient 0.1.0</code>, and
+        <code class="filename">.gitignore</code> and the comment of
+        <code class="filename">tools/<wbr>generate.sh</code> say
+        <code class="literal">packages/<wbr>fireclient</code>. So a model that is
+        given another name gets a package of another name, which
+        neither program finds and git does not pass over; and a
+        directory
+        <code class="filename">packages/<wbr>fhirclient<span class="nb">/0</span>.1.0/</code> that is
+        renamed for a next version takes the text in
+        <code class="filename">codegen/<wbr>client.scm</code> and the lines of the
+        programs with it. Nothing checks this but the builds.</p>
+</section>
+<section id="dev-client-escaped" class="section">
+<h3 class="title"><span class="label">11.6.8. </span>Whatever a Query Is Built of Goes Through <code class="function">put_escaped</code></h3>
+<p class="para"><span id="dev-client-escaped-indexterm-1" class="indexterm"></span><span id="dev-client-escaped-indexterm-2" class="indexterm"></span>A <code class="classname">SearchQuery</code> writes three bytes
+        itself -- the ampersand between conditions, the equals sign,
+        the dot of a chain -- and hands everything else, names,
+        modifiers and prefixes included, to
+        <code class="function">put_escaped</code>, which leaves the letters and
+        digits of ASCII and <code class="literal">-</code>,
+        <code class="literal">.</code>, <code class="literal">_</code>,
+        <code class="literal">~</code> as they are
+        (<code class="function">unreserved</code>) and writes every other byte
+        as a percent sign and two capital hexadecimal digits. The
+        source names its measure: what .NET's
+        <code class="literal">Uri.EscapeDataString</code> leaves alone. A value
+        can therefore hold any byte, and the colon of a modifier, the
+        bar of a token and the dollar sign of a composite arrive
+        escaped; the test searches with all three. A
+        method added to <code class="classname">SearchQuery</code> that
+        appended a text directly would work for a plain value
+        and break at the first with an ampersand in it. The test
+        searches for a family name with a blank, an ampersand and an
+        umlaut, but only as the value of a criterion: a new method is
+        held only when the test hands it such a value too.</p>
+<p class="para">The connection escapes nothing but the parameter's name of
+        <code class="methodname">FhirClient<wbr>.autocomplete</code>. A type, an id, the query
+        of <code class="methodname">FhirClient<wbr>.search_text</code> and
+        <code class="methodname">FhirClient<wbr>.history</code> and the search of
+        <code class="methodname">FhirClient<wbr>.create_<wbr>unless</code> are written
+        as they are handed in, and
+        <code class="methodname">FhirClient<wbr>.next_page</code> sends the
+        server's own address back unchanged.</p>
+</section>
+<section id="dev-client-views" class="section">
+<h3 class="title"><span class="label">11.6.9. </span>What the Client Hands Out Is a View, and It Holds Until the Next Request</h3>
+<p class="para"><span id="dev-client-views-indexterm-1" class="indexterm"></span><code class="methodname">FhirClient.body</code> is a view of
+        <code class="property">content</code>,
+        <code class="methodname">FhirClient<wbr>.field</code> and
+        <code class="methodname">FhirClient<wbr>.version</code> are views of
+        <code class="property">answer</code>.
+        <code class="methodname">FhirClient<wbr>.receive</code> empties both for
+        the next answer. A caller that keeps one of these views across
+        a request reads other bytes, and nothing says so. Any of them
+        may be handed to the next request as an argument, because
+        <code class="methodname">FhirClient.send</code> has written the
+        whole request before
+        <code class="methodname">receive</code> empties them.</p>
+<p class="para">The diagnostics are the exception, and hold longer:
+        <code class="methodname">FhirClient<wbr>.diagnostics</code> copies the text
+        into <code class="property">told</code>, which only its next call
+        writes. A buffer that is used for something else as well, such
+        as <code class="property">link</code> with the address of the next
+        request, would change under whoever holds the view; the test
+        keeps the diagnostics of a refusal over a read and compares
+        them.</p>
+<p class="para">The same holds one level up: a
+        <code class="classname">Criterion</code> is eight views of what the
+        caller handed to the comparison, and they must live until
+        <code class="methodname">SearchQuery<wbr>.where</code> has copied them
+        into the query. A helper that builds a value in a buffer of
+        its own and answers the criterion answers views of a buffer
+        that is gone. No test holds that, nor what is said of the body,
+        a field and the version; the comments at the head of
+        <code class="filename">packages/<wbr>fhirclient/<wbr>0.1.0/<wbr>fhirclient/<wbr>Client<wbr>.scaly</code>
+        and at <code class="classname">Criterion</code> say them.</p>
+</section>
+<section id="dev-client-one-send" class="section">
+<h3 class="title"><span class="label">11.6.10. </span>An Interaction Is a Line over <code class="methodname">send</code>, and <code class="methodname">send</code> Repeats Only What Cannot Have Arrived or Does No Harm Twice</h3>
+<p class="para"><span id="dev-client-one-send-indexterm-1" class="indexterm"></span>The request line, the headers every request has, the framing
+        of the answer and the second try are in
+        <code class="methodname">FhirClient.send</code>,
+        <code class="methodname">FhirClient<wbr>.receive</code> and
+        <code class="methodname">FhirClient<wbr>.reach</code> and nowhere else.
+        A new interaction is added as a procedure that calls
+        <code class="methodname">send</code>; one that wrote to
+        <code class="property">tcp</code> itself would have to repeat all
+        four.</p>
+<p class="para"><span id="dev-client-one-send-indexterm-2" class="indexterm"></span>A
+        request that was sent and got no answer may have been carried
+        out. So a second try is made where nothing had been sent, for
+        any method, and after sending only for the methods
+        <code class="function">repeatable</code> names, whose repetition leaves
+        the resource as one request does (RFC 9110, 9.2.2) -- a second
+        PUT writes a version more with the same content, a second DELETE
+        is answered 404 --, and only while
+        no byte of an answer has come
+        (<a class="xref" href="dev-client.html#dev-client-again">Section 11.2.3</a>). A try that did not ask for
+        the method would send a create twice whose answer was cut off,
+        and the server would have two resources of which the program
+        knows one. A new interaction over POST or PATCH is therefore
+        never made repeatable, however harmless it seems: the server
+        decides what it does, not the client. What cannot be repeated
+        is <em class="emphasis">said</em>: status 0,
+        <code class="methodname">FhirClient<wbr>.failure</code>, and
+        <code class="methodname">FhirClient<wbr>.may_<wbr>have_<wbr>arrived</code>, and the
+        program decides, by a search or with
+        <code class="methodname">FhirClient<wbr>.create_<wbr>unless</code>.</p>
+<p class="para">The first thirteen checks of
+        <code class="filename">tools/<wbr>client-<wbr>test/<wbr>client-<wbr>test<wbr>.scaly</code> hold
+        it: they count how often each request arrives at a server that
+        cuts its answers off. The heads of
+        <code class="filename">packages/<wbr>fhirclient/<wbr>0.1.0/<wbr>fhirclient<wbr>.scaly</code>
+        and
+        <code class="filename">packages/<wbr>fhirclient/<wbr>0.1.0/<wbr>fhirclient/<wbr>Client<wbr>.scaly</code>
+        say the rule, and the C# client keeps the same one where it is
+        told to try again (<code class="literal">TransientRetryHandler</code> in
+        <code class="filename">upstream/<wbr>codegen/<wbr>fhirclient.scm</code>): a request
+        that is not one of the four is repeated there only when no
+        connection was made or the server answered 408, 429 or 503. That
+        client was read and not run.</p>
+<p class="para"><code class="methodname">send</code> has room for one header
+        beside those it always writes, which is why there is no
+        interaction with two (a conditional create that also says
+        <code class="literal">Prefer</code>). An interaction that needs more
+        changes the signature, and every line over it.</p>
+</section>
+<section id="dev-client-both" class="section">
+<h3 class="title"><span class="label">11.6.11. </span>The Test Passes Against Both Servers, on a Database Nobody Else Has Written</h3>
+<p class="para"><span id="dev-client-both-indexterm-1" class="indexterm"></span>The client is a client of the C# server as much as of the
+        Scaly server -- the two answer the same bytes --, and
+        <b class="command">tools/<wbr>measure.s<span class="nb">h c</span>lient</b> runs the test
+        against both. A check added to
+        <code class="filename">tools/<wbr>client-<wbr>test/<wbr>client-<wbr>test<wbr>.scaly</code>
+        therefore expects what both servers do, not what one should
+        do.</p>
+<p class="para">The test counts what its searches find, so its resources
+        must be the only ones that match: the family name of its
+        Patients is <code class="literal">Zz</code> and the mark, their
+        identifiers have the system
+        <code class="literal">urn:client<span class="nb">-t</span>est</code> and a value that begins with
+        the mark. The
+        script gives each server a fresh database and its own name as
+        the mark. Run by hand a second time with the same mark on the
+        same database, the test fails at its first count -- the
+        conditional create finds the Patient of the first run and
+        answers 200 where 201 is expected. A new check keeps to this:
+        it searches by the mark, and it does not count on what a
+        delete at the end would have taken away, because the test
+        deletes only its Observation.</p>
+</section>
+<section id="dev-client-built" class="section">
+<h3 class="title"><span class="label">11.6.12. </span>Only a Program That Names the Generated Package Compiles It</h3>
+<p class="para">The server does not name
+        <code class="literal">fhirclient</code> or the generated package, so
+        building the server compiles neither.
+        <b class="command">tools/<wbr>generate.sh</b> writes the generated
+        package and does not compile it. A change to
+        <code class="filename">codegen/<wbr>client.scm</code> that writes text Scaly
+        does not take, and a change to
+        <code class="filename">packages/<wbr>fhirclient/</code> that does not
+        compile, are both found only when
+        <code class="filename">tools/<wbr>client-<wbr>test/<wbr>client-<wbr>test<wbr>.scaly</code> or
+        another program that names the packages is built. After a
+        change to any of the three pieces the test is built and run:
+        <b class="command">tools/<wbr>measure.s<span class="nb">h c</span>lient</b>, or by hand as
+        above against a server that is running.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="part-dev-change.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Part IV. Clients, Changes and the Books</span></a><a rel="next" class="next" href="dev-change.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 12. How a Change Is Made</span></a></nav>
+</footer>
+</body>
+</html>

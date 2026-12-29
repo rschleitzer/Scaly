@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 1. Was fire ist und was es braucht – Das fire-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das fire-Buch">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="book-install.html" title="Installation">
+<link rel="next" href="install-building.html" title="Kapitel 2. Erzeugen und Bauen">
+<link rel="index" href="index-install.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../install-what.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das fire-Buch</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Kapitel 1. Was fire ist und was es braucht</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Stichwort suchen"><a href="index-install.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das fire-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="install-building.html" title="Kapitel 2. Erzeugen und Bauen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../install-what.html">English</a></nav>
+</header>
+<main id="text">
+<section id="install-what" class="chapter">
+<h1 class="title"><span class="label">Kapitel 1. </span>Was fire ist und was es braucht</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="install-what.html#install-what-is"><span class="label">1.1. </span>Was fire ist</a></li>
+<li class="section"><a href="install-what.html#install-what-handed"><span class="label">1.2. </span>Wie fire ausgeliefert wird</a></li>
+<li class="section"><a href="install-what.html#install-what-build"><span class="label">1.3. </span>Was das Bauen braucht</a></li>
+<li class="section"><a href="install-what.html#install-what-run"><span class="label">1.4. </span>Was der Betrieb braucht</a></li>
+<li class="section"><a href="install-what.html#install-what-not"><span class="label">1.5. </span>Was nicht gebraucht wird</a></li>
+<li class="section"><a href="install-what.html#install-what-systems"><span class="label">1.6. </span>Systeme</a></li>
+<li class="section"><a href="install-what.html#install-what-front"><span class="label">1.7. </span>Was davor steht</a></li>
+</ol>
+</nav>
+<p class="para">fire wird als Quelltext ausgeliefert. Die Installation besteht aus
+    drei Schritten: Die Quellen werden erzeugt, der Server wird gebaut, und
+    der Server wird mit einer Datenbank gestartet. Dieses Kapitel sagt, was
+    fire ist, was ein Rechner für jeden der Schritte haben muss und was er
+    nicht braucht. <a class="xref" href="install-building.html">Kapitel 2</a> behandelt die ersten
+    beiden Schritte, <a class="xref" href="install-starting.html">Kapitel 3</a> den ersten Start
+    des Servers; um die Einstellungen, die Datenbanken und ein neueres fire
+    geht es in <a class="xref" href="install-configuring.html">Kapitel 4</a>,
+    <a class="xref" href="install-databases.html">Kapitel 5</a> und
+    <a class="xref" href="install-updating.html">Kapitel 6</a>.</p>
+<section id="install-what-is" class="section">
+<h2 class="title"><span class="label">1.1. </span>Was fire ist</h2>
+<p class="para"><span id="install-what-is-indexterm-1" class="indexterm"></span><span id="install-what-is-indexterm-2" class="indexterm"></span>fire
+      ist ein Server für FHIR R5, den Standard von HL7 für den Austausch
+      von Daten im Gesundheitswesen: ein Programm, das Ressourcen über HTTP
+      entgegennimmt, sie in einer Datenbank aufbewahrt und die Anfragen
+      beantwortet, die die RESTful API des Standards dafür vorsieht:
+      Anlegen, Lesen, Aktualisieren, Löschen, Suchen und die Historie. fire
+      antwortet in JSON und in XML, unter der Basisadresse
+      <code class="uri"><span class="nb">/f</span>ire</code>. Was der Server antwortet, Anfrage für Anfrage, ist das
+      Thema des Benutzerhandbuchs (<a class="xref" href="user-overview.html">Kapitel 1, „Was der Server antwortet“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+<p class="para"><span id="install-what-is-indexterm-3" class="indexterm"></span><span id="install-what-is-indexterm-4" class="indexterm"></span><span id="install-what-is-indexterm-5" class="indexterm"></span>Der
+      Server wird erzeugt. Die Definitionen von HL7 für die Ressourcen und
+      ihre Suchparameter liegen als ein einziges XML-Dokument im
+      Repository, dem Modell (<code class="filename">model/<wbr>fhir.xml</code>). Ein
+      Generator (<code class="filename">codegen/</code>) schreibt das Modell als
+      Daten für ein Laufzeitsystem, das von Hand geschrieben ist und keinen
+      Ressourcentyp kennt (<code class="filename">packages<span class="nb">/f</span>hir/</code>). Das
+      gebaute Programm ist dieses Laufzeitsystem, dem das Modell übergeben
+      wird. Mit dem Modell, wie es im Repository liegt, kennt der Server
+      146 Ressourcentypen, und sein CapabilityStatement führt sie alle
+      auf.</p>
+<p class="para"><span id="install-what-is-indexterm-6" class="indexterm"></span><span id="install-what-is-indexterm-7" class="indexterm"></span>fire
+      ist in Scaly geschrieben und wird an einem C#-Server gemessen, der
+      aus demselben Modell erzeugt wird. Das Repository enthält diese
+      C#-Seite vollständig unter <code class="filename">upstream/</code>. Der
+      Scaly-Server ist dafür gemacht, an die Stelle des C#-Servers zu
+      treten: Er liest seine Einstellungen unter denselben Namen und führt
+      dieselben Tabellen mit demselben Inhalt. Deshalb kann jeder der
+      beiden Server mit einer Datenbank weiterarbeiten, die der andere
+      geschrieben hat. Wird nur der Scaly-Server installiert, so wird
+      nichts aus <code class="filename">upstream/</code> gebaut oder gestartet; der
+      Generator liest einige Dateien daraus, und die liegen im
+      Repository.</p>
+<p class="para"><span id="install-what-is-indexterm-8" class="indexterm"></span>Neben
+      der API liefert der Server Dateien aus: seine eigene Dokumentation
+      sowie Seiten und Skripte, mit denen ein Browser zeigt, was die API
+      antwortet. Diese Dateien bilden das Web-Verzeichnis, das zusammen mit
+      den Quellen erzeugt wird.</p>
+</section>
+<section id="install-what-handed" class="section">
+<h2 class="title"><span class="label">1.2. </span>Wie fire ausgeliefert wird</h2>
+<p class="para"><span id="install-what-handed-indexterm-1" class="indexterm"></span><span id="install-what-handed-indexterm-2" class="indexterm"></span>Das
+      Repository ist <code class="uri">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer<span class="nb">/f</span>ire</code>. Es
+      gibt kein Archiv mit einem gebauten Server und kein Skript, das einen
+      installiert: Wer fire betreiben will, erzeugt und baut es selbst. Das
+      sind drei Befehle, und in den Läufen für dieses Buch brauchte es
+      deutlich weniger als eine Minute Prozessorzeit
+      (<a class="xref" href="install-building.html">Kapitel 2</a>). Nichts Erzeugtes liegt im
+      Repository; ein frisch geholter Quellbaum hat deshalb noch gar kein
+      Verzeichnis <code class="filename made">server/</code>.</p>
+<p class="para">Der Build ergibt ein Programm und ein Verzeichnis: den Server und
+      sein Web-Verzeichnis. Beide können dort bleiben, wo sie gebaut
+      wurden, oder an eine andere Stelle des Rechners kopiert werden
+      (<a class="xref" href="install-building.html#install-building-where">Abschnitt 2.6</a>).</p>
+</section>
+<section id="install-what-build" class="section">
+<h2 class="title"><span class="label">1.3. </span>Was das Bauen braucht</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Die Scaly-Toolchain</dt>
+<dd class="listitem"><p class="para"><span id="install-what-build-indexterm-1" class="indexterm"></span><span id="install-what-build-indexterm-2" class="indexterm"></span>Der
+            Compiler und sein Werkzeug, <b class="command">scaly</b>, mit den
+            Paketen, die dazugehören. Das README von fire nennt das
+            Installationsskript dafür:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -fsSL https://scaly.io/install.sh | sh</code></pre>
+<p class="para">Das Laufzeitsystem verlangt sechs Pakete der Toolchain
+            (<code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir<wbr>.scaly</code>):
+            <code class="literal">scaly</code>, <code class="literal">http</code>,
+            <code class="literal">json</code> und für jede Datenbank eines, nämlich
+            <code class="literal">pg</code>, <code class="literal">sqlite</code> und
+            <code class="literal">tds</code>. Der Quellbaum nennt keine Version der
+            Toolchain; was dieses Buch zeigt, wurde mit Scaly 0.2.38
+            gebaut.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">dazzle</dt>
+<dd class="listitem"><p class="para"><span id="install-what-build-indexterm-3" class="indexterm"></span>Der
+            DSSSL-Prozessor, in dem der Generator läuft
+            (<code class="uri">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer/<wbr>dazzle</code>; wie er
+            installiert wird, steht in seinem eigenen Repository). Das
+            Programm <b class="command">dazzle</b> liegt im
+            <code class="envar sh">PATH</code>, oder die Variable
+            <code class="envar">DAZZLE</code> nennt es
+            (<a class="xref" href="install-building.html#install-building-generating">Abschnitt 2.2</a>). Gebraucht wird
+            es nur zum Erzeugen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein C-Compiler und zwei Bibliotheken</dt>
+<dd class="listitem"><p class="para"><span id="install-what-build-indexterm-4" class="indexterm"></span><span id="install-what-build-indexterm-5" class="indexterm"></span><span id="install-what-build-indexterm-6" class="indexterm"></span>Die
+            Toolchain linkt ein Programm mit dem C-Compiler des Systems;
+            auf dem Mac, auf dem die Befehle dieses Buchs ausgeführt
+            wurden, ist das <b class="command">clang</b>. Der Server wird gegen
+            zwei Bibliotheken gelinkt, die nicht zur Toolchain gehören und
+            auf dem Rechner vorhanden sein müssen. Die eine ist die
+            Bibliothek von SQLite (<code class="literal">sqlite3</code>) mit ihrer
+            Header-Datei, denn das Paket <code class="literal">sqlite</code> der
+            Toolchain ruft sie auf und kompiliert damit ein paar Zeilen C.
+            Die andere ist OpenSSL 3 mit seinen beiden
+            Bibliotheken (<code class="literal">ssl</code> und
+            <code class="literal">crypto</code>). Die Pakete für PostgreSQL und SQL
+            Server benutzen sie: für die Hashes, die PostgreSQL beim
+            Austausch des Passworts verlangt, und für eine Sitzung mit SQL
+            Server über TLS. Eine Client-Bibliothek von PostgreSQL oder von SQL Server
+            ist nicht nötig: Die beiden Pakete sprechen die Protokolle
+            dieser Datenbanken selbst.</p>
+<p class="para">Jeder Build enthält alle drei Datenbanken. Auch ein Server,
+            der immer nur PostgreSQL benutzen wird, wird gegen die
+            Bibliothek von SQLite gelinkt, und einer, der nur eine
+            SQLite-Datei benutzt, gegen OpenSSL.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine Shell und git</dt>
+<dd class="listitem"><p class="para">Die Skripte zum Erzeugen
+            (<code class="filename">tools/<wbr>generate.sh</code>,
+            <code class="filename">tools/<wbr>schema.sh</code>) sind für
+            <b class="command">bash</b> geschrieben und benutzen, was jedes
+            solche System hat (<b class="command">awk</b>,
+            <b class="command">grep</b>, <b class="command">cp</b>). Mit
+            <b class="command">git</b> werden die Quellen geholt.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="install-what-run" class="section">
+<h2 class="title"><span class="label">1.4. </span>Was der Betrieb braucht</h2>
+<p class="para"><span id="install-what-run-indexterm-1" class="indexterm"></span>Der gebaute
+      Server braucht weder die Toolchain noch dazzle und vom Quellbaum nur
+      sein Web-Verzeichnis: Das Modell und das SQL des Schemas stecken im
+      Programm. Er ist ein natives Programm für den Rechner, auf dem er
+      gebaut wurde, und braucht keine Laufzeitumgebung, die daneben
+      installiert ist. Beim Start lädt er die beiden Bibliotheken, gegen
+      die er gelinkt wurde, die von SQLite und die von OpenSSL; deshalb
+      müssen sie auch auf dem Rechner vorhanden sein, auf dem er
+      läuft.</p>
+<p class="para"><span id="install-what-run-indexterm-2" class="indexterm"></span>Außerdem
+      braucht er eine Datenbank, und zwar eine von dreien:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">SQLite</dt>
+<dd class="listitem"><p class="para">Eine Datei, die der Server bei seinem ersten Start anlegt.
+            Neben dem Server ist nichts zu installieren und nichts zu
+            starten; deshalb benutzt der erste Start in diesem Buch SQLite
+            (<a class="xref" href="install-starting.html">Kapitel 3</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">PostgreSQL</dt>
+<dd class="listitem"><p class="para">Ein PostgreSQL-Server, den der fire-Server über das Netz
+            erreicht. Ist keine Datenbank genannt, so nimmt der Server
+            PostgreSQL.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">SQL Server</dt>
+<dd class="listitem"><p class="para">Der SQL Server von Microsoft, ebenfalls über das Netz
+            erreicht.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Wie jede von ihnen bereitgestellt und genannt wird und was der
+      Server darin anlegt, steht in
+      <a class="xref" href="install-databases.html">Kapitel 5</a>.</p>
+</section>
+<section id="install-what-not" class="section">
+<h2 class="title"><span class="label">1.5. </span>Was nicht gebraucht wird</h2>
+<p class="para"><span id="install-what-not-indexterm-1" class="indexterm"></span>Das Repository
+      enthält mehr als den Server, und das Übrige dient größtenteils
+      dazu, den Scaly-Server am C#-Server zu messen. Nichts von dem Folgenden ist
+      nötig, um fire zu bauen oder zu betreiben:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">dotnet. Damit wird der C#-Server unter
+          <code class="filename">upstream/</code> gebaut; der Scaly-Server enthält
+          keine Zeile C#.</p>
+</li>
+<li class="listitem"><p class="para">Docker. Die Skripte zum Messen starten eine eigene
+          Datenbank in einem Container; Ihr eigener Server benutzt die
+          Datenbank, die Sie ihm geben.</p>
+</li>
+<li class="listitem"><p class="para">pyrtest, die Suite von Tests über HTTP, die das README nennt,
+          und das Python, in dem sie läuft.</p>
+</li>
+<li class="listitem"><p class="para">Die Definitionen von HL7 und der Konverter, der daraus das
+          Modell erzeugt (<code class="filename">tools/<wbr>fhir-<wbr>to<span class="nb">-x</span>ml/</code>). Das
+          Modell ist im Repository festgehalten; deshalb wird nichts aus
+          dem Netz geholt, wenn fire erzeugt wird.</p>
+</li>
+</ul>
+</div>
+<p class="para">Was das Messen braucht und wie es vor sich geht, steht in
+      <a class="xref" href="user-measuring.html">Kapitel 9, „Was der Server in einer Sekunde leistet“ im Buch <cite>Benutzerhandbuch</cite></a> und, für alle, die fire ändern, in
+      <a class="xref" href="dev-testing.html">Kapitel 3, „Die Tests“ im Buch <cite>Entwicklerhandbuch</cite></a>.</p>
+</section>
+<section id="install-what-systems" class="section">
+<h2 class="title"><span class="label">1.6. </span>Systeme</h2>
+<p class="para"><span id="install-what-systems-indexterm-1" class="indexterm"></span>Das Repository
+      sagt über sich selbst, dass der Server unter macOS auf ARM-Prozessoren
+      gebaut und getestet wurde, dass Scaly auch für Linux und für
+      Intel-Prozessoren baut und dass der Server unter Windows nicht
+      ausgeführt wurde (so steht es in der Dokumentation, die der Server
+      ausliefert, im Kapitel über die Planung). Alles, was dieses Buch
+      zeigt, wurde auf einem Mac mit Apple-Chip ausgeführt; die Zeiten, die
+      es angibt, stammen von diesem Rechner und aus einem einzigen Lauf und
+      stehen deshalb mit einem „etwa“ da.</p>
+</section>
+<section id="install-what-front" class="section">
+<h2 class="title"><span class="label">1.7. </span>Was davor steht</h2>
+<p class="para"><span id="install-what-front-indexterm-1" class="indexterm"></span><span id="install-what-front-indexterm-2" class="indexterm"></span>Der
+      Server lauscht auf der Loopback-Adresse seines Rechners, spricht HTTP
+      ohne TLS und authentifiziert niemanden: Wer seinen Port erreicht,
+      darf lesen, schreiben und löschen. Er ist dafür gedacht, hinter etwas
+      zu stehen, das TLS terminiert und entscheidet, wer anfragen darf. Das
+      ist bei der Planung einer Installation zu berücksichtigen, die von
+      einem anderen Rechner aus erreichbar sein soll; was sich am Server
+      selbst einstellen lässt, steht in
+      <a class="xref" href="install-configuring.html">Kapitel 4</a>.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="book-install.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Installation</span></a><a rel="next" class="next" href="install-building.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 2. Erzeugen und Bauen</span></a></nav>
+</footer>
+</body>
+</html>

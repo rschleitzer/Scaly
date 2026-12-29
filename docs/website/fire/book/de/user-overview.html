@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 1. Was der Server antwortet – Das fire-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das fire-Buch">
+<link rel="up" href="part-user-requests.html" title="Teil I. Den Server befragen">
+<link rel="prev" href="part-user-requests.html" title="Teil I. Den Server befragen">
+<link rel="next" href="user-rest.html" title="Kapitel 2. Eine Ressource, ein Typ: Anlegen, Lesen, Aktualisieren, Patchen, Löschen, Historie">
+<link rel="index" href="index-user.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../user-overview.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das fire-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-user-requests.html">Teil I. Den Server befragen</a></li><li><span aria-current="page">Kapitel 1. Was der Server antwortet</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-user.html" data-book="1" data-label="Stichwort suchen"><a href="index-user.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="part-user-requests.html" title="Teil I. Den Server befragen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-user-requests.html" title="Teil I. Den Server befragen"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das fire-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="user-rest.html" title="Kapitel 2. Eine Ressource, ein Typ: Anlegen, Lesen, Aktualisieren, Patchen, Löschen, Historie"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../user-overview.html">English</a></nav>
+</header>
+<main id="text">
+<section id="user-overview" class="chapter">
+<h1 class="title"><span class="label">Kapitel 1. </span>Was der Server antwortet</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="user-overview.html#user-overview-base"><span class="label">1.1. </span>Die Basisadresse</a></li>
+<li class="section"><a href="user-overview.html#user-overview-interactions"><span class="label">1.2. </span>Die Anfragen, die der Server beantwortet</a></li>
+<li class="section"><a href="user-overview.html#user-overview-formats"><span class="label">1.3. </span>Formate</a><ol>
+<li class="section"><a href="user-overview.html#user-overview-json"><span class="label">1.3.1. </span>JSON, wie der Server es schreibt</a></li>
+<li class="section"><a href="user-overview.html#user-overview-asking"><span class="label">1.3.2. </span>Eine Form verlangen: <code class="literal">_format</code> und <code class="literal">Accept</code></a></li>
+<li class="section"><a href="user-overview.html#user-overview-xml"><span class="label">1.3.3. </span>Das XML ist nicht das XML von FHIR</a></li>
+<li class="section"><a href="user-overview.html#user-overview-html"><span class="label">1.3.4. </span>Eine HTML-Seite</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-overview.html#user-overview-headers"><span class="label">1.4. </span>Die Kopfzeilen einer Anfrage und einer Antwort</a></li>
+<li class="section"><a href="user-overview.html#user-overview-errors"><span class="label">1.5. </span>Fehler und das OperationOutcome</a></li>
+<li class="section"><a href="user-overview.html#user-overview-metadata"><span class="label">1.6. </span>Das CapabilityStatement</a></li>
+</ol>
+</nav>
+<p class="para">Dieses Handbuch ist für alle, die Anfragen an einen laufenden
+    fire-Server senden: mit einem Programm, mit <b class="command">curl</b>,
+    mit einem Browser. Es setzt voraus, dass FHIR in seinen Grundzügen
+    bekannt ist – Ressourcen, ihre Typen, die RESTful-Interaktionen, die
+    Suche –, und sagt, was <em class="emphasis">dieser</em> Server mit alldem
+    tut: was er antwortet, in welcher Form, und wo er etwas anderes
+    antwortet, als die Spezifikation erwarten lässt. Wie Sie einen Server
+    zum Laufen bringen, behandelt das Installationshandbuch
+    (<a class="xref" href="install-starting.html">Kapitel 3, „Der erste Start“ im Buch <cite>Installation</cite></a>).</p>
+<p class="para">Dieses erste Kapitel gibt den Überblick: über die Adressen, über
+    die Formen einer Antwort und wie man eine davon verlangt, über die
+    Kopfzeilen einer Anfrage und einer Antwort, die der Server kennt,
+    darüber, wie er meldet, dass etwas schiefgegangen ist, und was er über
+    sich selbst sagt. Die folgenden Kapitel behandeln die Interaktionen
+    eine nach der anderen.</p>
+<section id="user-overview-base" class="section">
+<h2 class="title"><span class="label">1.1. </span>Die Basisadresse</h2>
+<p class="para"><span id="user-overview-base-indexterm-1" class="indexterm"></span><span id="user-overview-base-indexterm-2" class="indexterm"></span>Alles, was zu FHIR gehört, liegt unter dem Pfad
+      <code class="literal"><span class="nb">/f</span>ire</code>. Ein Server, der auf Port 5830 des Rechners
+      lauscht, auf dem er läuft, hat die Basisadresse</p>
+<pre class="programlisting">
+<code class="language-sh">BASE=http://localhost:<span class="n">5830</span>/fire</code></pre>
+<p class="para">und so steht sie auch in den Beispielen dieses Handbuchs. Der
+      Server spricht HTTP, nicht HTTPS, und fragt niemanden, wer er ist:
+      Jede Anfrage, die ihn erreicht, wird ausgeführt. Was daraus für einen
+      Server folgt, den andere erreichen können, steht in
+      <a class="xref" href="install-configuring.html">Kapitel 4, „Den Server konfigurieren“ im Buch <cite>Installation</cite></a> und in
+      <a class="xref" href="user-not-here.html">Anhang A</a>.</p>
+<p class="para"><span id="user-overview-base-indexterm-3" class="indexterm"></span>Hinter der Basisadresse steht der Name eines Ressourcentyps, so
+      geschrieben, wie FHIR ihn schreibt: <code class="literal">Patient</code>, nicht
+      <code class="literal">patient</code>. Der Server speichert die 146
+      Ressourcentypen, die in dem Modell aktiv sind, aus dem er erzeugt
+      wurde; das CapabilityStatement
+      (<a class="xref" href="user-overview.html#user-overview-metadata">Abschnitt 1.6</a>) nennt sie. Bundle,
+      CapabilityStatement, CompartmentDefinition, ConceptMap,
+      OperationDefinition, OperationOutcome und SearchParameter gehören
+      nicht dazu: Einige davon sendet der Server, und er nimmt sie an, aber
+      er speichert keine.</p>
+<p class="para">Einen Pfad, den der Server nicht hat, beantwortet er mit
+      Status 404 und sonst nichts – ohne OperationOutcome, gleich, wie der
+      Pfad aussieht: ein Typ, den der Server nicht speichert, der Name eines
+      Typs in anderer Groß- und Kleinschreibung, ein Schrägstrich am
+      Ende.</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i <span class="e">$BASE</span>/Nonsense/<span class="n">1</span></code></pre>
+<pre class="screen">
+HTTP/1.1 404 Not Found
+Date: Tue, 29 Dec 2026 12:39:52 GMT
+Content-Length: 0</pre>
+<p class="para">Anders ist es bei einer ID, die es nicht gibt: Dann antwortet ein
+      Handler, und die Antwort hat einen Rumpf
+      (<a class="xref" href="user-overview.html#user-overview-errors">Abschnitt 1.5</a>). Wird ein Pfad, den der
+      Server hat, mit einer Methode angefragt, die er dort nicht annimmt,
+      antwortet er mit Status 405 und nennt in der Kopfzeile
+      <code class="literal">Allow</code> die Methoden, die er dort annimmt.
+      <code class="literal">OPTIONS</code> nimmt er nirgends an:<span id="user-overview-base-indexterm-4" class="indexterm"></span></p>
+<pre class="programlisting">
+<code class="language-sh">curl -i <span class="e">$BASE</span>
+curl -i -X OPTIONS <span class="e">$BASE</span>/Patient/<span class="n">1</span></code></pre>
+<pre class="screen">
+HTTP/1.1 405 Method Not Allowed
+Date: Tue, 29 Dec 2026 12:39:52 GMT
+Allow: POST
+Content-Length: 0
+
+HTTP/1.1 405 Method Not Allowed
+Date: Tue, 29 Dec 2026 12:39:52 GMT
+Allow: GET, PUT, DELETE, PATCH, POST, HEAD
+Content-Length: 0</pre>
+<p class="para"><span id="user-overview-base-indexterm-5" class="indexterm"></span><code class="literal">HEAD</code> wird überall beantwortet, wo auch
+      <code class="literal">GET</code> beantwortet wird, mit demselben Kopf und ohne
+      Rumpf. Die Anfragen dieses Abschnitts stehen in
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>overview/<wbr>answers.sh</code>.</p>
+</section>
+<section id="user-overview-interactions" class="section">
+<h2 class="title"><span class="label">1.2. </span>Die Anfragen, die der Server beantwortet</h2>
+<p class="para"><span id="user-overview-interactions-indexterm-1" class="indexterm"></span>In der Tabelle steht <var class="replaceable">Typ</var> für den Namen
+      eines Ressourcentyps, <var class="replaceable">ID</var> für die ID einer
+      Ressource und <var class="replaceable">n</var> für die Nummer einer
+      Version; jeder Pfad beginnt mit <code class="literal"><span class="nb">/f</span>ire</code>.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 38%"><col style="width: 22%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Anfrage</th>
+<th class="entry" scope="col">Was sie tut</th>
+<th class="entry" scope="col">Steht in</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/m</span>etadata</code></td>
+<td class="entry">das CapabilityStatement</td>
+<td class="entry"><a class="xref" href="user-overview.html#user-overview-metadata">Abschnitt 1.6</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">POST /<var class="replaceable">Typ</var></code></td>
+<td class="entry">anlegen; mit <code class="literal">If<span class="nb">-N</span>one-<wbr>Exist</code> nur, wenn eine Suche nichts findet</td>
+<td class="entry"><a class="xref" href="user-rest.html">Kapitel 2</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET /<var class="replaceable">Typ</var>/<var class="replaceable">ID</var></code></td>
+<td class="entry">lesen</td>
+<td class="entry"><a class="xref" href="user-rest.html">Kapitel 2</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET /<var class="replaceable">Typ</var>/<var class="replaceable">ID</var>/<wbr>_history/<var class="replaceable">n</var></code></td>
+<td class="entry">eine Version lesen</td>
+<td class="entry"><a class="xref" href="user-rest.html">Kapitel 2</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">PUT /<var class="replaceable">Typ</var>/<var class="replaceable">ID</var></code></td>
+<td class="entry">aktualisieren oder unter dieser ID anlegen</td>
+<td class="entry"><a class="xref" href="user-rest.html">Kapitel 2</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">PATCH /<var class="replaceable">Typ</var>/<var class="replaceable">ID</var></code></td>
+<td class="entry">mit einem JSON Patch ändern</td>
+<td class="entry"><a class="xref" href="user-rest.html">Kapitel 2</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">DELETE /<var class="replaceable">Typ</var>/<var class="replaceable">ID</var></code></td>
+<td class="entry">löschen</td>
+<td class="entry"><a class="xref" href="user-rest.html">Kapitel 2</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">PUT /<var class="replaceable">Typ</var>?</code>…, <code class="literal">DELETE /<var class="replaceable">Typ</var>?</code>…</td>
+<td class="entry">aktualisieren und löschen, was eine Suche findet</td>
+<td class="entry"><a class="xref" href="user-rest.html">Kapitel 2</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET /<var class="replaceable">Typ</var>/<var class="replaceable">ID</var>/<wbr>_history</code>, <code class="literal">GET /<var class="replaceable">Typ</var><span class="nb">/_</span>history</code>, <code class="literal">GET <span class="nb">/_</span>history</code></td>
+<td class="entry">die Versionen einer Ressource, eines Typs, aller Ressourcen</td>
+<td class="entry"><a class="xref" href="user-rest.html">Kapitel 2</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET /<var class="replaceable">Typ</var>?</code>…, <code class="literal">POST /<var class="replaceable">Typ</var><span class="nb">/_</span>search</code></td>
+<td class="entry">suchen</td>
+<td class="entry"><a class="xref" href="user-search.html">Kapitel 3</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">POST /</code> (die Basisadresse selbst)</td>
+<td class="entry">ein Bundle, das ein Batch oder eine Transaktion ist</td>
+<td class="entry"><a class="xref" href="user-bundles.html">Kapitel 4</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Daneben beantwortet der Server Anfragen, die FHIR nicht
+      definiert: Sie holen Werte, die eine Eingabe vervollständigen, stellen
+      eine gelöschte Ressource wieder her, nehmen eine Version zurück,
+      übernehmen eine Version unverändert oder nennen die Suchparameter
+      eines Typs. <a class="xref" href="user-bundles.html">Kapitel 4</a> und
+      <a class="xref" href="user-search.html">Kapitel 3</a> beschreiben sie. Außerhalb von
+      <code class="literal"><span class="nb">/f</span>ire</code> gibt es Seiten für einen Browser
+      (<a class="xref" href="user-pages.html">Kapitel 5</a>) und Anfragen für alle, die die
+      Datenbank pflegen (<a class="xref" href="user-databases.html">Kapitel 6</a>).</p>
+<p class="para">Die Operationen, die FHIR mit einem Dollarzeichen definiert –
+      <code class="literal">$validate</code>, <code class="literal">$everything</code> und
+      ähnliche –, gibt es nicht. Auf der Ebene des ganzen Systems gibt es
+      keine Interaktionen außer dem Batch, der Transaktion und der
+      Gesamthistorie, also auch keine Suche über mehrere Typen.
+      <a class="xref" href="user-not-here.html">Anhang A</a> stellt zusammen, was fehlt.</p>
+</section>
+<section id="user-overview-formats" class="section">
+<h2 class="title"><span class="label">1.3. </span>Formate</h2>
+<p class="para"><span id="user-overview-formats-indexterm-1" class="indexterm"></span><span id="user-overview-formats-indexterm-2" class="indexterm"></span>Der Server <em class="emphasis">liest</em> JSON und nichts anderes. Der
+      Rumpf einer Anfrage gilt als JSON, gleich, was ihr
+      <code class="literal">Content<span class="nb">-T</span>ype</code> angibt – die Kopfzeile wird nicht
+      beachtet –, und eine Ressource in XML wird mit
+      <code class="literal">Invalid JSON</code> (ungültiges JSON) abgelehnt.</p>
+<p class="para">Er <em class="emphasis">antwortet</em> in einer von drei Formen: JSON,
+      XML oder eine HTML-Seite, die die Ressource in einem Browser zeigt.
+      Wird keine Form verlangt, antwortet er in JSON. Die Beispiele dieses
+      Abschnitts
+      (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>overview/<wbr>formats.sh</code>) lesen
+      einen Patienten mit einer Extension, einer ID an seinem Namen und
+      einer enthaltenen Ressource:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i <span class="e">$BASE</span>/Patient/px</code></pre>
+<pre class="screen">
+HTTP/1.1 200 OK
+Date: Tue, 29 Dec 2026 12:27:27 GMT
+ETag: W/"1"
+Last-Modified: Tue, 29 Dec 2026 12:27:27 GMT
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 321
+
+{"resourceType":"Patient","id":"px",
+"extension":[{"url":"http://example.org/ext","valueString":"a \u003C b"}],
+"name":[{"id":"n1","family":"Chalmers"}],"birthDate":"1974-12-25",
+"contained":[{"resourceType":"Organization","id":"o1","name":"Org"}],
+"meta":{"versionId":"1",
+"lastUpdated":"2026-12-29T12:27:27.186\u002B00:00"}}</pre>
+<section id="user-overview-json" class="section">
+<h3 class="title"><span class="label">1.3.1. </span>JSON, wie der Server es schreibt</h3>
+<p class="para"><span id="user-overview-json-indexterm-1" class="indexterm"></span>Das JSON hat keinen Leerraum zwischen seinen Teilen: Eine Ressource
+        ist eine einzige Zeile (dieses Handbuch bricht eine solche Zeile für
+        die Seite nach einem Komma um). Und es ist nur in ASCII geschrieben.
+        Als Escape-Sequenz von JSON schreibt der Server jedes Zeichen
+        außerhalb von ASCII und dazu die ASCII-Zeichen
+        <code class="literal">&#60;</code>, <code class="literal">&#62;</code>,
+        <code class="literal">&#38;</code>, <code class="literal">+</code>,
+        <code class="literal">'</code>, <code class="literal">`</code> und ein Anführungszeichen
+        innerhalb eines Texts: <code class="literal">\u003C</code> für das Kleiner-als-Zeichen
+        oben, <code class="literal">\u002B</code> für das Pluszeichen der Zeitzone in
+        jedem <code class="literal">lastUpdated</code>,
+        <code class="literal">M\u00FCller</code> für einen Namen mit Umlaut. Das ist
+        gültiges JSON, und ein JSON-Parser gibt die Zeichen zurück, die
+        gesendet wurden. Wer dagegen einen Text in einer Antwort sucht, ohne
+        sie zu parsen – eine Zeit mit <b class="command">grep</b> oder einen
+        Link mit einem Et-Zeichen, den er von Hand herausschneidet –, findet
+        ihn nicht so, wie er gesendet wurde.</p>
+<p class="para">Die Member einer Ressource kommen in der Reihenfolge zurück, in
+        der sie gesendet wurden; was der Server hinzufügt, steht in
+        <a class="xref" href="user-rest.html">Kapitel 2</a>.</p>
+</section>
+<section id="user-overview-asking" class="section">
+<h3 class="title"><span class="label">1.3.2. </span>Eine Form verlangen: <code class="literal">_format</code> und <code class="literal">Accept</code></h3>
+<p class="para"><span id="user-overview-asking-indexterm-1" class="indexterm"></span><span id="user-overview-asking-indexterm-2" class="indexterm"></span>Über die Form einer Antwort entscheidet der Parameter
+        <code class="literal">_format</code> der Adresse, wenn es ihn gibt, sonst die
+        Kopfzeile <code class="literal">Accept</code> der Anfrage:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 16%"><col style="width: 42%"><col style="width: 42%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Antwort</th>
+<th class="entry" scope="col"><code class="literal">_format</code> ist</th>
+<th class="entry" scope="col">sonst: <code class="literal">Accept</code> enthält</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">XML</td>
+<td class="entry"><code class="literal">xml</code>, <code class="literal">text<span class="nb">/x</span>ml</code>, <code class="literal">application<span class="nb">/x</span>ml</code> oder <code class="literal">application/<wbr>fhir+xml</code></td>
+<td class="entry"><code class="literal">application/<wbr>fhir+xml</code> und keinen der beiden Typen für JSON</td>
+</tr>
+<tr class="row"><td class="entry">HTML</td>
+<td class="entry"><code class="literal">html</code> oder <code class="literal">text<span class="nb">/h</span>tml</code></td>
+<td class="entry"><code class="literal">html</code> und keinen der drei Medientypen dieser Spalte</td>
+</tr>
+<tr class="row"><td class="entry">JSON</td>
+<td class="entry">etwas anderes</td>
+<td class="entry"><code class="literal">application/<wbr>fhir+json</code> oder <code class="literal">application<span class="nb">/j</span>son</code>; oder nichts von alledem</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<pre class="programlisting">
+<code class="language-sh">curl -i -H <span class="s">'Accept: application/fhir+xml'</span> <span class="e">$BASE</span>/Patient/px</code></pre>
+<pre class="screen">
+HTTP/1.1 200 OK
+Date: Tue, 29 Dec 2026 12:27:27 GMT
+ETag: W/"1"
+Last-Modified: Tue, 29 Dec 2026 12:27:27 GMT
+Vary: Accept
+Content-Security-Policy: sandbox
+X-Content-Type-Options: nosniff
+Content-Type: application/fhir+xml
+Content-Length: 539
+
+&#60;?xml version="1.0" encoding="UTF-8"?&#62;
+&#60;Patient xmlns="http://hl7.org/fhir"&#62;
+  &#60;id value="px"/&#62;
+  &#60;extension&#62;
+    &#60;url value="http://example.org/ext"/&#62;
+    &#60;valueString value="a &#38;lt; b"/&#62;
+  &#60;/extension&#62;
+  &#60;name&#62;
+    &#60;id value="n1"/&#62;
+    &#60;family value="Chalmers"/&#62;
+  &#60;/name&#62;
+  &#60;birthDate value="1974-12-25"/&#62;
+  &#60;contained&#62;
+    &#60;Organization&#62;
+      &#60;id value="o1"/&#62;
+      &#60;name value="Org"/&#62;
+    &#60;/Organization&#62;
+  &#60;/contained&#62;
+  &#60;meta&#62;
+    &#60;versionId value="1"/&#62;
+    &#60;lastUpdated value="2026-12-29T12:27:27.186+00:00"/&#62;
+  &#60;/meta&#62;
+&#60;/Patient&#62;</pre>
+<p class="para">Die Regeln sind einfach, und einfacher als die von HTTP:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="literal">_format</code> geht <code class="literal">Accept</code>
+            vor, auch wenn der Parameter JSON verlangt oder nichts nennt,
+            was der Server kennt. Sein Wert wird ohne Unterscheidung von Groß- und
+            Kleinschreibung verglichen. Steht <code class="literal">_format</code>
+            zweimal in einer Adresse, ist die Antwort JSON.</p>
+</li>
+<li class="listitem"><p class="para">Ein Pluszeichen in einer Adresse steht für ein Leerzeichen;
+            deshalb wird der Medientyp in <code class="literal">_format</code> als
+            <code class="literal">application/<wbr>fhir%2Bxml</code> geschrieben. Mit einem
+            Pluszeichen nennt der Parameter nichts, was der Server kennt,
+            und die Antwort ist JSON:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s -I <span class="s">"$BASE/Patient/px?_format=application/fhir%2Bxml"</span> |
+  grep <span class="s">'^Content-Type'</span>
+curl -s -I <span class="s">"$BASE/Patient/px?_format=application/fhir+xml"</span> |
+  grep <span class="s">'^Content-Type'</span></code></pre>
+<pre class="screen">
+Content-Type: application/fhir+xml
+Content-Type: application/fhir+json</pre>
+</li>
+<li class="listitem"><p class="para"><code class="literal">Accept</code> wird nach den Namen der Tabelle
+            durchsucht, in der Reihenfolge JSON, XML, HTML. Gewichtungen
+            (<code class="literal">q=</code>) werden nicht gelesen: Eine Kopfzeile,
+            die XML und JSON nennt, wird in JSON beantwortet, gleich,
+            welches von beiden sie vorzieht. <code class="literal">application<span class="nb">/x</span>ml</code> und
+            <code class="literal">text<span class="nb">/x</span>ml</code> gelten dem Server in
+            <code class="literal">Accept</code> nicht als XML, in
+            <code class="literal">_format</code> dagegen schon.</p>
+</li>
+<li class="listitem"><p class="para">Keine Anfrage wird wegen ihrer Form abgelehnt: Einen Status
+            406 gibt es nicht. Kann der Server die verlangte Form nicht
+            liefern, antwortet er in JSON.</p>
+</li>
+<li class="listitem"><p class="para">Eine <em class="emphasis">Suche</em> nimmt
+            <code class="literal">_format</code> an wie jede andere Anfrage, und
+            der Parameter ist kein Kriterium der Suche: Mit ihm werden
+            dieselben Ressourcen gefunden wie ohne ihn. Beachtet wird er nur
+            in der Adresse; im Rumpf eines <code class="literal">POST</code> an
+            <code class="literal">_search</code> hat er keine Wirkung.</p>
+</li>
+</ul>
+</div>
+<p class="para">Die Form gilt für jede Antwort, die eine Ressource ist: für
+        einen Fehler ebenso wie für das, was verlangt war, für ein Bundle
+        ebenso wie für das CapabilityStatement. In einem Fall liefert das
+        Lesen etwas, das keine Ressource ist: Wird ein Binary gelesen, ohne
+        dass FHIR verlangt ist – weder mit <code class="literal">json</code> oder
+        <code class="literal">xml</code> in <code class="literal">_format</code> noch mit
+        <code class="literal">fhir</code> in <code class="literal">Accept</code> –, antwortet
+        der Server mit den Bytes des Binarys und mit deren eigenem
+        Inhaltstyp (<a class="xref" href="user-bundles.html">Kapitel 4</a>):</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s -o /dev/null -X PUT -H <span class="s">'Content-Type: application/fhir+json'</span> -d \
+  <span class="s">'{"resourceType":"Binary","id":"note","contentType":"text/plain","data":"aGVsbG8="}'</span> \
+  <span class="e">$BASE</span>/Binary/note
+curl -i <span class="e">$BASE</span>/Binary/note</code></pre>
+<pre class="screen">
+HTTP/1.1 200 OK
+Date: &#60;time&#62;
+ETag: W/"1"
+Last-Modified: &#60;time&#62;
+Content-Security-Policy: sandbox
+X-Content-Type-Options: nosniff
+Content-Type: text/plain
+Content-Length: 5
+
+hello</pre>
+</section>
+<section id="user-overview-xml" class="section">
+<h3 class="title"><span class="label">1.3.3. </span>Das XML ist nicht das XML von FHIR</h3>
+<p class="para"><span id="user-overview-xml-indexterm-1" class="indexterm"></span>Das XML, das der Server schreibt, ist das in Elemente umgewandelte
+        JSON, Member für Member in der Reihenfolge des JSON. Es ähnelt dem
+        XML der FHIR-Spezifikation und ist für viele Ressourcen dasselbe,
+        aber es ist nicht dieses Format, und ein Programm, das das XML von
+        FHIR erwartet, kann sich nicht darauf verlassen:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Die Elemente stehen in der Reihenfolge des gespeicherten
+            JSON, nicht in der, die die Spezifikation für einen Typ
+            vorgibt. Ein Patient, bei dem die ID hinter dem Geschlecht
+            gespeichert ist, hat sie auch im XML dort.</p>
+</li>
+<li class="listitem"><p class="para">Die <code class="literal">url</code> einer Extension und die
+            <code class="literal">id</code> eines Elements sind Kindelemente
+            (<code class="literal">&#60;url value="..."<span class="nb">/&#62;</span></code>,
+            <code class="literal">&#60;id value="n1"<span class="nb">/&#62;</span></code> in der Antwort oben);
+            im XML von FHIR sind es Attribute.</p>
+</li>
+<li class="listitem"><p class="para">Eine Ressource in einem Bundle hat kein Element, das ihren
+            Typ nennt: Ihre Member stehen unmittelbar in
+            <code class="literal">&#60;resource&#62;</code>. Eine enthaltene Ressource
+            hat ein solches Element, wie oben.</p>
+</li>
+</ul>
+</div>
+<p class="para">Ein Eintrag aus der Antwort auf eine Suche in XML:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s <span class="s">"$BASE/Patient?_id=px&#38;_format=xml"</span></code></pre>
+<pre class="screen">
+&#60;?xml version="1.0" encoding="UTF-8"?&#62;
+&#60;Bundle xmlns="http://hl7.org/fhir"&#62;
+  &#60;type value="searchset"/&#62;
+  &#60;link&#62;
+    &#60;relation value="self"/&#62;
+    &#60;url value="http://localhost:5830/fire/Patient?_id=px&#38;amp;_format=xml"/&#62;
+  &#60;/link&#62;
+  &#60;total value="1"/&#62;
+  &#60;entry&#62;
+    &#60;fullUrl value="http://localhost:5830/fire/Patient/px"/&#62;
+    &#60;resource&#62;
+      &#60;id value="px"/&#62;
+      &#60;extension&#62;
+...
+    &#60;/resource&#62;
+    &#60;search&#62;
+      &#60;mode value="match"/&#62;
+    &#60;/search&#62;
+  &#60;/entry&#62;
+&#60;/Bundle&#62;</pre>
+<p class="para">Das XML ist zum Lesen da: für Menschen und für Werkzeuge, die
+        jedes XML annehmen. Um Ressourcen mit anderer
+        FHIR-Software auszutauschen, verwenden Sie JSON.</p>
+</section>
+<section id="user-overview-html" class="section">
+<h3 class="title"><span class="label">1.3.4. </span>Eine HTML-Seite</h3>
+<p class="para"><span id="user-overview-html-indexterm-1" class="indexterm"></span>Wird HTML verlangt – ein Browser tut das mit seiner Kopfzeile
+        <code class="literal">Accept</code> –, antwortet der Server mit einer Seite,
+        die das JSON in einem Kommentar enthält und die Skripte des
+        Web-Verzeichnisses lädt, die daraus die Anzeige erzeugen:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i -H <span class="s">'Accept: text/html'</span> <span class="e">$BASE</span>/Patient/px</code></pre>
+<pre class="screen">
+HTTP/1.1 200 OK
+Date: Tue, 29 Dec 2026 12:27:27 GMT
+ETag: W/"1"
+Last-Modified: Tue, 29 Dec 2026 12:27:27 GMT
+Vary: Accept
+Content-Type: text/html
+Content-Length: 1060
+
+&#60;!DOCTYPE html&#62;
+&#60;html&#62;
+  &#60;head&#62;
+    &#60;title&#62;Patient&#60;/title&#62;
+    &#60;meta http-equiv='Content-Type' content='text/html; charset=UTF-8'/&#62;
+    &#60;script src='/js/Elements.js'&#62;&#60;/script&#62;
+    &#60;script src='/js/Patient.js'&#62;&#60;/script&#62;
+...
+  &#60;/head&#62;
+  &#60;body id='body'&#62;
+    &#60;div id='json'&#62;&#60;!--{"resourceType":"Patient","id":"px",...}--&#62;&#60;/div&#62;
+    &#60;script&#62;buildResource();&#60;/script&#62;
+  &#60;/body&#62;
+&#60;/html&#62;</pre>
+<p class="para">Was diese Seiten zeigen und was sich in ihnen tun lässt,
+        behandelt <a class="xref" href="user-pages.html">Kapitel 5</a>. Ein Programm kann mit dieser
+        Form nichts anfangen; eines, das
+        <code class="literal">Accept: text<span class="nb">/h</span>tml, application/<wbr>fhir+json</code> sendet,
+        bekommt JSON.</p>
+</section>
+</section>
+<section id="user-overview-headers" class="section">
+<h2 class="title"><span class="label">1.4. </span>Die Kopfzeilen einer Anfrage und einer Antwort</h2>
+<p class="para"><span id="user-overview-headers-indexterm-1" class="indexterm"></span>Dies sind die Kopfzeilen einer Anfrage, die ändern, was der Server
+      mit ihr tut. Jede andere wird stillschweigend übergangen, auch
+      <code class="literal">Content<span class="nb">-T</span>ype</code>,
+      <code class="literal">Authorization</code> und
+      <code class="literal">If<span class="nb">-M</span>odified-<wbr>Since</code>; ausgenommen ist nur, was HTTP
+      selbst braucht, um die Anfrage zu übertragen.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 26%"><col style="width: 74%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Kopfzeile einer Anfrage</th>
+<th class="entry" scope="col">Was der Server mit ihr tut</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">Accept</code></td>
+<td class="entry">bestimmt die Form der Antwort, wenn <code class="literal">_format</code> sie nicht angibt (<a class="xref" href="user-overview.html#user-overview-asking">Abschnitt 1.3.2</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Host</code><span id="user-overview-headers-indexterm-2" class="indexterm"></span></td>
+<td class="entry">die Adressen, die der Server schreibt – <code class="literal">Location</code>, die Links und jede <code class="literal">fullUrl</code> eines Bundles –, bestehen aus <code class="literal">http:<span class="nb">//</span></code>, dieser Kopfzeile und dem Pfad</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">If<span class="nb">-M</span>atch</code></td>
+<td class="entry">eine Aktualisierung oder ein Patch wird nur an der genannten Version ausgeführt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">If<span class="nb">-N</span>one-<wbr>Match</code></td>
+<td class="entry">das Lesen wird mit Status 304 beantwortet, wenn die genannte Version die aktuelle ist</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">If<span class="nb">-N</span>one-<wbr>Exist</code></td>
+<td class="entry">das Anlegen wird nur ausgeführt, wenn die Suche, die in der Kopfzeile steht, nichts findet</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Prefer</code></td>
+<td class="entry">womit ein Schreibvorgang beantwortet wird: <code class="literal">return=minimal</code>, <code class="literal">return=OperationOutcome</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">X<span class="nb">-P</span>rovenance</code></td>
+<td class="entry">eine Provenance, die mit einem Schreibvorgang gespeichert wird</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Wie die letzten fünf wirken, zeigt <a class="xref" href="user-rest.html">Kapitel 2</a>.
+      Weil die Adressen aus der Kopfzeile <code class="literal">Host</code> gebildet
+      werden und immer mit <code class="literal">http:<span class="nb">//</span></code> beginnen, schreibt ein
+      Server hinter einem Proxy die Adressen, unter denen ihn der Proxy
+      angefragt hat, und nicht die, die der Client verwendet hat – es sei
+      denn, der Proxy reicht den <code class="literal">Host</code> des Clients weiter.
+      Und sie beginnen auch dann mit <code class="literal">http</code>, wenn der
+      Client per HTTPS zum Proxy gekommen ist.</p>
+<p class="para">Und dies sind die Kopfzeilen einer Antwort:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 26%"><col style="width: 74%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Kopfzeile einer Antwort</th>
+<th class="entry" scope="col">Wann sie kommt und was sie angibt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">Content<span class="nb">-T</span>ype</code></td>
+<td class="entry">bei jedem Rumpf: <code class="literal">application/<wbr>fhir+json</code>, <code class="literal">application/<wbr>fhir+xml</code> oder <code class="literal">text<span class="nb">/h</span>tml</code>, ohne Zeichensatz; bei den Bytes eines Binarys der Typ, mit dem es gespeichert wurde, oder <code class="literal">application/<wbr>octet-<wbr>stream</code>, wenn dieser leer ist oder ein Zeichen enthält, das kein druckbares ASCII-Zeichen ist; bei einer Liste von Werten zum Vervollständigen (<a class="xref" href="user-bundles.html">Kapitel 4</a>), die keine Ressource ist, <code class="literal">application<span class="nb">/j</span>son; charset=utf<span class="nb">-8</span></code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Content-<wbr>Security-<wbr>Policy</code>, <code class="literal">X<span class="nb">-C</span>ontent-<wbr>Type-<wbr>Options</code><span id="user-overview-headers-indexterm-3" class="indexterm"></span><span id="user-overview-headers-indexterm-4" class="indexterm"></span></td>
+<td class="entry"><code class="literal">sandbox</code> und <code class="literal">nosniff</code>, bei jeder Antwort in XML und bei den Bytes eines Binarys: Ein Browser, der eine solche Antwort anzeigt, führt kein Skript aus, das sie enthält, und behandelt sie nur als den Typ, den sie angibt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Vary</code></td>
+<td class="entry"><code class="literal">Accept</code>, bei jedem Rumpf in einer dieser Formen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">ETag</code><span id="user-overview-headers-indexterm-5" class="indexterm"></span></td>
+<td class="entry">bei einer Ressource, die gelesen oder geschrieben wurde: ihre Version, etwa <code class="literal">W<span class="nb">/"</span>3"</code>, in allen drei Formen dieselbe</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Last<span class="nb">-M</span>odified</code><span id="user-overview-headers-indexterm-6" class="indexterm"></span></td>
+<td class="entry">bei denselben Antworten: die Zeit dieser Version, auf die Sekunde</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Location</code><span id="user-overview-headers-indexterm-7" class="indexterm"></span></td>
+<td class="entry">bei Status 201: die Adresse der Version, die angelegt wurde; und bei Status 200, wenn ein bedingtes Anlegen eine Ressource findet: die Adresse ihrer Version</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Allow</code></td>
+<td class="entry">bei Status 405 für eine Methode, die ein Pfad nicht annimmt: die Methoden, die er annimmt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">Date</code>, <code class="literal">Content-<wbr>Length</code></td>
+<td class="entry"><code class="literal">Date</code> immer, <code class="literal">Content-<wbr>Length</code> bei jedem Status außer 204; eine Antwort ohne Rumpf hat weder <code class="literal">Content<span class="nb">-T</span>ype</code> noch <code class="literal">Vary</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="user-overview-errors" class="section">
+<h2 class="title"><span class="label">1.5. </span>Fehler und das OperationOutcome</h2>
+<p class="para"><span id="user-overview-errors-indexterm-1" class="indexterm"></span><span id="user-overview-errors-indexterm-2" class="indexterm"></span>Eine Anfrage, die ein Handler ablehnt, wird mit einem Status
+      beantwortet, der das ausdrückt, und mit einem OperationOutcome im
+      Rumpf, in der Form, die verlangt wurde:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i <span class="e">$BASE</span>/Patient/<span class="n">1</span></code></pre>
+<pre class="screen">
+HTTP/1.1 404 Not Found
+Date: Tue, 29 Dec 2026 12:39:52 GMT
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 121
+
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"not-found","diagnostics":"Patient/1 not found"}]}</pre>
+<pre class="programlisting">
+<code class="language-sh">curl -i -H <span class="s">'Accept: application/fhir+xml'</span> <span class="e">$BASE</span>/Patient/nobody</code></pre>
+<pre class="screen">
+HTTP/1.1 404 Not Found
+Date: Tue, 29 Dec 2026 12:27:27 GMT
+Vary: Accept
+Content-Security-Policy: sandbox
+X-Content-Type-Options: nosniff
+Content-Type: application/fhir+xml
+Content-Length: 239
+
+&#60;?xml version="1.0" encoding="UTF-8"?&#62;
+&#60;OperationOutcome xmlns="http://hl7.org/fhir"&#62;
+  &#60;issue&#62;
+    &#60;severity value="error"/&#62;
+    &#60;code value="not-found"/&#62;
+    &#60;diagnostics value="Patient/nobody not found"/&#62;
+  &#60;/issue&#62;
+&#60;/OperationOutcome&#62;</pre>
+<p class="para">Ein Issue hat drei Member: den Schweregrad
+      (<code class="literal">severity</code>), einen Code (<code class="literal">code</code>)
+      und <code class="literal">diagnostics</code>, einen englischen Satz für einen
+      Menschen. Es gibt nur ein Issue, außer wenn eine Ressource mehrere
+      Regeln zugleich verletzt: Dann ist jede Verletzung ein eigenes Issue
+      (<a class="xref" href="user-rest.html">Kapitel 2</a>). Die Codes stammen nicht immer aus der
+      Liste der Issue-Typen von FHIR – auch <code class="literal">deleted</code> und
+      <code class="literal">multiple-<wbr>matches</code> kommen vor –; ein Programm
+      entscheidet deshalb nach dem Status und zeigt
+      <code class="literal">diagnostics</code> an.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 12%"><col style="width: 26%"><col style="width: 62%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Status</th>
+<th class="entry" scope="col">Code des Issues</th>
+<th class="entry" scope="col">Wann</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">200</td>
+<td class="entry">–</td>
+<td class="entry">Lesen, Suche, Historie, Aktualisierung oder Patch ist gelungen; ein Batch oder eine Transaktion; ein bedingtes Anlegen, das seine Ressource schon vorfand</td>
+</tr>
+<tr class="row"><td class="entry">201</td>
+<td class="entry">–</td>
+<td class="entry">eine Ressource wurde angelegt (mit <code class="literal">POST</code> oder mit <code class="literal">PUT</code> an eine ID, die es nicht gab)</td>
+</tr>
+<tr class="row"><td class="entry">204</td>
+<td class="entry">–</td>
+<td class="entry">das Löschen ist gelungen; kein Rumpf</td>
+</tr>
+<tr class="row"><td class="entry">304</td>
+<td class="entry">–</td>
+<td class="entry">Lesen mit <code class="literal">If<span class="nb">-N</span>one-<wbr>Match</code>: Der Client hat die aktuelle Version; kein Rumpf</td>
+</tr>
+<tr class="row"><td class="entry">400<span id="user-overview-errors-indexterm-3" class="indexterm"></span></td>
+<td class="entry"><code class="literal">invalid</code>, <code class="literal">structure</code>, <code class="literal">required</code></td>
+<td class="entry">die Anfrage kann so, wie sie ist, nicht ausgeführt werden: kein JSON, ein anderer Typ oder eine andere ID als in der Adresse, eine Ressource, die nicht gültig ist, eine Suche, die der Server nicht versteht, eine bedingte Anfrage ohne Kriterium oder mit einem, das sich nicht anwenden lässt, ein Patch, der sich nicht anwenden lässt. (<code class="literal">required</code>: eine Transaktion mit einer Ressource, der ein erforderlicher Member fehlt, und eine Anfrage nach Werten zum Vervollständigen, die keinen Parameter nennt – <a class="xref" href="user-bundles.html">Kapitel 4</a>. Zwei weitere Codes kommen mit diesem Status: <code class="literal">not<span class="nb">-s</span>upported</code>, wenn gelöschte Ressourcen eines unbekannten Typs wiederhergestellt werden sollen, und <code class="literal">exception</code>, mit PostgreSQL, bei einem Binary, dessen Daten kein base64 sind.)</td>
+</tr>
+<tr class="row"><td class="entry">404<span id="user-overview-errors-indexterm-4" class="indexterm"></span></td>
+<td class="entry"><code class="literal">not<span class="nb">-f</span>ound</code></td>
+<td class="entry">keine Ressource mit dieser ID oder keine solche Version. (Ohne Rumpf: kein solcher Pfad.)</td>
+</tr>
+<tr class="row"><td class="entry">405</td>
+<td class="entry"><code class="literal">invalid</code></td>
+<td class="entry">ein <code class="literal">POST</code> an die Adresse einer Ressource. (Ohne Rumpf, mit <code class="literal">Allow</code>: eine Methode, die der Pfad nicht annimmt.)</td>
+</tr>
+<tr class="row"><td class="entry">409<span id="user-overview-errors-indexterm-5" class="indexterm"></span></td>
+<td class="entry"><code class="literal">conflict</code></td>
+<td class="entry">die Version, die <code class="literal">If<span class="nb">-M</span>atch</code> nennt, ist nicht die aktuelle; oder die einzige Version einer Ressource soll zurückgenommen oder eine Suchtabelle angelegt werden, die schon da ist und Zeilen hat (<a class="xref" href="user-databases.html">Kapitel 6</a>)</td>
+</tr>
+<tr class="row"><td class="entry">410<span id="user-overview-errors-indexterm-6" class="indexterm"></span></td>
+<td class="entry"><code class="literal">deleted</code></td>
+<td class="entry">Lesen einer Ressource, die gelöscht wurde. (Liest ein Eintrag eines Bundles eine solche Ressource, hat der Eintrag diesen Status und den Code <code class="literal">invalid</code>.)</td>
+</tr>
+<tr class="row"><td class="entry">412<span id="user-overview-errors-indexterm-7" class="indexterm"></span></td>
+<td class="entry"><code class="literal">duplicate</code>, <code class="literal">multiple-<wbr>matches</code>, <code class="literal">conflict</code></td>
+<td class="entry">ein bedingtes Anlegen oder Aktualisieren, dessen Suche mehr als eine Ressource findet; <code class="literal">conflict</code>: eine Aktualisierung mit <code class="literal">If<span class="nb">-M</span>atch</code> unter einer ID, die es nicht gibt</td>
+</tr>
+<tr class="row"><td class="entry">500<span id="user-overview-errors-indexterm-8" class="indexterm"></span></td>
+<td class="entry"><code class="literal">exception</code></td>
+<td class="entry"><code class="literal">An unexpected internal error occurred.</code> (Ein unerwarteter interner Fehler ist aufgetreten.) – im Server ist etwas schiefgegangen, wofür er keine bessere Antwort hat</td>
+</tr>
+<tr class="row"><td class="entry">503<span id="user-overview-errors-indexterm-9" class="indexterm"></span></td>
+<td class="entry"><code class="literal">transient</code></td>
+<td class="entry">die Datenbank hat nicht geantwortet, oder sie hat abgelehnt, was der Server von ihr verlangte: <code class="literal">The data store is currently unavailable. Please retry later.</code> (Der Datenspeicher ist zurzeit nicht verfügbar. Bitte versuchen Sie es später noch einmal.)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die erste Zeile einer Antwort mit dem Status 409, 410 oder 412
+      lautet <code class="literal">HTTP<span class="nb">/1</span>.1 409 Unknown</code> (unbekannt): Der Server
+      hat für diese drei Zahlen keinen Begründungstext. Die Zahl
+      stimmt.</p>
+<p class="para">Status 503 bedeutet nicht immer, dass die Datenbank in
+      Schwierigkeiten ist: Der Server beantwortet damit auch manche
+      Anfragen, die einen Fehler enthalten, den erst die Datenbank bemerkt.
+      Hier schreibt ein Patch einen Text, der kein Datum ist, in
+      den Member <code class="literal">date</code> einer DocumentReference, den der
+      Server auch in einer Spalte der Datenbank führt. Die Datenbank ist da
+      und in Ordnung, nichts wird geändert, und die Antwort lautet:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i -X PATCH -d <span class="s">'[{"op":"replace","path":"/date",</span>
+<span class="s">"value"</span>:<span class="s">"nonsense"</span>}]<span class="s">' $BASE/DocumentReference/d1</span></code></pre>
+<pre class="screen">
+HTTP/1.1 503 Service Unavailable
+Date: Tue, 29 Dec 2026 12:39:52 GMT
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 162
+
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"transient",
+"diagnostics":"The data store is currently unavailable. Please retry later."}]}</pre>
+<p class="para">Wenn eine Anfrage, die noch nie funktioniert hat, mit 503
+      beantwortet wird, während andere gelingen, sehen Sie sich zuerst die
+      Anfrage an.</p>
+</section>
+<section id="user-overview-metadata" class="section">
+<h2 class="title"><span class="label">1.6. </span>Das CapabilityStatement</h2>
+<p class="para"><span id="user-overview-metadata-indexterm-1" class="indexterm"></span><span id="user-overview-metadata-indexterm-2" class="indexterm"></span><span id="user-overview-metadata-indexterm-3" class="indexterm"></span><code class="literal">GET <span class="nb">/f</span>ire<span class="nb">/m</span>etadata</code> wird mit einem
+      CapabilityStatement beantwortet: mit dem, was der Server über sich
+      selbst sagt. Es entsteht aus dem Modell, wenn der Server erzeugt wird,
+      und ist bei jeder Anfrage derselbe Text – etwa 124 kB JSON in einer
+      Zeile, mehr als 300 kB als XML. Die Beispiele
+      (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>overview/<wbr>metadata.sh</code>)
+      schneiden Stücke heraus:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s -I <span class="e">$BASE</span>/metadata
+curl -s <span class="e">$BASE</span>/metadata &#62; statement
+cut -c1-<span class="n">157</span> statement</code></pre>
+<pre class="screen">
+HTTP/1.1 200 OK
+Date: Tue, 29 Dec 2026 12:28:23 GMT
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 123917
+
+{"resourceType":"CapabilityStatement","status":"active","kind":"instance",
+"fhirVersion":"5.0.0","format":["json","xml"],"rest":[{"mode":"server",
+"resource":[</pre>
+<p class="para">Es gibt an, dass es einen laufenden Server beschreibt
+      (<code class="literal">kind</code>), nennt die Version von FHIR und die beiden
+      Formate und enthält dann unter <code class="literal">rest</code> einen Eintrag
+      für jeden Ressourcentyp, den der Server speichert:</p>
+<pre class="programlisting">
+<code class="language-sh">grep -o <span class="s">'{"type":"[A-Za-z]*","interaction"'</span> statement | wc -l
+grep -o <span class="s">'{"type":"Patient","interaction".*'</span> statement | cut -c1-<span class="n">401</span></code></pre>
+<pre class="screen">
+146
+{"type":"Patient","interaction":[{"code":"read"},{"code":"vread"},
+{"code":"update"},{"code":"patch"},{"code":"delete"},{"code":"create"},
+{"code":"search-type"},{"code":"history-instance"},
+{"code":"history-type"}],"versioning":"versioned","conditionalCreate":true,
+"conditionalUpdate":true,"conditionalDelete":"multiple",
+"searchParam":[{"name":"_id","type":"token"},
+{"name":"_lastUpdated","type":"date"}</pre>
+<p class="para">Jeder Typ hat dieselben neun Interaktionen und dieselben vier
+      Member zu Versionen und Bedingungen. Von Typ zu Typ verschieden ist
+      die Liste <code class="literal">searchParam</code>: die Suchparameter des Typs,
+      jeder mit seinem Namen und seinem Typ – 24 beim Patienten. In dieser
+      Liste schlagen Sie nach, wonach sich suchen lässt
+      (<a class="xref" href="user-search.html">Kapitel 3</a>). Das CapabilityStatement endet mit den
+      drei Interaktionen für das ganze System:</p>
+<pre class="screen">
+"interaction":[{"code":"transaction"},{"code":"batch"},
+{"code":"history-system"}]}]}</pre>
+<p class="para">Das CapabilityStatement des Servers sagt weniger, als ein solches
+      sagen kann:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Es enthält kein Datum, keinen Namen und nichts über die
+          Software oder die Installation; keine Operationen, keine Profile,
+          keine Angaben zur Sicherheit.</p>
+</li>
+<li class="listitem"><p class="para">Parameter der Anfrage werden nicht beachtet: Es gibt nur ein
+          einziges CapabilityStatement, gleich, was <code class="literal">mode</code>
+          verlangt. Wählen lässt sich nur die Form, mit
+          <code class="literal">_format</code> oder <code class="literal">Accept</code>.</p>
+</li>
+</ul>
+</div>
+<p class="para">Was es über das bedingte Löschen sagt,
+      <code class="literal">"conditionalDelete":"multiple"</code>, ist wörtlich
+      gemeint: Jede Ressource, die die Bedingungen erfüllt, wird gelöscht
+      (<a class="xref" href="user-rest.html">Kapitel 2</a>).</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="part-user-requests.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Teil I. Den Server befragen</span></a><a rel="next" class="next" href="user-rest.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 2. Eine Ressource, ein Typ: Anlegen, Lesen, Aktualisieren, Patchen, Löschen, Historie</span></a></nav>
+</footer>
+</body>
+</html>

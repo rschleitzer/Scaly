@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 4. Bundles, Binary und die erweiterte API – Das fire-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das fire-Buch">
+<link rel="up" href="part-user-requests.html" title="Teil I. Den Server befragen">
+<link rel="prev" href="user-search.html" title="Kapitel 3. Suchen">
+<link rel="next" href="part-user-running.html" title="Teil II. Einen Server betreiben">
+<link rel="index" href="index-user.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../user-bundles.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das fire-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><a href="part-user-requests.html">Teil I. Den Server befragen</a></li><li><span aria-current="page">Kapitel 4. Bundles, Binary und die erweiterte API</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-user.html" data-book="1" data-label="Stichwort suchen"><a href="index-user.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="user-search.html" title="Kapitel 3. Suchen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-user-requests.html" title="Teil I. Den Server befragen"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das fire-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="part-user-running.html" title="Teil II. Einen Server betreiben"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../user-bundles.html">English</a></nav>
+</header>
+<main id="text">
+<section id="user-bundles" class="chapter">
+<h1 class="title"><span class="label">Kapitel 4. </span>Bundles, Binary und die erweiterte API</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="user-bundles.html#user-bundles-kinds"><span class="label">4.1. </span>Die Bundles, die der Server kennt</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-post"><span class="label">4.2. </span>Ein Bundle senden</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-entry"><span class="label">4.3. </span>Was ein Eintrag verlangen darf</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-transaction"><span class="label">4.4. </span>Eine Transaktion</a><ol>
+<li class="section"><a href="user-bundles.html#user-bundles-references"><span class="label">4.4.1. </span>Referenzen zwischen Einträgen</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-failing"><span class="label">4.4.2. </span>Wenn ein Eintrag scheitert</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-bundles.html#user-bundles-batch"><span class="label">4.5. </span>Ein Batch</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-searchset"><span class="label">4.6. </span>Ein Searchset, zurückgesendet</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-history"><span class="label">4.7. </span>Die Gesamthistorie</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-system"><span class="label">4.8. </span>Adressen, die keinen Ressourcentyp nennen</a><ol>
+<li class="section"><a href="user-bundles.html#user-bundles-operations"><span class="label">4.8.1. </span>Operationen</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-bundles.html#user-bundles-binary"><span class="label">4.9. </span>Binary</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-autocomplete"><span class="label">4.10. </span>Autovervollständigung</a></li>
+<li class="section"><a href="user-bundles.html#user-bundles-import"><span class="label">4.11. </span>Importieren</a></li>
+</ol>
+</nav>
+<p class="para">Dieses Kapitel handelt von den Anfragen, die nicht einer einzelnen
+    Ressource oder einer einzelnen Suche gelten: von einem Bundle, das an die
+    Basisadresse gesendet wird und das der Server als Batch oder als
+    Transaktion abarbeitet; von der Gesamthistorie; von den übrigen Adressen,
+    die keinen Ressourcentyp nennen; von einem <code class="literal">Binary</code>, das
+    als Ressource oder als seine Bytes gelesen wird; und von dem, was der
+    Server über FHIR hinaus bietet: Autovervollständigung und Importieren.
+    Die Interaktionen mit einer einzelnen Ressource stehen in
+    <a class="xref" href="user-rest.html">Kapitel 2</a>, das Suchen steht in
+    <a class="xref" href="user-search.html">Kapitel 3</a>.</p>
+<p class="para"><span id="user-bundles-indexterm-1" class="indexterm"></span>Jede
+    Anfrage, die hier gezeigt wird, ging an einen Server mit einer leeren
+    SQLite-Datenbank. Die Anfragen sind die Skripte aus
+    <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>bundles/</code>, die
+    <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> noch einmal ausführt; in einem
+    Befehl steht <code class="literal">$BASE</code> für die Basisadresse
+    <code class="uri">http:<span class="nb">//l</span>ocalhost:<wbr><var class="replaceable">Port</var><span class="nb">/f</span>ire</code>.
+    Der Server schreibt den Rumpf einer Antwort als eine einzige Zeile. Hier
+    ist eine Antwort in Zeilen umbrochen und dort gekürzt, wo
+    <code class="literal">...</code> steht; eine ID, die der Server vergeben hat,
+    erscheint als <code class="literal">&#60;id&#62;</code>, eine Zeit als
+    <code class="literal">&#60;time&#62;</code>.</p>
+<section id="user-bundles-kinds" class="section">
+<h2 class="title"><span class="label">4.1. </span>Die Bundles, die der Server kennt</h2>
+<p class="para"><span id="user-bundles-kinds-indexterm-1" class="indexterm"></span>Mit
+      einem Bundle beantwortet der Server eine Suche und die Frage nach
+      einer Historie, und ein Bundle nimmt er an seiner Basisadresse an. Ein
+      Bundle ist keine Ressource, die der Server speichert:
+      <code class="uri"><span class="nb">/f</span>ire<span class="nb">/B</span>undle</code> gibt es nicht, und ein Bundle vom Typ
+      <code class="literal">document</code>, <code class="literal">message</code> oder
+      <code class="literal">collection</code> lässt sich nirgends aufbewahren.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Typ</th>
+<th class="entry" scope="col">Als Antwort</th>
+<th class="entry" scope="col">Angenommen von <code class="literal">POST <span class="nb">/f</span>ire</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">searchset</code><span id="user-bundles-kinds-indexterm-2" class="indexterm"></span></td>
+<td class="entry">auf eine Suche: <code class="literal">link</code>,
+              <code class="literal">total</code> und für jede Ressource ein Eintrag
+              mit <code class="literal">fullUrl</code>, <code class="literal">resource</code>
+              und <code class="literal">search.mode</code>
+              (<a class="xref" href="user-search.html">Kapitel 3</a>)</td>
+<td class="entry">ja: Jede Ressource darin wird unter ihrer ID gespeichert
+              (<a class="xref" href="user-bundles.html#user-bundles-searchset">Abschnitt 4.6</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">history</code></td>
+<td class="entry">auf die Frage nach einer Historie: <code class="literal">total</code>,
+              <code class="literal">link</code> und für jede Version ein Eintrag mit
+              <code class="literal">fullUrl</code>, <code class="literal">resource</code>,
+              <code class="literal">request</code> und <code class="literal">response</code>
+              (<a class="xref" href="user-rest.html">Kapitel 2</a>,
+              <a class="xref" href="user-bundles.html#user-bundles-history">Abschnitt 4.7</a>)</td>
+<td class="entry">nein</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">batch</code>,
+              <code class="literal">transaction</code></td>
+<td class="entry">nie</td>
+<td class="entry">ja (<a class="xref" href="user-bundles.html#user-bundles-batch">Abschnitt 4.5</a>,
+              <a class="xref" href="user-bundles.html#user-bundles-transaction">Abschnitt 4.4</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">batch-<wbr>response</code>,
+              <code class="literal">transaction-<wbr>response</code></td>
+<td class="entry">auf ein Bundle, das angenommen wurde</td>
+<td class="entry">nein</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Ein Bundle, das der Server schreibt, hat seinen Typ und seine
+      Einträge; ein Searchset und eine Historie haben außerdem ihre Links und
+      die Gesamtzahl. Kein Bundle des Servers hat eine <code class="literal">id</code>,
+      ein <code class="literal">meta</code> oder einen
+      <code class="literal">timestamp</code>.</p>
+</section>
+<section id="user-bundles-post" class="section">
+<h2 class="title"><span class="label">4.2. </span>Ein Bundle senden</h2>
+<p class="para"><span id="user-bundles-post-indexterm-1" class="indexterm"></span><span id="user-bundles-post-indexterm-2" class="indexterm"></span>Ein
+      Bundle wird per POST an die Basisadresse selbst gesendet, an
+      <code class="uri"><span class="nb">/f</span>ire</code> ohne Schrägstrich am Ende (<code class="uri"><span class="nb">/f</span>ire/</code> wird nicht
+      gefunden). Der Rumpf ist JSON; XML liest der Server nicht, und die
+      Kopfzeile <code class="literal">Content<span class="nb">-T</span>ype</code> der Anfrage beachtet er nicht.
+      Was für den Rumpf gelten muss, wird in dieser Reihenfolge geprüft, und
+      jede Ablehnung ergibt Status 400 mit einem
+      <code class="literal">OperationOutcome</code>:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Der Rumpf</th>
+<th class="entry" scope="col"><code class="literal">diagnostics</code> der Antwort</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">ist kein JSON-Objekt</td>
+<td class="entry"><samp class="computeroutput">Invalid JSON</samp> (ungültiges
+              JSON)</td>
+</tr>
+<tr class="row"><td class="entry">hat einen anderen <code class="literal">resourceType</code> als
+              <code class="literal">Bundle</code></td>
+<td class="entry"><samp class="computeroutput">Expected Bundle resource</samp>
+              (Ressource Bundle erwartet)</td>
+</tr>
+<tr class="row"><td class="entry">hat einen anderen <code class="literal">type</code> als
+              <code class="literal">batch</code>, <code class="literal">transaction</code> oder
+              <code class="literal">searchset</code> oder gar keinen</td>
+<td class="entry"><samp class="computeroutput">Unsupported bundle type: document</samp>
+              (Bundle-Typ nicht unterstützt)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Antwort ist ein Bundle mit einem Eintrag für jeden gesendeten
+      Eintrag, in derselben Reihenfolge und in der Form, die die Anfrage
+      verlangt: JSON, oder mit einer Kopfzeile <code class="literal">Accept</code> oder
+      einem Parameter <code class="literal">_format</code> auch XML oder die HTML-Seite
+      (<a class="xref" href="user-overview.html">Kapitel 1</a>). Ein Bundle ohne Einträge wird mit
+      einem Bundle ohne Einträge beantwortet. Die Kopfzeilen
+      <code class="literal">Prefer</code> und <code class="literal">X<span class="nb">-P</span>rovenance</code>, die der
+      Server bei einem Schreibvorgang an einer einzelnen Ressource beachtet,
+      bewirken hier nichts.</p>
+<p class="para">Die Adressen in der Antwort beginnen mit
+      <code class="literal">http:<span class="nb">//</span></code> und dem, was in der Kopfzeile
+      <code class="literal">Host</code> der Anfrage steht.</p>
+</section>
+<section id="user-bundles-entry" class="section">
+<h2 class="title"><span class="label">4.3. </span>Was ein Eintrag verlangen darf</h2>
+<p class="para"><span id="user-bundles-entry-indexterm-1" class="indexterm"></span>Ein
+      Eintrag eines Batches oder einer Transaktion hat ein
+      <code class="literal">request</code> mit einer <code class="literal">method</code> und einer
+      <code class="literal">url</code> und für einen Schreibvorgang die
+      <code class="literal">resource</code>. Die <code class="literal">url</code> ist relativ zur
+      Basisadresse und hat eine von drei Formen:
+      <code class="literal">Patient</code>, <code class="literal">Patient<span class="nb">/a</span>nna</code> oder
+      <code class="literal">Patient?family=Green</code>. Eine Adresse, die mit
+      <code class="literal">http:<span class="nb">//</span></code> oder mit einem Schrägstrich beginnt, versteht
+      der Server nicht: <code class="literal">http:<span class="nb">//l</span>ocalhost/<wbr>fire/<wbr>Patient</code> und
+      <code class="literal"><span class="nb">/P</span>atient<span class="nb">/a</span>nna</code> werden abgelehnt (400,
+      <samp class="computeroutput">Invalid request URL: <span class="nb">/P</span>atient<span class="nb">/a</span>nna</samp>,
+      ungültige Adresse der Anfrage), und bei <code class="literal"><span class="nb">/P</span>atient</code> gilt
+      das, was vor dem Schrägstrich steht, nämlich nichts, als Typ (404,
+      <samp class="computeroutput">Unknown resource type</samp>, unbekannter
+      Ressourcentyp; bei einem <code class="literal">POST</code> 400,
+      <samp class="computeroutput">Resource type mismatch</samp>, der
+      Ressourcentyp stimmt nicht überein). Die Methode wird in Großbuchstaben
+      geschrieben.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Eintrag</th>
+<th class="entry" scope="col">Was er tut</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">POST <var class="replaceable">Typ</var></code></td>
+<td class="entry">legt die Ressource unter einer neuen ID an (201). Mit
+              <code class="literal">request<wbr>.ifNoneExist</code>, den Kriterien einer
+              Suche: Findet die Suche eine einzige Ressource, so ist diese die
+              Antwort (200), und nichts wird angelegt; findet sie mehrere,
+              wird der Eintrag abgelehnt (412); auch ein Kriterium, das sich
+              nicht anwenden lässt, wird abgelehnt (400).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">PUT <var class="replaceable">Typ</var>/<var class="replaceable">ID</var></code></td>
+<td class="entry">ersetzt die Ressource (200) oder legt sie unter dieser ID
+              an, wenn sie nicht da ist (201). Mit
+              <code class="literal">request<wbr>.ifMatch</code>
+              (<code class="literal">W<span class="nb">/"</span>3"</code> oder die Nummer allein) geschieht das
+              nur, wenn die genannte Version die aktuelle ist; sonst 409,
+              <samp class="computeroutput">Version conflict</samp>
+              (Versionskonflikt).</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">DELETE <var class="replaceable">Typ</var>/<var class="replaceable">ID</var></code></td>
+<td class="entry">löscht die Ressource (204); 404, wenn sie nicht da
+              ist.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET <var class="replaceable">Typ</var>/<var class="replaceable">ID</var></code></td>
+<td class="entry">liest die aktuelle Version (200); 410, wenn die Ressource
+              gelöscht wurde, 404, wenn es sie nie gab.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET <var class="replaceable">Typ</var>?<var class="replaceable">Kriterien</var></code></td>
+<td class="entry">sucht; die Ressource des Eintrags ist ein Searchset-Bundle
+              mit den ersten zehn gefundenen Ressourcen.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Eine Ressource in einem Eintrag wird geprüft wie eine, die für sich
+      allein gesendet wird (<a class="xref" href="user-rest.html">Kapitel 2</a>). Ihr
+      <code class="literal">resourceType</code> muss der Typ aus der
+      <code class="literal">url</code> sein (400,
+      <samp class="computeroutput">Resource type mismatch: expected Patient, got
+      Observation</samp>), und eine <code class="literal">id</code> in der
+      Ressource eines <code class="literal">PUT</code> muss die ID aus der
+      <code class="literal">url</code> sein (400, <samp class="computeroutput">Resource ID in body
+      (ben) does not match URL ID (anna)</samp>, die ID im Rumpf
+      stimmt nicht mit der in der Adresse überein). Die ID in der
+      <code class="literal">url</code> eines <code class="literal">PUT</code> muss die Form einer
+      ID haben, daher wird <code class="literal">Patient<span class="nb">/a</span>n_id</code> abgelehnt (400,
+      <samp class="computeroutput">Invalid resource ID format</samp>, ungültige
+      Form der ID). Die Antwort auf einen Eintrag besteht aus seiner
+      <code class="literal">response</code> mit dem <code class="literal">status</code> (nur der
+      Zahl, als Zeichenkette) und, bei einem Schreibvorgang, der
+      <code class="literal">location</code> der geschriebenen Version sowie aus der
+      <code class="literal">resource</code>: dem, was gespeichert oder gelesen wurde,
+      oder einem <code class="literal">OperationOutcome</code>, das sagt, warum der
+      Eintrag gescheitert ist. Ein Eintrag der Antwort hat keine
+      <code class="literal">fullUrl</code>, kein <code class="literal">etag</code> und kein
+      <code class="literal">lastModified</code>.</p>
+<p class="para"><code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>bundles/<wbr>entries.sh</code> enthält
+      diese Ablehnungen sowie die Suchen und Kriterien, von denen weiter unten
+      die Rede ist. Ein Eintrag kann weniger als die Anfrage, für die er
+      steht:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="user-bundles-entry-indexterm-2" class="indexterm"></span>In
+          einem Bundle gibt es kein <code class="literal">PATCH</code> und auch sonst
+          keine Methode außer den vieren der Tabelle: 400,
+          <samp class="computeroutput">Unsupported method: PATCH</samp> (Methode
+          nicht unterstützt).</p>
+</li>
+<li class="listitem"><p class="para">Es gibt kein bedingtes Aktualisieren und kein bedingtes Löschen:
+          Ein <code class="literal">PUT</code> oder ein <code class="literal">DELETE</code> ohne
+          ID wird abgelehnt (400,
+          <samp class="computeroutput">PUT requires resource ID in URL</samp>,
+          PUT braucht die ID einer Ressource in der Adresse). Von den
+          Bedingungen, die ein Eintrag tragen kann, werden nur
+          <code class="literal">ifNoneExist</code> und <code class="literal">ifMatch</code>
+          beachtet.</p>
+</li>
+<li class="listitem"><p class="para">Die Adresse eines Eintrags besteht aus einem Typ, oder aus einem
+          Typ und einer ID, und einem Query-String. Steht hinter der ID noch
+          mehr, wird der Eintrag abgelehnt, gleich, mit welcher Methode (400,
+          <samp class="computeroutput">Invalid request URL:
+          Patient/<wbr>anna/<wbr>_history<span class="nb">/1</span></samp>): Weder eine Version noch
+          eine Historie lässt sich so abfragen.</p>
+</li>
+<li class="listitem"><p class="para">Ein <code class="literal">GET</code> auf eine gelöschte Ressource wird
+          beantwortet wie das einfache Lesen (410,
+          <samp class="computeroutput">Resource has been deleted</samp>, die
+          Ressource wurde gelöscht), ein <code class="literal">DELETE</code> darauf mit
+          404. Jedes von beiden lässt eine Transaktion als Ganzes scheitern.
+          (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>bundles/<wbr>entries.sh</code> fragt in
+          einem Batch nach einer Version, nach einer gelöschten Ressource und
+          nach einer, die es nie gab.)</p>
+</li>
+<li class="listitem"><p class="para">Ein <code class="literal">ifMatch</code> wird an der Ressource geprüft,
+          die da ist. Ist keine da, legt der Eintrag die Ressource an; ein
+          <code class="literal">PUT</code>, das für sich allein gesendet wird, wird in
+          diesem Fall abgelehnt
+          (<a class="xref" href="user-rest.html#user-rest-if-match">Abschnitt 2.4.1</a>).</p>
+</li>
+<li class="listitem"><p class="para"><span id="user-bundles-entry-indexterm-3" class="indexterm"></span>Eine
+          Suche in einem Eintrag findet, was dieselbe Suche findet, wenn sie
+          für sich allein gesendet wird – verkettete Parameter,
+          <code class="literal">_has</code> und zusammengesetzte Parameter werden
+          aufgelöst, und in einer Transaktion sehen sie, was die Einträge
+          davor geschrieben haben. Die Suche beachtet
+          <code class="literal">_sort</code>, und ihre Antwort sind immer die ersten zehn
+          Treffer:
+          <code class="literal">_count</code>, <code class="literal">_offset</code>,
+          <code class="literal">_total</code>, <code class="literal">_summary</code>,
+          <code class="literal">_elements</code>, <code class="literal">_include</code> und
+          <code class="literal">_revinclude</code> ändern nichts. Gibt es mehr Treffer,
+          hat das Searchset einen Link <code class="literal">next</code>; er ist die
+          Adresse einer Suche, die für sich allein gesendet wird. Ein
+          Parameter, den der Typ nicht hat, wird wie immer abgelehnt
+          (400).</p>
+<p class="para">Für die Kriterien von <code class="literal">ifNoneExist</code> gilt
+          dasselbe wie beim bedingten Anlegen mit einer eigenen Anfrage: Sie
+          finden, was die Suche findet; ein leerer Wert und alles andere, was
+          eine Suche übergehen würde, werden abgelehnt, auch ein
+          <code class="literal">ifNoneExist</code>, das leer oder keine Zeichenkette ist
+          (<a class="xref" href="user-rest.html#user-rest-criteria">Abschnitt 2.7.4</a>). Dasselbe gilt für das
+          bedingte Löschen, das die Schaltfläche
+          <span class="guibutton">Delete all</span> (alle löschen) der Bundle-Seite an
+          die Adresse der Seite sendet: Enthält die Adresse ein Kriterium,
+          wird alles gelöscht, was die Kriterien finden, und nicht nur die
+          gezeigten Zeilen; ohne ein Kriterium lehnt der Server das Löschen
+          ab, und die Seite zeigt die Ablehnung
+          (<a class="xref" href="user-pages.html">Kapitel 5</a>).</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="user-bundles-transaction" class="section">
+<h2 class="title"><span class="label">4.4. </span>Eine Transaktion</h2>
+<p class="para"><span id="user-bundles-transaction-indexterm-1" class="indexterm"></span>Ein
+      Bundle vom Typ <code class="literal">transaction</code> ist eine einzige
+      Transaktion der Datenbank: Entweder werden alle seine Einträge
+      ausgeführt oder keiner. <span id="user-bundles-transaction-indexterm-2" class="indexterm"></span>Der
+      Server arbeitet die Einträge in der Reihenfolge ab, in der sie dastehen,
+      einen nach dem anderen, und ein Eintrag sieht, was die Einträge vor ihm
+      geschrieben haben. Der Server bringt die Einträge nicht in die
+      Reihenfolge, die die FHIR-Spezifikation nennt (zuerst löschen, dann
+      anlegen, aktualisieren,
+      lesen): Es gilt die Reihenfolge des Bundles.</p>
+<p class="para"><span id="user-bundles-transaction-indexterm-3" class="indexterm"></span>Das
+      erste Bundle aus
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>bundles/<wbr>transaction.sh</code>
+      speichert eine Ärztin, eine ihrer Patientinnen und eine Beobachtung zu
+      dieser Patientin und fragt dann nach den Beobachtungen der
+      Patientin:</p>
+<pre class="programlisting">
+<code class="language-json">{<span class="s">"resourceType"</span>:<span class="s">"Bundle"</span>,<span class="s">"type"</span>:<span class="s">"transaction"</span>,<span class="s">"entry"</span>:[
+ {<span class="s">"request"</span>:{<span class="s">"method"</span>:<span class="s">"PUT"</span>,<span class="s">"url"</span>:<span class="s">"Practitioner/dr-gray"</span>},
+  <span class="s">"resource"</span>:{<span class="s">"resourceType"</span>:<span class="s">"Practitioner"</span>,
+   <span class="s">"name"</span>:[{<span class="s">"family"</span>:<span class="s">"Gray"</span>,<span class="s">"given"</span>:[<span class="s">"Ada"</span>]}]}},
+ {<span class="s">"request"</span>:{<span class="s">"method"</span>:<span class="s">"PUT"</span>,<span class="s">"url"</span>:<span class="s">"Patient/anna"</span>},
+  <span class="s">"resource"</span>:{<span class="s">"resourceType"</span>:<span class="s">"Patient"</span>,
+   <span class="s">"name"</span>:[{<span class="s">"family"</span>:<span class="s">"Brown"</span>,<span class="s">"given"</span>:[<span class="s">"Anna"</span>]}],
+   <span class="s">"generalPractitioner"</span>:[{<span class="s">"reference"</span>:<span class="s">"Practitioner/dr-gray"</span>}]}},
+ {<span class="s">"request"</span>:{<span class="s">"method"</span>:<span class="s">"POST"</span>,<span class="s">"url"</span>:<span class="s">"Observation"</span>},
+  <span class="s">"resource"</span>:{<span class="s">"resourceType"</span>:<span class="s">"Observation"</span>,<span class="s">"status"</span>:<span class="s">"final"</span>,
+   <span class="s">"code"</span>:{<span class="s">"coding"</span>:[{<span class="s">"system"</span>:<span class="s">"http://loinc.org"</span>,<span class="s">"code"</span>:<span class="s">"8867-4"</span>}]},
+   <span class="s">"subject"</span>:{<span class="s">"reference"</span>:<span class="s">"Patient/anna"</span>},
+   <span class="s">"valueQuantity"</span>:{<span class="s">"value"</span>:<span class="n">72</span>,<span class="s">"unit"</span>:<span class="s">"/min"</span>}}},
+ {<span class="s">"request"</span>:{<span class="s">"method"</span>:<span class="s">"GET"</span>,<span class="s">"url"</span>:<span class="s">"Observation?subject=Patient/anna"</span>}}
+]}</code></pre>
+<pre class="programlisting">
+<code class="language-sh">curl -i -X POST -H <span class="s">'Content-Type: application/fhir+json'</span> \
+  --data @practice.json <span class="s">"$BASE"</span></code></pre>
+<pre class="screen">
+HTTP/1.1 200 OK
+Date: &#60;time&#62;
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 1773
+
+{"resourceType":"Bundle","type":"transaction-response","entry":[
+{"response":{"status":"201","location":
+  "http://localhost:&#60;port&#62;/fire/Practitioner/dr-gray/_history/1"},
+ "resource":{"resourceType":"Practitioner",
+  "name":[{"family":"Gray","given":["Ada"]}],"id":"dr-gray",
+  "meta":{"versionId":"1","lastUpdated":"&#60;time&#62;"}}},
+{"response":{"status":"201","location":
+  "http://localhost:&#60;port&#62;/fire/Patient/anna/_history/1"},
+ "resource":{"resourceType":"Patient", ... }},
+{"response":{"status":"201","location":
+  "http://localhost:&#60;port&#62;/fire/Observation/&#60;id&#62;/_history/1"},
+ "resource":{"resourceType":"Observation", ... }},
+{"response":{"status":"200"},
+ "resource":{"resourceType":"Bundle","type":"searchset",
+  "link":[{"relation":"self","url":
+   "http://localhost:&#60;port&#62;/fire/Observation?subject=Patient/anna"}],
+  "total":1,"entry":[
+   {"fullUrl":"http://localhost:&#60;port&#62;/fire/Observation/&#60;id&#62;",
+    "resource":{"resourceType":"Observation", ... },
+    "search":{"mode":"match"}}]}}]}</pre>
+<p class="para">Die Suche im letzten Eintrag findet die Beobachtung, die der Eintrag
+      davor angelegt hat.</p>
+<section id="user-bundles-references" class="section">
+<h3 class="title"><span class="label">4.4.1. </span>Referenzen zwischen Einträgen</h3>
+<p class="para"><span id="user-bundles-references-indexterm-1" class="indexterm"></span><span id="user-bundles-references-indexterm-2" class="indexterm"></span>Die
+        Einträge oben verweisen mit IDs aufeinander, die der Client gewählt
+        hat: <code class="literal">PUT Patient<span class="nb">/a</span>nna</code>, und
+        <code class="literal">Patient<span class="nb">/a</span>nna</code> in der Beobachtung. Auf diese Weise
+        funktionieren Referenzen zwischen den Einträgen eines Bundles bei
+        diesem Server. Er schreibt Referenzen nicht um. Die
+        <code class="literal">fullUrl</code> eines Eintrags wird nicht beachtet, und
+        eine Referenz darauf (<code class="literal">urn:uuid:...</code>) wird
+        gespeichert, wie sie gesendet wurde, ebenso eine bedingte Referenz
+        (<code class="literal">Patient?identifier=...</code>). Das zeigt die letzte
+        Anfrage des Beispiels: Sie sendet einen Patienten mit einer
+        <code class="literal">fullUrl</code> und eine Beobachtung, die darauf
+        verweist:</p>
+<pre class="programlisting">
+<code class="language-json">{<span class="s">"resourceType"</span>:<span class="s">"Bundle"</span>,<span class="s">"type"</span>:<span class="s">"transaction"</span>,<span class="s">"entry"</span>:[
+ {<span class="s">"fullUrl"</span>:<span class="s">"urn:uuid:61ebe359-bfdc-4613-8bf2-c5e300945f0a"</span>,
+  <span class="s">"request"</span>:{<span class="s">"method"</span>:<span class="s">"POST"</span>,<span class="s">"url"</span>:<span class="s">"Patient"</span>},
+  <span class="s">"resource"</span>:{<span class="s">"resourceType"</span>:<span class="s">"Patient"</span>,<span class="s">"name"</span>:[{<span class="s">"family"</span>:<span class="s">"Grey"</span>}]}},
+ {<span class="s">"request"</span>:{<span class="s">"method"</span>:<span class="s">"POST"</span>,<span class="s">"url"</span>:<span class="s">"Observation"</span>},
+  <span class="s">"resource"</span>:{<span class="s">"resourceType"</span>:<span class="s">"Observation"</span>,<span class="s">"status"</span>:<span class="s">"final"</span>,
+   <span class="s">"code"</span>:{<span class="s">"text"</span>:<span class="s">"pulse"</span>},<span class="s">"subject"</span>:{
+    <span class="s">"reference"</span>:<span class="s">"urn:uuid:61ebe359-bfdc-4613-8bf2-c5e300945f0a"</span>}}}
+]}</code></pre>
+<p class="para">Beide werden angelegt, der Patient unter einer ID, die der Server
+        vergibt, und die Beobachtung zeigt weiterhin auf die Adresse, die
+        gesendet wurde:</p>
+<pre class="screen">
+{"resourceType":"Bundle","type":"transaction-response","entry":[
+{"response":{"status":"201","location":
+  "http://localhost:&#60;port&#62;/fire/Patient/&#60;id&#62;/_history/1"},
+ "resource":{"resourceType":"Patient","name":[{"family":"Grey"}],
+  "id":"&#60;id&#62;", ... }},
+{"response":{"status":"201","location":
+  "http://localhost:&#60;port&#62;/fire/Observation/&#60;id&#62;/_history/1"},
+ "resource":{"resourceType":"Observation","status":"final",
+  "code":{"text":"pulse"},"subject":{
+   "reference":"urn:uuid:61ebe359-bfdc-4613-8bf2-c5e300945f0a"},
+  "id":"&#60;id&#62;", ... }}]}</pre>
+<p class="para">Ein Client, der Daten lädt, die aufeinander verweisen, vergibt die
+        IDs der Ressourcen selbst und schreibt die Ressourcen mit
+        <code class="literal">PUT</code>.</p>
+</section>
+<section id="user-bundles-failing" class="section">
+<h3 class="title"><span class="label">4.4.2. </span>Wenn ein Eintrag scheitert</h3>
+<p class="para"><span id="user-bundles-failing-indexterm-1" class="indexterm"></span>Der
+        erste Eintrag, der mit einem Status von 400 oder höher beantwortet
+        wird, beendet die Transaktion: Was die Einträge vor ihm geschrieben
+        haben, wird zurückgerollt, und die Einträge dahinter werden nicht
+        beachtet. Das gilt für jeden solchen Status, auch für den Status 404,
+        wenn etwas gelesen oder gelöscht werden soll, das nicht da ist. Das
+        zweite Bundle des Beispiels legt einen Patienten an, ändert Annas
+        Namen, sendet einen Patienten mit einem Code, den der Server nicht
+        annimmt, und legt noch einen an:</p>
+<pre class="programlisting">
+<code class="language-json">{<span class="s">"resourceType"</span>:<span class="s">"Bundle"</span>,<span class="s">"type"</span>:<span class="s">"transaction"</span>,<span class="s">"entry"</span>:[
+ {<span class="s">"request"</span>:{<span class="s">"method"</span>:<span class="s">"PUT"</span>,<span class="s">"url"</span>:<span class="s">"Patient/ben"</span>},
+  <span class="s">"resource"</span>:{<span class="s">"resourceType"</span>:<span class="s">"Patient"</span>,
+   <span class="s">"name"</span>:[{<span class="s">"family"</span>:<span class="s">"Green"</span>,<span class="s">"given"</span>:[<span class="s">"Ben"</span>]}]}},
+ {<span class="s">"request"</span>:{<span class="s">"method"</span>:<span class="s">"PUT"</span>,<span class="s">"url"</span>:<span class="s">"Patient/anna"</span>},
+  <span class="s">"resource"</span>:{<span class="s">"resourceType"</span>:<span class="s">"Patient"</span>,
+   <span class="s">"name"</span>:[{<span class="s">"family"</span>:<span class="s">"Brown-Green"</span>,<span class="s">"given"</span>:[<span class="s">"Anna"</span>]}]}},
+ {<span class="s">"request"</span>:{<span class="s">"method"</span>:<span class="s">"POST"</span>,<span class="s">"url"</span>:<span class="s">"Patient"</span>},
+  <span class="s">"resource"</span>:{<span class="s">"resourceType"</span>:<span class="s">"Patient"</span>,<span class="s">"gender"</span>:<span class="s">"unknowable"</span>}},
+ {<span class="s">"request"</span>:{<span class="s">"method"</span>:<span class="s">"PUT"</span>,<span class="s">"url"</span>:<span class="s">"Patient/carl"</span>},
+  <span class="s">"resource"</span>:{<span class="s">"resourceType"</span>:<span class="s">"Patient"</span>,<span class="s">"name"</span>:[{<span class="s">"family"</span>:<span class="s">"White"</span>}]}}
+]}</code></pre>
+<p class="para">Die Antwort ist kein Bundle. Sie hat den Status 400 und besteht aus
+        einem einzigen <code class="literal">OperationOutcome</code>. In dessen
+        <code class="literal">diagnostics</code> steht
+        <samp class="computeroutput">Transaction processing failed:</samp> (die
+        Transaktion ist gescheitert) und dahinter die Antwort auf den
+        gescheiterten Eintrag, und zwar als der JSON-Text, der in einem Batch
+        dastünde (im Rumpf sind seine Anführungszeichen als
+        <code class="literal">\u0022</code> geschrieben):</p>
+<pre class="screen">
+HTTP/1.1 400 Bad Request
+Date: &#60;time&#62;
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 461
+
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"invalid","diagnostics":"Transaction processing failed:
+{\u0022response\u0022:{\u0022status\u0022:\u0022400\u0022},
+\u0022resource\u0022:{\u0022resourceType\u0022:\u0022OperationOutcome\u0022,
+ ... \u0022diagnostics\u0022:\u0022Invalid code \\u0027unknowable\\u0027
+for Patient.gender.\u0022}]}}"}]}</pre>
+<p class="para">Welcher Eintrag es war, sagt die Antwort nicht; das muss aus dem
+        Diagnosetext hervorgehen. Danach ist Ben nicht da, und Anna ist, wie
+        sie war:</p>
+<pre class="programlisting">
+<code class="language-sh">curl <span class="s">"$BASE/Patient/ben"</span>
+curl <span class="s">"$BASE/Patient/anna"</span></code></pre>
+<pre class="screen">
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"not-found","diagnostics":"Patient/ben not found"}]}
+{"resourceType":"Patient","name":[{"family":"Brown","given":["Anna"]}],
+"generalPractitioner":[{"reference":"Practitioner/dr-gray"}],"id":"anna",
+"meta":{"versionId":"1","lastUpdated":"&#60;time&#62;"}}</pre>
+<p class="para">Manche Fehler werden gefunden, bevor die Transaktion beginnt.
+        Zuerst wird jeder Eintrag geprüft: Er muss ein
+        <code class="literal">request</code> mit <code class="literal">method</code> und
+        <code class="literal">url</code> haben; ein Eintrag, der schreibt
+        (<code class="literal">POST</code>, <code class="literal">PUT</code>), muss eine Ressource
+        haben, deren <code class="literal">resourceType</code> der Typ aus der
+        <code class="literal">url</code> ist, mit jedem Member, den eine Ressource
+        dieses Typs haben muss, und mit einem <code class="literal">active</code>, das
+        ein boolescher Wert ist, wenn es vorhanden ist. Ein Bundle, das hier
+        scheitert, wird mit dem einfachen <code class="literal">OperationOutcome</code>
+        zu diesem Fehler beantwortet (400), und begonnen wurde nichts. Im
+        dritten Bundle des Beispiels steht hinter einem Patienten eine
+        Beobachtung ohne ihren <code class="literal">status</code>:</p>
+<pre class="screen">
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"required","diagnostics":"Missing required field: status"}]}</pre>
+</section>
+</section>
+<section id="user-bundles-batch" class="section">
+<h2 class="title"><span class="label">4.5. </span>Ein Batch</h2>
+<p class="para"><span id="user-bundles-batch-indexterm-1" class="indexterm"></span>In
+      einem Bundle vom Typ <code class="literal">batch</code> wird jeder Eintrag für
+      sich ausgeführt, in der Reihenfolge des Bundles. Ein Eintrag, der
+      scheitert, wird mit seinem Status und einem
+      <code class="literal">OperationOutcome</code> beantwortet; die Einträge davor und
+      dahinter werden trotzdem ausgeführt, und die Antwort auf das Bundle hat
+      den Status 200.
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>bundles/<wbr>batch.sh</code> sendet die vier
+      Einträge der gescheiterten Transaktion von oben als Batch an einen
+      Server, bei dem Anna gespeichert ist:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i -X POST -H <span class="s">'Content-Type: application/fhir+json'</span> \
+  --data @changes.json <span class="s">"$BASE"</span></code></pre>
+<pre class="screen">
+HTTP/1.1 200 OK
+Date: &#60;time&#62;
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 1039
+
+{"resourceType":"Bundle","type":"batch-response","entry":[
+{"response":{"status":"201","location":
+  "http://localhost:&#60;port&#62;/fire/Patient/ben/_history/1"},
+ "resource":{"resourceType":"Patient",
+  "name":[{"family":"Green","given":["Ben"]}],"id":"ben",
+  "meta":{"versionId":"1","lastUpdated":"&#60;time&#62;"}}},
+{"response":{"status":"200","location":
+  "http://localhost:&#60;port&#62;/fire/Patient/anna/_history/2"},
+ "resource":{"resourceType":"Patient",
+  "name":[{"family":"Brown-Green","given":["Anna"]}], ... }},
+{"response":{"status":"400"},
+ "resource":{"resourceType":"OperationOutcome","issue":[
+  {"severity":"error","code":"structure","diagnostics":
+   "Invalid code \u0027unknowable\u0027 for Patient.gender."}]}},
+{"response":{"status":"201","location":
+  "http://localhost:&#60;port&#62;/fire/Patient/carl/_history/1"},
+ "resource":{"resourceType":"Patient","name":[{"family":"White"}],
+  "id":"carl", ... }}]}</pre>
+<p class="para">Der zweite Batch des Beispiels verlangt das Übrige, was ein Eintrag
+      verlangen darf: das Lesen eines Patienten, den es nicht gibt, eine
+      Aktualisierung, die eine nicht mehr aktuelle Version nennt, ein Anlegen
+      unter der Bedingung, dass kein Patient White heißt (Carl heißt so), eine
+      Löschung, eine Suche und ein <code class="literal">PATCH</code>:</p>
+<pre class="programlisting">
+<code class="language-json">{<span class="s">"resourceType"</span>:<span class="s">"Bundle"</span>,<span class="s">"type"</span>:<span class="s">"batch"</span>,<span class="s">"entry"</span>:[
+ {<span class="s">"request"</span>:{<span class="s">"method"</span>:<span class="s">"GET"</span>,<span class="s">"url"</span>:<span class="s">"Patient/nobody"</span>}},
+ {<span class="s">"request"</span>:{<span class="s">"method"</span>:<span class="s">"PUT"</span>,<span class="s">"url"</span>:<span class="s">"Patient/anna"</span>,<span class="s">"ifMatch"</span>:<span class="s">"W/\"1\""</span>},
+  <span class="s">"resource"</span>:{<span class="s">"resourceType"</span>:<span class="s">"Patient"</span>,<span class="s">"name"</span>:[{<span class="s">"family"</span>:<span class="s">"Brown"</span>}]}},
+ {<span class="s">"request"</span>:{<span class="s">"method"</span>:<span class="s">"POST"</span>,<span class="s">"url"</span>:<span class="s">"Patient"</span>,<span class="s">"ifNoneExist"</span>:<span class="s">"family=White"</span>},
+  <span class="s">"resource"</span>:{<span class="s">"resourceType"</span>:<span class="s">"Patient"</span>,<span class="s">"name"</span>:[{<span class="s">"family"</span>:<span class="s">"White"</span>}]}},
+ {<span class="s">"request"</span>:{<span class="s">"method"</span>:<span class="s">"DELETE"</span>,<span class="s">"url"</span>:<span class="s">"Patient/carl"</span>}},
+ {<span class="s">"request"</span>:{<span class="s">"method"</span>:<span class="s">"GET"</span>,<span class="s">"url"</span>:<span class="s">"Patient?family=Green"</span>}},
+ {<span class="s">"request"</span>:{<span class="s">"method"</span>:<span class="s">"PATCH"</span>,<span class="s">"url"</span>:<span class="s">"Patient/anna"</span>}}
+]}</code></pre>
+<pre class="screen">
+{"resourceType":"Bundle","type":"batch-response","entry":[
+{"response":{"status":"404"},
+ "resource":{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+  "code":"invalid","diagnostics":"Patient/nobody not found"}]}},
+{"response":{"status":"409"},
+ "resource":{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+  "code":"invalid","diagnostics":"Version conflict"}]}},
+{"response":{"status":"200"},
+ "resource":{"resourceType":"Patient","name":[{"family":"White"}],
+  "id":"carl","meta":{"versionId":"1","lastUpdated":"&#60;time&#62;"}}},
+{"response":{"status":"204"}},
+{"response":{"status":"200"},
+ "resource":{"resourceType":"Bundle","type":"searchset",
+  "link":[{"relation":"self",
+   "url":"http://localhost:&#60;port&#62;/fire/Patient?family=Green"}],
+  "total":1,"entry":[
+   {"fullUrl":"http://localhost:&#60;port&#62;/fire/Patient/ben", ... }]}},
+{"response":{"status":"400"},
+ "resource":{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+  "code":"invalid","diagnostics":"Unsupported method: PATCH"}]}}]}</pre>
+<p class="para">Der <code class="literal">code</code> eines Issues, das von der Verarbeitung
+      des Bundles selbst geschrieben wird, ist immer
+      <code class="literal">invalid</code>, auch wenn bei der einfachen Anfrage
+      <code class="literal">not<span class="nb">-f</span>ound</code> oder <code class="literal">conflict</code> steht;
+      maßgeblich ist der Status des
+      Eintrags. Ein Eintrag, der kein Objekt ist oder keine Anfrage hat oder
+      eine Anfrage ohne <code class="literal">method</code> oder
+      <code class="literal">url</code>, ergibt in einem Batch einen Eintrag mit dem
+      Status 400.</p>
+</section>
+<section id="user-bundles-searchset" class="section">
+<h2 class="title"><span class="label">4.6. </span>Ein Searchset, zurückgesendet</h2>
+<p class="para"><span id="user-bundles-searchset-indexterm-1" class="indexterm"></span><span id="user-bundles-searchset-indexterm-2" class="indexterm"></span>Der
+      dritte Typ, den die Basisadresse annimmt, ist das Bundle, mit dem eine
+      Suche beantwortet wird. Jede <code class="literal">resource</code> darin wird
+      unter der ID gespeichert, die sie hat: Sie wird ersetzt, wenn sie da
+      ist, und unter dieser ID angelegt, wenn nicht, so wie es ein Eintrag mit
+      <code class="literal">PUT</code> in einem Batch täte, mit denselben Prüfungen. Was
+      ein Server auf eine Suche geantwortet hat, lässt sich so auf einen
+      anderen übertragen oder auf denselben zurückbringen. Ein Eintrag braucht
+      nur die Ressource mit ihrem <code class="literal">resourceType</code> und ihrer
+      <code class="literal">id</code>; ein <code class="literal">request</code> darin wird nicht
+      beachtet. Die Einträge werden einzeln gespeichert wie in einem Batch,
+      nicht in einer Transaktion, und die Antwort nennt sich
+      <code class="literal">batch-<wbr>response</code>. Das Beispiel bewahrt die Antwort auf
+      eine Suche auf, löscht den einen gefundenen Patienten und
+      sendet die Antwort zurück:</p>
+<pre class="programlisting">
+<code class="language-sh">curl <span class="s">"$BASE/Patient?family=Green"</span> &#62; found.json
+curl -X DELETE <span class="s">"$BASE/Patient/ben"</span>
+curl -X POST -H <span class="s">'Content-Type: application/fhir+json'</span> \
+  --data @found.json <span class="s">"$BASE"</span></code></pre>
+<pre class="screen">
+{"resourceType":"Bundle","type":"batch-response","entry":[
+{"response":{"status":"201","location":
+  "http://localhost:&#60;port&#62;/fire/Patient/ben/_history/2"},
+ "resource":{"resourceType":"Patient",
+  "name":[{"family":"Green","given":["Ben"]}],"id":"ben",
+  "meta":{"versionId":"2","lastUpdated":"&#60;time&#62;"}}}]}</pre>
+<p class="para">Ben ist wieder da, als Version 2: Seine Historie behält die erste
+      Version und die Löschung. Eine Seite einer Suche ist ein Bundle; eine
+      Suche mit mehr Treffern, als auf eine Seite passen, wird Seite für Seite
+      zurückgesendet. Die Dateien mit Anfangsdaten, die der Server bei seinem
+      ersten Start lädt, sind Bundles, die auf diese Weise gelesen werden
+      (<a class="xref" href="user-databases.html">Kapitel 6</a>).</p>
+</section>
+<section id="user-bundles-history" class="section">
+<h2 class="title"><span class="label">4.7. </span>Die Gesamthistorie</h2>
+<p class="para"><span id="user-bundles-history-indexterm-1" class="indexterm"></span><span id="user-bundles-history-indexterm-2" class="indexterm"></span><code class="uri"><span class="nb">/f</span>ire<span class="nb">/_</span>history</code>
+      antwortet mit den Versionen aller Ressourcen aller Typen in einem
+      einzigen Bundle, die neueste zuerst. <code class="literal">_count</code> sagt, wie
+      viele Einträge eine Seite hat (ohne Angabe 20, höchstens 1000),
+      <code class="literal">_offset</code>, wie viele übersprungen werden. Ein Eintrag
+      sieht aus wie in der Historie einer einzelnen Ressource
+      (<a class="xref" href="user-rest.html">Kapitel 2</a>): die Version mit einem
+      <code class="literal">request</code>, in dem <code class="literal">PUT</code> steht, und
+      einer <code class="literal">response</code> mit dem Status 200, auch bei der
+      Version, mit der die Ressource angelegt wurde; eine Löschung ist ein
+      Eintrag ohne Ressource, mit <code class="literal">DELETE</code> und 204.
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>bundles/<wbr>history.sh</code> schreibt eine
+      Ärztin und zwei Patienten, löscht den zweiten Patienten und
+      fragt:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i <span class="s">"$BASE/_history?_count=2"</span></code></pre>
+<pre class="screen">
+HTTP/1.1 200 OK
+Date: &#60;time&#62;
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 748
+
+{"resourceType":"Bundle","type":"history","total":4,"link":[
+{"relation":"self",
+ "url":"http://localhost:&#60;port&#62;/fire/_history?_count=2"},
+{"relation":"next",
+ "url":"http://localhost:&#60;port&#62;/fire/_history?_count=2\u0026_offset=2"}],
+"entry":[
+{"fullUrl":"http://localhost:&#60;port&#62;/fire/Patient/ben",
+ "request":{"method":"DELETE","url":"Patient/ben"},
+ "response":{"status":"204","lastModified":"&#60;time&#62;"}},
+{"fullUrl":"http://localhost:&#60;port&#62;/fire/Patient/ben",
+ "resource":{"resourceType":"Patient","name":[{"family":"Green"}],
+  "id":"ben","meta":{"versionId":"1","lastUpdated":"&#60;time&#62;"}},
+ "request":{"method":"PUT","url":"Patient/ben"},
+ "response":{"status":"200","lastModified":"&#60;time&#62;"}}]}</pre>
+<p class="para">Der Link <code class="literal">next</code> führt zur folgenden Seite. Zwei
+      Dinge muss man über diese Antwort wissen:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="literal">_since</code> und <code class="literal">_at</code> werden
+          nicht beachtet: Die Antwort ist die ganze Historie, Seite für
+          Seite.</p>
+</li>
+<li class="listitem"><p class="para">Der Server liest dafür höchstens zehntausend Zeilen der Historie
+          je Typ, ordnet sie und schneidet daraus die Seite: Gibt es von einem
+          Typ mehr Versionen, ist die Antwort nicht die ganze Historie, und
+          jede Anfrage liest alle diese Zeilen von Neuem. Die Historie eines
+          einzelnen Typs (<code class="uri"><span class="nb">/f</span>ire<span class="nb">/P</span>atient/<wbr>_history</code>) hat keine solche
+          Grenze.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="user-bundles-system" class="section">
+<h2 class="title"><span class="label">4.8. </span>Adressen, die keinen Ressourcentyp nennen</h2>
+<p class="para"><span id="user-bundles-system-indexterm-1" class="indexterm"></span>Neben
+      den Adressen der Ressourcentypen gibt es diese, unter denen der Server
+      antwortet:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Anfrage</th>
+<th class="entry" scope="col">Antwort</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/f</span>ire</code></td>
+<td class="entry">ein Batch, eine Transaktion, ein Searchset
+              (<a class="xref" href="user-bundles.html#user-bundles-post">Abschnitt 4.2</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/f</span>ire<span class="nb">/_</span>history</code></td>
+<td class="entry">die Gesamthistorie
+              (<a class="xref" href="user-bundles.html#user-bundles-history">Abschnitt 4.7</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/f</span>ire<span class="nb">/m</span>etadata</code><span id="user-bundles-system-indexterm-2" class="indexterm"></span></td>
+<td class="entry">das CapabilityStatement
+              (<a class="xref" href="user-overview.html">Kapitel 1</a>). Von den Interaktionen des
+              ganzen Systems nennt es <code class="literal">transaction</code>,
+              <code class="literal">batch</code> und
+              <code class="literal">history-<wbr>system</code>, die
+              Gesamthistorie.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/f</span>ire<span class="nb">/S</span>earchParameter?base=<var class="replaceable">Typ</var></code><span id="user-bundles-system-indexterm-3" class="indexterm"></span></td>
+<td class="entry">die Suchparameter eines Typs, als Searchset aus kurzen
+              Ressourcen vom Typ <code class="literal">SearchParameter</code>
+              (<a class="xref" href="user-search.html">Kapitel 3</a>). Sie kommen aus dem Modell,
+              nicht aus der Datenbank: <code class="literal">SearchParameter</code>
+              ist kein Typ, den der Server speichert.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/h</span>ealthz</code>,
+              <code class="literal">GET <span class="nb">/r</span>eadyz</code><span id="user-bundles-system-indexterm-4" class="indexterm"></span><span id="user-bundles-system-indexterm-5" class="indexterm"></span></td>
+<td class="entry">reiner Text: <samp class="computeroutput">healthy</samp>
+              (gesund), wenn der Server läuft (die Datenbank wird nicht
+              gefragt), <samp class="computeroutput">ready</samp> (bereit), wenn
+              die Datenbank antwortet, sonst Status 503 mit leerem Rumpf (der
+              Status 503 ist aus dem Quelltext gelesen: In den Läufen für
+              dieses Kapitel ist keine Datenbank ausgefallen)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal"><span class="nb">/p</span>urgeschema<span class="nb">/.</span>..</code>,
+              <code class="literal"><span class="nb">/a</span>dmin<span class="nb">/.</span>..</code></td>
+<td class="entry">die Pflege der Datenbank, außerhalb von
+              <code class="literal"><span class="nb">/f</span>ire</code>: <a class="xref" href="user-databases.html">Kapitel 6</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Mehr gibt es nicht. Ein <code class="literal">GET</code> auf die
+      Basisadresse wird mit 405 und <code class="literal">Allow: POST</code>
+      beantwortet; eine Suche über alle Typen gibt es nicht
+      (<code class="uri"><span class="nb">/f</span>ire?_type=...</code>, <code class="uri"><span class="nb">/f</span>ire<span class="nb">/_</span>search</code>). Alles andere
+      unter <code class="uri">/</code> ist eine Datei des Web-Verzeichnisses oder wird nicht
+      gefunden (<a class="xref" href="user-pages.html">Kapitel 5</a>).</p>
+<section id="user-bundles-operations" class="section">
+<h3 class="title"><span class="label">4.8.1. </span>Operationen</h3>
+<p class="para"><span id="user-bundles-operations-indexterm-1" class="indexterm"></span><span id="user-bundles-operations-indexterm-2" class="indexterm"></span><span id="user-bundles-operations-indexterm-3" class="indexterm"></span>Die
+        Operationen, die die FHIR-Spezifikation definiert
+        (<code class="literal">$validate</code>, <code class="literal">$everything</code>,
+        <code class="literal">$meta</code>, <code class="literal">$export</code> und die übrigen),
+        gibt es hier nicht, weder für einen Typ noch für das System. Womit
+        eine Anfrage nach einer von ihnen beantwortet wird, hängt davon ab, wo
+        der Name steht, und keine der Antworten sagt, dass es eine solche
+        Operation nicht gibt:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Anfrage</th>
+<th class="entry" scope="col">Antwort</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">GET <span class="nb">/f</span>ire<span class="nb">/P</span>atient<span class="nb">/$</span>validate</code></td>
+<td class="entry">404, <samp class="computeroutput">Patient<span class="nb">/$</span>validate not found</samp>
+                (nicht gefunden): Der Name wird als ID gelesen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">POST <span class="nb">/f</span>ire<span class="nb">/P</span>atient<span class="nb">/$</span>validate</code></td>
+<td class="entry">405, <samp class="computeroutput">POST to instance endpoint is not allowed</samp>
+                (POST an die Adresse einer einzelnen Ressource ist nicht
+                erlaubt)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">GET</code> oder <code class="literal">POST <span class="nb">/f</span>ire<span class="nb">/P</span>atient/<wbr>anna<span class="nb">/$</span>everything</code>,
+                <code class="literal"><span class="nb">/f</span>ire<span class="nb">/$</span>export</code></td>
+<td class="entry">404 ohne Rumpf</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Der Server hat zwei eigene Operationen mit einem
+        <code class="literal">$</code> im Namen:
+        <code class="literal">GET <span class="nb">/f</span>ire/<var class="replaceable">Typ</var><span class="nb">/$</span>autocomplete</code>
+        (<a class="xref" href="user-bundles.html#user-bundles-autocomplete">Abschnitt 4.10</a>) und
+        <code class="literal">POST <span class="nb">/f</span>ire/<var class="replaceable">Typ</var>/<wbr><var class="replaceable">ID</var><span class="nb">/$</span>undelete</code>,
+        das eine gelöschte Ressource wiederherstellt. Letzteres und
+        <code class="literal">POST <span class="nb">/f</span>ire/<var class="replaceable">Typ</var>/<wbr><var class="replaceable">ID</var>/<wbr>_rollback/<wbr><var class="replaceable">Version</var></code>,
+        das die aktuelle Version zurücknimmt, gehören zur Pflege einer
+        Datenbank: <a class="xref" href="user-databases.html">Kapitel 6</a>.</p>
+</section>
+</section>
+<section id="user-bundles-binary" class="section">
+<h2 class="title"><span class="label">4.9. </span>Binary</h2>
+<p class="para"><span id="user-bundles-binary-indexterm-1" class="indexterm"></span>Ein
+      <code class="literal">Binary</code> wird gespeichert wie jede Ressource: als JSON,
+      mit seinem <code class="literal">contentType</code>, der vorhanden sein muss, und
+      seinen Bytes in <code class="literal">data</code>, in base64 kodiert. Die Bytes
+      selbst lassen sich nicht senden: Ein <code class="literal">POST</code> mit einem
+      anderen Inhaltstyp als dem von FHIR wird trotzdem als JSON gelesen und
+      abgelehnt (400, <samp class="computeroutput">Invalid JSON</samp>).
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>bundles/<wbr>binary.sh</code> speichert eine
+      Zeile Text:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i -X PUT -H <span class="s">'Content-Type: application/fhir+json'</span> \
+  --data <span class="s">'{"resourceType":"Binary","contentType":"text/plain",</span>
+           <span class="s">"data"</span>:<span class="s">"SGVsbG8sIGZpcmUhCg=="</span>}<span class="s">' \
+</span>  <span class="s">"$BASE/Binary/hello"</span></code></pre>
+<pre class="screen">
+HTTP/1.1 201 Created
+Date: &#60;time&#62;
+Location: http://localhost:&#60;port&#62;/fire/Binary/hello/_history/1
+ETag: W/"1"
+Last-Modified: &#60;time&#62;
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 171
+
+{"resourceType":"Binary","contentType":"text/plain",
+"data":"SGVsbG8sIGZpcmUhCg==","id":"hello",
+"meta":{"versionId":"1","lastUpdated":"&#60;time&#62;"}}</pre>
+<p class="para"><span id="user-bundles-binary-indexterm-2" class="indexterm"></span>Gelesen
+      wird es auf zwei Arten. Wer es oder eine seiner Versionen liest, ohne
+      FHIR zu verlangen, bekommt als Antwort die Bytes unter ihrem eigenen
+      Inhaltstyp:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i <span class="s">"$BASE/Binary/hello"</span></code></pre>
+<pre class="screen">
+HTTP/1.1 200 OK
+Date: &#60;time&#62;
+ETag: W/"1"
+Last-Modified: &#60;time&#62;
+Content-Security-Policy: sandbox
+X-Content-Type-Options: nosniff
+Content-Type: text/plain
+Content-Length: 13
+
+Hello, fire!</pre>
+<p class="para"><span id="user-bundles-binary-indexterm-3" class="indexterm"></span>Die
+      Bytes sind das, was ein Client gespeichert hat. Die beiden Kopfzeilen in
+      der Mitte weisen einen Browser an, die Bytes als Dokument ohne Ursprung
+      zu zeigen, in dem kein Skript läuft, und als den Typ, der für sie
+      angegeben ist. Ist der <code class="literal">contentType</code> leer oder enthält
+      er ein Zeilenende oder ein Zeichen außerhalb von ASCII, nennt die
+      Antwort stattdessen <code class="literal">application/<wbr>octet-<wbr>stream</code>.</p>
+<p class="para">Wer beim Lesen FHIR verlangt, bekommt als Antwort die
+      Ressource:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i -H <span class="s">'Accept: application/fhir+json'</span> <span class="s">"$BASE/Binary/hello"</span></code></pre>
+<pre class="screen">
+HTTP/1.1 200 OK
+Date: &#60;time&#62;
+ETag: W/"1"
+Last-Modified: &#60;time&#62;
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 171
+
+{"resourceType":"Binary","contentType":"text/plain",
+"data":"SGVsbG8sIGZpcmUhCg==","id":"hello",
+"meta":{"versionId":"1","lastUpdated":"&#60;time&#62;"}}</pre>
+<p class="para"><span id="user-bundles-binary-indexterm-4" class="indexterm"></span>Eine
+      Anfrage verlangt FHIR, wenn ihre Kopfzeile <code class="literal">Accept</code> das
+      Wort <code class="literal">fhir</code> enthält
+      (<code class="literal">application/<wbr>fhir+json</code>,
+      <code class="literal">application/<wbr>fhir+xml</code>) oder wenn ihr Parameter
+      <code class="literal">_format</code> <code class="literal">json</code> oder
+      <code class="literal">xml</code> enthält. Bei allem anderen kommen die Bytes,
+      auch bei <code class="literal">Accept: application<span class="nb">/j</span>son</code>, beim
+      <code class="literal">Accept: text<span class="nb">/h</span>tml</code> eines Browsers und bei
+      <code class="literal">_format=html</code>: Die Seite, die eine Ressource zeigt
+      (<a class="xref" href="user-pages.html">Kapitel 5</a>), gibt es nicht als Antwort auf ein
+      <code class="literal">Binary</code>, das Daten hat. Ein
+      <code class="literal">Binary</code> ohne <code class="literal">data</code> oder mit Daten,
+      die kein base64 sind, wird in jedem Fall als Ressource
+      beantwortet.</p>
+<p class="para">Wo immer ein <code class="literal">Binary</code> in einem Bundle steht (in
+      einer Suche, in einer Historie, in einem Eintrag, der es liest), ist es
+      die Ressource mit ihrem <code class="literal">data</code>.</p>
+<p class="para"><span id="user-bundles-binary-indexterm-5" class="indexterm"></span>In
+      einem Punkt unterscheiden sich die Datenbanken. Mit PostgreSQL bewahrt
+      der Server die Bytes in einer eigenen Tabelle auf, wie es der C#-Server
+      tut, und kodiert sie neu, wenn die Ressource gelesen wird: Dort wird ein
+      <code class="literal">data</code>, das kein base64 ist, schon beim Senden
+      abgelehnt (400), und beim Lesen kommt base64 zurück, ohne den Leerraum,
+      mit dem es vielleicht gesendet wurde. Mit SQLite und SQL Server bleibt
+      <code class="literal">data</code> in der Ressource, wie es gesendet wurde, und
+      wird beim Speichern nicht geprüft. Die Beispiele dieses Kapitels liefen
+      mit SQLite; dort wurde ein <code class="literal">Binary</code>, dessen
+      <code class="literal">data</code> aus <code class="literal">***</code> bestand, gespeichert
+      und mit 201 beantwortet. Der Teil über PostgreSQL gehört nicht zu den
+      Beispielen: Er wurde mit einem PostgreSQL 18 ausprobiert; dort wurde
+      dieselbe Anfrage mit 400 beantwortet, und ein <code class="literal">data</code>,
+      das mit einem Leerzeichen darin gesendet wurde, kam beim Lesen ohne das
+      Leerzeichen zurück. Was über SQL Server gesagt ist, ist aus dem Quelltext
+      gelesen.</p>
+</section>
+<section id="user-bundles-autocomplete" class="section">
+<h2 class="title"><span class="label">4.10. </span>Autovervollständigung</h2>
+<p class="para"><span id="user-bundles-autocomplete-indexterm-1" class="indexterm"></span><span id="user-bundles-autocomplete-indexterm-2" class="indexterm"></span>Jeder
+      Ressourcentyp hat
+      <code class="literal">GET <span class="nb">/f</span>ire/<var class="replaceable">Typ</var><span class="nb">/$</span>autocomplete</code>.
+      Die Antwort sind die Werte eines einzelnen Suchparameters, jeder einmal,
+      als einfaches JSON-Array aus Zeichenketten: das, was ein Formular
+      braucht, um die Namen anzubieten, die mit dem Getippten beginnen. Die
+      Werte kommen sortiert; nur die Werte einer einzelnen Ressource, nach der
+      mit ihrer <code class="literal">_id</code> gefragt wird, kommen so, wie die
+      Datenbank sie liefert. Die Beispiele stammen aus
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>bundles/<wbr>extended.sh</code>, mit
+      vier Patienten: John und Mary Smith, Jane Smythe und Karl
+      Schmidt.</p>
+<pre class="programlisting">
+<code class="language-sh">curl -i <span class="s">"$BASE/Patient/\$autocomplete?family=sm"</span></code></pre>
+<pre class="screen">
+HTTP/1.1 200 OK
+Date: &#60;time&#62;
+Content-Type: application/json; charset=utf-8
+Content-Length: 18
+
+["Smith","Smythe"]</pre>
+<p class="para"><span id="user-bundles-autocomplete-indexterm-3" class="indexterm"></span>Der
+      Query-String hat diese Teile:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal"><var class="replaceable">Parameter</var>=<var class="replaceable">Anfang</var></code></dt>
+<dd class="listitem"><p class="para">Die Bedingung: ein Suchparameter des Typs und der Anfang
+            seines Werts, ohne Unterscheidung von Groß- und Kleinschreibung
+            (bei SQLite nur für die Buchstaben von ASCII:
+            <a class="xref" href="user-search.html#user-search-string">Abschnitt 3.3.1</a>). Sie muss vorhanden sein
+            (sonst 400,
+            <samp class="computeroutput">A search parameter is required</samp>,
+            ein Suchparameter ist erforderlich), und es gibt nur diese eine:
+            Es zählt der erste Parameter des Query-Strings, der keiner der
+            drei unten genannten ist. Eine zweite Bedingung wird übergangen;
+            <code class="literal">family=sm&#38;given=j</code> ergibt dieselbe Antwort
+            wie <code class="literal">family=sm</code>, und
+            <code class="literal">given=j&#38;family=sm</code> ergibt die Vornamen, die
+            mit einem J beginnen.</p>
+<p class="para">Bei einem Token-Parameter lässt sich auch nach dem fragen, was
+            er benennt: <code class="literal">identifier=urn:mrn|</code> steht für alle
+            Werte dieses Systems, <code class="literal">identifier=|M<span class="nb">-K</span>arl</code> für
+            diesen Wert in jedem System,
+            <code class="literal">identifier=urn:<wbr>mrn|M<span class="nb">-K</span>arl</code> für beides zusammen,
+            jeweils genau; ein senkrechter Strich allein,
+            <code class="literal">identifier=|</code>, steht für alle Werte, die es
+            gibt. Bei <code class="literal">_id</code> ist der Wert die ganze ID, und
+            <code class="literal">_autocomplete</code> muss einen anderen Parameter
+            nennen: Auf <code class="literal">_id=john</code> allein ist die Antwort ein
+            leeres Array.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">_autocomplete=<var class="replaceable">Parameter</var></code></dt>
+<dd class="listitem"><p class="para">Der Suchparameter, dessen Werte die Antwort nennt, und zwar
+            die der Ressourcen, die die Bedingung findet. Ohne diese Angabe
+            sind es die Werte des Parameters aus der Bedingung selbst. Auf
+            <code class="literal">_autocomplete=_id</code> antwortet der Server mit den
+            IDs der Ressourcen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">_count</code>, <code class="literal">_offset</code></dt>
+<dd class="listitem"><p class="para">Wie viele Werte die Antwort höchstens enthält und wie viele
+            übersprungen werden. Ohne <code class="literal">_count</code> enthält sie
+            alle. Beide bewirken nichts, wenn die Bedingung eine
+            <code class="literal">_id</code> ist: Dann enthält die Antwort alle Werte
+            dieser Ressource. Jeder der beiden lässt sich ohne den anderen
+            senden, und ein <code class="literal">_offset</code> unter 0 gilt als
+            0.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Was das Beispiel fragt, jeder Query-String mit seiner
+      Antwort:</p>
+<pre class="screen">
+family=SM&#38;_count=1
+["Smith"]
+family=sm&#38;_count=1&#38;_offset=1
+["Smythe"]
+name=sm
+["Smith","Smythe"]
+name=sm&#38;_autocomplete=given
+["Jane","John","Mary"]
+family=sm&#38;_autocomplete=_id
+["jane","john","mary"]
+_id=john&#38;_autocomplete=name
+["John","Smith"]
+identifier=m-j
+["M-Jane","M-John"]
+identifier=urn:mrn|
+["M-Jane","M-John","M-Karl","M-Mary"]
+identifier=|
+["M-Jane","M-John","M-Karl","M-Mary"]
+identifier=|&#38;_offset=3
+["M-Mary"]
+identifier=urn:mrn|M-Karl&#38;_autocomplete=family
+["Schmidt"]
+birthdate=19&#38;_autocomplete=birthdate
+["1968-01-09","1975-11-30","1980-02-03","1991-06-15"]
+birthdate=198&#38;_autocomplete=family
+["Smith"]
+gender=f
+[]
+nonsense=x
+[]</pre>
+<p class="para">Die Werte sind die aus der Suchtabelle des Parameters, nicht die
+      Member der Ressource: Bei <code class="literal">name</code> sind der Familienname
+      und die Vornamen eines Patienten jeweils eigene Werte, und ein
+      Datumsparameter ergibt Tage, geschrieben als
+      <code class="literal">YYYY<span class="nb">-M</span>M<span class="nb">-D</span>D</code>.</p>
+<p class="para">Die letzten beiden Antworten zeigen die Grenze. Ein Parameter kann
+      die Bedingung sein oder der, dessen Werte die Antwort nennt, wenn er
+      eine eigene Suchtabelle mit Zeichenketten, Tokens oder Datumsangaben
+      hat; <code class="literal">_id</code> kann beides sein. Ein Token-Parameter, der
+      eine Spalte in der eigenen Tabelle der Ressource ist
+      (<code class="literal">gender</code> bei einem Patienten), ein Referenzparameter
+      und ein Parameter, den der Typ nicht hat, werden mit 200 und einem
+      leeren Array beantwortet: Eine Autovervollständigung lehnt nicht ab, was
+      eine Suche ablehnt. Die Antwort ist JSON, gleich, was in der Kopfzeile
+      <code class="literal">Accept</code> der Anfrage steht.</p>
+</section>
+<section id="user-bundles-import" class="section">
+<h2 class="title"><span class="label">4.11. </span>Importieren</h2>
+<p class="para"><span id="user-bundles-import-indexterm-1" class="indexterm"></span><span id="user-bundles-import-indexterm-2" class="indexterm"></span><span id="user-bundles-import-indexterm-3" class="indexterm"></span><code class="literal">PUT <span class="nb">/f</span>ire/<var class="replaceable">Typ</var>/<wbr>_history/<var class="replaceable">ID</var></code>
+      speichert eine Ressource unter der ID aus der Adresse, ohne ihren Inhalt
+      zu validieren: Das dient dazu, hereinzuholen, was ein anderes System
+      aufbewahrt hat, zum Beispiel eine Version, die nach einem älteren Modell
+      geschrieben wurde. Ist die ID da, wird die Ressource zu deren nächster
+      Version, und die Angabe einer Version wird nicht verlangt; ist die ID
+      nicht da, wird die Ressource unter ihr angelegt. Die Antwort hat den
+      Status 200 und kommt ohne Rumpf, ohne <code class="literal">Location</code> und
+      ohne <code class="literal">ETag</code>. Wie eine Datenbank geladen wird, ist das
+      Thema von <a class="xref" href="user-loading.html">Kapitel 7</a>. Das Beispiel sendet einen Patienten,
+      der eine Version und eine Zeit von anderswo mitbringt und einen Code,
+      den kein Patient haben darf:</p>
+<pre class="programlisting">
+<code class="language-json">{<span class="s">"resourceType"</span>:<span class="s">"Patient"</span>,<span class="s">"id"</span>:<span class="s">"moved"</span>,
+ <span class="s">"meta"</span>:{<span class="s">"versionId"</span>:<span class="s">"7"</span>,<span class="s">"lastUpdated"</span>:<span class="s">"2001-02-03T04:05:06Z"</span>},
+ <span class="s">"gender"</span>:<span class="s">"unknowable"</span>,<span class="s">"name"</span>:[{<span class="s">"family"</span>:<span class="s">"Moved"</span>}]}</code></pre>
+<pre class="programlisting">
+<code class="language-sh">curl -i -X PUT -H <span class="s">'Content-Type: application/fhir+json'</span> \
+  --data @moved.json <span class="s">"$BASE/Patient/_history/moved"</span>
+curl -i <span class="s">"$BASE/Patient/moved"</span></code></pre>
+<pre class="screen">
+HTTP/1.1 200 OK
+Date: &#60;time&#62;
+Content-Length: 0
+
+HTTP/1.1 200 OK
+Date: &#60;time&#62;
+ETag: W/"1"
+Last-Modified: &#60;time&#62;
+Vary: Accept
+Content-Type: application/fhir+json
+Content-Length: 165
+
+{"resourceType":"Patient","id":"moved",
+"meta":{"versionId":"1","lastUpdated":"&#60;time&#62;"},
+"gender":"unknowable","name":[{"family":"Moved"}]}</pre>
+<p class="para">Das Beispiel zeigt, was unverändert übernommen wird und was
+      nicht:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Der Code <code class="literal">unknowable</code>, der bei einem
+          <code class="literal">POST</code> oder einem <code class="literal">PUT</code> eines
+          Patienten abgelehnt wird, wird hier gespeichert. Vom Inhalt der
+          Ressource wird nichts am Modell geprüft.</p>
+</li>
+<li class="listitem"><p class="para">Es muss die Ressource sein, die die Adresse nennt. Ihr
+          <code class="literal">resourceType</code> muss vorhanden und der Typ aus der
+          Adresse sein; hat sie eine <code class="literal">id</code>, muss diese die ID
+          aus der Adresse sein, und diese ID muss die Form haben, die sie auch
+          bei einer Aktualisierung haben muss. Eine Ressource ohne
+          <code class="literal">id</code> wird unter der ID aus der Adresse
+          übernommen.</p>
+</li>
+<li class="listitem"><p class="para">Die Version und die Zeit bestimmt der Server. Gesendete Werte
+          von <code class="literal">meta.versionId</code> und
+          <code class="literal">meta.lastUpdated</code> werden ersetzt: Eine Ressource,
+          die hereingeholt wird, behält nicht die Versionsnummer und die Zeit,
+          die sie dort hatte, wo sie herkommt. Versionen, die nacheinander für
+          dieselbe ID gesendet werden, werden zu den Versionen 1, 2, 3 mit den
+          Zeiten ihres Imports.</p>
+</li>
+</ul>
+</div>
+<p class="para">Was nicht die Ressource ist, die die Adresse nennt, wird mit dem
+      Status 400 abgelehnt, und nichts wird gespeichert. So ergeht es
+      demselben Patienten, gesendet an
+      <code class="uri"><span class="nb">/f</span>ire<span class="nb">/P</span>atient/<wbr>_history/<wbr>other</code> und an
+      <code class="uri"><span class="nb">/f</span>ire<span class="nb">/O</span>bservation/<wbr>_history/<wbr>moved</code>, und einem Rumpf ohne
+      <code class="literal">resourceType</code>:</p>
+<pre class="screen">
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"invalid",
+"diagnostics":"Resource ID in body (moved) does not match URL ID (other)"}]}
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"invalid",
+"diagnostics":"Resource type mismatch: expected Observation, got Patient"}]}
+{"resourceType":"OperationOutcome","issue":[{"severity":"error",
+"code":"invalid","diagnostics":"Missing required field: resourceType"}]}</pre>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="user-search.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 3. Suchen</span></a><a rel="next" class="next" href="part-user-running.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Teil II. Einen Server betreiben</span></a></nav>
+</footer>
+</body>
+</html>

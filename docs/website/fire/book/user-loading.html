@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 7. Loading Data – The fire Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The fire Book">
+<link rel="up" href="part-user-running.html" title="Part II. Running a Server">
+<link rel="prev" href="user-databases.html" title="Chapter 6. The Database: What It Holds and How It Is Looked After">
+<link rel="next" href="user-clients.html" title="Chapter 8. A Client for Scaly Programs">
+<link rel="index" href="index-user.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/user-loading.html" title="Deutsch">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The fire Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="part-user-running.html">Part II. Running a Server</a></li><li><span aria-current="page">Chapter 7. Loading Data</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-user.html" data-book="1" data-label="Search the index"><a href="index-user.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="user-databases.html" title="Chapter 6. The Database: What It Holds and How It Is Looked After"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-user-running.html" title="Part II. Running a Server"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The fire Book"><span class="way">Start</span></a><a rel="next" class="next" href="user-clients.html" title="Chapter 8. A Client for Scaly Programs"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/user-loading.html">Deutsch</a></nav>
+</header>
+<main id="text">
+<section id="user-loading" class="chapter">
+<h1 class="title"><span class="label">Chapter 7. </span>Loading Data</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="user-loading.html#user-loading-ways"><span class="label">7.1. </span>Which Way for What</a></li>
+<li class="section"><a href="user-loading.html#user-loading-requests"><span class="label">7.2. </span>A Request for Each Resource</a></li>
+<li class="section"><a href="user-loading.html#user-loading-bundles"><span class="label">7.3. </span>A Bundle for Many</a></li>
+<li class="section"><a href="user-loading.html#user-loading-import"><span class="label">7.4. </span>Taking In Without the Checks</a></li>
+<li class="section"><a href="user-loading.html#user-loading-seed"><span class="label">7.5. </span>Seed Data</a></li>
+<li class="section"><a href="user-loading.html#user-loading-generator"><span class="label">7.6. </span>The Load Generator of the Measurement</a></li>
+<li class="section"><a href="user-loading.html#user-loading-long"><span class="label">7.7. </span>How Long a Thousand Patients Take</a></li>
+</ol>
+</nav>
+<p class="para">A server that was just started is empty. This chapter is about
+    getting many resources into it: which of the server's requests to
+    use for what, the seed data a new database begins with, and which
+    way of loading a thousand Patients is the fast one. The requests
+    themselves are described where they belong -- create and update in
+    <a class="xref" href="user-rest.html">Chapter 2</a>, Bundles and the import request in
+    <a class="xref" href="user-bundles.html">Chapter 4</a> --; here they are put side by
+    side.</p>
+<p class="para">The repository has no loader of its own. What it has is the load
+    generator of its throughput measurement
+    (<a class="xref" href="user-loading.html#user-loading-generator">Section 7.6</a>); everything else in this
+    chapter is <b class="command">curl</b> and a few lines of shell.</p>
+<section id="user-loading-ways" class="section">
+<h2 class="title"><span class="label">7.1. </span>Which Way for What</h2>
+<p class="para"><span id="user-loading-ways-indexterm-1" class="indexterm"></span>There
+      are five ways into the database through the server, and they
+      differ in what is checked, in what happens when one resource is
+      refused, and in what a resource costs.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 27%"><col style="width: 13%"><col style="width: 27%"><col style="width: 33%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">way</th>
+<th class="entry" scope="col">checked</th>
+<th class="entry" scope="col">one is refused</th>
+<th class="entry" scope="col">use it for</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">a request for each resource: <code class="literal">POST
+              <span class="nb">/f</span>ire<span class="nb">/{</span>type}</code>, or <code class="literal">PUT
+              <span class="nb">/f</span>ire<span class="nb">/{</span>type}<span class="nb">/{</span>id}</code> to keep an id</td>
+<td class="entry">yes</td>
+<td class="entry">the others are stored</td>
+<td class="entry">a few hundred resources, a script that must see
+              each answer</td>
+</tr>
+<tr class="row"><td class="entry">a transaction Bundle to <code class="literal">POST
+              <span class="nb">/f</span>ire</code></td>
+<td class="entry">yes</td>
+<td class="entry">none is stored</td>
+<td class="entry">resources that belong together; the fastest way of
+              all</td>
+</tr>
+<tr class="row"><td class="entry">a batch Bundle to <code class="literal">POST
+              <span class="nb">/f</span>ire</code></td>
+<td class="entry">yes</td>
+<td class="entry">the others are stored, the answer says which</td>
+<td class="entry">many resources in one request that do not depend on
+              each other</td>
+</tr>
+<tr class="row"><td class="entry">the import request, <code class="literal">PUT
+              <span class="nb">/f</span>ire<span class="nb">/{</span>type}<span class="nb">/_</span>history<span class="nb">/{</span>id}</code></td>
+<td class="entry">only its type and its id</td>
+<td class="entry">the others are stored</td>
+<td class="entry">data of another system that must come in as it
+              is</td>
+</tr>
+<tr class="row"><td class="entry">seed data</td>
+<td class="entry">yes</td>
+<td class="entry">the others are stored, the server's output says how
+              many of which file failed</td>
+<td class="entry">what every new database of an installation begins
+              with</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Past the server, with SQL of one's own, is no way: a resource
+      is its row and the rows of its search tables together
+      (<a class="xref" href="user-databases.html">Chapter 6</a>), and only the server derives
+      the one from the other.</p>
+</section>
+<section id="user-loading-requests" class="section">
+<h2 class="title"><span class="label">7.2. </span>A Request for Each Resource</h2>
+<p class="para"><span id="user-loading-requests-indexterm-1" class="indexterm"></span><span id="user-loading-requests-indexterm-2" class="indexterm"></span>The
+      plain way is a loop. Each request is validated and is one
+      transaction of the database; a resource that is refused is
+      answered with 400 and the loop goes on. With
+      <code class="literal">PUT</code> the resources keep the ids they have, which
+      matters as soon as they refer to each other. Twenty Patients:</p>
+<pre class="programlisting">
+<code class="language-sh">n=<span class="n">1</span>
+<span class="k">while</span> [ <span class="e">$n</span> -le <span class="n">20</span> ]; <span class="k">do</span>
+  <span class="k">printf</span> <span class="s">'{"resourceType":"Patient","id":"one-%s","gender":"other",'</span> <span class="e">$n</span> &#62; patient.json
+  <span class="k">printf</span> <span class="s">'"name":[{"family":"Loaded","given":["Number %s"]}]}'</span> <span class="e">$n</span> &#62;&#62; patient.json
+  curl -s -o /dev/null -X PUT -H <span class="s">'Content-Type: application/fhir+json'</span> \
+    -d @patient.json <span class="s">"http://localhost:5080/fire/Patient/one-$n"</span>
+  n=$((n+<span class="n">1</span>))
+<span class="k">done</span>
+curl -s <span class="s">'http://localhost:5080/fire/Patient?_summary=count'</span> |
+  grep -o <span class="s">'"total":[0-9]*'</span></code></pre>
+<pre class="screen">
+"total":20</pre>
+<p class="para">Most of what such a loop costs is not the server's: every
+      turn starts a program and opens a connection. Eight loops side by
+      side, or one <b class="command">curl</b> that sends all requests over
+      one connection, take a fraction of the time
+      (<a class="xref" href="user-loading.html#user-loading-long">Section 7.7</a>).</p>
+</section>
+<section id="user-loading-bundles" class="section">
+<h2 class="title"><span class="label">7.3. </span>A Bundle for Many</h2>
+<p class="para"><span id="user-loading-bundles-indexterm-1" class="indexterm"></span><span id="user-loading-bundles-indexterm-2" class="indexterm"></span>A
+      transaction Bundle carries any number of resources in one request,
+      and the server stores them in one transaction of the database.
+      Each entry says what is to happen with its resource; for a load
+      that is a <code class="literal">PUT</code> under the resource's id:</p>
+<pre class="programlisting">
+<code class="language-json">{<span class="s">"resourceType"</span>:<span class="s">"Bundle"</span>,<span class="s">"type"</span>:<span class="s">"transaction"</span>,<span class="s">"entry"</span>:[
+ {<span class="s">"resource"</span>:{<span class="s">"resourceType"</span>:<span class="s">"Patient"</span>,<span class="s">"id"</span>:<span class="s">"all-1"</span>,<span class="s">"gender"</span>:<span class="s">"other"</span>,
+              <span class="s">"name"</span>:[{<span class="s">"family"</span>:<span class="s">"Loaded"</span>,<span class="s">"given"</span>:[<span class="s">"Number 1"</span>]}]},
+  <span class="s">"request"</span>:{<span class="s">"method"</span>:<span class="s">"PUT"</span>,<span class="s">"url"</span>:<span class="s">"Patient/all-1"</span>}},
+ {<span class="s">"resource"</span>:{<span class="s">"resourceType"</span>:<span class="s">"Patient"</span>,<span class="s">"id"</span>:<span class="s">"all-2"</span>,<span class="s">"gender"</span>:<span class="s">"other"</span>,
+              <span class="s">"name"</span>:[{<span class="s">"family"</span>:<span class="s">"Loaded"</span>,<span class="s">"given"</span>:[<span class="s">"Number 2"</span>]}]},
+  <span class="s">"request"</span>:{<span class="s">"method"</span>:<span class="s">"PUT"</span>,<span class="s">"url"</span>:<span class="s">"Patient/all-2"</span>}}
+]}</code></pre>
+<p class="para">Twenty such entries in a file
+      <code class="filename made">bundle.json</code>, sent to a server
+      that has the twenty Patients of the loop before:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s -o answer.json -w <span class="s">'%{http_code}\n'</span> -X POST \
+  -H <span class="s">'Content-Type: application/fhir+json'</span> \
+  -d @bundle.json http://localhost:<span class="n">5080</span>/fire
+grep -o <span class="s">'"status":"[0-9]*"'</span> answer.json | sort | uniq -c | sed <span class="s">'s/^ *//'</span>
+curl -s <span class="s">'http://localhost:5080/fire/Patient?_summary=count'</span> |
+  grep -o <span class="s">'"total":[0-9]*'</span></code></pre>
+<pre class="screen">
+200
+20 "status":"201"
+"total":40</pre>
+<p class="para">The answer is a Bundle with an entry for each of the request's,
+      in its order, with the status and the stored resource; a load
+      should look at the statuses, as the <b class="command">grep</b> does.
+      What to know for a load:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">All or nothing. One entry the validation refuses, and the
+          whole request is answered with 400 and
+          <samp class="computeroutput">Transaction processing failed:</samp>
+          followed by that entry's outcome; nothing of the Bundle is
+          stored. The same Bundle as a <code class="literal">batch</code> stores
+          the others and answers 200, with a 400 in the entry that
+          failed.</p>
+</li>
+<li class="listitem"><p class="para"><span id="user-loading-bundles-indexterm-3" class="indexterm"></span>A
+          request's body may be 16 MiB. A larger one is answered with
+          413 and nothing else. The server holds the request and its
+          answer in memory whole: in one run for this book, a
+          transaction of 47000 small Patients, 15.5 MB, was answered
+          with 21 MB, and the server's process grew from 19 MB to
+          250 MB over it. Bundles of a few hundred resources -- the load
+          generator below sends two hundred in each -- are the better
+          size.</p>
+</li>
+<li class="listitem"><p class="para"><span id="user-loading-bundles-indexterm-4" class="indexterm"></span><span id="user-loading-bundles-indexterm-5" class="indexterm"></span><b class="command">curl</b>
+          (8.7 here) announces a body of more than a megabyte with the
+          header <code class="literal">Expect: 100<span class="nb">-c</span>ontinue</code> and waits for
+          the server's word before it sends the body, a second at most.
+          The server gives it, <code class="literal">HTTP<span class="nb">/1</span>.1 100 Continue</code>,
+          as soon as it has read the head of the request, so nothing
+          needs to be said to <b class="command">curl</b> for a large
+          Bundle. A body over the limit is refused at that point: the
+          answer is the 413, and none of the body has been sent. A
+          client that sends without asking gets the same 413; the
+          server lets it send for about five seconds more, so that the
+          answer is not lost while the client still writes. One that
+          writes longer before it reads finds the connection broken
+          instead.</p>
+</li>
+<li class="listitem"><p class="para"><span id="user-loading-bundles-indexterm-6" class="indexterm"></span>A
+          Bundle of the type <code class="literal">searchset</code> is taken too:
+          every resource in it is put under the id it has, each by
+          itself as in a batch, and nothing needs to be said in the
+          entry. What a search of one server answered can be sent to
+          another as it is -- one page of it; the answer is a
+          <code class="literal">batch-<wbr>response</code>.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="user-loading-import" class="section">
+<h2 class="title"><span class="label">7.4. </span>Taking In Without the Checks</h2>
+<p class="para"><span id="user-loading-import-indexterm-1" class="indexterm"></span>The
+      import request stores a resource under the id of its address
+      without holding its content against the model. A Patient with
+      a gender that is none, sent both ways:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s -o /dev/null -w <span class="s">'%{http_code}\n'</span> -X PUT \
+  -H <span class="s">'Content-Type: application/fhir+json'</span> \
+  http://localhost:<span class="n">5080</span>/fire/Patient/_history/moved-<span class="n">1</span> \
+  -d <span class="s">'{"resourceType":"Patient","id":"moved-1","gender":"neither"}'</span>
+curl -s -o /dev/null -w <span class="s">'%{http_code}\n'</span> -X PUT \
+  -H <span class="s">'Content-Type: application/fhir+json'</span> \
+  http://localhost:<span class="n">5080</span>/fire/Patient/moved-<span class="n">2</span> \
+  -d <span class="s">'{"resourceType":"Patient","id":"moved-2","gender":"neither"}'</span>
+curl -s http://localhost:<span class="n">5080</span>/fire/Patient/moved-<span class="n">1</span></code></pre>
+<pre class="screen">
+200
+400
+{"resourceType":"Patient","id":"moved-1","gender":"neither","meta":{"versionId":"1","lastUpdated":"&#60;time&#62;"}}</pre>
+<p class="para">The answer of an import that was stored is a status and no
+      body. It is meant for moving data in from another system. What it
+      looks at and what it does not:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">The body must be the resource the address names: a JSON
+          object, of the type of the address, and where it has an id,
+          with that id. A body that says
+          <code class="literal">"resourceType":"Observation"</code>, sent to
+          <code class="uri"><span class="nb">/f</span>ire<span class="nb">/P</span>atient/<wbr>_history<span class="nb">/x</span></code>, is answered with 400, and
+          nothing is stored.</p>
+</li>
+<li class="listitem"><p class="para">A body without an id is stored under the id of the
+          address. The server numbers and stamps the version itself: a
+          <code class="literal">meta</code> the resource brings, with the version
+          and the time it had where it came from, is not kept. An id
+          that is there gets its next version, as by an update.</p>
+</li>
+<li class="listitem"><p class="para">The search rows are written as for any resource, from
+          whatever the content has.</p>
+</li>
+</ul>
+</div>
+<p class="para">So an import is no way around the model for good: what came
+      in wrong is answered wrong. Use it where the source is trusted and
+      the validation stands in the way, not to save time -- it saves
+      little or nothing (<a class="xref" href="user-loading.html#user-loading-long">Section 7.7</a>).</p>
+</section>
+<section id="user-loading-seed" class="section">
+<h2 class="title"><span class="label">7.5. </span>Seed Data</h2>
+<p class="para"><span id="user-loading-seed-indexterm-1" class="indexterm"></span><span id="user-loading-seed-indexterm-2" class="indexterm"></span>Seed
+      data are resources the server puts into a database when it makes
+      the schema, so that every new database begins with them. They lie
+      as files in a directory
+      -- the one <code class="envar">SeedDataPath</code> names, else a directory
+      <code class="filename made">seed</code> where the server is
+      started. No such directory, no seed data; where
+      <code class="envar">SeedDataPath</code> names it, the server says that it is
+      not there.</p>
+<p class="para">A seed file is a Bundle in JSON whose name ends in
+      <code class="filename made">.json</code>; of what type the Bundle
+      says it is does not matter, except that a
+      <code class="literal">transaction</code> and a <code class="literal">batch</code> are
+      passed over. Each entry has a resource with an id, and nothing
+      else is needed:</p>
+<pre class="programlisting">
+<code class="language-json">{<span class="s">"resourceType"</span>:<span class="s">"Bundle"</span>,<span class="s">"type"</span>:<span class="s">"collection"</span>,<span class="s">"entry"</span>:[
+ {<span class="s">"resource"</span>:{<span class="s">"resourceType"</span>:<span class="s">"Practitioner"</span>,<span class="s">"id"</span>:<span class="s">"drx"</span>,
+              <span class="s">"name"</span>:[{<span class="s">"family"</span>:<span class="s">"Careful"</span>,<span class="s">"given"</span>:[<span class="s">"Adam"</span>]}]}},
+ {<span class="s">"resource"</span>:{<span class="s">"resourceType"</span>:<span class="s">"Practitioner"</span>,<span class="s">"name"</span>:[{<span class="s">"family"</span>:<span class="s">"Nameless"</span>}]}},
+ {<span class="s">"resource"</span>:{<span class="s">"resourceType"</span>:<span class="s">"Practitioner"</span>,<span class="s">"id"</span>:<span class="s">"bad"</span>,<span class="s">"gender"</span>:<span class="s">"neither"</span>}}
+]}</code></pre>
+<p class="para">The files are read in the order of their names, upper and
+      lower case taken alike, and each resource is put under its id as
+      a <code class="literal">PUT</code> would put it, validated. With that file
+      as <code class="filename made">seed<span class="nb">/2</span>0-<wbr>practitioners.json</code>, a
+      file <code class="filename made">seed<span class="nb">/1</span>0-<wbr>organizations.json</code>
+      with one Organization, and a third that is a transaction, the
+      first start says this, and the database has the two resources
+      below it:</p>
+<pre class="screen">
+Creating database schema...
+Database initialized at version 5.0.0.
+Seed data: 2 of the resources of seed/20-practitioners.json failed.
+Seed data: 2 created, 0 updated, 2 failed.
+Now listening on: http://localhost:&#60;port&#62;
+Organization|clinic|1
+Practitioner|drx|1</pre>
+<p class="para">(The last two lines are type, id and version of what the
+      tables hold.) The Practitioner without an id and the one the
+      validation refuses are the two that failed. The server starts all
+      the same, so look at what it printed. It has a line for each file
+      of which something did not go in -- how many resources failed,
+      not which --, a line for a file that cannot be read as a JSON
+      object and for one that is no Bundle, and at the end the count of
+      all files together -- of resources: a file that was not taken at
+      all is not in that count. Two things it passes over
+      <em class="emphasis">without</em> a line: a file that says it is a
+      transaction or a batch, like the third here, and a file whose name
+      does not end in <code class="filename made">.json</code> in small
+      letters -- <code class="filename made">.JSON</code> is
+      another ending.</p>
+<p class="para">The seed data are loaded once, by the start that makes the
+      schema. A later start on the same database loads nothing:</p>
+<pre class="screen">
+Now listening on: http://localhost:&#60;port&#62;
+Organization|clinic|2
+Practitioner|drx|2</pre>
+<p class="para"><span id="user-loading-seed-indexterm-3" class="indexterm"></span>The
+      versions are 2 there because the seed data were loaded once more
+      in between, on request:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s http://localhost:<span class="n">5080</span>/admin/seed</code></pre>
+<pre class="screen">
+{"resourceType":"OperationOutcome","issue":[{"severity":"information","code":"informational","diagnostics":"Seed data loaded"}]}</pre>
+<p class="para">That request reads the directory again and puts every
+      resource again: what is there gets a new version with the seed
+      file's content, whatever was changed in it since; what was added
+      to the files comes in new. Its answer is the same whatever
+      became of the files: what failed is in the server's output, in
+      the lines a first start has, and nowhere in the answer. Only where
+      there is no directory does it say something else, with status 200
+      too: <code class="literal">No seed data loaded: there is no seed
+      directory</code>.</p>
+<p class="para"><span id="user-loading-seed-indexterm-4" class="indexterm"></span><span id="user-loading-seed-indexterm-5" class="indexterm"></span>A
+      second request goes further: it removes <em class="emphasis">everything</em>
+      of one type -- every resource, its history, its search rows, seeded
+      or not -- and then loads the seed resources of that type. It is
+      there only when the server was started with a
+      <code class="envar">ReseedSecret</code>, and for whoever says the secret in the
+      address; without one, or with a wrong one, the answer is 404
+      without a body. On a server started with the secret
+      <code class="literal">abc</code>, after a Practitioner
+      <code class="literal">mine</code> was added by hand:</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s http://localhost:<span class="n">5080</span>/admin/abc/reseed/Practitioner</code></pre>
+<pre class="screen">
+{"resourceType":"OperationOutcome","issue":[{"severity":"warning","code":"informational","diagnostics":"Practitioner reseeded: 1 created, 0 updated, 2 failed"}]}
+Organization|clinic|2
+Practitioner|drx|1</pre>
+<p class="para"><code class="literal">mine</code> is gone, the seeded Practitioner is
+      at its first version again and has no history, and the
+      Organization was not touched. This is the one request whose answer
+      counts what failed. A type the seed
+      files have nothing of is emptied all the same, and the answer says
+      0 created. The secret is part of an address, so it is in every log
+      that records addresses; it keeps the request from being sent by
+      accident, not from anybody who reads such a log. Like the other
+      requests under <code class="uri"><span class="nb">/a</span>dmin</code>, both are for whoever looks after
+      the database (<a class="xref" href="user-databases.html">Chapter 6</a>).</p>
+<p class="para">The starts and the requests of this section are
+      the example
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>loading/<wbr>seeding.sh</code>; the
+      loop, the transaction and the import of the sections before are
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>loading/<wbr>loading.sh</code>.</p>
+</section>
+<section id="user-loading-generator" class="section">
+<h2 class="title"><span class="label">7.6. </span>The Load Generator of the Measurement</h2>
+<p class="para"><span id="user-loading-generator-indexterm-1" class="indexterm"></span><code class="filename">tools/<wbr>throughput/<wbr>load.py</code>
+      is what <code class="filename">tools/<wbr>throughput.sh</code> fills a database
+      with before it measures (<a class="xref" href="user-measuring.html">Chapter 9</a>). It is
+      no loader for data of one's own -- it makes its data up -- but it
+      is a short script that shows a load done well, and it fills a
+      server to try something on. It needs Python and nothing else, and takes
+      the server's address without <code class="uri"><span class="nb">/f</span>ire</code> and a number:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 tools/throughput/load.py http://localhost:<span class="n">5080</span> <span class="n">1000</span></code></pre>
+<pre class="screen">
+1000 patients and observations loaded</pre>
+<p class="para">It puts that many Patients (<code class="literal">tp0000</code>, ...)
+      and an Observation for each (<code class="literal">to0000</code>, ...) that
+      refers to its Patient, in transaction Bundles of a hundred pairs,
+      looks at every status of every answer and stops after the first
+      Bundle in which one is not a success.</p>
+</section>
+<section id="user-loading-long" class="section">
+<h2 class="title"><span class="label">7.7. </span>How Long a Thousand Patients Take</h2>
+<p class="para"><span id="user-loading-long-indexterm-1" class="indexterm"></span>The
+      same thousand Patients -- small ones, a name and a gender or a
+      little more, a hundred to 260 bytes of JSON -- were loaded each way
+      into an empty SQLite file and into an empty PostgreSQL 18 in a
+      container, a few times each. This was a trial for this book and
+      no measurement: the server was built without
+      <code class="option"><span class="nb">--r</span>elease</code>, the client and the database ran on
+      the same machine, a laptop with ten cores, and that machine was
+      busy with other work throughout. The seconds of one way differed
+      from one run to the next by a factor of two and more, so none is
+      printed here as what the server does. What was the same in every
+      run is the order between the ways, and that is what this section
+      says. For what the server does in a second under a proper load,
+      see <a class="xref" href="user-measuring.html">Chapter 9</a>.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">One transaction Bundle</dt>
+<dd class="listitem"><p class="para">The fastest way by far. On SQLite it took less than a
+            second in every run, where the loop of a thousand
+            <b class="command">curl</b> commands took between ten seconds
+            and a minute: tens of times faster. On PostgreSQL it took a
+            few seconds, and the loop about ten times as long.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">One batch Bundle, or a seed file by
+          <code class="uri"><span class="nb">/a</span>dmin<span class="nb">/s</span>eed</code></dt>
+<dd class="listitem"><p class="para">The same bytes as the transaction, and several times
+            slower on SQLite, about twice as slow on PostgreSQL: each
+            entry of a batch, and each resource of a seed file, is a
+            transaction of the database by itself.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">One <b class="command">curl</b> with a thousand requests on
+          one connection</dt>
+<dd class="listitem"><p class="para">About as long as the batch on SQLite, somewhat longer
+            on PostgreSQL: a request for each resource costs the server
+            little more than an entry of a batch does.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A <b class="command">curl</b> for each, eight at a time
+          (<b class="command">xarg<span class="nb">s -P 8</span></b>)</dt>
+<dd class="listitem"><p class="para">No faster than one program on one connection, and
+            much faster than the loop: between a fifth and a half of
+            its time, on both databases.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A <b class="command">curl</b> for each, one after the
+          other</dt>
+<dd class="listitem"><p class="para">The slowest way, several times slower than the same
+            requests from one program. Most of what it costs is not the
+            server's: every turn starts a program and opens a
+            connection.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">What follows from the order:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Every request that writes is a transaction the database
+          must make durable. In the trial a thousand of them cost
+          seconds, and one transaction for all a fraction of that. That
+          is the difference
+          between the batch and the transaction, which send the same
+          bytes, and it is why a seed file, whose resources are put one
+          by one, is no faster than a batch.</p>
+</li>
+<li class="listitem"><p class="para">The import request is no shortcut. Sent as a thousand
+          requests on one connection it took as long as the
+          <code class="literal">PUT</code> on SQLite and a little less on
+          PostgreSQL -- nothing beside what a Bundle saves.</p>
+</li>
+<li class="listitem"><p class="para">SQLite, a file on the same disk, was ahead of a PostgreSQL
+          behind the network of a container wherever the client is not
+          what costs. That says where the database stood, not which one
+          to choose: SQLite carries out one write at a time
+          (<a class="xref" href="user-databases.html">Chapter 6</a>), and the eight loops side
+          by side gained on both.</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="user-loading-long-indexterm-2" class="indexterm"></span>The
+      server can drop its indexes for searching and make them again
+      (<a class="xref" href="user-databases.html">Chapter 6</a>), and a large load is what that
+      is for. This was tried the same way, with the same reservations:
+      <code class="filename">tools/<wbr>throughput/<wbr>load.py</code> with 3000 Patients
+      and their Observations, on a database made anew for each run,
+      with the indexes and without them, in pairs.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">On PostgreSQL the load without the indexes was the faster
+          one of every pair that ran undisturbed: by about a third in
+          most, by less than a tenth in one. Dropping the indexes and
+          making them again took less than a second each at that
+          size.</p>
+</li>
+<li class="listitem"><p class="para">On SQLite the load took as long with the indexes as
+          without, and each of the two requests took longer than the
+          load itself: there, leave the indexes alone for anything of
+          this size.</p>
+</li>
+</ul>
+</div>
+<p class="para">Making the indexes again takes longer the more rows there
+      are, and until they are made every search reads whole
+      tables. Whether dropping them pays for a load of your own is
+      seen only by trying it with that load on that database.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="user-databases.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 6. The Database: What It Holds and How It Is Looked After</span></a><a rel="next" class="next" href="user-clients.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 8. A Client for Scaly Programs</span></a></nav>
+</footer>
+</body>
+</html>

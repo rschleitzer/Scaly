@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 6. Ein neueres fire, der Platz des C#-Servers und das Entfernen – Das fire-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das fire-Buch">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-databases.html" title="Kapitel 5. Eine Datenbank bereitstellen">
+<link rel="next" href="index-install.html" title="Stichwortverzeichnis">
+<link rel="index" href="index-install.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../install-updating.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das fire-Buch</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Kapitel 6. Ein neueres fire, der Platz des C#-Servers und das Entfernen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Stichwort suchen"><a href="index-install.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="install-databases.html" title="Kapitel 5. Eine Datenbank bereitstellen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das fire-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="index-install.html" title="Stichwortverzeichnis"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../install-updating.html">English</a></nav>
+</header>
+<main id="text">
+<section id="install-updating" class="chapter">
+<h1 class="title"><span class="label">Kapitel 6. </span>Ein neueres fire, der Platz des C#-Servers und das Entfernen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="install-updating.html#install-updating-newer"><span class="label">6.1. </span>Neuere Quellen</a></li>
+<li class="section"><a href="install-updating.html#install-updating-version"><span class="label">6.2. </span>Die Version einer Datenbank</a></li>
+<li class="section"><a href="install-updating.html#install-updating-steps"><span class="label">6.3. </span>Upgrade-Schritte</a></li>
+<li class="section"><a href="install-updating.html#install-updating-csharp"><span class="label">6.4. </span>An die Stelle des C#-Servers, und zurück</a></li>
+<li class="section"><a href="install-updating.html#install-updating-model"><span class="label">6.5. </span>Ein neueres Modell</a></li>
+<li class="section"><a href="install-updating.html#install-updating-removing"><span class="label">6.6. </span>fire entfernen</a></li>
+</ol>
+</nav>
+<p class="para">Eine Installation von fire besteht aus einem Quellbaum, einem
+    daraus gebauten Programm und einer Datenbank. Dieses Kapitel handelt
+    von dem, was sie nach dem ersten Start ändert: von neueren Quellen und
+    davon, was ein neuerer Server mit einer Datenbank tut, die ein älterer
+    geschrieben hat; vom Scaly-Server mit der Datenbank des C#-Servers und
+    vom Weg zurück; von einem neueren Modell; und davon, was zu löschen
+    ist, wenn fire entfernt werden soll.</p>
+<section id="install-updating-newer" class="section">
+<h2 class="title"><span class="label">6.1. </span>Neuere Quellen</h2>
+<p class="para"><span id="install-updating-newer-indexterm-1" class="indexterm"></span>fire
+      wird als Quelltext ausgeliefert; ein neueres fire ist also ein
+      neuerer Stand des Quellbaums – in einem Klon das, was <b class="command">gi<span class="nb">t
+      p</span>ull</b> bringt. Nichts Erzeugtes und nichts Gebautes liegt im
+      Repository; die eigenen Dateien des Quellbaums stehen einem neueren
+      Stand deshalb nie im Weg. Danach wird alles noch einmal so erzeugt und gebaut wie beim
+      ersten Mal (<a class="xref" href="install-building.html">Kapitel 2</a>), von der Wurzel des
+      Quellbaums aus:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/generate.sh
+mkdir -p server/build
+scaly build server/fire.scaly -o server/build/fire</code></pre>
+<p class="para">Vorher wird der laufende Server beendet:
+      <code class="filename">tools/<wbr>generate.sh</code> legt ein neues Web-Verzeichnis
+      und neue Quellen des Programms an die Stelle der alten, und der Build
+      überschreibt das alte Programm. <code class="filename">tools/<wbr>generate.sh</code>
+      erzeugt zuerst alles in einem eigenen Verzeichnis und ersetzt, was
+      vorher da war, erst dann, wenn alles vollständig ist; ein Lauf, der
+      scheitert, lässt den Quellbaum also, wie er war. Danach wird der neue
+      Server mit den Einstellungen des alten gestartet (<a class="xref" href="install-configuring.html">Kapitel 4</a>). In einem Lauf für dieses Buch, in
+      einem Quellbaum, in dem schon einmal erzeugt und gebaut worden war,
+      dauerten Erzeugen und Bauen etwa zehn Sekunden, und das neue Programm
+      arbeitete mit der SQLite-Datei des alten weiter.</p>
+<p class="para">Vor dem ersten Start des neuen Servers kommt eine Sicherung der
+      Datenbank (<a class="xref" href="install-databases.html">Kapitel 5</a>): Dieser Start ist der
+      einzige Zeitpunkt, zu dem ein Server von sich aus ein Schema
+      ändert.</p>
+</section>
+<section id="install-updating-version" class="section">
+<h2 class="title"><span class="label">6.2. </span>Die Version einer Datenbank</h2>
+<p class="para"><span id="install-updating-version-indexterm-1" class="indexterm"></span><span id="install-updating-version-indexterm-2" class="indexterm"></span>Das
+      Modell hat eine Version: das Attribut <code class="tag">version</code> des Elements <code class="tag">fhir</code> am
+      Anfang von <code class="filename">model/<wbr>fhir.xml</code>, drei Zahlen mit
+      Punkten dazwischen; im unveränderten Quellbaum lautet sie 5.0.0. Der
+      Generator übergibt sie dem Programm mit dem Modell, und sie ist die
+      Version des Servers. Der Server schreibt sie in eine Datenbank, wenn er dort das
+      Schema anlegt, und bei jedem späteren Start vergleicht er die beiden,
+      Zahl für Zahl:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Beide sind gleich</dt>
+<dd class="listitem"><p class="para">Der Server meldet, wo er lauscht, und sonst nichts.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Datenbank ist neuer</dt>
+<dd class="listitem"><p class="para"><span id="install-updating-version-indexterm-3" class="indexterm"></span>Der
+            Server startet nicht und endet mit Status 3. So endet das
+            Beispiel aus <a class="xref" href="install-databases.html">Kapitel 5</a>, in dem die
+            Zeile mit der Version von Hand auf 5.0.1 geändert wurde:</p>
+<pre class="screen">
+== a database that is newer than the server
+Database version 5.0.1 is newer than software version 5.0.0
+status 3</pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Datenbank ist älter</dt>
+<dd class="listitem"><p class="para">Der Server führt die Upgrade-Schritte seines Modells aus,
+            die von der Version der Datenbank zu seiner eigenen führen, und
+            lauscht danach. Hat das Modell keinen Schritt, der über die
+            Version der Datenbank hinausführt, so bleibt die Datenbank, wie
+            sie ist, auch die Version darin: Eine Datenbank, die von Hand
+            auf 4.9.9 zurückversetzt war, bediente der Server dieses Buchs
+            ohne eine Meldung.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="install-updating-steps" class="section">
+<h2 class="title"><span class="label">6.3. </span>Upgrade-Schritte</h2>
+<p class="para"><span id="install-updating-steps-indexterm-1" class="indexterm"></span><span id="install-updating-steps-indexterm-2" class="indexterm"></span>Ein
+      Upgrade-Schritt ist ein Element <code class="tag">upgrade</code> des Modells. Es
+      nennt die Version, zu der er führt, und was auf dem Weg dorthin
+      geschehen soll: ein Suchparameter, der hinzugekommen oder weggefallen
+      ist, ein Ressourcentyp, der hinzugekommen ist, und anderes (<a class="xref" href="dev-model.html">Kapitel 4, „Das Modell“ im Buch <cite>Entwicklerhandbuch</cite></a>). Der Generator schreibt das SQL jedes Schritts
+      für jede der drei Datenbanken; der Server führt die Schritte, die der
+      Datenbank fehlen, in der Reihenfolge des Modells aus
+      (<code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Upgrade<wbr>.scaly</code>). Ein
+      Schritt ist eine Transaktion: Zuerst kommt sein SQL. Dann
+      werden, in der Reihenfolge des Modells, die Suchtabellen, die er
+      hinzufügt, angelegt und aus den gespeicherten Ressourcen gefüllt und
+      die Anfangsdaten eines Ressourcentyps geladen, den er hinzufügt.
+      Zuletzt kommt die neue Version in die Zeile mit der Version. Vor und
+      nach jedem Schritt gibt der Server eine Zeile aus.</p>
+<p class="para">Das Modell des Quellbaums hat keinen Upgrade-Schritt. Der Test
+      dafür, <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code>, erzeugt ein Modell,
+      das zwei hat (<code class="filename">tools/<wbr>upgrade/<wbr>model.py</code>), versetzt
+      eine Datenbank in den Zustand zurück, den die Schritte erwarten, und
+      lässt beide Server je eine Kopie anheben (<a class="xref" href="dev-testing.html">Kapitel 3, „Die Tests“ im Buch <cite>Entwicklerhandbuch</cite></a>). Für dieses Buch wurde die Hälfte des Tests,
+      die den Scaly-Server betrifft, von Hand ausgeführt, mit einer
+      SQLite-Datei und mit einer PostgreSQL-Datenbank: Der Server des
+      unveränderten Modells legte eine Datenbank an und speicherte die
+      Ressourcen aus
+      <code class="filename">tools/<wbr>turns/<wbr>linked/</code>; die Datenbank wurde mit
+      <code class="filename">tools/<wbr>upgrade/<wbr>before<wbr>.sqlite.sql</code> und mit
+      <code class="filename">tools/<wbr>upgrade/<wbr>before.sql</code> zurückversetzt; und ein
+      Server, der aus dem Modell mit den zwei Schritten erzeugt und gebaut
+      war, wurde damit gestartet. Bei beiden meldete er:</p>
+<pre class="screen">
+Upgrading database to 5.0.1...
+Database upgraded to 5.0.1.
+Upgrading database to 5.0.2...
+Database upgraded to 5.0.2.
+Now listening on: http://localhost:5824</pre>
+<p class="para">Danach enthielt die Zeile mit der Version den Wert 5.0.2, eine
+      Suche nach <code class="literal">gender</code>, dessen Spalte der erste Schritt
+      hinzugefügt hatte, fand die gesuchte Ressource, und ein zweiter Start
+      desselben Servers meldete nur, wo er lauscht. Die Hälfte für den
+      C#-Server und der Vergleich der beiden Datenbanken, mit dem der Test
+      endet, gehörten nicht zu diesem Lauf.</p>
+<p class="para"><span id="install-updating-steps-indexterm-3" class="indexterm"></span>Ein
+      Schritt, der scheitert, wird als Ganzes zurückgerollt, und der Server
+      startet nicht. So war es mit einer Kopie derselben Datenbank, in der
+      es eine der Spalten, die der erste Schritt hinzufügt, schon
+      gab:</p>
+<pre class="screen">
+Upgrading database to 5.0.1...
+The database refused a script: duplicate column name: gender
+The upgrade to 5.0.1 failed.</pre>
+<p class="para">Der Server endete mit Status 3, die Version in der Datenbank war
+      noch 5.0.0, und die Spalte, die der Schritt vor seinem Scheitern
+      hinzugefügt hatte, war wieder weg. Die Schritte vor dem gescheiterten
+      bleiben ausgeführt: Jeder hat seine eigene Transaktion und seine
+      eigene Version.</p>
+<p class="para">Zwei Arten von Schritten kann der Scaly-Server nicht ausführen,
+      wie <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Upgrade<wbr>.scaly</code> sagt:
+      einen, der ein Bundle anwendet (<code class="tag">applybundle</code>), und einen,
+      der eine Datenmigration ausführt (<code class="tag">datamigration</code>); diese ist
+      eine Klasse, die in C# für den C#-Server geschrieben ist. Der Server
+      nennt das Bundle oder die Klasse, und der Schritt scheitert wie jeder
+      andere. Eine Datenbank, der ein solcher Schritt fehlt, wird vom
+      C#-Server angehoben.</p>
+<p class="para">Aus drei weiteren Gründen bricht ein Start mit Status 3 ab; eine
+      Zeile nennt den Grund, und die Version der Datenbank bleibt, wie sie
+      war. Ein Schritt kann eine Aktion enthalten, die der Server nicht
+      kennt: Dann scheitert der Schritt, und die Aktion wird genannt. Ein
+      Schritt kann einen Ressourcentyp hinzufügen, dessen Anfangsdaten sich
+      nicht alle laden lassen: Dann erscheint <code class="literal">The seed data of
+      Patient did not go in: 1 resources failed.</code> (die
+      Anfangsdaten von Patient wurden nicht geladen: 1 Ressource ist
+      gescheitert), und der Schritt wird samt den Ressourcen zurückgerollt,
+      bei denen es gelang. Und die Schritte eines Modells können selbst in
+      falscher Reihenfolge stehen, einer hinter einem höheren, oder einer
+      kann über die Version des Modells hinausgehen; der Server sieht vor
+      dem ersten Schritt nach und meldet <code class="literal">Nothing is
+      upgraded</code> (nichts wird angehoben). Diese letzte Prüfung
+      macht er bei jedem Start, welche Version die Datenbank auch
+      hat.</p>
+<p class="para"><span id="install-updating-steps-indexterm-4" class="indexterm"></span>Einen Weg
+      zurück bietet der Server nicht. Eine Datenbank, die angehoben wurde,
+      ist neuer als der ältere Server, und der ältere Server lehnt sie ab:
+      Der Server des unveränderten Modells wurde mit der oben angehobenen
+      Datenbank gestartet, meldete <code class="literal">Database version 5.0.2 is newer
+      than software version 5.0.0</code> (die Version 5.0.2 der
+      Datenbank ist neuer als die Version 5.0.0 des Programms) und beendete
+      sich. Zurück führt nur die Sicherung, die vorher angelegt
+      wurde.</p>
+</section>
+<section id="install-updating-csharp" class="section">
+<h2 class="title"><span class="label">6.4. </span>An die Stelle des C#-Servers, und zurück</h2>
+<p class="para"><span id="install-updating-csharp-indexterm-1" class="indexterm"></span><span id="install-updating-csharp-indexterm-2" class="indexterm"></span>Das
+      README nennt den Scaly-Server einen direkten Ersatz für den
+      C#-Server: Er beantwortet dieselben Anfragen mit denselben Bytes und
+      führt dieselben Tabellen mit demselben Inhalt, auf allen drei
+      Datenbanken, <span class="quote">„sodass jeder der beiden Server
+      mit einer Datenbank weiterarbeiten kann, die der andere geschrieben
+      hat“</span>. Für eine Installation heißt das: den einen Server
+      beenden und den anderen mit denselben Einstellungen und derselben
+      Datenbank starten. Die Datenbank wird in keiner der beiden Richtungen
+      umgewandelt, und jeder Server lehnt eine Datenbank ab, die neuer ist
+      als er selbst – der Scaly-Server sofort; der C#-Server versucht es
+      sechzigmal im Abstand von zwei Sekunden, meldet jedes Mal, was nicht
+      stimmt, und endet nach zwei Minuten mit einer Exception. Das wurde für
+      dieses Buch mit einer SQLite-Datei ausgeführt.</p>
+<p class="para">Die Aussage stützt der Vergleich <b class="command">tools/<wbr>measure.s<span class="nb">h
+      t</span>urns</b>, in dem sich die beiden Server an einer Datenbank
+      abwechseln (<a class="xref" href="dev-testing.html">Kapitel 3, „Die Tests“ im Buch <cite>Entwicklerhandbuch</cite></a>, <a class="xref" href="user-measuring.html">Kapitel 9, „Was der Server in einer Sekunde leistet“ im Buch <cite>Benutzerhandbuch</cite></a>). Er geht in beide Richtungen: Der
+      Scaly-Server legt das Schema an, der C#-Server arbeitet damit weiter,
+      und jeder liest und ändert, was der andere gespeichert hat. Der
+      Vergleich wurde für dieses Buch mit SQLite und mit PostgreSQL
+      ausgeführt und gelang. Eine Datenbank, deren Schema der C#-Server
+      angelegt hat, gehört nicht dazu, und mit dem SQL Server wurde er
+      nicht ausgeführt. Wer den einen Server an die Stelle des anderen
+      treten lässt, erfährt aus den Quellen Folgendes:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="install-updating-csharp-indexterm-3" class="indexterm"></span>Die
+          Einstellungen heißen gleich, aber der C#-Server liest sie auch aus
+          einer Datei, <code class="filename made">appsettings.json</code>,
+          die der Generator von upstream mit Vorgabewerten schreibt. Der
+          Scaly-Server liest nur die Umgebung: Was in einer Bereitstellung
+          des C#-Servers in dieser Datei steht, wird für den Scaly-Server in
+          der Umgebung angegeben.</p>
+</li>
+<li class="listitem"><p class="para">Von der Adresse in
+          <code class="envar">Kestrel__<wbr>Endpoints__<wbr>MyHttpEndpoint__Url</code> übernimmt
+          der Scaly-Server den Port, und er lauscht auf der
+          Loopback-Adresse, welcher Host auch genannt ist; nennt die
+          Adresse einen anderen, so meldet er das. Eine Adresse mit
+          <code class="literal">https</code> oder ohne Port lehnt er ab (<a class="xref" href="install-configuring.html">Kapitel 4</a>).</p>
+</li>
+<li class="listitem"><p class="para">Von einer Verbindungszeichenfolge versteht der Scaly-Server
+          die Schlüsselwörter, die in <a class="xref" href="install-databases.html">Kapitel 5</a>
+          aufgeführt sind; von den übrigen meldet er, dass er sie nicht
+          liest. Eine Zeichenfolge, die für die Datenbanktreiber des
+          C#-Servers geschrieben ist, kann mehr verlangen, als der
+          Scaly-Server hat – dass die Sitzung mit PostgreSQL verschlüsselt
+          wird oder dass das Zertifikat des SQL Servers überprüft wird. Mit
+          einer solchen Zeichenfolge startet der Scaly-Server nicht: Wer
+          die Sitzung ohne diese Verschlüsselung oder Überprüfung
+          hinnimmt, sagt das in der Zeichenfolge.</p>
+</li>
+<li class="listitem"><p class="para">Jeder Server hat sein eigenes Web-Verzeichnis, das sein
+          eigener Generator geschrieben hat. Für den Scaly-Server nennt
+          <code class="envar">ASPNETCORE_<wbr>WEBROOT</code> das Verzeichnis <code class="filename made">server/<wbr>wwwroot/</code> dieses Quellbaums, nicht
+          das des C#-Servers.</p>
+</li>
+<li class="listitem"><p class="para"><span id="install-updating-csharp-indexterm-4" class="indexterm"></span>Der
+          Scaly-Server nimmt den Rumpf einer Anfrage bis zu einer Größe von
+          16 MiB an; für den C#-Server legt der Generator von upstream die
+          Grenze auf 128 MiB fest.</p>
+</li>
+<li class="listitem"><p class="para"><span id="install-updating-csharp-indexterm-5" class="indexterm"></span><span id="install-updating-csharp-indexterm-6" class="indexterm"></span>Der
+          C#-Server liest die Kopfzeile
+          <code class="literal">X<span class="nb">-F</span>orwarded-<wbr>Proto</code>: Hinter einem Proxy, der TLS
+          terminiert und sie sendet, beginnen die Adressen in seinen
+          Antworten mit <code class="literal">https</code>. Der Scaly-Server liest sie
+          nicht, und seine Adressen beginnen mit <code class="literal">http</code>
+          (<a class="xref" href="install-configuring.html#install-configuring-front">Abschnitt 4.8</a>).</p>
+</li>
+<li class="listitem"><p class="para">Upgrade-Schritte, die ein Bundle anwenden oder eine
+          Datenmigration ausführen, beherrscht nur der C#-Server (<a class="xref" href="install-updating.html#install-updating-steps">Abschnitt 6.3</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">Wie der C#-Server erzeugt und gebaut wird, steht in <a class="xref" href="dev-upstream.html">Kapitel 5, „Upstream: die C#-Seite“ im Buch <cite>Entwicklerhandbuch</cite></a>.</p>
+</section>
+<section id="install-updating-model" class="section">
+<h2 class="title"><span class="label">6.5. </span>Ein neueres Modell</h2>
+<p class="para"><span id="install-updating-model-indexterm-1" class="indexterm"></span><span id="install-updating-model-indexterm-2" class="indexterm"></span>Das
+      Modell, aus dem der Server erzeugt wird, liegt im Quellbaum,
+      <code class="filename">model/<wbr>fhir.xml</code>, und mehr braucht ein Build
+      nicht. <code class="filename">tools/<wbr>pin-<wbr>model.sh</code> erzeugt es neu aus den
+      Definitionen von HL7, die das Skript dafür holt; was dazu nötig ist
+      und wann man es braucht, steht in <a class="xref" href="dev-model.html">Kapitel 4, „Das Modell“ im Buch <cite>Entwicklerhandbuch</cite></a>. Eine
+      Installation braucht es nicht.</p>
+<p class="para">Über ein geändertes Modell muss man bei einer Installation
+      wissen, was ein Start damit tut: Der Server legt das Schema nur in
+      einer Datenbank an, die keines hat, und eine Datenbank, die eines
+      hat, ändert er nur so, wie es Upgrade-Schritte sagen. Wurde ein
+      Modell geändert, ohne dass es für die Änderung einen Schritt gibt –
+      ein aktivierter Ressourcentyp, ein neuer Suchparameter –, so kommt
+      die Änderung nicht dadurch in eine vorhandene Datenbank, dass der
+      neue Server mit ihr gestartet wird.</p>
+</section>
+<section id="install-updating-removing" class="section">
+<h2 class="title"><span class="label">6.6. </span>fire entfernen</h2>
+<p class="para"><span id="install-updating-removing-indexterm-1" class="indexterm"></span>Der
+      Server installiert nichts: keinen Dienst und keine Datei außerhalb
+      der Stellen, die ihm genannt wurden. Entfernt wird er, indem man ihn
+      beendet und Folgendes löscht:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Der Quellbaum</dt>
+<dd class="listitem"><p class="para">Das Verzeichnis der Quellen mit dem, was darin erzeugt und
+            gebaut wurde: <code class="filename made">server/</code> und
+            <code class="filename made">packages/<wbr>fireclient/</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Datenbank</dt>
+<dd class="listitem"><p class="para">Die SQLite-Datei, die die Verbindungszeichenfolge genannt
+            hat, oder die eine Datenbank in PostgreSQL oder im SQL Server,
+            mit den Mitteln der Datenbank selbst (für dieses Buch
+            <code class="literal">drop database "Restored"</code> in
+            <b class="command">psql</b>). Außerhalb dieser Datenbank legt der
+            Server nichts an.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Was die Werkzeuge hinterlassen haben</dt>
+<dd class="listitem"><p class="para"><span id="install-updating-removing-indexterm-2" class="indexterm"></span>Nur
+            wenn die Messwerkzeuge gelaufen sind: Sie bewahren ihre
+            temporären Dateien, Protokolle und eine Python-Umgebung unter
+            <code class="filename made">~<span class="nb">/.</span>cache/<wbr>fire-<wbr>measure/</code> auf, wie
+            es in den Kommentaren an ihrem Anfang steht. Die Container, die
+            sie starten, entfernen sie selbst.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die Scaly-Toolchain und dazzle wurden für sich installiert und
+      bleiben oder verschwinden unabhängig von fire (<a class="xref" href="install-what.html">Kapitel 1</a>); was die Toolchain von dem Programm
+      kompiliert hat, bewahrt sie in ihrem eigenen Cache auf.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="install-databases.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 5. Eine Datenbank bereitstellen</span></a><a rel="next" class="next" href="index-install.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Stichwortverzeichnis</span></a></nav>
+</footer>
+</body>
+</html>

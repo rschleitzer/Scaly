@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 12. How a Change Is Made – The fire Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The fire Book">
+<link rel="up" href="part-dev-change.html" title="Part IV. Clients, Changes and the Books">
+<link rel="prev" href="dev-client.html" title="Chapter 11. The Client">
+<link rel="next" href="dev-books.html" title="Chapter 13. How These Books Are Made">
+<link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-change.html" title="Deutsch">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The fire Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><a href="part-dev-change.html">Part IV. Clients, Changes and the Books</a></li><li><span aria-current="page">Chapter 12. How a Change Is Made</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-client.html" title="Chapter 11. The Client"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-dev-change.html" title="Part IV. Clients, Changes and the Books"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The fire Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-books.html" title="Chapter 13. How These Books Are Made"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-change.html">Deutsch</a></nav>
+</header>
+<main id="text">
+<section id="dev-change" class="chapter">
+<h1 class="title"><span class="label">Chapter 12. </span>How a Change Is Made</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-change.html#dev-change-kinds"><span class="label">12.1. </span>A Change's Way, Kind by Kind</a><ol>
+<li class="section"><a href="dev-change.html#dev-change-kinds-runtime"><span class="label">12.1.1. </span>The Runtime</a></li>
+<li class="section"><a href="dev-change.html#dev-change-kinds-generator"><span class="label">12.1.2. </span>The Generator</a></li>
+<li class="section"><a href="dev-change.html#dev-change-kinds-shared"><span class="label">12.1.3. </span>A File of Upstream That Both Generators Read</a></li>
+<li class="section"><a href="dev-change.html#dev-change-kinds-upstream"><span class="label">12.1.4. </span>The C# Side Alone</a></li>
+<li class="section"><a href="dev-change.html#dev-change-kinds-model"><span class="label">12.1.5. </span>The Model</a></li>
+<li class="section"><a href="dev-change.html#dev-change-kinds-tool"><span class="label">12.1.6. </span>A Tool, the Documentation, These Books</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-change.html#dev-change-suites"><span class="label">12.2. </span>Which Comparisons a Change Owes</a></li>
+<li class="section"><a href="dev-change.html#dev-change-readme"><span class="label">12.3. </span>The README Is the Record of What fire Does and How It Is Measured</a></li>
+<li class="section"><a href="dev-change.html#dev-change-public"><span class="label">12.4. </span>The Tree Is Public</a></li>
+<li class="section"><a href="dev-change.html#dev-change-commit"><span class="label">12.5. </span>What a Commit Says</a></li>
+<li class="section"><a href="dev-change.html#dev-change-release"><span class="label">12.6. </span>Releasing: fire Is Handed Out as Its Sources</a></li>
+<li class="section"><a href="dev-change.html#dev-change-must"><span class="label">12.7. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-change.html#dev-change-compared"><span class="label">12.7.1. </span>A change is compared with the C# server before it is committed</a></li>
+<li class="section"><a href="dev-change.html#dev-change-turns"><span class="label">12.7.2. </span>New behaviour gets its lines in the turns</a></li>
+<li class="section"><a href="dev-change.html#dev-change-both-sides"><span class="label">12.7.3. </span>What the two servers say alike is changed on both sides at once</a></li>
+<li class="section"><a href="dev-change.html#dev-change-model-converter"><span class="label">12.7.4. </span>The model in the tree is what the converters write</a></li>
+<li class="section"><a href="dev-change.html#dev-change-readme-same-commit"><span class="label">12.7.5. </span>A sentence of the README that a change makes untrue is changed in the same commit</a></li>
+<li class="section"><a href="dev-change.html#dev-change-origin"><span class="label">12.7.6. </span>The tree says where the C# side comes from in two places, and nothing else in it says more</a></li>
+<li class="section"><a href="dev-change.html#dev-change-no-secret"><span class="label">12.7.7. </span>No password and no secret is in the tree, and the generators write none of their own</a></li>
+<li class="section"><a href="dev-change.html#dev-change-licence"><span class="label">12.7.8. </span>What is taken from upstream stays under upstream's licence, and the README says where</a></li>
+<li class="section"><a href="dev-change.html#dev-change-package-lines"><span class="label">12.7.9. </span>A version is raised in every place that says it</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para"><span id="dev-change-indexterm-1" class="indexterm"></span>The chapters before this one say how each piece works and what
+    must hold inside it. This one is about what holds for every change,
+    whichever piece it touches: where a thing is changed, what is
+    generated and built again, which comparison with the C# server the
+    change owes before it is committed, what the README records, what
+    the tree may hold at all, what a commit says, and what there is of a
+    release.</p>
+<p class="para">One sentence carries most of it. fire is two servers that must
+    answer alike and store alike, so a change is finished when the
+    comparison says they still do -- not when the changed server answers
+    what its author meant.</p>
+<section id="dev-change-kinds" class="section">
+<h2 class="title"><span class="label">12.1. </span>A Change's Way, Kind by Kind</h2>
+<p class="para"><span id="dev-change-kinds-indexterm-1" class="indexterm"></span>Where a thing is changed decides the rest: what is generated
+      again, what is built, and what must be compared. The comparisons
+      are named here by their scripts; what each does, what it needs
+      (Docker, dotnet, a checkout of the black-box suite pyrtest) and how its
+      output is read is the subject of
+      <a class="xref" href="dev-testing.html">Chapter 3</a>.</p>
+<section id="dev-change-kinds-runtime" class="section">
+<h3 class="title"><span class="label">12.1.1. </span>The Runtime</h3>
+<p class="para"><span id="dev-change-kinds-runtime-indexterm-1" class="indexterm"></span>The most frequent kind: a file of
+        <code class="filename">packages<span class="nb">/f</span>hir/</code>. Nothing is generated; the
+        build compiles the package again
+        (<a class="xref" href="dev-building.html">Chapter 2</a>). The Scaly server alone has
+        changed, and the C# server says whether for the better:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/measure.sh turns
+tools/measure.sh both</code></pre>
+<p class="para">The first lets the two servers take turns on one database and
+        asks that they answer alike and write the same rows; the second
+        runs the black-box suite against each. A change to what a
+        database is sent -- a statement, a type of a column, a
+        transaction -- is compared on each of the three databases, chosen
+        with <code class="envar">FIRE_DATABASE</code>
+        (<code class="literal">postgresql</code>, <code class="literal">sqlite</code>,
+        <code class="literal">sqlserver</code>): the operations are written once,
+        but the connection renders them for each
+        (<a class="xref" href="dev-storage.html">Chapter 9</a>). A change to how the server
+        starts or ends, or to a route the client uses, also owes
+        <code class="literal">tools/<wbr>measure.sh client</code>, which runs the
+        client's test against each server and asks each for an orderly
+        end on SIGTERM. A change to what a type without history does, or
+        to the upgrade steps, is not reached by the model in the tree at
+        all and owes the two scripts of the next section.</p>
+<p class="para">Behaviour that is new -- a parameter the server now
+        understands, a request it now refuses -- is not in the
+        comparison until it is asked for: it gets its lines in the lists
+        of <code class="filename">tools/<wbr>turns/</code>
+        (<a class="xref" href="dev-change.html#dev-change-turns">Section 12.7.2</a>). What the Scaly server must
+        hold whatever the other one does -- a refusal, a start that
+        fails, a process that goes on -- gets them in a script of
+        <code class="filename">tools/<wbr>checks/</code>, which
+        <b class="command">tools/<wbr>measure.s<span class="nb">h c</span>hecks</b> runs without a C#
+        server.</p>
+</section>
+<section id="dev-change-kinds-generator" class="section">
+<h3 class="title"><span class="label">12.1.2. </span>The Generator</h3>
+<p class="para"><span id="dev-change-kinds-generator-indexterm-1" class="indexterm"></span>A file of <code class="filename">codegen/</code>:
+        <code class="filename">tools/<wbr>generate.sh</code>, then the build. The
+        generator writes records the runtime reads, so a change here is
+        usually one half of a change to the runtime, and owes the same
+        comparisons. Two more belong to it, because the generator has
+        rules that the model in the tree never reaches:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/variant-<span class="k">test</span>.sh nohistory
+tools/upgrade-<span class="k">test</span>.sh</code></pre>
+<p class="para">The first generates both servers from a model in which two
+        types keep no history (<code class="filename">tools/<wbr>variants/<wbr>nohistory/</code>)
+        and compares their schemas, their answers and their rows; the
+        second generates them from a model with upgrade steps
+        (<code class="filename">tools/<wbr>upgrade/<wbr>model.py</code> adds them), lets
+        each lift a copy of one database and compares what the two
+        databases are afterwards. A change to
+        <code class="filename">codegen/<wbr>client.scm</code> changes the generated
+        package of the client and owes
+        <code class="literal">tools/<wbr>measure.sh client</code>.</p>
+<p class="para">A change to the generator that is meant to change nothing --
+        a procedure made faster, two rules made one -- has a cheaper
+        proof first: keep the generated files of before, generate, and
+        compare them byte for byte.</p>
+</section>
+<section id="dev-change-kinds-shared" class="section">
+<h3 class="title"><span class="label">12.1.3. </span>A File of Upstream That Both Generators Read</h3>
+<p class="para"><span id="dev-change-kinds-shared-indexterm-1" class="indexterm"></span>Thirteen files of <code class="filename">upstream/<wbr>codegen/</code> are
+        entities of <code class="filename">codegen/<wbr>scaly.dsl</code>
+        (<a class="xref" href="dev-overview.html#dev-overview-shared">Section 1.8.4</a>). A change to one of them
+        changes both servers, so both are generated and built:</p>
+<pre class="programlisting">
+<code class="language-sh">upstream/fire.sh
+dotnet build upstream/fire.sln
+tools/generate.sh
+mkdir -p server/build
+scaly build server/fire.scaly -o server/build/fire</code></pre>
+<p class="para">and everything is compared, because nothing is known to be
+        untouched: the turns and the black-box suite, on the databases
+        the change reaches, and the two scripts for a changed model if
+        the file has a part in the schema or the upgrade steps
+        (<code class="filename">upstream/<wbr>codegen/<wbr>migration.scm</code>,
+        <code class="filename">upstream/<wbr>codegen/<wbr>dbupgrade.scm</code>). A shared
+        file must also go on working for both readers: on a way the
+        Scaly generator takes it calls no procedure of a file that only
+        upstream's stylesheet, <code class="filename">upstream/<wbr>codegen/<wbr>map.dsl</code>,
+        includes.
+        <a class="xref" href="dev-upstream.html">Chapter 5</a> says which files are shared and
+        what else follows.</p>
+</section>
+<section id="dev-change-kinds-upstream" class="section">
+<h3 class="title"><span class="label">12.1.4. </span>The C# Side Alone</h3>
+<p class="para"><span id="dev-change-kinds-upstream-indexterm-1" class="indexterm"></span>A file of <code class="filename">upstream/</code> that only the C#
+        generator reads changes the measure itself. There are two kinds.
+        A change that is meant to leave the C# server's behaviour as it
+        is -- the generator's output made smaller, a class moved -- is
+        proved by the same comparisons run the other way round: the
+        Scaly server, unchanged, must still agree with it. A change that
+        makes the C# server answer or store otherwise is a change to
+        both servers, and the Scaly server follows in the same commit;
+        the policy for what the C# server does and should not is in
+        <a class="xref" href="dev-upstream.html">Chapter 5</a>. Either way the C# side is
+        generated and built with <code class="filename">upstream/<wbr>fire.sh</code>
+        and <b class="command">dotne<span class="nb">t b</span>uild</b>, and the subject of the
+        commit begins with <code class="literal">C#:</code>
+        (<a class="xref" href="dev-change.html#dev-change-commit">Section 12.5</a>).</p>
+</section>
+<section id="dev-change-kinds-model" class="section">
+<h3 class="title"><span class="label">12.1.5. </span>The Model</h3>
+<p class="para"><span id="dev-change-kinds-model-indexterm-1" class="indexterm"></span><code class="filename">model/<wbr>fhir.xml</code> is in git, but it is not
+        written by hand: it is what the converter writes of HL7's
+        definitions, and <code class="filename">tools/<wbr>pin-<wbr>model.sh</code> with
+        <code class="option"><span class="nb">--c</span>heck</code> asks exactly that. The C# server of
+        <code class="filename">upstream/</code> is not generated from this file:
+        <code class="filename">upstream/<wbr>fire.sh</code> has upstream's converter
+        write a model of its own beside the C# generator, and the two
+        models are the same file only because the two converters are the
+        same program in two languages. So the
+        model moves by a change to the converters, both of them, alike
+        (<a class="xref" href="dev-change.html#dev-change-model-converter">Section 12.7.4</a>):</p>
+<pre class="programlisting">
+<code class="language-sh">tools/pin-model.sh
+upstream/fire.sh
+tools/pin-model.sh --check</code></pre>
+<p class="para">The first line builds the converter, writes the model, copies
+        the DTD and its two companions from
+        <code class="filename">upstream/</code> into <code class="filename">model/</code>
+        and shows with <b class="command">gi<span class="nb">t s</span>tatus</b> what moved; the diff
+        of <code class="filename">model/<wbr>fhir.xml</code> is the change, and it is
+        read. The second makes upstream's model and generates the C#
+        server from it. The third says whether the Scaly converter still
+        writes the model in the tree byte for byte, and -- once
+        upstream's model is there -- whether upstream's converter writes
+        the same. Both scripts fetch HL7's definitions from the network
+        the first time they run; the definitions are never
+        committed.</p>
+<p class="para">A moved model moves everything that is generated from it, on
+        both sides. It owes every comparison there is, and where the
+        number of active resources or of search parameters changed, the
+        README's figures are measured again
+        (<a class="xref" href="dev-change.html#dev-change-readme">Section 12.3</a>).</p>
+<p class="para">A model for one question -- what do the servers do when a
+        type keeps no history? -- is not a change to the model in the
+        tree. It is a variant: a directory of
+        <code class="filename">tools/<wbr>variants/</code> with a script that makes a
+        model of the tree's, and the steps both servers are asked
+        (<a class="xref" href="dev-testing.html">Chapter 3</a>).</p>
+</section>
+<section id="dev-change-kinds-tool" class="section">
+<h3 class="title"><span class="label">12.1.6. </span>A Tool, the Documentation, These Books</h3>
+<p class="para"><span id="dev-change-kinds-tool-indexterm-1" class="indexterm"></span>A script of <code class="filename">tools/</code> that compares is
+        changed and then run; a comparison that was made stricter and now fails has
+        found something, and what it found is mended or listed before
+        the script is committed. A new script that needs a database
+        starts one of its own, a container or a file, on a port no other
+        script has by default, refuses a port that is taken, and stops
+        and removes what it started and nothing else, as the others
+        do (<a class="xref" href="dev-testing.html">Chapter 3</a>). A
+        change to <code class="filename">tools/<wbr>throughput.sh</code> changes how
+        the README's table is measured, and the README's words about
+        that change with it. A change to
+        <code class="filename">tools/<wbr>generate.sh</code> or
+        <code class="filename">tools/<wbr>schema.sh</code> is a change to the
+        generator.</p>
+<p class="para"><code class="filename">documentation/<wbr>fire.xml</code> is changed
+        whenever what a user sees of the server changes -- a setting, a
+        request, a limitation --;
+        <code class="filename">tools/<wbr>generate.sh</code> makes its pages, and the
+        changed page is looked at as the server serves it. What these books
+        owe to a change is said in <a class="xref" href="dev-books.html">Chapter 13</a>.</p>
+</section>
+</section>
+<section id="dev-change-suites" class="section">
+<h2 class="title"><span class="label">12.2. </span>Which Comparisons a Change Owes</h2>
+<p class="para"><span id="dev-change-suites-indexterm-1" class="indexterm"></span>The same again as a table. "The databases" means the
+      comparison is run once for each value of
+      <code class="envar">FIRE_DATABASE</code> the change can reach; a change that
+      cannot tell the databases apart is run on one.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Changed</th>
+<th class="entry" scope="col">Owed</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">a handler, a format, validation, search, bundles (<code class="filename">packages<span class="nb">/f</span>hir/</code>)</td>
+<td class="entry"><code class="literal">tools/<wbr>measure.sh turns</code>, <code class="literal">tools/<wbr>measure.sh both</code>, <code class="literal">tools/<wbr>measure.sh checks</code></td>
+</tr>
+<tr class="row"><td class="entry">the database layer, a provider, a statement</td>
+<td class="entry">the same, on the databases</td>
+</tr>
+<tr class="row"><td class="entry">types without history; the upgrade steps</td>
+<td class="entry"><code class="literal">tools/<wbr>variant-<wbr>test.sh nohistory</code>; <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code> -- on the databases</td>
+</tr>
+<tr class="row"><td class="entry">the start, the end on a signal, the client, the client's generated parameters</td>
+<td class="entry"><code class="literal">tools/<wbr>measure.sh client</code>; for the start also <code class="literal">tools/<wbr>measure.sh checks</code></td>
+</tr>
+<tr class="row"><td class="entry">the scripts and pages of the web root, the HTML form of an answer</td>
+<td class="entry"><code class="filename">tools/<wbr>pages-<wbr>test.sh</code>, <code class="literal">tools/<wbr>measure.sh checks pages binary</code>; the turns, which ask both servers for their pages</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">codegen/</code></td>
+<td class="entry">the turns, the black-box suite, the checks, the variant and the upgrade test</td>
+</tr>
+<tr class="row"><td class="entry">a shared file of <code class="filename">upstream/<wbr>codegen/</code></td>
+<td class="entry">both sides generated and built; all of the above</td>
+</tr>
+<tr class="row"><td class="entry">a file only the C# generator reads</td>
+<td class="entry">the C# side generated and built; the turns and the black-box suite</td>
+</tr>
+<tr class="row"><td class="entry">a converter; the model</td>
+<td class="entry"><code class="filename">tools/<wbr>pin-<wbr>model.sh</code> with <code class="option"><span class="nb">--c</span>heck</code>; all of the above</td>
+</tr>
+<tr class="row"><td class="entry">anything a figure of the README's table depends on, when the figure is to be said anew</td>
+<td class="entry"><code class="filename">tools/<wbr>throughput.sh</code>, as the README says it was run</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">None of this runs by itself. The tree has no workflow that
+      builds or compares on a push; the comparisons are run by whoever
+      makes the change, on a machine with Docker and dotnet, before the
+      commit. The checks and the test of the pages need neither. The C# server that <code class="filename">tools/<wbr>measure.sh</code>
+      and <code class="filename">tools/<wbr>throughput.sh</code> compare with is the
+      one <code class="filename">upstream/<wbr>fire.sh</code> generated before: the
+      two scripts build it and do not generate it, and end
+      with a line that says so where it is not there. Only the variant
+      and the upgrade test generate a C# server themselves, from the
+      model they made.</p>
+</section>
+<section id="dev-change-readme" class="section">
+<h2 class="title"><span class="label">12.3. </span>The README Is the Record of What fire Does and How It Is Measured</h2>
+<p class="para"><span id="dev-change-readme-indexterm-1" class="indexterm"></span><code class="filename">README.md</code> is not an introduction that
+      was written once. It says what the repository is for; what the two
+      servers do in a second, in a table, with every condition of the
+      measurement and with how the table is to be read; what the tree is
+      made of; how it is built and run; which scripts compare the
+      servers, with what each one asks; what <code class="filename">upstream/</code>,
+      <code class="filename">model/</code> and the other directories hold; and
+      under which licence each part stands. A reader who has only the
+      README knows what fire claims.</p>
+<p class="para">So a change that makes one of its sentences untrue changes the
+      sentence, in the same commit. The history shows the habit: subjects
+      that end in "; README", and commits that are the README alone,
+      measured again. Three things in it go stale without anybody
+      touching them, and are looked at with every change that could
+      reach them:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">The figures.</em> A figure stands there
+          with how it was got: the script and its argument, the
+          seconds a scenario ran, the connections, the load, the kind of
+          machine, that each figure is the median of three runs on an
+          otherwise idle machine. A new figure is measured that way, or
+          the words change with it. One row is not replaced by itself
+          from another day's run: the README says that the requests a
+          second of a whole series vary with the machine, and that
+          figures are compared within a row
+          (<a class="xref" href="user-measuring.html">Chapter 9, “What It Does in a Second” in <cite>User's Guide</cite></a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The counts.</em> The section on measuring
+          says how many tests the black-box suite has and how many
+          requests and writing steps the turns ask. Lines added to
+          <code class="filename">tools/<wbr>turns/</code> move the second: the
+          requests are the lines of
+          <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code>, the writing
+          steps those of <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code> and
+          of <code class="filename">tools/<wbr>turns/<wbr>last.txt</code> together, without
+          the comments.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The layout and the licences.</em> A
+          directory that comes or goes, a file that is moved out of
+          <code class="filename">upstream/</code> or taken from it: the list
+          under "How it is made" and the section "Licence" say where
+          each thing lies and whose it is.</p>
+</li>
+</ul>
+</div>
+<p class="para">What a user can see of the C# server's oddities that the Scaly
+      server repeats is not listed in the README but in the
+      documentation the server serves, under its limitations; the README
+      points there.</p>
+</section>
+<section id="dev-change-public" class="section">
+<h2 class="title"><span class="label">12.4. </span>The Tree Is Public</h2>
+<p class="para"><span id="dev-change-public-indexterm-1" class="indexterm"></span>Everything in the repository is read by strangers, and is
+      written for them.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><em class="emphasis">Its language is English</em>: code,
+          comments, the scripts' messages, the commits; the books alone
+          are there in German too.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">A comment explains the code to whoever reads the
+          file</em>: what a procedure is for, which behaviour of
+          the C# server it repeats, what breaks otherwise. The comments
+          of the runtime name the routine of upstream they follow, and
+          that is their use. A comment is not a diary: no date of a
+          finding, no account of how it was found, no reference to a
+          conversation or to a list kept elsewhere.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">No working notes.</em> Plans, lists of
+          what to do next, records of a session, measurements kept for
+          later: none of it is in the tree. What was learned and holds
+          goes into a comment, a line of the turns, the README or these
+          books.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Nothing of anybody else.</em> No name of
+          a company, an organisation, a product or a person; no
+          configuration of a server that runs somewhere; no path of a
+          private machine; no address of a person; and no data. Every
+          resource the tree holds -- the fixtures and seed files of
+          <code class="filename">tools/<wbr>turns/</code> and
+          <code class="filename">tools/<wbr>variants/</code> -- was made up for its
+          test: a few lines, about nobody. What a contributor learns
+          elsewhere is written as what the server does or lacks, and a
+          resource that shows a fault is made anew for the test.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">No password and no secret.</em> The
+          scripts' databases are containers and files of their own with
+          a password that says what it is. The generator writes no
+          password of its own into a setting, and the model in the tree
+          names none (<a class="xref" href="dev-change.html#dev-change-no-secret">Section 12.7.7</a>).</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">Nothing whose licence does not allow
+          it.</em> HL7's definitions are fetched when the model is
+          made and are not kept. What comes from upstream keeps
+          upstream's licence and is named in the README
+          (<a class="xref" href="dev-change.html#dev-change-licence">Section 12.7.8</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">Where the C# side comes from is a matter of its own, with a
+      rule of its own: <a class="xref" href="dev-change.html#dev-change-origin">Section 12.7.6</a>. Before a
+      commit, the diff is read once as a stranger would read it, for all
+      of these.</p>
+</section>
+<section id="dev-change-commit" class="section">
+<h2 class="title"><span class="label">12.5. </span>What a Commit Says</h2>
+<p class="para"><span id="dev-change-commit-indexterm-1" class="indexterm"></span>The subject of a commit says what is true of fire now, in a
+      phrase or a sentence in the present tense, and there is no body.
+      Five from the history:</p>
+<pre class="screen">
+The server ends in order on SIGINT and SIGTERM
+Search rows of a write in one round trip, both servers
+PostgreSQL: the database is made when it is not there, as upstream's EnsureDatabaseExists
+No default password in generated settings; README
+C#: one repository for the three databases</pre>
+<p class="para">What they have in common:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">The subject states a fact about the servers that a reader
+          could check, not what was done to a file. No "fix", "add" or
+          "update" begins one.</p>
+</li>
+<li class="listitem"><p class="para">It is short -- most are under fifty characters, few over
+          seventy -- because a commit is one thing. Two things that
+          belong together are joined by a semicolon.</p>
+</li>
+<li class="listitem"><p class="para">Where the change belongs to one piece, the piece comes
+          first, with a colon: a database (<code class="literal">SQLite:</code>,
+          <code class="literal">SQL Server:</code>), a script
+          (<code class="literal">variant<span class="nb">-t</span>est:</code>,
+          <code class="literal">throughput:</code>), the record
+          (<code class="literal">README:</code>), and <code class="literal">C#:</code> for a
+          change to upstream's generator that concerns the C# server
+          alone.</p>
+</li>
+<li class="listitem"><p class="para">A change to what both servers do says "both servers";
+          a subject without it and without <code class="literal">C#:</code> is
+          about the Scaly server.</p>
+</li>
+<li class="listitem"><p class="para">"; README" at the end says that the record was changed
+          with it.</p>
+</li>
+<li class="listitem"><p class="para">How it was done is not in it. That is in the diff, and
+          where it is not obvious, in a comment.</p>
+</li>
+</ul>
+</div>
+<p class="para">A subject of this kind is easy to write exactly when the commit
+      is one thing and the comparison has passed; "both servers" in
+      particular is a claim, and the turns are what makes it. Such
+      subjects, one below the other, read as the list of what the
+      server learned, in order.</p>
+</section>
+<section id="dev-change-release" class="section">
+<h2 class="title"><span class="label">12.6. </span>Releasing: fire Is Handed Out as Its Sources</h2>
+<p class="para"><span id="dev-change-release-indexterm-1" class="indexterm"></span><span id="dev-change-release-indexterm-2" class="indexterm"></span>There is no release of fire. The tree has no script that
+      packs an archive, no workflow, no installer and no file that says a
+      version of the whole; nothing built is published. Whoever uses the
+      Scaly server clones the repository, generates and builds
+      (<a class="xref" href="install-building.html">Chapter 2, “Generating and Building” in <cite>Installation</cite></a>), and "a newer fire" is a newer
+      commit of the main branch. That makes the main branch the release:
+      a commit there is expected to have passed the comparisons it
+      owes.</p>
+<p class="para">The one script that packs anything is upstream's:
+      <code class="filename">upstream/<wbr>docker_<wbr>build</code> builds a container image
+      of the C# server, with <code class="filename">upstream/<wbr>Dockerfile</code>, on
+      the machine it runs on. The variable <code class="envar">IMAGE</code> names the
+      image, and it stays there: the script sends it nowhere. It belongs
+      to the C# side and is not part of making
+      or measuring the Scaly server.</p>
+<p class="para">Beside that, three things in the tree carry a version, and
+      each means something else.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">The packages: <code class="literal">0.1.0</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-change-release-indexterm-3" class="indexterm"></span>A Scaly package has its version as the name of its
+            directory: <code class="filename">packages/<wbr>fhir<span class="nb">/0</span>.1.0/</code>,
+            <code class="filename">packages/<wbr>fhirclient<span class="nb">/0</span>.1.0/</code>, and the
+            generated
+            <code class="filename made">packages/<wbr>fireclient<span class="nb">/0</span>.1.0/</code>.
+            The number is repeated wherever the package is asked for
+            (<a class="xref" href="dev-change.html#dev-change-package-lines">Section 12.7.9</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The model: <code class="literal">5.0.0</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-change-release-indexterm-4" class="indexterm"></span>The attribute <code class="tag">version</code> of
+            the model's root element. The generator writes it into the
+            model's records, and the server writes it into a database it
+            creates; it is the number in "Database initialized at
+            version 5.0.0".</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A database: the version it is at</dt>
+<dd class="listitem"><p class="para"><span id="dev-change-release-indexterm-5" class="indexterm"></span>A model may hold upgrade steps, each with the version
+            it leads to. At its start the server reads the version the
+            database is at and runs, in the model's order, every step
+            the database is behind, each in one transaction that also
+            writes the new version
+            (<code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Upgrade<wbr>.scaly</code>);
+            a step that fails leaves the database where it was, and the
+            server does not start. The model in the tree has no step.
+            This is the version that matters when a server is started on
+            a database that another build of it, or the C# server, made
+            (<a class="xref" href="dev-storage.html">Chapter 9</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">What a release would need -- executables built for several
+      systems, a way to hand out the web root with them, a number that
+      names the whole -- is not here, and nothing in the tree prepares
+      it.</p>
+</section>
+<section id="dev-change-must" class="section">
+<h2 class="title"><span class="label">12.7. </span>What Must Hold</h2>
+<section id="dev-change-compared" class="section">
+<h3 class="title"><span class="label">12.7.1. </span>A change is compared with the C# server before it is committed</h3>
+<p class="para"><span id="dev-change-compared-indexterm-1" class="indexterm"></span>The comparisons of <a class="xref" href="dev-change.html#dev-change-suites">Section 12.2</a> are
+        run by hand and are the only thing between a change and the main
+        branch, which is what users build. A change to the Scaly server
+        that was only tried against requests of its author's is a guess
+        about the C# server; the black-box suite does not settle it
+        either -- the README says that passing it does not mean
+        answering alike, and that the turns found differences the suite
+        had not. What cannot be run on the machine at hand is said, not
+        assumed: a change to a statement that was compared on two
+        databases was compared on two.</p>
+</section>
+<section id="dev-change-turns" class="section">
+<h3 class="title"><span class="label">12.7.2. </span>New behaviour gets its lines in the turns</h3>
+<p class="para"><span id="dev-change-turns-indexterm-1" class="indexterm"></span>The turns ask what their lists hold
+        (<code class="filename">tools/<wbr>turns/<wbr>queries.txt</code>,
+        <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code>,
+        <code class="filename">tools/<wbr>turns/<wbr>last.txt</code>) and nothing else. A
+        request the Scaly server learned to answer, and that no line
+        asks, is compared with nothing; the next change may break it
+        unseen, and "both servers answer alike" is then no longer a
+        statement about the whole server. So the change that brings the
+        behaviour brings the lines, with the fixtures they need, and the
+        count in the README moves
+        (<a class="xref" href="dev-testing.html">Chapter 3</a>).</p>
+</section>
+<section id="dev-change-both-sides" class="section">
+<h3 class="title"><span class="label">12.7.3. </span>What the two servers say alike is changed on both sides at once</h3>
+<p class="para"><span id="dev-change-both-sides-indexterm-1" class="indexterm"></span>An answer or a stored row may change -- a fault of the C#
+        server may be mended -- but only for both servers in one commit,
+        so that at every commit of the history either server can go on
+        with the other's database. A commit that mends the Scaly server
+        alone leaves a tree whose two servers differ, and every
+        comparison run on it afterwards fails for a reason that has
+        nothing to do with the change being compared. Where the C#
+        side is not changed, the Scaly server repeats what it
+        does, and the documentation the server serves lists it under its
+        limitations.</p>
+</section>
+<section id="dev-change-model-converter" class="section">
+<h3 class="title"><span class="label">12.7.4. </span>The model in the tree is what the converters write</h3>
+<p class="para"><span id="dev-change-model-converter-indexterm-1" class="indexterm"></span><span id="dev-change-model-converter-indexterm-2" class="indexterm"></span>A line of <code class="filename">model/<wbr>fhir.xml</code> changed in
+        an editor is a model no converter writes:
+        <code class="filename">tools/<wbr>pin-<wbr>model.sh</code> with
+        <code class="option"><span class="nb">--c</span>heck</code> fails from then on, the next run of the
+        script without the option takes the edit back, and the C# server
+        of <code class="filename">upstream/</code>, whose generator reads
+        upstream's own model, never saw it -- the two servers are then generated from two models, and
+        differ wherever the edit matters. Which resources are active is
+        decided in the converters for the same reason. A change to the
+        model is therefore a change to
+        <code class="filename">tools/<wbr>fhir-<wbr>to-<wbr>xml/<wbr>fhir-<wbr>to-<wbr>xml<wbr>.scaly</code> and to
+        <code class="filename">upstream/<wbr>tools/<wbr>fhir-<wbr>to-<wbr>xml/<wbr>Program.cs</code>,
+        routine for routine, followed by the script; the check holds
+        it (<a class="xref" href="dev-model.html">Chapter 4</a>).</p>
+</section>
+<section id="dev-change-readme-same-commit" class="section">
+<h3 class="title"><span class="label">12.7.5. </span>A sentence of the README that a change makes untrue is changed in the same commit</h3>
+<p class="para"><span id="dev-change-readme-same-commit-indexterm-1" class="indexterm"></span>The README is what a stranger knows of fire, and its
+        figures are what the repository is for
+        (<a class="xref" href="dev-change.html#dev-change-readme">Section 12.3</a>). A figure that no longer
+        describes the tree, a count the turns have outgrown, a directory
+        the list does not have: each makes the record say something that
+        is not so, and nothing but the author of the change will notice.
+        No test holds it.</p>
+</section>
+<section id="dev-change-origin" class="section">
+<h3 class="title"><span class="label">12.7.6. </span>The tree says where the C# side comes from in two places, and nothing else in it says more</h3>
+<p class="para"><span id="dev-change-origin-indexterm-1" class="indexterm"></span>The tree says where the C# side comes from in
+        <code class="filename">README.md</code> and in
+        <code class="filename">upstream/<wbr>LICENSE</code>, and nothing else in it
+        says more. The README says that the C# generator was taken at
+        one commit of the repository it was developed in, which parts of
+        it were left out, and that the server product the generator was
+        developed for, its configuration and any data are not in this
+        repository; the licence file names who holds the copyright of
+        <code class="filename">upstream/</code>. A contribution adds nothing to
+        that: no comment, fixture, script, commit or page of a book
+        says more of where the C# side comes from.</p>
+<p class="para">This is a rule and not a courtesy: what is once in a public
+        tree cannot be taken out of it again. No test
+        holds it; the diff read as a stranger would read it does.</p>
+</section>
+<section id="dev-change-no-secret" class="section">
+<h3 class="title"><span class="label">12.7.7. </span>No password and no secret is in the tree, and the generators write none of their own</h3>
+<p class="para"><span id="dev-change-no-secret-indexterm-1" class="indexterm"></span>The C# generator writes a file of settings for the server it
+        generates. What that file holds of a password for a local
+        database and of the secret of the route that seeds anew comes
+        from two optional attributes of the model's root element,
+        <code class="tag">password</code> and
+        <code class="tag">reseed-<wbr>secret</code>
+        (<code class="filename">model/<wbr>fire.dtd</code>). A model
+        that names neither gets a connection string without a password
+        and settings without the secret, and the route then answers 404
+        whatever it is asked with. The model in the tree names neither, and
+        stays so; no file of a generator has a value of its own to fall
+        back on. The Scaly server's own default for the connection
+        string, in
+        <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir/<wbr>Server<wbr>.scaly</code>, has
+        no password either. The passwords in the scripts of
+        <code class="filename">tools/</code> are those of databases the scripts
+        make and remove.</p>
+</section>
+<section id="dev-change-licence" class="section">
+<h3 class="title"><span class="label">12.7.8. </span>What is taken from upstream stays under upstream's licence, and the README says where</h3>
+<p class="para"><span id="dev-change-licence-indexterm-1" class="indexterm"></span>The tree has two licence files, both MIT, each with a copyright
+        line of its own: <code class="filename">LICENSE</code> for the tree and
+        <code class="filename">upstream/<wbr>LICENSE</code> for
+        <code class="filename">upstream/</code>. The line between them does not
+        run along the directory alone. The README's section "Licence"
+        names what lies outside <code class="filename">upstream/</code> and is
+        upstream's all the same: what the converter in Scaly takes from
+        the converter it is a port of; the DTD in
+        <code class="filename">model/</code>; the outline of
+        <code class="filename">documentation/<wbr>fire.xml</code> and its passages on
+        browsing and editing. A change that carries more across -- a
+        routine ported, a passage taken over, a file copied -- says so
+        there in the same commit. And the other way round: a file of
+        <code class="filename">upstream/</code> that the Scaly generator includes
+        is not copied into <code class="filename">codegen/</code> to be changed
+        there; it is changed where it lies, for both readers.</p>
+</section>
+<section id="dev-change-package-lines" class="section">
+<h3 class="title"><span class="label">12.7.9. </span>A version is raised in every place that says it</h3>
+<p class="para"><span id="dev-change-package-lines-indexterm-1" class="indexterm"></span>A package's version is the name of its directory, and every
+        <code class="literal">package</code> line that asks for the package says a
+        number too. Those lines are not all in files a search for Scaly
+        sources finds: the generated program's are text in
+        <code class="filename">codegen/<wbr>model.scm</code>, the generated client
+        package's -- with the name of the directory it is written into
+        -- in <code class="filename">codegen/<wbr>client.scm</code>. The others are in
+        <code class="filename">packages/<wbr>fhir/<wbr>0.1.0/<wbr>fhir<wbr>.scaly</code>,
+        <code class="filename">packages/<wbr>fhirclient/<wbr>0.1.0/<wbr>fhirclient<wbr>.scaly</code>,
+        <code class="filename">tools/<wbr>client-<wbr>test/<wbr>client-<wbr>test<wbr>.scaly</code> and
+        <code class="filename">tools/<wbr>fhir-<wbr>to-<wbr>xml/<wbr>fhir-<wbr>to-<wbr>xml<wbr>.scaly</code>. The
+        same holds for the lines that ask for the installation's
+        packages, when a newer toolchain is to be the least one. A place
+        that was left out shows at the next build -- of that program, so
+        after such a change all three are built: the server, the
+        client's test, the converter.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-client.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 11. The Client</span></a><a rel="next" class="next" href="dev-books.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 13. How These Books Are Made</span></a></nav>
+</footer>
+</body>
+</html>

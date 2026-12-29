@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 3. Die Tests – Das fire-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das fire-Buch">
+<link rel="up" href="part-dev-work.html" title="Teil I. An die Arbeit">
+<link rel="prev" href="dev-building.html" title="Kapitel 2. Erzeugen und Bauen">
+<link rel="next" href="part-dev-generator.html" title="Teil II. Das Modell und der Generator">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-testing.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das fire-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><a href="part-dev-work.html">Teil I. An die Arbeit</a></li><li><span aria-current="page">Kapitel 3. Die Tests</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-building.html" title="Kapitel 2. Erzeugen und Bauen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="part-dev-work.html" title="Teil I. An die Arbeit"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das fire-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="part-dev-generator.html" title="Teil II. Das Modell und der Generator"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-testing.html">English</a></nav>
+</header>
+<main id="text">
+<section id="dev-testing" class="chapter">
+<h1 class="title"><span class="label">Kapitel 3. </span>Die Tests</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-testing.html#dev-testing-method"><span class="label">3.1. </span>Zwei Server nebeneinander</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-suites"><span class="label">3.2. </span>Die Suiten</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-measure"><span class="label">3.3. </span>Das Skript <code class="filename">tools/<wbr>measure.sh</code></a><ol>
+<li class="section"><a href="dev-testing.html#dev-testing-pyrtest"><span class="label">3.3.1. </span>pyrtest, der Maßstab</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-testing.html#dev-testing-turns"><span class="label">3.4. </span>Der Wechsellauf</a><ol>
+<li class="section"><a href="dev-testing.html#dev-testing-turns-files"><span class="label">3.4.1. </span>Die Dateien von <code class="filename">tools/<wbr>turns/</code></a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-turns-hand"><span class="label">3.4.2. </span>Eine Zeile von Hand</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-adding"><span class="label">3.4.3. </span>Einen Vergleich hinzufügen</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-testing.html#dev-testing-client"><span class="label">3.5. </span>Der Client und das geordnete Ende</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-checks"><span class="label">3.6. </span>Die Prüfungen: was der Scaly-Server für sich allein einhalten muss</a><ol>
+<li class="section"><a href="dev-testing.html#dev-testing-checks-writing"><span class="label">3.6.1. </span>Eine Prüfung schreiben</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-pages"><span class="label">3.6.2. </span>Die Skripte des Web-Verzeichnisses: <code class="filename">tools/<wbr>pages-<wbr>test.sh</code></a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-testing.html#dev-testing-variant"><span class="label">3.7. </span>Ein geändertes Modell: <code class="filename">tools/<wbr>variant-<wbr>test.sh</code></a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-upgrade"><span class="label">3.8. </span>Eine angehobene Datenbank: <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code></a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-pin"><span class="label">3.9. </span>Das festgehaltene Modell: <b class="command">tools/<wbr>pin-<wbr>model.s<span class="nb">h --c</span>heck</b></a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-upstream-test"><span class="label">3.10. </span>Das eigene Testprojekt von upstream</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-owes"><span class="label">3.11. </span>Was nach einer Änderung fällig ist</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-must"><span class="label">3.12. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-testing.html#dev-testing-own-database"><span class="label">3.12.1. </span>Eine Suite arbeitet auf einer eigenen Datenbank, an einem eigenen Port und nie an 5432</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-difference-fails"><span class="label">3.12.2. </span>Ein Unterschied ist ein Fehlschlag, keine Toleranz</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-normalised"><span class="label">3.12.3. </span>Aus einem Vergleich bleibt nur heraus, was von Natur aus verschieden ist: IDs, die ein Server vergeben hat, Zeiten, die Marke des Servers</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-read-table"><span class="label">3.12.4. </span>Eine Suite, in der etwas fehlgeschlagen ist, endet mit Status 1</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-empty-fails"><span class="label">3.12.5. </span>Ein Vergleich von nichts schlägt fehl</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-own-resources"><span class="label">3.12.6. </span>Ein schreibender Schritt arbeitet an Ressourcen, die die Marke des Servers tragen</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-questions-write-nothing"><span class="label">3.12.7. </span>Eine Frage schreibt nichts</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-tree-rewritten"><span class="label">3.12.8. </span>Eine Suite erzeugt und baut in dem Quellbaum, aus dem sie gestartet wird</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-fixed-names"><span class="label">3.12.9. </span>Ein Skript beendet und entfernt nur, was es gestartet hat, und lehnt einen belegten Port ab</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-mend-check"><span class="label">3.12.10. </span>Zu einer Behebung gehört eine Prüfung, die vorher fehlgeschlagen ist</a></li>
+<li class="section"><a href="dev-testing.html#dev-testing-every-database"><span class="label">3.12.11. </span>Was für eine Datenbank gilt, ist für eine andere nicht gezeigt</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para"><span id="dev-testing-indexterm-1" class="indexterm"></span>Die
+    Scaly-Seite von fire hat keine Unit-Tests und kein Test-Framework.
+    Sie hat einen zweiten Server: den C#-Server, den der C#-Generator
+    unter <code class="filename">upstream/</code> aus demselben Modell erzeugt.
+    Die meisten Tests stellen die beiden nebeneinander, senden beiden
+    dieselben Anfragen und sichern, dass sie mit denselben Bytes
+    antworten und dieselben Zeilen speichern. Eine zweite Art fragt den
+    Scaly-Server allein und sagt, was die richtige Antwort ist: die
+    Prüfungen in <code class="filename">tools/<wbr>checks/</code>. Dieses Kapitel
+    beschreibt, was die Skripte unter <code class="filename">tools/</code>
+    vergleichen und prüfen und wie sie es tun, was jedes von ihnen
+    braucht, wie ein neuer Vergleich und eine neue Prüfung hinzukommen,
+    welche davon nach einer Änderung fällig sind und was gelten muss,
+    wenn eines der Skripte geändert wird.</p>
+<section id="dev-testing-method" class="section">
+<h2 class="title"><span class="label">3.1. </span>Zwei Server nebeneinander</h2>
+<p class="para"><span id="dev-testing-method-indexterm-1" class="indexterm"></span>Der
+      Scaly-Server soll auf derselben Datenbank an die Stelle des
+      C#-Servers treten können und der C#-Server wieder an seine. Das
+      ist eine Behauptung über jede Antwort und jede gespeicherte Zeile,
+      und sie lässt sich nur auf eine einzige Weise sichern: indem man
+      beide fragt. Ein Vergleich sagt nicht, was die richtige Antwort
+      auf eine Anfrage ist. Er sagt, dass die beiden Antworten gleich
+      sind, und wenn sie es nicht sind, nennt er die Anfrage und die
+      beiden Dateien, die zu vergleichen sind.</p>
+<p class="para">Verglichen wird dreierlei.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Die Antworten</dt>
+<dd class="listitem"><p class="para">Der Status, der Inhaltstyp und der Rumpf einer Antwort,
+            Byte für Byte. Hat ein Server eine ID vergeben oder eine
+            Zeit eingetragen, so bleiben diese aus dem Vergleich heraus
+            und sonst nichts
+            (<a class="xref" href="dev-testing.html#dev-testing-normalised">Abschnitt 3.12.3</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Zeilen</dt>
+<dd class="listitem"><p class="para">Was die Tabellen nach denselben Anfragen enthalten: die
+            Zeile einer Ressource, die Zeilen ihrer Historie, die Zeilen
+            ihrer Suchtabellen, die Bytes eines Binarys. Ein Server, der
+            gleich antwortet und anders speichert, fiele sonst erst auf,
+            wenn der andere Server seine Zeilen liest.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Das Schema</dt>
+<dd class="listitem"><p class="para">Die Tabellen, Spalten und Indizes, die jeder Server in
+            einer leeren Datenbank anlegt, und was seine Upgrade-Schritte
+            hinterlassen.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Wo der C#-Server etwas tut, was er nicht soll, tut der
+      Scaly-Server dasselbe, solange sonst eine Antwort oder eine
+      gespeicherte Zeile anders wäre; so steht es in
+      <code class="filename">README.md</code>, und was daraus folgt, sagt
+      <a class="xref" href="dev-upstream.html">Kapitel 5</a>. Für die Vergleiche bedeutet das:
+      Ein Unterschied wird nie dadurch erledigt, dass man entscheidet,
+      welcher Server recht hat.</p>
+<p class="para">Zweierlei kann der Vergleich nicht finden: einen Fehler, den
+      beide Server haben, und alles, woran der C#-Server keinen Anteil
+      hat – wie der Scaly-Server den Start ablehnt, dass keine Anfrage
+      seinen Prozess beendet. Dafür sind die Prüfungen da
+      (<a class="xref" href="dev-testing.html#dev-testing-checks">Abschnitt 3.6</a>). Sie lockern die Regel
+      nicht: Ein Fehler, den beide Server haben, wird in beiden behoben.
+      Danach sichert der Vergleich, dass die beiden weiterhin
+      übereinstimmen, und die Prüfung, dass der Scaly-Server den Fehler
+      nicht mehr hat.</p>
+</section>
+<section id="dev-testing-suites" class="section">
+<h2 class="title"><span class="label">3.2. </span>Die Suiten</h2>
+<p class="para">Jede Suite ist ein Skript für <b class="command">bash</b>. Die
+      Suiten, die vergleichen – der Wechsellauf, der Modus für den
+      Client, der Variantentest und der Upgrade-Test –, bauen, was sie
+      brauchen, starten eine eigene Datenbank und die Server und melden
+      <code class="literal">passed</code> (gelungen) oder für alles, was nicht so
+      war, wie es sein muss, eine Zeile mit <code class="literal">FAIL</code>
+      (Fehlschlag). Die Modi mit pyrtest enden mit einer Tabelle, die
+      Prüfungen geben je eine Zeile aus. Sie alle enden mit Status 1,
+      wenn etwas fehlgeschlagen ist
+      (<a class="xref" href="dev-testing.html#dev-testing-read-table">Abschnitt 3.12.4</a>).</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 30%"><col style="width: 44%"><col style="width: 26%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Suite</th>
+<th class="entry" scope="col">Was sie sichert</th>
+<th class="entry" scope="col">Braucht</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>measure.sh</code> <code class="literal">scaly</code>, <code class="literal">csharp</code>, <code class="literal">both</code></td>
+<td class="entry">pyrtest, eine öffentliche Suite von Blackbox-Tests über HTTP, mit einem der Server oder mit beiden nacheinander: für jede Testdatei die Zahl der gelungenen und die Zahl aller Tests</td>
+<td class="entry">eine Arbeitskopie von pyrtest, python3 mit <b class="command">pip</b>, Docker oder SQLite; dotnet 10 für den C#-Server</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>measure.sh</code> <code class="literal">turns</code></td>
+<td class="entry">die beiden Server wechseln sich an einer Datenbank ab: Der eine antwortet mit dem, was der andere gespeichert hat, dieselbe Anfrage hinterlässt dieselben Zeilen, und jede Zeile dreier Dateien mit Anfragen wird gleich beantwortet</td>
+<td class="entry">dotnet 10, Docker oder SQLite</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>measure.sh</code> <code class="literal">client</code></td>
+<td class="entry">die Client-Pakete mit jedem der beiden Server und das geordnete Ende jedes Servers bei SIGTERM</td>
+<td class="entry">dasselbe</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>measure.sh</code> <code class="literal">checks</code>, <code class="filename">tools/<wbr>checks/<wbr>run.sh</code></td>
+<td class="entry">was der Scaly-Server für sich allein einhalten muss, gleich, was der C#-Server tut (<a class="xref" href="dev-testing.html#dev-testing-checks">Abschnitt 3.6</a>)</td>
+<td class="entry">python3; Docker, wenn die Datenbank ein PostgreSQL ist</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>pages-<wbr>test.sh</code></td>
+<td class="entry">die Skripte der erzeugten Seiten, ausgeführt mit Ressourcen, deren Werte Markup sind (<a class="xref" href="dev-testing.html#dev-testing-pages">Abschnitt 3.6.2</a>)</td>
+<td class="entry">node 22 oder neuer, das erzeugte Web-Verzeichnis</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>variant-<wbr>test.sh</code></td>
+<td class="entry">beide Server, aus einem geänderten Modell erzeugt: das Schema, die Antworten auf die Schritte der Variante, jede Zeile jeder Tabelle</td>
+<td class="entry">dazzle, python3, dotnet 10, Docker oder SQLite</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code></td>
+<td class="entry">beide Server heben Kopien einer Datenbank mit denselben Upgrade-Schritten an: die Version, das Schema, die Zeilen, die die Schritte geschrieben haben</td>
+<td class="entry">dasselbe</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>pin-<wbr>model.sh</code> <code class="option"><span class="nb">--c</span>heck</code></td>
+<td class="entry">der Konverter schreibt <code class="filename">model/<wbr>fhir.xml</code> noch immer Byte für Byte</td>
+<td class="entry">die Scaly-Toolchain, um den Konverter zu bauen; die Definitionen von HL7, die das Skript holt, wenn sie nicht da sind</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>throughput.sh</code></td>
+<td class="entry">nichts: Das Skript misst, was die beiden Server in einer Sekunde leisten und was eine Anfrage kostet (<a class="xref" href="user-measuring.html">Kapitel 9, „Was der Server in einer Sekunde leistet“ im Buch <cite>Benutzerhandbuch</cite></a>)</td>
+<td class="entry"><b class="command">oha</b>, python3, dotnet 10, Docker oder SQLite</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Fast alle brauchen die Scaly-Toolchain: Der Scaly-Server, der
+      Test des Clients und der Konverter werden mit
+      <b class="command">scaly</b> gebaut. Der Modus
+      <code class="literal">csharp</code> von
+      <code class="filename">tools/<wbr>measure.sh</code> baut nichts damit und führt
+      den Generator nicht aus; <code class="filename">tools/<wbr>checks/<wbr>run.sh</code>
+      und <code class="filename">tools/<wbr>pages-<wbr>test.sh</code> nehmen, wenn sie für
+      sich aufgerufen werden, den Server und das Web-Verzeichnis, die im
+      Quellbaum liegen. Die Suiten, die den Scaly-Server bauen, brauchen
+      wie jeder Build dazzle (<a class="xref" href="dev-building.html">Kapitel 2</a>), und die
+      Suiten, die einen Server starten, brauchen
+      <b class="command">curl</b> und <b class="command">lsof</b>. Der
+      Variantentest und der Upgrade-Test kopieren
+      <code class="filename">upstream/</code> mit <b class="command">rsync</b>. Der
+      Wechsellauf benutzt außerdem <b class="command">xxd</b>, der Modus für
+      den Client <b class="command">nc</b>, und alles, was in eine Datei von
+      SQLite hineinsieht, das Programm
+      <b class="command">sqlite3</b>.</p>
+<p class="para"><code class="filename">tools/<wbr>measure.sh</code> und
+      <code class="filename">tools/<wbr>throughput.sh</code> erzeugen den C#-Server
+      nicht. Sie bauen, was in
+      <code class="filename made">upstream/<wbr>server/</code> liegt, und das
+      schreibt <code class="filename">upstream/<wbr>fire.sh</code>
+      (<a class="xref" href="dev-upstream.html">Kapitel 5</a>); dieses Skript muss vorher
+      gelaufen sein. Beide suchen
+      <code class="filename made">upstream/<wbr>server/<wbr>Fire<wbr>.csproj</code> und
+      melden <code class="literal">run upstream/<wbr>fire.sh first</code> (zuerst
+      upstream/fire.sh ausführen), wenn die Datei nicht da ist.
+      <code class="filename">tools/<wbr>variant-<wbr>test.sh</code> und
+      <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code> erzeugen in ihrem
+      temporären Verzeichnis einen eigenen C#-Server aus dem Modell, das
+      sie dort anlegen, und brauchen das nicht.</p>
+<p class="para"><span id="dev-testing-suites-indexterm-1" class="indexterm"></span>Jede
+      der vergleichenden Suiten läuft auf einer einzigen Datenbank, die
+      <code class="envar">FIRE_DATABASE</code> nennt:
+      <code class="literal">postgresql</code> (die Vorgabe),
+      <code class="literal">sqlite</code> oder <code class="literal">sqlserver</code>.
+      PostgreSQL und SQL Server sind Container, die das Skript startet
+      und entfernt; SQLite ist eine Datei im temporären Verzeichnis des
+      Skripts, und mit <code class="literal">sqlite</code> wird kein Docker
+      verlangt. Die SQL-Anweisungen, die in die Tabellen hineinsehen,
+      stehen dreimal in den Skripten, einmal für jede Datenbank, weil
+      die Tabellen in jeder anders heißen
+      (<a class="xref" href="dev-storage.html">Kapitel 9</a>).</p>
+<p class="para">Was dieses Kapitel als Ausgabe zeigt, stammt aus Läufen für
+      dieses Buch auf einem einzigen Rechner. Mit beiden Servern – der
+      C#-Server aus <code class="filename">upstream/<wbr>codegen/</code> erzeugt und
+      mit <b class="command">dotnet</b> gebaut – liefen und gelangen:
+      <b class="command">tools/<wbr>measure.s<span class="nb">h b</span>oth</b> und
+      <b class="command">tools/<wbr>measure.s<span class="nb">h t</span>urns</b>, jeweils mit SQLite und
+      mit PostgreSQL, sowie <b class="command">tools/<wbr>measure.s<span class="nb">h c</span>lient</b>,
+      <b class="command">tools/<wbr>variant-<wbr>test.s<span class="nb">h n</span>ohistory</b> und
+      <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code>, diese drei mit SQLite.
+      Mit dem Scaly-Server allein liefen
+      <b class="command">tools/<wbr>measure.s<span class="nb">h s</span>caly</b>, die Prüfungen,
+      <code class="filename">tools/<wbr>pages-<wbr>test.sh</code>,
+      <b class="command">tools/<wbr>pin-<wbr>model.s<span class="nb">h --c</span>heck</b> und einzelne Zeilen
+      des Wechsellaufs von Hand. Mit SQL Server wurde nichts ausgeführt,
+      und <code class="filename">tools/<wbr>throughput.sh</code> wurde nicht
+      ausgeführt: Was das Kapitel darüber sagt, ist aus den Skripten
+      gelesen.</p>
+</section>
+<section id="dev-testing-measure" class="section">
+<h2 class="title"><span class="label">3.3. </span>Das Skript <code class="filename">tools/<wbr>measure.sh</code></h2>
+<p class="para"><span id="dev-testing-measure-indexterm-1" class="indexterm"></span>Das
+      Skript nimmt ein einziges Argument, den Modus. Ohne Argument gilt
+      <code class="literal">scaly</code>; bei einem anderen Wort als den sechs
+      Modi endet das Skript mit Status 2 und einer Aufrufzeile. Hinter
+      <code class="literal">checks</code> dürfen die Namen einzelner Prüfungen
+      folgen. Aus der Umgebung liest das Skript:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 24%"><col style="width: 50%"><col style="width: 26%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Variable</th>
+<th class="entry" scope="col">Was sie nennt</th>
+<th class="entry" scope="col">Vorgabe</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="envar">PYRTEST</code></td>
+<td class="entry">die Arbeitskopie von pyrtest</td>
+<td class="entry"><code class="filename made">~<span class="nb">/r</span>epos/<wbr>pyrtest</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_DATABASE</code></td>
+<td class="entry">die Datenbank unter beiden Servern; ein Wort, das keines der drei ist, beendet das Skript</td>
+<td class="entry"><code class="literal">postgresql</code>; für <code class="literal">checks</code> <code class="literal">sqlite</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_PG_PORT</code><span id="dev-testing-measure-indexterm-2" class="indexterm"></span></td>
+<td class="entry">der Port, auf dem das Wegwerf-PostgreSQL veröffentlicht wird</td>
+<td class="entry">55432</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_MSSQL_PORT</code></td>
+<td class="entry">der Port des Wegwerf-SQL-Servers</td>
+<td class="entry">51433</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_HTTP_PORT</code><span id="dev-testing-measure-indexterm-3" class="indexterm"></span></td>
+<td class="entry">der Port, auf dem der gemessene Server lauscht</td>
+<td class="entry">5580</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_MEASURE</code><span id="dev-testing-measure-indexterm-4" class="indexterm"></span></td>
+<td class="entry">das Verzeichnis für die Python-Umgebung, die Protokolle, die Antworten und die SQLite-Datei</td>
+<td class="entry"><code class="filename made">~<span class="nb">/.</span>cache/<wbr>fire-<wbr>measure</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">FIRE_SCALY_HOME</code></td>
+<td class="entry">eine Arbeitskopie von Scaly, mit der der Scaly-Server anstelle der installierten Toolchain gebaut wird</td>
+<td class="entry">keine</td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar">DAZZLE</code></td>
+<td class="entry">dazzle, wenn es nicht im <code class="envar">PATH</code> liegt (gelesen von <code class="filename">tools/<wbr>generate.sh</code>)</td>
+<td class="entry"><b class="command">dazzle</b></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Vor allem anderen und in jedem Modus lehnt das Skript für
+      <code class="envar">FIRE_PG_PORT</code> den Wert 5432 ab, ebenso eine
+      Datenbank, die es nicht kennt, und es verlangt Docker, außer wenn
+      die Datenbank SQLite ist. Die Arbeitskopie von pyrtest und die
+      Python-Umgebung (<a class="xref" href="dev-testing.html#dev-testing-pyrtest">Abschnitt 3.3.1</a>) verlangt
+      es nur in den drei Modi, die deren Tests ausführen:
+      <code class="literal">scaly</code>, <code class="literal">csharp</code> und
+      <code class="literal">both</code>. Zwei Modi brauchen also weder dotnet noch
+      Docker: <code class="literal">checks</code>, und <code class="literal">scaly</code>,
+      wenn <code class="envar">FIRE_DATABASE</code> auf <code class="literal">sqlite</code>
+      gesetzt ist.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Der Scaly-Server</dt>
+<dd class="listitem"><p class="para"><code class="function">build_<wbr>scaly</code> führt
+            <code class="filename">tools/<wbr>generate.sh</code> aus, legt
+            <code class="filename made">server/<wbr>build/</code> an und baut
+            <code class="filename made">server/<wbr>build<span class="nb">/f</span>ire</code> von der
+            Wurzel des Quellbaums aus, als Debug-Build. Gestartet wird
+            der Server mit dem Web-Verzeichnis
+            <code class="filename made">server/<wbr>wwwroot</code>
+            (<code class="envar">ASPNETCORE_<wbr>WEBROOT</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Der C#-Server</dt>
+<dd class="listitem"><p class="para"><code class="function">build_<wbr>csharp</code> ruft
+            <b class="command">dotne<span class="nb">t b</span>uild</b> für
+            <code class="filename made">upstream/<wbr>server/<wbr>Fire<wbr>.csproj</code>
+            auf. Gestartet wird der Server mit
+            <b class="command">dotne<span class="nb">t b</span>in<span class="nb">/D</span>ebug/<wbr>net10.0/<wbr>Fire.dll</b> in
+            <code class="filename made">upstream/<wbr>server/</code>, wo das
+            Web-Verzeichnis liegt, das sein eigener Generator
+            geschrieben hat.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Datenbank</dt>
+<dd class="listitem"><p class="para"><code class="function">start_<wbr>database</code> startet einen
+            Container des Images <code class="literal">postgres:18</code> mit
+            einer Datenbank <code class="literal">Fire</code>, der nur auf der
+            Loopback-Adresse veröffentlicht ist, und wartet, bis er
+            Verbindungen annimmt. Der Container ist nach der
+            Prozessnummer des Skripts benannt und wird mit
+            <code class="option"><span class="nb">--r</span>m</code> und <code class="option"><span class="nb">--s</span>hm<span class="nb">-s</span>ize=1g</code>
+            gestartet, damit die Datenbanken der Prüfungen Platz haben
+            (<a class="xref" href="dev-testing.html#dev-testing-checks">Abschnitt 3.6</a>). Bei
+            <code class="literal">sqlite</code> leert die Funktion das Verzeichnis
+            <code class="filename made">sqlite/</code> im temporären
+            Verzeichnis; bei <code class="literal">sqlserver</code> startet sie
+            das Image von Microsoft, das für x86-64 gebaut ist.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Server an dieser Datenbank</dt>
+<dd class="listitem"><p class="para"><code class="function">start_<wbr>server</code> gibt beiden Servern
+            dieselbe Umgebung – <code class="envar">DatabaseType</code>,
+            <code class="envar">ConnectionString</code>,
+            <code class="envar">Kestrel__<wbr>Endpoints__<wbr>MyHttpEndpoint__Url</code>,
+            <code class="envar">externalUrl</code> und für die Anfangsdaten
+            <code class="envar">SeedDataPath</code>
+            (<code class="filename">tools/<wbr>turns<span class="nb">/s</span>eed/</code>) und
+            <code class="envar">ReseedSecret</code> –, schreibt die Ausgabe des
+            Servers in ein Protokoll im temporären Verzeichnis und fragt
+            jede halbe Sekunde <code class="uri"><span class="nb">/f</span>ire<span class="nb">/m</span>etadata</code> ab, bis eine
+            Antwort kommt. Endet ein Server, bevor er antwortet, so
+            endet auch das Skript und gibt die letzten Zeilen des
+            Protokolls aus.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Der Server wird mit SIGTERM beendet, und das Skript wartet auf
+      sein Ende. Eine Signalbehandlung (trap) beendet den Server und
+      entfernt den Container, gleich, wie das Skript endet. Einen Port für
+      PostgreSQL oder für den Server, auf dem schon jemand lauscht, lehnt
+      das Skript mit einer Zeile ab, die sagt, welche Variable zu setzen
+      ist.</p>
+<section id="dev-testing-pyrtest" class="section">
+<h3 class="title"><span class="label">3.3.1. </span>pyrtest, der Maßstab</h3>
+<p class="para"><span id="dev-testing-pyrtest-indexterm-1" class="indexterm"></span>pyrtest
+        (<code class="uri">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer/<wbr>pyrtest</code>) ist eine
+        öffentliche Suite in einem eigenen Repository: Blackbox-Tests
+        für einen FHIR-R5-Server über HTTP, in Python für
+        <b class="command">pytest</b> geschrieben. Die Suite weiß von keinem
+        der beiden Server etwas. Ihr README nennt, was sie abdeckt:
+        Anlegen, Lesen, Aktualisieren und Löschen, die Suchparameter mit
+        ihren Modifikatoren und Präfixen, Ketten, Includes, Blättern,
+        Bundles, die bedingten Interaktionen, die Historie und die
+        Ablehnung dessen, was nicht gültig ist. Den Server findet sie
+        über <code class="envar">FHIR_BASE_URL</code>.</p>
+<p class="para">Die Modi <code class="literal">scaly</code> und
+        <code class="literal">csharp</code> bauen einen Server, starten ihn auf
+        einer frischen Datenbank, führen das ganze pyrtest gegen ihn aus
+        und beenden ihn; <code class="literal">both</code> tut das für beide
+        nacheinander, jeweils auf einer eigenen Datenbank. Die Umgebung
+        für Python wird beim ersten Lauf im Verzeichnis
+        <code class="filename made">venv/</code> des temporären
+        Verzeichnisses angelegt – mit
+        <b class="command">python<span class="nb">3 -m v</span>env</b> und
+        <b class="command">pi<span class="nb">p i</span>nstall</b> für die Pakete, die pyrtest
+        verlangt; dabei werden Pakete heruntergeladen –, und sie wird
+        neu angelegt, wenn die Arbeitskopie andere Pakete verlangt als
+        die, mit denen die Umgebung angelegt wurde. pytest läuft in
+        der Arbeitskopie, Cache und Bytecode sind dabei ausgeschaltet,
+        sodass dort nichts geschrieben wird. Seinen JUnit-Bericht zählt
+        <code class="function">tally</code> aus: für jede Testdatei die
+        gelungenen Tests und alle Tests. Ein übersprungener Test gilt
+        nicht als gelungen.</p>
+<p class="para">So sah ein Lauf für dieses Buch aus: der Scaly-Server mit
+        SQLite, der Port des Servers auf 5972 gesetzt (das temporäre
+        Verzeichnis, die Arbeitskopie von pyrtest und dazzle waren
+        ebenfalls angegeben; der Pfad der SQLite-Datei ist
+        gekürzt):</p>
+<pre class="screen">
+<kbd class="userinput">FIRE_DATABASE=sqlite FIRE_HTTP_PORT=5972 tools/measure.sh scaly</kbd>
+measure: scaly -- build
+measure: scaly -- SQLite in .../sqlite/fire.db, the server on port 5972
+measure: scaly -- pyrtest
+measure: scaly -- 259 passed, 1 warning in 19.76s
+
+                                       scaly
+test_bundles.py                     11 / 11
+test_composite_search.py            14 / 14
+test_conditional_create.py           6 / 6
+test_date_precision.py              26 / 26
+test_error_handling.py              30 / 30
+test_history_versioning.py          17 / 17
+test_observation_crud.py            19 / 19
+test_patient_crud.py                19 / 19
+test_patient_pagination.py          16 / 16
+test_patient_search.py              32 / 32
+test_patient_search_advanced.py     24 / 24
+test_practitioner_search.py          8 / 8
+test_search_chaining.py             18 / 18
+test_search_includes.py             19 / 19
+all                                259 / 259</pre>
+<p class="para">Die zweite Zeile nennt die benutzte Datenbank. Die vierte
+        ist die Zusammenfassung, die pytest selbst ausgibt. Mit
+        <code class="literal">both</code> hat die Tabelle eine Spalte für jeden
+        Server; in den Läufen für dieses Buch, mit SQLite und mit
+        PostgreSQL, sahen Anfang und Ende so aus:</p>
+<pre class="screen">
+                                       scaly       csharp
+...
+all                                259 / 259    259 / 259</pre>
+<p class="para">Im temporären Verzeichnis bleiben
+        <code class="filename made">scaly<wbr>.build.log</code>,
+        <code class="filename made">scaly<wbr>.server.log</code>,
+        <code class="filename made">scaly<wbr>.pytest.log</code>, der Bericht
+        <code class="filename made">scaly.xml</code> und die Auszählung
+        <code class="filename made">scaly<wbr>.tally</code> liegen, und
+        dieselben Dateien mit <code class="literal">csharp</code> im
+        Namen.</p>
+<p class="para"><span id="dev-testing-pyrtest-indexterm-2" class="indexterm"></span>pyrtest
+        fragt, ob ein Server tut, was FHIR von ihm verlangt. Es fragt
+        nicht, ob zwei Server gleich antworten: Ein Test prüft Einzelnes
+        an einer Antwort – ihren Status, ob ein Member da ist, wie viele
+        Einträge ein Bundle hat –, und in allem, was kein Test prüft,
+        kann eine Antwort anders sein: in der Reihenfolge der Member, in
+        der Form einer Zeit, in den Links einer Seite, im Wortlaut einer
+        Ablehnung. Ein Server, bei dem alle diese Tests gelingen, kann
+        sich trotzdem in jeder Antwort vom anderen unterscheiden.
+        <code class="filename">README.md</code> sagt es in einem Satz: Wenn
+        pyrtest gelingt, heißt das nicht, dass die Server gleich
+        antworten, und der Wechsellauf hat Unterschiede gefunden, die
+        die Suite nicht gefunden hatte. pyrtest ist der Maßstab dafür,
+        was ein Server überhaupt können muss; der Vergleich ist der
+        Wechsellauf.</p>
+</section>
+</section>
+<section id="dev-testing-turns" class="section">
+<h2 class="title"><span class="label">3.4. </span>Der Wechsellauf</h2>
+<p class="para"><span id="dev-testing-turns-indexterm-1" class="indexterm"></span><b class="command">tools/<wbr>measure.s<span class="nb">h
+      t</span>urns</b> baut beide Server und startet eine einzige
+      Datenbank. Dann wechseln sich die Server an ihr ab: Der eine wird
+      gestartet, befragt und beendet, dann der andere, insgesamt
+      achtmal. Der erste Server an der leeren Datenbank ist der
+      Scaly-Server. Also legt der Scaly-Server das Schema an, und der
+      C#-Server arbeitet mit Tabellen, die er nicht angelegt
+      hat.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 8%"><col style="width: 14%"><col style="width: 78%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Zug</th>
+<th class="entry" scope="col">Server</th>
+<th class="entry" scope="col">Was er tut</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">1</td>
+<td class="entry">Scaly</td>
+<td class="entry">legt das Schema an; legt einen Patienten A an und aktualisiert ihn; legt ein Binary, eine Observation, einen Practitioner und eine Provenance an und aktualisiert sie; bekommt jede Ressource gesendet, die abgelehnt werden muss; speichert ein Binary, in dessen Daten Leerraum steht; schreibt die Ressourcen der Suchtabellen; legt per PUT die Ressourcen an, um die es in den Fragen geht</td>
+</tr>
+<tr class="row"><td class="entry">2</td>
+<td class="entry">C#</td>
+<td class="entry">liest A und dessen erste Version; aktualisiert A; legt einen Patienten B an, aktualisiert und löscht ihn; liest die vier anderen Ressourcen aus Zug 1 und schreibt seine eigenen; die Ablehnungen, das Binary und die Suchtabellen wie in Zug 1</td>
+</tr>
+<tr class="row"><td class="entry">3</td>
+<td class="entry">Scaly</td>
+<td class="entry">liest A und dessen Versionen, löscht A; findet B gelöscht vor, liest dessen Versionen, legt B wieder an; liest die vier anderen Ressourcen aus Zug 2; führt die Schritte aus <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code> aus</td>
+</tr>
+<tr class="row"><td class="entry">4</td>
+<td class="entry">C#</td>
+<td class="entry">findet A gelöscht vor und liest dessen letzte Version; liest B, wie es wieder angelegt wurde; legt A wieder an; führt dieselben Schritte aus</td>
+</tr>
+<tr class="row"><td class="entry">5, 6</td>
+<td class="entry">Scaly, C#</td>
+<td class="entry">jeder beantwortet jede Anfrage aus <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code>; geschrieben wird nichts</td>
+</tr>
+<tr class="row"><td class="entry">7, 8</td>
+<td class="entry">Scaly, C#</td>
+<td class="entry">jeder führt die Schritte aus <code class="filename">tools/<wbr>turns/<wbr>last.txt</code> aus, die ganze Typen leeren</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Jede Anfrage der ersten vier Züge, die im Skript selbst steht,
+      geht durch <code class="function">call</code>. Diese Funktion hebt den
+      Rumpf unter einer Bezeichnung auf und meldet einen Fehlschlag,
+      wenn der Status nicht der erwartete ist. Was verglichen wird und
+      welche Funktion des Skripts es tut:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Ein Server antwortet mit dem, was der andere gespeichert hat</dt>
+<dd class="listitem"><p class="para"><code class="function">same</code><span id="dev-testing-turns-indexterm-2" class="indexterm"></span>
+            vergleicht zwei aufgehobene Rümpfe mit
+            <b class="command">cmp</b>. Liest der C#-Server A, so müssen das
+            die Bytes sein, mit denen der Scaly-Server die
+            Aktualisierung beantwortet hat; liest er Version 1, so
+            müssen es die Bytes der Antwort auf das Anlegen sein; und so
+            weiter durch alle Züge und für die vier anderen Typen. IDs
+            und Zeiten sind hier gleich, denn es ist eine einzige
+            Ressource in einer einzigen Datenbank.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Beide antworten auf dieselbe Anfrage gleich</dt>
+<dd class="listitem"><p class="para"><code class="function">alike</code><span id="dev-testing-turns-indexterm-3" class="indexterm"></span>
+            vergleicht zwei Rümpfe, in denen
+            <code class="function">neutral</code> vorher die ID und
+            <code class="literal">lastUpdated</code> geleert hat: Jeder Server hat
+            aus derselben Datei eine eigene Ressource angelegt, und
+            darüber hinaus dürfen sich die beiden Antworten nicht
+            unterscheiden.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Beide hinterlassen dieselben Zeilen</dt>
+<dd class="listitem"><p class="para"><code class="function">rows_of</code> liest die Zeilen der beiden
+            Patienten aus der Tabelle und ihrer Historie. Sie werden an
+            den sieben Zeilen geprüft, die das Skript erwartet: die
+            Version, zwei Spalten, die Länge des Inhalts und was laut
+            Historie geschehen ist.
+            <code class="function">other_rows</code> liest von den vier anderen
+            Typen jede Spalte außer der ID, den Zeiten und dem Inhalt
+            und vom Inhalt nur die Länge; die Zeilen der Ressource, die
+            der eine Server geschrieben hat, müssen mit denen der
+            Ressource des anderen übereinstimmen.
+            <code class="function">search_dump</code> liest jede Zeile, die die
+            Suchtabellen eines Typs für eine Ressource enthalten, und
+            <code class="function">searches</code> hebt diese Zeilen für jede
+            Datei aus <code class="filename">tools/<wbr>turns/<wbr>search/</code> nach dem
+            Anlegen und nach dem Aktualisieren auf. Sie müssen bei
+            beiden Servern gleich sein, und es muss welche geben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Beide lehnen dasselbe ab, mit denselben Worten</dt>
+<dd class="listitem"><p class="para"><code class="function">refusals</code> sendet jede Datei aus
+            <code class="filename">tools/<wbr>turns/<wbr>refused/</code> per POST und
+            erwartet 400; die beiden OperationOutcomes werden mit
+            <code class="function">same</code> verglichen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Die Bytes eines Binarys</dt>
+<dd class="listitem"><p class="para"><code class="function">binary</code> speichert
+            <code class="filename">tools/<wbr>turns/<wbr>binary-<wbr>spaced.json</code> und
+            liest es als FHIR, als seine Bytes und mit
+            <code class="literal">_format</code>. Die Antworten müssen gleich
+            sein, und die Bytes müssen die sein, die in den Daten
+            kodiert sind – das Skript enthält sie hexadezimal. Gleich
+            sein müssen auch der Inhaltstyp der Bytes und das, was die
+            Datenbank enthält: bei PostgreSQL die Zeile der
+            Datentabelle, bei den beiden anderen, wo ein Binary keine
+            Datentabelle hat, der Inhalt der Ressource.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Jede Frage, jeder Schritt</dt>
+<dd class="listitem"><p class="para"><code class="function">asks</code> hebt für jeden Server Status,
+            Inhaltstyp und Rumpf der Antwort auf jede Anfrage aus
+            <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code> auf, und sie
+            werden mit <b class="command">cmp</b> verglichen; nichts bleibt
+            aus dem Vergleich heraus. <code class="function">steps</code> tut
+            dasselbe für die beiden Dateien mit Schritten, und
+            <code class="function">steps_<wbr>alike</code> vergleicht Status und
+            Inhaltstyp, wie sie sind, und den Rumpf, nachdem er durch
+            <code class="function">step_neutral</code> gegangen ist.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Ein Fehlschlag ist eine Zeile, die mit
+      <code class="literal">turns: FAIL</code> beginnt. Sie nennt eine Anfrage und
+      den Status, der nicht der erwartete war, oder bei einem Vergleich
+      die Anfrage, was jeder der Server geantwortet hat, und den Aufruf
+      von <b class="command">diff</b> für die beiden Dateien im temporären
+      Verzeichnis. Dort ist jede Antwort als
+      <code class="filename made">turns<wbr>.<var class="replaceable">Bezeichnung</var>.body</code>
+      aufgehoben. Nach einem Fehlschlag läuft das Skript weiter, sodass
+      ein einziger Lauf alle zeigt; es endet dann mit
+      <code class="literal">turns: FAILED</code> und Status 1. Sonst beginnt die
+      letzte Zeile mit <code class="literal">turns: passed</code> und zählt, was
+      verglichen wurde: die Anfragen und Zeilen der ersten Züge, die
+      Zeilen der Suchtabellen, die abgelehnten Ressourcen, die gleich
+      beantworteten Anfragen und die gleich beantworteten schreibenden
+      Schritte.</p>
+<section id="dev-testing-turns-files" class="section">
+<h3 class="title"><span class="label">3.4.1. </span>Die Dateien von <code class="filename">tools/<wbr>turns/</code></h3>
+<p class="para"><span id="dev-testing-turns-files-indexterm-1" class="indexterm"></span>Was
+        die Server gefragt werden, steht nicht im Skript, sondern in
+        Dateien, eine Anfrage je Zeile. Eine leere Zeile und eine Zeile,
+        die mit <code class="literal">#</code> beginnt, werden übergangen.</p>
+<p class="para"><span id="dev-testing-turns-files-indexterm-2" class="indexterm"></span><code class="filename">tools/<wbr>turns/<wbr>queries.txt</code>
+        enthält die Fragen an beide Server; gestellt werden sie an der
+        Datenbank, wie die ersten vier Züge sie hinterlassen haben. Eine
+        Zeile besteht aus einem Wort und dem, was es braucht:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Zeile</th>
+<th class="entry" scope="col">Die Anfrage</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">GET <var class="replaceable">Pfad</var></code></td>
+<td class="entry">ein GET unterhalb von <code class="uri"><span class="nb">/f</span>ire/</code>, das <code class="literal">application/<wbr>fhir+json</code> verlangt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">AS <var class="replaceable">Medientyp</var> <var class="replaceable">Pfad</var></code></td>
+<td class="entry">ein GET mit einer anderen Kopfzeile <code class="literal">Accept</code>: XML, eine HTML-Seite</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">FILE <var class="replaceable">Pfad</var></code></td>
+<td class="entry">ein GET mit einem Pfad von der Wurzel aus, ohne die Kopfzeile <code class="literal">Accept</code> der anderen: eine Datei des Web-Verzeichnisses, <code class="uri"><span class="nb">/h</span>ealthz</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">POST <var class="replaceable">Pfad</var> <var class="replaceable">Formular</var></code></td>
+<td class="entry">ein POST mit einem Formular, wie es eine Suche über <code class="literal">_search</code> sendet</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">BUNDLE <var class="replaceable">Datei</var></code></td>
+<td class="entry">ein POST mit einer Datei aus <code class="filename">tools/<wbr>turns/<wbr>bundles/</code> an <code class="uri"><span class="nb">/f</span>ire</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">PUT <var class="replaceable">Pfad</var> <var class="replaceable">Datei</var></code></td>
+<td class="entry">ein PUT mit einer Datei aus <code class="filename">tools/<wbr>turns/</code>, die beide Server ablehnen</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><code class="literal">{A}</code> und <code class="literal">{B}</code> in einem
+        Pfad sind die IDs der beiden Patienten aus den ersten Zügen. Die
+        meisten Zeilen fragen nach den Ressourcen aus
+        <code class="filename">tools/<wbr>turns/<wbr>linked/</code>, die eigene IDs haben
+        und aufeinander verweisen.</p>
+<p class="para"><span id="dev-testing-turns-files-indexterm-3" class="indexterm"></span><code class="filename">tools/<wbr>turns/<wbr>steps.txt</code>
+        enthält, was ein Server tut, wenn er schreibt. Eine Zeile
+        besteht aus einer Methode, einem Pfad unterhalb von
+        <code class="uri"><span class="nb">/f</span>ire/</code> und, wenn die Anfrage einen Rumpf hat, der
+        Datei aus <code class="filename">tools/<wbr>turns/</code>, die gesendet wird.
+        Was hinter <code class="literal"> | </code> steht, wird als Kopfzeile der
+        Anfrage gesendet:</p>
+<pre class="programlisting">
+<code class="language-sh">PUT Patient?identifier=urn:steps|zz{S}-cu steps/patient-cu.json
+GET Patient?identifier=urn:steps|zz{S}-cu
+PUT Patient/zz{S}-prov steps/patient-prov2.json | X-Provenance: {}
+!GET ../purgeschema/Practitioner</code></pre>
+<p class="para"><span id="dev-testing-turns-files-indexterm-4" class="indexterm"></span>Jeder
+        Server führt die Schritte in einem eigenen Zug aus, an der
+        Datenbank, in die der andere schon geschrieben hat. Deshalb
+        arbeitet jeder mit eigenen Ressourcen: <code class="literal">{S}</code> in
+        einem Pfad wird beim Scaly-Server zu <code class="literal">s</code> und
+        beim C#-Server zu <code class="literal">c</code>, und
+        <code class="literal">zz{S}</code> in der Datei mit dem Rumpf oder in
+        einer Kopfzeile wird zu <code class="literal">zzs</code> oder
+        <code class="literal">zzc</code>. Ein Pfad, der mit
+        <code class="literal">../</code> beginnt, verlässt <code class="uri"><span class="nb">/f</span>ire/</code>: Die
+        Wartungsrouten liegen daneben. Eine Zeile, die mit
+        <code class="literal">!</code> beginnt, wird ausgeführt und nicht
+        verglichen; sie räumt weg, was die Züge davor bei den beiden
+        Servern verschieden hinterlassen haben.
+        <code class="filename">tools/<wbr>turns/<wbr>last.txt</code><span id="dev-testing-turns-files-indexterm-5" class="indexterm"></span>
+        hat dieselbe Form und enthält die Schritte, die einen ganzen Typ
+        leeren; deshalb kommen sie erst, wenn alles andere verglichen
+        ist.</p>
+<p class="para">Wie viele Zeilen der drei Dateien Anfragen sind, lässt sich
+        so zählen, wie das Skript sie zählt:</p>
+<pre class="programlisting">
+<code class="language-sh">grep -vc <span class="s">'^#\|^$'</span> tools/turns/queries.txt tools/turns/steps.txt tools/turns/last.txt</code></pre>
+<p class="para">Es sind mehr als vierhundert Anfragen und mehr als
+        zweihundertfünfzig Schritte. <code class="filename">README.md</code>
+        nennt beide Zahlen; die der Schritte ist dort, wie in der
+        letzten Zeile des Wechsellaufs, die Summe aus den beiden Dateien
+        mit Schritten. Zwei der Schritte sind mit <code class="literal">!</code>
+        markiert: Sie werden ausgeführt und gezählt, aber nicht
+        verglichen. Wenn die Datenbank nicht PostgreSQL ist, übergeht
+        das Skript zwei der Anfragen
+        (<a class="xref" href="dev-testing.html#dev-testing-questions-write-nothing">Abschnitt 3.12.7</a>). Seine
+        letzte Zeile nennt dann zwei weniger als die Zeile, die es bei
+        Zug 5 ausgibt, denn diese zählt die Zeilen der Datei.</p>
+<p class="para">Die übrigen Testvorlagen werden an ihren Namen gefunden, und
+        für eine neue Datei ist nirgends eine Zeile nötig:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Dateien</th>
+<th class="entry" scope="col">Was mit jeder geschieht</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>turns/<wbr>linked/</code><code class="literal"><var class="replaceable">Typ</var>.<var class="replaceable">ID</var>.json</code></td>
+<td class="entry">in Zug 1 per PUT unter ihrer ID gesendet: die Ressourcen, um die es in den Fragen geht</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>turns<span class="nb">/g</span>one/</code><code class="literal"><var class="replaceable">Typ</var>.<var class="replaceable">ID</var>.json</code></td>
+<td class="entry">in Zug 1 zweimal per PUT gesendet und dann gelöscht: was von einer Ressource übrig ist, die es nicht mehr gibt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>turns/<wbr>refused/</code><code class="literal"><var class="replaceable">Typ</var>.<var class="replaceable">Fall</var>.json</code></td>
+<td class="entry">im ersten Zug jedes Servers per POST gesendet; muss mit 400 und mit denselben Worten beantwortet werden</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>turns/<wbr>search/</code><code class="literal"><var class="replaceable">Typ</var>.json</code>, <code class="literal"><var class="replaceable">Typ</var>.update.json</code></td>
+<td class="entry">per POST gesendet, dann durch die Aktualisierung ersetzt; die Zeilen der Suchtabellen werden nach beidem aufgehoben</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>turns/<wbr>search/</code><code class="literal"><var class="replaceable">Typ</var>.<var class="replaceable">Name</var>.json</code></td>
+<td class="entry">nur per POST gesendet, die Zeilen dazu werden aufgehoben</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>turns/<wbr>rows.sql</code></td>
+<td class="entry">Zeilen, die in Zug 1 an den Servern vorbei geschrieben werden, für Suchen, zu denen keine Ressource des Modells eine Tabelle füllen kann; das Skript schreibt die Tabellennamen für SQLite und SQL Server um</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>turns<span class="nb">/s</span>eed/</code></td>
+<td class="entry">die Anfangsdaten, die beide Server in eine Datenbank laden, die sie anlegen (<code class="envar">SeedDataPath</code>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Dateien, die direkt in <code class="filename">tools/<wbr>turns/</code>
+        liegen – <code class="filename">tools/<wbr>turns/<wbr>patient.json</code> mit ihrer
+        Aktualisierung und je ein Paar für die vier anderen Typen –,
+        sind die Ressourcen der ersten vier Züge. Sie sind mit Absicht
+        schwierig: <code class="filename">tools/<wbr>turns/<wbr>patient.json</code> enthält
+        Zeichen außerhalb von ASCII, Steuerzeichen, eine Dezimalzahl mit
+        einer Null am Ende und eine mit Exponent und in
+        <code class="literal">meta</code> eine <code class="literal">versionId</code>, die
+        nicht vom Server stammt.</p>
+</section>
+<section id="dev-testing-turns-hand" class="section">
+<h3 class="title"><span class="label">3.4.2. </span>Eine Zeile von Hand</h3>
+<p class="para">Um zu sehen, was eine Zeile fragt, kann man sie von Hand an
+        einen der Server senden, mit den Kopfzeilen, die
+        <code class="function">asks</code> und <code class="function">steps</code> senden.
+        Das folgende Beispiel legt die Ressourcen, die aufeinander
+        verweisen, per PUT in einem laufenden Server an und sendet drei
+        Zeilen aus <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code> und eine aus
+        <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code>
+        (<code class="filename">book<span class="nb">/e</span>xamples/<wbr>dev-<wbr>testing/<wbr>line.sh</code>; dort ist
+        <code class="literal">$BASE</code> die Adresse des Servers mit
+        <code class="uri"><span class="nb">/f</span>ire</code> und <code class="literal">$T</code> das Verzeichnis
+        <code class="filename">tools/<wbr>turns/</code>):</p>
+<pre class="programlisting">
+<code class="language-sh">curl -s -o body -w <span class="s">'%{http_code} %{content_type}\n'</span> \
+  -H <span class="s">'Accept: application/fhir+json'</span> <span class="s">"$BASE/Patient?_id=p1,p2,nope"</span>
+
+sed <span class="s">'s/zz{S}/zzs/g'</span> <span class="s">"$T/steps/patient-cu.json"</span> &#62; step.json
+curl -s -o body -w <span class="s">'%{http_code} %{content_type}\n'</span> \
+  -H <span class="s">'Accept: application/fhir+json'</span> -X PUT \
+  -H <span class="s">'Content-Type: application/fhir+json'</span> --data-binary @step.json \
+  <span class="s">"$BASE/Patient?identifier=urn:steps|zzs-cu"</span></code></pre>
+<p class="para">Die Zeile mit Status und Inhaltstyp ist das, was neben dem
+        Rumpf aufgehoben wird. Der Scaly-Server beantwortete die drei
+        Fragen so; die eine lange Zeile des Bundles ist gekürzt:</p>
+<pre class="screen">
+== GET Patient?_id=p1,p2,nope
+200 application/fhir+json
+{"resourceType":"Bundle","type":"searchset","link":[{"relation":"self",
+...
+== AS text/html Patient/p1
+200 text/html
+&#60;!DOCTYPE html&#62;
+&#60;html&#62;
+  &#60;head&#62;
+    &#60;title&#62;Patient&#60;/title&#62;
+== FILE /healthz
+200 text/plain
+healthy</pre>
+<p class="para">Den Schritt beantwortete er in einem der Läufe mit dem Rumpf,
+        der unten in der zweiten Zeile steht. Die dritte Zeile zeigt, was
+        <code class="function">step_neutral</code> davon übrig lässt; das wird mit
+        der Antwort des C#-Servers verglichen:</p>
+<pre class="screen">
+201 application/fhir+json
+{"resourceType":"Patient","identifier":[{"system":"urn:steps","value":"zzs-cu"}],"gender":"other","name":[{"family":"Conditional"}],"id":"ac47ce90-c423-4463-ab6a-1736b3261122","meta":{"versionId":"1","lastUpdated":"2026-12-29T12:22:59.700\u002B00:00"}}
+{"resourceType":"Patient","identifier":[{"system":"urn:steps","value":"zz?-cu"}],"gender":"other","name":[{"family":"Conditional"}],"id":"&#60;id&#62;","meta":{"versionId":"1","lastUpdated":"&#60;time&#62;"}}</pre>
+</section>
+<section id="dev-testing-adding" class="section">
+<h3 class="title"><span class="label">3.4.3. </span>Einen Vergleich hinzufügen</h3>
+<p class="para"><span id="dev-testing-adding-indexterm-1" class="indexterm"></span>Ein
+        neues Verhalten bekommt seine Zeilen in den Dateien, und
+        zwar in derselben Änderung, die es einführt. Welche Datei die
+        richtige ist, hängt davon ab, was die Anfrage tut.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Sie liest</dt>
+<dd class="listitem"><p class="para">Eine Zeile in
+              <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code>, neben den
+              Zeilen ihrer Art; nur über einigen der Arten steht ein
+              Kommentar. Zeigt keine Ressource aus
+              <code class="filename">tools/<wbr>turns/<wbr>linked/</code> den Fall, so
+              kommt dort eine neue Datei hinzu, benannt nach ihrem Typ
+              und einer ID, die keine andere hat. Sie ändert die
+              Antworten auf die Zeilen, die ihren Typ auflisten oder
+              zählen, und zwar bei beiden Servern gleich.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Sie schreibt</dt>
+<dd class="listitem"><p class="para">Zeilen in <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code>:
+              der Schreibvorgang und dahinter ein GET, das zeigt, was er
+              hinterlassen hat. Jede ID, jeder Identifier und jeder Name,
+              den der Schritt anlegt, enthält <code class="literal">zz{S}</code>;
+              der Rumpf ist eine Datei in
+              <code class="filename">tools/<wbr>turns/<wbr>steps/</code>. Keine Zeile des
+              Wechsellaufs sendet ein Bundle, das schreibt: Die Bundles
+              aus <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code> ändern
+              nichts, und das eine aus
+              <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code>, das an
+              <code class="literal">..<span class="nb">/f</span>ire</code> gesendet wird, liest nur. Eine
+              Transaktion und ein Batch, die schreiben, gehören zu den
+              Schritten der Variante
+              (<a class="xref" href="dev-testing.html#dev-testing-variant">Abschnitt 3.7</a>), deren Skript die
+              Zeile
+              <code class="literal">BUNDLE <var class="replaceable">Datei</var></code>
+              kennt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Sie muss beim Anlegen abgelehnt werden</dt>
+<dd class="listitem"><p class="para">Eine Datei in
+              <code class="filename">tools/<wbr>turns/<wbr>refused/</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Sie ändert, was eine Suchtabelle enthält</dt>
+<dd class="listitem"><p class="para">Eine Datei in <code class="filename">tools/<wbr>turns/<wbr>search/</code>
+              mit dem Element, das der Suchparameter liest.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Sie leert einen ganzen Typ oder füllt ihn neu</dt>
+<dd class="listitem"><p class="para">Eine Zeile in
+              <code class="filename">tools/<wbr>turns/<wbr>last.txt</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Sie braucht ein Modell, das fire nicht hat</dt>
+<dd class="listitem"><p class="para">Eine Variante
+              (<a class="xref" href="dev-testing.html#dev-testing-variant">Abschnitt 3.7</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Danach wird der Wechsellauf ausgeführt. Schlägt eine neue
+        Zeile fehl, so hat sie einen Unterschied gefunden: Behoben wird
+        der Unterschied im Scaly-Server, nie in der Zeile.</p>
+</section>
+</section>
+<section id="dev-testing-client" class="section">
+<h2 class="title"><span class="label">3.5. </span>Der Client und das geordnete Ende</h2>
+<p class="para"><span id="dev-testing-client-indexterm-1" class="indexterm"></span><span id="dev-testing-client-indexterm-2" class="indexterm"></span><b class="command">tools/<wbr>measure.s<span class="nb">h
+      c</span>lient</b> baut beide Server und das Programm
+      <code class="filename">tools/<wbr>client-<wbr>test/<wbr>client-<wbr>test<wbr>.scaly</code>, das die
+      Pakete aus <a class="xref" href="dev-client.html">Kapitel 11</a> benutzt. Es führt jede
+      Interaktion des Clients aus, dazu Suchen, die mit den erzeugten
+      Suchparametern gebaut sind, und zwar an Ressourcen, die es als
+      seine eigenen kennzeichnet. Für jeden Server legt das Skript eine
+      frische Datenbank an, startet den Server und führt das Programm mit
+      dem Port des Servers und mit dem Namen des Servers als Kennzeichen
+      aus. Das Programm gibt entweder aus, was fehlgeschlagen ist, mit
+      dem Status und dem Anfang der letzten Antwort des Servers, oder
+      eine einzige Zeile. Die Zeilen davor und dahinter fügt das Skript
+      hinzu; ein Lauf mit SQLite für dieses Buch gab aus:</p>
+<pre class="screen">
+<kbd class="userinput">FIRE_DATABASE=sqlite tools/measure.sh client</kbd>
+client: scaly
+client: passed -- 54 checks
+client: scaly ended in order on SIGTERM
+client: csharp
+client: passed -- 54 checks
+client: csharp ended in order on SIGTERM</pre>
+<p class="para">Das Programm lässt sich auch von Hand für einen laufenden Server
+      aufrufen, mit dessen Port und einem Kennzeichen:
+      <b class="command">server/<wbr>build/<wbr>client<span class="nb">-t</span>es<span class="nb">t 5</span>08<span class="nb">0 m</span>ine</b>.</p>
+<p class="para">Einige dieser Prüfungen fragen nicht den Server, der getestet
+      wird. Was der Client tut, wenn eine Verbindung abbricht, sichert ein
+      Stellvertreter, den das Programm in sich selbst laufen lässt, an
+      einem Port, den das System ihm gibt: ein Server, der eine Anfrage
+      annimmt und die Antwort abschneidet
+      (<a class="xref" href="dev-client.html">Kapitel 11</a>).</p>
+<p class="para"><span id="dev-testing-client-indexterm-3" class="indexterm"></span>Danach
+      prüft <code class="function">stops</code> das Ende des Servers. Ein Client
+      öffnet mit <b class="command">nc</b> eine Verbindung, sendet eine
+      Anfrage und schweigt dann dreißig Sekunden lang; der Server bekommt
+      SIGTERM und muss innerhalb von zehn Sekunden beendet sein, mit
+      Status 0. Wartet ein Server auf den schweigenden Client, so schlägt
+      der Test fehl, ebenso wenn er mit einem anderen Status endet. Die
+      letzte Zeile, die der Scaly-Server ausgibt, ist dann
+      <code class="literal">Application is shutting down...</code> (die Anwendung
+      wird beendet).</p>
+</section>
+<section id="dev-testing-checks" class="section">
+<h2 class="title"><span class="label">3.6. </span>Die Prüfungen: was der Scaly-Server für sich allein einhalten muss</h2>
+<p class="para"><span id="dev-testing-checks-indexterm-1" class="indexterm"></span><span id="dev-testing-checks-indexterm-2" class="indexterm"></span>Eine
+      Prüfung fragt den Scaly-Server allein und sagt, was die richtige
+      Antwort ist: der Status einer Ablehnung und ihr Wortlaut, wie viele
+      Ressourcen nach einer Löschung übrig sind, dass der Prozess noch
+      läuft. Jede ist ein Skript in <code class="filename">tools/<wbr>checks/</code>,
+      das einen eigenen Server auf einer eigenen Datenbank startet, ihn
+      befragt und mit einer einzigen Zeile endet.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 24%"><col style="width: 76%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Prüfung</th>
+<th class="entry" scope="col">Was sie sichert</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>alive.sh</code></td>
+<td class="entry">der Server startet auf einer leeren Datenbank, antwortet, speichert und findet einen Patienten</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>conditional.sh</code></td>
+<td class="entry">bedingtes Löschen, Aktualisieren oder Anlegen findet, auch in einem Bundle, was die Suche nach seinen Kriterien findet; ein Kriterium, das sich nicht anwenden lässt, wird abgelehnt, und nichts wird geschrieben</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>criteria.sh</code></td>
+<td class="entry">ein bedingtes Löschen für jede Zeile der Tabelle <code class="filename">tools/<wbr>checks/<wbr>criteria.txt</code>: der Status, wie viele Ressourcen übrig sind, der Wortlaut einer Ablehnung</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>writes.sh</code></td>
+<td class="entry">eine übernommene Version und ein PUT in einem Bundle haben den Typ und die ID, die ihre Adresse nennt; der Rollback einer einzigen Version wird abgelehnt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>small.sh</code></td>
+<td class="entry">eine fehlerhafte Anfrage wird abgelehnt und der Fehler genannt, mit 400 und nicht mit 500 oder 503; die Links eines Bundles führen zu dem, was sie nennen; ein Wert einer Suche steht für sich selbst; ein Schreibvorgang, der eine andere Version verlangt oder den Typ einer Ressource ändern würde, wird nicht ausgeführt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>limits.sh</code></td>
+<td class="entry">keine Anfrage beendet den Prozess: Suchen mit bis zu 2500 Alternativen, eine Kette, die auf 1200 Ressourcen passt; und eine bedingte Interaktion wird abgelehnt, wenn auf ihre Kette oder umgekehrte Kette mehr als zehntausend Ressourcen passen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>start.sh</code></td>
+<td class="entry">was der Server bei seinem Start ablehnt, mit welchem Status und welcher Zeile: Einstellungen, Datenbanken, ein belegter Port, Anfangsdaten, Upgrade-Schritte</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>expect.sh</code></td>
+<td class="entry">ein Rumpf, der spät kommt: die Zwischenantwort auf <code class="literal">Expect: 100<span class="nb">-c</span>ontinue</code>, eine Ablehnung, die einen noch sendenden Client erreicht. Diese Prüfung wartet zweimal eine Minute Stille ab und braucht über zwei Minuten</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>pages.sh</code></td>
+<td class="entry">in der HTML-Form einer Antwort wird kein Wert einer Ressource und kein Teil einer Anfrage zu Markup</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>checks/<wbr>binary.sh</code></td>
+<td class="entry">ein Binary, das als seine Bytes gelesen wird, geht so hinaus, wie es hereingekommen ist, mit den Kopfzeilen, die einen Browser davon abhalten, es auszuführen</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Zuerst wird der Server erzeugt und gebaut
+      (<a class="xref" href="dev-building.html">Kapitel 2</a>). Dann führt
+      <code class="filename">tools/<wbr>checks/<wbr>run.sh</code> die genannten Prüfungen aus
+      oder, wenn keine genannt ist, alle:</p>
+<pre class="screen">
+<kbd class="userinput">FIRE_CHECK_PORT=5972 tools/checks/run.sh alive conditional writes</kbd>
+alive: passed -- 4 checks
+conditional: passed -- 117 checks
+writes: passed -- 43 checks
+checks: passed -- 3 scripts</pre>
+<p class="para">Eine Prüfung, die fehlschlägt, meldet jede Abweichung in einer
+      eigenen Zeile und macht weiter, und der Lauf endet mit Status 1.
+      Folgendes meldet <code class="filename">tools/<wbr>checks/<wbr>writes.sh</code> bei
+      einem Server, der eine Ressource eines anderen Typs übernimmt; die
+      meisten Zeilen sind hier weggelassen:</p>
+<pre class="screen">
+writes: FAIL -- an Observation taken in as a Patient: expected 400, got 200
+...
+writes: FAILED -- 32 of 43 checks
+checks: FAILED -- 1 of 1 scripts</pre>
+<p class="para"><span id="dev-testing-checks-indexterm-3" class="indexterm"></span><span id="dev-testing-checks-indexterm-4" class="indexterm"></span><span id="dev-testing-checks-indexterm-5" class="indexterm"></span>Vier
+      Variablen bestimmen, was geprüft wird. <code class="envar">FIRE_SERVER</code>
+      nennt einen anderen Server als
+      <code class="filename made">server/<wbr>build<span class="nb">/f</span>ire</code>, etwa einen
+      älteren Build, und <code class="envar">FIRE_WEBROOT</code> ein anderes
+      Web-Verzeichnis als
+      <code class="filename made">server/<wbr>wwwroot</code>.
+      <code class="envar">FIRE_CHECK_PORT</code> ist der Port, ohne Angabe 5587.
+      <code class="envar">FIRE_CHECK_PG</code> ist die Verbindungszeichenfolge eines
+      PostgreSQL, ohne dessen Datenbank, und tritt an die Stelle von
+      SQLite: Jeder Start nennt dort eine neue Datenbank, und der Server
+      legt sie an. Keine davon wird wieder entfernt, und ein PostgreSQL in
+      einem Container braucht für sie Platz in seinem gemeinsamen Speicher:
+      Docker gibt ihm 64 MB, und wenn sie voll sind, endet eine Prüfung mit
+      <code class="literal">the server did not start</code> (der Server ist nicht
+      gestartet); <code class="option"><span class="nb">--s</span>hm<span class="nb">-s</span>ize=1g</code> gibt ihm mehr.
+      Was <code class="filename">tools/<wbr>checks/<wbr>start.sh</code> nicht
+      fragen kann, überspringt es und meldet das: die Starts auf einem
+      PostgreSQL, wenn keines genannt ist, und die Upgrade-Schritte, wenn
+      <b class="command">scaly</b> nicht im <code class="envar">PATH</code> liegt oder
+      <code class="envar">FIRE_SERVER</code> gesetzt ist, denn dafür baut es eigene
+      Server.</p>
+<p class="para"><b class="command">tools/<wbr>measure.s<span class="nb">h c</span>hecks</b> erledigt das alles:
+      Es erzeugt den Server, baut ihn und führt die Prüfungen aus, alle
+      oder nur die hinter dem Wort genannten. Die Datenbank ist SQLite,
+      es sei denn, <code class="envar">FIRE_DATABASE</code> nennt
+      <code class="literal">postgresql</code>; dann startet das Skript einen
+      eigenen Container. <code class="literal">sqlserver</code> wird mit
+      <code class="literal">the checks run on sqlite and postgresql</code> (die
+      Prüfungen laufen mit SQLite und PostgreSQL) abgelehnt. Geprüft wird
+      der Server, den das Skript gerade gebaut hat, gleich, was
+      <code class="envar">FIRE_SERVER</code> nennt, an dem Port, den
+      <code class="envar">FIRE_HTTP_PORT</code> nennt.</p>
+<section id="dev-testing-checks-writing" class="section">
+<h3 class="title"><span class="label">3.6.1. </span>Eine Prüfung schreiben</h3>
+<p class="para"><span id="dev-testing-checks-writing-indexterm-1" class="indexterm"></span><span id="dev-testing-checks-writing-indexterm-2" class="indexterm"></span>Eine
+        Prüfung ist ein Skript für <b class="command">bash</b>, das
+        <code class="filename">tools/<wbr>checks/<wbr>lib.sh</code> einliest, fragt und mit
+        <code class="function">finish</code> endet.
+        <code class="filename">tools/<wbr>checks/<wbr>alive.sh</code> ist das kürzeste; unter
+        seinem Kopf steht nur dies:</p>
+<pre class="programlisting">
+<code class="language-sh">. <span class="s">"$(dirname "</span><span class="e">$0</span><span class="s">")/lib.sh"</span>
+start_server
+is <span class="s">"the capability statement"</span> <span class="n">200</span> <span class="s">"$(status GET metadata)"</span>
+is <span class="s">"a Patient created"</span> <span class="n">201</span> <span class="s">"$(post Patient '{"</span>resourceType<span class="s">":"</span>Patient<span class="s">","</span>name<span class="s">":[{"</span>family<span class="s">":"</span>Alive<span class="s">"}]}')"</span>
+is <span class="s">"found again"</span> <span class="n">1</span> <span class="s">"$(total 'Patient?family=Alive')"</span>
+holds <span class="s">"the server still runs"</span> alive
+finish</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="function">start_<wbr>server</code>, <code class="function">start_<wbr>plain</code></dt>
+<dd class="listitem"><p class="para">Die erste startet den Server auf einer neuen, leeren
+              Datenbank, zusätzlich mit den Einstellungen, die dahinter
+              angegeben sind, und wartet, bis er antwortet; ein weiterer
+              Aufruf beendet den vorigen Server und nimmt eine andere
+              Datenbank. Die zweite startet ihn mit genau den angegebenen
+              Einstellungen und wartet nicht: Sie ist für einen Start
+              gedacht, der abgelehnt werden muss.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">status</code>, <code class="function">post</code>, <code class="function">put</code>, <code class="function">total</code></dt>
+<dd class="listitem"><p class="para">Eine Anfrage. Die ersten drei liefern den Status und
+              hinterlassen den Rumpf in
+              <code class="filename made">$WORK<span class="nb">/b</span>ody</code> und die
+              Kopfzeilen in <code class="filename made">$WORK<span class="nb">/h</span>ead</code>;
+              <code class="function">total</code> liefert, wie viele Ressourcen
+              eine Suche findet.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="function">is</code>, <code class="function">holds</code></dt>
+<dd class="listitem"><p class="para">Was gelten muss: ein Name, der erwartete Wert und der,
+              der gekommen ist; oder ein Name und ein Befehl, der gelingen
+              muss, zum Beispiel <code class="function">alive</code>, das fragt, ob
+              der zuletzt gestartete Server noch läuft.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Ein neues Skript im Verzeichnis braucht nirgends eine Zeile:
+        <code class="filename">tools/<wbr>checks/<wbr>run.sh</code> führt alle aus, die dort
+        liegen. Ein neuer Fall eines Kriteriums ist eine Zeile in
+        <code class="filename">tools/<wbr>checks/<wbr>criteria.txt</code>, mit Tabulatoren
+        zwischen der Anfrage, dem Status, der Anzahl der übrigen
+        Ressourcen und dem Wortlaut der Ablehnung.</p>
+</section>
+<section id="dev-testing-pages" class="section">
+<h3 class="title"><span class="label">3.6.2. </span>Die Skripte des Web-Verzeichnisses: <code class="filename">tools/<wbr>pages-<wbr>test.sh</code></h3>
+<p class="para"><span id="dev-testing-pages-indexterm-1" class="indexterm"></span>Was
+        die Skripte der erzeugten Seiten aus einer Ressource machen, lässt
+        sich nicht erkennen, indem man einen Server fragt.
+        <code class="filename">tools/<wbr>pages-<wbr>test.sh</code> führt die Skripte des
+        Web-Verzeichnisses für jeden Ressourcentyp unter node aus, mit
+        einem kleinen Stellvertreter für das Dokument eines Browsers
+        (<code class="filename">tools/<wbr>pages-<wbr>test/<wbr>dom.mjs</code>). Die Werte seiner
+        Ressourcen sind Markup. Das Programm
+        <code class="filename">tools/<wbr>pages-<wbr>test/<wbr>pages-<wbr>test.mjs</code> prüft, dass
+        kein Wert zu einem Element, einem Attribut oder einem Skript wird,
+        dass Save (speichern) zurücksendet, womit die Seite geöffnet
+        wurde, und dass jede Stelle, an der ein Skript einen Wert in einen
+        Text einfügt, eine der Formen hat, die das Programm auflistet.
+        Eine neue Stelle ohne Maskierung schlägt deshalb fehl, gleich, in
+        welchem Typ sie steht.</p>
+<pre class="programlisting">
+<code class="language-sh">tools/generate.sh
+tools/pages-<span class="k">test</span>.sh</code></pre>
+<p class="para">Als Argument nimmt das Skript ein anderes Web-Verzeichnis
+        entgegen, und <code class="envar">NODE</code> nennt das node, das benutzt
+        werden soll. Es braucht keinen Server und keinen Browser und endet
+        mit Status 1, wenn etwas fehlgeschlagen ist.</p>
+</section>
+</section>
+<section id="dev-testing-variant" class="section">
+<h2 class="title"><span class="label">3.7. </span>Ein geändertes Modell: <code class="filename">tools/<wbr>variant-<wbr>test.sh</code></h2>
+<p class="para"><span id="dev-testing-variant-indexterm-1" class="indexterm"></span><span id="dev-testing-variant-indexterm-2" class="indexterm"></span>Das
+      Modell, aus dem fire gebaut wird, nutzt nicht alles, was die
+      Generatoren können. Was darin fehlt, wird anhand einer Variante
+      verglichen: eines Verzeichnisses in
+      <code class="filename">tools/<wbr>variants/</code> mit einem
+      <code class="literal">model.py</code>, das aus
+      <code class="filename">model/<wbr>fhir.xml</code> ein Modell erzeugt, einem
+      <code class="literal">steps.txt</code> und den in den Schritten genannten
+      Dateien mit den Rümpfen. Das Skript bekommt den Namen der
+      Variante:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/variant-<span class="k">test</span>.sh nohistory</code></pre>
+<p class="para">Es erzeugt das Modell der Variante in seinem temporären
+      Verzeichnis und daraus beide Server, ebenfalls dort und nicht im
+      Quellbaum: den Scaly-Server mit
+      <code class="filename">codegen/<wbr>scaly.dsl</code> und
+      <code class="filename">tools/<wbr>schema.sh</code> neben einer Kopie der Pakete,
+      den C#-Server mit <code class="filename">upstream/<wbr>codegen/<wbr>map.dsl</code> in
+      einer Kopie von <code class="filename">upstream/</code>. Jeder Server bekommt
+      eine eigene Datenbank, <code class="literal">FireS</code> und
+      <code class="literal">FireC</code>, legt dort sein Schema an und führt die
+      Schritte aus. Dann müssen drei Dinge gleich sein:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">die Antwort auf jeden Schritt: der Status, die Kopfzeilen
+          <code class="literal">Location</code>, <code class="literal">ETag</code> und
+          <code class="literal">Content<span class="nb">-T</span>ype</code> und der Rumpf, jeweils ohne IDs
+          und Zeiten;</p>
+</li>
+<li class="listitem"><p class="para">das Schema: bei PostgreSQL, was <b class="command">pg_dump</b>
+          darüber ausgibt, bei SQLite <code class="literal">.schema</code> von
+          <b class="command">sqlite3</b>, bei SQL Server die Spalten und
+          Indizes aus den Systemtabellen;</p>
+</li>
+<li class="listitem"><p class="para">jede Zeile jeder Tabelle, der Inhalt als Text, ohne die
+          Spalten mit Zeiten und mit ersetzten IDs und Zeiten im Text –
+          und es muss Zeilen geben.</p>
+</li>
+</ul>
+</div>
+<p class="para">Ein Schritt hat die Form einer Zeile aus
+      <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code>, aber ohne Marke, weil
+      jeder Server seine Datenbank für sich hat; eine Zeile
+      <code class="literal">BUNDLE <var class="replaceable">Datei</var></code> sendet
+      ein Bundle per POST.</p>
+<p class="para"><span id="dev-testing-variant-indexterm-3" class="indexterm"></span>Die
+      einzige vorhandene Variante,
+      <code class="filename">tools/<wbr>variants/<wbr>nohistory/</code>, gibt zwei Elementen
+      <code class="tag">resource</code> des Modells das Attribut
+      <code class="tag">history</code> mit dem Wert
+      <code class="literal">false</code>: Practitioner und Binary, dessen Bytes bei
+      PostgreSQL in einer eigenen Tabelle liegen. Ihre Schritte fragen,
+      was ein Typ ohne Historie auf das Lesen einer Version, auf
+      <code class="literal">$undelete</code> und <code class="literal">_rollback</code>
+      antwortet, was eine Löschung übrig lässt, wie ein solcher Typ von
+      einem aus gefunden wird, der eine Historie hat, und was die
+      Wartungsrouten mit ihm tun. In einem Lauf mit SQLite für dieses Buch
+      antworteten beide Server mit der Version, die ein vierter
+      Schreibvorgang hinterlassen hatte, und mit keiner davor (erst der
+      Status, dann der Schritt):</p>
+<pre class="screen">
+200 GET Practitioner/np1/_history/4
+404 GET Practitioner/np1/_history/1
+404 GET Practitioner/np1/_history</pre>
+<p class="para">Eine neue Variante ist ein neues Verzeichnis mit diesen Dateien;
+      am Skript ist nichts zu ändern.</p>
+</section>
+<section id="dev-testing-upgrade" class="section">
+<h2 class="title"><span class="label">3.8. </span>Eine angehobene Datenbank: <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code></h2>
+<p class="para"><span id="dev-testing-upgrade-indexterm-1" class="indexterm"></span><span id="dev-testing-upgrade-indexterm-2" class="indexterm"></span>Das
+      Modell hat keinen Upgrade-Schritt, und so würde der Code, der solche
+      Schritte ausführt (<a class="xref" href="dev-storage.html">Kapitel 9</a>), nie laufen. Das
+      Skript erzeugt ein Modell, das zwei hat, und eine Datenbank, die sie
+      braucht.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Der Scaly-Server des unveränderten Modells, im Quellbaum
+          erzeugt und gebaut, legt eine Datenbank an und bekommt die
+          Ressourcen aus <code class="filename">tools/<wbr>turns/<wbr>linked/</code>
+          gesendet. Dann versetzt
+          <code class="filename">tools/<wbr>upgrade/<wbr>before.sql</code> die Datenbank in
+          den Zustand zurück, den die Schritte erwarten: Eine Spalte, ihr
+          Index und eine Suchtabelle werden entfernt, ein Schlüssel wird
+          wieder angelegt, und in eine Tabelle, die ein Schritt neu anlegt,
+          werden Zeilen geschrieben, die er nicht behalten darf. Die
+          Datenbank wird zweimal kopiert.</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">tools/<wbr>upgrade/<wbr>model.py</code> schreibt das
+          Modell mit den Schritten: die Version 5.0.2 anstelle von 5.0.0
+          und zwei Elemente <code class="tag">upgrade</code>, das erste mit zwei
+          <code class="tag">newsearch</code>, das zweite mit einem
+          <code class="tag">dropsearch</code>, einem <code class="tag">newsearch</code> und
+          <code class="tag">keepbinarydata</code>. Beide Server werden daraus im
+          temporären Verzeichnis erzeugt, wie bei einer Variante; jeder
+          wird auf seiner Kopie gestartet, hebt sie bei seinem Start an
+          und wird beendet, sobald er lauscht. In einem Lauf mit SQLite
+          für dieses Buch gab jeder der beiden Server dies aus</p>
+<pre class="screen">
+Upgrading database to 5.0.1...
+Database upgraded to 5.0.1.
+Upgrading database to 5.0.2...
+Database upgraded to 5.0.2.</pre>
+<p class="para">und hinterließ in der Datenbank die Version 5.0.2.</p>
+</li>
+<li class="listitem"><p class="para">Die beiden Datenbanken müssen gleich sein: die Version, die
+          jeder Server hinterlassen hat und die 5.0.2 sein muss; das
+          Schema; die Zeilen, die die Schritte geschrieben haben, von
+          <code class="filename">tools/<wbr>upgrade/<wbr>rows.sql</code> in einer festen
+          Reihenfolge gelesen; und die Zeilen der Ausgabe, in denen jeder
+          Server die Schritte nennt, die er ausgeführt hat.</p>
+</li>
+</ol>
+</div>
+<p class="para">Für SQLite und SQL Server haben die beiden SQL-Dateien
+      Gegenstücke: <code class="filename">tools/<wbr>upgrade/<wbr>before<wbr>.sqlite.sql</code>,
+      <code class="filename">tools/<wbr>upgrade/<wbr>rows<wbr>.sqlite.sql</code>,
+      <code class="filename">tools/<wbr>upgrade/<wbr>before<wbr>.sqlserver.sql</code> und
+      <code class="filename">tools/<wbr>upgrade/<wbr>rows<wbr>.sqlserver.sql</code>; den
+      Schlüssel, den der zweite Schritt entfernt, gibt es nur bei
+      PostgreSQL. Eine neue Art von Schritt wird getestet, indem man sie
+      in <code class="filename">tools/<wbr>upgrade/<wbr>model.py</code> hinzufügt, ihre
+      Wirkung in den drei Dateien rückgängig macht, die die Datenbank
+      zurückversetzen, und in den drei Dateien für die Zeilen liest, was
+      sie schreibt.</p>
+</section>
+<section id="dev-testing-pin" class="section">
+<h2 class="title"><span class="label">3.9. </span>Das festgehaltene Modell: <b class="command">tools/<wbr>pin-<wbr>model.s<span class="nb">h --c</span>heck</b></h2>
+<p class="para"><span id="dev-testing-pin-indexterm-1" class="indexterm"></span>Das
+      Modell liegt im Repository, ein Build braucht also weder die
+      Definitionen von HL7 noch den Konverter
+      (<a class="xref" href="dev-model.html">Kapitel 4</a>). Dass der Konverter diese Datei noch
+      immer so schreibt, sichert
+      <b class="command">tools/<wbr>pin-<wbr>model.s<span class="nb">h --c</span>heck</b>: Es holt die
+      Definitionen, wenn sie noch nicht da sind
+      (<code class="filename">upstream/<wbr>tools/<wbr>fetch-<wbr>definitions.sh</code>), baut
+      <code class="filename">tools/<wbr>fhir-<wbr>to<span class="nb">-x</span>ml/</code> mit der Scaly-Toolchain,
+      lässt es das Modell in eine temporäre Datei schreiben und vergleicht
+      diese durch <b class="command">cmp</b> mit
+      <code class="filename">model/<wbr>fhir.xml</code>. Hat der Konverter von upstream
+      sein <code class="filename made">upstream/<wbr>fhir.xml</code> geschrieben,
+      wird auch diese Datei verglichen. Mit <code class="option"><span class="nb">--c</span>heck</code>
+      ändert das Skript keine Datei, die im Repository liegt, und es endet
+      mit Status 1 und einer Zeile, die mit
+      <code class="literal">pin<span class="nb">-m</span>odel:</code> beginnt, wenn eine Datei abweicht. Für
+      dieses Buch ausgeführt, als die Definitionen schon da waren, gab das
+      Skript eine Zeile aus und endete mit Status 0:</p>
+<pre class="screen">
+<kbd class="userinput">tools/pin-model.sh --check</kbd>
+pin-model: the converter writes model/fhir.xml, byte for byte (4733108 bytes)</pre>
+<p class="para">Als an das Modell in einer Kopie des Quellbaums eine Zeile
+      angehängt war, meldete das Skript hinter der Zeile von
+      <b class="command">cmp</b>
+      <code class="literal">the converter does NOT write model/<wbr>fhir.xml</code> (der
+      Konverter schreibt model/fhir.xml NICHT), und sein Status war
+      1.</p>
+</section>
+<section id="dev-testing-upstream-test" class="section">
+<h2 class="title"><span class="label">3.10. </span>Das eigene Testprojekt von upstream</h2>
+<p class="para"><span id="dev-testing-upstream-test-indexterm-1" class="indexterm"></span><code class="filename">upstream<span class="nb">/t</span>est/</code>
+      ist ein Testprojekt der C#-Seite
+      (<code class="filename">upstream/<wbr>test/<wbr>Fire<wbr>.Test<wbr>.csproj</code>, xUnit):
+      vierzehn Dateien mit Testklassen, die über den C#-Client, den der
+      C#-Generator schreibt, mit einem laufenden Server sprechen und den
+      Server über <code class="envar">FHIR_BASE_URL</code> finden
+      (<code class="filename">upstream/<wbr>test/<wbr>TestBase.cs</code>). Kein Skript dieses
+      Repositorys baut es oder führt es aus, und es gehört nicht zu den
+      Projekten in <code class="filename">upstream/<wbr>fire.sln</code>.</p>
+</section>
+<section id="dev-testing-owes" class="section">
+<h2 class="title"><span class="label">3.11. </span>Was nach einer Änderung fällig ist</h2>
+<p class="para"><span id="dev-testing-owes-indexterm-1" class="indexterm"></span>Was
+      ein Skript ausführt, bestimmt, bei welchen Änderungen es einen
+      Fehler bemerken kann. Den Weg einer Änderung im Ganzen beschreibt
+      <a class="xref" href="dev-change.html">Kapitel 12</a>.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 45%"><col style="width: 55%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Was geändert wurde</th>
+<th class="entry" scope="col">Was ausgeführt wird</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">das Laufzeitsystem (<code class="filename">packages<span class="nb">/f</span>hir/</code>), der Generator (<code class="filename">codegen/</code>), der C#-Generator oder etwas anderes, das beide Seiten lesen</td>
+<td class="entry">der Wechsellauf, auf jeder Datenbank, auf der sich die Änderung zeigen kann; danach <b class="command">tools/<wbr>measure.s<span class="nb">h b</span>oth</b></td>
+</tr>
+<tr class="row"><td class="entry">was der Scaly-Server ablehnt, wie er startet, was eine bedingte Interaktion findet, wie eine Verbindung bedient wird</td>
+<td class="entry">außerdem <b class="command">tools/<wbr>measure.s<span class="nb">h c</span>hecks</b>, mit den Zeilen, die die Änderung einer Prüfung hinzufügt</td>
+</tr>
+<tr class="row"><td class="entry">ein Skript oder eine Seite des Web-Verzeichnisses (<code class="filename">upstream/<wbr>codegen/<wbr>js.scm</code>, <code class="filename">upstream/<wbr>codegen/<wbr>bundlejs.scm</code>), die HTML-Form einer Antwort</td>
+<td class="entry">außerdem <code class="filename">tools/<wbr>pages-<wbr>test.sh</code> und <b class="command">tools/<wbr>measure.s<span class="nb">h c</span>heck<span class="nb">s p</span>age<span class="nb">s b</span>inary</b></td>
+</tr>
+<tr class="row"><td class="entry">was davon abhängt, ob ein Typ eine Historie führt oder wo die Bytes eines Binarys liegen</td>
+<td class="entry">außerdem <b class="command">tools/<wbr>variant-<wbr>test.s<span class="nb">h n</span>ohistory</b></td>
+</tr>
+<tr class="row"><td class="entry">die Upgrade-Schritte: wie sie ausgeführt werden, was der Generator für sie schreibt</td>
+<td class="entry"><code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code></td>
+</tr>
+<tr class="row"><td class="entry">die Client-Pakete, der Generator der Suchparameter, wie der Server endet</td>
+<td class="entry"><b class="command">tools/<wbr>measure.s<span class="nb">h c</span>lient</b></td>
+</tr>
+<tr class="row"><td class="entry">der Konverter, oder das Modell von Hand</td>
+<td class="entry"><b class="command">tools/<wbr>pin-<wbr>model.s<span class="nb">h --c</span>heck</b> und alles Obige, wenn sich das Modell geändert hat</td>
+</tr>
+<tr class="row"><td class="entry">was eine Anfrage kostet</td>
+<td class="entry"><code class="filename">tools/<wbr>throughput.sh</code>, vorher und nachher (<a class="xref" href="user-measuring.html">Kapitel 9, „Was der Server in einer Sekunde leistet“ im Buch <cite>Benutzerhandbuch</cite></a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Scaly-Hälfte lässt sich bei den meisten davon ohne dotnet
+      ausführen: <b class="command">tools/<wbr>measure.s<span class="nb">h s</span>caly</b>,
+      <b class="command">tools/<wbr>measure.s<span class="nb">h c</span>hecks</b>, das Testprogramm des
+      Clients mit einem von Hand gestarteten Server, eine Zeile des
+      Wechsellaufs von Hand. Das zeigt, dass der Scaly-Server noch tut,
+      was er getan hat. Es zeigt nicht, dass die beiden Server noch
+      übereinstimmen, und nur das wird behauptet.</p>
+</section>
+<section id="dev-testing-must" class="section">
+<h2 class="title"><span class="label">3.12. </span>Was gelten muss</h2>
+<section id="dev-testing-own-database" class="section">
+<h3 class="title"><span class="label">3.12.1. </span>Eine Suite arbeitet auf einer eigenen Datenbank, an einem eigenen Port und nie an 5432</h3>
+<p class="para"><span id="dev-testing-own-database-indexterm-1" class="indexterm"></span>Jedes
+        Skript startet die Datenbank, auf der es arbeitet, und entfernt
+        sie, wenn es endet: einen Container, der mit <code class="option"><span class="nb">--r</span>m</code>
+        gestartet und samt seinen Volumes entfernt wird, oder ein
+        Verzeichnis im temporären Verzeichnis, das zuerst geleert wird.
+        Kein Vergleichsskript nimmt eine Verbindungszeichenfolge von außen
+        entgegen; die Prüfungen nehmen eine für ein PostgreSQL an
+        (<code class="envar">FIRE_CHECK_PG</code>) und lassen den Server dort bei
+        jedem Start eine neue Datenbank anlegen. Als Ports dienen solche,
+        die keine installierte Datenbank als Vorgabe hat, und
+        <code class="filename">tools/<wbr>measure.sh</code> lehnt den einen ab, bei dem
+        das anders ist:</p>
+<pre class="programlisting">
+<code class="language-sh">[ <span class="s">"$PG_PORT"</span> != <span class="n">5432</span> ] || die <span class="s">"5432 is not a throwaway port"</span></code></pre>
+<p class="para">Der Wechsellauf schreibt Zeilen an den Servern vorbei,
+        entfernt Tabellen über die Wartungsrouten und löscht ganze Typen
+        endgültig; der Upgrade-Test entfernt Spalten. Auf einer Datenbank,
+        die jemand benutzt, würde ein Lauf Daten zerstören, und der
+        Vergleich würde vergleichen, was vorher schon da war. Die Regel
+        gilt auch für ein neues Skript und für eine neue Variable in einem
+        alten: Das Skript legt seine Datenbank selbst an, und ein Port, den es
+        entgegennimmt, wird abgelehnt, wenn er die Vorgabe einer Datenbank
+        ist. Nur die Zeile oben prüft das.</p>
+</section>
+<section id="dev-testing-difference-fails" class="section">
+<h3 class="title"><span class="label">3.12.2. </span>Ein Unterschied ist ein Fehlschlag, keine Toleranz</h3>
+<p class="para"><span id="dev-testing-difference-fails-indexterm-1" class="indexterm"></span>Die
+        Vergleiche wenden <b class="command">cmp</b> auf zwei Dateien an oder
+        verlangen, dass zwei Zeichenketten gleich sind. Es gibt keine
+        Liste bekannter Unterschiede, keine Zahl von Fehlschlägen, die
+        noch als gut gilt, kein Feld, das nur ungefähr verglichen wird.
+        Eine Zeile einer
+        Datei mit Schritten, die sich nicht vergleichen lässt, ist in der
+        Datei mit <code class="literal">!</code> markiert, wo jeder es sieht, und
+        das gibt es nur bei Schritten, die Reste beseitigen. Wer auf einen
+        Unterschied stößt, ändert den Scaly-Server, bis die Bytes dieselben
+        sind. Eine Toleranz wäre das Ende der Methode: Behauptet wird,
+        dass jeder der beiden Server mit der Datenbank des anderen
+        weiterarbeiten kann, und ein Unterschied, der einmal durchgelassen
+        wird, ist genau der, den ein Benutzer findet. Das sichert kein
+        Test: Es ist eine Regel für alle, die ein Skript oder eine Datei
+        mit Schritten ändern.</p>
+</section>
+<section id="dev-testing-normalised" class="section">
+<h3 class="title"><span class="label">3.12.3. </span>Aus einem Vergleich bleibt nur heraus, was von Natur aus verschieden ist: IDs, die ein Server vergeben hat, Zeiten, die Marke des Servers</h3>
+<p class="para"><span id="dev-testing-normalised-indexterm-1" class="indexterm"></span>Zwei
+        Server, die aus derselben Datei eine Ressource anlegen, geben ihr
+        zwei verschiedene IDs und zwei verschiedene Zeiten. Diese werden
+        vor dem Vergleich ersetzt, sonst nichts:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="function">neutral</code> in
+            <code class="filename">tools/<wbr>measure.sh</code> leert die erste
+            <code class="literal">id</code> und das erste
+            <code class="literal">lastUpdated</code> eines Rumpfs;</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">step_neutral</code> ersetzt jede UUID durch
+            <code class="literal">&#60;id&#62;</code>, jede Zeit mit Zeitzone durch
+            <code class="literal">&#60;time&#62;</code> und die Marke
+            <code class="literal">zzs</code> oder <code class="literal">zzc</code> durch
+            <code class="literal">zz?</code>;</p>
+</li>
+<li class="listitem"><p class="para"><code class="function">neutral</code> in
+            <code class="filename">tools/<wbr>variant-<wbr>test.sh</code> ersetzt UUIDs und
+            Zeiten, auch solche, die auf <code class="literal">Z</code>
+            enden;</p>
+</li>
+<li class="listitem"><p class="para">im Wechsellauf werden die Zeilen ohne die ID der Ressource
+            und ohne die Spalten mit Zeiten gelesen, vom Inhalt nur die
+            Länge; im Variantentest wird jede Spalte außer denen mit
+            Zeiten gelesen, der Inhalt als Text, und UUIDs und Zeiten in
+            einer Zeile werden ersetzt.</p>
+</li>
+</ul>
+</div>
+<p class="para">Die Antworten auf
+        <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code> werden verglichen,
+        ohne dass etwas ersetzt wird, denn beide Server lesen dieselben
+        Zeilen. Kommt etwas Neues hinzu, das ein Server selbst erzeugt –
+        eine zufällig gezogene Zahl, ein aus der Uhrzeit abgeleiteter Name –,
+        bekommt es ein ebenso enges Muster wie diese. Ein weites Muster
+        verdeckt Unterschiede: Eines, das jede Folge von Ziffern ersetzt,
+        ließe einen Server durch, der falsch zählt. Wo sich ein Vergleich
+        mit festen IDs anstellen lässt, geschieht das
+        (<code class="filename">tools/<wbr>turns/<wbr>linked/</code>), und dann wird gar
+        nichts ersetzt. Kein Test sichert die Muster.</p>
+</section>
+<section id="dev-testing-read-table" class="section">
+<h3 class="title"><span class="label">3.12.4. </span>Eine Suite, in der etwas fehlgeschlagen ist, endet mit Status 1</h3>
+<p class="para"><span id="dev-testing-read-table-indexterm-1" class="indexterm"></span>Nach
+        dem Status eines Skripts richtet sich ein anderes Skript, und
+        ebenso jemand, der nur die letzte Zeile ansieht; deshalb meldet
+        keine Suite Status 0, wenn etwas fehlgeschlagen ist. Beim
+        Wechsellauf, beim Modus für den Client, beim Variantentest, beim
+        Upgrade-Test und bei den Prüfungen sorgt dafür eine einzige
+        Bedingung am Ende. Die drei Modi von
+        <code class="filename">tools/<wbr>measure.sh</code>, die pyrtest ausführen,
+        laufen nach einem Fehlschlag weiter, weil die Tabelle trotzdem
+        gebraucht wird; die Funktion <code class="function">measure</code> merkt
+        sich, was pytest selbst gemeldet hat, und die letzte Zeile des
+        Skripts gibt diese Meldung weiter:</p>
+<pre class="programlisting">
+<code class="language-sh">[ <span class="e">$status</span> -eq <span class="n">0</span> ] || TESTS_FAILED=<span class="n">1</span>
+...
+[ -z <span class="s">"$TESTS_FAILED"</span> ] || <span class="k">exit</span> <span class="n">1</span></code></pre>
+<p class="para">Als in einer kleinen Kopie von pyrtest ein Test lag, der
+        fehlschlagen muss, gab das Skript die Tabelle aus und endete mit
+        Status 1:</p>
+<pre class="screen">
+measure: scaly -- 1 failed, 11 passed, 1 warning in 0.90s
+
+                       scaly
+test_bundles.py     11 / 11
+test_wrong.py        0 / 1
+all                 11 / 12</pre>
+<p class="para">Der Status sagt, dass etwas fehlgeschlagen ist, und die
+        Tabelle sagt, wo. Sie sagt auch, was der Status verschweigt: Ein
+        übersprungener Test ist für pytest kein Fehlschlag und zeigt sich
+        daran, dass die Zahl der gelungenen Tests kleiner ist als ihre
+        Gesamtzahl. Ein neuer Modus oder ein neues Skript, das nach einem
+        Fehlschlag weiterläuft, vermerkt ihn auf dieselbe Weise. Das
+        sichert kein Test.</p>
+</section>
+<section id="dev-testing-empty-fails" class="section">
+<h3 class="title"><span class="label">3.12.5. </span>Ein Vergleich von nichts schlägt fehl</h3>
+<p class="para">Zwei leere Dateien sind gleich. Wo das, was verglichen wird,
+        aus der Datenbank gelesen ist, prüfen die Skripte deshalb, dass
+        überhaupt etwas gelesen wurde: Der Wechsellauf schlägt mit
+        <code class="literal">no search rows at all</code> (gar keine Suchzeilen)
+        fehl, die Zeilen der vier anderen Typen und die gespeicherten
+        Daten des Binarys dürfen nicht leer sein, und der Variantentest
+        und der Upgrade-Test schlagen mit
+        <code class="literal">no rows to compare</code> (keine Zeilen zum
+        Vergleichen) fehl. Eine Abfrage, die für eine der Datenbanken
+        falsch ist – eine Tabelle heißt darin so, wie eine andere
+        Datenbank sie nennt –, liefert für beide Server nichts; ohne diese
+        Zeilen im Skript gelänge der Vergleich. Ein neuer Vergleich von
+        Zeilen bekommt ebenfalls eine solche Zeile.</p>
+</section>
+<section id="dev-testing-own-resources" class="section">
+<h3 class="title"><span class="label">3.12.6. </span>Ein schreibender Schritt arbeitet an Ressourcen, die die Marke des Servers tragen</h3>
+<p class="para">Die Schritte führt der Scaly-Server in Zug 3 aus und der
+        C#-Server in Zug 4, auf ein und derselben Datenbank. Ein Schritt,
+        der eine Ressource unter einer festen ID schriebe, fände sie dort
+        beim zweiten Mal vor: Der C#-Server würde mit 200 antworten, wo
+        der Scaly-Server mit 201 geantwortet hat, und die Version der
+        Ressource wäre bei ihm um eins höher. Deshalb enthalten jede ID,
+        jeder Identifier und jeder Name, den ein Schritt anlegt,
+        <code class="literal">zz{S}</code>, im Pfad und in der Datei mit dem Rumpf,
+        und eine Suche in einem Schritt, die finden könnte, was die
+        Schritte angelegt haben, sucht nach der Marke. Ein Schritt,
+        der sich nicht getrennt halten lässt – er leert einen ganzen
+        Typ –, kommt nach
+        <code class="filename">tools/<wbr>turns/<wbr>last.txt</code> oder wird mit
+        <code class="literal">!</code> markiert, wenn er nur aufräumt. Die
+        Regel sichert der Vergleich selbst: Ein Schritt ohne die Marke
+        schlägt im ersten Lauf fehl.</p>
+</section>
+<section id="dev-testing-questions-write-nothing" class="section">
+<h3 class="title"><span class="label">3.12.7. </span>Eine Frage schreibt nichts</h3>
+<p class="para">Der Scaly-Server beantwortet
+        <code class="filename">tools/<wbr>turns/<wbr>queries.txt</code> in Zug 5, der
+        C#-Server in Zug 6, und die Antworten beider werden Byte für
+        Byte verglichen. Das geht nur, solange der zweite Server
+        die Datenbank so vorfindet wie der erste. Eine Zeile dort ist also
+        eine Leseanfrage, ein Bundle, das nichts ändert, oder ein
+        Schreibvorgang, den beide Server ablehnen; so steht es im Kopf der
+        Datei. Nimmt eine Datenbank an, was eine andere ablehnt, wird die
+        Zeile für sie weggelassen: Das Skript übergeht die beiden Zeilen,
+        die <code class="filename">tools/<wbr>turns/<wbr>refused/<wbr>Binary<wbr>.base64.json</code>
+        per PUT senden, auf jeder Datenbank außer PostgreSQL, weil die
+        Daten eines Binarys nur dort dekodiert und abgelehnt werden. Eine
+        Anfrage, die schreibt, gehört in
+        <code class="filename">tools/<wbr>turns/<wbr>steps.txt</code>. Das sichert keine
+        Prüfung: Das Skript sendet jede Zeile, die in der Datei
+        steht.</p>
+</section>
+<section id="dev-testing-tree-rewritten" class="section">
+<h3 class="title"><span class="label">3.12.8. </span>Eine Suite erzeugt und baut in dem Quellbaum, aus dem sie gestartet wird</h3>
+<p class="para"><code class="filename">tools/<wbr>measure.sh</code>,
+        <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code> und
+        <code class="filename">tools/<wbr>throughput.sh</code> führen
+        <code class="filename">tools/<wbr>generate.sh</code> aus, das ein neues
+        <code class="filename made">server/<wbr>wwwroot</code> an die Stelle des
+        alten legt, und überschreiben beim Bauen den vorhandenen Server;
+        <b class="command">tools/<wbr>measure.s<span class="nb">h c</span>hecks</b> ist keine Ausnahme.
+        Einem Server, der aus demselben Quellbaum läuft, wird dabei sein
+        Web-Verzeichnis im Betrieb ausgetauscht, und zwei gleichzeitige
+        Läufe in einem Quellbaum überschreiben sich gegenseitig, was sie
+        bauen. Nehmen Sie für einen zweiten Lauf zur selben Zeit eine
+        zweite Kopie des Quellbaums. Nur der Variantentest schreibt nichts
+        in den Quellbaum: Er erzeugt und baut beide Server in seinem
+        temporären Verzeichnis. Der Upgrade-Test tut das mit den beiden
+        Servern, die er vergleicht, aber der Server, der ihre
+        Ausgangsdatenbank anlegt, ist der aus dem Quellbaum. Kein Skript
+        sieht nach, ob im Quellbaum schon ein anderes läuft.</p>
+</section>
+<section id="dev-testing-fixed-names" class="section">
+<h3 class="title"><span class="label">3.12.9. </span>Ein Skript beendet und entfernt nur, was es gestartet hat, und lehnt einen belegten Port ab</h3>
+<p class="para"><span id="dev-testing-fixed-names-indexterm-1" class="indexterm"></span>Die
+        Suiten laufen auf Rechnern, die auch andere Arbeit tun. Ein Skript
+        merkt sich die Prozessnummer des Servers, den es gestartet hat,
+        und die ID des Containers, den es gestartet hat, oder, in
+        <code class="filename">tools/<wbr>measure.sh</code>, einen Namen für ihn, den
+        kein anderer Lauf hat, und beendet diese beiden und sonst nichts.
+        In <code class="filename">tools/<wbr>variant-<wbr>test.sh</code>:</p>
+<pre class="programlisting">
+<code class="language-sh">stop_server() {
+  [ -z <span class="s">"$SERVER_PID"</span> ] || { kill <span class="s">"$SERVER_PID"</span> <span class="n">2</span>&#62;/dev/null; wait <span class="s">"$SERVER_PID"</span> <span class="n">2</span>&#62;/dev/null; }
+  SERVER_PID=<span class="s">""</span>
+}
+<span class="k">trap</span> <span class="s">'stop_server; [ -z "$PG_ID" ] || docker rm -f -v "$PG_ID" &#62; /dev/null 2&#62;&#38;1'</span> EXIT</code></pre>
+<p class="para">Deshalb wird der Server als eigener Prozess gestartet und nie
+        durch ein Programm, das ihn zurücklässt: der C#-Server mit
+        <b class="command">dotne<span class="nb">t b</span>in<span class="nb">/D</span>ebug/<wbr>net10.0/<wbr>Fire.dll</b>, nicht mit
+        <b class="command">dotne<span class="nb">t r</span>un</b>. Und bevor ein Skript etwas an einem
+        Port startet, fragt es, ob dort schon jemand lauscht. Mit dem Port
+        eines laufenden Servers aufgerufen, meldete
+        <b class="command">tools/<wbr>variant-<wbr>test.s<span class="nb">h n</span>ohistory</b> dies und endete
+        mit Status 1, und der Server lief weiter:</p>
+<pre class="screen">
+variant-test: port 5972 is taken (FIRE_HTTP_PORT names another)</pre>
+<p class="para">Ein Skript, das seinen Server über den Port suchte oder einen
+        Container unter einem festen Namen entfernte, würde ein fremdes
+        Programm beenden und einem anderen Lauf die Datenbank wegnehmen.
+        Ein PostgreSQL wird nur auf 127.0.0.1 veröffentlicht, weil sein
+        Passwort im Skript steht; und der Name jedes Containers endet mit
+        der Prozessnummer des Skripts. Die Ports haben Vorgaben, jedes
+        Skript seine eigenen, und Variablen, die andere nennen:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 32%"><col style="width: 22%"><col style="width: 22%"><col style="width: 24%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Skript</th>
+<th class="entry" scope="col"><code class="envar">FIRE_HTTP_PORT</code></th>
+<th class="entry" scope="col"><code class="envar">FIRE_PG_PORT</code></th>
+<th class="entry" scope="col"><code class="envar">FIRE_MSSQL_PORT</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>measure.sh</code></td>
+<td class="entry">5580</td>
+<td class="entry">55432</td>
+<td class="entry">51433</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code></td>
+<td class="entry">5582</td>
+<td class="entry">55436</td>
+<td class="entry">55436</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>variant-<wbr>test.sh</code></td>
+<td class="entry">5583</td>
+<td class="entry">55437</td>
+<td class="entry">55437</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/<wbr>throughput.sh</code></td>
+<td class="entry">5585</td>
+<td class="entry">55438</td>
+<td class="entry">–</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Prüfungen nehmen ihren Port aus
+        <code class="envar">FIRE_CHECK_PORT</code>, ohne Angabe 5587. Gemeinsam haben
+        zwei gleichzeitige Läufe dann noch das temporäre Verzeichnis, das
+        <code class="envar">FIRE_MEASURE</code> nennt:
+        <code class="filename">tools/<wbr>variant-<wbr>test.sh</code> und
+        <code class="filename">tools/<wbr>upgrade-<wbr>test.sh</code> leeren beim Start ihr
+        eigenes, ein Verzeichnis darunter, und
+        <code class="filename">tools/<wbr>measure.sh</code> leert seine SQLite-Datei.
+        Zwei gleichzeitigen Läufen eines Skripts gibt man zwei temporäre
+        Verzeichnisse, verschiedene Ports und, außer beim Variantentest,
+        zwei Kopien des Quellbaums
+        (<a class="xref" href="dev-testing.html#dev-testing-tree-rewritten">Abschnitt 3.12.8</a>). Ein neues Skript
+        hält sich an all das. Das sichert kein Test.</p>
+</section>
+<section id="dev-testing-mend-check" class="section">
+<h3 class="title"><span class="label">3.12.10. </span>Zu einer Behebung gehört eine Prüfung, die vorher fehlgeschlagen ist</h3>
+<p class="para"><span id="dev-testing-mend-check-indexterm-1" class="indexterm"></span>Einen
+        Fehler, den der Vergleich nicht gefunden hat, findet er auch beim
+        zweiten Mal nicht: Entweder haben ihn beide Server, oder keine
+        Zeile fragt danach. Deshalb bringt die Änderung, die ihn behebt,
+        die Zeilen in <code class="filename">tools/<wbr>checks/</code> mit, die ihn
+        zeigen, neben den Zeilen des Wechsellaufs, wenn er in beiden
+        Servern behoben wird. Die Zeilen werden zuerst geschrieben und am
+        unveränderten Server ausgeführt, wo sie fehlschlagen müssen;
+        dann wird der Fehler im Server behoben, und sie müssen gelingen.
+        Eine Prüfung, die nie jemand fehlschlagen sah, sichert vielleicht
+        nichts: Ihre Anfrage kann den Fehler verfehlen, oder ihr
+        erwarteter Wert ist der, mit dem jeder Server antwortet. Einen
+        älteren Build befragt man, indem man ihn nennt:</p>
+<pre class="programlisting">
+<code class="language-sh">FIRE_SERVER=<var class="replaceable">path/to/the/older</var>/fire tools/checks/run.sh writes</code></pre>
+<p class="para">Ohne die Prüfung kommt der Fehler mit der nächsten Änderung an
+        derselben Routine zurück, und nichts weist darauf hin. Eine
+        Prüfung fragt auch nach dem, was weiterhin gehen muss: Neben den
+        Anfragen, die abgelehnt werden, stellt sie solche, die noch
+        beantwortet werden; sonst käme ein Server durch, der alles
+        ablehnt. Gesichert ist die Regel nur durch den, der die Änderung
+        liest: Eine Behebung ohne eine Zeile in einer Prüfung oder im Wechsellauf ist nicht
+        fertig.</p>
+</section>
+<section id="dev-testing-every-database" class="section">
+<h3 class="title"><span class="label">3.12.11. </span>Was für eine Datenbank gilt, ist für eine andere nicht gezeigt</h3>
+<p class="para">Die drei Datenbanken speichern eine Ressource verschieden: Die
+        Tabellen haben andere Namen, ein boolescher Wert wird als
+        <code class="literal">t</code> oder als <code class="literal">1</code> gelesen, und
+        die Bytes eines Binarys liegen nur bei PostgreSQL in einer eigenen
+        Tabelle. Die Skripte haben für jede einen Zweig, und der Code, der
+        getestet wird, ebenso (<a class="xref" href="dev-storage.html">Kapitel 9</a>). Ein Lauf
+        mit der Vorgabe sagt nichts über SQLite. Ändert sich, wie Zeilen
+        geschrieben oder gelesen werden, so laufen die Skripte auf jeder
+        Datenbank, die das betrifft, und <code class="envar">FIRE_DATABASE</code>
+        wird jeweils darauf gesetzt; SQL Server braucht das Image von
+        Microsoft, das Docker auf einem Rechner ohne x86-64 emuliert
+        ausführt.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-building.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 2. Erzeugen und Bauen</span></a><a rel="next" class="next" href="part-dev-generator.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Teil II. Das Modell und der Generator</span></a></nav>
+</footer>
+</body>
+</html>

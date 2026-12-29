@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 2. Erzeugen und Bauen – Das fire-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das fire-Buch">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-what.html" title="Kapitel 1. Was fire ist und was es braucht">
+<link rel="next" href="install-starting.html" title="Kapitel 3. Der erste Start">
+<link rel="index" href="index-install.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../install-building.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das fire-Buch</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Kapitel 2. Erzeugen und Bauen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Stichwort suchen"><a href="index-install.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="install-what.html" title="Kapitel 1. Was fire ist und was es braucht"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das fire-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="install-starting.html" title="Kapitel 3. Der erste Start"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../install-building.html">English</a></nav>
+</header>
+<main id="text">
+<section id="install-building" class="chapter">
+<h1 class="title"><span class="label">Kapitel 2. </span>Erzeugen und Bauen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="install-building.html#install-building-sources"><span class="label">2.1. </span>Die Quellen</a></li>
+<li class="section"><a href="install-building.html#install-building-generating"><span class="label">2.2. </span>Erzeugen</a></li>
+<li class="section"><a href="install-building.html#install-building-build"><span class="label">2.3. </span>Bauen</a></li>
+<li class="section"><a href="install-building.html#install-building-release"><span class="label">2.4. </span>Ein Release-Build</a></li>
+<li class="section"><a href="install-building.html#install-building-time"><span class="label">2.5. </span>Wie lange es dauert</a></li>
+<li class="section"><a href="install-building.html#install-building-where"><span class="label">2.6. </span>Was wo liegt, und wie es sich verlegen lässt</a></li>
+</ol>
+</nav>
+<p class="para">Dieses Kapitel führt auf einem Rechner, der alles hat, was
+    <a class="xref" href="install-what.html#install-what-build">Abschnitt 1.3</a> aufführt, von den Quellen zum
+    gebauten Server: Der Quellbaum wird geholt, alles, was zu erzeugen ist,
+    wird erzeugt, und das Programm wird gebaut. Alle Befehle werden in der
+    Wurzel des Quellbaums eingegeben. Wer fire baut, um es zu ändern, liest
+    in <a class="xref" href="dev-building.html">Kapitel 2, „Erzeugen und Bauen“ im Buch <cite>Entwicklerhandbuch</cite></a> weiter; dort steht, was jeder Schritt
+    im Inneren tut.</p>
+<section id="install-building-sources" class="section">
+<h2 class="title"><span class="label">2.1. </span>Die Quellen</h2>
+<p class="para"><span id="install-building-sources-indexterm-1" class="indexterm"></span><span id="install-building-sources-indexterm-2" class="indexterm"></span>Der
+      Quellbaum wird mit git geholt:</p>
+<pre class="programlisting">
+<code class="language-sh">git clone https://github.com/rschleitzer/fire.git
+<span class="k">cd</span> fire</code></pre>
+<p class="para">Der Quellbaum enthält, soweit es eine Installation
+      betrifft:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Verzeichnis</th>
+<th class="entry" scope="col">Was es ist</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">model/</code></td>
+<td class="entry">das Modell: die Definitionen von HL7 als ein einziges
+              XML-Dokument, <code class="filename">model/<wbr>fhir.xml</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">codegen/</code></td>
+<td class="entry">der Generator, den dazzle ausführt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">packages<span class="nb">/f</span>hir/</code></td>
+<td class="entry">das Laufzeitsystem, ein Scaly-Paket</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">documentation/</code></td>
+<td class="entry">die Dokumentation, die der Server ausliefert, in
+              DocBook</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">tools/</code></td>
+<td class="entry">die Skripte zum Erzeugen und zum Messen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">upstream/</code></td>
+<td class="entry">die C#-Seite; der Generator liest Dateien aus
+              <code class="filename">upstream/<wbr>codegen/</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Ein Verzeichnis <code class="filename made">server/</code> gibt es
+      noch nicht. Dorthin kommt alles, was in den nächsten beiden
+      Abschnitten entsteht, und git ist angewiesen, all das zu
+      ignorieren.</p>
+</section>
+<section id="install-building-generating" class="section">
+<h2 class="title"><span class="label">2.2. </span>Erzeugen</h2>
+<p class="para"><span id="install-building-generating-indexterm-1" class="indexterm"></span><span id="install-building-generating-indexterm-2" class="indexterm"></span>Ein
+      einziges Skript schreibt alles, woraus der Server gebaut wird und was
+      nicht von Hand geschrieben ist:</p>
+<pre class="programlisting">
+<code class="language-sh">tools/generate.sh</code></pre>
+<p class="para"><span id="install-building-generating-indexterm-3" class="indexterm"></span>Es
+      führt dazzle aus, und zwar als den Befehl <b class="command">dazzle</b>
+      aus dem <code class="envar sh">PATH</code>. Ist dazzle dort nicht zu
+      finden oder soll ein anderes benutzt werden, so nennt die Variable
+      <code class="envar">DAZZLE</code> das Programm:</p>
+<pre class="programlisting">
+<code class="language-sh">DAZZLE=<var class="replaceable">path/to</var>/dazzle tools/generate.sh</code></pre>
+<p class="para">Wenn alles gut gegangen ist, meldet das Skript nichts und endet
+      mit Status 0. Im Lauf für dieses Buch brauchte es etwa neun Sekunden.
+      Danach ist Folgendes da:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Datei oder Verzeichnis</th>
+<th class="entry" scope="col">Was es ist</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename made">server/<wbr>fire<wbr>.scaly</code></td>
+<td class="entry">das Programm: ein paar Zeilen, die dem Laufzeitsystem
+              das Modell übergeben</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">server/<wbr>fire/<wbr>Model<wbr>.scaly</code></td>
+<td class="entry">das Modell als Daten für das Laufzeitsystem, etwa
+              2 MB</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">server/<wbr>fire<span class="nb">/s</span>ql/</code></td>
+<td class="entry">für jede der drei Datenbanken das Skript, das das Schema
+              anlegt, und die beiden, die die Suchindizes anlegen und
+              entfernen: neun Dateien</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">server/<wbr>fire/<wbr>Schema<wbr>.scaly</code></td>
+<td class="entry">diese neun Skripte als Daten für das Laufzeitsystem,
+              etwa 4 MB</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">server/<wbr>wwwroot/</code></td>
+<td class="entry">das Web-Verzeichnis: 211 Seiten (eine für jeden der 146
+              Ressourcentypen, dazu die Dokumentation), die Skripte der
+              Seiten in <code class="filename made">server/<wbr>wwwroot<span class="nb">/j</span>s/</code>,
+              Stilvorlagen in
+              <code class="filename made">server/<wbr>wwwroot<span class="nb">/c</span>ss/</code> und
+              Bilder</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename made">packages/<wbr>fireclient/</code></td>
+<td class="entry">die Suchparameter der Ressourcen des Modells für das
+              Client-Paket; der Server benutzt dieses Verzeichnis nicht
+              (<a class="xref" href="user-clients.html">Kapitel 8, „Ein Client für Scaly-Programme“ im Buch <cite>Benutzerhandbuch</cite></a>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Das Skript schreibt all das in ein temporäres Verzeichnis und
+      legt es erst dann an die Stelle des bisher Vorhandenen, wenn es
+      vollständig ist. Es kann jederzeit noch einmal ausgeführt werden: Ein
+      zweiter Lauf nach dem ersten ergab jede Datei mit denselben Bytes,
+      von einem früheren Lauf bleibt nichts zurück, und ein gebauter Server
+      in <code class="filename made">server/<wbr>build/</code> bleibt
+      unangetastet.</p>
+<p class="para"><span id="install-building-generating-indexterm-4" class="indexterm"></span>Ein
+      Lauf, der scheitert, ändert im Quellbaum nichts. Wird kein dazzle
+      gefunden, endet das Skript mit Status 1 und einer Zeile:</p>
+<pre class="screen">
+generate: no dazzle: dazzle is not a program (it is looked for on the PATH, or DAZZLE names it)</pre>
+<p class="para">Eine Meldung von dazzle selbst wird so gezeigt, wie dazzle sie
+      geschrieben hat. Ist sie ein Fehler, so nennt das Skript das
+      Stylesheet, in dem er steckt, und endet mit Status 1.</p>
+</section>
+<section id="install-building-build" class="section">
+<h2 class="title"><span class="label">2.3. </span>Bauen</h2>
+<p class="para"><span id="install-building-build-indexterm-1" class="indexterm"></span>Das
+      Werkzeug der Scaly-Toolchain baut den Server, und zwar in ein
+      Verzeichnis, das vorher angelegt wird:</p>
+<pre class="programlisting">
+<code class="language-sh">mkdir -p server/build
+scaly build server/fire.scaly -o server/build/fire</code></pre>
+<p class="para">Das Werkzeug meldet nichts, wenn das Programm gebaut ist. Es
+      kompiliert das erzeugte Programm, das Laufzeitsystem und die Pakete
+      der Toolchain, die das Laufzeitsystem verlangt, und linkt sie zu
+      einem einzigen Programm,
+      <code class="filename made">server/<wbr>build<span class="nb">/f</span>ire</code>.</p>
+<p class="para"><span id="install-building-build-indexterm-2" class="indexterm"></span>Die
+      erste Zeile ist nötig: Das Werkzeug legt das Verzeichnis für das
+      Programm, das es schreibt, nicht selbst an. Fehlt das Verzeichnis, so
+      wird alles kompiliert, und dann scheitert der Linker; auf einem Mac
+      meldet er:</p>
+<pre class="screen">
+ld: open() failed, errno=2 (No such file or directory) for 'server/build/fire'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+Error: Linker failed</pre>
+<p class="para"><span id="install-building-build-indexterm-3" class="indexterm"></span>Der
+      Build wird in der Wurzel des Quellbaums gestartet, weil das Werkzeug
+      dort das Laufzeitsystem sucht: Ein Paket, das ein Programm verlangt,
+      nimmt das Werkzeug aus den eigenen Paketen der Toolchain oder aus dem
+      Verzeichnis <code class="filename">packages/</code> des Verzeichnisses, in dem
+      es läuft. Wird es anderswo gestartet, zum Beispiel in
+      <code class="filename made">server/</code>, so endet es mit
+      <code class="literal">package not found: fhir 0.1.0</code> (Paket nicht
+      gefunden). In einem Quellbaum, in dem noch nichts erzeugt wurde, hat
+      es nichts zu bauen und meldet <code class="literal">Error: Could not read input
+      file</code> (die Eingabedatei konnte nicht gelesen werden).</p>
+</section>
+<section id="install-building-release" class="section">
+<h2 class="title"><span class="label">2.4. </span>Ein Release-Build</h2>
+<p class="para"><span id="install-building-release-indexterm-1" class="indexterm"></span><span id="install-building-release-indexterm-2" class="indexterm"></span>Mit
+      dem Build von oben arbeitet, wer entwickelt. Ein Server, der etwas
+      leisten soll, wird mit Optimierung gebaut:</p>
+<pre class="programlisting">
+<code class="language-sh">scaly build server/fire.scaly -o server/build/fire --release</code></pre>
+<p class="para">Im Übrigen ist es dasselbe Programm: dieselben Einstellungen,
+      dieselben Antworten, dieselbe Datenbank. Die Messwerte, die das
+      README von fire für den Server angibt, stammen von einem
+      Release-Build (<a class="xref" href="user-measuring.html">Kapitel 9, „Was der Server in einer Sekunde leistet“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+</section>
+<section id="install-building-time" class="section">
+<h2 class="title"><span class="label">2.5. </span>Wie lange es dauert</h2>
+<p class="para"><span id="install-building-time-indexterm-1" class="indexterm"></span>Gemessen
+      wurde auf dem Rechner dieses Buchs, einem Apple M1 Pro, in einem
+      einzigen Lauf: Das Erzeugen dauerte etwa neun Sekunden; ein erster
+      Build, der auch die Pakete der Toolchain kompiliert, brauchte etwa zwölf Sekunden
+      Prozessorzeit, als Release-Build ebenso wie ohne Optimierung. Die
+      Toolchain bewahrt auf, was sie kompiliert hat; ein Build, der ohne
+      jede Änderung wiederholt wird, dauert deshalb etwa eine
+      Sekunde.</p>
+<p class="para">Das Programm, das dabei entstand, hatte 7 bis 8 MB, das
+      Web-Verzeichnis 19 MB in 427 Dateien.</p>
+</section>
+<section id="install-building-where" class="section">
+<h2 class="title"><span class="label">2.6. </span>Was wo liegt, und wie es sich verlegen lässt</h2>
+<p class="para"><span id="install-building-where-indexterm-1" class="indexterm"></span>Eine
+      Installation besteht aus zwei Dingen: dem Programm
+      <code class="filename made">server/<wbr>build<span class="nb">/f</span>ire</code> und dem
+      Verzeichnis <code class="filename made">server/<wbr>wwwroot/</code>. Sie
+      lassen sich dort benutzen, wo sie liegen; so hält es das nächste
+      Kapitel. Sie lassen sich auch in ein eigenes Verzeichnis kopieren;
+      etwas anderes aus dem Quellbaum liest der Server nicht, wenn er
+      läuft.
+      Als Web-Verzeichnis nimmt der Server das Verzeichnis
+      <code class="filename made">wwwroot</code> in dem Verzeichnis, in dem
+      er gestartet wird, sofern keine Einstellung eine andere Stelle nennt.
+      Am einfachsten ist es deshalb, das Programm und
+      <code class="filename made">wwwroot</code> nebeneinanderzulegen und den
+      Server dort zu starten:</p>
+<pre class="programlisting">
+<code class="language-sh">mkdir <var class="replaceable">directory</var>
+cp server/build/fire <var class="replaceable">directory</var>/fire
+cp -R server/wwwroot <var class="replaceable">directory</var>/wwwroot</code></pre>
+<p class="para">Das Programm ist für den Rechner bestimmt, auf dem es gebaut
+      wurde. Beim Start lädt es die Bibliotheken von SQLite und OpenSSL;
+      auf dem Mac dieses Buchs sucht es sie dort, wo sie beim Linken lagen,
+      nämlich in den Homebrew-Paketen <code class="literal">sqlite</code> und
+      <code class="literal">openssl@3</code>. Wer auf dem Rechner baut, auf dem der
+      Server laufen soll, muss sich nicht darum kümmern, wo sie
+      liegen.</p>
+<p class="para">Auch ohne sein Web-Verzeichnis beantwortet ein Server die
+      Anfragen an die API. Er liefert dann keine Dateien aus: keine
+      Dokumentation und keine Seiten für einen Browser.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="install-what.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 1. Was fire ist und was es braucht</span></a><a rel="next" class="next" href="install-starting.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 3. Der erste Start</span></a></nav>
+</footer>
+</body>
+</html>

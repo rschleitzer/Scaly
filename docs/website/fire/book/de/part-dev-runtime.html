@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teil III. Das Laufzeitsystem – Das fire-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das fire-Buch">
+<link rel="up" href="book-developer.html" title="Entwicklerhandbuch">
+<link rel="prev" href="dev-generator.html" title="Kapitel 6. Der Generator">
+<link rel="next" href="dev-runtime.html" title="Kapitel 7. Das Laufzeitsystem">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../part-dev-runtime.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page part">
+<header class="page-top">
+<a class="skip" href="#text">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das fire-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><span aria-current="page">Teil III. Das Laufzeitsystem</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-generator.html" title="Kapitel 6. Der Generator"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-developer.html" title="Entwicklerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das fire-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-runtime.html" title="Kapitel 7. Das Laufzeitsystem"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../part-dev-runtime.html">English</a></nav>
+</header>
+<main id="text">
+<section id="part-dev-runtime" class="part">
+<header class="titlepage">
+<h1 class="title"><span class="label">Teil III. </span>Das Laufzeitsystem</h1>
+</header>
+<nav class="toc page-toc" aria-label="Inhaltsverzeichnis">
+<p class="toc-title">Inhaltsverzeichnis</p>
+<ol>
+<li class="chapter"><a href="dev-runtime.html"><span class="label">Kapitel 7. </span>Das Laufzeitsystem</a><ol>
+<li class="section"><a href="dev-runtime.html#dev-runtime-package"><span class="label">7.1. </span>Das Paket und seine Module</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-model"><span class="label">7.2. </span>Das übergebene Modell</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-start"><span class="label">7.3. </span>Wie das Programm startet</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-config"><span class="label">7.4. </span>Einstellungen</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-serving"><span class="label">7.5. </span>Threads, Tasks und Verbindungen</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-end"><span class="label">7.6. </span>Das Ende auf ein Signal hin</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-routes"><span class="label">7.7. </span>Von Methode und Pfad zum Handler</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-reading"><span class="label">7.8. </span>Was ein Handler liest und in welcher Reihenfolge er prüft</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-answers"><span class="label">7.9. </span>Antworten</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-files"><span class="label">7.10. </span>Das Web-Verzeichnis</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-bytes"><span class="label">7.11. </span>Die Bytes einer Antwort</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-must"><span class="label">7.12. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-runtime.html#dev-runtime-tests"><span class="label">7.13. </span>Welche Tests es sichern</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-interactions.html"><span class="label">Kapitel 8. </span>Validierung, Bundles und die übrigen Interaktionen</a><ol>
+<li class="section"><a href="dev-interactions.html#dev-interactions-model"><span class="label">8.1. </span>Was diese Module das Modell fragen</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-validator"><span class="label">8.2. </span>Der Validator</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-bundle"><span class="label">8.3. </span>Batch, Transaktion und Searchset</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-patch"><span class="label">8.4. </span>Patch</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-binary"><span class="label">8.5. </span>Binary</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-history"><span class="label">8.6. </span>Die Historie des Servers</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-metadata"><span class="label">8.7. </span>Das CapabilityStatement und seine Nachbarn</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-admin"><span class="label">8.8. </span>Die Wartungsrouten einer Datenbank</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-seed"><span class="label">8.9. </span>Anfangsdaten</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-must"><span class="label">8.10. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-interactions.html#dev-interactions-tests"><span class="label">8.11. </span>Die Skripte, die es sichern</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-storage.html"><span class="label">Kapitel 9. </span>Ressourcen in drei Datenbanken</a><ol>
+<li class="section"><a href="dev-storage.html#dev-storage-pieces"><span class="label">9.1. </span>Die Teile und der Weg eines Aufrufs</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-packages"><span class="label">9.2. </span>Die Pakete, die eine Datenbank ansprechen</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-dbconn"><span class="label">9.3. </span>Eine Verbindung, drei Dialekte</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-start"><span class="label">9.4. </span>Was ein Start mit der Datenbank tut</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-schema"><span class="label">9.5. </span>Das Schema</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-writes"><span class="label">9.6. </span>Was ein Schreibvorgang schreibt</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-differs"><span class="label">9.7. </span>Worin sich die Datenbanken unterscheiden</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-upgrade"><span class="label">9.8. </span>Upgrade-Schritte</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-must"><span class="label">9.9. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-storage.html#dev-storage-tests"><span class="label">9.10. </span>Die Skripte, die es sichern</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-search.html"><span class="label">Kapitel 10. </span>Die Suche</a><ol>
+<li class="section"><a href="dev-search.html#dev-search-model"><span class="label">10.1. </span>Was das Modell über die Suche sagt</a></li>
+<li class="section"><a href="dev-search.html#dev-search-tables"><span class="label">10.2. </span>Die Suchtabellen</a></li>
+<li class="section"><a href="dev-search.html#dev-search-rows"><span class="label">10.3. </span>Ein Schreibvorgang füllt die Tabellen</a></li>
+<li class="section"><a href="dev-search.html#dev-search-pairs"><span class="label">10.4. </span>Die Parameter einer Anfrage</a></li>
+<li class="section"><a href="dev-search.html#dev-search-handler"><span class="label">10.5. </span>Der Weg einer Suche</a></li>
+<li class="section"><a href="dev-search.html#dev-search-builder"><span class="label">10.6. </span>Aus einem Parameter werden ein Join und eine Bedingung</a></li>
+<li class="section"><a href="dev-search.html#dev-search-statement"><span class="label">10.7. </span>Die Anweisung, die Zählung und die Seite</a></li>
+<li class="section"><a href="dev-search.html#dev-search-databases"><span class="label">10.8. </span>Ein Text für drei Datenbanken</a></li>
+<li class="section"><a href="dev-search.html#dev-search-chains"><span class="label">10.9. </span>Ketten, umgekehrte Ketten und Includes</a></li>
+<li class="section"><a href="dev-search.html#dev-search-composite"><span class="label">10.10. </span>Zusammengesetzte Parameter</a></li>
+<li class="section"><a href="dev-search.html#dev-search-bundle"><span class="label">10.11. </span>Das Searchset</a></li>
+<li class="section"><a href="dev-search.html#dev-search-autocomplete"><span class="label">10.12. </span>Autovervollständigung</a></li>
+<li class="section"><a href="dev-search.html#dev-search-walk"><span class="label">10.13. </span>Eine Suche, Schritt für Schritt verfolgt</a></li>
+<li class="section"><a href="dev-search.html#dev-search-must"><span class="label">10.14. </span>Was gelten muss</a></li>
+<li class="section"><a href="dev-search.html#dev-search-tests"><span class="label">10.15. </span>Was die Suche sichert</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-generator.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 6. Der Generator</span></a><a rel="next" class="next" href="dev-runtime.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 7. Das Laufzeitsystem</span></a></nav>
+</footer>
+</body>
+</html>

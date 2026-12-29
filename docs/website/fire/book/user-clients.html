@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 8. A Client for Scaly Programs – The fire Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The fire Book">
+<link rel="up" href="part-user-running.html" title="Part II. Running a Server">
+<link rel="prev" href="user-loading.html" title="Chapter 7. Loading Data">
+<link rel="next" href="user-measuring.html" title="Chapter 9. What It Does in a Second">
+<link rel="index" href="index-user.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/user-clients.html" title="Deutsch">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The fire Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><a href="part-user-running.html">Part II. Running a Server</a></li><li><span aria-current="page">Chapter 8. A Client for Scaly Programs</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-user.html" data-book="1" data-label="Search the index"><a href="index-user.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="user-loading.html" title="Chapter 7. Loading Data"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="part-user-running.html" title="Part II. Running a Server"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The fire Book"><span class="way">Start</span></a><a rel="next" class="next" href="user-measuring.html" title="Chapter 9. What It Does in a Second"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/user-clients.html">Deutsch</a></nav>
+</header>
+<main id="text">
+<section id="user-clients" class="chapter">
+<h1 class="title"><span class="label">Chapter 8. </span>A Client for Scaly Programs</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="user-clients.html#user-clients-example"><span class="label">8.1. </span>A First Program</a><ol>
+<li class="section"><a href="user-clients.html#user-clients-own"><span class="label">8.1.1. </span>A Program in a Directory of Its Own</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-clients.html#user-clients-requests"><span class="label">8.2. </span>The Connection and the Requests</a><ol>
+<li class="section"><a href="user-clients.html#user-clients-unanswered"><span class="label">8.2.1. </span>When No Answer Comes</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-clients.html#user-clients-search"><span class="label">8.3. </span>A Search Built of Criteria</a><ol>
+<li class="section"><a href="user-clients.html#user-clients-parameters"><span class="label">8.3.1. </span>The Parameters and Their Comparisons</a></li>
+<li class="section"><a href="user-clients.html#user-clients-references"><span class="label">8.3.2. </span>Through a Reference</a></li>
+<li class="section"><a href="user-clients.html#user-clients-other"><span class="label">8.3.3. </span>Every Other Parameter</a></li>
+<li class="section"><a href="user-clients.html#user-clients-pages"><span class="label">8.3.4. </span>Pages, and the Values of a Parameter</a></li>
+</ol>
+</li>
+<li class="section"><a href="user-clients.html#user-clients-test"><span class="label">8.4. </span>The Client's Own Test</a></li>
+<li class="section"><a href="user-clients.html#user-clients-not"><span class="label">8.5. </span>What the Client Does Not Do</a></li>
+</ol>
+</nav>
+<p class="para"><span id="user-clients-indexterm-1" class="indexterm"></span>A program written in Scaly reaches the server through two
+    packages. <code class="filename">packages/<wbr>fhirclient/</code> is written by
+    hand and knows no resource type: it has the connection, the requests
+    of the RESTful API, and a search that is built of criteria instead of
+    being written as a query string.
+    <code class="filename made">packages/<wbr>fireclient/</code> is written by
+    the generator from the model: a function for every search parameter
+    of every active resource, which answers the parameter in its type.
+    The two together make a search like this one, where a comparison the
+    parameter's type does not have does not compile:</p>
+<pre class="programlisting">
+<code class="language-scaly">q.where(patient_family().exact(<span class="s">"Lovelace"</span>))
+q.where(patient_birthdate().lt(<span class="s">"1900-01-01"</span>))</code></pre>
+<p class="para">Resources are not typed: a resource is handed in and answered
+    as JSON text, and the package <code class="literal">json</code> of the Scaly
+    toolchain reads it. This chapter shows a first program, then the
+    requests and the search one by one, the client's own test, and what
+    the client does not do. What the server answers to each request is
+    the subject of <a class="xref" href="user-rest.html">Chapter 2</a>,
+    <a class="xref" href="user-search.html">Chapter 3</a> and
+    <a class="xref" href="user-bundles.html">Chapter 4</a>.</p>
+<section id="user-clients-example" class="section">
+<h2 class="title"><span class="label">8.1. </span>A First Program</h2>
+<p class="para"><span id="user-clients-example-indexterm-1" class="indexterm"></span><span id="user-clients-example-indexterm-2" class="indexterm"></span>The
+      example is the file
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>clients/<wbr>client<wbr>.scaly</code>. It
+      creates a Patient, reads it, updates it, finds it by a search and
+      deletes it, and prints a line for each step. It begins by naming
+      the packages it uses and the three types it takes from them:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">package</span> scaly <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> json <span class="n">0</span>.<span class="n">2</span>.<span class="n">0</span>
+<span class="k">package</span> fhirclient <span class="n">0</span>.<span class="n">1</span>.<span class="n">0</span>
+<span class="k">package</span> fireclient <span class="n">0</span>.<span class="n">1</span>.<span class="n">0</span>
+
+<span class="k">use</span> json.Value.JsonValue
+<span class="k">use</span> fhirclient.Client.FhirClient
+<span class="k">use</span> fhirclient.Search.SearchQuery</code></pre>
+<p class="para">The first two packages are the toolchain's, the other two are
+      this repository's. The functions of the generated package need no
+      <code class="literal">use</code>: <code class="function">patient_<wbr>family</code> and
+      its kin are known once the package is named.</p>
+<p class="para">The connection is made in <code class="function">main</code>. The
+      program takes the server's port as its argument;
+      <code class="methodname">FhirClient<wbr>.connect</code> is told the host, the
+      port and the path of the base address:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="k">var</span> c FhirClient()
+c.connect(<span class="s">"127.0.0.1"</span>, number_of(port.as_slice()), <span class="s">"/fire"</span>)</code></pre>
+<p class="para">Nothing is sent yet: the connection is made by the first
+      request. The requests are in <code class="function">run</code>. Its first
+      half creates, reads and updates:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="c">; create: the answer is the resource as stored, with its id</span>
+<span class="k">var</span> body Array[u8]()
+patient(&#38;body, <span class="s">""</span>, <span class="s">"\"Ada\""</span>)
+<span class="k">if</span> c.create(<span class="s">"Patient"</span>, body.as_slice()) = <span class="n">false</span>
+{
+    say(c, <span class="s">"create failed"</span>, <span class="s">""</span>, c.diagnostics())
+    <span class="k">return</span> <span class="n">1</span>
+}
+<span class="k">var</span> id Array[u8]()
+<span class="k">let</span> created JsonValue.parse(c.body())
+<span class="k">if</span> created.ok()
+    id.append(created.value.get(<span class="s">"id"</span>).text())
+<span class="c">; (what is of the last answer is copied before the next request)</span>
+<span class="k">var</span> version Array[u8]()
+version.append(c.version())
+say(c, <span class="s">"create"</span>, <span class="s">"version "</span>, version.as_slice())
+
+<span class="c">; read</span>
+<span class="k">if</span> c.read(<span class="s">"Patient"</span>, id.as_slice()) = <span class="n">false</span>
+{
+    say(c, <span class="s">"read failed"</span>, <span class="s">""</span>, c.diagnostics())
+    <span class="k">return</span> <span class="n">1</span>
+}
+<span class="k">let</span> stored JsonValue.parse(c.body())
+<span class="k">let</span> name stored.value.get(<span class="s">"name"</span>).item(<span class="n">0</span>)
+say(c, <span class="s">"read"</span>, <span class="s">"family "</span>, name.get(<span class="s">"family"</span>).text())
+
+<span class="c">; update, if the resource still has the version that was created</span>
+patient(&#38;body, id.as_slice(), <span class="s">"\"Ada\",\"Augusta\""</span>)
+<span class="k">let</span> who id.as_slice()
+<span class="k">let</span> was version.as_slice()
+<span class="k">if</span> c.update_version(<span class="s">"Patient"</span>, who, was, body.as_slice()) = <span class="n">false</span>
+{
+    say(c, <span class="s">"update failed"</span>, <span class="s">""</span>, c.diagnostics())
+    <span class="k">return</span> <span class="n">1</span>
+}
+say(c, <span class="s">"update"</span>, <span class="s">"version "</span>, c.version())
+
+<span class="c">; once more: the version it names is no longer the resource's</span>
+<span class="k">if</span> c.update_version(<span class="s">"Patient"</span>, who, was, body.as_slice())
+    <span class="k">return</span> <span class="n">1</span>
+say(c, <span class="s">"update with the old version"</span>, <span class="s">""</span>, c.diagnostics())</code></pre>
+<p class="para"><code class="function">patient</code> and <code class="function">say</code>
+      are helpers of the example: the first writes the Patient as JSON,
+      with an id when it is handed one, the second prints its first
+      argument, the status of the last answer and two more texts. Four
+      things are worth a look:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A request answers <code class="literal">true</code> when the server
+          said 2xx. After it,
+          <code class="methodname">FhirClient<wbr>.status</code> is the status,
+          <code class="methodname">FhirClient.body</code> the body, and
+          <code class="methodname">FhirClient<wbr>.version</code> the version the
+          <code class="literal">ETag</code> names. A refusal comes with an
+          OperationOutcome, and
+          <code class="methodname">FhirClient<wbr>.diagnostics</code> is the text
+          of its first issue.</p>
+</li>
+<li class="listitem"><p class="para">The answer to a create is the resource as the server
+          stored it. The program parses it to learn the id the server
+          gave.</p>
+</li>
+<li class="listitem"><p class="para">Body, header fields and version are views of the last
+          answer and hold until the next request. What is needed
+          longer is copied, as the id and the version are here.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">FhirClient<wbr>.update_<wbr>version</code>
+          updates only if the resource still has the version named.
+          The second call names version 1 again, the resource has
+          version 2 by then, and the server refuses.</p>
+</li>
+</ul>
+</div>
+<p class="para">The second half searches and deletes:</p>
+<pre class="programlisting">
+<code class="language-scaly"><span class="c">; a search of typed criteria</span>
+<span class="k">var</span> q SearchQuery()
+q.begin(<span class="s">"Patient"</span>)
+q.where(patient_family().exact(<span class="s">"Lovelace"</span>))
+q.where(patient_birthdate().lt(<span class="s">"1900-01-01"</span>))
+q.sort(<span class="s">"-birthdate"</span>)
+q.count(<span class="n">10</span>)
+print(q.query())
+<span class="k">if</span> c.search(&#38;q) = <span class="n">false</span>
+{
+    say(c, <span class="s">"search failed"</span>, <span class="s">""</span>, c.diagnostics())
+    <span class="k">return</span> <span class="n">1</span>
+}
+<span class="k">let</span> found JsonValue.parse(c.body())
+<span class="k">if</span> found.ok()
+    say(c, <span class="s">"search"</span>, <span class="s">"total "</span>, found.value.get(<span class="s">"total"</span>).number_text())
+
+<span class="c">; delete, and what a read answers then</span>
+<span class="k">if</span> c.remove(<span class="s">"Patient"</span>, who) = <span class="n">false</span>
+{
+    say(c, <span class="s">"delete failed"</span>, <span class="s">""</span>, c.diagnostics())
+    <span class="k">return</span> <span class="n">1</span>
+}
+say(c, <span class="s">"delete"</span>, <span class="s">""</span>, <span class="s">""</span>)
+<span class="k">if</span> c.read(<span class="s">"Patient"</span>, who)
+    <span class="k">return</span> <span class="n">1</span>
+say(c, <span class="s">"read of what is deleted"</span>, <span class="s">""</span>, c.diagnostics())</code></pre>
+<p class="para">The program is built in the root of the repository, because
+      the build looks for the packages a program names in the
+      directory <code class="filename made">packages/</code> of the
+      directory it runs in, beside the toolchain's own. The generated
+      package must be there, so <b class="command">tools/<wbr>generate.sh</b>
+      has run (<a class="xref" href="install-building.html">Chapter 2, “Generating and Building” in <cite>Installation</cite></a>):</p>
+<pre class="programlisting">
+<code class="language-sh">mkdir -p server/build
+scaly build book/examples/user-clients/client.scaly -o server/build/client</code></pre>
+<p class="para">Run against a server on port 5080 with an empty database, it
+      prints:</p>
+<pre class="programlisting">
+<code class="language-sh">server/build/client <span class="n">5080</span></code></pre>
+<pre class="screen">
+create: 201 version 1
+read: 200 family Lovelace
+update: 200 version 2
+update with the old version: 409 Version conflict
+family%3Aexact=Lovelace&#38;birthdate=lt1900-01-01&#38;_sort=-birthdate&#38;_count=10
+search: 200 total 1
+delete: 204
+read of what is deleted: 410 Resource has been deleted</pre>
+<p class="para">The fifth line is the query string the two criteria and the
+      two calls behind them made: the colon of
+      <code class="literal">:exact</code> is escaped, the prefix
+      <code class="literal">lt</code> stands before its date. The search finds
+      one Patient because the database was empty; on a database that
+      has other Patients of that name and age it finds more. When no
+      server listens on the port, the first request answers
+      <code class="literal">false</code> with the status 0. There is no answer
+      then and so there are no diagnostics; what happened is said by
+      <code class="methodname">FhirClient<wbr>.failure</code>, which the program
+      prints before it ends with the status 1:</p>
+<pre class="screen">
+create failed: 0
+no connection to the server; nothing was sent</pre>
+<p class="para"><span id="user-clients-example-indexterm-3" class="indexterm"></span>The script
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>user-<wbr>clients/<wbr>client.sh</code> does
+      all of this by itself: it builds the program, starts a server on
+      a database of its own, runs the program, stops the server and
+      runs the program once more.</p>
+<section id="user-clients-own" class="section">
+<h3 class="title"><span class="label">8.1.1. </span>A Program in a Directory of Its Own</h3>
+<p class="para"><span id="user-clients-own-indexterm-1" class="indexterm"></span>A program need not lie in this repository. What it needs is a
+        directory <code class="filename made">packages/</code> where it
+        is built that holds the two packages, and links do:</p>
+<pre class="programlisting">
+<code class="language-sh">mkdir -p myclient/packages
+ln -s <var class="replaceable">fire</var>/packages/fhirclient myclient/packages/fhirclient
+ln -s <var class="replaceable">fire</var>/packages/fireclient myclient/packages/fireclient
+<span class="k">cd</span> myclient
+scaly build client.scaly -o client</code></pre>
+<p class="para">where <var class="replaceable">fire</var> is the path of the
+        repository. Built anywhere else, the tool says of each of the
+        two packages that it was not found, and that it looked in the
+        installation and <span class="quote">“in ./packages of the directory this
+        runs in”</span>. A package is a directory
+        <code class="filename made">packages/<wbr><var class="replaceable">name</var>/<wbr><var class="replaceable">version</var>/</code>
+        with a file
+        <code class="filename made"><var class="replaceable">name</var>.scaly</code>
+        in it; both packages here have the version
+        <code class="literal">0.1.0</code>.</p>
+</section>
+</section>
+<section id="user-clients-requests" class="section">
+<h2 class="title"><span class="label">8.2. </span>The Connection and the Requests</h2>
+<p class="para"><span id="user-clients-requests-indexterm-1" class="indexterm"></span><span id="user-clients-requests-indexterm-2" class="indexterm"></span>A
+      <code class="classname">FhirClient</code>
+      (<code class="filename">packages/<wbr>fhirclient/<wbr>0.1.0/<wbr>fhirclient/<wbr>Client<wbr>.scaly</code>)
+      is one connection to one server, over HTTP/1.1. It keeps the
+      connection open from request to request and makes it anew when
+      the server has closed it. Every request asks for JSON
+      (<code class="literal">Accept: application/<wbr>fhir+json</code>) and sends what
+      it sends as JSON.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">connect</code>(host, port, path)</dt>
+<dd class="listitem"><p class="para"><span id="user-clients-requests-indexterm-3" class="indexterm"></span>Names the server: its host, its port and the path of its
+            base address, <code class="literal">"<span class="nb">/f</span>ire"</code>. A slash at the
+            end of the path is dropped. A connection that is open is
+            closed; the new one is made by the next request.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">close</code>()</dt>
+<dd class="listitem"><p class="para">Closes the connection.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">read</code>(type, id),
+          <code class="methodname">vread</code>(type, id, version)</dt>
+<dd class="listitem"><p class="para">A resource, and one version of it. A resource that was
+            deleted is answered with 410, an id the server does not
+            know with 404.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">create</code>(type, resource),
+          <code class="methodname">create_<wbr>unless</code>(type, resource, search)</dt>
+<dd class="listitem"><p class="para"><span id="user-clients-requests-indexterm-4" class="indexterm"></span>Creates the resource; the answer is 201 with the resource as
+            stored, and the header <code class="literal">Location</code>
+            (<code class="literal">field("location")</code>) is the address of the
+            version that was created.
+            <code class="methodname">create_<wbr>unless</code> sends the search, a
+            query string such as
+            <code class="literal">identifier=urn:<wbr>example|42</code>, as the
+            header <code class="literal">If<span class="nb">-N</span>one-<wbr>Exist</code>: the answer is 201
+            when the resource was created and 200 with the one that
+            was there when the search found one. Both answer
+            <code class="literal">true</code>, so the status tells them
+            apart. A search that finds more than one is refused with
+            412, an empty one with 400, and nothing is created.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">update</code>(type, id, resource),
+          <code class="methodname">update_<wbr>version</code>(type, id, version, resource)</dt>
+<dd class="listitem"><p class="para"><span id="user-clients-requests-indexterm-5" class="indexterm"></span>Replaces the resource.
+            <code class="methodname">update_<wbr>version</code> sends the version
+            as the header <code class="literal">If<span class="nb">-M</span>atch</code>, and the server
+            answers 409 when the resource has another version by
+            then, and 412 when there is no resource of that id.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">patch</code>(type, id, operations)</dt>
+<dd class="listitem"><p class="para">Changes the resource by a JSON Patch document, for
+            example
+            <code class="literal">[{"op":"replace","path":"<span class="nb">/g</span>ender","value":"other"}]</code>.
+            The answer is the resource as changed.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">remove</code>(type, id)</dt>
+<dd class="listitem"><p class="para">Deletes the resource. The answer is 204 and has no
+            body.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">history</code>(type, id, query)</dt>
+<dd class="listitem"><p class="para">The versions of a resource as a Bundle; with an empty id
+            those of a type, with an empty type as well those of
+            everything. The query is a query string or empty:
+            <code class="literal">"_count=2"</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">submit</code>(bundle)</dt>
+<dd class="listitem"><p class="para">Sends a Bundle of the type batch or transaction to the base
+            address. The answer is the Bundle of the results.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">search</code>(query),
+          <code class="methodname">search_text</code>(type, text),
+          <code class="methodname">next_page</code>(),
+          <code class="methodname">autocomplete</code>(query, parameter)</dt>
+<dd class="listitem"><p class="para">A search that was built
+            (<a class="xref" href="user-clients.html#user-clients-search">Section 8.3</a>), a search by a
+            query string the program wrote itself, the page behind the
+            last answer, and the values a parameter has among what a
+            search finds.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">What is told of the last answer:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">status</code>(),
+          <code class="methodname">ok</code>()</dt>
+<dd class="listitem"><p class="para"><span id="user-clients-requests-indexterm-6" class="indexterm"></span>The status, and whether it is 2xx. The status is 0 when no
+            answer came: the server was not reached, or the connection
+            ended before the answer was whole. The body is empty then,
+            and so is every header field, also when a part of an answer
+            had come.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">failure</code>(),
+          <code class="methodname">may_have_<wbr>arrived</code>()</dt>
+<dd class="listitem"><p class="para"><span id="user-clients-requests-indexterm-7" class="indexterm"></span><span id="user-clients-requests-indexterm-8" class="indexterm"></span>For
+            a request that got no answer: why, as a sentence, and
+            whether the server may have carried it out all the same
+            (<a class="xref" href="user-clients.html#user-clients-unanswered">Section 8.2.1</a>). With an answer
+            the first is empty and the second
+            <code class="literal">false</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">body</code>()</dt>
+<dd class="listitem"><p class="para">The body, as the bytes the server sent.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">field</code>(name)</dt>
+<dd class="listitem"><p class="para"><span id="user-clients-requests-indexterm-9" class="indexterm"></span>A header field. The name is written in small letters,
+            whatever the server wrote: <code class="literal">"location"</code>,
+            <code class="literal">"last<span class="nb">-m</span>odified"</code>. Empty when the answer
+            has none of that name.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">version</code>()</dt>
+<dd class="listitem"><p class="para">The version in the header <code class="literal">ETag</code>:
+            <code class="literal">3</code> for <code class="literal">W<span class="nb">/"</span>3"</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">diagnostics</code>()</dt>
+<dd class="listitem"><p class="para"><span id="user-clients-requests-indexterm-10" class="indexterm"></span>The <code class="literal">diagnostics</code> of the first issue when the
+            body is an OperationOutcome, else empty. It is what the
+            server says, so it is empty when no answer came:
+            <code class="methodname">failure</code> says something
+            then.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Those that answer a text answer a view, not a copy. It holds
+      until the next request; the diagnostics hold longer, until
+      <code class="methodname">diagnostics</code> is called again.</p>
+<p class="para">A type and an id are written into the address as they are
+      handed in, and so are the query of
+      <code class="methodname">search_text</code> and
+      <code class="methodname">history</code> and the search of
+      <code class="methodname">create_<wbr>unless</code>: whoever writes those
+      escapes them. A search that is built escapes by itself.</p>
+<section id="user-clients-unanswered" class="section">
+<h3 class="title"><span class="label">8.2.1. </span>When No Answer Comes</h3>
+<p class="para"><span id="user-clients-unanswered-indexterm-1" class="indexterm"></span>A
+        request may be sent and its answer never arrive, and then
+        nobody but the server knows whether it was carried out. The
+        client sends a request a second time by itself only where that
+        cannot do harm:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">No connection could be made: it tries once more after a
+            quarter of a second. Nothing had been sent, so this holds
+            for every request.</p>
+</li>
+<li class="listitem"><p class="para">The server closed the connection the client had kept
+            open since the request before. The client looks before it
+            sends, and makes a new connection, for every request.</p>
+</li>
+<li class="listitem"><p class="para">A kept connection ends after the request was sent, and
+            not a byte of an answer came. A read, a search, an update
+            and a delete are sent once more on a new connection, because
+            the resource is the same after the second time as after the
+            first. The answer may differ where the first did arrive: an
+            update by version is answered with 409 then, a delete with
+            404, and an update has written one version more. A create, a
+            patch and a Bundle are not sent again.</p>
+</li>
+</ul>
+</div>
+<p class="para">In every other case -- a part of an answer came, or a new
+        connection ended without one -- nothing is sent again. The
+        request answers <code class="literal">false</code>, the status is 0,
+        <code class="methodname">FhirClient<wbr>.failure</code> says what happened,
+        and <code class="methodname">FhirClient<wbr>.may_<wbr>have_<wbr>arrived</code>
+        answers whether the request, or a part of it, was sent. Where
+        it answers <code class="literal">false</code> the request can be made
+        again without a thought. Where it answers
+        <code class="literal">true</code> after a create, the program looks first:
+        by a search for what it created, or by creating with
+        <code class="methodname">FhirClient<wbr>.create_<wbr>unless</code>, or by using
+        ids of its own with
+        <code class="methodname">FhirClient<wbr>.update</code>, which may be
+        repeated at will: a repetition is one version more, never a
+        second resource.</p>
+</section>
+</section>
+<section id="user-clients-search" class="section">
+<h2 class="title"><span class="label">8.3. </span>A Search Built of Criteria</h2>
+<p class="para"><span id="user-clients-search-indexterm-1" class="indexterm"></span><span id="user-clients-search-indexterm-2" class="indexterm"></span><span id="user-clients-search-indexterm-3" class="indexterm"></span>A
+      <code class="classname">SearchQuery</code>
+      (<code class="filename">packages/<wbr>fhirclient/<wbr>0.1.0/<wbr>fhirclient/<wbr>Search<wbr>.scaly</code>)
+      is a resource type and the query string so far.
+      <code class="methodname">SearchQuery<wbr>.begin</code> names the type and
+      empties the query, so one <code class="classname">SearchQuery</code>
+      serves many searches. <code class="methodname">SearchQuery<wbr>.where</code>
+      adds a criterion; several criteria must all hold.
+      <code class="methodname">SearchQuery<wbr>.query</code> is the query string,
+      without the question mark, for whoever wants to see or log
+      it.</p>
+<section id="user-clients-parameters" class="section">
+<h3 class="title"><span class="label">8.3.1. </span>The Parameters and Their Comparisons</h3>
+<p class="para"><span id="user-clients-parameters-indexterm-1" class="indexterm"></span><span id="user-clients-parameters-indexterm-2" class="indexterm"></span>The
+        generated package has a function for each search parameter of
+        each active resource. Its name is the resource and the
+        parameter in small letters, joined by underscores; a capital
+        inside a name becomes an underscore and its small letter, a
+        hyphen an underscore:</p>
+<pre class="programlisting">
+<code class="language-scaly">patient_family()                       <span class="c">; Patient, family</span>
+observation_code_value_quantity()      <span class="c">; Observation, code-value-quantity</span>
+activity_definition_composed_of()      <span class="c">; ActivityDefinition, composed-of</span>
+patient_last_updated()                 <span class="c">; Patient, _lastUpdated</span></code></pre>
+<p class="para">The file to look a name up in is
+        <code class="filename made">packages/<wbr>fireclient/<wbr>0.1.0/<wbr>fireclient/<wbr>Parameters<wbr>.scaly</code>,
+        resource by resource. A function answers the parameter in one
+        of seven types, and the type has the comparisons, each of
+        which answers a criterion for
+        <code class="methodname">where</code>:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">string (<code class="classname">StringParam</code>)</dt>
+<dd class="listitem"><p class="para"><code class="methodname">eq</code>,
+              <code class="methodname">exact</code>
+              (<code class="literal">:exact</code>),
+              <code class="methodname">contains</code>
+              (<code class="literal">:contains</code>)</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">token (<code class="classname">TokenParam</code>)</dt>
+<dd class="listitem"><p class="para"><code class="methodname">eq</code>,
+              <code class="methodname">ne</code> (<code class="literal">:not</code>),
+              and with a system and a code
+              <code class="methodname">coded</code> and
+              <code class="methodname">not_coded</code></p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">date (<code class="classname">DateParam</code>)</dt>
+<dd class="listitem"><p class="para"><code class="methodname">eq</code>, and with the prefix of
+              their name <code class="methodname">ne</code>,
+              <code class="methodname">gt</code>,
+              <code class="methodname">lt</code>,
+              <code class="methodname">ge</code>,
+              <code class="methodname">le</code>,
+              <code class="methodname">sa</code>,
+              <code class="methodname">eb</code>,
+              <code class="methodname">ap</code></p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">quantity (<code class="classname">QuantityParam</code>)</dt>
+<dd class="listitem"><p class="para"><code class="methodname">eq</code>,
+              <code class="methodname">ne</code>,
+              <code class="methodname">gt</code>,
+              <code class="methodname">lt</code>,
+              <code class="methodname">ge</code>,
+              <code class="methodname">le</code></p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">uri (<code class="classname">UriParam</code>)</dt>
+<dd class="listitem"><p class="para"><code class="methodname">eq</code>,
+              <code class="methodname">above</code>
+              (<code class="literal">:above</code>),
+              <code class="methodname">below</code>
+              (<code class="literal">:below</code>)</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">composite (<code class="classname">CompositeParam</code>)</dt>
+<dd class="listitem"><p class="para"><code class="methodname">eq</code> with the two parts of
+              the value, which the query joins by
+              <code class="literal">$</code></p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">reference (<code class="classname">ReferenceParam</code>)</dt>
+<dd class="listitem"><p class="para"><code class="methodname">eq</code> with a reference such as
+              <code class="literal">Patient<span class="nb">/p</span>1</code>;
+              <code class="methodname">chain</code> and
+              <code class="methodname">chain_to</code>, which search through
+              the reference (below)</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">A value is text, written as a query string has it: a date
+        as <code class="literal">1990<span class="nb">-0</span>1<span class="nb">-0</span>1</code>, a number as
+        <code class="literal">72</code>. A value with commas names alternatives,
+        as it does in a query string:
+        <code class="literal">patient_<wbr>gender().eq("male,female")</code> finds
+        both. Which values a parameter of each type matches is the
+        server's matter and said in
+        <a class="xref" href="user-search.html">Chapter 3</a>. The types have the comparisons
+        FHIR gives their kind of parameter, and the server does not
+        act on every one: a date with the prefix <code class="literal">ap</code>,
+        for one, is no condition there, and finds every resource that
+        has a value for the parameter
+        (<a class="xref" href="user-not-here.html">Appendix A</a>).</p>
+<p class="para">The texts a criterion is made of are not copied by it. A
+        value that is not a literal must live until
+        <code class="methodname">where</code> has added the criterion; then
+        it is part of the query string.</p>
+</section>
+<section id="user-clients-references" class="section">
+<h3 class="title"><span class="label">8.3.2. </span>Through a Reference</h3>
+<p class="para"><span id="user-clients-references-indexterm-1" class="indexterm"></span><span id="user-clients-references-indexterm-2" class="indexterm"></span>A reference parameter searches through the reference in two
+        ways. <code class="methodname">chain</code> takes the name of a
+        parameter of what is referred to, and a value.
+        <code class="methodname">chain_to</code> takes a type the reference
+        is narrowed to and a criterion of that type, made like any
+        other:</p>
+<pre class="programlisting">
+<code class="language-scaly">q.begin(<span class="s">"Observation"</span>)
+q.where(observation_subject().chain(<span class="s">"identifier"</span>, <span class="s">"42"</span>))
+<span class="c">; subject.identifier=42</span>
+
+q.begin(<span class="s">"Observation"</span>)
+<span class="k">let</span> by_name patient_family().exact(<span class="s">"Lovelace"</span>)
+q.where(observation_subject().chain_to(<span class="s">"Patient"</span>, by_name))
+q.include(observation_subject())
+<span class="c">; subject%3APatient.family%3Aexact=Lovelace</span>
+<span class="c">;   &#38;_include=Observation%3Asubject</span></code></pre>
+<p class="para">A chain has one step: a criterion that is chained itself
+        cannot be chained on.
+        <code class="methodname">SearchQuery<wbr>.include</code> asks for the
+        resources a reference of the searched type points to, with the
+        ones found; <code class="methodname">SearchQuery<wbr>.revinclude</code>
+        asks for the resources that point to the found ones through a
+        reference of their own type:</p>
+<pre class="programlisting">
+<code class="language-scaly">q.begin(<span class="s">"Patient"</span>)
+q.where(patient_family().exact(<span class="s">"Lovelace"</span>))
+q.revinclude(observation_subject())
+<span class="c">; family%3Aexact=Lovelace&#38;_revinclude=Observation%3Asubject</span></code></pre>
+</section>
+<section id="user-clients-other" class="section">
+<h3 class="title"><span class="label">8.3.3. </span>Every Other Parameter</h3>
+<p class="para"><span id="user-clients-other-indexterm-1" class="indexterm"></span>Whatever has no function is added by its name:
+        <code class="methodname">SearchQuery<wbr>.param</code> takes a name and a
+        value, <code class="methodname">SearchQuery<wbr>.number</code> a name and
+        a number. <code class="methodname">SearchQuery.sort</code>,
+        <code class="methodname">SearchQuery<wbr>.count</code> and
+        <code class="methodname">SearchQuery<wbr>.offset</code> are
+        <code class="literal">_sort</code>, <code class="literal">_count</code> and
+        <code class="literal">_offset</code> said shorter. By name go:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">what belongs to every resource and is no search
+            parameter of the model: <code class="literal">_id</code>,
+            <code class="literal">_summary</code>, <code class="literal">_elements</code>,
+            <code class="literal">_total</code>
+            (<code class="literal">_lastUpdated</code> has its function);</p>
+</li>
+<li class="listitem"><p class="para">a search parameter of the type number. The generator
+            writes no function for these; among the active resources
+            of the model they are four, such as
+            <code class="literal">probability</code> of RiskAssessment:
+            <code class="literal">q.param("probability", "gt0.5")</code>. The two
+            parameters of the type special,
+            <code class="literal">near</code> of Location and
+            <code class="literal">section<span class="nb">-t</span>ext</code> of Composition, have no
+            function either, and the server refuses them
+            (<a class="xref" href="user-not-here.html">Appendix A</a>);</p>
+</li>
+<li class="listitem"><p class="para">a modifier the types do not have, written behind the
+            name: <code class="literal">q.param("birthdate:<wbr>missing",
+            "true")</code>;</p>
+</li>
+<li class="listitem"><p class="para">a reverse chain:
+            <code class="literal">q.param("_has:<wbr>Observation:<wbr>subject:code",
+            "8867<span class="nb">-4</span>")</code>.</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="user-clients-other-indexterm-2" class="indexterm"></span>Names and values are escaped by the query, whichever way they
+        come in: every byte that is not a letter of ASCII, a digit or
+        one of <code class="literal">-</code>, <code class="literal">.</code>,
+        <code class="literal">_</code>, <code class="literal">~</code> is written as a
+        percent sign and two hexadecimal digits. So a family name with
+        an ampersand or an umlaut is searched for as it is, and the
+        colons, bars and commas of a query arrive escaped; the server
+        reads them as if they were not.</p>
+</section>
+<section id="user-clients-pages" class="section">
+<h3 class="title"><span class="label">8.3.4. </span>Pages, and the Values of a Parameter</h3>
+<p class="para"><span id="user-clients-pages-indexterm-1" class="indexterm"></span>The answer to a search is a Bundle, which the program parses.
+        When the Bundle has a link <code class="literal">next</code>,
+        <code class="methodname">FhirClient<wbr>.next_page</code> asks for the
+        address it names and answers <code class="literal">true</code>; the body
+        is then the next page. Without such a link it sends nothing,
+        answers <code class="literal">false</code>, and the status is 0, which
+        tells the end of the pages from a page the server refused. A
+        request for a page that got no answer leaves the status 0 as
+        well, but then <code class="methodname">FhirClient<wbr>.failure</code> is
+        not empty:</p>
+<pre class="programlisting">
+<code class="language-scaly">q.begin(<span class="s">"Patient"</span>)
+q.where(patient_family().eq(<span class="s">"Lovelace"</span>))
+q.sort(<span class="s">"birthdate"</span>)
+q.count(<span class="n">50</span>)
+<span class="k">var</span> pages <span class="n">0</span>
+<span class="k">if</span> c.search(&#38;q)
+{
+    pages := <span class="n">1</span>              <span class="c">; the first page is in c.body()</span>
+    <span class="k">while</span> c.next_page()
+        pages := pages + <span class="n">1</span>  <span class="c">; and the next</span>
+    <span class="k">if</span> c.status() &#60;&#62; <span class="n">0</span>
+        print(<span class="s">"a page was refused"</span>)
+    <span class="k">else</span> <span class="k">if</span> c.failure().length &#62; <span class="n">0</span>
+        print(<span class="s">"a page did not come"</span>)
+}</code></pre>
+<p class="para"><span id="user-clients-pages-indexterm-2" class="indexterm"></span><code class="methodname">FhirClient<wbr>.autocomplete</code> takes a search
+        and the name of a parameter and asks the server's
+        autocomplete (<a class="xref" href="user-bundles.html">Chapter 4</a>): the answer is a
+        JSON array of the values that parameter has among the
+        resources the search finds. Of the search's conditions the
+        server looks at the first only.</p>
+</section>
+</section>
+<section id="user-clients-test" class="section">
+<h2 class="title"><span class="label">8.4. </span>The Client's Own Test</h2>
+<p class="para"><span id="user-clients-test-indexterm-1" class="indexterm"></span><span id="user-clients-test-indexterm-2" class="indexterm"></span><code class="filename">tools/<wbr>client-<wbr>test/<wbr>client-<wbr>test<wbr>.scaly</code> is a
+      second, longer example: a program that uses every request and
+      every kind of criterion once and checks what comes back. Before
+      that it checks what the client does when no answer comes, against
+      a small server inside itself that cuts answers off, on a port the
+      system gives it. It is built like the first and takes the port and
+      a mark:</p>
+<pre class="programlisting">
+<code class="language-sh">scaly build tools/client-<span class="k">test</span>/client-<span class="k">test</span>.scaly -o server/build/client-<span class="k">test</span>
+server/build/client-<span class="k">test</span> <span class="n">5080</span> first</code></pre>
+<pre class="screen">
+client: passed -- 54 checks</pre>
+<p class="para">It creates Patients with a family name made of the mark and
+      an Observation, and counts what its searches find. So a mark is
+      good for one run on a database: a second run with the same mark
+      finds the resources of the first and fails at the conditional
+      create, which answers 200 where 201 is expected. The test says
+      what it failed at, the status and the beginning of the body (the
+      line is shortened here):</p>
+<pre class="screen">
+client: FAILED -- conditional create (status 200) {"resourceType":"Patient","identifier":[{"system":"urn:client-test","value":"first-once"}], ...</pre>
+<p class="para">The test's resources stay in the database; it is meant for
+      one that is thrown away.
+      <b class="command">tools/<wbr>measure.s<span class="nb">h c</span>lient</b> runs it that way: it
+      builds both servers and the test, and runs the test against the
+      Scaly server and against the C# server, each on a fresh database
+      (<a class="xref" href="user-measuring.html">Chapter 9</a> says what that script
+      needs). That is what the script reads; the runs this chapter
+      shows are against the Scaly server on SQLite.</p>
+</section>
+<section id="user-clients-not" class="section">
+<h2 class="title"><span class="label">8.5. </span>What the Client Does Not Do</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="user-clients-not-indexterm-1" class="indexterm"></span>It speaks HTTP without TLS and sends no credentials. That
+          fits the server as it stands
+          (<a class="xref" href="install-configuring.html">Chapter 4, “Configuring the Server” in <cite>Installation</cite></a>); it does not fit a
+          server behind something that asks for either.</p>
+</li>
+<li class="listitem"><p class="para">It has one connection and waits for each answer.</p>
+</li>
+<li class="listitem"><p class="para">It does not try again when the server refuses a request,
+          also not with 503. What it does when no answer comes is above
+          (<a class="xref" href="user-clients.html#user-clients-unanswered">Section 8.2.1</a>): it never sends a
+          create twice, and leaves it to the program to find out whether
+          the first arrived.</p>
+</li>
+<li class="listitem"><p class="para">It knows resources only as JSON text: there are no types
+          for Patient or Observation, and no XML.</p>
+</li>
+<li class="listitem"><p class="para">It has no call for a conditional update or delete, for a
+          search by POST, or for a request with a header of the
+          program's own (<code class="literal">Prefer</code>,
+          <code class="literal">If<span class="nb">-N</span>one-<wbr>Match</code>).
+          <code class="methodname">FhirClient.send</code>, the procedure
+          every call goes through, can be called for these: it takes
+          the method, the address behind the base, whether that
+          address is a whole one, one header line as a name and a
+          value, and a body.</p>
+</li>
+<li class="listitem"><p class="para">A chain has one step, and the parameters of the type
+          number have no function
+          (<a class="xref" href="user-clients.html#user-clients-other">Section 8.3.3</a>).</p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="user-loading.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 7. Loading Data</span></a><a rel="next" class="next" href="user-measuring.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 9. What It Does in a Second</span></a></nav>
+</footer>
+</body>
+</html>
