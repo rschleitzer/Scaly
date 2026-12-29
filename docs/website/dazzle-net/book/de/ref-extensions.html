@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anhang C. Erweiterungen – Das dazzle-net-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-net-Buch">
+<link rel="up" href="book-user.html" title="Benutzerhandbuch">
+<link rel="prev" href="ref-characteristics.html" title="Anhang B. Alle Merkmale">
+<link rel="next" href="not-here.html" title="Anhang D. Was nicht enthalten ist">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../ref-extensions.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page appendix">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-net-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><span aria-current="page">Anhang C. Erweiterungen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="ref-characteristics.html" title="Anhang B. Alle Merkmale"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-user.html" title="Benutzerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-net-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="not-here.html" title="Anhang D. Was nicht enthalten ist"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../ref-extensions.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="ref-extensions" class="appendix">
+<h1 class="title"><span class="label">Anhang C. </span>Erweiterungen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="ref-extensions.html#ref-extensions-declaring"><span class="label">C.1. </span>Eine Erweiterung deklarieren</a></li>
+<li class="section"><a href="ref-extensions.html#ref-extensions-classes"><span class="label">C.2. </span>Flow-Objekt-Klassen</a></li>
+<li class="section"><a href="ref-extensions.html#ref-extensions-characteristics"><span class="label">C.3. </span>Merkmale</a><ol>
+<li class="section"><a href="ref-extensions.html#ref-extensions-text"><span class="label">C.3.1. </span>Text und Zeilen</a></li>
+<li class="section"><a href="ref-extensions.html#ref-extensions-justify"><span class="label">C.3.2. </span>Zeilen im Blocksatz</a></li>
+<li class="section"><a href="ref-extensions.html#ref-extensions-hyphenation"><span class="label">C.3.3. </span>Silbentrennung</a></li>
+<li class="section"><a href="ref-extensions.html#ref-extensions-graphic"><span class="label">C.3.4. </span>Eine Grafik in einer Zeile</a></li>
+<li class="section"><a href="ref-extensions.html#ref-extensions-rows"><span class="label">C.3.5. </span>Tabellenzeilen</a></li>
+<li class="section"><a href="ref-extensions.html#ref-extensions-deprecated"><span class="label">C.3.6. </span>Veraltet: Spalten und Ränder der ersten Seite</a></li>
+</ol>
+</li>
+<li class="section"><a href="ref-extensions.html#ref-extensions-procedures"><span class="label">C.4. </span>Prozeduren</a></li>
+</ol>
+</nav>
+<p class="para"><span id="ref-extensions-indexterm-1" class="indexterm"></span>DSSSL erlaubt einem Programm Flow-Objekt-Klassen und Merkmale, die
+    die Norm nicht kennt, jeweils mit einem öffentlichen Bezeichner als
+    Namen. dazzle-net hat acht solche Klassen, alle zum
+    Schreiben von Dateien, und neunzehn Merkmale, alle für das PDF. Dieser
+    Anhang enthält sie alle mit ihrer Deklaration; die Kapitel zeigen die
+    meisten davon im Einsatz.</p>
+<section id="ref-extensions-declaring" class="section">
+<h2 class="title"><span class="label">C.1. </span>Eine Erweiterung deklarieren</h2>
+<p class="para"><span id="ref-extensions-declaring-indexterm-1" class="indexterm"></span><span id="ref-extensions-declaring-indexterm-2" class="indexterm"></span><span id="ref-extensions-declaring-indexterm-3" class="indexterm"></span><span id="ref-extensions-declaring-indexterm-4" class="indexterm"></span>Eine Erweiterung muss im Stylesheet deklariert sein, bevor sie etwas
+      bewirkt. Eine Deklaration verbindet einen Namen des Stylesheets mit
+      einem öffentlichen Bezeichner:
+      <code class="literal">declare-<wbr>flow-<wbr>object-<wbr>class</code> nimmt diese beiden,
+      <code class="literal">declare-<wbr>characteristic</code> noch ein Drittes, den
+      Anfangswert. Das Backend, das die Ausgabe schreibt, hat eine Tabelle
+      der Bezeichner, die es kennt, und die Engine schlägt den
+      deklarierten dort nach; er muss Buchstabe für Buchstabe
+      übereinstimmen. Der Name ist allein Sache des
+      Stylesheets: Jeder ist recht, der nicht zu denen der Norm gehört, und
+      der am Ende des Bezeichners ist nur der übliche.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> letter-spacing
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::letter-spacing"</span> <span class="n">0pt</span>)
+(<span class="k">declare-characteristic</span> wide
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::letter-spacing"</span> <span class="n">0pt</span>)
+(<span class="k">declare-characteristic</span> misspelt
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::leter-spacing"</span> <span class="n">0pt</span>)
+
+(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">300pt</span> <span class="a">page-height:</span> <span class="n">160pt</span>
+    <span class="a">left-margin:</span> <span class="n">40pt</span> <span class="a">right-margin:</span> <span class="n">40pt</span> <span class="a">top-margin:</span> <span class="n">40pt</span> <span class="a">bottom-margin:</span> <span class="n">40pt</span>
+    (<span class="k">make</span> paragraph (literal <span class="s">"abcdef"</span>))
+    (<span class="k">make</span> paragraph <span class="a">letter-spacing:</span> <span class="n">5pt</span> (literal <span class="s">"abcdef"</span>))
+    (<span class="k">make</span> paragraph <span class="a">wide:</span> <span class="n">5pt</span> (literal <span class="s">"abcdef"</span>))
+    (<span class="k">make</span> paragraph <span class="a">misspelt:</span> <span class="n">5pt</span> (literal <span class="s">"abcdef"</span>))
+    (<span class="k">make</span> paragraph <span class="a">undeclared:</span> <span class="n">5pt</span> (literal <span class="s">"abcdef"</span>))
+    (<span class="k">make</span> paragraph <span class="a">letter-spacing:</span> <span class="s">"5pt"</span> (literal <span class="s">"abcdef"</span>))))</code></pre>
+<pre class="screen">
+dazzle:ref-extensions-declare.dsl:22:63:E: Invalid value for characteristic
+    letter-spacing
+[exit 0]</pre>
+<pre class="screen">
+  text 40.0-70.0 y 49.9 Arial 10: "abcdef"
+  text 40.0-95.0 y 61.9 Arial 10: "a b c d e f"
+  text 40.0-95.0 y 73.9 Arial 10: "a b c d e f"
+  text 40.0-70.0 y 85.9 Arial 10: "abcdef"
+  text 40.0-70.0 y 97.9 Arial 10: "abcdef"
+  text 40.0-70.0 y 109.9 Arial 10: "abcdef"</pre>
+<p class="para">Die zweite und die dritte Zeile sind gesperrt, die dritte unter
+      dem anderen Namen. Die übrigen zeigen, was schiefgeht:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="ref-extensions-declaring-indexterm-5" class="indexterm"></span>Ein falsch geschriebener Bezeichner ist kein Fehler. Das Merkmal
+          ist dann eines, das das Programm nicht hat: Es darf angegeben
+          werden, nimmt jeden Wert an und bewirkt nichts. Bleibt eine
+          Erweiterung ohne Wirkung, ist ihr Bezeichner das Erste, was man
+          sich ansieht.</p>
+</li>
+<li class="listitem"><p class="para">Dasselbe gilt für ein Merkmal, das gar nicht deklariert ist, und in Jade für die hier aufgeführten: Ein Stylesheet, das sie deklariert, läuft dort ohne sie.</p>
+</li>
+<li class="listitem"><p class="para">Ein Wert der falschen Art, hier eine Zeichenkette statt einer
+          Länge, wird gemeldet, wenn das Merkmal bekannt ist, und nicht
+          verwendet.</p>
+</li>
+<li class="listitem"><p class="para">Ist eine Flow-Objekt-Klasse nicht bekannt, ihres Bezeichners
+          wegen oder weil die Deklaration fehlt, so wird ihr Inhalt gesetzt
+          wie der einer <code class="literal">sequence</code>. Die Merkmale der
+          Klasse werden übergangen. Ein geerbtes Merkmal, das an ihr
+          angegeben ist, etwa <code class="literal">font<span class="nb">-s</span>ize</code>, gilt nur, bis
+          das nächste Flow-Objekt endet, ob es darin steht oder
+          dahinter.</p>
+</li>
+<li class="listitem"><p class="para">Fehlt in einem <code class="literal">declare-<wbr>characteristic</code> der
+          Anfangswert, so geht der Engine der Rest des Stylesheets
+          verloren, ohne Meldung.</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="ref-extensions-declaring-indexterm-6" class="indexterm"></span>Jedes Erweiterungsmerkmal außer <code class="literal">column<span class="nb">-s</span>et</code> wird
+      geerbt: An einem Flow-Objekt angegeben, gilt es für alles, was darin
+      steht. Der Anfangswert der Deklaration gilt für das ganze Dokument.
+      Eine Deklaration mit einem anderen als den hier gezeigten
+      Anfangswerten ist also ein Weg, einen Wert überall gelten zu lassen;
+      bei <code class="literal">column<span class="nb">-s</span>et</code> bewirkt sie nichts. Im Wert eines
+      Merkmals liefert <code class="literal">inherited-</code> vor dem deklarierten
+      Namen den Wert von außen, wie bei den Merkmalen der Norm.</p>
+<p class="para">Die Tabellen der beiden Backends sind getrennt. Mit <code class="option"><span class="nb">-t s</span>gml</code>
+      und <code class="option"><span class="nb">-t x</span>ml</code> bewirken die Merkmale nichts, und mit
+      <code class="option"><span class="nb">-t p</span>df</code> gelten die Klassen als unbekannt. Ein
+      Stylesheet darf Klassen und Merkmale deklarieren und für beide
+      Arten der Ausgabe verwendet werden. Eine Klasse ohne Inhalt aber, <code class="literal">entity<span class="nb">-r</span>ef</code>,
+      <code class="literal">empty-<wbr>element</code>, <code class="literal">document<span class="nb">-t</span>ype</code>
+      oder <code class="literal">processing-<wbr>instruction</code>, setzt dann, was jedes
+      Flow-Objekt ohne Inhalt setzt: die Kinder des aktuellen
+      Elements.</p>
+</section>
+<section id="ref-extensions-classes" class="section">
+<h2 class="title"><span class="label">C.2. </span>Flow-Objekt-Klassen</h2>
+<p class="para"><span id="ref-extensions-classes-indexterm-1" class="indexterm"></span>Diese Klassen sind für <code class="option"><span class="nb">-t s</span>gml</code> und
+      <code class="option"><span class="nb">-t x</span>ml</code>. Alle außer <code class="literal">directory</code>
+      haben die öffentlichen Bezeichner, die sie in Jade haben; Stylesheets
+      für Jade brauchen also keine Änderung. Wie die Klassen verwendet
+      werden, steht in <a class="xref" href="generate.html">Kapitel 3</a>. Die hier genannten
+      Merkmale werden nicht geerbt, und ihre Werte sind
+      Zeichenketten.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-flow-object-class</span> directory
+  <span class="s">"UNREGISTERED::Dazzle//Flow Object Class::directory"</span>)
+(<span class="k">declare-flow-object-class</span> entity
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::entity"</span>)
+(<span class="k">declare-flow-object-class</span> entity-ref
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::entity-ref"</span>)
+(<span class="k">declare-flow-object-class</span> <span class="k">element</span>
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::element"</span>)
+(<span class="k">declare-flow-object-class</span> empty-element
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::empty-element"</span>)
+(<span class="k">declare-flow-object-class</span> document-type
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::document-type"</span>)
+(<span class="k">declare-flow-object-class</span> processing-instruction
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::processing-instruction"</span>)
+(<span class="k">declare-flow-object-class</span> formatting-instruction
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::formatting-instruction"</span>)</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">directory</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-classes-indexterm-2" class="indexterm"></span>legt das Verzeichnis <code class="literal">path</code> an, samt den
+            Verzeichnissen darüber, und nimmt auf, was hineingeschrieben
+            wird: <code class="literal">system<span class="nb">-i</span>d</code> einer
+            <code class="literal">entity</code> und <code class="literal">path</code> eines
+            <code class="literal">directory</code> darin gelten von diesem
+            Verzeichnis aus.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">entity</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-classes-indexterm-3" class="indexterm"></span>schreibt ihren Inhalt in die Datei
+            <code class="literal">system<span class="nb">-i</span>d</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">entity<span class="nb">-r</span>ef</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-classes-indexterm-4" class="indexterm"></span>schreibt eine Referenz auf die Entität
+            <code class="literal">name</code>. Die Klasse hat keinen Inhalt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">element</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-classes-indexterm-5" class="indexterm"></span>schreibt seinen Inhalt zwischen das Start-Tag und das End-Tag
+            eines Elements mit dem Namen <code class="literal">gi</code>. Es nimmt
+            auch <code class="literal">attributes</code> an, eine Liste, schreibt
+            aber keines der Attribute.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">empty-<wbr>element</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-classes-indexterm-6" class="indexterm"></span>schreibt das eine Tag eines leeren Elements mit dem Namen
+            <code class="literal">gi</code>, für <code class="option"><span class="nb">-t x</span>ml</code> mit einem
+            Schrägstrich am Ende. Auch von seinen
+            <code class="literal">attributes</code> wird nichts geschrieben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">document<span class="nb">-t</span>ype</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-classes-indexterm-7" class="indexterm"></span>schreibt eine Dokumenttypdeklaration mit
+            <code class="literal">name</code>, <code class="literal">public<span class="nb">-i</span>d</code> und
+            <code class="literal">system<span class="nb">-i</span>d</code>, von denen die letzten beiden
+            fehlen dürfen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">processing-<wbr>instruction</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-classes-indexterm-8" class="indexterm"></span>schreibt eine Verarbeitungsanweisung mit dem Text
+            <code class="literal">data</code>, abgeschlossen, wie es SGML oder XML
+            verlangt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">formatting-<wbr>instruction</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-classes-indexterm-9" class="indexterm"></span>schreibt den Text <code class="literal">data</code>, wie er ist, auch
+            seine Markup-Zeichen. Mit <code class="option"><span class="nb">-t p</span>df</code> setzt die
+            Klasse nichts.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Alle zusammen in einer Datei, geschrieben mit
+      <code class="option"><span class="nb">-t x</span>ml</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (<span class="k">make</span> directory <span class="a">path:</span> <span class="s">"ref-extensions-made"</span>
+    (<span class="k">make</span> entity <span class="a">system-id:</span> <span class="s">"page.xml"</span>
+      (<span class="k">make</span> document-type <span class="a">name:</span> <span class="s">"page"</span> <span class="a">system-id:</span> <span class="s">"page.dtd"</span>)
+      (<span class="k">make</span> processing-instruction <span class="a">data:</span> <span class="s">"page break"</span>)
+      (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"page"</span>
+        (literal <span class="s">"a &#60; b "</span>)
+        (<span class="k">make</span> entity-ref <span class="a">name:</span> <span class="s">"who"</span>)
+        (<span class="k">make</span> empty-element <span class="a">gi:</span> <span class="s">"rule"</span>)
+        (<span class="k">make</span> formatting-instruction <span class="a">data:</span> <span class="s">"1 &#60; 2 &#38; 3"</span>)))))</code></pre>
+<pre class="screen">
+&#60;!DOCTYPE page SYSTEM "page.dtd"&#62;&#60;?page break?&#62;
+&#60;page&#62;a &#38;lt; b &#38;who;&#60;rule/&#62;
+1 &#60; 2 &#38; 3&#60;/page&#62;</pre>
+</section>
+<section id="ref-extensions-characteristics" class="section">
+<h2 class="title"><span class="label">C.3. </span>Merkmale</h2>
+<p class="para">Diese Merkmale sind für <code class="option"><span class="nb">-t p</span>df</code>. Hinter der Art
+      des Werts steht der Anfangswert, der in die Deklaration gehört, danach,
+      welches Flow-Objekt das Merkmal beachtet.</p>
+<section id="ref-extensions-text" class="section">
+<h3 class="title"><span class="label">C.3.1. </span>Text und Zeilen</h3>
+<p class="para">Was diese Merkmale bewirken, zeigen <a class="xref" href="text.html#text-letters">Abschnitt 5.10</a> und <a class="xref" href="text.html#text-spacing-font">Abschnitt 5.4.2</a>.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> letter-spacing
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::letter-spacing"</span> <span class="n">0pt</span>)
+(<span class="k">declare-characteristic</span> text-line-height
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::text-line-height"</span> <span class="n">0pt</span>)
+(<span class="k">declare-characteristic</span> text-descent
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::text-descent"</span> <span class="n">0pt</span>)
+(<span class="k">declare-characteristic</span> line-height-factor
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::line-height-factor"</span> <span class="n">0</span>)</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">letter-<wbr>spacing</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-text-indexterm-1" class="indexterm"></span>eine Länge, 0pt; beachtet vom Text. Der Abstand, der hinter jedem Zeichen hinzukommt, auch hinter einem Leerzeichen und hinter dem letzten Zeichen. Eine negative Länge macht den Text schmaler.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">text<span class="nb">-l</span>ine-<wbr>height</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-text-indexterm-2" class="indexterm"></span>eine Länge, 0pt; beachtet vom Text. Die Höhe, die dieser Text in einer Zeile braucht, anstelle der Höhe, die seine Schrift angibt; bei 0pt gilt die der Schrift. Sie zählt, wenn <code class="literal">min<span class="nb">-l</span>eading</code> eine Länge ist oder <code class="literal">line<span class="nb">-h</span>eight-<wbr>factor</code> nicht 0 ist.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">text<span class="nb">-d</span>escent</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-text-indexterm-3" class="indexterm"></span>eine Länge, 0pt; beachtet vom Text. Wie weit dieser Text unter die Grundlinie reichen muss, anstelle dessen, was seine Schrift angibt; bei 0pt gilt der Wert der Schrift.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">line<span class="nb">-h</span>eight-<wbr>factor</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-text-indexterm-4" class="indexterm"></span>eine ganze Zahl, 0; beachtet vom Absatz. In Tausendsteln: Die Höhe jeder Zeile ergibt sich aus der Höhe, die ihr eigener Text braucht, multipliziert mit diesem Faktor, und was über den Bedarf des Texts hinausgeht, liegt unter der Grundlinie. <code class="literal">line<span class="nb">-s</span>pacing</code>, <code class="literal">min<span class="nb">-l</span>eading</code>, <code class="literal">min<span class="nb">-p</span>re-<wbr>line-<wbr>spacing</code> und <code class="literal">min<span class="nb">-p</span>ost-<wbr>line-<wbr>spacing</code> zählen dann nicht. 0 schaltet das Merkmal aus.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="ref-extensions-justify" class="section">
+<h3 class="title"><span class="label">C.3.2. </span>Zeilen im Blocksatz</h3>
+<p class="para">Mit diesen Merkmalen nimmt eine Zeile im Blocksatz ein Wort mehr auf und verengt dafür ihre Wortzwischenräume (<a class="xref" href="text.html#text-squeeze">Abschnitt 5.9</a>). Sie zählen nur bei <code class="literal">quadding: 'justify</code>.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> justify-squeeze
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::justify-squeeze"</span> <span class="n">0</span>)
+(<span class="k">declare-characteristic</span> justify-squeeze-word
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::justify-squeeze-word"</span> <span class="n">0</span>)
+(<span class="k">declare-characteristic</span> justify-squeeze-hyphen
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::justify-squeeze-hyphen"</span> <span class="n">0</span>)</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">justify-<wbr>squeeze</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-justify-indexterm-1" class="indexterm"></span>eine ganze Zahl, 0; beachtet vom Absatz. Wie viel von seiner Breite jeder Wortzwischenraum abgeben darf, in Tausendsteln. Bei 0 wird keine Zeile verdichtet, gleich was die anderen beiden angeben.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">justify-<wbr>squeeze<span class="nb">-w</span>ord</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-justify-indexterm-2" class="indexterm"></span>eine ganze Zahl, 0; beachtet vom Absatz. Die Zeile gibt insgesamt höchstens so viele Tausendstel des Worts ab, das nicht hineinpasst, gemessen mit dem Wortzwischenraum davor. 0 heißt: keine solche Grenze.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">justify-<wbr>squeeze-<wbr>hyphen</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-justify-indexterm-3" class="indexterm"></span>eine ganze Zahl, 0; beachtet vom Absatz. An einem weichen Trennzeichen gibt die Zeile höchstens so viele Tausendstel der Silbe vor dem Trennstrich ab, und zwar von der zweiten Silbe eines Worts an. 0 heißt: keine solche Grenze.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="ref-extensions-hyphenation" class="section">
+<h3 class="title"><span class="label">C.3.3. </span>Silbentrennung</h3>
+<p class="para">Innerhalb eines Worts endet eine Zeile nur an einem weichen Trennzeichen, und diese Merkmale sagen, wann sie es darf (<a class="xref" href="text.html#text-hyphenation">Abschnitt 5.8</a>). <code class="literal">hyphenation-<wbr>ladder-<wbr>count</code>, das zu ihnen gehört, ist ein Merkmal der Norm und wird nicht deklariert.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> hyphenation-zone
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::hyphenation-zone"</span> <span class="n">0pt</span>)
+(<span class="k">declare-characteristic</span> hyphenation-zone-space?
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::hyphenation-zone-space?"</span> <span class="n">#f</span>)
+(<span class="k">declare-characteristic</span> hyphenation-zone-indent?
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::hyphenation-zone-indent?"</span> <span class="n">#f</span>)
+(<span class="k">declare-characteristic</span> hyphenation-stretch
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::hyphenation-stretch"</span> <span class="n">0</span>)
+(<span class="k">declare-characteristic</span> hyphenation-next-char?
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::hyphenation-next-char?"</span> <span class="n">#f</span>)</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">hyphenation<span class="nb">-z</span>one</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-hyphenation-indexterm-1" class="indexterm"></span>eine Länge, 0pt; beachtet vom Absatz. Ein Wort wird nur getrennt, wenn in der Zeile mehr Platz als diese Länge übrig ist, gemessen von der Stelle, an der das Wort beginnen würde. 0pt heißt: keine solche Grenze.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">hyphenation-<wbr>zone-<wbr>space?</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-hyphenation-indexterm-2" class="indexterm"></span>ein Wahrheitswert, <code class="literal">#f</code>; beachtet vom Absatz. Mit <code class="literal">#t</code> beginnt der Platz für <code class="literal">hyphenation<span class="nb">-z</span>one</code> am Ende des Worts davor, der Wortzwischenraum zählt also mit.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">hyphenation-<wbr>zone-<wbr>indent?</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-hyphenation-indexterm-3" class="indexterm"></span>ein Wahrheitswert, <code class="literal">#f</code>; beachtet vom Absatz. Mit <code class="literal">#t</code> wird der Einzug der Zeile, bei einer ersten Zeile samt deren eigenem Einzug, zu diesem Platz hinzugezählt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">hyphenation-<wbr>stretch</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-hyphenation-indexterm-4" class="indexterm"></span>eine ganze Zahl, 0; beachtet vom Absatz. In einem Absatz im Blocksatz und anstelle der Trennzone: Ein Wort wird nur getrennt, wenn die Zeile ohne das Wort jeden Wortzwischenraum um mehr als so viele Tausendstel eines Wortzwischenraums dehnen würde. 0 heißt: keine solche Grenze.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">hyphenation-<wbr>next<span class="nb">-c</span>har?</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-hyphenation-indexterm-5" class="indexterm"></span>ein Wahrheitswert, <code class="literal">#f</code>; beachtet vom Absatz. Mit <code class="literal">#t</code> wird ein Wort nur getrennt, wenn auch das Zeichen hinter dem weichen Trennzeichen, an die Stelle des Trennstrichs gesetzt, noch in die Zeile passen würde.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Die beiden Merkmale, die den Platz verändern, jeweils ein
+        Absatz ohne das Merkmal und einer damit. Die Zeilen sind 95 Punkt breit; <span class="quote">„a word“</span> und der
+        Wortzwischenraum dahinter lassen 62,2 Punkt übrig, mit dem
+        Wortzwischenraum sind es 65 Punkt. Die letzten beiden Absätze sind
+        um 5 Punkt eingezogen, dort bleiben 57,2 Punkt. Ein Wort, das eine
+        Zeile beginnt, wird in jedem Fall getrennt:</p>
+<pre class="programlisting">
+<code class="language-dsssl">    (<span class="k">make</span> display-group <span class="a">break-before:</span> 'page <span class="a">end-indent:</span> <span class="n">125pt</span>
+      (<span class="k">make</span> paragraph <span class="a">hyphenation-zone:</span> <span class="n">63pt</span> words)
+      (<span class="k">make</span> paragraph <span class="a">hyphenation-zone:</span> <span class="n">63pt</span> <span class="a">hyphenation-zone-space?:</span> <span class="n">#t</span> words)
+      (<span class="k">make</span> paragraph <span class="a">start-indent:</span> <span class="n">5pt</span> <span class="a">hyphenation-zone:</span> <span class="n">60pt</span> words)
+      (<span class="k">make</span> paragraph <span class="a">start-indent:</span> <span class="n">5pt</span>
+        <span class="a">hyphenation-zone:</span> <span class="n">60pt</span> <span class="a">hyphenation-zone-indent?:</span> <span class="n">#t</span> words))))</code></pre>
+<pre class="screen">
+  text 40.0-70.0 y 49.9 Arial 10: "a word"
+  text 40.0-132.8 y 61.9 Arial 10: "incomprehensibilities"
+  text 40.0-133.9 y 73.9 Arial 10: "a word incomprehen-"
+  text 40.0-75.0 y 85.9 Arial 10: "sibilities"
+  text 45.0-75.0 y 97.9 Arial 10: "a word"
+  text 45.0-125.6 y 109.9 Arial 10: "incomprehensibili-"
+  text 45.0-60.5 y 121.9 Arial 10: "ties"
+  text 45.0-122.3 y 133.9 Arial 10: "a word incompre-"
+  text 45.0-96.7 y 145.9 Arial 10: "hensibilities"</pre>
+</section>
+<section id="ref-extensions-graphic" class="section">
+<h3 class="title"><span class="label">C.3.4. </span>Eine Grafik in einer Zeile</h3>
+<p class="para">Wie eine Grafik in einer Zeile steht, sagt <a class="xref" href="tables.html#tables-graphics-inline">Abschnitt 6.7.4</a>.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> grows-line?
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::grows-line?"</span> <span class="n">#t</span>)</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">grows<span class="nb">-l</span>ine?</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-graphic-indexterm-1" class="indexterm"></span>ein Wahrheitswert, <code class="literal">#t</code>; beachtet von einer <code class="literal">external-<wbr>graphic</code>, die nicht abgesetzt ist. Ob die Grafik ihre Zeile höher macht, wenn sie nicht hineinpasst. Mit <code class="literal">#f</code> bleibt die Zeile so hoch, wie ihr Text es verlangt, und die Grafik ragt über sie hinaus.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="ref-extensions-rows" class="section">
+<h3 class="title"><span class="label">C.3.5. </span>Tabellenzeilen</h3>
+<p class="para">Die Norm hat keine Höhe für eine Tabellenzeile (<a class="xref" href="tables.html#tables-heights">Abschnitt 6.4.3</a>).</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> min-row-height
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::min-row-height"</span> <span class="n">0pt</span>)
+(<span class="k">declare-characteristic</span> row-height
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::row-height"</span> <span class="n">0pt</span>)</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">min<span class="nb">-r</span>ow-<wbr>height</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-rows-indexterm-1" class="indexterm"></span>eine Länge, 0pt; beachtet von den Zellen der Tabellenzeile. Die Tabellenzeile ist mindestens so hoch. Eine Tabelle in einer Zelle erbt die Höhe (<a class="xref" href="tables.html#tables-nested">Abschnitt 6.4.4</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">row<span class="nb">-h</span>eight</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-rows-indexterm-2" class="indexterm"></span>eine Länge, 0pt; beachtet von den Zellen der Tabellenzeile. Die Tabellenzeile ist genau so hoch, und <code class="literal">min<span class="nb">-r</span>ow-<wbr>height</code> zählt nicht; was darin höher ist, ragt über ihre Unterkante hinaus. Bei 0pt ist sie so hoch, wie die Zellen es verlangen.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="ref-extensions-deprecated" class="section">
+<h3 class="title"><span class="label">C.3.6. </span>Veraltet: Spalten und Ränder der ersten Seite</h3>
+<p class="para"><span id="ref-extensions-deprecated-indexterm-1" class="indexterm"></span>Diese vier Merkmale sind älter als die Seitenmodelle und gelten als
+        veraltet: Eine <code class="literal">column-<wbr>set-<wbr>sequence</code> und eine
+        <code class="literal">page<span class="nb">-s</span>equence</code> leisten mit den Begriffen der Norm
+        dasselbe (<a class="xref" href="pages.html#pages-columns">Abschnitt 4.6</a>,
+        <a class="xref" href="pages.html#pages-models">Abschnitt 4.5</a>). Die vier wirken noch; ein neues
+        Stylesheet verwendet sie nicht.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> column-set
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::column-set"</span> <span class="s">""</span>)
+(<span class="k">declare-characteristic</span> balance-columns?
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::balance-columns?"</span> <span class="n">#f</span>)
+(<span class="k">declare-characteristic</span> first-page-top-margin
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::first-page-top-margin"</span> <span class="n">0pt</span>)
+(<span class="k">declare-characteristic</span> first-page-bottom-margin
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::first-page-bottom-margin"</span> <span class="n">0pt</span>)</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">column<span class="nb">-s</span>et</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-deprecated-indexterm-2" class="indexterm"></span>eine Zeichenkette, <code class="literal">""</code>; beachtet von der <code class="literal">display-<wbr>group</code>, an der es angegeben ist, nicht von den Gruppen darin. Die Spalten, in denen die Gruppe ihren Inhalt setzt, als Zahlen in Punkt: wo die erste Spalte beginnt, von der linken Kante des Satzspiegels aus, und ihre Breite, dann für jede weitere Spalte der Zwischenraum davor und ihre Breite. Eine einzelne Spalte macht den Text nur schmaler. Eine Zeichenkette, die nicht aus Paaren von Zahlen besteht oder eine Spalte ohne Breite enthält, ergibt keine Spalten; auch eine Gruppe in einem Spaltensatz, in einer Tabellenzelle, in einer Kopf- oder in einer Fußzeile hat keine.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">balance-<wbr>columns?</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-deprecated-indexterm-3" class="indexterm"></span>ein Wahrheitswert, <code class="literal">#f</code>; beachtet von derselben <code class="literal">display-<wbr>group</code>. Mit <code class="literal">#t</code> werden die Spalten auf der letzten Seite des Spaltensatzes ungefähr gleich lang, wie mit <code class="literal">balance?</code> in einem Spaltensatzmodell.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">first-<wbr>page-<wbr>top-<wbr>margin</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-deprecated-indexterm-4" class="indexterm"></span>eine Länge, 0pt; beachtet von der <code class="literal">simple-<wbr>page-<wbr>sequence</code>. Der obere Rand der ersten Seite der Seitenfolge; bei 0pt ist er wie auf den übrigen. Die Kopfzeile behält die Stelle, die <code class="literal">top<span class="nb">-m</span>argin</code> ihr gibt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">first-<wbr>page-<wbr>bottom-<wbr>margin</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-deprecated-indexterm-5" class="indexterm"></span>eine Länge, 0pt; beachtet von der <code class="literal">simple-<wbr>page-<wbr>sequence</code>. Dasselbe für den unteren Rand und die Fußzeile.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Eine erste Seite, die 50 Punkt tiefer beginnt als die übrigen,
+        fünf Zeilen in zwei Spalten und eine einzelne Spalte mit einem
+        Versatz:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">300pt</span> <span class="a">page-height:</span> <span class="n">200pt</span>
+    <span class="a">left-margin:</span> <span class="n">40pt</span> <span class="a">right-margin:</span> <span class="n">40pt</span> <span class="a">top-margin:</span> <span class="n">40pt</span> <span class="a">bottom-margin:</span> <span class="n">40pt</span>
+    <span class="a">first-page-top-margin:</span> <span class="n">90pt</span> <span class="a">first-page-bottom-margin:</span> <span class="n">60pt</span>
+    (line <span class="s">"the first page"</span>)
+    (<span class="k">make</span> display-group <span class="a">break-before:</span> 'page
+      <span class="a">column-set:</span> <span class="s">"0 100 20 100"</span> <span class="a">balance-columns?:</span> <span class="n">#t</span>
+      (line <span class="s">"one"</span>) (line <span class="s">"two"</span>) (line <span class="s">"three"</span>) (line <span class="s">"four"</span>) (line <span class="s">"five"</span>))
+    (<span class="k">make</span> display-group <span class="a">column-set:</span> <span class="s">"30 160"</span> <span class="a">space-before:</span> <span class="n">6pt</span>
+      (line <span class="s">"one column, 30pt further in"</span>))</code></pre>
+<pre class="screen">
+pages 3
+font Arial
+page 1: 300.0 x 200.0
+  text 40.0-97.8 y 99.9 Arial 10: "the first page"
+page 2: 300.0 x 200.0
+  text 40.0-56.7 y 49.9 Arial 10: "one"
+  text 40.0-55.5 y 61.9 Arial 10: "two"
+  text 40.0-62.8 y 73.9 Arial 10: "three"
+  text 160.0-177.2 y 49.9 Arial 10: "four"
+  text 160.0-175.6 y 61.9 Arial 10: "five"
+  text 70.0-189.0 y 91.9 Arial 10: "one column, 30pt further in"</pre>
+</section>
+</section>
+<section id="ref-extensions-procedures" class="section">
+<h2 class="title"><span class="label">C.4. </span>Prozeduren</h2>
+<p class="para"><span id="ref-extensions-procedures-indexterm-1" class="indexterm"></span><span id="ref-extensions-procedures-indexterm-2" class="indexterm"></span>Eine Prozedur, die über die Norm hinausgeht, wird nicht deklariert,
+      sondern angefordert: <code class="literal">(external-<wbr>procedure "...")</code>
+      liefert die Prozedur mit diesem öffentlichen Bezeichner und
+      <code class="literal">#f</code> für eine, die die Engine nicht hat. Sie hat
+      fünf, jede unter
+      <code class="literal">UNREGISTERED::<wbr>James Clark<span class="nb">//</span><wbr>Procedure::</code> und ihrem
+      Namen:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">if<span class="nb">-f</span>irst<span class="nb">-p</span>age</code>, <code class="literal">if<span class="nb">-f</span>ront<span class="nb">-p</span>age</code></dt>
+<dd class="listitem"><p class="para">wählen in einer Kopf- oder Fußzeile zwischen zwei Sosofos
+            (<a class="xref" href="pages.html#pages-headers">Abschnitt 4.2</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">all<span class="nb">-e</span>lement-<wbr>number</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-procedures-indexterm-3" class="indexterm"></span>die Nummer des aktuellen Elements unter allen Elementen des
+            Dokuments, gezählt von 1 an.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">read<span class="nb">-e</span>ntity</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-procedures-indexterm-4" class="indexterm"></span>der Text einer Datei, die ihr Argument nennt, als
+            Zeichenkette. Nur der Befehl hat diese Prozedur: Ruft ein
+            Programm sie über die Bibliothek auf, liefert sie
+            nichts.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">debug</code></dt>
+<dd class="listitem"><p class="para"><span id="ref-extensions-procedures-indexterm-5" class="indexterm"></span>gibt ihr Argument zurück. In Jade gibt sie es auch aus; hier
+            gibt sie nichts aus.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="ref-characteristics.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Anhang B. Alle Merkmale</span></a><a rel="next" class="next" href="not-here.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Anhang D. Was nicht enthalten ist</span></a></nav>
+</footer>
+</body>
+</html>

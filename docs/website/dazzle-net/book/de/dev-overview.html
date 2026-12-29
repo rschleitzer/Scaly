@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 1. Woraus dazzle-net besteht – Das dazzle-net-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-net-Buch">
+<link rel="up" href="book-developer.html" title="Entwicklerhandbuch">
+<link rel="prev" href="book-developer.html" title="Entwicklerhandbuch">
+<link rel="next" href="dev-engine.html" title="Kapitel 2. Die Engine und die Backends">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-overview.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-net-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><span aria-current="page">Kapitel 1. Woraus dazzle-net besteht</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="book-developer.html" title="Entwicklerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-developer.html" title="Entwicklerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-net-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-engine.html" title="Kapitel 2. Die Engine und die Backends"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-overview.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="dev-overview" class="chapter">
+<h1 class="title"><span class="label">Kapitel 1. </span>Woraus dazzle-net besteht</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-overview.html#dev-overview-layout"><span class="label">1.1. </span>Das Repository</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-pdf"><span class="label">1.2. </span>Die Dateien des PDF-Backends</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-sgml"><span class="label">1.3. </span>Die SGML-Dateien</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-depends"><span class="label">1.4. </span>Was wovon abhängt</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-tool-way"><span class="label">1.5. </span>Von der Kommandozeile zur Seite</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-api-way"><span class="label">1.6. </span>Von der API zur Seite</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-where"><span class="label">1.7. </span>Wo was zu finden ist</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-must"><span class="label">1.8. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-overview.html#dev-overview-apart"><span class="label">1.8.1. </span>Die Backends kennen einander nicht</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-collect"><span class="label">1.8.2. </span>Der PDF-Builder sammelt, der Umbruch setzt</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-units"><span class="label">1.8.3. </span>Der Builder rechnet in Tausendstelpunkt, der Umbruch in Punkt</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para">Dieses Buch ist für alle, die dazzle-net ändern: die einen Fehler
+    beheben, etwas hinzufügen oder auf derselben Engine etwas Eigenes
+    bauen. Es setzt voraus, dass Sie C# schreiben, das
+    <cite class="citetitle">Benutzerhandbuch</cite> kennen und ungefähr wissen,
+    was ein DSSSL-Stylesheet ist. Dieses erste Kapitel ist die
+    Landkarte: was wo liegt, was wovon abhängt, welchen Weg ein Dokument
+    vom Befehl bis zur Seite nimmt und wo was zu finden ist.</p>
+<section id="dev-overview-layout" class="section">
+<h2 class="title"><span class="label">1.1. </span>Das Repository</h2>
+<p class="para"><span id="dev-overview-layout-indexterm-1" class="indexterm"></span>Das Repository enthält drei Projekte, zusammen etwa 4700 Zeilen C#,
+      dazu ihre Dokumentation und diese Bücher. Ein Verzeichnis mit Tests
+      hat es nicht (was an deren Stelle steht, sagt
+      <a class="xref" href="dev-change.html">Kapitel 7</a>).</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">src<span class="nb">/c</span>li/</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-layout-indexterm-2" class="indexterm"></span>das Werkzeug <b class="command">dazzle</b>, 160 Zeilen.
+            <code class="filename">src<span class="nb">/c</span>li/<wbr>Program.cs</code> stellt den
+            mitgelieferten Katalog vor die Argumente und startet;
+            <code class="filename">src<span class="nb">/c</span>li/<wbr>DazzleApp.cs</code> kennt die Optionen
+            <code class="option"><span class="nb">-t</span></code> und <code class="option"><span class="nb">-o</span></code> und wählt das
+            Backend.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">src<span class="nb">/l</span>ib/</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-layout-indexterm-3" class="indexterm"></span>das Text-Backend, eine einzige Datei:
+            <code class="filename">src<span class="nb">/l</span>ib/<wbr>TransformFOTBuilder.cs</code>, 770
+            Zeilen, mit den Flow-Objekt-Klassen
+            <code class="literal">entity</code>, <code class="literal">element</code>,
+            <code class="literal">directory</code> und ihren Verwandten
+            (<a class="xref" href="dev-transform.html">Kapitel 3</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">src<span class="nb">/p</span>df/</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-layout-indexterm-4" class="indexterm"></span>das PDF-Backend und die API der Bibliothek, 3800 Zeilen in
+            acht Dateien (<a class="xref" href="dev-overview.html#dev-overview-pdf">Abschnitt 1.2</a>), und in
+            <code class="filename">src<span class="nb">/p</span>df<span class="nb">/s</span>gml/</code> das, was die Engine außer
+            den Dateien des Benutzers liest
+            (<a class="xref" href="dev-overview.html#dev-overview-sgml">Abschnitt 1.3</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">docs/</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-overview-layout-indexterm-5" class="indexterm"></span><code class="filename">docs<span class="nb">/d</span>azzle.xml</code>, ein DocBook-Dokument
+            darüber, was die Pakete zu DSSSL hinzufügen und wie sie die
+            Norm auslegen; dazu der Dokumenttyp, den es nennt,
+            <code class="filename">docs<span class="nb">/d</span>ocbook.dtd</code>, ein
+            <code class="filename">docs<span class="nb">/c</span>atalog</code>, der ihn findet, und eine
+            SGML-Deklaration für XML,
+            <code class="filename">docs<span class="nb">/x</span>ml.dcl</code>. Kein Projekt verwendet
+            diese Dateien.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">book/</code></dt>
+<dd class="listitem"><p class="para">diese Bücher, ihre Beispiele und die Skripte, die sie
+            prüfen und setzen (<a class="xref" href="dev-books.html">Kapitel 8</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">.github/<wbr>workflows/<wbr>publish.yml</code></dt>
+<dd class="listitem"><p class="para">der Workflow, der die drei Pakete packt und auf nuget.org
+            veröffentlicht
+            (<a class="xref" href="dev-packages.html#dev-packages-workflow">Abschnitt 6.4</a>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">Dazzle.sln</code>, <code class="filename">README.md</code>, <code class="filename">LICENSE</code>, <code class="filename">.gitignore</code></dt>
+<dd class="listitem"><p class="para">die Projektmappe mit den drei Projekten; die Seite, die
+            jedes Paket als Beschreibung mitführt
+            (<a class="xref" href="dev-packages.html#dev-packages-readme">Abschnitt 6.6.5</a>); die MIT-Lizenz; was
+            git unbeachtet lässt.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-overview-pdf" class="section">
+<h2 class="title"><span class="label">1.2. </span>Die Dateien des PDF-Backends</h2>
+<p class="para"><span id="dev-overview-pdf-indexterm-1" class="indexterm"></span>Die acht Dateien in <code class="filename">src<span class="nb">/p</span>df/</code> folgen
+      aufeinander wie die Arbeitsschritte:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Datei</th>
+<th class="entry" scope="col">ihre Aufgabe</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">src<span class="nb">/p</span>df/<wbr>DssslProcessor.cs</code></td>
+<td class="entry">die API: liest Dokument und Stylesheet, lässt die
+              Engine laufen, löst
+              <code class="classname">DssslProcessingException</code> aus;
+              enthält auch <code class="classname">PdfResult</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">src<span class="nb">/p</span>df/<wbr>PdfFOTBuilder.cs</code></td>
+<td class="entry">was die Engine aufruft: nimmt Merkmale und
+              Flow-Objekte entgegen und baut einen Knotenbaum; die
+              Tabelle der Erweiterungsmerkmale</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">src<span class="nb">/p</span>df/<wbr>PdfCharacteristics.cs</code></td>
+<td class="entry">die geerbten Merkmale, die das Backend kennt, mit
+              ihren Anfangswerten; jeder Knoten bewahrt eine Kopie
+              auf</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">src<span class="nb">/p</span>df/<wbr>PdfDocument.cs</code></td>
+<td class="entry">die Klassen der Knoten; auch
+              <code class="classname">PdfElementLocation</code>. Nicht zu
+              verwechseln mit der gleichnamigen Klasse von PDFsharp, die
+              <code class="filename">src<span class="nb">/p</span>df/<wbr>PdfRenderer.cs</code>
+              verwendet</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">src<span class="nb">/p</span>df/<wbr>PdfLayout.cs</code></td>
+<td class="entry">setzt den Baum auf Seiten: Zeilen, Spalten, Tabellen,
+              Kopf- und Fußzeilen; das Ergebnis ist je Seite eine Liste
+              von Zeichenoperationen. Mit 1560 Zeilen die weitaus größte
+              Datei</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">src<span class="nb">/p</span>df/<wbr>PdfRenderer.cs</code></td>
+<td class="entry">führt den Umbruch zweimal aus, gleicht Spalten aus und
+              schreibt die Operationen mit PDFsharp</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">src<span class="nb">/p</span>df/<wbr>PdfFontCache.cs</code></td>
+<td class="entry">die Schriften eines Laufs, die Breiten von Texten, die
+              Maße einer Zeile und einer Linie am Text</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">src<span class="nb">/p</span>df/<wbr>MacFontResolver.cs</code></td>
+<td class="entry">findet Schriftdateien, wenn weder das Programm noch
+              Windows sie findet</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="dev-overview-sgml" class="section">
+<h2 class="title"><span class="label">1.3. </span>Die SGML-Dateien</h2>
+<p class="para"><span id="dev-overview-sgml-indexterm-1" class="indexterm"></span><span id="dev-overview-sgml-indexterm-2" class="indexterm"></span>Ein Stylesheet ist ein SGML-Dokument; die Engine braucht also
+      dessen Dokumenttyp, bevor sie eines lesen kann.
+      <code class="filename">src<span class="nb">/p</span>df<span class="nb">/s</span>gml/</code> enthält:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="dev-overview-sgml-indexterm-3" class="indexterm"></span><code class="filename">src<span class="nb">/p</span>df/<wbr>sgml/<wbr>catalog</code>, der von den
+          öffentlichen Bezeichnern eines Stylesheets zu den Dateien neben
+          ihm führt;</p>
+</li>
+<li class="listitem"><p class="para"><code class="filename">src<span class="nb">/p</span>df/<wbr>sgml/<wbr>style-<wbr>sheet.dtd</code>, den
+          Dokumenttyp eines Stylesheets;
+          <code class="filename">src<span class="nb">/p</span>df/<wbr>sgml/<wbr>dsssl.dtd</code>, die Architektur
+          der Norm, und <code class="filename">src<span class="nb">/p</span>df/<wbr>sgml/<wbr>fot.dtd</code>, der
+          Dokumenttyp eines Flow-Objekt-Baums, stehen ebenfalls im
+          Katalog, doch nichts in diesem Repository liest sie von sich
+          aus;</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-overview-sgml-indexterm-4" class="indexterm"></span><code class="filename">src<span class="nb">/p</span>df/<wbr>sgml/<wbr>xml.dcl</code>, die
+          SGML-Deklaration, mit der der Parser XML liest;</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-overview-sgml-indexterm-5" class="indexterm"></span><code class="filename">src<span class="nb">/p</span>df/<wbr>sgml/<wbr>builtins.dsl</code>, Prozeduren
+          der Sprache, die in der Sprache selbst geschrieben sind:
+          <code class="literal">cadr</code>, <code class="literal">map</code>,
+          <code class="literal">node<span class="nb">-l</span>ist-<wbr>filter</code> und etwa achtzig weitere.
+          Die Engine liest die Datei vor dem Stylesheet – für das
+          Werkzeug; die API findet sie nicht
+          (<a class="xref" href="dev-engine.html#dev-engine-builtins">Abschnitt 2.11.9</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para">Die Dateien gibt es nur einmal, im Projekt des PDF-Backends;
+      über dieses gelangen sie auch zum Werkzeug
+      (<a class="xref" href="dev-packages.html#dev-packages-sgml">Abschnitt 6.6.4</a>).</p>
+</section>
+<section id="dev-overview-depends" class="section">
+<h2 class="title"><span class="label">1.4. </span>Was wovon abhängt</h2>
+<p class="para"><span id="dev-overview-depends-indexterm-1" class="indexterm"></span>Die beiden Backends kennen einander nicht. Das Werkzeug verweist
+      auf beide:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Projekt</th>
+<th class="entry" scope="col">Assembly</th>
+<th class="entry" scope="col">Paket</th>
+<th class="entry" scope="col">stützt sich auf</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="filename">src<span class="nb">/l</span>ib/<wbr>Dazzle<wbr>.Lib<wbr>.csproj</code></td>
+<td class="entry"><code class="filename made">Dazzle<wbr>.Core.dll</code></td>
+<td class="entry">Dazzle</td>
+<td class="entry">OpenJade, OpenSP</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">src<span class="nb">/p</span>df/<wbr>Dazzle<wbr>.Pdf<wbr>.csproj</code></td>
+<td class="entry"><code class="filename made">Dazzle<wbr>.Pdf.dll</code></td>
+<td class="entry">Dazzle.Pdf</td>
+<td class="entry">OpenJade, OpenSP, PDFsharp und ein weiteres Paket
+              (<a class="xref" href="dev-packages.html#dev-packages-projects">Abschnitt 6.1</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="filename">src<span class="nb">/c</span>li/<wbr>Dazzle<wbr>.Cli<wbr>.csproj</code></td>
+<td class="entry"><code class="filename made">dazzle.dll</code></td>
+<td class="entry">Dazzle.Cli</td>
+<td class="entry">die beiden Projekte darüber</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-overview-depends-indexterm-2" class="indexterm"></span><span id="dev-overview-depends-indexterm-3" class="indexterm"></span><span id="dev-overview-depends-indexterm-4" class="indexterm"></span>Die zwei Pakete, auf denen alles aufbaut, liegen nicht in diesem
+      Repository. <em class="emphasis">OpenSP</em> parst SGML und XML und
+      findet Dateien über Kataloge. <em class="emphasis">OpenJade</em> hält
+      das geparste Dokument als Baum von Knoten, als Grove, und ist die
+      DSSSL-Engine: Es liest das Stylesheet, wertet dessen Ausdrücke aus
+      und findet zu jedem Element die Regel. Beide zusammen heißen in
+      diesem Buch <span class="quote">„die Engine“</span>. Eines tut die Engine nicht:
+      Sie macht nichts aus den Flow-Objekten. Dafür ruft sie ein Backend
+      auf, und die Backends sind das, was dazzle-net ausmacht.</p>
+</section>
+<section id="dev-overview-tool-way" class="section">
+<h2 class="title"><span class="label">1.5. </span>Von der Kommandozeile zur Seite</h2>
+<p class="para"><span id="dev-overview-tool-way-indexterm-1" class="indexterm"></span>Was bei <code class="literal">dazzle <span class="nb">-t</span> pdf <span class="nb">-o</span> tide.pdf <span class="nb">-d</span>
+      tide.dsl xml.dcl tide.xml</code> geschieht, Schritt für
+      Schritt:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><code class="filename">src<span class="nb">/c</span>li/<wbr>Program.cs</code> stellt
+          <code class="literal"><span class="nb">-c</span></code> und den Pfad des Katalogs, der neben dem
+          Programm liegt, vor die Argumente und ruft
+          <code class="code">run</code> einer <code class="classname">DazzleApp</code> auf.
+          Diese Methode gehört der Engine, ebenso jeder weiter unten
+          genannte Name, der einfach als Code ausgezeichnet ist und nicht
+          als Datei oder Klasse dieses Repositorys.</p>
+</li>
+<li class="listitem"><p class="para">Die Optionen werden eine nach der anderen gelesen.
+          <code class="methodname">DazzleApp<wbr>.processOption</code> nimmt sich
+          <code class="option"><span class="nb">-t</span></code> und <code class="option"><span class="nb">-o</span></code> und reicht jede
+          andere an die eigene Anwendung der Engine weiter,
+          <code class="code">DssslApp</code>, von der sie abgeleitet ist.</p>
+</li>
+<li class="listitem"><p class="para">Die übrigen Argumente, <code class="literal">xml.dcl</code> und
+          <code class="literal">tide.xml</code>, werden hintereinander als ein
+          einziges Dokument gelesen und in einen Grove geparst. Fehler
+          werden ausgegeben und gezählt.</p>
+</li>
+<li class="listitem"><p class="para"><code class="methodname">DazzleApp<wbr>.processGrove</code> ruft die
+          gleichnamige Methode der Engine auf. Diese fragt
+          <code class="methodname">DazzleApp<wbr>.makeFOTBuilder</code> nach dem
+          Backend und der Tabelle seiner Erweiterungen, liest
+          <code class="literal">builtins.dsl</code>, parst das Stylesheet und
+          beginnt an der Wurzel des Groves.</p>
+</li>
+<li class="listitem"><p class="para">Für jedes Flow-Objekt ruft die Engine das Backend auf, hier
+          einen <code class="classname">PdfFOTBuilder</code>: erst
+          <code class="methodname">setFontSize</code> und Ähnliches für die
+          Merkmale, dann <code class="methodname">startParagraph</code>, dann
+          das, was im Absatz steht, dann
+          <code class="methodname">endParagraph</code>
+          (<a class="xref" href="dev-engine.html#dev-engine-order">Abschnitt 2.2</a>). Der Builder setzt noch
+          nichts: Er sammelt Knoten in einer
+          <code class="classname">PdfPageSequence</code>.</p>
+</li>
+<li class="listitem"><p class="para">Ist die Engine fertig, ruft <code class="methodname">DazzleApp<wbr>.processGrove</code>
+          die Methode <code class="methodname">PdfFOTBuilder<wbr>.Finish</code> auf.
+          Diese legt die Datei an und übergibt die Seitenfolgen an
+          <code class="methodname">PdfRenderer<wbr>.Render</code>. Gibt es keine
+          Seitenfolge, so gibt es auch keine Datei.</p>
+</li>
+<li class="listitem"><p class="para"><code class="classname">PdfRenderer</code> lässt
+          <code class="methodname">PdfLayout.Run</code> den ganzen Baum einmal
+          setzen, um zu erfahren, auf welcher Seite jedes Element
+          beginnt, und dann noch einmal mit den nun bekannten
+          Seitennummern. Danach zeichnet er mit PDFsharp, was jede
+          <code class="classname">Page</code> enthält, und speichert die Datei
+          (<a class="xref" href="dev-layout.html">Kapitel 4</a>,
+          <a class="xref" href="dev-write.html">Kapitel 5</a>).</p>
+</li>
+</ol>
+</div>
+<p class="para">Mit <code class="literal"><span class="nb">-t</span> sgml</code> oder <code class="literal"><span class="nb">-t</span> xml</code>
+      sind die Schritte 1 bis 4 dieselben. Das Backend ist dann ein
+      <code class="classname">TransformFOTBuilder</code>, der schon schreibt,
+      während er aufgerufen wird, und am Ende geschieht mit ihm nichts
+      mehr.</p>
+</section>
+<section id="dev-overview-api-way" class="section">
+<h2 class="title"><span class="label">1.6. </span>Von der API zur Seite</h2>
+<p class="para"><span id="dev-overview-api-way-indexterm-1" class="indexterm"></span>Ein Programm, das
+      <code class="methodname">DssslProcessor<wbr>.GeneratePdf</code> aufruft,
+      durchläuft keinen der ersten vier Schritte. Alle Überladungen und
+      <code class="methodname">GeneratePdfWithLocations</code> enden in der
+      privaten Methode <code class="methodname">Generate</code>. Sie erledigt
+      selbst, was für das Werkzeug die Anwendung der Engine erledigt: Sie
+      erzeugt eine Entitätsverwaltung mit dem Katalog, verbindet
+      <code class="literal">xml.dcl</code> mit dem Dokument, parst beides, parst das
+      Stylesheet, erzeugt einen <code class="classname">PdfFOTBuilder</code>,
+      lässt die Engine laufen und ruft <code class="methodname">Finish</code>
+      auf. Nach jeder Stufe sieht sie nach, ob etwas gemeldet wurde, und
+      löst in diesem Fall eine Ausnahme aus. Vom ersten Aufruf des
+      Builders an sind die beiden Wege gleich. Was sich davor
+      unterscheidet, steht in
+      <a class="xref" href="dev-engine.html#dev-engine-ways">Abschnitt 2.9</a>.</p>
+</section>
+<section id="dev-overview-where" class="section">
+<h2 class="title"><span class="label">1.7. </span>Wo was zu finden ist</h2>
+<p class="para"><span id="dev-overview-where-indexterm-1" class="indexterm"></span>Die letzte Spalte nennt das Kapitel, das vor einer Änderung zu
+      lesen ist:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">was</th>
+<th class="entry" scope="col">wo</th>
+<th class="entry" scope="col">vorher zu lesen</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">eine Option des Werkzeugs</td>
+<td class="entry"><code class="methodname">DazzleApp<wbr>.processOption</code> und
+              der Konstruktor, der sie anmeldet</td>
+<td class="entry"><a class="xref" href="dev-engine.html#dev-engine-ways">Abschnitt 2.9</a></td>
+</tr>
+<tr class="row"><td class="entry">welche Dateien die API liest und welche Ausnahmen sie
+              auslöst</td>
+<td class="entry"><code class="methodname">DssslProcessor<wbr>.Generate</code>,
+              <code class="methodname">ThrowOnErrors</code></td>
+<td class="entry"><a class="xref" href="dev-engine.html">Kapitel 2</a></td>
+</tr>
+<tr class="row"><td class="entry">ein Merkmal</td>
+<td class="entry">seine <code class="literal">set</code>-Methode in
+              <code class="classname">PdfFOTBuilder</code> und in
+              <code class="classname">TablePartPortProxy</code>, seine Eigenschaft in
+              <code class="classname">PdfCharacteristics</code>, seine Verwendung
+              in <code class="classname">PdfLayout</code></td>
+<td class="entry"><a class="xref" href="dev-engine.html">Kapitel 2</a>,
+              <a class="xref" href="dev-change.html#dev-change-worked">Abschnitt 7.3</a></td>
+</tr>
+<tr class="row"><td class="entry">ein Erweiterungsmerkmal</td>
+<td class="entry">sein Eintrag in
+              <code class="methodname">PdfFOTBuilder<wbr>.GetExtensions</code>;
+              Eigenschaft und Verwendung wie oben</td>
+<td class="entry"><a class="xref" href="dev-engine.html#dev-engine-extensions">Abschnitt 2.8</a></td>
+</tr>
+<tr class="row"><td class="entry">eine Flow-Objekt-Klasse des PDF-Backends</td>
+<td class="entry">ihre <code class="literal">start</code>- und
+              <code class="literal">end</code>-Methoden in
+              <code class="classname">PdfFOTBuilder</code> und in
+              <code class="classname">TablePartPortProxy</code>, ein Knoten in
+              <code class="filename">src<span class="nb">/p</span>df/<wbr>PdfDocument.cs</code>, ein Zweig in
+              <code class="methodname">FlowNode</code> oder
+              <code class="methodname">FlowBlock</code></td>
+<td class="entry"><a class="xref" href="dev-engine.html">Kapitel 2</a>,
+              <a class="xref" href="dev-layout.html">Kapitel 4</a></td>
+</tr>
+<tr class="row"><td class="entry">eine Zeile im Tabellenkopf, eine Rahmenlinie einer
+              Tabelle</td>
+<td class="entry"><code class="classname">TablePartPortProxy</code>,
+              <code class="methodname">TakeBorder</code></td>
+<td class="entry"><a class="xref" href="dev-engine.html">Kapitel 2</a></td>
+</tr>
+<tr class="row"><td class="entry">wo eine Zeile umbrochen wird, wie hoch sie ist</td>
+<td class="entry"><code class="methodname">FlushLines</code>,
+              <code class="methodname">SetLine</code></td>
+<td class="entry"><a class="xref" href="dev-layout.html">Kapitel 4</a></td>
+</tr>
+<tr class="row"><td class="entry">Seiten, Spalten, Zusammenhalt, Abstände</td>
+<td class="entry"><code class="methodname">MakeRoom</code>,
+              <code class="methodname">NewPage</code>,
+              <code class="methodname">FlowColumnSet</code></td>
+<td class="entry"><a class="xref" href="dev-layout.html">Kapitel 4</a></td>
+</tr>
+<tr class="row"><td class="entry">Tabellenzeilen und Zellen</td>
+<td class="entry"><code class="methodname">FlowTable</code>,
+              <code class="methodname">SetGroup</code></td>
+<td class="entry"><a class="xref" href="dev-layout.html">Kapitel 4</a></td>
+</tr>
+<tr class="row"><td class="entry">was in der Datei steht: Bilder, Links,
+              Seitenbezeichnungen</td>
+<td class="entry"><code class="methodname">PdfRenderer<wbr>.Write</code></td>
+<td class="entry"><a class="xref" href="dev-write.html">Kapitel 5</a></td>
+</tr>
+<tr class="row"><td class="entry">Schriften</td>
+<td class="entry"><code class="classname">PdfFontCache</code>,
+              <code class="classname">MacFontResolver</code></td>
+<td class="entry"><a class="xref" href="dev-write.html">Kapitel 5</a></td>
+</tr>
+<tr class="row"><td class="entry">Tags, Zeilenenden, Dateien und Verzeichnisse der
+              Textausgabe</td>
+<td class="entry"><code class="classname">TransformFOTBuilder</code></td>
+<td class="entry"><a class="xref" href="dev-transform.html">Kapitel 3</a></td>
+</tr>
+<tr class="row"><td class="entry">Versionen, Packen, Veröffentlichen</td>
+<td class="entry">die Projektdateien,
+              <code class="filename">.github/<wbr>workflows/<wbr>publish.yml</code></td>
+<td class="entry"><a class="xref" href="dev-packages.html">Kapitel 6</a></td>
+</tr>
+<tr class="row"><td class="entry">ein Kapitel oder ein Beispiel dieser Bücher</td>
+<td class="entry"><code class="filename">book<span class="nb">/s</span>rc/</code>,
+              <code class="filename">book<span class="nb">/c</span>hapters/</code>,
+              <code class="filename">book<span class="nb">/e</span>xamples/</code></td>
+<td class="entry"><a class="xref" href="dev-books.html">Kapitel 8</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Und vor jeder Änderung: <a class="xref" href="dev-change.html">Kapitel 7</a>.</p>
+</section>
+<section id="dev-overview-must" class="section">
+<h2 class="title"><span class="label">1.8. </span>Was gelten muss</h2>
+<section id="dev-overview-apart" class="section">
+<h3 class="title"><span class="label">1.8.1. </span>Die Backends kennen einander nicht</h3>
+<p class="para"><code class="filename">src<span class="nb">/l</span>ib/</code> und
+        <code class="filename">src<span class="nb">/p</span>df/</code> verweisen auf die Engine und
+        nirgends aufeinander. Nur deshalb kann ein Programm die
+        PDF-Bibliothek ohne das Text-Backend verwenden und umgekehrt das
+        Text-Backend ohne PDFsharp. Was beide brauchen, holt sich keines
+        vom anderen: Es gehört in die Engine, oder es steht zweimal da.
+        Im Build zeigt sich ein Verstoß nur als Verweis, den jemand
+        hinzugefügt hat; sonst sichert nichts diese Regel.</p>
+</section>
+<section id="dev-overview-collect" class="section">
+<h3 class="title"><span class="label">1.8.2. </span>Der PDF-Builder sammelt, der Umbruch setzt</h3>
+<p class="para"><span id="dev-overview-collect-indexterm-1" class="indexterm"></span><code class="classname">PdfFOTBuilder</code> entscheidet nichts, was
+        von einer Breite, einer Höhe oder einer Seite abhängt: Er bewahrt
+        auf, was das Stylesheet angegeben hat. Der Grund ist, dass der
+        Baum mehr als einmal gesetzt wird – zweimal immer, und wenn Spalten
+        ausgeglichen werden, noch einmal für jede versuchte Höhe. Der
+        Umbruch wiederum ändert deshalb nichts am Baum: Hinterließe ein
+        Durchgang eine Spur in einem Knoten, so würde der nächste etwas
+        anderes setzen, und die Seitennummern, die der erste ermittelt
+        hat, wären im zweiten falsch. Erkennbar ist ein solcher Fehler an
+        einem Verweis auf eine Seitennummer, der danebenliegt; einen
+        eigenen Test dafür gibt es nicht.</p>
+</section>
+<section id="dev-overview-units" class="section">
+<h3 class="title"><span class="label">1.8.3. </span>Der Builder rechnet in Tausendstelpunkt, der Umbruch in Punkt</h3>
+<p class="para"><span id="dev-overview-units-indexterm-1" class="indexterm"></span>Das Werkzeug und die API starten die Engine beide mit 72 000
+        Einheiten je Zoll; eine Länge kommt daher als ganze Zahl von
+        Tausendstelpunkt an. So bleibt sie in
+        <code class="classname">PdfCharacteristics</code> und in den Knoten. Der
+        Umbruch arbeitet in Punkt, als <code class="literal">double</code>, und
+        rechnet eine Länge mit <code class="methodname">Pt</code> um, sobald er
+        sie einem Knoten entnimmt. Eine Länge, bei der das unterbleibt,
+        ist tausendmal zu lang, und die Seite bleibt leer, oder ihr Text
+        ist nur ein Wort breit. Zwei Angaben stehen schon im Knoten in
+        Punkt: die Spalten einer <code class="classname">PdfDisplayGroup</code>,
+        <code class="property">ColumnX</code> und
+        <code class="property">ColumnWidth</code>.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="book-developer.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Entwicklerhandbuch</span></a><a rel="next" class="next" href="dev-engine.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 2. Die Engine und die Backends</span></a></nav>
+</footer>
+</body>
+</html>

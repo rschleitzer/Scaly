@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1. A First Run – The dazzle-net Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The dazzle-net Book">
+<link rel="up" href="book-user.html" title="User's Guide">
+<link rel="prev" href="book-user.html" title="User's Guide">
+<link rel="next" href="command.html" title="Chapter 2. The Command Line">
+<link rel="index" href="index-index.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/first.html" title="Deutsch">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle-net Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><span aria-current="page">Chapter 1. A First Run</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="book-user.html" title="User's Guide"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-user.html" title="User's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle-net Book"><span class="way">Start</span></a><a rel="next" class="next" href="command.html" title="Chapter 2. The Command Line"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/first.html">Deutsch</a></nav>
+</header>
+<main id="text-">
+<section id="first" class="chapter">
+<h1 class="title"><span class="label">Chapter 1. </span>A First Run</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="first.html#first-document"><span class="label">1.1. </span>The Document</a></li>
+<li class="section"><a href="first.html#first-pdf"><span class="label">1.2. </span>The PDF</a></li>
+<li class="section"><a href="first.html#first-stylesheet"><span class="label">1.3. </span>What a Stylesheet Is Made Of</a></li>
+<li class="section"><a href="first.html#first-text"><span class="label">1.4. </span>The Same Document as Text</a></li>
+<li class="section"><a href="first.html#first-mistakes"><span class="label">1.5. </span>Four Mistakes</a></li>
+</ol>
+</nav>
+<p class="para">This chapter goes once through everything a run needs: a small
+    document, a stylesheet that sets it into a PDF, and a second
+    stylesheet that writes a text file from the same document. It then
+    takes a stylesheet apart for a reader who has not seen one, and ends
+    with four mistakes and what the program says to them.</p>
+<p class="para">The command <b class="command">dazzle</b> is on the path, as
+    <a class="xref" href="install-tool.html">Chapter 2, “The Tool” in <cite>Installation</cite></a> describes. The files below lie in one
+    directory, and the commands are given there.</p>
+<section id="first-document" class="section">
+<h2 class="title"><span class="label">1.1. </span>The Document</h2>
+<p class="para"><span id="first-document-indexterm-1" class="indexterm"></span><span id="first-document-indexterm-2" class="indexterm"></span>The document is a memo, the file
+      <code class="filename made">first-<wbr>memo.sgml</code>:</p>
+<pre class="programlisting">
+<code class="language-sgml"><span class="d">&#60;!DOCTYPE</span> memo [
+<span class="d">&#60;!ELEMENT</span> memo  - - (title, para+)&#62;
+<span class="d">&#60;!ATTLIST</span> memo  date CDATA <span class="k">#IMPLIED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> title - - (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> para  - - (<span class="k">#PCDATA</span> | emph)*&#62;
+<span class="d">&#60;!ELEMENT</span> emph  - - (<span class="k">#PCDATA)</span>&#62;
+]&#62;
+&#60;<span class="t">memo</span> <span class="a">date</span>=<span class="s">"1 March"</span>&#62;
+&#60;<span class="t">title</span>&#62;Opening Hours&#60;/<span class="t">title</span>&#62;
+&#60;<span class="t">para</span>&#62;The library is open from &#60;<span class="t">emph</span>&#62;ten&#60;/<span class="t">emph</span>&#62; to six.&#60;/<span class="t">para</span>&#62;
+&#60;<span class="t">para</span>&#62;On Sundays it is closed.&#60;/<span class="t">para</span>&#62;
+&#60;/<span class="t">memo</span>&#62;</code></pre>
+<p class="para">The lines between the square brackets are the document type
+      declaration. They say which elements there are and what each may
+      hold: a memo is a title and one paragraph or more, a paragraph is
+      text with emphasis in it. The two hyphens say that neither the
+      start tag nor the end tag may be left out. A larger document keeps
+      these lines in a file of its own, the DTD.</p>
+<p class="para"><span id="first-document-indexterm-3" class="indexterm"></span><span id="first-document-indexterm-4" class="indexterm"></span><span id="first-document-indexterm-5" class="indexterm"></span>The memo is SGML. An XML document looks nearly the same and is
+      processed the same way, with one more file named on the command
+      line: <a class="xref" href="command.html#command-xml">Section 2.7</a>. In an SGML document a
+      paragraph for the PDF is best kept on one line, as here: the PDF
+      backend sets nothing for the line end, and the words on both sides
+      of it run together.</p>
+</section>
+<section id="first-pdf" class="section">
+<h2 class="title"><span class="label">1.2. </span>The PDF</h2>
+<p class="para"><span id="first-pdf-indexterm-1" class="indexterm"></span><span id="first-pdf-indexterm-2" class="indexterm"></span>The stylesheet <code class="filename made">first-<wbr>memo.dsl</code>
+      says how each element of the memo is set:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+&#60;style-sheet&#62;&#60;style-specification&#62;&#60;style-specification-body&#62;
+
+<span class="c">; one place for a measure that is used twice</span>
+(<span class="k">define</span> body-size <span class="n">11pt</span>)
+
+(<span class="k">element</span> memo
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">148mm</span>
+    <span class="a">page-height:</span> <span class="n">105mm</span>
+    <span class="a">left-margin:</span> <span class="n">20mm</span>
+    <span class="a">right-margin:</span> <span class="n">20mm</span>
+    <span class="a">top-margin:</span> <span class="n">20mm</span>
+    <span class="a">bottom-margin:</span> <span class="n">20mm</span>
+    <span class="a">font-family-name:</span> <span class="s">"Times New Roman"</span>
+    <span class="a">font-size:</span> body-size
+    <span class="a">line-spacing:</span> <span class="n">14pt</span>
+    <span class="a">right-header:</span> (literal (attribute-string <span class="s">"date"</span>))
+    <span class="a">center-footer:</span> (page-number-sosofo)
+    (process-children)))
+
+(<span class="k">element</span> title
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> (* <span class="n">1.5</span> body-size)
+    <span class="a">font-weight:</span> 'bold
+    <span class="a">line-spacing:</span> <span class="n">20pt</span>
+    <span class="a">space-after:</span> <span class="n">6pt</span>
+    (process-children)))
+
+(<span class="k">element</span> para
+  (<span class="k">make</span> paragraph
+    <span class="a">space-before:</span> <span class="n">6pt</span>
+    (process-children)))
+
+(<span class="k">element</span> emph
+  (<span class="k">make</span> sequence
+    <span class="a">font-posture:</span> 'italic
+    (process-children)))
+
+&#60;/style-specification-body&#62;&#60;/style-specification&#62;&#60;/style-sheet&#62;</code></pre>
+<p class="para">The command names the kind of output, the file to write, the
+      stylesheet and the document:</p>
+<pre class="programlisting">
+<code class="language-sh">dazzle -t pdf -o first-memo.pdf -d first-memo.dsl first-memo.sgml</code></pre>
+<p class="para">It prints nothing. That is what a good run looks like. The
+      file <code class="filename made">first-<wbr>memo.pdf</code> has one page,
+      148 by 105 millimetres, with this text on it, each piece with its
+      place in points from the left and the upper edge, its font and its
+      size:</p>
+<pre class="screen">
+page 1: 419.5 x 297.6
+  text 56.7-165.3 y 73.1 Times New Roman,Bold 16.5: "Opening Hours"
+  text 56.7-164.2 y 94.3 Times New Roman 11: "The library is open from"
+  text 167.0-180.4 y 94.3 Times New Roman,Italic 11: "ten"
+  text 183.2-210.0 y 94.3 Times New Roman 11: "to six."
+  text 56.7-162.7 y 114.3 Times New Roman 11: "On Sundays it is closed."
+  text 325.9-362.8 y 33.0 Times New Roman 11: "1 March"
+  text 207.0-212.5 y 273.9 Times New Roman 11: "1"</pre>
+<p class="para"><span id="first-pdf-indexterm-3" class="indexterm"></span><span id="first-pdf-indexterm-4" class="indexterm"></span>The vertical place is that of the line the letters stand on.
+      Without <code class="option"><span class="nb">-o</span></code> the file would be called
+      <code class="filename made">output.pdf</code>. On Linux the program
+      finds no fonts until it is given some, and the run ends with an
+      exception: <a class="xref" href="install-fonts.html#install-fonts-linux">Section 4.7, “Linux and Containers” in <cite>Installation</cite></a>.</p>
+</section>
+<section id="first-stylesheet" class="section">
+<h2 class="title"><span class="label">1.3. </span>What a Stylesheet Is Made Of</h2>
+<p class="para"><span id="first-stylesheet-indexterm-1" class="indexterm"></span><span id="first-stylesheet-indexterm-2" class="indexterm"></span>A stylesheet is an SGML document too. Its first line names its
+      document type, whose DTD comes with the program. The tags around
+      the text, <code class="literal">style-<wbr>sheet</code>,
+      <code class="literal">style-<wbr>specification</code> and
+      <code class="literal">style-<wbr>specification<span class="nb">-b</span>ody</code>, are the same in every
+      small stylesheet; a file with the expressions alone, without the
+      first line, is refused. Because it is SGML, a
+      <code class="literal">&#60;</code> or an <code class="literal">&#38;</code> directly
+      before a letter is read as markup also inside the stylesheet's
+      text.</p>
+<p class="para"><span id="first-stylesheet-indexterm-3" class="indexterm"></span><span id="first-stylesheet-indexterm-4" class="indexterm"></span>Between the tags stands the language DSSSL, which has its form
+      from Scheme. Nearly everything is an expression in parentheses: first
+      what is to be done, then what it is done with.
+      <code class="literal">(* 1.5 body<span class="nb">-s</span>ize)</code> multiplies. A semicolon
+      begins a comment that ends with the line. The order of the
+      rules does not matter here.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">A definition</dt>
+<dd class="listitem"><p class="para"><span id="first-stylesheet-indexterm-5" class="indexterm"></span><span id="first-stylesheet-indexterm-6" class="indexterm"></span><span id="first-stylesheet-indexterm-7" class="indexterm"></span><code class="literal">(define body<span class="nb">-s</span>ize 11pt)</code> gives a value a name.
+            A length has its unit behind it: <code class="literal">pt</code>,
+            <code class="literal">mm</code>, <code class="literal">cm</code>,
+            <code class="literal">in</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A rule</dt>
+<dd class="listitem"><p class="para"><span id="first-stylesheet-indexterm-8" class="indexterm"></span><span id="first-stylesheet-indexterm-9" class="indexterm"></span><code class="literal">(element para ...)</code> says what becomes of
+            every <code class="literal">para</code> of the document. The program
+            begins at the top of the document and looks for the rule of
+            each element it comes to. An element without a rule is not
+            an error: its content is processed as if the element were
+            not there.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A flow object</dt>
+<dd class="listitem"><p class="para"><span id="first-stylesheet-indexterm-10" class="indexterm"></span><span id="first-stylesheet-indexterm-11" class="indexterm"></span><code class="literal">(make paragraph ...)</code> makes a flow object, a
+            piece of the result. The word after <code class="literal">make</code>
+            is its class: <code class="literal">simple-<wbr>page-<wbr>sequence</code> is a
+            run of pages, <code class="literal">paragraph</code> is a block of
+            lines, <code class="literal">sequence</code> is only a wrapper around
+            its content.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">A characteristic</dt>
+<dd class="listitem"><p class="para"><span id="first-stylesheet-indexterm-12" class="indexterm"></span><span id="first-stylesheet-indexterm-13" class="indexterm"></span>A name that ends with a colon, followed by a value, sets a
+            property of the flow object. Most are inherited: the font
+            family stands at the page sequence and holds for all the
+            text inside, until something further in says otherwise, as
+            the title does with <code class="literal">font<span class="nb">-s</span>ize:</code>. A value
+            with an apostrophe in front, <code class="literal">'bold</code>, is
+            one of a fixed list of words.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">The content</dt>
+<dd class="listitem"><p class="para"><span id="first-stylesheet-indexterm-14" class="indexterm"></span><span id="first-stylesheet-indexterm-15" class="indexterm"></span>What follows the characteristics is the content.
+            <code class="literal">(process-<wbr>children)</code> stands for the content
+            of the element, each part by its own rule.
+            <code class="literal">(literal "...")</code> is text of the
+            stylesheet. <code class="literal">(attribute-<wbr>string "date")</code> is
+            the value of an attribute, and
+            <code class="literal">(page<span class="nb">-n</span>umber-<wbr>sosofo)</code>  the number of the
+            page. What stands for content, one flow object or many, DSSSL
+            calls a sosofo, a specification of a sequence of flow
+            objects.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Every flow object class the PDF backend sets is in
+      <a class="xref" href="ref-classes.html">Appendix A</a>, every characteristic in
+      <a class="xref" href="ref-characteristics.html">Appendix B</a>.</p>
+</section>
+<section id="first-text" class="section">
+<h2 class="title"><span class="label">1.4. </span>The Same Document as Text</h2>
+<p class="para"><span id="first-text-indexterm-1" class="indexterm"></span><span id="first-text-indexterm-2" class="indexterm"></span>Without <code class="option"><span class="nb">-t p</span>df</code> the program writes text. Then
+      the flow objects are not pages and paragraphs but files and pieces
+      of text. The stylesheet
+      <code class="filename made">first-<wbr>text.dsl</code> makes a plain text
+      file of the memo:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+&#60;style-sheet&#62;&#60;style-specification&#62;&#60;style-specification-body&#62;
+
+(<span class="k">declare-flow-object-class</span> entity
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::entity"</span>)
+
+<span class="c">; what ends a line: a string that holds a line end and nothing else</span>
+(<span class="k">define</span> line-end <span class="s">"
+"</span>)
+
+(<span class="k">element</span> memo
+  (<span class="k">make</span> entity
+    <span class="a">system-id:</span> <span class="s">"first-text.txt"</span>
+    (literal <span class="s">"MEMO OF "</span> (attribute-string <span class="s">"date"</span>) line-end)
+    (process-children)))
+
+(<span class="k">element</span> title
+  (<span class="k">make</span> sequence
+    (process-children)
+    (literal line-end)))
+
+(<span class="k">element</span> para
+  (<span class="k">make</span> sequence
+    (literal <span class="s">"- "</span>)
+    (process-children)
+    (literal line-end)))
+
+(<span class="k">element</span> emph
+  (<span class="k">make</span> sequence
+    (literal <span class="s">"*"</span>)
+    (process-children)
+    (literal <span class="s">"*"</span>)))
+
+&#60;/style-specification-body&#62;&#60;/style-specification&#62;&#60;/style-sheet&#62;</code></pre>
+<p class="para">The class <code class="literal">entity</code> is a file that is written.
+      It does not belong to the standard, so the stylesheet declares it,
+      under the name the program knows it by. Its
+      <code class="literal">system<span class="nb">-i</span>d:</code> is the name of the file. All that is
+      made inside goes into the file.</p>
+<pre class="programlisting">
+<code class="language-sh">dazzle -d first-text.dsl first-memo.sgml</code></pre>
+<p class="para">The file <code class="filename made">first-<wbr>text.txt</code> then
+      holds:</p>
+<pre class="screen">
+MEMO OF 1 March
+Opening Hours
+- The library is open from *ten* to six.
+- On Sundays it is closed.</pre>
+<p class="para">A stylesheet can write as many files as it likes, also into
+      directories it makes: <a class="xref" href="generate.html">Chapter 3</a>. Text that is
+      made outside an <code class="literal">entity</code> goes to the standard
+      output, and its end is lost there
+      (<a class="xref" href="command.html#command-output">Section 2.6</a>); a stylesheet for text begins
+      with an <code class="literal">entity</code>.</p>
+</section>
+<section id="first-mistakes" class="section">
+<h2 class="title"><span class="label">1.5. </span>Four Mistakes</h2>
+<p class="para"><span id="first-mistakes-indexterm-1" class="indexterm"></span><span id="first-mistakes-indexterm-2" class="indexterm"></span>The first is in the document. In
+      <code class="filename made">first-<wbr>open.sgml</code> the end tag of
+      the first paragraph is missing:</p>
+<pre class="screen">
+dazzle:first-open.sgml:12:5:E: element 'PARA' not allowed here
+dazzle:first-open.sgml:13:6:W: end tag for 'PARA' omitted, but end tag
+    minimization is - (MINUS)
+[exit 1]</pre>
+<p class="para">A message names the program, the file, the line and the
+      column; <code class="literal">E</code> is an error and
+      <code class="literal">W</code> a warning. The place is where the parser
+      noticed: a second paragraph begins inside the first. It begins in
+      line 11 of the file; the line in a message is mostly one too high
+      (<a class="xref" href="command.html#command-messages">Section 2.11</a>). The
+      last line is not the program's; it shows the exit status, here 1.
+      The PDF is written all the same.</p>
+<p class="para"><span id="first-mistakes-indexterm-3" class="indexterm"></span><span id="first-mistakes-indexterm-4" class="indexterm"></span><span id="first-mistakes-indexterm-5" class="indexterm"></span>The second is in the stylesheet. In
+      <code class="filename made">first-<wbr>name.dsl</code> the rule for
+      <code class="literal">para</code> ends with a name nobody defined:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> para
+  (<span class="k">make</span> sequence
+    (literal <span class="s">"- "</span>)
+    (process-children)
+    (literal line-ende)))</code></pre>
+<pre class="screen">
+dazzle:first-name.dsl:34:E: notAString: argument 0:
+    OpenJade.Style.NoOpProcedureObj
+dazzle:first-name.dsl:34:E: notAString: argument 0:
+    OpenJade.Style.NoOpProcedureObj
+[exit 0]</pre>
+<p class="para">Such a message is harder to read. <code class="literal">notAString</code>
+      says that a string was wanted and something else came:
+      an undefined name is not reported as one, it stands for a
+      procedure, and <code class="literal">literal</code> takes no procedure. The
+      message comes twice because there are two paragraphs. The line
+      number, 34, is that of the end of the stylesheet's text, not of the
+      mistake, which is in line 26: when an expression goes wrong while it
+      is evaluated, the message says the file, and the line does not help.
+      The exit status is 0. The rule is passed over, and the
+      paragraphs are processed as if they had none:</p>
+<pre class="screen">
+MEMO OF 1 March
+Opening Hours
+The library is open from *ten* to six.On Sundays it is closed.</pre>
+<p class="para"><span id="first-mistakes-indexterm-6" class="indexterm"></span>The third says nothing at all. With
+      <code class="literal">font<span class="nb">-w</span>ieght:</code> for
+      <code class="literal">font<span class="nb">-w</span>eight:</code> the run prints no message, the
+      exit status is 0, and the title is not bold. A name of a
+      characteristic that does not exist is passed over. When something
+      is set as if you had not asked for it, look at the spelling
+      first.</p>
+<p class="para"><span id="first-mistakes-indexterm-7" class="indexterm"></span>The fourth is a wrong pairing: <code class="option"><span class="nb">-t p</span>df</code> with
+      <code class="filename made">first-<wbr>text.dsl</code>, a stylesheet that
+      makes no page sequence. No PDF is written, and nothing says so.
+      All that is set in a PDF stands in a
+      <code class="literal">simple-<wbr>page-<wbr>sequence</code> or a
+      <code class="literal">page<span class="nb">-s</span>equence</code>: <a class="xref" href="pages.html">Chapter 4</a>.</p>
+<p class="para">More on messages is in <a class="xref" href="command.html#command-messages">Section 2.11</a>, on
+      the exit status in <a class="xref" href="command.html#command-status">Section 2.13</a>.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="book-user.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">User's Guide</span></a><a rel="next" class="next" href="command.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 2. The Command Line</span></a></nav>
+</footer>
+</body>
+</html>

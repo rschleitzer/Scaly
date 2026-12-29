@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anhang A. Flow-Objekt-Klassen – Das dazzle-net-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-net-Buch">
+<link rel="up" href="book-user.html" title="Benutzerhandbuch">
+<link rel="prev" href="library.html" title="Kapitel 8. Aus einem Programm">
+<link rel="next" href="ref-characteristics.html" title="Anhang B. Alle Merkmale">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../ref-classes.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page appendix">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-net-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><span aria-current="page">Anhang A. Flow-Objekt-Klassen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="library.html" title="Kapitel 8. Aus einem Programm"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-user.html" title="Benutzerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-net-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="ref-characteristics.html" title="Anhang B. Alle Merkmale"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../ref-classes.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="ref-classes" class="appendix">
+<h1 class="title"><span class="label">Anhang A. </span>Flow-Objekt-Klassen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="ref-classes.html#ref-classes-set"><span class="label">A.1. </span>Klassen, die gesetzt werden</a><ol>
+<li class="section"><a href="ref-classes.html#ref-classes-set-pages"><span class="label">A.1.1. </span>Seiten und Gruppen</a></li>
+<li class="section"><a href="ref-classes.html#ref-classes-set-text"><span class="label">A.1.2. </span>Text</a></li>
+<li class="section"><a href="ref-classes.html#ref-classes-set-tables"><span class="label">A.1.3. </span>Tabellen, Linien und Grafiken</a></li>
+</ol>
+</li>
+<li class="section"><a href="ref-classes.html#ref-classes-content"><span class="label">A.2. </span>Klassen, von denen nur der Inhalt erscheint</a></li>
+<li class="section"><a href="ref-classes.html#ref-classes-nothing"><span class="label">A.3. </span>Klassen, von denen nichts erscheint</a></li>
+<li class="section"><a href="ref-classes.html#ref-classes-stops"><span class="label">A.4. </span>Was das Programm beendet</a></li>
+<li class="section"><a href="ref-classes.html#ref-classes-text"><span class="label">A.5. </span>In der Textausgabe</a></li>
+</ol>
+</nav>
+<p class="para"><span id="ref-classes-indexterm-1" class="indexterm"></span>Die Engine kennt 38 Flow-Objekt-Klassen der Norm, und jede lässt sich
+    ohne Deklaration erzeugen. Was daraus wird, ist Sache des Backends.
+    Dieser Anhang enthält sie alle, zuerst für <code class="option"><span class="nb">-t p</span>df</code>: 21
+    werden ganz oder eingeschränkt gesetzt, von 15 erscheint nur der Inhalt
+    und von zweien nichts. Der letzte Abschnitt handelt von den
+    Text-Backends. Die Klassen, die dazzle-net zum Schreiben von Dateien
+    hinzufügt, stehen in <a class="xref" href="ref-extensions.html#ref-extensions-classes">Abschnitt C.2</a>.</p>
+<section id="ref-classes-set" class="section">
+<h2 class="title"><span class="label">A.1. </span>Klassen, die gesetzt werden</h2>
+<p class="para"><span id="ref-classes-set-indexterm-1" class="indexterm"></span>Die dritte Spalte nennt, was an einem Flow-Objekt der Klasse gelesen
+      wird: zuerst seine nicht geerbten Merkmale, dann die geerbten, die nur
+      diese Klasse betreffen. Mit den <em class="emphasis">Merkmalen abgesetzter
+      Flow-Objekte</em> sind <code class="literal">space-<wbr>before</code>,
+      <code class="literal">space-<wbr>after</code>, <code class="literal">break-<wbr>before</code>,
+      <code class="literal">break-<wbr>after</code> und
+      <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?</code> gemeint
+      (<a class="xref" href="pages.html#pages-breaks">Abschnitt 4.4</a>). Die übrigen nicht geerbten Merkmale,
+      die die Norm für eine Klasse vorsieht, werden angenommen und
+      übergangen; sie sind in
+      <a class="xref" href="ref-characteristics.html#ref-characteristics-arguments">Abschnitt B.9</a> aufgelistet.</p>
+<section id="ref-classes-set-pages" class="section">
+<h3 class="title"><span class="label">A.1.1. </span>Seiten und Gruppen</h3>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 22%"><col style="width: 28%"><col style="width: 33%"><col style="width: 17%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Klasse</th>
+<th class="entry" scope="col">Im PDF</th>
+<th class="entry" scope="col">Was gelesen wird</th>
+<th class="entry" scope="col">Wo</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">simple-<wbr>page-<wbr>sequence</code></td>
+<td class="entry">gesetzt</td>
+<td class="entry"><code class="literal">left<span class="nb">-h</span>eader</code>, <code class="literal">center-<wbr>header</code>, <code class="literal">right-<wbr>header</code>, <code class="literal">left<span class="nb">-f</span>ooter</code>, <code class="literal">center-<wbr>footer</code>, <code class="literal">right-<wbr>footer</code>; die Größe und die Ränder der Seite, <code class="literal">page<span class="nb">-n</span>umber-<wbr>format</code></td>
+<td class="entry"><a class="xref" href="pages.html#pages-sequence">Abschnitt 4.1</a>, <a class="xref" href="pages.html#pages-headers">Abschnitt 4.2</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">page<span class="nb">-s</span>equence</code></td>
+<td class="entry">gesetzt</td>
+<td class="entry"><code class="literal">initial-<wbr>page-<wbr>models</code>, <code class="literal">repeat-<wbr>page-<wbr>models</code>, <code class="literal">page<span class="nb">-n</span>umber-<wbr>format</code></td>
+<td class="entry"><a class="xref" href="pages.html#pages-models">Abschnitt 4.5</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">column-<wbr>set-<wbr>sequence</code></td>
+<td class="entry">gesetzt; nicht in einer Zelle, einer Kopfzeile, einer Fußzeile oder einem anderen Spaltensatz</td>
+<td class="entry"><code class="literal">column-<wbr>set-<wbr>model</code>; die Merkmale abgesetzter Flow-Objekte</td>
+<td class="entry"><a class="xref" href="pages.html#pages-columns">Abschnitt 4.6</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">display-<wbr>group</code></td>
+<td class="entry">gesetzt</td>
+<td class="entry">die Merkmale abgesetzter Flow-Objekte</td>
+<td class="entry"><a class="xref" href="pages.html#pages-groups">Abschnitt 4.8</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">box</code></td>
+<td class="entry">eingeschränkt: Der Inhalt wird gesetzt wie der einer abgesetzten Gruppe oder, mit <code class="literal">display?: #f</code>, wie der einer Sequenz; keine Rahmenlinie, kein Hintergrund</td>
+<td class="entry"><code class="literal">display?</code>; die Merkmale abgesetzter Flow-Objekte</td>
+<td class="entry"><a class="xref" href="pages.html#pages-groups">Abschnitt 4.8</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">scroll</code></td>
+<td class="entry">eingeschränkt: Der Inhalt wird als Folge von Blöcken gesetzt</td>
+<td class="entry">nichts</td>
+<td class="entry"><a class="xref" href="pages.html#pages-groups">Abschnitt 4.8</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="ref-classes-set-text" class="section">
+<h3 class="title"><span class="label">A.1.2. </span>Text</h3>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 22%"><col style="width: 28%"><col style="width: 33%"><col style="width: 17%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Klasse</th>
+<th class="entry" scope="col">Im PDF</th>
+<th class="entry" scope="col">Was gelesen wird</th>
+<th class="entry" scope="col">Wo</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">paragraph</code></td>
+<td class="entry">gesetzt</td>
+<td class="entry">die Merkmale abgesetzter Flow-Objekte; alles, was das Kapitel dazu nennt</td>
+<td class="entry"><a class="xref" href="text.html">Kapitel 5</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">paragraph-<wbr>break</code></td>
+<td class="entry">gesetzt: Der Text geht in einer neuen Zeile weiter, mit <code class="literal">first-<wbr>line-<wbr>start-<wbr>indent</code></td>
+<td class="entry">keine nicht geerbten Merkmale</td>
+<td class="entry"><a class="xref" href="text.html#text-paragraph-break">Abschnitt 5.7</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">sequence</code></td>
+<td class="entry">gesetzt: Was sie angibt, gilt für ihren Inhalt</td>
+<td class="entry">nur geerbte Merkmale</td>
+<td class="entry"><a class="xref" href="pages.html#pages-groups">Abschnitt 4.8</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">line<span class="nb">-f</span>ield</code></td>
+<td class="entry">gesetzt</td>
+<td class="entry"><code class="literal">field-<wbr>width</code>, <code class="literal">field-<wbr>align</code></td>
+<td class="entry"><a class="xref" href="text.html#text-field">Abschnitt 5.12</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">leader</code></td>
+<td class="entry">gesetzt: immer so breit, wie die Zeile Platz hat; nur der erste Text darin ist das Muster</td>
+<td class="entry">keine nicht geerbten Merkmale; <code class="literal">length</code> wird übergangen</td>
+<td class="entry"><a class="xref" href="text.html#text-leader">Abschnitt 5.13</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">score</code></td>
+<td class="entry">gesetzt; ein Zeichen als <code class="literal">type</code> ergibt eine Linie unter dem Text; ohne <code class="literal">type</code> nur der Inhalt</td>
+<td class="entry"><code class="literal">type</code>, <code class="literal">score-<wbr>spaces?</code>, <code class="literal">line<span class="nb">-d</span>ash</code>, <code class="literal">color</code></td>
+<td class="entry"><a class="xref" href="text.html#text-score">Abschnitt 5.14</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">link</code></td>
+<td class="entry">gesetzt, wenn die <code class="literal">destination</code> eine <code class="literal">sgml<span class="nb">-d</span>ocument-<wbr>address</code> ist; bei jeder anderen nur der Inhalt</td>
+<td class="entry"><code class="literal">destination</code></td>
+<td class="entry"><a class="xref" href="text.html#text-link">Abschnitt 5.15</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="ref-classes-set-tables" class="section">
+<h3 class="title"><span class="label">A.1.3. </span>Tabellen, Linien und Grafiken</h3>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 22%"><col style="width: 28%"><col style="width: 33%"><col style="width: 17%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Klasse</th>
+<th class="entry" scope="col">Im PDF</th>
+<th class="entry" scope="col">Was gelesen wird</th>
+<th class="entry" scope="col">Wo</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">table</code></td>
+<td class="entry">gesetzt</td>
+<td class="entry"><code class="literal">table-<wbr>width</code>, <code class="literal">before-<wbr>row-<wbr>border</code>, <code class="literal">after-<wbr>row-<wbr>border</code>, <code class="literal">before-<wbr>column-<wbr>border</code>, <code class="literal">after-<wbr>column-<wbr>border</code>; die Merkmale abgesetzter Flow-Objekte außer <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?</code>; <code class="literal">table-<wbr>border</code>, <code class="literal">display-<wbr>alignment</code>, <code class="literal">start-<wbr>indent</code>, <code class="literal">end<span class="nb">-i</span>ndent</code></td>
+<td class="entry"><a class="xref" href="tables.html#tables-widths">Abschnitt 6.2</a>, <a class="xref" href="tables.html#tables-borders">Abschnitt 6.5</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table<span class="nb">-p</span>art</code></td>
+<td class="entry">eingeschränkt: Kopf und Fuß gehören zur ganzen Tabelle</td>
+<td class="entry">keine nicht geerbten Merkmale</td>
+<td class="entry"><a class="xref" href="tables.html#tables-parts">Abschnitt 6.3</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table-<wbr>column</code></td>
+<td class="entry">gesetzt</td>
+<td class="entry"><code class="literal">column-<wbr>number</code>, <code class="literal">width</code>; bei <code class="literal">n<span class="nb">-c</span>olumns-<wbr>spanned</code> über 1 keine Breite</td>
+<td class="entry"><a class="xref" href="tables.html#tables-widths">Abschnitt 6.2</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table<span class="nb">-r</span>ow</code></td>
+<td class="entry">gesetzt</td>
+<td class="entry"><code class="literal">min<span class="nb">-r</span>ow-<wbr>height</code>, <code class="literal">row<span class="nb">-h</span>eight</code>; alles Geerbte gelangt zu ihren Zellen</td>
+<td class="entry"><a class="xref" href="tables.html#tables-cells">Abschnitt 6.4</a>, <a class="xref" href="tables.html#tables-heights">Abschnitt 6.4.3</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table<span class="nb">-c</span>ell</code></td>
+<td class="entry">gesetzt</td>
+<td class="entry"><code class="literal">column-<wbr>number</code>, <code class="literal">n<span class="nb">-c</span>olumns-<wbr>spanned</code>, <code class="literal">n<span class="nb">-r</span>ows-<wbr>spanned</code>, <code class="literal">starts<span class="nb">-r</span>ow?</code>, <code class="literal">ends<span class="nb">-r</span>ow?</code>; ihre Ränder, Rahmenlinien, <code class="literal">background-<wbr>color</code>, <code class="literal">cell<span class="nb">-b</span>ackground?</code>, <code class="literal">cell<span class="nb">-r</span>ow-<wbr>alignment</code>, <code class="literal">min<span class="nb">-r</span>ow-<wbr>height</code>, <code class="literal">row<span class="nb">-h</span>eight</code></td>
+<td class="entry"><a class="xref" href="tables.html#tables-cells">Abschnitt 6.4</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table-<wbr>border</code></td>
+<td class="entry">gesetzt, als Wert für eine Rahmenlinie; als eigenständiges Flow-Objekt nichts</td>
+<td class="entry"><code class="literal">border-<wbr>present?</code>, <code class="literal">line<span class="nb">-t</span>hickness</code>, <code class="literal">line<span class="nb">-d</span>ash</code>, <code class="literal">color</code></td>
+<td class="entry"><a class="xref" href="tables.html#tables-borders">Abschnitt 6.5</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">rule</code></td>
+<td class="entry">eingeschränkt: waagerechte Linien, als Block</td>
+<td class="entry"><code class="literal">orientation</code>, <code class="literal">length</code>; die Merkmale abgesetzter Flow-Objekte; <code class="literal">line<span class="nb">-t</span>hickness</code>, <code class="literal">line<span class="nb">-d</span>ash</code>, <code class="literal">color</code>, <code class="literal">display-<wbr>alignment</code>, die Einzüge</td>
+<td class="entry"><a class="xref" href="tables.html#tables-rules">Abschnitt 6.6</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">external-<wbr>graphic</code></td>
+<td class="entry">gesetzt, bei den Formaten, die PDFsharp liest</td>
+<td class="entry"><code class="literal">entity-<wbr>system<span class="nb">-i</span>d</code>, <code class="literal">display?</code>, <code class="literal">scale</code>, <code class="literal">max<span class="nb">-w</span>idth</code>, <code class="literal">max<span class="nb">-h</span>eight</code>; die Merkmale abgesetzter Flow-Objekte, <code class="literal">display-<wbr>alignment</code>, die Einzüge; in einer Zeile <code class="literal">position-<wbr>point-<wbr>shift</code>, <code class="literal">grows<span class="nb">-l</span>ine?</code></td>
+<td class="entry"><a class="xref" href="tables.html#tables-graphics">Abschnitt 6.7</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="ref-classes-content" class="section">
+<h2 class="title"><span class="label">A.2. </span>Klassen, von denen nur der Inhalt erscheint</h2>
+<p class="para"><span id="ref-classes-content-indexterm-1" class="indexterm"></span><span id="ref-classes-content-indexterm-2" class="indexterm"></span><span id="ref-classes-content-indexterm-3" class="indexterm"></span><span id="ref-classes-content-indexterm-4" class="indexterm"></span><span id="ref-classes-content-indexterm-5" class="indexterm"></span>Der Inhalt dieser Klassen wird dort gesetzt, wo sie stehen, wie der
+      einer <code class="literal">sequence</code>. Gemeldet wird davon nichts.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Klasse</th>
+<th class="entry" scope="col">Was fehlt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">marginalia</code></td>
+<td class="entry">der Platz im Rand: Der Inhalt steht im Text</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">sideline</code></td>
+<td class="entry">der Strich neben dem Text</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">multi<span class="nb">-m</span>ode</code></td>
+<td class="entry">die Modi, unter denen gewählt wird; bei einem Modus, der in <code class="literal">multi-<wbr>modes</code> genannt ist, bricht das Programm ab (<a class="xref" href="ref-classes.html#ref-classes-stops">Abschnitt A.4</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">math<span class="nb">-s</span>equence</code>, <code class="literal">unmath</code></td>
+<td class="entry">der Formelsatz</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">superscript</code>, <code class="literal">subscript</code></td>
+<td class="entry">die Verschiebung und die kleinere Schrift; <code class="literal">position-<wbr>point-<wbr>shift</code> an einer <code class="literal">sequence</code> verschiebt den Text (<a class="xref" href="text.html#text-shift">Abschnitt 5.11</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">fraction</code>, <code class="literal">script</code>, <code class="literal">mark</code>, <code class="literal">fence</code>, <code class="literal">radical</code>, <code class="literal">math<span class="nb">-o</span>perator</code></td>
+<td class="entry">alles außer dem Inhalt ohne Etikett; bei Inhalt mit einem Etikett bricht das Programm ab (<a class="xref" href="ref-classes.html#ref-classes-stops">Abschnitt A.4</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">grid</code>, <code class="literal">grid<span class="nb">-c</span>ell</code></td>
+<td class="entry">das Gitter: Die Zellen folgen in der Zeile aufeinander</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="ref-classes-content-indexterm-6" class="indexterm"></span>Dasselbe geschieht mit einer Klasse, die die Engine nicht kennt. Auch
+      einige der Norm gehören dazu: <code class="literal">embedded<span class="nb">-t</span>ext</code>,
+      <code class="literal">included-<wbr>container<span class="nb">-a</span>rea</code>,
+      <code class="literal">side<span class="nb">-b</span>y<span class="nb">-s</span>ide</code>,
+      <code class="literal">side<span class="nb">-b</span>y-<wbr>side<span class="nb">-i</span>tem</code>,
+      <code class="literal">aligned-<wbr>column</code>,
+      <code class="literal">glyph-<wbr>annotation</code>,
+      <code class="literal">multi-<wbr>line-<wbr>inline<span class="nb">-n</span>ote</code>,
+      <code class="literal">emphasizing<span class="nb">-m</span>ark</code> und <code class="literal">anchor</code>.
+      Auch ein falsch geschriebener Name ist eine solche Klasse und kein
+      Fehler. Das folgende Beispiel erzeugt von jeder ein Flow-Objekt, mit
+      <code class="literal">b</code> als Inhalt zwischen <code class="literal">a</code> und
+      <code class="literal">c</code>:</p>
+<pre class="screen">
+  text 20.0-93.4 y 29.9 Arial 10: "marginalia: a b c"
+  text 20.0-81.1 y 41.9 Arial 10: "sideline: a b c"
+  text 20.0-96.7 y 53.9 Arial 10: "multi-mode: a b c"
+  text 20.0-116.2 y 65.9 Arial 10: "math-sequence: a b c"
+  text 20.0-80.6 y 77.9 Arial 10: "unmath: a b c"
+  text 20.0-96.1 y 89.9 Arial 10: "superscript: a b c"
+  text 20.0-87.2 y 101.9 Arial 10: "subscript: a b c"
+  text 20.0-80.0 y 113.9 Arial 10: "fraction: a b c"
+  text 20.0-71.1 y 125.9 Arial 10: "script: a b c"
+  text 20.0-69.5 y 137.9 Arial 10: "mark: a b c"
+  text 20.0-71.7 y 149.9 Arial 10: "fence: a b c"
+  text 20.0-76.7 y 161.9 Arial 10: "radical: a b c"
+  text 20.0-110.0 y 173.9 Arial 10: "math-operator: a b c"
+  text 20.0-83.4 y 185.9 Arial 10: "grid: a b1 b2 c"
+  text 20.0-62.2 y 197.9 Arial 10: "link: a b c"
+  text 20.0-136.2 y 209.9 Arial 10: "score without a type: a b c"
+  text 20.0-113.9 y 221.9 Arial 10: "embedded-text: a b c"
+  text 20.0-152.3 y 233.9 Arial 10: "included-container-area: a b c"
+  text 20.0-101.1 y 245.9 Arial 10: "side-by-side: a b c"
+  text 20.0-123.4 y 257.9 Arial 10: "side-by-side-item: a b c"
+  text 20.0-115.1 y 269.9 Arial 10: "aligned-column: a b c"
+  text 20.0-121.2 y 281.9 Arial 10: "glyph-annotation: a b c"
+  text 20.0-136.7 y 293.9 Arial 10: "multi-line-inline-note: a b c"
+  text 20.0-128.9 y 305.9 Arial 10: "emphasizing-mark: a b c"
+  text 20.0-77.8 y 317.9 Arial 10: "anchor: a b c"</pre>
+<p class="para"><span id="ref-classes-content-indexterm-7" class="indexterm"></span>Ein Flow-Objekt, dessen Klasse Inhalt aufnimmt und dem keiner gegeben
+      wird, enthält die Kinder des aktuellen Elements. Das gilt auch für
+      Klassen, die die Engine nicht kennt; ein
+      <code class="literal">(make anchor)</code>, in der Norm leer, wiederholt darum
+      den Text seines Elements. Das Dokument enthält hier den Text
+      <code class="literal">child</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> display-group
+      (<span class="k">make</span> paragraph (literal <span class="s">"sequence: "</span>) (<span class="k">make</span> sequence))
+      (<span class="k">make</span> paragraph (literal <span class="s">"anchor: "</span>) (<span class="k">make</span> anchor))
+      (<span class="k">make</span> paragraph (literal <span class="s">"anchor: "</span>) (<span class="k">make</span> anchor (empty-sosofo))))))</code></pre>
+<pre class="screen">
+  text 20.0-89.5 y 29.9 Arial 10: "sequence: child"
+  text 20.0-76.7 y 41.9 Arial 10: "anchor: child"
+  text 20.0-53.3 y 53.9 Arial 10: "anchor:"</pre>
+</section>
+<section id="ref-classes-nothing" class="section">
+<h2 class="title"><span class="label">A.3. </span>Klassen, von denen nichts erscheint</h2>
+<p class="para"><span id="ref-classes-nothing-indexterm-1" class="indexterm"></span><span id="ref-classes-nothing-indexterm-2" class="indexterm"></span>Zwei Klassen hinterlassen keine Spur:
+      <code class="literal">alignment-<wbr>point</code> und <code class="literal">character</code>.
+      Die zweite ist eine Falle, denn
+      <code class="literal">(make character char: #\b)</code> sieht so aus, als setzte
+      es einen Buchstaben. Dafür ist aber
+      <code class="literal">(literal "b")</code> da. Auch eine Linie, die nicht
+      waagerecht ist, und eine <code class="literal">table-<wbr>border</code> für sich
+      allein sind nicht zu sehen:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (line name flow-object)
+  (<span class="k">make</span> paragraph (literal name <span class="s">": a "</span>) flow-object (literal <span class="s">" c"</span>)))
+
+(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> display-group
+      (line <span class="s">"alignment-point"</span> (<span class="k">make</span> alignment-point))
+      (line <span class="s">"character"</span> (<span class="k">make</span> character <span class="a">char:</span> <span class="n">#\b</span>))
+      (line <span class="s">"rule, vertical"</span> (<span class="k">make</span> rule <span class="a">orientation:</span> 'vertical <span class="a">length:</span> <span class="n">9pt</span>))
+      (line <span class="s">"rule, escapement"</span>
+        (<span class="k">make</span> rule <span class="a">orientation:</span> 'escapement <span class="a">length:</span> <span class="n">9pt</span>))
+      (line <span class="s">"table-border"</span> (<span class="k">make</span> table-border)))))</code></pre>
+<pre class="screen">
+  text 20.0-107.3 y 29.9 Arial 10: "alignment-point: a c"
+  text 20.0-80.6 y 41.9 Arial 10: "character: a c"
+  text 20.0-92.8 y 53.9 Arial 10: "rule, vertical: a c"
+  text 20.0-115.6 y 65.9 Arial 10: "rule, escapement: a c"
+  text 20.0-92.8 y 77.9 Arial 10: "table-border: a c"</pre>
+</section>
+<section id="ref-classes-stops" class="section">
+<h2 class="title"><span class="label">A.4. </span>Was das Programm beendet</h2>
+<p class="para"><span id="ref-classes-stops-indexterm-1" class="indexterm"></span><span id="ref-classes-stops-indexterm-2" class="indexterm"></span>Einige Klassen haben Ports, also Stellen für einen Teil ihres Inhalts,
+      an die ein <code class="literal">label</code> diesen Teil schickt: der Kopf eines
+      Tabellenteils, der Zähler eines Bruchs. Ein Backend muss die Ports
+      anbieten; dieses bietet nur die von <code class="literal">table<span class="nb">-p</span>art</code> an. Ein
+      Etikett, für das keine der umgebenden Klassen einen Port hat, etwa ein
+      falsch geschriebenes, ist kein Fehler: Sein Inhalt wird dort gesetzt,
+      wo er steht. Inhalt für einen Port dagegen, den dieses Backend nicht
+      anbietet, und ein <code class="literal">multi<span class="nb">-m</span>ode</code>, das in
+      <code class="literal">multi-<wbr>modes</code> einen Modus nennt, beenden den Lauf mit
+      einer .NET-Ausnahme und ohne PDF:</p>
+<pre class="screen">
+fraction: status 134
+Unhandled exception. System.NullReferenceException
+script: status 134
+Unhandled exception. System.NullReferenceException
+mark: status 134
+Unhandled exception. System.NullReferenceException
+fence: status 134
+Unhandled exception. System.NullReferenceException
+radical: status 134
+Unhandled exception. System.NullReferenceException
+math-operator: status 134
+Unhandled exception. System.NullReferenceException
+multi-mode: status 134
+Unhandled exception. System.ArgumentOutOfRangeException</pre>
+<p class="para"><span id="ref-classes-stops-indexterm-3" class="indexterm"></span>Dasselbe tun eine Zelle und eine Spalte, die in keiner Tabelle stehen.
+      Eine Tabellenzeile außerhalb einer Tabelle wird gemeldet, und was in
+      ihr steht, wird gesetzt; ein Tabellenteil außerhalb einer Tabelle ist
+      eine Sequenz:</p>
+<pre class="screen">
+table-part: status 0
+table-row: status 0
+dazzle:E: tableRowOutsideTable
+table-cell: status 134
+Unhandled exception. System.ArgumentOutOfRangeException
+table-column: status 134
+Unhandled exception. System.ArgumentOutOfRangeException</pre>
+<p class="para"><span id="ref-classes-stops-indexterm-4" class="indexterm"></span>Auch bei einer <code class="literal">external-<wbr>graphic</code> ohne Dateinamen
+      bricht das Programm ab (<a class="xref" href="tables.html#tables-graphics-names">Abschnitt 6.7.2</a>),
+      ebenso bei einer Tabelle, die in einer Zeile eines Tabellenkopfs steht
+      und selbst einen Kopf hat (<a class="xref" href="tables.html#tables-nested">Abschnitt 6.4.4</a>), bei einer
+      <code class="literal">column-<wbr>set-<wbr>sequence</code> an einer Stelle, an der keine
+      stehen darf (<a class="xref" href="pages.html#pages-columns">Abschnitt 4.6</a>), bei einer Seite ohne
+      Modell (<a class="xref" href="pages.html#pages-models">Abschnitt 4.5</a>) und bei einem Dokument, von dem
+      gar nichts gesetzt wird (<a class="xref" href="pages.html#pages-sequence">Abschnitt 4.1</a>).</p>
+</section>
+<section id="ref-classes-text" class="section">
+<h2 class="title"><span class="label">A.5. </span>In der Textausgabe</h2>
+<p class="para"><span id="ref-classes-text-indexterm-1" class="indexterm"></span>Mit <code class="option"><span class="nb">-t s</span>gml</code> und <code class="option"><span class="nb">-t x</span>ml</code> hat keine
+      Klasse der Norm eine Bedeutung. Alle 38 werden angenommen, und der Text
+      in ihnen wird hintereinander geschrieben. Was keinen Text hat, schreibt
+      nichts: <code class="literal">paragraph-<wbr>break</code>, <code class="literal">rule</code>,
+      <code class="literal">external-<wbr>graphic</code>, <code class="literal">character</code>,
+      <code class="literal">alignment-<wbr>point</code>, <code class="literal">table-<wbr>column</code>,
+      <code class="literal">table-<wbr>border</code>, eine Seitennummer. Die einzige Spur
+      ist das Ende eines <code class="literal">paragraph</code>, ein Zeilenvorschub in
+      der Standardausgabe, der aus einer Datei weggelassen wird
+      (<a class="xref" href="generate.html#generate-typeset">Abschnitt 3.9</a>). In einer Datei, die eine
+      <code class="literal">entity</code> schreibt, hinterlässt das Stylesheet</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (<span class="k">make</span> entity <span class="a">system-id:</span> <span class="s">"ref-classes-text.txt"</span>
+    (line <span class="s">"paragraph"</span>
+      (<span class="k">make</span> paragraph (literal <span class="s">"a"</span>)) (<span class="k">make</span> paragraph (literal <span class="s">"b"</span>)))
+    (line <span class="s">"paragraph-break"</span>
+      (literal <span class="s">"a"</span>) (<span class="k">make</span> paragraph-break) (literal <span class="s">"b"</span>))
+    (line <span class="s">"display-group, box, scroll"</span>
+      (<span class="k">make</span> display-group (literal <span class="s">"a"</span>)) (<span class="k">make</span> box (literal <span class="s">"b"</span>))
+      (<span class="k">make</span> scroll (literal <span class="s">"c"</span>)))
+    (line <span class="s">"line-field, leader, score, link"</span>
+      (<span class="k">make</span> line-field (literal <span class="s">"a"</span>)) (<span class="k">make</span> leader (literal <span class="s">"b"</span>))
+      (<span class="k">make</span> score <span class="a">type:</span> 'after (literal <span class="s">"c"</span>)) (<span class="k">make</span> link (literal <span class="s">"d"</span>)))
+    (line <span class="s">"simple-page-sequence"</span>
+      (<span class="k">make</span> simple-page-sequence
+        <span class="a">left-footer:</span> (literal <span class="s">"footer "</span>) <span class="a">center-header:</span> (literal <span class="s">"header "</span>)
+        (literal <span class="s">"content "</span>) (page-number-sosofo)))
+    (line <span class="s">"table"</span>
+      (<span class="k">make</span> table
+        (<span class="k">make</span> table-part (row <span class="s">"one "</span>) (row <span class="s">"two"</span>))))
+    (line <span class="s">"external-graphic, rule, character"</span>
+      (<span class="k">make</span> external-graphic <span class="a">entity-system-id:</span> <span class="s">"a.png"</span>) (<span class="k">make</span> rule)
+      (<span class="k">make</span> character <span class="a">char:</span> <span class="n">#\a</span>))
+    (line <span class="s">"fraction"</span> (<span class="k">make</span> fraction (literal <span class="s">"a"</span>)))))</code></pre>
+<p class="para">den folgenden Text:</p>
+<pre class="screen">
+paragraph: ab
+paragraph-break: ab
+display-group, box, scroll: abc
+line-field, leader, score, link: abcd
+simple-page-sequence: footer header footer header footer header footer header content 
+table: one two
+external-graphic, rule, character: 
+fraction: a</pre>
+<p class="para"><span id="ref-classes-text-indexterm-2" class="indexterm"></span>Jeder Teil der Kopf- und der Fußzeile einer
+      <code class="literal">simple-<wbr>page-<wbr>sequence</code> wird viermal ausgegeben, und
+      zwar vor dem Inhalt. Ports gibt es hier überhaupt keine: Ein Kopf oder
+      ein Fuß in einem <code class="literal">table<span class="nb">-p</span>art</code> ist für ein PDF richtig,
+      hier aber bricht das Programm dabei ab, mit derselben Ausnahme wie bei
+      einem Zähler.</p>
+<pre class="screen">
+table, -t sgml: status 134
+Unhandled exception. System.NullReferenceException</pre>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="library.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 8. Aus einem Programm</span></a><a rel="next" class="next" href="ref-characteristics.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Anhang B. Alle Merkmale</span></a></nav>
+</footer>
+</body>
+</html>

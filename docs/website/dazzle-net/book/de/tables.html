@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 6. Tabellen, Linien und Grafiken – Das dazzle-net-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-net-Buch">
+<link rel="up" href="book-user.html" title="Benutzerhandbuch">
+<link rel="prev" href="text.html" title="Kapitel 5. Absätze und was in einer Zeile steht">
+<link rel="next" href="docbook.html" title="Kapitel 7. DocBook setzen">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../tables.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-net-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><span aria-current="page">Kapitel 6. Tabellen, Linien und Grafiken</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="text.html" title="Kapitel 5. Absätze und was in einer Zeile steht"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-user.html" title="Benutzerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-net-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="docbook.html" title="Kapitel 7. DocBook setzen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../tables.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="tables" class="chapter">
+<h1 class="title"><span class="label">Kapitel 6. </span>Tabellen, Linien und Grafiken</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="tables.html#tables-first"><span class="label">6.1. </span>Eine erste Tabelle</a></li>
+<li class="section"><a href="tables.html#tables-widths"><span class="label">6.2. </span>Die Breite der Tabelle und ihrer Spalten</a><ol>
+<li class="section"><a href="tables.html#tables-widths-computed"><span class="label">6.2.1. </span>Berechnete Breiten</a></li>
+<li class="section"><a href="tables.html#tables-widths-style"><span class="label">6.2.2. </span>Merkmale an einer Spalte</a></li>
+</ol>
+</li>
+<li class="section"><a href="tables.html#tables-parts"><span class="label">6.3. </span>Kopf, Fuß und Seiten</a><ol>
+<li class="section"><a href="tables.html#tables-breaks"><span class="label">6.3.1. </span>Wo eine Tabelle geteilt wird</a></li>
+</ol>
+</li>
+<li class="section"><a href="tables.html#tables-cells"><span class="label">6.4. </span>Zellen</a><ol>
+<li class="section"><a href="tables.html#tables-margins"><span class="label">6.4.1. </span>Ränder und Ausrichtung</a></li>
+<li class="section"><a href="tables.html#tables-backgrounds"><span class="label">6.4.2. </span>Hintergründe</a></li>
+<li class="section"><a href="tables.html#tables-heights"><span class="label">6.4.3. </span>Die Höhe einer Tabellenzeile</a></li>
+<li class="section"><a href="tables.html#tables-nested"><span class="label">6.4.4. </span>Eine Tabelle in einer Zelle</a></li>
+</ol>
+</li>
+<li class="section"><a href="tables.html#tables-borders"><span class="label">6.5. </span>Rahmenlinien</a><ol>
+<li class="section"><a href="tables.html#tables-meeting"><span class="label">6.5.1. </span>Wo zwei Rahmenlinien aufeinandertreffen</a></li>
+<li class="section"><a href="tables.html#tables-thickness"><span class="label">6.5.2. </span>Eine Stärke, die bleibt</a></li>
+</ol>
+</li>
+<li class="section"><a href="tables.html#tables-rules"><span class="label">6.6. </span>Linien</a></li>
+<li class="section"><a href="tables.html#tables-graphics"><span class="label">6.7. </span>Grafiken</a><ol>
+<li class="section"><a href="tables.html#tables-graphics-formats"><span class="label">6.7.1. </span>Formate</a></li>
+<li class="section"><a href="tables.html#tables-graphics-names"><span class="label">6.7.2. </span>Der Name der Datei</a></li>
+<li class="section"><a href="tables.html#tables-graphics-size"><span class="label">6.7.3. </span>Größe</a></li>
+<li class="section"><a href="tables.html#tables-graphics-inline"><span class="label">6.7.4. </span>In einer Zeile</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para"><span id="tables-indexterm-1" class="indexterm"></span>Dieses Kapitel handelt davon, was ein PDF außer Text enthält: Tabellen
+    mit ihren Rahmenlinien, einzelne Linien und Bilder aus Dateien. Alles
+    gilt für <code class="option"><span class="nb">-t p</span>df</code>. Die Kenndaten der PDFs werden so
+    gezeigt wie in <a class="xref" href="pages.html">Kapitel 4</a>: Ein <code class="literal">line</code> ist
+    eine Rahmenlinie oder eine Linie, von einem Punkt zu einem anderen, ein
+    <code class="literal">rect</code> eine gefüllte Fläche und ein
+    <code class="literal">image</code> eine Grafik, beide mit der Position ihrer linken
+    oberen Ecke und mit ihrer Größe.</p>
+<section id="tables-first" class="section">
+<h2 class="title"><span class="label">6.1. </span>Eine erste Tabelle</h2>
+<p class="para"><span id="tables-first-indexterm-1" class="indexterm"></span><span id="tables-first-indexterm-2" class="indexterm"></span>Eine <code class="literal">table</code> enthält Zeilen, eine
+      <code class="literal">table<span class="nb">-r</span>ow</code> enthält Zellen, und eine
+      <code class="literal">table<span class="nb">-c</span>ell</code> enthält, was zu lesen sein soll. Eine
+      <code class="literal">table-<wbr>column</code> vor den Zeilen gibt an, wie breit
+      eine Spalte ist, und ein <code class="literal">table<span class="nb">-p</span>art</code> um die Zeilen
+      herum gibt ihnen einen Kopf und einen Fuß. Zeilen und Zellen genügen.
+      Aus diesem Dokument</p>
+<pre class="programlisting">
+<code class="language-sgml">&#60;<span class="t">stock</span>&#62;
+&#60;<span class="t">item</span>&#62;&#60;<span class="t">name</span>&#62;Bolt&#60;/<span class="t">name</span>&#62;&#60;<span class="t">number</span>&#62;1200&#60;/<span class="t">number</span>&#62;&#60;/<span class="t">item</span>&#62;
+&#60;<span class="t">item</span>&#62;&#60;<span class="t">name</span>&#62;Nut&#60;/<span class="t">name</span>&#62;&#60;<span class="t">number</span>&#62;950&#60;/<span class="t">number</span>&#62;&#60;/<span class="t">item</span>&#62;
+&#60;<span class="t">item</span>&#62;&#60;<span class="t">name</span>&#62;Washer&#60;/<span class="t">name</span>&#62;&#60;<span class="t">number</span>&#62;18&#60;/<span class="t">number</span>&#62;&#60;/<span class="t">item</span>&#62;
+&#60;/<span class="t">stock</span>&#62;</code></pre>
+<p class="para">wird mit den folgenden Regeln eine Tabelle:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> stock
+  (<span class="k">make</span> table
+    <span class="a">table-width:</span> <span class="n">150pt</span>
+    <span class="a">before-row-border:</span> <span class="n">#t</span> <span class="a">after-row-border:</span> <span class="n">#t</span>
+    <span class="a">cell-before-row-margin:</span> <span class="n">2pt</span> <span class="a">cell-after-row-margin:</span> <span class="n">2pt</span>
+    (<span class="k">make</span> table-column <span class="a">width:</span> (table-unit <span class="n">2</span>))
+    (<span class="k">make</span> table-column <span class="a">width:</span> (table-unit <span class="n">1</span>))
+    (<span class="k">make</span> table-part
+      (<span class="k">make</span> sequence <span class="a">label:</span> 'header
+        (<span class="k">make</span> table-row
+          <span class="a">cell-after-row-border:</span> <span class="n">#t</span>
+          (head <span class="s">"Item"</span>) (head <span class="s">"Number"</span>)))
+      (process-children))))
+
+(<span class="k">element</span> item (<span class="k">make</span> table-row (process-children)))
+(<span class="k">element</span> name (<span class="k">make</span> table-cell (process-children)))
+(<span class="k">element</span> number (<span class="k">make</span> table-cell <span class="a">quadding:</span> 'end (process-children)))</code></pre>
+<pre class="screen">
+pages 1
+font Arial
+font Arial,Bold
+page 1: 300.0 x 200.0
+  text 50.0-70.5 y 61.9 Arial,Bold 10: "Item"
+  text 150.0-187.8 y 61.9 Arial,Bold 10: "Number"
+  line 50.0 66.0 - 150.0 66.0 width 1
+  line 150.0 66.0 - 200.0 66.0 width 1
+  line 50.0 50.0 - 200.0 50.0 width 1
+  text 50.0-67.2 y 77.9 Arial 10: "Bolt"
+  text 177.8-200.0 y 77.9 Arial 10: "1200"
+  text 50.0-65.5 y 93.9 Arial 10: "Nut"
+  text 183.3-200.0 y 93.9 Arial 10: "950"
+  text 50.0-84.4 y 109.9 Arial 10: "Washer"
+  text 188.9-200.0 y 109.9 Arial 10: "18"
+  line 50.0 114.0 - 200.0 114.0 width 1</pre>
+<p class="para">Die Tabelle ist 150 Punkt breit und ihre erste Spalte doppelt so
+      breit wie die zweite. Sie hat eine Linie oben, eine unten und eine
+      unter dem Kopf. Eine Textzeile ist hier 12 Punkt hoch, und mit den
+      beiden Rändern ist eine Tabellenzeile 16 Punkt hoch.</p>
+<p class="para"><span id="tables-first-indexterm-3" class="indexterm"></span><span id="tables-first-indexterm-4" class="indexterm"></span><span id="tables-first-indexterm-5" class="indexterm"></span>Eine Zelle nimmt Blöcke ebenso auf wie Text; Text braucht keinen
+      Absatz. Der Inhalt einer leeren Zelle ist
+      <code class="literal">(empty-<wbr>sosofo)</code>: Eine
+      <code class="literal">(make table<span class="nb">-c</span>ell)</code> ganz ohne Inhalt enthält wie
+      jedes Flow-Objekt die Kinder des aktuellen Elements.</p>
+</section>
+<section id="tables-widths" class="section">
+<h2 class="title"><span class="label">6.2. </span>Die Breite der Tabelle und ihrer Spalten</h2>
+<p class="para"><span id="tables-widths-indexterm-1" class="indexterm"></span><span id="tables-widths-indexterm-2" class="indexterm"></span>Eine Tabelle ist so breit, wie ihre <code class="literal">table-<wbr>width</code> es
+      angibt; der Wert ist eine Länge. Ohne diese Angabe ist sie so breit wie
+      der Platz, der ihr zur Verfügung steht, also der Satzspiegel, eine
+      Spalte oder eine Zelle, abzüglich des <code class="literal">start-<wbr>indent</code>
+      und des <code class="literal">end<span class="nb">-i</span>ndent</code>, die dort gelten. Auch
+      <code class="literal">#f</code>, das in der Norm die kleinste Breite verlangt,
+      die der Inhalt braucht, ergibt die volle Breite: Der Inhalt einer
+      Tabelle bestimmt nie ihre Breite.</p>
+<p class="para"><span id="tables-widths-indexterm-3" class="indexterm"></span><span id="tables-widths-indexterm-4" class="indexterm"></span>Die <code class="literal">width</code> einer
+      <code class="literal">table-<wbr>column</code> ist eine Länge oder eine Anzahl von
+      Tabelleneinheiten. Zuerst werden die Längen abgezogen; was von der
+      Breite der Tabelle übrig bleibt, wird auf die Einheiten verteilt. Eine
+      Spalte ohne Breite oder ohne <code class="literal">table-<wbr>column</code> zählt als
+      eine Einheit; in einer Tabelle, die nichts über ihre Spalten angibt,
+      sind also alle Spalten gleich breit.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (row <span class="n">#!rest</span> cells)
+  (<span class="k">make</span> table-row <span class="a">cell-before-column-border:</span> <span class="n">#t</span> (apply sosofo-append cells)))
+
+(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> display-group
+      <span class="c">; 1: a length, nothing, table units: 170pt are left for three units</span>
+      (<span class="k">make</span> table
+        (<span class="k">make</span> table-column <span class="a">width:</span> <span class="n">30pt</span>)
+        (<span class="k">make</span> table-column)
+        (<span class="k">make</span> table-column <span class="a">width:</span> (table-unit <span class="n">2</span>))
+        (row (cell <span class="s">"a"</span>) (cell <span class="s">"b"</span>) (cell <span class="s">"c"</span>)))
+      <span class="c">; 2: no columns</span>
+      (<span class="k">make</span> table
+        (row (cell <span class="s">"a"</span>) (cell <span class="s">"b"</span>)))
+      <span class="c">; 3: lengths alone are not stretched to the table's width</span>
+      (<span class="k">make</span> table <span class="a">table-width:</span> <span class="n">180pt</span>
+        (<span class="k">make</span> table-column <span class="a">width:</span> <span class="n">30pt</span>)
+        (<span class="k">make</span> table-column <span class="a">width:</span> <span class="n">50pt</span>)
+        (row (cell <span class="s">"a"</span>) (cell <span class="s">"b"</span>)))
+      <span class="c">; 4: more than the table's width</span>
+      (<span class="k">make</span> table <span class="a">table-width:</span> <span class="n">100pt</span>
+        (<span class="k">make</span> table-column <span class="a">width:</span> <span class="n">30pt</span>)
+        (<span class="k">make</span> table-column <span class="a">width:</span> <span class="n">90pt</span>)
+        (<span class="k">make</span> table-column)
+        (row (cell <span class="s">"a"</span>) (cell <span class="s">"b"</span>) (cell <span class="s">"c"</span>)))
+      <span class="c">; 5: a column by its number; the one after it is the next</span>
+      (<span class="k">make</span> table
+        (<span class="k">make</span> table-column <span class="a">column-number:</span> <span class="n">2</span> <span class="a">width:</span> <span class="n">40pt</span>)
+        (<span class="k">make</span> table-column <span class="a">width:</span> <span class="n">20pt</span>)
+        (row (cell <span class="s">"a"</span>) (cell <span class="s">"b"</span>) (cell <span class="s">"c"</span>)))
+      <span class="c">; 6: a width for two columns together is not taken</span>
+      (<span class="k">make</span> table
+        (<span class="k">make</span> table-column <span class="a">n-columns-spanned:</span> <span class="n">2</span> <span class="a">width:</span> <span class="n">40pt</span>)
+        (row (cell <span class="s">"a"</span>) (cell <span class="s">"b"</span>) (cell <span class="s">"c"</span>)))
+      <span class="c">; 7: table-width: #f, the least width, is the full width too</span>
+      (<span class="k">make</span> table <span class="a">table-width:</span> <span class="n">#f</span>
+        (row (cell <span class="s">"a"</span>) (cell <span class="s">"b"</span>)))
+      <span class="c">; 8: between the indents</span>
+      (<span class="k">make</span> table <span class="a">start-indent:</span> <span class="n">20pt</span> <span class="a">end-indent:</span> <span class="n">10pt</span>
+        (row (cell <span class="s">"a"</span>) (cell <span class="s">"b"</span>)))
+      <span class="c">; 9: narrower, at the end of the room</span>
+      (<span class="k">make</span> table <span class="a">display-alignment:</span> 'end <span class="a">table-width:</span> <span class="n">100pt</span>
+        (row (cell <span class="s">"a"</span>) (cell <span class="s">"b"</span>))))))</code></pre>
+<p class="para">Der Platz ist 200 Punkt breit, von 50 bis 250. Die Zellen beginnen
+      bei:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Tabelle</th>
+<th class="entry" scope="col">Zellen beginnen bei</th>
+<th class="entry" scope="col">Grund</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">1</td>
+<td class="entry">50; 80; 136,7</td>
+<td class="entry">30 pt, dann 170 pt in drei Einheiten: 56,7 pt und 113,3 pt</td>
+</tr>
+<tr class="row"><td class="entry">2</td>
+<td class="entry">50; 150</td>
+<td class="entry">zwei Einheiten von je 100 pt</td>
+</tr>
+<tr class="row"><td class="entry">3</td>
+<td class="entry">50; 80</td>
+<td class="entry">keine Einheit nimmt den Rest auf: Die Tabelle ist 80 pt breit, nicht 180 pt</td>
+</tr>
+<tr class="row"><td class="entry">4</td>
+<td class="entry">50; 80; 170</td>
+<td class="entry">für die Einheit bleibt nichts übrig: Die dritte Spalte hat keine Breite, und die Tabelle ist breiter, als sie sein soll</td>
+</tr>
+<tr class="row"><td class="entry">5</td>
+<td class="entry">50; 190; 230</td>
+<td class="entry">40 pt für die zweite, 20 pt für die dritte, der Rest für die erste</td>
+</tr>
+<tr class="row"><td class="entry">6</td>
+<td class="entry">50; 116,7; 183,3</td>
+<td class="entry">eine Breite zusammen mit <code class="literal">n<span class="nb">-c</span>olumns-<wbr>spanned</code> wird übergangen</td>
+</tr>
+<tr class="row"><td class="entry">7</td>
+<td class="entry">50; 150</td>
+<td class="entry">die volle Breite</td>
+</tr>
+<tr class="row"><td class="entry">8</td>
+<td class="entry">70; 155</td>
+<td class="entry">170 pt zwischen den Einzügen</td>
+</tr>
+<tr class="row"><td class="entry">9</td>
+<td class="entry">150; 200</td>
+<td class="entry">100 pt am Ende des Platzes</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">(In Tabelle 8 steht der Text noch einmal 20 Punkt weiter innen, bei
+      90 und 175: Der Inhalt einer Zelle erbt den Einzug der Tabelle. Siehe <a class="xref" href="tables.html#tables-margins">Abschnitt 6.4.1</a>.)</p>
+<p class="para"><span id="tables-widths-indexterm-5" class="indexterm"></span>Wo eine Tabelle steht, die schmaler ist als ihr Platz, bestimmt
+      <code class="literal">display-<wbr>alignment</code>: am Anfang
+      (<code class="literal">'start</code>), in der Mitte
+      (<code class="literal">'center</code>) oder am Ende
+      (<code class="literal">'end</code>).</p>
+<p class="para"><span id="tables-widths-indexterm-6" class="indexterm"></span>Eine <code class="literal">table-<wbr>column</code> gilt für die Spalte nach der
+      zuletzt genannten oder für diejenige, die ihre
+      <code class="literal">column-<wbr>number</code> angibt, von 1 an gezählt. Die Breiten
+      gelten für die ganze Tabelle, auch wenn sie in einem
+      <code class="literal">table<span class="nb">-p</span>art</code> stehen; von zwei Breiten für dieselbe
+      Spalte zählt die letzte.</p>
+<section id="tables-widths-computed" class="section">
+<h3 class="title"><span class="label">6.2.1. </span>Berechnete Breiten</h3>
+<p class="para"><span id="tables-widths-computed-indexterm-1" class="indexterm"></span><span id="tables-widths-computed-indexterm-2" class="indexterm"></span><code class="literal">(table<span class="nb">-u</span>nit 2)</code> nimmt eine ganze Zahl, und das
+        Ergebnis lässt sich nur unverändert angeben. Weder damit noch mit
+        <code class="literal">(display<span class="nb">-s</span>ize)</code> lässt sich rechnen: Hat eines der
+        nicht geerbten Merkmale dieses Kapitels
+        (<code class="literal">width</code>, <code class="literal">table-<wbr>width</code>,
+        <code class="literal">length</code>, <code class="literal">max<span class="nb">-w</span>idth</code>,
+        <code class="literal">max<span class="nb">-h</span>eight</code>) einen solchen Wert, so wird das
+        Flow-Objekt ohne Meldung weggelassen. Auch
+        <code class="literal">(display<span class="nb">-s</span>ize)</code> allein ergibt nichts: Die Länge
+        gilt als nicht angegeben, bei den meisten dieser Merkmale mit der
+        Meldung <span class="quote">„Invalid value for characteristic“</span> (ungültiger
+        Wert für ein Merkmal).</p>
+<pre class="programlisting">
+<code class="language-dsssl">      (<span class="k">make</span> table
+        (<span class="k">make</span> table-column <span class="a">width:</span> (* <span class="n">2</span> (table-unit <span class="n">1</span>)))
+        (<span class="k">make</span> table-column <span class="a">width:</span> <span class="n">50pt</span>)
+        (<span class="k">make</span> table-row (cell <span class="s">"a"</span>) (cell <span class="s">"b"</span>)))
+      (<span class="k">make</span> rule <span class="a">length:</span> (* <span class="n">0.5</span> (display-size)))
+      (<span class="k">make</span> rule <span class="a">length:</span> (* <span class="n">0.5</span> <span class="n">80pt</span>)))))</code></pre>
+<pre class="screen">
+page 1: 300.0 x 400.0
+  text 50.0-55.6 y 59.9 Arial 10: "a"
+  text 100.0-105.6 y 59.9 Arial 10: "b"
+  line 50.0 62.5 - 90.0 62.5 width 1</pre>
+<p class="para">Die erste <code class="literal">table-<wbr>column</code> geht verloren; die
+        zweite wird dadurch zur ersten, und die erste Spalte ist 50 Punkt
+        breit. Die erste Linie geht ganz verloren. Die zweite, aus einer
+        Länge berechnet, ist da.</p>
+</section>
+<section id="tables-widths-style" class="section">
+<h3 class="title"><span class="label">6.2.2. </span>Merkmale an einer Spalte</h3>
+<p class="para"><span id="tables-widths-style-indexterm-1" class="indexterm"></span>Ein geerbtes Merkmal an einer <code class="literal">table-<wbr>column</code>, etwa
+        <code class="literal">quadding</code>, wirkt auf die Zellen der Spalte. Dabei
+        ist dreierlei zu beachten:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (row) (<span class="k">make</span> table-row (cell <span class="s">"a"</span>) (cell <span class="s">"b"</span>) (cell <span class="s">"c"</span>)))
+
+(<span class="k">define</span> (columns)
+  (sosofo-append
+    (<span class="k">make</span> table-column <span class="a">quadding:</span> 'start)
+    (<span class="k">make</span> table-column <span class="a">quadding:</span> 'center)
+    (<span class="k">make</span> table-column <span class="a">quadding:</span> 'end)))
+
+(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> display-group
+      <span class="c">; every column says it</span>
+      (<span class="k">make</span> table (columns) (row))
+      (<span class="k">make</span> table (<span class="k">make</span> table-part (columns) (row)))
+      <span class="c">; one column says it: it holds for those that say nothing</span>
+      (<span class="k">make</span> table
+        (<span class="k">make</span> table-column)
+        (<span class="k">make</span> table-column <span class="a">quadding:</span> 'end)
+        (<span class="k">make</span> table-column)
+        (row))
+      <span class="c">; columns before a part</span>
+      (<span class="k">make</span> table (columns) (<span class="k">make</span> table-part (row))))))</code></pre>
+<pre class="screen">
+  text 50.0-55.6 y 59.9 Arial 10: "a"
+  text 147.2-152.8 y 59.9 Arial 10: "b"
+  text 245.0-250.0 y 59.9 Arial 10: "c"
+  text 50.0-55.6 y 71.9 Arial 10: "a"
+  text 147.2-152.8 y 71.9 Arial 10: "b"
+  text 245.0-250.0 y 71.9 Arial 10: "c"
+  text 111.1-116.7 y 83.9 Arial 10: "a"
+  text 177.8-183.3 y 83.9 Arial 10: "b"
+  text 245.0-250.0 y 83.9 Arial 10: "c"
+  text 111.1-116.7 y 95.9 Arial 10: "a"
+  text 177.8-183.3 y 95.9 Arial 10: "b"
+  text 245.0-250.0 y 95.9 Arial 10: "c"</pre>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Was die letzte <code class="literal">table-<wbr>column</code> angibt, die
+            das Merkmal hat, gilt in der ersten Zeile hinter den Spalten auch
+            für jede Spalte, die es nicht angibt. In der dritten Tabelle, die
+            eine einzige Zeile hat, werden alle drei Spalten mit
+            <code class="literal">'end</code> gesetzt; in einer zweiten Zeile wäre es
+            nur die Spalte, die es angibt. Ein Merkmal wird deshalb an jeder
+            Spalte angegeben oder an keiner.</p>
+</li>
+<li class="listitem"><p class="para">Die Spalten gehören zu dem Tabellenteil, in dem sie stehen. In
+            einer Tabelle mit einem <code class="literal">table<span class="nb">-p</span>art</code> stehen sie
+            in diesem, wie in der zweiten Tabelle. Von Spalten vor dem
+            Tabellenteil, wie in der vierten, bleiben nur die Breiten
+            erhalten, und was die letzte angibt, gilt für alle.</p>
+</li>
+<li class="listitem"><p class="para">Eine Zelle, die sich über zwei Spalten erstreckt, übernimmt
+            von keiner der beiden <code class="literal">table-<wbr>column</code> etwas. Für
+            sie gilt, was an einer mit
+            <code class="literal">n<span class="nb">-c</span>olumns-<wbr>spanned: 2</code> angegeben ist, die dort
+            beginnt, wo die Zelle beginnt, und sonst, in der ersten Zeile,
+            was die letzte Spalte angibt.</p>
+</li>
+</ul>
+</div>
+<p class="para">Die Angabe an der Zeile geht der an der Spalte vor, und die an
+        der Zelle geht beiden vor.</p>
+</section>
+</section>
+<section id="tables-parts" class="section">
+<h2 class="title"><span class="label">6.3. </span>Kopf, Fuß und Seiten</h2>
+<p class="para"><span id="tables-parts-indexterm-1" class="indexterm"></span><span id="tables-parts-indexterm-2" class="indexterm"></span>Die Zeilen des Kopfs kommen in eine
+      <code class="literal">sequence</code> mit <code class="literal">label: 'header</code>
+      innerhalb eines <code class="literal">table<span class="nb">-p</span>art</code>, die des Fußes in eine
+      mit <code class="literal">label: 'footer</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (row text) (<span class="k">make</span> table-row (cell text)))
+
+(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> table <span class="a">table-border:</span> <span class="n">#t</span>
+      (<span class="k">make</span> table-part
+        (<span class="k">make</span> sequence <span class="a">label:</span> 'header (row <span class="s">"header"</span>))
+        (<span class="k">make</span> sequence <span class="a">label:</span> 'footer (row <span class="s">"footer"</span>))
+        (row <span class="s">"1"</span>) (row <span class="s">"2"</span>) (row <span class="s">"3"</span>) (row <span class="s">"4"</span>) (row <span class="s">"5"</span>)
+        (row <span class="s">"6"</span>)))))</code></pre>
+<p class="para">Auf Seiten, die Platz für fünf Zeilen haben, ergibt das
+      zwei Seiten:</p>
+<pre class="screen">
+pages 2
+font Arial
+page 1: 200.0 x 100.0
+  text 20.0-51.1 y 29.9 Arial 10: "header"
+  line 20.0 20.0 - 180.0 20.0 width 1
+  line 20.0 20.0 - 20.0 32.0 width 1
+  line 180.0 20.0 - 180.0 32.0 width 1
+  text 20.0-25.6 y 41.9 Arial 10: "1"
+  line 20.0 32.0 - 20.0 44.0 width 1
+  line 180.0 32.0 - 180.0 44.0 width 1
+  text 20.0-25.6 y 53.9 Arial 10: "2"
+  line 20.0 44.0 - 20.0 56.0 width 1
+  line 180.0 44.0 - 180.0 56.0 width 1
+  text 20.0-25.6 y 65.9 Arial 10: "3"
+  line 20.0 56.0 - 20.0 68.0 width 1
+  line 180.0 56.0 - 180.0 68.0 width 1
+  text 20.0-25.6 y 77.9 Arial 10: "4"
+  line 20.0 68.0 - 20.0 80.0 width 1
+  line 180.0 68.0 - 180.0 80.0 width 1
+page 2: 200.0 x 100.0
+  text 20.0-51.1 y 29.9 Arial 10: "header"
+  line 20.0 20.0 - 20.0 32.0 width 1
+  line 180.0 20.0 - 180.0 32.0 width 1
+  text 20.0-25.6 y 41.9 Arial 10: "5"
+  line 20.0 32.0 - 20.0 44.0 width 1
+  line 180.0 32.0 - 180.0 44.0 width 1
+  text 20.0-25.6 y 53.9 Arial 10: "6"
+  line 20.0 44.0 - 20.0 56.0 width 1
+  line 180.0 44.0 - 180.0 56.0 width 1
+  text 20.0-45.5 y 65.9 Arial 10: "footer"
+  line 20.0 56.0 - 20.0 68.0 width 1
+  line 180.0 56.0 - 180.0 68.0 width 1
+  line 20.0 68.0 - 180.0 68.0 width 1</pre>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="tables-parts-indexterm-3" class="indexterm"></span>Die Zeilen des Kopfs stehen am Anfang und noch einmal auf jeder
+          weiteren Seite, auf der Zeilen des Tabellenkörpers gesetzt werden.
+          In einem Spaltensatz stehen sie in jeder Spalte wieder.</p>
+</li>
+<li class="listitem"><p class="para"><span id="tables-parts-indexterm-4" class="indexterm"></span>Die Zeilen des Fußes stehen nur einmal da, nach der letzten Zeile
+          des Tabellenkörpers, nicht am Ende der Seiten davor. Ist hinter der
+          letzten Zeile kein Platz für sie, stehen sie allein auf einer neuen
+          Seite, ohne den Kopf.</p>
+</li>
+<li class="listitem"><p class="para">Die Rahmenlinie über der Tabelle wird nur auf ihrer ersten
+          Seite gezeichnet, die unter ihr nur auf ihrer letzten. Am
+          Seitenumbruch steht keine.</p>
+</li>
+<li class="listitem"><p class="para"><span id="tables-parts-indexterm-5" class="indexterm"></span>Eine Tabelle darf mehrere Teile haben, sie hat aber nur einen Kopf
+          und einen Fuß: Zuerst kommen die Zeilen der Köpfe aller Teile, dann
+          die Körper, dann die Zeilen aller Füße. Für zwei Tabellen, die
+          aufeinander folgen, erzeugt man zwei Flow-Objekte
+          <code class="literal">table</code>.</p>
+</li>
+<li class="listitem"><p class="para">An einem <code class="literal">table<span class="nb">-p</span>art</code> selbst wird nichts
+          gelesen: kein Abstand, kein Umbruch, kein Zusammenhalt.</p>
+</li>
+<li class="listitem"><p class="para">Auch <code class="literal">table-<wbr>part-<wbr>omit-<wbr>middle-<wbr>header?</code>,
+          <code class="literal">table-<wbr>part-<wbr>omit-<wbr>middle-<wbr>footer?</code> und
+          <code class="literal">border-<wbr>omit-<wbr>at-<wbr>break?</code> werden nicht
+          gelesen.</p>
+</li>
+</ul>
+</div>
+<section id="tables-breaks" class="section">
+<h3 class="title"><span class="label">6.3.1. </span>Wo eine Tabelle geteilt wird</h3>
+<p class="para"><span id="tables-breaks-indexterm-1" class="indexterm"></span><span id="tables-breaks-indexterm-2" class="indexterm"></span>Ein Seitenumbruch liegt zwischen zwei Tabellenzeilen, nie innerhalb
+        einer Zeile. Zeilen, über die sich eine gemeinsame Zelle erstreckt,
+        bleiben beisammen. Sonst hält nichts die Zeilen zusammen:
+        <code class="literal">keep</code> an der Tabelle wird nicht gelesen, und es
+        kann vorkommen, dass am Ende einer Seite nur der Kopf steht, der auf
+        der nächsten dann wiederkehrt.</p>
+<p class="para">Eine Zeile, die höher ist als der Satzspiegel, wird nicht geteilt.
+        Sie beginnt auf einer eigenen Seite und ragt über die Unterkante des
+        Satzspiegels hinaus; was nicht mehr auf das Papier passt, ist nicht
+        zu sehen. Hat die Tabelle einen Kopf, so steht davor sogar eine
+        Seite, die nur den Kopf enthält:</p>
+<pre class="programlisting">
+<code class="language-dsssl">    (<span class="k">make</span> table
+      (<span class="k">make</span> table-part
+        (<span class="k">make</span> sequence <span class="a">label:</span> 'header (row <span class="s">"header"</span>))
+        (row <span class="s">"1"</span>) (row <span class="s">"2"</span>)
+        <span class="c">; two rows held together by a cell</span>
+        (<span class="k">make</span> table-row
+          (<span class="k">make</span> table-cell <span class="a">n-rows-spanned:</span> <span class="n">2</span> (literal <span class="s">"3 and 4"</span>))
+          (cell <span class="s">"3"</span>))
+        (row <span class="s">"4"</span>)
+        (row <span class="s">"5"</span>)
+        <span class="c">; higher than a page</span>
+        (<span class="k">make</span> table-row
+          (<span class="k">make</span> table-cell
+            (<span class="k">make</span> paragraph (literal <span class="s">"6"</span>))
+            (<span class="k">make</span> paragraph (literal <span class="s">"6, second line"</span>))
+            (<span class="k">make</span> paragraph (literal <span class="s">"6, third line"</span>))
+            (<span class="k">make</span> paragraph (literal <span class="s">"6, fourth line"</span>))
+            (<span class="k">make</span> paragraph (literal <span class="s">"6, fifth line"</span>))
+            (<span class="k">make</span> paragraph (literal <span class="s">"6, sixth line"</span>))
+            (<span class="k">make</span> paragraph (literal <span class="s">"6, seventh line"</span>))))
+        (row <span class="s">"7"</span>)))))</code></pre>
+<pre class="screen">
+page 1: 200.0 x 100.0
+  text 20.0-51.1 y 29.9 Arial 10: "header"
+  text 20.0-25.6 y 41.9 Arial 10: "1"
+  text 20.0-25.6 y 53.9 Arial 10: "2"
+  text 20.0-53.4 y 65.9 Arial 10: "3 and 4"
+  text 100.0-105.6 y 65.9 Arial 10: "3"
+  text 20.0-25.6 y 77.9 Arial 10: "4"
+page 2: 200.0 x 100.0
+  text 20.0-51.1 y 29.9 Arial 10: "header"
+  text 20.0-25.6 y 41.9 Arial 10: "5"
+page 3: 200.0 x 100.0
+  text 20.0-51.1 y 29.9 Arial 10: "header"
+page 4: 200.0 x 100.0
+  text 20.0-25.6 y 29.9 Arial 10: "6"
+  text 20.0-81.7 y 41.9 Arial 10: "6, second line"
+  text 20.0-68.9 y 53.9 Arial 10: "6, third line"
+  text 20.0-75.0 y 65.9 Arial 10: "6, fourth line"
+  text 20.0-65.6 y 77.9 Arial 10: "6, fifth line"
+  text 20.0-70.0 y 89.9 Arial 10: "6, sixth line"
+  text 20.0-84.5 y 101.9 Arial 10: "6, seventh line"
+page 5: 200.0 x 100.0
+  text 20.0-51.1 y 29.9 Arial 10: "header"
+  text 20.0-25.6 y 41.9 Arial 10: "7"</pre>
+<p class="para">Seite 4 ist 100 Punkt hoch, und ihre letzte Zeile stünde bei
+        101,9. Langer Text gehört deshalb in mehrere Tabellenzeilen oder in
+        gar keine Tabelle. Eine Tabelle in einer Zelle hilft nicht: Sie ist
+        ein Teil ihrer Zeile.</p>
+<p class="para"><span id="tables-breaks-indexterm-3" class="indexterm"></span>Für die Tabelle als Ganzes gelten <code class="literal">space-<wbr>before</code>,
+        <code class="literal">space-<wbr>after</code>, <code class="literal">break-<wbr>before</code> und
+        <code class="literal">break-<wbr>after</code> wie für jeden Block
+        (<a class="xref" href="pages.html#pages-breaks">Abschnitt 4.4</a>). Ein Absatz vor ihr mit
+        <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?: #t</code> bleibt bei ihrer ersten Zeile,
+        also bei der des Kopfs, wenn sie einen hat;
+        <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?</code> an der Tabelle bewirkt
+        nichts.</p>
+</section>
+</section>
+<section id="tables-cells" class="section">
+<h2 class="title"><span class="label">6.4. </span>Zellen</h2>
+<p class="para"><span id="tables-cells-indexterm-1" class="indexterm"></span><span id="tables-cells-indexterm-2" class="indexterm"></span>Eine Zelle steht in der Spalte nach der vorigen Zelle, die erste einer
+      Zeile in der ersten Spalte. <code class="literal">column-<wbr>number</code> stellt sie
+      in eine andere, und die Zellen danach schließen sich dort an.</p>
+<p class="para"><span id="tables-cells-indexterm-3" class="indexterm"></span><span id="tables-cells-indexterm-4" class="indexterm"></span><span id="tables-cells-indexterm-5" class="indexterm"></span>Mit <code class="literal">n<span class="nb">-c</span>olumns-<wbr>spanned</code> und
+      <code class="literal">n<span class="nb">-r</span>ows-<wbr>spanned</code> erstreckt sie sich über mehrere
+      Spalten und Zeilen. In den Zeilen darunter wird eine Zelle, die sich
+      über mehrere Zeilen erstreckt, nicht mitgezählt: Die nächste Zelle muss
+      ihre <code class="literal">column-<wbr>number</code> angeben, sonst wird sie auf jene
+      andere Zelle gesetzt.</p>
+<pre class="programlisting">
+<code class="language-dsssl">      (<span class="k">make</span> table <span class="a">table-border:</span> <span class="n">#t</span>
+            <span class="a">cell-after-column-border:</span> <span class="n">#t</span> <span class="a">cell-after-row-border:</span> <span class="n">#t</span>
+        (<span class="k">make</span> table-row
+          (<span class="k">make</span> table-cell <span class="a">n-rows-spanned:</span> <span class="n">2</span> (literal <span class="s">"a"</span>))
+          (<span class="k">make</span> table-cell <span class="a">n-columns-spanned:</span> <span class="n">2</span> (literal <span class="s">"b"</span>)))
+        (<span class="k">make</span> table-row
+          (<span class="k">make</span> table-cell <span class="a">column-number:</span> <span class="n">2</span> (literal <span class="s">"c"</span>))
+          (cell <span class="s">"d"</span>)))
+      <span class="c">; without a column number the cell lies on the one that spans</span>
+      (<span class="k">make</span> table <span class="a">space-before:</span> <span class="n">12pt</span>
+        (<span class="k">make</span> table-row
+          (<span class="k">make</span> table-cell <span class="a">n-rows-spanned:</span> <span class="n">2</span> (literal <span class="s">"e"</span>))
+          (cell <span class="s">"f"</span>))
+        (<span class="k">make</span> table-row
+          (cell <span class="s">"g"</span>))))))</code></pre>
+<pre class="screen">
+  text 50.0-55.6 y 59.9 Arial 10: "a"
+  text 116.7-122.2 y 59.9 Arial 10: "b"
+  text 116.7-121.7 y 71.9 Arial 10: "c"
+  text 183.3-188.9 y 71.9 Arial 10: "d"</pre>
+<pre class="screen">
+  text 50.0-55.6 y 95.9 Arial 10: "e"
+  text 150.0-152.8 y 95.9 Arial 10: "f"
+  text 50.0-55.6 y 107.9 Arial 10: "g"</pre>
+<p class="para">In der ersten Tabelle steht <code class="literal">c</code> neben
+      <code class="literal">a</code>. In der zweiten steht <code class="literal">g</code> in der
+      Spalte von <code class="literal">e</code>, in der unteren Hälfte der Zelle von
+      <code class="literal">e</code>.</p>
+<p class="para"><span id="tables-cells-indexterm-6" class="indexterm"></span>Eine Zeile muss nicht alle Spalten füllen. Eine Spalte, die sie
+      auslässt, erhält eine leere Zelle mit den Rahmenlinien und dem
+      Hintergrund, die die Zeile verlangt, allerdings nur so weit, wie eine
+      frühere Zeile desselben Tabellenteils oder die Zeile selbst reicht.
+      In</p>
+<pre class="programlisting">
+<code class="language-dsssl">      (<span class="k">make</span> table
+        (<span class="k">make</span> table-row <span class="a">cell-before-row-border:</span> <span class="n">#t</span> (cell <span class="s">"a"</span>))
+        (<span class="k">make</span> table-row <span class="a">cell-before-row-border:</span> <span class="n">#t</span>
+          (cell <span class="s">"b"</span>) (cell <span class="s">"c"</span>) (cell <span class="s">"d"</span>))
+        (<span class="k">make</span> table-row <span class="a">cell-before-row-border:</span> <span class="n">#t</span>
+          (cell-in <span class="n">2</span> <span class="s">"e"</span>))
+        (<span class="k">make</span> table-row
+          (cell-in <span class="n">3</span> <span class="s">"f"</span>) (cell-in <span class="n">1</span> <span class="s">"g"</span>)))</code></pre>
+<p class="para">ist die Linie über der ersten Zeile so lang wie deren einzige
+      Zelle, und die Linie über der dritten geht über alle drei Spalten. Die
+      Spalten lassen sich in beliebiger Reihenfolge füllen, wie es die letzte
+      Zeile tut.</p>
+<p class="para"><span id="tables-cells-indexterm-7" class="indexterm"></span><span id="tables-cells-indexterm-8" class="indexterm"></span>Zellen dürfen auch unmittelbar in einer Tabelle stehen. Sie füllen eine
+      Zeile, bis eine Zelle <code class="literal">ends<span class="nb">-r</span>ow?: #t</code> oder
+      <code class="literal">starts<span class="nb">-r</span>ow?: #t</code> hat. Bei einer Zelle oder einer
+      Spalte außerhalb jeder Tabelle bricht das Programm ab
+      (<a class="xref" href="ref-classes.html#ref-classes-stops">Abschnitt A.4</a>).</p>
+<section id="tables-margins" class="section">
+<h3 class="title"><span class="label">6.4.1. </span>Ränder und Ausrichtung</h3>
+<p class="para"><span id="tables-margins-indexterm-1" class="indexterm"></span><span id="tables-margins-indexterm-2" class="indexterm"></span><span id="tables-margins-indexterm-3" class="indexterm"></span><span id="tables-margins-indexterm-4" class="indexterm"></span><span id="tables-margins-indexterm-5" class="indexterm"></span>Die vier Zellenränder sind die Abstände zwischen den Kanten der Zelle
+        und ihrem Inhalt: <code class="literal">cell<span class="nb">-b</span>efore-<wbr>row-<wbr>margin</code> oben,
+        <code class="literal">cell<span class="nb">-a</span>fter-<wbr>row-<wbr>margin</code> unten,
+        <code class="literal">cell<span class="nb">-b</span>efore-<wbr>column-<wbr>margin</code> links und
+        <code class="literal">cell<span class="nb">-a</span>fter-<wbr>column-<wbr>margin</code> rechts. Ohne Angabe hat
+        jeder den Wert 0pt. Sie werden vererbt und lassen sich deshalb
+        einmal für alle Zellen an der Tabelle angeben.</p>
+<p class="para"><span id="tables-margins-indexterm-6" class="indexterm"></span>Auch die Einzüge werden vererbt. Eine Tabelle mit einem
+        <code class="literal">start-<wbr>indent</code> beginnt weiter innen, und was in
+        ihren Zellen steht, ist in jeder Zelle noch einmal eingezogen. Ein
+        <code class="literal">start-<wbr>indent: 0pt</code> an den Zeilen oder den Zellen
+        hebt das auf.</p>
+<p class="para"><span id="tables-margins-indexterm-7" class="indexterm"></span>Waagerecht richtet sich der Inhalt der Zelle nach dem
+        <code class="literal">quadding</code> seiner Absätze. Ist die Zelle höher als
+        ihr Inhalt, bestimmt <code class="literal">cell<span class="nb">-r</span>ow-<wbr>alignment</code>, wo der
+        Inhalt steht: <code class="literal">'start</code>, der Anfangswert, stellt ihn
+        nach oben, <code class="literal">'center</code> in die Mitte und
+        <code class="literal">'end</code> nach unten.</p>
+<pre class="programlisting">
+<code class="language-dsssl">      (<span class="k">make</span> table
+            <span class="a">cell-before-row-margin:</span> <span class="n">3pt</span> <span class="a">cell-after-row-margin:</span> <span class="n">4pt</span>
+            <span class="a">cell-before-column-margin:</span> <span class="n">5pt</span> <span class="a">cell-after-column-margin:</span> <span class="n">6pt</span>
+            <span class="a">cell-before-column-border:</span> <span class="n">#t</span>
+        (<span class="k">make</span> table-row
+          (<span class="k">make</span> table-cell (literal <span class="s">"a"</span>))
+          (<span class="k">make</span> table-cell <span class="a">quadding:</span> 'end (literal <span class="s">"b"</span>))))
+      <span class="c">; the indent of the table is inherited by what is in its cells</span>
+      (<span class="k">make</span> table <span class="a">space-before:</span> <span class="n">12pt</span> <span class="a">start-indent:</span> <span class="n">20pt</span>
+        (<span class="k">make</span> table-row
+          (<span class="k">make</span> table-cell (literal <span class="s">"c"</span>))
+          (<span class="k">make</span> table-cell <span class="a">start-indent:</span> <span class="n">0pt</span> (literal <span class="s">"d"</span>))))
+      <span class="c">; where a cell lower than its row stands</span>
+      (<span class="k">make</span> table <span class="a">space-before:</span> <span class="n">12pt</span>
+        (<span class="k">make</span> table-row
+          (<span class="k">make</span> table-cell (paragraph <span class="s">"1"</span>) (paragraph <span class="s">"2"</span>) (paragraph <span class="s">"3"</span>))
+          (<span class="k">make</span> table-cell (literal <span class="s">"e"</span>))
+          (<span class="k">make</span> table-cell <span class="a">cell-row-alignment:</span> 'center (literal <span class="s">"f"</span>))
+          (<span class="k">make</span> table-cell <span class="a">cell-row-alignment:</span> 'end (literal <span class="s">"g"</span>))))
+      <span class="c">; space at the ends of a cell</span>
+      (<span class="k">make</span> table <span class="a">space-before:</span> <span class="n">12pt</span> <span class="a">cell-before-row-border:</span> <span class="n">#t</span>
+        (<span class="k">make</span> table-row
+          (<span class="k">make</span> table-cell
+            (<span class="k">make</span> paragraph <span class="a">space-before:</span> <span class="n">5pt</span> <span class="a">space-after:</span> <span class="n">7pt</span>
+              (literal <span class="s">"h"</span>))))
+        (<span class="k">make</span> table-row
+          (<span class="k">make</span> table-cell
+            (<span class="k">make</span> paragraph
+              <span class="a">space-before:</span> (display-space <span class="n">5pt</span> <span class="a">conditional?:</span> <span class="n">#f</span>)
+              <span class="a">space-after:</span> (display-space <span class="n">7pt</span> <span class="a">conditional?:</span> <span class="n">#f</span>)
+              (literal <span class="s">"i"</span>))))
+        (<span class="k">make</span> table-row (<span class="k">make</span> table-cell (literal <span class="s">"j"</span>)))))))</code></pre>
+<pre class="screen">
+  text 55.0-60.6 y 62.9 Arial 10: "a"
+  text 238.4-244.0 y 62.9 Arial 10: "b"
+  line 50.0 50.0 - 50.0 69.0 width 1
+  line 150.0 50.0 - 150.0 69.0 width 1
+  text 90.0-95.0 y 90.9 Arial 10: "c"
+  text 160.0-165.6 y 90.9 Arial 10: "d"
+  text 50.0-55.6 y 114.9 Arial 10: "1"
+  text 50.0-55.6 y 126.9 Arial 10: "2"
+  text 50.0-55.6 y 138.9 Arial 10: "3"
+  text 100.0-105.6 y 114.9 Arial 10: "e"
+  text 150.0-152.8 y 126.9 Arial 10: "f"
+  text 200.0-205.6 y 138.9 Arial 10: "g"
+  text 50.0-55.6 y 162.9 Arial 10: "h"
+  line 50.0 153.0 - 250.0 153.0 width 1
+  text 50.0-52.2 y 179.9 Arial 10: "i"
+  line 50.0 165.0 - 250.0 165.0 width 1
+  text 50.0-52.2 y 198.9 Arial 10: "j"
+  line 50.0 189.0 - 250.0 189.0 width 1</pre>
+<p class="para"><span id="tables-margins-indexterm-8" class="indexterm"></span><span id="tables-margins-indexterm-9" class="indexterm"></span>Der Abstand vor dem ersten Block einer Zelle und der nach ihrem
+        letzten entfallen wie am Anfang einer Seite, wenn sie nicht mit
+        <code class="literal">conditional?: #f</code> erzeugt sind. Die Zeile mit
+        <code class="literal">h</code> ist 12 Punkt hoch, die mit <code class="literal">i</code>
+        24 Punkt.</p>
+</section>
+<section id="tables-backgrounds" class="section">
+<h3 class="title"><span class="label">6.4.2. </span>Hintergründe</h3>
+<p class="para"><span id="tables-backgrounds-indexterm-1" class="indexterm"></span><span id="tables-backgrounds-indexterm-2" class="indexterm"></span>Eine Zelle wird mit ihrer <code class="literal">background-<wbr>color</code>
+        gefüllt, wenn <code class="literal">cell<span class="nb">-b</span>ackground?</code> den Wert
+        <code class="literal">#t</code> hat. Beide Merkmale werden vererbt: An einer
+        Zeile angegeben, füllen sie die Zeile, an der Tabelle jede Zelle.
+        Ohne <code class="literal">cell<span class="nb">-b</span>ackground?</code> steht die Farbe wie bei
+        einem Absatz nur hinter den Textzeilen.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> yellow (rgb <span class="n">1</span> <span class="n">1</span> <span class="n">0</span>))
+
+(<span class="k">define</span> (row <span class="n">#!rest</span> cells)
+  (<span class="k">make</span> table-row <span class="a">min-row-height:</span> <span class="n">20pt</span> (apply sosofo-append cells)))
+
+(<span class="k">declare-characteristic</span> min-row-height
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::min-row-height"</span> <span class="n">0pt</span>)
+
+(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> table
+      (row (<span class="k">make</span> table-cell <span class="a">background-color:</span> yellow <span class="a">cell-background?:</span> <span class="n">#t</span>
+             (literal <span class="s">"a"</span>))
+           (<span class="k">make</span> table-cell <span class="a">background-color:</span> yellow
+             (literal <span class="s">"b"</span>))
+           (<span class="k">make</span> table-cell <span class="a">background-color:</span> yellow <span class="a">cell-background?:</span> <span class="n">#t</span>
+             (empty-sosofo))
+           (<span class="k">make</span> table-cell <span class="a">background-color:</span> yellow (empty-sosofo)))
+      (row (<span class="k">make</span> table-cell <span class="a">background-color:</span> yellow <span class="a">cell-background?:</span> <span class="n">#t</span>
+                            <span class="a">cell-before-row-border:</span> <span class="n">#t</span>
+             (literal <span class="s">"c"</span>))))))</code></pre>
+<pre class="screen">
+  rect 50.0 50.0 50.0 x 20.0 #ffff00
+  rect 150.0 50.0 50.0 x 20.0 #ffff00
+  rect 50.0 70.0 50.0 x 20.0 #ffff00
+  rect 50.0 50.0 50.0 x 12.0 #ffff00
+  text 50.0-55.6 y 59.9 Arial 10: "a"
+  rect 100.0 50.0 50.0 x 12.0 #ffff00
+  text 100.0-105.6 y 59.9 Arial 10: "b"
+  rect 50.0 70.0 50.0 x 12.0 #ffff00
+  text 50.0-55.0 y 79.9 Arial 10: "c"
+  line 50.0 70.0 - 100.0 70.0 width 1</pre>
+<p class="para">Die Tabellenzeilen sind 20 Punkt hoch. Die ersten drei Flächen
+        sind die Zellen, die 12 Punkt hohen Flächen die Textzeilen. Die
+        vierte Zelle der ersten Zeile, leer und ohne
+        <code class="literal">cell<span class="nb">-b</span>ackground?</code>, hat weder das eine noch das
+        andere. Die Zellen aller Zeilen einer Seite werden gefüllt, bevor
+        irgendetwas von einer Tabelle geschrieben wird; der Hintergrund einer
+        Zeile verdeckt deshalb nicht die Rahmenlinie der Zeile
+        darüber.</p>
+</section>
+<section id="tables-heights" class="section">
+<h3 class="title"><span class="label">6.4.3. </span>Die Höhe einer Tabellenzeile</h3>
+<p class="para"><span id="tables-heights-indexterm-1" class="indexterm"></span><span id="tables-heights-indexterm-2" class="indexterm"></span><span id="tables-heights-indexterm-3" class="indexterm"></span>Eine Tabellenzeile ist so hoch wie ihre höchste Zelle: der Inhalt
+        mit den Rändern darüber und darunter. Eine andere Höhe kennt die Norm
+        nicht. dazzle-net hat dafür zwei Erweiterungsmerkmale, die ein
+        Stylesheet deklariert (<a class="xref" href="ref-extensions.html#ref-extensions-rows">Abschnitt C.3.5</a>):
+        <code class="literal">min<span class="nb">-r</span>ow-<wbr>height</code> ist die Mindesthöhe,
+        <code class="literal">row<span class="nb">-h</span>eight</code> die genaue Höhe, gleichgültig, was die
+        Zellen brauchen.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> min-row-height
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::min-row-height"</span> <span class="n">0pt</span>)
+(<span class="k">declare-characteristic</span> row-height
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::row-height"</span> <span class="n">0pt</span>)
+
+(<span class="k">define</span> (lines <span class="n">#!rest</span> texts)
+  (apply sosofo-append
+    (map (<span class="k">lambda</span> (text) (<span class="k">make</span> paragraph (literal text))) texts)))
+
+(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> table <span class="a">cell-before-row-border:</span> <span class="n">#t</span>
+      (<span class="k">make</span> table-row <span class="a">min-row-height:</span> <span class="n">20pt</span> (cell <span class="s">"at least 20pt"</span>))
+      (<span class="k">make</span> table-row <span class="a">min-row-height:</span> <span class="n">20pt</span>
+        (<span class="k">make</span> table-cell (lines <span class="s">"1"</span> <span class="s">"2"</span> <span class="s">"3"</span>)))
+      (<span class="k">make</span> table-row <span class="a">row-height:</span> <span class="n">20pt</span>
+        (<span class="k">make</span> table-cell (lines <span class="s">"4"</span> <span class="s">"5"</span> <span class="s">"6"</span>)))
+      (<span class="k">make</span> table-row
+        (<span class="k">make</span> table-cell <span class="a">row-height:</span> <span class="n">40pt</span> (literal <span class="s">"a cell asks"</span>)))
+      (<span class="k">make</span> table-row (cell <span class="s">"last"</span>)))))</code></pre>
+<pre class="screen">
+  text 50.0-104.5 y 59.9 Arial 10: "at least 20pt"
+  line 50.0 50.0 - 250.0 50.0 width 1
+  text 50.0-55.6 y 79.9 Arial 10: "1"
+  text 50.0-55.6 y 91.9 Arial 10: "2"
+  text 50.0-55.6 y 103.9 Arial 10: "3"
+  line 50.0 70.0 - 250.0 70.0 width 1
+  text 50.0-55.6 y 115.9 Arial 10: "4"
+  text 50.0-55.6 y 127.9 Arial 10: "5"
+  text 50.0-55.6 y 139.9 Arial 10: "6"
+  line 50.0 106.0 - 250.0 106.0 width 1
+  text 50.0-96.7 y 135.9 Arial 10: "a cell asks"
+  line 50.0 126.0 - 250.0 126.0 width 1
+  text 50.0-65.5 y 175.9 Arial 10: "last"
+  line 50.0 166.0 - 250.0 166.0 width 1</pre>
+<p class="para">Die erste Tabellenzeile ist 20 Punkt hoch, die zweite so hoch wie
+        ihre drei Textzeilen. In der dritten, die 20 Punkt hoch ist, ragen
+        die Textzeilen in die nächste Tabellenzeile hinein: Abgeschnitten
+        wird nichts. Auch eine Zelle kann eine Höhe verlangen; es zählt der
+        größte Wert einer Tabellenzeile.</p>
+<p class="para">Erstreckt sich eine Zelle über mehrere Zeilen und ist sie höher
+        als alle zusammen, so wird die letzte davon höher, es sei denn,
+        diese hat eine <code class="literal">row<span class="nb">-h</span>eight</code>.</p>
+</section>
+<section id="tables-nested" class="section">
+<h3 class="title"><span class="label">6.4.4. </span>Eine Tabelle in einer Zelle</h3>
+<p class="para"><span id="tables-nested-indexterm-1" class="indexterm"></span>Eine Zelle darf eine Tabelle enthalten, mit eigenem Kopf, eigenen
+        Rahmenlinien und eigenen Spalten. Die Tabelle ist so breit wie die
+        Zelle, abzüglich deren Ränder und der Einzüge. Was vererbt wird,
+        gelangt auch in sie hinein: Zellenränder, Rahmenlinien der Zellen und
+        Einzüge der äußeren Tabelle gelten für die innere, ebenso eine
+        <code class="literal">min<span class="nb">-r</span>ow-<wbr>height</code> oder eine
+        <code class="literal">row<span class="nb">-h</span>eight</code>, es sei denn, die innere Tabelle gibt
+        etwas anderes an, bei den Höhen 0pt.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (inner)
+  (<span class="k">make</span> table <span class="a">table-border:</span> (<span class="k">make</span> table-border <span class="a">color:</span> (rgb <span class="n">1</span> <span class="n">0</span> <span class="n">0</span>))
+    (<span class="k">make</span> table-part
+      (<span class="k">make</span> sequence <span class="a">label:</span> 'header (<span class="k">make</span> table-row (cell <span class="s">"h"</span>)))
+      (<span class="k">make</span> table-row (cell <span class="s">"x"</span>) (cell <span class="s">"y"</span>)))))
+
+(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> display-group
+      (<span class="k">make</span> table <span class="a">table-border:</span> <span class="n">#t</span>
+        (<span class="k">make</span> table-column <span class="a">width:</span> <span class="n">50pt</span>)
+        (<span class="k">make</span> table-row
+          (cell <span class="s">"a"</span>)
+          (<span class="k">make</span> table-cell (inner))))
+      <span class="c">; in a header row it is no table</span>
+      (<span class="k">make</span> table <span class="a">space-before:</span> <span class="n">12pt</span>
+        (<span class="k">make</span> table-part
+          (<span class="k">make</span> sequence <span class="a">label:</span> 'header
+            (<span class="k">make</span> table-row
+              (cell <span class="s">"b"</span>)
+              (<span class="k">make</span> table-cell
+                (<span class="k">make</span> table
+                  (<span class="k">make</span> table-row (cell <span class="s">"c"</span>) (cell <span class="s">"d"</span>))))))
+          (<span class="k">make</span> table-row (cell <span class="s">"e"</span>)))))))</code></pre>
+<pre class="screen">
+  text 50.0-55.6 y 59.9 Arial 10: "a"
+  text 100.0-105.6 y 59.9 Arial 10: "h"
+  line 100.0 50.0 - 250.0 50.0 width 1 #ff0000
+  line 100.0 50.0 - 100.0 62.0 width 1 #ff0000
+  line 250.0 50.0 - 250.0 62.0 width 1 #ff0000
+  text 100.0-105.0 y 71.9 Arial 10: "x"
+  text 175.0-180.0 y 71.9 Arial 10: "y"
+  line 100.0 62.0 - 100.0 74.0 width 1 #ff0000
+  line 250.0 62.0 - 250.0 74.0 width 1 #ff0000
+  line 100.0 74.0 - 250.0 74.0 width 1 #ff0000
+  line 50.0 50.0 - 250.0 50.0 width 1
+  line 50.0 50.0 - 50.0 74.0 width 1
+  line 250.0 50.0 - 250.0 74.0 width 1
+  line 50.0 74.0 - 250.0 74.0 width 1
+  text 50.0-55.6 y 95.9 Arial 10: "b"
+  text 50.0-55.0 y 107.9 Arial 10: "c"
+  text 150.0-155.6 y 107.9 Arial 10: "d"
+  text 50.0-55.6 y 119.9 Arial 10: "e"</pre>
+<p class="para"><span id="tables-nested-indexterm-2" class="indexterm"></span>In einer Zeile des Kopfs oder des Fußes funktioniert das nicht. Die
+        innere Tabelle geht dort verloren, und ihre Zeilen werden zu Zeilen
+        im Kopf der äußeren: In der zweiten Tabelle stehen
+        <code class="literal">c</code> und <code class="literal">d</code> unter
+        <code class="literal">b</code>, nicht daneben. Hat eine solche innere Tabelle
+        einen eigenen Kopf, bricht das Programm ab. Von einem
+        <code class="literal">link</code> in einer Zeile des Kopfs oder des Fußes
+        erscheint der Text, aber er ist kein Link.</p>
+<p class="para"><span id="tables-nested-indexterm-3" class="indexterm"></span>Rahmenlinien der Zellen, die an einer inneren Tabelle oder an ihren
+        Zeilen angegeben sind, werden auch an der Zelle um sie herum
+        gezeichnet, anstelle der Rahmenlinien, die diese Zelle selbst hat.
+        Sind sie an den Zellen der inneren Tabelle angegeben, bleiben sie
+        dort. Im folgenden Beispiel
+        nimmt die zweite innere Tabelle die Höhe zurück, die dritte hat ihre
+        Rahmenlinie an der Tabelle und die vierte an ihren Zellen:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (ruled text)
+  (<span class="k">make</span> table-cell <span class="a">cell-before-row-border:</span> <span class="n">#t</span> (literal text)))
+
+<span class="c">; a table with a cell "a" and a cell that holds text and a table</span>
+(<span class="k">define</span> (outer height inner)
+  (<span class="k">make</span> table <span class="a">space-before:</span> <span class="n">12pt</span>
+    (<span class="k">make</span> table-row <span class="a">min-row-height:</span> height
+      (cell <span class="s">"a"</span>)
+      (<span class="k">make</span> table-cell (<span class="k">make</span> paragraph (literal <span class="s">"b"</span>)) inner))))
+
+(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> display-group
+      <span class="c">; the height of the row is inherited by the rows of the inner table</span>
+      (outer <span class="n">40pt</span>
+        (<span class="k">make</span> table (<span class="k">make</span> table-row (cell <span class="s">"x"</span>)) (<span class="k">make</span> table-row (cell <span class="s">"y"</span>))))
+      (outer <span class="n">40pt</span>
+        (<span class="k">make</span> table <span class="a">min-row-height:</span> <span class="n">0pt</span>
+          (<span class="k">make</span> table-row (cell <span class="s">"x"</span>)) (<span class="k">make</span> table-row (cell <span class="s">"y"</span>))))
+      <span class="c">; borders given on the inner table are drawn on the outer cell too</span>
+      (outer <span class="n">0pt</span>
+        (<span class="k">make</span> table <span class="a">cell-before-row-border:</span> <span class="n">#t</span>
+          (<span class="k">make</span> table-row (cell <span class="s">"x"</span>) (cell <span class="s">"y"</span>))))
+      <span class="c">; given on the cells they are not</span>
+      (outer <span class="n">0pt</span>
+        (<span class="k">make</span> table (<span class="k">make</span> table-row (ruled <span class="s">"x"</span>) (ruled <span class="s">"y"</span>)))))))</code></pre>
+<pre class="screen">
+pages 1
+font Arial
+page 1: 300.0 x 400.0
+  text 50.0-55.6 y 59.9 Arial 10: "a"
+  text 150.0-155.6 y 59.9 Arial 10: "b"
+  text 150.0-155.0 y 71.9 Arial 10: "x"
+  text 150.0-155.0 y 111.9 Arial 10: "y"
+  text 50.0-55.6 y 163.9 Arial 10: "a"
+  text 150.0-155.6 y 163.9 Arial 10: "b"
+  text 150.0-155.0 y 175.9 Arial 10: "x"
+  text 150.0-155.0 y 187.9 Arial 10: "y"
+  text 50.0-55.6 y 215.9 Arial 10: "a"
+  text 150.0-155.6 y 215.9 Arial 10: "b"
+  text 150.0-155.0 y 227.9 Arial 10: "x"
+  text 200.0-205.0 y 227.9 Arial 10: "y"
+  line 150.0 218.0 - 200.0 218.0 width 1
+  line 200.0 218.0 - 250.0 218.0 width 1
+  line 150.0 206.0 - 250.0 206.0 width 1
+  text 50.0-55.6 y 251.9 Arial 10: "a"
+  text 150.0-155.6 y 251.9 Arial 10: "b"
+  text 150.0-155.0 y 263.9 Arial 10: "x"
+  text 200.0-205.0 y 263.9 Arial 10: "y"
+  line 150.0 254.0 - 200.0 254.0 width 1
+  line 200.0 254.0 - 250.0 254.0 width 1</pre>
+</section>
+</section>
+<section id="tables-borders" class="section">
+<h2 class="title"><span class="label">6.5. </span>Rahmenlinien</h2>
+<p class="para"><span id="tables-borders-indexterm-1" class="indexterm"></span><span id="tables-borders-indexterm-2" class="indexterm"></span><span id="tables-borders-indexterm-3" class="indexterm"></span><span id="tables-borders-indexterm-4" class="indexterm"></span><span id="tables-borders-indexterm-5" class="indexterm"></span><span id="tables-borders-indexterm-6" class="indexterm"></span>Eine Rahmenlinie ist eine Linie entlang einer Seite einer Tabelle oder
+      einer Zelle. Ohne Angabe gibt es keine. Eine Tabelle hat
+      <code class="literal">before-<wbr>row-<wbr>border</code> oben,
+      <code class="literal">after-<wbr>row-<wbr>border</code> unten,
+      <code class="literal">before-<wbr>column-<wbr>border</code> links und
+      <code class="literal">after-<wbr>column-<wbr>border</code> rechts;
+      <code class="literal">table-<wbr>border</code> steht für jede der vier, die nicht
+      angegeben ist. Eine Zelle hat
+      <code class="literal">cell<span class="nb">-b</span>efore-<wbr>row-<wbr>border</code>,
+      <code class="literal">cell<span class="nb">-a</span>fter-<wbr>row-<wbr>border</code>,
+      <code class="literal">cell<span class="nb">-b</span>efore-<wbr>column-<wbr>border</code> und
+      <code class="literal">cell<span class="nb">-a</span>fter-<wbr>column-<wbr>border</code>. Die vier der Tabelle
+      gehören nur zu dieser einen Tabelle; <code class="literal">table-<wbr>border</code>
+      und die der Zellen werden vererbt. Für ein Gitter gibt man sie deshalb
+      an der Tabelle an.</p>
+<p class="para">Der Wert ist <code class="literal">#t</code>, <code class="literal">#f</code> oder eine
+      Rahmenlinie, erzeugt mit <code class="literal">(make table-<wbr>border)</code>, die
+      eine eigene <code class="literal">line<span class="nb">-t</span>hickness</code>, eine eigene
+      <code class="literal">color</code> und einen eigenen
+      <code class="literal">line<span class="nb">-d</span>ash</code> angeben kann
+      (<a class="xref" href="tables.html#tables-rules">Abschnitt 6.6</a>). Was sie nicht angibt, und bei
+      <code class="literal">#t</code> alles, kommt von der Tabelle oder der Zelle, an der sie steht; bei der Stärke birgt das eine Falle (<a class="xref" href="tables.html#tables-thickness">Abschnitt 6.5.2</a>):</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> red (rgb <span class="n">1</span> <span class="n">0</span> <span class="n">0</span>))
+
+(<span class="k">define</span> (one-row <span class="n">#!rest</span> cells)
+  (<span class="k">make</span> table-row (apply sosofo-append cells)))
+
+(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> display-group
+      <span class="c">; 1: all, but the one before the first row</span>
+      (<span class="k">make</span> table <span class="a">table-border:</span> <span class="n">#t</span> <span class="a">before-row-border:</span> <span class="n">#f</span>
+        (one-row (cell <span class="s">"a"</span>)))
+      <span class="c">; 2: a border of its own</span>
+      (<span class="k">make</span> table <span class="a">space-before:</span> <span class="n">12pt</span>
+            <span class="a">before-row-border:</span> (<span class="k">make</span> table-border <span class="a">line-thickness:</span> <span class="n">3pt</span>)
+            <span class="a">after-row-border:</span> (<span class="k">make</span> table-border <span class="a">color:</span> red
+                                <span class="a">line-dash:</span> (list <span class="n">0pt</span> <span class="n">4pt</span> <span class="n">2pt</span>))
+        (one-row (cell <span class="s">"b"</span>)))
+      <span class="c">; 3: a border that says nothing is none; one of 0pt draws nothing</span>
+      (<span class="k">make</span> table <span class="a">space-before:</span> <span class="n">12pt</span>
+            <span class="a">before-row-border:</span> (<span class="k">make</span> table-border)
+            <span class="a">after-row-border:</span> (<span class="k">make</span> table-border <span class="a">line-thickness:</span> <span class="n">0pt</span>)
+        (one-row (cell <span class="s">"c"</span>)))
+      <span class="c">; 4: a cell's borders take its colour</span>
+      (<span class="k">make</span> table <span class="a">space-before:</span> <span class="n">12pt</span>
+        (<span class="k">make</span> table-row <span class="a">cell-before-row-border:</span> <span class="n">#t</span>
+          (cell <span class="s">"d"</span>)
+          (<span class="k">make</span> table-cell <span class="a">color:</span> red (literal <span class="s">"e"</span>))))
+      <span class="c">; 5: the thickness and the colour of the table</span>
+      (<span class="k">make</span> table <span class="a">space-before:</span> <span class="n">12pt</span>
+            <span class="a">table-border:</span> <span class="n">#t</span> <span class="a">line-thickness:</span> <span class="n">2pt</span> <span class="a">color:</span> red
+        (one-row (cell <span class="s">"f"</span>))))))</code></pre>
+<pre class="screen">
+  text 50.0-55.6 y 59.9 Arial 10: "a"
+  line 50.0 50.0 - 50.0 62.0 width 1
+  line 250.0 50.0 - 250.0 62.0 width 1
+  line 50.0 62.0 - 250.0 62.0 width 1
+  text 50.0-55.6 y 83.9 Arial 10: "b"
+  line 50.0 74.0 - 250.0 74.0 width 3
+  line 50.0 86.0 - 250.0 86.0 width 1 dash 4 2 #ff0000
+  text 50.0-55.0 y 107.9 Arial 10: "c"
+  text 50.0-55.6 y 131.9 Arial 10: "d"
+  text 150.0-155.6 y 131.9 Arial 10 #ff0000: "e"
+  line 50.0 122.0 - 150.0 122.0 width 1
+  line 150.0 122.0 - 250.0 122.0 width 1 #ff0000
+  text 50.0-52.8 y 155.9 Arial 10 #ff0000: "f"
+  line 50.0 146.0 - 250.0 146.0 width 2 #ff0000
+  line 50.0 146.0 - 50.0 158.0 width 2 #ff0000
+  line 250.0 146.0 - 250.0 158.0 width 2 #ff0000
+  line 50.0 158.0 - 250.0 158.0 width 2 #ff0000</pre>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="tables-borders-indexterm-7" class="indexterm"></span>Eine Rahmenlinie ohne eigene Farbe hat die Farbe des Texts ihrer
+          Zelle oder ihrer Tabelle.</p>
+</li>
+<li class="listitem"><p class="para">Eine <code class="literal">(make table-<wbr>border)</code>, die weder
+          <code class="literal">line<span class="nb">-t</span>hickness</code> noch <code class="literal">color</code>,
+          <code class="literal">line<span class="nb">-d</span>ash</code> oder
+          <code class="literal">border-<wbr>present?</code> angibt, zeichnet nichts. Für
+          eine einfache Linie ist der Wert <code class="literal">#t</code>.</p>
+</li>
+<li class="listitem"><p class="para"><span id="tables-borders-indexterm-8" class="indexterm"></span>Mit <code class="literal">border-<wbr>present?: #f</code> wird keine Rahmenlinie
+          gezeichnet, ebenso wenig wie mit <code class="literal">#f</code> selbst als
+          Wert oder mit einer Stärke von 0pt.</p>
+</li>
+<li class="listitem"><p class="para"><span id="tables-borders-indexterm-9" class="indexterm"></span>Eine Rahmenlinie nimmt keinen Platz ein. Sie wird auf der Kante
+          gezeichnet, nach jeder Seite mit der Hälfte ihrer Stärke, und nichts
+          rückt ihretwegen beiseite. Eine dicke braucht einen
+          Zellenrand.</p>
+</li>
+</ul>
+</div>
+<section id="tables-meeting" class="section">
+<h3 class="title"><span class="label">6.5.1. </span>Wo zwei Rahmenlinien aufeinandertreffen</h3>
+<p class="para"><span id="tables-meeting-indexterm-1" class="indexterm"></span><span id="tables-meeting-indexterm-2" class="indexterm"></span>Zwei Rahmenlinien auf derselben Kante werden beide gezeichnet, eine
+        über die andere. <code class="literal">border-<wbr>priority</code>,
+        <code class="literal">border-<wbr>alignment</code> und
+        <code class="literal">border-<wbr>omit-<wbr>at-<wbr>break?</code> werden nicht gelesen. Oben
+        liegt die zuletzt gezeichnete; gezeichnet werden nacheinander:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">die Rahmenlinien der Zellen einer Zeile, Zelle für
+          Zelle, jeweils die Linie oben, unten, links und
+          rechts;</p>
+</li>
+<li class="listitem"><p class="para">bei der ersten Zeile die Rahmenlinie über der Tabelle,
+          dann bei jeder Zeile die linke und die rechte Rahmenlinie der
+          Tabelle;</p>
+</li>
+<li class="listitem"><p class="para">die nächste Zeile; Zeilen, über die sich eine
+          gemeinsame Zelle erstreckt, zählen als eine;</p>
+</li>
+<li class="listitem"><p class="para">am Schluss die Rahmenlinie unter der
+          Tabelle.</p>
+</li>
+</ol>
+</div>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> thick
+  (<span class="k">make</span> table-border <span class="a">line-thickness:</span> <span class="n">4pt</span> <span class="a">color:</span> (rgb <span class="n">1</span> <span class="n">0</span> <span class="n">0</span>)
+                     <span class="a">border-priority:</span> <span class="n">9</span>))
+(<span class="k">define</span> thin
+  (<span class="k">make</span> table-border <span class="a">line-thickness:</span> <span class="n">1pt</span> <span class="a">border-priority:</span> <span class="n">1</span>))
+
+(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> table <span class="a">before-row-border:</span> thin
+      (<span class="k">make</span> table-row
+        (<span class="k">make</span> table-cell <span class="a">cell-before-row-border:</span> thick
+                         <span class="a">cell-after-row-border:</span> thick
+                         <span class="a">cell-after-column-border:</span> thick
+          (literal <span class="s">"a"</span>))
+        (<span class="k">make</span> table-cell <span class="a">cell-before-column-border:</span> thin (literal <span class="s">"b"</span>)))
+      (<span class="k">make</span> table-row <span class="a">cell-before-row-border:</span> thin
+        (cell <span class="s">"c"</span>) (cell <span class="s">"d"</span>)))))</code></pre>
+<pre class="screen">
+  text 50.0-55.6 y 59.9 Arial 10: "a"
+  text 150.0-155.6 y 59.9 Arial 10: "b"
+  line 50.0 50.0 - 150.0 50.0 width 4 #ff0000
+  line 50.0 62.0 - 150.0 62.0 width 4 #ff0000
+  line 150.0 50.0 - 150.0 62.0 width 4 #ff0000
+  line 150.0 50.0 - 150.0 62.0 width 1
+  line 50.0 50.0 - 250.0 50.0 width 1
+  text 50.0-55.0 y 71.9 Arial 10: "c"
+  text 150.0-155.6 y 71.9 Arial 10: "d"
+  line 50.0 62.0 - 150.0 62.0 width 1
+  line 150.0 62.0 - 250.0 62.0 width 1</pre>
+<p class="para">Liegt eine dünne Linie auf einer dicken, bleibt die dicke auf
+        beiden Seiten zu sehen. Am einfachsten ist es, jede Kante nur von
+        einer Seite her anzugeben: etwa an allen Zellen die Rahmenlinien
+        unten und rechts und an der Tabelle die oben und links.</p>
+</section>
+<section id="tables-thickness" class="section">
+<h3 class="title"><span class="label">6.5.2. </span>Eine Stärke, die bleibt</h3>
+<p class="para"><span id="tables-thickness-indexterm-1" class="indexterm"></span>Gibt eine Rahmenlinie keine eigene Stärke an, so gilt die
+        <code class="literal">line<span class="nb">-t</span>hickness</code>, die im Dokument zuletzt vor ihr
+        angegeben wurde, an welchem Flow-Objekt auch immer, nur nicht an einer
+        anderen Rahmenlinie; die geerbte gilt nicht. Wurde noch keine
+        angegeben, ist es 1 Punkt. Eine dicke Linie vor einer Tabelle oder in
+        einer ihrer Zellen macht also die Rahmenlinien dahinter dick:</p>
+<pre class="programlisting">
+<code class="language-dsssl">      (<span class="k">make</span> rule <span class="a">line-thickness:</span> <span class="n">5pt</span>)
+      (<span class="k">make</span> table <span class="a">before-row-border:</span> <span class="n">#t</span>
+        (<span class="k">make</span> table-row (cell <span class="s">"a"</span>)))
+      (<span class="k">make</span> table <span class="a">before-row-border:</span> <span class="n">#t</span> <span class="a">line-thickness:</span> <span class="n">1pt</span>
+        (<span class="k">make</span> table-row (cell <span class="s">"b"</span>)))
+      (<span class="k">make</span> table <span class="a">before-row-border:</span> (<span class="k">make</span> table-border <span class="a">line-thickness:</span> <span class="n">1pt</span>)
+        (<span class="k">make</span> table-row (cell <span class="s">"c"</span>))))))</code></pre>
+<pre class="screen">
+  line 50.0 52.5 - 250.0 52.5 width 5
+  text 50.0-55.6 y 64.9 Arial 10: "a"
+  line 50.0 55.0 - 250.0 55.0 width 5
+  text 50.0-55.6 y 76.9 Arial 10: "b"
+  line 50.0 67.0 - 250.0 67.0 width 1
+  text 50.0-55.0 y 88.9 Arial 10: "c"
+  line 50.0 79.0 - 250.0 79.0 width 1</pre>
+<p class="para">In einem Dokument mit mehr als einer Stärke gibt deshalb jede
+        Rahmenlinie ihre eigene an, oder ihre Tabelle tut es.</p>
+</section>
+</section>
+<section id="tables-rules" class="section">
+<h2 class="title"><span class="label">6.6. </span>Linien</h2>
+<p class="para"><span id="tables-rules-indexterm-1" class="indexterm"></span><span id="tables-rules-indexterm-2" class="indexterm"></span>Die Flow-Objekt-Klasse <code class="literal">rule</code> zeichnet eine
+      waagerechte Linie. Diese ist ein Block: Sie hat
+      <code class="literal">space-<wbr>before</code> und <code class="literal">space-<wbr>after</code>,
+      Umbrüche und <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?</code>, und sie ist so hoch,
+      wie sie dick ist. (Die Regeln eines Stylesheets, etwa
+      <code class="literal">(element ...)</code>, auf Englisch ebenfalls rules, sind
+      etwas anderes.)</p>
+<pre class="programlisting">
+<code class="language-dsssl">      (<span class="k">make</span> rule)
+      (<span class="k">make</span> rule <span class="a">length:</span> <span class="n">40pt</span> <span class="a">line-thickness:</span> <span class="n">2pt</span> <span class="a">space-before:</span> <span class="n">10pt</span>)
+      (<span class="k">make</span> rule <span class="a">length:</span> <span class="n">40pt</span> <span class="a">space-before:</span> <span class="n">10pt</span> <span class="a">display-alignment:</span> 'end)
+      (<span class="k">make</span> rule <span class="a">space-before:</span> <span class="n">10pt</span> <span class="a">start-indent:</span> <span class="n">20pt</span> <span class="a">end-indent:</span> <span class="n">30pt</span>
+                 <span class="a">line-dash:</span> (list <span class="n">0pt</span> <span class="n">4pt</span> <span class="n">2pt</span>))
+      (<span class="k">make</span> rule <span class="a">length:</span> <span class="n">300pt</span> <span class="a">space-before:</span> <span class="n">10pt</span>)
+      (<span class="k">make</span> rule <span class="a">line-thickness:</span> <span class="n">0pt</span> <span class="a">space-before:</span> <span class="n">10pt</span>)
+      <span class="c">; in a paragraph</span>
+      (<span class="k">make</span> paragraph <span class="a">start-indent:</span> <span class="n">20pt</span>
+        (literal <span class="s">"one"</span>)
+        (<span class="k">make</span> rule <span class="a">orientation:</span> 'horizontal <span class="a">length:</span> <span class="n">40pt</span>)
+        (literal <span class="s">"two"</span>))
+      <span class="c">; these are not drawn</span>
+      (<span class="k">make</span> rule <span class="a">orientation:</span> 'vertical <span class="a">length:</span> <span class="n">40pt</span>)
+      (<span class="k">make</span> paragraph
+        (literal <span class="s">"a"</span>)
+        (<span class="k">make</span> rule <span class="a">orientation:</span> 'escapement <span class="a">length:</span> <span class="n">40pt</span>)
+        (literal <span class="s">"b"</span>)))))</code></pre>
+<pre class="screen">
+  line 50.0 50.5 - 250.0 50.5 width 1
+  line 50.0 62.0 - 90.0 62.0 width 2
+  line 210.0 73.5 - 250.0 73.5 width 1
+  line 70.0 84.5 - 220.0 84.5 width 1 dash 4 2
+  line 50.0 95.5 - 350.0 95.5 width 1
+  text 70.0-86.7 y 115.9 Arial 10: "one"
+  line 70.0 118.5 - 110.0 118.5 width 1
+  text 70.0-85.5 y 128.9 Arial 10: "two"
+  text 50.0-61.1 y 140.9 Arial 10: "ab"</pre>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Ohne <code class="literal">length</code> reicht sie vom
+          <code class="literal">start-<wbr>indent</code> bis zum
+          <code class="literal">end<span class="nb">-i</span>ndent</code>. Eine kürzere steht dort, wohin
+          <code class="literal">display-<wbr>alignment</code> sie stellt; eine längere ragt
+          über die Kante hinaus.</p>
+</li>
+<li class="listitem"><p class="para"><span id="tables-rules-indexterm-3" class="indexterm"></span>Ihre Stärke ist <code class="literal">line<span class="nb">-t</span>hickness</code>, ohne Angabe
+          1 Punkt, und sie hat die <code class="literal">color</code> des Texts. Eine
+          mit der Stärke 0pt wird nicht gezeichnet, aber ihr Abstand bleibt
+          erhalten.</p>
+</li>
+<li class="listitem"><p class="para"><span id="tables-rules-indexterm-4" class="indexterm"></span><code class="literal">line<span class="nb">-d</span>ash</code> ist eine Liste von Längen. Die erste
+          gibt an, an welcher Stelle des Strichmusters die Linie beginnt; die
+          übrigen sind ein Strich, eine Lücke, ein Strich und so weiter, und das Muster wiederholt sich; ist ihre Zahl ungerade, tauschen Striche und Lücken jedes Mal die Rollen. <code class="literal">(list 0pt)</code>, der
+          Anfangswert, ergibt eine durchgezogene Linie.</p>
+</li>
+<li class="listitem"><p class="para"><span id="tables-rules-indexterm-5" class="indexterm"></span>Innerhalb eines Absatzes beendet sie die Zeile davor, und der Text
+          geht darunter weiter. In einer Zeile steht sie nicht: Dafür gibt es
+          <code class="literal">leader</code> (<a class="xref" href="text.html#text-leader">Abschnitt 5.13</a>) und ein
+          <code class="literal">line<span class="nb">-f</span>ield</code> in einem <code class="literal">score</code> (<a class="xref" href="text.html#text-score">Abschnitt 5.14</a>).</p>
+</li>
+<li class="listitem"><p class="para"><span id="tables-rules-indexterm-6" class="indexterm"></span>Bei jeder anderen <code class="literal">orientation</code> als
+          <code class="literal">'horizontal</code> wird nichts gezeichnet und nichts
+          gemeldet. Dazu gehört auch <code class="literal">'escapement</code>, in der
+          Norm die Linie in einer Zeile. Eine senkrechte Linie lässt sich als
+          Rahmenlinie einer Zelle erzeugen.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="tables-graphics" class="section">
+<h2 class="title"><span class="label">6.7. </span>Grafiken</h2>
+<p class="para"><span id="tables-graphics-indexterm-1" class="indexterm"></span><span id="tables-graphics-indexterm-2" class="indexterm"></span><span id="tables-graphics-indexterm-3" class="indexterm"></span><span id="tables-graphics-indexterm-4" class="indexterm"></span>Eine <code class="literal">external-<wbr>graphic</code> setzt ein Bild aus einer Datei.
+      Mit <code class="literal">display?: #t</code> ist sie ein Block, ohne diese Angabe
+      steht sie in der Zeile. Das Bild wird in das PDF übernommen; die Datei
+      wird danach nicht mehr gebraucht.</p>
+<section id="tables-graphics-formats" class="section">
+<h3 class="title"><span class="label">6.7.1. </span>Formate</h3>
+<p class="para"><span id="tables-graphics-formats-indexterm-1" class="indexterm"></span><span id="tables-graphics-formats-indexterm-2" class="indexterm"></span><span id="tables-graphics-formats-indexterm-3" class="indexterm"></span>PDFsharp liest die Dateien. Was es nicht lesen kann, wird weggelassen,
+        ebenso eine Datei, die es nicht gibt: <em class="emphasis">Gemeldet wird davon
+        nichts</em>, und der Text rückt zusammen, als wäre kein Bild
+        vorgesehen. Wer ein Dokument mit Bildern setzt, sieht sich das PDF an
+        oder lässt das Programm, das es erzeugt, die Dateien prüfen.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Format</th>
+<th class="entry" scope="col">Gesetzt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">PNG</td>
+<td class="entry">ja: 8 Bit, farbig, grau oder mit einer Palette, mit oder ohne Interlacing; Transparenz bleibt erhalten</td>
+</tr>
+<tr class="row"><td class="entry">PNG mit 16 Bit je Farbe</td>
+<td class="entry">nein</td>
+</tr>
+<tr class="row"><td class="entry">JPEG</td>
+<td class="entry">ja</td>
+</tr>
+<tr class="row"><td class="entry">BMP</td>
+<td class="entry">ja, 24 Bit</td>
+</tr>
+<tr class="row"><td class="entry">PDF</td>
+<td class="entry">ja: die erste Seite, als Zeichnung, die in jeder Größe scharf bleibt</td>
+</tr>
+<tr class="row"><td class="entry">GIF, TIFF, SVG</td>
+<td class="entry">nein</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Das Beispiel setzt ein und dasselbe Bild in all diesen Formaten,
+        jeweils mit dem Namen der Datei dahinter. Die letzten fünf Namen
+        stehen allein:</p>
+<pre class="screen">
+  image 50.0 50.0 32.0 x 16.0 (60 x 30 pixels)
+  text 82.0-115.9 y 66.0 Arial 10: "rgb.png"
+  image 50.0 68.1 32.0 x 16.0 (60 x 30 pixels)
+  text 82.0-120.9 y 84.1 Arial 10: "gray.png"
+  image 50.0 86.2 32.0 x 16.0 (60 x 30 pixels)
+  text 82.0-131.4 y 102.2 Arial 10: "palette.png"
+  image 50.0 104.4 32.0 x 16.0 (60 x 30 pixels)
+  text 82.0-125.9 y 120.4 Arial 10: "alpha.png"
+  image 50.0 122.5 32.0 x 16.0 (60 x 30 pixels)
+  text 82.0-144.8 y 138.5 Arial 10: "interlaced.png"
+  image 50.0 140.6 32.0 x 16.0 (60 x 30 pixels)
+  text 82.0-128.1 y 156.6 Arial 10: "picture.jpg"
+  image 50.0 158.7 32.0 x 16.0 (60 x 30 pixels)
+  text 82.0-134.2 y 174.7 Arial 10: "picture.bmp"
+  rect 50.0 176.8 16.0 x 16.0 #cc0000
+  rect 66.0 176.8 16.0 x 16.0 #0000cc
+  text 82.0-128.7 y 192.8 Arial 10: "picture.pdf"
+  text 50.0-91.7 y 204.8 Arial 10: "deep.png"
+  text 50.0-93.3 y 216.8 Arial 10: "picture.gif"
+  text 50.0-90.5 y 228.8 Arial 10: "picture.tif"
+  text 50.0-98.3 y 240.8 Arial 10: "picture.svg"
+  text 50.0-102.2 y 252.8 Arial 10: "nothing.png"</pre>
+<p class="para"><span id="tables-graphics-formats-indexterm-4" class="indexterm"></span><span id="tables-graphics-formats-indexterm-5" class="indexterm"></span>Das Format der Datei wird an ihrem Inhalt erkannt.
+        <code class="literal">notation-<wbr>system<span class="nb">-i</span>d</code> wird nicht gelesen. Eine
+        Zeichnung in SVG muss zuerst in ein PDF umgewandelt werden.</p>
+</section>
+<section id="tables-graphics-names" class="section">
+<h3 class="title"><span class="label">6.7.2. </span>Der Name der Datei</h3>
+<p class="para"><span id="tables-graphics-names-indexterm-1" class="indexterm"></span><span id="tables-graphics-names-indexterm-2" class="indexterm"></span><code class="literal">entity-<wbr>system<span class="nb">-i</span>d</code> ist der Name der Datei: ein Pfad
+        oder eine Adresse, die mit <code class="literal">file:<span class="nb">//</span></code> beginnt. Ein
+        relativer Pfad gilt von dem Verzeichnis aus, in dem das Programm
+        läuft, nicht von dem des Stylesheets oder des Dokuments aus. Aus dem
+        Netz wird nichts geholt.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (picture name)
+  (<span class="k">make</span> external-graphic <span class="a">display?:</span> <span class="n">#t</span> <span class="a">entity-system-id:</span> name))
+
+(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> display-group
+      (<span class="k">make</span> paragraph (literal <span class="s">"one"</span>))
+      (picture <span class="s">"tables-names-pictures/red.png"</span>)
+      (<span class="k">make</span> paragraph (literal <span class="s">"two"</span>))
+      (picture <span class="s">"red.png"</span>)
+      (<span class="k">make</span> paragraph (literal <span class="s">"three"</span>))
+      (picture <span class="s">"https://example.org/red.png"</span>)
+      (<span class="k">make</span> paragraph (literal <span class="s">"four"</span>)))))</code></pre>
+<pre class="screen">
+  text 50.0-66.7 y 59.9 Arial 10: "one"
+  image 50.0 62.0 60.0 x 30.0 (60 x 30 pixels)
+  text 50.0-65.5 y 101.9 Arial 10: "two"
+  text 50.0-72.8 y 113.9 Arial 10: "three"
+  text 50.0-67.2 y 125.9 Arial 10: "four"</pre>
+<p class="para">Oft kommt der Name aus einem Attribut, durch
+        <code class="literal">(attribute-<wbr>string "file")</code>. Hat das Element das
+        Attribut nicht, gibt es keinen Namen, und das wird nicht übergangen:
+        Das Programm bricht ab und schreibt kein PDF.</p>
+<pre class="screen">
+[exit 134]
+Unhandled exception. System.ArgumentException: The value cannot be an empty
+    string. (Parameter 'path')</pre>
+<p class="para">Ein Stylesheet fragt deshalb zuerst danach, mit
+        <code class="literal">(if (attribute-<wbr>string
+        "file") ... (empty-<wbr>sosofo))</code>.</p>
+</section>
+<section id="tables-graphics-size" class="section">
+<h3 class="title"><span class="label">6.7.3. </span>Größe</h3>
+<p class="para"><span id="tables-graphics-size-indexterm-1" class="indexterm"></span><span id="tables-graphics-size-indexterm-2" class="indexterm"></span><span id="tables-graphics-size-indexterm-3" class="indexterm"></span><span id="tables-graphics-size-indexterm-4" class="indexterm"></span>Die eigene Größe eines Bilds ergibt sich aus seinen Pixeln und der
+        Auflösung, die die Datei nennt. Nennt sie keine, gelten 72 Pixel je
+        Zoll: Ein Pixel ist ein Punkt.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Ohne <code class="literal">scale</code> und ohne einen Höchstwert hat
+            ein Bild seine eigene Größe und wird im gleichen
+            Seitenverhältnis verkleinert, wenn es breiter ist als sein Platz.
+            Für die Höhe geschieht nichts dergleichen. In einer Zeile gilt als
+            Platz die ganze Breite des Satzspiegels, der Spalte oder der
+            Zelle, gleichgültig, welche Einzüge gelten.</p>
+</li>
+<li class="listitem"><p class="para">Mit <code class="literal">max<span class="nb">-w</span>idth</code>,
+            <code class="literal">max<span class="nb">-h</span>eight</code> oder beiden wird es im gleichen
+            Seitenverhältnis so groß gemacht, dass es gerade noch
+            hineinpasst: kleiner <em class="emphasis">oder größer</em>. Es kann
+            dann breiter sein als sein Platz.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">scale: 'max</code> tut das für Breite und Höhe
+            unabhängig voneinander und verzerrt das Bild. Ist nur einer der
+            beiden Höchstwerte angegeben, ist das Ergebnis dasselbe wie ohne
+            <code class="literal">'max</code>.</p>
+</li>
+<li class="listitem"><p class="para">Eine Zahl als <code class="literal">scale</code> ist ein Faktor für die
+            eigene Größe; in einer Liste von zwei Zahlen gilt die erste für die
+            Breite und die zweite für die Höhe. Die Höchstwerte und der Platz
+            zählen dann nicht. Eine Zahl wird mit einer Ziffer vor dem Punkt geschrieben:
+            <code class="literal">0.5</code>, nicht <code class="literal">.5</code>.</p>
+</li>
+</ul>
+</div>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (picture name scaling)
+  (<span class="k">make</span> external-graphic <span class="a">display?:</span> <span class="n">#t</span> <span class="a">entity-system-id:</span> name <span class="a">scale:</span> scaling))
+
+(<span class="k">define</span> (within width height scaling)
+  (<span class="k">make</span> external-graphic <span class="a">display?:</span> <span class="n">#t</span> <span class="a">entity-system-id:</span> <span class="s">"rgb.png"</span>
+    <span class="a">max-width:</span> width <span class="a">max-height:</span> height <span class="a">scale:</span> scaling))
+
+(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> display-group
+      (picture <span class="s">"rgb.png"</span> 'max-uniform)   <span class="c">; 60 by 30 pixels, no resolution</span>
+      (picture <span class="s">"dpi.png"</span> 'max-uniform)   <span class="c">; the same with 144 dots to the inch</span>
+      (picture <span class="s">"rgb.png"</span> <span class="n">2</span>)
+      (picture <span class="s">"rgb.png"</span> <span class="n">0.5</span>)
+      (picture <span class="s">"rgb.png"</span> '(<span class="n">1</span> <span class="n">2</span>))
+      (within <span class="n">100pt</span> <span class="n">20pt</span> 'max-uniform)
+      (within <span class="n">100pt</span> <span class="n">20pt</span> 'max)
+      (within <span class="n">10pt</span> <span class="n">10pt</span> <span class="n">1</span>)
+      (<span class="k">make</span> external-graphic <span class="a">display?:</span> <span class="n">#t</span> <span class="a">entity-system-id:</span> <span class="s">"rgb.png"</span>
+        <span class="a">max-width:</span> <span class="n">250pt</span>)
+      (<span class="k">make</span> external-graphic <span class="a">display?:</span> <span class="n">#t</span> <span class="a">entity-system-id:</span> <span class="s">"rgb.png"</span>
+        <span class="a">start-indent:</span> <span class="n">160pt</span>)
+      (<span class="k">make</span> external-graphic <span class="a">display?:</span> <span class="n">#t</span> <span class="a">entity-system-id:</span> <span class="s">"rgb.png"</span>
+        <span class="a">display-alignment:</span> 'end <span class="a">space-before:</span> <span class="n">10pt</span>)
+      (<span class="k">make</span> paragraph (literal <span class="s">"after"</span>)))))</code></pre>
+<pre class="screen">
+  image 50.0 50.0 60.0 x 30.0 (60 x 30 pixels)
+  image 50.0 80.0 30.0 x 15.0 (60 x 30 pixels)
+  image 50.0 95.0 120.0 x 60.0 (60 x 30 pixels)
+  image 50.0 155.0 30.0 x 15.0 (60 x 30 pixels)
+  image 50.0 170.0 60.0 x 60.0 (60 x 30 pixels)
+  image 50.0 230.0 40.0 x 20.0 (60 x 30 pixels)
+  image 50.0 250.0 100.0 x 20.0 (60 x 30 pixels)
+  image 50.0 270.0 60.0 x 30.0 (60 x 30 pixels)
+  image 50.0 300.0 250.0 x 125.0 (60 x 30 pixels)
+  image 210.0 425.0 40.0 x 20.0 (60 x 30 pixels)
+  image 190.0 455.0 60.0 x 30.0 (60 x 30 pixels)</pre>
+<p class="para"><span id="tables-graphics-size-indexterm-5" class="indexterm"></span>Eine abgesetzte Grafik steht zwischen den Einzügen, ausgerichtet nach
+        <code class="literal">display-<wbr>alignment</code>, und hat Abstände, Umbrüche und
+        <code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?</code> wie ein Absatz. Passt sie nicht
+        mehr auf die Seite, kommt sie auf die nächste.</p>
+</section>
+<section id="tables-graphics-inline" class="section">
+<h3 class="title"><span class="label">6.7.4. </span>In einer Zeile</h3>
+<p class="para"><span id="tables-graphics-inline-indexterm-1" class="indexterm"></span><span id="tables-graphics-inline-indexterm-2" class="indexterm"></span>Eine Grafik, die nicht abgesetzt ist, steht mit ihrer Unterkante auf
+        der Grundlinie, auf der die Buchstaben stehen. Die Zeile wird so
+        hoch, wie es nötig ist, mit der Grafik darüber und der Unterlänge
+        des Texts darunter. <code class="literal">position-<wbr>point-<wbr>shift</code> stellt die Grafik
+        höher oder mit einer negativen Länge tiefer, und auch dann schafft
+        die Zeile Platz für sie.</p>
+<p class="para"><span id="tables-graphics-inline-indexterm-3" class="indexterm"></span>Hat das Erweiterungsmerkmal <code class="literal">grows<span class="nb">-l</span>ine?</code> den Wert
+        <code class="literal">#f</code>, behält die Zeile die Höhe, die ihr Text und ihr
+        <code class="literal">line<span class="nb">-s</span>pacing</code> ihr geben, und das Bild ragt in das
+        hinein, was darüber und darunter steht:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> grows-line?
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::grows-line?"</span> <span class="n">#t</span>)
+
+(<span class="k">define</span> (line shift grows)
+  (<span class="k">make</span> paragraph <span class="a">space-after:</span> <span class="n">20pt</span>
+    (literal <span class="s">"x"</span>)
+    (<span class="k">make</span> external-graphic <span class="a">entity-system-id:</span> <span class="s">"rgb.png"</span>
+      <span class="a">position-point-shift:</span> shift <span class="a">grows-line?:</span> grows)
+    (literal <span class="s">"y"</span>)))
+
+(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> display-group
+      (line <span class="n">0pt</span> <span class="n">#t</span>)
+      (line <span class="n">-10pt</span> <span class="n">#t</span>)
+      (line <span class="n">10pt</span> <span class="n">#t</span>)
+      (line <span class="n">-10pt</span> <span class="n">#f</span>)
+      (<span class="k">make</span> paragraph (literal <span class="s">"after"</span>)))))</code></pre>
+<pre class="screen">
+  text 50.0-55.0 y 80.0 Arial 10: "x"
+  image 55.0 50.0 60.0 x 30.0 (60 x 30 pixels)
+  text 115.0-120.0 y 80.0 Arial 10: "y"
+  text 50.0-55.0 y 122.1 Arial 10: "x"
+  image 55.0 102.1 60.0 x 30.0 (60 x 30 pixels)
+  text 115.0-120.0 y 122.1 Arial 10: "y"
+  text 50.0-55.0 y 192.1 Arial 10: "x"
+  image 55.0 152.1 60.0 x 30.0 (60 x 30 pixels)
+  text 115.0-120.0 y 192.1 Arial 10: "y"
+  text 50.0-55.0 y 224.1 Arial 10: "x"
+  image 55.0 204.1 60.0 x 30.0 (60 x 30 pixels)
+  text 115.0-120.0 y 224.1 Arial 10: "y"
+  text 50.0-70.0 y 256.1 Arial 10: "after"</pre>
+<p class="para">Auch eine <code class="literal">external-<wbr>graphic</code> ohne
+        <code class="literal">display?: #t</code>, die außerhalb jedes Absatzes steht,
+        beginnt eine Zeile, und Text oder eine Grafik dahinter setzt diese
+        Zeile fort. Ausgerichtet wird die Zeile nach
+        <code class="literal">quadding</code>, nicht nach
+        <code class="literal">display-<wbr>alignment</code>.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="text.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 5. Absätze und was in einer Zeile steht</span></a><a rel="next" class="next" href="docbook.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 7. DocBook setzen</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 8. From a Program – The dazzle-net Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The dazzle-net Book">
+<link rel="up" href="book-user.html" title="User's Guide">
+<link rel="prev" href="docbook.html" title="Chapter 7. Setting DocBook">
+<link rel="next" href="ref-classes.html" title="Appendix A. Flow Object Classes">
+<link rel="index" href="index-index.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/library.html" title="Deutsch">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle-net Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><span aria-current="page">Chapter 8. From a Program</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="docbook.html" title="Chapter 7. Setting DocBook"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-user.html" title="User's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle-net Book"><span class="way">Start</span></a><a rel="next" class="next" href="ref-classes.html" title="Appendix A. Flow Object Classes"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/library.html">Deutsch</a></nav>
+</header>
+<main id="text-">
+<section id="library" class="chapter">
+<h1 class="title"><span class="label">Chapter 8. </span>From a Program</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="library.html#library-calls"><span class="label">8.1. </span>The Calls</a></li>
+<li class="section"><a href="library.html#library-errors"><span class="label">8.2. </span>Errors</a><ol>
+<li class="section"><a href="library.html#library-errors-file"><span class="label">8.2.1. </span>What Happens to the File</a></li>
+</ol>
+</li>
+<li class="section"><a href="library.html#library-catalog"><span class="label">8.3. </span>The Catalog and the Declaration for XML</a><ol>
+<li class="section"><a href="library.html#library-sgml"><span class="label">8.3.1. </span>A Document in SGML</a></li>
+</ol>
+</li>
+<li class="section"><a href="library.html#library-encodings"><span class="label">8.4. </span>Encodings</a></li>
+<li class="section"><a href="library.html#library-builtins"><span class="label">8.5. </span>Procedures and Variables: a Stylesheet Over Another</a></li>
+<li class="section"><a href="library.html#library-locations"><span class="label">8.6. </span>Where an Element Stands on the Page</a></li>
+<li class="section"><a href="library.html#library-many"><span class="label">8.7. </span>Many Documents, and Several at Once</a></li>
+<li class="section"><a href="library.html#library-fonts"><span class="label">8.8. </span>Fonts</a></li>
+<li class="section"><a href="library.html#library-beneath"><span class="label">8.9. </span>The Classes Beneath</a></li>
+<li class="section"><a href="library.html#library-text"><span class="label">8.10. </span>Writing Text From a Program</a></li>
+</ol>
+</nav>
+<p class="para">The package <code class="literal">Dazzle.Pdf</code> sets a PDF from inside a
+    .NET program: a document and a stylesheet go in, a PDF comes out.
+    This chapter describes its interface, says what a program gets when
+    something is wrong, and shows what the command does by itself and a
+    program has to do. <a class="xref" href="install-project.html">Chapter 3, “The Library in a Project” in <cite>Installation</cite></a> puts the
+    package into a project. The programs below are whole; each was
+    compiled and run. They set this letter:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span> <span class="a">encoding</span>=<span class="s">"UTF-8"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> letter [
+<span class="d">&#60;!ELEMENT</span> letter (para+)&#62;
+<span class="d">&#60;!ELEMENT</span> para   (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ATTLIST</span> letter id ID <span class="k">#IMPLIED</span>&#62;
+<span class="d">&#60;!ATTLIST</span> para   id ID <span class="k">#IMPLIED</span>&#62;
+]&#62;
+&#60;<span class="t">letter</span> <span class="a">id</span>=<span class="s">"all"</span>&#62;
+&#60;<span class="t">para</span>&#62;Dear reader,&#60;/<span class="t">para</span>&#62;
+&#60;<span class="t">para</span> <span class="a">id</span>=<span class="s">"offer"</span>&#62;the café in the Straße is open again.&#60;/<span class="t">para</span>&#62;
+&#60;<span class="t">para</span> <span class="a">id</span>=<span class="s">"end"</span>&#62;Yours — the baker&#60;/<span class="t">para</span>&#62;
+&#60;/<span class="t">letter</span>&#62;</code></pre>
+<p class="para">with this stylesheet:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+&#60;style-sheet&#62;
+&#60;style-specification&#62;
+&#60;style-specification-body&#62;
+(<span class="k">define</span> salutation-size <span class="n">14pt</span>)
+
+(<span class="k">element</span> letter
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">148mm</span>
+    <span class="a">page-height:</span> <span class="n">105mm</span>
+    <span class="a">left-margin:</span> <span class="n">20mm</span>
+    <span class="a">right-margin:</span> <span class="n">20mm</span>
+    <span class="a">top-margin:</span> <span class="n">20mm</span>
+    <span class="a">bottom-margin:</span> <span class="n">20mm</span>
+    <span class="a">font-family-name:</span> <span class="s">"Arial"</span>
+    <span class="a">font-size:</span> <span class="n">11pt</span>
+    <span class="a">line-spacing:</span> <span class="n">14pt</span>
+    (process-children)))
+
+(<span class="k">element</span> para
+  (<span class="k">make</span> paragraph
+    <span class="a">space-after:</span> <span class="n">8pt</span>
+    <span class="a">font-size:</span> (<span class="k">if</span> (first-sibling?) salutation-size <span class="n">11pt</span>)
+    (process-children)))
+&#60;/style-specification-body&#62;
+&#60;/style-specification&#62;
+&#60;/style-sheet&#62;</code></pre>
+<section id="library-calls" class="section">
+<h2 class="title"><span class="label">8.1. </span>The Calls</h2>
+<p class="para"><span id="library-calls-indexterm-1" class="indexterm"></span><span id="library-calls-indexterm-2" class="indexterm"></span><span id="library-calls-indexterm-3" class="indexterm"></span>There is one static class,
+      <code class="classname">DssslProcessor</code>, in the namespace
+      <code class="literal">Dazzle.Pdf</code>. Its methods differ in where the PDF
+      goes:</p>
+<pre class="programlisting">
+<code class="language-csharp"><span class="k">using</span> System.Text;
+<span class="k">using</span> Dazzle.Pdf;
+
+<span class="c">// to a file</span>
+DssslProcessor.GeneratePdf(<span class="s">"library-letter.xml"</span>, <span class="s">"library-letter.dsl"</span>, <span class="s">"library-first.pdf"</span>);
+
+<span class="c">// to a stream</span>
+<span class="k">using</span> (<span class="k">var</span> stream = File.Create(<span class="s">"library-stream.pdf"</span>))
+    DssslProcessor.GeneratePdf(<span class="s">"library-letter.xml"</span>, <span class="s">"library-letter.dsl"</span>, stream);
+
+<span class="c">// to memory</span>
+byte[] pdf = DssslProcessor.GeneratePdfBytes(<span class="s">"library-letter.xml"</span>, <span class="s">"library-letter.dsl"</span>);
+
+Console.WriteLine(Encoding.ASCII.GetString(pdf, <span class="n">0</span>, <span class="n">5</span>));
+Console.WriteLine(pdf.Length == <span class="k">new</span> FileInfo(<span class="s">"library-first.pdf"</span>).Length);</code></pre>
+<pre class="screen">
+%PDF-
+True</pre>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 50%"><col style="width: 50%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Method</th>
+<th class="entry" scope="col">Where the PDF goes</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="methodname">GeneratePdf</code> with a
+              <code class="literal">string</code> as third argument</td>
+<td class="entry">into the file of that path</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">GeneratePdf</code> with a
+              <code class="literal">Stream</code></td>
+<td class="entry">into the stream, which stays open and is the
+              caller's to close; the stream must be able to seek</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">GeneratePdfBytes</code></td>
+<td class="entry">back to the caller, as <code class="literal">byte[]</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">GeneratePdfWithLocations</code></td>
+<td class="entry">back to the caller, with the places of elements
+              (<a class="xref" href="library.html#library-locations">Section 8.6</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">BundledCatalogPath</code></td>
+<td class="entry">makes no PDF: answers the path of the catalog that
+              comes with the package</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="library-calls-indexterm-4" class="indexterm"></span><span id="library-calls-indexterm-5" class="indexterm"></span>A stream that cannot seek, such as the response of a web server
+      or a stream that compresses, ends the call with a
+      <code class="code">NotSupportedException</code>. For such a one take
+      <code class="methodname">GeneratePdfBytes</code> and write the bytes to
+      it.</p>
+<p class="para">The first two arguments are always the path of the document and
+      the path of the stylesheet. Both are paths of files; there is no
+      call that takes a text. A relative path counts from the current
+      directory of the program, and so does the relative path of a
+      picture in a stylesheet. The last argument of every call that makes
+      a PDF is the path of a catalog and may be left out
+      (<a class="xref" href="library.html#library-catalog">Section 8.3</a>).</p>
+<p class="para"><span id="library-calls-indexterm-6" class="indexterm"></span>The calls know nothing of the options of the command. The
+      package does not look at the variables that say an encoding to the
+      command, <code class="envar engine">SP_ENCODING</code> and its
+      kin.</p>
+</section>
+<section id="library-errors" class="section">
+<h2 class="title"><span class="label">8.2. </span>Errors</h2>
+<p class="para"><span id="library-errors-indexterm-1" class="indexterm"></span><span id="library-errors-indexterm-2" class="indexterm"></span><span id="library-errors-indexterm-3" class="indexterm"></span>Whatever the parser or the engine has to say makes the call fail
+      with a <code class="classname">DssslProcessingException</code>, a warning
+      as well as an error. That is stricter than the command, which
+      prints the message and goes on. The message of the exception is a
+      first line that says which of three steps failed, and then the
+      messages of that step, a line each, with the file, the line and
+      the column where there is a place. The steps are the document, the reading of the
+      stylesheet, and the processing. A step that has a message is the
+      last one: with an error in the document the stylesheet is not
+      looked at. What fails when the pages are set, a font that is not
+      there or a page without a model, is a
+      <code class="classname">DssslProcessingException</code> too; its message is
+      a sentence without that first line and without a place.</p>
+<p class="para">This program makes eight mistakes and prints what it
+      gets:</p>
+<pre class="programlisting">
+<code class="language-csharp"><span class="k">using</span> Dazzle.Pdf;
+
+Directory.CreateDirectory(<span class="s">"library-wrong"</span>);
+<span class="k">var</span> sheet = File.ReadAllText(<span class="s">"library-letter.dsl"</span>);
+<span class="k">var</span> letter = File.ReadAllText(<span class="s">"library-letter.xml"</span>);
+
+<span class="c">// a document that is not valid, stylesheets with a mistake each, a document without pages</span>
+Write(<span class="s">"tags.xml"</span>, letter.Replace(<span class="s">"&#60;para id=\"end\"&#62;"</span>, <span class="s">"&#60;par id=\"end\"&#62;"</span>));
+Write(<span class="s">"value.dsl"</span>, sheet.Replace(<span class="s">"space-after: 8pt"</span>, <span class="s">"space-after: 'wide"</span>));
+Write(<span class="s">"bare.dsl"</span>, <span class="s">"(element letter (process-children))\n"</span>);
+Write(<span class="s">"string.dsl"</span>, sheet.Replace(<span class="s">"(process-children)))\n&#60;/style"</span>, <span class="s">"(literal 7)))\n&#60;/style"</span>));
+Write(<span class="s">"nothing.dsl"</span>, sheet.Replace(<span class="s">"(process-children)))\n\n(element para"</span>, <span class="s">"(empty-sosofo)))\n\n(element para"</span>));
+Write(<span class="s">"nopage.dsl"</span>, sheet.Replace(<span class="s">"(element letter\n"</span>, <span class="s">"(element memo\n"</span>));
+
+Try(<span class="s">"tags.xml"</span>, <span class="s">"../library-letter.dsl"</span>);
+Try(<span class="s">"gone.xml"</span>, <span class="s">"../library-letter.dsl"</span>);
+Try(<span class="s">"../library-letter.xml"</span>, <span class="s">"gone.dsl"</span>);
+Try(<span class="s">"../library-letter.xml"</span>, <span class="s">"bare.dsl"</span>);
+Try(<span class="s">"../library-letter.xml"</span>, <span class="s">"value.dsl"</span>);
+Try(<span class="s">"../library-letter.xml"</span>, <span class="s">"string.dsl"</span>);
+Try(<span class="s">"../library-letter.xml"</span>, <span class="s">"nothing.dsl"</span>);
+Try(<span class="s">"../library-letter.xml"</span>, <span class="s">"nopage.dsl"</span>);
+
+<span class="k">void</span> Write(string name, string text) =&#62; File.WriteAllText(Path.Combine(<span class="s">"library-wrong"</span>, name), text);
+
+<span class="k">void</span> Try(string document, string stylesheet)
+{
+    Console.WriteLine($<span class="s">"-- {document}, {stylesheet}"</span>);
+    <span class="k">try</span>
+    {
+        <span class="k">var</span> pdf = DssslProcessor.GeneratePdfBytes(<span class="s">"library-wrong/"</span> + document, <span class="s">"library-wrong/"</span> + stylesheet);
+        Console.WriteLine($<span class="s">"no exception, {(pdf.Length == 0 ? "</span>no bytes<span class="s">" : "</span>a PDF<span class="s">")}"</span>);
+    }
+    <span class="k">catch</span> (Exception e)
+    {
+        Console.WriteLine($<span class="s">"{e.GetType().Name}: {e.Message}"</span>);
+    }
+}</code></pre>
+<pre class="screen">
+-- tags.xml, ../library-letter.dsl
+DssslProcessingException: XML document parsing failed:
+library-wrong/tags.xml:11:8:E: there is no attribute id
+library-wrong/tags.xml:11:13:E: element 'par' undefined
+library-wrong/tags.xml:11:37:E: end tag for element 'para' which is not open
+library-wrong/tags.xml:12:8:W: end tag for 'par' omitted, but OMITTAG NO
+-- gone.xml, ../library-letter.dsl
+DssslProcessingException: XML document parsing failed:
+E: cannot open library-wrong/gone.xml (File not found)
+&#60;program&#62;/out/sgml/xml.dcl:180:2:E: document end in prolog
+-- ../library-letter.xml, gone.dsl
+DssslProcessingException: DSSSL stylesheet parsing failed:
+E: cannot open library-wrong/gone.dsl (File not found)
+-- ../library-letter.xml, bare.dsl
+DssslProcessingException: DSSSL stylesheet parsing failed:
+library-wrong/bare.dsl:2:0:E: invalid character '(' in prolog
+library-wrong/bare.dsl:2:36:E: document end in prolog
+-- ../library-letter.xml, value.dsl
+DssslProcessingException: DSSSL stylesheet parsing failed:
+library-wrong/value.dsl:25:24:E: Invalid value for characteristic space-after
+-- ../library-letter.xml, string.dsl
+DssslProcessingException: DSSSL processing failed:
+library-wrong/string.dsl:25:17:E: notAString: argument 0:
+    OpenJade.Style.IntegerObj
+library-wrong/string.dsl:25:17:E: notAString: argument 0:
+    OpenJade.Style.IntegerObj
+library-wrong/string.dsl:25:17:E: notAString: argument 0:
+    OpenJade.Style.IntegerObj
+-- ../library-letter.xml, nothing.dsl
+InvalidOperationException: Cannot save a PDF document with no pages.
+-- ../library-letter.xml, nopage.dsl
+no exception, no bytes</pre>
+<p class="para">The line and the column are numbers in the text of the message
+      only; the exception has no properties for them. The place in a
+      stylesheet is seldom the place of the mistake: the line is one too
+      high, and often it is the line where the whole expression or the
+      stylesheet ends (<a class="xref" href="command.html#command-messages">Section 2.11</a>). A mistake
+      that a rule makes is said each time the rule is used.</p>
+<p class="para">Two of the eight are no
+      <code class="classname">DssslProcessingException</code>:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="library-errors-indexterm-4" class="indexterm"></span>A page sequence in which nothing is set has no page, and
+          PDFsharp refuses to write such a file. Its
+          <code class="code">InvalidOperationException</code> comes through as it is.
+          Catch <code class="literal">Exception</code> where the documents are not
+          your own: the engine too can stop with an exception of the
+          runtime, for instance at a <code class="literal">table<span class="nb">-c</span>ell</code>
+          outside a table.</p>
+</li>
+<li class="listitem"><p class="para">Where no rule makes a page sequence, nothing is written
+          and nothing is said: the array is empty, the file has no
+          bytes. A program looks at the length.</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="library-errors-indexterm-5" class="indexterm"></span>Not every mistake in a stylesheet has a message. A name that is
+      defined nowhere, or a parenthesis that is missing, can cost the
+      rule it stands in or the rest of the stylesheet, and the call
+      succeeds.
+      <a class="xref" href="generate.html#generate-silent">Section 3.10</a> shows such cases. So a new
+      stylesheet is judged by its pages, not by the missing
+      exception.</p>
+<section id="library-errors-file" class="section">
+<h3 class="title"><span class="label">8.2.1. </span>What Happens to the File</h3>
+<p class="para"><span id="library-errors-file-indexterm-1" class="indexterm"></span>The call that takes a path creates the file before it reads
+        anything. If it then fails, the file is there with no bytes, and
+        what it held before is gone. Where an older PDF must survive a
+        failed run, take the bytes and write the file yourself:</p>
+<pre class="programlisting">
+<code class="language-csharp"><span class="k">using</span> Dazzle.Pdf;
+
+File.WriteAllText(<span class="s">"library-file.pdf"</span>, <span class="s">"yesterday's letter"</span>);
+<span class="k">try</span>
+{
+    DssslProcessor.GeneratePdf(<span class="s">"library-letter.xml"</span>, <span class="s">"library-gone.dsl"</span>, <span class="s">"library-file.pdf"</span>);
+}
+<span class="k">catch</span> (DssslProcessingException)
+{
+    Console.WriteLine($<span class="s">"library-file.pdf has {new FileInfo("</span>library-file.pdf<span class="s">").Length} bytes"</span>);
+}
+
+<span class="c">// the bytes first, the file only when there are any</span>
+File.WriteAllText(<span class="s">"library-file.pdf"</span>, <span class="s">"yesterday's letter"</span>);
+<span class="k">try</span>
+{
+    <span class="k">var</span> pdf = DssslProcessor.GeneratePdfBytes(<span class="s">"library-letter.xml"</span>, <span class="s">"library-gone.dsl"</span>);
+    <span class="k">if</span> (pdf.Length &#62; <span class="n">0</span>)
+        File.WriteAllBytes(<span class="s">"library-file.pdf"</span>, pdf);
+}
+<span class="k">catch</span> (DssslProcessingException e)
+{
+    Console.WriteLine(e.Message);
+}
+Console.WriteLine($<span class="s">"library-file.pdf holds: {File.ReadAllText("</span>library-file.pdf<span class="s">")}"</span>);
+File.Delete(<span class="s">"library-file.pdf"</span>);</code></pre>
+<pre class="screen">
+library-file.pdf has 0 bytes
+DSSSL stylesheet parsing failed:
+E: cannot open library-gone.dsl (File not found)
+library-file.pdf holds: yesterday's letter</pre>
+</section>
+</section>
+<section id="library-catalog" class="section">
+<h2 class="title"><span class="label">8.3. </span>The Catalog and the Declaration for XML</h2>
+<p class="para"><span id="library-catalog-indexterm-1" class="indexterm"></span><span id="library-catalog-indexterm-2" class="indexterm"></span>A catalog says in which file a public identifier is found. The
+      package brings one, in the directory
+      <code class="filename made">sgml</code> beside its assembly, with the
+      document type of stylesheets; it is taken when no other is named.
+      <code class="methodname">BundledCatalogPath</code> answers where it
+      lies.</p>
+<p class="para">A catalog of your own <em class="emphasis">replaces</em> the
+      bundled one; it is not read in addition. Two things follow:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">It has to name the document type of stylesheets too, or no
+          stylesheet can be read. Copy the bundled directory and add
+          your lines to the copy of the file
+          <code class="filename made">catalog</code>.</p>
+</li>
+<li class="listitem"><p class="para"><span id="library-catalog-indexterm-3" class="indexterm"></span><span id="library-catalog-indexterm-4" class="indexterm"></span>Beside it must lie a file
+          <code class="filename made">xml.dcl</code>. The package reads
+          that file, from the directory of the catalog, before every
+          document: it is the SGML declaration that makes the parser
+          read XML.</p>
+</li>
+</ul>
+</div>
+<p class="para">A document whose document type declaration names a file, or
+      holds everything between its brackets as the letter does, needs no
+      catalog of its own. Take care with the path of a catalog: if there
+      is no file of that name, no exception says so, and the PDF has no
+      bytes.</p>
+<section id="library-sgml" class="section">
+<h3 class="title"><span class="label">8.3.1. </span>A Document in SGML</h3>
+<p class="para"><span id="library-sgml-indexterm-1" class="indexterm"></span>Because the declaration for XML is always read, a document is
+        always read as XML, and one in SGML fails as soon as it leaves
+        out a tag. The way around it is a directory in which
+        <code class="filename made">xml.dcl</code> is empty. Then nothing
+        stands before the document, and the parser takes SGML's own
+        declaration:</p>
+<pre class="programlisting">
+<code class="language-csharp"><span class="k">using</span> Dazzle.Pdf;
+
+<span class="c">// a directory with the files of the package, and an xml.dcl that is empty:</span>
+<span class="c">// no declaration for XML is read before the document, and it is SGML</span>
+<span class="k">var</span> bundled = Path.GetDirectoryName(DssslProcessor.BundledCatalogPath())!;
+Directory.CreateDirectory(<span class="s">"library-dtds"</span>);
+foreach (<span class="k">var</span> file <span class="k">in</span> Directory.GetFiles(bundled))
+    File.Copy(file, Path.Combine(<span class="s">"library-dtds"</span>, Path.GetFileName(file)), <span class="n">true</span>);
+File.WriteAllText(<span class="s">"library-dtds/xml.dcl"</span>, <span class="s">""</span>);
+
+Try(<span class="n">null</span>);
+Try(<span class="s">"library-dtds/catalog"</span>);
+
+<span class="k">void</span> Try(string? catalog)
+{
+    <span class="k">try</span>
+    {
+        DssslProcessor.GeneratePdf(<span class="s">"library-letter.sgml"</span>, <span class="s">"library-letter.dsl"</span>, <span class="s">"library-sgml.pdf"</span>, catalog);
+        Console.WriteLine(<span class="s">"library-sgml.pdf"</span>);
+    }
+    <span class="k">catch</span> (DssslProcessingException e)
+    {
+        Console.WriteLine(e.Message);
+    }
+}</code></pre>
+<p class="para">The letter in SGML:</p>
+<pre class="programlisting">
+<code class="language-sgml"><span class="d">&#60;!DOCTYPE</span> letter [
+<span class="d">&#60;!ELEMENT</span> letter - O (para+)&#62;
+<span class="d">&#60;!ELEMENT</span> para   - O (<span class="k">#PCDATA)</span>&#62;
+]&#62;
+&#60;<span class="t">letter</span>&#62;
+&#60;<span class="t">para</span>&#62;Dear reader,
+&#60;<span class="t">para</span>&#62;end tags may be left out here.</code></pre>
+<p class="para">The first try is with the bundled catalog, the second with the
+        copy:</p>
+<pre class="screen">
+XML document parsing failed:
+library-letter.sgml:7:5:E: element 'para' not allowed here
+library-letter.sgml:7:37:W: end tag for 'para' omitted, but OMITTAG NO
+library-letter.sgml:7:37:W: end tag for 'para' omitted, but OMITTAG NO
+library-letter.sgml:7:37:W: end tag for 'letter' omitted, but OMITTAG NO
+library-sgml.pdf</pre>
+<p class="para">A document that needs a declaration of its own brings it in
+        its first lines, or it lies in
+        <code class="filename made">xml.dcl</code> of that
+        directory.</p>
+</section>
+</section>
+<section id="library-encodings" class="section">
+<h2 class="title"><span class="label">8.4. </span>Encodings</h2>
+<p class="para"><span id="library-encodings-indexterm-1" class="indexterm"></span><span id="library-encodings-indexterm-2" class="indexterm"></span>Files are read as UTF-8, with or without a byte order mark. A
+      document may say another encoding in its XML declaration;
+      <code class="literal">ISO<span class="nb">-8</span>859<span class="nb">-1</span></code> works. This program writes the letter
+      four times and sets it:</p>
+<pre class="programlisting">
+<code class="language-csharp"><span class="k">using</span> System.Text;
+<span class="k">using</span> Dazzle.Pdf;
+
+<span class="k">var</span> letter = File.ReadAllText(<span class="s">"library-letter.xml"</span>);
+<span class="k">var</span> sheet = File.ReadAllText(<span class="s">"library-letter.dsl"</span>).Replace(<span class="s">"(process-children)))\n&#60;/"</span>, <span class="s">"(literal \"» \") (process-children)))\n&#60;/"</span>);
+File.WriteAllText(<span class="s">"library-coded.dsl"</span>, sheet, <span class="k">new</span> UTF8Encoding(<span class="n">false</span>));
+
+Set(<span class="s">"UTF-8"</span>, <span class="k">new</span> UTF8Encoding(<span class="n">false</span>));
+Set(<span class="s">"ISO-8859-1"</span>, Encoding.Latin1);
+Set(<span class="s">"UTF-16"</span>, Encoding.Unicode);
+
+<span class="c">// the declaration says one encoding, the file is in another</span>
+Set(<span class="s">"UTF-8"</span>, Encoding.Latin1);
+
+<span class="k">void</span> Set(string declared, Encoding encoding)
+{
+    <span class="k">var</span> text = letter.Replace(<span class="s">"UTF-8"</span>, declared).Replace(<span class="s">"—"</span>, <span class="s">"-"</span>);
+    File.WriteAllText(<span class="s">"library-coded.xml"</span>, text, encoding);
+    Console.WriteLine($<span class="s">"-- it says {declared}, it is {encoding.WebName}"</span>);
+    <span class="k">try</span>
+    {
+        <span class="k">var</span> pdf = DssslProcessor.GeneratePdfBytes(<span class="s">"library-coded.xml"</span>, <span class="s">"library-coded.dsl"</span>);
+        File.WriteAllBytes($<span class="s">"library-{declared}-{encoding.WebName}.pdf"</span>, pdf);
+    }
+    <span class="k">catch</span> (DssslProcessingException e)
+    {
+        Console.WriteLine(string.Join(<span class="s">"\n"</span>, e.Message.Split(<span class="s">'\n'</span>).Take(<span class="n">2</span>)));
+    }
+}</code></pre>
+<pre class="screen">
+-- it says UTF-8, it is utf-8
+-- it says ISO-8859-1, it is iso-8859-1
+-- it says UTF-16, it is utf-16
+XML document parsing failed:
+library-coded.xml:2:0:E: non-SGML character 0
+-- it says UTF-8, it is iso-8859-1</pre>
+<p class="para"><span id="library-encodings-indexterm-3" class="indexterm"></span>UTF-16 is not read. And the last case has no message although it
+      is wrong: a file that says UTF-8 and is in another encoding is
+      taken as it comes, and on the page the letters with accents are
+      replaced and a space or a line end after them is lost. A stylesheet
+      has no place to say an encoding: write it in UTF-8.</p>
+</section>
+<section id="library-builtins" class="section">
+<h2 class="title"><span class="label">8.5. </span>Procedures and Variables: a Stylesheet Over Another</h2>
+<p class="para"><span id="library-builtins-indexterm-1" class="indexterm"></span><span id="library-builtins-indexterm-2" class="indexterm"></span>Part of the language is itself written in DSSSL, in the file
+      <code class="filename">src<span class="nb">/p</span>df/<wbr>sgml/<wbr>builtins.dsl</code>: among others
+      <code class="literal">cadr</code> and its kin, <code class="literal">map</code>,
+      <code class="literal">reduce</code>, the comparisons
+      <code class="literal">string&#62;?</code> and
+      <code class="literal">string<span class="nb">-c</span>i=?</code>, and
+      <code class="literal">node<span class="nb">-l</span>ist-<wbr>filter</code>,
+      <code class="literal">node<span class="nb">-l</span>ist-<wbr>reduce</code>,
+      <code class="literal">node<span class="nb">-l</span>ist<span class="nb">-l</span>ast</code> and most other procedures for
+      node lists. The command reads this file before every stylesheet.
+      The library does not. A stylesheet that uses one of these names is
+      right with the command and goes wrong from a program, where the
+      name is defined nowhere. Mostly there is no message: the rule with
+      <code class="literal">map</code> is dropped,
+      <code class="literal">(string&#62;? "a" "b")</code> counts as true. Or there is
+      one about something else. The file comes with the
+      package, and a stylesheet can take it in.</p>
+<p class="para"><span id="library-builtins-indexterm-3" class="indexterm"></span>The other thing a program often wants is to hand a value to the
+      stylesheet. There is no argument for it, and the option
+      <code class="option"><span class="nb">-V</span></code> of the command would not help either
+      (<a class="xref" href="command.html#command-values">Section 2.5</a>). Both are done by one small
+      stylesheet that the program writes and that is laid over the real
+      one. The real one is this:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+&#60;style-sheet&#62;
+&#60;style-specification&#62;
+&#60;style-specification-body&#62;
+(<span class="k">define</span> heading <span class="s">"To whom it may concern"</span>)
+
+(<span class="k">element</span> letter
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">148mm</span>
+    <span class="a">page-height:</span> <span class="n">105mm</span>
+    <span class="a">left-margin:</span> <span class="n">20mm</span>
+    <span class="a">top-margin:</span> <span class="n">20mm</span>
+    <span class="a">font-family-name:</span> <span class="s">"Arial"</span>
+    <span class="a">font-size:</span> <span class="n">11pt</span>
+    <span class="a">line-spacing:</span> <span class="n">14pt</span>
+    (<span class="k">make</span> paragraph
+      <span class="a">font-weight:</span> 'bold
+      (literal heading))
+    (<span class="k">make</span> paragraph
+      (literal (cadr '(<span class="s">"first"</span> <span class="s">"second"</span> <span class="s">"third"</span>))
+               <span class="s">": "</span>
+               (apply string-append (map (<span class="k">lambda</span> (s) (string-append <span class="s">"["</span> s <span class="s">"]"</span>))
+                                         '(<span class="s">"a"</span> <span class="s">"b"</span>)))))))
+&#60;/style-specification-body&#62;
+&#60;/style-specification&#62;
+&#60;/style-sheet&#62;</code></pre>
+<p class="para">The program:</p>
+<pre class="programlisting">
+<code class="language-csharp"><span class="k">using</span> Dazzle.Pdf;
+
+<span class="c">// the stylesheet by itself: cadr and map are not known here, and the rule is lost</span>
+Console.WriteLine($<span class="s">"{DssslProcessor.GeneratePdfBytes("</span>library-letter.xml<span class="s">", "</span>library-list.dsl<span class="s">").Length} bytes"</span>);
+
+<span class="c">// a stylesheet over it, written by the program: definitions of its own before</span>
+<span class="c">// it, and behind it the procedures the command has by itself</span>
+File.WriteAllText(<span class="s">"library-over.dsl"</span>, Over(<span class="s">"library-list.dsl"</span>, (<span class="s">"heading"</span>, <span class="s">"To the baker"</span>)));
+DssslProcessor.GeneratePdf(<span class="s">"library-letter.xml"</span>, <span class="s">"library-over.dsl"</span>, <span class="s">"library-over.pdf"</span>);
+
+<span class="k">static</span> string Over(string stylesheet, params (string Name, string Value)[] definitions)
+{
+    <span class="k">var</span> sgml = Path.GetDirectoryName(DssslProcessor.BundledCatalogPath());
+    <span class="k">var</span> defines = definitions.Select(d =&#62;
+        $<span class="s">"(define {d.Name} \"{string.Concat(d.Value.Select(c =&#62; $"</span>\\U-{(int)c:X4};<span class="s">"))}\")"</span>);
+    <span class="k">return</span> $<span class="s">""</span><span class="s">"</span>
+        &#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+        &#60;!ENTITY sheet    SYSTEM <span class="s">"{Path.GetFullPath(stylesheet)}"</span> CDATA DSSSL&#62;
+        &#60;!ENTITY builtins SYSTEM <span class="s">"{Path.Combine(sgml!, "</span>builtins.dsl<span class="s">")}"</span> CDATA DSSSL&#62;
+        ]&#62;
+        &#60;style-sheet&#62;
+        &#60;style-specification <span class="k">use</span>=<span class="s">"sheet builtins"</span>&#62;
+        &#60;style-specification-body&#62;
+        {string.Join(<span class="s">"\n"</span>, defines)}
+        &#60;/style-specification-body&#62;
+        &#60;/style-specification&#62;
+        &#60;external-specification id=<span class="s">"sheet"</span> document=<span class="s">"sheet"</span>&#62;
+        &#60;style-specification id=<span class="s">"builtins"</span>&#62;
+        &#60;style-specification-body content=<span class="s">"builtins"</span>&#62;
+        &#60;/style-specification&#62;
+        &#60;/style-sheet&#62;
+        <span class="s">""</span><span class="s">";</span>
+}</code></pre>
+<pre class="screen">
+0 bytes</pre>
+<p class="para">By itself the stylesheet makes nothing: its only rule uses
+      <code class="literal">cadr</code> and <code class="literal">map</code>. With the
+      stylesheet over it the page is there, and the heading is the
+      program's:</p>
+<pre class="screen">
+  text 56.7-122.1 y 68.4 Arial,Bold 11: "To the baker"
+  text 56.7-122.7 y 82.4 Arial 11: "second: [a][b]"</pre>
+<p class="para">How it works:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="library-builtins-indexterm-4" class="indexterm"></span>The attribute <code class="literal">use</code> names the parts this
+          stylesheet stands on, by their IDs. A definition in the upper
+          one wins over a definition of the same name below.</p>
+</li>
+<li class="listitem"><p class="para"><span id="library-builtins-indexterm-5" class="indexterm"></span>With rules it is the other way round: where both have a rule
+          for the same element, the lower one is taken. A rule of the
+          upper stylesheet comes to pass only when its pattern says
+          more, <code class="literal">(element (letter para) ...)</code> against
+          <code class="literal">(element para ...)</code>. So make what is to be
+          changed a definition.</p>
+</li>
+<li class="listitem"><p class="para">The value is written with every character as
+          <code class="literal">\U-</code> and its number in hexadecimal. A
+          quotation mark, a backslash or a <code class="literal">&#60;</code> in
+          the value can then do no harm.</p>
+</li>
+<li class="listitem"><p class="para">The paths in the two entity declarations are absolute here.
+          A relative one counts from the directory of the stylesheet
+          that holds it.</p>
+</li>
+</ul>
+</div>
+<p class="para">A number is written as it is, without the quotation marks, a
+      length with its unit, a truth value as <code class="literal">#t</code> or
+      <code class="literal">#f</code>. Larger data belongs in the document: write
+      it there as an element or an attribute.</p>
+</section>
+<section id="library-locations" class="section">
+<h2 class="title"><span class="label">8.6. </span>Where an Element Stands on the Page</h2>
+<p class="para"><span id="library-locations-indexterm-1" class="indexterm"></span><span id="library-locations-indexterm-2" class="indexterm"></span><span id="library-locations-indexterm-3" class="indexterm"></span><code class="methodname">GeneratePdfWithLocations</code> answers a
+      <code class="classname">PdfResult</code> with two properties:
+      <code class="property">Pdf</code>, the bytes, and
+      <code class="property">Locations</code>, a dictionary from the ID of an
+      element to a <code class="classname">PdfElementLocation</code>. That has
+      the number of the page, <code class="property">Page</code>, counted from 1
+      whatever number is printed on it, and
+      <code class="property">X</code> and <code class="property">Y</code>, in points from
+      the upper left corner of the page. <code class="property">Y</code> is the top
+      of the element's first line. <code class="property">X</code> is the left edge
+      of the area the element is in, the body of the page, a column or the
+      content of a table cell, without the start indent; for an element
+      that begins within a paragraph it is the place in the
+      line.</p>
+<p class="para">With it a program puts something on the finished PDF that
+      belongs to an element. This one draws a bar in the margin beside a
+      paragraph. PDFsharp, which the package brings along, opens the
+      bytes again:</p>
+<pre class="programlisting">
+<code class="language-csharp"><span class="k">using</span> Dazzle.Pdf;
+<span class="k">using</span> PdfSharp.Drawing;
+<span class="k">using</span> PdfSharp.Pdf.IO;
+
+PdfResult result = DssslProcessor.GeneratePdfWithLocations(<span class="s">"library-letter.xml"</span>, <span class="s">"library-letter.dsl"</span>);
+
+foreach (<span class="k">var</span> (id, place) <span class="k">in</span> result.Locations)
+    Console.WriteLine(FormattableString.Invariant($<span class="s">"{id}: page {place.Page}, {place.X:0.0} from the left, {place.Y:0.0} from the top"</span>));
+
+<span class="c">// a bar in the margin beside the paragraph "offer"</span>
+<span class="k">var</span> offer = result.Locations[<span class="s">"offer"</span>];
+<span class="k">using</span> <span class="k">var</span> pdf = PdfReader.Open(<span class="k">new</span> MemoryStream(result.Pdf), PdfDocumentOpenMode.Modify);
+<span class="k">using</span> (<span class="k">var</span> page = XGraphics.FromPdfPage(pdf.Pages[offer.Page - <span class="n">1</span>]))
+    page.DrawRectangle(XBrushes.Firebrick, offer.X - <span class="n">10</span>, offer.Y, <span class="n">3</span>, <span class="n">14</span>);
+pdf.Save(<span class="s">"library-marked.pdf"</span>);</code></pre>
+<pre class="screen">
+offer: page 1, 56.7 from the left, 78.7 from the top
+end: page 1, 56.7 from the left, 100.7 from the top</pre>
+<p class="para">What has a location:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="library-locations-indexterm-4" class="indexterm"></span>Elements with an ID, that is, with an attribute the DTD
+          declares as <code class="literal">ID</code>. The name of the attribute
+          does not matter; a document without such a declaration has no
+          locations.</p>
+</li>
+<li class="listitem"><p class="para">Of these, the elements processed in the initial mode. One
+          that appears only under <code class="literal">with<span class="nb">-m</span>ode</code> has
+          none.</p>
+</li>
+<li class="listitem"><p class="para">Not an element whose own rule makes the page sequence: the
+          letter has the ID <code class="literal">all</code> and is missing above.
+          The place is noted before the page sequence is there. Give an
+          ID to the first element inside it. Only for the first page
+          sequence of a document does a
+          <code class="literal">declare-<wbr>initial-<wbr>value</code> or a
+          <code class="literal">declare-<wbr>characteristic</code> in the stylesheet,
+          whichever, help as well: the element then has its place.</p>
+</li>
+<li class="listitem"><p class="para">Not an empty element with nothing behind it in its page
+          sequence.</p>
+</li>
+</ul>
+</div>
+<p class="para"><code class="property">Y</code> is below the
+      <code class="literal">space-<wbr>before</code> of the element. The end of an
+      element is not told; the beginning of the next one is.</p>
+</section>
+<section id="library-many" class="section">
+<h2 class="title"><span class="label">8.7. </span>Many Documents, and Several at Once</h2>
+<p class="para"><span id="library-many-indexterm-1" class="indexterm"></span><span id="library-many-indexterm-2" class="indexterm"></span>Every call builds a parser, an engine and a layout of its own and
+      keeps nothing of them: neither the stylesheet nor a document type
+      is remembered for the next call. What stays between two calls is
+      the setting of the fonts and what PDFsharp keeps of the font files.
+      Nothing has to be opened, closed or disposed. The first call of a
+      program takes much longer than the others, since the runtime
+      compiles the code and the fonts are read.</p>
+<p class="para">Calls may run at the same time in several threads:</p>
+<pre class="programlisting">
+<code class="language-csharp"><span class="k">using</span> System.Collections.Concurrent;
+<span class="k">using</span> Dazzle.Pdf;
+
+<span class="k">var</span> letter = File.ReadAllText(<span class="s">"library-letter.xml"</span>);
+Directory.CreateDirectory(<span class="s">"library-letters"</span>);
+<span class="k">for</span> (int i = <span class="n">1</span>; i &#60;= <span class="n">40</span>; i++)
+    File.WriteAllText($<span class="s">"library-letters/{i}.xml"</span>, letter.Replace(<span class="s">"reader"</span>, $<span class="s">"reader {i}"</span>));
+
+<span class="c">// the first one alone: it finds the fonts for all that follow</span>
+DssslProcessor.GeneratePdfBytes(<span class="s">"library-letters/1.xml"</span>, <span class="s">"library-letter.dsl"</span>);
+
+<span class="k">var</span> failed = <span class="k">new</span> ConcurrentBag&#60;string&#62;();
+<span class="k">var</span> done = <span class="k">new</span> ConcurrentBag&#60;int&#62;();
+Parallel.For(<span class="n">1</span>, <span class="n">41</span>, i =&#62;
+{
+    <span class="k">try</span>
+    {
+        byte[] pdf = DssslProcessor.GeneratePdfBytes($<span class="s">"library-letters/{i}.xml"</span>, <span class="s">"library-letter.dsl"</span>);
+        <span class="k">if</span> (pdf.Length &#62; <span class="n">0</span>)
+            done.Add(i);
+    }
+    <span class="k">catch</span> (DssslProcessingException e)
+    {
+        failed.Add($<span class="s">"{i}: {e.Message}"</span>);
+    }
+});
+Console.WriteLine($<span class="s">"{done.Count} set, {failed.Count} failed"</span>);</code></pre>
+<pre class="screen">
+40 set, 0 failed</pre>
+<p class="para">Neither the engine nor the backend has variables that all calls
+      share and change, with the exception of what is set up once at the
+      first use: tables of the parser, and the font resolver. Two first
+      calls at the same instant can meet there, so the program makes one
+      call by itself before it starts the threads. Each call must have
+      an output of its own. The current directory belongs to the whole
+      program: do not change it while calls run.</p>
+</section>
+<section id="library-fonts" class="section">
+<h2 class="title"><span class="label">8.8. </span>Fonts</h2>
+<p class="para"><span id="library-fonts-indexterm-1" class="indexterm"></span><span id="library-fonts-indexterm-2" class="indexterm"></span>The fonts come from PDFsharp. If the program has set
+      <code class="code">GlobalFontSettings<wbr>.FontResolver</code> before the first call,
+      that resolver is asked. Otherwise the first call settles where fonts come from: on Windows
+      it is PDFsharp's own search, which knows six families of the
+      system and no other font; elsewhere the
+      <code class="literal">.ttf</code> files in the font directories of macOS,
+      found by their names. The setting holds for the whole program, also
+      for what it does with PDFsharp itself, and what is set later than
+      the first use may come too late. <a class="xref" href="install-fonts.html">Chapter 4, “Fonts” in <cite>Installation</cite></a>
+      describes all of it, with a program that brings its own font files,
+      which is what a server under Linux needs.</p>
+</section>
+<section id="library-beneath" class="section">
+<h2 class="title"><span class="label">8.9. </span>The Classes Beneath</h2>
+<p class="para"><span id="library-beneath-indexterm-1" class="indexterm"></span><span id="library-beneath-indexterm-2" class="indexterm"></span><code class="classname">DssslProcessor</code> is some two hundred lines
+      over public classes. A program that needs another arrangement --
+      a document parsed once and set with two stylesheets, a parser with
+      warnings turned on -- can take the classes of the parser and the engine from the
+      packages OpenSP and OpenJade and put these behind them:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="classname">PdfFOTBuilder</code></dt>
+<dd class="listitem"><p class="para">the backend the engine talks to. It is made with a
+            messenger of the engine and a file name;
+            <code class="methodname">PdfFOTBuilder<wbr>.GetExtensions</code> is the
+            table of extensions the engine is given;
+            <code class="methodname">PdfFOTBuilder<wbr>.Finish</code> sets the pages
+            and writes them, to a stream or to the file of that name.
+            Afterwards <code class="property">ElementLocations</code> has the
+            places of the elements. <code class="property">Errors</code> lists
+            what the backend cannot set; a program that drives the engine
+            itself looks at it before
+            <code class="methodname">Finish</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="classname">PdfRenderer</code></dt>
+<dd class="listitem"><p class="para">sets a list of <code class="classname">PdfPageSequence</code>
+            and writes the PDF. The builder makes that list. The classes
+            of the tree, <code class="classname">PdfParagraph</code>,
+            <code class="classname">PdfTable</code> and the others, are public
+            too, so a program could make pages without a stylesheet; they
+            are made for the backend and change with it.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><a class="xref" href="dev-overview.html">Chapter 1, “What dazzle-net Is Made Of” in <cite>Developer's Guide</cite></a> follows a run through these
+      classes.</p>
+</section>
+<section id="library-text" class="section">
+<h2 class="title"><span class="label">8.10. </span>Writing Text From a Program</h2>
+<p class="para"><span id="library-text-indexterm-1" class="indexterm"></span><span id="library-text-indexterm-2" class="indexterm"></span>For text files there is no such interface. The package
+      <code class="literal">Dazzle</code> holds the backend alone,
+      <code class="classname">TransformFOTBuilder</code>, and that backend is made
+      for a command: it asks for an application of the engine, from which
+      it takes the standard output and the encoding of the files. The
+      usual way to generate files from a build or a program is to start
+      the command <b class="command">dazzle</b>.</p>
+<p class="para">Without a second process it goes like this. The program derives
+      an application from the engine's <code class="code">DssslApp</code>, whose one
+      abstract method returns the backend, and runs it with the arguments
+      of the command:</p>
+<pre class="programlisting">
+<code class="language-csharp"><span class="k">using</span> Dazzle;
+<span class="k">using</span> Dazzle.Pdf;
+<span class="k">using</span> OpenJade.Style;
+<span class="k">using</span> OpenSP;
+
+System.Environment.SetEnvironmentVariable(<span class="s">"SP_ENCODING"</span>, <span class="s">"utf-8"</span>);
+
+<span class="k">var</span> catalog = DssslProcessor.BundledCatalogPath();
+<span class="k">var</span> declaration = Path.Combine(Path.GetDirectoryName(catalog)!, <span class="s">"xml.dcl"</span>);
+
+int status = <span class="k">new</span> Writer().run([<span class="s">"-c"</span>, catalog, <span class="s">"-d"</span>, <span class="s">"library-files.dsl"</span>, declaration, <span class="s">"library-letter.xml"</span>]);
+
+Console.WriteLine($<span class="s">"status {status}"</span>);
+Console.Write(File.ReadAllText(<span class="s">"library-out/letter.txt"</span>));
+
+<span class="c">// the application the backend asks for: the engine's own, with this backend in it</span>
+<span class="k">class</span> Writer : DssslApp
+{
+    <span class="k">public</span> Writer() : base(<span class="n">72000</span>) { }
+
+    <span class="k">public</span> <span class="k">override</span> FOTBuilder? makeFOTBuilder(out FOTBuilder.ExtensionTableEntry[]? extensions)
+    {
+        extensions = TransformFOTBuilder.GetExtensions();
+        <span class="k">return</span> <span class="k">new</span> TransformFOTBuilder(<span class="k">this</span>, <span class="n">false</span>, []);
+    }
+}</code></pre>
+<p class="para">The stylesheet:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+&#60;style-sheet&#62;
+&#60;style-specification&#62;
+&#60;style-specification-body&#62;
+(<span class="k">declare-flow-object-class</span> entity
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::entity"</span>)
+(<span class="k">declare-flow-object-class</span> directory
+  <span class="s">"UNREGISTERED::Dazzle//Flow Object Class::directory"</span>)
+
+(<span class="k">element</span> letter
+  (<span class="k">make</span> directory
+    <span class="a">path:</span> <span class="s">"library-out"</span>
+    (<span class="k">make</span> entity
+      <span class="a">system-id:</span> <span class="s">"letter.txt"</span>
+      (process-children))))
+
+(<span class="k">element</span> para
+  (sosofo-append (process-children) (literal <span class="s">"\U-000D;"</span>)))
+&#60;/style-specification-body&#62;
+&#60;/style-specification&#62;
+&#60;/style-sheet&#62;</code></pre>
+<pre class="screen">
+status 0
+Dear reader,
+the café in the Straße is open again.
+Yours — the baker</pre>
+<p class="para">What to know about it:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">It behaves as the command does, not as
+          <code class="classname">DssslProcessor</code>: messages go to the
+          standard error output, the status is 0 for most mistakes in a
+          stylesheet (<a class="xref" href="command.html#command-status">Section 2.13</a>), and the encoding
+          is taken from the environment.</p>
+</li>
+<li class="listitem"><p class="para">The package <code class="literal">Dazzle</code> has no catalog and no
+          document types. The program above takes them from
+          <code class="literal">Dazzle.Pdf</code>, which it uses as well; with
+          them come the procedures of
+          <code class="filename made">builtins.dsl</code>.
+          <a class="xref" href="install-project.html#install-project-both">Section 3.7, “Dazzle and Dazzle.Pdf Together” in <cite>Installation</cite></a> describes a project with
+          both packages.</p>
+</li>
+<li class="listitem"><p class="para">Make a new application for every run.</p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="docbook.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 7. Setting DocBook</span></a><a rel="next" class="next" href="ref-classes.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Appendix A. Flow Object Classes</span></a></nav>
+</footer>
+</body>
+</html>

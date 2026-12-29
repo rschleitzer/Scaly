@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2. The Tool – The dazzle-net Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The dazzle-net Book">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-what.html" title="Chapter 1. What There Is to Install">
+<link rel="next" href="install-project.html" title="Chapter 3. The Library in a Project">
+<link rel="index" href="index-install.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/install-tool.html" title="Deutsch">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle-net Book</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Chapter 2. The Tool</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Search the index"><a href="index-install.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="install-what.html" title="Chapter 1. What There Is to Install"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle-net Book"><span class="way">Start</span></a><a rel="next" class="next" href="install-project.html" title="Chapter 3. The Library in a Project"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/install-tool.html">Deutsch</a></nav>
+</header>
+<main id="text-">
+<section id="install-tool" class="chapter">
+<h1 class="title"><span class="label">Chapter 2. </span>The Tool</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="install-tool.html#install-tool-ways"><span class="label">2.1. </span>Three Places for It</a></li>
+<li class="section"><a href="install-tool.html#install-tool-runtime"><span class="label">2.2. </span>When It Does Not Start</a></li>
+<li class="section"><a href="install-tool.html#install-tool-sgml"><span class="label">2.3. </span>The Directory sgml, and xml.dcl</a></li>
+<li class="section"><a href="install-tool.html#install-tool-check"><span class="label">2.4. </span>A First Check</a></li>
+<li class="section"><a href="install-tool.html#install-tool-source"><span class="label">2.5. </span>Building It from the Sources</a></li>
+<li class="section"><a href="install-tool.html#install-tool-aot"><span class="label">2.6. </span>Not as One Native File</a></li>
+<li class="section"><a href="install-tool.html#install-tool-warnings"><span class="label">2.7. </span>What the Build Says</a></li>
+<li class="section"><a href="install-tool.html#install-tool-update"><span class="label">2.8. </span>Updating and Removing</a></li>
+</ol>
+</nav>
+<p class="para">The package Dazzle.Cli is a .NET tool: the SDK fetches it, lays it
+    down and makes a command of it. The commands of the first section
+    install the published version, which is behind these books for PDF
+    (<a class="xref" href="install-what.html#install-what-published">Section 1.4</a>); how the current one is
+    built and installed is said in
+    <a class="xref" href="install-tool.html#install-tool-source">Section 2.5</a>.</p>
+<section id="install-tool-ways" class="section">
+<h2 class="title"><span class="label">2.1. </span>Three Places for It</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">For the user</dt>
+<dd class="listitem"><p class="para"><span id="install-tool-ways-indexterm-1" class="indexterm"></span><span id="install-tool-ways-indexterm-2" class="indexterm"></span>The usual way:</p>
+<pre class="programlisting">
+<code class="language-sh">dotnet tool install -g Dazzle.Cli</code></pre>
+<p class="para"><span id="install-tool-ways-indexterm-3" class="indexterm"></span>The command lies in
+            <code class="filename made">~<span class="nb">/.</span>dotnet/<wbr>tools</code>, on Windows
+            in
+            <code class="filename made">%USERPROFILE%\.dotnet\tools</code>.
+            Where a shell does not find it, that directory is not on
+            its <code class="envar system">PATH</code>: add it, or open a new
+            shell if the SDK was only just installed.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">In a directory of your choice</dt>
+<dd class="listitem"><p class="para">for a build server, or for two versions side by
+            side:</p>
+<pre class="programlisting">
+<code class="language-sh">dotnet tool install Dazzle.Cli --tool-path tools
+tools/dazzle -t pdf -d letter.dsl letter.sgml</code></pre>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">For a project</dt>
+<dd class="listitem"><p class="para"><span id="install-tool-ways-indexterm-4" class="indexterm"></span>A manifest in the project's directory says which tools at which
+            versions belong to it, and is kept with its sources:</p>
+<pre class="programlisting">
+<code class="language-sh">dotnet new tool-manifest
+dotnet tool install Dazzle.Cli
+dotnet dazzle -t pdf -d letter.dsl letter.sgml</code></pre>
+<p class="para">The manifest is
+            <code class="filename made">.config/<wbr>dotnet-<wbr>tools.json</code>.
+            Whoever checks the project out runs
+            <b class="command">dotne<span class="nb">t t</span>oo<span class="nb">l r</span>estore</b> once. The command is
+            <b class="command">dotne<span class="nb">t d</span>azzle</b>, in the project's directory
+            and below it.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="install-tool-runtime" class="section">
+<h2 class="title"><span class="label">2.2. </span>When It Does Not Start</h2>
+<p class="para"><span id="install-tool-runtime-indexterm-1" class="indexterm"></span>The published tool 0.2.0 asks for the runtime 10.0.13. On a
+      machine that has an older 10.0 it installs, and when it is started
+      says <samp class="computeroutput">You must install or update .NET to run this
+      application</samp>, with the version it looked for and
+      those it found.</p>
+<p class="para"><b class="command">dotne<span class="nb">t --l</span>ist<span class="nb">-r</span>untimes</b> says what the machine
+      has. Update .NET 10; or build the tool from the sources
+      (<a class="xref" href="install-tool.html#install-tool-source">Section 2.5</a>): built as shown there, it
+      starts with any runtime 10.</p>
+</section>
+<section id="install-tool-sgml" class="section">
+<h2 class="title"><span class="label">2.3. </span>The Directory sgml, and xml.dcl</h2>
+<p class="para"><span id="install-tool-sgml-indexterm-1" class="indexterm"></span><span id="install-tool-sgml-indexterm-2" class="indexterm"></span><span id="install-tool-sgml-indexterm-3" class="indexterm"></span>Beside the program lies a directory
+      <code class="filename made">sgml</code> with six files. The program
+      finds five of them by itself: the
+      <code class="filename made">catalog</code> and what it names, that
+      is, the document types a stylesheet is read with, and
+      <code class="filename made">builtins.dsl</code>, the procedures that
+      are written in DSSSL. The sixth you name yourself:
+      <code class="filename made">xml.dcl</code>, the SGML declaration that
+      stands before an XML document on the command line
+      (<a class="xref" href="command.html#command-xml">Section 2.7, “XML Documents” in <cite>User's Guide</cite></a>). For a tool of the version
+      <var class="replaceable">v</var> the directory is:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Installed</th>
+<th class="entry" scope="col">The directory</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">with <code class="option"><span class="nb">-g</span></code></td>
+<td class="entry"><code class="filename made">~<span class="nb">/.</span>dotnet/<wbr>tools/<wbr>.store/<wbr>dazzle<wbr>.cli/<wbr><var class="replaceable">v</var>/<wbr>dazzle<wbr>.cli/<wbr><var class="replaceable">v</var>/<wbr>tools/<wbr>net10.0/<wbr>any<span class="nb">/s</span>gml</code></td>
+</tr>
+<tr class="row"><td class="entry">with <code class="option"><span class="nb">--t</span>ool<span class="nb">-p</span>ath</code>
+              <var class="replaceable">dir</var></td>
+<td class="entry"><code class="filename made"><var class="replaceable">dir</var><span class="nb">/.</span>store/<wbr>dazzle<wbr>.cli/<wbr><var class="replaceable">v</var>/<wbr>dazzle<wbr>.cli/<wbr><var class="replaceable">v</var>/<wbr>tools/<wbr>net10.0/<wbr>any<span class="nb">/s</span>gml</code></td>
+</tr>
+<tr class="row"><td class="entry">by a manifest</td>
+<td class="entry"><code class="filename made">~<span class="nb">/.</span>nuget/<wbr>packages/<wbr>dazzle<wbr>.cli/<wbr><var class="replaceable">v</var>/<wbr>tools/<wbr>net10.0/<wbr>any<span class="nb">/s</span>gml</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="install-tool-sgml-indexterm-4" class="indexterm"></span>These paths are long and change with the version. It is simplest
+      to copy <code class="filename made">xml.dcl</code> once to where the
+      documents are, or to keep the directory in a variable. The books do
+      the latter and call it
+      <code class="envar">DAZZLE_SGML</code>; the program itself does not look at
+      it. For a tool installed with <code class="option"><span class="nb">-g</span></code>:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="k">export</span> DAZZLE_SGML=$(dirname <span class="s">"$(find ~/.dotnet/tools/.store/dazzle.cli -name xml.dcl | head -1)"</span>)</code></pre>
+</section>
+<section id="install-tool-check" class="section">
+<h2 class="title"><span class="label">2.4. </span>A First Check</h2>
+<p class="para"><span id="install-tool-check-indexterm-1" class="indexterm"></span>A small document, <code class="filename made">install-<wbr>letter.xml</code>:</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> letter [
+<span class="d">&#60;!ELEMENT</span> letter (p+)&#62;
+<span class="d">&#60;!ELEMENT</span> p (<span class="k">#PCDATA)</span>&#62;
+]&#62;
+&#60;<span class="t">letter</span>&#62;
+&#60;<span class="t">p</span>&#62;Dear reader,&#60;/<span class="t">p</span>&#62;
+&#60;<span class="t">p</span>&#62;the tool is here, and it sets a page.&#60;/<span class="t">p</span>&#62;
+&#60;/<span class="t">letter</span>&#62;</code></pre>
+<p class="para">and a stylesheet for it,
+      <code class="filename made">install-<wbr>letter.dsl</code>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+&#60;style-sheet&#62;&#60;style-specification&#62;&#60;style-specification-body&#62;
+
+(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence
+    (process-children)))
+
+(<span class="k">element</span> p
+  (<span class="k">make</span> paragraph
+    <span class="a">space-before:</span> <span class="n">6pt</span>
+    (process-children)))
+
+&#60;/style-specification-body&#62;&#60;/style-specification&#62;&#60;/style-sheet&#62;</code></pre>
+<p class="para">These lines set the one with the other:</p>
+<pre class="programlisting">
+<code class="language-sh">dazzle -t pdf -o install-letter.pdf -d install-letter.dsl <span class="s">"$DAZZLE_SGML/xml.dcl"</span> install-letter.xml
+<span class="k">echo</span> <span class="s">"[exit $?]"</span>
+<span class="k">test</span> -s install-letter.pdf &#38;&#38; <span class="k">echo</span> <span class="s">"install-letter.pdf is written"</span></code></pre>
+<pre class="screen">
+[exit 0]
+install-letter.pdf is written</pre>
+<p class="para"><span id="install-tool-check-indexterm-2" class="indexterm"></span>The program is silent when all is well. What the file and the
+      stylesheet say is told in <a class="xref" href="first.html">Chapter 1, “A First Run” in <cite>User's Guide</cite></a>. Look for the
+      file, not only at the status: the status is 0 for many an error in
+      a stylesheet (<a class="xref" href="command.html#command-status">Section 2.13, “The Exit Status” in <cite>User's Guide</cite></a>).</p>
+<p class="para"><span id="install-tool-check-indexterm-3" class="indexterm"></span>Started without arguments, the program does not say how it is
+      used: it reads a document from the standard input, and
+      waits.</p>
+</section>
+<section id="install-tool-source" class="section">
+<h2 class="title"><span class="label">2.5. </span>Building It from the Sources</h2>
+<p class="para"><span id="install-tool-source-indexterm-1" class="indexterm"></span><span id="install-tool-source-indexterm-2" class="indexterm"></span>The current tool is packed from a checkout and installed from the
+      directory the package was written to:</p>
+<pre class="programlisting">
+<code class="language-sh">git clone https://github.com/rschleitzer/dazzle-net
+<span class="k">cd</span> dazzle-net
+dotnet pack src/cli/Dazzle.Cli.csproj -c Release -p:Version=<span class="n">0</span>.<span class="n">2</span>.<span class="n">1</span>-<span class="k">local</span> -p:PublishAot=<span class="n">false</span> -o nupkg
+dotnet tool install -g Dazzle.Cli --version <span class="n">0</span>.<span class="n">2</span>.<span class="n">1</span>-<span class="k">local</span> --add-<span class="k">source</span> nupkg</code></pre>
+<p class="para">If the published tool is installed already, the last line
+      replaces it. Run with
+      <code class="option"><span class="nb">--t</span>ool<span class="nb">-p</span>at<span class="nb">h t</span>ools</code> in place of
+      <code class="option"><span class="nb">-g</span></code>, followed by a listing, a run and the removal,
+      it gives:</p>
+<pre class="screen">
+Dazzle.Cli.0.2.1-local.nupkg
+Skipping NuGet package signature verification.
+You can invoke the tool using the following command: dazzle
+Tool 'dazzle.cli' (version '0.2.1-local') was successfully installed.
+Package Id      Version          Commands
+-----------------------------------------
+dazzle.cli      0.2.1-local      dazzle
+tools/.store/dazzle.cli/0.2.1-local/dazzle.cli/0.2.1-local/tools/net10.0/any/sgml/xml.dcl
+[exit 0]
+Tool 'dazzle.cli' (version '0.2.1-local') was successfully uninstalled.</pre>
+<p class="para"><span id="install-tool-source-indexterm-3" class="indexterm"></span>The version of your own matters. The project file says 0.2.0, the
+      number of the published package, and with two packages of one name
+      and number it is not in your hands which is installed.
+      <code class="option"><span class="nb">--a</span>dd<span class="nb">-s</span>ource</code> adds a source to nuget.org and does
+      not replace it. And a tool in a manifest is taken from the package
+      cache of the user, <code class="filename made">~<span class="nb">/.</span>nuget/<wbr>packages</code>,
+      before any source is asked: if the published 0.2.0 was ever there,
+      it is what you get, and the message is the same. A number nuget.org
+      does not have can only be yours. Because it is a prerelease --
+      there is a hyphen in it --, it must be named with
+      <code class="option"><span class="nb">--v</span>ersion</code>; without that the published 0.2.0 is
+      installed. After a change to the sources pack with another number:
+      a version that is installed is not installed again.</p>
+<p class="para">To use the tool without installing it, publish it into a
+      directory and start it there:</p>
+<pre class="programlisting">
+<code class="language-sh">dotnet publish src/cli/Dazzle.Cli.csproj -c Release -p:PublishAot=<span class="n">false</span> -o ~/dazzle
+~/dazzle/dazzle -t pdf -d letter.dsl ~/dazzle/sgml/xml.dcl letter.xml</code></pre>
+<p class="para">The directory can be moved as a whole. With
+      <code class="option"><span class="nb">-r</span></code>, a runtime identifier such as
+      <code class="literal">linux<span class="nb">-x</span>64</code>, and
+      <code class="option"><span class="nb">--s</span>elf<span class="nb">-c</span>ontained</code> it holds the runtime too and runs
+      where .NET is not installed; it then has some 80 megabytes in place
+      of four.</p>
+</section>
+<section id="install-tool-aot" class="section">
+<h2 class="title"><span class="label">2.6. </span>Not as One Native File</h2>
+<p class="para"><span id="install-tool-aot-indexterm-1" class="indexterm"></span><span id="install-tool-aot-indexterm-2" class="indexterm"></span>The project file switches on <code class="literal">PublishAot</code>, the
+      compilation to native code. A plain
+      <b class="command">dotne<span class="nb">t p</span>ublish</b> of the tool succeeds with it and
+      writes a program of eight megabytes with the directory
+      <code class="filename made">sgml</code> beside it -- and that program
+      ends as soon as it is started, whatever its arguments:</p>
+<pre class="screen">
+Unhandled exception. System.ArgumentNullException: Value cannot be null. (Parameter 'path1')</pre>
+<p class="para"><span id="install-tool-aot-indexterm-3" class="indexterm"></span>It looks for its catalog beside its own assembly, and a program
+      that is one file has no assembly with a place. The warning IL3000 of
+      the build says this. The same happens with
+      <code class="literal">PublishSingleFile</code>. So
+      <code class="option"><span class="nb">-p</span>:PublishAot=false</code> stands in the commands above.
+      A package made by <b class="command">dotne<span class="nb">t p</span>ack</b> is not native,
+      whether <code class="literal">PublishAot</code> is on or off, and runs.</p>
+</section>
+<section id="install-tool-warnings" class="section">
+<h2 class="title"><span class="label">2.7. </span>What the Build Says</h2>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">NU1903, about
+          <code class="literal">Microsoft<wbr>.DotNet<wbr>.ILCompiler</code></dt>
+<dd class="listitem"><p class="para"><span id="install-tool-warnings-indexterm-1" class="indexterm"></span><span id="install-tool-warnings-indexterm-2" class="indexterm"></span>The compiler to native code, in the version the SDK 10.0.101
+            asks for, has a known vulnerability. It is a tool of the
+            build and not part of what is built. With
+            <code class="option"><span class="nb">-p</span>:PublishAot=false</code> it is not fetched, and
+            the warning is gone; a newer SDK asks for a newer one.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">IL3000, about
+          <code class="code">Assembly<wbr>.Location</code></dt>
+<dd class="listitem"><p class="para"><span id="install-tool-warnings-indexterm-3" class="indexterm"></span>said by every build of the tool with
+            <code class="literal">PublishAot</code> switched on, and when a single
+            file is published. It is to be taken seriously for the native
+            program and the single file, which do not run
+            (<a class="xref" href="install-tool.html#install-tool-aot">Section 2.6</a>), and means nothing for a
+            package.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">At the installation the line <samp class="computeroutput">Skipping NuGet
+      package signature verification</samp> is a word of the
+      SDK's about its own practice, not about this package.</p>
+</section>
+<section id="install-tool-update" class="section">
+<h2 class="title"><span class="label">2.8. </span>Updating and Removing</h2>
+<p class="para"><span id="install-tool-update-indexterm-1" class="indexterm"></span><span id="install-tool-update-indexterm-2" class="indexterm"></span><span id="install-tool-update-indexterm-3" class="indexterm"></span>With <code class="option"><span class="nb">-g</span></code>, with
+      <code class="option"><span class="nb">--t</span>ool<span class="nb">-p</span>ath</code> and the directory, or, for the
+      manifest, with neither:</p>
+<pre class="programlisting">
+<code class="language-sh">dotnet tool list -g
+dotnet tool update -g Dazzle.Cli
+dotnet tool uninstall -g Dazzle.Cli</code></pre>
+<p class="para">An update to a lower version is refused. From your own
+      0.2.1-local back to the published 0.2.0 it takes
+      <code class="option"><span class="nb">--a</span>llow-<wbr>downgrade</code>, with
+      <code class="option"><span class="nb">--v</span>ersio<span class="nb">n 0</span>.2.0</code>. The program keeps nothing outside its directory: no
+      settings, no cache.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="install-what.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 1. What There Is to Install</span></a><a rel="next" class="next" href="install-project.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 3. The Library in a Project</span></a></nav>
+</footer>
+</body>
+</html>

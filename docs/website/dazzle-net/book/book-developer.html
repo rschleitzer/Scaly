@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer's Guide – The dazzle-net Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The dazzle-net Book">
+<link rel="up" href="index.html" title="The dazzle-net Book">
+<link rel="prev" href="index-index.html" title="Index">
+<link rel="next" href="dev-overview.html" title="Chapter 1. What dazzle-net Is Made Of">
+<link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/book-developer.html" title="Deutsch">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page book">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle-net Book</a></li><li><span aria-current="page">Developer's Guide</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="index-index.html" title="Index"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The dazzle-net Book"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="dev-overview.html" title="Chapter 1. What dazzle-net Is Made Of"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/book-developer.html">Deutsch</a></nav>
+</header>
+<main id="text-">
+<section id="book-developer" class="book">
+<header class="titlepage">
+<h1 class="title">Developer's Guide</h1>
+<p class="subtitle" role="doc-subtitle">How the program is made, for whoever changes it</p>
+</header>
+<div class="titlepage-more">
+<div class="abstract">
+<p class="para">How dazzle-net is built: its projects and the engine under
+          them, how flow objects become files of text, how pages are
+          laid out and written to a PDF, the packages, a change and what
+          it owes, and these books. Each chapter says what its piece is
+          for, how its parts work together, and what must hold in
+          it.</p>
+<p class="para">This is the third of the three books of
+          <cite class="citetitle">The dazzle-net Book</cite>. Getting the
+          command and the library is the subject of
+          <cite class="citetitle">Installation</cite>; using them is in the
+          <cite class="citetitle">User's Guide</cite>.</p>
+</div>
+<p class="releaseinfo">For Dazzle.Cli 0.2.0, Dazzle.Pdf 0.14.0 and Dazzle 0.1.1</p>
+</div>
+<p class="also"><a href="dazzle-net-developer.pdf">This book as a PDF</a></p>
+<nav class="toc" aria-label="Table of Contents">
+<p class="toc-title">Table of Contents</p>
+<ol>
+<li class="chapter"><a href="dev-overview.html"><span class="label">Chapter 1. </span>What dazzle-net Is Made Of</a><ol>
+<li class="section"><a href="dev-overview.html#dev-overview-layout"><span class="label">1.1. </span>The Repository</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-pdf"><span class="label">1.2. </span>The Files of the PDF Backend</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-sgml"><span class="label">1.3. </span>The SGML Files</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-depends"><span class="label">1.4. </span>What Depends on What</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-tool-way"><span class="label">1.5. </span>From the Command Line to the Page</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-api-way"><span class="label">1.6. </span>From the API to the Page</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-where"><span class="label">1.7. </span>Where to Look for What</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-must"><span class="label">1.8. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-overview.html#dev-overview-apart"><span class="label">1.8.1. </span>The Backends Do Not Know Each Other</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-collect"><span class="label">1.8.2. </span>The PDF Builder Collects, the Layout Sets</a></li>
+<li class="section"><a href="dev-overview.html#dev-overview-units"><span class="label">1.8.3. </span>The Builder Counts in Thousandths, the Layout in Points</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-engine.html"><span class="label">Chapter 2. </span>The Engine and the Backends</a><ol>
+<li class="section"><a href="dev-engine.html#dev-engine-fotbuilder"><span class="label">2.1. </span>A Backend Is a FOTBuilder</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-order"><span class="label">2.2. </span>The Order of the Calls</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-kinds"><span class="label">2.3. </span>Two Kinds of Characteristics</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-stack"><span class="label">2.4. </span>The Style Stack of the Builder</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-tree"><span class="label">2.5. </span>How the Tree Is Built</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-nodes"><span class="label">2.6. </span>Nodes and Their Places</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-ports"><span class="label">2.7. </span>Headers, Footers and Ports</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-extensions"><span class="label">2.8. </span>Extension Classes and Characteristics</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-ways"><span class="label">2.9. </span>Two Ways Into the Engine</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-messages"><span class="label">2.10. </span>Messages and Errors</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-must"><span class="label">2.11. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-engine.html#dev-engine-pairs"><span class="label">2.11.1. </span>Whatever Is Called With Characteristics Calls start and end</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-before-start"><span class="label">2.11.2. </span>What a Flow Object Gives Its Content Is Set Before start</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-borders"><span class="label">2.11.3. </span>After a Border the Characteristics Are Put Back</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-proxy"><span class="label">2.11.4. </span>What a Header Cell May Hold Goes Through the Proxy</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-copies"><span class="label">2.11.5. </span>A Value in the Characteristics Is Replaced, Never Changed</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-initial"><span class="label">2.11.6. </span>The Initial Values Are the Backend's to Know</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-first-mark"><span class="label">2.11.7. </span>Only the Initial Mode Marks a Place</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-cannot"><span class="label">2.11.8. </span>What Cannot Be Set Is Said</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-builtins"><span class="label">2.11.9. </span>The API Has No builtins.dsl</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-transform.html"><span class="label">Chapter 3. </span>The Text Backend</a><ol>
+<li class="section"><a href="dev-transform.html#dev-transform-calls"><span class="label">3.1. </span>From the Flow Object to the File</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-streams"><span class="label">3.2. </span>The Streams</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-state"><span class="label">3.3. </span>The Line End That Is Held Back</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-two"><span class="label">3.4. </span>The Engine's Own Backends</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-adding"><span class="label">3.5. </span>Adding a Flow Object Class</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-unused"><span class="label">3.6. </span>What Is There and Not Used</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-must"><span class="label">3.7. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-transform.html#dev-transform-copy"><span class="label">3.7.1. </span>A Copy Has Every Value</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-names"><span class="label">3.7.2. </span>Every Characteristic Is Named Twice</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-base"><span class="label">3.7.3. </span>The Base Class Says Whether There Is Content</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-pubid"><span class="label">3.7.4. </span>A Public Identifier Stays</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-pending"><span class="label">3.7.5. </span>What Writes, Writes the Line End That Is Due</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-cr"><span class="label">3.7.6. </span>A Line End for a File Is a Carriage Return</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-pairs"><span class="label">3.7.7. </span>What Fails Is Pushed All the Same</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-flush"><span class="label">3.7.8. </span>A File Is Flushed From the Outside In</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-raw"><span class="label">3.7.9. </span>Text Is Escaped, Instructions Are Not</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-layout.html"><span class="label">Chapter 4. </span>How the Pages Are Set</a><ol>
+<li class="section"><a href="dev-layout.html#dev-layout-way"><span class="label">4.1. </span>The Way of One Paragraph</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-results"><span class="label">4.2. </span>What Comes Out</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-area"><span class="label">4.3. </span>The Area That Is Being Filled</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-flow"><span class="label">4.4. </span>The Walk through the Nodes</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-room"><span class="label">4.5. </span>Making Room</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-pages"><span class="label">4.6. </span>Opening and Ending a Page</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-columns"><span class="label">4.7. </span>Column Sets</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-atoms"><span class="label">4.8. </span>From Text to Atoms</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-lines"><span class="label">4.9. </span>From Atoms to Lines</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-line"><span class="label">4.10. </span>The Height of a Line</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-tables"><span class="label">4.11. </span>Tables</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-passes"><span class="label">4.12. </span>Marks, Page Numbers and the Two Passes</a><ol>
+<li class="section"><a href="dev-layout.html#dev-layout-balancing"><span class="label">4.12.1. </span>Balancing Columns by Trial</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-layout.html#dev-layout-cost"><span class="label">4.13. </span>What Costs Time</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-must"><span class="label">4.14. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-layout.html#dev-layout-room-first"><span class="label">4.14.1. </span>Room Is Made before Anything Is Computed from the Place</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-run"><span class="label">4.14.2. </span>A Kept Run Is the Tail of the Operations</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-half"><span class="label">4.14.3. </span>A Run as High as Half the Area Is Not Moved</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-column-left"><span class="label">4.14.4. </span>A Column Is as Long as It Was before a Run Left It</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-space-top"><span class="label">4.14.5. </span>Conditional Space Is Dropped at the Top, Fixed Space Never</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-top"><span class="label">4.14.6. </span>What Stands at the Top Is Placed, However High It Is</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-low-set"><span class="label">4.14.7. </span>In a Low Column Set It Is Asked Again</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-thousandth"><span class="label">4.14.8. </span>A Thousandth of a Point Is No Reason to Break</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-past"><span class="label">4.14.9. </span>Only What a Line Shows Has to Fit</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-longest"><span class="label">4.14.10. </span>A Column Set Ends below Its Longest Column</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-no-break"><span class="label">4.14.11. </span>In a Cell, a Header and a Footer No Page Ends</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-put-back"><span class="label">4.14.12. </span>What Is Set Inside Something Puts Back What It Found</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-held"><span class="label">4.14.13. </span>A Line Breaks Only When It Holds Something</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-hanging"><span class="label">4.14.14. </span>Spaces at the End of a Line Take No Room</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-marks-wait"><span class="label">4.14.15. </span>A Mark Goes Where Its Element Shows First</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-first-place"><span class="label">4.14.16. </span>The First Place of an Element Counts</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-backgrounds"><span class="label">4.14.17. </span>Backgrounds Lie under Everything of the Tables on a Page</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-groups"><span class="label">4.14.18. </span>Rows Tied by a Cell Are Placed Together</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-row-cells"><span class="label">4.14.19. </span>The Height of a Row Is Asked of Its Cells</a></li>
+<li class="section"><a href="dev-layout.html#dev-layout-same-again"><span class="label">4.14.20. </span>A Trial Is Set as the Last Run Will Be</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-write.html"><span class="label">Chapter 5. </span>How the PDF Is Written</a><ol>
+<li class="section"><a href="dev-write.html#dev-write-render"><span class="label">5.1. </span>One Call from End to End</a></li>
+<li class="section"><a href="dev-write.html#dev-write-operations"><span class="label">5.2. </span>From Operations to Calls</a></li>
+<li class="section"><a href="dev-write.html#dev-write-fonts"><span class="label">5.3. </span>Fonts</a><ol>
+<li class="section"><a href="dev-write.html#dev-write-resolver"><span class="label">5.3.1. </span>Where the Files Come from</a></li>
+<li class="section"><a href="dev-write.html#dev-write-measures"><span class="label">5.3.2. </span>Measuring</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-write.html#dev-write-images"><span class="label">5.4. </span>Images</a></li>
+<li class="section"><a href="dev-write.html#dev-write-labels"><span class="label">5.5. </span>Page Labels</a></li>
+<li class="section"><a href="dev-write.html#dev-write-locations"><span class="label">5.6. </span>The Places of Elements</a></li>
+<li class="section"><a href="dev-write.html#dev-write-file"><span class="label">5.7. </span>What Is PDFsharp's in the File</a></li>
+<li class="section"><a href="dev-write.html#dev-write-state"><span class="label">5.8. </span>What Is Kept between Two Documents</a></li>
+<li class="section"><a href="dev-write.html#dev-write-must"><span class="label">5.9. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-write.html#dev-write-as-measured"><span class="label">5.9.1. </span>A Text Is Drawn as Wide as It Was Measured</a></li>
+<li class="section"><a href="dev-write.html#dev-write-resolver-first"><span class="label">5.9.2. </span>The Resolver of the Program Comes First</a></li>
+<li class="section"><a href="dev-write.html#dev-write-simulated"><span class="label">5.9.3. </span>A File That Stands In Says What It Lacks</a></li>
+<li class="section"><a href="dev-write.html#dev-write-dashes"><span class="label">5.9.4. </span>A Dash Pattern Has an Even Length and Counts in Pen Widths</a></li>
+<li class="section"><a href="dev-write.html#dev-write-link-object"><span class="label">5.9.5. </span>A Link Is Known by Its Object, Not by Its Address</a></li>
+<li class="section"><a href="dev-write.html#dev-write-turned-once"><span class="label">5.9.6. </span>Only Annotations Turn y Over</a></li>
+<li class="section"><a href="dev-write.html#dev-write-label-number"><span class="label">5.9.7. </span>A Label Goes On from the Number That Is Printed</a></li>
+<li class="section"><a href="dev-write.html#dev-write-stream"><span class="label">5.9.8. </span>The Stream Belongs to the Caller</a></li>
+<li class="section"><a href="dev-write.html#dev-write-no-page"><span class="label">5.9.9. </span>A Document without a Page Is an Error, and Not Ours</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-packages.html"><span class="label">Chapter 6. </span>Projects, Packages and Publishing</a><ol>
+<li class="section"><a href="dev-packages.html#dev-packages-projects"><span class="label">6.1. </span>The Three Projects</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-inside"><span class="label">6.2. </span>What Is in the Packages</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-engine-source"><span class="label">6.3. </span>Building Against a Checkout of the Engine</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-workflow"><span class="label">6.4. </span>The Workflow That Publishes</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-new-version"><span class="label">6.5. </span>A New Version, Step by Step</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-must"><span class="label">6.6. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-packages.html#dev-packages-tool-version"><span class="label">6.6.1. </span>A Changed Library Reaches the Tool Only With a New Version of the Tool</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-openjade-first"><span class="label">6.6.2. </span>OpenJade Is on nuget.org Before a Project Names It</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-pinned"><span class="label">6.6.3. </span>Versions Are Named Exactly, and Raised by Hand</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-sgml"><span class="label">6.6.4. </span>The SGML Files Are Kept Once and Travel as Content</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-readme"><span class="label">6.6.5. </span>One README Goes Into Three Packages</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-warnings"><span class="label">6.6.6. </span>A Warning That Is Switched Off Has a Reason</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-location"><span class="label">6.6.7. </span>The Tool Finds Its Files Through Its Own Assembly</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-ignored"><span class="label">6.6.8. </span>What a Build Leaves Is Not Committed</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-change.html"><span class="label">Chapter 7. </span>How a Change Is Made</a><ol>
+<li class="section"><a href="dev-change.html#dev-change-users"><span class="label">7.1. </span>Who Leans on What</a></li>
+<li class="section"><a href="dev-change.html#dev-change-way"><span class="label">7.2. </span>The Way of a Change</a></li>
+<li class="section"><a href="dev-change.html#dev-change-worked"><span class="label">7.3. </span>A Change Worked Through</a></li>
+<li class="section"><a href="dev-change.html#dev-change-must"><span class="label">7.4. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-change.html#dev-change-examples"><span class="label">7.4.1. </span>The Examples Are Run Before and After, and Are Not a Proof</a></li>
+<li class="section"><a href="dev-change.html#dev-change-record"><span class="label">7.4.2. </span>A Recorded Difference Has Been Read</a></li>
+<li class="section"><a href="dev-change.html#dev-change-copy"><span class="label">7.4.3. </span>What Is Built Is a Copy</a></li>
+<li class="section"><a href="dev-change.html#dev-change-four"><span class="label">7.4.4. </span>A Characteristic Has Four Places, and Is Read in One</a></li>
+<li class="section"><a href="dev-change.html#dev-change-chapters"><span class="label">7.4.5. </span>A Change Owes Its Chapter</a></li>
+<li class="section"><a href="dev-change.html#dev-change-said"><span class="label">7.4.6. </span>The README, docs/dazzle.xml and the Books Say the Same</a></li>
+<li class="section"><a href="dev-change.html#dev-change-compatible"><span class="label">7.4.7. </span>What Changes Pages Is Said and Counted</a></li>
+<li class="section"><a href="dev-change.html#dev-change-commit"><span class="label">7.4.8. </span>A Commit Is One Line That Says What Is True Now</a></li>
+<li class="section"><a href="dev-change.html#dev-change-not"><span class="label">7.4.9. </span>What Is Not Done</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="chapter"><a href="dev-books.html"><span class="label">Chapter 8. </span>How the Books Are Made and Kept</a><ol>
+<li class="section"><a href="dev-books.html#dev-books-set"><span class="label">8.1. </span>The Set and Its Files</a></li>
+<li class="section"><a href="dev-books.html#dev-books-templates"><span class="label">8.2. </span>Chapters From Templates</a></li>
+<li class="section"><a href="dev-books.html#dev-books-examples"><span class="label">8.3. </span>The Examples</a></li>
+<li class="section"><a href="dev-books.html#dev-books-checks"><span class="label">8.4. </span>The Checks</a></li>
+<li class="section"><a href="dev-books.html#dev-books-setting"><span class="label">8.5. </span>Setting the Books</a></li>
+<li class="section"><a href="dev-books.html#dev-books-languages"><span class="label">8.6. </span>The German Set</a></li>
+<li class="section"><a href="dev-books.html#dev-books-adding"><span class="label">8.7. </span>Adding a Chapter</a></li>
+<li class="section"><a href="dev-books.html#dev-books-must"><span class="label">8.8. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-books.html#dev-books-ids"><span class="label">8.8.1. </span>An ID Is One in the Set, and One That Is Published Stays</a></li>
+<li class="section"><a href="dev-books.html#dev-books-templates-src"><span class="label">8.8.2. </span>A Chapter With a Template Is Changed in Its Template</a></li>
+<li class="section"><a href="dev-books.html#dev-books-shown"><span class="label">8.8.3. </span>What a Book Shows Is a File of the Examples</a></li>
+<li class="section"><a href="dev-books.html#dev-books-examples-one"><span class="label">8.8.4. </span>The Files of All Examples Lie Side by Side</a></li>
+<li class="section"><a href="dev-books.html#dev-books-examples-machine"><span class="label">8.8.5. </span>What an Example Prints Is the Same on Every Machine</a></li>
+<li class="section"><a href="dev-books.html#dev-books-outfit"><span class="label">8.8.6. </span>The Outfit Is a Copy That Is Not in the Repository</a></li>
+<li class="section"><a href="dev-books.html#dev-books-engine"><span class="label">8.8.7. </span>The Books Are Not Set by the Command They Describe</a></li>
+<li class="section"><a href="dev-books.html#dev-books-tree"><span class="label">8.8.8. </span>No Script Builds or Sets in the Tree</a></li>
+<li class="section"><a href="dev-books.html#dev-books-both"><span class="label">8.8.9. </span>A Change to an English Chapter Is Made in the German One Too</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="index"><a href="index-developer.html">Index</a></li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="index-index.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Index</span></a><a rel="next" class="next" href="dev-overview.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 1. What dazzle-net Is Made Of</span></a></nav>
+</footer>
+</body>
+</html>

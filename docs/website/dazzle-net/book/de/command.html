@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 2. Die Kommandozeile – Das dazzle-net-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-net-Buch">
+<link rel="up" href="book-user.html" title="Benutzerhandbuch">
+<link rel="prev" href="first.html" title="Kapitel 1. Ein erster Lauf">
+<link rel="next" href="generate.html" title="Kapitel 3. Dateien erzeugen">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../command.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-net-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><span aria-current="page">Kapitel 2. Die Kommandozeile</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="first.html" title="Kapitel 1. Ein erster Lauf"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-user.html" title="Benutzerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-net-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="generate.html" title="Kapitel 3. Dateien erzeugen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../command.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="command" class="chapter">
+<h1 class="title"><span class="label">Kapitel 2. </span>Die Kommandozeile</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="command.html#command-synopsis"><span class="label">2.1. </span>Wie der Befehl aufgerufen wird</a></li>
+<li class="section"><a href="command.html#command-options"><span class="label">2.2. </span>Die Optionen</a></li>
+<li class="section"><a href="command.html#command-type"><span class="label">2.3. </span>Die Art der Ausgabe</a></li>
+<li class="section"><a href="command.html#command-stylesheet"><span class="label">2.4. </span>Das Stylesheet</a></li>
+<li class="section"><a href="command.html#command-values"><span class="label">2.5. </span>Einem Stylesheet einen Wert übergeben</a></li>
+<li class="section"><a href="command.html#command-output"><span class="label">2.6. </span>Was geschrieben wird, und wohin</a></li>
+<li class="section"><a href="command.html#command-xml"><span class="label">2.7. </span>XML-Dokumente</a></li>
+<li class="section"><a href="command.html#command-catalogs"><span class="label">2.8. </span>Kataloge</a></li>
+<li class="section"><a href="command.html#command-search"><span class="label">2.9. </span>Wo Dateien gesucht werden</a></li>
+<li class="section"><a href="command.html#command-encoding"><span class="label">2.10. </span>Zeichenkodierung</a></li>
+<li class="section"><a href="command.html#command-messages"><span class="label">2.11. </span>Meldungen</a></li>
+<li class="section"><a href="command.html#command-warnings"><span class="label">2.12. </span>Warnungen</a></li>
+<li class="section"><a href="command.html#command-status"><span class="label">2.13. </span>Der Beendigungsstatus</a></li>
+<li class="section"><a href="command.html#command-environment"><span class="label">2.14. </span>Die Umgebung</a></li>
+</ol>
+</nav>
+<p class="para">Dieses Kapitel beschreibt, was der Befehl <b class="command">dazzle</b>
+    annimmt, wo er seine Dateien findet, was er schreibt und was er meldet,
+    wenn etwas nicht stimmt. Es beschreibt das Programm, wie es ist: Einige
+    Optionen stammen vom Parser und von der Engine, auf denen es aufbaut.
+    Sie werden angenommen, ohne hier etwas zu bewirken, und wo das so ist,
+    steht es dabei.</p>
+<section id="command-synopsis" class="section">
+<h2 class="title"><span class="label">2.1. </span>Wie der Befehl aufgerufen wird</h2>
+<p class="para"><span id="command-synopsis-indexterm-1" class="indexterm"></span><span id="command-synopsis-indexterm-2" class="indexterm"></span>Zuerst kommen die Optionen, dann das Dokument:</p>
+<pre class="programlisting">
+<code class="language-sh">dazzle [option ...] [file ...]</code></pre>
+<p class="para">Die üblichen Aufrufe sind diese beiden, einer für ein PDF und einer
+      für Textdateien:</p>
+<pre class="programlisting">
+<code class="language-sh">dazzle -t pdf -o book.pdf -d print.dsl book.sgml
+dazzle -d generate.dsl model.sgml</code></pre>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Das erste Argument, das keine Option ist, beendet die Optionen.
+          Was danach kommt, wird als Teil des Dokuments gelesen, auch wenn es
+          mit einem Bindestrich beginnt. Auch ein Argument
+          <code class="literal"><span class="nb">--</span></code> beendet die Optionen, ebenso ein leeres; ein
+          solches entsteht, wenn in der Shell eine Variable ohne Wert in
+          Anführungszeichen steht.</p>
+</li>
+<li class="listitem"><p class="para">Der Wert einer Option steht als eigenes Argument oder
+          unmittelbar dahinter: <code class="literal"><span class="nb">-d</span> print.dsl</code> und
+          <code class="literal"><span class="nb">-d</span>print.dsl</code> sind dasselbe. Hat eine Option eine
+          lange Form, steht deren Wert hinter einem Gleichheitszeichen oder
+          als nächstes Argument: <code class="literal"><span class="nb">--c</span>atalog=my.cat</code>. Eine
+          lange Form wird immer ausgeschrieben.</p>
+</li>
+<li class="listitem"><p class="para"><span id="command-synopsis-indexterm-3" class="indexterm"></span><span id="command-synopsis-indexterm-4" class="indexterm"></span>Mehrere Dateien werden hintereinander als ein einziges
+          Dokument gelesen: ein Prolog in der einen Datei und der Text in der
+          anderen oder eine SGML-Deklaration vor dem Dokument
+          (<a class="xref" href="command.html#command-xml">Abschnitt 2.7</a>). Ein Bindestrich allein steht für
+          die Standardeingabe; sie wird auch gelesen, wenn gar keine Datei
+          angegeben ist. Das Stylesheet muss dann mit <code class="option"><span class="nb">-d</span></code>
+          genannt werden, sonst endet der Lauf mit
+          <code class="literal">ERROR: initSpecParser failed</code>. Hinter
+          <code class="option"><span class="nb">-d</span></code> ist ein Bindestrich der Name einer
+          Datei.</p>
+</li>
+<li class="listitem"><p class="para">Werden <code class="option"><span class="nb">-t</span></code>, <code class="option"><span class="nb">-o</span></code> oder
+          <code class="option"><span class="nb">-d</span></code> mehrfach angegeben, zählt jeweils die letzte
+          Angabe.</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="command-synopsis-indexterm-5" class="indexterm"></span>Eine unbekannte Option wird nicht gemeldet. Sie wird übergangen und
+      <em class="emphasis">beendet die Optionen</em>, sodass alle weiteren für
+      Dateien gehalten werden. Meldet das Programm, dass es eine Datei namens
+      <code class="literal"><span class="nb">-d</span></code> nicht öffnen kann, sehen Sie sich die Option
+      davor an:</p>
+<pre class="screen">
+$ dazzle -Q -d command-text.dsl command-note.sgml
+dazzle:E: cannot open -d (File not found)
+dazzle:command-note.sgml:1:2:E: DOCTYPE declaration not allowed in document
+    instance
+$ dazzle -d command-text.dsl -Q command-note.sgml
+[exit 0]</pre>
+<p class="para">Im zweiten Aufruf stand hinter der unbekannten Option nur noch das
+      Dokument, und sie richtete keinen Schaden an.</p>
+</section>
+<section id="command-options" class="section">
+<h2 class="title"><span class="label">2.2. </span>Die Optionen</h2>
+<p class="para"><span id="command-options-indexterm-1" class="indexterm"></span><span id="command-options-indexterm-2" class="indexterm"></span><span id="command-options-indexterm-3" class="indexterm"></span>Alle Optionen, die das Programm annimmt, die wichtigsten
+      zuerst:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 25%"><col style="width: 17%"><col style="width: 58%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Option</th>
+<th class="entry" scope="col">Wert</th>
+<th class="entry" scope="col">Was sie bewirkt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-t</span></code></td>
+<td class="entry">sgml|xml|pdf</td>
+<td class="entry">Die Ausgabe: <code class="literal">sgml</code> und <code class="literal">xml</code> sind Text, <code class="literal">pdf</code> ist ein PDF. Ohne Angabe gilt <code class="literal">sgml</code>. <a class="xref" href="command.html#command-type">Abschnitt 2.3</a>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-o</span></code></td>
+<td class="entry">Datei</td>
+<td class="entry">Das PDF, das geschrieben wird; ohne Angabe <code class="filename made">output.pdf</code>. Bleibt bei Text ohne Wirkung. <a class="xref" href="command.html#command-output">Abschnitt 2.6</a>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-d</span></code></td>
+<td class="entry">Stylesheet</td>
+<td class="entry">Das Stylesheet oder eine einzelne Spezifikation daraus: <code class="literal">file#id</code>. <a class="xref" href="command.html#command-stylesheet">Abschnitt 2.4</a>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-V</span></code></td>
+<td class="entry">Name, Name=Wert</td>
+<td class="entry">Nichts: Die Option wird angenommen, aber kein Name definiert. <a class="xref" href="command.html#command-values">Abschnitt 2.5</a>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-i</span></code>, <code class="option"><span class="nb">--i</span>nclude</code></td>
+<td class="entry">Name</td>
+<td class="entry">Definiert die Parameterentität <var class="replaceable">Name</var> als <code class="literal">INCLUDE</code>, im Dokument und im Stylesheet. <a class="xref" href="command.html#command-values">Abschnitt 2.5</a>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-c</span></code>, <code class="option"><span class="nb">--c</span>atalog</code></td>
+<td class="entry">Datei</td>
+<td class="entry">Liest einen Katalog. Kann mehrfach angegeben werden. <a class="xref" href="command.html#command-catalogs">Abschnitt 2.8</a>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-C</span></code>, <code class="option"><span class="nb">--c</span>atalogs</code></td>
+<td class="entry"></td>
+<td class="entry">Die Dateien auf der Kommandozeile sind Kataloge; das Dokument nennt der Eintrag <code class="literal">DOCUMENT</code> des ersten. <a class="xref" href="command.html#command-catalogs">Abschnitt 2.8</a>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-D</span></code>, <code class="option"><span class="nb">--d</span>irectory</code></td>
+<td class="entry">Verzeichnis</td>
+<td class="entry">Ein Verzeichnis, in dem Dateien gesucht werden. Kann mehrfach angegeben werden. <a class="xref" href="command.html#command-search">Abschnitt 2.9</a>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-R</span></code>, <code class="option"><span class="nb">--r</span>estricted</code></td>
+<td class="entry"></td>
+<td class="entry">Liest nur Dateien in den Verzeichnissen von <code class="option"><span class="nb">-D</span></code>. <a class="xref" href="command.html#command-search">Abschnitt 2.9</a>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-b</span></code>, <code class="option"><span class="nb">--e</span>ncoding</code></td>
+<td class="entry">Name</td>
+<td class="entry">Die Kodierung, in der Text geschrieben wird. <a class="xref" href="command.html#command-encoding">Abschnitt 2.10</a>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-w</span></code>, <code class="option"><span class="nb">--w</span>arning</code></td>
+<td class="entry">Typ</td>
+<td class="entry">Schaltet eine Art von Warnungen ein; <code class="literal">no-</code><var class="replaceable">Typ</var> schaltet sie aus. <a class="xref" href="command.html#command-warnings">Abschnitt 2.12</a>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-E</span></code>, <code class="option"><span class="nb">--m</span>ax<span class="nb">-e</span>rrors</code></td>
+<td class="entry">Zahl</td>
+<td class="entry">Nach einem Dokument mit so vielen Fehlern sagt eine Zeile, dass die Zahl erreicht ist; ohne Angabe 200, bei 0 nie. Angehalten wird nichts. <a class="xref" href="command.html#command-messages">Abschnitt 2.11</a>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-e</span></code>, <code class="option"><span class="nb">--o</span>pen<span class="nb">-e</span>ntities</code></td>
+<td class="entry"></td>
+<td class="entry">Meldungen nennen die Entität, zu der sie gehören. <a class="xref" href="command.html#command-messages">Abschnitt 2.11</a>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-g</span></code>, <code class="option"><span class="nb">--o</span>pen<span class="nb">-e</span>lements</code></td>
+<td class="entry"></td>
+<td class="entry">Meldungen zum Markup zählen die offenen Elemente auf. <a class="xref" href="command.html#command-messages">Abschnitt 2.11</a>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-n</span></code>, <code class="option"><span class="nb">--e</span>rror-<wbr>numbers</code></td>
+<td class="entry"></td>
+<td class="entry">Meldungen tragen ihre Nummer. <a class="xref" href="command.html#command-messages">Abschnitt 2.11</a>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-x</span></code>, <code class="option"><span class="nb">--r</span>eferences</code></td>
+<td class="entry"></td>
+<td class="entry">Soll die Abschnitte der Norm nennen; fügt einigen wenigen Meldungen eine Zeile an, die nichts nützt.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-f</span></code>, <code class="option"><span class="nb">--e</span>rror<span class="nb">-f</span>ile</code></td>
+<td class="entry">Datei</td>
+<td class="entry">Soll die Meldungen in eine Datei schreiben, verliert sie aber. Verwenden Sie die Option nicht. <a class="xref" href="command.html#command-messages">Abschnitt 2.11</a>.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-v</span></code>, <code class="option"><span class="nb">--v</span>ersion</code></td>
+<td class="entry"></td>
+<td class="entry">Gibt die Version des Parsers aus, nicht die von <b class="command">dazzle</b>, und läuft weiter.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-h</span></code>, <code class="option"><span class="nb">--h</span>elp</code></td>
+<td class="entry"></td>
+<td class="entry">Gibt nichts aus und endet mit Status 0.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-a</span></code>, <code class="option"><span class="nb">--a</span>ctivate</code></td>
+<td class="entry">Name</td>
+<td class="entry">Aktiviert einen Verknüpfungstyp von SGML. Bleibt ohne Wirkung auf das Ergebnis.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-A</span></code>, <code class="option"><span class="nb">--a</span>rchitecture</code></td>
+<td class="entry">Name</td>
+<td class="entry">Verarbeitet das Dokument als Instanz einer SGML-Architektur. Bei einem Namen, den das Dokument nicht deklariert, ist das Ergebnis leer.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-G</span></code></td>
+<td class="entry"></td>
+<td class="entry">Keine Wirkung zu beobachten: gedacht, um Fehler im Stylesheet zurückzuverfolgen.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-2</span></code></td>
+<td class="entry"></td>
+<td class="entry">Gedacht für die Syntax von DSSSL-2 im Stylesheet. Wird für nichts in diesem Buch gebraucht.</td>
+</tr>
+<tr class="row"><td class="entry"><code class="option"><span class="nb">-s</span></code></td>
+<td class="entry"></td>
+<td class="entry">Gedacht, um die Norm streng einzuhalten. Wird für nichts in diesem Buch gebraucht.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="command-type" class="section">
+<h2 class="title"><span class="label">2.3. </span>Die Art der Ausgabe</h2>
+<p class="para"><span id="command-type-indexterm-1" class="indexterm"></span><span id="command-type-indexterm-2" class="indexterm"></span><code class="literal"><span class="nb">-t</span> sgml</code>, das auch ohne die Option gilt, und
+      <code class="literal"><span class="nb">-t</span> xml</code> schreiben Text, und zwar mit den
+      Flow-Objekt-Klassen aus <a class="xref" href="generate.html">Kapitel 3</a>. Sie unterscheiden
+      sich in drei Punkten: Der erste Typ schreibt ein leeres Element als
+      <code class="literal">&#60;br&#62;</code>, der zweite als
+      <code class="literal">&#60;br<span class="nb">/&#62;</span></code>; auch eine Verarbeitungsanweisung endet
+      verschieden; und nur beim zweiten beginnt die Standardausgabe mit einer
+      XML-Deklaration. <code class="literal"><span class="nb">-t</span> pdf</code> setzt Seiten. Die
+      Namen werden in Kleinbuchstaben geschrieben.</p>
+<p class="para">Wörter, die mit Bindestrichen an den Typ angehängt sind, wie in
+      <code class="literal"><span class="nb">-t</span> sgml<span class="nb">-h</span>tml</code>, werden angenommen, aber nicht
+      beachtet. Ein unbekannter Typ wird gemeldet,
+      <code class="literal">Error: Unknown output type</code>, und der Lauf geht mit
+      dem Typ weiter, der vorher galt; war keiner angegeben, ist das
+      <code class="literal">sgml</code>.</p>
+</section>
+<section id="command-stylesheet" class="section">
+<h2 class="title"><span class="label">2.4. </span>Das Stylesheet</h2>
+<p class="para"><span id="command-stylesheet-indexterm-1" class="indexterm"></span><span id="command-stylesheet-indexterm-2" class="indexterm"></span>Das Stylesheet wird mit <code class="option"><span class="nb">-d</span></code> angegeben. Ohne die
+      Option ist es die Datei mit dem Namen des Dokuments und der Endung
+      <code class="filename made">.dsl</code>: zu
+      <code class="filename made">book.sgml</code> also
+      <code class="filename made">book.dsl</code>. Eine Endung mit mehr als vier
+      Buchstaben wird nicht abgeschnitten: Zu
+      <code class="filename made">book.document</code> gehört
+      <code class="filename made">book.document.dsl</code>. Bei mehreren Dateien
+      zählt die letzte.</p>
+<p class="para"><span id="command-stylesheet-indexterm-3" class="indexterm"></span>Ein Stylesheet kann mehrere Spezifikationen enthalten, jede mit
+      einer ID. Welche ausgeführt wird, steht hinter einem
+      <code class="literal">#</code>; ohne diese Angabe ist es die erste. Mit ihrem
+      Attribut <code class="literal">use</code> bindet eine Spezifikation andere
+      ein:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+&#60;style-sheet&#62;
+&#60;style-specification id=<span class="s">"short"</span> use=<span class="s">"common"</span>&#62;&#60;style-specification-body&#62;
+(<span class="k">root</span> (say <span class="s">"short"</span>))
+&#60;/style-specification-body&#62;&#60;/style-specification&#62;
+&#60;style-specification id=<span class="s">"long"</span> use=<span class="s">"common"</span>&#62;&#60;style-specification-body&#62;
+(<span class="k">root</span> (say <span class="s">"long"</span>))
+&#60;/style-specification-body&#62;&#60;/style-specification&#62;
+&#60;style-specification id=<span class="s">"common"</span>&#62;&#60;style-specification-body&#62;
+(<span class="k">declare-flow-object-class</span> entity
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::entity"</span>)
+(<span class="k">define</span> (say what)
+  (<span class="k">make</span> entity <span class="a">system-id:</span> <span class="s">"command-specs.txt"</span>
+    (literal <span class="s">"the "</span> what <span class="s">" one
+"</span>)))
+&#60;/style-specification-body&#62;&#60;/style-specification&#62;
+&#60;/style-sheet&#62;</code></pre>
+<pre class="programlisting">
+<code class="language-sh">dazzle -d command-specs.dsl command-note.sgml
+cat command-specs.txt
+dazzle -d command-specs.dsl#long command-note.sgml
+cat command-specs.txt
+dazzle -d command-specs.dsl#none command-note.sgml
+<span class="k">echo</span> <span class="s">"[exit $?]"</span></code></pre>
+<pre class="screen">
+the short one
+the long one
+dazzle:E: no style-specification or external-specification with ID NONE
+[exit 0]</pre>
+<p class="para">In einer Shell, in der <code class="literal">#</code> nur am Anfang eines
+      Worts einen Kommentar beginnt, wie in den meisten, sind keine
+      Anführungszeichen nötig.</p>
+<p class="para">Eine Definition geht einer gleichnamigen in einer Spezifikation
+      vor, die <code class="literal">use</code> einbindet; von zwei Regeln für
+      dasselbe Element zählt die eingebundene.
+      <a class="xref" href="library.html#library-builtins">Abschnitt 8.5</a> und
+      <a class="xref" href="docbook.html#docbook-dazy-recipe">Abschnitt 7.2.1</a> zeigen Stylesheets, die andere
+      aus eigenen Dateien einbinden.</p>
+</section>
+<section id="command-values" class="section">
+<h2 class="title"><span class="label">2.5. </span>Einem Stylesheet einen Wert übergeben</h2>
+<p class="para"><span id="command-values-indexterm-1" class="indexterm"></span><span id="command-values-indexterm-2" class="indexterm"></span><span id="command-values-indexterm-3" class="indexterm"></span>Die Option <code class="option"><span class="nb">-V</span></code> ist dazu da, einen Namen des
+      Stylesheets von außen zu definieren. Hier bleibt sie ohne Wirkung, ob
+      sie nun als <code class="literal"><span class="nb">-V</span> name</code>, als
+      <code class="literal"><span class="nb">-V</span> name=value</code> oder mit einer ganzen Definition
+      angegeben wird: Es wird kein Name definiert, und keine Meldung weist
+      darauf hin. Vorsicht bei einer Bedingung wie <code class="literal">(if draft ...)</code>: Ein
+      Name, den niemand definiert hat, zählt als wahr, mit
+      <code class="option"><span class="nb">-V</span></code> und ohne.</p>
+<p class="para"><span id="command-values-indexterm-4" class="indexterm"></span><span id="command-values-indexterm-5" class="indexterm"></span><span id="command-values-indexterm-6" class="indexterm"></span>Was hilft, ist <code class="option"><span class="nb">-i</span></code>. Ein Stylesheet ist ein
+      SGML-Dokument, und ein Teil davon kann in einem markierten Abschnitt
+      stehen, bei dem eine Parameterentität bestimmt, ob er gelesen oder
+      übergangen wird:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+&#60;!ENTITY % draft <span class="s">"IGNORE"</span>&#62;
+]&#62;
+&#60;style-sheet&#62;&#60;style-specification&#62;&#60;style-specification-body&#62;
+
+(<span class="k">declare-flow-object-class</span> entity
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::entity"</span>)
+
+(<span class="k">define</span> heading <span class="s">"FINAL"</span>)
+&#60;![%draft<span class="c">;[(define heading "DRAFT")]]&#62;</span>
+
+(<span class="k">root</span>
+  (<span class="k">make</span> entity <span class="a">system-id:</span> <span class="s">"command-draft.txt"</span>
+    (literal heading <span class="s">"
+"</span>)))
+
+&#60;/style-specification-body&#62;&#60;/style-specification&#62;&#60;/style-sheet&#62;</code></pre>
+<p class="para"><code class="literal"><span class="nb">-i</span> draft</code> definiert die Entität als
+      <code class="literal">INCLUDE</code>, bevor die Deklaration des Stylesheets an der
+      Reihe ist, und von den Deklarationen einer Entität zählt die erste. Von
+      zwei Definitionen eines Namens in einer Spezifikation zählt dagegen die
+      letzte:</p>
+<pre class="programlisting">
+<code class="language-sh">dazzle -d command-draft.dsl command-note.sgml
+cat command-draft.txt
+dazzle -i draft -d command-draft.dsl command-note.sgml
+cat command-draft.txt</code></pre>
+<pre class="screen">
+FINAL
+DRAFT</pre>
+<p class="para">Dieselbe Option wirkt auf markierte Abschnitte des Dokuments. Einen
+      Wert, der nicht nur einer von wenigen ist, schreiben Sie in das
+      Dokument, zum Beispiel als Attribut des obersten Elements. Oder
+      lassen Sie das Skript, das <b class="command">dazzle</b> aufruft, eine
+      kleine Datei mit Definitionen schreiben, die das Stylesheet als Entität
+      einbindet.</p>
+</section>
+<section id="command-output" class="section">
+<h2 class="title"><span class="label">2.6. </span>Was geschrieben wird, und wohin</h2>
+<p class="para"><span id="command-output-indexterm-1" class="indexterm"></span><span id="command-output-indexterm-2" class="indexterm"></span><span id="command-output-indexterm-3" class="indexterm"></span>Mit <code class="literal"><span class="nb">-t</span> pdf</code> wird eine einzige Datei
+      geschrieben, und zwar die, die <code class="option"><span class="nb">-o</span></code> nennt. Ohne die
+      Option ist es <code class="filename made">output.pdf</code> in dem
+      Verzeichnis, in dem der Befehl eingegeben wird, nicht neben dem
+      Dokument. Ein leerer Name wird gemeldet,
+      <code class="literal">Error: Empty output filename</code>, und
+      <code class="filename made">output.pdf</code> wird geschrieben. Eine
+      vorhandene Datei dieses Namens wird ersetzt. Das Verzeichnis muss es
+      schon geben.</p>
+<p class="para"><span id="command-output-indexterm-4" class="indexterm"></span>Erzeugt das Stylesheet keine Seitenfolge, wird kein PDF
+      geschrieben. Keine Meldung weist darauf hin, und der Status ist 0. Eine
+      Datei aus einem früheren Lauf bleibt liegen, wo sie ist, und kann für
+      die neue gehalten werden.</p>
+<p class="para"><span id="command-output-indexterm-5" class="indexterm"></span>Mit <code class="literal"><span class="nb">-t</span> sgml</code> und <code class="literal"><span class="nb">-t</span> xml</code>
+      werden die Dateien geschrieben, die das Stylesheet mit
+      <code class="literal">entity</code> und <code class="literal">directory</code> erzeugt. Ein
+      relativer Name gilt von dem Verzeichnis aus, in dem der Befehl
+      eingegeben wird. <code class="option"><span class="nb">-o</span></code> bleibt ohne Wirkung.</p>
+<p class="para"><span id="command-output-indexterm-6" class="indexterm"></span>Text, den ein Stylesheet außerhalb jeder
+      <code class="literal">entity</code> erzeugt, geht auf die Standardausgabe, und
+      sein Ende geht verloren: Er wird in Stücken von 8192 Byte geschrieben,
+      und das letzte Stück, das nicht voll ist, wird nie ausgegeben. Ein kurzer
+      Text erscheint überhaupt nicht. Schreiben Sie in eine
+      <code class="literal">entity</code>; wie solcher Text trotzdem in eine Pipe gelangt, steht in <a class="xref" href="generate.html#generate-output">Abschnitt 3.7</a>.</p>
+<p class="para"><span id="command-output-indexterm-7" class="indexterm"></span>Auch der relative Dateiname einer
+      <code class="literal">external-<wbr>graphic</code> gilt von dem Verzeichnis aus, in dem
+      der Befehl eingegeben wird, nicht vom Dokument und nicht vom Stylesheet
+      aus. Eine Grafik, die nicht gefunden wird, wird ohne Meldung
+      weggelassen.</p>
+</section>
+<section id="command-xml" class="section">
+<h2 class="title"><span class="label">2.7. </span>XML-Dokumente</h2>
+<p class="para"><span id="command-xml-indexterm-1" class="indexterm"></span><span id="command-xml-indexterm-2" class="indexterm"></span><span id="command-xml-indexterm-3" class="indexterm"></span>Der Parser liest SGML. Dass ein Dokument XML ist, sagt ihm eine
+      SGML-Deklaration, die Datei <code class="filename made">xml.dcl</code>.
+      Sie kommt mit dem Programm und wird vor dem Dokument angegeben:</p>
+<pre class="programlisting">
+<code class="language-sh">dazzle -t pdf -d book.dsl <span class="s">"$DAZZLE_SGML/xml.dcl"</span> book.xml</code></pre>
+<p class="para">Sie liegt im Verzeichnis <code class="filename made">sgml</code>
+      neben den Dateien des Programms.
+      <code class="envar">DAZZLE_SGML</code> steht hier für dieses
+      Verzeichnis. Das Programm kennt die Variable nicht: Setzen Sie sie
+      selbst, oder schreiben Sie den Pfad hin. Wo die Dateien des Programms liegen, steht in <a class="xref" href="install-tool.html#install-tool-sgml">Abschnitt 2.3, „Das Verzeichnis sgml und xml.dcl“ im Buch <cite>Installation</cite></a>. Eine Kopie von
+      <code class="filename made">xml.dcl</code> neben Ihren Dokumenten tut es
+      auch.</p>
+<p class="para">Fehlt die Deklaration, stolpert der Parser bei den meisten
+      XML-Dokumenten zuerst über die Dokumenttypdeklaration:</p>
+<pre class="screen">
+dazzle:command-note.xml:4:19:E: omitted tag minimization parameter can be
+    omitted only if OMITTAG NO is specified
+dazzle:command-note.xml:5:24:E: omitted tag minimization parameter can be
+    omitted only if OMITTAG NO is specified
+[exit 1]</pre>
+<p class="para"><span id="command-xml-indexterm-4" class="indexterm"></span>Ein Dokument ohne Dokumenttypdeklaration wird verarbeitet, mit zwei
+      Fehlern und dem Status 1:</p>
+<pre class="screen">
+dazzle:command-bare.xml:2:0:E: prolog can't be omitted unless CONCUR NO and
+    LINK EXPLICIT NO and either IMPLYDEF ELEMENT YES or IMPLYDEF DOCTYPE YES
+dazzle:command-bare.xml:2:0:E: no document type declaration; will parse
+    without validation
+[exit 1]</pre>
+<p class="para"><span id="command-xml-indexterm-5" class="indexterm"></span><span id="command-xml-indexterm-6" class="indexterm"></span><code class="option"><span class="nb">-w</span>no<span class="nb">-v</span>alid</code> schaltet die Gültigkeitsprüfung aus und
+      damit auch diese Fehler:</p>
+<pre class="programlisting">
+<code class="language-sh">dazzle -wno-valid -d command-text.dsl <span class="s">"$DAZZLE_SGML/xml.dcl"</span> command-bare.xml</code></pre>
+<p class="para"><span id="command-xml-indexterm-7" class="indexterm"></span>Auch ein Katalog kann die Deklaration nennen. Er liegt dann im
+      Verzeichnis des Dokuments, mit einer Kopie von
+      <code class="filename made">xml.dcl</code> daneben. Die Datei
+      <code class="filename made">catalog</code> enthält in diesem Fall die
+      Zeile</p>
+<pre class="programlisting">
+<code class="language-sgml">SGMLDECL "xml.dcl"</code></pre>
+<p class="para">und auf der Kommandozeile steht nur noch das Dokument. Das
+      Stylesheet muss in einem anderen Verzeichnis liegen: Der Katalog neben
+      ihm gälte auch für das Stylesheet, und das ist kein XML. Aus demselben
+      Grund gehört eine solche Zeile nicht in einen Katalog, den
+      <code class="option"><span class="nb">-c</span></code> oder
+      <code class="envar engine">SGML_CATALOG_<wbr>FILES</code> angibt.</p>
+</section>
+<section id="command-catalogs" class="section">
+<h2 class="title"><span class="label">2.8. </span>Kataloge</h2>
+<p class="para"><span id="command-catalogs-indexterm-1" class="indexterm"></span><span id="command-catalogs-indexterm-2" class="indexterm"></span>Eine Dokumenttypdeklaration nennt ihre DTD mit einem öffentlichen
+      Bezeichner, mit einem Dateinamen oder mit beidem. Ein Katalog ist eine
+      Textdatei, die angibt, für welche Datei ein öffentlicher Bezeichner
+      steht:</p>
+<pre class="programlisting">
+<code class="language-sgml">PUBLIC "-//Example//DTD Note//EN" "note.dtd"</code></pre>
+<p class="para">Ein relativer Dateiname in einem Katalog gilt vom Verzeichnis des
+      Katalogs aus. Diese Kataloge werden gelesen, und der erste, der einen
+      Bezeichner kennt, setzt sich durch:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">der Katalog, der mit dem Programm kommt; er steht vor allen
+          anderen, seine Bezeichner lassen sich also nicht umlenken;</p>
+</li>
+<li class="listitem"><p class="para"><span id="command-catalogs-indexterm-3" class="indexterm"></span>die mit <code class="option"><span class="nb">-c</span></code> angegebenen, in ihrer
+          Reihenfolge;</p>
+</li>
+<li class="listitem"><p class="para"><span id="command-catalogs-indexterm-4" class="indexterm"></span>eine Datei namens <code class="filename made">catalog</code> im
+          Verzeichnis des Dokuments und für das Stylesheet eine im Verzeichnis
+          des Stylesheets. Hat die Umgebungsvariable
+          <code class="envar engine">SP_USE_<wbr>DOCUMENT_<wbr>CATALOG</code> den Wert
+          <code class="literal">NO</code> oder <code class="literal">0</code>, wird diese Datei
+          nicht gelesen;</p>
+</li>
+<li class="listitem"><p class="para"><span id="command-catalogs-indexterm-5" class="indexterm"></span>die Kataloge der Umgebungsvariable
+          <code class="envar engine">SGML_CATALOG_<wbr>FILES</code>, in ihrer
+          Reihenfolge, mit einem Doppelpunkt dazwischen, unter Windows mit
+          einem Semikolon.</p>
+</li>
+</ol>
+</div>
+<p class="para">Ein Katalog der ersten beiden Arten muss vorhanden sein; fehlt einer
+      der anderen, wird er übergangen. In diesem Skript liegt die DTD des
+      Dokuments in drei Verzeichnissen, jeweils mit einem Katalog, und in
+      jeder DTD steht, woher sie kommt:</p>
+<pre class="programlisting">
+<code class="language-sh">d=command-cat-b/command-public.sgml
+<span class="k">export</span> SGML_CATALOG_FILES=command-cat-a/catalog
+dazzle -c command-cat-c/catalog -d command-text.dsl <span class="e">$d</span>
+cat command-text.txt
+dazzle -d command-text.dsl <span class="e">$d</span>
+cat command-text.txt
+SP_USE_DOCUMENT_CATALOG=no dazzle -d command-text.dsl <span class="e">$d</span>
+cat command-text.txt</code></pre>
+<pre class="screen">
+The DTD of directory c.
+The DTD of directory b.
+The DTD of directory a.</pre>
+<p class="para"><span id="command-catalogs-indexterm-6" class="indexterm"></span>Steht in der Deklaration neben dem öffentlichen Bezeichner ein
+      Dateiname, gilt der Dateiname, es sei denn, im Katalog steht vor dem
+      Eintrag <code class="literal">OVERRIDE YES</code>. Kennt kein Katalog den
+      Bezeichner, wird das gemeldet, und ein gutes Stück weiter hinten folgen
+      daraus Fehler zu jedem einzelnen Element:</p>
+<pre class="screen">
+dazzle:command-alone.sgml:2:48:W: cannot generate system identifier for public
+    text -//Example//DTD Note//EN
+dazzle:command-alone.sgml:2:48:E: reference to entity NOTE for which no system
+    identifier could be generated
+dazzle:command-alone.sgml:2:48: (invalid message)
+dazzle:command-alone.sgml:2:48:E: DTD did not contain element declaration for
+    document type name
+dazzle:command-alone.sgml:3:5:E: element 'NOTE' undefined</pre>
+<p class="para">Der Katalog, der mit dem Programm kommt, kennt diese öffentlichen
+      Bezeichner:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Öffentlicher Bezeichner</th>
+<th class="entry" scope="col">Wofür er steht</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal"><span class="nb">-//J</span>ames Clark<span class="nb">//D</span>TD DSSSL Style Sheet<span class="nb">//E</span>N</code></td>
+<td class="entry">der Dokumenttyp eines Stylesheets</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal"><span class="nb">-//O</span>penJade<span class="nb">//D</span>TD DSSSL Style Sheet<span class="nb">//E</span>N</code></td>
+<td class="entry">derselbe</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">ISO<span class="nb">/I</span>EC 10179:1996<span class="nb">//D</span>TD DSSSL Architecture<span class="nb">//E</span>N</code></td>
+<td class="entry">die DSSSL-Architektur, auf die dieser Dokumenttyp verweist</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal"><span class="nb">-//J</span>ames Clark<span class="nb">//D</span>TD DSSSL Flow Object Tree<span class="nb">//E</span>N</code></td>
+<td class="entry">ein Flow-Objekt-Baum, als Dokument geschrieben; das Programm schreibt keinen</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Eine DTD von DocBook ist nicht darunter:
+      <a class="xref" href="docbook.html">Kapitel 7</a>.</p>
+<p class="para"><span id="command-catalogs-indexterm-7" class="indexterm"></span>Mit <code class="option"><span class="nb">-C</span></code> ist die Datei auf der Kommandozeile ein
+      Katalog, und sein Eintrag <code class="literal">DOCUMENT "book.sgml"</code>
+      nennt das Dokument. Ohne
+      <code class="option"><span class="nb">-d</span></code> wird das Stylesheet dann nach dem Namen des Katalogs
+      gesucht.</p>
+</section>
+<section id="command-search" class="section">
+<h2 class="title"><span class="label">2.9. </span>Wo Dateien gesucht werden</h2>
+<p class="para"><span id="command-search-indexterm-1" class="indexterm"></span><span id="command-search-indexterm-2" class="indexterm"></span>Ein Name auf der Kommandozeile gilt vom aktuellen Verzeichnis aus.
+      Ein Name in einer Datei, etwa der einer DTD oder einer Entität, gilt vom
+      Verzeichnis der Datei aus, in der er steht.</p>
+<p class="para"><span id="command-search-indexterm-3" class="indexterm"></span><span id="command-search-indexterm-4" class="indexterm"></span><code class="option"><span class="nb">-D</span></code> nennt ein Verzeichnis, in dem Dateien gesucht
+      werden. Die Verzeichnisse der Umgebungsvariable
+      <code class="envar engine">SGML_SEARCH_PATH</code>, die wie die Liste der
+      Kataloge geschrieben wird, kommen nach denen der Option. Schon
+      eine der beiden Angaben ändert die Regel: Jeder relative Name, auch
+      einer in einer Datei oder in einem Katalog, wird dann im aktuellen
+      Verzeichnis und in diesen Verzeichnissen gesucht und <em class="emphasis">nicht
+      mehr neben der Datei, in der er steht</em>. Das Programm findet
+      dann auch seine eigene DTD für Stylesheets nicht mehr. Geben Sie deshalb
+      das Verzeichnis seiner SGML-Dateien mit an:</p>
+<pre class="programlisting">
+<code class="language-sh">dazzle -D command-notes -d command-text.dsl command-found.sgml
+<span class="k">echo</span> <span class="s">"[exit $?]"</span>
+dazzle -D command-notes -D <span class="s">"$DAZZLE_SGML"</span> -d command-text.dsl command-found.sgml
+<span class="k">echo</span> <span class="s">"[exit $?]"</span>
+cat command-text.txt</code></pre>
+<pre class="screen">
+dazzle:command-text.dsl:2:72:E: cannot find style-sheet.dtd; tried ?
+dazzle:command-text.dsl:2:72:E: DTD did not contain element declaration for
+    document type name
+dazzle:command-text.dsl:3:12:E: element 'STYLE-SHEET' undefined
+dazzle:command-text.dsl:3:33:E: element 'STYLE-SPECIFICATION' undefined
+dazzle:command-text.dsl:3:59:E: element 'STYLE-SPECIFICATION-BODY' undefined
+[exit 0]
+[exit 0]
+Found.
+Two.</pre>
+<p class="para">Der erste Aufruf schreibt denselben Text, aber bei jedem Lauf mit
+      diesen Meldungen. Das Verzeichnis eines Dokuments, neben dem seine DTD
+      liegt, und die Verzeichnisse Ihrer eigenen Kataloge brauchen ebenso ein
+      <code class="option"><span class="nb">-D</span></code>. Wenn Sie die Option nicht brauchen, lassen Sie sie
+      weg.</p>
+<p class="para"><span id="command-search-indexterm-5" class="indexterm"></span><code class="option"><span class="nb">-R</span></code> ist für ein Programm gedacht, das fremde
+      Dokumente verarbeitet. Die Option lehnt jede Datei ab, die nicht in
+      einem Verzeichnis von <code class="option"><span class="nb">-D</span></code> oder darunter liegt, und jeden
+      Namen, in dem <code class="literal">..</code> vorkommt oder ein anderes Zeichen
+      als Buchstaben, Ziffern, <code class="literal">/</code>, <code class="literal">.</code>,
+      <code class="literal">-</code> und <code class="literal">_</code>. Nötig ist dann ein
+      <code class="option"><span class="nb">-D</span></code> für die Dokumente, eines für die Stylesheets und
+      eines für die SGML-Dateien des Programms, dieses mit seinem
+      vollständigen Pfad. Die Option betrifft die Dateien, die der Parser
+      liest, nicht die, die geschrieben werden, und nicht die Grafiken eines
+      PDF.</p>
+<p class="para"><span id="command-search-indexterm-6" class="indexterm"></span><span id="command-search-indexterm-7" class="indexterm"></span>Ein
+      Name, der mit <code class="literal">http:<span class="nb">//</span></code> beginnt, wird aus dem Netz
+      geholt, und <em class="emphasis"><code class="option"><span class="nb">-R</span></code> verhindert das
+      nicht</em>: Ein Dokument kann das Programm dazu bringen, jede
+      solche Adresse aufzurufen, und bekommt die Antwort als Text. Stammen die
+      Dokumente von Fremden, führen Sie das Programm ohne Zugang zum Netz aus.
+      Eine Adresse mit <code class="literal">https:<span class="nb">//</span></code> wird nicht geholt, sondern
+      für den Namen einer Datei gehalten.</p>
+</section>
+<section id="command-encoding" class="section">
+<h2 class="title"><span class="label">2.10. </span>Zeichenkodierung</h2>
+<p class="para"><span id="command-encoding-indexterm-1" class="indexterm"></span><span id="command-encoding-indexterm-2" class="indexterm"></span><span id="command-encoding-indexterm-3" class="indexterm"></span><span id="command-encoding-indexterm-4" class="indexterm"></span><span id="command-encoding-indexterm-5" class="indexterm"></span>Dokument, Stylesheet, DTDs und Kataloge werden in der Kodierung
+      gelesen, die die Umgebungsvariable
+      <code class="envar engine">SP_ENCODING</code> nennt. Ohne sie ist jedes Byte
+      ein Zeichen, wie in ISO 8859-1. Die Kodierung, die eine XML-Deklaration
+      nennt, wird nur beachtet, wenn die Variable den Wert
+      <code class="literal">xml</code> hat. Für alles, was über ASCII hinausgeht, setzen
+      Sie die Variable:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="k">export</span> SP_ENCODING=utf-<span class="n">8</span></code></pre>
+<p class="para">Die Datei in diesem Skript enthält <span class="quote">„café –“</span> in
+      UTF-8:</p>
+<pre class="programlisting">
+<code class="language-sh">dazzle -d command-text.dsl command-coded.sgml
+<span class="k">echo</span> <span class="s">"[exit $?]"</span>
+SP_ENCODING=utf-<span class="n">8</span> dazzle -d command-text.dsl command-coded.sgml
+<span class="k">echo</span> <span class="s">"[exit $?]"</span>
+cat command-text.txt
+SP_ENCODING=utf-<span class="n">8</span> dazzle -b iso8859-<span class="n">1</span> -d command-text.dsl command-coded.sgml
+od -An -tx1 command-text.txt | tr -s <span class="s">' '</span></code></pre>
+<pre class="screen">
+dazzle:command-coded.sgml:6:16:E: non-SGML character 128
+dazzle:command-coded.sgml:6:17:E: non-SGML character 147
+[exit 1]
+[exit 0]
+café –
+ 63 61 66 e9 20 0a </pre>
+<p class="para"><span id="command-encoding-indexterm-6" class="indexterm"></span>Die Meldung <code class="literal">non<span class="nb">-S</span>GML character</code> (kein
+      SGML-Zeichen) ist das übliche Anzeichen dafür, dass die Variable fehlt.
+      Sie kommt nicht bei jedem Text: Die beiden Bytes des
+      <code class="literal">é</code> gehen als zwei andere Zeichen durch, und diese
+      stehen dann im PDF.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="literal">utf<span class="nb">-8</span></code> und <code class="literal">xml</code> sind die
+          Namen, die etwas ändern, in Groß- oder Kleinbuchstaben. Bei jedem
+          anderen Namen, auch bei <code class="literal">utf8</code> ohne den
+          Bindestrich, bei <code class="literal">utf<span class="nb">-1</span>6</code> oder einem falsch
+          geschriebenen, gilt ohne Meldung ein Byte als ein Zeichen. Eine
+          Datei in UTF-16 lässt sich nicht lesen.</p>
+</li>
+<li class="listitem"><p class="para"><span id="command-encoding-indexterm-7" class="indexterm"></span><code class="literal">xml</code> bedeutet UTF-8 für jede Datei, außer wenn
+          ihre XML-Deklaration eine andere Kodierung nennt. Eine solche Datei
+          wird mit einem Byte je Zeichen gelesen; das ist richtig für
+          <code class="literal">ISO<span class="nb">-8</span>859<span class="nb">-1</span></code> und falsch für die anderen, und es
+          gibt keine Meldung. Textdateien werden in UTF-8 geschrieben.</p>
+</li>
+<li class="listitem"><p class="para"><span id="command-encoding-indexterm-8" class="indexterm"></span>Textdateien werden in derselben Kodierung geschrieben.
+          <code class="option"><span class="nb">-b</span></code> nennt eine andere nur für die Ausgabe, mit
+          denselben Namen. Wird für jedes Zeichen ein Byte geschrieben, fällt
+          ein Zeichen oberhalb von U+00FF, wie der Gedankenstrich im Beispiel,
+          ohne Meldung weg.</p>
+</li>
+<li class="listitem"><p class="para">Ein PDF ist davon nicht betroffen: Es enthält alle Zeichen, die
+          gelesen wurden.</p>
+</li>
+<li class="listitem"><p class="para"><span id="command-encoding-indexterm-9" class="indexterm"></span><span id="command-encoding-indexterm-10" class="indexterm"></span><code class="envar engine">SP_CHARSET_<wbr>FIXED</code> und
+          <code class="envar engine">SP_BCTF</code>, die man von anderen Programmen
+          dieser Familie kennen mag, bleiben hier ohne Wirkung: Die erste gilt
+          immer als gesetzt.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="command-messages" class="section">
+<h2 class="title"><span class="label">2.11. </span>Meldungen</h2>
+<p class="para"><span id="command-messages-indexterm-1" class="indexterm"></span><span id="command-messages-indexterm-2" class="indexterm"></span><span id="command-messages-indexterm-3" class="indexterm"></span>Meldungen gehen auf die Standardfehlerausgabe, jede in einer Zeile
+      dieser Form:
+      <code class="literal">program:<wbr>file:<wbr>line:<wbr>column:<wbr>severity: text</code> (Programm,
+      Datei, Zeile, Spalte, Schweregrad, Text). Der Schweregrad ist
+      <code class="literal">E</code> bei einem Fehler, <code class="literal">W</code> bei einer
+      Warnung, <code class="literal">I</code> bei einer Information und
+      <code class="literal">X</code> bei einem Verweis auf eine ID, die es nicht gibt.
+      Datei und Stelle fehlen, wenn es keine gibt, etwa wenn sich eine Datei
+      nicht öffnen lässt. Eine Zeile ohne Schweregrad setzt die Meldung davor
+      fort, und <code class="literal">(invalid message)</code> (ungültige Meldung) in
+      einer solchen Zeile hat nichts zu bedeuten. Nur eine Zeile, die mit
+      <code class="literal">In entity</code> (in der Entität) beginnt, gehört zu der
+      Meldung dahinter. Das Programm nennt sich nach der Datei, die gestartet
+      wurde; als <code class="literal">dotnet dazzle.dll</code> ausgeführt, meldet es
+      sich als <code class="literal">dotnet</code>. Einige wenige Meldungen, die von
+      <b class="command">dazzle</b> selbst kommen, beginnen mit
+      <code class="literal">Error:</code> oder <code class="literal">ERROR:</code> und nennen
+      keine Stelle.</p>
+<p class="para"><span id="command-messages-indexterm-4" class="indexterm"></span>Die Zeile in einer Meldung ist meist <em class="emphasis">um eins zu
+      hoch</em>: 12 für etwas in Zeile 11. Das gilt für die erste oder
+      einzige Datei des Dokuments, für das Stylesheet und für jede DTD und
+      jede Entität, die Dokument oder Stylesheet aus einer eigenen Datei
+      einbinden. In einer
+      zweiten oder späteren Datei auf der Kommandozeile, wie es ein
+      XML-Dokument hinter <code class="filename made">xml.dcl</code> ist, stimmt
+      die Zeile. Scheitert ein Ausdruck des Stylesheets erst beim Auswerten,
+      hilft die Zeile nicht weiter: Es ist die, in der der Text der
+      Spezifikation endet. Die Datei stimmt. Ein langes Stylesheet lässt sich
+      leichter durchsuchen, wenn seine Teile in eigenen Dateien
+      liegen.</p>
+<p class="para"><span id="command-messages-indexterm-5" class="indexterm"></span>Zu vielen Fehlern in einem Stylesheet gibt es keine Meldung: zu
+      einem falsch geschriebenen Merkmal, einer fehlenden Klammer, dem Aufruf
+      einer Prozedur, die niemand definiert hat. In einem Dokument wird ein
+      Verweis auf eine ID, die es nicht gibt, nur mit
+      <code class="option"><span class="nb">-w</span>idref</code> gemeldet
+      (<a class="xref" href="command.html#command-warnings">Abschnitt 2.12</a>).</p>
+<p class="para"><span id="command-messages-indexterm-6" class="indexterm"></span><span id="command-messages-indexterm-7" class="indexterm"></span><span id="command-messages-indexterm-8" class="indexterm"></span>Mit drei Optionen sagt eine Meldung mehr: mit
+      <code class="option"><span class="nb">-n</span></code> ihre Nummer, mit <code class="option"><span class="nb">-g</span></code> die Elemente,
+      die an der Stelle offen sind, mit <code class="option"><span class="nb">-e</span></code> die Entität, in
+      der die Stelle liegt; angegeben ist dann die Stelle in der Entität statt
+      derjenigen, an der die Entität aufgerufen wird:</p>
+<pre class="screen">
+$ dazzle  -d command-text.dsl command-wrong.sgml
+dazzle:command-wrong.sgml:7:19:E: element 'B' undefined
+dazzle:command-wrong.sgml:8:2:E: element 'Q' undefined
+$ dazzle -n -d command-text.dsl command-wrong.sgml
+dazzle:command-wrong.sgml:7:19:OpenSP.333:E: element 'B' undefined
+dazzle:command-wrong.sgml:8:2:OpenSP.333:E: element 'Q' undefined
+$ dazzle -g -d command-text.dsl command-wrong.sgml
+dazzle:command-wrong.sgml:7:19:E: element 'B' undefined
+dazzle:command-wrong.sgml:7:19: open elements: NOTE P[1] (#PCDATA[1])
+dazzle:command-wrong.sgml:8:2:E: element 'Q' undefined
+dazzle:command-wrong.sgml:8:2: open elements: NOTE (P[1])
+$ dazzle -e -d command-text.dsl command-wrong.sgml
+In entity unit included from command-wrong.sgml:7:19
+dazzle:command-wrong.sgml:5:18:E: element 'B' undefined
+dazzle:command-wrong.sgml:8:2:E: element 'Q' undefined
+[exit 1]</pre>
+<p class="para"><span id="command-messages-indexterm-9" class="indexterm"></span><span id="command-messages-indexterm-10" class="indexterm"></span>Sollen die Meldungen in einer Datei stehen, überlassen Sie das der
+      Shell:</p>
+<pre class="programlisting">
+<code class="language-sh">dazzle -d book.dsl book.sgml <span class="n">2</span>&#62; messages.txt</code></pre>
+<p class="para">Die Option <code class="option"><span class="nb">-f</span></code> taugt dazu nicht: Die Datei wird
+      angelegt und eine ältere dieses Namens geleert, aber die letzten
+      Meldungen, bis zu 8192 Byte und damit meistens alle, werden nicht
+      hineingeschrieben.</p>
+</section>
+<section id="command-warnings" class="section">
+<h2 class="title"><span class="label">2.12. </span>Warnungen</h2>
+<p class="para"><span id="command-warnings-indexterm-1" class="indexterm"></span><span id="command-warnings-indexterm-2" class="indexterm"></span>Das Programm prüft mehr, wenn <code class="option"><span class="nb">-w</span></code> es verlangt. Die
+      Option gilt für das Dokument und für das Stylesheet und kann mehrfach
+      angegeben werden. <code class="literal"><span class="nb">-w</span>no-</code> vor einem Typ schaltet ihn
+      aus.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">all</code></dt>
+<dd class="listitem"><p class="para">was man meistens haben will: <code class="literal">mixed</code>,
+            <code class="literal">should</code>, <code class="literal">default</code>,
+            <code class="literal">undefined</code>, <code class="literal">sgmldecl</code>,
+            <code class="literal">empty</code>, <code class="literal">unused<span class="nb">-m</span>ap</code>,
+            <code class="literal">unused-<wbr>param</code>, die sich auch einzeln angeben
+            lassen. Gemeldet wird dabei auch eine unbenutzte Entität in der
+            DTD für Stylesheets, die mit dem Programm kommt; das ist nicht Ihr
+            Fehler.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">min<span class="nb">-t</span>ag</code></dt>
+<dd class="listitem"><p class="para">abgekürzte Tags: <code class="literal">empty</code>,
+            <code class="literal">unclosed</code>, <code class="literal">net</code>. Ein
+            Start-Tag, das nicht geschlossen ist, und ein
+            <code class="literal">net</code>-Tag sind dann Fehler, keine
+            Warnungen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">xml</code></dt>
+<dd class="listitem"><p class="para">was in einem SGML-Dokument steht und in XML nicht erlaubt ist.
+            Auch zum Stylesheet gibt es dann Meldungen, und zwar
+            ausgiebig.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">idref</code></dt>
+<dd class="listitem"><p class="para"><span id="command-warnings-indexterm-3" class="indexterm"></span><span id="command-warnings-indexterm-4" class="indexterm"></span>ein Verweis auf eine ID, die es nicht gibt. Das ist ein Fehler
+            mit dem Schweregrad <code class="literal">X</code> und dem Beendigungsstatus
+            1.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">no<span class="nb">-v</span>alid</code></dt>
+<dd class="listitem"><p class="para"><span id="command-warnings-indexterm-5" class="indexterm"></span><span id="command-warnings-indexterm-6" class="indexterm"></span>schaltet die Gültigkeitsprüfung aus: Elemente und Attribute,
+            die nicht deklariert sind, gelten nicht als Fehler
+            (<a class="xref" href="command.html#command-xml">Abschnitt 2.7</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Ein unbekannter Typ wird gemeldet, <code class="literal">unknown warning
+      type</code>, und der Lauf geht weiter. Warnungen ändern den
+      Beendigungsstatus nicht, wohl aber alles, was als Fehler gemeldet
+      wird.</p>
+</section>
+<section id="command-status" class="section">
+<h2 class="title"><span class="label">2.13. </span>Der Beendigungsstatus</h2>
+<p class="para"><span id="command-status-indexterm-1" class="indexterm"></span>Der Status sagt, ob das <em class="emphasis">Dokument</em> Fehler hatte.
+      Er sagt nicht, dass die Ausgabe vorhanden oder richtig ist:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 15%"><col style="width: 85%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Status</th>
+<th class="entry" scope="col">Wann</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">0</td>
+<td class="entry">Das Dokument hat keine Fehler. Außerdem:
+            bei Fehlern im Stylesheet; bei einem Stylesheet, das sich nicht
+            öffnen lässt; bei <code class="literal"><span class="nb">-t</span> pdf</code> ohne Seitenfolge; bei
+            einem unbekannten Ausgabetyp oder einem leeren Namen für
+            <code class="option"><span class="nb">-o</span></code>; bei einer <code class="literal">entity</code>, deren
+            Datei sich nicht anlegen lässt; bei <code class="option"><span class="nb">-h</span></code>.</td>
+</tr>
+<tr class="row"><td class="entry">1</td>
+<td class="entry">Das Dokument hat Fehler, und die Ausgabe
+            wird trotzdem geschrieben. Außerdem: bei einem Dokument, das sich
+            nicht öffnen lässt, sofern der Lauf deswegen nicht abgebrochen
+            wird; bei einem Katalog von <code class="option"><span class="nb">-c</span></code>, der sich nicht
+            öffnen lässt, und bei einer Datei von <code class="option"><span class="nb">-f</span></code>, die
+            sich nicht anlegen lässt.</td>
+</tr>
+<tr class="row"><td class="entry">134</td>
+<td class="entry">Das Programm wurde abgebrochen, mit den
+            Worten <code class="literal">Unhandled exception</code> (nicht behandelte
+            Ausnahme) und einer Aufrufliste: bei einem PDF, das sich nicht
+            schreiben lässt; bei einem PDF ohne jede Seite (dazu führt ein
+            Dokument, das sich nicht öffnen lässt, wenn das Stylesheet die
+            Seitenfolge in seiner Regel für <code class="literal">root</code>
+            erzeugt); bei Seiten, für die es kein Seitenmodell gibt (<a class="xref" href="pages.html#pages-models">Abschnitt 4.5</a>); bei einem Text, für den sich keine Schrift findet (<a class="xref" href="install-fonts.html#install-fonts-linux">Abschnitt 4.7, „Linux und Container“ im Buch <cite>Installation</cite></a>); bei den Flow-Objekten aus <a class="xref" href="ref-classes.html#ref-classes-stops">Abschnitt A.4</a>. Die Zahl gilt für macOS und
+            Linux; unter Windows ist es eine andere.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="command-status-indexterm-2" class="indexterm"></span><span id="command-status-indexterm-3" class="indexterm"></span>Diese Läufe zeigen es; die Aufruflisten sind weggelassen:</p>
+<pre class="screen">
+$ dazzle -t pdf -o command-one.pdf -d command-page.dsl command-note.sgml
+[exit 0]
+$ dazzle -t pdf -o command-two.pdf -d command-page.dsl command-wrong.sgml
+dazzle:command-wrong.sgml:7:19:E: element 'B' undefined
+dazzle:command-wrong.sgml:8:2:E: element 'Q' undefined
+[exit 1]
+$ dazzle -t pdf -o command-three.pdf -d command-missing.dsl command-note.sgml
+dazzle:E: cannot open command-missing.dsl (File not found)
+[exit 0]
+$ dazzle -t pdf -o command-four.pdf -d command-text.dsl command-note.sgml
+[exit 0]
+$ dazzle -t text -d command-text.dsl command-note.sgml
+Error: Unknown output type: text
+[exit 0]
+$ dazzle -c command-missing.cat -d command-text.dsl command-note.sgml
+dazzle:E: cannot open command-missing.cat (File not found)
+dazzle:E: cannot open command-missing.cat (File not found)
+[exit 1]
+$ dazzle -t pdf -o command-five.pdf -d command-page.dsl command-missing.sgml
+dazzle:E: cannot open command-missing.sgml (File not found)
+Unhandled exception. System.InvalidOperationException: Cannot save a PDF
+    document with no pages.
+[exit 134]
+$ dazzle -t pdf -o command-missing/six.pdf -d command-page.dsl
+    command-note.sgml
+Unhandled exception. System.IO.DirectoryNotFoundException: Could not find a
+    part of the path './command-missing/six.pdf'.
+[exit 134]</pre>
+<p class="para"><span id="command-status-indexterm-4" class="indexterm"></span><span id="command-status-indexterm-5" class="indexterm"></span>Ein Skript entfernt deshalb vor dem Lauf die alte Ausgabe und prüft
+      danach drei Dinge: den Status, ob etwas auf der Standardfehlerausgabe
+      kam und ob die Datei da ist.</p>
+<pre class="programlisting">
+<code class="language-sh">rm -f command-checked.pdf
+<span class="k">if</span> dazzle -t pdf -o command-checked.pdf -d command-page.dsl command-note.sgml <span class="n">2</span>&#62; command-check.log &#38;&#38;
+   [ ! -s command-check.log ] &#38;&#38; [ -s command-checked.pdf ]
+<span class="k">then</span> <span class="k">echo</span> <span class="s">"good"</span>
+<span class="k">else</span> <span class="k">echo</span> <span class="s">"failed"</span>; cat command-check.log
+<span class="k">fi</span></code></pre>
+<p class="para"><span id="command-status-indexterm-6" class="indexterm"></span>Bricht das Programm ab, weil es keine Seiten gibt, bleibt unter dem
+      Namen der Ausgabe eine leere Datei zurück.</p>
+</section>
+<section id="command-environment" class="section">
+<h2 class="title"><span class="label">2.14. </span>Die Umgebung</h2>
+<p class="para"><span id="command-environment-indexterm-1" class="indexterm"></span>Diese Variablen liest das Programm:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 40%"><col style="width: 60%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Variable</th>
+<th class="entry" scope="col">Was sie angibt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="envar engine">SP_ENCODING</code></td>
+<td class="entry">die Kodierung, in der Dateien gelesen und geschrieben werden: <a class="xref" href="command.html#command-encoding">Abschnitt 2.10</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar engine">SGML_CATALOG_<wbr>FILES</code></td>
+<td class="entry">Kataloge, die zuletzt gelesen werden: <a class="xref" href="command.html#command-catalogs">Abschnitt 2.8</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar engine">SP_USE_<wbr>DOCUMENT_<wbr>CATALOG</code></td>
+<td class="entry"><code class="literal">NO</code>: kein Katalog neben dem Dokument: <a class="xref" href="command.html#command-catalogs">Abschnitt 2.8</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="envar engine">SGML_SEARCH_PATH</code></td>
+<td class="entry">Verzeichnisse, in denen Dateien gesucht werden: <a class="xref" href="command.html#command-search">Abschnitt 2.9</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="first.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 1. Ein erster Lauf</span></a><a rel="next" class="next" href="generate.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 3. Dateien erzeugen</span></a></nav>
+</footer>
+</body>
+</html>

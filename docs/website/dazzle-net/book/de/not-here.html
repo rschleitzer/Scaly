@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anhang D. Was nicht enthalten ist – Das dazzle-net-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-net-Buch">
+<link rel="up" href="book-user.html" title="Benutzerhandbuch">
+<link rel="prev" href="ref-extensions.html" title="Anhang C. Erweiterungen">
+<link rel="next" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../not-here.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page appendix">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-net-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><span aria-current="page">Anhang D. Was nicht enthalten ist</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="ref-extensions.html" title="Anhang C. Erweiterungen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-user.html" title="Benutzerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-net-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="index-index.html" title="Stichwortverzeichnis"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../not-here.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="not-here" class="appendix">
+<h1 class="title"><span class="label">Anhang D. </span>Was nicht enthalten ist</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="not-here.html#not-here-language"><span class="label">D.1. </span>Die Sprache</a></li>
+<li class="section"><a href="not-here.html#not-here-pages"><span class="label">D.2. </span>Seiten</a></li>
+<li class="section"><a href="not-here.html#not-here-pdf"><span class="label">D.3. </span>Die PDF-Datei</a></li>
+<li class="section"><a href="not-here.html#not-here-output"><span class="label">D.4. </span>Andere Ausgaben, andere Werkzeuge</a></li>
+<li class="section"><a href="not-here.html#not-here-dazzle"><span class="label">D.5. </span>Im Vergleich mit dazzle, der Portierung nach Scaly</a></li>
+</ol>
+</nav>
+<p class="para"><span id="not-here-indexterm-1" class="indexterm"></span>Dieser Anhang führt auf, was jemand, der DSSSL oder ein anderes
+    Satzprogramm kennt, hier vielleicht sucht und nicht findet. Der letzte
+    Abschnitt vergleicht dazzle-net mit dazzle, der Portierung nach
+    Scaly.</p>
+<section id="not-here-language" class="section">
+<h2 class="title"><span class="label">D.1. </span>Die Sprache</h2>
+<p class="para"><span id="not-here-language-indexterm-1" class="indexterm"></span><span id="not-here-language-indexterm-2" class="indexterm"></span>Diese Prozeduren der Norm gibt es in der Engine nicht:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Zahlen: <code class="literal">max</code>, <code class="literal">min</code>,
+          <code class="literal">quotient</code>, <code class="literal">remainder</code>,
+          <code class="literal">modulo</code>, <code class="literal">expt</code>,
+          <code class="literal">exp</code>, <code class="literal">log</code>,
+          <code class="literal">truncate</code>, die Winkelfunktionen.</p>
+</li>
+<li class="listitem"><p class="para">Listen, Vektoren, Symbole: <code class="literal">assoc</code>
+          (<code class="literal">assq</code> gibt es),
+          <code class="literal">list<span class="nb">-t</span>ail</code>,
+          <code class="literal">make<span class="nb">-v</span>ector</code>,
+          <code class="literal">vector<span class="nb">-r</span>ef</code>,
+          <code class="literal">vector<span class="nb">-s</span>et!</code>,
+          <code class="literal">string<span class="nb">-&#62;</span>symbol</code>.</p>
+</li>
+<li class="listitem"><p class="para">Das Dokument: <code class="literal">process-<wbr>matching-<wbr>children</code>,
+          <code class="literal">process-<wbr>first-<wbr>descendant</code>,
+          <code class="literal">process-<wbr>element-<wbr>with<span class="nb">-i</span>d</code>,
+          <code class="literal">match-<wbr>element?</code>,
+          <code class="literal">element-<wbr>number<span class="nb">-l</span>ist</code>,
+          <code class="literal">hierarchical-<wbr>number</code>,
+          <code class="literal">first-<wbr>child<span class="nb">-g</span>i</code>,
+          <code class="literal">named<span class="nb">-n</span>ode</code>, alles zu Entitäten und Notationen
+          (<code class="literal">entity-<wbr>system<span class="nb">-i</span>d</code> und seine Verwandten) und
+          <code class="literal">sgml<span class="nb">-p</span>arse</code>: Ein Lauf liest ein einziges
+          Dokument.</p>
+</li>
+<li class="listitem"><p class="para">Das Übrige: <code class="literal">error</code>,
+          <code class="literal">time</code>,
+          <code class="literal">sosofo-<wbr>label</code>,
+          <code class="literal">sosofo-<wbr>discard-<wbr>labeled</code>, Sprachen und was von
+          ihnen abhängt, Glyphenbezeichner und die Tabellen zu ihrer
+          Ersetzung.</p>
+</li>
+</ul>
+</div>
+<p class="para">Ein Name ohne Definition wird nicht gemeldet. Er steht für eine
+      Prozedur, die ihr erstes Argument zurückgibt; ein fehlendes
+      <code class="literal">max</code> hält also nichts auf und ergibt eine falsche
+      Zahl:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> any
+  (<span class="k">make</span> entity
+    <span class="a">system-id:</span> <span class="s">"not-here-procedures.txt"</span>
+    (line <span class="s">"(max 3 7)"</span> (max <span class="n">3</span> <span class="n">7</span>))
+    (line <span class="s">"(quotient 17 5)"</span> (quotient <span class="n">17</span> <span class="n">5</span>))
+    (line <span class="s">"(expt 2 10)"</span> (expt <span class="n">2</span> <span class="n">10</span>))
+    (line <span class="s">"(no-such-name 42)"</span> (no-such-name <span class="n">42</span>))))</code></pre>
+<pre class="screen">
+[exit 0]
+(max 3 7) 3
+(quotient 17 5) 17
+(expt 2 10) 2
+(no-such-name 42) 42</pre>
+<p class="para">Die Prozeduren für ganze Zahlen und für Listen sind in DSSSL jeweils
+      ein paar Zeilen lang; einige stehen zum Kopieren bereit in
+      <a class="xref" href="docbook.html#docbook-dazy-recipe">Abschnitt 7.2.1</a>.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="not-here-language-indexterm-3" class="indexterm"></span><code class="literal">preced</code> liefert alle Geschwister eines Knotens,
+          nicht nur die vor ihm.</p>
+</li>
+<li class="listitem"><p class="para">Ein Stylesheet kann keine Prozedur der Engine durch eine eigene
+          ersetzen: Die Definition wird ohne Meldung angenommen und nicht
+          verwendet. Geben Sie der eigenen Prozedur einen anderen
+          Namen.</p>
+</li>
+<li class="listitem"><p class="para"><span id="not-here-language-indexterm-4" class="indexterm"></span>Mit einem Einzug oder einer anderen Länge lässt sich weiter innen
+          nicht rechnen, wenn sie als bloße Länge geschrieben ist, etwa
+          <code class="literal">start-<wbr>indent: 5pt</code>, oder wenn niemand sie
+          angegeben hat:
+          <code class="literal">(+ (inherited-<wbr>start-<wbr>indent) 14pt)</code> bleibt dann
+          ohne Wirkung. Ist sie als Ausdruck geschrieben,
+          <code class="literal">start-<wbr>indent: (* 1 5pt)</code>, geht es. Für den
+          Anfangswert hilft
+          <code class="literal">(declare-<wbr>initial-<wbr>value start-<wbr>indent (* 1 0pt))</code>.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">(with<span class="nb">-m</span>ode #f ...)</code>, der Weg zurück in den
+          Anfangsmodus, wird nicht gelesen, und die ganze Form, in der dieser
+          Ausdruck steht, geht verloren.</p>
+</li>
+<li class="listitem"><p class="para">Von der Kommandozeile kommt kein Wert, nur ein Schalter mit
+          <code class="option"><span class="nb">-i</span></code> (<a class="xref" href="command.html#command-values">Abschnitt 2.5</a>).</p>
+</li>
+<li class="listitem"><p class="para">Die Transformationssprache der Norm gibt es nicht.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="not-here-pages" class="section">
+<h2 class="title"><span class="label">D.2. </span>Seiten</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="not-here-pages-indexterm-1" class="indexterm"></span>Keine Fußnoten am Fuß einer Seite, keine Gleitobjekte, keine
+          Marginalien. Der Text einer Flow-Objekt-Klasse dafür wird dort
+          gesetzt, wo er steht
+          (<a class="xref" href="ref-classes.html#ref-classes-content">Abschnitt A.2</a>).</p>
+</li>
+<li class="listitem"><p class="para"><span id="not-here-pages-indexterm-2" class="indexterm"></span>Keine Silbentrennung nach Trennmustern oder nach einem Wörterbuch.
+          Ein Wort wird nur dort getrennt, wo der Text ein weiches
+          Trennzeichen hat (<a class="xref" href="text.html#text-hyphenation">Abschnitt 5.8</a>).</p>
+</li>
+<li class="listitem"><p class="para"><span id="not-here-pages-indexterm-3" class="indexterm"></span>Kein <code class="literal">keep:</code>, kein
+          <code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?:</code>, keine Mindestzahlen für
+          Hurenkinder und Schusterjungen; was es gibt, steht in
+          <a class="xref" href="pages.html#pages-breaks-keep">Abschnitt 4.4.1</a>.</p>
+</li>
+<li class="listitem"><p class="para">Die Seiten werden durch das ganze Dokument gezählt. Keine
+          Seitenfolge beginnt wieder bei 1
+          (<a class="xref" href="pages.html#pages-numbers">Abschnitt 4.3</a>).</p>
+</li>
+<li class="listitem"><p class="para">Vom Seitenmodell nur eine Region je Seite und nur eine Ebene von
+          Spalten (<a class="xref" href="pages.html#pages-models">Abschnitt 4.5</a>).</p>
+</li>
+<li class="listitem"><p class="para"><span id="not-here-pages-indexterm-4" class="indexterm"></span>Keine Formeln. Bei einem Bruch mit Zähler und Nenner bricht der Lauf ab
+          (<a class="xref" href="ref-classes.html#ref-classes-stops">Abschnitt A.4</a>).</p>
+</li>
+<li class="listitem"><p class="para">Kein Rahmen um eine <code class="literal">box</code>, keine senkrechten
+          Linien (<a class="xref" href="ref-classes.html">Anhang A</a>).</p>
+</li>
+<li class="listitem"><p class="para"><span id="not-here-pages-indexterm-5" class="indexterm"></span>Kein GIF, TIFF oder SVG. Ein Bild, das nicht gelesen werden kann
+          oder fehlt, wird ohne Meldung weggelassen
+          (<a class="xref" href="tables.html#tables-graphics-formats">Abschnitt 6.7.1</a>).</p>
+</li>
+<li class="listitem"><p class="para">Keine Sprache und keine Schreibrichtung: kein Text von rechts
+          nach links, kein senkrecht gesetzter Text, keine
+          sprachabhängigen Buchstabenformen durch
+          <code class="literal">language:</code>.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="not-here-pdf" class="section">
+<h2 class="title"><span class="label">D.3. </span>Die PDF-Datei</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="not-here-pdf-indexterm-1" class="indexterm"></span><span id="not-here-pdf-indexterm-2" class="indexterm"></span><span id="not-here-pdf-indexterm-3" class="indexterm"></span>Keine Links zu Stellen im selben Dokument, nur zu Adressen
+          außerhalb (<a class="xref" href="text.html#text-link">Abschnitt 5.15</a>), und keine
+          Gliederung.</p>
+</li>
+<li class="listitem"><p class="para"><span id="not-here-pdf-indexterm-4" class="indexterm"></span><span id="not-here-pdf-indexterm-5" class="indexterm"></span><span id="not-here-pdf-indexterm-6" class="indexterm"></span>Keine Tags für die Struktur, also kein PDF/UA; kein PDF/A. Kein
+          Titel, kein Autor und kein Thema in den Eigenschaften der
+          Datei.</p>
+</li>
+<li class="listitem"><p class="para"><span id="not-here-pdf-indexterm-7" class="indexterm"></span>Keine Verschlüsselung und keine Signatur durch ein Stylesheet
+          oder ein Argument. Ein Programm kann die fertigen Bytes mit
+          PDFsharp öffnen und hinzufügen, was PDFsharp kann
+          (<a class="xref" href="library.html#library-locations">Abschnitt 8.6</a>).</p>
+</li>
+<li class="listitem"><p class="para">Nicht zweimal dieselben Bytes: In der Datei steht ihr
+          Datum.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="not-here-output" class="section">
+<h2 class="title"><span class="label">D.4. </span>Andere Ausgaben, andere Werkzeuge</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="not-here-output-indexterm-1" class="indexterm"></span><span id="not-here-output-indexterm-2" class="indexterm"></span>Kein RTF, TeX, MIF, HTML und kein Flow-Objekt-Baum, die anderen
+          Ausgaben von OpenJade (<a class="xref" href="command.html#command-type">Abschnitt 2.3</a>).</p>
+</li>
+<li class="listitem"><p class="para">Keine Attribute aus <code class="literal">attributes:</code>; Tags werden
+          mit <code class="literal">formatting-<wbr>instruction</code> geschrieben
+          (<a class="xref" href="generate.html#generate-attributes">Abschnitt 3.5</a>). Was außerhalb einer Datei
+          steht, verliert sein Ende (<a class="xref" href="command.html#command-output">Abschnitt 2.6</a>).</p>
+</li>
+<li class="listitem"><p class="para">Keine Schnittstelle für Text in der Bibliothek
+          (<a class="xref" href="library.html#library-text">Abschnitt 8.10</a>).</p>
+</li>
+<li class="listitem"><p class="para">Kein Programm, das ein Dokument oder ein Stylesheet nur prüft,
+          keine Unterstützung in einem Editor.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="not-here-dazzle" class="section">
+<h2 class="title"><span class="label">D.5. </span>Im Vergleich mit dazzle, der Portierung nach Scaly</h2>
+<p class="para"><span id="not-here-dazzle-indexterm-1" class="indexterm"></span><a class="link" href="https://github.com/rschleitzer/dazzle">dazzle</a>
+      ist dieselbe Engine in einer anderen Sprache, mit einem eigenen
+      PDF-Backend. Stylesheets lassen sich vom einen zum anderen mitnehmen,
+      soweit die Tabelle es zulässt. Die rechte Spalte gilt für die Version
+      0.2.0 der Portierung.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 27%"><col style="width: 36%"><col style="width: 36%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col"></th>
+<th class="entry" scope="col">dazzle-net</th>
+<th class="entry" scope="col">dazzle, die Portierung nach Scaly</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">Was es ist</td>
+<td class="entry">ein .NET-Werkzeug und Bibliotheken für
+              .NET-Programme</td>
+<td class="entry">ein Programm; auch als WebAssembly für eine
+              Webseite</td>
+</tr>
+<tr class="row"><td class="entry">Was es braucht</td>
+<td class="entry">.NET 10</td>
+<td class="entry">nichts; unter Linux glibc 2.34 oder neuer</td>
+</tr>
+<tr class="row"><td class="entry">Systeme</td>
+<td class="entry">überall, wo .NET 10 läuft; für PDF unter Linux müssen die
+              Schriften bereitgestellt werden
+              (<a class="xref" href="install-fonts.html#install-fonts-linux">Abschnitt 4.7, „Linux und Container“ im Buch <cite>Installation</cite></a>)</td>
+<td class="entry">gebaut für macOS, Linux und Windows, jeweils für zwei
+              Prozessoren</td>
+</tr>
+<tr class="row"><td class="entry">Aus einem Programm heraus</td>
+<td class="entry"><code class="classname">DssslProcessor</code>: Dateien hinein,
+              Bytes heraus, Fehler als Ausnahmen</td>
+<td class="entry">durch Aufrufen des Befehls oder als WebAssembly</td>
+</tr>
+<tr class="row"><td class="entry">Ausgabetypen</td>
+<td class="entry"><code class="literal">sgml</code>, <code class="literal">xml</code>,
+              <code class="literal">pdf</code></td>
+<td class="entry">diese und <code class="literal">rtf</code>,
+              <code class="literal">tex</code>, <code class="literal">mif</code>,
+              <code class="literal">html</code>, <code class="literal">fot</code>,
+              <code class="literal">canvas</code></td>
+</tr>
+<tr class="row"><td class="entry">Attribute geschriebener Elemente</td>
+<td class="entry">nein</td>
+<td class="entry">ja; <code class="literal"><span class="nb">-t</span> sgml<span class="nb">-h</span>tml</code> für
+              HTML-Seiten</td>
+</tr>
+<tr class="row"><td class="entry">Eigene Erweiterungsklassen</td>
+<td class="entry"><code class="literal">directory</code></td>
+<td class="entry"><code class="literal">directory</code>,
+              <code class="literal">file<span class="nb">-c</span>opy</code></td>
+</tr>
+<tr class="row"><td class="entry">Erweiterungsmerkmale
+              (<a class="xref" href="ref-extensions.html">Anhang C</a>)</td>
+<td class="entry">neunzehn</td>
+<td class="entry">dieselben neunzehn und weitere für Fußnoten, für das
+              Umbrechen langer Namen und für Seitennummern</td>
+</tr>
+<tr class="row"><td class="entry">Prozeduren der Norm</td>
+<td class="entry">mit den Lücken, die oben stehen</td>
+<td class="entry">die oben genannten sind da, die für Vektoren mit der
+              Option <code class="option"><span class="nb">-2</span></code></td>
+</tr>
+<tr class="row"><td class="entry">Ein nicht definierter Name</td>
+<td class="entry">keine Meldung</td>
+<td class="entry">ein Fehler mit Angabe der Stelle, Status 1</td>
+</tr>
+<tr class="row"><td class="entry">Ein Wert mit <code class="option"><span class="nb">-V</span></code></td>
+<td class="entry">ohne Wirkung; <code class="option"><span class="nb">-i</span></code> als Schalter</td>
+<td class="entry">definiert den Namen</td>
+</tr>
+<tr class="row"><td class="entry">Schriften</td>
+<td class="entry">eingebettet, nur die verwendeten Zeichen; unter macOS und
+              Linux über den Namen der Datei gefunden, unter Windows sechs
+              Familien; oder das, was ein Font-Resolver in Ihrem Programm
+              liefert</td>
+<td class="entry">eingebettet, nur die verwendeten Zeichen; über den
+              Familiennamen in der Datei gefunden; Standardschriften, wenn es
+              keine gibt</td>
+</tr>
+<tr class="row"><td class="entry">Silbentrennung</td>
+<td class="entry">an weichen Trennzeichen</td>
+<td class="entry">auch nach Trennmustern, die der Benutzer
+              bereitstellt</td>
+</tr>
+<tr class="row"><td class="entry">Seitenumbrüche</td>
+<td class="entry"><code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?:</code></td>
+<td class="entry">auch <code class="literal">keep:</code>,
+              <code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?:</code>, Hurenkinder und
+              Schusterjungen, Tabellenzeilen, die geteilt werden</td>
+</tr>
+<tr class="row"><td class="entry">Fußnoten</td>
+<td class="entry">nein</td>
+<td class="entry">am Fuß der Seite</td>
+</tr>
+<tr class="row"><td class="entry">Formeln</td>
+<td class="entry">nein</td>
+<td class="entry">ja</td>
+</tr>
+<tr class="row"><td class="entry">Bilder</td>
+<td class="entry">PNG, JPEG, BMP, die erste Seite eines PDF</td>
+<td class="entry">PNG, JPEG, SVG, die erste Seite eines PDF, das eine
+              Zeichnung ist</td>
+</tr>
+<tr class="row"><td class="entry">Links und Gliederung</td>
+<td class="entry">Links zu Adressen außerhalb</td>
+<td class="entry">auch Links innerhalb des Dokuments, benannte Sprungziele,
+              eine Gliederung</td>
+</tr>
+<tr class="row"><td class="entry">PDF mit Tags</td>
+<td class="entry">nein</td>
+<td class="entry">nein</td>
+</tr>
+<tr class="row"><td class="entry">Orte von Elementen</td>
+<td class="entry"><code class="methodname">GeneratePdfWithLocations</code></td>
+<td class="entry"><code class="option"><span class="nb">--l</span>ocations</code>, in eine Datei</td>
+</tr>
+<tr class="row"><td class="entry">Sprachserver</td>
+<td class="entry">nein</td>
+<td class="entry">ja, mit einer Erweiterung für Visual Studio Code</td>
+</tr>
+<tr class="row"><td class="entry">Lizenz</td>
+<td class="entry">MIT; für die Engine die von OpenJade und OpenSP</td>
+<td class="entry">die von OpenJade</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="not-here-dazzle-indexterm-2" class="indexterm"></span>Zur Geschwindigkeit gibt es Zahlen von einem einzigen Rechner; auf
+      einem anderen werden sie anders ausfallen: Für dasselbe Dokument von
+      fünfzehn Seiten mit demselben Stylesheet, dem von Walsh für DocBook,
+      brauchte dazzle-net zwei bis vier Sekunden und die Portierung nach
+      Scaly eine Fünftelsekunde bis eine halbe Sekunde. Ein Teil des
+      Unterschieds ist der Start von .NET; ein Programm, das die
+      Bibliothek verwendet, braucht diese Zeit nur einmal.</p>
+<p class="para">Kurz gesagt: dazzle-net gehört in ein .NET-Programm, das Briefe,
+      Berichte und Formulare mit einem eigens dafür geschriebenen Stylesheet
+      erzeugt, und in einen .NET-Build, der Textdateien erzeugt. Für Bücher,
+      für HTML und überall, wo kein .NET zur Hand ist, nehmen Sie die
+      Portierung nach Scaly.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="ref-extensions.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Anhang C. Erweiterungen</span></a><a rel="next" class="next" href="index-index.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Stichwortverzeichnis</span></a></nav>
+</footer>
+</body>
+</html>

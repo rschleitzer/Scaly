@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3. The Library in a Project – The dazzle-net Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The dazzle-net Book">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-tool.html" title="Chapter 2. The Tool">
+<link rel="next" href="install-fonts.html" title="Chapter 4. Fonts">
+<link rel="index" href="index-install.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/install-project.html" title="Deutsch">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle-net Book</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Chapter 3. The Library in a Project</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Search the index"><a href="index-install.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="install-tool.html" title="Chapter 2. The Tool"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle-net Book"><span class="way">Start</span></a><a rel="next" class="next" href="install-fonts.html" title="Chapter 4. Fonts"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/install-project.html">Deutsch</a></nav>
+</header>
+<main id="text-">
+<section id="install-project" class="chapter">
+<h1 class="title"><span class="label">Chapter 3. </span>The Library in a Project</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="install-project.html#install-project-add"><span class="label">3.1. </span>Adding the Package</a></li>
+<li class="section"><a href="install-project.html#install-project-first"><span class="label">3.2. </span>A First Program</a></li>
+<li class="section"><a href="install-project.html#install-project-file"><span class="label">3.3. </span>A Program of One File</a></li>
+<li class="section"><a href="install-project.html#install-project-sgml"><span class="label">3.4. </span>The Directory sgml Goes Along</a></li>
+<li class="section"><a href="install-project.html#install-project-transitive"><span class="label">3.5. </span>A Library Between the Program and Dazzle.Pdf</a></li>
+<li class="section"><a href="install-project.html#install-project-single"><span class="label">3.6. </span>One File, and Native Code</a></li>
+<li class="section"><a href="install-project.html#install-project-both"><span class="label">3.7. </span>Dazzle and Dazzle.Pdf Together</a></li>
+<li class="section"><a href="install-project.html#install-project-checkout"><span class="label">3.8. </span>Building Against Sources</a></li>
+<li class="section"><a href="install-project.html#install-project-update"><span class="label">3.9. </span>Updating and Removing</a></li>
+</ol>
+</nav>
+<p class="para">The package Dazzle.Pdf puts the PDF backend into a program of
+    your own. The program names a document, a stylesheet and a file; the
+    parser, the style engine and the page layout run in its
+    process.</p>
+<section id="install-project-add" class="section">
+<h2 class="title"><span class="label">3.1. </span>Adding the Package</h2>
+<p class="para"><span id="install-project-add-indexterm-1" class="indexterm"></span><span id="install-project-add-indexterm-2" class="indexterm"></span>The project's target is <code class="literal">net10.0</code> or later.
+      In its directory:</p>
+<pre class="programlisting">
+<code class="language-sh">dotnet add package Dazzle.Pdf</code></pre>
+<p class="para">writes this line into the project file, with the newest version
+      nuget.org has. It can be written by hand as well:</p>
+<pre class="programlisting">
+<code class="language-xml">    &#60;<span class="t">PackageReference</span> <span class="a">Include</span>=<span class="s">"Dazzle.Pdf"</span> <span class="a">Version</span>=<span class="s">"0.14.0"</span> /&#62;</code></pre>
+<p class="para"><span id="install-project-add-indexterm-3" class="indexterm"></span>OpenJade, OpenSP and PDFsharp come along by themselves. The
+      namespace is <code class="literal">Dazzle.Pdf</code>, and what a program calls
+      is the class <code class="classname">DssslProcessor</code>
+      (<a class="xref" href="library.html">Chapter 8, “From a Program” in <cite>User's Guide</cite></a>).</p>
+</section>
+<section id="install-project-first" class="section">
+<h2 class="title"><span class="label">3.2. </span>A First Program</h2>
+<p class="para">With the document and the stylesheet of
+      <a class="xref" href="install-tool.html#install-tool-check">Section 2.4</a> in the directory the program
+      is started in:</p>
+<pre class="programlisting">
+<code class="language-csharp"><span class="k">using</span> Dazzle.Pdf;
+
+DssslProcessor.GeneratePdf(<span class="s">"install-letter.xml"</span>, <span class="s">"install-letter.dsl"</span>, <span class="s">"install-program.pdf"</span>);
+Console.WriteLine($<span class="s">"install-program.pdf: {new FileInfo("</span>install-program.pdf<span class="s">").Length &#62; 0}"</span>);</code></pre>
+<pre class="screen">
+install-program.pdf: True</pre>
+<p class="para"><b class="command">dotne<span class="nb">t r</span>un</b> builds it and runs it. The library
+      is given the XML document alone: it adds the declaration
+      <code class="filename made">xml.dcl</code> by itself. The program looks
+      at the length of the file for a reason: there are errors that leave
+      an empty file and throw nothing;
+      <a class="xref" href="install-project.html#install-project-sgml">Section 3.4</a> has one of them.</p>
+</section>
+<section id="install-project-file" class="section">
+<h2 class="title"><span class="label">3.3. </span>A Program of One File</h2>
+<p class="para"><span id="install-project-file-indexterm-1" class="indexterm"></span>The SDK 10 runs a single C# file without a project. The package is
+      named in the file:</p>
+<pre class="programlisting">
+<code class="language-csharp">#:<span class="k">package</span> Dazzle.Pdf@<span class="n">0</span>.<span class="n">14</span>.<span class="n">0</span>
+#:property PublishAot=<span class="n">false</span>
+<span class="k">using</span> Dazzle.Pdf;
+
+DssslProcessor.GeneratePdf(<span class="s">"install-letter.xml"</span>, <span class="s">"install-letter.dsl"</span>, <span class="s">"install-file.pdf"</span>);
+Console.WriteLine($<span class="s">"install-file.pdf: {new FileInfo("</span>install-file.pdf<span class="s">").Length &#62; 0}"</span>);</code></pre>
+<p class="para">With the file saved as
+      <code class="filename made">letter.cs</code>:</p>
+<pre class="programlisting">
+<code class="language-sh">dotnet run letter.cs</code></pre>
+<pre class="screen">
+install-file.pdf: True</pre>
+<p class="para"><span id="install-project-file-indexterm-2" class="indexterm"></span>The second line switches off the compilation to native code,
+      which is on by default for a program of one file. Without the line
+      <b class="command">dotne<span class="nb">t r</span>un</b> works too, with the warning NU1903
+      (<a class="xref" href="install-tool.html#install-tool-warnings">Section 2.7</a>); but what
+      <b class="command">dotne<span class="nb">t p</span>ublis<span class="nb">h l</span>etter.cs</b> makes writes an empty
+      PDF, for the reason given in
+      <a class="xref" href="install-project.html#install-project-single">Section 3.6</a>.</p>
+</section>
+<section id="install-project-sgml" class="section">
+<h2 class="title"><span class="label">3.4. </span>The Directory sgml Goes Along</h2>
+<p class="para"><span id="install-project-sgml-indexterm-1" class="indexterm"></span><span id="install-project-sgml-indexterm-2" class="indexterm"></span>The package brings six files that are not code. A build lays them
+      into <code class="filename made">sgml</code> beside the program, and
+      <b class="command">dotne<span class="nb">t p</span>ublish</b> takes them along. After a build
+      and a publication of the program above,
+      <code class="filename made">sgml</code> holds:</p>
+<pre class="screen">
+builtins.dsl
+catalog
+dsssl.dtd
+fot.dtd
+style-sheet.dtd
+xml.dcl</pre>
+<p class="para">and the published directory, the libraries aside:</p>
+<pre class="screen">
+letter
+letter.deps.json
+letter.pdb
+letter.runtimeconfig.json
+runtimes
+sgml</pre>
+<p class="para">Deploy the directory as a whole. Without
+      <code class="filename made">sgml</code> the program runs and throws
+      nothing, and its PDF is empty. This program asks for a catalog that
+      does not exist, which comes to the same:</p>
+<pre class="programlisting">
+<code class="language-csharp"><span class="k">using</span> Dazzle.Pdf;
+
+<span class="c">// a program whose directory sgml was left behind asks for a catalog that is not there</span>
+string catalog = Path.Combine(AppContext.BaseDirectory, <span class="s">"elsewhere"</span>, <span class="s">"catalog"</span>);
+DssslProcessor.GeneratePdf(<span class="s">"install-letter.xml"</span>, <span class="s">"install-letter.dsl"</span>, <span class="s">"install-missing.out"</span>, catalog);
+Console.WriteLine($<span class="s">"install-missing.out: {new FileInfo("</span>install-missing.out<span class="s">").Length} bytes"</span>);
+Console.WriteLine($<span class="s">"the catalog is there: {File.Exists(DssslProcessor.BundledCatalogPath())}"</span>);</code></pre>
+<pre class="screen">
+install-missing.out: 0 bytes
+the catalog is there: True</pre>
+<p class="para"><span id="install-project-sgml-indexterm-3" class="indexterm"></span>The last line of the program is the check that is worth making when
+      a program starts:
+      <code class="methodname">DssslProcessor<wbr>.BundledCatalogPath</code> says
+      where the library looks.</p>
+</section>
+<section id="install-project-transitive" class="section">
+<h2 class="title"><span class="label">3.5. </span>A Library Between the Program and Dazzle.Pdf</h2>
+<p class="para"><span id="install-project-transitive-indexterm-1" class="indexterm"></span>Often it is a library of yours that refers to Dazzle.Pdf, and the
+      program refers to the library. If it does so as a project, with
+      <code class="literal">ProjectReference</code>, the directory
+      <code class="filename made">sgml</code> reaches the program, in a
+      build and in a publication. If the library is a
+      <em class="emphasis">package</em>, the assemblies reach the program and
+      the directory does not: NuGet does not pass content files on, unless
+      it is told to. The program then writes an empty file:</p>
+<pre class="screen">
+== the package as it is made without a word
+0 bytes
+ls: one/sgml: No such file or directory</pre>
+<p class="para"><span id="install-project-transitive-indexterm-2" class="indexterm"></span>Two things mend it. The library says in its project file that
+      nothing of the reference is private to it, and is packed
+      again:</p>
+<pre class="programlisting">
+<code class="language-xml">    &#60;<span class="t">PackageReference</span> <span class="a">Include</span>=<span class="s">"Dazzle.Pdf"</span> <span class="a">PrivateAssets</span>=<span class="s">"none"</span> <span class="a">Version</span>=<span class="s">"0.14.0"</span> /&#62;</code></pre>
+<pre class="screen">
+written
+two/sgml</pre>
+<p class="para">Or, where the library is not yours to change, the program refers
+      to Dazzle.Pdf itself, beside the library.</p>
+</section>
+<section id="install-project-single" class="section">
+<h2 class="title"><span class="label">3.6. </span>One File, and Native Code</h2>
+<p class="para"><span id="install-project-single-indexterm-1" class="indexterm"></span><span id="install-project-single-indexterm-2" class="indexterm"></span>With <code class="literal">PublishSingleFile</code> or
+      <code class="literal">PublishAot</code> the assemblies become part of the
+      program and have no place of their own any more. The library, which
+      looks beside its assembly, then looks for
+      <code class="filename made">sgml<span class="nb">/c</span>atalog</code> in the directory the
+      program is started in, and the build warns of it with IL3000.
+      The directory <code class="filename made">sgml</code> itself is still
+      laid beside the program. Say where it is:</p>
+<pre class="programlisting">
+<code class="language-csharp"><span class="k">using</span> Dazzle.Pdf;
+
+string catalog = Path.Combine(AppContext.BaseDirectory, <span class="s">"sgml"</span>, <span class="s">"catalog"</span>);
+DssslProcessor.GeneratePdf(<span class="s">"install-letter.xml"</span>, <span class="s">"install-letter.dsl"</span>, <span class="s">"install-catalog.pdf"</span>, catalog);
+Console.WriteLine($<span class="s">"install-catalog.pdf: {new FileInfo("</span>install-catalog.pdf<span class="s">").Length &#62; 0}"</span>);</code></pre>
+<p class="para">The program of <a class="xref" href="install-project.html#install-project-first">Section 3.2</a> and this
+      one, each published in both ways and run:</p>
+<pre class="screen">
+== install-program.cs, PublishSingleFile
+install-program.pdf: False
+== install-program.cs, PublishAot
+install-program.pdf: False
+== install-catalog.cs, PublishSingleFile
+install-catalog.pdf: True
+== install-catalog.cs, PublishAot
+install-catalog.pdf: True</pre>
+<p class="para">The same line does no harm in an ordinary build.</p>
+</section>
+<section id="install-project-both" class="section">
+<h2 class="title"><span class="label">3.7. </span>Dazzle and Dazzle.Pdf Together</h2>
+<p class="para"><span id="install-project-both-indexterm-1" class="indexterm"></span><span id="install-project-both-indexterm-2" class="indexterm"></span>The package Dazzle is built against OpenJade 1.3.6, Dazzle.Pdf
+      against 1.6.1. A project with Dazzle alone, and the same project
+      after Dazzle.Pdf was added, resolve to:</p>
+<pre class="screen">
+   &#62; Dazzle               0.1.1       0.1.1
+   &#62; OpenJade              1.3.6
+   &#62; OpenSP                1.5.4
+== with Dazzle.Pdf
+   &#62; Dazzle               0.1.1       0.1.1
+   &#62; Dazzle.Pdf           0.14.0      0.14.0
+   &#62; Microsoft.Extensions.DependencyInjection.Abstractions      8.0.2
+   &#62; Microsoft.Extensions.Logging.Abstractions                  8.0.3
+   &#62; OpenJade                                                   1.6.1
+   &#62; OpenSP                                                     1.5.5
+   &#62; PDFsharp                                                   6.2.4
+   &#62; System.Security.Cryptography.Pkcs                          8.0.2
+both-out/OpenJade.dll
+both-out/OpenSP.dll</pre>
+<p class="para">A program has one OpenJade, and NuGet takes the higher version,
+      without a warning. That is in order: the tool is put together in the
+      same way, with the backend for text running on 1.6.1. A project with
+      Dazzle alone has the older engine, 1.3.6, unless it refers to
+      OpenJade 1.6.1 itself. Its assembly is called
+      <code class="literal">Dazzle.Core</code> and its namespace
+      <code class="literal">Dazzle</code>. It brings no directory
+      <code class="filename made">sgml</code>.</p>
+</section>
+<section id="install-project-checkout" class="section">
+<h2 class="title"><span class="label">3.8. </span>Building Against Sources</h2>
+<p class="para"><span id="install-project-checkout-indexterm-1" class="indexterm"></span>To try a change to dazzle-net in a program, refer to the project in
+      place of the package; the directory
+      <code class="filename made">sgml</code> comes along here
+      too:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">ProjectReference</span> <span class="a">Include</span>=<span class="s">"../dazzle-net/src/pdf/Dazzle.Pdf.csproj"</span> /&#62;</code></pre>
+<p class="para"><span id="install-project-checkout-indexterm-2" class="indexterm"></span>The engine can be taken from sources as well.
+      <code class="filename">src<span class="nb">/p</span>df/<wbr>Dazzle<wbr>.Pdf<wbr>.csproj</code> knows a property,
+      <code class="literal">OpenJadeSource</code>, that names a checkout of
+      <code class="literal">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer/<wbr>openjade<span class="nb">-n</span>et</code>; its
+      projects <code class="literal">src<span class="nb">/O</span>penSP/<wbr>OpenSP<wbr>.csproj</code> and
+      <code class="literal">src<span class="nb">/O</span>penJade/<wbr>OpenJade<wbr>.csproj</code> then stand in for
+      the two packages:</p>
+<pre class="programlisting">
+<code class="language-sh">dotnet build src/pdf/Dazzle.Pdf.csproj -p:OpenJadeSource=<span class="e">$PWD</span>/../openjade-net</code></pre>
+<p class="para">Give the path in full: a relative one counts from
+      <code class="filename">src<span class="nb">/p</span>df/</code>, not from the directory the command is
+      given in. A wrong one shows as the warning MSB9008, <span class="quote">“the
+      referenced project ... does not exist”</span>, followed by errors
+      about types that are not found.
+      <a class="xref" href="dev-packages.html">Chapter 6, “Projects, Packages and Publishing” in <cite>Developer's Guide</cite></a> says more.</p>
+</section>
+<section id="install-project-update" class="section">
+<h2 class="title"><span class="label">3.9. </span>Updating and Removing</h2>
+<p class="para"><span id="install-project-update-indexterm-1" class="indexterm"></span><span id="install-project-update-indexterm-2" class="indexterm"></span><span id="install-project-update-indexterm-3" class="indexterm"></span><b class="command">dotne<span class="nb">t a</span>d<span class="nb">d p</span>ackag<span class="nb">e D</span>azzle.Pdf</b> once more raises
+      the reference to the newest version;
+      <b class="command">dotne<span class="nb">t l</span>is<span class="nb">t p</span>ackag<span class="nb">e --o</span>utdated</b> says whether there
+      is one. The version decides how pages come out: a new one may break a
+      line or a page elsewhere, and NuGet takes the version the
+      reference names, so nothing changes until you raise it -- or until
+      another package of the project asks for a higher one.
+      <b class="command">dotne<span class="nb">t r</span>emov<span class="nb">e p</span>ackag<span class="nb">e D</span>azzle.Pdf</b> takes it out; a
+      directory <code class="filename made">sgml</code> from an earlier build
+      stays in the output directory, and
+      <b class="command">dotne<span class="nb">t c</span>lean</b> leaves it there too: delete it by
+      hand.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="install-tool.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 2. The Tool</span></a><a rel="next" class="next" href="install-fonts.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 4. Fonts</span></a></nav>
+</footer>
+</body>
+</html>

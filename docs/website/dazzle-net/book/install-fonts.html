@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 4. Fonts – The dazzle-net Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The dazzle-net Book">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-project.html" title="Chapter 3. The Library in a Project">
+<link rel="next" href="index-install.html" title="Index">
+<link rel="index" href="index-install.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/install-fonts.html" title="Deutsch">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle-net Book</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Chapter 4. Fonts</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Search the index"><a href="index-install.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="install-project.html" title="Chapter 3. The Library in a Project"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle-net Book"><span class="way">Start</span></a><a rel="next" class="next" href="index-install.html" title="Index"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/install-fonts.html">Deutsch</a></nav>
+</header>
+<main id="text-">
+<section id="install-fonts" class="chapter">
+<h1 class="title"><span class="label">Chapter 4. </span>Fonts</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="install-fonts.html#install-fonts-see"><span class="label">4.1. </span>Seeing Which Fonts Were Taken</a></li>
+<li class="section"><a href="install-fonts.html#install-fonts-mac"><span class="label">4.2. </span>macOS</a></li>
+<li class="section"><a href="install-fonts.html#install-fonts-own"><span class="label">4.3. </span>Font Files of Your Own for the Tool</a></li>
+<li class="section"><a href="install-fonts.html#install-fonts-windows"><span class="label">4.4. </span>Windows</a></li>
+<li class="section"><a href="install-fonts.html#install-fonts-fallback"><span class="label">4.5. </span>The Families Tried When One Is Missing</a></li>
+<li class="section"><a href="install-fonts.html#install-fonts-resolver"><span class="label">4.6. </span>A Font Resolver in Your Program</a></li>
+<li class="section"><a href="install-fonts.html#install-fonts-linux"><span class="label">4.7. </span>Linux and Containers</a></li>
+</ol>
+</nav>
+<p class="para">A stylesheet names a font by its family
+    (<a class="xref" href="text.html#text-fonts">Section 5.1, “Fonts” in <cite>User's Guide</cite></a>), and a PDF holds the fonts it is set in.
+    So setting a page takes font files, and the machine or the program has
+    to have them. How they are found differs from system to system, and
+    <em class="emphasis">a family that is not found is replaced without a
+    word</em>: neither the tool nor the library says that a text
+    was set in another font than the one asked for. The backends for text
+    need no fonts.</p>
+<section id="install-fonts-see" class="section">
+<h2 class="title"><span class="label">4.1. </span>Seeing Which Fonts Were Taken</h2>
+<p class="para"><span id="install-fonts-see-indexterm-1" class="indexterm"></span><span id="install-fonts-see-indexterm-2" class="indexterm"></span>The PDF says it. A reader shows the fonts among the properties of
+      the document; on a command line <b class="command">pdffonts</b> of the
+      package poppler lists them. Look once for every stylesheet and every
+      machine it is to run on.</p>
+</section>
+<section id="install-fonts-mac" class="section">
+<h2 class="title"><span class="label">4.2. </span>macOS</h2>
+<p class="para"><span id="install-fonts-mac-indexterm-1" class="indexterm"></span><span id="install-fonts-mac-indexterm-2" class="indexterm"></span><span id="install-fonts-mac-indexterm-3" class="indexterm"></span>The library looks for a file. Its name is the family, followed by
+      <code class="literal"> Bold</code>, <code class="literal"> Italic</code> or
+      <code class="literal"> Bold Italic</code> for the face, and then
+      <code class="literal">.ttf</code>: Georgia in bold is
+      <code class="filename made">Georgia Bold.ttf</code>. The name inside
+      the font does not matter. It looks into four directories, not into
+      those below them, and takes the first file it finds:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><code class="filename made"><span class="nb">/S</span>ystem/<wbr>Library/<wbr>Fonts/<wbr>Supplemental/</code></p>
+</li>
+<li class="listitem"><p class="para"><code class="filename made"><span class="nb">/S</span>ystem/<wbr>Library/<wbr>Fonts/</code></p>
+</li>
+<li class="listitem"><p class="para"><code class="filename made"><span class="nb">/L</span>ibrary/<wbr>Fonts/</code></p>
+</li>
+<li class="listitem"><p class="para"><code class="filename made">Library/<wbr>Fonts/</code> in the home
+          directory</p>
+</li>
+</ol>
+</div>
+<p class="para"><span id="install-fonts-mac-indexterm-4" class="indexterm"></span>Four families are looked for under another name, whatever the case
+      of their letters: Helvetica is Arial, Courier is Courier New, Times
+      and Times Roman are Times New Roman.</p>
+<p class="para"><span id="install-fonts-mac-indexterm-5" class="indexterm"></span><span id="install-fonts-mac-indexterm-6" class="indexterm"></span>Where the file of the face is missing, the file of the family alone
+      is taken, and the face is made of it: bold by drawing the outlines
+      of the letters too, italic by slanting them. Where that is missing as
+      well, the text is set in Arial, in the face asked for.</p>
+<p class="para"><span id="install-fonts-mac-indexterm-7" class="indexterm"></span><span id="install-fonts-mac-indexterm-8" class="indexterm"></span>Only <code class="literal">.ttf</code> counts. A collection, ending in
+      <code class="literal">.ttc</code>, and a font ending in
+      <code class="literal">.otf</code> are not seen: families that macOS has only
+      in collections, such as Menlo and Palatino, are not there. Eight
+      lines, each set in the font it names, with
+      <code class="literal">bold</code> or <code class="literal">italic</code> for
+      some:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">p</span> <span class="a">font</span>=<span class="s">"Times New Roman"</span>/&#62;
+&#60;<span class="t">p</span> <span class="a">font</span>=<span class="s">"Times New Roman"</span> <span class="a">bold</span>=<span class="s">"1"</span> <span class="a">italic</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">p</span> <span class="a">font</span>=<span class="s">"Helvetica"</span>/&#62;
+&#60;<span class="t">p</span> <span class="a">font</span>=<span class="s">"Courier"</span>/&#62;
+&#60;<span class="t">p</span> <span class="a">font</span>=<span class="s">"Georgia"</span> <span class="a">bold</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">p</span> <span class="a">font</span>=<span class="s">"Impact"</span> <span class="a">bold</span>=<span class="s">"1"</span>/&#62;
+&#60;<span class="t">p</span> <span class="a">font</span>=<span class="s">"Menlo"</span>/&#62;
+&#60;<span class="t">p</span> <span class="a">font</span>=<span class="s">"No Such Family"</span>/&#62;</code></pre>
+<p class="para">What the file has, each text with the font it is set
+      in:</p>
+<pre class="screen">
+  text 72.0-149.7 y 81.8 Times New Roman 10: "Times New Roman"
+  text 72.0-150.3 y 93.8 Times New Roman,BoldItalic 10: "Times New Roman"
+  text 72.0-113.1 y 105.9 Arial 10: "Helvetica"
+  text 72.0-114.0 y 117.0 Courier New 10: "Courier"
+  text 72.0-112.6 y 129.8 Georgia,Bold 10: "Georgia"
+  text 72.0-102.0 y 141.9 Impact stroked 10: "Impact"
+  text 72.0-99.2 y 153.9 Arial 10: "Menlo"
+  text 72.0-142.6 y 165.9 Arial 10: "No Such Family"</pre>
+<p class="para">Impact has no bold file and is made bold
+      (<samp class="computeroutput">stroked</samp>); Menlo and the family
+      nobody has are Arial.</p>
+</section>
+<section id="install-fonts-own" class="section">
+<h2 class="title"><span class="label">4.3. </span>Font Files of Your Own for the Tool</h2>
+<p class="para"><span id="install-fonts-own-indexterm-1" class="indexterm"></span><span id="install-fonts-own-indexterm-2" class="indexterm"></span>The tool has no option for fonts, and no program can give it a font
+      resolver. On macOS there are two ways. The first is to put the files
+      into <code class="filename made">Library/<wbr>Fonts</code> of the home
+      directory under the names looked for. Many fonts come under other
+      names, as
+      <code class="filename made">HouseSerif-<wbr>Bold.ttf</code>; a copy or a
+      link with the right one will do:</p>
+<pre class="programlisting">
+<code class="language-sh">ln -s <span class="s">"$PWD/HouseSerif-Regular.ttf"</span> ~/<span class="s">"Library/Fonts/House Serif.ttf"</span>
+ln -s <span class="s">"$PWD/HouseSerif-Bold.ttf"</span> ~/<span class="s">"Library/Fonts/House Serif Bold.ttf"</span></code></pre>
+<p class="para">The stylesheet then says
+      <code class="literal">font<span class="nb">-f</span>amily<span class="nb">-n</span>ame: "House Serif"</code>. A family the
+      system has cannot be replaced this way, because the system's
+      directories come first.</p>
+<p class="para"><span id="install-fonts-own-indexterm-3" class="indexterm"></span>The second is a family name that is a path: the file's full path
+      without <code class="literal">.ttf</code>, as in
+      <code class="literal">font<span class="nb">-f</span>amily<span class="nb">-n</span>ame: "<span class="nb">/s</span>rv<span class="nb">/f</span>onts/<wbr>HouseSans-<wbr>Regular"</code>.
+      Bold is then <code class="filename made">HouseSans-<wbr>Regular Bold.ttf</code>
+      beside it, or made from the one file. A stylesheet written so is
+      bound to its machine, and to macOS and Linux.</p>
+</section>
+<section id="install-fonts-windows" class="section">
+<h2 class="title"><span class="label">4.4. </span>Windows</h2>
+<p class="para"><span id="install-fonts-windows-indexterm-1" class="indexterm"></span><span id="install-fonts-windows-indexterm-2" class="indexterm"></span>On Windows the search is PDFsharp's. It knows six families, whose
+      files it takes from
+      <code class="filename made">C:\Windows\Fonts</code>:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Arial, Times New Roman, Courier New and Verdana, each in four
+          faces; Arial Black, which counts as Arial, has one: asked for in
+          bold or italic it becomes Arial;</p>
+</li>
+<li class="listitem"><p class="para">Lucida Console and Symbol, whose bold and italic faces are
+          made from the one file.</p>
+</li>
+</ul>
+</div>
+<p class="para">No other font of the machine is found, installed or not:
+      Calibri, Georgia and Segoe UI are set in Arial. The beginning of a
+      name is enough, so Times is Times New Roman and Courier is Courier
+      New. Helvetica is not known and becomes Arial by the list of the next
+      section; Times Roman becomes Arial too, where it is Times New Roman
+      on macOS. For any other font your program must bring a resolver.</p>
+</section>
+<section id="install-fonts-fallback" class="section">
+<h2 class="title"><span class="label">4.5. </span>The Families Tried When One Is Missing</h2>
+<p class="para"><span id="install-fonts-fallback-indexterm-1" class="indexterm"></span><span id="install-fonts-fallback-indexterm-2" class="indexterm"></span>When the search has nothing for a family, the library asks for
+      others, in this order, and takes the first that is there: Arial,
+      Helvetica, Liberation Sans, DejaVu Sans, Noto Sans, Times New Roman.
+      The list does not look at the kind of the font: a typewriter face
+      that is missing becomes Arial like any other. On macOS the list is
+      never used, because the search there answers with Arial itself. Where
+      none of the six is there, the run fails with an exception. This
+      program has a resolver that knows no font and writes down what it is
+      asked for:</p>
+<pre class="programlisting">
+<code class="language-csharp"><span class="k">using</span> Dazzle.Pdf;
+<span class="k">using</span> PdfSharp.Fonts;
+
+<span class="c">// a machine without any font: the resolver has none</span>
+GlobalFontSettings.FontResolver = <span class="k">new</span> NoFonts();
+<span class="k">try</span>
+{
+    DssslProcessor.GeneratePdf(<span class="s">"install-letter.xml"</span>, <span class="s">"install-letter.dsl"</span>, <span class="s">"install-fonts-none.out"</span>);
+}
+<span class="k">catch</span> (Exception e)
+{
+    Console.WriteLine($<span class="s">"{e.GetType().Name}: {e.Message}"</span>);
+}
+
+<span class="k">class</span> NoFonts : IFontResolver
+{
+    <span class="k">public</span> FontResolverInfo? ResolveTypeface(string familyName, bool isBold, bool isItalic)
+    {
+        Console.WriteLine($<span class="s">"asked for {familyName}"</span>);
+        <span class="k">return</span> <span class="n">null</span>;
+    }
+
+    <span class="k">public</span> byte[]? GetFont(string faceName) =&#62; <span class="n">null</span>;
+}</code></pre>
+<pre class="screen">
+asked for Helvetica
+asked for Arial
+asked for Helvetica
+asked for Liberation Sans
+asked for DejaVu Sans
+asked for Noto Sans
+asked for Times New Roman
+DssslProcessingException: No font for the family "Helvetica": No appropriate
+    font found for family name 'Helvetica'.</pre>
+</section>
+<section id="install-fonts-resolver" class="section">
+<h2 class="title"><span class="label">4.6. </span>A Font Resolver in Your Program</h2>
+<p class="para"><span id="install-fonts-resolver-indexterm-1" class="indexterm"></span><span id="install-fonts-resolver-indexterm-2" class="indexterm"></span>A program that uses the library can say itself where its fonts are.
+      PDFsharp has a place for that,
+      <code class="code">GlobalFontSettings<wbr>.FontResolver</code>, and a resolver put
+      there replaces everything the sections above say about finding fonts:
+      the directories, the aliases, and Arial in the end. It is the way to
+      the same pages on every system, with the fonts deployed beside the
+      program. A resolver has two methods.
+      <code class="methodname">ResolveTypeface</code> is asked for a family and a
+      face, and answers a name of its own choice for the font, or
+      <code class="literal">null</code> if it has none;
+      <code class="methodname">GetFont</code> is then given that name and answers
+      the bytes of the file.</p>
+<pre class="programlisting">
+<code class="language-csharp"><span class="k">using</span> Dazzle.Pdf;
+<span class="k">using</span> PdfSharp.Fonts;
+
+<span class="c">// before the first PDF of the program</span>
+<span class="k">const</span> string fonts = <span class="s">"/System/Library/Fonts/Supplemental"</span>;
+GlobalFontSettings.FontResolver = <span class="k">new</span> FileFonts(<span class="k">new</span>()
+{
+    { (<span class="s">"House Serif"</span>, <span class="n">false</span>, <span class="n">false</span>), Path.Combine(fonts, <span class="s">"Georgia.ttf"</span>) },
+    { (<span class="s">"House Serif"</span>, <span class="n">true</span>, <span class="n">false</span>), Path.Combine(fonts, <span class="s">"Georgia Bold.ttf"</span>) },
+    { (<span class="s">"Liberation Sans"</span>, <span class="n">false</span>, <span class="n">false</span>), Path.Combine(fonts, <span class="s">"Verdana.ttf"</span>) },
+});
+
+DssslProcessor.GeneratePdf(<span class="s">"install-fonts-resolver.xml"</span>, <span class="s">"install-fonts.dsl"</span>, <span class="s">"install-fonts-resolver.pdf"</span>);
+
+<span class="c">// families, each with the files of its faces</span>
+<span class="k">class</span> FileFonts(Dictionary&#60;(string Family, bool Bold, bool Italic), string&#62; files) : IFontResolver
+{
+    <span class="k">public</span> FontResolverInfo? ResolveTypeface(string familyName, bool isBold, bool isItalic)
+    {
+        <span class="c">// the face itself; else the upright one, made bold or slanted by PDFsharp</span>
+        <span class="k">if</span> (files.TryGetValue((familyName, isBold, isItalic), out <span class="k">var</span> face))
+            <span class="k">return</span> <span class="k">new</span> FontResolverInfo(face);
+        <span class="k">if</span> (files.TryGetValue((familyName, <span class="n">false</span>, <span class="n">false</span>), out face))
+            <span class="k">return</span> <span class="k">new</span> FontResolverInfo(face, isBold, isItalic);
+        Console.WriteLine($<span class="s">"no font for {familyName}"</span>);
+        <span class="k">return</span> <span class="n">null</span>;
+    }
+
+    <span class="k">public</span> byte[]? GetFont(string faceName) =&#62; File.ReadAllBytes(faceName);
+}</code></pre>
+<p class="para">The files are fonts of macOS here, so that the example runs; in a
+      program they would lie in a directory beside it,
+      <code class="code">Path.Combine(AppContext<wbr>.BaseDirectory, "fonts")</code>. The
+      document asks for House Serif upright, bold and italic, and for
+      Garamond. The program prints:</p>
+<pre class="screen">
+no font for Garamond
+no font for Arial
+no font for Helvetica</pre>
+<p class="para">and the PDF has:</p>
+<pre class="screen">
+  text 72.0-123.6 y 81.8 Georgia 10: "House Serif"
+  text 72.0-132.5 y 93.8 Georgia,Bold 10: "House Serif"
+  text 72.0-123.6 y 105.8 Georgia slanted 10: "House Serif"
+  text 72.0-124.3 y 117.9 Verdana 10: "Garamond"</pre>
+<p class="para">There is no italic file, and the two booleans in the second
+      <code class="code">FontResolverInfo</code> have the upright one slanted. Garamond
+      is missing; the library went down its list as far as Liberation Sans,
+      which the resolver has, with another file behind the name. A line
+      written where the resolver answers <code class="literal">null</code>, as here,
+      is the only way to hear of a missing font.</p>
+<p class="para">To observe:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Answer <code class="literal">null</code> for an unknown family, and
+          give an answer only for a file that can be read. A name without
+          bytes behind it is an error for that family.</p>
+</li>
+<li class="listitem"><p class="para">Have a font for Helvetica or for one of the six families of
+          the list. Helvetica is the family of every text for which the
+          stylesheet names none.</p>
+</li>
+<li class="listitem"><p class="para">Set the resolver before the first PDF. Afterwards PDFsharp
+          refuses it, with the exception
+          <samp class="computeroutput">You must not change font resolver after is was
+          once used.</samp> It holds for the whole process and
+          for everything else in it that uses PDFsharp; a resolver the
+          program set for other reasons is used here as well.</p>
+</li>
+<li class="listitem"><p class="para"><code class="code">GlobalFontSettings<wbr>.FallbackFontResolver</code> alone is
+          not enough outside Windows: the library puts its own resolver into
+          <code class="code">GlobalFontSettings<wbr>.FontResolver</code> if that is empty.</p>
+</li>
+<li class="listitem"><p class="para"><span id="install-fonts-resolver-indexterm-3" class="indexterm"></span>The bytes may also be those of an OpenType font with
+          PostScript outlines (<code class="literal">.otf</code>), which the search
+          of the library itself does not look for.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="install-fonts-linux" class="section">
+<h2 class="title"><span class="label">4.7. </span>Linux and Containers</h2>
+<p class="para"><span id="install-fonts-linux-indexterm-1" class="indexterm"></span><span id="install-fonts-linux-indexterm-2" class="indexterm"></span><span id="install-fonts-linux-indexterm-3" class="indexterm"></span>On Linux the library searches as on macOS, in the same four
+      directories, which a Linux system does not have. What is installed
+      under <code class="filename made"><span class="nb">/u</span>sr<span class="nb">/s</span>hare/<wbr>fonts</code> is not seen.
+      As it is, the first text of a PDF ends the run with an exception,
+      <samp class="computeroutput">No font for the family
+      "Helvetica"</samp>, or whatever family it asked
+      for.</p>
+<p class="para"><em class="emphasis">A program</em> sets a font resolver, as in the
+      section before, with files it brings along or with those of the
+      system.</p>
+<p class="para"><em class="emphasis">The tool</em> is given the directory it looks
+      into. Every text without a family of its own is Arial, so the least
+      it needs is a file <code class="filename made">Arial.ttf</code>; the
+      Liberation fonts have the widths of Arial, Times New Roman and
+      Courier New. On a system that keeps them in
+      <code class="filename made"><span class="nb">/u</span>sr<span class="nb">/s</span>hare/<wbr>fonts/<wbr>truetype/<wbr>liberation</code>,
+      as root:</p>
+<pre class="programlisting">
+<code class="language-sh">mkdir -p /Library/Fonts
+<span class="k">cd</span> /usr/share/fonts/truetype/liberation
+<span class="k">for</span> pair <span class="k">in</span> <span class="s">"Sans:Arial"</span> <span class="s">"Serif:Times New Roman"</span> <span class="s">"Mono:Courier New"</span>; <span class="k">do</span>
+  from=Liberation<span class="e">${pair%%:*}</span>; to=/Library/Fonts/<span class="e">${pair#*:}</span>
+  ln -s <span class="s">"$PWD/$from-Regular.ttf"</span> <span class="s">"$to.ttf"</span>
+  ln -s <span class="s">"$PWD/$from-Bold.ttf"</span> <span class="s">"$to Bold.ttf"</span>
+  ln -s <span class="s">"$PWD/$from-Italic.ttf"</span> <span class="s">"$to Italic.ttf"</span>
+  ln -s <span class="s">"$PWD/$from-BoldItalic.ttf"</span> <span class="s">"$to Bold Italic.ttf"</span>
+<span class="k">done</span></code></pre>
+<p class="para">Without root, <code class="filename made">Library/<wbr>Fonts</code> in
+      the home directory serves as well. The names are looked for exactly
+      as they are written, capitals included: a stylesheet that says
+      <code class="literal">"courier new"</code> gets Courier New on macOS, and
+      Arial here.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="install-project.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 3. The Library in a Project</span></a><a rel="next" class="next" href="index-install.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Index</span></a></nav>
+</footer>
+</body>
+</html>

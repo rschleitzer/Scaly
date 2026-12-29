@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 3. Die Bibliothek in einem Projekt – Das dazzle-net-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-net-Buch">
+<link rel="up" href="book-install.html" title="Installation">
+<link rel="prev" href="install-tool.html" title="Kapitel 2. Das Werkzeug">
+<link rel="next" href="install-fonts.html" title="Kapitel 4. Schriften">
+<link rel="index" href="index-install.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../install-project.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-net-Buch</a></li><li><a href="book-install.html">Installation</a></li><li><span aria-current="page">Kapitel 3. Die Bibliothek in einem Projekt</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-install.html" data-book="0" data-label="Stichwort suchen"><a href="index-install.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="install-tool.html" title="Kapitel 2. Das Werkzeug"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-install.html" title="Installation"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-net-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="install-fonts.html" title="Kapitel 4. Schriften"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../install-project.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="install-project" class="chapter">
+<h1 class="title"><span class="label">Kapitel 3. </span>Die Bibliothek in einem Projekt</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="install-project.html#install-project-add"><span class="label">3.1. </span>Das Paket hinzufügen</a></li>
+<li class="section"><a href="install-project.html#install-project-first"><span class="label">3.2. </span>Ein erstes Programm</a></li>
+<li class="section"><a href="install-project.html#install-project-file"><span class="label">3.3. </span>Ein Programm aus einer Datei</a></li>
+<li class="section"><a href="install-project.html#install-project-sgml"><span class="label">3.4. </span>Das Verzeichnis sgml kommt mit</a></li>
+<li class="section"><a href="install-project.html#install-project-transitive"><span class="label">3.5. </span>Eine Bibliothek zwischen dem Programm und Dazzle.Pdf</a></li>
+<li class="section"><a href="install-project.html#install-project-single"><span class="label">3.6. </span>Eine einzige Datei und nativer Code</a></li>
+<li class="section"><a href="install-project.html#install-project-both"><span class="label">3.7. </span>Dazzle und Dazzle.Pdf zusammen</a></li>
+<li class="section"><a href="install-project.html#install-project-checkout"><span class="label">3.8. </span>Mit den Quellen bauen</a></li>
+<li class="section"><a href="install-project.html#install-project-update"><span class="label">3.9. </span>Aktualisieren und entfernen</a></li>
+</ol>
+</nav>
+<p class="para">Das Paket Dazzle.Pdf bringt das PDF-Backend in ein eigenes Programm.
+    Das Programm nennt ein Dokument, ein Stylesheet und eine Datei; der
+    Parser, die DSSSL-Engine und der Umbruch der Seiten laufen in seinem
+    Prozess.</p>
+<section id="install-project-add" class="section">
+<h2 class="title"><span class="label">3.1. </span>Das Paket hinzufügen</h2>
+<p class="para"><span id="install-project-add-indexterm-1" class="indexterm"></span><span id="install-project-add-indexterm-2" class="indexterm"></span>Das Zielframework des Projekts ist <code class="literal">net10.0</code>
+      oder ein späteres. Im Verzeichnis des Projekts schreibt der
+      Befehl</p>
+<pre class="programlisting">
+<code class="language-sh">dotnet add package Dazzle.Pdf</code></pre>
+<p class="para">diese Zeile in die Projektdatei, mit der neuesten Version, die es
+      auf nuget.org gibt. Sie lässt sich ebenso von Hand schreiben:</p>
+<pre class="programlisting">
+<code class="language-xml">    &#60;<span class="t">PackageReference</span> <span class="a">Include</span>=<span class="s">"Dazzle.Pdf"</span> <span class="a">Version</span>=<span class="s">"0.14.0"</span> /&#62;</code></pre>
+<p class="para"><span id="install-project-add-indexterm-3" class="indexterm"></span>OpenJade, OpenSP und PDFsharp kommen von selbst mit. Der Namensraum
+      ist <code class="literal">Dazzle.Pdf</code>, und was ein Programm aufruft, ist
+      die Klasse <code class="classname">DssslProcessor</code>
+      (<a class="xref" href="library.html">Kapitel 8, „Aus einem Programm“ im Buch <cite>Benutzerhandbuch</cite></a>).</p>
+</section>
+<section id="install-project-first" class="section">
+<h2 class="title"><span class="label">3.2. </span>Ein erstes Programm</h2>
+<p class="para">Das Dokument und das Stylesheet aus
+      <a class="xref" href="install-tool.html#install-tool-check">Abschnitt 2.4</a> liegen in dem Verzeichnis, in dem
+      das Programm gestartet wird:</p>
+<pre class="programlisting">
+<code class="language-csharp"><span class="k">using</span> Dazzle.Pdf;
+
+DssslProcessor.GeneratePdf(<span class="s">"install-letter.xml"</span>, <span class="s">"install-letter.dsl"</span>, <span class="s">"install-program.pdf"</span>);
+Console.WriteLine($<span class="s">"install-program.pdf: {new FileInfo("</span>install-program.pdf<span class="s">").Length &#62; 0}"</span>);</code></pre>
+<pre class="screen">
+install-program.pdf: True</pre>
+<p class="para"><b class="command">dotne<span class="nb">t r</span>un</b> baut es und führt es aus. Die
+      Bibliothek bekommt nur das XML-Dokument: Die Deklaration
+      <code class="filename made">xml.dcl</code> fügt sie von selbst hinzu.
+      Das Programm prüft aus gutem Grund die Länge der Datei: Es gibt
+      Fehler, die eine leere Datei hinterlassen und keine Ausnahme auslösen;
+      einen davon zeigt <a class="xref" href="install-project.html#install-project-sgml">Abschnitt 3.4</a>.</p>
+</section>
+<section id="install-project-file" class="section">
+<h2 class="title"><span class="label">3.3. </span>Ein Programm aus einer Datei</h2>
+<p class="para"><span id="install-project-file-indexterm-1" class="indexterm"></span>Das SDK 10 führt eine einzelne C#-Datei ohne Projekt aus. Das Paket
+      wird in der Datei genannt:</p>
+<pre class="programlisting">
+<code class="language-csharp">#:<span class="k">package</span> Dazzle.Pdf@<span class="n">0</span>.<span class="n">14</span>.<span class="n">0</span>
+#:property PublishAot=<span class="n">false</span>
+<span class="k">using</span> Dazzle.Pdf;
+
+DssslProcessor.GeneratePdf(<span class="s">"install-letter.xml"</span>, <span class="s">"install-letter.dsl"</span>, <span class="s">"install-file.pdf"</span>);
+Console.WriteLine($<span class="s">"install-file.pdf: {new FileInfo("</span>install-file.pdf<span class="s">").Length &#62; 0}"</span>);</code></pre>
+<p class="para">Ist die Datei als <code class="filename made">letter.cs</code>
+      gespeichert, genügt:</p>
+<pre class="programlisting">
+<code class="language-sh">dotnet run letter.cs</code></pre>
+<pre class="screen">
+install-file.pdf: True</pre>
+<p class="para"><span id="install-project-file-indexterm-2" class="indexterm"></span>Die zweite Zeile schaltet die Kompilierung zu nativem Code aus, die
+      bei einem Programm aus einer Datei ohne Angabe eingeschaltet ist. Ohne
+      diese Zeile funktioniert <b class="command">dotne<span class="nb">t r</span>un</b> auch, mit der
+      Warnung NU1903 (<a class="xref" href="install-tool.html#install-tool-warnings">Abschnitt 2.7</a>); das
+      Programm aber, das <b class="command">dotne<span class="nb">t p</span>ublis<span class="nb">h l</span>etter.cs</b>
+      erzeugt, schreibt ein leeres PDF. Den Grund nennt
+      <a class="xref" href="install-project.html#install-project-single">Abschnitt 3.6</a>.</p>
+</section>
+<section id="install-project-sgml" class="section">
+<h2 class="title"><span class="label">3.4. </span>Das Verzeichnis sgml kommt mit</h2>
+<p class="para"><span id="install-project-sgml-indexterm-1" class="indexterm"></span><span id="install-project-sgml-indexterm-2" class="indexterm"></span>Das Paket bringt sechs Dateien mit, die kein Code sind. Ein Build
+      legt sie neben dem Programm in <code class="filename made">sgml</code>
+      ab, und <b class="command">dotne<span class="nb">t p</span>ublish</b> nimmt sie mit. Nachdem das
+      Programm von oben gebaut und veröffentlicht ist, enthält
+      <code class="filename made">sgml</code>:</p>
+<pre class="screen">
+builtins.dsl
+catalog
+dsssl.dtd
+fot.dtd
+style-sheet.dtd
+xml.dcl</pre>
+<p class="para">und das veröffentlichte Verzeichnis, von den Bibliotheken
+      abgesehen:</p>
+<pre class="screen">
+letter
+letter.deps.json
+letter.pdb
+letter.runtimeconfig.json
+runtimes
+sgml</pre>
+<p class="para">Stellen Sie das Verzeichnis als Ganzes bereit. Ohne
+      <code class="filename made">sgml</code> läuft das Programm und löst keine
+      Ausnahme aus, aber sein PDF ist leer. Dieses Programm verlangt einen
+      Katalog, den es nicht gibt, was auf dasselbe hinausläuft:</p>
+<pre class="programlisting">
+<code class="language-csharp"><span class="k">using</span> Dazzle.Pdf;
+
+<span class="c">// a program whose directory sgml was left behind asks for a catalog that is not there</span>
+string catalog = Path.Combine(AppContext.BaseDirectory, <span class="s">"elsewhere"</span>, <span class="s">"catalog"</span>);
+DssslProcessor.GeneratePdf(<span class="s">"install-letter.xml"</span>, <span class="s">"install-letter.dsl"</span>, <span class="s">"install-missing.out"</span>, catalog);
+Console.WriteLine($<span class="s">"install-missing.out: {new FileInfo("</span>install-missing.out<span class="s">").Length} bytes"</span>);
+Console.WriteLine($<span class="s">"the catalog is there: {File.Exists(DssslProcessor.BundledCatalogPath())}"</span>);</code></pre>
+<pre class="screen">
+install-missing.out: 0 bytes
+the catalog is there: True</pre>
+<p class="para"><span id="install-project-sgml-indexterm-3" class="indexterm"></span>Die letzte Zeile des Programms ist die Prüfung, die sich beim Start
+      eines Programms lohnt:
+      <code class="methodname">DssslProcessor<wbr>.BundledCatalogPath</code> sagt, wo
+      die Bibliothek sucht.</p>
+</section>
+<section id="install-project-transitive" class="section">
+<h2 class="title"><span class="label">3.5. </span>Eine Bibliothek zwischen dem Programm und Dazzle.Pdf</h2>
+<p class="para"><span id="install-project-transitive-indexterm-1" class="indexterm"></span>Oft verweist eine eigene Bibliothek auf Dazzle.Pdf und das Programm
+      auf diese Bibliothek. Verweist es auf sie als Projekt, mit
+      <code class="literal">ProjectReference</code>, kommt das Verzeichnis
+      <code class="filename made">sgml</code> beim Programm an, ob es gebaut
+      oder veröffentlicht wird. Ist die Bibliothek ein <em class="emphasis">Paket</em>,
+      kommen die Assemblys beim Programm an, das Verzeichnis aber nicht:
+      NuGet reicht Inhaltsdateien nur weiter, wenn man es ihm sagt. Das
+      Programm schreibt dann eine leere Datei:</p>
+<pre class="screen">
+== the package as it is made without a word
+0 bytes
+ls: one/sgml: No such file or directory</pre>
+<p class="para"><span id="install-project-transitive-indexterm-2" class="indexterm"></span>Zwei Dinge helfen. Entweder sagt die Bibliothek in ihrer
+      Projektdatei, dass nichts an dem Verweis nur für sie selbst bestimmt
+      ist, und wird neu gepackt:</p>
+<pre class="programlisting">
+<code class="language-xml">    &#60;<span class="t">PackageReference</span> <span class="a">Include</span>=<span class="s">"Dazzle.Pdf"</span> <span class="a">PrivateAssets</span>=<span class="s">"none"</span> <span class="a">Version</span>=<span class="s">"0.14.0"</span> /&#62;</code></pre>
+<pre class="screen">
+written
+two/sgml</pre>
+<p class="para">Oder das Programm verweist, wenn Sie die Bibliothek nicht ändern
+      können, neben ihr auch selbst auf Dazzle.Pdf.</p>
+</section>
+<section id="install-project-single" class="section">
+<h2 class="title"><span class="label">3.6. </span>Eine einzige Datei und nativer Code</h2>
+<p class="para"><span id="install-project-single-indexterm-1" class="indexterm"></span><span id="install-project-single-indexterm-2" class="indexterm"></span>Mit <code class="literal">PublishSingleFile</code> oder
+      <code class="literal">PublishAot</code> werden die Assemblys Teil des Programms
+      und haben keinen eigenen Ort mehr. Die Bibliothek sieht sonst neben
+      ihrer Assembly nach; nun sucht sie
+      <code class="filename made">sgml<span class="nb">/c</span>atalog</code> in dem Verzeichnis, in
+      dem das Programm gestartet wird, und der Build warnt davor mit IL3000.
+      Das Verzeichnis <code class="filename made">sgml</code> selbst wird
+      weiterhin neben das Programm gelegt. Geben Sie an, wo es ist:</p>
+<pre class="programlisting">
+<code class="language-csharp"><span class="k">using</span> Dazzle.Pdf;
+
+string catalog = Path.Combine(AppContext.BaseDirectory, <span class="s">"sgml"</span>, <span class="s">"catalog"</span>);
+DssslProcessor.GeneratePdf(<span class="s">"install-letter.xml"</span>, <span class="s">"install-letter.dsl"</span>, <span class="s">"install-catalog.pdf"</span>, catalog);
+Console.WriteLine($<span class="s">"install-catalog.pdf: {new FileInfo("</span>install-catalog.pdf<span class="s">").Length &#62; 0}"</span>);</code></pre>
+<p class="para">Das Programm aus <a class="xref" href="install-project.html#install-project-first">Abschnitt 3.2</a> und
+      dieses, beide auf beide Arten veröffentlicht und ausgeführt:</p>
+<pre class="screen">
+== install-program.cs, PublishSingleFile
+install-program.pdf: False
+== install-program.cs, PublishAot
+install-program.pdf: False
+== install-catalog.cs, PublishSingleFile
+install-catalog.pdf: True
+== install-catalog.cs, PublishAot
+install-catalog.pdf: True</pre>
+<p class="para">In einem gewöhnlichen Build schadet dieselbe Zeile nicht.</p>
+</section>
+<section id="install-project-both" class="section">
+<h2 class="title"><span class="label">3.7. </span>Dazzle und Dazzle.Pdf zusammen</h2>
+<p class="para"><span id="install-project-both-indexterm-1" class="indexterm"></span><span id="install-project-both-indexterm-2" class="indexterm"></span>Das Paket Dazzle ist gegen OpenJade 1.3.6 gebaut, Dazzle.Pdf gegen
+      1.6.1. Für ein Projekt mit Dazzle allein und für dasselbe Projekt,
+      nachdem Dazzle.Pdf hinzugefügt wurde, ergeben sich diese
+      Versionen:</p>
+<pre class="screen">
+   &#62; Dazzle               0.1.1       0.1.1
+   &#62; OpenJade              1.3.6
+   &#62; OpenSP                1.5.4
+== with Dazzle.Pdf
+   &#62; Dazzle               0.1.1       0.1.1
+   &#62; Dazzle.Pdf           0.14.0      0.14.0
+   &#62; Microsoft.Extensions.DependencyInjection.Abstractions      8.0.2
+   &#62; Microsoft.Extensions.Logging.Abstractions                  8.0.3
+   &#62; OpenJade                                                   1.6.1
+   &#62; OpenSP                                                     1.5.5
+   &#62; PDFsharp                                                   6.2.4
+   &#62; System.Security.Cryptography.Pkcs                          8.0.2
+both-out/OpenJade.dll
+both-out/OpenSP.dll</pre>
+<p class="para">Ein Programm hat nur ein OpenJade, und NuGet nimmt ohne Warnung die
+      höhere Version. Das ist in Ordnung: Das Werkzeug ist genauso
+      zusammengesetzt, und sein Backend für Text läuft mit 1.6.1. Ein
+      Projekt mit Dazzle allein hat die ältere Engine, 1.3.6, es sei denn,
+      es verweist selbst auf OpenJade 1.6.1. Die Assembly dieses Pakets
+      heißt <code class="literal">Dazzle.Core</code> und sein Namensraum
+      <code class="literal">Dazzle</code>. Ein Verzeichnis
+      <code class="filename made">sgml</code> bringt es nicht mit.</p>
+</section>
+<section id="install-project-checkout" class="section">
+<h2 class="title"><span class="label">3.8. </span>Mit den Quellen bauen</h2>
+<p class="para"><span id="install-project-checkout-indexterm-1" class="indexterm"></span>Um eine Änderung an dazzle-net in einem Programm auszuprobieren,
+      verweisen Sie auf das Projekt statt auf das Paket; das Verzeichnis
+      <code class="filename made">sgml</code> kommt auch hier mit:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">ProjectReference</span> <span class="a">Include</span>=<span class="s">"../dazzle-net/src/pdf/Dazzle.Pdf.csproj"</span> /&#62;</code></pre>
+<p class="para"><span id="install-project-checkout-indexterm-2" class="indexterm"></span>Auch die Engine lässt sich aus Quellen nehmen.
+      <code class="filename">src<span class="nb">/p</span>df/<wbr>Dazzle<wbr>.Pdf<wbr>.csproj</code> kennt eine Eigenschaft
+      <code class="literal">OpenJadeSource</code>, die einen Checkout von
+      <code class="literal">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer/<wbr>openjade<span class="nb">-n</span>et</code> nennt;
+      dessen Projekte <code class="literal">src<span class="nb">/O</span>penSP/<wbr>OpenSP<wbr>.csproj</code> und
+      <code class="literal">src<span class="nb">/O</span>penJade/<wbr>OpenJade<wbr>.csproj</code> treten dann an die
+      Stelle der beiden Pakete:</p>
+<pre class="programlisting">
+<code class="language-sh">dotnet build src/pdf/Dazzle.Pdf.csproj -p:OpenJadeSource=<span class="e">$PWD</span>/../openjade-net</code></pre>
+<p class="para">Geben Sie den Pfad vollständig an: Ein relativer gilt von
+      <code class="filename">src<span class="nb">/p</span>df/</code> aus, nicht von dem Verzeichnis, in dem
+      der Befehl eingegeben wird. Ein falscher zeigt sich an der Warnung
+      MSB9008, <span class="quote">„the referenced project ... does not exist“</span> (das
+      Projekt, auf das verwiesen wird, gibt es nicht), gefolgt von Fehlern
+      über Typen, die nicht gefunden werden. Mehr dazu sagt
+      <a class="xref" href="dev-packages.html">Kapitel 6, „Projekte, Pakete und Veröffentlichung“ im Buch <cite>Entwicklerhandbuch</cite></a>.</p>
+</section>
+<section id="install-project-update" class="section">
+<h2 class="title"><span class="label">3.9. </span>Aktualisieren und entfernen</h2>
+<p class="para"><span id="install-project-update-indexterm-1" class="indexterm"></span><span id="install-project-update-indexterm-2" class="indexterm"></span><span id="install-project-update-indexterm-3" class="indexterm"></span><b class="command">dotne<span class="nb">t a</span>d<span class="nb">d p</span>ackag<span class="nb">e D</span>azzle.Pdf</b>, noch einmal
+      ausgeführt, hebt den Verweis auf die neueste Version an;
+      <b class="command">dotne<span class="nb">t l</span>is<span class="nb">t p</span>ackag<span class="nb">e --o</span>utdated</b> sagt, ob es eine
+      neuere gibt. Von der Version hängt ab, wie die Seiten ausfallen: Eine
+      neue bricht eine Zeile oder eine Seite vielleicht anderswo um. NuGet
+      nimmt die Version, die der Verweis nennt; es ändert sich also nichts,
+      bis Sie den Verweis anheben – oder bis ein anderes Paket des Projekts eine
+      höhere verlangt. <b class="command">dotne<span class="nb">t r</span>emov<span class="nb">e p</span>ackag<span class="nb">e D</span>azzle.Pdf</b>
+      entfernt das Paket; ein Verzeichnis
+      <code class="filename made">sgml</code> aus einem früheren Build bleibt
+      im Ausgabeverzeichnis, und auch <b class="command">dotne<span class="nb">t c</span>lean</b> lässt
+      es dort: Löschen Sie es von Hand.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="install-tool.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 2. Das Werkzeug</span></a><a rel="next" class="next" href="install-fonts.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 4. Schriften</span></a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 7. Wie eine Änderung entsteht – Das dazzle-net-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-net-Buch">
+<link rel="up" href="book-developer.html" title="Entwicklerhandbuch">
+<link rel="prev" href="dev-packages.html" title="Kapitel 6. Projekte, Pakete und Veröffentlichung">
+<link rel="next" href="dev-books.html" title="Kapitel 8. Wie die Bücher entstehen und gepflegt werden">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-change.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-net-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><span aria-current="page">Kapitel 7. Wie eine Änderung entsteht</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-packages.html" title="Kapitel 6. Projekte, Pakete und Veröffentlichung"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-developer.html" title="Entwicklerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-net-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-books.html" title="Kapitel 8. Wie die Bücher entstehen und gepflegt werden"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-change.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="dev-change" class="chapter">
+<h1 class="title"><span class="label">Kapitel 7. </span>Wie eine Änderung entsteht</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-change.html#dev-change-users"><span class="label">7.1. </span>Wer sich worauf verlässt</a></li>
+<li class="section"><a href="dev-change.html#dev-change-way"><span class="label">7.2. </span>Der Weg einer Änderung</a></li>
+<li class="section"><a href="dev-change.html#dev-change-worked"><span class="label">7.3. </span>Eine Änderung von Anfang bis Ende</a></li>
+<li class="section"><a href="dev-change.html#dev-change-must"><span class="label">7.4. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-change.html#dev-change-examples"><span class="label">7.4.1. </span>Die Beispiele laufen vor und nach der Änderung und sind kein Beweis</a></li>
+<li class="section"><a href="dev-change.html#dev-change-record"><span class="label">7.4.2. </span>Ein aufgezeichneter Unterschied ist gelesen worden</a></li>
+<li class="section"><a href="dev-change.html#dev-change-copy"><span class="label">7.4.3. </span>Gebaut wird eine Kopie</a></li>
+<li class="section"><a href="dev-change.html#dev-change-four"><span class="label">7.4.4. </span>Ein Merkmal hat vier Stellen und wird an einer gelesen</a></li>
+<li class="section"><a href="dev-change.html#dev-change-chapters"><span class="label">7.4.5. </span>Zu einer Änderung gehört ihr Kapitel</a></li>
+<li class="section"><a href="dev-change.html#dev-change-said"><span class="label">7.4.6. </span>Das README, docs/dazzle.xml und die Bücher sagen dasselbe</a></li>
+<li class="section"><a href="dev-change.html#dev-change-compatible"><span class="label">7.4.7. </span>Was Seiten ändert, wird gesagt und zählt in der Versionsnummer</a></li>
+<li class="section"><a href="dev-change.html#dev-change-commit"><span class="label">7.4.8. </span>Ein Commit ist eine einzige Zeile, die sagt, was jetzt gilt</a></li>
+<li class="section"><a href="dev-change.html#dev-change-not"><span class="label">7.4.9. </span>Was man nicht tut</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para">dazzle-net hat keine Testsuite. An deren Stelle stehen die
+    Beispiele dieser Bücher, eine Kopie der Quellen und der prüfende Blick
+    auf eine Seite. Dieses Kapitel sagt, wen eine Änderung erreicht und
+    welchen Weg sie von der ersten Zeile bis zum Commit nimmt, und geht
+    diesen Weg einmal mit einer kleinen Änderung.</p>
+<section id="dev-change-users" class="section">
+<h2 class="title"><span class="label">7.1. </span>Wer sich worauf verlässt</h2>
+<p class="para"><span id="dev-change-users-indexterm-1" class="indexterm"></span>Drei Arten von Benutzern verlassen sich auf die Pakete, jede auf
+      etwas anderes:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Programme, die Dazzle.Pdf aufrufen,</dt>
+<dd class="listitem"><p class="para">verlassen sich auf die Methoden von
+            <code class="classname">DssslProcessor</code> und die Ausnahmen, die
+            sie auslösen, auf <code class="classname">PdfResult</code> und
+            <code class="classname">PdfElementLocation</code> und auf die
+            Positionen darin: Ein Programm, das eine Seite stempelt, tut
+            das an dem Ort, der dort angegeben ist. Auch fast alles andere
+            in der Assembly ist öffentlich: der Builder, die Knoten und
+            der Renderer; ein Programm darf das verwenden, und eine
+            Änderung daran kann das Programm unbrauchbar machen.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Stylesheets</dt>
+<dd class="listitem"><p class="para">verlassen sich auf die Seite. Fällt eine Breite um ein
+            Zehntel Punkt größer aus, rückt irgendwo ein Wort in die
+            nächste Zeile, und damit verschiebt sich jede folgende Seite.
+            Sie verlassen sich auch auf das, was übergangen wird: Ein
+            Merkmal, das ohne Wirkung war, steht in Stylesheets, die sich
+            seither niemand angesehen hat, und wirkt von dem Tag an, an
+            dem das Backend es zu verarbeiten lernt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Generatoren, die das Werkzeug verwenden,</dt>
+<dd class="listitem"><p class="para">verlassen sich auf die Bytes der Textdateien
+            einschließlich der Zeilenenden, auf die Namen der Optionen und
+            auf den Beendigungsstatus. Ihre Ausgabe wird kompiliert oder
+            verglichen, und eine Leerzeile mehr ist eine Änderung in
+            Hunderten von Dateien.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Nichts davon verbietet eine Änderung. Es lässt aber erkennen,
+      welche Änderungen andere zu sehen bekommen; solche Änderungen macht
+      man mit Absicht und sagt es.</p>
+</section>
+<section id="dev-change-way" class="section">
+<h2 class="title"><span class="label">7.2. </span>Der Weg einer Änderung</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Lesen Sie den Abschnitt <span class="quote">„Was gelten muss“</span> des
+          Kapitels, zu dem die Änderung gehört
+          (<a class="xref" href="dev-overview.html#dev-overview-where">Abschnitt 1.7</a> sagt, welches das
+          ist).</p>
+</li>
+<li class="listitem"><p class="para">Schreiben Sie ein kleines Stylesheet, das zeigt, was falsch
+          ist oder fehlt, und ein Dokument von ein paar Zeilen dazu, und
+          setzen Sie es mit dem noch unveränderten Programm. Heben Sie das
+          PDF auf.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-change-way-indexterm-1" class="indexterm"></span><span id="dev-change-way-indexterm-2" class="indexterm"></span>Führen Sie <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> aus,
+          bevor etwas geändert wird. Das Skript baut die Quellen in einem
+          temporären Verzeichnis und muss ohne Fehlschlag enden; sonst
+          sagt ein späterer Fehlschlag nichts über die Änderung.</p>
+</li>
+<li class="listitem"><p class="para">Nehmen Sie die Änderung vor, bauen Sie, und setzen Sie das
+          kleine Stylesheet noch einmal. Sehen Sie sich die Seite an und
+          nicht nur, was ein Skript über sie sagt. Vergleichen Sie dann
+          die Kenndaten der beiden PDFs:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 book/tools/pdfcheck.py before.pdf &#62; before.txt
+python3 book/tools/pdfcheck.py after.pdf &#62; after.txt
+diff before.txt after.txt</code></pre>
+</li>
+<li class="listitem"><p class="para">Führen Sie <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> noch
+          einmal aus. Entscheiden Sie bei jedem Fehlschlag: War das mit
+          der Änderung beabsichtigt? Wenn nicht, ist die Änderung
+          falsch.</p>
+</li>
+<li class="listitem"><p class="para">Ist jeder Unterschied beabsichtigt, zeichnen Sie ihn auf und
+          lesen Sie, was aufgezeichnet wurde
+          (<a class="xref" href="dev-change.html#dev-change-record">Abschnitt 7.4.2</a>):</p>
+<pre class="programlisting">
+<code class="language-sh">book/examples/run.sh --record
+git diff book/examples
+python3 book/tools/build.py</code></pre>
+<p class="para">Die letzte Zeile bringt das Aufgezeichnete in die Kapitel,
+          die es zeigen, in beiden Sprachen.</p>
+</li>
+<li class="listitem"><p class="para">Machen Sie das kleine Stylesheet zu einem Beispiel des
+          Kapitels, in dem das Neue steht, damit es von nun an mit
+          ausgeführt wird (<a class="xref" href="dev-books.html">Kapitel 8</a>). Zeichnen Sie auch
+          dieses Beispiel auf und lesen Sie, was es ergab:
+          <b class="command">gi<span class="nb">t d</span>iff</b> zeigt eine neue Datei nicht.</p>
+</li>
+<li class="listitem"><p class="para">Beschreiben Sie das Neue dort, wo die Benutzer lesen
+          (<a class="xref" href="dev-change.html#dev-change-said">Abschnitt 7.4.6</a>), und zwar im selben
+          Commit, und führen Sie die Prüfungen der Bücher aus
+          (<a class="xref" href="dev-books.html#dev-books-checks">Abschnitt 8.4</a>).</p>
+</li>
+<li class="listitem"><p class="para">Heben Sie die Version an, wenn die Änderung veröffentlicht
+          werden soll (<a class="xref" href="dev-packages.html#dev-packages-new-version">Abschnitt 6.5</a>), und
+          legen Sie einen Commit an
+          (<a class="xref" href="dev-change.html#dev-change-commit">Abschnitt 7.4.8</a>).</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="dev-change-worked" class="section">
+<h2 class="title"><span class="label">7.3. </span>Eine Änderung von Anfang bis Ende</h2>
+<p class="para"><span id="dev-change-worked-indexterm-1" class="indexterm"></span>DSSSL hat ein Merkmal <code class="literal">last<span class="nb">-l</span>ine-<wbr>quadding</code>, das
+      allein die Ausrichtung der letzten Zeile eines Absatzes bestimmt.
+      Die Engine kennt es, das PDF-Backend übergeht es. Hier steht, was
+      nötig ist, damit es gelesen wird. In den Quellen gibt es diese
+      Änderung nicht: Sie ist ein Beispiel und wird jedes Mal, wenn die
+      Beispiele laufen, in einer Kopie vorgenommen und gebaut.</p>
+<p class="para"><em class="emphasis">Das Stylesheet, das es zeigt.</em> Ein Absatz
+      ohne das Merkmal, einer, dessen letzte Zeile am Ende steht, und
+      einer in einer Zeile des Tabellenkopfs, wegen der Regel in
+      <a class="xref" href="dev-engine.html#dev-engine-proxy">Abschnitt 2.11.4</a>:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> text <span class="s">"The tide comes in twice a day and goes out twice a day."</span>)
+
+(<span class="k">root</span> (<span class="k">make</span> simple-page-sequence
+        <span class="a">page-width:</span> <span class="n">220pt</span>
+        <span class="a">page-height:</span> <span class="n">300pt</span>
+        <span class="a">left-margin:</span> <span class="n">20pt</span>
+        <span class="a">right-margin:</span> <span class="n">20pt</span>
+        <span class="a">quadding:</span> 'justify
+        (<span class="k">make</span> paragraph
+          (literal text))
+        (<span class="k">make</span> paragraph
+          <span class="a">last-line-quadding:</span> 'end
+          (literal text))
+        (<span class="k">make</span> table
+          (<span class="k">make</span> table-part
+            <span class="a">content-map:</span> '((head header))
+            (<span class="k">make</span> table-row
+              <span class="a">label:</span> 'head
+              (<span class="k">make</span> table-cell
+                (<span class="k">make</span> paragraph
+                  <span class="a">last-line-quadding:</span> 'center
+                  (literal text))))))))</code></pre>
+<p class="para"><em class="emphasis">Was es vor der Änderung ergibt.</em> Alle
+      letzten Zeilen beginnen links:</p>
+<pre class="screen">
+pages 1
+font Arial
+page 1: 220.0 x 300.0
+  text 20.0-200.0 y 81.9 Arial 10: "The tide comes in twice a day and goes"
+  text 20.0-89.5 y 93.9 Arial 10: "out twice a day."
+  text 20.0-200.0 y 105.9 Arial 10: "The tide comes in twice a day and goes"
+  text 20.0-89.5 y 117.9 Arial 10: "out twice a day."
+  text 20.0-200.0 y 129.9 Arial 10: "The tide comes in twice a day and goes"
+  text 20.0-89.5 y 141.9 Arial 10: "out twice a day."</pre>
+<p class="para"><em class="emphasis">Die Änderung.</em> Ein Merkmal hat vier Stellen.
+      Die Änderung besteht an jeder von ihnen aus einer Zeile, an der
+      ersten mit einem Kommentar:</p>
+<pre class="screen">
+--- a/src/pdf/PdfCharacteristics.cs
++++ b/src/pdf/PdfCharacteristics.cs
+@@ -43,2 +43,4 @@
+     public Symbol Quadding { get; set; } = Symbol.symbolStart;
++    // last-line-quadding: that of a paragraph's last line ('relative: as quadding)
++    public Symbol LastLineQuadding { get; set; } = Symbol.symbolRelative;
+     public Symbol DisplayAlignment { get; set; } = Symbol.symbolStart;
+--- a/src/pdf/PdfFOTBuilder.cs
++++ b/src/pdf/PdfFOTBuilder.cs
+@@ -713,2 +713,3 @@
+         public override void setQuadding(Symbol q) =&#62; parent_.setQuadding(q);
++        public override void setLastLineQuadding(Symbol q) =&#62; parent_.setLastLineQuadding(q);
+         public override void setDisplayAlignment(Symbol a) =&#62; parent_.setDisplayAlignment(a);
+@@ -1123,2 +1124,3 @@
+     public override void setQuadding(Symbol quadding) =&#62; current_.Quadding = quadding;
++    public override void setLastLineQuadding(Symbol quadding) =&#62; current_.LastLineQuadding = quadding;
+     public override void setDisplayAlignment(Symbol alignment) =&#62; current_.DisplayAlignment = alignment;
+--- a/src/pdf/PdfLayout.cs
++++ b/src/pdf/PdfLayout.cs
+@@ -965,3 +965,3 @@
+         double x = area_.X + indent, extra = 0, fill = 0;
+-        var quadding = p.Quadding;
++        var quadding = last &#38;&#38; p.LastLineQuadding != Symbol.symbolRelative ? p.LastLineQuadding : p.Quadding;
+         if (area_.Align.HasValue &#38;&#38; quadding == Symbol.symbolStart)</pre>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">die Eigenschaft mit dem Anfangswert der Norm,
+          <code class="literal">'relative</code>, mit dem sich für ein Stylesheet,
+          das das Merkmal nicht nennt, nichts ändert
+          (<a class="xref" href="dev-engine.html#dev-engine-initial">Abschnitt 2.11.6</a>);</p>
+</li>
+<li class="listitem"><p class="para">die <code class="literal">set</code>-Methode im Builder;</p>
+</li>
+<li class="listitem"><p class="para">dieselbe im Proxy für die Zeilen des Kopfs und des Fußes
+          einer Tabelle;</p>
+</li>
+<li class="listitem"><p class="para">die Verwendung. <code class="methodname">SetLine</code> bekommt
+          mitgeteilt, ob die Zeile die letzte ihres Absatzes ist, weil das
+          bei einem Absatz im Blocksatz bekannt sein muss. Der Rest der
+          Methode richtet sich nach der lokalen Variablen; sonst wird also
+          nichts angetastet.</p>
+</li>
+</ol>
+</div>
+<p class="para"><em class="emphasis">Bauen und vergleichen.</em> Das Skript kopiert
+      die Quellen, wendet die Änderung an, baut, setzt die Seite mit
+      beiden Programmen und vergleicht die Kenndaten:</p>
+<pre class="programlisting">
+<code class="language-sh">mkdir dev-change-tree
+(<span class="k">cd</span> <span class="s">"$DAZZLE_NET_ROOT"</span> &#38;&#38; tar -c -f - --exclude bin --exclude obj src README.md) |
+  tar -x -f - -C dev-change-tree
+patch -s -p1 -d dev-change-tree &#60; dev-change-last-line.diff
+dotnet build dev-change-tree/src/cli -c Release -o dev-change-tool &#62; dev-change-build.log
+
+facts() { python3 -I <span class="s">"$DAZZLE_NET_ROOT/book/tools/pdfcheck.py"</span> <span class="s">"$1"</span>; }
+dazzle -t pdf -o dev-change-before.pdf -d dev-change-last-line.dsl \
+  <span class="s">"$DAZZLE_SGML/xml.dcl"</span> dev-engine.xml
+dotnet dev-change-tool/dazzle.dll -t pdf -o dev-change-after.pdf -d dev-change-last-line.dsl \
+  <span class="s">"$DAZZLE_SGML/xml.dcl"</span> dev-engine.xml
+facts dev-change-before.pdf &#62; dev-change-before.txt
+facts dev-change-after.pdf &#62; dev-change-after.txt
+diff dev-change-before.txt dev-change-after.txt || <span class="n">true</span></code></pre>
+<pre class="screen">
+7c7
+&#60;   text 20.0-89.5 y 117.9 Arial 10: "out twice a day."
+---
+&#62;   text 130.5-200.0 y 117.9 Arial 10: "out twice a day."
+9c9
+&#60;   text 20.0-89.5 y 141.9 Arial 10: "out twice a day."
+---
+&#62;   text 75.3-144.7 y 141.9 Arial 10: "out twice a day."</pre>
+<p class="para">Zwei Zeilen sind verschoben, und zwar die beabsichtigten: Eine
+      endet an der rechten Kante, bei 200, eine steht in der Mitte. Der
+      erste Absatz und jede Zeile im Blocksatz sind geblieben, wo sie
+      waren. Ohne die Zeile im Proxy würde der zweite Unterschied
+      fehlen.</p>
+<p class="para"><em class="emphasis">Was noch zu tun ist.</em> Ehrlich ist die
+      Änderung erst, wenn auch gesagt wird, was sie nicht tut: Bei
+      <code class="literal">'justify</code> wird die letzte Zeile weiterhin nicht
+      gedehnt, denn danach fragt die Methode an einer anderen Stelle, und
+      in einem Absatz, dessen Zeilen bleiben, wie sie sind, zählt jede
+      Zeile, die mit einem Zeilenende schließt, als letzte. Dann würde das
+      Merkmal in <a class="xref" href="ref-characteristics.html">Anhang B, „Alle Merkmale“ im Buch <cite>Benutzerhandbuch</cite></a> von den übergangenen
+      zu den gelesenen wandern, das Beispiel käme in das Kapitel über
+      Text, das <code class="filename">README.md</code> bekäme eine Zeile und
+      die Version von Dazzle.Pdf ihre nächste Nummer. An dem Tag, an dem
+      dies in den Quellen geschieht, lässt sich der Diff nicht mehr
+      anwenden, und das Beispiel schlägt fehl: Dann tritt hier eine andere
+      kleine Änderung an seine Stelle.</p>
+</section>
+<section id="dev-change-must" class="section">
+<h2 class="title"><span class="label">7.4. </span>Was gelten muss</h2>
+<section id="dev-change-examples" class="section">
+<h3 class="title"><span class="label">7.4.1. </span>Die Beispiele laufen vor und nach der Änderung und sind kein Beweis</h3>
+<p class="para"><code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> führt die Befehle
+        und Programme in den Verzeichnissen der Beispiele aus und prüft,
+        was sie ausgeben und was in den PDFs steht: den Text mit seinen
+        Positionen, die Schriften, Linien, Rechtecke, Bilder und Links.
+        Für das, was die Bücher beschreiben, ist das ein gutes Netz. Seine
+        Lücken sind bekannt:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Es prüft, was irgendwo gezeigt wird. Zwei Merkmale, die
+            einzeln funktionieren, kommen selten zusammen in einem
+            Beispiel vor, und lange Dokumente gibt es wenige.</p>
+</li>
+<li class="listitem"><p class="para">Positionen sind auf ein Zehntel Punkt gerundet. Was sich
+            um weniger verschiebt, bleibt unbemerkt, obwohl es sich über
+            eine lange Zeile summiert.</p>
+</li>
+<li class="listitem"><p class="para">Die Kenndaten gelten für die Schriften von macOS. Auf
+            anderen Systemen vergleicht das Skript, was ausgegeben wird,
+            und lässt die Kenndaten aus. Kein Beispiel wird mit den
+            Schriften von Windows geprüft.</p>
+</li>
+<li class="listitem"><p class="para">Es sagt, dass etwas abweicht, nicht, dass es vorher richtig
+            war.</p>
+</li>
+</ul>
+</div>
+<p class="para">Bei einer Änderung an <code class="classname">PdfLayout</code> setzt
+        man darum zusätzlich ein längeres eigenes Dokument mit beiden
+        Programmen und vergleicht dessen Kenndaten.</p>
+</section>
+<section id="dev-change-record" class="section">
+<h3 class="title"><span class="label">7.4.2. </span>Ein aufgezeichneter Unterschied ist gelesen worden</h3>
+<p class="para"><span id="dev-change-record-indexterm-1" class="indexterm"></span><code class="option"><span class="nb">--r</span>ecord</code> schreibt auf, was das Programm jetzt
+        ergibt, ob richtig oder falsch. Danach gelingt jedes Beispiel. Der
+        einzige Augenblick, in dem sich ein Fehler noch erkennen lässt,
+        ist der, in dem man den Diff von
+        <code class="filename">book<span class="nb">/e</span>xamples/</code> vor sich hat; jede Zeile darin
+        wird gelesen und hat ihren Grund in der Änderung. Eine Zeile ohne
+        Grund ist ein Fehler, der beinahe in die Bücher geschrieben worden
+        wäre. Aus demselben Grund bekommt eine Änderung, die nichts
+        verschieben soll – eine zerlegte Methode, ein besserer Name –,
+        einen eigenen Commit mit einem leeren Diff.</p>
+</section>
+<section id="dev-change-copy" class="section">
+<h3 class="title"><span class="label">7.4.3. </span>Gebaut wird eine Kopie</h3>
+<p class="para">Die Skripte der Bücher kopieren die Quellen, bevor sie sie
+        bauen, und wer etwas erprobt, geht ebenso vor: Er legt eine Kopie
+        neben den Quellbaum, baut daraus das Werkzeug in ein eigenes
+        Verzeichnis und ruft dieses Programm mit seinem Pfad auf. Das
+        installierte <b class="command">dazzle</b> ist dann noch das alte,
+        mit dem sich vergleichen lässt, und im Quellbaum liegt nichts als
+        Quellen. Der Befehl für den Build steht in
+        <a class="xref" href="dev-packages.html#dev-packages-projects">Abschnitt 6.1</a>. Die Verzeichnisse eines Builds hält
+        <code class="filename">.gitignore</code> aus den Commits heraus; nicht
+        herausgehalten wird eine Seite oder ein Stylesheet, das in der
+        Wurzel liegen geblieben ist.</p>
+</section>
+<section id="dev-change-four" class="section">
+<h3 class="title"><span class="label">7.4.4. </span>Ein Merkmal hat vier Stellen und wird an einer gelesen</h3>
+<p class="para">Eigenschaft, Methode, Proxy, Verwendung: Fehlt eine der ersten
+        drei, kommt ein Merkmal nicht an; fehlt die letzte, bleibt es ohne
+        Wirkung; und der Compiler vermisst keine von ihnen. Ein
+        Erweiterungsmerkmal hat anstelle der beiden Methoden einen Eintrag
+        in <code class="methodname">PdfFOTBuilder<wbr>.GetExtensions</code>. Ein nicht
+        geerbtes Merkmal hat keine <code class="literal">set</code>-Methode und
+        braucht keine Eigenschaft: Der Builder übernimmt es aus dem
+        Objekt, das mit dem <code class="literal">start</code>-Aufruf kommt, in den
+        Knoten oder in <code class="methodname">Display</code> in das
+        <code class="classname">PdfDisplay</code>
+        (<a class="xref" href="dev-engine.html#dev-engine-kinds">Abschnitt 2.3</a>), und der Proxy reicht dieses
+        Objekt als Ganzes weiter. Gelesen
+        wird ein Merkmal an einer einzigen Stelle oder, wenn zwei Stellen
+        es brauchen, über eine Methode für beide, so wie es
+        <code class="methodname">TextLineHeight</code> für die Höhe eines Texts
+        tut: Sonst ist die Zeile so hoch, wie der eine Teil des Umbruchs
+        annimmt, und wird dort gesetzt, wo der andere sie annimmt. Die Änderung,
+        die oben vorgeführt ist, sichert die vier Stellen; für die übrigen
+        Merkmale gibt es ein Beispiel, soweit
+        <a class="xref" href="ref-characteristics.html">Anhang B, „Alle Merkmale“ im Buch <cite>Benutzerhandbuch</cite></a> eines nennt.</p>
+</section>
+<section id="dev-change-chapters" class="section">
+<h3 class="title"><span class="label">7.4.5. </span>Zu einer Änderung gehört ihr Kapitel</h3>
+<p class="para">Was die Bücher sagen, gilt für die Quellen neben ihnen; darum
+        ändert derselbe Commit beide:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">geändert</th>
+<th class="entry" scope="col">durchzusehende Kapitel</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">eine Flow-Objekt-Klasse, ein Merkmal, eine
+                Erweiterung</td>
+<td class="entry"><a class="xref" href="ref-classes.html">Anhang A, „Flow-Objekt-Klassen“ im Buch <cite>Benutzerhandbuch</cite></a>,
+                <a class="xref" href="ref-characteristics.html">Anhang B, „Alle Merkmale“ im Buch <cite>Benutzerhandbuch</cite></a>,
+                <a class="xref" href="ref-extensions.html">Anhang C, „Erweiterungen“ im Buch <cite>Benutzerhandbuch</cite></a>,
+                <a class="xref" href="not-here.html">Anhang D, „Was nicht enthalten ist“ im Buch <cite>Benutzerhandbuch</cite></a> und das Kapitel, das davon
+                handelt: <a class="xref" href="pages.html">Kapitel 4, „Seiten“ im Buch <cite>Benutzerhandbuch</cite></a>,
+                <a class="xref" href="text.html">Kapitel 5, „Absätze und was in einer Zeile steht“ im Buch <cite>Benutzerhandbuch</cite></a>, <a class="xref" href="tables.html">Kapitel 6, „Tabellen, Linien und Grafiken“ im Buch <cite>Benutzerhandbuch</cite></a></td>
+</tr>
+<tr class="row"><td class="entry">wo etwas auf der Seite gesetzt wird</td>
+<td class="entry"><a class="xref" href="pages.html">Kapitel 4, „Seiten“ im Buch <cite>Benutzerhandbuch</cite></a>, <a class="xref" href="text.html">Kapitel 5, „Absätze und was in einer Zeile steht“ im Buch <cite>Benutzerhandbuch</cite></a>,
+                <a class="xref" href="tables.html">Kapitel 6, „Tabellen, Linien und Grafiken“ im Buch <cite>Benutzerhandbuch</cite></a>,
+                <a class="xref" href="dev-layout.html">Kapitel 4</a></td>
+</tr>
+<tr class="row"><td class="entry">eine Option, eine Meldung, ein
+                Beendigungsstatus</td>
+<td class="entry"><a class="xref" href="command.html">Kapitel 2, „Die Kommandozeile“ im Buch <cite>Benutzerhandbuch</cite></a>,
+                <a class="xref" href="dev-engine.html">Kapitel 2</a></td>
+</tr>
+<tr class="row"><td class="entry">die API</td>
+<td class="entry"><a class="xref" href="library.html">Kapitel 8, „Aus einem Programm“ im Buch <cite>Benutzerhandbuch</cite></a>,
+                <a class="xref" href="dev-engine.html">Kapitel 2</a></td>
+</tr>
+<tr class="row"><td class="entry">die Textausgabe</td>
+<td class="entry"><a class="xref" href="generate.html">Kapitel 3, „Dateien erzeugen“ im Buch <cite>Benutzerhandbuch</cite></a>,
+                <a class="xref" href="ref-extensions.html">Anhang C, „Erweiterungen“ im Buch <cite>Benutzerhandbuch</cite></a>,
+                <a class="xref" href="dev-transform.html">Kapitel 3</a></td>
+</tr>
+<tr class="row"><td class="entry">Schriften</td>
+<td class="entry"><a class="xref" href="install-fonts.html">Kapitel 4, „Schriften“ im Buch <cite>Installation</cite></a>,
+                <a class="xref" href="dev-write.html">Kapitel 5</a></td>
+</tr>
+<tr class="row"><td class="entry">eine Projektdatei, der Workflow</td>
+<td class="entry"><a class="xref" href="install-what.html">Kapitel 1, „Was installiert wird“ im Buch <cite>Installation</cite></a>,
+                <a class="xref" href="install-tool.html">Kapitel 2, „Das Werkzeug“ im Buch <cite>Installation</cite></a>,
+                <a class="xref" href="install-project.html">Kapitel 3, „Die Bibliothek in einem Projekt“ im Buch <cite>Installation</cite></a>,
+                <a class="xref" href="dev-packages.html">Kapitel 6</a></td>
+</tr>
+<tr class="row"><td class="entry">eine Regel dieses Buchs</td>
+<td class="entry">der Abschnitt, der sie sagt; eine neue Regel ist ein
+                neuer Abschnitt unter <span class="quote">„Was gelten muss“</span>, mit
+                einer ID</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><code class="filename">book<span class="nb">/t</span>ools/<wbr>names.py</code> findet in diesen
+        Büchern einen Namen, den es in den Quellen nicht mehr gibt, und
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> eine Ausgabe, die nicht
+        mehr stimmt. Einen Satz, der falsch geworden ist, findet niemand
+        außer einem Leser. Die Bücher beschreiben viele Grenzen des
+        Programms so, wie sie sind; zu einem behobenen Fehler gibt es also
+        irgendwo einen Satz, der von da an falsch ist. Sucht man in
+        <code class="filename">book<span class="nb">/s</span>rc/</code> und
+        <code class="filename">book<span class="nb">/c</span>hapters/</code> nach dem Namen des Beispiels,
+        das nun etwas anderes ergibt, findet man die Stellen, die es
+        zeigen. Was auf Englisch geändert wird, wird auch auf
+        Deutsch geändert (<a class="xref" href="dev-books.html">Kapitel 8</a>).</p>
+</section>
+<section id="dev-change-said" class="section">
+<h3 class="title"><span class="label">7.4.6. </span>Das README, docs/dazzle.xml und die Bücher sagen dasselbe</h3>
+<p class="para"><span id="dev-change-said-indexterm-1" class="indexterm"></span><span id="dev-change-said-indexterm-2" class="indexterm"></span>Drei Texte beschreiben die Pakete: das
+        <code class="filename">README.md</code> in Kürze, für die Seite bei
+        nuget.org; <code class="filename">docs<span class="nb">/d</span>azzle.xml</code>, wie die Norm
+        ausgelegt wird; und diese Bücher. Etwas Neues, das ein Stylesheet
+        verlangen kann, steht in allen dreien, mit denselben Wörtern für
+        dieselbe Sache. Widersprechen sie einander, entscheiden die
+        Quellen, und der falsche Text wird zusammen mit der Änderung
+        berichtigt, bei der es aufgefallen ist. Ob die ersten
+        beiden noch zu den Quellen passen, prüft nichts.</p>
+</section>
+<section id="dev-change-compatible" class="section">
+<h3 class="title"><span class="label">7.4.7. </span>Was Seiten ändert, wird gesagt und zählt in der Versionsnummer</h3>
+<p class="para"><span id="dev-change-compatible-indexterm-1" class="indexterm"></span>Ein neues Merkmal wird so angelegt, dass ein Stylesheet ohne
+        das Merkmal die Seite ergibt, die es vorher ergab; sein
+        Anfangswert ist der, der nichts ändert. Darum lässt sich eine
+        Erweiterung hinzufügen, ohne jemanden zu fragen. Bei einer
+        Änderung, die in vorhandenen Dokumenten Zeilen verschiebt, geht
+        das nicht: Dann sagt die Betreffzeile ihres Commits, was nun
+        anders gesetzt wird, und dasselbe gilt für eine Methode von
+        <code class="classname">DssslProcessor</code>, die verschwindet oder eine
+        Ausnahme auslöst, wo sie bisher keine auslöste.</p>
+<p class="para">Wie die Nummer weiterzählt, zeigt die Geschichte des
+        Repositorys: Für etwas Neues gibt es eine neue zweite Zahl, für
+        einen behobenen Fehler eine neue dritte. Auch ein behobener Fehler
+        verschiebt Zeilen; eine dritte Zahl verspricht also nicht, dass
+        jede Seite bleibt, wie sie war. Ob ein Benutzer nachsehen muss,
+        sagt ihm die Betreffzeile des Commits.</p>
+</section>
+<section id="dev-change-commit" class="section">
+<h3 class="title"><span class="label">7.4.8. </span>Ein Commit ist eine einzige Zeile, die sagt, was jetzt gilt</h3>
+<p class="para"><span id="dev-change-commit-indexterm-1" class="indexterm"></span>Ein Commit hat eine Betreffzeile und keinen Rumpf. Die
+        Betreffzeile nennt das Paket mit seiner neuen Version, dann kommt
+        ein Doppelpunkt, und dahinter steht, was das Paket von nun an tut,
+        in den Worten des <code class="filename">README.md</code>:
+        <span class="quote">„Dazzle.Pdf 0.7.1: a space past the edge hangs“</span> (ein
+        Leerzeichen jenseits der Kante hängt über). Sie darf lang sein.
+        Die Geschichte des Repositorys ist die einzige Liste der
+        Änderungen, die es gibt, und wer sie liest, sucht die Version,
+        seit der eine Seite anders gesetzt wird.</p>
+</section>
+<section id="dev-change-not" class="section">
+<h3 class="title"><span class="label">7.4.9. </span>Was man nicht tut</h3>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Ein Dokument, eine Schrift oder ein Bild, das jemandem
+            gehört, kommt nicht ins Repository, auch nicht, um einen Fehler
+            zu zeigen. Den Fehler zeigen ein paar Zeilen, die dafür
+            geschrieben werden.</p>
+</li>
+<li class="listitem"><p class="para">Was die Engine falsch macht, wird nicht durch einen Umweg
+            in einem Backend behoben, den nur ein einziges Stylesheet
+            braucht. Es wird in openjade-net behoben, und hier wird die
+            neue Version genannt
+            (<a class="xref" href="dev-packages.html#dev-packages-openjade-first">Abschnitt 6.6.2</a>).</p>
+</li>
+<li class="listitem"><p class="para">Sagt die Norm, wie etwas gesetzt wird, dann tritt nicht die
+            Gewohnheit einer Textverarbeitung an ihre Stelle. Verlangt wird
+            sie mit einem Erweiterungsmerkmal, wie
+            <code class="literal">justify-<wbr>squeeze</code> eines ist, und ohne das
+            Merkmal gilt die Norm.</p>
+</li>
+<li class="listitem"><p class="para">Keine Versionsnummer wird nebenbei angehoben: Sobald sie
+            hochgeladen ist, wird veröffentlicht
+            (<a class="xref" href="dev-packages.html#dev-packages-workflow">Abschnitt 6.4</a>).</p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-packages.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 6. Projekte, Pakete und Veröffentlichung</span></a><a rel="next" class="next" href="dev-books.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 8. Wie die Bücher entstehen und gepflegt werden</span></a></nav>
+</footer>
+</body>
+</html>

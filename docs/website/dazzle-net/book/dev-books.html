@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 8. How the Books Are Made and Kept – The dazzle-net Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The dazzle-net Book">
+<link rel="up" href="book-developer.html" title="Developer's Guide">
+<link rel="prev" href="dev-change.html" title="Chapter 7. How a Change Is Made">
+<link rel="next" href="index-developer.html" title="Index">
+<link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-books.html" title="Deutsch">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle-net Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><span aria-current="page">Chapter 8. How the Books Are Made and Kept</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-change.html" title="Chapter 7. How a Change Is Made"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-developer.html" title="Developer's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle-net Book"><span class="way">Start</span></a><a rel="next" class="next" href="index-developer.html" title="Index"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-books.html">Deutsch</a></nav>
+</header>
+<main id="text-">
+<section id="dev-books" class="chapter">
+<h1 class="title"><span class="label">Chapter 8. </span>How the Books Are Made and Kept</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-books.html#dev-books-set"><span class="label">8.1. </span>The Set and Its Files</a></li>
+<li class="section"><a href="dev-books.html#dev-books-templates"><span class="label">8.2. </span>Chapters From Templates</a></li>
+<li class="section"><a href="dev-books.html#dev-books-examples"><span class="label">8.3. </span>The Examples</a></li>
+<li class="section"><a href="dev-books.html#dev-books-checks"><span class="label">8.4. </span>The Checks</a></li>
+<li class="section"><a href="dev-books.html#dev-books-setting"><span class="label">8.5. </span>Setting the Books</a></li>
+<li class="section"><a href="dev-books.html#dev-books-languages"><span class="label">8.6. </span>The German Set</a></li>
+<li class="section"><a href="dev-books.html#dev-books-adding"><span class="label">8.7. </span>Adding a Chapter</a></li>
+<li class="section"><a href="dev-books.html#dev-books-must"><span class="label">8.8. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-books.html#dev-books-ids"><span class="label">8.8.1. </span>An ID Is One in the Set, and One That Is Published Stays</a></li>
+<li class="section"><a href="dev-books.html#dev-books-templates-src"><span class="label">8.8.2. </span>A Chapter With a Template Is Changed in Its Template</a></li>
+<li class="section"><a href="dev-books.html#dev-books-shown"><span class="label">8.8.3. </span>What a Book Shows Is a File of the Examples</a></li>
+<li class="section"><a href="dev-books.html#dev-books-examples-one"><span class="label">8.8.4. </span>The Files of All Examples Lie Side by Side</a></li>
+<li class="section"><a href="dev-books.html#dev-books-examples-machine"><span class="label">8.8.5. </span>What an Example Prints Is the Same on Every Machine</a></li>
+<li class="section"><a href="dev-books.html#dev-books-outfit"><span class="label">8.8.6. </span>The Outfit Is a Copy That Is Not in the Repository</a></li>
+<li class="section"><a href="dev-books.html#dev-books-engine"><span class="label">8.8.7. </span>The Books Are Not Set by the Command They Describe</a></li>
+<li class="section"><a href="dev-books.html#dev-books-tree"><span class="label">8.8.8. </span>No Script Builds or Sets in the Tree</a></li>
+<li class="section"><a href="dev-books.html#dev-books-both"><span class="label">8.8.9. </span>A Change to an English Chapter Is Made in the German One Too</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para"><span id="dev-books-indexterm-1" class="indexterm"></span>The three books are one DocBook document in the repository,
+    beside the code they describe, and scripts hold them to it: a
+    stylesheet or a C# program a chapter shows is a file that is run, and
+    so is the command whose output it shows, and what a chapter calls a name of the sources is one. This
+    chapter says where everything lies, how a chapter is written and
+    checked, and how the books are set to PDF and to pages of
+    HTML.</p>
+<section id="dev-books-set" class="section">
+<h2 class="title"><span class="label">8.1. </span>The Set and Its Files</h2>
+<p class="para"><span id="dev-books-set-indexterm-1" class="indexterm"></span><code class="filename">book<span class="nb">/d</span>azzle-<wbr>net-<wbr>book.xml</code> is a DocBook
+      <code class="tag">set</code> of three <code class="tag">book</code> elements, with the IDs
+      <code class="literal">book<span class="nb">-i</span>nstall</code>, <code class="literal">book<span class="nb">-u</span>ser</code> and
+      <code class="literal">book<span class="nb">-d</span>eveloper</code>. It holds the titles, the
+      abstracts and the order of the chapters. Every chapter is a file
+      of its own, declared as an entity at the head of the set and named
+      where it stands; the file is the <code class="tag">chapter</code> or
+      <code class="tag">appendix</code> element alone, without a declaration.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="filename">book<span class="nb">/c</span>hapters/</code></dt>
+<dd class="listitem"><p class="para">the chapters as they are set, each named after its ID;
+            those of the German set are in a directory
+            <code class="filename made">de/</code> there.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">book<span class="nb">/s</span>rc/</code></dt>
+<dd class="listitem"><p class="para">the templates of the chapters that show programs,
+            stylesheets or output, in German again under
+            <code class="filename made">de/</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">book<span class="nb">/e</span>xamples/</code></dt>
+<dd class="listitem"><p class="para">what those chapters show, a directory for a chapter or
+            for several -- <code class="filename">book<span class="nb">/e</span>xamples/<wbr>21<span class="nb">-d</span>ev/</code> has
+            those of the whole Developer's Guide --, with what each
+            example gave, and the script that runs them.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">book<span class="nb">/t</span>ools/</code></dt>
+<dd class="listitem"><p class="para">the scripts. <code class="filename">book<span class="nb">/t</span>ools/<wbr>build.py</code>
+            makes chapters from templates and runs the checks,
+            <code class="filename">book<span class="nb">/t</span>ools/<wbr>names.py</code> and
+            <code class="filename">book<span class="nb">/t</span>ools/<wbr>languages.py</code> are the checks,
+            <code class="filename">book<span class="nb">/t</span>ools/<wbr>pdfcheck.py</code> says what is in
+            a PDF, and <code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code> sets the
+            books.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename">book<span class="nb">/s</span>tyle/</code></dt>
+<dd class="listitem"><p class="para">the two stylesheets of the books, for print and for
+            HTML, each a few lines over those of the outfit
+            (<a class="xref" href="dev-books.html#dev-books-setting">Section 8.5</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-books-templates" class="section">
+<h2 class="title"><span class="label">8.2. </span>Chapters From Templates</h2>
+<p class="para"><span id="dev-books-templates-indexterm-1" class="indexterm"></span><span id="dev-books-templates-indexterm-2" class="indexterm"></span>A chapter that shows a program is not written with the
+      program in it. Its template in <code class="filename">book<span class="nb">/s</span>rc/</code> is
+      the chapter with a directive where a listing belongs, and
+      <code class="filename">book<span class="nb">/t</span>ools/<wbr>build.py</code> writes the chapter with
+      the directive replaced by the file it names:</p>
+<pre class="programlisting">
+<code class="language-xml">&#60;<span class="t">programlisting</span> <span class="a">language</span>=<span class="s">"dsssl"</span>&#62;@@file 02-first/first-memo.dsl@@&#60;/<span class="t">programlisting</span>&#62;
+&#60;<span class="t">screen</span>&#62;@@exp 02-first/first-memo.out@@&#60;/<span class="t">screen</span>&#62;</code></pre>
+<p class="para"><code class="literal">@@file</code> takes a file of the examples whole,
+      <code class="literal">@@flines</code> with two numbers behind the file its
+      lines from the first to the second. <code class="literal">@@exp</code> and
+      <code class="literal">@@lines</code> take the same from what was recorded
+      under <code class="filename made">expected/</code>;
+      <code class="literal">@@wexp</code> and <code class="literal">@@wlines</code> do so
+      too and fold lines that are longer than a page is wide.</p>
+<pre class="programlisting">
+<code class="language-sh">python3 book/tools/build.py              <span class="c"># every chapter that has a template</span>
+python3 book/tools/build.py first        <span class="c"># one</span>
+python3 book/tools/build.py de/first     <span class="c"># the German one, from the same examples</span>
+python3 book/tools/build.py --check      <span class="c"># write nothing; say what differs</span></code></pre>
+</section>
+<section id="dev-books-examples" class="section">
+<h2 class="title"><span class="label">8.3. </span>The Examples</h2>
+<p class="para"><span id="dev-books-examples-indexterm-1" class="indexterm"></span><span id="dev-books-examples-indexterm-2" class="indexterm"></span><span id="dev-books-examples-indexterm-3" class="indexterm"></span>The repository has no test project. The examples of the books
+      are the nearest thing to a test suite:
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> builds the sources, runs
+      every example and compares what it prints and the PDF it writes
+      with what is recorded. A change to the code is run against them
+      before it is committed.</p>
+<pre class="programlisting">
+<code class="language-sh">book/examples/run.sh                       <span class="c"># all</span>
+book/examples/run.sh <span class="n">05</span>-pages <span class="n">07</span>-tables    <span class="c"># two directories</span>
+book/examples/run.sh --record <span class="n">05</span>-pages     <span class="c"># write what they give now</span></code></pre>
+<p class="para">The script copies <code class="filename">src/</code> to a scratch
+      directory and builds the command there, in the configuration
+      Release. <code class="envar">DOTNET</code> names another
+      <b class="command">dotnet</b> than the one on the
+      <code class="envar system">PATH</code>;
+      <code class="envar">DAZZLE_<wbr>NET_BIN</code> names a directory with a command
+      that is already built, and then nothing is. A directory of
+      examples holds:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><var class="replaceable">name</var><code class="filename made">.cmd</code></dt>
+<dd class="listitem"><p class="para">a script for the shell. It runs in a scratch directory
+            that holds the files of all example directories, with the
+            command as <b class="command">dazzle</b> on the
+            <code class="envar system">PATH</code>, the directory of the SGML
+            files that come with it in <code class="envar">DAZZLE_SGML</code> and
+            the root of the repository in
+            <code class="envar">DAZZLE_<wbr>NET_ROOT</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><var class="replaceable">name</var><code class="filename made">.cs</code></dt>
+<dd class="listitem"><p class="para">a C# program. It is compiled in a project of its own
+            against the assemblies built from
+            <code class="filename">src<span class="nb">/p</span>df/</code> and
+            <code class="filename">src<span class="nb">/l</span>ib/</code> and run in the same
+            directory, without arguments.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="filename made">expected/</code></dt>
+<dd class="listitem"><p class="para">what each gave:
+            <var class="replaceable">name</var><code class="filename made">.out</code>
+            is its standard output and its standard error in the order
+            they came, and
+            <var class="replaceable">file</var><code class="filename made">.pdf.facts</code>
+            the facts of a PDF it wrote.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">An example must end with status 0, reads nothing from the
+      standard input, and is stopped after 120 seconds. A command that
+      is meant to fail shows its status itself, with
+      <code class="literal">echo "[exit $?]"</code> behind it. A line
+      <code class="literal"># needs: network</code> or
+      <code class="literal"># needs: outfit</code> (in C# behind
+      <code class="literal"><span class="nb">//</span></code>) names what an example cannot do without:
+      nuget.org, or the outfit for DocBook, whose script
+      <code class="envar">DAZY_OUTFIT</code> names, or that of a checkout of dazy
+      beside this repository. Where that is missing the
+      example is skipped, and the script says so by name.</p>
+<p class="para"><span id="dev-books-examples-indexterm-4" class="indexterm"></span><span id="dev-books-examples-indexterm-5" class="indexterm"></span>The facts of a PDF are what
+      <code class="filename">book<span class="nb">/t</span>ools/<wbr>pdfcheck.py</code> says of it: the pages
+      with their sizes, the fonts, the page labels, and for each page
+      every line of text with its place, font and size, every line and
+      rectangle that is drawn, every image and every link. Places are
+      in points from the upper left corner, rounded to a tenth. A change
+      to the layout that moves a line by a tenth of a point is seen. A
+      long document says <code class="literal"># facts: brief</code> and is held
+      by its pages, fonts, labels and links alone. A PDF that has its
+      facts there and is written no more is a failure too: a stylesheet
+      can lose its page without a message and with status 0.</p>
+<p class="para"><code class="option"><span class="nb">--r</span>ecord</code> writes
+      <code class="filename made">expected/</code> anew. It is for reading
+      with <b class="command">gi<span class="nb">t d</span>iff</b> after the program changed, not
+      for making a failure go away. The chapters are built again after
+      it.</p>
+</section>
+<section id="dev-books-checks" class="section">
+<h2 class="title"><span class="label">8.4. </span>The Checks</h2>
+<p class="para"><span id="dev-books-checks-indexterm-1" class="indexterm"></span><span id="dev-books-checks-indexterm-2" class="indexterm"></span><kbd class="userinput">python3 book<span class="nb">/t</span>ools/<wbr>build.py <span class="nb">--c</span>heck</kbd>
+      compares every chapter with its template and then runs the two
+      scripts beside it. It needs no .NET and no engine.
+      <code class="filename">book<span class="nb">/t</span>ools/<wbr>names.py</code> reads every chapter in
+      both languages and holds what its markup claims:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="tag">filename</code></dt>
+<dd class="listitem"><p class="para">is a file of the repository, by its path from the root;
+            a directory has a slash at its end; a pattern matches
+            something. A file that is made, or lies outside the
+            repository, says <code class="literal">role="made"</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="tag">classname</code>, <code class="tag">methodname</code>, <code class="tag">property</code>, <code class="tag">constant</code>, <code class="tag">function</code></dt>
+<dd class="listitem"><p class="para">is a name of the sources: every part of it between dots
+            is a word there. A name of the engine or of PDFsharp is a
+            <code class="tag">code</code>, a name of DSSSL a
+            <code class="tag">literal</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="tag">envar</code></dt>
+<dd class="listitem"><p class="para">is a variable one of the scripts or programs here
+            reads; one that another program reads says whose it is with
+            a <code class="literal">role</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="tag">programlisting</code>, <code class="tag">screen</code></dt>
+<dd class="listitem"><p class="para">a listing says its language; a listing in C#, DSSSL
+            or Scheme and every <code class="tag">screen</code> is taken from the examples; a
+            line quoted from the sources stands in them.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="tag">chapter</code>, <code class="tag">appendix</code>, <code class="tag">section</code></dt>
+<dd class="listitem"><p class="para">have the IDs the pages need
+            (<a class="xref" href="dev-books.html#dev-books-ids">Section 8.8.1</a>).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">What fails is said a line each, with the file and the line.
+      The checks that need more are run by hand before a commit that
+      touches the books: the documents are valid, the examples pass, and
+      the books are set without a message.</p>
+<pre class="programlisting">
+<code class="language-sh">xmllint --noout --valid book/dazzle-net-book.xml book/dazzle-net-book.de.xml
+book/examples/run.sh
+DAZZLE=<var class="replaceable">dazzle</var> book/tools/<span class="k">set</span>.sh pdf <var class="replaceable">out</var>
+DAZZLE=<var class="replaceable">dazzle</var> book/tools/<span class="k">set</span>.sh html <var class="replaceable">out</var>/html</code></pre>
+</section>
+<section id="dev-books-setting" class="section">
+<h2 class="title"><span class="label">8.5. </span>Setting the Books</h2>
+<p class="para"><span id="dev-books-setting-indexterm-1" class="indexterm"></span><span id="dev-books-setting-indexterm-2" class="indexterm"></span><span id="dev-books-setting-indexterm-3" class="indexterm"></span>The books are set by dazzle, the port to Scaly, with the
+      outfit for DocBook that the editor dazy brings: a document type,
+      an SGML declaration for XML, and stylesheets for print and for
+      HTML. <code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code> does it:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><b class="command">set.s<span class="nb">h p</span>df</b> <var class="replaceable">out</var></dt>
+<dd class="listitem"><p class="para">writes a PDF for each book,
+            <code class="filename made">dazzle-<wbr>net-<wbr>install.pdf</code>,
+            <code class="filename made">dazzle-<wbr>net-<wbr>user.pdf</code> and
+            <code class="filename made">dazzle-<wbr>net-<wbr>developer.pdf</code>. A
+            reference into another book names that book and is no link
+            there.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><b class="command">set.s<span class="nb">h h</span>tml</b> <var class="replaceable">out</var></dt>
+<dd class="listitem"><p class="para">writes the pages of all three books into one directory,
+            with a first page that lists the books and their contents
+            and a search over all of them. With
+            <code class="envar">SET_PDFS</code> saying where the PDFs lie, the
+            pages lead to them.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para"><span id="dev-books-setting-indexterm-4" class="indexterm"></span><span id="dev-books-setting-indexterm-5" class="indexterm"></span>The engine is the program <code class="envar">DAZZLE</code> names, or
+      without it the <b class="command">dazzle</b> on the
+      <code class="envar system">PATH</code>. The
+      outfit is the one whose script <code class="envar">OUTFIT</code> names; else
+      the copy in <code class="filename made">book<span class="nb">/d</span>ocbook/</code>; else
+      that of a checkout of dazy beside this repository. It is version
+      16 or newer. The head of the script says the rest: a third
+      argument for a set in another language, <code class="option"><span class="nb">-V</span></code> for a
+      parameter of the stylesheets, <code class="envar">SET_PDF_<wbr>PREFIX</code> and
+      <code class="envar">SET_PDF_<wbr>SUFFIX</code> for other names of the PDFs,
+      <code class="envar">SET_FONTS</code> to fail on a machine without the fonts
+      the books want. An error of the engine fails the script; what the
+      engine says otherwise is shown.</p>
+</section>
+<section id="dev-books-languages" class="section">
+<h2 class="title"><span class="label">8.6. </span>The German Set</h2>
+<p class="para"><span id="dev-books-languages-indexterm-1" class="indexterm"></span><span id="dev-books-languages-indexterm-2" class="indexterm"></span>The set in German is a second document,
+      <code class="filename made">book<span class="nb">/d</span>azzle-<wbr>net-<wbr>book<wbr>.de.xml</code>, with
+      its chapters in <code class="filename made">book<span class="nb">/c</span>hapters<span class="nb">/d</span>e/</code>
+      and their templates in
+      <code class="filename made">book<span class="nb">/s</span>rc<span class="nb">/d</span>e/</code>, under the same
+      names. <code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code> sets it when
+      <code class="literal">de</code> stands behind the directory, into a
+      directory of that name. The pages of the two sets have the same
+      names, and each leads at its head to the same page in the other
+      language; with <kbd class="userinput">SET_ALTERNATES=no</kbd> there is
+      no such link.</p>
+<p class="para"><code class="filename">book<span class="nb">/t</span>ools/<wbr>languages.py</code>, which
+      <code class="option"><span class="nb">--c</span>heck</code> runs, holds the second set against the
+      first: the same chapters, in each the same elements under the same
+      IDs and the same listings, and templates that take the same files.
+      A listing is not translated.</p>
+</section>
+<section id="dev-books-adding" class="section">
+<h2 class="title"><span class="label">8.7. </span>Adding a Chapter</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Choose its ID; write the chapter in
+          <code class="filename">book<span class="nb">/c</span>hapters/</code>, or its template in
+          <code class="filename">book<span class="nb">/s</span>rc/</code> if it shows programs or
+          output.</p>
+</li>
+<li class="listitem"><p class="para">Declare it as an entity at the head of
+          <code class="filename">book<span class="nb">/d</span>azzle-<wbr>net-<wbr>book.xml</code> and name it
+          where it stands in its book.</p>
+</li>
+<li class="listitem"><p class="para">Put its examples into a directory under
+          <code class="filename">book<span class="nb">/e</span>xamples/</code>, record them, read what
+          was recorded, and build the chapter.</p>
+</li>
+<li class="listitem"><p class="para">Do the same for the German set, with the same name and the
+          same IDs.</p>
+</li>
+<li class="listitem"><p class="para">Run the checks
+          (<a class="xref" href="dev-books.html#dev-books-checks">Section 8.4</a>).</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="dev-books-must" class="section">
+<h2 class="title"><span class="label">8.8. </span>What Must Hold</h2>
+<section id="dev-books-ids" class="section">
+<h3 class="title"><span class="label">8.8.1. </span>An ID Is One in the Set, and One That Is Published Stays</h3>
+<p class="para"><span id="dev-books-ids-indexterm-1" class="indexterm"></span>The pages of HTML are named after the IDs of the chapters,
+        and a section is a place in its chapter's page under its own ID.
+        All pages of the three books lie in one directory, so an ID is
+        one in the whole set. Once the books are on a site, an ID is an
+        address others link to: a chapter that is renamed keeps its ID,
+        and a section that moves takes its ID along.
+        <code class="filename">book<span class="nb">/t</span>ools/<wbr>names.py</code> holds that a chapter
+        has the ID its file is named after and that the ID of a section
+        begins with its chapter's; the validity of the document holds
+        that no ID is given twice. That a published one stays, no check
+        holds.</p>
+</section>
+<section id="dev-books-templates-src" class="section">
+<h3 class="title"><span class="label">8.8.2. </span>A Chapter With a Template Is Changed in Its Template</h3>
+<p class="para">A chapter in <code class="filename">book<span class="nb">/c</span>hapters/</code> that has a
+        file of its name in <code class="filename">book<span class="nb">/s</span>rc/</code> is written by
+        the script, and a change made in it is gone with the next build.
+        The template is changed, the chapter is built, and both are
+        committed. <code class="option"><span class="nb">--c</span>heck</code> fails where a chapter is not
+        what its template gives: after a change to a template that was
+        not built, and after an example was recorded anew.</p>
+</section>
+<section id="dev-books-shown" class="section">
+<h3 class="title"><span class="label">8.8.3. </span>What a Book Shows Is a File of the Examples</h3>
+<p class="para"><span id="dev-books-shown-indexterm-1" class="indexterm"></span>No program, no stylesheet and nothing a command printed is
+        typed into a chapter: it is wrong the first time the program
+        changes, and nobody notices. A listing in C#, DSSSL or Scheme and every
+        <code class="tag">screen</code> is a directive in a template, and
+        <code class="filename">book<span class="nb">/t</span>ools/<wbr>names.py</code> fails one that is not.
+        The exception is a piece quoted from
+        <code class="filename">src/</code> or from the workflow, which says
+        <code class="literal">role="source"</code>; every line of it must be a
+        line there.</p>
+</section>
+<section id="dev-books-examples-one" class="section">
+<h3 class="title"><span class="label">8.8.4. </span>The Files of All Examples Lie Side by Side</h3>
+<p class="para">The examples run in one directory that holds the files of
+        every example directory, so that a later chapter can use what an
+        earlier one shows. A file therefore has a name no other
+        directory has: it begins with the name of its chapter, and a PDF
+        is named after the example that writes it. The script fails at
+        once when two directories have a file of one name.</p>
+</section>
+<section id="dev-books-examples-machine" class="section">
+<h3 class="title"><span class="label">8.8.5. </span>What an Example Prints Is the Same on Every Machine</h3>
+<p class="para">An example is compared byte for byte, so it prints no time
+        and nothing that is this machine's alone. The script takes the
+        paths out: the scratch directory becomes <code class="literal">.</code>,
+        the directory of the command <code class="literal">&#60;tool&#62;</code>, that
+        of a C# program <code class="literal">&#60;program&#62;</code>. Programs run
+        without a culture, so a number has a point on a German machine
+        too.</p>
+<p class="para"><span id="dev-books-examples-machine-indexterm-1" class="indexterm"></span>The exception is the PDFs. They are set in the fonts of
+        macOS, and with other fonts every line may break elsewhere:
+        where the script does not run on macOS it says so and does not
+        compare their facts. A change to the layout is held on a Mac.
+        Their bytes are compared nowhere: the date in a PDF makes them
+        others each time.</p>
+</section>
+<section id="dev-books-outfit" class="section">
+<h3 class="title"><span class="label">8.8.6. </span>The Outfit Is a Copy That Is Not in the Repository</h3>
+<p class="para">The document names its document type as
+        <code class="filename made">docbook/<wbr>dazy.dtd</code>, beside
+        itself, so an editor and <b class="command">xmllint</b> want a copy
+        of the outfit in
+        <code class="filename made">book<span class="nb">/d</span>ocbook/</code>. It is dazy's and
+        is renewed from there; <code class="filename">.gitignore</code> keeps it
+        out. A change made in the copy is lost with the next one: what
+        these books want otherwise stands in
+        <code class="filename">book<span class="nb">/s</span>tyle/</code>.</p>
+<pre class="programlisting">
+<code class="language-sh">python3 <var class="replaceable">dazy</var>/docbook/outfit.py book/docbook</code></pre>
+</section>
+<section id="dev-books-engine" class="section">
+<h3 class="title"><span class="label">8.8.7. </span>The Books Are Not Set by the Command They Describe</h3>
+<p class="para">Two programs are called <b class="command">dazzle</b>: the
+        command this repository makes, and the port to Scaly. The
+        stylesheets of the outfit are written for the second. dazzle-net
+        refuses some forms of those for print, writes nothing with those
+        for HTML, and gives no effect to <code class="option"><span class="nb">-V</span></code>, by which
+        <code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code> says what is to be set.
+        Where the
+        command of this repository is the one on the
+        <code class="envar system">PATH</code>, the other is named in
+        <code class="envar">DAZZLE</code>. <code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code>
+        asks the engine for the output option
+        <code class="option"><span class="nb">-t s</span>gml<span class="nb">-h</span>tml</code> first and stops where it has
+        none.</p>
+</section>
+<section id="dev-books-tree" class="section">
+<h3 class="title"><span class="label">8.8.8. </span>No Script Builds or Sets in the Tree</h3>
+<p class="para"><code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> and
+        <code class="filename">book<span class="nb">/t</span>ools/<wbr>set.sh</code> copy what they need to a
+        scratch directory and work there. So the books can be set and
+        the examples run while a file is being written, and from an
+        export of a commit. Two scripts write in the tree, and only
+        where they are told to:
+        <code class="filename">book<span class="nb">/t</span>ools/<wbr>build.py</code> without
+        <code class="option"><span class="nb">--c</span>heck</code> the chapters, and
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>run.sh</code> with
+        <code class="option"><span class="nb">--r</span>ecord</code> the directories
+        <code class="filename made">expected/</code>.</p>
+</section>
+<section id="dev-books-both" class="section">
+<h3 class="title"><span class="label">8.8.9. </span>A Change to an English Chapter Is Made in the German One Too</h3>
+<p class="para">The IDs and the listings of the two sets are held by
+        <code class="filename">book<span class="nb">/t</span>ools/<wbr>languages.py</code>, the sentences by
+        nothing: a sentence changed in one language alone is noticed by
+        no check. So both chapters are changed in the same
+        commit.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-change.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 7. How a Change Is Made</span></a><a rel="next" class="next" href="index-developer.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Index</span></a></nav>
+</footer>
+</body>
+</html>

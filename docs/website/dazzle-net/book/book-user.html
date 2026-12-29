@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User's Guide – The dazzle-net Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The dazzle-net Book">
+<link rel="up" href="index.html" title="The dazzle-net Book">
+<link rel="prev" href="index-install.html" title="Index">
+<link rel="next" href="first.html" title="Chapter 1. A First Run">
+<link rel="index" href="index-index.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/book-user.html" title="Deutsch">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page book">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle-net Book</a></li><li><span aria-current="page">User's Guide</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="index-install.html" title="Index"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="index.html" title="The dazzle-net Book"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="next" class="next" href="first.html" title="Chapter 1. A First Run"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/book-user.html">Deutsch</a></nav>
+</header>
+<main id="text-">
+<section id="book-user" class="book">
+<header class="titlepage">
+<h1 class="title">User's Guide</h1>
+<p class="subtitle" role="doc-subtitle">Text and pages from documents and stylesheets</p>
+</header>
+<div class="titlepage-more">
+<div class="abstract">
+<p class="para">The manual of dazzle-net: the first stylesheet, the
+          command and its options, files of text written from a
+          document, pages, paragraphs, tables, documents in DocBook, and
+          the library called from C#. The appendices list every flow
+          object class, every characteristic and every extension with
+          what is done with it, and at the end what is not here.</p>
+<p class="para">This is the second of the three books of
+          <cite class="citetitle">The dazzle-net Book</cite>. Getting the
+          command and the library is the subject of
+          <cite class="citetitle">Installation</cite>; how they are made is in
+          the <cite class="citetitle">Developer's Guide</cite>.</p>
+</div>
+<p class="releaseinfo">For Dazzle.Cli 0.2.0, Dazzle.Pdf 0.14.0 and Dazzle 0.1.1</p>
+</div>
+<p class="also"><a href="dazzle-net-user.pdf">This book as a PDF</a></p>
+<nav class="toc" aria-label="Table of Contents">
+<p class="toc-title">Table of Contents</p>
+<ol>
+<li class="chapter"><a href="first.html"><span class="label">Chapter 1. </span>A First Run</a><ol>
+<li class="section"><a href="first.html#first-document"><span class="label">1.1. </span>The Document</a></li>
+<li class="section"><a href="first.html#first-pdf"><span class="label">1.2. </span>The PDF</a></li>
+<li class="section"><a href="first.html#first-stylesheet"><span class="label">1.3. </span>What a Stylesheet Is Made Of</a></li>
+<li class="section"><a href="first.html#first-text"><span class="label">1.4. </span>The Same Document as Text</a></li>
+<li class="section"><a href="first.html#first-mistakes"><span class="label">1.5. </span>Four Mistakes</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="command.html"><span class="label">Chapter 2. </span>The Command Line</a><ol>
+<li class="section"><a href="command.html#command-synopsis"><span class="label">2.1. </span>How It Is Called</a></li>
+<li class="section"><a href="command.html#command-options"><span class="label">2.2. </span>The Options</a></li>
+<li class="section"><a href="command.html#command-type"><span class="label">2.3. </span>The Kind of Output</a></li>
+<li class="section"><a href="command.html#command-stylesheet"><span class="label">2.4. </span>The Stylesheet</a></li>
+<li class="section"><a href="command.html#command-values"><span class="label">2.5. </span>Handing a Value to a Stylesheet</a></li>
+<li class="section"><a href="command.html#command-output"><span class="label">2.6. </span>What Is Written, and Where</a></li>
+<li class="section"><a href="command.html#command-xml"><span class="label">2.7. </span>XML Documents</a></li>
+<li class="section"><a href="command.html#command-catalogs"><span class="label">2.8. </span>Catalogs</a></li>
+<li class="section"><a href="command.html#command-search"><span class="label">2.9. </span>Where Files Are Looked For</a></li>
+<li class="section"><a href="command.html#command-encoding"><span class="label">2.10. </span>Character Encoding</a></li>
+<li class="section"><a href="command.html#command-messages"><span class="label">2.11. </span>Messages</a></li>
+<li class="section"><a href="command.html#command-warnings"><span class="label">2.12. </span>Warnings</a></li>
+<li class="section"><a href="command.html#command-status"><span class="label">2.13. </span>The Exit Status</a></li>
+<li class="section"><a href="command.html#command-environment"><span class="label">2.14. </span>The Environment</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="generate.html"><span class="label">Chapter 3. </span>Generating Files</a><ol>
+<li class="section"><a href="generate.html#generate-types"><span class="label">3.1. </span>Two Types and Eight Classes</a></li>
+<li class="section"><a href="generate.html#generate-classes"><span class="label">3.2. </span>What Each Class Writes</a></li>
+<li class="section"><a href="generate.html#generate-lines"><span class="label">3.3. </span>Line Ends</a></li>
+<li class="section"><a href="generate.html#generate-text"><span class="label">3.4. </span>Text of the Document</a></li>
+<li class="section"><a href="generate.html#generate-attributes"><span class="label">3.5. </span>Escapes and Attributes</a></li>
+<li class="section"><a href="generate.html#generate-paths"><span class="label">3.6. </span>Directories and Paths</a></li>
+<li class="section"><a href="generate.html#generate-output"><span class="label">3.7. </span>The Standard Output</a></li>
+<li class="section"><a href="generate.html#generate-encoding"><span class="label">3.8. </span>The Encoding of the Files</a></li>
+<li class="section"><a href="generate.html#generate-typeset"><span class="label">3.9. </span>Paragraphs and Pages in Text Output</a></li>
+<li class="section"><a href="generate.html#generate-silent"><span class="label">3.10. </span>What Passes Without a Word</a></li>
+<li class="section"><a href="generate.html#generate-shop"><span class="label">3.11. </span>A Generator: the Model</a></li>
+<li class="section"><a href="generate.html#generate-step1"><span class="label">3.12. </span>First Step: a File for Each Record</a></li>
+<li class="section"><a href="generate.html#generate-step2"><span class="label">3.13. </span>Second Step: Types and Comments</a></li>
+<li class="section"><a href="generate.html#generate-step3"><span class="label">3.14. </span>Third Step: More Files from the Same Records</a></li>
+<li class="section"><a href="generate.html#generate-run"><span class="label">3.15. </span>Compiled and Run</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="pages.html"><span class="label">Chapter 4. </span>Pages</a><ol>
+<li class="section"><a href="pages.html#pages-sequence"><span class="label">4.1. </span>A Simple Page Sequence</a></li>
+<li class="section"><a href="pages.html#pages-headers"><span class="label">4.2. </span>Headers and Footers</a></li>
+<li class="section"><a href="pages.html#pages-numbers"><span class="label">4.3. </span>Page Numbers</a><ol>
+<li class="section"><a href="pages.html#pages-numbers-node"><span class="label">4.3.1. </span>The Page of an Element</a></li>
+<li class="section"><a href="pages.html#pages-numbers-body"><span class="label">4.3.2. </span>A Page Number in the Text</a></li>
+<li class="section"><a href="pages.html#pages-numbers-labels"><span class="label">4.3.3. </span>What a Viewer Shows</a></li>
+</ol>
+</li>
+<li class="section"><a href="pages.html#pages-breaks"><span class="label">4.4. </span>Where a Page Ends</a><ol>
+<li class="section"><a href="pages.html#pages-breaks-keep"><span class="label">4.4.1. </span>Keeping a Heading with Its Text</a></li>
+<li class="section"><a href="pages.html#pages-breaks-space"><span class="label">4.4.2. </span>Space between Blocks</a></li>
+</ol>
+</li>
+<li class="section"><a href="pages.html#pages-models"><span class="label">4.5. </span>A Page Sequence with Page Models</a></li>
+<li class="section"><a href="pages.html#pages-columns"><span class="label">4.6. </span>Columns</a></li>
+<li class="section"><a href="pages.html#pages-outside"><span class="label">4.7. </span>What the Models Do Not Have</a></li>
+<li class="section"><a href="pages.html#pages-groups"><span class="label">4.8. </span>Display Group, Box, Scroll and Sequence</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="text.html"><span class="label">Chapter 5. </span>Paragraphs and What Is in a Line</a><ol>
+<li class="section"><a href="text.html#text-fonts"><span class="label">5.1. </span>Fonts</a></li>
+<li class="section"><a href="text.html#text-color"><span class="label">5.2. </span>Colour and Background</a></li>
+<li class="section"><a href="text.html#text-indents"><span class="label">5.3. </span>Indents and Alignment</a></li>
+<li class="section"><a href="text.html#text-spacing"><span class="label">5.4. </span>The Height of a Line</a><ol>
+<li class="section"><a href="text.html#text-spacing-end"><span class="label">5.4.1. </span>The Last Line of a Page</a></li>
+<li class="section"><a href="text.html#text-spacing-font"><span class="label">5.4.2. </span>Heights Other than the Font's</a></li>
+</ol>
+</li>
+<li class="section"><a href="text.html#text-white"><span class="label">5.5. </span>White Space and Verbatim Text</a></li>
+<li class="section"><a href="text.html#text-breaks"><span class="label">5.6. </span>Where a Line Ends</a></li>
+<li class="section"><a href="text.html#text-paragraph-break"><span class="label">5.7. </span>A Paragraph Break</a></li>
+<li class="section"><a href="text.html#text-hyphenation"><span class="label">5.8. </span>Hyphenation</a></li>
+<li class="section"><a href="text.html#text-squeeze"><span class="label">5.9. </span>Justified Lines That Are Squeezed</a></li>
+<li class="section"><a href="text.html#text-letters"><span class="label">5.10. </span>Space Between the Letters</a></li>
+<li class="section"><a href="text.html#text-shift"><span class="label">5.11. </span>Raised and Lowered Text</a></li>
+<li class="section"><a href="text.html#text-field"><span class="label">5.12. </span>Line Fields</a></li>
+<li class="section"><a href="text.html#text-leader"><span class="label">5.13. </span>Leaders</a></li>
+<li class="section"><a href="text.html#text-score"><span class="label">5.14. </span>Scores: Underlined and Struck Through</a></li>
+<li class="section"><a href="text.html#text-link"><span class="label">5.15. </span>Links</a></li>
+<li class="section"><a href="text.html#text-graphics"><span class="label">5.16. </span>A Graphic in a Line</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="tables.html"><span class="label">Chapter 6. </span>Tables, Rules and Graphics</a><ol>
+<li class="section"><a href="tables.html#tables-first"><span class="label">6.1. </span>A First Table</a></li>
+<li class="section"><a href="tables.html#tables-widths"><span class="label">6.2. </span>The Width of the Table and of Its Columns</a><ol>
+<li class="section"><a href="tables.html#tables-widths-computed"><span class="label">6.2.1. </span>Computed Widths</a></li>
+<li class="section"><a href="tables.html#tables-widths-style"><span class="label">6.2.2. </span>Characteristics on a Column</a></li>
+</ol>
+</li>
+<li class="section"><a href="tables.html#tables-parts"><span class="label">6.3. </span>Header, Footer and Pages</a><ol>
+<li class="section"><a href="tables.html#tables-breaks"><span class="label">6.3.1. </span>Where a Table Breaks</a></li>
+</ol>
+</li>
+<li class="section"><a href="tables.html#tables-cells"><span class="label">6.4. </span>Cells</a><ol>
+<li class="section"><a href="tables.html#tables-margins"><span class="label">6.4.1. </span>Margins and Alignment</a></li>
+<li class="section"><a href="tables.html#tables-backgrounds"><span class="label">6.4.2. </span>Backgrounds</a></li>
+<li class="section"><a href="tables.html#tables-heights"><span class="label">6.4.3. </span>The Height of a Row</a></li>
+<li class="section"><a href="tables.html#tables-nested"><span class="label">6.4.4. </span>A Table in a Cell</a></li>
+</ol>
+</li>
+<li class="section"><a href="tables.html#tables-borders"><span class="label">6.5. </span>Borders</a><ol>
+<li class="section"><a href="tables.html#tables-meeting"><span class="label">6.5.1. </span>Where Two Borders Meet</a></li>
+<li class="section"><a href="tables.html#tables-thickness"><span class="label">6.5.2. </span>A Thickness That Stays</a></li>
+</ol>
+</li>
+<li class="section"><a href="tables.html#tables-rules"><span class="label">6.6. </span>Rules</a></li>
+<li class="section"><a href="tables.html#tables-graphics"><span class="label">6.7. </span>Graphics</a><ol>
+<li class="section"><a href="tables.html#tables-graphics-formats"><span class="label">6.7.1. </span>Formats</a></li>
+<li class="section"><a href="tables.html#tables-graphics-names"><span class="label">6.7.2. </span>The Name of the File</a></li>
+<li class="section"><a href="tables.html#tables-graphics-size"><span class="label">6.7.3. </span>Size</a></li>
+<li class="section"><a href="tables.html#tables-graphics-inline"><span class="label">6.7.4. </span>In a Line</a></li>
+</ol>
+</li>
+</ol>
+</li>
+<li class="chapter"><a href="docbook.html"><span class="label">Chapter 7. </span>Setting DocBook</a><ol>
+<li class="section"><a href="docbook.html#docbook-walsh"><span class="label">7.1. </span>The Stylesheets of Norman Walsh</a></li>
+<li class="section"><a href="docbook.html#docbook-dazy"><span class="label">7.2. </span>The Stylesheets of dazy</a><ol>
+<li class="section"><a href="docbook.html#docbook-dazy-recipe"><span class="label">7.2.1. </span>What Makes Them Work</a></li>
+<li class="section"><a href="docbook.html#docbook-dazy-book"><span class="label">7.2.2. </span>A Real Book</a></li>
+</ol>
+</li>
+<li class="section"><a href="docbook.html#docbook-html"><span class="label">7.3. </span>HTML</a></li>
+<li class="section"><a href="docbook.html#docbook-which"><span class="label">7.4. </span>Which Way to Take</a></li>
+</ol>
+</li>
+<li class="chapter"><a href="library.html"><span class="label">Chapter 8. </span>From a Program</a><ol>
+<li class="section"><a href="library.html#library-calls"><span class="label">8.1. </span>The Calls</a></li>
+<li class="section"><a href="library.html#library-errors"><span class="label">8.2. </span>Errors</a><ol>
+<li class="section"><a href="library.html#library-errors-file"><span class="label">8.2.1. </span>What Happens to the File</a></li>
+</ol>
+</li>
+<li class="section"><a href="library.html#library-catalog"><span class="label">8.3. </span>The Catalog and the Declaration for XML</a><ol>
+<li class="section"><a href="library.html#library-sgml"><span class="label">8.3.1. </span>A Document in SGML</a></li>
+</ol>
+</li>
+<li class="section"><a href="library.html#library-encodings"><span class="label">8.4. </span>Encodings</a></li>
+<li class="section"><a href="library.html#library-builtins"><span class="label">8.5. </span>Procedures and Variables: a Stylesheet Over Another</a></li>
+<li class="section"><a href="library.html#library-locations"><span class="label">8.6. </span>Where an Element Stands on the Page</a></li>
+<li class="section"><a href="library.html#library-many"><span class="label">8.7. </span>Many Documents, and Several at Once</a></li>
+<li class="section"><a href="library.html#library-fonts"><span class="label">8.8. </span>Fonts</a></li>
+<li class="section"><a href="library.html#library-beneath"><span class="label">8.9. </span>The Classes Beneath</a></li>
+<li class="section"><a href="library.html#library-text"><span class="label">8.10. </span>Writing Text From a Program</a></li>
+</ol>
+</li>
+<li class="appendix"><a href="ref-classes.html"><span class="label">Appendix A. </span>Flow Object Classes</a><ol>
+<li class="section"><a href="ref-classes.html#ref-classes-set"><span class="label">A.1. </span>Classes That Are Set</a><ol>
+<li class="section"><a href="ref-classes.html#ref-classes-set-pages"><span class="label">A.1.1. </span>Pages and Groups</a></li>
+<li class="section"><a href="ref-classes.html#ref-classes-set-text"><span class="label">A.1.2. </span>Text</a></li>
+<li class="section"><a href="ref-classes.html#ref-classes-set-tables"><span class="label">A.1.3. </span>Tables, Rules and Graphics</a></li>
+</ol>
+</li>
+<li class="section"><a href="ref-classes.html#ref-classes-content"><span class="label">A.2. </span>Classes That Show Only Their Content</a></li>
+<li class="section"><a href="ref-classes.html#ref-classes-nothing"><span class="label">A.3. </span>Classes That Show Nothing</a></li>
+<li class="section"><a href="ref-classes.html#ref-classes-stops"><span class="label">A.4. </span>What Stops the Program</a></li>
+<li class="section"><a href="ref-classes.html#ref-classes-text"><span class="label">A.5. </span>In Text Output</a></li>
+</ol>
+</li>
+<li class="appendix"><a href="ref-characteristics.html"><span class="label">Appendix B. </span>Every Characteristic</a><ol>
+<li class="section"><a href="ref-characteristics.html#ref-characteristics-values"><span class="label">B.1. </span>Values, Right and Wrong</a></li>
+<li class="section"><a href="ref-characteristics.html#ref-characteristics-initial"><span class="label">B.2. </span>What the Backend Begins With</a></li>
+<li class="section"><a href="ref-characteristics.html#ref-characteristics-text"><span class="label">B.3. </span>Read: Text</a></li>
+<li class="section"><a href="ref-characteristics.html#ref-characteristics-paragraph"><span class="label">B.4. </span>Read: Paragraph and Line</a></li>
+<li class="section"><a href="ref-characteristics.html#ref-characteristics-page"><span class="label">B.5. </span>Read: Page and Columns</a></li>
+<li class="section"><a href="ref-characteristics.html#ref-characteristics-table"><span class="label">B.6. </span>Read: Tables, Rules and Graphics</a></li>
+<li class="section"><a href="ref-characteristics.html#ref-characteristics-only"><span class="label">B.7. </span>Allowed with the Initial Value Only</a></li>
+<li class="section"><a href="ref-characteristics.html#ref-characteristics-passed"><span class="label">B.8. </span>Passed Over</a></li>
+<li class="section"><a href="ref-characteristics.html#ref-characteristics-arguments"><span class="label">B.9. </span>Arguments of a Flow Object Class</a></li>
+</ol>
+</li>
+<li class="appendix"><a href="ref-extensions.html"><span class="label">Appendix C. </span>Extensions</a><ol>
+<li class="section"><a href="ref-extensions.html#ref-extensions-declaring"><span class="label">C.1. </span>Declaring One</a></li>
+<li class="section"><a href="ref-extensions.html#ref-extensions-classes"><span class="label">C.2. </span>Flow Object Classes</a></li>
+<li class="section"><a href="ref-extensions.html#ref-extensions-characteristics"><span class="label">C.3. </span>Characteristics</a><ol>
+<li class="section"><a href="ref-extensions.html#ref-extensions-text"><span class="label">C.3.1. </span>Text and Lines</a></li>
+<li class="section"><a href="ref-extensions.html#ref-extensions-justify"><span class="label">C.3.2. </span>Justified Lines</a></li>
+<li class="section"><a href="ref-extensions.html#ref-extensions-hyphenation"><span class="label">C.3.3. </span>Hyphenation</a></li>
+<li class="section"><a href="ref-extensions.html#ref-extensions-graphic"><span class="label">C.3.4. </span>A Graphic in a Line</a></li>
+<li class="section"><a href="ref-extensions.html#ref-extensions-rows"><span class="label">C.3.5. </span>Table Rows</a></li>
+<li class="section"><a href="ref-extensions.html#ref-extensions-deprecated"><span class="label">C.3.6. </span>Deprecated: Columns and First Page Margins</a></li>
+</ol>
+</li>
+<li class="section"><a href="ref-extensions.html#ref-extensions-procedures"><span class="label">C.4. </span>Procedures</a></li>
+</ol>
+</li>
+<li class="appendix"><a href="not-here.html"><span class="label">Appendix D. </span>What Is Not Here</a><ol>
+<li class="section"><a href="not-here.html#not-here-language"><span class="label">D.1. </span>The Language</a></li>
+<li class="section"><a href="not-here.html#not-here-pages"><span class="label">D.2. </span>Pages</a></li>
+<li class="section"><a href="not-here.html#not-here-pdf"><span class="label">D.3. </span>The PDF File</a></li>
+<li class="section"><a href="not-here.html#not-here-output"><span class="label">D.4. </span>Other Output, Other Tools</a></li>
+<li class="section"><a href="not-here.html#not-here-dazzle"><span class="label">D.5. </span>Compared With dazzle, the Port to Scaly</a></li>
+</ol>
+</li>
+<li class="index"><a href="index-index.html">Index</a></li>
+</ol>
+</nav>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="index-install.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Index</span></a><a rel="next" class="next" href="first.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 1. A First Run</span></a></nav>
+</footer>
+</body>
+</html>

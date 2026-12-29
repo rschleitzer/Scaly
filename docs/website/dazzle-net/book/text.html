@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 5. Paragraphs and What Is in a Line – The dazzle-net Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The dazzle-net Book">
+<link rel="up" href="book-user.html" title="User's Guide">
+<link rel="prev" href="pages.html" title="Chapter 4. Pages">
+<link rel="next" href="tables.html" title="Chapter 6. Tables, Rules and Graphics">
+<link rel="index" href="index-index.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/text.html" title="Deutsch">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle-net Book</a></li><li><a href="book-user.html">User's Guide</a></li><li><span aria-current="page">Chapter 5. Paragraphs and What Is in a Line</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Search the index"><a href="index-index.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="pages.html" title="Chapter 4. Pages"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-user.html" title="User's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle-net Book"><span class="way">Start</span></a><a rel="next" class="next" href="tables.html" title="Chapter 6. Tables, Rules and Graphics"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/text.html">Deutsch</a></nav>
+</header>
+<main id="text-">
+<section id="text" class="chapter">
+<h1 class="title"><span class="label">Chapter 5. </span>Paragraphs and What Is in a Line</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="text.html#text-fonts"><span class="label">5.1. </span>Fonts</a></li>
+<li class="section"><a href="text.html#text-color"><span class="label">5.2. </span>Colour and Background</a></li>
+<li class="section"><a href="text.html#text-indents"><span class="label">5.3. </span>Indents and Alignment</a></li>
+<li class="section"><a href="text.html#text-spacing"><span class="label">5.4. </span>The Height of a Line</a><ol>
+<li class="section"><a href="text.html#text-spacing-end"><span class="label">5.4.1. </span>The Last Line of a Page</a></li>
+<li class="section"><a href="text.html#text-spacing-font"><span class="label">5.4.2. </span>Heights Other than the Font's</a></li>
+</ol>
+</li>
+<li class="section"><a href="text.html#text-white"><span class="label">5.5. </span>White Space and Verbatim Text</a></li>
+<li class="section"><a href="text.html#text-breaks"><span class="label">5.6. </span>Where a Line Ends</a></li>
+<li class="section"><a href="text.html#text-paragraph-break"><span class="label">5.7. </span>A Paragraph Break</a></li>
+<li class="section"><a href="text.html#text-hyphenation"><span class="label">5.8. </span>Hyphenation</a></li>
+<li class="section"><a href="text.html#text-squeeze"><span class="label">5.9. </span>Justified Lines That Are Squeezed</a></li>
+<li class="section"><a href="text.html#text-letters"><span class="label">5.10. </span>Space Between the Letters</a></li>
+<li class="section"><a href="text.html#text-shift"><span class="label">5.11. </span>Raised and Lowered Text</a></li>
+<li class="section"><a href="text.html#text-field"><span class="label">5.12. </span>Line Fields</a></li>
+<li class="section"><a href="text.html#text-leader"><span class="label">5.13. </span>Leaders</a></li>
+<li class="section"><a href="text.html#text-score"><span class="label">5.14. </span>Scores: Underlined and Struck Through</a></li>
+<li class="section"><a href="text.html#text-link"><span class="label">5.15. </span>Links</a></li>
+<li class="section"><a href="text.html#text-graphics"><span class="label">5.16. </span>A Graphic in a Line</a></li>
+</ol>
+</nav>
+<p class="para">This chapter says how the PDF backend sets text: what a line
+    looks like, where it stands, where it ends and what else can be in
+    it. Where a paragraph stands on the page, the space around it and
+    what keeps it with the next are in <a class="xref" href="pages.html">Chapter 4</a>. Which
+    characteristics are read at all is listed in
+    <a class="xref" href="ref-characteristics.html">Appendix B</a>.</p>
+<p class="para"><span id="text-indexterm-1" class="indexterm"></span>The
+    examples are in <code class="filename">book<span class="nb">/e</span>xamples/<wbr>06<span class="nb">-t</span>ext/</code>, and what
+    the chapter shows of a PDF is what a small script reads from it: for a text the place it begins and ends at, the
+    <code class="literal">y</code> of its baseline, its font and its size; for a
+    line that is drawn its two ends and its thickness; for a filled
+    rectangle its upper left corner and its size. All places are points
+    from the upper left corner of the page. Most examples have a page
+    300pt wide with margins of 50pt at the left and the right and of 20pt
+    at the top, so that a line has 200pt of room, from 50 to 250:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (page content)
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">300pt</span> <span class="a">page-height:</span> <span class="n">400pt</span>
+    <span class="a">left-margin:</span> <span class="n">50pt</span> <span class="a">right-margin:</span> <span class="n">50pt</span> <span class="a">top-margin:</span> <span class="n">20pt</span> <span class="a">bottom-margin:</span> <span class="n">20pt</span>
+    content))</code></pre>
+<section id="text-fonts" class="section">
+<h2 class="title"><span class="label">5.1. </span>Fonts</h2>
+<p class="para"><span id="text-fonts-indexterm-1" class="indexterm"></span><span id="text-fonts-indexterm-2" class="indexterm"></span><span id="text-fonts-indexterm-3" class="indexterm"></span>The
+      font of a text is chosen by four characteristics:
+      <code class="literal">font<span class="nb">-f</span>amily<span class="nb">-n</span>ame</code>, <code class="literal">font<span class="nb">-s</span>ize</code>,
+      <code class="literal">font<span class="nb">-w</span>eight</code> and
+      <code class="literal">font<span class="nb">-p</span>osture</code>. Without them the backend sets
+      Helvetica in 10pt, medium and upright.</p>
+<p class="para"><span id="text-fonts-indexterm-4" class="indexterm"></span><span id="text-fonts-indexterm-5" class="indexterm"></span>A
+      family has two weights here. <code class="literal">'semi<span class="nb">-b</span>old</code>,
+      <code class="literal">'bold</code>, <code class="literal">'extra<span class="nb">-b</span>old</code> and
+      <code class="literal">'ultra<span class="nb">-b</span>old</code> are its bold face; every other
+      weight, from <code class="literal">'ultra-<wbr>light</code> to
+      <code class="literal">'medium</code>, is its regular one.</p>
+<p class="para"><span id="text-fonts-indexterm-6" class="indexterm"></span><span id="text-fonts-indexterm-7" class="indexterm"></span><code class="literal">'italic</code>
+      and <code class="literal">'oblique</code> are both the italic face. The two
+      postures slanted backwards,
+      <code class="literal">'back<span class="nb">-s</span>lanted-<wbr>oblique</code> and
+      <code class="literal">'back<span class="nb">-s</span>lanted-<wbr>italic</code>, are upright.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (say weight) (<span class="k">make</span> sequence <span class="a">font-weight:</span> weight (literal <span class="s">"x "</span>)))
+(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence
+    (<span class="k">make</span> paragraph
+      (say 'light) (say 'medium) (say 'semi-bold)
+      (say 'bold) (say 'extra-bold) (say 'ultra-bold))
+    (<span class="k">make</span> paragraph
+      <span class="a">font-family-name:</span> <span class="s">"Times New Roman"</span> <span class="a">font-size:</span> <span class="n">12pt</span>
+      (literal <span class="s">"upright "</span>)
+      (<span class="k">make</span> sequence <span class="a">font-posture:</span> 'italic (literal <span class="s">"italic "</span>))
+      (<span class="k">make</span> sequence <span class="a">font-posture:</span> 'oblique (literal <span class="s">"oblique "</span>))
+      (<span class="k">make</span> sequence <span class="a">font-posture:</span> 'back-slanted-italic
+        (literal <span class="s">"back-slanted "</span>)))
+    (<span class="k">make</span> paragraph
+      <span class="a">font-family-name:</span> <span class="s">"No Such Family"</span>
+      (literal <span class="s">"another family"</span>))))</code></pre>
+<p class="para">The six words of the first paragraph have the weights light,
+      medium, semi-bold, bold, extra-bold and ultra-bold. On macOS:</p>
+<pre class="screen">
+  text 72.0-84.8 y 81.9 Arial 10: "x x"
+  text 87.6-118.1 y 81.9 Arial,Bold 10: "x x x x"
+  text 72.0-106.6 y 93.4 Times New Roman 12: "upright"
+  text 109.7-173.3 y 93.4 Times New Roman,Italic 12: "italic oblique"
+  text 176.3-236.9 y 93.4 Times New Roman 12: "back-slanted"
+  text 72.0-134.8 y 105.9 Arial 10: "another family"</pre>
+<p class="para"><span id="text-fonts-indexterm-8" class="indexterm"></span>A
+      family that is not found is no error and gives no message: the
+      text is set in the first family that is found of Arial, Helvetica,
+      Liberation Sans, DejaVu Sans, Noto Sans and Times New Roman, as the
+      last line shows. Only where none of them is there either does the
+      run fail. Where the fonts come from is told in
+      <a class="xref" href="install-fonts.html">Chapter 4, “Fonts” in <cite>Installation</cite></a>.</p>
+<p class="para"><span id="text-fonts-indexterm-9" class="indexterm"></span><span id="text-fonts-indexterm-10" class="indexterm"></span><span id="text-fonts-indexterm-11" class="indexterm"></span>A
+      text is set character by character with the widths of the font:
+      there is no kerning and there are no ligatures;
+      <code class="literal">kern?</code>, <code class="literal">ligature?</code>,
+      <code class="literal">font<span class="nb">-p</span>roportionate-<wbr>width</code>,
+      <code class="literal">font<span class="nb">-s</span>tructure</code> and <code class="literal">font<span class="nb">-n</span>ame</code>
+      are passed over. A character the font does not have is not looked
+      for in another font.</p>
+</section>
+<section id="text-color" class="section">
+<h2 class="title"><span class="label">5.2. </span>Colour and Background</h2>
+<p class="para"><span id="text-color-indexterm-1" class="indexterm"></span><span id="text-color-indexterm-2" class="indexterm"></span><code class="literal">color</code>
+      is the colour of a text, black without it. Whatever colour space the
+      stylesheet names it in, it reaches the backend as red, green and
+      blue in 256 steps each.</p>
+<p class="para"><span id="text-color-indexterm-3" class="indexterm"></span><span id="text-color-indexterm-4" class="indexterm"></span><code class="literal">background-<wbr>color</code>
+      is read from the paragraph: behind each of its lines a rectangle is
+      filled, as high as the line and as wide as the room between the
+      start indent and the end indent, whatever the first line's own
+      indent is. A background colour on a <code class="literal">sequence</code> in a
+      paragraph does nothing. <code class="literal">#f</code>, the initial value,
+      is no background. The background of a table cell is another matter:
+      <a class="xref" href="tables.html#tables-backgrounds">Section 6.4.2</a>.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> rgb
+  (color-space <span class="s">"ISO/IEC 10179:1996//Color-Space Family::Device RGB"</span>))
+(<span class="k">define</span> gray
+  (color-space <span class="s">"ISO/IEC 10179:1996//Color-Space Family::Device Gray"</span>))</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> display-group
+      (<span class="k">make</span> paragraph <span class="a">color:</span> (color rgb <span class="n">0.75</span> <span class="n">0</span> <span class="n">0</span>)
+        (literal <span class="s">"red, "</span>)
+        (<span class="k">make</span> sequence <span class="a">color:</span> (color gray <span class="n">0.5</span>) (literal <span class="s">"gray"</span>)))
+      (<span class="k">make</span> paragraph <span class="a">background-color:</span> (color gray <span class="n">0.9</span>)
+        <span class="a">start-indent:</span> <span class="n">10pt</span> <span class="a">end-indent:</span> <span class="n">30pt</span> <span class="a">first-line-start-indent:</span> <span class="n">8pt</span>
+        (literal <span class="s">"on a ground"</span>))
+      (<span class="k">make</span> paragraph
+        (literal <span class="s">"a word "</span>)
+        (<span class="k">make</span> sequence <span class="a">background-color:</span> (color gray <span class="n">0.9</span>)
+          (literal <span class="s">"without one"</span>))))))</code></pre>
+<pre class="screen">
+  text 50.0-67.2 y 29.9 Arial 10 #bf0000: "red,"
+  text 70.0-89.5 y 29.9 Arial 10 #7f7f7f: "gray"
+  rect 60.0 32.0 160.0 x 12.0 #e5e5e5
+  text 68.0-121.4 y 41.9 Arial 10: "on a ground"
+  text 50.0-133.9 y 53.9 Arial 10: "a word without one"</pre>
+</section>
+<section id="text-indents" class="section">
+<h2 class="title"><span class="label">5.3. </span>Indents and Alignment</h2>
+<p class="para"><span id="text-indents-indexterm-1" class="indexterm"></span><span id="text-indents-indexterm-2" class="indexterm"></span><span id="text-indents-indexterm-3" class="indexterm"></span><span id="text-indents-indexterm-4" class="indexterm"></span><span id="text-indents-indexterm-5" class="indexterm"></span>The
+      lines of a paragraph stand between <code class="literal">start-<wbr>indent</code>
+      and <code class="literal">end<span class="nb">-i</span>ndent</code>, both measured from the edges of
+      the area the paragraph is in: the body of the page, a column, the
+      content of a table cell. They are inherited, and a stylesheet that
+      wants a list to stand further in than the text around it adds to
+      <code class="literal">(inherited-<wbr>start-<wbr>indent)</code>. That sum works only
+      over an indent that was itself written as an expression: under
+      <code class="literal">start-<wbr>indent: 5pt</code>, or where nobody has set one,
+      <code class="literal">(+ (inherited-<wbr>start-<wbr>indent) 14pt)</code> is lost
+      without a message, and the inherited indent stays. So write
+      <code class="literal">start-<wbr>indent: (* 1 5pt)</code>, and put
+      <code class="literal">(declare-<wbr>initial-<wbr>value start-<wbr>indent (* 1 0pt))</code>
+      at the head of the stylesheet; <code class="literal">end<span class="nb">-i</span>ndent</code> needs
+      the same.
+      <code class="literal">first-<wbr>line-<wbr>start-<wbr>indent</code> is added to the start
+      indent in the first line; below 0 it lets that line hang
+      out.</p>
+<p class="para"><span id="text-indents-indexterm-6" class="indexterm"></span><span id="text-indents-indexterm-7" class="indexterm"></span><span id="text-indents-indexterm-8" class="indexterm"></span>Between
+      the indents <code class="literal">quadding</code> places the line:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">'start</code></dt>
+<dd class="listitem"><p class="para">at the start, the initial value;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">'end</code></dt>
+<dd class="listitem"><p class="para">at the end;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">'center</code></dt>
+<dd class="listitem"><p class="para">in the middle;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">'justify</code></dt>
+<dd class="listitem"><p class="para">from start to end: the spaces of the line are
+          widened, all by the same amount. The last line of the
+          paragraph, a line a record end or a
+          <code class="literal">paragraph-<wbr>break</code> ends, and a line without a
+          space stand at the start.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Any other symbol the engine knows, such as
+      <code class="literal">'page<span class="nb">-i</span>nside</code>, sets the line at the
+      start.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> line <span class="s">"The quick brown fox jumps over the lazy dog and runs away."</span>)
+(<span class="k">define</span> (set how)
+  (<span class="k">make</span> paragraph <span class="a">quadding:</span> how <span class="a">space-after:</span> <span class="n">6pt</span> (literal line)))
+(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> display-group
+      (set 'start) (set 'end) (set 'center) (set 'justify)
+      (<span class="k">make</span> paragraph <span class="a">start-indent:</span> <span class="n">20pt</span> <span class="a">end-indent:</span> <span class="n">40pt</span>
+        <span class="a">first-line-start-indent:</span> <span class="n">-10pt</span>
+        (literal line)))))</code></pre>
+<pre class="screen">
+  text 50.0-247.9 y 29.9 Arial 10: "The quick brown fox jumps over the lazy dog"
+  text 50.0-117.8 y 41.9 Arial 10: "and runs away."
+  text 52.1-250.0 y 59.9 Arial 10: "The quick brown fox jumps over the lazy dog"
+  text 182.2-250.0 y 71.9 Arial 10: "and runs away."
+  text 51.1-248.9 y 89.9 Arial 10: "The quick brown fox jumps over the lazy dog"
+  text 116.1-183.9 y 101.9 Arial 10: "and runs away."
+  text 50.0-250.0 y 119.9 Arial 10: "The quick brown fox jumps over the lazy dog"
+  text 50.0-117.8 y 131.9 Arial 10: "and runs away."
+  text 60.0-201.2 y 149.9 Arial 10: "The quick brown fox jumps over"
+  text 70.0-194.5 y 161.9 Arial 10: "the lazy dog and runs away."</pre>
+<p class="para"><span id="text-indents-indexterm-9" class="indexterm"></span><code class="literal">last<span class="nb">-l</span>ine-<wbr>quadding</code>
+      and <code class="literal">last<span class="nb">-l</span>ine-<wbr>end-<wbr>indent</code> are passed over: the
+      last line of a justified paragraph is always at the start, that of
+      any other stands as the lines before it.</p>
+<p class="para"><span id="text-indents-indexterm-10" class="indexterm"></span><span id="text-indents-indexterm-11" class="indexterm"></span>A
+      length that is a share of <code class="literal">(display<span class="nb">-s</span>ize)</code> does
+      not work here: with <code class="literal">(* 0.5 (display<span class="nb">-s</span>ize))</code> the
+      characteristic is lost without a message, and the flow object has
+      the value it inherits. <code class="literal">(display<span class="nb">-s</span>ize)</code> by itself
+      is reported as an invalid value. Say such an indent as a
+      length.</p>
+</section>
+<section id="text-spacing" class="section">
+<h2 class="title"><span class="label">5.4. </span>The Height of a Line</h2>
+<p class="para"><span id="text-spacing-indexterm-1" class="indexterm"></span><span id="text-spacing-indexterm-2" class="indexterm"></span><span id="text-spacing-indexterm-3" class="indexterm"></span>A
+      paragraph is a pile of lines without anything between them; each
+      has a height, and its text stands on a baseline, which the standard
+      calls the placement path of the line. The characteristics of this
+      section are those of the paragraph, not of the text in it. Text
+      without a paragraph is set in lines all the same, with the
+      characteristics of its first text.</p>
+<p class="para"><span id="text-spacing-indexterm-4" class="indexterm"></span>The
+      height is <code class="literal">line<span class="nb">-s</span>pacing</code>, 12pt without it. With
+      <code class="literal">min<span class="nb">-l</span>eading: #f</code>, the initial value, it is
+      exactly that, whatever is in the line: letters that need more reach
+      into the line above. With a length for
+      <code class="literal">min<span class="nb">-l</span>eading</code> it is at least that, and at least
+      the height its largest text needs by its font plus that length. A
+      paragraph with sizes that change wants
+      <code class="literal">min<span class="nb">-l</span>eading: 0pt</code>. An inline graphic makes its
+      line higher in both cases (<a class="xref" href="tables.html#tables-graphics-inline">Section 6.7.4</a>).</p>
+<p class="para"><span id="text-spacing-indexterm-5" class="indexterm"></span><span id="text-spacing-indexterm-6" class="indexterm"></span><span id="text-spacing-indexterm-7" class="indexterm"></span>Below
+      the baseline is what the text of the line needs, the largest
+      descent of its fonts, and all the rest of the height is above. Two
+      characteristics change that.
+      <code class="literal">min<span class="nb">-p</span>ost-<wbr>line-<wbr>spacing</code> is the least there is
+      below the baseline. <code class="literal">min<span class="nb">-p</span>re-<wbr>line-<wbr>spacing</code>, where
+      <code class="literal">min<span class="nb">-p</span>ost-<wbr>line-<wbr>spacing</code> is <code class="literal">#f</code>,
+      is what there is above it, and the rest is below, never less than
+      the descent. Where both are lengths,
+      <code class="literal">min<span class="nb">-p</span>ost-<wbr>line-<wbr>spacing</code> alone counts.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (lines)
+  (sosofo-append
+    (literal <span class="s">"a line in 10pt, and then"</span>)
+    (<span class="k">make</span> paragraph-break)
+    (<span class="k">make</span> sequence <span class="a">font-size:</span> <span class="n">20pt</span> (literal <span class="s">"a word"</span>))
+    (literal <span class="s">" in 20pt"</span>)
+    (<span class="k">make</span> paragraph-break)
+    (literal <span class="s">"a last line in 10pt"</span>)))
+(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> display-group <span class="a">line-spacing:</span> <span class="n">14pt</span>
+      (<span class="k">make</span> paragraph (lines))
+      (<span class="k">make</span> paragraph <span class="a">space-before:</span> <span class="n">20pt</span> <span class="a">min-leading:</span> <span class="n">0pt</span> (lines))
+      (<span class="k">make</span> paragraph <span class="a">space-before:</span> <span class="n">20pt</span> <span class="a">min-post-line-spacing:</span> <span class="n">6pt</span> (lines))
+      (<span class="k">make</span> paragraph <span class="a">space-before:</span> <span class="n">20pt</span> <span class="a">min-pre-line-spacing:</span> <span class="n">9pt</span> (lines)))))</code></pre>
+<pre class="screen">
+  text 50.0-151.2 y 31.9 Arial 10: "a line in 10pt, and then"
+  text 50.0-110.0 y 43.8 Arial 20: "a word"
+  text 112.8-142.8 y 43.8 Arial 10: "in 20pt"
+  text 50.0-125.0 y 59.9 Arial 10: "a last line in 10pt"
+  text 50.0-151.2 y 93.9 Arial 10: "a line in 10pt, and then"
+  text 50.0-110.0 y 114.8 Arial 20: "a word"
+  text 112.8-142.8 y 114.8 Arial 10: "in 20pt"
+  text 50.0-125.0 y 130.9 Arial 10: "a last line in 10pt"
+  text 50.0-151.2 y 161.0 Arial 10: "a line in 10pt, and then"
+  text 50.0-110.0 y 175.0 Arial 20: "a word"
+  text 112.8-142.8 y 175.0 Arial 10: "in 20pt"
+  text 50.0-125.0 y 189.0 Arial 10: "a last line in 10pt"
+  text 50.0-151.2 y 224.0 Arial 10: "a line in 10pt, and then"
+  text 50.0-110.0 y 238.0 Arial 20: "a word"
+  text 112.8-142.8 y 238.0 Arial 10: "in 20pt"
+  text 50.0-125.0 y 252.0 Arial 10: "a last line in 10pt"</pre>
+<p class="para">In the first paragraph every line is 14pt high. The descent of
+      the word in 20pt is 4.2pt, that of the 10pt text 2.1pt, so the
+      baselines are not quite 14pt apart: 31.9, 43.8, 59.9. In the
+      second the line with the large word is 23pt high, what Arial needs
+      in 20pt. In the third there are 6pt below every baseline and in the
+      fourth 9pt above it; as that is enough for the descent of both
+      sizes, the baselines are 14pt apart.</p>
+<section id="text-spacing-end" class="section">
+<h3 class="title"><span class="label">5.4.1. </span>The Last Line of a Page</h3>
+<p class="para"><span id="text-spacing-end-indexterm-1" class="indexterm"></span>At
+        the end of a page, of a column or of any area a line needs only
+        the room down to the descent of its text. What
+        <code class="literal">min<span class="nb">-p</span>ost-<wbr>line-<wbr>spacing</code> asks beyond that may
+        lie past the end, as word processors have it. A line without it
+        has to fit with its whole height.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (three)
+  (sosofo-append (literal <span class="s">"one"</span>) (<span class="k">make</span> paragraph-break)
+                 (literal <span class="s">"two"</span>) (<span class="k">make</span> paragraph-break) (literal <span class="s">"three"</span>)))
+(<span class="k">define</span> (page spacing below)
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">300pt</span> <span class="a">page-height:</span> <span class="n">90pt</span>
+    <span class="a">top-margin:</span> <span class="n">20pt</span> <span class="a">bottom-margin:</span> <span class="n">20pt</span> <span class="a">left-margin:</span> <span class="n">50pt</span> <span class="a">right-margin:</span> <span class="n">50pt</span>
+    (<span class="k">make</span> paragraph <span class="a">line-spacing:</span> spacing <span class="a">min-post-line-spacing:</span> below
+      (three))))
+(<span class="k">root</span>
+  (sosofo-append (page <span class="n">18pt</span> <span class="n">8pt</span>) (page <span class="n">18pt</span> <span class="n">#f</span>)))</code></pre>
+<p class="para">The body of these pages is 50pt high, and three lines of 18pt
+        are 54pt. With 8pt below the baseline the third line still
+        fits, without them it goes to the next page:</p>
+<pre class="screen">
+page 1: 300.0 x 90.0
+  text 50.0-66.7 y 30.0 Arial 10: "one"
+  text 50.0-65.5 y 48.0 Arial 10: "two"
+  text 50.0-72.8 y 66.0 Arial 10: "three"
+page 2: 300.0 x 90.0
+  text 50.0-66.7 y 35.9 Arial 10: "one"
+  text 50.0-65.5 y 53.9 Arial 10: "two"
+page 3: 300.0 x 90.0
+  text 50.0-72.8 y 35.9 Arial 10: "three"</pre>
+<p class="para"><span id="text-spacing-end-indexterm-2" class="indexterm"></span><span id="text-spacing-end-indexterm-3" class="indexterm"></span>A
+        paragraph is divided between two pages at any of its lines:
+        <code class="literal">widow-<wbr>count</code> and
+        <code class="literal">orphan-<wbr>count</code> are passed over.</p>
+</section>
+<section id="text-spacing-font" class="section">
+<h3 class="title"><span class="label">5.4.2. </span>Heights Other than the Font's</h3>
+<p class="para"><span id="text-spacing-font-indexterm-1" class="indexterm"></span><span id="text-spacing-font-indexterm-2" class="indexterm"></span><span id="text-spacing-font-indexterm-3" class="indexterm"></span>Three
+        extension characteristics are for a page that must come out as a
+        word processor makes it. They have to be declared before they are
+        used, as below; <a class="xref" href="ref-extensions.html#ref-extensions-characteristics">Section C.3</a> has them
+        all.</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><code class="literal">text<span class="nb">-l</span>ine-<wbr>height</code> and
+            <code class="literal">text<span class="nb">-d</span>escent</code> belong to the text: the
+            height it needs and the part of it below the baseline,
+            instead of what its font says. 0pt is the font's.</p>
+</li>
+<li class="listitem"><p class="para"><code class="literal">line<span class="nb">-h</span>eight-<wbr>factor</code> belongs to the
+            paragraph and is a whole number of thousandths. If it is not
+            0, every line is as high as its own text needs, times the
+            factor. The part beyond what the text needs is below the
+            baseline and may lie past the end of the page.
+            <code class="literal">line<span class="nb">-s</span>pacing</code>,
+            <code class="literal">min<span class="nb">-l</span>eading</code>,
+            <code class="literal">min<span class="nb">-p</span>re-<wbr>line-<wbr>spacing</code> and
+            <code class="literal">min<span class="nb">-p</span>ost-<wbr>line-<wbr>spacing</code> then do not
+            count.</p>
+</li>
+</ul>
+</div>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> text-line-height
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::text-line-height"</span> <span class="n">0pt</span>)
+(<span class="k">declare-characteristic</span> text-descent
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::text-descent"</span> <span class="n">0pt</span>)
+(<span class="k">declare-characteristic</span> line-height-factor
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::line-height-factor"</span> <span class="n">0</span>)</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (lines)
+  (sosofo-append (literal <span class="s">"one"</span>) (<span class="k">make</span> paragraph-break) (literal <span class="s">"two"</span>)))
+(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> display-group
+      (<span class="k">make</span> paragraph (lines))
+      (<span class="k">make</span> paragraph <span class="a">space-before:</span> <span class="n">10pt</span> <span class="a">min-leading:</span> <span class="n">0pt</span>
+        <span class="a">text-line-height:</span> <span class="n">20pt</span> <span class="a">text-descent:</span> <span class="n">6pt</span> (lines))
+      (<span class="k">make</span> paragraph <span class="a">space-before:</span> <span class="n">10pt</span> <span class="a">line-height-factor:</span> <span class="n">1500</span> (lines)))))</code></pre>
+<pre class="screen">
+  text 50.0-66.7 y 29.9 Arial 10: "one"
+  text 50.0-65.5 y 41.9 Arial 10: "two"
+  text 50.0-66.7 y 68.0 Arial 10: "one"
+  text 50.0-65.5 y 88.0 Arial 10: "two"
+  text 50.0-66.7 y 113.4 Arial 10: "one"
+  text 50.0-65.5 y 130.6 Arial 10: "two"</pre>
+<p class="para">The lines are 12pt apart in the first paragraph, 20pt in the
+        second, and in the third 17.2pt, one and a half times the 11.5pt
+        that Arial needs in 10pt. As the height a text needs counts only
+        where the line spacing is not exact, the second paragraph says
+        <code class="literal">min<span class="nb">-l</span>eading: 0pt</code>.</p>
+</section>
+</section>
+<section id="text-white" class="section">
+<h2 class="title"><span class="label">5.5. </span>White Space and Verbatim Text</h2>
+<p class="para"><span id="text-white-indexterm-1" class="indexterm"></span><span id="text-white-indexterm-2" class="indexterm"></span>A
+      run of spaces, tabs and line ends in the text is one space, and a line does
+      not begin with one. Where a space stands before the beginning of an
+      element and another behind it, both are set. A space at the very end of a paragraph stays and
+      counts as a part of its line: text set <code class="literal">'end</code> stops
+      that much before the edge. That is
+      <code class="literal">input-<wbr>whitespace-<wbr>treatment: 'collapse</code>, with which
+      the backend begins; the standard begins with
+      <code class="literal">'preserve</code>. <code class="literal">'ignore</code> does the
+      same as <code class="literal">'collapse</code>.</p>
+<aside class="important" role="note">
+<p class="title">Important</p>
+<p class="para"><span id="text-white-indexterm-3" class="indexterm"></span><span id="text-white-indexterm-4" class="indexterm"></span>That
+        holds for an XML document. In an SGML document a line end
+        within the text of a paragraph is dropped instead of being taken
+        for a space, and the last word of a line and the first of the
+        next are set as one. A space before the line end or at the
+        beginning of the next line keeps them apart, as does an XML
+        document (<a class="xref" href="command.html#command-xml">Section 2.7</a> says how one is read).</p>
+</aside>
+<p class="para">The same rule, <code class="literal">(element p (make paragraph
+      (process-<wbr>children)))</code>, over an SGML document</p>
+<pre class="programlisting">
+<code class="language-sgml"><span class="d">&#60;!DOCTYPE</span> doc [<span class="d">&#60;!ELEMENT</span> doc - - (p+)&#62;<span class="d">&#60;!ELEMENT</span> p - - (<span class="k">#PCDATA)</span>&#62;]&#62;
+&#60;<span class="t">doc</span>&#62;&#60;<span class="t">p</span>&#62;one
+two&#60;/<span class="t">p</span>&#62;&#60;<span class="t">p</span>&#62;one 
+two&#60;/<span class="t">p</span>&#62;&#60;/<span class="t">doc</span>&#62;</code></pre>
+<p class="para">that has a space behind the second <span class="quote">“one”</span>, sets</p>
+<pre class="screen">
+  text 72.0-104.2 y 81.9 Arial 10: "onetwo"
+  text 72.0-107.0 y 93.9 Arial 10: "one two"</pre>
+<p class="para">and over the first paragraph in an XML document</p>
+<pre class="screen">
+  text 72.0-107.0 y 81.9 Arial 10: "one two"</pre>
+<p class="para"><span id="text-white-indexterm-5" class="indexterm"></span><span id="text-white-indexterm-6" class="indexterm"></span><span id="text-white-indexterm-7" class="indexterm"></span>Text
+      is verbatim with <code class="literal">'preserve</code>, and with a
+      <code class="literal">lines</code> of <code class="literal">'asis</code>,
+      <code class="literal">'asis<span class="nb">-w</span>rap</code> or
+      <code class="literal">'asis<span class="nb">-t</span>runcate</code> whatever the treatment is. Then a
+      line end in the text ends the line, every space is set, at the
+      beginning of a line too, and a tab goes on to the next multiple of
+      36pt, measured from the edge of the area and not from the indent.
+      <code class="literal">expand<span class="nb">-t</span>abs?</code> is passed over. A line end at the
+      very end of the text makes no empty line behind it.</p>
+<p class="para"><code class="literal">lines</code> also says whether a line that is too
+      long is broken:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col"><code class="literal">lines</code></th>
+<th class="entry" scope="col">line ends of the text</th>
+<th class="entry" scope="col">a line that is too long</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">'wrap</code> (initial)</td>
+<td class="entry">a space; with <code class="literal">'preserve</code> they are kept</td>
+<td class="entry">is broken</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">'asis<span class="nb">-w</span>rap</code></td>
+<td class="entry">are kept</td>
+<td class="entry">is broken</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">'asis</code></td>
+<td class="entry">are kept</td>
+<td class="entry">runs on past the end of the room</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">'asis<span class="nb">-t</span>runcate</code></td>
+<td class="entry">are kept</td>
+<td class="entry">runs on as well: nothing is cut off</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">'none</code></td>
+<td class="entry">a space; with <code class="literal">'preserve</code> they are kept</td>
+<td class="entry">runs on</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Whether lines are broken is asked of the paragraph; how the
+      white space is treated, of each text in it.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> text <span class="s">"one   two
+ three	four"</span>)
+(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> display-group <span class="a">space-after:</span> <span class="n">6pt</span>
+      (<span class="k">make</span> paragraph (literal text))
+      (<span class="k">make</span> paragraph <span class="a">space-before:</span> <span class="n">6pt</span> <span class="a">lines:</span> 'asis (literal text))
+      (<span class="k">make</span> paragraph <span class="a">space-before:</span> <span class="n">6pt</span> <span class="a">input-whitespace-treatment:</span> 'preserve
+        (literal text))
+      (<span class="k">make</span> paragraph <span class="a">space-before:</span> <span class="n">6pt</span> <span class="a">lines:</span> 'asis-wrap
+        (literal <span class="s">"  a line of verbatim text that is wider than the page"</span>))
+      (<span class="k">make</span> paragraph <span class="a">space-before:</span> <span class="n">6pt</span> <span class="a">lines:</span> 'asis
+        (literal <span class="s">"  a line of verbatim text that is wider than the page"</span>))
+      (<span class="k">make</span> paragraph <span class="a">space-before:</span> <span class="n">6pt</span> <span class="a">lines:</span> 'none
+        (literal text <span class="s">" and more words than there is room for"</span>)))))</code></pre>
+<p class="para">There is a tab between <span class="quote">“three”</span> and
+      <span class="quote">“four”</span>.</p>
+<pre class="screen">
+  text 50.0-130.6 y 29.9 Arial 10: "one two three four"
+  text 50.0-90.6 y 47.9 Arial 10: "one two"
+  text 52.8-75.6 y 59.9 Arial 10: "three"
+  text 86.0-103.2 y 59.9 Arial 10: "four"
+  text 50.0-90.6 y 77.9 Arial 10: "one two"
+  text 52.8-75.6 y 89.9 Arial 10: "three"
+  text 86.0-103.2 y 89.9 Arial 10: "four"
+  text 55.6-245.6 y 107.9 Arial 10: "a line of verbatim text that is wider than the"
+  text 50.0-72.2 y 119.9 Arial 10: "page"
+  text 55.6-270.7 y 137.9 Arial 10: "a line of verbatim text that is wider than the page"
+  text 50.0-302.9 y 155.9 Arial 10: "one two three four and more words than there is room for"</pre>
+<p class="para">The spaces a verbatim line is broken at stay at its end; they
+      do not indent the next. <code class="literal">asis<span class="nb">-w</span>rap-<wbr>indent</code>,
+      <code class="literal">numbered-<wbr>lines?</code> and what belongs to it are
+      passed over.</p>
+<p class="para"><span id="text-white-indexterm-8" class="indexterm"></span>In
+      a string of the stylesheet a line end is written as a line end, as
+      in the example, or as <code class="literal">\U<span class="nb">-0</span>00D;</code> or
+      <code class="literal">\U<span class="nb">-0</span>00A;</code>. The entity
+      <code class="literal">&#38;#RE;</code> leaves nothing in a string. This is for
+      verbatim text: elsewhere <code class="literal">\U<span class="nb">-0</span>00A;</code> is a space, and
+      the other two are dropped like the line ends of an SGML
+      document.</p>
+</section>
+<section id="text-breaks" class="section">
+<h2 class="title"><span class="label">5.6. </span>Where a Line Ends</h2>
+<p class="para"><span id="text-breaks-indexterm-1" class="indexterm"></span>The
+      lines of a paragraph are filled one after the other: a line takes
+      what fits, and the next begins with the rest. No line is made
+      looser for the good of a later one. A line may end</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">at a space;</p>
+</li>
+<li class="listitem"><p class="para"><span id="text-breaks-indexterm-2" class="indexterm"></span>behind a
+          hyphen between two letters, also where the letters are in
+          different elements, but not where the hyphen is an element by
+          itself;</p>
+</li>
+<li class="listitem"><p class="para"><span id="text-breaks-indexterm-3" class="indexterm"></span>at
+          a zero width space, U+200B, which shows nothing;</p>
+</li>
+<li class="listitem"><p class="para">at a soft hyphen, U+00AD
+          (<a class="xref" href="text.html#text-hyphenation">Section 5.8</a>).</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="text-breaks-indexterm-4" class="indexterm"></span>It
+      does not end at a no-break space, behind a hyphen beside a digit, at
+      a slash, or between the characters of a script that is written
+      without spaces.</p>
+<p class="para"><span id="text-breaks-indexterm-5" class="indexterm"></span>A
+      word that is wider than the line, or words held together by no-break
+      spaces that are, stand on a line of their own and run past its end,
+      without a message. Only where a part of such a word is in an element
+      of its own is it divided: the line then ends between the two parts,
+      without a hyphen.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> display-group
+      (<span class="k">make</span> paragraph
+        (literal <span class="s">"At a space, and in a compound word after its hy-phen."</span>))
+      (<span class="k">make</span> paragraph <span class="a">space-before:</span> <span class="n">6pt</span>
+        (literal <span class="s">"Not after the hyphen of a number such as 2026-12,"</span>
+                 <span class="s">" or -t, or a/b."</span>))
+      (<span class="k">make</span> paragraph <span class="a">space-before:</span> <span class="n">6pt</span>
+        (literal <span class="s">"A no-break space holds the two words of "</span>
+                 <span class="s">"page\U-00A0;12 together."</span>))
+      (<span class="k">make</span> paragraph <span class="a">space-before:</span> <span class="n">6pt</span>
+        (literal <span class="s">"A zero width space parts "</span>
+                 <span class="s">"/usr/share/dictionaries/\U-200B;american/english.words"</span>
+                 <span class="s">" here."</span>))
+      (<span class="k">make</span> paragraph <span class="a">space-before:</span> <span class="n">6pt</span> <span class="a">end-indent:</span> <span class="n">120pt</span>
+        (literal <span class="s">"An Incomprehensibilities word"</span>))
+      (<span class="k">make</span> paragraph <span class="a">space-before:</span> <span class="n">6pt</span> <span class="a">end-indent:</span> <span class="n">120pt</span>
+        (literal <span class="s">"Incomprehensibilities"</span>)))))</code></pre>
+<pre class="screen">
+  text 50.0-247.9 y 29.9 Arial 10: "At a space, and in a compound word after its"
+  text 50.0-88.9 y 41.9 Arial 10: "hy-phen."
+  text 50.0-234.0 y 59.9 Arial 10: "Not after the hyphen of a number such as"
+  text 50.0-143.9 y 71.9 Arial 10: "2026-12, or -t, or a/b."
+  text 50.0-230.6 y 89.9 Arial 10: "A no-break space holds the two words of"
+  text 50.0-128.4 y 101.9 Arial 10: "page\u00a012 together."
+  text 50.0-159.5 y 119.9 Arial 10: "A zero width space parts"
+  text 50.0-150.5 y 131.9 Arial 10: "/usr/share/dictionaries/"
+  text 50.0-180.6 y 143.9 Arial 10: "american/english.words here."
+  text 50.0-62.2 y 161.9 Arial 10: "An"
+  text 50.0-143.3 y 173.9 Arial 10: "Incomprehensibilities"
+  text 50.0-71.7 y 185.9 Arial 10: "word"
+  text 50.0-143.3 y 203.9 Arial 10: "Incomprehensibilities"</pre>
+<p class="para">The last two paragraphs have 80pt of room, up to 130, and the
+      long word ends at 143.3.</p>
+<p class="para"><span id="text-breaks-indexterm-6" class="indexterm"></span><code class="literal">inhibit-<wbr>line-<wbr>breaks?</code>,
+      <code class="literal">break-<wbr>before-<wbr>priority</code> and
+      <code class="literal">break-<wbr>after-<wbr>priority</code> are passed over. What must
+      stay on one line is written with no-break spaces, or stands in a
+      paragraph with <code class="literal">lines: 'none</code>.</p>
+</section>
+<section id="text-paragraph-break" class="section">
+<h2 class="title"><span class="label">5.7. </span>A Paragraph Break</h2>
+<p class="para"><span id="text-paragraph-break-indexterm-1" class="indexterm"></span>A
+      <code class="literal">paragraph-<wbr>break</code> in a paragraph ends the line and
+      begins as if a new paragraph began: the line before it is not
+      justified, and the line behind it has the indent of a first line.
+      There is no space between the two, and display characteristics
+      written on the <code class="literal">paragraph-<wbr>break</code> itself, such as
+      <code class="literal">space-<wbr>before</code>, are passed over.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> display-group
+      (<span class="k">make</span> paragraph <span class="a">first-line-start-indent:</span> <span class="n">12pt</span> <span class="a">quadding:</span> 'justify
+        (literal <span class="s">"The first text of the paragraph is long enough"</span>
+                 <span class="s">" for two of its lines."</span>)
+        (<span class="k">make</span> paragraph-break <span class="a">space-before:</span> <span class="n">20pt</span>)
+        (literal <span class="s">"The second."</span>))
+      (<span class="k">make</span> paragraph (literal <span class="s">"Another paragraph."</span>)))))</code></pre>
+<pre class="screen">
+  text 62.0-250.0 y 29.9 Arial 10: "The first text of the paragraph is long"
+  text 50.0-166.2 y 41.9 Arial 10: "enough for two of its lines."
+  text 62.0-117.0 y 53.9 Arial 10: "The second."
+  text 50.0-136.2 y 65.9 Arial 10: "Another paragraph."</pre>
+</section>
+<section id="text-hyphenation" class="section">
+<h2 class="title"><span class="label">5.8. </span>Hyphenation</h2>
+<p class="para"><span id="text-hyphenation-indexterm-1" class="indexterm"></span><span id="text-hyphenation-indexterm-2" class="indexterm"></span><span id="text-hyphenation-indexterm-3" class="indexterm"></span>The
+      backend does not know where a word may be parted, in no language:
+      <code class="literal">hyphenate?</code>, <code class="literal">language</code> and
+      <code class="literal">country</code> are passed over, and so are
+      <code class="literal">hyphenation-<wbr>method</code>,
+      <code class="literal">hyphenation<span class="nb">-k</span>eep</code>,
+      <code class="literal">hyphenation-<wbr>remain-<wbr>char-<wbr>count</code> and
+      <code class="literal">hyphenation-<wbr>push-<wbr>char-<wbr>count</code>. It parts a word
+      only at a soft hyphen, U+00AD, that the document or the stylesheet
+      has put into it. A soft hyphen shows nothing within a line; where
+      the line ends at it, a hyphen is set. A line ends at the last one
+      that fits together with its hyphen.</p>
+<p class="para"><span id="text-hyphenation-indexterm-4" class="indexterm"></span><span id="text-hyphenation-indexterm-5" class="indexterm"></span><span id="text-hyphenation-indexterm-6" class="indexterm"></span>Some
+      characteristics of the paragraph hold it back. The first is of the
+      standard, the others are extensions and have to be declared
+      (<a class="xref" href="ref-extensions.html#ref-extensions-hyphenation">Section C.3.3</a>):</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">hyphenation-<wbr>ladder-<wbr>count</code></dt>
+<dd class="listitem"><p class="para">At most so many lines in a row end at a soft
+          hyphen. <code class="literal">#f</code>, the initial value, is any
+          number.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">hyphenation<span class="nb">-z</span>one</code></dt>
+<dd class="listitem"><p class="para">A word is parted only where more room than this
+          length is left on the line for it, from the place the word
+          would begin at. 0pt is no such bound. With
+          <code class="literal">hyphenation-<wbr>zone-<wbr>space?: #t</code> the room is
+          measured from the end of the word before, the space with it;
+          with <code class="literal">hyphenation-<wbr>zone-<wbr>indent?: #t</code> the start
+          indent of the line is added to it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">hyphenation-<wbr>stretch</code></dt>
+<dd class="listitem"><p class="para">In a justified paragraph, instead of the zone: a
+          word is parted only where the line without it would have to
+          widen each space by more than so many thousandths of the width
+          of a space. 0 is no such bound.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">hyphenation-<wbr>next<span class="nb">-c</span>har?</code></dt>
+<dd class="listitem"><p class="para">With <code class="literal">#t</code> the line ends at a
+          soft hyphen only where the character behind it would fit in
+          the place of the hyphen.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">The zone and the stretch ask nothing of a word that begins the
+      line.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> hyphenation-zone
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::hyphenation-zone"</span> <span class="n">0pt</span>)
+(<span class="k">declare-characteristic</span> hyphenation-next-char?
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::hyphenation-next-char?"</span> <span class="n">#f</span>)
+(<span class="k">declare-characteristic</span> hyphenation-stretch
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::hyphenation-stretch"</span> <span class="n">0</span>)</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> word
+  (string-append <span class="s">"in\U-00AD;com\U-00AD;pre\U-00AD;hen\U-00AD;"</span>
+                 <span class="s">"si\U-00AD;bil\U-00AD;i\U-00AD;ties"</span>))
+(<span class="k">define</span> (text) (literal word <span class="s">" "</span> word <span class="s">" "</span> word <span class="s">" "</span> word))
+(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> display-group <span class="a">end-indent:</span> <span class="n">62pt</span>
+      (<span class="k">make</span> paragraph (text))
+      (<span class="k">make</span> paragraph <span class="a">space-before:</span> <span class="n">6pt</span> <span class="a">hyphenation-ladder-count:</span> <span class="n">1</span> (text))
+      (<span class="k">make</span> paragraph <span class="a">space-before:</span> <span class="n">6pt</span> <span class="a">hyphenation-zone:</span> <span class="n">50pt</span> (text))
+      (<span class="k">make</span> paragraph <span class="a">space-before:</span> <span class="n">6pt</span> <span class="a">hyphenation-next-char?:</span> <span class="n">#t</span> (text))
+      (<span class="k">make</span> paragraph <span class="a">space-before:</span> <span class="n">6pt</span> <span class="a">quadding:</span> 'justify
+          <span class="a">hyphenation-stretch:</span> <span class="n">3000</span>
+        (literal <span class="s">"a few words before the "</span> word <span class="s">" word"</span>))
+      (<span class="k">make</span> paragraph <span class="a">space-before:</span> <span class="n">6pt</span> <span class="a">quadding:</span> 'justify
+          <span class="a">hyphenation-stretch:</span> <span class="n">4000</span>
+        (literal <span class="s">"a few words before the "</span> word <span class="s">" word"</span>)))))</code></pre>
+<p class="para">The room is 138pt, up to 188:</p>
+<pre class="screen">
+pages 1
+font Arial
+page 1: 300.0 x 400.0
+  text 50.0-175.6 y 29.9 Arial 10: "incomprehensibilities incom-"
+  text 50.0-187.3 y 41.9 Arial 10: "prehensibilities incomprehensi-"
+  text 50.0-173.4 y 53.9 Arial 10: "bilities incomprehensibilities"
+  text 50.0-175.6 y 71.9 Arial 10: "incomprehensibilities incom-"
+  text 50.0-116.1 y 83.9 Arial 10: "prehensibilities"
+  text 50.0-175.6 y 95.9 Arial 10: "incomprehensibilities incom-"
+  text 50.0-116.1 y 107.9 Arial 10: "prehensibilities"
+  text 50.0-142.8 y 125.9 Arial 10: "incomprehensibilities"
+  text 50.0-142.8 y 137.9 Arial 10: "incomprehensibilities"
+  text 50.0-142.8 y 149.9 Arial 10: "incomprehensibilities"
+  text 50.0-142.8 y 161.9 Arial 10: "incomprehensibilities"
+  text 50.0-175.6 y 179.9 Arial 10: "incomprehensibilities incom-"
+  text 50.0-180.1 y 191.9 Arial 10: "prehensibilities incomprehen-"
+  text 50.0-180.6 y 203.9 Arial 10: "sibilities incomprehensibilities"
+  text 50.0-188.0 y 221.9 Arial 10: "a few words before the incom-"
+  text 50.0-140.6 y 233.9 Arial 10: "prehensibilities word"
+  text 50.0-55.6 y 251.9 Arial 10: "a"
+  text 67.5-83.1 y 251.9 Arial 10: "few"
+  text 95.1-121.8 y 251.9 Arial 10: "words"
+  text 133.8-162.1 y 251.9 Arial 10: "before"
+  text 174.1-188.0 y 251.9 Arial 10: "the"
+  text 50.0-167.3 y 263.9 Arial 10: "incomprehensibilities word"</pre>
+<p class="para">In the second paragraph a line that ends at a hyphen is followed
+      by one that does not. In the third the 42pt behind the first word
+      are less than the zone of 50pt, and no word is parted. In the
+      fourth the second line would have had room for
+      <span class="quote">“incomprehensi-”</span>, but not for the <span class="quote">“b”</span>
+      in the place of the hyphen. The last two differ in one number: without the parted
+      word each space is widened by some 9pt, more than three times its
+      own width and less than four times.</p>
+</section>
+<section id="text-squeeze" class="section">
+<h2 class="title"><span class="label">5.9. </span>Justified Lines That Are Squeezed</h2>
+<p class="para"><span id="text-squeeze-indexterm-1" class="indexterm"></span><span id="text-squeeze-indexterm-2" class="indexterm"></span>A
+      justified line ends before the first word that does not fit, and
+      its spaces are widened. Word processors also narrow the spaces to
+      get one more word into the line. Three extension characteristics do
+      that, each a whole number of thousandths, 0 at first. With 0 for
+      <code class="literal">justify-<wbr>squeeze</code> no line is squeezed; with 0 for
+      one of the other two there is no such bound. They count only in a paragraph with
+      <code class="literal">quadding: 'justify</code>.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">justify-<wbr>squeeze</code></dt>
+<dd class="listitem"><p class="para">How much of its width each space of the line may
+          give.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">justify-<wbr>squeeze<span class="nb">-w</span>ord</code></dt>
+<dd class="listitem"><p class="para">And in all no more than this share of the word
+          that does not fit, measured together with the space before
+          it.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">justify-<wbr>squeeze-<wbr>hyphen</code></dt>
+<dd class="listitem"><p class="para">The same bound at a soft hyphen: no more than
+          this share of the syllable before the hyphen. For the first
+          syllable of a word it does not hold.</p>
+</dd>
+</div>
+</dl>
+</div>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> justify-squeeze
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::justify-squeeze"</span> <span class="n">0</span>)
+(<span class="k">declare-characteristic</span> justify-squeeze-word
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::justify-squeeze-word"</span> <span class="n">0</span>)</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> text <span class="s">"The quick brown fox jumps over the lazy dog and runs away."</span>)
+(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> display-group <span class="a">quadding:</span> 'justify <span class="a">end-indent:</span> <span class="n">3pt</span>
+      (<span class="k">make</span> paragraph (literal text))
+      (<span class="k">make</span> paragraph <span class="a">space-before:</span> <span class="n">6pt</span> <span class="a">justify-squeeze:</span> <span class="n">250</span> (literal text))
+      (<span class="k">make</span> paragraph <span class="a">space-before:</span> <span class="n">6pt</span> <span class="a">justify-squeeze:</span> <span class="n">250</span>
+          <span class="a">justify-squeeze-word:</span> <span class="n">20</span>
+        (literal text)))))</code></pre>
+<p class="para">The first line lacks 0.9pt for the word
+      <span class="quote">“dog”</span>:</p>
+<pre class="screen">
+  text 50.0-247.0 y 29.9 Arial 10: "The quick brown fox jumps over the lazy"
+  text 50.0-137.3 y 41.9 Arial 10: "dog and runs away."
+  text 50.0-247.0 y 59.9 Arial 10: "The quick brown fox jumps over the lazy dog"
+  text 50.0-117.8 y 71.9 Arial 10: "and runs away."
+  text 50.0-247.0 y 89.9 Arial 10: "The quick brown fox jumps over the lazy"
+  text 50.0-137.3 y 101.9 Arial 10: "dog and runs away."</pre>
+<p class="para">A quarter of its eight spaces is 5.6pt, enough for the second
+      paragraph; two hundredths of the word in the third are not.</p>
+<p class="para"><code class="literal">justify-<wbr>glyph-<wbr>space-<wbr>max<span class="nb">-a</span>dd</code>,
+      <code class="literal">justify-<wbr>glyph-<wbr>space-<wbr>max-<wbr>remove</code>,
+      <code class="literal">inline-<wbr>space-<wbr>space</code> and
+      <code class="literal">last<span class="nb">-l</span>ine-<wbr>justify-<wbr>limit</code> of the standard are
+      passed over.</p>
+</section>
+<section id="text-letters" class="section">
+<h2 class="title"><span class="label">5.10. </span>Space Between the Letters</h2>
+<p class="para"><span id="text-letters-indexterm-1" class="indexterm"></span>The
+      extension characteristic <code class="literal">letter-<wbr>spacing</code> adds a
+      length behind every character of a text, behind a space and behind
+      the last one too; below 0 it narrows the text. The standard's
+      <code class="literal">escapement-<wbr>space-<wbr>before</code> and
+      <code class="literal">escapement-<wbr>space-<wbr>after</code> are passed over.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-characteristic</span> letter-spacing
+  <span class="s">"UNREGISTERED::Dazzle//Characteristic::letter-spacing"</span> <span class="n">0pt</span>)</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (spaced length)
+  (<span class="k">make</span> paragraph
+    (<span class="k">make</span> sequence <span class="a">letter-spacing:</span> length (literal <span class="s">"as it is"</span>))
+    (literal <span class="s">"|"</span>)))
+(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> display-group
+      (spaced <span class="n">0pt</span>)
+      (spaced <span class="n">2pt</span>)
+      (spaced <span class="n">-0.5pt</span>))))</code></pre>
+<pre class="screen">
+  text 50.0-80.9 y 29.9 Arial 10: "as it is|"
+  text 50.0-96.9 y 41.9 Arial 10: "a s i t i s |"
+  text 50.0-74.8 y 53.9 Arial 10: "as it is"
+  text 74.3-76.9 y 53.9 Arial 10: "|"</pre>
+<p class="para">Eight characters make the second text 16pt longer and the third
+      4pt shorter, where the bar shows it. Each character is placed by
+      itself in the file, so a program that takes text out of a PDF may
+      see spaces between widely spaced letters, as the script does
+      here.</p>
+</section>
+<section id="text-shift" class="section">
+<h2 class="title"><span class="label">5.11. </span>Raised and Lowered Text</h2>
+<p class="para"><span id="text-shift-indexterm-1" class="indexterm"></span><span id="text-shift-indexterm-2" class="indexterm"></span><span id="text-shift-indexterm-3" class="indexterm"></span><code class="literal">position-<wbr>point-<wbr>shift</code>
+      raises a text above the baseline, and lowers it with a length below
+      0. It does not make the text smaller; the stylesheet does.
+      The flow object classes <code class="literal">superscript</code> and
+      <code class="literal">subscript</code> neither raise nor lower
+      anything.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (shifted by)
+  (<span class="k">make</span> paragraph
+    (literal <span class="s">"x"</span>)
+    (<span class="k">make</span> sequence <span class="a">position-point-shift:</span> by <span class="a">font-size:</span> <span class="n">7pt</span> (literal <span class="s">"2"</span>))
+    (literal <span class="s">" y"</span>)))
+(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> display-group
+      (shifted <span class="n">0pt</span>) (shifted <span class="n">4pt</span>) (shifted <span class="n">-3pt</span>))))</code></pre>
+<pre class="screen">
+  text 50.0-55.0 y 29.9 Arial 10: "x"
+  text 55.0-58.9 y 29.9 Arial 7: "2"
+  text 61.7-66.7 y 29.9 Arial 10: "y"
+  text 50.0-55.0 y 41.9 Arial 10: "x"
+  text 55.0-58.9 y 37.9 Arial 7: "2"
+  text 61.7-66.7 y 41.9 Arial 10: "y"
+  text 50.0-55.0 y 51.5 Arial 10: "x"
+  text 55.0-58.9 y 54.5 Arial 7: "2"
+  text 61.7-66.7 y 51.5 Arial 10: "y"</pre>
+<p class="para">What is lowered counts as descent: in the third line the
+      baseline stands higher, at 51.5 instead of 53.9, so that the
+      <span class="quote">“2”</span> does not leave the line. What is raised does not
+      make its line higher, not even with a
+      <code class="literal">min<span class="nb">-l</span>eading</code>.</p>
+</section>
+<section id="text-field" class="section">
+<h2 class="title"><span class="label">5.12. </span>Line Fields</h2>
+<p class="para"><span id="text-field-indexterm-1" class="indexterm"></span><span id="text-field-indexterm-2" class="indexterm"></span>A
+      <code class="literal">line<span class="nb">-f</span>ield</code> is a piece of a line that is at least
+      <code class="literal">field-<wbr>width</code> wide; the text behind it goes on at
+      its end. <code class="literal">field-<wbr>align</code> places the content in it:
+      <code class="literal">'start</code>, the initial value,
+      <code class="literal">'center</code> or <code class="literal">'end</code>. A content
+      that is wider makes the field wider. The marks and numbers of a
+      list are the usual use, with a first line that hangs out by the
+      width of the field.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (field where text)
+  (<span class="k">make</span> line-field <span class="a">field-width:</span> <span class="n">40pt</span> <span class="a">field-align:</span> where (literal text)))
+(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> display-group
+      (<span class="k">make</span> paragraph (field 'start <span class="s">"a"</span>) (literal <span class="s">"behind"</span>))
+      (<span class="k">make</span> paragraph (field 'center <span class="s">"a"</span>) (literal <span class="s">"behind"</span>))
+      (<span class="k">make</span> paragraph (field 'end <span class="s">"a"</span>) (literal <span class="s">"behind"</span>))
+      (<span class="k">make</span> paragraph
+        (field 'start <span class="s">"wider than its field"</span>) (literal <span class="s">"behind"</span>)))))</code></pre>
+<pre class="screen">
+  text 50.0-55.6 y 29.9 Arial 10: "a"
+  text 90.0-120.0 y 29.9 Arial 10: "behind"
+  text 67.2-72.8 y 41.9 Arial 10: "a"
+  text 90.0-120.0 y 41.9 Arial 10: "behind"
+  text 84.4-120.0 y 53.9 Arial 10: "abehind"
+  text 50.0-160.1 y 65.9 Arial 10: "wider than its fieldbehind"</pre>
+<p class="para">A field without a <code class="literal">field-<wbr>width</code> is as wide as
+      its content. A line may end within a field.</p>
+</section>
+<section id="text-leader" class="section">
+<h2 class="title"><span class="label">5.13. </span>Leaders</h2>
+<p class="para"><span id="text-leader-indexterm-1" class="indexterm"></span><span id="text-leader-indexterm-2" class="indexterm"></span><span id="text-leader-indexterm-3" class="indexterm"></span>A
+      <code class="literal">leader</code> takes the room its line has left and
+      fills it with a pattern: the entries of a table of contents are
+      made with it. Several leaders in a line share the room equally. A
+      line with a leader is always full, so its
+      <code class="literal">quadding</code> does not count.</p>
+<p class="para">The pattern is the first text directly in the leader, and is
+      repeated as often as it fits, flush with the end of the room; a
+      text behind the first is passed over. A leader whose content holds
+      no text directly, an empty one or one with a
+      <code class="literal">sequence</code> in it, is filled with dots.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> display-group
+      (<span class="k">make</span> paragraph
+        (literal <span class="s">"Fonts "</span>) (<span class="k">make</span> leader (literal <span class="s">" ."</span>)) (literal <span class="s">" 12"</span>))
+      (<span class="k">make</span> paragraph
+        (literal <span class="s">"Lines "</span>) (<span class="k">make</span> leader (empty-sosofo)) (literal <span class="s">" 7"</span>))
+      (<span class="k">make</span> paragraph
+        (literal <span class="s">"Rules "</span>)
+        (<span class="k">make</span> leader <span class="a">font-size:</span> <span class="n">6pt</span> (literal <span class="s">"-"</span>) (literal <span class="s">"x"</span>))
+        (literal <span class="s">" 9"</span>))
+      (<span class="k">make</span> paragraph
+        (literal <span class="s">"a"</span>) (<span class="k">make</span> leader (literal <span class="s">" "</span>)) (literal <span class="s">"b"</span>)
+        (<span class="k">make</span> leader (literal <span class="s">" "</span>)) (literal <span class="s">"c"</span>))
+      (<span class="k">make</span> paragraph (<span class="k">make</span> leader)))))</code></pre>
+<pre class="screen">
+  text 50.0-250.0 y 29.9 Arial 10: "Fonts . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12"
+  text 50.0-250.0 y 41.9 Arial 10: "Lines ........................................................... 7"
+  text 50.0-75.6 y 53.9 Arial 10: "Rules"
+  text 79.8-241.7 y 53.9 Arial 6: "---------------------------------------------------------------------------------"
+  text 244.4-250.0 y 53.9 Arial 10: "9"
+  text 50.0-250.0 y 65.9 Arial 10: "a                                 b                                 c"
+  text 116.6-249.9 y 77.9 Arial 10: "Any document.Any document."</pre>
+<p class="para"><code class="literal">(make leader)</code> without any content is not an
+      empty one: <code class="literal">make</code> then processes the children of
+      the current element, here the text of the document. Write
+      <code class="literal">(empty-<wbr>sosofo)</code> for the dots. The leaders of the
+      fourth line have a space for a pattern and only push the letters
+      apart.</p>
+<p class="para">The argument <code class="literal">length</code> of a leader and the
+      characteristics <code class="literal">min<span class="nb">-l</span>eader-<wbr>repeat</code>,
+      <code class="literal">truncate-<wbr>leader?</code> and
+      <code class="literal">align-<wbr>leader?</code> are passed over.</p>
+</section>
+<section id="text-score" class="section">
+<h2 class="title"><span class="label">5.14. </span>Scores: Underlined and Struck Through</h2>
+<p class="para"><span id="text-score-indexterm-1" class="indexterm"></span><span id="text-score-indexterm-2" class="indexterm"></span><span id="text-score-indexterm-3" class="indexterm"></span>A
+      <code class="literal">score</code> draws a line along its text. Its
+      <code class="literal">type</code> says where:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="literal">'after</code></dt>
+<dd class="listitem"><p class="para">under the text, where the font says its underline
+          is;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">'through</code></dt>
+<dd class="listitem"><p class="para">through it, where the font says
+          so;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="literal">'before</code></dt>
+<dd class="listitem"><p class="para">over its capitals;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">a length</dt>
+<dd class="listitem"><p class="para">so far below the baseline, above it with a length
+          below 0;</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">a character</dt>
+<dd class="listitem"><p class="para">as <code class="literal">'after</code>: the text is
+          underlined, not lined with the character.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Without a <code class="literal">type</code> nothing is drawn.</p>
+<p class="para"><span id="text-score-indexterm-4" class="indexterm"></span><span id="text-score-indexterm-5" class="indexterm"></span><span id="text-score-indexterm-6" class="indexterm"></span>The
+      line has the colour of the text and the thickness of the font's
+      underline; <code class="literal">line<span class="nb">-t</span>hickness</code> does not count here.
+      <code class="literal">line<span class="nb">-d</span>ash</code> does: a list of lengths, the first the
+      place in the pattern the line begins at, the others dashes and gaps
+      in turn; <code class="literal">(list 0pt)</code>, the initial value, is a
+      solid line. With <code class="literal">score-<wbr>spaces?: #f</code> the spaces
+      are left out; without it the backend scores those between the words
+      too, but not one at the end of the score.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (scored how) (<span class="k">make</span> score <span class="a">type:</span> how (literal <span class="s">"one two"</span>)))
+(<span class="k">define</span> (field where content)
+  (<span class="k">make</span> paragraph
+    (literal <span class="s">"on: "</span>)
+    (<span class="k">make</span> score <span class="a">type:</span> 'after
+      (<span class="k">make</span> line-field <span class="a">field-width:</span> <span class="n">60pt</span> <span class="a">field-align:</span> where content))))
+(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> display-group
+      (<span class="k">make</span> paragraph (scored 'after))
+      (<span class="k">make</span> paragraph (scored 'through))
+      (<span class="k">make</span> paragraph (scored 'before))
+      (<span class="k">make</span> paragraph (scored <span class="n">4pt</span>))
+      (<span class="k">make</span> paragraph <span class="a">score-spaces?:</span> <span class="n">#f</span> (scored 'after))
+      (<span class="k">make</span> paragraph (scored <span class="n">#\=</span>))
+      (<span class="k">make</span> paragraph <span class="a">line-dash:</span> (list <span class="n">0pt</span> <span class="n">3pt</span> <span class="n">2pt</span>) (scored 'after))
+      (<span class="k">make</span> paragraph <span class="a">line-thickness:</span> <span class="n">3pt</span> (scored 'after))
+      (field 'start (empty-sosofo))
+      (field 'end (literal <span class="s">"field"</span>))
+      (field 'start (literal <span class="s">"field"</span>)))))</code></pre>
+<pre class="screen">
+  text 50.0-85.0 y 29.9 Arial 10: "one two"
+  line 50.0 30.9 - 85.0 30.9 width 0.732
+  text 50.0-85.0 y 41.9 Arial 10: "one two"
+  line 50.0 39.3 - 85.0 39.3 width 0.732
+  text 50.0-85.0 y 53.9 Arial 10: "one two"
+  line 50.0 45.3 - 85.0 45.3 width 0.732
+  text 50.0-85.0 y 65.9 Arial 10: "one two"
+  line 50.0 69.9 - 85.0 69.9 width 0.732
+  text 50.0-66.7 y 77.9 Arial 10: "one"
+  line 50.0 78.9 - 66.7 78.9 width 0.732
+  text 69.5-85.0 y 77.9 Arial 10: "two"
+  line 69.5 78.9 - 85.0 78.9 width 0.732
+  text 50.0-85.0 y 89.9 Arial 10: "one two"
+  line 50.0 90.9 - 85.0 90.9 width 0.732
+  text 50.0-85.0 y 101.9 Arial 10: "one two"
+  line 50.0 102.9 - 85.0 102.9 width 0.732 dash 3 2
+  text 50.0-85.0 y 113.9 Arial 10: "one two"
+  line 50.0 114.9 - 85.0 114.9 width 0.732
+  text 50.0-63.9 y 125.9 Arial 10: "on:"
+  line 66.7 126.9 - 126.7 126.9 width 0.732
+  text 50.0-63.9 y 137.9 Arial 10: "on:"
+  text 108.3-126.7 y 137.9 Arial 10: "field"
+  line 66.7 138.9 - 126.7 138.9 width 0.732
+  text 50.0-85.0 y 149.9 Arial 10: "on: field"
+  line 66.7 150.9 - 85.0 150.9 width 0.732</pre>
+<p class="para">A line field in a score is scored over its whole width where it
+      is empty or its content stands at its end. Where the content ends
+      before the field does, the line ends with the content, as the last
+      two lines show. An empty field in a score draws a line to write
+      on; there has to be other text in the paragraph, for a paragraph of
+      nothing but empty fields makes no line at all.</p>
+<p class="para">A score is drawn on each line of the page its text is on. Of
+      a score in a score only the inner line is drawn, where its text
+      is. A leader, a tab or a graphic in a score is not scored.</p>
+</section>
+<section id="text-link" class="section">
+<h2 class="title"><span class="label">5.15. </span>Links</h2>
+<p class="para"><span id="text-link-indexterm-1" class="indexterm"></span><span id="text-link-indexterm-2" class="indexterm"></span>A
+      <code class="literal">link</code> whose <code class="literal">destination</code> is
+      <code class="literal">(sgml<span class="nb">-d</span>ocument-<wbr>address "address" "")</code> opens that
+      address, as it stands there, on a click. The second string is
+      passed over. In the PDF each line of the page the link is on has a
+      link annotation of its own, as wide as its text there and as high
+      as the line.</p>
+<p class="para"><span id="text-link-indexterm-3" class="indexterm"></span><span id="text-link-indexterm-4" class="indexterm"></span><span id="text-link-indexterm-5" class="indexterm"></span>A link
+      to anything else is no link: with <code class="literal">#f</code>, or with
+      the address of a node of the document as
+      <code class="literal">current-<wbr>node-<wbr>address</code>,
+      <code class="literal">idref-<wbr>address</code> and
+      <code class="literal">node<span class="nb">-l</span>ist-<wbr>address</code> give it, its content is set as
+      in a <code class="literal">sequence</code>, and there is no message. A
+      reference within the document can name the page:
+      <a class="xref" href="pages.html#pages-numbers-node">Section 4.3.1</a>.</p>
+<p class="para">A link draws nothing. That it is blue or underlined is what the
+      stylesheet makes of it:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (page
+    (<span class="k">make</span> display-group
+      (<span class="k">make</span> paragraph
+        (literal <span class="s">"See "</span>)
+        (<span class="k">make</span> link
+          <span class="a">destination:</span> (sgml-document-address <span class="s">"https://example.org/"</span> <span class="s">""</span>)
+          (<span class="k">make</span> sequence <span class="a">color:</span> (color rgb <span class="n">0</span> <span class="n">0</span> <span class="n">0.75</span>)
+            (<span class="k">make</span> score <span class="a">type:</span> 'after
+              (literal <span class="s">"a place on the net, on two lines of the page"</span>))))
+        (literal <span class="s">"."</span>))
+      (<span class="k">make</span> paragraph
+        (<span class="k">make</span> link <span class="a">destination:</span> (current-node-address)
+          (literal <span class="s">"a place in the document"</span>)))
+      (<span class="k">make</span> paragraph
+        (<span class="k">make</span> link <span class="a">destination:</span> <span class="n">#f</span> (literal <span class="s">"no place"</span>))))))</code></pre>
+<pre class="screen">
+  text 50.0-67.8 y 29.9 Arial 10: "See"
+  text 70.6-236.2 y 29.9 Arial 10 #0000bf: "a place on the net, on two lines of the"
+  line 70.6 30.9 - 236.2 30.9 width 0.732 #0000bf
+  text 50.0-72.2 y 41.9 Arial 10 #0000bf: "page"
+  line 50.0 42.9 - 72.2 42.9 width 0.732 #0000bf
+  text 72.2-75.0 y 41.9 Arial 10: "."
+  text 50.0-156.2 y 53.9 Arial 10: "a place in the document"
+  text 50.0-87.8 y 65.9 Arial 10: "no place"
+  link 70.6 20.0 165.7 x 12.0 opens https://example.org/
+  link 50.0 32.0 22.2 x 12.0 opens https://example.org/</pre>
+</section>
+<section id="text-graphics" class="section">
+<h2 class="title"><span class="label">5.16. </span>A Graphic in a Line</h2>
+<p class="para"><span id="text-graphics-indexterm-1" class="indexterm"></span>An
+      <code class="literal">external-<wbr>graphic</code> that is not displayed stands in
+      the line like a word. Its size, what it does to the height of the
+      line and how it is lowered are in
+      <a class="xref" href="tables.html#tables-graphics">Section 6.7</a>, with everything else about
+      graphics.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="pages.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 4. Pages</span></a><a rel="next" class="next" href="tables.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 6. Tables, Rules and Graphics</span></a></nav>
+</footer>
+</body>
+</html>

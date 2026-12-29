@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 5. Wie das PDF geschrieben wird – Das dazzle-net-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-net-Buch">
+<link rel="up" href="book-developer.html" title="Entwicklerhandbuch">
+<link rel="prev" href="dev-layout.html" title="Kapitel 4. Wie die Seiten gesetzt werden">
+<link rel="next" href="dev-packages.html" title="Kapitel 6. Projekte, Pakete und Veröffentlichung">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-write.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-net-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><span aria-current="page">Kapitel 5. Wie das PDF geschrieben wird</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-layout.html" title="Kapitel 4. Wie die Seiten gesetzt werden"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-developer.html" title="Entwicklerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-net-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-packages.html" title="Kapitel 6. Projekte, Pakete und Veröffentlichung"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-write.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="dev-write" class="chapter">
+<h1 class="title"><span class="label">Kapitel 5. </span>Wie das PDF geschrieben wird</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-write.html#dev-write-render"><span class="label">5.1. </span>Ein Aufruf von Anfang bis Ende</a></li>
+<li class="section"><a href="dev-write.html#dev-write-operations"><span class="label">5.2. </span>Von Operationen zu Aufrufen</a></li>
+<li class="section"><a href="dev-write.html#dev-write-fonts"><span class="label">5.3. </span>Schriften</a><ol>
+<li class="section"><a href="dev-write.html#dev-write-resolver"><span class="label">5.3.1. </span>Woher die Dateien kommen</a></li>
+<li class="section"><a href="dev-write.html#dev-write-measures"><span class="label">5.3.2. </span>Messen</a></li>
+</ol>
+</li>
+<li class="section"><a href="dev-write.html#dev-write-images"><span class="label">5.4. </span>Bilder</a></li>
+<li class="section"><a href="dev-write.html#dev-write-labels"><span class="label">5.5. </span>Seitenbezeichnungen</a></li>
+<li class="section"><a href="dev-write.html#dev-write-locations"><span class="label">5.6. </span>Die Orte der Elemente</a></li>
+<li class="section"><a href="dev-write.html#dev-write-file"><span class="label">5.7. </span>Was in der Datei von PDFsharp stammt</a></li>
+<li class="section"><a href="dev-write.html#dev-write-state"><span class="label">5.8. </span>Was zwischen zwei Dokumenten erhalten bleibt</a></li>
+<li class="section"><a href="dev-write.html#dev-write-must"><span class="label">5.9. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-write.html#dev-write-as-measured"><span class="label">5.9.1. </span>Ein Text wird so breit gezeichnet, wie er gemessen wurde</a></li>
+<li class="section"><a href="dev-write.html#dev-write-resolver-first"><span class="label">5.9.2. </span>Der Font-Resolver des Programms geht vor</a></li>
+<li class="section"><a href="dev-write.html#dev-write-simulated"><span class="label">5.9.3. </span>Eine Datei, die für eine andere einspringt, sagt, was ihr fehlt</a></li>
+<li class="section"><a href="dev-write.html#dev-write-dashes"><span class="label">5.9.4. </span>Ein Strichmuster hat eine gerade Anzahl von Längen und zählt in Stiftbreiten</a></li>
+<li class="section"><a href="dev-write.html#dev-write-link-object"><span class="label">5.9.5. </span>Einen Link erkennt man an seinem Objekt, nicht an seiner Adresse</a></li>
+<li class="section"><a href="dev-write.html#dev-write-turned-once"><span class="label">5.9.6. </span>Nur für Annotationen wird y umgerechnet</a></li>
+<li class="section"><a href="dev-write.html#dev-write-label-number"><span class="label">5.9.7. </span>Eine Seitenbezeichnung zählt ab der gedruckten Nummer weiter</a></li>
+<li class="section"><a href="dev-write.html#dev-write-stream"><span class="label">5.9.8. </span>Der Stream gehört dem Aufrufer</a></li>
+<li class="section"><a href="dev-write.html#dev-write-no-page"><span class="label">5.9.9. </span>Ein Dokument ohne Seite ist ein Fehler, und nicht unserer</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para"><span id="dev-write-indexterm-1" class="indexterm"></span><span id="dev-write-indexterm-2" class="indexterm"></span>Am Ende des Umbruchs stehen Seiten voller Zeichenoperationen. Drei
+    kleine Dateien machen daraus ein PDF:
+    <code class="filename">src<span class="nb">/p</span>df/<wbr>PdfRenderer.cs</code> setzt jede Operation in
+    einen Aufruf von PDFsharp um,
+    <code class="filename">src<span class="nb">/p</span>df/<wbr>PdfFontCache.cs</code> bewahrt die Schriften auf
+    und misst mit ihnen, auch für den Umbruch, und
+    <code class="filename">src<span class="nb">/p</span>df/<wbr>MacFontResolver.cs</code> findet Schriftdateien.
+    Der Aufbau der Datei, die Teilschriften und die Komprimierung sind
+    Sache von PDFsharp. Dieses Kapitel sagt, wo die Arbeit der drei Dateien
+    aufhört und die von PDFsharp anfängt.</p>
+<section id="dev-write-render" class="section">
+<h2 class="title"><span class="label">5.1. </span>Ein Aufruf von Anfang bis Ende</h2>
+<p class="para"><span id="dev-write-render-indexterm-1" class="indexterm"></span><code class="methodname">PdfRenderer<wbr>.Render</code> bekommt die
+      Seitenfolgen und einen Stream. Die Methode tut der Reihe nach
+      Folgendes:</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Sie sorgt dafür, dass PDFsharp eine Quelle für Schriften
+          hat.</p>
+</li>
+<li class="listitem"><p class="para">Sie erzeugt einen einzigen
+          <code class="classname">PdfFontCache</code> und eine einzige Tabelle der
+          Bildgrößen; jeder Lauf des Umbruchs bekommt beide.</p>
+</li>
+<li class="listitem"><p class="para">Sie führt den Umbruch zum ersten Mal aus, probiert Höhen für
+          die ausgeglichenen Spaltensätze und führt ihn zum letzten Mal
+          aus (<a class="xref" href="dev-layout.html#dev-layout-passes">Abschnitt 4.12</a>).</p>
+</li>
+<li class="listitem"><p class="para">Sie übernimmt <code class="property">Locations</code> aus dem letzten
+          Lauf.</p>
+</li>
+<li class="listitem"><p class="para">Sie ruft <code class="methodname">Write</code> mit den Seiten des
+          letzten Laufs auf.</p>
+</li>
+</ol>
+</div>
+<p class="para"><code class="methodname">Write</code> erzeugt ein Dokument, fügt für
+      jede Seite eine in der richtigen Größe hinzu, zeichnet deren
+      Operationen in der Reihenfolge der Liste, fügt die
+      Seitenbezeichnungen hinzu und speichert. Was in der Liste weiter
+      hinten steht, verdeckt, was weiter vorn steht; eine andere Ordnung
+      gibt es nicht.</p>
+</section>
+<section id="dev-write-operations" class="section">
+<h2 class="title"><span class="label">5.2. </span>Von Operationen zu Aufrufen</h2>
+<p class="para"><span id="dev-write-operations-indexterm-1" class="indexterm"></span>Die Zeichenfläche von PDFsharp zählt wie der Umbruch in Punkt, von
+      der linken oberen Ecke aus und mit y nach unten. Koordinaten werden
+      deshalb unverändert weitergegeben.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="constant">Text</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-write-operations-indexterm-2" class="indexterm"></span><span id="dev-write-operations-indexterm-3" class="indexterm"></span><code class="code">DrawString</code>, linksbündig auf der Grundlinie, ein
+            Aufruf für jedes Wort. Eine Laufweite kennt PDFsharp nicht: Ist
+            <code class="property">Spacing</code> angegeben, so wird jedes Zeichen
+            einzeln gezeichnet, und das nächste steht um dessen Breite und
+            den zusätzlichen Abstand weiter rechts. Leerzeichen zwischen
+            Wörtern werden nicht gezeichnet, und die Datei enthält sie
+            nicht; ein Programm, das den Text herausholt, erkennt sie an
+            den Lücken. Nur die Leerzeichen im Muster eines Füllzeichens
+            und geschützte Leerzeichen, die ja Teil eines Worts sind,
+            werden mitgezeichnet.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="constant">Line</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-write-operations-indexterm-4" class="indexterm"></span><code class="code">DrawLine</code> mit einem Stift, den
+            <code class="methodname">Pen</code> erzeugt. Eine Linie ohne Stärke
+            wird weggelassen: Im PDF wäre sie nicht etwa unsichtbar,
+            sondern die dünnste Linie, die das Gerät zeichnen
+            kann.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="constant">Rect</code></dt>
+<dd class="listitem"><p class="para"><code class="code">DrawRectangle</code>, gefüllt, ohne Linie
+            darum herum.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="constant">Image</code></dt>
+<dd class="listitem"><p class="para"><code class="code">DrawImage</code> in der Größe, die der Umbruch
+            ermittelt hat. Eine Datei wird dafür je Dokument einmal
+            geöffnet, gleich wie oft sie gezeichnet wird, und steht einmal
+            im PDF.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="constant">Link</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-write-operations-indexterm-5" class="indexterm"></span>eine Annotation auf der Seite, mit der Adresse und einem Rahmen
+            der Breite null. Annotationen werden nicht auf die
+            Zeichenfläche gezeichnet, sondern gehören zur Seite des PDF,
+            und deren y läuft nach oben: Hier, und nur hier, wird die
+            Position umgerechnet.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="constant">Mark</code></dt>
+<dd class="listitem"><p class="para">nichts. Die Orte der Elemente gehen an den Aufrufer, nicht
+            in die Datei: Benannte Sprungziele und eine Gliederung gibt es
+            nicht.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-write-fonts" class="section">
+<h2 class="title"><span class="label">5.3. </span>Schriften</h2>
+<p class="para"><span id="dev-write-fonts-indexterm-1" class="indexterm"></span><span id="dev-write-fonts-indexterm-2" class="indexterm"></span><code class="methodname">PdfFontCache.Font</code> liefert die Schrift zu
+      den übergebenen Merkmalen, und zwar ein einziges Objekt für jede
+      Verbindung von Familie, Größe, Schriftstärke und Schriftlage. Von den
+      neun Schriftstärken sind nur vier fett, nach
+      <code class="property">IsBold</code> in
+      <code class="filename">src<span class="nb">/p</span>df/<wbr>PdfCharacteristics.cs</code>, und
+      <code class="property">IsItalic</code> kennt zwei Schriftlagen; jeder andere
+      Wert gilt als normal oder aufrecht. Alle Schriften werden mit der
+      Unicode-Kodierung von PDFsharp verlangt. Die Datei enthält daher
+      Glyphennummern aus zwei Bytes, eine Tabelle, die von ihnen zu den
+      Zeichen zurückführt, und die benutzten Glyphen, eingebettet.</p>
+<p class="para">Hat PDFsharp keine solche Familie, so löst es eine Ausnahme aus,
+      und die sechs anderen aus <code class="property">Fallbacks</code> werden der
+      Reihe nach versucht. Ist keine davon da, so wird aus der ersten
+      Ausnahme eine <code class="classname">DssslProcessingException</code> mit dem
+      Namen der Familie. Keine Meldung sagt, welche Familie am Ende in der
+      Datei steht (<a class="xref" href="install-fonts.html#install-fonts-fallback">Abschnitt 4.5, „Die Familien, die versucht werden, wenn eine fehlt“ im Buch <cite>Installation</cite></a>). Ein Zeichen, das die
+      Schrift nicht hat, wird nicht in einer anderen gesucht: Gezeichnet
+      wird die Glyphe, die die Schrift für fehlende Zeichen hat, in deren
+      Breite.</p>
+<section id="dev-write-resolver" class="section">
+<h3 class="title"><span class="label">5.3.1. </span>Woher die Dateien kommen</h3>
+<p class="para"><span id="dev-write-resolver-indexterm-1" class="indexterm"></span><span id="dev-write-resolver-indexterm-2" class="indexterm"></span><code class="methodname">EnsureFontResolver</code> wird je Prozess einmal
+        tätig. Hat das Programm in PDFsharp einen eigenen Font-Resolver
+        eingetragen, so tut die Methode nichts. Unter Windows weist sie
+        PDFsharp an, die installierten Schriften zu verwenden. Auf jedem
+        anderen System trägt sie <code class="classname">MacFontResolver</code>
+        ein, gleich welches System das ist.</p>
+<p class="para">Dieser Font-Resolver kennt vier Verzeichnisse von macOS und
+        sucht darin eine Datei mit der Endung <code class="literal">.ttf</code>, die
+        nach der Familie benannt ist, gefolgt von
+        <code class="literal">Bold</code>, <code class="literal">Italic</code> oder beidem.
+        Gibt es keine, so nimmt er die Datei, die nur den Namen der Familie
+        trägt, und überlässt es PDFsharp, die Schrift fett zu machen und
+        schräg zu stellen. Gibt es auch diese nicht, nimmt er Arial. Da er
+        immer eine Antwort hat, kommt die Liste von
+        <code class="classname">PdfFontCache</code> auf einem Mac nie zum
+        Zug:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (line family weight posture text)
+  (<span class="k">make</span> paragraph
+    <span class="a">font-family-name:</span> family <span class="a">font-weight:</span> weight <span class="a">font-posture:</span> posture
+    (literal text)))
+
+(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">300pt</span> <span class="a">page-height:</span> <span class="n">200pt</span>
+    <span class="a">left-margin:</span> <span class="n">20pt</span> <span class="a">right-margin:</span> <span class="n">20pt</span> <span class="a">top-margin:</span> <span class="n">20pt</span> <span class="a">bottom-margin:</span> <span class="n">20pt</span>
+    (line <span class="s">"Arial"</span> 'medium 'upright <span class="s">"Arial"</span>)
+    (line <span class="s">"Helvetica"</span> 'medium 'upright <span class="s">"Helvetica"</span>)
+    (line <span class="s">"Nowhere Sans"</span> 'bold 'upright <span class="s">"Nowhere Sans, bold"</span>)
+    (line <span class="s">"Impact"</span> 'bold 'italic <span class="s">"Impact, bold and italic"</span>)
+    (line <span class="s">"Arial"</span> 'light 'back-slanted-oblique <span class="s">"light and slanted back"</span>)))</code></pre>
+<pre class="screen">
+font Arial
+font Arial,Bold
+font Impact
+page 1: 300.0 x 200.0
+  text 20.0-40.0 y 29.9 Arial 10: "Arial"
+  text 20.0-61.1 y 41.9 Arial 10: "Helvetica"
+  text 20.0-115.5 y 53.9 Arial,Bold 10: "Nowhere Sans, bold"
+  text 20.0-115.3 y 65.9 Impact slanted stroked 10: "Impact, bold and italic"
+  text 20.0-116.7 y 77.9 Arial 10: "light and slanted back"</pre>
+<p class="para">Helvetica wird nach der Tabelle
+        <code class="property">Aliases</code> zu Arial. Impact hat nur eine Datei;
+        die Schrift ist darum <span class="quote">„stroked“</span>, also fett durch eine
+        Linie um ihre Buchstaben, und <span class="quote">„slanted“</span>, schräg
+        gestellt. Was das für Benutzer bedeutet und wie ein Programm eigene
+        Schriften mitbringt, steht in
+        <a class="xref" href="install-fonts.html">Kapitel 4, „Schriften“ im Buch <cite>Installation</cite></a>.</p>
+</section>
+<section id="dev-write-measures" class="section">
+<h3 class="title"><span class="label">5.3.2. </span>Messen</h3>
+<p class="para"><span id="dev-write-measures-indexterm-1" class="indexterm"></span><span id="dev-write-measures-indexterm-2" class="indexterm"></span><code class="methodname">Width</code> fragt PDFsharp für jeden Text in
+        jeder Schrift einmal und behält die Antwort; eine Unterschneidung
+        ist darin nicht enthalten, und beim Zeichnen des Texts gibt es
+        auch keine. Die Höhe einer Zeile und die Unterlänge sind der
+        Zeilenabstand und die Unterlänge, die in der Familie der Schrift
+        angegeben sind, auf die Schriftgröße umgerechnet:
+        <code class="methodname">LineHeight</code> und
+        <code class="methodname">Descent</code>.
+        <code class="methodname">Ascent</code> ist vorhanden, wird aber von
+        niemandem verwendet, denn der Raum über einer Grundlinie ist
+        einfach das, was von der Höhe übrig bleibt.</p>
+<p class="para"><span id="dev-write-measures-indexterm-3" class="indexterm"></span><code class="methodname">ScoreMetrics</code> bestimmt die Lage der Linien
+        am Text aus den Angaben der Schrift selbst: die Unterstreichung und
+        ihre Stärke, die Linie durch den Text und für eine Linie über dem
+        Text die Höhe eines Großbuchstabens und die doppelte Stärke. Steht
+        eine dieser Angaben in der Schrift auf null, so tritt ein Anteil
+        der Schriftgröße an ihre Stelle.</p>
+</section>
+</section>
+<section id="dev-write-images" class="section">
+<h2 class="title"><span class="label">5.4. </span>Bilder</h2>
+<p class="para"><span id="dev-write-images-indexterm-1" class="indexterm"></span><span id="dev-write-images-indexterm-2" class="indexterm"></span>Der Umbruch braucht die Größe eines Bildes, das Schreiben braucht
+      das Bild. Nach der Größe wird über eine Funktion gefragt, die
+      <code class="methodname">Render</code> jedem Umbruch übergibt: Sie öffnet
+      die Datei, vermerkt Breite und Höhe in Punkt, die sich aus den Pixeln
+      und der Auflösung ergeben, und schließt die Datei wieder. Nach jedem
+      Pfad wird nur einmal gefragt. Die Antwort kann
+      <code class="literal">null</code> sein: Die Datei ist nicht da, oder PDFsharp
+      kann sie nicht lesen. Dann liefert
+      <code class="methodname">GraphicSize</code> keine Größe; die Grafik nimmt
+      keinen Platz ein und steht nicht in der Datei. Keine Meldung weist
+      darauf hin.</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> (image file)
+  (<span class="k">make</span> external-graphic <span class="a">display?:</span> <span class="n">#t</span> <span class="a">entity-system-id:</span> file <span class="a">max-width:</span> <span class="n">60pt</span>))
+
+(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence <span class="a">font-family-name:</span> <span class="s">"Arial"</span>
+    <span class="a">page-width:</span> <span class="n">200pt</span> <span class="a">page-height:</span> <span class="n">200pt</span>
+    <span class="a">left-margin:</span> <span class="n">20pt</span> <span class="a">right-margin:</span> <span class="n">20pt</span> <span class="a">top-margin:</span> <span class="n">20pt</span> <span class="a">bottom-margin:</span> <span class="n">20pt</span>
+    (<span class="k">make</span> external-graphic <span class="a">display?:</span> <span class="n">#t</span> <span class="a">entity-system-id:</span> <span class="s">"dev-write-image.png"</span>)
+    (image <span class="s">"dev-write-image.png"</span>)
+    (image <span class="s">"dev-write-broken.png"</span>)
+    (image <span class="s">"dev-write-nowhere.png"</span>)
+    (image <span class="s">"dev-write-fonts.pdf"</span>)
+    (<span class="k">make</span> paragraph (literal <span class="s">"below"</span>))))</code></pre>
+<pre class="screen">
+page 1: 200.0 x 200.0
+  image 20.0 20.0 9.6 x 4.8 (40 x 20 pixels)
+  image 20.0 24.8 60.0 x 30.0 (40 x 20 pixels)
+  text 24.0-28.0 y 60.8 Arial 2: "Arial"
+  text 24.0-32.2 y 63.2 Arial 2: "Helvetica"
+  text 24.0-43.1 y 65.6 Arial,Bold 2: "Nowhere Sans, bold"
+  text 24.0-43.1 y 68.0 Impact slanted stroked 2: "Impact, bold and italic"
+  text 24.0-43.3 y 70.4 Arial 2: "light and slanted back"
+  text 20.0-46.1 y 104.7 Arial 10: "below"</pre>
+<p class="para">Die beschädigte und die fehlende Datei hinterlassen keine Lücke.
+      Die letzte Datei ist ein PDF: PDFsharp nimmt dessen erste Seite als
+      Bild, und ihr Text bleibt Text. Ein Pfad, der nicht absolut ist, gilt
+      vom aktuellen Verzeichnis des Programms aus, nicht von dort, wo das
+      Stylesheet oder das Dokument liegt
+      (<code class="methodname">ResolveImagePath</code>).</p>
+</section>
+<section id="dev-write-labels" class="section">
+<h2 class="title"><span class="label">5.5. </span>Seitenbezeichnungen</h2>
+<p class="para"><span id="dev-write-labels-indexterm-1" class="indexterm"></span>Hat irgendeine Seite eine andere Zählart als
+      <code class="literal">"1"</code>, so teilt <code class="methodname">PageLabels</code>
+      dem PDF-Reader mit, wie die Seiten heißen: Bei der ersten Seite und
+      überall, wo die Zählart wechselt, steht ein Eintrag mit der Zählart
+      und der Nummer, ab der weitergezählt wird. Das ist die Nummer der
+      Seite im ganzen Dokument, denn diese zeigen auch die Kopf- und
+      Fußzeilen. PDFsharp hat dafür keinen Aufruf; deshalb werden die
+      Einträge aus seinen Arrays und Dictionarys zusammengesetzt und in den
+      Katalog der Datei eingehängt.</p>
+</section>
+<section id="dev-write-locations" class="section">
+<h2 class="title"><span class="label">5.6. </span>Die Orte der Elemente</h2>
+<p class="para"><span id="dev-write-locations-indexterm-1" class="indexterm"></span><span id="dev-write-locations-indexterm-2" class="indexterm"></span>Eine <code class="classname">PdfElementLocation</code>, definiert in
+      <code class="filename">src<span class="nb">/p</span>df/<wbr>PdfDocument.cs</code>, besteht aus einer Seite,
+      ab 1 gezählt, und einem Punkt, von der linken oberen Ecke der Seite
+      aus gemessen. <code class="property">PdfRenderer<wbr>.Locations</code> enthält einen
+      solchen Ort für jedes Element, das eine Marke hinterlassen hat, unter
+      dem Namen, den der Builder für die Marke gebildet hat.
+      <code class="methodname">PdfFOTBuilder<wbr>.Render</code> behält die Orte der
+      Elemente, die eine ID haben, und benennt sie nach der ID; diese Orte
+      liefert <code class="methodname">GeneratePdfWithLocations</code>. Der Punkt
+      stammt aus dem letzten Lauf und gibt daher an, wo das Element in der
+      Datei steht.</p>
+</section>
+<section id="dev-write-file" class="section">
+<h2 class="title"><span class="label">5.7. </span>Was in der Datei von PDFsharp stammt</h2>
+<p class="para"><span id="dev-write-file-indexterm-1" class="indexterm"></span><span id="dev-write-file-indexterm-2" class="indexterm"></span>Die Datei ist ein PDF 1.7. Außer dem Gezeichneten enthält sie
+      Angaben, die dieses Programm nicht macht und die sich auch durch kein
+      Stylesheet abschalten lassen: das Datum, den Namen PDFsharp als
+      Ersteller und als Erzeuger, dasselbe noch einmal als XML-Metadaten
+      mit leeren Feldern für Titel und Autor, und eine Kennung. Einen
+      Titel, eine Sprache und eine Struktur für Screenreader gibt es
+      nicht.</p>
+<p class="para">Dasselbe Dokument ergibt bei jedem Lauf dieselben Seiten, aber
+      nicht dieselben Bytes.
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>21-<wbr>dev/<wbr>dev-<wbr>write-<wbr>twice.cs</code> schreibt
+      ein Dokument zweimal und nimmt nacheinander alles heraus, worin sich
+      die beiden Dateien unterscheiden:</p>
+<pre class="screen">
+as long: True, the same: False
+without the date: not the same
+without the number of the file: not the same
+without the prefix of a font: not the same
+without the numbers in the metadata: the same</pre>
+<p class="para">Das Präfix besteht aus den sechs Buchstaben vor dem Namen einer
+      eingebetteten Schrift; sie werden jedes Mal zufällig gezogen. Sind
+      alle vier Dinge herausgenommen, so sind die beiden Dateien Byte für
+      Byte gleich: Der Inhalt der Seiten, die Reihenfolge der Objekte und
+      die Teilschriften sind immer gleich. Auf einem anderen Rechner können
+      sie anders ausfallen, weil dort andere Schriftdateien liegen können.
+      Deshalb lässt sich hier nichts durch einen Vergleich von Bytes
+      testen; die Beispiele vergleichen, was
+      <code class="filename">book<span class="nb">/t</span>ools/<wbr>pdfcheck.py</code> aus der Datei herausliest
+      (<a class="xref" href="dev-books.html#dev-books-examples">Abschnitt 8.3</a>).</p>
+</section>
+<section id="dev-write-state" class="section">
+<h2 class="title"><span class="label">5.8. </span>Was zwischen zwei Dokumenten erhalten bleibt</h2>
+<p class="para"><span id="dev-write-state-indexterm-1" class="indexterm"></span><span id="dev-write-state-indexterm-2" class="indexterm"></span>Schriften, Breiten und Bildgrößen werden für einen einzigen Aufruf
+      von <code class="methodname">Render</code> aufbewahrt und mit ihm verworfen.
+      Auch ein Server, der lange läuft, behält also nichts von den
+      Dokumenten, die er geschrieben hat. Zweierlei bleibt für den ganzen
+      Prozess erhalten: die globalen Schrifteinstellungen von PDFsharp mit
+      den Schriftdaten, die es gelesen hat, und
+      <code class="property">resolverChecked_</code>; diese Variable sagt, dass
+      <code class="methodname">EnsureFontResolver</code> gelaufen ist.</p>
+<p class="para">Mehrere Threads können gleichzeitig Dokumente schreiben: 64
+      Umwandlungen, je acht gleichzeitig und viele Male wiederholt,
+      ergaben ausnahmslos vollständige Dateien. Eine Lücke ist im Code zu
+      erkennen: <code class="property">resolverChecked_</code> wird wahr, bevor der
+      Font-Resolver eingetragen ist. Ein zweiter Thread, der genau
+      dazwischen kommt, hält die Sache für erledigt und verlangt von
+      PDFsharp eine Schrift, obwohl noch kein Font-Resolver da ist. Ein
+      Programm, das gleich mit vielen Threads beginnt, trägt selbst einen
+      Font-Resolver ein oder schreibt zuerst ein einzelnes
+      Dokument.</p>
+</section>
+<section id="dev-write-must" class="section">
+<h2 class="title"><span class="label">5.9. </span>Was gelten muss</h2>
+<p class="para">Wie in <a class="xref" href="dev-layout.html#dev-layout-must">Abschnitt 4.14</a> sind die genannten
+      Beispiele diejenigen, deren Ergebnis sich änderte, wenn die Regel
+      verletzt wurde; gibt es keines, so steht das dabei.</p>
+<section id="dev-write-as-measured" class="section">
+<h3 class="title"><span class="label">5.9.1. </span>Ein Text wird so breit gezeichnet, wie er gemessen wurde</h3>
+<p class="para"><span id="dev-write-as-measured-indexterm-1" class="indexterm"></span>Der Umbruch entscheidet, wo das nächste Wort steht, und nichts
+        berichtigt das hinterher. Was einen Text breiter oder schmaler
+        macht, steht deshalb an zwei Stellen: in der Breite des Atoms, in
+        <code class="methodname">TextAtoms</code>, und beim Zeichnen, in
+        <code class="methodname">Write</code>. Ein Beispiel ist die Laufweite:
+        Beim Messen zählt sie einmal für jedes Zeichen, auch für das
+        letzte, und beim Zeichnen kommt sie hinter jedem Zeichen hinzu.
+        Fehlt eines von beiden, so laufen Wörter ineinander oder stehen zu
+        weit auseinander:
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>06-<wbr>text/<wbr>text-<wbr>letters.cmd</code>. Für
+        Unterschneidung oder Ligaturen, falls sie einmal gewünscht werden,
+        gilt dasselbe.</p>
+</section>
+<section id="dev-write-resolver-first" class="section">
+<h3 class="title"><span class="label">5.9.2. </span>Der Font-Resolver des Programms geht vor</h3>
+<p class="para"><span id="dev-write-resolver-first-indexterm-1" class="indexterm"></span>PDFsharp hat für den ganzen Prozess einen einzigen Font-Resolver,
+        und der gehört dem Programm, das die Bibliothek verwendet.
+        <code class="methodname">EnsureFontResolver</code> trägt nur dann einen
+        ein, wenn noch keiner da ist, und sieht nach, bevor die erste
+        Schrift erzeugt wird. Eine Bibliothek, die ihn ersetzte, nähme
+        allem anderen, was das Programm mit PDFsharp tut, die Schriften
+        weg, und unter Linux, wo <code class="classname">MacFontResolver</code>
+        nichts findet, stünde das Programm ganz ohne Schriften da. Das
+        Beispiel
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>01-<wbr>install/<wbr>install-<wbr>fonts-<wbr>resolver.cs</code>
+        sichert die Regel.</p>
+</section>
+<section id="dev-write-simulated" class="section">
+<h3 class="title"><span class="label">5.9.3. </span>Eine Datei, die für eine andere einspringt, sagt, was ihr fehlt</h3>
+<p class="para">Nimmt <code class="classname">MacFontResolver</code> für den fetten
+        oder kursiven Schnitt einer Familie deren einfache Datei, so gibt
+        er mit ihr weiter, ob fett und ob kursiv verlangt war, und PDFsharp
+        zeichnet den Unterschied. Ohne diese Angaben sähe der fette Text einer solchen
+        Familie aus wie der übrige, und kein Fehler wiese darauf hin. Das
+        Beispiel
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>21-<wbr>dev/<wbr>dev-<wbr>write-<wbr>fonts.cmd</code>
+        sichert die Regel.</p>
+</section>
+<section id="dev-write-dashes" class="section">
+<h3 class="title"><span class="label">5.9.4. </span>Ein Strichmuster hat eine gerade Anzahl von Längen und zählt in Stiftbreiten</h3>
+<p class="para"><span id="dev-write-dashes-indexterm-1" class="indexterm"></span>Der Umbruch gibt Striche in Punkt an. PDFsharp erwartet sie als
+        Vielfache der Stiftbreite; <code class="methodname">Pen</code> teilt sie
+        also durch diese, und den Versatz ebenso. Ein Muster aus einer
+        oder drei Längen wiederholt sich so, dass Striche und Lücken die
+        Plätze tauschen; PDFsharp würde eine eigene Lücke hinzufügen,
+        darum wird das Muster zweimal geschrieben. Ein Muster nur aus
+        Nullen gilt als durchgezogene Linie. Das Beispiel
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>21-<wbr>dev/<wbr>dev-<wbr>write-<wbr>links.cmd</code>
+        sichert die Regel; seine erste Linie hat das Muster 6, und
+        geschrieben wird 6 6:</p>
+<pre class="screen">
+  text 20.0-52.2 y 29.9 Arial 10: "onetwo"
+  line 20.0 33.0 - 120.0 33.0 width 2 dash 6 6
+  line 20.0 41.0 - 120.0 41.0 width 2 dash 6 2 from 3
+  link 20.0 20.0 16.7 x 12.0 opens https://example.org/
+  link 36.7 20.0 15.6 x 12.0 opens https://example.org/</pre>
+</section>
+<section id="dev-write-link-object" class="section">
+<h3 class="title"><span class="label">5.9.5. </span>Einen Link erkennt man an seinem Objekt, nicht an seiner Adresse</h3>
+<p class="para"><span id="dev-write-link-object-indexterm-1" class="indexterm"></span>Der Builder erzeugt für jedes Link-Flow-Objekt einen
+        <code class="classname">PdfLink</code>, und
+        <code class="methodname">SetAtoms</code> vergleicht die Objekte. Zwei
+        Links nebeneinander mit derselben Adresse, etwa zwei Verweise auf
+        dasselbe Kapitel, sind zwei Rechtecke, wie in der Ausgabe oben.
+        Vergliche man die Adressen, so wäre es nur eines. Wird ein
+        <code class="classname">PdfCharacteristics</code> kopiert, so bleibt der
+        Verweis auf das Objekt derselbe, und das muss so sein: Würde der
+        Link mitkopiert, so endete er bei jedem Wechsel der Schrift. Das
+        Beispiel
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>21-<wbr>dev/<wbr>dev-<wbr>write-<wbr>links.cmd</code>
+        sichert die Regel.</p>
+</section>
+<section id="dev-write-turned-once" class="section">
+<h3 class="title"><span class="label">5.9.6. </span>Nur für Annotationen wird y umgerechnet</h3>
+<p class="para">Alles, was über die Zeichenfläche geht, behält das y des
+        Umbruchs. Was an der Zeichenfläche vorbei in die Seite des PDF
+        gelangt, zählt von der Unterkante aus und gibt die untere Ecke
+        seines Rechtecks an: die Höhe der Seite weniger y weniger die Höhe
+        des Rechtecks. Mit einem Formularfeld oder einem Sprungziel
+        verhielte es sich wie mit dem Link. Das Beispiel
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>06-<wbr>text/<wbr>text-<wbr>link.cmd</code> sichert
+        die Regel.</p>
+</section>
+<section id="dev-write-label-number" class="section">
+<h3 class="title"><span class="label">5.9.7. </span>Eine Seitenbezeichnung zählt ab der gedruckten Nummer weiter</h3>
+<p class="para">Die Nummer in einem Eintrag der Seitenbezeichnungen ist
+        <code class="property">Number</code> der Seite, nicht 1. Sonst bezeichnet
+        der PDF-Reader eine Seite mit 1, in deren Fußzeile 2 steht. Das
+        Beispiel
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>05-<wbr>pages/<wbr>pages-<wbr>numbers.cmd</code>
+        sichert die Regel. Falls die Seitennummern einmal in einer
+        Seitenfolge neu beginnen sollen, ändern sich die Nummer im Eintrag
+        und die gedruckte zusammen.</p>
+</section>
+<section id="dev-write-stream" class="section">
+<h3 class="title"><span class="label">5.9.8. </span>Der Stream gehört dem Aufrufer</h3>
+<p class="para"><span id="dev-write-stream-indexterm-1" class="indexterm"></span>In den Stream wird geschrieben, und er bleibt offen;
+        <code class="methodname">GeneratePdfBytes</code> selbst liest ihn danach.
+        Er muss seine Position angeben und zurückgehen können, weil
+        PDFsharp das verlangt. Ein Stream, der nur vorwärts geht, etwa ein
+        komprimierender oder die Antwort eines Webservers, führt zu einer
+        <code class="code">NotSupportedException</code>: Ein Programm mit einem solchen
+        Stream lässt sich die Bytes geben und kopiert sie. Das Beispiel
+        <code class="filename">book<span class="nb">/e</span>xamples/<wbr>21-<wbr>dev/<wbr>dev-<wbr>write-<wbr>streams.cs</code>
+        sichert die Regel; es versucht es erst mit einem solchen Stream und
+        dann mit einem, der zurückgehen kann:</p>
+<pre class="screen">
+not supported
+written, and still open: True</pre>
+</section>
+<section id="dev-write-no-page" class="section">
+<h3 class="title"><span class="label">5.9.9. </span>Ein Dokument ohne Seite ist ein Fehler, und nicht unserer</h3>
+<p class="para"><span id="dev-write-no-page-indexterm-1" class="indexterm"></span>Eine Seitenfolge, die nichts zeigt, ergibt keine Seite, und
+        PDFsharp lehnt es ab, ein Dokument ohne Seiten zu speichern. Weder
+        <code class="methodname">Render</code> noch seine Aufrufer prüfen das. Die
+        Ausnahme stammt von PDFsharp und ist keine
+        <code class="classname">DssslProcessingException</code>; das Werkzeug
+        bricht mit einer Aufrufliste ab und hinterlässt die leere Datei,
+        die es angelegt hatte:</p>
+<pre class="programlisting">
+<code class="language-sh">{ dazzle -t pdf -o dev-write-empty.pdf -d dev-write-empty.dsl \
+  <span class="s">"$DAZZLE_SGML/xml.dcl"</span> dev-layout.xml <span class="n">2</span>&#62; dev-write-empty.log; } <span class="n">2</span>&#62; /dev/null
+<span class="k">echo</span> <span class="s">"[exit $?]"</span>
+head -<span class="n">1</span> dev-write-empty.log
+wc -c &#60; dev-write-empty.pdf | tr -d <span class="s">' '</span></code></pre>
+<pre class="screen">
+[exit 134]
+Unhandled exception. System.InvalidOperationException: Cannot save a PDF document with no pages.
+0</pre>
+<p class="para">Anders ist es bei einem Dokument ganz ohne Seitenfolge:
+        <code class="methodname">PdfFOTBuilder<wbr>.Finish</code> kehrt zurück, bevor
+        etwas geschrieben wird.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-layout.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 4. Wie die Seiten gesetzt werden</span></a><a rel="next" class="next" href="dev-packages.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 6. Projekte, Pakete und Veröffentlichung</span></a></nav>
+</footer>
+</body>
+</html>

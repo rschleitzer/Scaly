@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../favicon.ico" sizes="16x16 32x32">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <title>dazzle-net — DSSSL stylesheets on .NET — scaly.io</title>
+    <meta name="description" content="dazzle-net runs DSSSL stylesheets over SGML and XML documents on .NET: a command that writes trees of text files or a PDF, and a C# library that sets pages from a program.">
+    <link rel="stylesheet" href="../fonts/fonts.css">
+    <link rel="stylesheet" href="../dazy/site.css">
+    <style>
+        .points { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; }
+        .points h2 { font-size: 1.0625rem; letter-spacing: 0; margin: 0 0 6px; }
+        .points p { color: var(--text-muted); font-size: 0.9375rem; }
+        @media (max-width: 760px) { .points { grid-template-columns: 1fr; } }
+        .first { max-width: 760px; margin-top: 28px; }
+    </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header class="top">
+    <div class="top-in">
+        <a class="logo" href="../"><img src="../scaly-lizard.svg" width="32" height="32" alt=""><span class="logo-text">scaly<span class="logo-tld">.io</span></span></a>
+        <nav aria-label="dazzle-net">
+            <a class="product" href="./" aria-current="page">dazzle-net</a>
+            <a href="#install">Use it</a>
+            <a href="book/">Handbooks</a>
+            <span class="sep" aria-hidden="true"></span>
+            <a href="../dazzle/">dazzle</a>
+            <a href="../dazy/">dazy</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+<div class="wide hero">
+    <div class="intro">
+        <h1>DSSSL stylesheets, on .NET.</h1>
+        <p class="lead">dazzle-net runs a DSSSL stylesheet over an SGML or XML document and writes text files, a whole tree of them if you like, or a PDF. <strong>It is a command for the shell and a library for a C# program.</strong></p>
+    </div>
+    <div class="first">
+<pre class="code"><code>(element model
+  (make directory path: <span class="s">"step1"</span>
+    (process-children)))
+
+(element record
+  (make entity system-id: (string-append (name-of (current-node)) <span class="s">".cs"</span>)
+    (line <span class="s">"public class "</span> (name-of (current-node)))
+    (line <span class="s">"{"</span>)
+    (process-node-list (children-named <span class="s">"field"</span>))
+    (line <span class="s">"}"</span>)))</code></pre>
+        <p class="muted">From the generator the User's Guide builds up in three steps: a file of C# for each record of a model. <code>name-of</code>, <code>children-named</code> and <code>line</code> are three small procedures of the stylesheet.</p>
+    </div>
+</div>
+
+<div class="container after-hero">
+
+    <section aria-labelledby="what">
+        <p class="section-label" id="what">What it does</p>
+        <div class="points">
+            <div>
+                <h2>Trees of files</h2>
+                <p>A flow object for a file, one for a directory, others for elements, declarations and plain text: a stylesheet turns a model into the sources of a program and lays them out where they belong.</p>
+            </div>
+            <div>
+                <h2>Pages</h2>
+                <p>Headers and footers, page numbers and references to pages, page models and balanced columns, tables with spans and borders whose header rows come again on every page, leaders, links, graphics.</p>
+            </div>
+            <div>
+                <h2>From a program</h2>
+                <p>One call takes a document and a stylesheet and gives back the PDF. Another says too where on its page each element with an ID begins, for a program that draws there afterwards.</p>
+            </div>
+            <div>
+                <h2>The engine of Jade</h2>
+                <p>Documents are parsed and stylesheets evaluated by OpenSP and OpenJade, ported to C#: SGML as well as XML, document types, entities and catalogs.</p>
+            </div>
+        </div>
+    </section>
+
+    <section aria-labelledby="install">
+        <p class="section-label" id="install">Use it</p>
+        <p>The library, for a project on .NET 10:</p>
+<pre class="code"><code>dotnet add package Dazzle.Pdf</code></pre>
+<pre class="code"><code><span class="k">using</span> Dazzle.Pdf;
+
+DssslProcessor.GeneratePdf(<span class="s">"letter.xml"</span>, <span class="s">"letter.dsl"</span>, <span class="s">"letter.pdf"</span>);</code></pre>
+        <p style="margin-top:14px">The command, as a tool of .NET:</p>
+<pre class="code"><code>dotnet tool install -g Dazzle.Cli
+dazzle -t pdf -o letter.pdf -d letter.dsl letter.sgml</code></pre>
+        <p class="muted">The published command has an older PDF backend than the library. <a href="book/install-what.html">What There Is to Install</a> says what it lacks, and <a href="book/install-tool.html">The Tool</a> how to build today's.</p>
+    </section>
+
+    <section aria-labelledby="handbooks">
+        <p class="section-label" id="handbooks">Handbooks</p>
+        <h2 id="book">The dazzle-net Book</h2>
+        <p>The handbooks of dazzle-net are one DocBook document, a set of three books. The stylesheets and programs they show are run again when the program changes, and what they print and the PDFs they write are compared with what the books say. The PDFs of the books are set by <a href="../dazzle/">dazzle</a>. All of it is a first draft.</p>
+        <!-- handbooks: written by docs/books.sh -->
+        <div class="handbooks">
+            <article class="handbook">
+                <h3><a href="book/book-install.html">Installation</a></h3>
+                <p class="handbook-sub">Getting the command and the library</p>
+                <p>What there is and what it needs: the command dazzle as a tool of .NET and built from the sources, the library in a project of your own, which versions go together, and the fonts a PDF is set in on each system.</p>
+                <ul class="handbook-forms">
+                    <li><span class="handbook-language">English</span><span class="handbook-get"><a class="tag" href="book/book-install.html">Read it here</a><a class="tag" href="book/index-install.html">Index</a><span class="handbook-pdf"><a class="tag" href="book/dazzle-net-install.pdf">PDF</a><span class="handbook-size">21 pages, 873 kB</span></span></span></li>
+                    <li lang="de"><span class="handbook-language">Deutsch</span><span class="handbook-get"><a class="tag" href="book/de/book-install.html" hreflang="de">Hier lesen</a><a class="tag" href="book/de/index-install.html" hreflang="de">Stichwortverzeichnis</a><span class="handbook-pdf"><a class="tag" href="book/de/dazzle-net-install.pdf" hreflang="de">PDF</a><span class="handbook-size">23 Seiten, 892 kB</span></span></span></li>
+                </ul>
+            </article>
+            <article class="handbook">
+                <h3><a href="book/book-user.html">User&#x27;s Guide</a></h3>
+                <p class="handbook-sub">Text and pages from documents and stylesheets</p>
+                <p>The manual of dazzle-net: the first stylesheet, the command and its options, files of text written from a document, pages, paragraphs, tables, documents in DocBook, and the library called from C#. The appendices list every flow object class, every characteristic and every extension with what is done with it, and at the end what is not here.</p>
+                <ul class="handbook-forms">
+                    <li><span class="handbook-language">English</span><span class="handbook-get"><a class="tag" href="book/book-user.html">Read it here</a><a class="tag" href="book/index-index.html">Index</a><span class="handbook-pdf"><a class="tag" href="book/dazzle-net-user.pdf">PDF</a><span class="handbook-size">138 pages, 3.9 MB</span></span></span></li>
+                    <li lang="de"><span class="handbook-language">Deutsch</span><span class="handbook-title">Benutzerhandbuch</span><span class="handbook-get"><a class="tag" href="book/de/book-user.html" hreflang="de">Hier lesen</a><a class="tag" href="book/de/index-index.html" hreflang="de">Stichwortverzeichnis</a><span class="handbook-pdf"><a class="tag" href="book/de/dazzle-net-user.pdf" hreflang="de">PDF</a><span class="handbook-size">145 Seiten, 4,0 MB</span></span></span></li>
+                </ul>
+            </article>
+            <article class="handbook">
+                <h3><a href="book/book-developer.html">Developer&#x27;s Guide</a></h3>
+                <p class="handbook-sub">How the program is made, for whoever changes it</p>
+                <p>How dazzle-net is built: its projects and the engine under them, how flow objects become files of text, how pages are laid out and written to a PDF, the packages, a change and what it owes, and these books. Each chapter says what its piece is for, how its parts work together, and what must hold in it.</p>
+                <ul class="handbook-forms">
+                    <li><span class="handbook-language">English</span><span class="handbook-get"><a class="tag" href="book/book-developer.html">Read it here</a><a class="tag" href="book/index-developer.html">Index</a><span class="handbook-pdf"><a class="tag" href="book/dazzle-net-developer.pdf">PDF</a><span class="handbook-size">68 pages, 2.5 MB</span></span></span></li>
+                    <li lang="de"><span class="handbook-language">Deutsch</span><span class="handbook-title">Entwicklerhandbuch</span><span class="handbook-get"><a class="tag" href="book/de/book-developer.html" hreflang="de">Hier lesen</a><a class="tag" href="book/de/index-developer.html" hreflang="de">Stichwortverzeichnis</a><span class="handbook-pdf"><a class="tag" href="book/de/dazzle-net-developer.pdf" hreflang="de">PDF</a><span class="handbook-size">73 Seiten, 2,6 MB</span></span></span></li>
+                </ul>
+            </article>
+        </div>
+        <p class="handbooks-all"><a class="tag" href="book/">All of them, with their contents</a><a class="tag" href="book/de/" lang="de" hreflang="de">Alle, mit ihrem Inhalt</a></p>
+        <!-- /handbooks -->
+    </section>
+
+    <section aria-labelledby="which">
+        <p class="section-label" id="which">dazzle-net or dazzle</p>
+        <p><a href="../dazzle/">dazzle</a> is the same idea in <a href="../scaly/">Scaly</a>, a program of its own that needs no .NET. It hyphenates, sets formulas and footnotes, writes HTML and more formats, runs in the browser and is much the faster of the two; the DocBook stylesheets of <a href="../dazy/">dazy</a> are written for it. dazzle-net is for a program in C# that sets a PDF without leaving its process, and for a shop where the tools are .NET. A stylesheet that keeps to the standard and to what both have runs in either. <a href="book/not-here.html">What Is Not Here</a> compares them line by line.</p>
+    </section>
+
+    <section aria-labelledby="not">
+        <p class="section-label" id="not">Not here</p>
+        <p>What you would meet first:</p>
+        <ul class="plain not-here" style="margin-top:14px">
+            <li>It hyphenates nothing by itself: a line breaks at the soft hyphens the text has.</li>
+            <li>No footnotes, no formulas, no text beside the text; what such flow objects hold is set in its place, or the run ends.</li>
+            <li>No widow or orphan control.</li>
+            <li>Fonts are found on macOS and Windows. On Linux a program brings its own, or the machine is given some.</li>
+            <li>Not every mistake in a stylesheet is told: a misspelt characteristic or a procedure nobody defined passes without a word.</li>
+        </ul>
+        <p class="muted" style="margin-top:14px">The whole list: <a href="book/not-here.html">What Is Not Here</a> in the User's Guide.</p>
+    </section>
+
+    <section aria-labelledby="source">
+        <p class="section-label" id="source">Where it comes from</p>
+        <p>dazzle-net is written in C# and is free software under the MIT License. The engine is <a href="https://github.com/rschleitzer/openjade-net">openjade-net</a>, a port of James Clark's OpenSP and OpenJade with the license of the original; the PDF file is written with PDFsharp.</p>
+        <p>How a flow object travels from the engine to the page, and what must hold when the program is changed, is the subject of the <a href="book/book-developer.html">Developer's Guide</a>, from <a href="book/dev-overview.html">the overview</a> to <a href="book/dev-change.html">a change</a>.</p>
+        <p><a class="tag" href="https://github.com/rschleitzer/dazzle-net">Source on GitHub</a> <a class="tag" href="https://www.nuget.org/packages/Dazzle.Pdf">Dazzle.Pdf on nuget.org</a></p>
+    </section>
+</div>
+</main>
+
+<footer class="footer">
+    <a href="../">scaly.io</a>
+    <a href="../dazzle/">dazzle</a>
+    <a href="../dazy/">dazy</a>
+    <a href="https://github.com/rschleitzer/dazzle-net">GitHub</a>
+    <span class="grow"></span>
+    <span>Made by Ralf Schleitzer</span>
+</footer>
+
+<script src="../dazy/site.js"></script>
+</body>
+</html>

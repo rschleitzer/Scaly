@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anhang B. Alle Merkmale – Das dazzle-net-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-net-Buch">
+<link rel="up" href="book-user.html" title="Benutzerhandbuch">
+<link rel="prev" href="ref-classes.html" title="Anhang A. Flow-Objekt-Klassen">
+<link rel="next" href="ref-extensions.html" title="Anhang C. Erweiterungen">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../ref-characteristics.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page appendix">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-net-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><span aria-current="page">Anhang B. Alle Merkmale</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="ref-classes.html" title="Anhang A. Flow-Objekt-Klassen"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-user.html" title="Benutzerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-net-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="ref-extensions.html" title="Anhang C. Erweiterungen"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../ref-characteristics.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="ref-characteristics" class="appendix">
+<h1 class="title"><span class="label">Anhang B. </span>Alle Merkmale</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="ref-characteristics.html#ref-characteristics-values"><span class="label">B.1. </span>Werte, richtige und falsche</a></li>
+<li class="section"><a href="ref-characteristics.html#ref-characteristics-initial"><span class="label">B.2. </span>Womit das Backend beginnt</a></li>
+<li class="section"><a href="ref-characteristics.html#ref-characteristics-text"><span class="label">B.3. </span>Gelesen: Text</a></li>
+<li class="section"><a href="ref-characteristics.html#ref-characteristics-paragraph"><span class="label">B.4. </span>Gelesen: Absatz und Zeile</a></li>
+<li class="section"><a href="ref-characteristics.html#ref-characteristics-page"><span class="label">B.5. </span>Gelesen: Seite und Spalten</a></li>
+<li class="section"><a href="ref-characteristics.html#ref-characteristics-table"><span class="label">B.6. </span>Gelesen: Tabellen, Linien und Grafiken</a></li>
+<li class="section"><a href="ref-characteristics.html#ref-characteristics-only"><span class="label">B.7. </span>Nur mit dem Anfangswert erlaubt</a></li>
+<li class="section"><a href="ref-characteristics.html#ref-characteristics-passed"><span class="label">B.8. </span>Übergangen</a></li>
+<li class="section"><a href="ref-characteristics.html#ref-characteristics-arguments"><span class="label">B.9. </span>Nicht geerbte Merkmale einer Flow-Objekt-Klasse</a></li>
+</ol>
+</nav>
+<p class="para"><span id="ref-characteristics-indexterm-1" class="indexterm"></span>Die
+    Engine kennt 146 geerbte Merkmale der Norm. Das PDF-Backend liest 49
+    davon, lässt bei neun nur den Anfangswert zu und übergeht die übrigen 88.
+    Dieser Anhang enthält sie alle und danach die nicht geerbten Merkmale der
+    Flow-Objekt-Klassen. Die Merkmale von dazzle-net selbst stehen in
+    <a class="xref" href="ref-extensions.html#ref-extensions-characteristics">Abschnitt C.3</a>.</p>
+<p class="para">All das gilt für <code class="option"><span class="nb">-t p</span>df</code>. In dem Text, den
+    <code class="option"><span class="nb">-t s</span>gml</code> und <code class="option"><span class="nb">-t x</span>ml</code> schreiben, ist von
+    keinem Merkmal etwas zu sehen.</p>
+<section id="ref-characteristics-values" class="section">
+<h2 class="title"><span class="label">B.1. </span>Werte, richtige und falsche</h2>
+<p class="para"><span id="ref-characteristics-values-indexterm-1" class="indexterm"></span><span id="ref-characteristics-values-indexterm-2" class="indexterm"></span>Eine
+      Länge wird mit ihrer Maßeinheit geschrieben. Auch eine ganze Zahl ohne
+      Einheit ist eine Länge, und zwar in Tausendsteln eines Punkts.
+      Enthält die Länge einen Anteil von <code class="literal">(display<span class="nb">-s</span>ize)</code>,
+      geht das Merkmal verloren (<a class="xref" href="text.html#text-indents">Abschnitt 5.3</a>) und, wenn es nicht vererbt wird, das ganze Flow-Objekt (<a class="xref" href="tables.html#tables-widths-computed">Abschnitt 6.2.1</a>).</p>
+<p class="para"><span id="ref-characteristics-values-indexterm-3" class="indexterm"></span>Ein Wert der
+      falschen Art wird gemeldet, das Merkmal behält den Wert, den es hatte,
+      und das PDF wird geschrieben:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">300pt</span> <span class="a">page-height:</span> <span class="n">200pt</span>
+    <span class="a">left-margin:</span> <span class="n">50pt</span> <span class="a">right-margin:</span> <span class="n">50pt</span> <span class="a">top-margin:</span> <span class="n">20pt</span> <span class="a">bottom-margin:</span> <span class="n">20pt</span>
+    (<span class="k">make</span> paragraph <span class="a">justify-spread?:</span> <span class="n">#t</span> (literal <span class="s">"one"</span>))
+    (<span class="k">make</span> paragraph <span class="a">break-before:</span> <span class="n">#f</span> (literal <span class="s">"two"</span>))
+    (<span class="k">make</span> paragraph <span class="a">start-indent:</span> <span class="s">"10pt"</span> (literal <span class="s">"three"</span>))
+    (<span class="k">make</span> paragraph <span class="a">quadding:</span> 'middle (literal <span class="s">"four"</span>))
+    (<span class="k">make</span> paragraph <span class="a">quadding:</span> 'after <span class="a">start-ident:</span> <span class="n">10pt</span> (literal <span class="s">"five"</span>))
+    (<span class="k">make</span> paragraph <span class="a">start-indent:</span> <span class="n">10000</span> (literal <span class="s">"six"</span>))))</code></pre>
+<pre class="screen">
+dazzle:ref-characteristics-refused.dsl:15:58:E: Invalid value for
+    characteristic quadding
+dazzle:ref-characteristics-refused.dsl:15:58:E: Invalid value for
+    characteristic start-indent
+dazzle:ref-characteristics-refused.dsl:15:58:E: Invalid value for
+    characteristic break-before
+dazzle:ref-characteristics-refused.dsl:15:58:E: notSupportedInPageModel:
+    justify-spread? other than its initial value
+[exit 0]</pre>
+<pre class="screen">
+  text 50.0-66.7 y 29.9 Arial 10: "one"
+  text 50.0-65.5 y 41.9 Arial 10: "two"
+  text 50.0-72.8 y 53.9 Arial 10: "three"
+  text 50.0-67.2 y 65.9 Arial 10: "four"
+  text 50.0-65.5 y 77.9 Arial 10: "five"
+  text 60.0-72.2 y 89.9 Arial 10: "six"</pre>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Als Stelle ist in einer solchen Meldung nicht die des Merkmals
+          angegeben, sondern das Ende des Stylesheet-Texts, in
+          welcher Form der Fehler auch steckt, und die Zeilennummer ist um
+          eins zu hoch. Suchen Sie nach dem Namen in der Meldung.</p>
+</li>
+<li class="listitem"><p class="para">Ein Merkmal, dessen Werte Symbole sind, nimmt jedes Symbol an,
+          das die Engine kennt, wie oben <code class="literal">'after</code> für
+          <code class="literal">quadding</code>, und lehnt <code class="literal">#f</code> ab,
+          auch wenn die Norm es vorsieht wie bei
+          <code class="literal">break-<wbr>before</code>. Lassen Sie das Merkmal
+          stattdessen weg.</p>
+</li>
+<li class="listitem"><p class="para"><span id="ref-characteristics-values-indexterm-4" class="indexterm"></span>Ein
+          Name, der kein Merkmal ist, wie oben
+          <code class="literal">start-<wbr>ident</code>, wird ohne Meldung übergangen, ebenso
+          ein nicht geerbtes Merkmal, das die Flow-Objekt-Klasse nicht
+          hat.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="ref-characteristics-initial" class="section">
+<h2 class="title"><span class="label">B.2. </span>Womit das Backend beginnt</h2>
+<p class="para"><span id="ref-characteristics-initial-indexterm-1" class="indexterm"></span><span id="ref-characteristics-initial-indexterm-2" class="indexterm"></span>Die
+      Tabellen weiter unten sagen, womit das Backend setzt, wenn das
+      Stylesheet nichts angibt. Die Engine hat eine eigene Liste, und
+      <code class="literal">inherited-</code> vor dem Namen eines Merkmals fragt diese
+      Liste ab. In Folgendem unterscheiden sich die beiden:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Merkmal</th>
+<th class="entry" scope="col">Das Backend</th>
+<th class="entry" scope="col">Die Engine sagt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">font<span class="nb">-f</span>amily<span class="nb">-n</span>ame</code></td>
+<td class="entry"><code class="literal">"Helvetica"</code></td>
+<td class="entry"><code class="literal">"iso<span class="nb">-s</span>erif"</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">page<span class="nb">-w</span>idth</code>, <code class="literal">page<span class="nb">-h</span>eight</code></td>
+<td class="entry">595,276 pt; 841,89 pt</td>
+<td class="entry">612 pt; 792 pt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">left<span class="nb">-m</span>argin</code>, <code class="literal">right-<wbr>margin</code>, <code class="literal">top<span class="nb">-m</span>argin</code>, <code class="literal">bottom-<wbr>margin</code></td>
+<td class="entry">72 pt</td>
+<td class="entry">0 pt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">input-<wbr>whitespace-<wbr>treatment</code></td>
+<td class="entry"><code class="literal">'collapse</code></td>
+<td class="entry"><code class="literal">'preserve</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">score-<wbr>spaces?</code></td>
+<td class="entry"><code class="literal">#t</code></td>
+<td class="entry"><code class="literal">#f</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">page<span class="nb">-n</span>umber-<wbr>format</code></td>
+<td class="entry"><code class="literal">"1"</code></td>
+<td class="entry">eine leere Zeichenkette, gesetzt wie <code class="literal">"1"</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence
+    (<span class="k">make</span> paragraph <span class="a">font-size:</span> (/ (inherited-page-width) <span class="n">50</span>)
+      (literal <span class="s">"a   b"</span>))
+    (<span class="k">make</span> paragraph
+      <span class="a">input-whitespace-treatment:</span> (inherited-input-whitespace-treatment)
+      (literal <span class="s">"a   b"</span>))
+    (<span class="k">make</span> paragraph <span class="a">start-indent:</span> (inherited-left-margin)
+      (literal <span class="s">"a   b"</span>))))</code></pre>
+<pre class="screen">
+page 1: 595.3 x 841.9
+  text 72.0-89.0 y 81.4 Arial 12.24: "a b"
+  text 72.0-91.5 y 93.9 Arial 10: "a b"
+  text 72.0-85.9 y 105.9 Arial 10: "a b"</pre>
+<p class="para">Die Seite ist 595,3 Punkt breit, ein Fünfzigstel der geerbten
+      Breite beträgt aber 12,24 Punkt. Der Text des zweiten Absatzes endet
+      weiter rechts als der des dritten: Er hat alle drei Leerzeichen, obwohl
+      der Absatz scheinbar nur angibt, was ohnehin schon galt. Der linke Rand
+      beträgt 72 Punkt, der daraus gebildete Einzug 0 Punkt.</p>
+<p class="para"><span id="ref-characteristics-initial-indexterm-3" class="indexterm"></span>Ein
+      Stylesheet, das mit einem dieser Werte rechnet, gibt ihn vorher selbst
+      an: <code class="literal">(declare-<wbr>initial-<wbr>value page<span class="nb">-w</span>idth 210mm)</code> legt
+      ihn für das Backend und die Engine fest.</p>
+</section>
+<section id="ref-characteristics-text" class="section">
+<h2 class="title"><span class="label">B.3. </span>Gelesen: Text</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Merkmal</th>
+<th class="entry" scope="col">Beginnt mit</th>
+<th class="entry" scope="col">Was es bewirkt</th>
+<th class="entry" scope="col">Wo</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">font<span class="nb">-f</span>amily<span class="nb">-n</span>ame</code></td>
+<td class="entry"><code class="literal">"Helvetica"</code></td>
+<td class="entry">die Familie der Schrift; eine nicht vorhandene wird ohne Meldung ersetzt</td>
+<td class="entry"><a class="xref" href="text.html#text-fonts">Abschnitt 5.1</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">font<span class="nb">-s</span>ize</code></td>
+<td class="entry"><code class="literal">10pt</code></td>
+<td class="entry">ihre Größe</td>
+<td class="entry"><a class="xref" href="text.html#text-fonts">Abschnitt 5.1</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">font<span class="nb">-w</span>eight</code></td>
+<td class="entry"><code class="literal">'medium</code></td>
+<td class="entry">fett ab <code class="literal">'semi<span class="nb">-b</span>old</code>, darunter normal</td>
+<td class="entry"><a class="xref" href="text.html#text-fonts">Abschnitt 5.1</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">font<span class="nb">-p</span>osture</code></td>
+<td class="entry"><code class="literal">'upright</code></td>
+<td class="entry">kursiv mit <code class="literal">'italic</code> und <code class="literal">'oblique</code>, aufrecht mit jedem anderen Wert</td>
+<td class="entry"><a class="xref" href="text.html#text-fonts">Abschnitt 5.1</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">color</code></td>
+<td class="entry">schwarz</td>
+<td class="entry">die Farbe von Text, Linien, Linien am Text und Rahmenlinien</td>
+<td class="entry"><a class="xref" href="text.html#text-color">Abschnitt 5.2</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">background-<wbr>color</code></td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">der Hintergrund der Zeilen eines Absatzes und, mit <code class="literal">cell<span class="nb">-b</span>ackground?</code>, einer Tabellenzelle</td>
+<td class="entry"><a class="xref" href="text.html#text-color">Abschnitt 5.2</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">position-<wbr>point-<wbr>shift</code></td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">stellt Text und Grafiken in der Zeile hoch, mit einem Wert unter 0 tief</td>
+<td class="entry"><a class="xref" href="text.html#text-shift">Abschnitt 5.11</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">score-<wbr>spaces?</code></td>
+<td class="entry"><code class="literal">#t</code></td>
+<td class="entry">ob eine Linie am Text auch an den Leerzeichen entlangläuft</td>
+<td class="entry"><a class="xref" href="text.html#text-score">Abschnitt 5.14</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">field-<wbr>width</code></td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">die Mindestbreite eines <code class="literal">line<span class="nb">-f</span>ield</code></td>
+<td class="entry"><a class="xref" href="text.html#text-field">Abschnitt 5.12</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">field-<wbr>align</code></td>
+<td class="entry"><code class="literal">'start</code></td>
+<td class="entry">wo sein Inhalt darin steht</td>
+<td class="entry"><a class="xref" href="text.html#text-field">Abschnitt 5.12</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="ref-characteristics-paragraph" class="section">
+<h2 class="title"><span class="label">B.4. </span>Gelesen: Absatz und Zeile</h2>
+<p class="para">Bis auf zwei gelten alle für den Absatz, nicht für den Text
+      darin. <code class="literal">input-<wbr>whitespace-<wbr>treatment</code> gilt für jeden
+      einzelnen Text. <code class="literal">lines</code> gilt für beide: Am Absatz
+      entscheidet es, ob Zeilen umbrochen werden, an jedem Text, ob sein
+      Leerraum erhalten bleibt.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Merkmal</th>
+<th class="entry" scope="col">Beginnt mit</th>
+<th class="entry" scope="col">Was es bewirkt</th>
+<th class="entry" scope="col">Wo</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">start-<wbr>indent</code>, <code class="literal">end<span class="nb">-i</span>ndent</code></td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">der Platz für Zeilen, Tabellen, Linien und abgesetzte Grafiken</td>
+<td class="entry"><a class="xref" href="text.html#text-indents">Abschnitt 5.3</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">first-<wbr>line-<wbr>start-<wbr>indent</code></td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">wird in der ersten Zeile addiert</td>
+<td class="entry"><a class="xref" href="text.html#text-indents">Abschnitt 5.3</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">quadding</code></td>
+<td class="entry"><code class="literal">'start</code></td>
+<td class="entry"><code class="literal">'start</code>, <code class="literal">'end</code>, <code class="literal">'center</code>, <code class="literal">'justify</code>; jeder andere Wert wie <code class="literal">'start</code></td>
+<td class="entry"><a class="xref" href="text.html#text-indents">Abschnitt 5.3</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">line<span class="nb">-s</span>pacing</code></td>
+<td class="entry"><code class="literal">12pt</code></td>
+<td class="entry">die Höhe einer Zeile</td>
+<td class="entry"><a class="xref" href="text.html#text-spacing">Abschnitt 5.4</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">min<span class="nb">-l</span>eading</code></td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">ist es eine Länge, wächst die Zeile mit ihrem Text</td>
+<td class="entry"><a class="xref" href="text.html#text-spacing">Abschnitt 5.4</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">min<span class="nb">-p</span>re-<wbr>line-<wbr>spacing</code></td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">der Raum über der Grundlinie; wird nicht gelesen, wenn <code class="literal">min<span class="nb">-p</span>ost-<wbr>line-<wbr>spacing</code> eine Länge ist</td>
+<td class="entry"><a class="xref" href="text.html#text-spacing">Abschnitt 5.4</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">min<span class="nb">-p</span>ost-<wbr>line-<wbr>spacing</code></td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">der Mindestwert für den Raum unter der Grundlinie</td>
+<td class="entry"><a class="xref" href="text.html#text-spacing">Abschnitt 5.4</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">lines</code></td>
+<td class="entry"><code class="literal">'wrap</code></td>
+<td class="entry">ob Zeilen umbrochen werden und Zeilenenden erhalten bleiben; <code class="literal">'asis<span class="nb">-t</span>runcate</code> wie <code class="literal">'asis</code></td>
+<td class="entry"><a class="xref" href="text.html#text-white">Abschnitt 5.5</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">input-<wbr>whitespace-<wbr>treatment</code></td>
+<td class="entry"><code class="literal">'collapse</code></td>
+<td class="entry"><code class="literal">'preserve</code> erhält den Leerraum; <code class="literal">'ignore</code> wie <code class="literal">'collapse</code></td>
+<td class="entry"><a class="xref" href="text.html#text-white">Abschnitt 5.5</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">hyphenation-<wbr>ladder-<wbr>count</code></td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">wie viele Zeilen hintereinander höchstens an einem weichen Trennzeichen enden</td>
+<td class="entry"><a class="xref" href="text.html#text-hyphenation">Abschnitt 5.8</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="ref-characteristics-page" class="section">
+<h2 class="title"><span class="label">B.5. </span>Gelesen: Seite und Spalten</h2>
+<p class="para">Diese Merkmale gelten für die Seitenfolge, außer den letzten beiden:
+      Sie gehören zu einer <code class="literal">column-<wbr>set-<wbr>sequence</code>.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Merkmal</th>
+<th class="entry" scope="col">Beginnt mit</th>
+<th class="entry" scope="col">Was es bewirkt</th>
+<th class="entry" scope="col">Wo</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">page<span class="nb">-w</span>idth</code>, <code class="literal">page<span class="nb">-h</span>eight</code></td>
+<td class="entry">595,276 pt; 841,89 pt (A4)</td>
+<td class="entry">die Größe der Seite</td>
+<td class="entry"><a class="xref" href="pages.html#pages-sequence">Abschnitt 4.1</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">left<span class="nb">-m</span>argin</code>, <code class="literal">right-<wbr>margin</code>, <code class="literal">top<span class="nb">-m</span>argin</code>, <code class="literal">bottom-<wbr>margin</code></td>
+<td class="entry"><code class="literal">72pt</code></td>
+<td class="entry">die Ränder um den Satzspiegel</td>
+<td class="entry"><a class="xref" href="pages.html#pages-sequence">Abschnitt 4.1</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">header-<wbr>margin</code>, <code class="literal">footer-<wbr>margin</code></td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">der Abstand der Kopf- und der Fußzeile von der Kante der Seite; bei 0 pt stehen sie in der Mitte des Rands</td>
+<td class="entry"><a class="xref" href="pages.html#pages-headers">Abschnitt 4.2</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">page<span class="nb">-n</span>umber-<wbr>format</code></td>
+<td class="entry"><code class="literal">"1"</code></td>
+<td class="entry"><code class="literal">"1"</code>, <code class="literal">"i"</code>, <code class="literal">"I"</code>, <code class="literal">"a"</code>, <code class="literal">"A"</code>; jeder andere Wert wie <code class="literal">"1"</code>. Wird an der Seitenfolge gelesen, nicht an dem Text, der die Nummer umgibt</td>
+<td class="entry"><a class="xref" href="pages.html#pages-numbers">Abschnitt 4.3</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">initial-<wbr>page-<wbr>models</code>, <code class="literal">repeat-<wbr>page-<wbr>models</code></td>
+<td class="entry">leer</td>
+<td class="entry">die Seitenmodelle einer <code class="literal">page<span class="nb">-s</span>equence</code></td>
+<td class="entry"><a class="xref" href="pages.html#pages-models">Abschnitt 4.5</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">column-<wbr>set-<wbr>model</code></td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">die Spalten einer <code class="literal">column-<wbr>set-<wbr>sequence</code>, die ein solches Modell braucht</td>
+<td class="entry"><a class="xref" href="pages.html#pages-columns">Abschnitt 4.6</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">span</code></td>
+<td class="entry"><code class="literal">1</code></td>
+<td class="entry">über mehrere Spalten hinweg wird nichts gesetzt: Einen anderen Wert als 1 in einer <code class="literal">column-<wbr>set-<wbr>sequence</code> lehnt die Bibliothek ab; der Befehl läuft ohne Meldung weiter</td>
+<td class="entry"><a class="xref" href="pages.html#pages-columns">Abschnitt 4.6</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="ref-characteristics-table" class="section">
+<h2 class="title"><span class="label">B.6. </span>Gelesen: Tabellen, Linien und Grafiken</h2>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Merkmal</th>
+<th class="entry" scope="col">Beginnt mit</th>
+<th class="entry" scope="col">Was es bewirkt</th>
+<th class="entry" scope="col">Wo</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">display-<wbr>alignment</code></td>
+<td class="entry"><code class="literal">'start</code></td>
+<td class="entry">wo eine Tabelle, eine Linie oder eine abgesetzte Grafik steht, die schmaler ist als ihr Platz: <code class="literal">'start</code>, <code class="literal">'center</code>, <code class="literal">'end</code></td>
+<td class="entry"><a class="xref" href="tables.html#tables-widths">Abschnitt 6.2</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">line<span class="nb">-t</span>hickness</code></td>
+<td class="entry"><code class="literal">1pt</code></td>
+<td class="entry">die Stärke von Linien und Rahmenlinien, nicht die einer Linie am Text</td>
+<td class="entry"><a class="xref" href="tables.html#tables-rules">Abschnitt 6.6</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">line<span class="nb">-d</span>ash</code></td>
+<td class="entry"><code class="literal">(list 0pt)</code></td>
+<td class="entry">das Strichmuster von Linien, Rahmenlinien und Linien am Text</td>
+<td class="entry"><a class="xref" href="text.html#text-score">Abschnitt 5.14</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table-<wbr>border</code></td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">die Rahmenlinie einer Tabelle an den Seiten, für die nichts Eigenes angegeben ist</td>
+<td class="entry"><a class="xref" href="tables.html#tables-borders">Abschnitt 6.5</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">cell<span class="nb">-b</span>efore-<wbr>row-<wbr>border</code>, <code class="literal">cell<span class="nb">-a</span>fter-<wbr>row-<wbr>border</code>, <code class="literal">cell<span class="nb">-b</span>efore-<wbr>column-<wbr>border</code>, <code class="literal">cell<span class="nb">-a</span>fter-<wbr>column-<wbr>border</code></td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">die Rahmenlinien einer Zelle: ein Wahrheitswert oder ein Flow-Objekt <code class="literal">table-<wbr>border</code></td>
+<td class="entry"><a class="xref" href="tables.html#tables-borders">Abschnitt 6.5</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">border-<wbr>present?</code></td>
+<td class="entry"><code class="literal">#t</code></td>
+<td class="entry">ob die Rahmenlinie, an der es steht, gezeichnet wird</td>
+<td class="entry"><a class="xref" href="tables.html#tables-borders">Abschnitt 6.5</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">cell<span class="nb">-b</span>efore-<wbr>row-<wbr>margin</code>, <code class="literal">cell<span class="nb">-a</span>fter-<wbr>row-<wbr>margin</code>, <code class="literal">cell<span class="nb">-b</span>efore-<wbr>column-<wbr>margin</code>, <code class="literal">cell<span class="nb">-a</span>fter-<wbr>column-<wbr>margin</code></td>
+<td class="entry"><code class="literal">0pt</code></td>
+<td class="entry">der Raum zwischen der Kante einer Zelle und ihrem Inhalt</td>
+<td class="entry"><a class="xref" href="tables.html#tables-margins">Abschnitt 6.4.1</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">cell<span class="nb">-b</span>ackground?</code></td>
+<td class="entry"><code class="literal">#f</code></td>
+<td class="entry">ob die Zelle mit <code class="literal">background-<wbr>color</code> gefüllt wird</td>
+<td class="entry"><a class="xref" href="tables.html#tables-backgrounds">Abschnitt 6.4.2</a></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">cell<span class="nb">-r</span>ow-<wbr>alignment</code></td>
+<td class="entry"><code class="literal">'start</code></td>
+<td class="entry">wo der Inhalt in einer Zelle steht, die höher ist als er: <code class="literal">'start</code>, <code class="literal">'center</code>, <code class="literal">'end</code></td>
+<td class="entry"><a class="xref" href="tables.html#tables-margins">Abschnitt 6.4.1</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="ref-characteristics-only" class="section">
+<h2 class="title"><span class="label">B.7. </span>Nur mit dem Anfangswert erlaubt</h2>
+<p class="para"><span id="ref-characteristics-only-indexterm-1" class="indexterm"></span>Diese
+      Merkmale gehören zum Seitenmodell. Jeder andere Wert wird als
+      <code class="literal">notSupportedInPageModel</code> gemeldet, wie
+      <code class="literal">justify-<wbr>spread?</code> in
+      <a class="xref" href="ref-characteristics.html#ref-characteristics-values">Abschnitt B.1</a>.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Merkmal</th>
+<th class="entry" scope="col">Anfangswert</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">column-<wbr>set-<wbr>model<span class="nb">-m</span>ap</code></td>
+<td class="entry"><code class="literal">'()</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">force-<wbr>last<span class="nb">-p</span>age</code>, <code class="literal">force-<wbr>first<span class="nb">-p</span>age</code>, <code class="literal">justify-<wbr>spread?</code></td>
+<td class="entry"><code class="literal">#f</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">blank-<wbr>back-<wbr>page-<wbr>model</code>, <code class="literal">blank-<wbr>front-<wbr>page-<wbr>model</code></td>
+<td class="entry"><code class="literal">#f</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">first-<wbr>page<span class="nb">-t</span>ype</code></td>
+<td class="entry"><code class="literal">'parent</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">binding<span class="nb">-e</span>dge</code></td>
+<td class="entry"><code class="literal">'left</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">page<span class="nb">-c</span>ategory</code></td>
+<td class="entry">keiner: Jeder Wert ist ein Fehler</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="ref-characteristics-passed" class="section">
+<h2 class="title"><span class="label">B.8. </span>Übergangen</h2>
+<p class="para"><span id="ref-characteristics-passed-indexterm-1" class="indexterm"></span>Die
+      Engine nimmt diese Merkmale an, prüft, ob ihre Werte von der richtigen
+      Art sind, vererbt sie und liefert sie auf Anfrage mit
+      <code class="literal">inherited-</code>. Im PDF bewirken sie nichts, und es gibt
+      keine Meldung.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Betrifft</th>
+<th class="entry" scope="col">Übergangen</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">Schrift und Zeichen</td>
+<td class="entry"><code class="literal">font<span class="nb">-n</span>ame</code>, <code class="literal">font<span class="nb">-s</span>tructure</code>, <code class="literal">font<span class="nb">-p</span>roportionate-<wbr>width</code>, <code class="literal">kern?</code>, <code class="literal">kern<span class="nb">-m</span>ode</code>, <code class="literal">ligature?</code>, <code class="literal">escapement-<wbr>space-<wbr>before</code>, <code class="literal">escapement-<wbr>space-<wbr>after</code>, <code class="literal">inline-<wbr>space-<wbr>space</code>, <code class="literal">glyph-<wbr>alignment<span class="nb">-m</span>ode</code>, <code class="literal">glyph-<wbr>subst-<wbr>method</code>, <code class="literal">glyph-<wbr>reorder-<wbr>method</code></td>
+</tr>
+<tr class="row"><td class="entry">Sprache und Schreibrichtung</td>
+<td class="entry"><code class="literal">language</code>, <code class="literal">country</code>, <code class="literal">writing<span class="nb">-m</span>ode</code>, <code class="literal">filling-<wbr>direction</code>, <code class="literal">implicit-<wbr>bidi-<wbr>method</code></td>
+</tr>
+<tr class="row"><td class="entry">Silbentrennung</td>
+<td class="entry"><code class="literal">hyphenate?</code>, <code class="literal">hyphenation<span class="nb">-k</span>eep</code>, <code class="literal">hyphenation-<wbr>method</code>, <code class="literal">hyphenation-<wbr>remain-<wbr>char-<wbr>count</code>, <code class="literal">hyphenation-<wbr>push-<wbr>char-<wbr>count</code></td>
+</tr>
+<tr class="row"><td class="entry">Absatz und Zeile</td>
+<td class="entry"><code class="literal">last<span class="nb">-l</span>ine-<wbr>quadding</code>, <code class="literal">last<span class="nb">-l</span>ine-<wbr>end-<wbr>indent</code>, <code class="literal">last<span class="nb">-l</span>ine-<wbr>justify-<wbr>limit</code>, <code class="literal">justify-<wbr>glyph-<wbr>space-<wbr>max<span class="nb">-a</span>dd</code>, <code class="literal">justify-<wbr>glyph-<wbr>space-<wbr>max-<wbr>remove</code>, <code class="literal">hanging-<wbr>punct?</code>, <code class="literal">inhibit-<wbr>line-<wbr>breaks?</code>, <code class="literal">line<span class="nb">-b</span>reaking-<wbr>method</code>, <code class="literal">line<span class="nb">-c</span>omposition-<wbr>method</code>, <code class="literal">widow-<wbr>count</code>, <code class="literal">orphan-<wbr>count</code>, <code class="literal">start-<wbr>margin</code>, <code class="literal">end<span class="nb">-m</span>argin</code></td>
+</tr>
+<tr class="row"><td class="entry">Leerraum und nummerierte Zeilen</td>
+<td class="entry"><code class="literal">expand<span class="nb">-t</span>abs?</code>, <code class="literal">ignore-<wbr>record<span class="nb">-e</span>nd?</code>, <code class="literal">asis<span class="nb">-w</span>rap-<wbr>indent</code>, <code class="literal">numbered-<wbr>lines?</code>, <code class="literal">line<span class="nb">-n</span>umber<span class="nb">-s</span>ide</code>, <code class="literal">line<span class="nb">-n</span>umber<span class="nb">-s</span>ep</code>, <code class="literal">line<span class="nb">-r</span>epeat</code>, <code class="literal">float-<wbr>out-<wbr>line-<wbr>numbers?</code></td>
+</tr>
+<tr class="row"><td class="entry">Gezeichnete Linien</td>
+<td class="entry"><code class="literal">line<span class="nb">-c</span>ap</code>, <code class="literal">line<span class="nb">-j</span>oin</code>, <code class="literal">line<span class="nb">-s</span>ep</code></td>
+</tr>
+<tr class="row"><td class="entry">Füllzeichen</td>
+<td class="entry"><code class="literal">align-<wbr>leader?</code>, <code class="literal">truncate-<wbr>leader?</code>, <code class="literal">min<span class="nb">-l</span>eader-<wbr>repeat</code></td>
+</tr>
+<tr class="row"><td class="entry">Kasten</td>
+<td class="entry"><code class="literal">box<span class="nb">-t</span>ype</code>, <code class="literal">box<span class="nb">-b</span>order-<wbr>alignment</code>, <code class="literal">box<span class="nb">-c</span>orner-<wbr>radius</code>, <code class="literal">box<span class="nb">-o</span>pen<span class="nb">-e</span>nd?</code>, <code class="literal">box<span class="nb">-s</span>ize-<wbr>before</code>, <code class="literal">box<span class="nb">-s</span>ize-<wbr>after</code>, <code class="literal">background-<wbr>layer</code>, <code class="literal">background<span class="nb">-t</span>ile</code></td>
+</tr>
+<tr class="row"><td class="entry">Tabelle</td>
+<td class="entry"><code class="literal">border-<wbr>alignment</code>, <code class="literal">border-<wbr>omit-<wbr>at-<wbr>break?</code>, <code class="literal">border-<wbr>priority</code>, <code class="literal">cell<span class="nb">-c</span>rossed</code>, <code class="literal">table-<wbr>auto-<wbr>width-<wbr>method</code>, <code class="literal">table-<wbr>corner-<wbr>radius</code>, <code class="literal">table-<wbr>part-<wbr>omit-<wbr>middle-<wbr>header?</code>, <code class="literal">table-<wbr>part-<wbr>omit-<wbr>middle-<wbr>footer?</code></td>
+</tr>
+<tr class="row"><td class="entry">Neben dem Text</td>
+<td class="entry"><code class="literal">marginalia<span class="nb">-s</span>ide</code>, <code class="literal">marginalia<span class="nb">-s</span>ep</code>, <code class="literal">marginalia-<wbr>keep-<wbr>with-<wbr>previous?</code>, <code class="literal">float-<wbr>out-<wbr>marginalia?</code>, <code class="literal">sideline<span class="nb">-s</span>ide</code>, <code class="literal">sideline<span class="nb">-s</span>ep</code>, <code class="literal">float-<wbr>out-<wbr>sidelines?</code></td>
+</tr>
+<tr class="row"><td class="entry">Spalten, Ebenen, Gliederung und Modi</td>
+<td class="entry"><code class="literal">span<span class="nb">-w</span>eak?</code>, <code class="literal">layer</code>, <code class="literal">heading-<wbr>level</code>, <code class="literal">principal-<wbr>mode-<wbr>simultaneous?</code></td>
+</tr>
+<tr class="row"><td class="entry">Formeln und Gitter</td>
+<td class="entry"><code class="literal">math<span class="nb">-d</span>isplay<span class="nb">-m</span>ode</code>, <code class="literal">numerator-<wbr>align</code>, <code class="literal">denominator-<wbr>align</code>, <code class="literal">script-<wbr>pre-<wbr>align</code>, <code class="literal">script-<wbr>post-<wbr>align</code>, <code class="literal">script-<wbr>mid-<wbr>sup-<wbr>align</code>, <code class="literal">script-<wbr>mid-<wbr>sub-<wbr>align</code>, <code class="literal">grid<span class="nb">-p</span>osition-<wbr>cell<span class="nb">-t</span>ype</code>, <code class="literal">grid<span class="nb">-r</span>ow-<wbr>alignment</code>, <code class="literal">grid<span class="nb">-c</span>olumn-<wbr>alignment</code>, <code class="literal">grid<span class="nb">-e</span>quidistant<span class="nb">-r</span>ows?</code>, <code class="literal">grid<span class="nb">-e</span>quidistant-<wbr>columns?</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Der zweite Absatz ist hier genauso gesetzt wie der erste, und der
+      Kasten ist weder gezeichnet noch gefüllt:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">root</span>
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">300pt</span> <span class="a">page-height:</span> <span class="n">200pt</span>
+    <span class="a">left-margin:</span> <span class="n">50pt</span> <span class="a">right-margin:</span> <span class="n">50pt</span> <span class="a">top-margin:</span> <span class="n">20pt</span> <span class="a">bottom-margin:</span> <span class="n">20pt</span>
+    <span class="a">quadding:</span> 'justify
+    (<span class="k">make</span> paragraph (literal text))
+    (<span class="k">make</span> paragraph <span class="a">hyphenate?:</span> <span class="n">#t</span> <span class="a">language:</span> <span class="s">"EN"</span> <span class="a">kern?:</span> <span class="n">#t</span>
+      <span class="a">last-line-quadding:</span> 'justify <span class="a">last-line-end-indent:</span> <span class="n">50pt</span>
+      <span class="a">widow-count:</span> <span class="n">5</span> <span class="a">hanging-punct?:</span> <span class="n">#t</span>
+      (literal text))
+    (<span class="k">make</span> box <span class="a">box-type:</span> 'both <span class="a">line-thickness:</span> <span class="n">2pt</span>
+      (<span class="k">make</span> paragraph (literal <span class="s">"in a box"</span>)))))</code></pre>
+<pre class="screen">
+  text 50.0-250.0 y 29.9 Arial 10: "Some words of a paragraph that is set in"
+  text 50.0-250.0 y 41.9 Arial 10: "lines because it is long enough for that, and"
+  text 50.0-86.7 y 53.9 Arial 10: "justified."
+  text 50.0-250.0 y 65.9 Arial 10: "Some words of a paragraph that is set in"
+  text 50.0-250.0 y 77.9 Arial 10: "lines because it is long enough for that, and"
+  text 50.0-86.7 y 89.9 Arial 10: "justified."
+  text 50.0-85.0 y 101.9 Arial 10: "in a box"</pre>
+</section>
+<section id="ref-characteristics-arguments" class="section">
+<h2 class="title"><span class="label">B.9. </span>Nicht geerbte Merkmale einer Flow-Objekt-Klasse</h2>
+<p class="para"><span id="ref-characteristics-arguments-indexterm-1" class="indexterm"></span>Diese
+      Merkmale werden nicht vererbt: Sie zählen nur für das Flow-Objekt, an
+      dem sie stehen. Welche Klasse welche hat, steht in
+      <a class="xref" href="ref-classes.html">Anhang A</a>; hier steht, was das PDF-Backend mit
+      ihnen macht. Abgesetzt sind <code class="literal">paragraph</code>,
+      <code class="literal">display-<wbr>group</code>, <code class="literal">table</code>,
+      <code class="literal">rule</code>, <code class="literal">box</code>,
+      <code class="literal">external-<wbr>graphic</code> und
+      <code class="literal">column-<wbr>set-<wbr>sequence</code>; ein
+      <code class="literal">table<span class="nb">-p</span>art</code> und ein
+      <code class="literal">paragraph-<wbr>break</code> nehmen dieselben Merkmale an und
+      übergehen sie alle.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Merkmal</th>
+<th class="entry" scope="col">Klasse</th>
+<th class="entry" scope="col">Was es bewirkt</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">space-<wbr>before</code>, <code class="literal">space-<wbr>after</code></td>
+<td class="entry">alle abgesetzten</td>
+<td class="entry">eine Länge oder ein <code class="literal">display-<wbr>space</code>, von dem der Sollwert und <code class="literal">conditional?</code> gelesen werden; Mindestwert, Höchstwert, Priorität und <code class="literal">force?</code> werden übergangen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">keep<span class="nb">-w</span>ith<span class="nb">-n</span>ext?</code></td>
+<td class="entry">alle abgesetzten</td>
+<td class="entry">hält einen Absatz, eine Linie oder eine Grafik auf der Seite des nächsten Flow-Objekts; bei einer Gruppe oder einem Kasten nur Text, der unmittelbar darin steht, keinen Absatz; eine Tabelle gar nicht (<a class="xref" href="pages.html#pages-breaks-keep">Abschnitt 4.4.1</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">break-<wbr>before</code>, <code class="literal">break-<wbr>after</code></td>
+<td class="entry">alle abgesetzten</td>
+<td class="entry"><code class="literal">'page</code> und <code class="literal">'column</code>; jedes andere Symbol bewirkt nichts, wird aber an einer <code class="literal">column-<wbr>set-<wbr>sequence</code> gemeldet; <code class="literal">#f</code> wird abgelehnt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">keep</code>, <code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?</code>, <code class="literal">position-<wbr>preference</code>, <code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>before?</code>, <code class="literal">may<span class="nb">-v</span>iolate-<wbr>keep-<wbr>after?</code></td>
+<td class="entry">alle abgesetzten</td>
+<td class="entry">übergangen; an einer <code class="literal">column-<wbr>set-<wbr>sequence</code> werden alle außer <code class="literal">keep<span class="nb">-w</span>ith-<wbr>previous?</code> als nicht unterstützt gemeldet (<a class="xref" href="pages.html#pages-outside">Abschnitt 4.7</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">coalesce<span class="nb">-i</span>d</code></td>
+<td class="entry"><code class="literal">display-<wbr>group</code></td>
+<td class="entry">übergangen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">display?</code></td>
+<td class="entry"><code class="literal">box</code>, <code class="literal">external-<wbr>graphic</code></td>
+<td class="entry">ob es für sich steht oder in der Zeile</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">entity-<wbr>system<span class="nb">-i</span>d</code>, <code class="literal">scale</code>, <code class="literal">max<span class="nb">-w</span>idth</code>, <code class="literal">max<span class="nb">-h</span>eight</code></td>
+<td class="entry"><code class="literal">external-<wbr>graphic</code></td>
+<td class="entry">die Datei und ihre Größe</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">notation-<wbr>system<span class="nb">-i</span>d</code>, <code class="literal">position-<wbr>point<span class="nb">-x</span></code>, <code class="literal">position-<wbr>point<span class="nb">-y</span></code>, <code class="literal">escapement-<wbr>direction</code></td>
+<td class="entry"><code class="literal">external-<wbr>graphic</code></td>
+<td class="entry">übergangen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">orientation</code></td>
+<td class="entry"><code class="literal">rule</code></td>
+<td class="entry">nur <code class="literal">'horizontal</code>, der Anfangswert, wird gezeichnet</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">length</code></td>
+<td class="entry"><code class="literal">rule</code></td>
+<td class="entry">die Länge der Linie; ohne Angabe der ganze Platz</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">length</code></td>
+<td class="entry"><code class="literal">leader</code></td>
+<td class="entry">übergangen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">type</code></td>
+<td class="entry"><code class="literal">score</code></td>
+<td class="entry">wo die Linie liegt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">destination</code></td>
+<td class="entry"><code class="literal">link</code></td>
+<td class="entry">wird geöffnet, wenn es eine <code class="literal">sgml<span class="nb">-d</span>ocument-<wbr>address</code> ist</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">break-<wbr>before-<wbr>priority</code>, <code class="literal">break-<wbr>after-<wbr>priority</code></td>
+<td class="entry"><code class="literal">box</code>, <code class="literal">character</code>, <code class="literal">external-<wbr>graphic</code>, <code class="literal">leader</code>, <code class="literal">line<span class="nb">-f</span>ield</code>, <code class="literal">rule</code></td>
+<td class="entry">übergangen</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">left<span class="nb">-h</span>eader</code>, <code class="literal">center-<wbr>header</code>, <code class="literal">right-<wbr>header</code>, <code class="literal">left<span class="nb">-f</span>ooter</code>, <code class="literal">center-<wbr>footer</code>, <code class="literal">right-<wbr>footer</code></td>
+<td class="entry"><code class="literal">simple-<wbr>page-<wbr>sequence</code></td>
+<td class="entry">die Teile der Kopf- und der Fußzeile</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table-<wbr>width</code></td>
+<td class="entry"><code class="literal">table</code></td>
+<td class="entry">die Breite der Tabelle; <code class="literal">#f</code> ergibt nicht die kleinste Breite, sondern den ganzen Platz</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">before-<wbr>row-<wbr>border</code>, <code class="literal">after-<wbr>row-<wbr>border</code>, <code class="literal">before-<wbr>column-<wbr>border</code>, <code class="literal">after-<wbr>column-<wbr>border</code></td>
+<td class="entry"><code class="literal">table</code></td>
+<td class="entry">ihre Rahmenlinien</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">column-<wbr>number</code>, <code class="literal">n<span class="nb">-c</span>olumns-<wbr>spanned</code></td>
+<td class="entry"><code class="literal">table-<wbr>column</code>, <code class="literal">table<span class="nb">-c</span>ell</code></td>
+<td class="entry">die Spalte und über wie viele Spalten sich das Flow-Objekt erstreckt</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">width</code></td>
+<td class="entry"><code class="literal">table-<wbr>column</code></td>
+<td class="entry">die Breite der Spalte</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">n<span class="nb">-r</span>ows-<wbr>spanned</code>, <code class="literal">starts<span class="nb">-r</span>ow?</code>, <code class="literal">ends<span class="nb">-r</span>ow?</code></td>
+<td class="entry"><code class="literal">table<span class="nb">-c</span>ell</code></td>
+<td class="entry">die Tabellenzeilen, über die sich die Zelle erstreckt, und Tabellenzeilen, die nur aus Zellen gebildet werden</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">multi-<wbr>modes</code></td>
+<td class="entry"><code class="literal">multi<span class="nb">-m</span>ode</code></td>
+<td class="entry"><code class="literal">'(#f)</code> wird übergangen; bei einer Liste, die einen Modus nennt, bricht das Programm ab (<a class="xref" href="ref-classes.html#ref-classes-stops">Abschnitt A.4</a>)</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">char</code>, <code class="literal">glyph<span class="nb">-i</span>d</code></td>
+<td class="entry"><code class="literal">character</code></td>
+<td class="entry">mitsamt dem Flow-Objekt übergangen: Ein <code class="literal">character</code> setzt nichts. Schreiben Sie <code class="literal">literal</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Auch die übrigen nicht geerbten Merkmale von
+      <code class="literal">character</code> (<code class="literal">space?</code>,
+      <code class="literal">record<span class="nb">-e</span>nd?</code>, <code class="literal">input<span class="nb">-t</span>ab?</code>,
+      <code class="literal">input-<wbr>whitespace?</code>, <code class="literal">punct?</code>,
+      <code class="literal">drop<span class="nb">-a</span>fter-<wbr>line-<wbr>break?</code>,
+      <code class="literal">drop<span class="nb">-u</span>nless-<wbr>before-<wbr>line-<wbr>break?</code>,
+      <code class="literal">script</code>, <code class="literal">math<span class="nb">-c</span>lass</code>,
+      <code class="literal">math<span class="nb">-f</span>ont-<wbr>posture</code>,
+      <code class="literal">stretch-<wbr>factor</code>) und die von
+      <code class="literal">grid</code>, <code class="literal">grid<span class="nb">-c</span>ell</code> und
+      <code class="literal">radical</code> bewirken nichts.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="ref-classes.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Anhang A. Flow-Objekt-Klassen</span></a><a rel="next" class="next" href="ref-extensions.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Anhang C. Erweiterungen</span></a></nav>
+</footer>
+</body>
+</html>

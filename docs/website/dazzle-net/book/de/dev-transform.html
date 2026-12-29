@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 3. Das Text-Backend – Das dazzle-net-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-net-Buch">
+<link rel="up" href="book-developer.html" title="Entwicklerhandbuch">
+<link rel="prev" href="dev-engine.html" title="Kapitel 2. Die Engine und die Backends">
+<link rel="next" href="dev-layout.html" title="Kapitel 4. Wie die Seiten gesetzt werden">
+<link rel="index" href="index-developer.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../dev-transform.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-net-Buch</a></li><li><a href="book-developer.html">Entwicklerhandbuch</a></li><li><span aria-current="page">Kapitel 3. Das Text-Backend</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Stichwort suchen"><a href="index-developer.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="dev-engine.html" title="Kapitel 2. Die Engine und die Backends"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-developer.html" title="Entwicklerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-net-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="dev-layout.html" title="Kapitel 4. Wie die Seiten gesetzt werden"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../dev-transform.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="dev-transform" class="chapter">
+<h1 class="title"><span class="label">Kapitel 3. </span>Das Text-Backend</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="dev-transform.html#dev-transform-calls"><span class="label">3.1. </span>Vom Flow-Objekt zur Datei</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-streams"><span class="label">3.2. </span>Die Streams</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-state"><span class="label">3.3. </span>Das zurückgehaltene Zeilenende</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-two"><span class="label">3.4. </span>Die eigenen Backends der Engine</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-adding"><span class="label">3.5. </span>Eine Flow-Objekt-Klasse hinzufügen</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-unused"><span class="label">3.6. </span>Was da ist und nicht verwendet wird</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-must"><span class="label">3.7. </span>Was gelten muss</a><ol>
+<li class="section"><a href="dev-transform.html#dev-transform-copy"><span class="label">3.7.1. </span>Eine Kopie hat jeden Wert</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-names"><span class="label">3.7.2. </span>Jedes Merkmal wird zweimal genannt</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-base"><span class="label">3.7.3. </span>Die Basisklasse bestimmt, ob es Inhalt gibt</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-pubid"><span class="label">3.7.4. </span>Ein öffentlicher Bezeichner bleibt</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-pending"><span class="label">3.7.5. </span>Was schreibt, schreibt das ausstehende Zeilenende</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-cr"><span class="label">3.7.6. </span>Ein Zeilenende für eine Datei ist ein Wagenrücklauf</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-pairs"><span class="label">3.7.7. </span>Auch was scheitert, wird abgelegt</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-flush"><span class="label">3.7.8. </span>Die Puffer einer Datei werden von außen nach innen geleert</a></li>
+<li class="section"><a href="dev-transform.html#dev-transform-raw"><span class="label">3.7.9. </span>Text wird maskiert, Anweisungen nicht</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para"><span id="dev-transform-indexterm-1" class="indexterm"></span><span id="dev-transform-indexterm-2" class="indexterm"></span><span id="dev-transform-indexterm-3" class="indexterm"></span>Das Backend für <code class="option"><span class="nb">-t s</span>gml</code> und
+    <code class="option"><span class="nb">-t x</span>ml</code> besteht aus einer einzigen Datei,
+    <code class="filename">src<span class="nb">/l</span>ib/<wbr>TransformFOTBuilder.cs</code>, und diese Datei
+    ist schon die ganze Bibliothek <code class="literal">Dazzle.Core</code>. Sie
+    enthält einen Builder, <code class="classname">TransformFOTBuilder</code>, und
+    acht kleine Klassen für die acht Flow-Objekt-Klassen. Anders als das
+    PDF-Backend bewahrt das Text-Backend nichts auf außer einem
+    ausstehenden Zeilenende: Bei jedem Aufruf der Engine schreibt es
+    sofort. Was es schreibt, ist Gegenstand von
+    <a class="xref" href="generate.html">Kapitel 3, „Dateien erzeugen“ im Buch <cite>Benutzerhandbuch</cite></a>; dieses Kapitel beschreibt, wie es schreibt
+    und wie eine Klasse hinzukommt.</p>
+<section id="dev-transform-calls" class="section">
+<h2 class="title"><span class="label">3.1. </span>Vom Flow-Objekt zur Datei</h2>
+<p class="para"><span id="dev-transform-calls-indexterm-1" class="indexterm"></span>Für ein Flow-Objekt einer Erweiterungsklasse hat die Engine keine
+      eigene Methode. Sie ruft eine von dreien auf und übergibt ihr das
+      Objekt:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">die Engine ruft auf</th>
+<th class="entry" scope="col">für</th>
+<th class="entry" scope="col">und der Builder ruft auf</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="methodname">extension</code></td>
+<td class="entry">eine Klasse ohne Inhalt</td>
+<td class="entry"><code class="methodname">atomic</code> des Objekts</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">startExtension</code></td>
+<td class="entry">eine Klasse mit Inhalt, vor diesem</td>
+<td class="entry"><code class="methodname">start</code> des Objekts</td>
+</tr>
+<tr class="row"><td class="entry"><code class="methodname">endExtension</code></td>
+<td class="entry">dieselbe, hinter dem Inhalt</td>
+<td class="entry"><code class="methodname">end</code> des Objekts</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Das Objekt gibt sich selbst an eine öffentliche Methode des
+      Builders weiter: <code class="classname">EntityFlowObj</code> an
+      <code class="methodname">startEntity</code> und
+      <code class="methodname">endEntity</code>,
+      <code class="classname">EmptyElementFlowObj</code> an
+      <code class="methodname">emptyElement</code> und so weiter. Die Klasse des
+      Flow-Objekts kennt also dessen Merkmale, und der Builder weiß, wie
+      geschrieben wird.</p>
+<p class="para">Von den Methoden, die die Engine für die Norm hat, definiert der
+      Builder nur wenige neu. <code class="methodname">characters</code> und
+      <code class="methodname">charactersFromNode</code>, das nur die zuerst
+      genannte Methode aufruft, maskieren und schreiben;
+      <code class="methodname">formattingInstruction</code> schreibt ungeprüft.
+      <code class="methodname">endParagraph</code> schreibt einen
+      Zeilenvorschub. Abgesetzte Gruppen, Scroll-Objekte und Sequenzen tun
+      nichts, als <code class="methodname">start</code> und
+      <code class="methodname">end</code> paarweise aufzurufen. Für jedes andere
+      Flow-Objekt der Norm sind die Methoden der Engine selbst zuständig,
+      die nichts schreiben, und nur der Text darin kommt an.</p>
+</section>
+<section id="dev-transform-streams" class="section">
+<h2 class="title"><span class="label">3.2. </span>Die Streams</h2>
+<p class="para"><span id="dev-transform-streams-indexterm-1" class="indexterm"></span>Geschrieben wird immer über das Feld <code class="property">os_</code>,
+      einen Zeichen-Stream aus der Bibliothek des Parsers. Davon gibt es
+      zwei Arten:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Anfangs ist es die Standardausgabe, die
+          <code class="code">makeStdOut</code> im Konstruktor erzeugt: ein Encoder über
+          einem Byte-Stream mit einem Puffer von 8192 Byte. Die Zeichen
+          werden geschrieben, wie sie sind. Mit <code class="option"><span class="nb">-t x</span>ml</code>
+          schreibt der Konstruktor die XML-Deklaration hinein.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-transform-streams-indexterm-2" class="indexterm"></span>In einer <code class="literal">entity</code> ist es ein
+          <code class="code">RecordOutputCharStream</code> über einem Encoder über einer
+          Datei. Dieser setzt um: Ein Wagenrücklauf wird zum
+          Zeilenvorschub, und ein Zeilenvorschub wird weggelassen.</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="dev-transform-streams-indexterm-3" class="indexterm"></span><code class="methodname">startEntity</code> hält den Stream, den es
+      vorfindet, in einem <code class="classname">OpenFile</code> fest und legt
+      dieses auf <code class="property">openFileStack_</code> ab;
+      <code class="methodname">endEntity</code> entnimmt es wieder, leert die
+      Puffer, schließt die Datei und kehrt zum alten Stream zurück. Mehr
+      steckt nicht hinter einer <code class="literal">entity</code> in einer
+      <code class="literal">entity</code>. Ein zweiter Stack,
+      <code class="property">directoryStack_</code>, enthält die Pfade der
+      Verzeichnisse, jeden schon mit dem unter ihm verbunden; darum
+      beachtet <code class="methodname">startEntity</code> nur den obersten. Ein
+      absoluter Pfad setzt sich durch, nach den Regeln von
+      <code class="code">Path.Combine</code>.</p>
+<p class="para">Scheitert ein Pfad, so wird das unmittelbar auf der
+      Standardfehlerausgabe gemeldet und nicht über den Messenger der
+      Engine. Die Meldung nennt keine Stelle im Stylesheet, und auf den
+      Beendigungsstatus hat der Fehler keinen Einfluss.</p>
+</section>
+<section id="dev-transform-state" class="section">
+<h2 class="title"><span class="label">3.3. </span>Das zurückgehaltene Zeilenende</h2>
+<p class="para"><span id="dev-transform-state-indexterm-1" class="indexterm"></span><span id="dev-transform-state-indexterm-2" class="indexterm"></span>SGML übergeht ein Zeilenende unmittelbar hinter einem Start-Tag und
+      unmittelbar vor einem End-Tag. Ein Programm, das SGML schreibt, muss
+      also wissen, wo in einem Element ein Zeilenende steht. Der Builder
+      hat dafür einen kleinen Zustand, <code class="property">state_</code>, mit
+      drei Werten:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term"><code class="constant">stateStartOfElement</code></dt>
+<dd class="listitem"><p class="para">Ein Start-Tag ist geschrieben worden und seitdem nichts,
+            was den Zustand neu belegt; eine Formatierungsanweisung und
+            eine Entitätsreferenz tun das nicht. Für das, was geschrieben
+            wird, unterscheidet sich dieser Zustand in nichts von
+            <code class="constant">stateMiddle</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="constant">statePendingRe</code></dt>
+<dd class="listitem"><p class="para">Ein Zeilenende steht aus und ist noch nicht geschrieben.
+            <code class="methodname">characters</code> stellt diesen Zustand bei
+            einem Wagenrücklauf im Text her; ein End-Tag, ein leeres
+            Element und eine Verarbeitungsanweisung hinterlassen
+            ihn.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="constant">stateMiddle</code></dt>
+<dd class="listitem"><p class="para">Keines von beiden.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Welche Methode auch immer als Nächstes schreibt, sie ruft zuerst
+      <code class="methodname">flushPendingRe</code> auf, das den ausstehenden
+      Wagenrücklauf schreibt. <code class="methodname">characters</code> ruft es
+      einmal auf, vor seiner Schleife, und darin nicht noch einmal. Daher
+      kommt, was dem Benutzer als seltsame Regel erscheint: Ein Zeilenende
+      mitten in einer Zeichenkette kommt hinter der Zeichenkette heraus,
+      und ein zweites wird, solange das erste noch aussteht, zu einer
+      Zeichenreferenz, und zwar durch
+      <code class="methodname">flushPendingReCharRef</code>; sie tritt an die
+      Stelle beider. Sechs Dateien zeigen die Fälle; jeder Zeilenvorschub
+      ist als <code class="literal">$</code> ausgegeben:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> eol <span class="s">"\U-000D;"</span>)
+
+(<span class="k">define</span> (file name content)
+  (<span class="k">make</span> entity <span class="a">system-id:</span> name content))
+
+(<span class="k">root</span>
+  (sosofo-append
+    (file <span class="s">"dev-transform-1.txt"</span>
+      (sosofo-append (literal <span class="s">"a"</span> eol) (literal <span class="s">"b"</span>)))
+    (file <span class="s">"dev-transform-2.txt"</span>
+      (literal <span class="s">"a"</span> eol <span class="s">"b"</span>))
+    (file <span class="s">"dev-transform-3.txt"</span>
+      (literal <span class="s">"a"</span> eol eol <span class="s">"b"</span>))
+    (file <span class="s">"dev-transform-4.txt"</span>
+      (sosofo-append (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"e"</span> (literal <span class="s">"a"</span>))
+                     (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"e"</span> (literal eol <span class="s">"b"</span>))))
+    (file <span class="s">"dev-transform-5.txt"</span>
+      (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"e"</span> (literal <span class="s">"a"</span> eol)))
+    (file <span class="s">"dev-transform-6.txt"</span>
+      (literal <span class="s">"a\U-000A;b"</span>))))</code></pre>
+<pre class="screen">
+1: a$b
+2: ab$
+3: a&#38;#13;b
+4: &#60;e&#62;a&#60;/e&#62;$&#60;e&#62;b$&#60;/e&#62;$
+5: &#60;e&#62;a$&#60;/e&#62;$
+6: ab</pre>
+<p class="para">Die erste hat ein Zeilenende am Ende einer Zeichenkette, und das
+      ist richtig. Die zweite und die dritte enthalten Zeichenketten mit
+      Zeilenenden im Inneren. Die vierte hat das Zeilenende, das ein
+      End-Tag mitbringt, und eines hinter einem Start-Tag, das wie jedes
+      andere zurückgehalten wird. In der fünften steht es vor einem
+      End-Tag; dort wird es auch geschrieben, und SGML übergeht es an
+      dieser Stelle. Die sechste zeigt den
+      Zeilenvorschub, den der Stream der Datei weglässt.</p>
+</section>
+<section id="dev-transform-two" class="section">
+<h2 class="title"><span class="label">3.4. </span>Die eigenen Backends der Engine</h2>
+<p class="para"><span id="dev-transform-two-indexterm-1" class="indexterm"></span>Auch das Paket OpenJade hat einen
+      <code class="classname">TransformFOTBuilder</code>, im Namensraum
+      <code class="code">OpenJade.Jade</code>, und der hiesige ist als Kopie davon
+      entstanden. Beide schreiben gleich. Der hiesige hat zusätzlich den
+      Stack der Verzeichnisse und die Klasse <code class="literal">directory</code>,
+      und er liegt in diesem Repository, wo er sich ändern lässt. Das
+      Werkzeug verwendet nur den hiesigen:
+      <code class="methodname">DazzleApp<wbr>.makeFOTBuilder</code> erzeugt ihn und
+      gibt der Engine seine Tabelle.</p>
+<p class="para">Auch die Klassen der Flow-Objekte heißen in beiden gleich, und
+      sie lassen sich nicht mischen: Die Klasse
+      <code class="classname">TransformExtensionFlowObj</code> der Engine erwartet
+      den Builder der Engine. Ein Programm, das beide Namensräume
+      verwendet, schreibt <code class="literal">Dazzle.</code> vor die Namen, wie es
+      das Beispiel weiter unten tut.</p>
+<p class="para">Etwas anderes ist der <code class="code">SgmlFOTBuilder</code> der Engine. Er
+      schreibt den Flow-Objekt-Baum selbst als SGML-Dokument, mit Absätzen,
+      Tabellen und allem. Kein Ausgabetyp des Werkzeugs führt zu ihm, und
+      auch keiner zu den Buildern für RTF, TeX, MIF und HTML, die das Paket
+      hat.</p>
+<p class="para"><span id="dev-transform-two-indexterm-2" class="indexterm"></span>Die Engine kennt eine der acht Klassen auch ohne Tabelle:
+      <code class="literal">formatting-<wbr>instruction</code>. Mit einem Backend, das
+      diese Klasse nicht in seiner Tabelle hat, wie dem PDF-Backend, ruft
+      die Engine trotzdem <code class="methodname">formattingInstruction</code>
+      auf, das dort nichts tut.</p>
+</section>
+<section id="dev-transform-adding" class="section">
+<h2 class="title"><span class="label">3.5. </span>Eine Flow-Objekt-Klasse hinzufügen</h2>
+<p class="para"><span id="dev-transform-adding-indexterm-1" class="indexterm"></span>Eine Klasse besteht aus einem Objekt mit vier oder fünf kurzen
+      Methoden und einem Eintrag in der Tabelle. Das Beispiel ist ein
+      Kommentar, <code class="literal">(make comment data: "...")</code>. Sein
+      Flow-Objekt hat ein Merkmal und keinen Inhalt:</p>
+<pre class="programlisting">
+<code class="language-csharp"><span class="c">// (make comment data: "..."): one characteristic, no content</span>
+<span class="k">class</span> CommentFlowObj : Dazzle.TransformExtensionFlowObj
+{
+    <span class="k">private</span> StringC data_ = <span class="k">new</span> StringC();
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> atomic(Dazzle.TransformFOTBuilder fotb, NodePtr nd)
+    {
+        <span class="k">var</span> text = <span class="k">new</span> StringC();
+        text.assign(<span class="s">"&#60;!-- "</span> + data_ + <span class="s">" --&#62;\r"</span>);
+        fotb.formattingInstruction(text);
+    }
+
+    <span class="k">public</span> <span class="k">override</span> bool hasNIC(StringC name) =&#62; name.ToString() == <span class="s">"data"</span>;
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> setNIC(StringC name, IExtensionFlowObjValue value)
+    {
+        <span class="k">if</span> (name.ToString() == <span class="s">"data"</span>)
+            value.convertString(out data_);
+    }
+
+    <span class="k">public</span> <span class="k">override</span> FOTBuilder.ExtensionFlowObj copy() =&#62;
+        <span class="k">new</span> CommentFlowObj { data_ = <span class="k">new</span> StringC(data_) };
+}</code></pre>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">die Basisklasse</dt>
+<dd class="listitem"><p class="para"><code class="classname">TransformExtensionFlowObj</code> für eine
+            Klasse ohne Inhalt, mit <code class="methodname">atomic</code>;
+            <code class="classname">TransformCompoundExtensionFlowObj</code> für
+            eine mit Inhalt, mit <code class="methodname">start</code> und
+            <code class="methodname">end</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">hasNIC</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-transform-adding-indexterm-2" class="indexterm"></span><span id="dev-transform-adding-indexterm-3" class="indexterm"></span>sagt, ob ein Name ein nicht geerbtes Merkmal der Klasse
+            ist. Die Engine fragt danach bei jedem Schlüsselwort
+            eines <code class="literal">make</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">setNIC</code></dt>
+<dd class="listitem"><p class="para"><span id="dev-transform-adding-indexterm-4" class="indexterm"></span>nimmt den Wert entgegen. Er kommt als
+            <code class="code">IExtensionFlowObjValue</code>, der sich selbst umwandelt:
+            <code class="code">convertString</code>, <code class="code">convertBoolean</code>,
+            <code class="code">convertStringList</code> und
+            <code class="code">convertStringPairList</code>. Hat der Wert einen anderen
+            Typ, meldet die Methode das mit der Stelle im Stylesheet und
+            liefert den Wahrheitswert falsch. Wird eine Zeichenkette
+            verlangt, so ergibt <code class="literal">#f</code> die leere und ein
+            Symbol seinen Namen, beides ohne Meldung.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">copy</code></dt>
+<dd class="listitem"><p class="para">erzeugt ein Objekt mit denselben Werten.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Im Repository kommt die Klasse ans Ende von
+      <code class="filename">src<span class="nb">/l</span>ib/<wbr>TransformFOTBuilder.cs</code>, ihr Eintrag in
+      <code class="methodname">GetExtensions</code> und der Inhalt von
+      <code class="methodname">atomic</code> in eine Methode des Builders, wenn
+      mehr als eine einzige Zeichenkette zu schreiben ist; woran sich eine
+      solche Methode hält, sagen <a class="xref" href="dev-transform.html#dev-transform-pending">Abschnitt 3.7.5</a>
+      und <a class="xref" href="dev-transform.html#dev-transform-cr">Abschnitt 3.7.6</a>. Am Werkzeug ist
+      nichts zu ändern. Danach wird die Klasse in
+      <a class="xref" href="ref-extensions.html">Anhang C, „Erweiterungen“ im Buch <cite>Benutzerhandbuch</cite></a> und in <a class="xref" href="generate.html">Kapitel 3, „Dateien erzeugen“ im Buch <cite>Benutzerhandbuch</cite></a>
+      beschrieben, mit einem Beispiel.</p>
+<p class="para"><span id="dev-transform-adding-indexterm-5" class="indexterm"></span>Ein Programm kann eine Klasse auch von außen hinzufügen, ohne die
+      Bibliothek zu ändern, denn die Methoden des Builders sind öffentlich.
+      Das Beispiel tut das. Es ist eine Anwendung der Engine wie
+      <code class="classname">DazzleApp</code>, und seine Tabelle ist die der
+      Bibliothek mit zwei weiteren Einträgen:</p>
+<pre class="programlisting">
+<code class="language-csharp"><span class="k">var</span> status = <span class="k">new</span> CommentApp().run([
+    <span class="s">"-c"</span>, Path.Combine(AppContext.BaseDirectory, <span class="s">"sgml"</span>, <span class="s">"catalog"</span>),
+    <span class="s">"-d"</span>, <span class="s">"dev-transform-comment.dsl"</span>, <span class="s">"generate-memo.sgml"</span>]);
+Console.Write(File.ReadAllText(<span class="s">"dev-transform-comment.txt"</span>));
+<span class="k">return</span> status;
+
+<span class="k">class</span> CommentApp : DssslApp
+{
+    <span class="k">public</span> CommentApp() : base(<span class="n">72000</span>) { }
+
+    <span class="k">public</span> <span class="k">override</span> FOTBuilder makeFOTBuilder(
+        out FOTBuilder.ExtensionTableEntry[] ext)
+    {
+        ext = [.. Dazzle.TransformFOTBuilder.GetExtensions(),
+            <span class="k">new</span>() {
+                pubid = <span class="s">"UNREGISTERED::Example//Flow Object Class::comment"</span>,
+                flowObj = <span class="k">new</span> CommentFlowObj() },
+            <span class="k">new</span>() {
+                pubid = <span class="s">"UNREGISTERED::Example//Flow Object Class::element"</span>,
+                flowObj = <span class="k">new</span> FullElementFlowObj() }];
+        <span class="k">return</span> <span class="k">new</span> Dazzle.TransformFOTBuilder(<span class="k">this</span>, <span class="n">true</span>, []);
+    }
+}</code></pre>
+<p class="para">Der zweite Eintrag ist ein <code class="literal">element</code>, das seine
+      Attribute auch verwendet. Der Builder kann sie schreiben:
+      <code class="classname">ElementNIC</code> hat eine Liste, in der Namen und
+      Werte abwechseln, und <code class="methodname">startElement</code> schreibt
+      sie, maskiert. Allerdings füllen
+      <code class="classname">ElementFlowObj</code> und
+      <code class="classname">EmptyElementFlowObj</code> diese Liste nie. Die
+      Klasse des Beispiels tut es und ist sonst gleich:</p>
+<pre class="programlisting">
+<code class="language-csharp"><span class="c">// an element whose attributes: are taken, and copied</span>
+<span class="k">class</span> FullElementFlowObj : Dazzle.TransformCompoundExtensionFlowObj
+{
+    <span class="k">private</span> Dazzle.TransformFOTBuilder.ElementNIC nic_ = <span class="k">new</span>();
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> start(Dazzle.TransformFOTBuilder fotb, NodePtr nd) =&#62;
+        fotb.startElement(nic_);
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> end(Dazzle.TransformFOTBuilder fotb) =&#62;
+        fotb.endElement();
+
+    <span class="k">public</span> <span class="k">override</span> bool hasNIC(StringC name) =&#62;
+        name.ToString() <span class="k">is</span> <span class="s">"gi"</span> or <span class="s">"attributes"</span>;
+
+    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> setNIC(StringC name, IExtensionFlowObjValue value)
+    {
+        <span class="k">if</span> (name.ToString() == <span class="s">"gi"</span>)
+            value.convertString(out nic_.gi);
+        <span class="k">else</span> <span class="k">if</span> (value.convertStringPairList(out <span class="k">var</span> pairs))
+            nic_.attributes = pairs;
+    }
+
+    <span class="k">public</span> <span class="k">override</span> FOTBuilder.ExtensionFlowObj copy() =&#62;
+        <span class="k">new</span> FullElementFlowObj
+        {
+            nic_ = <span class="k">new</span>() { gi = <span class="k">new</span> StringC(nic_.gi),
+                           attributes = [.. nic_.attributes] }
+        };
+}</code></pre>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">declare-flow-object-class</span> entity
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::entity"</span>)
+(<span class="k">declare-flow-object-class</span> comment
+  <span class="s">"UNREGISTERED::Example//Flow Object Class::comment"</span>)
+(<span class="k">declare-flow-object-class</span> <span class="k">element</span>
+  <span class="s">"UNREGISTERED::Example//Flow Object Class::element"</span>)
+
+(<span class="k">element</span> memo
+  (<span class="k">make</span> entity <span class="a">system-id:</span> <span class="s">"dev-transform-comment.txt"</span>
+    (<span class="k">make</span> comment <span class="a">data:</span> <span class="s">"generated"</span>)
+    (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"memo"</span>
+      <span class="a">attributes:</span> (list (list <span class="s">"date"</span> (attribute-string <span class="s">"date"</span>))
+                        (list <span class="s">"of"</span> <span class="s">"R&#38;#38;D"</span>))
+      (<span class="k">make</span> <span class="k">element</span> <span class="a">gi:</span> <span class="s">"mark"</span> <span class="a">attributes:</span> '((<span class="s">"kind"</span> <span class="s">"end"</span>))
+        (literal <span class="s">"text"</span>)))))</code></pre>
+<pre class="screen">
+&#60;!-- generated --&#62;
+&#60;memo date="2026-03-01" of="R&#38;amp;D"&#62;&#60;mark kind="end"&#62;text&#60;/mark&#62;
+&#60;/memo&#62;</pre>
+</section>
+<section id="dev-transform-unused" class="section">
+<h2 class="title"><span class="label">3.6. </span>Was da ist und nicht verwendet wird</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="dev-transform-unused-indexterm-1" class="indexterm"></span>Niemand leert die Puffer der Standardausgabe. Der Builder
+          hat keine Methode für das Ende des Laufs, und
+          <code class="methodname">DazzleApp<wbr>.processGrove</code> schließt nur den
+          PDF-Builder ab. Was in den beiden Puffern steht, wenn der Prozess
+          endet, ist verloren: der letzte Teil der Ausgabe oder, wenn sie
+          kürzer als ein Puffer ist, die ganze.</p>
+</li>
+<li class="listitem"><p class="para"><code class="property">options_</code> enthält, was
+          <code class="classname">DazzleApp</code> hinter einem Bindestrich vom
+          Ausgabetyp abschneidet, und nichts liest es.</p>
+</li>
+<li class="listitem"><p class="para"><code class="property">preserveSdata_</code>, der zugehörige Stack und
+          <code class="methodname">setPreserveSdata</code> werden über jedes
+          Flow-Objekt hinweg mitgeführt und von keinem abgefragt. Kein
+          Eintrag der Tabelle hat einen Setter, der die Methode
+          aufriefe.</p>
+</li>
+<li class="listitem"><p class="para">Die Option <code class="option"><span class="nb">-o</span></code> wird an dieses Backend nicht
+          weitergegeben.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="dev-transform-must" class="section">
+<h2 class="title"><span class="label">3.7. </span>Was gelten muss</h2>
+<section id="dev-transform-copy" class="section">
+<h3 class="title"><span class="label">3.7.1. </span>Eine Kopie hat jeden Wert</h3>
+<p class="para"><span id="dev-transform-copy-indexterm-1" class="indexterm"></span><span id="dev-transform-copy-indexterm-2" class="indexterm"></span>Jedes Merkmal, das <code class="methodname">setNIC</code>
+        entgegennimmt, wird von <code class="methodname">copy</code> kopiert, eine
+        Liste als neue Liste. Die Engine nimmt das Objekt in der Tabelle
+        als Muster. Sie belegt darin die Merkmale, deren Werte Konstanten
+        sind, ein einziges Mal, wenn das Stylesheet gelesen wird, und
+        kopiert dieses Objekt jedes Mal, wenn das <code class="literal">make</code>
+        ausgewertet wird; Werte, die berechnet werden müssen, kommen erst
+        in die Kopie.</p>
+<p class="para">Ein Merkmal, das in <code class="methodname">copy</code> vergessen
+        wurde, funktioniert also in einem Test, in dem sein Wert berechnet
+        wird, <code class="literal">(attribute-<wbr>string "date")</code>, und ist leer,
+        wenn der Wert eine Konstante ist. Zu einem Test gehört beides, ein
+        berechneter Wert und ein konstanter, wie in
+        <code class="literal">dev<span class="nb">-t</span>ransform-<wbr>comment</code>: Die
+        Attribute von <code class="literal">memo</code> sind berechnet, die von
+        <code class="literal">mark</code> konstant.</p>
+</section>
+<section id="dev-transform-names" class="section">
+<h3 class="title"><span class="label">3.7.2. </span>Jedes Merkmal wird zweimal genannt</h3>
+<p class="para"><span id="dev-transform-names-indexterm-1" class="indexterm"></span><span id="dev-transform-names-indexterm-2" class="indexterm"></span>Zu jedem Namen, den <code class="methodname">setNIC</code> kennt, sagt
+        <code class="methodname">hasNIC</code> ja, und umgekehrt. Sagt
+        <code class="methodname">hasNIC</code> nein, so wird der Wert nie
+        übergeben, und niemand erfährt davon: Die Engine übergeht ein
+        Schlüsselwort, das sie nicht kennt. Sagt es ja und tut
+        <code class="methodname">setNIC</code> nichts, so hat das Stylesheet ein
+        Merkmal, das angenommen wird und ohne Wirkung bleibt;
+        <code class="literal">attributes:</code> ist ein solches
+        (<code class="literal">generate-<wbr>attributes</code>).</p>
+</section>
+<section id="dev-transform-base" class="section">
+<h3 class="title"><span class="label">3.7.3. </span>Die Basisklasse bestimmt, ob es Inhalt gibt</h3>
+<p class="para">Die Engine fragt das Objekt in der Tabelle, ob es eines mit
+        Inhalt ist, und darüber entscheidet allein die Basisklasse. Eine
+        von <code class="classname">TransformExtensionFlowObj</code> abgeleitete
+        Klasse, die Inhalt haben sollte, verliert ihn ohne Meldung, so wie
+        der Inhalt eines <code class="literal">empty-<wbr>element</code> verloren geht
+        (<code class="literal">generate-<wbr>silent</code>).</p>
+</section>
+<section id="dev-transform-pubid" class="section">
+<h3 class="title"><span class="label">3.7.4. </span>Ein öffentlicher Bezeichner bleibt</h3>
+<p class="para"><span id="dev-transform-pubid-indexterm-1" class="indexterm"></span>Die Bezeichner werden Zeichen für Zeichen verglichen, und einer,
+        der zu keinem passt, ergibt eine Klasse, die nur ihren Inhalt
+        schreibt, ohne Meldung. Wird ein Bezeichner geändert, funktioniert
+        kein Stylesheet mehr, das ihn deklariert, und keine Meldung weist
+        darauf hin. Die sieben von James Clark sind die von Jade, damit dessen
+        Stylesheets hier laufen; eine Klasse dieses Projekts nennt
+        <code class="literal">Dazzle</code> als Eigentümer. Ein Eintrag ohne
+        Bezeichner beendet die Suche: Was in der Tabelle dahinter steht,
+        wird nicht gefunden.</p>
+</section>
+<section id="dev-transform-pending" class="section">
+<h3 class="title"><span class="label">3.7.5. </span>Was schreibt, schreibt das ausstehende Zeilenende</h3>
+<p class="para"><span id="dev-transform-pending-indexterm-1" class="indexterm"></span>Eine Methode des Builders, die schreibt, ruft vor ihrem ersten
+        Zeichen <code class="methodname">flushPendingRe</code> auf, auch wenn sie
+        eine Datei öffnet oder schließt. Der Zustand gehört zum Builder und
+        nicht zur Datei. Ein Zeilenende, das beim Öffnen einer Datei
+        aussteht, gehört in die äußere, und
+        <code class="methodname">startEntity</code> schreibt es, bevor es den
+        Stream wechselt; <code class="methodname">endEntity</code> schreibt das
+        der inneren Datei, bevor es diese schließt. Ohne den Aufruf kommt
+        das Zeilenende später heraus, in einer anderen Datei. Die Ausnahme
+        ist <code class="methodname">endParagraph</code>: Es schreibt seinen
+        Zeilenvorschub ohne den Aufruf, was sich nur in der
+        Standardausgabe zeigt.
+        <code class="literal">dev<span class="nb">-t</span>ransform-<wbr>line<span class="nb">-e</span>nds</code> und
+        <code class="literal">generate-<wbr>paths</code> sichern diese Stellen.</p>
+</section>
+<section id="dev-transform-cr" class="section">
+<h3 class="title"><span class="label">3.7.6. </span>Ein Zeilenende für eine Datei ist ein Wagenrücklauf</h3>
+<p class="para"><span id="dev-transform-cr-indexterm-1" class="indexterm"></span>Der Stream einer Datei lässt Zeilenvorschübe weg. Ein
+        Zeilenende, das in einer Datei erscheinen soll, wird als
+        <code class="literal">\r</code> geschrieben. Der Zeilenvorschub hinter einer
+        Dokumenttypdeklaration und der von
+        <code class="methodname">endParagraph</code> erscheinen nur in der
+        Standardausgabe: In der Ausgabe von
+        <code class="literal">generate-<wbr>classes</code> steht das Element in der Zeile
+        der Deklaration.</p>
+</section>
+<section id="dev-transform-pairs" class="section">
+<h3 class="title"><span class="label">3.7.7. </span>Auch was scheitert, wird abgelegt</h3>
+<p class="para"><span id="dev-transform-pairs-indexterm-1" class="indexterm"></span><code class="methodname">startEntity</code> und
+        <code class="methodname">startDirectory</code> legen ihren Eintrag auch
+        dann auf dem Stack ab, wenn sich die Datei oder das Verzeichnis
+        nicht anlegen ließ, denn die Engine ruft die Methode für das Ende
+        in jedem Fall auf. Stünde vor dem Ablegen ein vorzeitiges
+        <code class="literal">return</code>, so entnähme die Methode für das Ende,
+        was dem äußeren Objekt gehört, und der Rest des Laufs ginge in die
+        falsche Datei oder das falsche Verzeichnis. Eines tut
+        <code class="methodname">startEntity</code> nach einem Fehlschlag nicht:
+        Es wechselt den Stream nicht. Der Inhalt geht also dorthin, wohin
+        die Ausgabe vorher ging (<code class="literal">generate<span class="nb">-l</span>ost</code>).</p>
+</section>
+<section id="dev-transform-flush" class="section">
+<h3 class="title"><span class="label">3.7.8. </span>Die Puffer einer Datei werden von außen nach innen geleert</h3>
+<p class="para">Zwischen einem Zeichen und der Platte liegen drei Puffer: der
+        des umsetzenden Streams, der des Encoders und der der Datei.
+        <code class="methodname">endEntity</code> leert den äußersten, der an den
+        nächsten weitergibt, und schließt dann die Datei, was nur deren
+        eigenen Puffer leert. Würde sie bloß geschlossen, ginge verloren,
+        was die beiden anderen enthalten. Bei der Standardausgabe tut das
+        niemand (<code class="literal">generate-<wbr>output</code>).</p>
+</section>
+<section id="dev-transform-raw" class="section">
+<h3 class="title"><span class="label">3.7.9. </span>Text wird maskiert, Anweisungen nicht</h3>
+<p class="para"><span id="dev-transform-raw-indexterm-1" class="indexterm"></span>Alles, was Text ist, geht durch
+        <code class="methodname">characters</code>, und
+        <code class="methodname">formattingInstruction</code> ändert nichts.
+        Generatoren für Programmcode bauen auf der zweiten Hälfte dieser
+        Regel auf: Eine Maskierung oder ein Zeilenende, das dort hinzukäme,
+        erschiene in jeder Datei, die sie schreiben.
+        <code class="literal">generate-<wbr>shop<span class="nb">-r</span>un</code> sichert das, denn sein
+        Ergebnis wird kompiliert.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="dev-engine.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 2. Die Engine und die Backends</span></a><a rel="next" class="next" href="dev-layout.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 4. Wie die Seiten gesetzt werden</span></a></nav>
+</footer>
+</body>
+</html>

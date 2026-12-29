@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 7. DocBook setzen – Das dazzle-net-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-net-Buch">
+<link rel="up" href="book-user.html" title="Benutzerhandbuch">
+<link rel="prev" href="tables.html" title="Kapitel 6. Tabellen, Linien und Grafiken">
+<link rel="next" href="library.html" title="Kapitel 8. Aus einem Programm">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../docbook.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-net-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><span aria-current="page">Kapitel 7. DocBook setzen</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="tables.html" title="Kapitel 6. Tabellen, Linien und Grafiken"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-user.html" title="Benutzerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-net-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="library.html" title="Kapitel 8. Aus einem Programm"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../docbook.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="docbook" class="chapter">
+<h1 class="title"><span class="label">Kapitel 7. </span>DocBook setzen</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="docbook.html#docbook-walsh"><span class="label">7.1. </span>Die Stylesheets von Norman Walsh</a></li>
+<li class="section"><a href="docbook.html#docbook-dazy"><span class="label">7.2. </span>Die Stylesheets von dazy</a><ol>
+<li class="section"><a href="docbook.html#docbook-dazy-recipe"><span class="label">7.2.1. </span>Womit sie funktionieren</a></li>
+<li class="section"><a href="docbook.html#docbook-dazy-book"><span class="label">7.2.2. </span>Ein wirkliches Buch</a></li>
+</ol>
+</li>
+<li class="section"><a href="docbook.html#docbook-html"><span class="label">7.3. </span>HTML</a></li>
+<li class="section"><a href="docbook.html#docbook-which"><span class="label">7.4. </span>Welcher Weg der richtige ist</a></li>
+</ol>
+</nav>
+<p class="para"><span id="docbook-indexterm-1" class="indexterm"></span>DocBook ist ein Dokumenttyp für Bücher und Artikel. Zwei Sammlungen von
+    DSSSL-Stylesheets dafür wurden mit dazzle-net ausprobiert: die von Norman
+    Walsh, deren letzte Version 1.79 ist, und die neueren von dazy, die
+    DocBook 5.2 lesen. Keine von beiden wird mit dazzle-net ausgeliefert.
+    Dieses Kapitel sagt, was jede von ihnen erzeugt, was dafür zu tun ist
+    und wann die Portierung nach Scaly das bessere Werkzeug ist.</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<colgroup><col style="width: 25%"><col style="width: 25%"><col style="width: 25%"><col style="width: 25%"></colgroup>
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">Stylesheets</th>
+<th class="entry" scope="col">PDF</th>
+<th class="entry" scope="col">HTML</th>
+<th class="entry" scope="col">Mit der Bibliothek</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">Walsh 1.79</td>
+<td class="entry">unverändert</td>
+<td class="entry">nein</td>
+<td class="entry">nein</td>
+</tr>
+<tr class="row"><td class="entry">dazy, Version 17</td>
+<td class="entry">mit zwei Änderungen und einem kurzen Stylesheet darüber</td>
+<td class="entry">nein</td>
+<td class="entry">nein</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Die Bibliothek scheidet aus, weil
+    <code class="classname">DssslProcessor</code> bei der ersten Meldung mit einer
+    Ausnahme endet (<a class="xref" href="library.html#library-errors">Abschnitt 8.2</a>) und beide Sammlungen
+    Meldungen auslösen, die nicht schaden; außerdem fehlen ihr Prozeduren,
+    die beide brauchen (<a class="xref" href="library.html#library-builtins">Abschnitt 8.5</a>). Ein Programm,
+    das DocBook setzt, ruft den Befehl auf.</p>
+<section id="docbook-walsh" class="section">
+<h2 class="title"><span class="label">7.1. </span>Die Stylesheets von Norman Walsh</h2>
+<p class="para"><span id="docbook-walsh-indexterm-1" class="indexterm"></span>Das Stylesheet für den Druck aus der Version 1.79 funktioniert ohne
+      eine Änderung. Liegt das Verzeichnis der Stylesheets als
+      <code class="filename made">docbook-<wbr>dsssl</code> neben dem Dokument, setzt
+      dieser Aufruf ein Buch in XML:</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="k">export</span> SP_ENCODING=utf-<span class="n">8</span>
+dazzle -t pdf -o book.pdf -d docbook-dsssl/print/docbook.dsl xml.dcl book.xml</code></pre>
+<p class="para">Dabei ist <code class="filename made">xml.dcl</code> die Deklaration
+      für XML, die mit dazzle-net kommt (<a class="xref" href="command.html#command-xml">Abschnitt 2.7</a>). So
+      gesetzt, ergibt <code class="filename">docs<span class="nb">/d</span>azzle.xml</code> fünfzehn Seiten
+      mit Inhaltsverzeichnis, nummerierten Kapiteln und Abschnitten,
+      Tabellen, Listen und Listings; ein kleineres Buch enthielt außerdem
+      Listen in Listen, eine Anmerkung, eine Abbildung samt
+      Abbildungsverzeichnis und Verweise. Die Portierung nach Scaly kommt auf
+      dieselbe Seitenzahl.</p>
+<p class="para">Womit zu rechnen ist:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para"><span id="docbook-walsh-indexterm-2" class="indexterm"></span>Das Dokument muss nach einer DTD gültig sein, die der Parser lesen
+          kann. Die Stylesheets sind älter als DocBook 5 und kennen die
+          Elemente nicht, die damit hinzugekommen sind.
+          <code class="filename">docs<span class="nb">/d</span>azzle.xml</code> ist DocBook 5 und liegt neben
+          einer DTD, <code class="filename">docs<span class="nb">/d</span>ocbook.dtd</code>.</p>
+</li>
+<li class="listitem"><p class="para">Es kommen Meldungen über eine Datei
+          <code class="filename made">iso8879/<wbr>catalog</code>, die sich nicht
+          öffnen lässt, und über Entitätsmengen namens
+          <code class="literal">ISO 8879:1986<span class="nb">//</span><wbr>ENTITIES</code>: Die Dateien mancher
+          Sprachen binden die Zeichenentitäten von SGML ein, die ein eigenes
+          Paket sind. Die Dateien für Englisch und Deutsch brauchen
+          keine.</p>
+</li>
+<li class="listitem"><p class="para">Einige Meldungen <code class="literal">notAString</code> (keine
+          Zeichenkette) kommen von den Stylesheets selbst.</p>
+</li>
+<li class="listitem"><p class="para"><span id="docbook-walsh-indexterm-3" class="indexterm"></span>Der Text einer Fußnote steht nicht auf den Seiten, nur ihre
+          Nummer. Die Portierung nach Scaly lässt ihn, ebenso aufgerufen,
+          auch weg.</p>
+</li>
+<li class="listitem"><p class="para"><span id="docbook-walsh-indexterm-4" class="indexterm"></span>Im Inhaltsverzeichnis sind die Seitennummern römisch. Es steht auf
+          Seiten, die i, ii, iii gezählt werden, und dazzle-net schreibt die
+          Nummer einer anderen Seite in der Zählart der Seite, die gerade
+          gesetzt wird (<a class="xref" href="pages.html#pages-numbers-node">Abschnitt 4.3.1</a>).</p>
+</li>
+<li class="listitem"><p class="para"><span id="docbook-walsh-indexterm-5" class="indexterm"></span>Ein Katalog mit einer Zeile <code class="literal">SGMLDECL</code> für die
+          Deklaration für XML darf nicht mit <code class="option"><span class="nb">-c</span></code> angegeben
+          werden: Er gilt auch für die Stylesheets, und die sind SGML. Der
+          Lauf meldet dann Fehler wie
+          <code class="literal">element 'style-<wbr>sheet' undefined</code> (Element nicht
+          definiert) und schreibt kein PDF. Geben Sie stattdessen
+          <code class="filename made">xml.dcl</code> vor dem Dokument an.
+          <code class="filename">docs<span class="nb">/c</span>atalog</code> ist ein solcher Katalog.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="docbook-dazy" class="section">
+<h2 class="title"><span class="label">7.2. </span>Die Stylesheets von dazy</h2>
+<p class="para"><span id="docbook-dazy-indexterm-1" class="indexterm"></span><span id="docbook-dazy-indexterm-2" class="indexterm"></span>dazy, ein Editor für Dokumente, hat eine Ausstattung für DocBook: den
+      Dokumenttyp als DTD, einen Katalog, die Deklaration für XML und
+      Stylesheets für den Druck und für HTML. Ein Skript aus seinen Quellen, <code class="literal">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer<span class="nb">/d</span>azy</code>, legt eine Kopie in ein Verzeichnis:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 dazy/docbook/outfit.py docbook</code></pre>
+<p class="para">Die Stylesheets sind für die Portierung nach Scaly geschrieben.
+      Nimmt man sie, wie sie sind, setzt dazzle-net damit zwar eine Seite,
+      aber sie stimmt nicht: Den Listenpunkten fehlen die Zeichen, ein
+      Verweis ist leer, eine Fußnote steht mitten im Satz, Überschriften
+      sind kaum größer als der Text; und bei einer Tabelle mit einem
+      <code class="literal">colspec</code> endet der Lauf nicht und braucht immer mehr
+      Speicher. Vom folgenden Artikel, ohne seine beiden
+      <code class="literal">colspec</code> gesetzt,</p>
+<pre class="programlisting">
+<code class="language-xml"><span class="d">&#60;?xml</span> <span class="a">version</span>=<span class="s">"1.0"</span> <span class="a">encoding</span>=<span class="s">"UTF-8"</span>?&#62;
+<span class="d">&#60;!DOCTYPE</span> article PUBLIC <span class="s">"-//dazy//DTD DocBook V5.2.1-Based Variant dazy V1.0//EN"</span>
+  <span class="s">"docbook/dazy.dtd"</span>&#62;
+&#60;<span class="t">article</span> <span class="a">xmlns</span>=<span class="s">"http://docbook.org/ns/docbook"</span>
+         <span class="a">xmlns:xlink</span>=<span class="s">"http://www.w3.org/1999/xlink"</span> <span class="a">version</span>=<span class="s">"5.2"</span> <span class="a">xml:id</span>=<span class="s">"tides"</span>&#62;
+  &#60;<span class="t">title</span>&#62;Tides at the Harbour&#60;/<span class="t">title</span>&#62;
+  &#60;<span class="t">info</span>&#62;&#60;<span class="t">author</span>&#62;&#60;<span class="t">personname</span>&#62;A. Keeper&#60;/<span class="t">personname</span>&#62;&#60;/<span class="t">author</span>&#62;&#60;/<span class="t">info</span>&#62;
+  &#60;<span class="t">para</span>&#62;High water comes twice a day&#60;<span class="t">footnote</span>&#62;&#60;<span class="t">para</span>&#62;And a little later
+    every day.&#60;/<span class="t">para</span>&#62;&#60;/<span class="t">footnote</span>&#62;, as &#60;<span class="t">xref</span> <span class="a">linkend</span>=<span class="s">"tides-table"</span>/&#62;
+    says.&#60;/<span class="t">para</span>&#62;
+  &#60;<span class="t">section</span> <span class="a">xml:id</span>=<span class="s">"tides-why"</span>&#62;
+    &#60;<span class="t">title</span>&#62;Why&#60;/<span class="t">title</span>&#62;
+    &#60;<span class="t">itemizedlist</span>&#62;
+      &#60;<span class="t">listitem</span>&#62;&#60;<span class="t">para</span>&#62;The &#60;<span class="t">emphasis</span>&#62;moon&#60;/<span class="t">emphasis</span>&#62; draws the
+        water.&#60;/<span class="t">para</span>&#62;&#60;/<span class="t">listitem</span>&#62;
+      &#60;<span class="t">listitem</span>&#62;&#60;<span class="t">para</span>&#62;So does the sun, less.&#60;/<span class="t">para</span>&#62;&#60;/<span class="t">listitem</span>&#62;
+    &#60;/<span class="t">itemizedlist</span>&#62;
+  &#60;/<span class="t">section</span>&#62;
+  &#60;<span class="t">section</span> <span class="a">xml:id</span>=<span class="s">"tides-when"</span>&#62;
+    &#60;<span class="t">title</span>&#62;When&#60;/<span class="t">title</span>&#62;
+    &#60;<span class="t">para</span>&#62;See &#60;<span class="t">xref</span> <span class="a">linkend</span>=<span class="s">"tides-why"</span>/&#62;, or the
+      &#60;<span class="t">link</span> <span class="a">xlink:href</span>=<span class="s">"https://example.org/tides"</span>&#62;office&#60;/<span class="t">link</span>&#62;.&#60;/<span class="t">para</span>&#62;
+    &#60;<span class="t">table</span> <span class="a">xml:id</span>=<span class="s">"tides-table"</span>&#62;
+      &#60;<span class="t">title</span>&#62;High water&#60;/<span class="t">title</span>&#62;
+      &#60;<span class="t">tgroup</span> <span class="a">cols</span>=<span class="s">"2"</span>&#62;
+        &#60;<span class="t">colspec</span> <span class="a">colwidth</span>=<span class="s">"1*"</span>/&#62;&#60;<span class="t">colspec</span> <span class="a">colwidth</span>=<span class="s">"2*"</span>/&#62;
+        &#60;<span class="t">thead</span>&#62;&#60;<span class="t">row</span>&#62;&#60;<span class="t">entry</span>&#62;day&#60;/<span class="t">entry</span>&#62;&#60;<span class="t">entry</span>&#62;hours&#60;/<span class="t">entry</span>&#62;&#60;/<span class="t">row</span>&#62;&#60;/<span class="t">thead</span>&#62;
+        &#60;<span class="t">tbody</span>&#62;&#60;<span class="t">row</span>&#62;&#60;<span class="t">entry</span>&#62;Monday&#60;/<span class="t">entry</span>&#62;&#60;<span class="t">entry</span>&#62;4:10 and 16:32&#60;/<span class="t">entry</span>&#62;&#60;/<span class="t">row</span>&#62;&#60;/<span class="t">tbody</span>&#62;
+      &#60;/<span class="t">tgroup</span>&#62;
+    &#60;/<span class="t">table</span>&#62;
+    &#60;<span class="t">programlisting</span>&#62;next = last + 12h 25min&#60;/<span class="t">programlisting</span>&#62;
+  &#60;/<span class="t">section</span>&#62;
+&#60;/<span class="t">article</span>&#62;</code></pre>
+<p class="para">sieht der erste Satz so aus:</p>
+<pre class="screen">
+  text 70.9-352.5 y 139.3 Times New Roman 10.5: "High water comes twice a
+      dayAnd a little later every day., as says."</pre>
+<section id="docbook-dazy-recipe" class="section">
+<h3 class="title"><span class="label">7.2.1. </span>Womit sie funktionieren</h3>
+<p class="para">Es gibt nur wenige Ursachen: Prozeduren, die die Stylesheets
+        aufrufen, fehlen in der Engine; eine, <code class="literal">preced</code>,
+        liefert etwas anderes, als die Norm sagt; die Form
+        <code class="literal">(with<span class="nb">-m</span>ode #f ...)</code> wird nicht gelesen; und mit
+        einem Einzug, der als bloße Länge geschrieben ist, lässt sich nicht
+        rechnen. Gegen die erste und die letzte Ursache hilft ein
+        Stylesheet:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+&#60;style-sheet&#62;
+&#60;style-specification id=<span class="s">"supply"</span>&#62;
+&#60;style-specification-body&#62;
+<span class="c">;; Indents that can be computed with.</span>
+(<span class="k">declare-initial-value</span> start-indent (* <span class="n">1</span> <span class="n">0pt</span>))
+(<span class="k">declare-initial-value</span> end-indent (* <span class="n">1</span> <span class="n">0pt</span>))
+
+<span class="c">;; The nodes before a node among its siblings, for preced.</span>
+(<span class="k">define</span> (nodes-before nd)
+  (<span class="k">let</span> loop ((rest (children (parent nd))) (before (empty-node-list)))
+    (<span class="k">if</span> (<span class="k">or</span> (node-list-empty? rest)
+            (node-list=? (node-list-first rest) nd))
+        before
+        (loop (node-list-rest rest)
+              (node-list before (node-list-first rest))))))
+
+<span class="c">;; Procedures of the standard that the engine does not have.</span>
+(<span class="k">define</span> (quotient a b) (floor (/ a b)))
+(<span class="k">define</span> (modulo a b) (- a (* b (floor (/ a b)))))
+(<span class="k">define</span> (remainder a b) (modulo a b))
+
+(<span class="k">define</span> (expt base n)
+  (<span class="k">if</span> (= n <span class="n">0</span>) <span class="n">1</span> (* base (expt base (- n <span class="n">1</span>)))))
+
+(<span class="k">define</span> (list-tail items n)
+  (<span class="k">if</span> (= n <span class="n">0</span>) items (list-tail (cdr items) (- n <span class="n">1</span>))))
+
+(<span class="k">define</span> (assoc key pairs)
+  (<span class="k">cond</span> ((null? pairs) <span class="n">#f</span>)
+        ((equal? key (car (car pairs))) (car pairs))
+        (<span class="k">else</span> (assoc key (cdr pairs)))))
+
+<span class="c">;; For two names, which is all the outfit asks: the number of nd among the</span>
+<span class="c">;; elements of its name since the last start of the first name.</span>
+(<span class="k">define</span> (element-number-list names nd)
+  (<span class="k">let*</span> ((in (ancestor (car names) nd))
+         (first (node-list-first
+                  (select-elements (descendants in) (cadr names)))))
+    (list (element-number in)
+          (+ <span class="n">1</span> (- (element-number nd) (element-number first))))))
+&#60;/style-specification-body&#62;
+&#60;/style-specification&#62;
+&#60;/style-sheet&#62;</code></pre>
+<p class="para">Das Stylesheet, mit dem der Lauf gestartet wird, bindet dieses
+        und das der Ausstattung ein. Es ist auch die Stelle für alles, was Sie
+        anders haben wollen; schreiben Sie es dort als Definitionen:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span> [
+&#60;!ENTITY supply.dsl SYSTEM <span class="s">"docbook-supply.dsl"</span> CDATA DSSSL&#62;
+&#60;!ENTITY outfit.dsl SYSTEM <span class="s">"docbook/dsssl/dazy.dsl"</span> CDATA DSSSL&#62;
+]&#62;
+&#60;style-sheet&#62;
+&#60;style-specification use=<span class="s">"supply outfit"</span>&#62;
+&#60;style-specification-body&#62;
+<span class="c">;; Footnotes stand behind their chapter, not at the foot of the page.</span>
+(<span class="k">define</span> bop-footnotes <span class="n">#f</span>)
+&#60;/style-specification-body&#62;
+&#60;/style-specification&#62;
+&#60;external-specification id=<span class="s">"supply"</span> document=<span class="s">"supply.dsl"</span>&#62;
+&#60;external-specification id=<span class="s">"outfit"</span> document=<span class="s">"outfit.dsl"</span>&#62;
+&#60;/style-sheet&#62;</code></pre>
+<p class="para">Die beiden anderen Ursachen werden in der Kopie der Ausstattung
+        behoben, denn ein Stylesheet kann eine Prozedur der Engine nicht
+        ersetzen. Das ist der ganze Lauf:</p>
+<pre class="programlisting">
+<code class="language-sh">python3 <span class="s">"$DAZY_OUTFIT"</span> docbook &#62; docbook.log || cat docbook.log
+<span class="k">for</span> f <span class="k">in</span> docbook/dsssl/*.dsl; <span class="k">do</span>
+  sed <span class="s">'s/(preced /(nodes-before /g; s/(with-mode #f /(begin /g'</span> <span class="s">"$f"</span> &#62; changed.dsl
+  mv changed.dsl <span class="s">"$f"</span>
+<span class="k">done</span>
+<span class="k">export</span> SP_ENCODING=utf-<span class="n">8</span>
+dazzle -t pdf -o docbook-article.pdf -c docbook/catalog \
+  -d docbook-print.dsl docbook/xml.dcl docbook-article.xml
+<span class="k">echo</span> <span class="s">"[exit $?]"</span></code></pre>
+<p class="para">Die Variable <code class="envar">DAZY_OUTFIT</code> steht für den Pfad des
+        Skripts. In den Meldungen geht es um den Wert
+        <code class="literal">#f</code>, den die Engine bei zwei Merkmalen ablehnt,
+        obwohl er dort ohnehin der Anfangswert ist:</p>
+<pre class="screen">
+dazzle:docbook/dsssl/dazy.dsl:113:E: Invalid value for characteristic keep
+dazzle:docbook/dsssl/dazy.dsl:113:E: Invalid value for characteristic break-before
+dazzle:docbook/dsssl/dazy.dsl:113:E: Invalid value for characteristic keep
+dazzle:docbook/dsssl/dazy.dsl:113:E: Invalid value for characteristic keep
+[exit 0]</pre>
+<p class="para">Die Seite hat jetzt die Nummern, die Verweise, die Zeichen der
+        Listenpunkte und am Ende die Fußnote unter einer Linie. Ihre ersten
+        Textzeilen:</p>
+<pre class="screen">
+  text 191.4-403.8 y 94.7 Arial,Bold 21.86: "Tides at the Harbour"
+  text 267.8-327.4 y 134.9 Arial 13.41: "A. Keeper"
+  text 70.9-197.7 y 154.3 Times New Roman 10.5: "High water comes twice a day"
+  text 197.7-201.4 y 150.7 Times New Roman 7.35: "1"
+  text 201.4-215.4 y 154.3 Times New Roman 10.5: ", as"
+  text 218.0-249.8 y 154.3 Times New Roman 10.5 #003f8c: "Table 1"
+  text 252.4-273.1 y 154.3 Times New Roman 10.5: "says."
+  text 70.9-119.7 y 192.2 Arial,Bold 15.15: "1. Why"
+  text 70.9-74.5 y 213.6 Times New Roman 10.5: "•"
+  text 87.7-104.0 y 213.6 Times New Roman 10.5: "The"
+  text 106.6-129.9 y 213.6 Times New Roman,Italic 10.5: "moon"
+  text 132.6-201.6 y 213.6 Times New Roman 10.5: "draws the water."
+  text 70.9-74.5 y 229.9 Times New Roman 10.5: "•"</pre>
+</section>
+<section id="docbook-dazy-book" class="section">
+<h3 class="title"><span class="label">7.2.2. </span>Ein wirkliches Buch</h3>
+<p class="para">Die Reihe der drei Bücher zum Scaly-Paket pdf, in DocBook 5.2,
+        wurde nach demselben Rezept vollständig gesetzt, auf 144 Seiten:
+        Titelseiten, Inhaltsverzeichnis, Tabellen über mehrere Seiten,
+        Listings, ein Stichwortverzeichnis in zwei Spalten. Folgendes war
+        nicht so, wie es sein sollte:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Im Inhaltsverzeichnis steht bei jedem Teil, jedem Kapitel und
+            jedem Stichwortverzeichnis die Seite <code class="literal">00</code>. Diese
+            Elemente erzeugen ihre eigene Seitenfolge, und die Seite eines solchen Elements ist nicht bekannt (<a class="xref" href="pages.html#pages-numbers-node">Abschnitt 4.3.1</a>). Bei den Abschnitten
+            stehen die Seitennummern, in römischen Ziffern.</p>
+</li>
+<li class="listitem"><p class="para">Die Seiten werden von der Titelseite an durchgezählt:
+            <code class="literal">page<span class="nb">-n</span>umber-<wbr>restart?</code> bleibt ohne
+            Wirkung.</p>
+</li>
+<li class="listitem"><p class="para">Der Kolumnentitel ist auf vielen Seiten abgeschnitten:
+            <span class="quote">„Chapter 1. T“</span>.</p>
+</li>
+<li class="listitem"><p class="para">Ein langer Name in einer schmalen Tabellenspalte wird nicht
+            umbrochen und ragt in die nächste Zelle hinein.</p>
+</li>
+<li class="listitem"><p class="para"><span id="docbook-dazy-book-indexterm-1" class="indexterm"></span>Es gibt keine Links innerhalb des PDF und keine
+            Gliederung.</p>
+</li>
+</ul>
+</div>
+<p class="para"><span id="docbook-dazy-book-indexterm-2" class="indexterm"></span>Eine Formel in MathML mit einem Bruch, für sich allein
+        ausprobiert, beendet den Lauf mit einer Ausnahme und ohne PDF
+        (<a class="xref" href="ref-classes.html#ref-classes-stops">Abschnitt A.4</a>). Auf einem bestimmten Rechner
+        brauchte die Reihe zwischen 12 und 24 Sekunden; die Portierung nach
+        Scaly setzte sie dort, mit unveränderter Ausstattung, in weniger als
+        einer Sekunde, auf 141 Seiten.</p>
+</section>
+</section>
+<section id="docbook-html" class="section">
+<h2 class="title"><span class="label">7.3. </span>HTML</h2>
+<p class="para"><span id="docbook-html-indexterm-1" class="indexterm"></span><span id="docbook-html-indexterm-2" class="indexterm"></span>Keine der beiden Sammlungen ergibt brauchbares HTML. Die Stylesheets
+      schreiben ein Element von HTML mit der Flow-Objekt-Klasse
+      <code class="literal">element</code> und seine Attribute mit
+      <code class="literal">attributes:</code>, und dieses Merkmal wird angenommen,
+      aber nicht geschrieben (<a class="xref" href="generate.html#generate-attributes">Abschnitt 3.5</a>). Nimmt man
+      statt des Stylesheets der Ausstattung für den Druck das für HTML und
+      dazu <code class="option"><span class="nb">-t s</span>gml</code>, beginnt eine Seite so:</p>
+<pre class="screen">
+&#60;!DOCTYPE html&#62;&#60;html&#62;
+&#60;head&#62;
+&#60;meta&#62;
+&#60;meta&#62;
+&#60;title&#62;Tides at the Harbour&#60;/title&#62;
+&#60;meta&#62;
+&#60;link&#62;
+&#60;script&#62;&#60;/script&#62;
+&#60;/head&#62;
+&#60;body&#62;
+&#60;header&#62;
+&#60;a&#62;Skip to the text&#60;/a&#62;
+&#60;nav&#62;&#60;ol&#62;&#60;li&#62;&#60;span&#62;Tides at the Harbour&#60;/span&#62;</pre>
+<p class="para">Die Struktur und der Text sind da; aber kein Link hat eine Adresse,
+      und es gibt weder eine Stilvorlage noch eine Klasse. Noch zwei Dinge,
+      die die Ausstattung verlangt, fehlen: Der Ausgabetyp
+      <code class="literal">sgml<span class="nb">-h</span>tml</code>, der Zeilenenden so schreibt, wie HTML sie
+      verlangt, wird zwar angenommen, aber dazzle-net schreibt wie mit
+      <code class="literal">sgml</code>. Und die Flow-Objekt-Klasse
+      <code class="literal">file<span class="nb">-c</span>opy</code>, die die Bilder kopiert, gibt es
+      nicht.</p>
+</section>
+<section id="docbook-which" class="section">
+<h2 class="title"><span class="label">7.4. </span>Welcher Weg der richtige ist</h2>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">Ein Dokument in DocBook 4 oder in dem Teil von DocBook 5, der
+          gleich geblieben ist, soll als PDF gesetzt werden, und .NET ist zur
+          Hand: die Stylesheets von Walsh mit dazzle-net.</p>
+</li>
+<li class="listitem"><p class="para"><span id="docbook-which-indexterm-1" class="indexterm"></span>Bücher in DocBook 5.2, HTML, Fußnoten am Fuß der Seite, Links und
+          eine Gliederung im PDF, Formeln: die Portierung nach Scaly. Die
+          Ausstattung ist für sie gemacht und braucht dort keine
+          Änderung.</p>
+</li>
+<li class="listitem"><p class="para">Berichte oder Briefe, die ein Programm erzeugt: ein kleiner
+          eigener Dokumenttyp und ein Stylesheet dafür, wie in den anderen
+          Kapiteln, und nicht DocBook.</p>
+</li>
+</ul>
+</div>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="tables.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Kapitel 6. Tabellen, Linien und Grafiken</span></a><a rel="next" class="next" href="library.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 8. Aus einem Programm</span></a></nav>
+</footer>
+</body>
+</html>

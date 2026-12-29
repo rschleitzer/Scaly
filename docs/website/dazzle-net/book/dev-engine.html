@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2. The Engine and the Backends – The dazzle-net Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The dazzle-net Book">
+<link rel="up" href="book-developer.html" title="Developer's Guide">
+<link rel="prev" href="dev-overview.html" title="Chapter 1. What dazzle-net Is Made Of">
+<link rel="next" href="dev-transform.html" title="Chapter 3. The Text Backend">
+<link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-engine.html" title="Deutsch">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle-net Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><span aria-current="page">Chapter 2. The Engine and the Backends</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-overview.html" title="Chapter 1. What dazzle-net Is Made Of"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-developer.html" title="Developer's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle-net Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-transform.html" title="Chapter 3. The Text Backend"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-engine.html">Deutsch</a></nav>
+</header>
+<main id="text-">
+<section id="dev-engine" class="chapter">
+<h1 class="title"><span class="label">Chapter 2. </span>The Engine and the Backends</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-engine.html#dev-engine-fotbuilder"><span class="label">2.1. </span>A Backend Is a FOTBuilder</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-order"><span class="label">2.2. </span>The Order of the Calls</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-kinds"><span class="label">2.3. </span>Two Kinds of Characteristics</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-stack"><span class="label">2.4. </span>The Style Stack of the Builder</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-tree"><span class="label">2.5. </span>How the Tree Is Built</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-nodes"><span class="label">2.6. </span>Nodes and Their Places</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-ports"><span class="label">2.7. </span>Headers, Footers and Ports</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-extensions"><span class="label">2.8. </span>Extension Classes and Characteristics</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-ways"><span class="label">2.9. </span>Two Ways Into the Engine</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-messages"><span class="label">2.10. </span>Messages and Errors</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-must"><span class="label">2.11. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-engine.html#dev-engine-pairs"><span class="label">2.11.1. </span>Whatever Is Called With Characteristics Calls start and end</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-before-start"><span class="label">2.11.2. </span>What a Flow Object Gives Its Content Is Set Before start</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-borders"><span class="label">2.11.3. </span>After a Border the Characteristics Are Put Back</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-proxy"><span class="label">2.11.4. </span>What a Header Cell May Hold Goes Through the Proxy</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-copies"><span class="label">2.11.5. </span>A Value in the Characteristics Is Replaced, Never Changed</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-initial"><span class="label">2.11.6. </span>The Initial Values Are the Backend's to Know</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-first-mark"><span class="label">2.11.7. </span>Only the Initial Mode Marks a Place</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-cannot"><span class="label">2.11.8. </span>What Cannot Be Set Is Said</a></li>
+<li class="section"><a href="dev-engine.html#dev-engine-builtins"><span class="label">2.11.9. </span>The API Has No builtins.dsl</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para">The engine reads the document and the stylesheet, finds the rule
+    for each element and evaluates it. What comes out is flow objects,
+    and it hands them over one call at a time. This chapter says what
+    these calls are and in which order they come, how the PDF backend
+    makes a tree of them, and how the engine is started, once by the
+    tool and once by the API. How the text backend answers the calls is
+    in <a class="xref" href="dev-transform.html">Chapter 3</a>.</p>
+<section id="dev-engine-fotbuilder" class="section">
+<h2 class="title"><span class="label">2.1. </span>A Backend Is a FOTBuilder</h2>
+<p class="para"><span id="dev-engine-fotbuilder-indexterm-1" class="indexterm"></span><span id="dev-engine-fotbuilder-indexterm-2" class="indexterm"></span>The engine knows a backend as an object of its class
+      <code class="code">FOTBuilder</code>, the builder of a flow object tree. The
+      class has some three hundred virtual methods, of five kinds:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">pairs, for a flow object that contains others</dt>
+<dd class="listitem"><p class="para"><code class="methodname">startParagraph</code> and
+            <code class="methodname">endParagraph</code>,
+            <code class="methodname">startTable</code> and
+            <code class="methodname">endTable</code>. What the class itself
+            does in each is to call <code class="methodname">start</code> or
+            <code class="methodname">end</code>, which do nothing.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">single calls, for a flow object that contains
+          nothing</dt>
+<dd class="listitem"><p class="para"><code class="methodname">rule</code>,
+            <code class="methodname">externalGraphic</code>,
+            <code class="methodname">pageNumber</code>. The class calls
+            <code class="methodname">atomic</code>, which is
+            <code class="methodname">start</code> and then
+            <code class="methodname">end</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">characters</code></dt>
+<dd class="listitem"><p class="para">for text, with an array of code points and how many of
+            them count.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">the <code class="literal">set</code> methods, for a
+          characteristic</dt>
+<dd class="listitem"><p class="para"><code class="methodname">setFontSize</code>,
+            <code class="methodname">setQuadding</code>. They do nothing
+            unless a backend overrides them.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term"><code class="methodname">startNode</code> and
+          <code class="code">endNode</code></dt>
+<dd class="listitem"><p class="para">around the processing of each node of the
+            document that is not text.</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">An editor for C# lists them all behind
+      <code class="literal">override</code>; the sources of the class are in the
+      repository of the engine,
+      <code class="literal">https:<span class="nb">//</span><wbr>github<wbr>.com/<wbr>rschleitzer/<wbr>openjade<span class="nb">-n</span>et</code>.</p>
+<p class="para">So a backend overrides what it knows, and the rest passes
+      without a word: a flow object class the PDF backend has no method
+      for leaves its content standing where it is, and a characteristic
+      it has no <code class="literal">set</code> method for has no effect.
+      <a class="xref" href="ref-classes.html">Appendix A, “Flow Object Classes” in <cite>User's Guide</cite></a> and
+      <a class="xref" href="ref-characteristics.html">Appendix B, “Every Characteristic” in <cite>User's Guide</cite></a> say for each which it
+      is.</p>
+</section>
+<section id="dev-engine-order" class="section">
+<h2 class="title"><span class="label">2.2. </span>The Order of the Calls</h2>
+<p class="para"><span id="dev-engine-order-indexterm-1" class="indexterm"></span>The best way to know the calls is to look at them. This
+      program is a complete backend that sets nothing and says what it is
+      asked. It takes the engine's command line application as
+      <code class="classname">DazzleApp</code> does:</p>
+<pre class="programlisting">
+<code class="language-csharp">string sgml = Path.Combine(AppContext.BaseDirectory, <span class="s">"sgml"</span>);
+<span class="k">return</span> <span class="k">new</span> Calls().run([<span class="s">"-c"</span>, $<span class="s">"{sgml}/catalog"</span>, <span class="s">"-d"</span>, <span class="s">"dev-engine-calls.dsl"</span>,
+    $<span class="s">"{sgml}/xml.dcl"</span>, <span class="s">"dev-engine.xml"</span>]);
+
+<span class="k">class</span> Calls : DssslApp
+{
+    <span class="k">public</span> Calls() : base(<span class="n">72000</span>) { }                <span class="c">// units an inch</span>
+
+    <span class="k">public</span> <span class="k">override</span> FOTBuilder makeFOTBuilder(out FOTBuilder.ExtensionTableEntry[] extensions)
+    {
+        extensions = [];                            <span class="c">// no class, no characteristic of its own</span>
+        <span class="k">return</span> <span class="k">new</span> Trace();
+    }
+}</code></pre>
+<p class="para">The class <code class="code">Trace</code> overrides the methods it wants to
+      see and prints a line in each; the whole program is
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>21-<wbr>dev/<wbr>dev-<wbr>engine-<wbr>calls.cs</code>. Given
+      this stylesheet</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">define</span> note-border
+  (<span class="k">make</span> table-border <span class="a">color:</span> (color (color-space <span class="s">"ISO/IEC 10179:1996//Color-Space Family::Device RGB"</span>) <span class="n">1</span> <span class="n">0</span> <span class="n">0</span>)))
+
+(<span class="k">root</span> (<span class="k">make</span> simple-page-sequence
+        <span class="a">font-size:</span> <span class="n">12pt</span>
+        <span class="a">center-footer:</span> (page-number-sosofo)
+        (process-children)))
+
+(<span class="k">element</span> p (<span class="k">make</span> paragraph
+             <span class="a">space-before:</span> <span class="n">6pt</span>
+             <span class="a">start-indent:</span> <span class="n">10pt</span>
+             (process-children)))
+
+(<span class="k">element</span> doc
+  (sosofo-append
+    (process-children)
+    (<span class="k">make</span> table
+      (<span class="k">make</span> table-row
+        (<span class="k">make</span> table-cell
+          <span class="a">cell-before-row-border:</span> note-border
+          (literal <span class="s">"Tide"</span>))))))</code></pre>
+<p class="para">and a document <code class="tag">doc</code> with two paragraphs, it
+      prints:</p>
+<pre class="screen">
+startNode (root)
+  setFontSize 12000
+  startSimplePageSequence
+    pageNumber, in slot 8
+    pageNumber, in slot 9
+    pageNumber, in slot 10
+    pageNumber, in slot 11
+    endAllSimplePageSequenceHeaderFooter
+    startNode doc
+      startNode p
+        setStartIndent 10000
+        startParagraph, spaceBefore 6000
+          characters "Ebb"
+        endParagraph
+      endNode
+      startNode p
+        setStartIndent 10000
+        startParagraph, spaceBefore 6000
+          characters "Flood"
+        endParagraph
+      endNode
+      startTable
+        setBorderPresent False
+        tableBeforeRowBorder (and three more)
+        setBorderPresent False
+        setBorderPresent False
+        setBorderPresent False
+        startTableRow
+          startSequence
+            startTableCell, column 0
+              setColor 255 0 0
+              tableCellBeforeRowBorder
+              setBorderPresent False
+              tableCellAfterRowBorder
+              setBorderPresent False
+              tableCellBeforeColumnBorder
+              setBorderPresent False
+              tableCellAfterColumnBorder
+              characters "Tide"
+            endTableCell
+          endSequence
+          startSequence
+            startTableCell, column 1, missing
+              setBorderPresent False
+              tableCellBeforeRowBorder
+              setBorderPresent False
+              tableCellAfterRowBorder
+              setBorderPresent False
+              tableCellBeforeColumnBorder
+              setBorderPresent False
+              tableCellAfterColumnBorder
+            endTableCell
+          endSequence
+        endTableRow
+      endTable
+    endNode
+  endSimplePageSequence
+endNode</pre>
+<p class="para">From this, and it holds everywhere:</p>
+<div class="itemizedlist">
+<ul>
+<li class="listitem"><p class="para">A characteristic comes <em class="emphasis">before</em> the
+          <code class="literal">start</code> of the flow object it was specified
+          on, and only there. What a flow object inherits is not said
+          again, and neither is a value that has only its initial
+          value.</p>
+</li>
+<li class="listitem"><p class="para">Nothing is said when a characteristic ends. After
+          <code class="methodname">endParagraph</code> no call takes the
+          indent back: that is for the backend to know
+          (<a class="xref" href="dev-engine.html#dev-engine-stack">Section 2.4</a>).</p>
+</li>
+<li class="listitem"><p class="para">The headers and footers of a
+          <code class="literal">simple-<wbr>page-<wbr>sequence</code> come before its
+          content, and each of the six parts four times: for first and
+          other pages, front and back
+          (<a class="xref" href="dev-engine.html#dev-engine-ports">Section 2.7</a>).</p>
+</li>
+<li class="listitem"><p class="para">The borders of a table or a cell come right behind its
+          <code class="literal">start</code>, each as one call, with the
+          characteristics of the border before it.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-engine-order-indexterm-2" class="indexterm"></span>The characteristics of a <code class="literal">table<span class="nb">-r</span>ow</code> are
+          not said with the row, but before every cell of it, in a
+          sequence around the cell. Those of a
+          <code class="literal">table-<wbr>column</code> are said twice: with the
+          column, and like those of a row before every cell in it. And
+          every row ends with a cell more than it
+          has, marked as missing.</p>
+</li>
+</ul>
+</div>
+</section>
+<section id="dev-engine-kinds" class="section">
+<h2 class="title"><span class="label">2.3. </span>Two Kinds of Characteristics</h2>
+<p class="para"><span id="dev-engine-kinds-indexterm-1" class="indexterm"></span>DSSSL has characteristics that are inherited, as the font
+      size, and characteristics that belong to one flow object, as the
+      space before a paragraph. The engine hands them over in different
+      ways.</p>
+<p class="para"><span id="dev-engine-kinds-indexterm-2" class="indexterm"></span>An inherited one arrives as a call of its
+      <code class="literal">set</code> method. The backend keeps it in
+      <code class="classname">PdfCharacteristics</code>, a class with a property
+      for each it knows. The property has the initial value from the
+      beginning, because the engine never says it.</p>
+<p class="para"><span id="dev-engine-kinds-indexterm-3" class="indexterm"></span>One that is not inherited is a field of an object that
+      comes with the <code class="literal">start</code> call: its type ends in
+      <code class="literal">NIC</code>, for non-inherited characteristics.
+      <code class="code">ParagraphNIC</code>, <code class="code">TableNIC</code>,
+      <code class="code">RuleNIC</code> and the others of flow objects that are
+      displayed are derived from <code class="code">DisplayNIC</code>, which holds spaces, keeps and breaks. The
+      method <code class="methodname">Display</code> of the builder turns
+      those into a <code class="classname">PdfDisplay</code>. What it does not
+      copy is lost there without a word: <code class="literal">keep</code>,
+      <code class="literal">position-<wbr>preference</code>, the smallest and largest
+      value and the priority of a <code class="literal">display-<wbr>space</code>, and
+      the two <code class="literal">may<span class="nb">-v</span>iolate<span class="nb">-k</span>eep</code>
+      characteristics.</p>
+</section>
+<section id="dev-engine-stack" class="section">
+<h2 class="title"><span class="label">2.4. </span>The Style Stack of the Builder</h2>
+<p class="para"><span id="dev-engine-stack-indexterm-1" class="indexterm"></span><span id="dev-engine-stack-indexterm-2" class="indexterm"></span>Since the engine says only what begins, the builder has to
+      know what holds after an end. It has the characteristics that hold
+      now, <code class="property">current_</code>, and a stack,
+      <code class="property">characteristicsStack_</code>:</p>
+<pre class="programlisting source">
+<code class="language-csharp">    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> start()
+    {
+        characteristicsStack_.Push(current_.Clone());
+    }</code></pre>
+<pre class="programlisting source">
+<code class="language-csharp">    <span class="k">public</span> <span class="k">override</span> <span class="k">void</span> end()
+    {
+        <span class="k">if</span> (characteristicsStack_.Count &#62; <span class="n">0</span>)
+        {
+            characteristicsStack_.Pop();
+            <span class="k">if</span> (characteristicsStack_.Count &#62; <span class="n">0</span>)
+                current_ = characteristicsStack_.Peek().Clone();
+        }
+    }</code></pre>
+<p class="para">The entry on top is what the innermost open flow object was
+      begun under, its own characteristics included, because they were
+      set before its <code class="methodname">start</code>. While its children
+      come, their <code class="literal">set</code> calls change
+      <code class="property">current_</code>. When a child ends, its entry is
+      taken off, and <code class="property">current_</code> becomes a copy of
+      what is on top then: the parent's. So it is not the state before
+      the child that is brought back, but the state of the parent, and
+      that is the same thing as long as every flow object begins and
+      ends. Where one does not, characteristics stay behind
+      (<a class="xref" href="dev-engine.html#dev-engine-pairs">Section 2.11.1</a>).</p>
+<p class="para"><span id="dev-engine-stack-indexterm-3" class="indexterm"></span>The nodes of the tree do not refer to the stack. The
+      constructor of <code class="classname">PdfNode</code> copies the
+      characteristics it is given, and that copy is what the layout sees
+      later.</p>
+</section>
+<section id="dev-engine-tree" class="section">
+<h2 class="title"><span class="label">2.5. </span>How the Tree Is Built</h2>
+<p class="para"><span id="dev-engine-tree-indexterm-1" class="indexterm"></span>A second stack, <code class="property">containerStack_</code>, holds
+      the nodes that are open. <code class="methodname">Open</code> adds a node
+      where things are added now, pushes the characteristics, and makes
+      the node the place of what follows;
+      <code class="methodname">Close</code> undoes both.
+      <code class="methodname">AddNode</code> decides where a node goes: into
+      the header or footer being read, if one is and no container was
+      opened in it; else into the innermost open container; else into the
+      page sequence. What comes outside a page sequence and has no
+      container around it is dropped.</p>
+<p class="para">Many classes share a node:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col">flow object class</th>
+<th class="entry" scope="col">node</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry"><code class="literal">simple-<wbr>page-<wbr>sequence</code>,
+              <code class="literal">page<span class="nb">-s</span>equence</code></td>
+<td class="entry"><code class="classname">PdfPageSequence</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">paragraph</code></td>
+<td class="entry"><code class="classname">PdfParagraph</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">display-<wbr>group</code>, a
+              <code class="literal">box</code> that is displayed,
+              <code class="literal">column-<wbr>set-<wbr>sequence</code></td>
+<td class="entry"><code class="classname">PdfDisplayGroup</code>, for the last
+              with its columns</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">sequence</code>, a <code class="literal">box</code>
+              in a line</td>
+<td class="entry"><code class="classname">PdfSequence</code></td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">score</code>, <code class="literal">link</code></td>
+<td class="entry">none: a characteristic of the text in them</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">line<span class="nb">-f</span>ield</code>,
+              <code class="literal">leader</code>, <code class="literal">scroll</code>,
+              <code class="literal">rule</code>,
+              <code class="literal">external-<wbr>graphic</code>,
+              <code class="literal">paragraph-<wbr>break</code></td>
+<td class="entry">one each</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">table</code> and its parts</td>
+<td class="entry"><code class="classname">PdfTable</code> with columns and three
+              lists of rows; <code class="classname">PdfTableRow</code>;
+              <code class="classname">PdfTableCell</code></td>
+</tr>
+<tr class="row"><td class="entry">text, a page number, a reference to one</td>
+<td class="entry"><code class="classname">PdfTextRun</code>,
+              <code class="classname">PdfPageNumber</code>,
+              <code class="classname">PdfNodePageNumber</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">Two places need a second look when the code is read.</p>
+<p class="para"><em class="emphasis">A page sequence inside something.</em> A
+      stylesheet with <code class="literal">declare-<wbr>initial-<wbr>value</code> or
+      <code class="literal">declare-<wbr>characteristic</code> makes the
+      engine open a sequence before the root is processed, so a container
+      is open when the page sequence begins. The page sequence then takes
+      the outermost open container as its first child: what follows still
+      goes into the innermost one, and is under the page sequence that
+      way. When the page sequence ends, all containers are
+      forgotten.</p>
+<p class="para"><em class="emphasis">A sequence in a row.</em> The sequences the
+      engine puts around a cell for the styles of row and column are no
+      flow objects of the stylesheet. A row takes only cells, so
+      <code class="methodname">startSequence</code> makes no node directly in a
+      row and only pushes the characteristics, and
+      <code class="methodname">endSequence</code> sees by the innermost
+      container that there is none to close.</p>
+<p class="para"><span id="dev-engine-tree-indexterm-2" class="indexterm"></span><code class="methodname">characters</code> settles white space while
+      it takes text in: unless the characteristics say to keep it
+      (<code class="property">Verbatim</code>), a run of spaces, tabs and line
+      feeds becomes one space, and a carriage return is dropped. The rest
+      of it, spaces that meet across two pieces of text, is the
+      layout's.</p>
+</section>
+<section id="dev-engine-nodes" class="section">
+<h2 class="title"><span class="label">2.6. </span>Nodes and Their Places</h2>
+<p class="para"><span id="dev-engine-nodes-indexterm-1" class="indexterm"></span><span id="dev-engine-nodes-indexterm-2" class="indexterm"></span>For each element the engine processes it calls
+      <code class="methodname">startNode</code> with the node of the grove and
+      the name of the mode, which is empty for the initial mode. The PDF
+      builder leaves a <code class="classname">PdfLocationMark</code> there, for
+      the initial mode only. The mark carries a name that
+      <code class="methodname">GetLocationName</code> makes of the number of the
+      grove and the element's ID, or its number where it has none. A
+      <code class="literal">current-<wbr>node-<wbr>page-<wbr>number-<wbr>sosofo</code> asks for the
+      same name, and the layout notes the page of the first mark of each
+      name.</p>
+<p class="para">Two things are kept beside. An element with an ID enters
+      <code class="property">idNames_</code>, from which
+      <code class="property">ElementLocations</code> is made after the layout. And
+      a mark that comes in a table but in no cell, for the element that
+      is a row, waits in <code class="property">pendingTableMarks_</code> for the
+      next cell, so that it lands on the page of its row; what still
+      waits when the table ends is set behind it.</p>
+<p class="para">An element whose rule makes a page sequence leaves its mark
+      before the sequence is there. The mark is dropped, and the element
+      has no page, unless a container is open already, as with
+      <code class="literal">declare-<wbr>initial-<wbr>value</code>
+      (<a class="xref" href="dev-engine.html#dev-engine-tree">Section 2.5</a>). That helps the first page
+      sequence only, since its end closes every container.</p>
+</section>
+<section id="dev-engine-ports" class="section">
+<h2 class="title"><span class="label">2.7. </span>Headers, Footers and Ports</h2>
+<p class="para"><span id="dev-engine-ports-indexterm-1" class="indexterm"></span>Where a flow object takes content for more than one place,
+      the engine asks for a builder for each place.</p>
+<p class="para"><span id="dev-engine-ports-indexterm-2" class="indexterm"></span><em class="emphasis">Simple page sequence.</em> There are 24 slots,
+      <code class="literal">nHF</code>: six parts on four kinds of pages.
+      <code class="methodname">startSimplePageSequence</code> says that it is
+      itself the builder for all. The engine then goes through the slots
+      and calls
+      <code class="methodname">startSimplePageSequenceHeaderFooter</code> with
+      the number of each, processes the part, and ends it. The number is
+      a sum: 1 for a first page, 2 for a front one, 4 for a header, 8 for
+      a center part, 16 for a right one. The builder notes the slot in
+      <code class="property">hfSlot_</code> and how many containers were open in
+      <code class="property">hfDepth_</code>, and
+      <code class="methodname">AddNode</code> does the rest. Because each
+      part is processed four times, <code class="literal">if<span class="nb">-f</span>irst<span class="nb">-p</span>age</code> and
+      <code class="literal">if<span class="nb">-f</span>ront<span class="nb">-p</span>age</code> can be decided by the engine: the
+      backend never sees them.</p>
+<p class="para"><span id="dev-engine-ports-indexterm-3" class="indexterm"></span><em class="emphasis">Page sequence.</em> Its models arrive as
+      characteristics, <code class="methodname">setInitialPageModels</code> and
+      <code class="methodname">setRepeatPageModels</code>, with objects the
+      engine has already checked: it reports what its subset of the page
+      model does not have. After
+      <code class="methodname">startPageSequence</code> comes a
+      <code class="methodname">startPageModelHeaderFooter</code> for the header
+      and the footer of each model that has one, each model once however
+      often it is named. The nodes go into
+      <code class="property">ModelHeaders</code> and
+      <code class="property">ModelFooters</code>, by the model.</p>
+<p class="para"><span id="dev-engine-ports-indexterm-4" class="indexterm"></span><em class="emphasis">Table part.</em>
+      <code class="methodname">startTablePart</code> answers with two builders,
+      for the ports <code class="literal">header</code> and
+      <code class="literal">footer</code>. Both are objects of
+      <code class="classname">TablePartPortProxy</code>, a builder that hands
+      the calls on to the one that made it, and says for a row which
+      list it belongs to. The proxy is needed because a row looks the
+      same in all three places, and only the port it comes through tells
+      them apart (<a class="xref" href="dev-engine.html#dev-engine-proxy">Section 2.11.4</a>).</p>
+</section>
+<section id="dev-engine-extensions" class="section">
+<h2 class="title"><span class="label">2.8. </span>Extension Classes and Characteristics</h2>
+<p class="para"><span id="dev-engine-extensions-indexterm-1" class="indexterm"></span><span id="dev-engine-extensions-indexterm-2" class="indexterm"></span><span id="dev-engine-extensions-indexterm-3" class="indexterm"></span>A backend adds to the language with a table it gives the
+      engine beside itself, <code class="methodname">GetExtensions</code> in
+      both. An entry has a public identifier and one of five things: a
+      flow object, or a setter for a boolean, a string, an integer or a
+      length.</p>
+<pre class="programlisting source">
+<code class="language-csharp">            <span class="k">new</span> FOTBuilder.ExtensionTableEntry
+            {
+                pubid = CharacteristicPrefix + <span class="s">"letter-spacing"</span>,
+                lengthSetter = (fotb, n) =&#62; Of(fotb).current_.LetterSpacing = n
+            },</code></pre>
+<p class="para">A stylesheet that declares a characteristic with this
+      identifier can use it as any inherited one, under the name it
+      likes. The engine converts the value, reports one that is of
+      another type, and calls the setter where it would call a
+      <code class="literal">set</code> method. The initial value in the declaration
+      is set as well, at the beginning. An identifier that no entry has
+      is no error: the characteristic is then known to the stylesheet and
+      does nothing.</p>
+<p class="para">The PDF backend has characteristics only, the text backend flow
+      object classes only. A class one backend has is unknown under the
+      other; the engine processes what is in it and says
+      nothing.</p>
+</section>
+<section id="dev-engine-ways" class="section">
+<h2 class="title"><span class="label">2.9. </span>Two Ways Into the Engine</h2>
+<p class="para"><span id="dev-engine-ways-indexterm-1" class="indexterm"></span><span id="dev-engine-ways-indexterm-2" class="indexterm"></span>The tool is derived from an application the engine has:
+      <code class="classname">DazzleApp</code> is a <code class="code">DssslApp</code>. The
+      API makes its parts one by one, in
+      <code class="methodname">DssslProcessor<wbr>.Generate</code>. The same document
+      and the same stylesheet can come out differently:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col"></th>
+<th class="entry" scope="col">the tool</th>
+<th class="entry" scope="col">the API</th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">encoding of the files</td>
+<td class="entry">what <code class="envar engine">SP_ENCODING</code> says;
+              without it one byte is one character, as in ISO 8859-1, on
+              every system</td>
+<td class="entry">what the XML declaration of the file says, UTF-8
+              without one; a document in UTF-16 is refused; no
+              environment variable counts</td>
+</tr>
+<tr class="row"><td class="entry">declaration for XML</td>
+<td class="entry"><code class="literal">xml.dcl</code> is an argument before the
+              document; without it the document is read as SGML</td>
+<td class="entry">always, from beside the catalog; so a document is
+              XML</td>
+</tr>
+<tr class="row"><td class="entry">catalogs</td>
+<td class="entry">the bundled one, those of <code class="option"><span class="nb">-c</span></code>, a
+              <code class="literal">catalog</code> beside the document, those of
+              <code class="envar engine">SGML_CATALOG_<wbr>FILES</code></td>
+<td class="entry">the bundled or the one given, which must have
+              <code class="literal">xml.dcl</code> beside it; and a
+              <code class="literal">catalog</code> beside the document</td>
+</tr>
+<tr class="row"><td class="entry">the stylesheet</td>
+<td class="entry"><code class="option"><span class="nb">-d</span></code>, also one part of a file, with
+              <code class="literal">#</code> and its ID; without the option the
+              document's name with <code class="literal">.dsl</code></td>
+<td class="entry">a path; no part of a file</td>
+</tr>
+<tr class="row"><td class="entry"><code class="literal">builtins.dsl</code>,
+              <code class="literal">read<span class="nb">-e</span>ntity</code></td>
+<td class="entry">read</td>
+<td class="entry">not there
+              (<a class="xref" href="dev-engine.html#dev-engine-builtins">Section 2.11.9</a>)</td>
+</tr>
+<tr class="row"><td class="entry">errors in the document</td>
+<td class="entry">printed; the PDF is written all the same; status
+              1</td>
+<td class="entry">exception, nothing processed</td>
+</tr>
+<tr class="row"><td class="entry">errors in the stylesheet that the engine
+              reports</td>
+<td class="entry">printed; status 0</td>
+<td class="entry">exception</td>
+</tr>
+<tr class="row"><td class="entry">what the backend cannot set,
+              <code class="property">Errors</code></td>
+<td class="entry">not looked at; status 0</td>
+<td class="entry">exception</td>
+</tr>
+<tr class="row"><td class="entry">an exception out of the layout</td>
+<td class="entry">nobody catches it: a stack trace, and the program is
+              aborted</td>
+<td class="entry">comes out to the caller</td>
+</tr>
+<tr class="row"><td class="entry">no page sequence</td>
+<td class="entry">no file, status 0</td>
+<td class="entry">nothing is written to the stream, no
+              exception</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para"><span id="dev-engine-ways-indexterm-3" class="indexterm"></span>The option <code class="option"><span class="nb">-V</span></code> is taken by the engine's
+      application and has no effect: the engine collects the definitions
+      and does not evaluate them. The API has nothing like it.</p>
+<p class="para">An option of the tool's own is registered in the constructor of
+      <code class="classname">DazzleApp</code>, with a word for its argument if it
+      has one, and read in <code class="methodname">processOption</code>. The
+      list of options in <code class="methodname">printUsage</code>, in the same
+      file, is called by nobody.</p>
+<p class="para">Two stylesheets show the difference. The first asks for a
+      paragraph across two columns, which the backend cannot set; the
+      second uses <code class="literal">map</code>, which is in
+      <code class="literal">builtins.dsl</code>.</p>
+<pre class="programlisting">
+<code class="language-sh"><span class="c"># The same two stylesheets, by the tool and by the library</span>
+<span class="c"># (dev-engine-ways-api.cs).</span>
+<span class="k">for</span> sheet <span class="k">in</span> dev-engine-tool dev-engine-map; <span class="k">do</span>
+  dazzle -t pdf -o <span class="e">$sheet</span>-cli.pdf -d <span class="e">$sheet</span>.dsl <span class="s">"$DAZZLE_SGML/xml.dcl"</span> dev-engine.xml
+  <span class="k">echo</span> <span class="s">"$sheet: [exit $?]"</span>
+<span class="k">done</span></code></pre>
+<pre class="screen">
+dev-engine-tool: [exit 0]
+dev-engine-map: [exit 0]</pre>
+<pre class="programlisting">
+<code class="language-csharp"><span class="k">using</span> Dazzle.Pdf;
+
+foreach (<span class="k">var</span> sheet <span class="k">in</span> <span class="k">new</span>[] { <span class="s">"dev-engine-tool"</span>, <span class="s">"dev-engine-map"</span> })
+{
+    <span class="k">try</span>
+    {
+        <span class="k">var</span> pdf = DssslProcessor.GeneratePdfBytes(<span class="s">"dev-engine.xml"</span>, sheet + <span class="s">".dsl"</span>);
+        Console.WriteLine($<span class="s">"{sheet}: {pdf.Length} bytes"</span>);
+    }
+    <span class="k">catch</span> (DssslProcessingException e)
+    {
+        Console.WriteLine($<span class="s">"{sheet}: {e.Message}"</span>);
+    }
+}</code></pre>
+<pre class="screen">
+dev-engine-tool: DSSSL processing failed:
+span 2 in a column-set-sequence: an area spans one column only
+dev-engine-map: 0 bytes</pre>
+<p class="para">The tool wrote two PDF files. In the first the paragraph stands
+      in one column, and nobody was told.</p>
+<p class="para"><span id="dev-engine-ways-indexterm-4" class="indexterm"></span><span id="dev-engine-ways-indexterm-5" class="indexterm"></span><code class="classname">SimpleGroveManager</code>, at the end of
+      <code class="filename">src<span class="nb">/p</span>df/<wbr>DssslProcessor.cs</code>, is what the engine
+      is given to get at other documents and files. Of its three methods
+      the engine calls two: <code class="methodname">readEntity</code>, which
+      answers that there is nothing, and
+      <code class="methodname">mapSysid</code>, which changes nothing.
+      <code class="methodname">load</code> would parse another document into a
+      grove of its own; the engine has no procedure that asks for one, so
+      it is never called.</p>
+</section>
+<section id="dev-engine-messages" class="section">
+<h2 class="title"><span class="label">2.10. </span>Messages and Errors</h2>
+<p class="para"><span id="dev-engine-messages-indexterm-1" class="indexterm"></span><span id="dev-engine-messages-indexterm-2" class="indexterm"></span>There are three ways an error comes out, and they do not
+      meet by themselves.</p>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para"><span id="dev-engine-messages-indexterm-3" class="indexterm"></span><em class="emphasis">The engine reports.</em> It is given a
+          <code class="code">Messenger</code>. For the tool that is the application,
+          which prints to standard error, with a line that is mostly one
+          too high (<a class="xref" href="command.html#command-messages">Section 2.11, “Messages” in <cite>User's Guide</cite></a>). For the API it is one that
+          collects text, and <code class="methodname">ThrowOnErrors</code> takes
+          it out after the document, after the stylesheet and after the
+          processing. Whatever is there is thrown: a warning would be as
+          good as an error.</p>
+</li>
+<li class="listitem"><p class="para"><em class="emphasis">The builder notes.</em> It may meet
+          something it cannot set while the engine still runs. It has no
+          place in the stylesheet to name, so it adds a sentence to
+          <code class="property">Errors</code> and goes on.
+          <code class="methodname">Generate</code> looks there when the engine
+          is done.</p>
+</li>
+<li class="listitem"><p class="para"><span id="dev-engine-messages-indexterm-4" class="indexterm"></span><em class="emphasis">The layout throws.</em> It throws
+          <code class="classname">DssslProcessingException</code> where a page
+          has no model, a column set stands where none can, or no font
+          is found.</p>
+</li>
+</ol>
+</div>
+<p class="para">Below the three is a fourth way, which is silence. An unknown
+      name, a parenthesis too few and an unknown keyword of
+      <code class="literal">make</code> are not reported by the engine; what comes
+      of them is a rule without effect or an empty result.</p>
+</section>
+<section id="dev-engine-must" class="section">
+<h2 class="title"><span class="label">2.11. </span>What Must Hold</h2>
+<section id="dev-engine-pairs" class="section">
+<h3 class="title"><span class="label">2.11.1. </span>Whatever Is Called With Characteristics Calls start and end</h3>
+<p class="para"><span id="dev-engine-pairs-indexterm-1" class="indexterm"></span>A method that answers a flow object calls
+        <code class="methodname">start</code>, or pushes, once, and its
+        counterpart calls <code class="methodname">end</code> once; a flow
+        object without content calls both, or
+        <code class="methodname">atomic</code>. That holds also for one that is
+        passed over, and for an early <code class="literal">return</code>:
+        <code class="methodname">startTableCell</code> pushes before it leaves
+        for a missing cell, because
+        <code class="methodname">endTableCell</code> will come. Without the pair
+        the characteristics set for the object stay for its next sibling;
+        with a push too many they come back at the end of something
+        else.</p>
+<p class="para">There are three places where this does not work out. A flow
+        object class that is declared with an identifier the backend has
+        no entry for gets its
+        characteristics set and no <code class="literal">start</code> call, so they
+        stay until the next flow object ends. The same goes for a
+        <code class="literal">table-<wbr>column</code>: what is specified on it holds in
+        the first row for the columns that do not say it themselves. And
+        at the bottom of the
+        stack <code class="methodname">end</code> has nothing to copy from:
+        what the outermost flow object set stays. This stylesheet has two
+        parts:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;style-specification id=<span class="s">"bare"</span>&#62;&#60;style-specification-body&#62;
+(<span class="k">root</span> (sosofo-append
+        (<span class="k">make</span> simple-page-sequence
+          <span class="a">font-size:</span> <span class="n">20pt</span>
+          (literal <span class="s">"Title"</span>))
+        (<span class="k">make</span> simple-page-sequence
+          (literal <span class="s">"Text"</span>))))
+&#60;/style-specification-body&#62;&#60;/style-specification&#62;
+
+&#60;style-specification id=<span class="s">"held"</span>&#62;&#60;style-specification-body&#62;
+(<span class="k">root</span> (<span class="k">make</span> sequence
+        (<span class="k">make</span> simple-page-sequence
+          <span class="a">font-size:</span> <span class="n">20pt</span>
+          (literal <span class="s">"Title"</span>))
+        (<span class="k">make</span> simple-page-sequence
+          (literal <span class="s">"Text"</span>))))
+&#60;/style-specification-body&#62;&#60;/style-specification&#62;</code></pre>
+<p class="para">In the PDF of <code class="literal">bare</code>, the text on the second
+        page has the size of the title:</p>
+<pre class="screen">
+pages 2
+font Arial
+page 1: 595.3 x 841.9
+  text 72.0-109.7 y 79.8 Arial 20: "Title"
+page 2: 595.3 x 841.9
+  text 72.0-110.9 y 79.8 Arial 20: "Text"</pre>
+<p class="para">With a sequence around both, as in <code class="literal">held</code>,
+        there is an entry below the page sequences, and it has the
+        initial size:</p>
+<pre class="screen">
+pages 2
+font Arial
+page 1: 595.3 x 841.9
+  text 72.0-109.7 y 79.8 Arial 20: "Title"
+page 2: 595.3 x 841.9
+  text 72.0-91.4 y 81.9 Arial 10: "Text"</pre>
+<p class="para">A <code class="literal">declare-<wbr>initial-<wbr>value</code> or
+        <code class="literal">declare-<wbr>characteristic</code> anywhere in the
+        stylesheet has the same effect, because the engine then opens a
+        sequence itself.</p>
+</section>
+<section id="dev-engine-before-start" class="section">
+<h3 class="title"><span class="label">2.11.2. </span>What a Flow Object Gives Its Content Is Set Before start</h3>
+<p class="para"><code class="literal">score</code> and <code class="literal">link</code> have no
+        node: <code class="methodname">startScore</code> and
+        <code class="methodname">startLink</code> put a value into
+        <code class="property">current_</code>, and only then call
+        <code class="methodname">start</code>. The other way round the entry on
+        the stack would be without the value. The text up to the first
+        flow object inside would still have it, and after the end of that
+        object, when <code class="property">current_</code> is copied from the
+        entry, the rest would not: a score that stops in the middle of
+        its text. The example <code class="literal">dev<span class="nb">-e</span>ngine-<wbr>score</code> has a
+        score with a sequence in it and text behind the sequence, and is
+        held by the length of its line.</p>
+</section>
+<section id="dev-engine-borders" class="section">
+<h3 class="title"><span class="label">2.11.3. </span>After a Border the Characteristics Are Put Back</h3>
+<p class="para"><span id="dev-engine-borders-indexterm-1" class="indexterm"></span>The listing of the calls shows
+        <code class="methodname">setColor</code> with the red of a border, then
+        the border, and then the text of the cell, with nothing between
+        that says the colour is black again. A border has no
+        <code class="literal">end</code>. So
+        <code class="methodname">startTableCell</code> keeps a copy of the
+        characteristics and of the line thickness, and
+        <code class="methodname">CaptureCellBorder</code> restores them after
+        each of the four calls;
+        <code class="methodname">startTable</code> and
+        <code class="methodname">CaptureTableBorder</code> do the same for the
+        table. Without it the text of a cell takes the colour of its last
+        border.</p>
+<p class="para">A call for a border also comes where the stylesheet has none:
+        then the engine says
+        <code class="literal">border-<wbr>present?</code> <code class="literal">#f</code> before
+        it. <code class="methodname">TakeBorder</code> looks at that, and at
+        <code class="property">borderCharacteristicsFresh_</code>: only when a
+        colour, a line thickness, a dash or
+        <code class="literal">border-<wbr>present?</code> was set since the last border
+        is there a border, so a <code class="literal">table-<wbr>border</code> that says
+        nothing draws nothing. A new characteristic that belongs to borders
+        sets that field too, in its <code class="literal">set</code> method, or a
+        border that has nothing but it is not seen.</p>
+<p class="para">Two things escape this. The thickness of a
+        border comes from <code class="property">lineThickness_</code>, which
+        <code class="methodname">end</code> does not restore, so a border that
+        says none has the one last set on any flow object but a border
+        (<a class="xref" href="tables.html#tables-thickness">Section 6.5.2, “A Thickness That Stays” in <cite>User's Guide</cite></a>). And the missing cell at the
+        end of a row gets its four calls like any other: in a table in a
+        cell <code class="methodname">FindEnclosingCell</code> then finds the
+        cell of the outer table, and that one is given the borders
+        (<a class="xref" href="tables.html#tables-nested">Section 6.4.4, “A Table in a Cell” in <cite>User's Guide</cite></a>).</p>
+</section>
+<section id="dev-engine-proxy" class="section">
+<h3 class="title"><span class="label">2.11.4. </span>What a Header Cell May Hold Goes Through the Proxy</h3>
+<p class="para"><span id="dev-engine-proxy-indexterm-1" class="indexterm"></span><code class="classname">TablePartPortProxy</code> is a builder of its
+        own, and a method it does not override does what the engine's
+        class does: a <code class="literal">set</code> method nothing, a
+        <code class="literal">start</code> no more than
+        <code class="methodname">start</code>. So a method added to
+        <code class="classname">PdfFOTBuilder</code> is added to the proxy as
+        well, as one line that calls the parent. Else the thing works in
+        the body of a table and not in its header or footer, without a
+        word. An extension characteristic needs no line: its setter goes
+        through <code class="methodname">Of</code>, which finds the parent of a
+        proxy.</p>
+<p class="para">Some lines are missing now. A <code class="literal">link</code>, a
+        <code class="literal">scroll</code>, a
+        <code class="literal">column-<wbr>set-<wbr>sequence</code> and a
+        <code class="literal">table</code> are not handed on. The stylesheet of this
+        example puts the same two rows into the header and into the body:
+        one with a link, one with a table in its first cell and
+        <span class="quote">“second”</span> in the next.</p>
+<pre class="screen">
+pages 1
+font Arial
+page 1: 595.3 x 841.9
+  text 72.0-91.4 y 81.9 Arial 10: "Tide"
+  text 72.0-94.2 y 93.9 Arial 10: "inner"
+  text 72.0-91.4 y 105.9 Arial 10: "Tide"
+  text 72.0-94.2 y 117.9 Arial 10: "inner"
+  text 297.6-329.9 y 117.9 Arial 10: "second"
+  link 72.0 96.0 19.5 x 12.0 opens https://example.org/</pre>
+<p class="para">The first two lines are the header. Its link opens nothing;
+        and since the inner row was taken for a row of the outer table and
+        ended the outer row, the second cell is lost.</p>
+</section>
+<section id="dev-engine-copies" class="section">
+<h3 class="title"><span class="label">2.11.5. </span>A Value in the Characteristics Is Replaced, Never Changed</h3>
+<p class="para"><code class="methodname">Clone</code> copies the properties of
+        <code class="classname">PdfCharacteristics</code> and not what they refer
+        to: an array for a dash, the models of a page sequence and the
+        object of a link are shared by all copies. A
+        <code class="literal">set</code> method therefore puts a new array or a new
+        object there. One that changed the array it finds would change it
+        in every node made so far. For a link the shared object is used
+        on purpose: the layout knows by it which pieces of text are one
+        link, and that two links side by side to the same address are
+        two.</p>
+</section>
+<section id="dev-engine-initial" class="section">
+<h3 class="title"><span class="label">2.11.6. </span>The Initial Values Are the Backend's to Know</h3>
+<p class="para"><span id="dev-engine-initial-indexterm-1" class="indexterm"></span>The engine says a value only where the stylesheet specifies
+        it or declares it as initial. What holds before is what the
+        properties of <code class="classname">PdfCharacteristics</code> begin
+        with, and a new property begins with the initial value of the
+        standard. Where the engine has another idea of it, as for
+        <code class="literal">input-<wbr>whitespace-<wbr>treatment</code>, a stylesheet that
+        asks <code class="literal">inherited<span class="nb">-.</span>..</code> gets the engine's and the
+        page shows the backend's. The initial value of an extension
+        characteristic is the one its declaration gives; the property
+        holds for a stylesheet that does not declare it, so it has to be
+        the value that changes nothing.</p>
+</section>
+<section id="dev-engine-first-mark" class="section">
+<h3 class="title"><span class="label">2.11.7. </span>Only the Initial Mode Marks a Place</h3>
+<p class="para">An element is often processed again: for a table of contents,
+        a running header, a cross reference. If each time left a mark, the
+        first one would win, and a page number would lead to the table of
+        contents. So <code class="methodname">startNode</code> leaves marks for
+        the empty mode name alone, and marks in headers and footers are
+        thrown away by the layout. The price is that an element processed
+        in a named mode only has no page. A builder in between, as the
+        proxy, hands <code class="methodname">startNode</code> on, or the
+        elements in it have none either.</p>
+</section>
+<section id="dev-engine-cannot" class="section">
+<h3 class="title"><span class="label">2.11.8. </span>What Cannot Be Set Is Said</h3>
+<p class="para">Most of what the backend does not know is passed over in
+        silence, and cannot be otherwise: the engine calls a method the
+        backend does not have. Where the backend does have the method and cannot
+        do what is asked, it does not guess: the builder adds to
+        <code class="property">Errors</code>, the layout throws. Both sentences
+        name the class or the characteristic as a stylesheet writes it,
+        because no place in the stylesheet comes with them.
+        <code class="property">Errors</code> is only seen by a caller who looks;
+        a program that uses <code class="classname">PdfFOTBuilder</code> by
+        itself looks before <code class="methodname">Finish</code>, as
+        <code class="methodname">Generate</code> does and
+        <code class="classname">DazzleApp</code> does not.
+        <code class="literal">dev<span class="nb">-e</span>ngine-<wbr>ways<span class="nb">-a</span>pi</code> above holds the one side,
+        <code class="literal">dev<span class="nb">-e</span>ngine<span class="nb">-w</span>ays</code> the other.</p>
+</section>
+<section id="dev-engine-builtins" class="section">
+<h3 class="title"><span class="label">2.11.9. </span>The API Has No builtins.dsl</h3>
+<p class="para"><span id="dev-engine-builtins-indexterm-1" class="indexterm"></span>The engine asks its grove manager for
+        <code class="literal">builtins.dsl</code> through
+        <code class="methodname">readEntity</code>. The engine's application
+        looks beside the program, in
+        <code class="filename made">sgml/</code>, and finds it.
+        <code class="methodname">SimpleGroveManager<wbr>.readEntity</code> always
+        answers that there is no such thing. So in a stylesheet given to
+        the API the procedures of
+        <code class="filename">src<span class="nb">/p</span>df/<wbr>sgml/<wbr>builtins.dsl</code> are unknown names,
+        <code class="literal">map</code> and <code class="literal">cadr</code> among them,
+        and an unknown name is not reported: the example above gets 0
+        bytes. Until that method answers with the file, a stylesheet for
+        the API defines what it needs itself, and a stylesheet tried with
+        the tool is not thereby tried for the API.
+        <code class="literal">dev<span class="nb">-e</span>ngine-<wbr>ways<span class="nb">-a</span>pi</code> prints something else on
+        the day this changes.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-overview.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 1. What dazzle-net Is Made Of</span></a><a rel="next" class="next" href="dev-transform.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 3. The Text Backend</span></a></nav>
+</footer>
+</body>
+</html>

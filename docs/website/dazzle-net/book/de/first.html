@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 1. Ein erster Lauf – Das dazzle-net-Buch</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../dazy/book-look.css">
+<link rel="home" href="index.html" title="Das dazzle-net-Buch">
+<link rel="up" href="book-user.html" title="Benutzerhandbuch">
+<link rel="prev" href="book-user.html" title="Benutzerhandbuch">
+<link rel="next" href="command.html" title="Kapitel 2. Die Kommandozeile">
+<link rel="index" href="index-index.html" title="Stichwortverzeichnis">
+<link rel="alternate" hreflang="en" href="../first.html" title="English">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Zum Text</a>
+<nav class="trail" aria-label="Sie sind hier"><ol><li><a href="index.html">Das dazzle-net-Buch</a></li><li><a href="book-user.html">Benutzerhandbuch</a></li><li><span aria-current="page">Kapitel 1. Ein erster Lauf</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-index.html" data-book="1" data-label="Stichwort suchen"><a href="index-index.html">Stichwortverzeichnis</a></div>
+<nav class="page-steps" aria-label="Seiten"><a rel="prev" class="prev" href="book-user.html" title="Benutzerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span></a><a rel="up" class="up" href="book-user.html" title="Benutzerhandbuch"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Nach oben</span></a><a rel="home" class="home" href="index.html" title="Das dazzle-net-Buch"><span class="way">Anfang</span></a><a rel="next" class="next" href="command.html" title="Kapitel 2. Die Kommandozeile"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Sprachen"><a rel="alternate" hreflang="en" lang="en" href="../first.html">English</a></nav>
+</header>
+<main id="text-">
+<section id="first" class="chapter">
+<h1 class="title"><span class="label">Kapitel 1. </span>Ein erster Lauf</h1>
+<nav class="toc page-toc" aria-label="Auf dieser Seite">
+<p class="toc-title">Auf dieser Seite</p>
+<ol>
+<li class="section"><a href="first.html#first-document"><span class="label">1.1. </span>Das Dokument</a></li>
+<li class="section"><a href="first.html#first-pdf"><span class="label">1.2. </span>Das PDF</a></li>
+<li class="section"><a href="first.html#first-stylesheet"><span class="label">1.3. </span>Woraus ein Stylesheet besteht</a></li>
+<li class="section"><a href="first.html#first-text"><span class="label">1.4. </span>Dasselbe Dokument als Text</a></li>
+<li class="section"><a href="first.html#first-mistakes"><span class="label">1.5. </span>Vier Fehler</a></li>
+</ol>
+</nav>
+<p class="para">Dieses Kapitel geht einmal durch alles, was ein Lauf braucht: ein
+    kleines Dokument, ein Stylesheet, das daraus ein PDF setzt, und ein
+    zweites Stylesheet, das aus demselben Dokument eine Textdatei schreibt.
+    Danach nimmt es ein Stylesheet auseinander, für alle, die noch keines
+    gesehen haben. Am Ende stehen vier Fehler und das, was das Programm dazu
+    meldet.</p>
+<p class="para">Der Befehl <b class="command">dazzle</b> liegt im Suchpfad, wie in
+    <a class="xref" href="install-tool.html">Kapitel 2, „Das Werkzeug“ im Buch <cite>Installation</cite></a> beschrieben. Die folgenden Dateien liegen
+    alle in einem Verzeichnis, und dort werden auch die Befehle
+    eingegeben.</p>
+<section id="first-document" class="section">
+<h2 class="title"><span class="label">1.1. </span>Das Dokument</h2>
+<p class="para"><span id="first-document-indexterm-1" class="indexterm"></span><span id="first-document-indexterm-2" class="indexterm"></span>Das Dokument ist ein Memo, die Datei
+      <code class="filename made">first-<wbr>memo.sgml</code>:</p>
+<pre class="programlisting">
+<code class="language-sgml"><span class="d">&#60;!DOCTYPE</span> memo [
+<span class="d">&#60;!ELEMENT</span> memo  - - (title, para+)&#62;
+<span class="d">&#60;!ATTLIST</span> memo  date CDATA <span class="k">#IMPLIED</span>&#62;
+<span class="d">&#60;!ELEMENT</span> title - - (<span class="k">#PCDATA)</span>&#62;
+<span class="d">&#60;!ELEMENT</span> para  - - (<span class="k">#PCDATA</span> | emph)*&#62;
+<span class="d">&#60;!ELEMENT</span> emph  - - (<span class="k">#PCDATA)</span>&#62;
+]&#62;
+&#60;<span class="t">memo</span> <span class="a">date</span>=<span class="s">"1 March"</span>&#62;
+&#60;<span class="t">title</span>&#62;Opening Hours&#60;/<span class="t">title</span>&#62;
+&#60;<span class="t">para</span>&#62;The library is open from &#60;<span class="t">emph</span>&#62;ten&#60;/<span class="t">emph</span>&#62; to six.&#60;/<span class="t">para</span>&#62;
+&#60;<span class="t">para</span>&#62;On Sundays it is closed.&#60;/<span class="t">para</span>&#62;
+&#60;/<span class="t">memo</span>&#62;</code></pre>
+<p class="para">Die Zeilen zwischen den eckigen Klammern sind die
+      Dokumenttypdeklaration. Sie legen fest, welche Elemente es gibt und was
+      jedes enthalten darf: Ein Memo besteht aus einem Titel und mindestens
+      einem Absatz, ein Absatz aus Text, in dem Hervorhebungen stehen
+      können. Die beiden Bindestriche besagen, dass weder das Start-Tag noch
+      das End-Tag fehlen darf. Bei einem größeren Dokument stehen diese
+      Zeilen in einer eigenen Datei, der DTD.</p>
+<p class="para"><span id="first-document-indexterm-3" class="indexterm"></span><span id="first-document-indexterm-4" class="indexterm"></span><span id="first-document-indexterm-5" class="indexterm"></span>Das Memo ist SGML. Ein XML-Dokument sieht fast genauso aus und
+      wird auf dieselbe Weise verarbeitet; auf der Kommandozeile steht dann
+      nur eine Datei mehr: <a class="xref" href="command.html#command-xml">Abschnitt 2.7</a>. In einem
+      SGML-Dokument, aus dem ein PDF werden soll, schreibt man einen Absatz
+      am besten in eine einzige Zeile, wie hier: Das PDF-Backend setzt für
+      das Zeilenende nichts, und die Wörter davor und dahinter laufen
+      zusammen.</p>
+</section>
+<section id="first-pdf" class="section">
+<h2 class="title"><span class="label">1.2. </span>Das PDF</h2>
+<p class="para"><span id="first-pdf-indexterm-1" class="indexterm"></span><span id="first-pdf-indexterm-2" class="indexterm"></span>Das Stylesheet <code class="filename made">first-<wbr>memo.dsl</code>
+      bestimmt, wie jedes Element des Memos gesetzt wird:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+&#60;style-sheet&#62;&#60;style-specification&#62;&#60;style-specification-body&#62;
+
+<span class="c">; one place for a measure that is used twice</span>
+(<span class="k">define</span> body-size <span class="n">11pt</span>)
+
+(<span class="k">element</span> memo
+  (<span class="k">make</span> simple-page-sequence
+    <span class="a">page-width:</span> <span class="n">148mm</span>
+    <span class="a">page-height:</span> <span class="n">105mm</span>
+    <span class="a">left-margin:</span> <span class="n">20mm</span>
+    <span class="a">right-margin:</span> <span class="n">20mm</span>
+    <span class="a">top-margin:</span> <span class="n">20mm</span>
+    <span class="a">bottom-margin:</span> <span class="n">20mm</span>
+    <span class="a">font-family-name:</span> <span class="s">"Times New Roman"</span>
+    <span class="a">font-size:</span> body-size
+    <span class="a">line-spacing:</span> <span class="n">14pt</span>
+    <span class="a">right-header:</span> (literal (attribute-string <span class="s">"date"</span>))
+    <span class="a">center-footer:</span> (page-number-sosofo)
+    (process-children)))
+
+(<span class="k">element</span> title
+  (<span class="k">make</span> paragraph
+    <span class="a">font-size:</span> (* <span class="n">1.5</span> body-size)
+    <span class="a">font-weight:</span> 'bold
+    <span class="a">line-spacing:</span> <span class="n">20pt</span>
+    <span class="a">space-after:</span> <span class="n">6pt</span>
+    (process-children)))
+
+(<span class="k">element</span> para
+  (<span class="k">make</span> paragraph
+    <span class="a">space-before:</span> <span class="n">6pt</span>
+    (process-children)))
+
+(<span class="k">element</span> emph
+  (<span class="k">make</span> sequence
+    <span class="a">font-posture:</span> 'italic
+    (process-children)))
+
+&#60;/style-specification-body&#62;&#60;/style-specification&#62;&#60;/style-sheet&#62;</code></pre>
+<p class="para">Der Befehl nennt die Art der Ausgabe, die Datei, die geschrieben
+      werden soll, das Stylesheet und das Dokument:</p>
+<pre class="programlisting">
+<code class="language-sh">dazzle -t pdf -o first-memo.pdf -d first-memo.dsl first-memo.sgml</code></pre>
+<p class="para">Er gibt nichts aus. So sieht ein Lauf aus, der gelungen ist. Die
+      Datei <code class="filename made">first-<wbr>memo.pdf</code> hat eine Seite
+      von 148 mal 105 Millimetern, auf der dieser Text steht. Zu jedem Stück
+      sind seine Position in Punkt, von der linken und der oberen Kante der
+      Seite aus, seine Schrift und seine Größe angegeben:</p>
+<pre class="screen">
+page 1: 419.5 x 297.6
+  text 56.7-165.3 y 73.1 Times New Roman,Bold 16.5: "Opening Hours"
+  text 56.7-164.2 y 94.3 Times New Roman 11: "The library is open from"
+  text 167.0-180.4 y 94.3 Times New Roman,Italic 11: "ten"
+  text 183.2-210.0 y 94.3 Times New Roman 11: "to six."
+  text 56.7-162.7 y 114.3 Times New Roman 11: "On Sundays it is closed."
+  text 325.9-362.8 y 33.0 Times New Roman 11: "1 March"
+  text 207.0-212.5 y 273.9 Times New Roman 11: "1"</pre>
+<p class="para"><span id="first-pdf-indexterm-3" class="indexterm"></span><span id="first-pdf-indexterm-4" class="indexterm"></span>Die senkrechte Position ist die der Linie, auf der die Buchstaben
+      stehen. Ohne <code class="option"><span class="nb">-o</span></code> hieße die Datei
+      <code class="filename made">output.pdf</code>. Unter Linux findet das
+      Programm keine Schriften, solange man ihm keine gibt, und der Lauf
+      bricht mit einer Ausnahme ab:
+      <a class="xref" href="install-fonts.html#install-fonts-linux">Abschnitt 4.7, „Linux und Container“ im Buch <cite>Installation</cite></a>.</p>
+</section>
+<section id="first-stylesheet" class="section">
+<h2 class="title"><span class="label">1.3. </span>Woraus ein Stylesheet besteht</h2>
+<p class="para"><span id="first-stylesheet-indexterm-1" class="indexterm"></span><span id="first-stylesheet-indexterm-2" class="indexterm"></span>Auch ein Stylesheet ist ein SGML-Dokument. Seine erste Zeile nennt
+      den Dokumenttyp, dessen DTD mit dem Programm kommt. Die Tags um den
+      Text, <code class="literal">style-<wbr>sheet</code>,
+      <code class="literal">style-<wbr>specification</code> und
+      <code class="literal">style-<wbr>specification<span class="nb">-b</span>ody</code>, sind in jedem kleinen
+      Stylesheet dieselben. Eine Datei, die nur die Ausdrücke enthält und
+      der die erste Zeile fehlt, wird abgelehnt. Weil das Stylesheet SGML
+      ist, wird ein <code class="literal">&#60;</code> oder ein
+      <code class="literal">&#38;</code> unmittelbar vor einem Buchstaben auch in
+      seinem Text als Markup gelesen.</p>
+<p class="para"><span id="first-stylesheet-indexterm-3" class="indexterm"></span><span id="first-stylesheet-indexterm-4" class="indexterm"></span>Zwischen den Tags steht die Sprache DSSSL, die ihre Form von
+      Scheme hat. Fast alles ist ein Ausdruck in runden Klammern: Zuerst
+      steht, was zu tun ist, dann, womit es zu tun ist.
+      <code class="literal">(* 1.5 body<span class="nb">-s</span>ize)</code> multipliziert. Ein Semikolon
+      beginnt einen Kommentar, der am Ende der Zeile endet. Auf die
+      Reihenfolge der Regeln kommt es hier nicht an.</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">Eine Definition</dt>
+<dd class="listitem"><p class="para"><span id="first-stylesheet-indexterm-5" class="indexterm"></span><span id="first-stylesheet-indexterm-6" class="indexterm"></span><span id="first-stylesheet-indexterm-7" class="indexterm"></span><code class="literal">(define body<span class="nb">-s</span>ize 11pt)</code> gibt einem Wert einen
+            Namen. Hinter einer Länge steht ihre Einheit:
+            <code class="literal">pt</code>, <code class="literal">mm</code>,
+            <code class="literal">cm</code>, <code class="literal">in</code>.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Eine Regel</dt>
+<dd class="listitem"><p class="para"><span id="first-stylesheet-indexterm-8" class="indexterm"></span><span id="first-stylesheet-indexterm-9" class="indexterm"></span><code class="literal">(element para ...)</code> bestimmt, was aus jedem
+            <code class="literal">para</code> des Dokuments wird. Das Programm
+            beginnt an der Wurzel des Dokuments und sucht zu jedem Element,
+            auf das es trifft, die Regel. Ein Element ohne Regel ist kein
+            Fehler: Sein Inhalt wird verarbeitet, als gäbe es das Element
+            nicht.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Flow-Objekt</dt>
+<dd class="listitem"><p class="para"><span id="first-stylesheet-indexterm-10" class="indexterm"></span><span id="first-stylesheet-indexterm-11" class="indexterm"></span><code class="literal">(make paragraph ...)</code> erzeugt ein Flow-Objekt,
+            ein Stück des Ergebnisses. Das Wort hinter
+            <code class="literal">make</code> ist seine Klasse:
+            <code class="literal">simple-<wbr>page-<wbr>sequence</code> ist eine Folge von
+            Seiten, <code class="literal">paragraph</code> ein Block aus Zeilen,
+            <code class="literal">sequence</code> nur eine Hülle um ihren
+            Inhalt.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Ein Merkmal</dt>
+<dd class="listitem"><p class="para"><span id="first-stylesheet-indexterm-12" class="indexterm"></span><span id="first-stylesheet-indexterm-13" class="indexterm"></span>Ein Name, der mit einem Doppelpunkt endet, und ein Wert dahinter
+            bestimmen eine Eigenschaft des Flow-Objekts. Die meisten
+            Merkmale werden vererbt: Die Schriftfamilie steht bei der
+            Seitenfolge und gilt für den ganzen Text darin, bis weiter innen
+            etwas anderes angegeben ist, wie beim Titel mit
+            <code class="literal">font<span class="nb">-s</span>ize:</code>. Ein Wert mit einem Apostroph
+            davor, <code class="literal">'bold</code>, ist eines der Wörter aus einer
+            festen Liste.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">Der Inhalt</dt>
+<dd class="listitem"><p class="para"><span id="first-stylesheet-indexterm-14" class="indexterm"></span><span id="first-stylesheet-indexterm-15" class="indexterm"></span>Was auf die Merkmale folgt, ist der Inhalt.
+            <code class="literal">(process-<wbr>children)</code> steht für den Inhalt des
+            Elements, jeden Teil nach seiner eigenen Regel.
+            <code class="literal">(literal "...")</code> ist Text des Stylesheets,
+            <code class="literal">(attribute-<wbr>string "date")</code> der Wert eines
+            Attributs und <code class="literal">(page<span class="nb">-n</span>umber-<wbr>sosofo)</code>  die Nummer
+            der Seite. Alles, was für Inhalt steht, ob ein Flow-Objekt oder
+            viele,
+            heißt in DSSSL Sosofo, eine Spezifikation einer Folge von
+            Flow-Objekten (specification of a sequence of flow
+            objects).</p>
+</dd>
+</div>
+</dl>
+</div>
+<p class="para">Alle Flow-Objekt-Klassen, die das PDF-Backend setzt, stehen in
+      <a class="xref" href="ref-classes.html">Anhang A</a>, alle Merkmale in
+      <a class="xref" href="ref-characteristics.html">Anhang B</a>.</p>
+</section>
+<section id="first-text" class="section">
+<h2 class="title"><span class="label">1.4. </span>Dasselbe Dokument als Text</h2>
+<p class="para"><span id="first-text-indexterm-1" class="indexterm"></span><span id="first-text-indexterm-2" class="indexterm"></span>Ohne <code class="option"><span class="nb">-t p</span>df</code> schreibt das Programm Text. Dann sind
+      die Flow-Objekte nicht Seiten und Absätze, sondern Dateien und
+      Textstücke. Das Stylesheet
+      <code class="filename made">first-<wbr>text.dsl</code> macht aus dem Memo
+      eine Datei mit reinem Text:</p>
+<pre class="programlisting">
+<code class="language-dsssl">&#60;!DOCTYPE style-sheet PUBLIC <span class="s">"-//James Clark//DTD DSSSL Style Sheet//EN"</span>&#62;
+&#60;style-sheet&#62;&#60;style-specification&#62;&#60;style-specification-body&#62;
+
+(<span class="k">declare-flow-object-class</span> entity
+  <span class="s">"UNREGISTERED::James Clark//Flow Object Class::entity"</span>)
+
+<span class="c">; what ends a line: a string that holds a line end and nothing else</span>
+(<span class="k">define</span> line-end <span class="s">"
+"</span>)
+
+(<span class="k">element</span> memo
+  (<span class="k">make</span> entity
+    <span class="a">system-id:</span> <span class="s">"first-text.txt"</span>
+    (literal <span class="s">"MEMO OF "</span> (attribute-string <span class="s">"date"</span>) line-end)
+    (process-children)))
+
+(<span class="k">element</span> title
+  (<span class="k">make</span> sequence
+    (process-children)
+    (literal line-end)))
+
+(<span class="k">element</span> para
+  (<span class="k">make</span> sequence
+    (literal <span class="s">"- "</span>)
+    (process-children)
+    (literal line-end)))
+
+(<span class="k">element</span> emph
+  (<span class="k">make</span> sequence
+    (literal <span class="s">"*"</span>)
+    (process-children)
+    (literal <span class="s">"*"</span>)))
+
+&#60;/style-specification-body&#62;&#60;/style-specification&#62;&#60;/style-sheet&#62;</code></pre>
+<p class="para">Die Klasse <code class="literal">entity</code> ist eine Datei, die
+      geschrieben wird. Sie gehört nicht zur Norm, deshalb deklariert das
+      Stylesheet sie, und zwar unter dem Namen, unter dem das Programm sie
+      kennt. <code class="literal">system<span class="nb">-i</span>d:</code> gibt den Namen der Datei an.
+      Alles, was darin erzeugt wird, kommt in die Datei.</p>
+<pre class="programlisting">
+<code class="language-sh">dazzle -d first-text.dsl first-memo.sgml</code></pre>
+<p class="para">Die Datei <code class="filename made">first-<wbr>text.txt</code> enthält
+      danach:</p>
+<pre class="screen">
+MEMO OF 1 March
+Opening Hours
+- The library is open from *ten* to six.
+- On Sundays it is closed.</pre>
+<p class="para">Ein Stylesheet kann beliebig viele Dateien schreiben, auch in
+      Verzeichnisse, die es selbst anlegt: <a class="xref" href="generate.html">Kapitel 3</a>. Text,
+      der außerhalb einer <code class="literal">entity</code> erzeugt wird, geht auf
+      die Standardausgabe, und dort geht sein Ende verloren
+      (<a class="xref" href="command.html#command-output">Abschnitt 2.6</a>); ein Stylesheet für Text beginnt
+      deshalb mit einer <code class="literal">entity</code>.</p>
+</section>
+<section id="first-mistakes" class="section">
+<h2 class="title"><span class="label">1.5. </span>Vier Fehler</h2>
+<p class="para"><span id="first-mistakes-indexterm-1" class="indexterm"></span><span id="first-mistakes-indexterm-2" class="indexterm"></span>Der erste Fehler steckt im Dokument. In
+      <code class="filename made">first-<wbr>open.sgml</code> fehlt das End-Tag des
+      ersten Absatzes:</p>
+<pre class="screen">
+dazzle:first-open.sgml:12:5:E: element 'PARA' not allowed here
+dazzle:first-open.sgml:13:6:W: end tag for 'PARA' omitted, but end tag
+    minimization is - (MINUS)
+[exit 1]</pre>
+<p class="para">Eine Meldung nennt das Programm, die Datei, die Zeile und die
+      Spalte; <code class="literal">E</code> steht für einen Fehler,
+      <code class="literal">W</code> für eine Warnung. Angegeben ist die Stelle, an
+      der der Parser den Fehler bemerkt hat: Im ersten Absatz beginnt ein
+      zweiter. Er beginnt in Zeile 11 der Datei; die Zeile in einer Meldung
+      ist meist um eins zu hoch (<a class="xref" href="command.html#command-messages">Abschnitt 2.11</a>). Die
+      letzte Zeile stammt nicht vom Programm; sie zeigt den
+      Beendigungsstatus, hier 1. Das PDF wird trotzdem geschrieben.</p>
+<p class="para"><span id="first-mistakes-indexterm-3" class="indexterm"></span><span id="first-mistakes-indexterm-4" class="indexterm"></span><span id="first-mistakes-indexterm-5" class="indexterm"></span>Der zweite Fehler steckt im Stylesheet. In
+      <code class="filename made">first-<wbr>name.dsl</code> endet die Regel für
+      <code class="literal">para</code> mit einem Namen, den niemand definiert
+      hat:</p>
+<pre class="programlisting">
+<code class="language-dsssl">(<span class="k">element</span> para
+  (<span class="k">make</span> sequence
+    (literal <span class="s">"- "</span>)
+    (process-children)
+    (literal line-ende)))</code></pre>
+<pre class="screen">
+dazzle:first-name.dsl:34:E: notAString: argument 0:
+    OpenJade.Style.NoOpProcedureObj
+dazzle:first-name.dsl:34:E: notAString: argument 0:
+    OpenJade.Style.NoOpProcedureObj
+[exit 0]</pre>
+<p class="para">Eine solche Meldung ist schwerer zu lesen.
+      <code class="literal">notAString</code> besagt, dass eine Zeichenkette verlangt
+      war und etwas anderes kam: Ein nicht definierter Name wird nicht als
+      solcher gemeldet, sondern steht für eine Prozedur, und
+      <code class="literal">literal</code> nimmt keine Prozedur an. Die Meldung kommt
+      zweimal, weil es zwei Absätze gibt. Die Zeilennummer 34 gehört
+      zum Ende des Stylesheet-Texts, nicht zum Fehler, der in Zeile 26
+      steht: Wenn ein Ausdruck erst beim Auswerten scheitert, nennt die
+      Meldung zwar die Datei, aber die Zeile hilft nicht weiter. Der
+      Beendigungsstatus ist 0. Die Regel wird übergangen, und die Absätze
+      werden verarbeitet, als hätten sie keine:</p>
+<pre class="screen">
+MEMO OF 1 March
+Opening Hours
+The library is open from *ten* to six.On Sundays it is closed.</pre>
+<p class="para"><span id="first-mistakes-indexterm-6" class="indexterm"></span>Zum dritten Fehler sagt das Programm gar nichts. Steht
+      <code class="literal">font<span class="nb">-w</span>ieght:</code> statt
+      <code class="literal">font<span class="nb">-w</span>eight:</code> da, gibt der Lauf keine Meldung aus,
+      der Beendigungsstatus ist 0, und der Titel ist nicht fett. Der Name
+      eines Merkmals, das es nicht gibt, wird übergangen. Ist etwas so
+      gesetzt, als hätten Sie es nicht verlangt, prüfen Sie zuerst die
+      Schreibweise.</p>
+<p class="para"><span id="first-mistakes-indexterm-7" class="indexterm"></span>Beim vierten Fehler passen zwei Dinge nicht zusammen:
+      <code class="option"><span class="nb">-t p</span>df</code> und
+      <code class="filename made">first-<wbr>text.dsl</code>, ein Stylesheet, das
+      keine Seitenfolge erzeugt. Es wird kein PDF geschrieben, und keine
+      Meldung weist darauf hin. Alles, was in einem PDF gesetzt wird, steht in einer
+      <code class="literal">simple-<wbr>page-<wbr>sequence</code> oder einer
+      <code class="literal">page<span class="nb">-s</span>equence</code>: <a class="xref" href="pages.html">Kapitel 4</a>.</p>
+<p class="para">Mehr über Meldungen steht in <a class="xref" href="command.html#command-messages">Abschnitt 2.11</a>,
+      mehr über den Beendigungsstatus in
+      <a class="xref" href="command.html#command-status">Abschnitt 2.13</a>.</p>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Seiten"><a rel="prev" class="prev" href="book-user.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Zurück</span><span class="to">Benutzerhandbuch</span></a><a rel="next" class="next" href="command.html"><span class="way">Weiter<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Kapitel 2. Die Kommandozeile</span></a></nav>
+</footer>
+</body>
+</html>

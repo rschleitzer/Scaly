@@ -164,6 +164,7 @@ pdf     ../../pdf     book  pdf/book     portal
 dazzle  ../../dazzle  book  dazzle/book  portal
 tscaly  ../../tscaly  book  tscaly/book  portal
 fire    ../../fire    book  fire/book    portal
+dazzle-net  ../../dazzle-net  book  dazzle-net/book  portal
 "
 # The directory under website/ that holds the portal's files for a
 # project's page and for the pages of its books: site.css, site.js,

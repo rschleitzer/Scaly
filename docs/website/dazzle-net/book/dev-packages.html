@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6. Projects, Packages and Publishing – The dazzle-net Book</title>
+<meta name="generator" content="dazy stylesheets for DocBook, dazzle">
+<link rel="stylesheet" href="dazy.css">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../dazy/book-look.css">
+<link rel="home" href="index.html" title="The dazzle-net Book">
+<link rel="up" href="book-developer.html" title="Developer's Guide">
+<link rel="prev" href="dev-write.html" title="Chapter 5. How the PDF Is Written">
+<link rel="next" href="dev-change.html" title="Chapter 7. How a Change Is Made">
+<link rel="index" href="index-developer.html" title="Index">
+<link rel="alternate" hreflang="de" href="de/dev-packages.html" title="Deutsch">
+<script src="dazy-search.js" defer="defer"></script>
+<script src="../../dazy/book-look.js" defer="defer"></script>
+</head>
+<body class="page chapter">
+<header class="page-top">
+<a class="skip" href="#text-">Skip to the text</a>
+<nav class="trail" aria-label="You are here"><ol><li><a href="index.html">The dazzle-net Book</a></li><li><a href="book-developer.html">Developer's Guide</a></li><li><span aria-current="page">Chapter 6. Projects, Packages and Publishing</span></li></ol></nav>
+<div class="search" data-source="dazy-index.js" data-index="index-developer.html" data-book="2" data-label="Search the index"><a href="index-developer.html">Index</a></div>
+<nav class="page-steps" aria-label="Pages"><a rel="prev" class="prev" href="dev-write.html" title="Chapter 5. How the PDF Is Written"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span></a><a rel="up" class="up" href="book-developer.html" title="Developer's Guide"><span class="way"><span class="arrow" aria-hidden="true">↑ </span>Up</span></a><a rel="home" class="home" href="index.html" title="The dazzle-net Book"><span class="way">Start</span></a><a rel="next" class="next" href="dev-change.html" title="Chapter 7. How a Change Is Made"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span></a></nav>
+<nav class="languages" aria-label="Languages"><a rel="alternate" hreflang="de" lang="de" href="de/dev-packages.html">Deutsch</a></nav>
+</header>
+<main id="text-">
+<section id="dev-packages" class="chapter">
+<h1 class="title"><span class="label">Chapter 6. </span>Projects, Packages and Publishing</h1>
+<nav class="toc page-toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol>
+<li class="section"><a href="dev-packages.html#dev-packages-projects"><span class="label">6.1. </span>The Three Projects</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-inside"><span class="label">6.2. </span>What Is in the Packages</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-engine-source"><span class="label">6.3. </span>Building Against a Checkout of the Engine</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-workflow"><span class="label">6.4. </span>The Workflow That Publishes</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-new-version"><span class="label">6.5. </span>A New Version, Step by Step</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-must"><span class="label">6.6. </span>What Must Hold</a><ol>
+<li class="section"><a href="dev-packages.html#dev-packages-tool-version"><span class="label">6.6.1. </span>A Changed Library Reaches the Tool Only With a New Version of the Tool</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-openjade-first"><span class="label">6.6.2. </span>OpenJade Is on nuget.org Before a Project Names It</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-pinned"><span class="label">6.6.3. </span>Versions Are Named Exactly, and Raised by Hand</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-sgml"><span class="label">6.6.4. </span>The SGML Files Are Kept Once and Travel as Content</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-readme"><span class="label">6.6.5. </span>One README Goes Into Three Packages</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-warnings"><span class="label">6.6.6. </span>A Warning That Is Switched Off Has a Reason</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-location"><span class="label">6.6.7. </span>The Tool Finds Its Files Through Its Own Assembly</a></li>
+<li class="section"><a href="dev-packages.html#dev-packages-ignored"><span class="label">6.6.8. </span>What a Build Leaves Is Not Committed</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<p class="para">Three project files make three packages. This chapter says what
+    is in them and why, which versions they name, and what happens when a
+    new version goes to nuget.org.</p>
+<section id="dev-packages-projects" class="section">
+<h2 class="title"><span class="label">6.1. </span>The Three Projects</h2>
+<p class="para"><span id="dev-packages-projects-indexterm-1" class="indexterm"></span>What they have in common: .NET 10
+      (<code class="literal">net10.0</code>) alone, the MIT licence, the same
+      author and repository, nullable reference types switched off as a
+      check, the language version <code class="literal">preview</code>, and three
+      warnings switched off (<a class="xref" href="dev-packages.html#dev-packages-warnings">Section 6.6.6</a>).
+      What differs:</p>
+<div class="informaltable">
+<div class="table-box"><table class="frame-all">
+<thead class="thead">
+<tr class="row"><th class="entry" scope="col"></th>
+<th class="entry" scope="col"><code class="filename">src<span class="nb">/l</span>ib/<wbr>Dazzle<wbr>.Lib<wbr>.csproj</code></th>
+<th class="entry" scope="col"><code class="filename">src<span class="nb">/p</span>df/<wbr>Dazzle<wbr>.Pdf<wbr>.csproj</code></th>
+<th class="entry" scope="col"><code class="filename">src<span class="nb">/c</span>li/<wbr>Dazzle<wbr>.Cli<wbr>.csproj</code></th>
+</tr>
+</thead>
+<tbody class="tbody">
+<tr class="row"><td class="entry">package</td>
+<td class="entry">Dazzle</td>
+<td class="entry">Dazzle.Pdf</td>
+<td class="entry">Dazzle.Cli</td>
+</tr>
+<tr class="row"><td class="entry">version in this tree</td>
+<td class="entry">0.1.1</td>
+<td class="entry">0.14.0</td>
+<td class="entry">0.2.0</td>
+</tr>
+<tr class="row"><td class="entry">OpenJade, OpenSP</td>
+<td class="entry">1.3.6, 1.5.4</td>
+<td class="entry">1.6.1, 1.5.5</td>
+<td class="entry">through the other two</td>
+</tr>
+<tr class="row"><td class="entry">else</td>
+<td class="entry">nothing</td>
+<td class="entry">PDFsharp 6.2.4,
+              <code class="literal">System<wbr>.Security<wbr>.Cryptography.Pkcs</code>
+              8.0.2</td>
+<td class="entry">nothing</td>
+</tr>
+<tr class="row"><td class="entry">brings along</td>
+<td class="entry">nothing</td>
+<td class="entry">the SGML files</td>
+<td class="entry">all of the above, inside the package</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="para">A copy of the sources is built, and packed, with the .NET SDK
+      alone; the packages it needs come from nuget.org:</p>
+<pre class="programlisting">
+<code class="language-sh">dotnet build src/cli -c Release -o ../tool
+dotnet pack src/pdf/Dazzle.Pdf.csproj -c Release -o ../nupkg</code></pre>
+<p class="para">The first line gives a directory with the tool and everything
+      it needs. It is started there as
+      <code class="filename made">..<span class="nb">/t</span>ool<span class="nb">/d</span>azzle</code>; an XML document
+      wants <code class="filename made">..<span class="nb">/t</span>ool<span class="nb">/s</span>gml/<wbr>xml.dcl</code> before it
+      (<a class="xref" href="command.html">Chapter 2, “The Command Line” in <cite>User's Guide</cite></a>).</p>
+</section>
+<section id="dev-packages-inside" class="section">
+<h2 class="title"><span class="label">6.2. </span>What Is in the Packages</h2>
+<p class="para"><span id="dev-packages-inside-indexterm-1" class="indexterm"></span>The example
+      <code class="filename">book<span class="nb">/e</span>xamples/<wbr>21-<wbr>dev/<wbr>dev-<wbr>packages-<wbr>pack.cmd</code>
+      packs all three and lists what they hold:</p>
+<pre class="screen">
+Dazzle.0.1.1.nupkg
+  needs OpenJade 1.3.6
+  needs OpenSP 1.5.4
+  lib/net10.0/Dazzle.Core.dll
+  README.md
+Dazzle.Cli.0.2.0.nupkg
+  README.md
+  tools/net10.0/any/Dazzle.Core.dll
+  tools/net10.0/any/Dazzle.Core.pdb
+  tools/net10.0/any/dazzle.deps.json
+  tools/net10.0/any/dazzle.dll
+  tools/net10.0/any/dazzle.pdb
+  tools/net10.0/any/Dazzle.Pdf.dll
+  tools/net10.0/any/Dazzle.Pdf.pdb
+  tools/net10.0/any/dazzle.runtimeconfig.json
+  tools/net10.0/any/DotnetToolSettings.xml
+  tools/net10.0/any/Microsoft.Extensions.DependencyInjection.Abstractions.dll
+  tools/net10.0/any/Microsoft.Extensions.Logging.Abstractions.dll
+  tools/net10.0/any/OpenJade.dll
+  tools/net10.0/any/OpenSP.dll
+  tools/net10.0/any/PdfSharp.BarCodes.dll
+  tools/net10.0/any/PdfSharp.Charting.dll
+  tools/net10.0/any/PdfSharp.Cryptography.dll
+  tools/net10.0/any/PdfSharp.dll
+  tools/net10.0/any/PdfSharp.Quality.dll
+  tools/net10.0/any/PdfSharp.Shared.dll
+  tools/net10.0/any/PdfSharp.Snippets.dll
+  tools/net10.0/any/PdfSharp.System.dll
+  tools/net10.0/any/PdfSharp.WPFonts.dll
+  tools/net10.0/any/runtimes/win/lib/net8.0/System.Security.Cryptography.Pkcs.dll
+  tools/net10.0/any/sgml/builtins.dsl
+  tools/net10.0/any/sgml/catalog
+  tools/net10.0/any/sgml/dsssl.dtd
+  tools/net10.0/any/sgml/fot.dtd
+  tools/net10.0/any/sgml/style-sheet.dtd
+  tools/net10.0/any/sgml/xml.dcl
+  tools/net10.0/any/System.Security.Cryptography.Pkcs.dll
+Dazzle.Pdf.0.14.0.nupkg
+  content/sgml/builtins.dsl
+  content/sgml/catalog
+  content/sgml/dsssl.dtd
+  content/sgml/fot.dtd
+  content/sgml/style-sheet.dtd
+  content/sgml/xml.dcl
+  contentFiles/any/net10.0/sgml/builtins.dsl
+  contentFiles/any/net10.0/sgml/catalog
+  contentFiles/any/net10.0/sgml/dsssl.dtd
+  contentFiles/any/net10.0/sgml/fot.dtd
+  contentFiles/any/net10.0/sgml/style-sheet.dtd
+  contentFiles/any/net10.0/sgml/xml.dcl
+  needs OpenJade 1.6.1
+  needs OpenSP 1.5.5
+  needs PDFsharp 6.2.4
+  needs System.Security.Cryptography.Pkcs 8.0.2
+  lib/net10.0/Dazzle.Pdf.dll
+  README.md</pre>
+<p class="para">The two libraries are an assembly each and a list of the
+      packages they need, which NuGet fetches for whoever uses them. The
+      tool needs nothing: a package of a .NET tool carries whatever it
+      runs with, so both libraries, the engine and PDFsharp are files in
+      it, as they were on the day it was packed
+      (<a class="xref" href="dev-packages.html#dev-packages-tool-version">Section 6.6.1</a>).</p>
+</section>
+<section id="dev-packages-engine-source" class="section">
+<h2 class="title"><span class="label">6.3. </span>Building Against a Checkout of the Engine</h2>
+<p class="para"><span id="dev-packages-engine-source-indexterm-1" class="indexterm"></span>A change may need something of the engine that no version
+      of OpenJade has yet.
+      <code class="filename">src<span class="nb">/p</span>df/<wbr>Dazzle<wbr>.Pdf<wbr>.csproj</code> has a property for
+      that, <code class="literal">OpenJadeSource</code>: the directory of a
+      checkout of openjade-net, whose two projects are then built and
+      referred to in place of the packages.</p>
+<pre class="programlisting">
+<code class="language-sh">dotnet build src/pdf -p:OpenJadeSource=<var class="replaceable">/path/to/openjade-net</var></code></pre>
+<p class="para">The path is best given in full: one that is relative counts
+      from <code class="filename">src<span class="nb">/p</span>df/</code>, where the project file is, and
+      not from where the command is given.
+      <code class="filename">src<span class="nb">/l</span>ib/<wbr>Dazzle<wbr>.Lib<wbr>.csproj</code> does not know the
+      property and goes on naming the packages. The property is for
+      trying a change to both before a release. What is committed names a
+      version of the package
+      (<a class="xref" href="dev-packages.html#dev-packages-openjade-first">Section 6.6.2</a>).</p>
+</section>
+<section id="dev-packages-workflow" class="section">
+<h2 class="title"><span class="label">6.4. </span>The Workflow That Publishes</h2>
+<p class="para"><span id="dev-packages-workflow-indexterm-1" class="indexterm"></span><span id="dev-packages-workflow-indexterm-2" class="indexterm"></span><code class="filename">.github/<wbr>workflows/<wbr>publish.yml</code> is the only
+      workflow, and it checks nothing beyond that the three projects
+      build. Read from the top:</p>
+<div class="variablelist">
+<dl>
+<div class="varlistentry">
+<dt class="term">when it starts</dt>
+<dd class="listitem"><p class="para">on a push to <code class="literal">main</code> that changes one of
+            the three project files, and by hand. A push that changes
+            only C#, the <code class="filename">README.md</code> or an SGML file
+            does not start it. By hand, with the command line of
+            GitHub:</p>
+<pre class="programlisting">
+<code class="language-sh">gh workflow run publish
+gh workflow run publish -f dry_run=<span class="n">true</span></code></pre>
+<p class="para">The second only packs.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">what it may do</dt>
+<dd class="listitem"><p class="para">read the repository, and ask GitHub for a token that says
+            which workflow of which repository is running
+            (<code class="literal">id<span class="nb">-t</span>oken: write</code>).</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">pack</dt>
+<dd class="listitem"><p class="para">It checks the sources out on Linux, installs the .NET 10
+            SDK and packs Dazzle, Dazzle.Pdf and Dazzle.Cli, in this
+            order, each time all three.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">log in</dt>
+<dd class="listitem"><p class="para"><span id="dev-packages-workflow-indexterm-3" class="indexterm"></span>There is no key in the repository or its settings. nuget.org
+            is told once, on its website, to trust this workflow file in
+            this repository, and gives a run that shows the token a key
+            that is good for an hour. The head of the file says what is
+            entered there. A workflow with another file name is another
+            workflow and gets no key.</p>
+</dd>
+</div>
+<div class="varlistentry">
+<dt class="term">push</dt>
+<dd class="listitem"><p class="para">All packages are pushed, with
+            <code class="option"><span class="nb">--s</span>kip<span class="nb">-d</span>uplicate</code>: a version nuget.org has is
+            passed over and is no error. So a run that ends well does not
+            say that anything was published. The output of the last step
+            does.</p>
+</dd>
+</div>
+</dl>
+</div>
+</section>
+<section id="dev-packages-new-version" class="section">
+<h2 class="title"><span class="label">6.5. </span>A New Version, Step by Step</h2>
+<div class="orderedlist">
+<ol type="1">
+<li class="listitem"><p class="para">Raise <code class="literal">&#60;Version&#62;</code> in the project file
+          of the package that changed. If that is a library and the tool
+          is to have the change, raise that of
+          <code class="filename">src<span class="nb">/c</span>li/<wbr>Dazzle<wbr>.Cli<wbr>.csproj</code> too.</p>
+</li>
+<li class="listitem"><p class="para">If the change needs a newer engine: that version is on
+          nuget.org already, and the project names it.</p>
+</li>
+<li class="listitem"><p class="para">Pack a copy and look into it, as
+          <code class="filename">book<span class="nb">/e</span>xamples/<wbr>21-<wbr>dev/<wbr>dev-<wbr>packages-<wbr>pack.cmd</code>
+          does. Install the tool from there into a directory of its own
+          and set a page with it:</p>
+<pre class="programlisting">
+<code class="language-sh">dotnet tool install Dazzle.Cli --version <var class="replaceable">version</var> --add-<span class="k">source</span> ../nupkg --tool-path ../try
+../try/dazzle -t pdf -o page.pdf -d <var class="replaceable">stylesheet</var> <var class="replaceable">document</var></code></pre>
+</li>
+<li class="listitem"><p class="para">Change what names the version or what it brings: the
+          <code class="filename">README.md</code> where it says since when
+          something is there; in
+          <code class="filename">book<span class="nb">/d</span>azzle-<wbr>net-<wbr>book.xml</code> the line under
+          the title of the set and of each book; the chapters
+          <a class="xref" href="install-what.html">Chapter 1, “What There Is to Install” in <cite>Installation</cite></a>,
+          <a class="xref" href="install-tool.html">Chapter 2, “The Tool” in <cite>Installation</cite></a> and
+          <a class="xref" href="install-project.html">Chapter 3, “The Library in a Project” in <cite>Installation</cite></a>, and the table in
+          <a class="xref" href="dev-packages.html#dev-packages-projects">Section 6.1</a>; all of these in German
+          too; and
+          <code class="filename">book<span class="nb">/e</span>xamples/<wbr>21-<wbr>dev/<wbr>expected/<wbr>dev-<wbr>packages-<wbr>pack.out</code>,
+          recorded again, with the chapter built after it. The examples in
+          <code class="filename">book<span class="nb">/e</span>xamples/<wbr>01-<wbr>install/</code> take the packages
+          from nuget.org, so they can name the new version only when it is
+          there.</p>
+</li>
+<li class="listitem"><p class="para">Commit and push to <code class="literal">main</code>. The workflow
+          starts by itself. When it is through, the version is on
+          nuget.org after some minutes, and it stays there: a version can
+          be hidden from the lists but not be replaced.</p>
+</li>
+</ol>
+</div>
+</section>
+<section id="dev-packages-must" class="section">
+<h2 class="title"><span class="label">6.6. </span>What Must Hold</h2>
+<section id="dev-packages-tool-version" class="section">
+<h3 class="title"><span class="label">6.6.1. </span>A Changed Library Reaches the Tool Only With a New Version of the Tool</h3>
+<p class="para"><span id="dev-packages-tool-version-indexterm-1" class="indexterm"></span>The project of the tool refers to the other two projects,
+        and a build in the tree always has the newest of both. The
+        package is another matter: it holds the libraries as files, and
+        the package on nuget.org was packed when its own version was new.
+        Raise the version of Dazzle.Pdf alone, and the workflow packs a
+        new tool as well, with the new library in it, and then passes it
+        over, because its version is there already. Nothing says so but a
+        line in the output of the run.</p>
+<p class="para">Users then find that the library does what the tool does not,
+        under the same documentation. So a change that is to reach the
+        command line raises two versions. Nothing holds this; what the
+        published tool lacks at present is in
+        <a class="xref" href="install-what.html">Chapter 1, “What There Is to Install” in <cite>Installation</cite></a>.</p>
+</section>
+<section id="dev-packages-openjade-first" class="section">
+<h3 class="title"><span class="label">6.6.2. </span>OpenJade Is on nuget.org Before a Project Names It</h3>
+<p class="para">The workflow restores the packages from nuget.org as every
+        user does. A project that names a version of OpenJade that is not
+        there yet, or was pushed only a minute ago and is not in the
+        index, fails at the first step, and nothing is published. That
+        does no harm: the run is started again when the version has
+        arrived. The order is therefore openjade-net first, with its own
+        workflow, then this repository. OpenJade in turn names the
+        OpenSP it needs.</p>
+</section>
+<section id="dev-packages-pinned" class="section">
+<h3 class="title"><span class="label">6.6.3. </span>Versions Are Named Exactly, and Raised by Hand</h3>
+<p class="para"><span id="dev-packages-pinned-indexterm-1" class="indexterm"></span>The project of each library names OpenJade and OpenSP, although the first
+        brings the second. So the two that are used together are the two
+        that were tried together, and stand in the file for all to see.
+        An engine that evaluates something differently moves lines on
+        pages; it
+        is taken like a change of one's own, with the examples run before
+        and after (<a class="xref" href="dev-change.html#dev-change-way">Section 7.2</a>).</p>
+<p class="para">The two libraries name different versions, because Dazzle was
+        not published again when Dazzle.Pdf went on. That is good while
+        the older engine does what the text backend needs. In the tool
+        both run on one engine, and it is the newer: a build takes the
+        higher version of a package asked for twice. The text backend is
+        then compiled against 1.3.6 and runs with 1.6.1. A change in the
+        engine that takes away or renames a method
+        <code class="classname">TransformFOTBuilder</code> uses is therefore not
+        seen by the compiler, but by whoever starts <code class="literal">dazzle <span class="nb">-t</span>
+        sgml</code>.</p>
+<p class="para"><code class="literal">System<wbr>.Security<wbr>.Cryptography.Pkcs</code> is
+        named although no source uses it: PDFsharp 6.2.4 brings 8.0.1,
+        which has two known vulnerabilities. The comment beside the line
+        says so. When PDFsharp is raised, the line is looked at, and goes
+        if PDFsharp brings a good one itself.</p>
+</section>
+<section id="dev-packages-sgml" class="section">
+<h3 class="title"><span class="label">6.6.4. </span>The SGML Files Are Kept Once and Travel as Content</h3>
+<p class="para"><span id="dev-packages-sgml-indexterm-1" class="indexterm"></span>The files of <code class="filename">src<span class="nb">/p</span>df<span class="nb">/s</span>gml/</code> must lie in
+        a directory <code class="filename made">sgml/</code> beside the
+        assembly at run time: the tool and
+        <code class="methodname">DssslProcessor<wbr>.BundledCatalogPath</code> look
+        there. They are <code class="literal">Content</code> of the project of the
+        PDF backend, copied to the output, and
+        <code class="literal">PackageCopyToOutput</code> makes NuGet do the same in
+        a project that uses the package. The project of the tool has no
+        line for them; they come with the reference.</p>
+<p class="para">A new file in that directory is taken along by the pattern
+        <code class="literal">sgml\*</code>; one in a directory below it is not. A
+        file that is missing in a user's output does not stop a build.
+        If it is <code class="literal">xml.dcl</code> or the document type, it shows
+        at the first run, as an error that a file cannot be opened. If the
+        whole directory is missing, or the catalog alone, the API says
+        nothing and writes 0 bytes
+        (<a class="xref" href="install-project.html#install-project-sgml">Section 3.4, “The Directory sgml Goes Along” in <cite>Installation</cite></a>). The listing above says which files travel.</p>
+</section>
+<section id="dev-packages-readme" class="section">
+<h3 class="title"><span class="label">6.6.5. </span>One README Goes Into Three Packages</h3>
+<p class="para"><span id="dev-packages-readme-indexterm-1" class="indexterm"></span>Each project packs the <code class="filename">README.md</code> of the
+        root, and nuget.org shows it as the page of the package. It is
+        thus read by people who installed one of the three and know
+        nothing of the others, so it says for each thing which package
+        has it, and links in it work only if they are complete addresses.
+        A changed README is on nuget.org with the next version of each
+        package, not before.</p>
+</section>
+<section id="dev-packages-warnings" class="section">
+<h3 class="title"><span class="label">6.6.6. </span>A Warning That Is Switched Off Has a Reason</h3>
+<p class="para"><span id="dev-packages-warnings-indexterm-1" class="indexterm"></span>Three are switched off in all projects. CS8632 is the one
+        that arises: a question mark behind a reference type, where
+        nullable types are not checked. The sources write it on purpose,
+        as a note to the reader that a value may be missing, in some
+        seventy places. CS0109 and CS0414, a <code class="literal">new</code>
+        that hides nothing and a field that is set and never read, do not
+        occur now.</p>
+<p class="para">Every other warning shows. A build of the tree says two: IL3000
+        (<a class="xref" href="dev-packages.html#dev-packages-location">Section 6.6.7</a>), and NU1903, NuGet's
+        for a package with a known fault, here the compiler for native
+        code that <code class="literal">PublishAot</code> brings, in the version of
+        the SDK that builds. A third one is new, and is mended.</p>
+</section>
+<section id="dev-packages-location" class="section">
+<h3 class="title"><span class="label">6.6.7. </span>The Tool Finds Its Files Through Its Own Assembly</h3>
+<p class="para"><span id="dev-packages-location-indexterm-1" class="indexterm"></span><code class="filename">src<span class="nb">/c</span>li/<wbr>Program.cs</code> asks where its assembly
+        lies, <code class="code">Assembly<wbr>.Location</code>, and takes
+        <code class="filename made">sgml<span class="nb">/c</span>atalog</code> beside it. That
+        works for a program that is started from its assembly: in the
+        package, and in the output of a build.</p>
+<p class="para"><span id="dev-packages-location-indexterm-2" class="indexterm"></span>The project also says <code class="literal">PublishAot</code>, which
+        makes <b class="command">dotne<span class="nb">t p</span>ublish</b> for one system compile
+        the tool to native code. There the assembly is no file any more
+        and its location is empty; the compiler warns of it, IL3000, and
+        the program stops at once with an
+        <code class="code">ArgumentNullException</code>. Nothing that is published is
+        built this way. The property has an effect on the package all the
+        same: with it, the tool asks for at least the patch level of the
+        runtime that the packing SDK knows, and without it, for 10.0.0. A
+        user with an older runtime 10.0 is refused by a tool that would
+        run. <code class="methodname">DssslProcessor<wbr>.BundledCatalogPath</code>
+        asks for the location in the same way, so a program that is
+        published as one file gives the API a catalog of its
+        own.</p>
+</section>
+<section id="dev-packages-ignored" class="section">
+<h3 class="title"><span class="label">6.6.8. </span>What a Build Leaves Is Not Committed</h3>
+<p class="para"><code class="filename">.gitignore</code> keeps out what a build in the
+        tree makes: <code class="filename made">bin/</code>,
+        <code class="filename made">obj/</code>,
+        <code class="filename made">nupkg/</code>,
+        <code class="filename made">publish/</code>, and every
+        <code class="literal">.exe</code>, <code class="literal">.nupkg</code> and
+        <code class="literal">.dll</code>, the last not directly in a directory
+        named <code class="literal">lib</code>. Some of its patterns
+        are wide: a directory named <code class="literal">out</code>,
+        <code class="literal">log</code>, <code class="literal">debug</code> or
+        <code class="literal">packages</code> is ignored at any depth. A file that
+        <b class="command">gi<span class="nb">t s</span>tatus</b> does not show after it was made is
+        asked for with <b class="command">gi<span class="nb">t c</span>heck-<wbr>ignor<span class="nb">e -v</span></b>.</p>
+</section>
+</section>
+</section>
+</main>
+<footer class="page-foot">
+<nav class="page-steps foot" aria-label="Pages"><a rel="prev" class="prev" href="dev-write.html"><span class="way"><span class="arrow" aria-hidden="true">← </span>Previous</span><span class="to">Chapter 5. How the PDF Is Written</span></a><a rel="next" class="next" href="dev-change.html"><span class="way">Next<span class="arrow" aria-hidden="true"> →</span></span><span class="to">Chapter 7. How a Change Is Made</span></a></nav>
+</footer>
+</body>
+</html>
